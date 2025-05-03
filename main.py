@@ -12,7 +12,11 @@ def call_encrypt_post_token(url) -> str:
 def execute_curl_request(url, token):
     headers = {'Content-Type': 'application/x-www-form-urlencoded'}
     data = call_encrypt_post_token(url)
-    response = requests.post('https://get.downsub.com/', headers=headers, data=data)
+    payload = { "url": url, "data": data }
+    response = requests.post('https://get.downsub.com', headers=headers, json=payload)
+    print(payload)
+    print(response)
+    print(response.text)
     try:
         response_data = response.json()
         print(response.text)
