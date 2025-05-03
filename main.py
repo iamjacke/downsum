@@ -9,8 +9,12 @@ def call_encrypt_post_token(url) -> str:
     return result.stdout.strip()
 
 def execute_curl_request(url, token):
-    # Replace '...' with the actual URL or parameters needed
-    result = subprocess.run(['curl', '-s', f'https://get.downsub.com/...', '-H', f'Authorization: Bearer {token}'], capture_output=True, text=True)
+    headers = {'Content-Type': 'application/x-www-form-urlencoded'}
+    data = call_encrypt_post_token(url)
+    result = subprocess.run(
+        ['curl', '-s', 'https://get.downsub.com/', '-H', 'Content-Type: application/x-www-form-urlencoded', '--data-raw', data],
+        capture_output=True, text=True
+    )
     try:
         data = json.loads(result.stdout)
         if data.get('state') == 0:
