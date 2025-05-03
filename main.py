@@ -1,13 +1,12 @@
-import subprocess
 import sys
 import json
 import pprint
 import requests
+from encrypt_post_token import main as encrypt_main
 
 def call_encrypt_post_token(url) -> str:
     # Assuming encrypt_post_token.py is in the same directory
-    result = subprocess.run(['python3', 'encrypt_post_token.py', url], capture_output=True, text=True)
-    return result.stdout.strip()
+    return encrypt_main(url)
 
 def execute_curl_request(url, token):
     headers = {'Content-Type': 'application/x-www-form-urlencoded'}
