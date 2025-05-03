@@ -10,4 +10,4 @@ def execute_curl_request():
 
 if __name__ == "__main__":
     call_encrypt_post_token()
-    execute_curl_request()
+    #execute_curl_request()
