@@ -3,7 +3,7 @@ import sys
 import json
 from glamorous import Glamorous
 
-def call_encrypt_post_token(url):
+def call_encrypt_post_token(url) -> str:
     # Assuming encrypt_post_token.py is in the same directory
     result = subprocess.run(['python3', 'encrypt_post_token.py', url], capture_output=True, text=True)
     return result.stdout.strip()
