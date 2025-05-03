@@ -1,7 +1,7 @@
 import subprocess
 import sys
 import json
-from glamorous import Glamorous
+import pprint
 
 def call_encrypt_post_token(url) -> str:
     # Assuming encrypt_post_token.py is in the same directory
@@ -20,8 +20,7 @@ def execute_curl_request(url, token):
         if data.get('state') == 0:
             print("Error: ", data.get('message', 'Unknown error'))
         else:
-            glam = Glamorous()
-            glam.print_json(data)
+            pprint.pprint(data)
     except json.JSONDecodeError:
         print("Failed to parse JSON response.")
 
