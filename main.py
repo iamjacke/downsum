@@ -17,6 +17,7 @@ def execute_curl_request(url, token):
     )
     try:
         data = json.loads(result.stdout)
+        print(result.stdout)
         if data.get('state') == 0:
             print("Error: ", data.get('message', 'Unknown error'))
         else:
@@ -29,6 +30,6 @@ if __name__ == "__main__":
         print("Usage: python main.py <URL>")
     else:
         url = sys.argv[1]
-        print(f"Here is the content of {url}:\n")
         token = call_encrypt_post_token(url)
+        print(token)
         execute_curl_request(url, token)
