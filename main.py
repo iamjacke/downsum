@@ -2,6 +2,7 @@ import subprocess
 import sys
 import json
 import pprint
+import requests
 
 def call_encrypt_post_token(url) -> str:
     # Assuming encrypt_post_token.py is in the same directory
@@ -11,18 +12,15 @@ def call_encrypt_post_token(url) -> str:
 def execute_curl_request(url, token):
     headers = {'Content-Type': 'application/x-www-form-urlencoded'}
     data = call_encrypt_post_token(url)
-    result = subprocess.run(
-        ['curl', '-s', 'https://get.downsub.com/', '-H', 'Content-Type: application/x-www-form-urlencoded', '--data-raw', data],
-        capture_output=True, text=True
-    )
+    response = requests.post('https://get.downsub.com/', headers=headers, data=data)
     try:
-        data = json.loads(result.stdout)
-        print(result.stdout)
-        if data.get('state') == 0:
-            print("Error: ", data.get('message', 'Unknown error'))
+        response_data = response.json()
+        print(response.text)
+        if response_data.get('state') == 0:
+            print("Error: ", response_data.get('message', 'Unknown error'))
         else:
-            pprint.pprint(data)
-    except json.JSONDecodeError:
+            pprint.pprint(response_data)
+    except requests.JSONDecodeError:
         print("Failed to parse JSON response.")
 
 if __name__ == "__main__":
