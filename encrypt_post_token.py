@@ -82,10 +82,7 @@ def main(video_url: str):
     print("\n[📦] Final Encrypted Token:")
     print(token)
 
-    print("\n[📡] Curl POST:")
-    print(f"""curl 'https://get.downsub.com/' \\
-  -H 'Content-Type: application/x-www-form-urlencoded' \\
-  --data-raw '{{"url":"{video_url}","data":"{token}"}}'""")
+    return token
 
 
 # Example usage
