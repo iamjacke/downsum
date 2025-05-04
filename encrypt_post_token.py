@@ -34,8 +34,8 @@ def encrypt_cryptojs_token(plaintext: str, password: str) -> dict:
     return result #base64.b64encode(json.dumps(result, separators=(',', ':')).encode()).decode()
 
 def aes_encrypt(plaintext: str, password: str) -> dict:
-    print("repr:")
-    print(repr(plaintext))
+    #print("repr:")
+    #print(repr(plaintext))
     salt = get_random_bytes(8)
     key, iv = evp_kdf(password.encode(), salt)
     cipher = AES.new(key, AES.MODE_CBC, iv)
@@ -59,27 +59,27 @@ def vt_decode(token: str) -> str:
     token += '=' * padding_needed
     return token
 
-def main(video_url: str):
+def main(video_url: str) -> str:
     # Step 1: inner encryption (quoted)
     quoted_url = json.dumps(video_url)  # this adds double-quotes around URL
     inner = encrypt_cryptojs_token(quoted_url, "zthxw34cdp6wfyxmpad38v52t3hsz6c5")
     inner_json = json.dumps(inner, separators=(',', ':')).encode()
     inner_b64 = base64.b64encode(inner_json).decode()
-    print("[RAW inner JSON]:", inner_json)
-    print("[RAW inner JSON len]:", len(inner_json))
-    print("[ENCODED inner_b64]:", inner_b64)
-    print("[inner_b64 len]:", len(inner_b64))
+    # print("[RAW inner JSON]:", inner_json)
+    # print("[RAW inner JSON len]:", len(inner_json))
+    # print("[ENCODED inner_b64]:", inner_b64)
+    # print("[inner_b64 len]:", len(inner_b64))
 
 
     inner_b64 = f'"{inner_b64}"'
 
-    print("\n[📦] First Encrypted Token:")
+    # print("\n[📦] First Encrypted Token:")
     # Step 2: outer encryption
     outer = encrypt_cryptojs_token(inner_b64, video_url)
     outer_json = (json.dumps(outer, separators=(',', ':'))).encode()
     token = base64.b64encode(outer_json).decode()
     
-    print("\n[📦] Final Encrypted Token:")
+    # print("\n[📦] Final Encrypted Token:")
     print(token)
 
     return token
@@ -92,4 +92,3 @@ if __name__ == "__main__":
 
     args = parser.parse_args()
     result = main(args.video_url)
-
