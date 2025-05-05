@@ -1,0 +1,22 @@
+{
+  "name": "YouTube Subtitles Viewer",
+  "description": "Мини-интерфейс для просмотра и копирования субтитров",
+  "version": "1.0",
+  "manifest_version": 3,
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon.png",
+      "48": "icon.png",
+      "128": "icon.png"
+    }
+  },
+  "permissions": ["activeTab", "clipboardRead", "scripting"],
+  "host_permissions": ["http://localhost:8080/"],
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  }
+}
+

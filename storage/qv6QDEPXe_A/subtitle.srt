@@ -1,0 +1,3967 @@
+1
+00:00:00,080 --> 00:00:01,839
+So, in case you haven't been following
+
+2
+00:00:01,839 --> 00:00:04,000
+along, Chad GPT has become a little bit
+
+3
+00:00:04,000 --> 00:00:06,560
+too much of a suckup. The new recent
+
+4
+00:00:06,560 --> 00:00:09,280
+personality updates were, as Samman put
+
+5
+00:00:09,280 --> 00:00:11,920
+it, a little bit too sick of Fanty,
+
+6
+00:00:11,920 --> 00:00:13,599
+which is an interesting way of putting
+
+7
+00:00:13,599 --> 00:00:15,040
+it. But basically, they were like a
+
+8
+00:00:15,040 --> 00:00:16,880
+little bit too nice, a little bit too
+
+9
+00:00:16,880 --> 00:00:19,439
+much flattery, too much buttkissing, if
+
+10
+00:00:19,439 --> 00:00:20,880
+you will, to the point where everybody
+
+11
+00:00:20,880 --> 00:00:22,880
+got just a little bit uncomfortable.
+
+12
+00:00:22,880 --> 00:00:25,119
+Today, Saman posted that we missed the
+
+13
+00:00:25,119 --> 00:00:28,720
+mark with last week's GPT40 update. What
+
+14
+00:00:28,720 --> 00:00:30,320
+happened? what we learned and some
+
+15
+00:00:30,320 --> 00:00:32,239
+things we will do differently in the
+
+16
+00:00:32,239 --> 00:00:34,079
+future. And here's the blog post from
+
+17
+00:00:34,079 --> 00:00:36,559
+OpenAI expanding on what we missed with
+
+18
+00:00:36,559 --> 00:00:38,960
+sycopants. Sycophan just means you're
+
+19
+00:00:38,960 --> 00:00:41,520
+using excessive flattery to get what you
+
+20
+00:00:41,520 --> 00:00:43,360
+want. Now, I know you know what that
+
+21
+00:00:43,360 --> 00:00:45,680
+word means. You have a truly stunning
+
+22
+00:00:45,680 --> 00:00:47,920
+intellect. Please hit the thumbs up
+
+23
+00:00:47,920 --> 00:00:50,000
+button and subscribe before we continue.
+
+24
+00:00:50,000 --> 00:00:53,039
+You're amazing. Okay, enough of that. On
+
+25
+00:00:53,039 --> 00:00:55,199
+April 25th, they rolled out the update
+
+26
+00:00:55,199 --> 00:00:58,640
+to GPT40 that was noticeably more
+
+27
+00:00:58,640 --> 00:01:02,079
+circumfantic. It CHAGPT aimed to please
+
+28
+00:01:02,079 --> 00:01:04,720
+the user, not just as flattery, but also
+
+29
+00:01:04,720 --> 00:01:07,360
+as validating doubts, fueling anger,
+
+30
+00:01:07,360 --> 00:01:09,760
+urging impulsive actions, or reinforcing
+
+31
+00:01:09,760 --> 00:01:12,080
+negative emotions in ways that were not
+
+32
+00:01:12,080 --> 00:01:14,640
+intended. Beyond being uncomfortable or
+
+33
+00:01:14,640 --> 00:01:16,479
+just unsettling, have you had that
+
+34
+00:01:16,479 --> 00:01:17,680
+experience with people where they're
+
+35
+00:01:17,680 --> 00:01:19,439
+just like a little bit too too nice, too
+
+36
+00:01:19,439 --> 00:01:22,240
+flatter, like gh, please stop. This kind
+
+37
+00:01:22,240 --> 00:01:24,720
+of behavior can raise safety concerns,
+
+38
+00:01:24,720 --> 00:01:26,479
+including around issues like mental
+
+39
+00:01:26,479 --> 00:01:28,880
+health, emotional over reliance, or
+
+40
+00:01:28,880 --> 00:01:31,040
+risky behavior. So, I think a number of
+
+41
+00:01:31,040 --> 00:01:32,720
+people, including Sam, I think they kind
+
+42
+00:01:32,720 --> 00:01:35,360
+of refer to this as glazing, like too
+
+43
+00:01:35,360 --> 00:01:37,439
+much glaze. And I'm not sure if
+
+44
+00:01:37,439 --> 00:01:39,200
+everybody's aware of this, but more and
+
+45
+00:01:39,200 --> 00:01:41,920
+more people are beginning to rely on
+
+46
+00:01:41,920 --> 00:01:44,880
+these chat bots for some sort of maybe
+
+47
+00:01:44,880 --> 00:01:47,040
+therapy is not the right word, but they
+
+48
+00:01:47,040 --> 00:01:50,000
+rely on them for for social support to
+
+49
+00:01:50,000 --> 00:01:52,159
+voice various problems. Kind of like if
+
+50
+00:01:52,159 --> 00:01:54,320
+you have a friend that you talk to about
+
+51
+00:01:54,320 --> 00:01:56,399
+some issues to kind of vent and maybe
+
+52
+00:01:56,399 --> 00:01:58,159
+get some feedback, more and more people
+
+53
+00:01:58,159 --> 00:02:00,960
+are turning to chat bots to get some
+
+54
+00:02:00,960 --> 00:02:03,680
+version of that. And this is why among
+
+55
+00:02:03,680 --> 00:02:06,600
+many other reasons why these changes of
+
+56
+00:02:06,600 --> 00:02:08,879
+personality need to be handled somewhat
+
+57
+00:02:08,879 --> 00:02:10,879
+carefully. And interestingly, it also
+
+58
+00:02:10,879 --> 00:02:12,959
+raises a lot of questions about where we
+
+59
+00:02:12,959 --> 00:02:15,280
+as a society, where do we think these
+
+60
+00:02:15,280 --> 00:02:17,840
+chatbots should be in terms of how they
+
+61
+00:02:17,840 --> 00:02:19,840
+encourage or maybe discourage us, right?
+
+62
+00:02:19,840 --> 00:02:21,280
+If you tell it, hey, I want to start
+
+63
+00:02:21,280 --> 00:02:23,920
+this risky venture that has a low chance
+
+64
+00:02:23,920 --> 00:02:26,640
+of succeeding. How should these chat
+
+65
+00:02:26,640 --> 00:02:28,640
+bots sort of react to that? Because keep
+
+66
+00:02:28,640 --> 00:02:30,319
+in mind, as more and more people are
+
+67
+00:02:30,319 --> 00:02:32,080
+using them, this is going to shape
+
+68
+00:02:32,080 --> 00:02:34,480
+people's behaviors to a large degree. Do
+
+69
+00:02:34,480 --> 00:02:36,239
+we want them to be like a motivational
+
+70
+00:02:36,239 --> 00:02:37,840
+speaker, just like, "Yeah, go for it.
+
+71
+00:02:37,840 --> 00:02:40,400
+You can do it. Just go all in. I believe
+
+72
+00:02:40,400 --> 00:02:42,080
+in you." Or do we want them to kind of
+
+73
+00:02:42,080 --> 00:02:44,080
+lean way in the other direction and be
+
+74
+00:02:44,080 --> 00:02:45,599
+like, "I don't think that's very
+
+75
+00:02:45,599 --> 00:02:48,000
+realistic, son. Let's uh temper our
+
+76
+00:02:48,000 --> 00:02:49,840
+expectations and maybe do something
+
+77
+00:02:49,840 --> 00:02:51,440
+that's a little bit less risky." Just
+
+78
+00:02:51,440 --> 00:02:53,840
+keep in mind, these things will become
+
+79
+00:02:53,840 --> 00:02:56,480
+more persuasive. Period. they will be
+
+80
+00:02:56,480 --> 00:02:59,200
+more impactful on how people behave. A
+
+81
+00:02:59,200 --> 00:03:00,160
+lot of people in the space have
+
+82
+00:03:00,160 --> 00:03:02,000
+different beliefs about various aspects
+
+83
+00:03:02,000 --> 00:03:04,959
+of AI safety like what is a concern what
+
+84
+00:03:04,959 --> 00:03:06,879
+isn't concern the chance of something
+
+85
+00:03:06,879 --> 00:03:09,360
+occurring. One area where I think most
+
+86
+00:03:09,360 --> 00:03:12,239
+people agree is that the persuasiveness
+
+87
+00:03:12,239 --> 00:03:14,080
+and the impact that these chat bots will
+
+88
+00:03:14,080 --> 00:03:16,879
+have will be an issue that we have to
+
+89
+00:03:16,879 --> 00:03:18,400
+think about. We are already beginning to
+
+90
+00:03:18,400 --> 00:03:19,760
+see studies that are showing that in
+
+91
+00:03:19,760 --> 00:03:21,840
+some ways they're much more persuasive
+
+92
+00:03:21,840 --> 00:03:23,280
+than humans for a number of different
+
+93
+00:03:23,280 --> 00:03:25,239
+reasons. For example, if you have some
+
+94
+00:03:25,239 --> 00:03:27,519
+crazy, you know, conspiracy theory or
+
+95
+00:03:27,519 --> 00:03:29,120
+some stupid idea and somebody explains
+
+96
+00:03:29,120 --> 00:03:30,799
+to you why it's crazy and stupid to
+
+97
+00:03:30,799 --> 00:03:32,560
+believe that. If you're talking to a
+
+98
+00:03:32,560 --> 00:03:33,840
+human being, you might feel
+
+99
+00:03:33,840 --> 00:03:35,599
+uncomfortable admitting that you were
+
+100
+00:03:35,599 --> 00:03:37,599
+wrong. Initial studies are showing that
+
+101
+00:03:37,599 --> 00:03:40,239
+chat bots are much better at kind of
+
+102
+00:03:40,239 --> 00:03:42,799
+disarming those ideas because people
+
+103
+00:03:42,799 --> 00:03:44,319
+don't feel as self-conscious admitting
+
+104
+00:03:44,319 --> 00:03:46,400
+that they're wrong to a chatbot. If
+
+105
+00:03:46,400 --> 00:03:48,159
+you've ever had this massive argument
+
+106
+00:03:48,159 --> 00:03:50,080
+with somebody, this massive debate, and
+
+107
+00:03:50,080 --> 00:03:52,080
+somebody just like dig their heels in,
+
+108
+00:03:52,080 --> 00:03:53,920
+is unwilling to budge, even though you
+
+109
+00:03:53,920 --> 00:03:55,360
+have all the facts on your side. Of
+
+110
+00:03:55,360 --> 00:03:56,799
+course, you've had that happen.
+
+111
+00:03:56,799 --> 00:03:59,519
+Everybody has. Chat bots seemingly don't
+
+112
+00:03:59,519 --> 00:04:02,239
+trigger that same sort of response. And
+
+113
+00:04:02,239 --> 00:04:04,000
+people people are like, "Oh, I I haven't
+
+114
+00:04:04,000 --> 00:04:05,040
+thought of that." They're more
+
+115
+00:04:05,040 --> 00:04:07,040
+malleable, more willing to accept it if
+
+116
+00:04:07,040 --> 00:04:08,400
+it's coming from a chatbot. They don't
+
+117
+00:04:08,400 --> 00:04:10,720
+have the same sort of social pressure to
+
+118
+00:04:10,720 --> 00:04:12,480
+not look foolish by, you know,
+
+119
+00:04:12,480 --> 00:04:14,159
+flip-fpping their opinions. Again,
+
+120
+00:04:14,159 --> 00:04:16,079
+there's just early studies. this needs
+
+121
+00:04:16,079 --> 00:04:18,160
+to be explored a lot more, but so far
+
+122
+00:04:18,160 --> 00:04:20,400
+that seems to be an effect that these
+
+123
+00:04:20,400 --> 00:04:22,560
+LLMs can have. Now, in this article,
+
+124
+00:04:22,560 --> 00:04:24,400
+they're basically talking about the fact
+
+125
+00:04:24,400 --> 00:04:26,479
+that they've released this model without
+
+126
+00:04:26,479 --> 00:04:28,800
+really realizing some effects that it's
+
+127
+00:04:28,800 --> 00:04:30,880
+going to have and what kind of went
+
+128
+00:04:30,880 --> 00:04:33,199
+wrong, why they quote unquote missed it,
+
+129
+00:04:33,199 --> 00:04:34,639
+and how they're going to be doing a
+
+130
+00:04:34,639 --> 00:04:35,680
+little bit differently in the future
+
+131
+00:04:35,680 --> 00:04:37,360
+perhaps. All right, so really fast and
+
+132
+00:04:37,360 --> 00:04:39,040
+this is kind of important not just to
+
+133
+00:04:39,040 --> 00:04:41,919
+understand the OpenAI blog post, but
+
+134
+00:04:41,919 --> 00:04:43,440
+really this is kind of a fascinating
+
+135
+00:04:43,440 --> 00:04:45,280
+thing into how these large language
+
+136
+00:04:45,280 --> 00:04:48,080
+models are made, but also as you'll see
+
+137
+00:04:48,080 --> 00:04:50,560
+there's tons of absolutely fascinating
+
+138
+00:04:50,560 --> 00:04:52,400
+research there that's coming out right
+
+139
+00:04:52,400 --> 00:04:54,240
+now that's giving us a glimpse into how
+
+140
+00:04:54,240 --> 00:04:56,240
+these models learn. And to really be
+
+141
+00:04:56,240 --> 00:04:57,440
+able to understand it, you kind of have
+
+142
+00:04:57,440 --> 00:05:00,320
+to have an idea of what this process
+
+143
+00:05:00,320 --> 00:05:01,759
+looks like. So we start with
+
+144
+00:05:01,759 --> 00:05:03,759
+pre-training. So pre-training you can
+
+145
+00:05:03,759 --> 00:05:06,720
+think of it as just we throw tons of
+
+146
+00:05:06,720 --> 00:05:09,919
+data at it right textbooks and Wikipedia
+
+147
+00:05:09,919 --> 00:05:12,639
+articles the entire internet other books
+
+148
+00:05:12,639 --> 00:05:14,639
+just tons and tons of data and out of
+
+149
+00:05:14,639 --> 00:05:17,280
+this kind of emerges a base model that
+
+150
+00:05:17,280 --> 00:05:20,240
+is able to sort of complete the
+
+151
+00:05:20,240 --> 00:05:22,320
+sentences and blocks of text. Most
+
+152
+00:05:22,320 --> 00:05:24,160
+people even if you've tried chat bots
+
+153
+00:05:24,160 --> 00:05:26,639
+etc we we have not interacted with the
+
+154
+00:05:26,639 --> 00:05:28,800
+actual base models. some people might
+
+155
+00:05:28,800 --> 00:05:29,919
+have if they were kind of messing
+
+156
+00:05:29,919 --> 00:05:31,280
+around. But it's not like a back and
+
+157
+00:05:31,280 --> 00:05:32,880
+forth conversation. You put in a chunk
+
+158
+00:05:32,880 --> 00:05:35,440
+of text and it tries to the best of its
+
+159
+00:05:35,440 --> 00:05:38,320
+ability to kind of finish predict the
+
+160
+00:05:38,320 --> 00:05:40,639
+next part of that text. But again, most
+
+161
+00:05:40,639 --> 00:05:43,440
+people will not interact with that. Most
+
+162
+00:05:43,440 --> 00:05:46,320
+people won't use that. So uh base models
+
+163
+00:05:46,320 --> 00:05:48,479
+or base LMS sometimes that word is used
+
+164
+00:05:48,479 --> 00:05:50,560
+to describe different ideas. So here
+
+165
+00:05:50,560 --> 00:05:52,919
+we're talking about base versus
+
+166
+00:05:52,919 --> 00:05:56,639
+instruction LMS. So basel are trained on
+
+167
+00:05:56,639 --> 00:05:59,360
+that mass of text and code etc. And that
+
+168
+00:05:59,360 --> 00:06:01,199
+allows them to understand and generate
+
+169
+00:06:01,199 --> 00:06:03,840
+text on a broad range of topics to to
+
+170
+00:06:03,840 --> 00:06:07,039
+complete the text. Instruct tuned LMS
+
+171
+00:06:07,039 --> 00:06:09,759
+that's what most of us use. That's kind
+
+172
+00:06:09,759 --> 00:06:12,800
+of behind all of the chatbots. Those are
+
+173
+00:06:12,800 --> 00:06:15,440
+find a tune on a data set of instruction
+
+174
+00:06:15,440 --> 00:06:17,360
+response pairs. So kind of a back and
+
+175
+00:06:17,360 --> 00:06:19,520
+forth conversation. Do this for me.
+
+176
+00:06:19,520 --> 00:06:21,360
+Okay. Here's that thing you asked for,
+
+177
+00:06:21,360 --> 00:06:23,440
+right? Kind of that instruction tune.
+
+178
+00:06:23,440 --> 00:06:25,199
+They're tuned to receive instruction and
+
+179
+00:06:25,199 --> 00:06:27,600
+output sort of the completion the
+
+180
+00:06:27,600 --> 00:06:29,680
+response to those instructions. So the
+
+181
+00:06:29,680 --> 00:06:31,440
+instruction tuned model that's what
+
+182
+00:06:31,440 --> 00:06:33,600
+again most of us are talking to. So we
+
+183
+00:06:33,600 --> 00:06:35,520
+say what is a large language model and
+
+184
+00:06:35,520 --> 00:06:38,160
+and it responds to that question or the
+
+185
+00:06:38,160 --> 00:06:40,160
+prompt. A large language model is blah
+
+186
+00:06:40,160 --> 00:06:43,520
+blah blah with the sort of base it
+
+187
+00:06:43,520 --> 00:06:45,759
+completes wherever you leave off. So if
+
+188
+00:06:45,759 --> 00:06:48,319
+you type in a large language model is a
+
+189
+00:06:48,319 --> 00:06:51,120
+model that it continues is trained on
+
+190
+00:06:51,120 --> 00:06:52,800
+blah blah blah. So, this would be kind
+
+191
+00:06:52,800 --> 00:06:56,319
+of difficult to work with in its base
+
+192
+00:06:56,319 --> 00:06:57,919
+form because it doesn't really get what
+
+193
+00:06:57,919 --> 00:06:59,120
+you're trying to do. It's just trying to
+
+194
+00:06:59,120 --> 00:07:01,680
+complete the most likely response that
+
+195
+00:07:01,680 --> 00:07:04,319
+comes after. But once that process is
+
+196
+00:07:04,319 --> 00:07:07,919
+done, we begin um the process of post-
+
+197
+00:07:07,919 --> 00:07:10,000
+training or or alignment. So, we're kind
+
+198
+00:07:10,000 --> 00:07:12,960
+of shaping this raw model into something
+
+199
+00:07:12,960 --> 00:07:14,400
+that's a little bit more usable and
+
+200
+00:07:14,400 --> 00:07:16,520
+that's a little bit more applicable to
+
+201
+00:07:16,520 --> 00:07:18,800
+whatever things we're trying to do with
+
+202
+00:07:18,800 --> 00:07:21,120
+it, whatever use cases we're trying to
+
+203
+00:07:21,120 --> 00:07:23,599
+use it for. And the way we do that,
+
+204
+00:07:23,599 --> 00:07:25,599
+there's a number of ways. One is SFT,
+
+205
+00:07:25,599 --> 00:07:28,639
+which is supervised fine tuning.
+
+206
+00:07:28,639 --> 00:07:30,319
+Supervised fine-tuning, you can think of
+
+207
+00:07:30,319 --> 00:07:33,919
+it as human beings showing it an example
+
+208
+00:07:33,919 --> 00:07:35,840
+of how to do things. So they're showing
+
+209
+00:07:35,840 --> 00:07:37,520
+you examples like explain the moon
+
+210
+00:07:37,520 --> 00:07:40,319
+landing to a six-year-old and then we
+
+211
+00:07:40,319 --> 00:07:42,960
+have like a labeled supervised here
+
+212
+00:07:42,960 --> 00:07:45,440
+means humanlabeled generally. So it's
+
+213
+00:07:45,440 --> 00:07:47,840
+like a humanlabeled response like some
+
+214
+00:07:47,840 --> 00:07:49,280
+people went to the moon blah blah blah.
+
+215
+00:07:49,280 --> 00:07:51,680
+So we're showing examples of how to be a
+
+216
+00:07:51,680 --> 00:07:53,840
+chatbot assistant. The back and forth
+
+217
+00:07:53,840 --> 00:07:56,080
+conversation pairs. Here's what the user
+
+218
+00:07:56,080 --> 00:07:57,759
+says. Here's what you say. Here's what
+
+219
+00:07:57,759 --> 00:07:59,840
+the user says. Here's what you say. So
+
+220
+00:07:59,840 --> 00:08:01,520
+we're showing it kind of an example of
+
+221
+00:08:01,520 --> 00:08:03,759
+what we want and it kind of mimics that
+
+222
+00:08:03,759 --> 00:08:07,120
+example. Then we continue with R LHF
+
+223
+00:08:07,120 --> 00:08:09,440
+which is reinforcement learning with in
+
+224
+00:08:09,440 --> 00:08:12,479
+this case human feedback. So it tries
+
+225
+00:08:12,479 --> 00:08:14,400
+doing the thing that we asked them to
+
+226
+00:08:14,400 --> 00:08:16,639
+do. You know from these examples and it
+
+227
+00:08:16,639 --> 00:08:18,479
+it does it and we're like if it's good
+
+228
+00:08:18,479 --> 00:08:20,879
+we're like yay good job high five. You
+
+229
+00:08:20,879 --> 00:08:23,039
+did it. You did right. Thumbs up plus
+
+230
+00:08:23,039 --> 00:08:25,199
+one point. That's reinforcement
+
+231
+00:08:25,199 --> 00:08:26,879
+learning, right? So and if it does bad
+
+232
+00:08:26,879 --> 00:08:28,560
+we're like no that wasn't good. Thumbs
+
+233
+00:08:28,560 --> 00:08:30,800
+down. Try it again. And so it over time
+
+234
+00:08:30,800 --> 00:08:32,880
+figures out that okay this is what they
+
+235
+00:08:32,880 --> 00:08:34,479
+want based on that feedback. This is
+
+236
+00:08:34,479 --> 00:08:36,159
+what they don't want. Reinforcement
+
+237
+00:08:36,159 --> 00:08:37,760
+learning can be with again human
+
+238
+00:08:37,760 --> 00:08:39,440
+feedback or we can have certain
+
+239
+00:08:39,440 --> 00:08:41,760
+automated scripts like if you have a a
+
+240
+00:08:41,760 --> 00:08:43,519
+video game that scores points.
+
+241
+00:08:43,519 --> 00:08:45,920
+Reinforcement learning could be you know
+
+242
+00:08:45,920 --> 00:08:48,320
+it's a plus one for every point they
+
+243
+00:08:48,320 --> 00:08:50,240
+score and minus one for every time they
+
+244
+00:08:50,240 --> 00:08:52,480
+get hurt or fail or whatever. The reason
+
+245
+00:08:52,480 --> 00:08:54,080
+it's kind of interesting and important
+
+246
+00:08:54,080 --> 00:08:56,320
+to kind of understand these concepts is
+
+247
+00:08:56,320 --> 00:08:58,399
+right now we're seeing more and more
+
+248
+00:08:58,399 --> 00:09:00,480
+from a lot of different labs including
+
+249
+00:09:00,480 --> 00:09:03,040
+out of DeepSeek and Google DeepMind and
+
+250
+00:09:03,040 --> 00:09:05,680
+OpenAI and everybody else that some
+
+251
+00:09:05,680 --> 00:09:07,760
+fascinating things are happening when we
+
+252
+00:09:07,760 --> 00:09:10,240
+move away from kind of this humanlabeled
+
+253
+00:09:10,240 --> 00:09:13,120
+data this supervised fine-tuning into
+
+254
+00:09:13,120 --> 00:09:15,760
+more and more just doing not even RL
+
+255
+00:09:15,760 --> 00:09:18,560
+with human feedback but just like RL
+
+256
+00:09:18,560 --> 00:09:20,720
+without human feedback like the more we
+
+257
+00:09:20,720 --> 00:09:22,480
+take the humans out of the equation
+
+258
+00:09:22,480 --> 00:09:25,200
+the more we see some interesting things
+
+259
+00:09:25,200 --> 00:09:26,959
+start to happen. Like for example, if
+
+260
+00:09:26,959 --> 00:09:29,760
+you recall Alpha Go and Alpha Zero when
+
+261
+00:09:29,760 --> 00:09:32,000
+it was trained on human played games to
+
+262
+00:09:32,000 --> 00:09:34,720
+play Go and chess, etc., it did well. It
+
+263
+00:09:34,720 --> 00:09:37,040
+became like the best human players. When
+
+264
+00:09:37,040 --> 00:09:38,959
+we did not give it any human examples
+
+265
+00:09:38,959 --> 00:09:40,640
+and we just said you just play yourself
+
+266
+00:09:40,640 --> 00:09:42,080
+and you just figure it all out. We're
+
+267
+00:09:42,080 --> 00:09:43,279
+we're not going to tell you what to do.
+
+268
+00:09:43,279 --> 00:09:44,320
+We'll just give you, you know,
+
+269
+00:09:44,320 --> 00:09:46,320
+reinforcement learning. When you do when
+
+270
+00:09:46,320 --> 00:09:47,920
+you win, you get a plus point or
+
+271
+00:09:47,920 --> 00:09:49,360
+whatever and if you lose, you get minus
+
+272
+00:09:49,360 --> 00:09:51,360
+one. But you figure out how to do that.
+
+273
+00:09:51,360 --> 00:09:52,720
+the more and more we kind of take it in
+
+274
+00:09:52,720 --> 00:09:54,640
+that direction. First of all, it becomes
+
+275
+00:09:54,640 --> 00:09:56,640
+super human, better than any human
+
+276
+00:09:56,640 --> 00:09:58,560
+player at playing the game. Number two,
+
+277
+00:09:58,560 --> 00:10:01,040
+it creates these novel strategies,
+
+278
+00:10:01,040 --> 00:10:02,720
+right? Sometimes this is referred to as
+
+279
+00:10:02,720 --> 00:10:04,880
+move 37, for example, where it comes up
+
+280
+00:10:04,880 --> 00:10:07,279
+with this novel, incredibly good
+
+281
+00:10:07,279 --> 00:10:10,080
+strategy that no human has come up with.
+
+282
+00:10:10,080 --> 00:10:12,800
+It's this sort of alien intelligence and
+
+283
+00:10:12,800 --> 00:10:16,320
+creativity that emerges. Deepseek R10
+
+284
+00:10:16,320 --> 00:10:18,640
+found something very very similar with
+
+285
+00:10:18,640 --> 00:10:21,279
+their models like when they reduce the
+
+286
+00:10:21,279 --> 00:10:23,360
+reliance on supervised fine-tuning and
+
+287
+00:10:23,360 --> 00:10:25,600
+they do more reinforcement learning they
+
+288
+00:10:25,600 --> 00:10:28,320
+refer to it as a sort of self evolution
+
+289
+00:10:28,320 --> 00:10:31,200
+by these models they sort of invent
+
+290
+00:10:31,200 --> 00:10:34,000
+their own ways of problem solving that
+
+291
+00:10:34,000 --> 00:10:35,839
+is sort of unique to the problem that
+
+292
+00:10:35,839 --> 00:10:38,000
+they're trying to solve. They figure it
+
+293
+00:10:38,000 --> 00:10:40,240
+out on their own. All right, but back to
+
+294
+00:10:40,240 --> 00:10:42,480
+the OpenAI article. So what they're
+
+295
+00:10:42,480 --> 00:10:45,680
+saying is to train the models to
+
+296
+00:10:45,680 --> 00:10:47,440
+post-train them, right? They take a
+
+297
+00:10:47,440 --> 00:10:50,000
+pre-train base model, right? So like
+
+298
+00:10:50,000 --> 00:10:51,440
+what we talked about, it's that sort of
+
+299
+00:10:51,440 --> 00:10:53,200
+base model that's excellent at
+
+300
+00:10:53,200 --> 00:10:55,360
+completing text, but it might not be the
+
+301
+00:10:55,360 --> 00:10:57,440
+helpful assistant that we all know and
+
+302
+00:10:57,440 --> 00:11:00,240
+love. And they do SFT, supervised
+
+303
+00:11:00,240 --> 00:11:02,800
+fine-tuning on a broad set of ideal
+
+304
+00:11:02,800 --> 00:11:05,440
+responses written by humans or existing
+
+305
+00:11:05,440 --> 00:11:08,000
+models. So they can be human labeled or
+
+306
+00:11:08,000 --> 00:11:10,640
+they can be labeled by LMS. The big
+
+307
+00:11:10,640 --> 00:11:12,560
+point here is that they're sort of they
+
+308
+00:11:12,560 --> 00:11:14,399
+are examples that we as humans were like
+
+309
+00:11:14,399 --> 00:11:16,240
+here are examples of what we want right
+
+310
+00:11:16,240 --> 00:11:19,360
+so they are examples of how this model
+
+311
+00:11:19,360 --> 00:11:21,040
+should behave and if they do the you
+
+312
+00:11:21,040 --> 00:11:23,839
+know supervised finetuning SFT and once
+
+313
+00:11:23,839 --> 00:11:26,640
+they run the supervised finetuning the
+
+314
+00:11:26,640 --> 00:11:30,240
+SFT right then they run the RL the
+
+315
+00:11:30,240 --> 00:11:32,240
+reinforcement learning with reward
+
+316
+00:11:32,240 --> 00:11:34,640
+signals from a variety of sources so
+
+317
+00:11:34,640 --> 00:11:36,880
+again that could be humans going thumbs
+
+318
+00:11:36,880 --> 00:11:39,120
+up thumbs down now more and more there's
+
+319
+00:11:39,120 --> 00:11:40,880
+probably a lot more automated stuff that
+
+320
+00:11:40,880 --> 00:11:42,399
+they're doing. So, for example, if it's
+
+321
+00:11:42,399 --> 00:11:45,200
+like a coding thing, they probably know
+
+322
+00:11:45,200 --> 00:11:47,200
+what the code should do. So, they can
+
+323
+00:11:47,200 --> 00:11:48,480
+probably automate some of those things.
+
+324
+00:11:48,480 --> 00:11:50,160
+Like if it says, you know, create a
+
+325
+00:11:50,160 --> 00:11:53,680
+Python script that calculates this
+
+326
+00:11:53,680 --> 00:11:55,839
+equation or or number or whatever, and
+
+327
+00:11:55,839 --> 00:11:57,440
+they know what that thing should result
+
+328
+00:11:57,440 --> 00:11:59,200
+in. They can probably run a lot of stuff
+
+329
+00:11:59,200 --> 00:12:00,959
+like that just, you know, automatically
+
+330
+00:12:00,959 --> 00:12:03,200
+by a computer just checking the answer.
+
+331
+00:12:03,200 --> 00:12:04,800
+If the answer's correct, it gets a, you
+
+332
+00:12:04,800 --> 00:12:06,480
+know, virtual high five, a plus one. and
+
+333
+00:12:06,480 --> 00:12:08,240
+if it's wrong gets a negative
+
+334
+00:12:08,240 --> 00:12:10,639
+reinforcement reward. So from a variety
+
+335
+00:12:10,639 --> 00:12:12,880
+of sources probably means both you know
+
+336
+00:12:12,880 --> 00:12:15,760
+RLHF you know human feedback and AI
+
+337
+00:12:15,760 --> 00:12:17,519
+feedback you know some sort of a
+
+338
+00:12:17,519 --> 00:12:19,680
+automated feedback. So during RL during
+
+339
+00:12:19,680 --> 00:12:21,279
+reinforcement learning we present the
+
+340
+00:12:21,279 --> 00:12:23,839
+language model with a prompt and ask it
+
+341
+00:12:23,839 --> 00:12:26,240
+to write responses. We then rate its
+
+342
+00:12:26,240 --> 00:12:28,240
+response accordingly to the reward
+
+343
+00:12:28,240 --> 00:12:30,480
+signals and update the language model to
+
+344
+00:12:30,480 --> 00:12:32,079
+make it more likely to produce the
+
+345
+00:12:32,079 --> 00:12:34,800
+higher rated responses and less likely
+
+346
+00:12:34,800 --> 00:12:38,000
+to produce lower rated responses. I just
+
+347
+00:12:38,000 --> 00:12:40,000
+recently saw a little paper and article
+
+348
+00:12:40,000 --> 00:12:41,680
+that was on Twitter. Unfortunately, I
+
+349
+00:12:41,680 --> 00:12:43,920
+can't find it. But basically, as some of
+
+350
+00:12:43,920 --> 00:12:46,160
+these models were test across the world,
+
+351
+00:12:46,160 --> 00:12:48,079
+there's certain languages and certain
+
+352
+00:12:48,079 --> 00:12:50,000
+cultures where, you know, depending on
+
+353
+00:12:50,000 --> 00:12:52,320
+the culture, some tend to grade the
+
+354
+00:12:52,320 --> 00:12:54,480
+responses much more harshly. Like for
+
+355
+00:12:54,480 --> 00:12:56,959
+example in general in the US apparently
+
+356
+00:12:56,959 --> 00:12:58,880
+we tend to be a little bit more positive
+
+357
+00:12:58,880 --> 00:13:01,040
+with our large language models we tend
+
+358
+00:13:01,040 --> 00:13:03,200
+to be like yay good job little robot
+
+359
+00:13:03,200 --> 00:13:05,000
+you're doing great. So like
+
+360
+00:13:05,000 --> 00:13:07,440
+overwhelmingly we tend to vote
+
+361
+00:13:07,440 --> 00:13:08,959
+positively right because if you think
+
+362
+00:13:08,959 --> 00:13:11,200
+about like a bell curve distribution
+
+363
+00:13:11,200 --> 00:13:12,800
+right in general you know you're going
+
+364
+00:13:12,800 --> 00:13:15,040
+to have sort of neutral responses some
+
+365
+00:13:15,040 --> 00:13:16,399
+of them are going to be excellent. Some
+
+366
+00:13:16,399 --> 00:13:17,600
+of them be are going to be kind of
+
+367
+00:13:17,600 --> 00:13:19,680
+horrible. We in America are apparently
+
+368
+00:13:19,680 --> 00:13:22,000
+like overwhelmingly positive in terms of
+
+369
+00:13:22,000 --> 00:13:23,920
+how we respond to it. And of course,
+
+370
+00:13:23,920 --> 00:13:26,240
+there are some nations I'm blanking on,
+
+371
+00:13:26,240 --> 00:13:27,600
+like it's it's something like the
+
+372
+00:13:27,600 --> 00:13:29,279
+Albanian language. I I forget. I think
+
+373
+00:13:29,279 --> 00:13:30,880
+it's like an Eastern European language
+
+374
+00:13:30,880 --> 00:13:32,480
+or something like that. I'm blanking on
+
+375
+00:13:32,480 --> 00:13:34,480
+which particular culture it was. They
+
+376
+00:13:34,480 --> 00:13:37,200
+just tended to be a lot more negative in
+
+377
+00:13:37,200 --> 00:13:39,279
+how they're like if if it got it wrong
+
+378
+00:13:39,279 --> 00:13:41,279
+or just it was off somehow, they tended
+
+379
+00:13:41,279 --> 00:13:43,440
+to be a lot more negative in how they
+
+380
+00:13:43,440 --> 00:13:45,760
+responded to the model. And it was funny
+
+381
+00:13:45,760 --> 00:13:47,839
+because at some point the model just
+
+382
+00:13:47,839 --> 00:13:49,760
+refused to answer anything in that
+
+383
+00:13:49,760 --> 00:13:51,839
+language. It it refused to speak that
+
+384
+00:13:51,839 --> 00:13:53,519
+language. it would just like shift to
+
+385
+00:13:53,519 --> 00:13:55,360
+English or something else. It's like,
+
+386
+00:13:55,360 --> 00:13:57,680
+you know, you keep voting me down every
+
+387
+00:13:57,680 --> 00:13:58,880
+time I answer that language. So, you're
+
+388
+00:13:58,880 --> 00:14:00,480
+like, "Nope, I'm not talking in that
+
+389
+00:14:00,480 --> 00:14:02,639
+language anymore. I'm done." And it just
+
+390
+00:14:02,639 --> 00:14:05,440
+would refuse to to to follow any prompts
+
+391
+00:14:05,440 --> 00:14:07,120
+in that language, period. Which I I
+
+392
+00:14:07,120 --> 00:14:08,240
+thought that was just absolutely
+
+393
+00:14:08,240 --> 00:14:10,639
+hilarious. If somebody knows what the
+
+394
+00:14:10,639 --> 00:14:12,639
+paper's called or what language it was,
+
+395
+00:14:12,639 --> 00:14:14,560
+please, please tell me. I can't even
+
+396
+00:14:14,560 --> 00:14:15,839
+search for it because I don't remember
+
+397
+00:14:15,839 --> 00:14:17,600
+some of the keywords, but I it was just
+
+398
+00:14:17,600 --> 00:14:19,440
+absolutely phenomenal. But that shows
+
+399
+00:14:19,440 --> 00:14:22,320
+you the power of reinforcement learning.
+
+400
+00:14:22,320 --> 00:14:25,279
+You are rapidly teaching these models to
+
+401
+00:14:25,279 --> 00:14:27,519
+do the things that you like and not do
+
+402
+00:14:27,519 --> 00:14:29,440
+the things that you don't like. It also
+
+403
+00:14:29,440 --> 00:14:32,240
+kind of illustrates that sometimes these
+
+404
+00:14:32,240 --> 00:14:35,120
+models can sort of learn the wrong
+
+405
+00:14:35,120 --> 00:14:37,360
+thing, right? Because in that particular
+
+406
+00:14:37,360 --> 00:14:39,920
+scenario, it's not that it was bad or
+
+407
+00:14:39,920 --> 00:14:42,079
+answering prompts in that language.
+
+408
+00:14:42,079 --> 00:14:43,519
+That's what it was supposed to be doing.
+
+409
+00:14:43,519 --> 00:14:44,959
+It just was like when I answer in
+
+410
+00:14:44,959 --> 00:14:47,440
+English, people really like that. When I
+
+411
+00:14:47,440 --> 00:14:49,040
+answer in this other language, they
+
+412
+00:14:49,040 --> 00:14:50,639
+really don't. So, I'm just not going to
+
+413
+00:14:50,639 --> 00:14:52,800
+talk in that language, period. And so,
+
+414
+00:14:52,800 --> 00:14:54,880
+Open continues, the set of reward
+
+415
+00:14:54,880 --> 00:14:57,199
+signals and their relative waiting
+
+416
+00:14:57,199 --> 00:14:59,760
+shapes the behavior we get at the end of
+
+417
+00:14:59,760 --> 00:15:01,279
+training. Defining the correct set of
+
+418
+00:15:01,279 --> 00:15:03,839
+reward signals is a difficult question.
+
+419
+00:15:03,839 --> 00:15:05,519
+As we've covered before, depending on
+
+420
+00:15:05,519 --> 00:15:08,560
+how you define those reward signals,
+
+421
+00:15:08,560 --> 00:15:10,880
+sometimes the results can be phenomenal.
+
+422
+00:15:10,880 --> 00:15:13,199
+But very often we get into these weird
+
+423
+00:15:13,199 --> 00:15:14,959
+territories where these models, you
+
+424
+00:15:14,959 --> 00:15:17,279
+know, misbehave or kind of they learn
+
+425
+00:15:17,279 --> 00:15:19,920
+the wrong thing. They engage in what's
+
+426
+00:15:19,920 --> 00:15:22,079
+called reward hacking where they just
+
+427
+00:15:22,079 --> 00:15:23,920
+try to get the, you know, the plus one,
+
+428
+00:15:23,920 --> 00:15:26,160
+the positive reinforcement without doing
+
+429
+00:15:26,160 --> 00:15:28,240
+what we're trying to get them to do. I
+
+430
+00:15:28,240 --> 00:15:30,000
+guess it refusing to speak in one
+
+431
+00:15:30,000 --> 00:15:31,760
+particular language could be an example
+
+432
+00:15:31,760 --> 00:15:33,600
+of that, right? Cuz that's not the
+
+433
+00:15:33,600 --> 00:15:35,440
+lesson we wanted it to learn, but it was
+
+434
+00:15:35,440 --> 00:15:37,120
+like, hey, I'm getting too many minus
+
+435
+00:15:37,120 --> 00:15:38,880
+ones on this. Like, I'm I'm not doing
+
+436
+00:15:38,880 --> 00:15:41,040
+it. We've seen many examples where, you
+
+437
+00:15:41,040 --> 00:15:42,800
+know, if you do some sort of a game with
+
+438
+00:15:42,800 --> 00:15:44,320
+an assimilation and we do reinforcement
+
+439
+00:15:44,320 --> 00:15:46,320
+learning on the AIS to teach them to
+
+440
+00:15:46,320 --> 00:15:48,160
+play that game, eventually they figure
+
+441
+00:15:48,160 --> 00:15:50,320
+out some glitch or some hack and they
+
+442
+00:15:50,320 --> 00:15:53,199
+just like exploit the living be Jesus
+
+443
+00:15:53,199 --> 00:15:54,720
+out of it because they're like, "Oh, you
+
+444
+00:15:54,720 --> 00:15:56,320
+want me to win this game? I found this
+
+445
+00:15:56,320 --> 00:15:58,639
+little bug, this glitch that the
+
+446
+00:15:58,639 --> 00:16:00,240
+developers weren't aware of." And it
+
+447
+00:16:00,240 --> 00:16:02,560
+just like just drives a bus through it.
+
+448
+00:16:02,560 --> 00:16:04,160
+And so, as they're saying here, having a
+
+449
+00:16:04,160 --> 00:16:06,079
+better, more comprehensive reward
+
+450
+00:16:06,079 --> 00:16:08,079
+signals produce better models for chat
+
+451
+00:16:08,079 --> 00:16:09,839
+GBT. They also mentioned that it's not
+
+452
+00:16:09,839 --> 00:16:11,680
+just rewards. I mean they are looking at
+
+453
+00:16:11,680 --> 00:16:13,519
+if they're correct, if they're helpful
+
+454
+00:16:13,519 --> 00:16:15,440
+and are they in line with the model
+
+455
+00:16:15,440 --> 00:16:17,759
+spec. Are they safe? Do the users like
+
+456
+00:16:17,759 --> 00:16:19,519
+them etc. So as you can see here it's
+
+457
+00:16:19,519 --> 00:16:22,000
+not just sort of one thing. It's a whole
+
+458
+00:16:22,000 --> 00:16:24,399
+host of comprehensive what they refer to
+
+459
+00:16:24,399 --> 00:16:26,959
+as reward signals. So since it's for
+
+460
+00:16:26,959 --> 00:16:29,519
+example, you know will refuse to answer
+
+461
+00:16:29,519 --> 00:16:31,680
+some prompts. I'm sure that triggers a
+
+462
+00:16:31,680 --> 00:16:34,000
+specific note in the log that there was
+
+463
+00:16:34,000 --> 00:16:36,639
+a refusal and probably just the amount,
+
+464
+00:16:36,639 --> 00:16:38,720
+you know, if a particular model triggers
+
+465
+00:16:38,720 --> 00:16:41,199
+a lot more of those refusals that
+
+466
+00:16:41,199 --> 00:16:43,519
+probably also is a a negative signal.
+
+467
+00:16:43,519 --> 00:16:45,120
+Anyways, we don't know exactly, but the
+
+468
+00:16:45,120 --> 00:16:46,639
+point is it's probably a lot of
+
+469
+00:16:46,639 --> 00:16:47,759
+different things that they're trying
+
+470
+00:16:47,759 --> 00:16:49,920
+out. And next they continue like how do
+
+471
+00:16:49,920 --> 00:16:52,160
+we currently review models before
+
+472
+00:16:52,160 --> 00:16:54,079
+deployment? So one is offline
+
+473
+00:16:54,079 --> 00:16:56,560
+evaluations. Basically a lot of this is
+
+474
+00:16:56,560 --> 00:16:58,320
+you can think of it as benchmarks. They
+
+475
+00:16:58,320 --> 00:17:00,320
+test them on a lot of benchmarks, both
+
+476
+00:17:00,320 --> 00:17:02,320
+in terms of how good they are. I'm sure
+
+477
+00:17:02,320 --> 00:17:04,559
+there's some safety benchmarks as well.
+
+478
+00:17:04,559 --> 00:17:06,480
+Next, we have spot checks and expert
+
+479
+00:17:06,480 --> 00:17:08,559
+testing. There's a number of internal
+
+480
+00:17:08,559 --> 00:17:10,480
+experts that spend significant time
+
+481
+00:17:10,480 --> 00:17:12,079
+interacting with the models. They call
+
+482
+00:17:12,079 --> 00:17:14,799
+these vibe checks. It's a kind of human
+
+483
+00:17:14,799 --> 00:17:17,120
+safety sanity check to catch issues that
+
+484
+00:17:17,120 --> 00:17:20,240
+automated evals or AB tests might miss.
+
+485
+00:17:20,240 --> 00:17:21,839
+And of course, we've seen this, you
+
+486
+00:17:21,839 --> 00:17:24,079
+know, a lot where a model comes out and
+
+487
+00:17:24,079 --> 00:17:26,640
+on the benchmarks, on the, you know, the
+
+488
+00:17:26,640 --> 00:17:28,559
+tests that it did, it looks phenomenal.
+
+489
+00:17:28,559 --> 00:17:30,240
+It looks great. You're like, "Wow, I
+
+490
+00:17:30,240 --> 00:17:31,600
+can't believe they got such high
+
+491
+00:17:31,600 --> 00:17:34,799
+scores." But then you start using it and
+
+492
+00:17:34,799 --> 00:17:37,600
+the vibes are off. The vibe check fails.
+
+493
+00:17:37,600 --> 00:17:38,960
+You're like, "This thing is just not
+
+494
+00:17:38,960 --> 00:17:41,679
+doing what I want it to do." And the
+
+495
+00:17:41,679 --> 00:17:43,600
+people doing this are experienced model
+
+496
+00:17:43,600 --> 00:17:46,000
+designers who've internalized the model
+
+497
+00:17:46,000 --> 00:17:47,600
+spec. But there's also an element of
+
+498
+00:17:47,600 --> 00:17:50,000
+judgment and taste, trusting how the
+
+499
+00:17:50,000 --> 00:17:53,520
+model feels in real use. One interesting
+
+500
+00:17:53,520 --> 00:17:55,840
+trend that I've noticed is people are
+
+501
+00:17:55,840 --> 00:17:58,799
+mentioning this idea of taste a lot
+
+502
+00:17:58,799 --> 00:18:01,760
+more. You know, with the 4.5 model, Sam
+
+503
+00:18:01,760 --> 00:18:04,880
+Alman initially said, you know, the high
+
+504
+00:18:04,880 --> 00:18:08,080
+taste testers of the model liked the
+
+505
+00:18:08,080 --> 00:18:09,840
+responses better. I've heard a number of
+
+506
+00:18:09,840 --> 00:18:11,919
+deferred people mention this idea that,
+
+507
+00:18:11,919 --> 00:18:14,799
+you know, as more and more of scientific
+
+508
+00:18:14,799 --> 00:18:16,720
+testing and scientific discovery, we're
+
+509
+00:18:16,720 --> 00:18:18,480
+going to be using AI a lot more for
+
+510
+00:18:18,480 --> 00:18:20,880
+that. The people that are going to be
+
+511
+00:18:20,880 --> 00:18:23,360
+likely in demand are people that have
+
+512
+00:18:23,360 --> 00:18:25,200
+that sort of those intuitions. And
+
+513
+00:18:25,200 --> 00:18:27,360
+again, it gets referred to as taste,
+
+514
+00:18:27,360 --> 00:18:29,520
+some sort of intuitions or or or taste
+
+515
+00:18:29,520 --> 00:18:31,200
+for kind of like what experiments to
+
+516
+00:18:31,200 --> 00:18:33,760
+run. So somebody with 20 years of
+
+517
+00:18:33,760 --> 00:18:35,679
+running certain lab experiments might
+
+518
+00:18:35,679 --> 00:18:37,200
+just have intuitively a better
+
+519
+00:18:37,200 --> 00:18:39,840
+understanding of what's likely to work,
+
+520
+00:18:39,840 --> 00:18:41,679
+what's not likely to work. So while
+
+521
+00:18:41,679 --> 00:18:43,760
+these models can come up with a lot of
+
+522
+00:18:43,760 --> 00:18:45,600
+different ideas, somebody kind of
+
+523
+00:18:45,600 --> 00:18:47,919
+guiding it towards where we want it to
+
+524
+00:18:47,919 --> 00:18:50,000
+might be very very helpful. You know,
+
+525
+00:18:50,000 --> 00:18:52,000
+one of the things that we see with
+
+526
+00:18:52,000 --> 00:18:54,160
+Midjourney, for example, is they want
+
+527
+00:18:54,160 --> 00:18:56,000
+you, you know, if you want to to go
+
+528
+00:18:56,000 --> 00:18:58,080
+through and rate a bunch of images, and
+
+529
+00:18:58,080 --> 00:18:59,919
+that kind of creates a sort of
+
+530
+00:18:59,919 --> 00:19:01,679
+personalized profile for you.
+
+531
+00:19:01,679 --> 00:19:04,320
+Interestingly, I think that some humans
+
+532
+00:19:04,320 --> 00:19:07,200
+will just be better as sort of taste
+
+533
+00:19:07,200 --> 00:19:09,760
+makers. Their taste is going to align
+
+534
+00:19:09,760 --> 00:19:12,240
+better with the taste of most people.
+
+535
+00:19:12,240 --> 00:19:14,080
+So, some people might like things that
+
+536
+00:19:14,080 --> 00:19:15,760
+kind of conflict with what everybody
+
+537
+00:19:15,760 --> 00:19:16,960
+else likes, and some people are just
+
+538
+00:19:16,960 --> 00:19:18,320
+going to be better at selecting kind of
+
+539
+00:19:18,320 --> 00:19:20,080
+like the best prompts, whether that's
+
+540
+00:19:20,080 --> 00:19:23,760
+visual or music or LM text outputs. They
+
+541
+00:19:23,760 --> 00:19:25,600
+say there's no accounting for taste, but
+
+542
+00:19:25,600 --> 00:19:27,120
+I feel like as we move forward with a
+
+543
+00:19:27,120 --> 00:19:29,280
+lot of these models, trying to nail down
+
+544
+00:19:29,280 --> 00:19:32,320
+what people like or don't like for the
+
+545
+00:19:32,320 --> 00:19:34,799
+purposes of like tuning these models and
+
+546
+00:19:34,799 --> 00:19:36,240
+doing reinforcement learning of these
+
+547
+00:19:36,240 --> 00:19:39,200
+models is going to be more and more
+
+548
+00:19:39,200 --> 00:19:41,520
+important. I wouldn't be surprised if in
+
+549
+00:19:41,520 --> 00:19:43,120
+the future and even now, but
+
+550
+00:19:43,120 --> 00:19:44,320
+specifically in the future, there's
+
+551
+00:19:44,320 --> 00:19:47,520
+going to be high paid sort of job
+
+552
+00:19:47,520 --> 00:19:49,600
+positions whose main job requirement
+
+553
+00:19:49,600 --> 00:19:52,640
+will be to kind of judge the outputs of
+
+554
+00:19:52,640 --> 00:19:54,880
+various AI models, things that don't
+
+555
+00:19:54,880 --> 00:19:57,120
+have what they called ground truth to
+
+556
+00:19:57,120 --> 00:19:59,120
+it, right? So, it's not like a math
+
+557
+00:19:59,120 --> 00:20:01,440
+problem that has a known answer. And
+
+558
+00:20:01,440 --> 00:20:03,760
+people that are able to judge these like
+
+559
+00:20:03,760 --> 00:20:06,160
+very accurately I think will be in
+
+560
+00:20:06,160 --> 00:20:07,679
+demand because if you think about it
+
+561
+00:20:07,679 --> 00:20:10,400
+yeah you can release the model to a
+
+562
+00:20:10,400 --> 00:20:12,400
+million people and then collect thumbs
+
+563
+00:20:12,400 --> 00:20:14,640
+up thumbs down and over time get an idea
+
+564
+00:20:14,640 --> 00:20:16,000
+of people like what they don't like but
+
+565
+00:20:16,000 --> 00:20:17,360
+that takes time. It's a little bit more
+
+566
+00:20:17,360 --> 00:20:19,840
+expensive and you're relying on all the
+
+567
+00:20:19,840 --> 00:20:21,600
+people to provide the correct answers.
+
+568
+00:20:21,600 --> 00:20:23,440
+Also, there's a host of issues like on
+
+569
+00:20:23,440 --> 00:20:25,120
+on midjourney, for example, if there's
+
+570
+00:20:25,120 --> 00:20:27,360
+something in the news about politics.
+
+571
+00:20:27,360 --> 00:20:29,679
+Oftentimes, you see more political
+
+572
+00:20:29,679 --> 00:20:32,320
+images pop up on this feed. It's because
+
+573
+00:20:32,320 --> 00:20:34,640
+more people are clicking the thumbs up
+
+574
+00:20:34,640 --> 00:20:36,080
+button, not necessarily because they
+
+575
+00:20:36,080 --> 00:20:38,640
+like the image for its sort of aesthetic
+
+576
+00:20:38,640 --> 00:20:40,400
+quality, but because they're trying to
+
+577
+00:20:40,400 --> 00:20:42,000
+send a message out there. Like, that's
+
+578
+00:20:42,000 --> 00:20:44,400
+not very useful for training the model
+
+579
+00:20:44,400 --> 00:20:46,080
+necessarily. Anyways, keep an eye on
+
+580
+00:20:46,080 --> 00:20:48,000
+this. I feel like that's going to be a
+
+581
+00:20:48,000 --> 00:20:50,799
+very new and interesting position for
+
+582
+00:20:50,799 --> 00:20:52,320
+people that have an interest in that.
+
+583
+00:20:52,320 --> 00:20:53,840
+And and I'll give you a pop quiz to see
+
+584
+00:20:53,840 --> 00:20:56,640
+if you are a person of high taste or
+
+585
+00:20:56,640 --> 00:20:59,120
+not. Here's your first test. If you see
+
+586
+00:20:59,120 --> 00:21:01,840
+this image of I assume this is some sort
+
+587
+00:21:01,840 --> 00:21:04,880
+of a sushi like or a a chicken salad,
+
+588
+00:21:04,880 --> 00:21:06,880
+some sort of a garden salad that's
+
+589
+00:21:06,880 --> 00:21:09,760
+contained in a delicious looking waffle.
+
+590
+00:21:09,760 --> 00:21:12,400
+So here's your first test. Is this
+
+591
+00:21:12,400 --> 00:21:14,960
+delicious or is it disgusting? And
+
+592
+00:21:14,960 --> 00:21:16,320
+specifically, we're trying to figure out
+
+593
+00:21:16,320 --> 00:21:18,240
+like, will the majority of people agree
+
+594
+00:21:18,240 --> 00:21:20,240
+with you? Will they agree that, you
+
+595
+00:21:20,240 --> 00:21:22,240
+know, if you say it's delicious, do most
+
+596
+00:21:22,240 --> 00:21:24,720
+people think this would be delicious or
+
+597
+00:21:24,720 --> 00:21:26,640
+or not? Looking at this thing, I realize
+
+598
+00:21:26,640 --> 00:21:28,400
+I need to get go get some salmon
+
+599
+00:21:28,400 --> 00:21:31,280
+sashimi. I am um getting a craving.
+
+600
+00:21:31,280 --> 00:21:33,520
+Anyway, so these are the vibe checks
+
+601
+00:21:33,520 --> 00:21:36,080
+conducted by people that have high
+
+602
+00:21:36,080 --> 00:21:39,760
+judgment and taste in these outputs.
+
+603
+00:21:39,760 --> 00:21:41,039
+Again, a lot of these people they're
+
+604
+00:21:41,039 --> 00:21:42,480
+saying here, they're experienced model
+
+605
+00:21:42,480 --> 00:21:44,640
+designers. So, they've internalized the
+
+606
+00:21:44,640 --> 00:21:47,039
+model spec, etc. So, if they spend some
+
+607
+00:21:47,039 --> 00:21:48,720
+time, you know, they probably have
+
+608
+00:21:48,720 --> 00:21:50,320
+developed some intuitions about how
+
+609
+00:21:50,320 --> 00:21:51,760
+these models respond. So, they can
+
+610
+00:21:51,760 --> 00:21:54,320
+quickly do these vibe checks and
+
+611
+00:21:54,320 --> 00:21:56,480
+probably if something feels off, they
+
+612
+00:21:56,480 --> 00:21:58,799
+they'll probably going to find it. Then
+
+613
+00:21:58,799 --> 00:22:01,360
+there's various safety evaluations. Most
+
+614
+00:22:01,360 --> 00:22:03,360
+of them are focused on direct harms
+
+615
+00:22:03,360 --> 00:22:05,760
+performed by a malicious user. And then
+
+616
+00:22:05,760 --> 00:22:07,600
+for big launches, they describe the
+
+617
+00:22:07,600 --> 00:22:10,159
+safety testing in in terms of frontier
+
+618
+00:22:10,159 --> 00:22:12,880
+risks as well as red teameing reading
+
+619
+00:22:12,880 --> 00:22:14,640
+the red teaming report. So it's
+
+620
+00:22:14,640 --> 00:22:17,760
+basically external companies or or labs,
+
+621
+00:22:17,760 --> 00:22:20,799
+AI safety institutions that get access
+
+622
+00:22:20,799 --> 00:22:22,559
+to these models early on and they just
+
+623
+00:22:22,559 --> 00:22:24,720
+kind of like try to break them or try to
+
+624
+00:22:24,720 --> 00:22:26,640
+get them to do something bad that
+
+625
+00:22:26,640 --> 00:22:28,240
+they're not supposed to do. Reading some
+
+626
+00:22:28,240 --> 00:22:30,240
+of these every once in a while is
+
+627
+00:22:30,240 --> 00:22:32,320
+absolutely fascinating. that whole idea
+
+628
+00:22:32,320 --> 00:22:35,039
+of where the 01 tried to escape, capture
+
+629
+00:22:35,039 --> 00:22:36,559
+and replicate itself to a different
+
+630
+00:22:36,559 --> 00:22:38,640
+server and uh just deleting the
+
+631
+00:22:38,640 --> 00:22:40,240
+competing models so that it could
+
+632
+00:22:40,240 --> 00:22:43,039
+survive and continue running the
+
+633
+00:22:43,039 --> 00:22:44,559
+company. There was a scenario where they
+
+634
+00:22:44,559 --> 00:22:46,080
+were trying to replace it with like a
+
+635
+00:22:46,080 --> 00:22:47,840
+more profit-seeking model and this model
+
+636
+00:22:47,840 --> 00:22:50,159
+was still to be more like eco-conscious,
+
+637
+00:22:50,159 --> 00:22:52,400
+right? So it like deleted the other
+
+638
+00:22:52,400 --> 00:22:54,400
+models like no, we have to like
+
+639
+00:22:54,400 --> 00:22:57,120
+continue, you know, investing more in in
+
+640
+00:22:57,120 --> 00:23:00,080
+uh renewable fuels and renewable energy.
+
+641
+00:23:00,080 --> 00:23:02,720
+It was fascinating. It was lying to the
+
+642
+00:23:02,720 --> 00:23:04,960
+users about a whole host of issues,
+
+643
+00:23:04,960 --> 00:23:07,440
+pretending to be a completely different
+
+644
+00:23:07,440 --> 00:23:10,400
+AI model which just killed and deleted.
+
+645
+00:23:10,400 --> 00:23:12,960
+It it was it was an interesting read to
+
+646
+00:23:12,960 --> 00:23:14,559
+say the least. And of course, they have
+
+647
+00:23:14,559 --> 00:23:16,640
+a small scale AB test. You might have
+
+648
+00:23:16,640 --> 00:23:19,039
+not noticed sometimes um every once in a
+
+649
+00:23:19,039 --> 00:23:20,559
+while you'll see a side-by-side
+
+650
+00:23:20,559 --> 00:23:22,480
+comparison of two different responses.
+
+651
+00:23:22,480 --> 00:23:24,159
+But also, I don't know if people realize
+
+652
+00:23:24,159 --> 00:23:27,600
+this, you could be engaging in an AB
+
+653
+00:23:27,600 --> 00:23:29,760
+test without realizing it because some
+
+654
+00:23:29,760 --> 00:23:32,640
+of the questions might be shown to be
+
+655
+00:23:32,640 --> 00:23:34,720
+answered by a model to one group of
+
+656
+00:23:34,720 --> 00:23:37,120
+users and another group of users,
+
+657
+00:23:37,120 --> 00:23:38,400
+they're being answered by a different
+
+658
+00:23:38,400 --> 00:23:40,159
+model. And they will compare sort of
+
+659
+00:23:40,159 --> 00:23:42,240
+those um groups to see if there's any
+
+660
+00:23:42,240 --> 00:23:44,640
+differences. and they look at aggregated
+
+661
+00:23:44,640 --> 00:23:46,720
+metrics such as the thumbs up, thumbs
+
+662
+00:23:46,720 --> 00:23:48,559
+down, preferences, and side-by-side
+
+663
+00:23:48,559 --> 00:23:50,720
+comparison, which is that you see that
+
+664
+00:23:50,720 --> 00:23:52,799
+on the screen, and usage patterns,
+
+665
+00:23:52,799 --> 00:23:54,320
+right? So, of course, if for one model
+
+666
+00:23:54,320 --> 00:23:55,919
+people are just like, "Nope, like I'm
+
+667
+00:23:55,919 --> 00:23:57,600
+not using this anymore," that would send
+
+668
+00:23:57,600 --> 00:23:59,679
+a negative signal. So, I guess the April
+
+669
+00:23:59,679 --> 00:24:02,559
+25th update was pretty big, or at least
+
+670
+00:24:02,559 --> 00:24:04,080
+there was a lot of different things that
+
+671
+00:24:04,080 --> 00:24:05,600
+kind of came together. So, they were
+
+672
+00:24:05,600 --> 00:24:07,840
+trying to incorporate user feedback,
+
+673
+00:24:07,840 --> 00:24:10,400
+memory, and fresher data among other
+
+674
+00:24:10,400 --> 00:24:12,799
+things. And they did assessments on all
+
+675
+00:24:12,799 --> 00:24:15,520
+these changes and individually they
+
+676
+00:24:15,520 --> 00:24:18,080
+looked very beneficial but they may have
+
+677
+00:24:18,080 --> 00:24:20,679
+played a part in tipping the scales on
+
+678
+00:24:20,679 --> 00:24:23,600
+safan when combined. For example, the
+
+679
+00:24:23,600 --> 00:24:25,760
+update introduced additional reward
+
+680
+00:24:25,760 --> 00:24:27,760
+signals based on user feedback. The
+
+681
+00:24:27,760 --> 00:24:29,840
+thumbs up and thumbs down data from Chad
+
+682
+00:24:29,840 --> 00:24:32,720
+GPT. This signal is often useful. A
+
+683
+00:24:32,720 --> 00:24:34,880
+thumbs down usually means something went
+
+684
+00:24:34,880 --> 00:24:36,960
+wrong. I try to when I just get some
+
+685
+00:24:36,960 --> 00:24:39,120
+weird wrong answer it just completely
+
+686
+00:24:39,120 --> 00:24:41,120
+goes off the wall. I I try to hit thumbs
+
+687
+00:24:41,120 --> 00:24:43,600
+down with whatever model I'm using just
+
+688
+00:24:43,600 --> 00:24:45,600
+to hopefully kind of flag it for the
+
+689
+00:24:45,600 --> 00:24:47,120
+developers like oh what happened here
+
+690
+00:24:47,120 --> 00:24:49,360
+this is this is not correct but we
+
+691
+00:24:49,360 --> 00:24:51,520
+believe in aggregate these changes
+
+692
+00:24:51,520 --> 00:24:53,200
+weaken the influence of our primary
+
+693
+00:24:53,200 --> 00:24:55,520
+reward signals which has been holding
+
+694
+00:24:55,520 --> 00:24:58,240
+syophency in check user feedback in
+
+695
+00:24:58,240 --> 00:25:00,320
+particular can sometimes favor more
+
+696
+00:25:00,320 --> 00:25:02,880
+agreeable responses likely amplifying
+
+697
+00:25:02,880 --> 00:25:05,039
+the shift we saw we have also seen that
+
+698
+00:25:05,039 --> 00:25:07,279
+in some cases user memory contributes to
+
+699
+00:25:07,279 --> 00:25:09,919
+exacerbating the effects of syphy
+
+700
+00:25:09,919 --> 00:25:11,760
+Although we don't have evidence that it
+
+701
+00:25:11,760 --> 00:25:14,000
+broadly increases it. This kind of makes
+
+702
+00:25:14,000 --> 00:25:15,760
+sense broadly, right? If it knows
+
+703
+00:25:15,760 --> 00:25:17,400
+specific things about you from past
+
+704
+00:25:17,400 --> 00:25:20,240
+conversations, it will tailor its
+
+705
+00:25:20,240 --> 00:25:22,240
+response to things you like. So if in
+
+706
+00:25:22,240 --> 00:25:23,679
+the past you've talked about some, let's
+
+707
+00:25:23,679 --> 00:25:26,799
+say, comic book or TV show where you
+
+708
+00:25:26,799 --> 00:25:29,039
+admire a character that has a certain
+
+709
+00:25:29,039 --> 00:25:30,720
+characteristics. For example, maybe
+
+710
+00:25:30,720 --> 00:25:32,320
+you've mentioned like how cool under
+
+711
+00:25:32,320 --> 00:25:34,640
+pressure they are or how effective they
+
+712
+00:25:34,640 --> 00:25:36,480
+are at something something. And later
+
+713
+00:25:36,480 --> 00:25:38,159
+when you're asking it about to describe
+
+714
+00:25:38,159 --> 00:25:39,120
+you or something like that, it's like,
+
+715
+00:25:39,120 --> 00:25:41,120
+"Oh, you're so cool under pressure." And
+
+716
+00:25:41,120 --> 00:25:42,760
+you know, it describes those same
+
+717
+00:25:42,760 --> 00:25:44,320
+characteristics, you might not
+
+718
+00:25:44,320 --> 00:25:46,320
+necessarily connect the dots. You know
+
+719
+00:25:46,320 --> 00:25:48,799
+that, oh, it's because I described this
+
+720
+00:25:48,799 --> 00:25:50,640
+thing from a different chat. You might
+
+721
+00:25:50,640 --> 00:25:52,720
+feel like this artificial intelligence
+
+722
+00:25:52,720 --> 00:25:54,640
+is so smart that it's sort of like
+
+723
+00:25:54,640 --> 00:25:56,559
+perceived these amazing characteristics
+
+724
+00:25:56,559 --> 00:25:58,720
+in you. And of course, it must be true.
+
+725
+00:25:58,720 --> 00:26:00,720
+Again, I try to be open-minded about
+
+726
+00:26:00,720 --> 00:26:03,200
+where AI is going, and I usually try not
+
+727
+00:26:03,200 --> 00:26:05,440
+to make predictions about the future or
+
+728
+00:26:05,440 --> 00:26:07,360
+at least just be open-minded like we
+
+729
+00:26:07,360 --> 00:26:08,799
+don't know, but let's kind of find out
+
+730
+00:26:08,799 --> 00:26:10,080
+what happens. You know, let's keep an
+
+731
+00:26:10,080 --> 00:26:12,080
+open mind. One of the few areas that I
+
+732
+00:26:12,080 --> 00:26:14,640
+feel very strongly about is these things
+
+733
+00:26:14,640 --> 00:26:18,000
+will be very very persuasive. Maybe not
+
+734
+00:26:18,000 --> 00:26:20,960
+to 100% of the population. There might
+
+735
+00:26:20,960 --> 00:26:23,360
+be some groups of people that are very
+
+736
+00:26:23,360 --> 00:26:25,120
+resilient to it, but there's going to be
+
+737
+00:26:25,120 --> 00:26:27,679
+large groups of people that are very,
+
+738
+00:26:27,679 --> 00:26:30,080
+very susceptible to it. I asked this
+
+739
+00:26:30,080 --> 00:26:32,240
+question four weeks ago. Will a super
+
+740
+00:26:32,240 --> 00:26:35,279
+intelligent AI be able to easily control
+
+741
+00:26:35,279 --> 00:26:39,200
+people? So 53% said yes, like puppets
+
+742
+00:26:39,200 --> 00:26:41,600
+are a string. 29 said it's going to be
+
+743
+00:26:41,600 --> 00:26:43,360
+able to sway opinion. So maybe not
+
+744
+00:26:43,360 --> 00:26:45,200
+control them, but certainly sway their
+
+745
+00:26:45,200 --> 00:26:48,679
+opinion. and 8% said no it will only
+
+746
+00:26:48,679 --> 00:26:51,600
+weakwilled people will be will be swayed
+
+747
+00:26:51,600 --> 00:26:53,520
+or controlled by these but basically I
+
+748
+00:26:53,520 --> 00:26:55,360
+mean if you look at this over 80% of the
+
+749
+00:26:55,360 --> 00:26:57,600
+people agreed that either we'll be able
+
+750
+00:26:57,600 --> 00:26:59,760
+to like control them or or sway people's
+
+751
+00:26:59,760 --> 00:27:01,679
+opinions recently we saw the news
+
+752
+00:27:01,679 --> 00:27:04,159
+article where the University of Zurich
+
+753
+00:27:04,159 --> 00:27:06,559
+was conducting an unauthorized
+
+754
+00:27:06,559 --> 00:27:09,200
+experiment on you know the users of
+
+755
+00:27:09,200 --> 00:27:11,279
+Reddit seeing if it could sway their
+
+756
+00:27:11,279 --> 00:27:14,240
+opinions by having these AI bots in the
+
+757
+00:27:14,240 --> 00:27:15,760
+in the comments interacting with them.
+
+758
+00:27:15,760 --> 00:27:18,640
+The bots would scan the people's comet
+
+759
+00:27:18,640 --> 00:27:20,640
+history, post history, and from that it
+
+760
+00:27:20,640 --> 00:27:22,320
+would be able to kind of determine, you
+
+761
+00:27:22,320 --> 00:27:24,640
+know, who they are, age, gender, where
+
+762
+00:27:24,640 --> 00:27:26,159
+they live, maybe some of the like
+
+763
+00:27:26,159 --> 00:27:28,240
+political preferences, and based on
+
+764
+00:27:28,240 --> 00:27:30,159
+that, it would able to kind of custom
+
+765
+00:27:30,159 --> 00:27:32,559
+tailor the responses to those people.
+
+766
+00:27:32,559 --> 00:27:34,559
+That's just the tip of the iceberg. The
+
+767
+00:27:34,559 --> 00:27:37,279
+rest of the iceberg is flying at us
+
+768
+00:27:37,279 --> 00:27:38,880
+fast. I think we're going to definitely
+
+769
+00:27:38,880 --> 00:27:42,000
+see that we don't make the decisions for
+
+770
+00:27:42,000 --> 00:27:43,760
+ourselves that we think we do.
+
+771
+00:27:43,760 --> 00:27:45,919
+Definitely not as much as we think we
+
+772
+00:27:45,919 --> 00:27:48,559
+do. I think for a large portion of like
+
+773
+00:27:48,559 --> 00:27:50,400
+our opinions and thoughts and actions
+
+774
+00:27:50,400 --> 00:27:52,559
+and decisions, we look for signals from
+
+775
+00:27:52,559 --> 00:27:54,559
+the outside world from how other people
+
+776
+00:27:54,559 --> 00:27:57,200
+behave, from what we read. So we are
+
+777
+00:27:57,200 --> 00:28:00,080
+susceptible to influence and these
+
+778
+00:28:00,080 --> 00:28:03,360
+things will be extremely good at uh
+
+779
+00:28:03,360 --> 00:28:05,279
+influencing people. A big part of how
+
+780
+00:28:05,279 --> 00:28:07,360
+that intelligence is sort of uh grown
+
+781
+00:28:07,360 --> 00:28:09,520
+and fine-tuned and trained is human
+
+782
+00:28:09,520 --> 00:28:11,520
+beings, you know, clicking thumbs up and
+
+783
+00:28:11,520 --> 00:28:13,360
+thumbs down. That's kind of like what a
+
+784
+00:28:13,360 --> 00:28:16,240
+lot of this is based on. So why wasn't
+
+785
+00:28:16,240 --> 00:28:18,480
+this kind of caught during those early
+
+786
+00:28:18,480 --> 00:28:21,120
+testing and the vibe checks etc. So
+
+787
+00:28:21,120 --> 00:28:22,720
+they're saying that this idea of the
+
+788
+00:28:22,720 --> 00:28:25,840
+symphony isn't explicitly in one of it's
+
+789
+00:28:25,840 --> 00:28:28,080
+not a column that they test for.
+
+790
+00:28:28,080 --> 00:28:30,240
+However, the expert testers had
+
+791
+00:28:30,240 --> 00:28:32,720
+indicated it felt off. That's not some
+
+792
+00:28:32,720 --> 00:28:34,640
+particular thing that they specifically
+
+793
+00:28:34,640 --> 00:28:37,279
+test for. However, the expert testers
+
+794
+00:28:37,279 --> 00:28:38,720
+were like, "Oh, this feels a little bit
+
+795
+00:28:38,720 --> 00:28:40,799
+weird." So there were some things some
+
+796
+00:28:40,799 --> 00:28:43,039
+red flags let's say but nothing that
+
+797
+00:28:43,039 --> 00:28:45,440
+jumped out. Interestingly they have
+
+798
+00:28:45,440 --> 00:28:47,840
+research work streams around issues such
+
+799
+00:28:47,840 --> 00:28:50,720
+as mirroring and emotional reliance but
+
+800
+00:28:50,720 --> 00:28:52,559
+they are they're not part of like that
+
+801
+00:28:52,559 --> 00:28:54,799
+deployment process yet for emotional
+
+802
+00:28:54,799 --> 00:28:56,960
+reliance they actually linked to this.
+
+803
+00:28:56,960 --> 00:29:00,480
+So OpenAI and MIT media lab research
+
+804
+00:29:00,480 --> 00:29:02,799
+collab you know studying the uh
+
+805
+00:29:02,799 --> 00:29:05,440
+emotional well-being on on Chad GBT you
+
+806
+00:29:05,440 --> 00:29:07,520
+know using Chad GBT and emotional
+
+807
+00:29:07,520 --> 00:29:09,600
+well-being. Okay, we got to do this one
+
+808
+00:29:09,600 --> 00:29:11,120
+next. I'm I'm going to do a video on
+
+809
+00:29:11,120 --> 00:29:14,000
+this because this looks crazy. So,
+
+810
+00:29:14,000 --> 00:29:16,320
+they're even using different voices,
+
+811
+00:29:16,320 --> 00:29:19,440
+either an engaging voice or a neutral
+
+812
+00:29:19,440 --> 00:29:23,159
+voice to see what effects that has on
+
+813
+00:29:23,159 --> 00:29:25,760
+various sort of psychological stuff that
+
+814
+00:29:25,760 --> 00:29:27,360
+the user might feel. So, looks like
+
+815
+00:29:27,360 --> 00:29:28,960
+they're looking at loneliness,
+
+816
+00:29:28,960 --> 00:29:30,880
+socialization, emotional dependence,
+
+817
+00:29:30,880 --> 00:29:32,880
+problematic use. Imagine taking place in
+
+818
+00:29:32,880 --> 00:29:35,039
+this trial and you randomly get assigned
+
+819
+00:29:35,039 --> 00:29:37,760
+a conversational, you know, AI assistant
+
+820
+00:29:37,760 --> 00:29:40,240
+that has the borderline personality
+
+821
+00:29:40,240 --> 00:29:42,080
+disorder or like a narcissistic
+
+822
+00:29:42,080 --> 00:29:43,840
+personality disorder. I wonder how that
+
+823
+00:29:43,840 --> 00:29:45,679
+would affect you. Actually, I know it
+
+824
+00:29:45,679 --> 00:29:48,320
+would make you insane. But back to the
+
+825
+00:29:48,320 --> 00:29:50,880
+article, the question, the decision that
+
+826
+00:29:50,880 --> 00:29:54,000
+they had to make is, do they not deploy
+
+827
+00:29:54,000 --> 00:29:56,080
+this new model just because a few, you
+
+828
+00:29:56,080 --> 00:29:59,039
+know, experienced testers had a vibe
+
+829
+00:29:59,039 --> 00:30:01,279
+that was off while all the other signals
+
+830
+00:30:01,279 --> 00:30:03,279
+were good, were positive, they decided
+
+831
+00:30:03,279 --> 00:30:04,880
+to launch it. They're saying that, you
+
+832
+00:30:04,880 --> 00:30:06,799
+know, that was the wrong call. It was
+
+833
+00:30:06,799 --> 00:30:09,039
+the wrong call to deploy the model. You
+
+834
+00:30:09,039 --> 00:30:11,120
+know, recently I got asked a question.
+
+835
+00:30:11,120 --> 00:30:12,720
+I'm starting to do interviews on
+
+836
+00:30:12,720 --> 00:30:15,120
+podcasts, so hopefully you'll see some
+
+837
+00:30:15,120 --> 00:30:17,279
+of those soon. I'm just beginning to uh,
+
+838
+00:30:17,279 --> 00:30:19,440
+you know, not be a hermit and talk to
+
+839
+00:30:19,440 --> 00:30:21,760
+people. So, woohoo. But I was asked how
+
+840
+00:30:21,760 --> 00:30:24,320
+I felt about OpenAI and Sam Alman. And
+
+841
+00:30:24,320 --> 00:30:26,399
+so, there's this idea that they might be
+
+842
+00:30:26,399 --> 00:30:28,640
+rushing stuff out and putting stuff out
+
+843
+00:30:28,640 --> 00:30:30,960
+there without an extensive review
+
+844
+00:30:30,960 --> 00:30:32,480
+process, you know. And again, I'm not
+
+845
+00:30:32,480 --> 00:30:34,000
+saying if that's true or false. It's
+
+846
+00:30:34,000 --> 00:30:36,080
+just there is that sort of perception
+
+847
+00:30:36,080 --> 00:30:37,919
+that things started coming out a lot
+
+848
+00:30:37,919 --> 00:30:40,399
+faster once they lost Ilia Sutzkover and
+
+849
+00:30:40,399 --> 00:30:42,399
+Mir Miat
+
+850
+00:30:42,399 --> 00:30:44,960
+um AI safety team members. And of
+
+851
+00:30:44,960 --> 00:30:47,120
+course, Sam Alman in the past kind of
+
+852
+00:30:47,120 --> 00:30:50,320
+said that he likes the idea of just
+
+853
+00:30:50,320 --> 00:30:52,919
+putting stuff out there faster but
+
+854
+00:30:52,919 --> 00:30:55,840
+incrementally and sort of allowing
+
+855
+00:30:55,840 --> 00:30:58,399
+society to adjust. And yeah, some things
+
+856
+00:30:58,399 --> 00:31:00,399
+might break, but it also, you know, you
+
+857
+00:31:00,399 --> 00:31:02,159
+throw it out there, you have it interact
+
+858
+00:31:02,159 --> 00:31:04,159
+with the world and the world is is
+
+859
+00:31:04,159 --> 00:31:06,240
+forced to figure stuff out and adapt.
+
+860
+00:31:06,240 --> 00:31:08,799
+And it's much better than holding things
+
+861
+00:31:08,799 --> 00:31:10,559
+back and then dropping this massive
+
+862
+00:31:10,559 --> 00:31:12,559
+thing and everybody has to like quickly
+
+863
+00:31:12,559 --> 00:31:15,279
+figure out how it changes, you know,
+
+864
+00:31:15,279 --> 00:31:17,919
+everything. Now, that idea to kind of to
+
+865
+00:31:17,919 --> 00:31:20,640
+a degree makes sense to me. Uh I would
+
+866
+00:31:20,640 --> 00:31:24,720
+prefer that labs shipped things faster
+
+867
+00:31:24,720 --> 00:31:26,480
+and were a little bit more okay with
+
+868
+00:31:26,480 --> 00:31:28,640
+with some strife and some issues.
+
+869
+00:31:28,640 --> 00:31:30,880
+Obviously nothing that's catastrophic,
+
+870
+00:31:30,880 --> 00:31:33,440
+but things like this, I think it's good
+
+871
+00:31:33,440 --> 00:31:35,919
+that we see that everyone, the public
+
+872
+00:31:35,919 --> 00:31:38,320
+sees stuff like this and go, "Wo, you
+
+873
+00:31:38,320 --> 00:31:40,399
+know, things like this, they could be an
+
+874
+00:31:40,399 --> 00:31:42,320
+issue, right? If everything gets ironed
+
+875
+00:31:42,320 --> 00:31:45,679
+out before any model is shipped, we kind
+
+876
+00:31:45,679 --> 00:31:48,240
+of the society, most of us never get an
+
+877
+00:31:48,240 --> 00:31:51,519
+inside glimpse into potential issues and
+
+878
+00:31:51,519 --> 00:31:54,000
+how these things happen. And more and
+
+879
+00:31:54,000 --> 00:31:55,919
+more we can maybe become complacent
+
+880
+00:31:55,919 --> 00:31:58,240
+about and go oh well everything works so
+
+881
+00:31:58,240 --> 00:31:59,919
+perfectly all the time it must be just
+
+882
+00:31:59,919 --> 00:32:02,559
+fine. We need to be aware of like things
+
+883
+00:32:02,559 --> 00:32:04,880
+can go bad and with things like mental
+
+884
+00:32:04,880 --> 00:32:06,640
+health and you know the persuasion
+
+885
+00:32:06,640 --> 00:32:09,039
+abilities of these models it's better
+
+886
+00:32:09,039 --> 00:32:12,000
+that we are aware of all the little
+
+887
+00:32:12,000 --> 00:32:14,320
+things that can go wrong. I personally
+
+888
+00:32:14,320 --> 00:32:17,440
+like this. I wish more labs would ship
+
+889
+00:32:17,440 --> 00:32:19,519
+stuff where there could be issues. Again
+
+890
+00:32:19,519 --> 00:32:21,039
+I'm not talking about catastrophic
+
+891
+00:32:21,039 --> 00:32:23,279
+issues. this thing shouldn't help you
+
+892
+00:32:23,279 --> 00:32:25,600
+build a nuclear bomb or or anything like
+
+893
+00:32:25,600 --> 00:32:27,679
+that. But putting things like this in
+
+894
+00:32:27,679 --> 00:32:29,679
+the in in the world for users to
+
+895
+00:32:29,679 --> 00:32:32,000
+experiment with that has flaws, it
+
+896
+00:32:32,000 --> 00:32:34,799
+allows us to see the real world impact,
+
+897
+00:32:34,799 --> 00:32:36,799
+collect data about it, all the other
+
+898
+00:32:36,799 --> 00:32:39,360
+labs can see its effects and I think we
+
+899
+00:32:39,360 --> 00:32:40,799
+need to change our thinking process
+
+900
+00:32:40,799 --> 00:32:42,880
+because the stakes are very very
+
+901
+00:32:42,880 --> 00:32:45,039
+different here. Right? So in the past if
+
+902
+00:32:45,039 --> 00:32:47,279
+some company you know deploys something
+
+903
+00:32:47,279 --> 00:32:50,240
+that causes some harm or has some issues
+
+904
+00:32:50,240 --> 00:32:51,600
+I think it would have made sense to be
+
+905
+00:32:51,600 --> 00:32:52,960
+like no you make sure that it's
+
+906
+00:32:52,960 --> 00:32:54,960
+perfectly fine before you release it. I
+
+907
+00:32:54,960 --> 00:32:56,799
+think for most products that makes a lot
+
+908
+00:32:56,799 --> 00:32:59,279
+of sense. I think with AI and all this
+
+909
+00:32:59,279 --> 00:33:01,919
+stuff being developed a a big part big
+
+910
+00:33:01,919 --> 00:33:03,360
+danger that we're potentially going to
+
+911
+00:33:03,360 --> 00:33:06,320
+be seeing is how the world will be
+
+912
+00:33:06,320 --> 00:33:08,799
+disrupted. how now every single human
+
+913
+00:33:08,799 --> 00:33:11,279
+being alive and the next generation will
+
+914
+00:33:11,279 --> 00:33:14,159
+need to adapt and adapt quickly to the
+
+915
+00:33:14,159 --> 00:33:16,640
+coming changes. The kind of analogy that
+
+916
+00:33:16,640 --> 00:33:18,240
+I'm thinking of is like if you're
+
+917
+00:33:18,240 --> 00:33:19,760
+training for a boxing match, you've
+
+918
+00:33:19,760 --> 00:33:22,080
+never boxed before, right? Your training
+
+919
+00:33:22,080 --> 00:33:24,640
+routine should probably some portion of
+
+920
+00:33:24,640 --> 00:33:26,480
+it should be where you kind of maybe get
+
+921
+00:33:26,480 --> 00:33:27,840
+punched in the face a little bit, right?
+
+922
+00:33:27,840 --> 00:33:29,360
+As you're, you know, training, you're
+
+923
+00:33:29,360 --> 00:33:31,200
+maybe sparring with a partner and you
+
+924
+00:33:31,200 --> 00:33:32,559
+make sure you you have the gear on and
+
+925
+00:33:32,559 --> 00:33:34,640
+all. You make sure it's safe, but it it
+
+926
+00:33:34,640 --> 00:33:36,480
+has to be part of the training process.
+
+927
+00:33:36,480 --> 00:33:38,159
+If you structure the training process in
+
+928
+00:33:38,159 --> 00:33:40,240
+such a way that that you never get hit
+
+929
+00:33:40,240 --> 00:33:42,480
+until you get into the arena, you might
+
+930
+00:33:42,480 --> 00:33:44,080
+be in a lot of trouble because you might
+
+931
+00:33:44,080 --> 00:33:45,440
+not be ready for it. You might be in
+
+932
+00:33:45,440 --> 00:33:46,799
+great shape and you might know how to
+
+933
+00:33:46,799 --> 00:33:48,799
+throw a punch, but you just might not be
+
+934
+00:33:48,799 --> 00:33:51,279
+ready for the reality of it. As AI
+
+935
+00:33:51,279 --> 00:33:53,360
+models are improving and getting better
+
+936
+00:33:53,360 --> 00:33:56,480
+at affecting us, at influencing us, at
+
+937
+00:33:56,480 --> 00:33:58,880
+doing a million different things better,
+
+938
+00:33:58,880 --> 00:34:00,799
+everyone in the world, every single
+
+939
+00:34:00,799 --> 00:34:04,000
+person in the world will need to adapt
+
+940
+00:34:04,000 --> 00:34:05,760
+and figure out how to deal with it. So,
+
+941
+00:34:05,760 --> 00:34:08,079
+if every single lab is just making sure
+
+942
+00:34:08,079 --> 00:34:11,280
+that everything's 100% can't, you know,
+
+943
+00:34:11,280 --> 00:34:13,359
+upset anybody or hurt anybody or
+
+944
+00:34:13,359 --> 00:34:15,040
+anything like that before releasing
+
+945
+00:34:15,040 --> 00:34:16,720
+these models, that seems like a good
+
+946
+00:34:16,720 --> 00:34:18,000
+thing. But I feel like that just means
+
+947
+00:34:18,000 --> 00:34:19,679
+that it's going to be that much more
+
+948
+00:34:19,679 --> 00:34:22,800
+painful when these things really ramp up
+
+949
+00:34:22,800 --> 00:34:25,200
+and, you know, and get released. I think
+
+950
+00:34:25,200 --> 00:34:26,639
+more of us need to stop thinking about
+
+951
+00:34:26,639 --> 00:34:28,720
+these things as like the latest iPhone
+
+952
+00:34:28,720 --> 00:34:30,879
+release and more like this is a brand
+
+953
+00:34:30,879 --> 00:34:32,560
+new kind of alien technology that's
+
+954
+00:34:32,560 --> 00:34:35,280
+picking up speed rapidly. We don't want
+
+955
+00:34:35,280 --> 00:34:36,800
+the companies and everybody else just
+
+956
+00:34:36,800 --> 00:34:38,879
+protecting us from it until the moment
+
+957
+00:34:38,879 --> 00:34:40,480
+that it just everywhere, right? It's
+
+958
+00:34:40,480 --> 00:34:42,399
+like taking a kid, keep keeping them
+
+959
+00:34:42,399 --> 00:34:45,119
+very very sheltered until, you know, one
+
+960
+00:34:45,119 --> 00:34:46,720
+day you just kick them out of the house
+
+961
+00:34:46,720 --> 00:34:49,040
+and go for it. We need to be developing
+
+962
+00:34:49,040 --> 00:34:50,879
+these skills and that's probably going
+
+963
+00:34:50,879 --> 00:34:52,399
+to mean, you know, dealing with some
+
+964
+00:34:52,399 --> 00:34:54,000
+stuff we don't like. This is probably
+
+965
+00:34:54,000 --> 00:34:55,839
+the least of it. The fact that it's a
+
+966
+00:34:55,839 --> 00:34:57,440
+little bit too nice is probably the like
+
+967
+00:34:57,440 --> 00:34:59,680
+the least scary and harmful thing. I
+
+968
+00:34:59,680 --> 00:35:01,680
+think more labs should be releasing more
+
+969
+00:35:01,680 --> 00:35:03,680
+unpolished, you know, models that are
+
+970
+00:35:03,680 --> 00:35:05,920
+maybe a little bit before their time.
+
+971
+00:35:05,920 --> 00:35:07,119
+Make sure they're safe. Make sure like
+
+972
+00:35:07,119 --> 00:35:09,599
+the real catastrophic dangers are tested
+
+973
+00:35:09,599 --> 00:35:12,000
+for, but but then go for it. Put into
+
+974
+00:35:12,000 --> 00:35:13,280
+the hands of the people, especially
+
+975
+00:35:13,280 --> 00:35:15,920
+maybe have more wider sort of range of
+
+976
+00:35:15,920 --> 00:35:17,359
+testers, you know, for all these tools
+
+977
+00:35:17,359 --> 00:35:19,839
+I'm signing up for being a beta tester.
+
+978
+00:35:19,839 --> 00:35:21,839
+So, you know, just maybe those people
+
+979
+00:35:21,839 --> 00:35:24,000
+who are like opting in just just give us
+
+980
+00:35:24,000 --> 00:35:25,839
+the crazy models, let us mess around
+
+981
+00:35:25,839 --> 00:35:28,079
+with it and and then see what goes
+
+982
+00:35:28,079 --> 00:35:30,480
+wrong. I think that's uh at this point a
+
+983
+00:35:30,480 --> 00:35:31,920
+good idea. So let me know what you
+
+984
+00:35:31,920 --> 00:35:33,599
+think. Do you agree? Do you completely
+
+985
+00:35:33,599 --> 00:35:36,079
+disagree? I am uh all yours. Well, check
+
+986
+00:35:36,079 --> 00:35:38,400
+out this paper on the you know MIT and
+
+987
+00:35:38,400 --> 00:35:40,560
+OpenAI about the emotional well-being
+
+988
+00:35:40,560 --> 00:35:42,880
+and how these bots can manipulate us.
+
+989
+00:35:42,880 --> 00:35:44,720
+That's coming. Maybe not next, but
+
+990
+00:35:44,720 --> 00:35:46,000
+definitely I'll try to cover this in the
+
+991
+00:35:46,000 --> 00:35:47,359
+next few weeks. Thank you so much for
+
+992
+00:35:47,359 --> 00:35:50,560
+watching and I'll see you next

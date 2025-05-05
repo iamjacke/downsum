@@ -1,0 +1,695 @@
+1
+00:00:00,719 --> 00:00:02,800
+My name is Brian and I'm a fully remote
+
+2
+00:00:02,800 --> 00:00:05,440
+software engineer for Microsoft. And in
+
+3
+00:00:05,440 --> 00:00:07,600
+today's video, I wanted to talk about
+
+4
+00:00:07,600 --> 00:00:10,559
+the downsides or costs being fully
+
+5
+00:00:10,559 --> 00:00:12,880
+remote as a software engineer in today's
+
+6
+00:00:12,880 --> 00:00:15,120
+world, especially since there's such a
+
+7
+00:00:15,120 --> 00:00:18,000
+strong push to return to office. I've
+
+8
+00:00:18,000 --> 00:00:20,400
+actually made a video about the changing
+
+9
+00:00:20,400 --> 00:00:23,199
+industry trends around a year ago, and
+
+10
+00:00:23,199 --> 00:00:26,080
+that trend towards return to office has
+
+11
+00:00:26,080 --> 00:00:27,920
+actually only continued. So, these are
+
+12
+00:00:27,920 --> 00:00:29,920
+just my two cents and my opinions, but
+
+13
+00:00:29,920 --> 00:00:32,000
+don't get the wrong impression that I'm
+
+14
+00:00:32,000 --> 00:00:33,760
+not grateful to be fully remote. Let me
+
+15
+00:00:33,760 --> 00:00:35,520
+know in the comments if you don't agree
+
+16
+00:00:35,520 --> 00:00:37,280
+or you just have some insights. I'd love
+
+17
+00:00:37,280 --> 00:00:39,840
+to hear you guys' feedback and input.
+
+18
+00:00:39,840 --> 00:00:41,280
+Let's go ahead and get started. The
+
+19
+00:00:41,280 --> 00:00:42,640
+first thing that I want to point out is
+
+20
+00:00:42,640 --> 00:00:44,879
+that the number of tech companies where
+
+21
+00:00:44,879 --> 00:00:47,600
+it is normal for a team of software
+
+22
+00:00:47,600 --> 00:00:49,840
+engineers, say the majority of them to
+
+23
+00:00:49,840 --> 00:00:53,280
+be fully remote is very rare. I can only
+
+24
+00:00:53,280 --> 00:00:56,800
+think of maybe two or three relatively
+
+25
+00:00:56,800 --> 00:00:58,960
+big tech companies where it is the
+
+26
+00:00:58,960 --> 00:01:00,800
+standard for this to be the case.
+
+27
+00:01:00,800 --> 00:01:02,800
+Chances are, and this is how it is in my
+
+28
+00:01:02,800 --> 00:01:04,879
+case, you might be able to go remote,
+
+29
+00:01:04,879 --> 00:01:06,960
+but there will be others on the team
+
+30
+00:01:06,960 --> 00:01:09,840
+that work out of the company's
+
+31
+00:01:09,840 --> 00:01:12,320
+headquarters or strategic offices. In my
+
+32
+00:01:12,320 --> 00:01:15,280
+case, this is Seattle Redmond and the
+
+33
+00:01:15,280 --> 00:01:17,600
+Atlanta office. Both of these are big
+
+34
+00:01:17,600 --> 00:01:20,240
+Microsoft offices or headquarters for
+
+35
+00:01:20,240 --> 00:01:22,320
+the Seattle Redmond area. Now, because
+
+36
+00:01:22,320 --> 00:01:26,080
+of this, your pay could be better or
+
+37
+00:01:26,080 --> 00:01:28,400
+worse because you went remote. In my
+
+38
+00:01:28,400 --> 00:01:32,680
+company, I am paid based off of my home
+
+39
+00:01:32,680 --> 00:01:35,600
+location. So, my salary actually
+
+40
+00:01:35,600 --> 00:01:38,880
+increased when I went from Atlanta to
+
+41
+00:01:38,880 --> 00:01:41,119
+Washington DC just because the cost of
+
+42
+00:01:41,119 --> 00:01:42,560
+living and the cost of labor in the
+
+43
+00:01:42,560 --> 00:01:45,040
+Washington DC area is better. This can
+
+44
+00:01:45,040 --> 00:01:48,000
+vary pretty drastically because if a job
+
+45
+00:01:48,000 --> 00:01:51,119
+posting is for a remote position, you
+
+46
+00:01:51,119 --> 00:01:54,000
+might get paid X amount regardless of
+
+47
+00:01:54,000 --> 00:01:56,880
+where you live. So, it's kind of up to
+
+48
+00:01:56,880 --> 00:01:59,119
+the circumstance and the company where
+
+49
+00:01:59,119 --> 00:02:02,560
+you live to decide if going remote is
+
+50
+00:02:02,560 --> 00:02:04,890
+worth it.
+
+51
+00:02:04,890 --> 00:02:06,799
+[Music]
+
+52
+00:02:06,799 --> 00:02:08,560
+A concern that I definitely have and I'm
+
+53
+00:02:08,560 --> 00:02:10,160
+sure others who have gone remote have
+
+54
+00:02:10,160 --> 00:02:14,480
+had as well is that I am sacrificing my
+
+55
+00:02:14,480 --> 00:02:16,720
+career growth and opportunities in order
+
+56
+00:02:16,720 --> 00:02:19,360
+to go remote. I think this one's pretty
+
+57
+00:02:19,360 --> 00:02:22,720
+obvious. By not going into the office
+
+58
+00:02:22,720 --> 00:02:25,040
+where your co-workers and colleagues
+
+59
+00:02:25,040 --> 00:02:28,200
+are, you miss out on the banter,
+
+60
+00:02:28,200 --> 00:02:30,720
+collaboration, casual run-ins, and
+
+61
+00:02:30,720 --> 00:02:33,760
+really the ability to just rub shoulders
+
+62
+00:02:33,760 --> 00:02:36,720
+and get facetime with people outside of
+
+63
+00:02:36,720 --> 00:02:38,879
+your immediate teammates and those that
+
+64
+00:02:38,879 --> 00:02:40,800
+you work with or need something and can
+
+65
+00:02:40,800 --> 00:02:42,319
+schedule a meeting for. Something else
+
+66
+00:02:42,319 --> 00:02:44,720
+that is worth mentioning is that because
+
+67
+00:02:44,720 --> 00:02:48,080
+most companies are not outwardly remote
+
+68
+00:02:48,080 --> 00:02:50,640
+friendly, they probably don't have
+
+69
+00:02:50,640 --> 00:02:53,120
+budgets for remote workers to come visit
+
+70
+00:02:53,120 --> 00:02:56,560
+and travel and meet their co-workers at
+
+71
+00:02:56,560 --> 00:02:58,879
+the headquarters or offices that
+
+72
+00:02:58,879 --> 00:03:01,040
+regularly. So that's how it is at
+
+73
+00:03:01,040 --> 00:03:04,000
+Microsoft where if I do want to take a
+
+74
+00:03:04,000 --> 00:03:06,480
+visit to Redmond or Atlanta, I have to
+
+75
+00:03:06,480 --> 00:03:09,040
+pay for it out of pocket myself just
+
+76
+00:03:09,040 --> 00:03:10,720
+because the majority of the team is
+
+77
+00:03:10,720 --> 00:03:12,400
+already there. It's not something that's
+
+78
+00:03:12,400 --> 00:03:15,840
+like already set forth in the budget or
+
+79
+00:03:15,840 --> 00:03:18,080
+like it's a regular thing for all the
+
+80
+00:03:18,080 --> 00:03:21,159
+remote workers to come and uh meet
+
+81
+00:03:21,159 --> 00:03:23,120
+up. Believe it or not, I actually think
+
+82
+00:03:23,120 --> 00:03:24,879
+it could be worse for your mental health
+
+83
+00:03:24,879 --> 00:03:27,760
+just because it's easier to lose sight
+
+84
+00:03:27,760 --> 00:03:31,120
+of work life balance. In my case,
+
+85
+00:03:31,120 --> 00:03:33,680
+because I am not in the office and I
+
+86
+00:03:33,680 --> 00:03:37,280
+have no separation of I am working when
+
+87
+00:03:37,280 --> 00:03:39,280
+I get to the office at 9:00 and I'm not
+
+88
+00:03:39,280 --> 00:03:41,360
+working when I leave the office at 5:00.
+
+89
+00:03:41,360 --> 00:03:43,840
+It's really easy for me to feel the need
+
+90
+00:03:43,840 --> 00:03:46,720
+to overcompensate for not having
+
+91
+00:03:46,720 --> 00:03:49,200
+FaceTime at the office by answering
+
+92
+00:03:49,200 --> 00:03:52,319
+messages before 9 or after 5 just to
+
+93
+00:03:52,319 --> 00:03:55,440
+make myself available. This is something
+
+94
+00:03:55,440 --> 00:03:57,760
+I have gotten better about, but it's
+
+95
+00:03:57,760 --> 00:04:00,879
+really easy to fall into that trap. I
+
+96
+00:04:00,879 --> 00:04:02,480
+don't want to say that you're not more
+
+97
+00:04:02,480 --> 00:04:04,239
+productive, though. You might actually
+
+98
+00:04:04,239 --> 00:04:06,879
+be more productive working from home
+
+99
+00:04:06,879 --> 00:04:09,280
+just because you are really locked in to
+
+100
+00:04:09,280 --> 00:04:11,200
+trying to finish your tasks, whereas
+
+101
+00:04:11,200 --> 00:04:13,200
+when you're in the office, you kind of
+
+102
+00:04:13,200 --> 00:04:16,479
+have banter and you might have a better
+
+103
+00:04:16,479 --> 00:04:17,840
+understanding of what is going on
+
+104
+00:04:17,840 --> 00:04:20,160
+outside of your tasks. But certainly
+
+105
+00:04:20,160 --> 00:04:22,079
+working from home, you can really get a
+
+106
+00:04:22,079 --> 00:04:25,160
+lot done.
+
+107
+00:04:26,400 --> 00:04:28,720
+Going remote can kind of be akin to
+
+108
+00:04:28,720 --> 00:04:31,600
+golden handcuffs. If you were to go
+
+109
+00:04:31,600 --> 00:04:34,240
+remote and settle down and you start to
+
+110
+00:04:34,240 --> 00:04:37,520
+enjoy living in a city that is not a
+
+111
+00:04:37,520 --> 00:04:40,040
+major tech hub, the number of external
+
+112
+00:04:40,040 --> 00:04:42,320
+opportunities that are available to you
+
+113
+00:04:42,320 --> 00:04:44,160
+if you were to start looking outside of
+
+114
+00:04:44,160 --> 00:04:47,360
+your company are drastically reduced.
+
+115
+00:04:47,360 --> 00:04:50,160
+Unless you're willing to relocate to one
+
+116
+00:04:50,160 --> 00:04:52,960
+of the major tech hubs like Seattle, New
+
+117
+00:04:52,960 --> 00:04:56,320
+York, or San Francisco Bay Area, chances
+
+118
+00:04:56,320 --> 00:04:58,639
+are your search space is just going to
+
+119
+00:04:58,639 --> 00:05:00,680
+be a lot
+
+120
+00:05:00,680 --> 00:05:03,040
+smaller. It's really common for remote
+
+121
+00:05:03,040 --> 00:05:05,280
+work to be glamorized, and I definitely
+
+122
+00:05:05,280 --> 00:05:08,080
+understand why. However, I do just want
+
+123
+00:05:08,080 --> 00:05:10,160
+to point out that software engineering
+
+124
+00:05:10,160 --> 00:05:13,120
+as an industry is not really an industry
+
+125
+00:05:13,120 --> 00:05:16,000
+where you get to make your own hours. Of
+
+126
+00:05:16,000 --> 00:05:17,360
+course, there are exceptions to every
+
+127
+00:05:17,360 --> 00:05:19,280
+rule, and I know there's freelance work,
+
+128
+00:05:19,280 --> 00:05:22,160
+but if you're working for a company,
+
+129
+00:05:22,160 --> 00:05:24,160
+chances are you're going to be expected
+
+130
+00:05:24,160 --> 00:05:26,479
+to be working at a certain set of hours
+
+131
+00:05:26,479 --> 00:05:28,960
+every day, and you are going to need to
+
+132
+00:05:28,960 --> 00:05:31,759
+collaborate with others. Of course, you
+
+133
+00:05:31,759 --> 00:05:33,440
+know, you can kind of work it out with
+
+134
+00:05:33,440 --> 00:05:36,080
+your manager if need be, but even then,
+
+135
+00:05:36,080 --> 00:05:38,000
+there's still kind of some realities
+
+136
+00:05:38,000 --> 00:05:39,600
+there. You can definitely take advantage
+
+137
+00:05:39,600 --> 00:05:41,759
+of being a remote software engineer more
+
+138
+00:05:41,759 --> 00:05:44,720
+than I do, but just keep in mind that
+
+139
+00:05:44,720 --> 00:05:47,840
+being fully remote is definitely a small
+
+140
+00:05:47,840 --> 00:05:51,039
+minority of the workforce. So that means
+
+141
+00:05:51,039 --> 00:05:53,360
+if you want to do a medium-term stay and
+
+142
+00:05:53,360 --> 00:05:55,440
+work out of X location for 3 months and
+
+143
+00:05:55,440 --> 00:05:56,960
+then work out of a different location
+
+144
+00:05:56,960 --> 00:05:59,680
+for 3 months, you can do that. But you
+
+145
+00:05:59,680 --> 00:06:02,080
+do kind of have to build up a social
+
+146
+00:06:02,080 --> 00:06:04,960
+network of, you know, your partner or
+
+147
+00:06:04,960 --> 00:06:08,000
+having a good friend group that also is
+
+148
+00:06:08,000 --> 00:06:10,240
+able to do it with you or you just have
+
+149
+00:06:10,240 --> 00:06:12,800
+to get comfortable with solo travel,
+
+150
+00:06:12,800 --> 00:06:14,319
+which you certainly can be. I'm not
+
+151
+00:06:14,319 --> 00:06:17,440
+saying that you can't, but in my case,
+
+152
+00:06:17,440 --> 00:06:19,680
+you know, my girlfriend lives and works
+
+153
+00:06:19,680 --> 00:06:22,319
+here in Washington DC. We have a pet.
+
+154
+00:06:22,319 --> 00:06:24,960
+It's not that conducive for me to really
+
+155
+00:06:24,960 --> 00:06:27,360
+taking advantage of fully remote work
+
+156
+00:06:27,360 --> 00:06:30,400
+and, you know, working out of Bali for a
+
+157
+00:06:30,400 --> 00:06:32,880
+month or
+
+158
+00:06:33,319 --> 00:06:35,440
+something. All righty, guys. Hope that
+
+159
+00:06:35,440 --> 00:06:37,360
+you found that interesting. Let me know
+
+160
+00:06:37,360 --> 00:06:39,039
+in the comments what you think I got
+
+161
+00:06:39,039 --> 00:06:41,520
+wrong or I forgot to point out or things
+
+162
+00:06:41,520 --> 00:06:44,080
+that you agree with. Again, I just want
+
+163
+00:06:44,080 --> 00:06:45,919
+to reiterate and say that I am extremely
+
+164
+00:06:45,919 --> 00:06:48,639
+grateful and happy being a remote
+
+165
+00:06:48,639 --> 00:06:50,960
+software engineer cuz I understand it's
+
+166
+00:06:50,960 --> 00:06:52,720
+a position that not everyone gets to be
+
+167
+00:06:52,720 --> 00:06:55,199
+in. But I just wanted to point out some
+
+168
+00:06:55,199 --> 00:06:58,160
+of the downsides as well. And of course,
+
+169
+00:06:58,160 --> 00:07:00,720
+I might make another video on how to
+
+170
+00:07:00,720 --> 00:07:03,120
+mitigate these downsides and how I deal
+
+171
+00:07:03,120 --> 00:07:05,199
+with them. Let me know in the comments
+
+172
+00:07:05,199 --> 00:07:06,319
+if you're interested and I'll see you
+
+173
+00:07:06,319 --> 00:07:08,030
+guys next time.
+
+174
+00:07:08,030 --> 00:07:18,209
+[Music]

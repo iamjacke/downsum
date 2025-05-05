@@ -1,42 +1,12 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head>
-  <meta charset="UTF-8">
-  <title>Subtitles Fetcher</title>
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-  <main class="container">
-    <div class="card">
-      <div class="flex gap-2 mb-2">
-        <input id="videoUrl" placeholder="Вставьте ссылку YouTube" class="input flex-1" />
-        <button id="pasteBtn" class="btn-sm">📋</button>
-        <button id="fetchBtn" class="btn-primary">Скачать</button>
-      </div>
-      <div id="status" class="text-sm text-gray-500 h-5"></div>
-    </div>
-
-    <div>
-      <h2 class="title">📂 Скачанные субтитры</h2>
-      <div id="list" class="stack"></div>
-    </div>
-  </main>
-
-  <!-- Modal -->
-  <div id="modal" class="modal hidden">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3>📄 Субтитры</h3>
-        <div class="flex gap-2 items-center">
-          <button id="copyBtn" class="btn-sm">📋</button>
-          <button id="closeBtn" class="modal-close">×</button>
-        </div>
-      </div>
-      <pre id="modal-content-text">Загрузка...</pre>
-    </div>
-  </div>
-
-  <script src="script.js"></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YouTube Subtitles</title>
+  </head>
+  <body class="bg-background text-foreground">
+    <div id="root"></div>
+    <script type="module" src="/main.tsx"></script>
+  </body>
 </html>
-
