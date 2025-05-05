@@ -11,7 +11,18 @@ import (
 	"path/filepath"
 	"regexp"
 	"strings"
+	"time"
 )
+
+type SubtitleInfo struct {
+	VideoID   string   `json:"videoId"`
+	Title     string   `json:"title,omitempty"`
+	Files     []string `json:"files"`
+	AddedAt   string   `json:"createdAt,omitempty"`
+	Author    string   `json:"author,omitempty"`
+	URL       string   `json:"url,omitempty"`
+	Thumbnail string   `json:"thumbnail,omitempty"`
+}
 
 func fetchHandler(w http.ResponseWriter, r *http.Request) {
 	url := strings.TrimPrefix(r.URL.Path, "/api/v1/fetch/")
@@ -21,7 +32,6 @@ func fetchHandler(w http.ResponseWriter, r *http.Request) {
 	}
 	normalizedUrl := normalizeYouTubeURL(url)
 
-	// Call Python script
 	cmd := exec.Command("python3", "./main.py", normalizedUrl)
 	out, err := cmd.CombinedOutput()
 	if err != nil {
@@ -31,38 +41,38 @@ func fetchHandler(w http.ResponseWriter, r *http.Request) {
 	}
 	log.Printf("Sub script %s %s", normalizedUrl, out)
 
-	// Extract video ID from URL (you already have logic in Python — duplicate or parse here)
 	videoID := extractYouTubeID(normalizedUrl)
 	if videoID == "" {
 		http.Error(w, "Invalid video URL", http.StatusBadRequest)
 		return
 	}
 
-	// 🎯 Подкачка метаданных
-	if err := fetchAndSaveMetadata(videoID, filepath.Join("storage", videoID)); err != nil {
+	meta, err := fetchAndSaveMetadata(videoID, filepath.Join("storage", videoID))
+	if err != nil {
 		log.Printf("⚠️ Could not fetch metadata for %s", videoID)
 	}
 
-	txtPath := filepath.Join("storage", videoID, "subtitle.txt")
-	srtPath := filepath.Join("storage", videoID, "subtitle.srt")
+	res := SubtitleInfo{
+		VideoID:   videoID,
+		Title:     meta.Title,
+		Files:     meta.Files,
+		AddedAt:   meta.AddedAt,
+		Author:    meta.Author,
+		URL:       meta.URL,
+		Thumbnail: meta.Thumbnail,
+	}
 
-	txtData, _ := os.ReadFile(txtPath)
-	srtData, _ := os.ReadFile(srtPath)
-
-	json.NewEncoder(w).Encode(map[string]string{
-		"txt": string(txtData),
-		"srt": string(srtData),
-	})
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(res)
 }
 
 func listHandler(w http.ResponseWriter, r *http.Request) {
-	results := make(map[string][]string)
+	var results []SubtitleInfo
 
 	filepath.WalkDir("storage", func(path string, d fs.DirEntry, err error) error {
 		if err != nil {
 			return nil
 		}
-
 		if d.IsDir() && path != "storage" {
 			videoID := filepath.Base(path)
 			files := []string{}
@@ -74,11 +84,50 @@ func listHandler(w http.ResponseWriter, r *http.Request) {
 				files = append(files, "subtitle.srt")
 			}
 
+			var title, author, URL, thumbnail string
+			var addedAt string
+
+			metadataPath := filepath.Join(path, "metadata.json")
+			if data, err := os.ReadFile(metadataPath); err == nil {
+				var meta map[string]interface{}
+				if err := json.Unmarshal(data, &meta); err == nil {
+					if t, ok := meta["title"].(string); ok {
+						title = t
+					}
+					if a, ok := meta["createdAt"].(string); ok {
+						addedAt = a
+					}
+					if auth, ok := meta["author"].(string); ok {
+						author = auth
+					}
+					if url, ok := meta["url"].(string); ok && url != "" {
+						URL = url
+					} else {
+						URL = "https://www.youtube.com/watch?v=" + videoID
+					}
+					if thumb, ok := meta["thumbnail"].(string); ok {
+						thumbnail = thumb
+					}
+				}
+			}
+
+			// Fallback thumbnail if not present in metadata
+			if thumbnail == "" {
+				thumbnail = "https://i.ytimg.com/vi/" + videoID + "/hqdefault.jpg"
+			}
+
 			if len(files) > 0 {
-				results[videoID] = files
+				results = append(results, SubtitleInfo{
+					VideoID:   videoID,
+					Title:     title,
+					Files:     files,
+					AddedAt:   addedAt,
+					Author:    author,
+					URL:       URL,
+					Thumbnail: thumbnail,
+				})
 			}
 		}
-
 		return nil
 	})
 
@@ -132,8 +181,24 @@ func metadataHandler(w http.ResponseWriter, r *http.Request) {
 	w.Write(data)
 }
 
+func deleteHandler(w http.ResponseWriter, r *http.Request) {
+	id := strings.TrimPrefix(r.URL.Path, "/api/v1/delete/")
+	if id == "" {
+		http.Error(w, "Missing ID", http.StatusBadRequest)
+		return
+	}
+
+	dir := filepath.Join("storage", id)
+	if err := os.RemoveAll(dir); err != nil {
+		http.Error(w, "Failed to delete", http.StatusInternalServerError)
+		return
+	}
+
+	w.WriteHeader(http.StatusNoContent)
+}
+
 func init() {
-	log.Println("📦 Running metadata sync...")
+	log.Println("📦 Running metadata migration...")
 
 	filepath.WalkDir("storage", func(path string, d fs.DirEntry, err error) error {
 		if err != nil || path == "storage" || !d.IsDir() {
@@ -141,55 +206,122 @@ func init() {
 		}
 
 		videoID := filepath.Base(path)
-		return fetchAndSaveMetadata(videoID, path)
+		_, err = fetchAndSaveMetadata(videoID, path)
+		return err
+	})
+}
+
+func withCORS(h http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Access-Control-Allow-Origin", "*")
+		w.Header().Set("Access-Control-Allow-Methods", "GET, POST, PUT, OPTIONS, DELETE")
+		w.Header().Set("Access-Control-Allow-Headers", "Content-Type")
+
+		if r.Method == http.MethodOptions {
+			w.WriteHeader(http.StatusOK)
+			return
+		}
+		h.ServeHTTP(w, r)
 	})
 }
 
 func main() {
-	fs := http.FileServer(http.Dir("frontend"))
-	http.Handle("/", fs)
+	mux := http.NewServeMux()
 
-	http.HandleFunc("/api/v1/fetch/", fetchHandler)
-	http.HandleFunc("/api/v1/list", listHandler)
-	http.HandleFunc("/api/v1/view/", viewSubtitleHandler)
-	http.HandleFunc("/api/v1/metadata/", metadataHandler)
+	mux.Handle("/", http.FileServer(http.Dir("frontend")))
+	mux.HandleFunc("/api/v1/fetch/", fetchHandler)
+	mux.HandleFunc("/api/v1/list", listHandler)
+	mux.HandleFunc("/api/v1/view/", viewSubtitleHandler)
+	mux.HandleFunc("/api/v1/metadata/", metadataHandler)
+	mux.HandleFunc("/api/v1/delete/", deleteHandler)
 
-	log.Println("Server running at http://localhost:8080")
-	log.Fatal(http.ListenAndServe(":8080", nil))
+	log.Println("✅ Server running at http://localhost:8080")
+	log.Fatal(http.ListenAndServe(":8080", withCORS(mux)))
 }
 
-func fetchAndSaveMetadata(videoID string, targetDir string) error {
+func fetchAndSaveMetadata(videoID string, targetDir string) (SubtitleInfo, error) {
 	metadataPath := filepath.Join(targetDir, "metadata.json")
 
+	// Если файл уже существует
 	if _, err := os.Stat(metadataPath); err == nil {
-		// Уже есть
-		return nil
+		data, err := os.ReadFile(metadataPath)
+		if err != nil {
+			return SubtitleInfo{}, err
+		}
+
+		var meta SubtitleInfo
+		if err := json.Unmarshal(data, &meta); err != nil {
+			return SubtitleInfo{}, err
+		}
+
+		// Добавляем дату, если нет
+		if meta.AddedAt == "" {
+			meta.AddedAt = time.Now().UTC().Format(time.RFC3339)
+			newData, _ := json.MarshalIndent(meta, "", "  ")
+			_ = os.WriteFile(metadataPath, newData, 0644)
+		}
+
+		return meta, nil
 	}
 
+	// Вызываем Python скрипт
 	log.Printf("🔍 Fetching metadata for %s\n", videoID)
 	cmd := exec.Command("python3", "scripts/get_yt_metadata.py", videoID)
 	output, err := cmd.CombinedOutput()
 	if err != nil {
 		log.Printf("❌ Error fetching metadata: %v\nOutput:\n%s", err, string(output))
-		return err
+		return SubtitleInfo{}, err
 	}
 
-	if len(output) > 0 {
-		if writeErr := os.WriteFile(metadataPath, output, 0644); writeErr != nil {
-			log.Printf("❌ Failed to write metadata.json for %s: %v", videoID, writeErr)
-			return writeErr
-		}
-		log.Printf("✅ Saved metadata for %s", videoID)
+	var meta SubtitleInfo
+	if err := json.Unmarshal(output, &meta); err != nil {
+		return SubtitleInfo{}, err
 	}
 
-	return nil
+	meta.VideoID = videoID
+	meta.AddedAt = time.Now().UTC().Format(time.RFC3339)
+	meta.Files = []string{}
+
+	// Собираем список файлов
+	if _, err := os.Stat(filepath.Join(targetDir, "subtitle.txt")); err == nil {
+		meta.Files = append(meta.Files, "subtitle.txt")
+	}
+	if _, err := os.Stat(filepath.Join(targetDir, "subtitle.srt")); err == nil {
+		meta.Files = append(meta.Files, "subtitle.srt")
+	}
+
+	// Сохраняем metadata
+	final, _ := json.MarshalIndent(meta, "", "  ")
+	if err := os.WriteFile(metadataPath, final, 0644); err != nil {
+		return SubtitleInfo{}, err
+	}
+
+	log.Printf("✅ Saved metadata for %s", videoID)
+	return meta, nil
 }
 
-// TODO: Реализовать парсинг YouTube ID
-func extractYouTubeID(url string) string {
-	parts := strings.Split(url, "v=")
-	if len(parts) > 1 {
-		return strings.Split(parts[1], "&")[0]
+func extractYouTubeID(link string) string {
+	u, err := url.Parse(link)
+	if err != nil {
+		return ""
+	}
+	if u.Host == "youtu.be" {
+		return strings.TrimPrefix(u.Path, "/")
+	}
+	if u.Host == "www.youtube.com" || u.Host == "youtube.com" {
+		query := u.Query()
+		if v := query.Get("v"); v != "" {
+			return v
+		}
+		parts := strings.Split(u.Path, "/")
+		if len(parts) > 1 {
+			return parts[len(parts)-1]
+		}
+	}
+	re := regexp.MustCompile(`(?i)(?:v=|\/)([a-zA-Z0-9_-]{11})`)
+	match := re.FindStringSubmatch(link)
+	if len(match) > 1 {
+		return match[1]
 	}
 	return ""
 }

@@ -1,1 +1,61 @@
 .aider*
+# ---- General ----
+.DS_Store
+*.log
+*.env
+*.local
+.env.*
+.vscode/
+.idea/
+
+# ---- Node (React frontend) ----
+node_modules/
+dist/
+build/
+*.tsbuildinfo
+*.cache/
+.npm/
+.yarn/
+.next/
+out/
+coverage/
+package-lock.json
+yarn.lock
+
+# ---- React dev artifacts ----
+*.env.local
+*.env.development.local
+*.env.test.local
+*.env.production.local
+
+# ---- Go (backend) ----
+# Binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Output of go build / go install
+bin/
+vendor/
+tmp/
+*.mod
+*.sum
+
+# GoLand / JetBrains IDEs
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# ---- Misc ----
+*.sqlite
+*.db
+*.bak
+*.log
+*.pid
+*.tmp
+*.swp
