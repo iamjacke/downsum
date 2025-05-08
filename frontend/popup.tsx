@@ -21,6 +21,9 @@ import {
 import { DropdownMenuSeparator } from "@radix-ui/react-dropdown-menu";
 import { API_HOST, INITIAL_DATE } from "@/constants";
 import { cn, extractYouTubeVideoId } from "@/lib/utils";
+import { fetchWithTimeout } from "@/lib/utils";
+import { FETCH_TIMEOUT_MS } from "@/constants";
+import { CSSTransition } from "react-transition-group";
 
 type SubtitleFormat = "txt" | "srt";
 
@@ -28,10 +31,21 @@ type SubtitleData = {
   videoId: string;
   title?: string;
   url: string;
+  authorUrl?: string;
   createdAt?: string;
 };
 
 export const Popup = () => {
+  const [errorMessage, setErrorMessage] = useState("");
+  useEffect(() => {
+    if (errorMessage) {
+      const timer = setTimeout(() => {
+        setErrorMessage("");
+      }, 3000);
+      return () => clearTimeout(timer);
+    }
+  }, [errorMessage]);
+
   const [search, setSearch] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [subtitles, setSubtitles] = useState<SubtitleData[]>([]);
@@ -42,6 +56,7 @@ export const Popup = () => {
   const [sortDirection, setSortDirection] = useState<"asc" | "desc">("desc");
   const inputRef = useRef<HTMLInputElement>(null);
   const [isPending, startTransition] = useTransition();
+  const nodeRef = useRef(null);
 
   const isValidYoutubeURL = (value: string) =>
     /(?:https?:\/\/)?(?:www\.)?(?:youtube\.com\/(?:watch\?(.*&)?v=|v\/|embed\/|shorts\/|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/.test(
@@ -72,15 +87,30 @@ export const Popup = () => {
     if (!videoId || subtitles.find((s) => s.videoId === videoId)) return;
 
     setIsLoading(true);
-    const res = await fetch(
-      `${API_HOST}/api/v1/fetch/${encodeURIComponent(search)}`
-    );
-    const data = await res.json();
-    if (res.ok) {
+    setErrorMessage(""); // Очистить предыдущее сообщение об ошибке
+    try {
+      const res = await fetchWithTimeout(
+        `${API_HOST}/api/v1/fetch/${encodeURIComponent(search)}`,
+        {},
+        FETCH_TIMEOUT_MS
+      );
+      if (!res.ok) {
+        throw new Error(`HTTP error! status: ${res.status}`);
+      }
+      const data = await res.json();
       setSubtitles((prev) => [data, ...prev]);
+    } catch (error) {
+      if (error.name === "AbortError") {
+        console.error("⏱️ Запрос прерван из-за превышения таймаута");
+        setErrorMessage("⏱️ Запрос прерван из-за превышения таймаута");
+      } else {
+        console.error("❌ Произошла ошибка при выполнении запроса:", error);
+        setErrorMessage("❌ Произошла ошибка при выполнении запроса");
+      }
+    } finally {
+      setIsLoading(false);
+      setSearch("");
     }
-    setIsLoading(false);
-    setSearch("");
   };
 
   const handleDelete = (id: string) => {
@@ -178,68 +208,82 @@ export const Popup = () => {
 
         <div className="px-4 pb-4 space-y-3">
           <div className="flex justify-between items-center text-sm text-muted-foreground">
-            <span>Найдено: {sorted.length}</span>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="hover:bg-transparent ring-0 ring-offset-0 focus:outline-none focus:ring-0 focus:ring-offset-0"
-                >
-                  {sortMode === "date" ? (
-                    sortDirection === "asc" ? (
-                      <CalendarDays className="w-4 h-4 text-primary rotate-180 transition-transform" />
+            {!errorMessage && sorted.length > 0 && (
+              <span>Найдено: {sorted.length}</span>
+            )}
+            <CSSTransition
+              in={!!errorMessage}
+              timeout={300}
+              classNames="fade"
+              unmountOnExit
+              nodeRef={nodeRef}
+            >
+              <span ref={nodeRef} className="text-red-500">
+                {errorMessage}
+              </span>
+            </CSSTransition>
+            {sorted.length > 0 && (
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="hover:bg-transparent ring-0 ring-offset-0 focus:outline-none focus:ring-0 focus:ring-offset-0"
+                  >
+                    {sortMode === "date" ? (
+                      sortDirection === "asc" ? (
+                        <CalendarDays className="w-4 h-4 text-primary rotate-180 transition-transform" />
+                      ) : (
+                        <CalendarDays className="w-4 h-4 text-primary transition-transform" />
+                      )
+                    ) : sortDirection === "asc" ? (
+                      <Text className="w-4 h-4 text-primary rotate-180 transition-transform" />
                     ) : (
-                      <CalendarDays className="w-4 h-4 text-primary transition-transform" />
-                    )
-                  ) : sortDirection === "asc" ? (
-                    <Text className="w-4 h-4 text-primary rotate-180 transition-transform" />
-                  ) : (
-                    <Text className="w-4 h-4 text-primary transition-transform" />
-                  )}
-                </Button>
-              </DropdownMenuTrigger>
-
-              <DropdownMenuContent className="bg-background border border-border p-1 rounded z-30 shadow-md min-w-[160px] text-sm">
-                <DropdownMenuItem
-                  onSelect={() => setSortMode("date")}
-                  className={cn(
-                    "flex items-center gap-2 px-2 py-1.5 rounded-md cursor-pointer",
-                    sortMode === "date" && "text-muted-foreground"
-                  )}
-                >
-                  <CalendarDays className="w-4 h-4" /> По дате
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  onSelect={() => setSortMode("alpha")}
-                  className={cn(
-                    "flex items-center gap-2 px-2 py-1.5 rounded-md cursor-pointer",
-                    sortMode === "alpha" && "text-muted-foreground"
-                  )}
-                >
-                  <Text className="w-4 h-4" /> По алфавиту
-                </DropdownMenuItem>
-                <DropdownMenuSeparator className="my-1 h-px bg-border" />
-                <DropdownMenuItem
-                  onSelect={() => setSortDirection("desc")}
-                  className={cn(
-                    "flex items-center gap-2 px-2 py-1.5 rounded-md cursor-pointer",
-                    sortDirection === "desc" && "text-muted-foreground"
-                  )}
-                >
-                  <ChevronDown className="w-4 h-4" /> Сначала новые
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  onSelect={() => setSortDirection("asc")}
-                  className={cn(
-                    "flex items-center gap-2 px-2 py-1.5 rounded-md cursor-pointer",
-                    sortDirection === "asc" && "text-muted-foreground"
-                  )}
-                >
-                  <ChevronUp className="w-4 h-4" /> Сначала старые
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
+                      <Text className="w-4 h-4 text-primary transition-transform" />
+                    )}
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent className="bg-background border border-border p-1 rounded z-30 shadow-md min-w-[160px] text-sm">
+                  <DropdownMenuItem
+                    onSelect={() => setSortMode("date")}
+                    className={cn(
+                      "flex items-center gap-2 px-2 py-1.5 rounded-md cursor-pointer",
+                      sortMode === "date" && "text-muted-foreground"
+                    )}
+                  >
+                    <CalendarDays className="w-4 h-4" /> По дате
+                  </DropdownMenuItem>
+                  <DropdownMenuItem
+                    onSelect={() => setSortMode("alpha")}
+                    className={cn(
+                      "flex items-center gap-2 px-2 py-1.5 rounded-md cursor-pointer",
+                      sortMode === "alpha" && "text-muted-foreground"
+                    )}
+                  >
+                    <Text className="w-4 h-4" /> По алфавиту
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator className="my-1 h-px bg-border" />
+                  <DropdownMenuItem
+                    onSelect={() => setSortDirection("desc")}
+                    className={cn(
+                      "flex items-center gap-2 px-2 py-1.5 rounded-md cursor-pointer",
+                      sortDirection === "desc" && "text-muted-foreground"
+                    )}
+                  >
+                    <ChevronDown className="w-4 h-4" /> Сначала новые
+                  </DropdownMenuItem>
+                  <DropdownMenuItem
+                    onSelect={() => setSortDirection("asc")}
+                    className={cn(
+                      "flex items-center gap-2 px-2 py-1.5 rounded-md cursor-pointer",
+                      sortDirection === "asc" && "text-muted-foreground"
+                    )}
+                  >
+                    <ChevronUp className="w-4 h-4" /> Сначала старые
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            )}
           </div>
 
           {sorted.map((video) => (

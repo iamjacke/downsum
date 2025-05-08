@@ -1,0 +1,1129 @@
+1
+00:00:00,110 --> 00:00:03,300
+- Today, we're gonna find out
+if your startup idea is good
+
+2
+00:00:03,300 --> 00:00:04,660
+or maybe even great.
+
+3
+00:00:04,660 --> 00:00:07,160
+I will show you a system
+that will let you evaluate
+
+4
+00:00:07,160 --> 00:00:10,510
+any startup idea in
+less than five minutes.
+
+5
+00:00:10,510 --> 00:00:12,910
+Anyone can use the system
+and it will tell you
+
+6
+00:00:12,910 --> 00:00:17,380
+if your startup idea
+is great or less great.
+
+7
+00:00:17,380 --> 00:00:18,380
+This is Raw Startup.
+
+8
+00:00:20,550 --> 00:00:21,610
+I'm the founder of Vivino,
+
+9
+00:00:21,610 --> 00:00:24,150
+the world's largest wine app and community
+
+10
+00:00:24,150 --> 00:00:27,650
+with over 50 million
+users around the world.
+
+11
+00:00:27,650 --> 00:00:31,000
+I see and evaluate
+hundreds of startup ideas
+
+12
+00:00:31,000 --> 00:00:32,190
+every single year.
+
+13
+00:00:32,190 --> 00:00:34,210
+We'll use five simple factors.
+
+14
+00:00:34,210 --> 00:00:36,220
+You will answer five simple questions
+
+15
+00:00:36,220 --> 00:00:38,020
+and in less than five minutes,
+
+16
+00:00:38,020 --> 00:00:41,900
+we'll see if your idea is
+good or maybe not so good.
+
+17
+00:00:41,900 --> 00:00:43,610
+After this simple exercise,
+
+18
+00:00:43,610 --> 00:00:45,880
+you'll get an actual score that tells you
+
+19
+00:00:45,880 --> 00:00:49,130
+how good your startup idea actually is.
+
+20
+00:00:49,130 --> 00:00:51,660
+Building a startup is a lot of work.
+
+21
+00:00:51,660 --> 00:00:53,690
+Yes. Years of hard work.
+
+22
+00:00:53,690 --> 00:00:56,720
+So, you might as well
+start with a great idea.
+
+23
+00:00:56,720 --> 00:01:00,540
+This is about startups,
+fundable and scalable startups.
+
+24
+00:01:00,540 --> 00:01:02,240
+If you run a regular business,
+
+25
+00:01:02,240 --> 00:01:04,550
+like a lifestyle business
+or something like that,
+
+26
+00:01:04,550 --> 00:01:07,450
+you can still do fine
+without passing this test.
+
+27
+00:01:07,450 --> 00:01:09,120
+The reason why I think this is important
+
+28
+00:01:09,120 --> 00:01:11,870
+is because you should
+really test multiple ideas
+
+29
+00:01:11,870 --> 00:01:13,690
+before you start building.
+
+30
+00:01:13,690 --> 00:01:16,340
+Test a few ideas on a test like this,
+
+31
+00:01:16,340 --> 00:01:17,720
+then you start building.
+
+32
+00:01:17,720 --> 00:01:21,330
+In the end, it's all about
+execution and building stuff.
+
+33
+00:01:21,330 --> 00:01:24,760
+This is something you do early,
+before you start building.
+
+34
+00:01:24,760 --> 00:01:26,150
+As soon as you start building,
+
+35
+00:01:26,150 --> 00:01:28,210
+other things become more important.
+
+36
+00:01:28,210 --> 00:01:30,010
+This is more of a test to really see
+
+37
+00:01:30,010 --> 00:01:31,510
+if you wanna get started building.
+
+38
+00:01:31,510 --> 00:01:33,360
+Although it comes down to execution,
+
+39
+00:01:33,360 --> 00:01:36,740
+you would rather execute
+with a great idea.
+
+40
+00:01:36,740 --> 00:01:39,510
+It is much easier to swim with the stream
+
+41
+00:01:39,510 --> 00:01:41,670
+than it is to swim against the stream.
+
+42
+00:01:41,670 --> 00:01:44,570
+Now, let's get going and test
+that billion dollar idea.
+
+43
+00:01:44,570 --> 00:01:47,870
+There are five factors and
+one question for each factor.
+
+44
+00:01:47,870 --> 00:01:50,930
+Each question you give a
+score of one, two or three.
+
+45
+00:01:50,930 --> 00:01:53,350
+I'll tell you exactly how
+to answer the questions.
+
+46
+00:01:53,350 --> 00:01:54,910
+Okay, let's get going.
+
+47
+00:01:54,910 --> 00:01:56,840
+We're gonna look at product,
+
+48
+00:01:56,840 --> 00:01:57,910
+acquisition,
+
+49
+00:01:57,910 --> 00:01:58,749
+market,
+
+50
+00:01:58,749 --> 00:01:59,950
+defendability
+
+51
+00:01:59,950 --> 00:02:01,130
+and buildability.
+
+52
+00:02:01,130 --> 00:02:02,500
+Important note here.
+
+53
+00:02:02,500 --> 00:02:04,550
+Don't lie to yourself
+when you do the scoring.
+
+54
+00:02:04,550 --> 00:02:05,950
+Be very truthful.
+
+55
+00:02:05,950 --> 00:02:08,060
+Be pessimistic rather than optimistic
+
+56
+00:02:08,060 --> 00:02:09,540
+when you do the scoring.
+
+57
+00:02:09,540 --> 00:02:11,120
+And yes, you heard me.
+
+58
+00:02:11,120 --> 00:02:13,890
+The big optimist said be pessimistic.
+
+59
+00:02:13,890 --> 00:02:14,750
+That's a weird one.
+
+60
+00:02:14,750 --> 00:02:17,790
+Being optimistic here is a
+really short term strategy.
+
+61
+00:02:17,790 --> 00:02:19,350
+You will celebrate for three minutes
+
+62
+00:02:19,350 --> 00:02:21,410
+you came up with this amazing idea.
+
+63
+00:02:21,410 --> 00:02:24,660
+In reality, you'll pay
+back over the next 10 years
+
+64
+00:02:24,660 --> 00:02:26,460
+because the idea was horrible.
+
+65
+00:02:26,460 --> 00:02:30,340
+So, be pessimistic here and
+quickly move on to the next idea
+
+66
+00:02:30,340 --> 00:02:32,200
+if this one isn't good enough.
+
+67
+00:02:32,200 --> 00:02:33,997
+We start with a product,
+and the question is,
+
+68
+00:02:33,997 --> 00:02:36,250
+"How likely is it that
+you can build a product
+
+69
+00:02:36,250 --> 00:02:37,790
+that is 10 times better
+
+70
+00:02:37,790 --> 00:02:40,270
+than the existing way of doing things?
+
+71
+00:02:40,270 --> 00:02:42,460
+If it's unlikely, give it a zero.
+
+72
+00:02:42,460 --> 00:02:45,780
+Yes, if the product comes
+out perfect. Give it a one.
+
+73
+00:02:45,780 --> 00:02:49,660
+Yes, there's at least a 50/50
+chance of that. Give it a two.
+
+74
+00:02:49,660 --> 00:02:52,040
+Yes, for sure. Give it a three.
+
+75
+00:02:52,040 --> 00:02:54,280
+The zero is a disqualifier.
+
+76
+00:02:54,280 --> 00:02:57,260
+If you can't build something
+that is 10 times better
+
+77
+00:02:57,260 --> 00:02:59,200
+than the way of doing things now,
+
+78
+00:02:59,200 --> 00:03:02,000
+it probably isn't a good startup idea.
+
+79
+00:03:02,000 --> 00:03:03,650
+Peter Thiel came up with this concept
+
+80
+00:03:03,650 --> 00:03:06,420
+in his book from "Zero to One."
+
+81
+00:03:06,420 --> 00:03:08,430
+I really like the idea.
+
+82
+00:03:08,430 --> 00:03:12,280
+The thing is it's very, very
+hard to change people's habits.
+
+83
+00:03:12,280 --> 00:03:15,020
+So, if the product isn't a lot better,
+
+84
+00:03:15,020 --> 00:03:17,250
+people won't change their habits.
+
+85
+00:03:17,250 --> 00:03:19,820
+So, start by answering how likely is it
+
+86
+00:03:19,820 --> 00:03:22,870
+that you can build a product
+that's 10 times better
+
+87
+00:03:22,870 --> 00:03:25,180
+than the existing way of doing things.
+
+88
+00:03:25,180 --> 00:03:26,780
+Now, let's look at acquisition.
+
+89
+00:03:26,780 --> 00:03:30,610
+Can you find and market to
+the users of this product?
+
+90
+00:03:30,610 --> 00:03:32,860
+If the answer is no, it's a zero.
+
+91
+00:03:32,860 --> 00:03:34,440
+Yes, users can be found
+
+92
+00:03:34,440 --> 00:03:38,180
+and paid marketing will
+probably work. Give it a one.
+
+93
+00:03:38,180 --> 00:03:40,040
+Yes, not a viral product,
+
+94
+00:03:40,040 --> 00:03:43,440
+but will have some word of
+mouth growth. Give it a two.
+
+95
+00:03:43,440 --> 00:03:46,690
+Yes, the product is
+very viral in its nature
+
+96
+00:03:46,690 --> 00:03:50,000
+and it will find users
+automatically. Give it a three.
+
+97
+00:03:50,000 --> 00:03:52,810
+And again, the zero is a disqualifier.
+
+98
+00:03:52,810 --> 00:03:55,620
+If you can't find the users
+that will use this product,
+
+99
+00:03:55,620 --> 00:03:58,260
+it's gonna be very, very
+difficult to launch.
+
+100
+00:03:58,260 --> 00:04:01,580
+The best products are viral
+and find their own users.
+
+101
+00:04:01,580 --> 00:04:04,510
+In that case, give it a
+three, but that's very rare.
+
+102
+00:04:04,510 --> 00:04:07,130
+Give it a one if the
+only way to find users
+
+103
+00:04:07,130 --> 00:04:08,580
+is paid marketing,
+
+104
+00:04:08,580 --> 00:04:11,550
+and give it a two if
+it's somewhere in between
+
+105
+00:04:11,550 --> 00:04:14,820
+with some word of mouth and
+maybe not exactly viral.
+
+106
+00:04:14,820 --> 00:04:15,930
+Next is the market.
+
+107
+00:04:15,930 --> 00:04:19,160
+And we ask, "Is the
+market big and growing?"
+
+108
+00:04:19,160 --> 00:04:22,350
+If the market is not big and
+not growing, give it a zero.
+
+109
+00:04:22,350 --> 00:04:24,940
+If you're unsure of the
+market size and growth,
+
+110
+00:04:24,940 --> 00:04:25,950
+give it a one.
+
+111
+00:04:25,950 --> 00:04:29,350
+If the market is either big
+or growing, give it a two.
+
+112
+00:04:29,350 --> 00:04:32,240
+If the market is big and
+growing, give it a three.
+
+113
+00:04:32,240 --> 00:04:34,060
+First and important advice,
+
+114
+00:04:34,060 --> 00:04:36,870
+don't solve a big problem
+in a small market.
+
+115
+00:04:36,870 --> 00:04:38,470
+You'll never get your money back.
+
+116
+00:04:38,470 --> 00:04:41,800
+With a big and growing market,
+you give it a clear three.
+
+117
+00:04:41,800 --> 00:04:44,680
+If either it's growing
+or is big, give it a two.
+
+118
+00:04:44,680 --> 00:04:46,600
+If you're unsure, give it a one.
+
+119
+00:04:46,600 --> 00:04:48,600
+I would not build a startup for a market
+
+120
+00:04:48,600 --> 00:04:51,710
+that's small and not
+growing. That's a zero.
+
+121
+00:04:51,710 --> 00:04:54,297
+Next is defendability, ask,
+
+122
+00:04:54,297 --> 00:04:56,150
+"When the product gets
+traction, will the product
+
+123
+00:04:56,150 --> 00:04:59,010
+have unique features
+that are hard to copy?"
+
+124
+00:04:59,010 --> 00:05:01,970
+No, anyone can copy it
+easily. Give it a zero.
+
+125
+00:05:01,970 --> 00:05:04,200
+We have a headstart. Give it a one.
+
+126
+00:05:04,200 --> 00:05:06,040
+It will take a long time to copy,
+
+127
+00:05:06,040 --> 00:05:08,240
+but it's possible. Give it a two.
+
+128
+00:05:08,240 --> 00:05:11,380
+Yes, it's very hard to
+copy. Give it a three.
+
+129
+00:05:11,380 --> 00:05:14,320
+Investing in and figuring
+out how to build a product
+
+130
+00:05:14,320 --> 00:05:17,620
+that anyone can copy
+right after is no fun.
+
+131
+00:05:17,620 --> 00:05:21,200
+Investors are usually not
+willing to invest in products
+
+132
+00:05:21,200 --> 00:05:22,670
+that can be easily copied.
+
+133
+00:05:22,670 --> 00:05:25,540
+You have to build something
+that gives you a headstart
+
+134
+00:05:25,540 --> 00:05:27,460
+or else nobody will invest in you.
+
+135
+00:05:27,460 --> 00:05:30,300
+It's much, much easier to
+raise money for a startup
+
+136
+00:05:30,300 --> 00:05:31,450
+that's defendable.
+
+137
+00:05:31,450 --> 00:05:33,210
+Vivino is a good example of a three.
+
+138
+00:05:33,210 --> 00:05:36,000
+Now the product's up and
+running with 50 million users,
+
+139
+00:05:36,000 --> 00:05:39,280
+it's really, really hard
+to copy all the data
+
+140
+00:05:39,280 --> 00:05:41,620
+and information we have about the wine.
+
+141
+00:05:41,620 --> 00:05:43,530
+Vivino is very, very defendable.
+
+142
+00:05:43,530 --> 00:05:45,170
+Most products are not like that.
+
+143
+00:05:45,170 --> 00:05:48,040
+They will just get a one or
+a two with a good headstart.
+
+144
+00:05:48,040 --> 00:05:50,417
+Next is the buildability, ask,
+
+145
+00:05:50,417 --> 00:05:52,900
+"Can you get the team,
+knowledge and capital
+
+146
+00:05:52,900 --> 00:05:54,200
+to build this product?"
+
+147
+00:05:54,200 --> 00:05:56,440
+We will not get it and
+it will be hard to get.
+
+148
+00:05:56,440 --> 00:05:57,600
+Give it a zero.
+
+149
+00:05:57,600 --> 00:05:59,210
+It will be possible to get the resources
+
+150
+00:05:59,210 --> 00:06:01,290
+needed to build this. Give it a one.
+
+151
+00:06:01,290 --> 00:06:04,330
+We have most of what's needed
+and can probably get the rest.
+
+152
+00:06:04,330 --> 00:06:05,610
+Give it a two.
+
+153
+00:06:05,610 --> 00:06:08,830
+We have everything and ready
+to go. Give it a three.
+
+154
+00:06:08,830 --> 00:06:10,840
+There is no point in having an idea
+
+155
+00:06:10,840 --> 00:06:14,120
+that you can't do anything
+about, that you can't build.
+
+156
+00:06:14,120 --> 00:06:15,660
+I mean, having a flying car
+
+157
+00:06:15,660 --> 00:06:18,040
+that will take you anywhere
+in the world in three seconds
+
+158
+00:06:18,040 --> 00:06:19,270
+would be amazing.
+
+159
+00:06:19,270 --> 00:06:21,750
+Great idea, but you can't
+really build it, can you?
+
+160
+00:06:21,750 --> 00:06:23,460
+A three is when you have the team,
+
+161
+00:06:23,460 --> 00:06:26,410
+the money and the resources
+to start building.
+
+162
+00:06:26,410 --> 00:06:29,730
+This is rare unless you're
+already in the business.
+
+163
+00:06:29,730 --> 00:06:33,160
+A zero is a disqualifier when
+you can't get the resources
+
+164
+00:06:33,160 --> 00:06:34,240
+to start building.
+
+165
+00:06:34,240 --> 00:06:36,130
+No point in working on that idea.
+
+166
+00:06:36,130 --> 00:06:38,360
+Now, let's put it all
+together and get a score.
+
+167
+00:06:38,360 --> 00:06:40,960
+Let's start with the
+math. It's pretty simple.
+
+168
+00:06:40,960 --> 00:06:43,500
+You just multiply all these
+scores with each other.
+
+169
+00:06:43,500 --> 00:06:47,013
+You multiply product, acquisition,
+market, defendability,
+
+170
+00:06:47,013 --> 00:06:50,160
+buildability and you have
+a startup idea score.
+
+171
+00:06:50,160 --> 00:06:53,490
+Although the highest
+possible score is 243,
+
+172
+00:06:53,490 --> 00:06:56,700
+most scores are between 1 and 100.
+
+173
+00:06:56,700 --> 00:06:58,830
+We'll get to what that
+means in just a minute.
+
+174
+00:06:58,830 --> 00:07:01,440
+You can use a calculator or
+just build a simple Google sheet
+
+175
+00:07:01,440 --> 00:07:02,273
+like I've done.
+
+176
+00:07:02,273 --> 00:07:03,110
+Okay. Let's do a test.
+
+177
+00:07:03,110 --> 00:07:05,670
+Let's do Vivino over the next 60 seconds.
+
+178
+00:07:05,670 --> 00:07:07,660
+How likely is it that
+you can build a product
+
+179
+00:07:07,660 --> 00:07:09,080
+that is 10 times better
+
+180
+00:07:09,080 --> 00:07:11,520
+than the existing way of doing things?
+
+181
+00:07:11,520 --> 00:07:14,750
+I'd say a two, there's at
+least a 50/50 chance of that.
+
+182
+00:07:14,750 --> 00:07:17,480
+Can you find and market to
+the users of this product?
+
+183
+00:07:17,480 --> 00:07:20,260
+Again, I'd give it a
+two, not a viral product,
+
+184
+00:07:20,260 --> 00:07:21,860
+but we'll have some word of mouth.
+
+185
+00:07:21,860 --> 00:07:23,810
+I'd say we didn't know this at the time,
+
+186
+00:07:23,810 --> 00:07:25,510
+but this is probably a three.
+
+187
+00:07:25,510 --> 00:07:27,480
+It is a semi-viral product
+
+188
+00:07:27,480 --> 00:07:30,570
+with 20,000 people
+still installing the app
+
+189
+00:07:30,570 --> 00:07:31,670
+every single day.
+
+190
+00:07:31,670 --> 00:07:34,600
+And the market, is the
+market big and growing?
+
+191
+00:07:34,600 --> 00:07:36,520
+In this case, we give it a two.
+
+192
+00:07:36,520 --> 00:07:38,450
+The market is definitely big.
+
+193
+00:07:38,450 --> 00:07:40,360
+The growth is a little bit up and down.
+
+194
+00:07:40,360 --> 00:07:41,720
+And defendability.
+
+195
+00:07:41,720 --> 00:07:43,910
+When the product gets
+traction, will the product
+
+196
+00:07:43,910 --> 00:07:46,740
+have unique features
+that are hard to copy?
+
+197
+00:07:46,740 --> 00:07:49,150
+And this is a clear three. Yes.
+
+198
+00:07:49,150 --> 00:07:51,970
+When you have millions of
+millions of data points
+
+199
+00:07:51,970 --> 00:07:55,330
+on every single wine,
+that's very hard to get.
+
+200
+00:07:55,330 --> 00:07:56,830
+It's hard to copy.
+
+201
+00:07:56,830 --> 00:07:57,970
+That's a clear three.
+
+202
+00:07:57,970 --> 00:07:59,580
+And finally, buildability.
+
+203
+00:07:59,580 --> 00:08:02,090
+Can you get the team,
+knowledge and capital
+
+204
+00:08:02,090 --> 00:08:03,590
+to actually build this product?
+
+205
+00:08:03,590 --> 00:08:05,540
+I would go a little bit low on this one.
+
+206
+00:08:05,540 --> 00:08:07,890
+This was really, really
+tricky to get started.
+
+207
+00:08:07,890 --> 00:08:09,810
+We weren't sure we will
+be able to do this.
+
+208
+00:08:09,810 --> 00:08:10,970
+So, we give it a one.
+
+209
+00:08:10,970 --> 00:08:13,600
+Now, to the fun part. Let's
+see what the score is.
+
+210
+00:08:13,600 --> 00:08:16,320
+We multiply the numbers and we get a 24.
+
+211
+00:08:16,320 --> 00:08:17,890
+Now, what does that mean?
+
+212
+00:08:17,890 --> 00:08:20,360
+24 is good. Not amazing.
+
+213
+00:08:20,360 --> 00:08:22,490
+In our case, it turned
+out to be good enough.
+
+214
+00:08:22,490 --> 00:08:24,600
+Okay. Let's have a look
+at what these scores mean.
+
+215
+00:08:24,600 --> 00:08:26,460
+Under 10. I would not do it.
+
+216
+00:08:26,460 --> 00:08:28,100
+This will be an uphill battle.
+
+217
+00:08:28,100 --> 00:08:29,820
+Between 10 and 20.
+
+218
+00:08:29,820 --> 00:08:31,970
+I would think carefully
+whether using the idea.
+
+219
+00:08:31,970 --> 00:08:33,540
+Probably not a great idea,
+
+220
+00:08:33,540 --> 00:08:37,090
+but maybe you can improve on
+the idea and get it over 20.
+
+221
+00:08:37,090 --> 00:08:38,670
+Over 20. You're probably okay.
+
+222
+00:08:38,670 --> 00:08:40,410
+Still the higher, the better.
+
+223
+00:08:40,410 --> 00:08:42,380
+Now, let's try to look
+at a few known companies.
+
+224
+00:08:42,380 --> 00:08:44,170
+See how they come out really fast.
+
+225
+00:08:44,170 --> 00:08:47,250
+Facebook, 162. Wow.
+
+226
+00:08:47,250 --> 00:08:49,677
+Uber, 24. Not bad.
+
+227
+00:08:49,677 --> 00:08:51,190
+WeWork, 6.
+
+228
+00:08:51,190 --> 00:08:52,360
+Yeah, kind of makes sense.
+
+229
+00:08:52,360 --> 00:08:54,290
+DoorDash, 18.
+
+230
+00:08:54,290 --> 00:08:57,670
+Maybe not a great idea, but
+they executed incredibly well.
+
+231
+00:08:57,670 --> 00:09:00,750
+Plus 100. You have a fantastic idea.
+
+232
+00:09:00,750 --> 00:09:03,210
+They are rare so don't expect to see that.
+
+233
+00:09:03,210 --> 00:09:05,240
+So, please test this with your own idea.
+
+234
+00:09:05,240 --> 00:09:07,150
+Put the results in the comments
+
+235
+00:09:07,150 --> 00:09:08,710
+and let's see what comes out.
+
+236
+00:09:08,710 --> 00:09:11,950
+Feel free to challenge the
+system, try other companies.
+
+237
+00:09:11,950 --> 00:09:13,880
+Put it all in the comments
+and I will comment on it.
+
+238
+00:09:13,880 --> 00:09:15,630
+Finally, a couple of tips here.
+
+239
+00:09:15,630 --> 00:09:17,970
+Sometimes you can adjust
+the idea a little bit,
+
+240
+00:09:17,970 --> 00:09:19,570
+so you get a much higher score.
+
+241
+00:09:19,570 --> 00:09:21,440
+So, try and optimize the idea.
+
+242
+00:09:21,440 --> 00:09:24,430
+Always remember that in the
+end, it's about execution.
+
+243
+00:09:24,430 --> 00:09:26,240
+It doesn't matter how good your idea is,
+
+244
+00:09:26,240 --> 00:09:27,500
+if you can't execute.
+
+245
+00:09:27,500 --> 00:09:31,150
+You're much more likely to
+succeed with a poor startup idea
+
+246
+00:09:31,150 --> 00:09:32,800
+and great execution
+
+247
+00:09:32,800 --> 00:09:35,720
+than a great idea and poor execution.
+
+248
+00:09:35,720 --> 00:09:38,600
+A low score doesn't mean
+you shouldn't do it at all.
+
+249
+00:09:38,600 --> 00:09:40,260
+It just means it'll be harder.
+
+250
+00:09:40,260 --> 00:09:41,900
+If you want more content just like this,
+
+251
+00:09:41,900 --> 00:09:44,690
+please consider pressing
+like and subscribe
+
+252
+00:09:44,690 --> 00:09:47,470
+so you won't miss any
+of the future videos.
+
+253
+00:09:47,470 --> 00:09:49,200
+Thank you very much for watching.
+
+254
+00:09:49,200 --> 00:09:51,591
+Now, stop watching and go build something.
+
+255
+00:09:51,591 --> 00:09:54,174
+(upbeat music)

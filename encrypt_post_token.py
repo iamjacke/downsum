@@ -80,7 +80,7 @@ def main(video_url: str) -> str:
     token = base64.b64encode(outer_json).decode()
     
     # print("\n[📦] Final Encrypted Token:")
-    print(token)
+    # print(token)
 
     return token
 

@@ -1,8 +1,13 @@
 {
-  "videoId": "",
+  "videoId": "p2MeF2Q7nAo",
   "title": "4 вещи, которые ты обязан избегать, чтобы обрести финансовую свободу",
-  "files": null,
-  "createdAt": "2025-05-05T17:05:27Z",
+  "files": [
+    "subtitle.txt",
+    "subtitle.srt"
+  ],
+  "createdAt": "2025-05-08T17:00:17Z",
   "author": "Соколовский | Мысли Вслух",
+  "authorUrl": "https://www.youtube.com/@AlexSokolovskiy",
+  "url": "https://www.youtube.com/watch?v=p2MeF2Q7nAo",
   "thumbnail": "https://i.ytimg.com/vi/p2MeF2Q7nAo/hqdefault.jpg"
 }

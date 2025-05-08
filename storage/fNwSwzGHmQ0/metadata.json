@@ -1,8 +1,13 @@
 {
-  "videoId": "",
+  "videoId": "fNwSwzGHmQ0",
   "title": "Stream: Как начать продукт с нуля",
-  "files": null,
-  "createdAt": "2025-05-05T17:05:27Z",
+  "files": [
+    "subtitle.txt",
+    "subtitle.srt"
+  ],
+  "createdAt": "2025-05-08T17:00:15Z",
   "author": "Egor Malkevich",
+  "authorUrl": "https://www.youtube.com/@yamalkevich",
+  "url": "https://www.youtube.com/watch?v=fNwSwzGHmQ0",
   "thumbnail": "https://i.ytimg.com/vi/fNwSwzGHmQ0/hqdefault.jpg"
 }

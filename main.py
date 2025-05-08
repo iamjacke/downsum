@@ -27,7 +27,7 @@ def save_subtitle_file(video_id: str, ext: str, content: str):
     file_path = os.path.join(dir_path, f"subtitle.{ext}")
     with open(file_path, "w", encoding="utf-8") as f:
         f.write(content)
-    logger.info(f"Saved to {file_path}")
+    # logger.info(f"Saved to {file_path}")
     return file_path
 
 def download_subtitle(title: str, token: str, video_id: str):
@@ -42,8 +42,8 @@ def download_subtitle(title: str, token: str, video_id: str):
         if response.status_code == 200:
             path = save_subtitle_file(video_id, ext, response.text)
             results[ext] = path
-        else:
-            logger.error(f"Failed to download .{ext} subtitles: HTTP {response.status_code}")
+        # else:
+        #    logger.error(f"Failed to download .{ext} subtitles: HTTP {response.status_code}")
     return results
 
 def execute_downsub_request(url: str, output_type: str = None):
@@ -52,21 +52,15 @@ def execute_downsub_request(url: str, output_type: str = None):
         logger.error("Failed to extract video ID.")
         return
 
-    dir_path = os.path.join("storage", video_id)
-    subtitle_files = {
-        ext: os.path.join(dir_path, f"subtitle.{ext}")
-        for ext in ["txt", "srt"]
-    }
+    # dir_path = os.path.join("storage", video_id)
+    # subtitle_files = {
+        # ext: os.path.join(dir_path, f"subtitle.{ext}")
+        # for ext in ["txt", "srt"]
+    # }# 
 
-    if output_type and os.path.exists(subtitle_files.get(output_type, "")):
-        with open(subtitle_files[output_type], "r", encoding="utf-8") as f:
-            print("\n[📄 Content]:")
-            print(f.read())
-        return
-
-    if os.path.exists(subtitle_files["txt"]) and os.path.exists(subtitle_files["srt"]):
-        logger.info("Subtitles already downloaded. Use --type to read specific file.")
-        return
+    # if os.path.exists(subtitle_files["txt"]) and os.path.exists(subtitle_files["srt"]):
+        # logger.info("Subtitles already downloaded. Use --type to read specific file.")
+        # return
 
     logger.info(f"Encrypting token for: {url}")
     token = call_encrypt_post_token(url)
@@ -81,7 +75,7 @@ def execute_downsub_request(url: str, output_type: str = None):
         response_data = response.json()
     except requests.JSONDecodeError:
         logger.error("Failed to parse JSON response.")
-        print(response.text)
+        # print(response.text)
         return
 
     if response_data.get('state') == 0:
@@ -97,7 +91,8 @@ def execute_downsub_request(url: str, output_type: str = None):
 
     subtitle_token = subtitles[0].get("url")
     if subtitle_token:
-        download_subtitle(title, subtitle_token, video_id)
+        # download_subtitle(title, subtitle_token, video_id)
+        print(json.dumps({"title": title, "token": subtitle_token}))
     else:
         logger.error("Subtitle token not found.")
 

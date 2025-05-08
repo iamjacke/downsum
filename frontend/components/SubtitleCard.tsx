@@ -20,11 +20,13 @@ export const SubtitleCard = ({ video, onOpen, onDelete }: Props) => {
     >
       <div className="flex items-start gap-3">
         {video.thumbnail && (
-          <img
-            src={video.thumbnail}
-            alt="Thumbnail"
-            className="w-16 h-10 object-cover rounded"
-          />
+          <a href={video.url} target="_blank" rel="noopener noreferrer">
+            <img
+              src={video.thumbnail}
+              alt="Thumbnail"
+              className="w-16 h-10 object-cover rounded"
+            />
+          </a>
         )}
         <div className="flex-1 min-w-0">
           {video.title ? (
@@ -42,7 +44,14 @@ export const SubtitleCard = ({ video, onOpen, onDelete }: Props) => {
             </span>
           )}
           {video.author && (
-            <p className="text-xs text-muted-foreground">{video.author}</p>
+            <p className="text-xs text-muted-foreground">
+<a
+              href={video.authorUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {video.author}
+            </a></p>
           )}
         </div>
 

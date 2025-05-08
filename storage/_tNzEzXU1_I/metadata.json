@@ -1,8 +1,13 @@
 {
-  "videoId": "",
+  "videoId": "_tNzEzXU1_I",
   "title": "the hidden costs of going remote as a software engineer",
-  "files": null,
-  "createdAt": "2025-05-05T17:05:27Z",
+  "files": [
+    "subtitle.txt",
+    "subtitle.srt"
+  ],
+  "createdAt": "2025-05-08T17:00:13Z",
   "author": "Bryan Truong",
+  "authorUrl": "https://www.youtube.com/@bryan_truong",
+  "url": "https://www.youtube.com/watch?v=_tNzEzXU1_I",
   "thumbnail": "https://i.ytimg.com/vi/_tNzEzXU1_I/hqdefault.jpg"
 }

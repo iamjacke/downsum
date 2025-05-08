@@ -1,8 +1,13 @@
 {
-  "videoId": "",
+  "videoId": "qv6QDEPXe_A",
   "title": "OpenAI's UNHINDGED AI Personality (red flags missed!)",
-  "files": null,
-  "createdAt": "2025-05-05T17:05:27Z",
+  "files": [
+    "subtitle.txt",
+    "subtitle.srt"
+  ],
+  "createdAt": "2025-05-08T17:00:17Z",
   "author": "Wes Roth",
+  "authorUrl": "https://www.youtube.com/@WesRoth",
+  "url": "https://www.youtube.com/watch?v=qv6QDEPXe_A",
   "thumbnail": "https://i.ytimg.com/vi/qv6QDEPXe_A/hqdefault.jpg"
 }
