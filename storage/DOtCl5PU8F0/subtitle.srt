@@ -1,0 +1,2655 @@
+1
+00:00:00,030 --> 00:00:04,859
+okay so this is how to evaluate startup
+
+2
+00:00:04,859 --> 00:00:07,529
+ideas and this is actually a new set of
+
+3
+00:00:07,529 --> 00:00:10,769
+content that we've developed based on a
+
+4
+00:00:10,769 --> 00:00:12,960
+lot of feedback that we saw from the
+
+5
+00:00:12,960 --> 00:00:15,179
+last startup school and what we noticed
+
+6
+00:00:15,179 --> 00:00:17,449
+is a lot of people's challenges so last
+
+7
+00:00:17,449 --> 00:00:20,130
+year's curriculum actually had a lot of
+
+8
+00:00:20,130 --> 00:00:21,449
+content that ended up being when we
+
+9
+00:00:21,449 --> 00:00:22,560
+looked at the data for who's
+
+10
+00:00:22,560 --> 00:00:24,269
+participating in startup school was like
+
+11
+00:00:24,269 --> 00:00:25,920
+oh this is much more advanced it's much
+
+12
+00:00:25,920 --> 00:00:28,710
+further along a lot of people for
+
+13
+00:00:28,710 --> 00:00:31,170
+instance like I had no idea or like I
+
+14
+00:00:31,170 --> 00:00:32,910
+have too many ideas that they don't know
+
+15
+00:00:32,910 --> 00:00:35,070
+which one to pursue it was a main reason
+
+16
+00:00:35,070 --> 00:00:36,870
+why a lot of people are only able to
+
+17
+00:00:36,870 --> 00:00:37,950
+work on their startup sometimes
+
+18
+00:00:37,950 --> 00:00:40,290
+part-time yes they might be stuck but
+
+19
+00:00:40,290 --> 00:00:41,579
+that resources but they didn't have
+
+20
+00:00:41,579 --> 00:00:44,309
+conviction they didn't know like oh what
+
+21
+00:00:44,309 --> 00:00:46,649
+would I have to believe in order to say
+
+22
+00:00:46,649 --> 00:00:49,710
+like I want to quit my job this is also
+
+23
+00:00:49,710 --> 00:00:52,230
+a really great sort of skill to sort of
+
+24
+00:00:52,230 --> 00:00:54,719
+have because if you are realizing you
+
+25
+00:00:54,719 --> 00:00:57,329
+need to pivot how do you evaluate if you
+
+26
+00:00:57,329 --> 00:00:59,250
+need to do that and then also if you're
+
+27
+00:00:59,250 --> 00:01:00,600
+pivoting to something else like how do
+
+28
+00:01:00,600 --> 00:01:02,190
+you evaluate whether something is worth
+
+29
+00:01:02,190 --> 00:01:03,750
+going to and if you already have a
+
+30
+00:01:03,750 --> 00:01:06,030
+launch company then you might have
+
+31
+00:01:06,030 --> 00:01:07,020
+problems with like why isn't this
+
+32
+00:01:07,020 --> 00:01:09,500
+growing or how do i improve it and
+
+33
+00:01:09,500 --> 00:01:12,330
+evaluating your startup especially in a
+
+34
+00:01:12,330 --> 00:01:14,760
+way that sort of adventures evaluate
+
+35
+00:01:14,760 --> 00:01:18,030
+startups ideas we find it's going to be
+
+36
+00:01:18,030 --> 00:01:20,700
+really really useful there's just like
+
+37
+00:01:20,700 --> 00:01:24,780
+myth about Y Combinator is that people
+
+38
+00:01:24,780 --> 00:01:27,150
+think YC only funds companies who have
+
+39
+00:01:27,150 --> 00:01:30,119
+tons and tons of traction right that
+
+40
+00:01:30,119 --> 00:01:32,220
+nowadays the only way to get into IC you
+
+41
+00:01:32,220 --> 00:01:34,020
+have to have lots of revenue or tons of
+
+42
+00:01:34,020 --> 00:01:36,180
+users already and part of that has to do
+
+43
+00:01:36,180 --> 00:01:38,939
+with like the press and then the
+
+44
+00:01:38,939 --> 00:01:40,439
+exposure of the companies that make it
+
+45
+00:01:40,439 --> 00:01:41,970
+the demo day those are the stories you
+
+46
+00:01:41,970 --> 00:01:44,430
+tend to hear but that being said there's
+
+47
+00:01:44,430 --> 00:01:47,340
+lots of great examples of companies who
+
+48
+00:01:47,340 --> 00:01:49,380
+actually got accepted just with an idea
+
+49
+00:01:49,380 --> 00:01:52,020
+and so zenefits is a really good classic
+
+50
+00:01:52,020 --> 00:01:56,729
+one Parker was a single non-technical
+
+51
+00:01:56,729 --> 00:01:59,399
+founder who pitched an idea to YC and he
+
+52
+00:01:59,399 --> 00:02:03,030
+got in that way we also had reddit so
+
+53
+00:02:03,030 --> 00:02:04,950
+technically they were forced to pivot
+
+54
+00:02:04,950 --> 00:02:06,210
+right away so they hadn't written a
+
+55
+00:02:06,210 --> 00:02:07,860
+single line of code and then my
+
+56
+00:02:07,860 --> 00:02:10,140
+experience in in YC is actually exactly
+
+57
+00:02:10,140 --> 00:02:12,360
+the same so when I founded wafu and we
+
+58
+00:02:12,360 --> 00:02:13,620
+entered that second
+
+59
+00:02:13,620 --> 00:02:15,600
+we also had not written a single line of
+
+60
+00:02:15,600 --> 00:02:18,870
+code PG had invested us at just the idea
+
+61
+00:02:18,870 --> 00:02:21,330
+stage and so I feel fully committed now
+
+62
+00:02:21,330 --> 00:02:23,610
+as a partner to always be trying to find
+
+63
+00:02:23,610 --> 00:02:25,980
+and dedicate time and energy to funding
+
+64
+00:02:25,980 --> 00:02:27,930
+companies we're just at the idea stage a
+
+65
+00:02:27,930 --> 00:02:30,900
+lot of our efforts here for working on
+
+66
+00:02:30,900 --> 00:02:34,200
+startup school is to help us help you
+
+67
+00:02:34,200 --> 00:02:36,780
+work on how to talk and think about your
+
+68
+00:02:36,780 --> 00:02:39,420
+startup and that if we can fix that it
+
+69
+00:02:39,420 --> 00:02:41,490
+can help you sort of inspire us to be
+
+70
+00:02:41,490 --> 00:02:44,280
+like oh yeah I can believe in what
+
+71
+00:02:44,280 --> 00:02:46,950
+you're doing and a lot of times founders
+
+72
+00:02:46,950 --> 00:02:48,000
+get in the way when they're telling
+
+73
+00:02:48,000 --> 00:02:51,690
+their narrative so how can I predict if
+
+74
+00:02:51,690 --> 00:02:54,300
+an investor will like my ideas that's
+
+75
+00:02:54,300 --> 00:02:55,800
+ultimately what we're trying to figure
+
+76
+00:02:55,800 --> 00:02:59,760
+out and the answer is really easy and so
+
+77
+00:02:59,760 --> 00:03:02,040
+for us at YC the definition of a
+
+78
+00:03:02,040 --> 00:03:04,470
+start-up is a company that is designed
+
+79
+00:03:04,470 --> 00:03:07,700
+or created to try to grow very quickly
+
+80
+00:03:07,700 --> 00:03:10,320
+so if you're not trying to build a
+
+81
+00:03:10,320 --> 00:03:13,260
+company that grows very very fast then
+
+82
+00:03:13,260 --> 00:03:14,510
+you're just building a normal company
+
+83
+00:03:14,510 --> 00:03:17,220
+it's a small business and there's
+
+84
+00:03:17,220 --> 00:03:19,800
+nothing wrong with that but these
+
+85
+00:03:19,800 --> 00:03:21,540
+companies are the ones that investors
+
+86
+00:03:21,540 --> 00:03:23,400
+are interested in so if you look hoping
+
+87
+00:03:23,400 --> 00:03:26,520
+to build something that will have tons
+
+88
+00:03:26,520 --> 00:03:28,500
+of users that will have huge valuations
+
+89
+00:03:28,500 --> 00:03:30,120
+that'll be able to attract venture
+
+90
+00:03:30,120 --> 00:03:32,580
+funding then the evidence that we want
+
+91
+00:03:32,580 --> 00:03:34,890
+is evidence that shows that your company
+
+92
+00:03:34,890 --> 00:03:38,250
+can grow quickly I have a confession to
+
+93
+00:03:38,250 --> 00:03:42,030
+make if you ever meet me or talk to me
+
+94
+00:03:42,030 --> 00:03:44,520
+about your startup and kind of
+
+95
+00:03:44,520 --> 00:03:46,320
+recruiting or at one of these events I
+
+96
+00:03:46,320 --> 00:03:49,530
+will never tell you that I do not like
+
+97
+00:03:49,530 --> 00:03:53,610
+your idea and there's a reason for that
+
+98
+00:03:53,610 --> 00:03:56,670
+is not to be nice to you is not to blow
+
+99
+00:03:56,670 --> 00:03:57,870
+smoke up your ass
+
+100
+00:03:57,870 --> 00:04:01,530
+I learned this way of thinking from Paul
+
+101
+00:04:01,530 --> 00:04:03,780
+Graham he says like look the average
+
+102
+00:04:03,780 --> 00:04:05,460
+investor or a lot of investors that you
+
+103
+00:04:05,460 --> 00:04:07,980
+see when you talk to them about your
+
+104
+00:04:07,980 --> 00:04:09,600
+idea it feels like they're trying to
+
+105
+00:04:09,600 --> 00:04:11,970
+poke holes in your idea they're trying
+
+106
+00:04:11,970 --> 00:04:13,200
+to figure out what's wrong with it and
+
+107
+00:04:13,200 --> 00:04:14,790
+then I like trying to show some not just
+
+108
+00:04:14,790 --> 00:04:18,390
+how smart they are and he explained that
+
+109
+00:04:18,390 --> 00:04:21,299
+like his job in the way he sees our work
+
+110
+00:04:21,299 --> 00:04:24,540
+at YC is that it's not to figure out
+
+111
+00:04:24,540 --> 00:04:26,310
+what's wrong with the company
+
+112
+00:04:26,310 --> 00:04:28,760
+but to figure out how it could possibly
+
+113
+00:04:28,760 --> 00:04:32,850
+win because our bets the ones that win
+
+114
+00:04:32,850 --> 00:04:35,280
+are the ones that are non-obvious right
+
+115
+00:04:35,280 --> 00:04:37,740
+and so for us to figure out the
+
+116
+00:04:37,740 --> 00:04:39,960
+non-obvious stuff it's good it's not
+
+117
+00:04:39,960 --> 00:04:41,970
+sound obvious when they first tell you
+
+118
+00:04:41,970 --> 00:04:44,340
+and so we have to like work on our
+
+119
+00:04:44,340 --> 00:04:45,900
+imagination we have to work on our
+
+120
+00:04:45,900 --> 00:04:48,450
+optimism to figure out what is the way
+
+121
+00:04:48,450 --> 00:04:50,430
+that whatever story that they're telling
+
+122
+00:04:50,430 --> 00:04:52,860
+me could become a billion dollar company
+
+123
+00:04:52,860 --> 00:04:56,430
+and then a great investor pitches that
+
+124
+00:04:56,430 --> 00:04:59,820
+back to the founder I figure out all the
+
+125
+00:04:59,820 --> 00:05:01,470
+ways that I think whatever you're doing
+
+126
+00:05:01,470 --> 00:05:03,750
+could possibly become big and then I'm
+
+127
+00:05:03,750 --> 00:05:05,820
+trying to convince you that this is what
+
+128
+00:05:05,820 --> 00:05:09,419
+needs to happen so that I would have the
+
+129
+00:05:09,419 --> 00:05:11,760
+evidence or that you will be on the
+
+130
+00:05:11,760 --> 00:05:13,440
+right path to having company that grows
+
+131
+00:05:13,440 --> 00:05:17,520
+quickly a start-up idea is basically a
+
+132
+00:05:17,520 --> 00:05:18,930
+hypothesis and this is the way you
+
+133
+00:05:18,930 --> 00:05:20,760
+should think about it it's a hypothesis
+
+134
+00:05:20,760 --> 00:05:24,150
+about why a company could grow quickly
+
+135
+00:05:24,150 --> 00:05:27,270
+and your job is to figure out how to
+
+136
+00:05:27,270 --> 00:05:29,760
+construct your hypothesis basically the
+
+137
+00:05:29,760 --> 00:05:32,789
+pitch to the investor so they understand
+
+138
+00:05:32,789 --> 00:05:35,789
+how it can go grow quickly a lot of
+
+139
+00:05:35,789 --> 00:05:37,950
+times people make the mistakes of trying
+
+140
+00:05:37,950 --> 00:05:40,740
+to just accurately describe or over
+
+141
+00:05:40,740 --> 00:05:43,169
+describe a lot of different parts so I'm
+
+142
+00:05:43,169 --> 00:05:44,669
+gonna break it this down so just like a
+
+143
+00:05:44,669 --> 00:05:46,950
+normal hypothesis has a pretty decent
+
+144
+00:05:46,950 --> 00:05:48,660
+structure for this this will hopefully
+
+145
+00:05:48,660 --> 00:05:50,880
+help you sort of workshop like
+
+146
+00:05:50,880 --> 00:05:53,100
+understanding oh this is exactly all the
+
+147
+00:05:53,100 --> 00:05:55,380
+reasons why this should succeed and so
+
+148
+00:05:55,380 --> 00:05:57,060
+even before we start even building
+
+149
+00:05:57,060 --> 00:05:59,100
+anything we can have an understanding of
+
+150
+00:05:59,100 --> 00:06:01,200
+like oh here's the potential path of
+
+151
+00:06:01,200 --> 00:06:03,479
+this company or here's the things I need
+
+152
+00:06:03,479 --> 00:06:05,370
+to prove the show that this company
+
+153
+00:06:05,370 --> 00:06:09,479
+could do well so the first is the
+
+154
+00:06:09,479 --> 00:06:11,070
+problem so startup idea is composed of
+
+155
+00:06:11,070 --> 00:06:12,930
+three parts the first part is a problem
+
+156
+00:06:12,930 --> 00:06:14,340
+and it's basically the initial
+
+157
+00:06:14,340 --> 00:06:16,560
+conditions you have to explain to me
+
+158
+00:06:16,560 --> 00:06:18,750
+like what is the setting for this
+
+159
+00:06:18,750 --> 00:06:21,570
+company that allows it to be able to
+
+160
+00:06:21,570 --> 00:06:25,169
+grow quickly the second is the solution
+
+161
+00:06:25,169 --> 00:06:26,940
+so this is basically what is the
+
+162
+00:06:26,940 --> 00:06:29,300
+experiment that you're basically running
+
+163
+00:06:29,300 --> 00:06:31,680
+within those conditions for it to grow
+
+164
+00:06:31,680 --> 00:06:33,900
+really quickly and the third is what's
+
+165
+00:06:33,900 --> 00:06:35,159
+your insight so what's your explanation
+
+166
+00:06:35,159 --> 00:06:37,830
+why the thing that you're going to try
+
+167
+00:06:37,830 --> 00:06:40,169
+your experiment is going to end up
+
+168
+00:06:40,169 --> 00:06:42,840
+successful those are the three
+
+169
+00:06:42,840 --> 00:06:44,189
+components that are always trying to
+
+170
+00:06:44,189 --> 00:06:45,150
+figure out when I'm listening to
+
+171
+00:06:45,150 --> 00:06:48,020
+someone's pitch here's a tip for talking
+
+172
+00:06:48,020 --> 00:06:50,400
+about the problem or to know whether
+
+173
+00:06:50,400 --> 00:06:52,439
+your problem your initial conditions are
+
+174
+00:06:52,439 --> 00:06:56,879
+correct the first is good problems
+
+175
+00:06:56,879 --> 00:06:59,279
+they're popular so a lot of people have
+
+176
+00:06:59,279 --> 00:07:02,189
+the problem you want to avoid problems
+
+177
+00:07:02,189 --> 00:07:03,449
+that there's a small number of people
+
+178
+00:07:03,449 --> 00:07:05,699
+that have it
+
+179
+00:07:05,699 --> 00:07:08,939
+we like problems that are growing so
+
+180
+00:07:08,939 --> 00:07:10,650
+therefore the market basically like is
+
+181
+00:07:10,650 --> 00:07:12,659
+it growing at a rate that's like more
+
+182
+00:07:12,659 --> 00:07:13,889
+and more people going to be having the
+
+183
+00:07:13,889 --> 00:07:15,719
+problem and it's it's growing faster
+
+184
+00:07:15,719 --> 00:07:17,729
+than other people's or other types of
+
+185
+00:07:17,729 --> 00:07:20,639
+problems we like problems that are
+
+186
+00:07:20,639 --> 00:07:23,069
+urgent ones that need to be solved very
+
+187
+00:07:23,069 --> 00:07:25,770
+very quickly we like problems that are
+
+188
+00:07:25,770 --> 00:07:28,349
+really expensive to solve because if
+
+189
+00:07:28,349 --> 00:07:29,849
+you're able to sort of solve it then you
+
+190
+00:07:29,849 --> 00:07:32,490
+can charge a lot of money potentially we
+
+191
+00:07:32,490 --> 00:07:34,650
+like problems that are mandatory right
+
+192
+00:07:34,650 --> 00:07:36,870
+so therefore it's like ah people have
+
+193
+00:07:36,870 --> 00:07:38,729
+this problem and they have to solve it
+
+194
+00:07:38,729 --> 00:07:41,249
+and then we like problems that are
+
+195
+00:07:41,249 --> 00:07:42,779
+frequent ones that people are gonna
+
+196
+00:07:42,779 --> 00:07:44,460
+encounter over and over and over again
+
+197
+00:07:44,460 --> 00:07:48,300
+and often in a frequent time interval so
+
+198
+00:07:48,300 --> 00:07:51,719
+what you want to have is like some
+
+199
+00:07:51,719 --> 00:07:53,189
+aspect of the problem that you're
+
+200
+00:07:53,189 --> 00:07:56,219
+working on at least one of them and
+
+201
+00:07:56,219 --> 00:07:57,899
+that's ideal if you have multiple of
+
+202
+00:07:57,899 --> 00:07:59,339
+them you don't have to have all of them
+
+203
+00:07:59,339 --> 00:08:00,689
+but it's one of those things where it's
+
+204
+00:08:00,689 --> 00:08:03,810
+like if your company isn't growing or if
+
+205
+00:08:03,810 --> 00:08:05,279
+someone's not as excited about the
+
+206
+00:08:05,279 --> 00:08:06,960
+problem it's probably missing some of
+
+207
+00:08:06,960 --> 00:08:10,110
+these characteristics the last one about
+
+208
+00:08:10,110 --> 00:08:13,520
+frequency is super important because I
+
+209
+00:08:13,520 --> 00:08:16,259
+like problems and you'll find a lot of
+
+210
+00:08:16,259 --> 00:08:18,360
+other YC partners like problems a lot
+
+211
+00:08:18,360 --> 00:08:20,939
+that gives people a lot of opportunities
+
+212
+00:08:20,939 --> 00:08:24,360
+to convert part of that has to do with
+
+213
+00:08:24,360 --> 00:08:26,939
+some theory so BJ Fogg he's a researcher
+
+214
+00:08:26,939 --> 00:08:30,330
+at Stanford and he tosses his formula up
+
+215
+00:08:30,330 --> 00:08:32,370
+all the time I mean he says basically if
+
+216
+00:08:32,370 --> 00:08:33,680
+you're trying to change someone's
+
+217
+00:08:33,680 --> 00:08:37,709
+behavior you have three things you need
+
+218
+00:08:37,709 --> 00:08:40,169
+to have in place you need to have the
+
+219
+00:08:40,169 --> 00:08:41,849
+motivation the ability and the trigger
+
+220
+00:08:41,849 --> 00:08:43,319
+they need to all happen at the same time
+
+221
+00:08:43,319 --> 00:08:45,060
+so the motivation is like I have this
+
+222
+00:08:45,060 --> 00:08:46,560
+problem I need to solve what is it
+
+223
+00:08:46,560 --> 00:08:48,449
+whatever it is the ability is your
+
+224
+00:08:48,449 --> 00:08:50,459
+startup and the last is the trigger
+
+225
+00:08:50,459 --> 00:08:52,260
+what's going to be the thing that gets
+
+226
+00:08:52,260 --> 00:08:54,020
+them to all of a sudden realize Oh
+
+227
+00:08:54,020 --> 00:08:56,120
+need to solve it with your thing and so
+
+228
+00:08:56,120 --> 00:08:57,580
+a lot of companies will have like oh I
+
+229
+00:08:57,580 --> 00:08:59,720
+built something but for some reason no
+
+230
+00:08:59,720 --> 00:09:00,890
+one's signing up or like they're not
+
+231
+00:09:00,890 --> 00:09:02,690
+using it they're not engaged I have no
+
+232
+00:09:02,690 --> 00:09:04,760
+retention and a lot of times is because
+
+233
+00:09:04,760 --> 00:09:06,860
+it's like you're hoping that they will
+
+234
+00:09:06,860 --> 00:09:10,910
+somehow just remember on their own that
+
+235
+00:09:10,910 --> 00:09:12,770
+they have the problem and to start using
+
+236
+00:09:12,770 --> 00:09:15,230
+you and oftentimes most companies don't
+
+237
+00:09:15,230 --> 00:09:16,910
+send enough for example email
+
+238
+00:09:16,910 --> 00:09:20,000
+notifications or triggers or reminders
+
+239
+00:09:20,000 --> 00:09:22,340
+or figure out ways to come back into the
+
+240
+00:09:22,340 --> 00:09:23,900
+app or figure out ways to be back in
+
+241
+00:09:23,900 --> 00:09:26,090
+front of the user at the right time and
+
+242
+00:09:26,090 --> 00:09:27,560
+if you can't figure out those
+
+243
+00:09:27,560 --> 00:09:29,630
+opportunities it's really hard to get
+
+244
+00:09:29,630 --> 00:09:31,520
+people to switch over to using your
+
+245
+00:09:31,520 --> 00:09:37,210
+solution service or product so our ideal
+
+246
+00:09:37,210 --> 00:09:41,210
+problems are millions of users right
+
+247
+00:09:41,210 --> 00:09:42,890
+millions of people have it that's why
+
+248
+00:09:42,890 --> 00:09:44,000
+people like to work on consumer
+
+249
+00:09:44,000 --> 00:09:45,680
+companies it's why some investors like
+
+250
+00:09:45,680 --> 00:09:48,410
+to focus on them we like markets that
+
+251
+00:09:48,410 --> 00:09:50,360
+are growing 20% a year the problem is
+
+252
+00:09:50,360 --> 00:09:53,150
+growing quickly we like problems where
+
+253
+00:09:53,150 --> 00:09:55,000
+people are trying to solve it right now
+
+254
+00:09:55,000 --> 00:09:59,240
+immediately we like problems that just
+
+255
+00:09:59,240 --> 00:10:00,740
+cost a ton of money so billions of
+
+256
+00:10:00,740 --> 00:10:02,870
+dollars right or at least they all add
+
+257
+00:10:02,870 --> 00:10:04,850
+up to some billion dollar total
+
+258
+00:10:04,850 --> 00:10:08,480
+addressable market we like problems
+
+259
+00:10:08,480 --> 00:10:10,790
+where the law has changed the law has
+
+260
+00:10:10,790 --> 00:10:12,590
+changed and regulation has put up there
+
+261
+00:10:12,590 --> 00:10:13,940
+and now people have to solve a bunch of
+
+262
+00:10:13,940 --> 00:10:16,220
+problems you saw a ton of healthcare
+
+263
+00:10:16,220 --> 00:10:18,830
+problem healthcare startups were born
+
+264
+00:10:18,830 --> 00:10:21,290
+after Affordable Care Act was passed and
+
+265
+00:10:21,290 --> 00:10:22,760
+a lot of that had to do with like there
+
+266
+00:10:22,760 --> 00:10:24,830
+was now all the sudden opportunity this
+
+267
+00:10:24,830 --> 00:10:27,920
+problem that all these hospitals and
+
+268
+00:10:27,920 --> 00:10:31,100
+clinics had to solve and then we like
+
+269
+00:10:31,100 --> 00:10:33,530
+problem is that people need to solve
+
+270
+00:10:33,530 --> 00:10:34,970
+multiple times a day or will use it
+
+271
+00:10:34,970 --> 00:10:37,210
+multiple times a day
+
+272
+00:10:37,210 --> 00:10:39,680
+Facebook's a good classic example but
+
+273
+00:10:39,680 --> 00:10:41,540
+people also really loves to slack right
+
+274
+00:10:41,540 --> 00:10:43,340
+because it's like oh I'm gonna be
+
+275
+00:10:43,340 --> 00:10:45,590
+engaged and using it multiple times a
+
+276
+00:10:45,590 --> 00:10:50,540
+day during the wait work day solution so
+
+277
+00:10:50,540 --> 00:10:52,550
+there's pretty much only one piece of
+
+278
+00:10:52,550 --> 00:10:55,780
+advice I really have for this solution
+
+279
+00:10:55,780 --> 00:10:57,830
+that's the best advice that you can ever
+
+280
+00:10:57,830 --> 00:11:00,920
+follow and that is don't start here so
+
+281
+00:11:00,920 --> 00:11:03,350
+what I mean by that is a YC we have an
+
+282
+00:11:03,350 --> 00:11:05,600
+acronym for a problem that we try to
+
+283
+00:11:05,600 --> 00:11:08,720
+avoid or basically an application
+
+284
+00:11:08,720 --> 00:11:11,180
+we have to go like oh man I wish they
+
+285
+00:11:11,180 --> 00:11:13,910
+had started with the problem first and
+
+286
+00:11:13,910 --> 00:11:17,450
+we call it sis P it means solution and
+
+287
+00:11:17,450 --> 00:11:19,970
+search of a problem and often what
+
+288
+00:11:19,970 --> 00:11:21,800
+happens is like you're an engineer
+
+289
+00:11:21,800 --> 00:11:24,440
+you're excited about technology some new
+
+290
+00:11:24,440 --> 00:11:26,480
+technology has come on the scene let's
+
+291
+00:11:26,480 --> 00:11:30,020
+say it's blockchain right let's say it's
+
+292
+00:11:30,020 --> 00:11:33,080
+like react native or whatever the new
+
+293
+00:11:33,080 --> 00:11:34,460
+thing is and you're like I want to build
+
+294
+00:11:34,460 --> 00:11:35,900
+something with this it's a large reason
+
+295
+00:11:35,900 --> 00:11:37,280
+why you start working on a side project
+
+296
+00:11:37,280 --> 00:11:41,390
+and then you go like okay what kind of
+
+297
+00:11:41,390 --> 00:11:43,340
+problem can I solve now I'm gonna use
+
+298
+00:11:43,340 --> 00:11:44,990
+this no matter what and then you try to
+
+299
+00:11:44,990 --> 00:11:48,020
+shoehorn a problem into the solution and
+
+300
+00:11:48,020 --> 00:11:49,370
+what ends up happening is that's a much
+
+301
+00:11:49,370 --> 00:11:51,350
+more difficult way to grow the company
+
+302
+00:11:51,350 --> 00:11:53,900
+it's not impossible for companies to
+
+303
+00:11:53,900 --> 00:11:55,490
+grow this way it's super inefficient
+
+304
+00:11:55,490 --> 00:11:57,800
+it's much better to be like let me see
+
+305
+00:11:57,800 --> 00:11:59,240
+what problems people have and then I
+
+306
+00:11:59,240 --> 00:12:02,600
+will use whatever is necessary to solve
+
+307
+00:12:02,600 --> 00:12:04,880
+them and therefore it's much more likely
+
+308
+00:12:04,880 --> 00:12:07,190
+that you will grow as a result because
+
+309
+00:12:07,190 --> 00:12:09,350
+the other way around is you might have
+
+310
+00:12:09,350 --> 00:12:11,390
+to go and try to drum up the problem or
+
+311
+00:12:11,390 --> 00:12:13,010
+you have to like brand the problem as
+
+312
+00:12:13,010 --> 00:12:14,660
+something that people have and it's so
+
+313
+00:12:14,660 --> 00:12:16,010
+much more difficult you end up growing
+
+314
+00:12:16,010 --> 00:12:19,460
+much more slowly as a result so look at
+
+315
+00:12:19,460 --> 00:12:21,710
+what you're building right now or look
+
+316
+00:12:21,710 --> 00:12:22,700
+at the reason why you're trying to do
+
+317
+00:12:22,700 --> 00:12:24,500
+this startup and is it because you only
+
+318
+00:12:24,500 --> 00:12:26,030
+care about the technology and building
+
+319
+00:12:26,030 --> 00:12:28,190
+something in that or have you started
+
+320
+00:12:28,190 --> 00:12:29,960
+with the problem you go like I'm gonna
+
+321
+00:12:29,960 --> 00:12:31,850
+do whatever it takes to solve people
+
+322
+00:12:31,850 --> 00:12:36,830
+users customers issues the last one's a
+
+323
+00:12:36,830 --> 00:12:39,620
+little tricky it's what is the inside
+
+324
+00:12:39,620 --> 00:12:42,680
+what's the reason why this solution is
+
+325
+00:12:42,680 --> 00:12:44,570
+going to work and this is where a lot of
+
+326
+00:12:44,570 --> 00:12:46,790
+companies sort of get tricked up because
+
+327
+00:12:46,790 --> 00:12:48,320
+it's really about like what is your
+
+328
+00:12:48,320 --> 00:12:51,050
+company's unfair advantage right why are
+
+329
+00:12:51,050 --> 00:12:53,750
+you gonna win versus everyone else why
+
+330
+00:12:53,750 --> 00:12:55,100
+are you going to be the fastest one to
+
+331
+00:12:55,100 --> 00:12:57,710
+sort of grow because that insight is
+
+332
+00:12:57,710 --> 00:12:59,870
+what's needed for the investor to choose
+
+333
+00:12:59,870 --> 00:13:04,340
+you over anyone else and it has to be
+
+334
+00:13:04,340 --> 00:13:05,990
+related to growth you have to have an
+
+335
+00:13:05,990 --> 00:13:08,570
+unfair advantage that explains why
+
+336
+00:13:08,570 --> 00:13:10,430
+you're going to grow quickly if it's not
+
+337
+00:13:10,430 --> 00:13:13,070
+related to that then it's not it's not
+
+338
+00:13:13,070 --> 00:13:14,300
+going to be something that an investor
+
+339
+00:13:14,300 --> 00:13:16,550
+is going to find valuable and the last
+
+340
+00:13:16,550 --> 00:13:19,460
+one is you need one you you can't just
+
+341
+00:13:19,460 --> 00:13:21,020
+be like I have a problem I'm solving it
+
+342
+00:13:21,020 --> 00:13:21,529
+and it had
+
+343
+00:13:21,529 --> 00:13:23,990
+no explanation why without that last
+
+344
+00:13:23,990 --> 00:13:26,480
+sort of explanation I can't use my
+
+345
+00:13:26,480 --> 00:13:27,290
+imagination
+
+346
+00:13:27,290 --> 00:13:30,170
+I can't evaluate just solely on how well
+
+347
+00:13:30,170 --> 00:13:32,839
+you've thought through this problem all
+
+348
+00:13:32,839 --> 00:13:36,139
+right and so let's go through the types
+
+349
+00:13:36,139 --> 00:13:38,959
+of unfair advantages that your company
+
+350
+00:13:38,959 --> 00:13:41,569
+have so there's five different types and
+
+351
+00:13:41,569 --> 00:13:44,569
+companies do not have all of them really
+
+352
+00:13:44,569 --> 00:13:46,910
+great ones surprising not surprising
+
+353
+00:13:46,910 --> 00:13:48,379
+we'll have all of them and we'll go
+
+354
+00:13:48,379 --> 00:13:51,920
+through two examples but you want at
+
+355
+00:13:51,920 --> 00:13:53,949
+least one and it's nice if you can have
+
+356
+00:13:53,949 --> 00:13:56,449
+two or three but for most of you it's
+
+357
+00:13:56,449 --> 00:13:59,990
+probably just one so the first one so
+
+358
+00:13:59,990 --> 00:14:01,899
+how do you know if you have a founder
+
+359
+00:14:01,899 --> 00:14:04,459
+unfair advantage and so all of these
+
+360
+00:14:04,459 --> 00:14:06,079
+will be connected to numbers actually
+
+361
+00:14:06,079 --> 00:14:07,490
+which will help this make this really
+
+362
+00:14:07,490 --> 00:14:11,059
+easy it's like are you one in ten of all
+
+363
+00:14:11,059 --> 00:14:14,839
+the people in the world who can solve
+
+364
+00:14:14,839 --> 00:14:19,449
+this problem are you super expert and
+
+365
+00:14:19,449 --> 00:14:22,370
+99% of the people we find out why see do
+
+366
+00:14:22,370 --> 00:14:24,589
+not fall into that category and so if
+
+367
+00:14:24,589 --> 00:14:27,769
+you think it's like well I'm a product
+
+368
+00:14:27,769 --> 00:14:30,259
+manager at Google there's a lot of
+
+369
+00:14:30,259 --> 00:14:34,370
+product managers at Google if you say
+
+370
+00:14:34,370 --> 00:14:35,629
+you're an engineer at Microsoft there's
+
+371
+00:14:35,629 --> 00:14:37,430
+a lot of engineers at Microsoft it's
+
+372
+00:14:37,430 --> 00:14:39,860
+like great but it's not one that will
+
+373
+00:14:39,860 --> 00:14:42,439
+make me think oh you have a grater on a
+
+374
+00:14:42,439 --> 00:14:44,000
+very understanding someone else if
+
+375
+00:14:44,000 --> 00:14:47,089
+you've done a PhD and let's say you've
+
+376
+00:14:47,089 --> 00:14:49,279
+done it on some kind of crazy biotech
+
+377
+00:14:49,279 --> 00:14:51,110
+research and you have like a special
+
+378
+00:14:51,110 --> 00:14:53,959
+patent to be able to cure some kind of
+
+379
+00:14:53,959 --> 00:14:55,879
+disease then you have a founder
+
+380
+00:14:55,879 --> 00:15:01,730
+advantage your market is it growing 20%
+
+381
+00:15:01,730 --> 00:15:04,819
+a year like by default if you just build
+
+382
+00:15:04,819 --> 00:15:06,980
+the solution in the space you should
+
+383
+00:15:06,980 --> 00:15:08,480
+just automatically grow because you're
+
+384
+00:15:08,480 --> 00:15:11,959
+just following a trend if this is your
+
+385
+00:15:11,959 --> 00:15:15,679
+only company advantage then it's one of
+
+386
+00:15:15,679 --> 00:15:17,269
+the weakest ones that you could have it
+
+387
+00:15:17,269 --> 00:15:19,550
+is great to be in that space but you
+
+388
+00:15:19,550 --> 00:15:21,290
+want to have something in addition to
+
+389
+00:15:21,290 --> 00:15:23,269
+this like you're gonna do like better
+
+390
+00:15:23,269 --> 00:15:24,860
+than average because you've picked the
+
+391
+00:15:24,860 --> 00:15:27,199
+right problem space and the right set of
+
+392
+00:15:27,199 --> 00:15:29,509
+customers that want your problem but
+
+393
+00:15:29,509 --> 00:15:31,750
+again if you're in a market that is
+
+394
+00:15:31,750 --> 00:15:33,940
+stagnating or shrinking
+
+395
+00:15:33,940 --> 00:15:35,470
+then you're gonna have investors worried
+
+396
+00:15:35,470 --> 00:15:38,410
+about the long-term viability every
+
+397
+00:15:38,410 --> 00:15:42,490
+company as a result product so super
+
+398
+00:15:42,490 --> 00:15:45,190
+simple is your product 10x better than
+
+399
+00:15:45,190 --> 00:15:46,060
+the competition
+
+400
+00:15:46,060 --> 00:15:49,000
+if it is then you potentially have an
+
+401
+00:15:49,000 --> 00:15:51,130
+unfair advantage and has to be very very
+
+402
+00:15:51,130 --> 00:15:53,470
+clear someone should be able to look at
+
+403
+00:15:53,470 --> 00:15:56,860
+your product and go like oh this is
+
+404
+00:15:56,860 --> 00:15:58,060
+so much better than everything else I've
+
+405
+00:15:58,060 --> 00:16:00,940
+ever seen it is 10x faster it is 10x
+
+406
+00:16:00,940 --> 00:16:03,490
+cheaper etc and if it's not an order of
+
+407
+00:16:03,490 --> 00:16:06,130
+magnitude let's say it's just like 2x or
+
+408
+00:16:06,130 --> 00:16:10,450
+3x again that's nice but it's not enough
+
+409
+00:16:10,450 --> 00:16:11,800
+for an investor to go like oh this is a
+
+410
+00:16:11,800 --> 00:16:14,800
+slam dunk in regards to that 10x product
+
+411
+00:16:14,800 --> 00:16:16,750
+and showing that you are able to have
+
+412
+00:16:16,750 --> 00:16:19,660
+that a later in startup school going to
+
+413
+00:16:19,660 --> 00:16:21,280
+do a lecture on pricing and we'll talk
+
+414
+00:16:21,280 --> 00:16:23,590
+things about cost and value and that'll
+
+415
+00:16:23,590 --> 00:16:25,270
+help you sort of better understand it's
+
+416
+00:16:25,270 --> 00:16:27,580
+like oh how to better prove out that 10x
+
+417
+00:16:27,580 --> 00:16:30,160
+multiple using sort of metrics and
+
+418
+00:16:30,160 --> 00:16:34,360
+numbers and pricing acquisition so a lot
+
+419
+00:16:34,360 --> 00:16:36,910
+of people think that if you go to
+
+420
+00:16:36,910 --> 00:16:38,320
+investor and you've done a bunch of
+
+421
+00:16:38,320 --> 00:16:40,270
+Facebook or Twitter or Google Ads and
+
+422
+00:16:40,270 --> 00:16:43,690
+you show your CAC and an LTV that you
+
+423
+00:16:43,690 --> 00:16:44,920
+were able to prove that you have a
+
+424
+00:16:44,920 --> 00:16:46,540
+sustainable sort of acquisition model
+
+425
+00:16:46,540 --> 00:16:48,250
+and I want you to know that if paid
+
+426
+00:16:48,250 --> 00:16:50,530
+acquisition is the only way that you
+
+427
+00:16:50,530 --> 00:16:53,140
+were able to grow your company then I'm
+
+428
+00:16:53,140 --> 00:16:55,810
+gonna discount that channel of growth
+
+429
+00:16:55,810 --> 00:16:58,150
+greatly that is because if you actually
+
+430
+00:16:58,150 --> 00:17:00,190
+get really popular you can actually
+
+431
+00:17:00,190 --> 00:17:02,590
+start being someone significant let's
+
+432
+00:17:02,590 --> 00:17:04,270
+say becoming a hundred million dollar
+
+433
+00:17:04,270 --> 00:17:06,160
+revenue company then you're gonna
+
+434
+00:17:06,160 --> 00:17:07,540
+attract a lot of competitors into the
+
+435
+00:17:07,540 --> 00:17:09,880
+space and that advantage is going to
+
+436
+00:17:09,880 --> 00:17:13,570
+quickly dwindling is a really good
+
+437
+00:17:13,570 --> 00:17:15,430
+example of this almost all their
+
+438
+00:17:15,430 --> 00:17:17,110
+acquisitions isn't paid and then once
+
+439
+00:17:17,110 --> 00:17:18,520
+they ate through that there's almost
+
+440
+00:17:18,520 --> 00:17:21,400
+nowhere else for them to sort of go you
+
+441
+00:17:21,400 --> 00:17:24,340
+want to find acquisition paths that cost
+
+442
+00:17:24,340 --> 00:17:27,400
+no money and my favorite companies the
+
+443
+00:17:27,400 --> 00:17:29,170
+ones that become really great are the
+
+444
+00:17:29,170 --> 00:17:31,360
+ones that can grow by word-of-mouth this
+
+445
+00:17:31,360 --> 00:17:32,770
+is a good percentage of the way they
+
+446
+00:17:32,770 --> 00:17:35,530
+grow and so in the early days of your
+
+447
+00:17:35,530 --> 00:17:37,170
+startup if you don't have any money
+
+448
+00:17:37,170 --> 00:17:39,790
+that's actually very great way of
+
+449
+00:17:39,790 --> 00:17:42,760
+exercising how do I grow this without
+
+450
+00:17:42,760 --> 00:17:45,190
+having to pay for it and so in the
+
+451
+00:17:45,190 --> 00:17:46,540
+beginning we tell you to do things that
+
+452
+00:17:46,540 --> 00:17:47,590
+don't scale
+
+453
+00:17:47,590 --> 00:17:50,019
+but this is what you sort of want to
+
+454
+00:17:50,019 --> 00:17:52,090
+accomplish it's like do I have an
+
+455
+00:17:52,090 --> 00:17:55,539
+advantage that is free and the last one
+
+456
+00:17:55,539 --> 00:17:58,929
+is do you do you have a monopoly and so
+
+457
+00:17:58,929 --> 00:18:01,899
+we don't mean this in the monocle
+
+458
+00:18:01,899 --> 00:18:04,720
+monopoly game sense so we made it as
+
+459
+00:18:04,720 --> 00:18:07,690
+like as your company grows is it more
+
+460
+00:18:07,690 --> 00:18:10,480
+difficult for you to be defeated by
+
+461
+00:18:10,480 --> 00:18:13,570
+competitors do you get stronger and so a
+
+462
+00:18:13,570 --> 00:18:16,480
+good examples of that are like companies
+
+463
+00:18:16,480 --> 00:18:19,210
+with Network effects in marketplaces
+
+464
+00:18:19,210 --> 00:18:21,789
+where marketplaces where it tends to be
+
+465
+00:18:21,789 --> 00:18:24,039
+a winner-takes-all a one company will
+
+466
+00:18:24,039 --> 00:18:26,649
+tend to win and network effects is just
+
+467
+00:18:26,649 --> 00:18:28,899
+basically as my network grows the
+
+468
+00:18:28,899 --> 00:18:31,570
+strength of my company and the value of
+
+469
+00:18:31,570 --> 00:18:33,700
+the product or service also grows with
+
+470
+00:18:33,700 --> 00:18:33,999
+it
+
+471
+00:18:33,999 --> 00:18:36,100
+not every company has it well when you
+
+472
+00:18:36,100 --> 00:18:40,029
+do have that it works out great there's
+
+473
+00:18:40,029 --> 00:18:42,580
+something to keep in mind also other
+
+474
+00:18:42,580 --> 00:18:43,990
+things I'm looking to believe about a
+
+475
+00:18:43,990 --> 00:18:47,019
+company and that is something that trips
+
+476
+00:18:47,019 --> 00:18:49,690
+up a lot of founders and so there's two
+
+477
+00:18:49,690 --> 00:18:51,460
+types of beliefs that I have about a
+
+478
+00:18:51,460 --> 00:18:53,559
+company and so there's the threshold
+
+479
+00:18:53,559 --> 00:18:55,679
+belief which is like what's the default
+
+480
+00:18:55,679 --> 00:18:58,419
+just for them to even succeed so
+
+481
+00:18:58,419 --> 00:19:02,529
+oftentimes for me it's like oh then
+
+482
+00:19:02,529 --> 00:19:04,720
+building it can they even built it
+
+483
+00:19:04,720 --> 00:19:06,909
+that's a threshold belief if they can't
+
+484
+00:19:06,909 --> 00:19:08,649
+even build it none of it even matters
+
+485
+00:19:08,649 --> 00:19:11,080
+and so to me that question is not the
+
+486
+00:19:11,080 --> 00:19:12,850
+most important what will determine
+
+487
+00:19:12,850 --> 00:19:15,460
+whether I'm gonna win the lotto
+
+488
+00:19:15,460 --> 00:19:17,440
+it's a miracle belief that like oh my
+
+489
+00:19:17,440 --> 00:19:19,779
+god if I believe that they can do this
+
+490
+00:19:19,779 --> 00:19:21,700
+that actually going to be able to take
+
+491
+00:19:21,700 --> 00:19:23,440
+off really well and sometimes are really
+
+492
+00:19:23,440 --> 00:19:26,769
+simple so if you are heavy engineering
+
+493
+00:19:26,769 --> 00:19:28,779
+team or doing a B DB or Enterprise
+
+494
+00:19:28,779 --> 00:19:31,450
+startup again the default is you have to
+
+495
+00:19:31,450 --> 00:19:33,460
+build it so if you can't even build it
+
+496
+00:19:33,460 --> 00:19:35,230
+then it's not even gonna work so I don't
+
+497
+00:19:35,230 --> 00:19:37,179
+spend actually a lot of time looking at
+
+498
+00:19:37,179 --> 00:19:39,399
+that for me I'm trying to figure out
+
+499
+00:19:39,399 --> 00:19:41,320
+success will be determined by how well
+
+500
+00:19:41,320 --> 00:19:43,899
+you can do sales how well you can tell
+
+501
+00:19:43,899 --> 00:19:46,080
+the story how well you can actually
+
+502
+00:19:46,080 --> 00:19:48,759
+convince customers and work through a
+
+503
+00:19:48,759 --> 00:19:50,919
+sales process I want evidence that shows
+
+504
+00:19:50,919 --> 00:19:52,240
+that you know how to work through that
+
+505
+00:19:52,240 --> 00:19:55,690
+and make that happen and so all of my
+
+506
+00:19:55,690 --> 00:19:57,190
+work with most of those companies is
+
+507
+00:19:57,190 --> 00:19:58,419
+like not working on product it's like
+
+508
+00:19:58,419 --> 00:20:01,050
+hey alright let's prove this other thing
+
+509
+00:20:01,050 --> 00:20:03,120
+if you have that that'll be the thing
+
+510
+00:20:03,120 --> 00:20:04,500
+that actually will help people go like
+
+511
+00:20:04,500 --> 00:20:09,510
+oh they have this super combo let's
+
+512
+00:20:09,510 --> 00:20:13,559
+go some some quick examples so YC is a
+
+513
+00:20:13,559 --> 00:20:15,059
+good one because we like to think of YC
+
+514
+00:20:15,059 --> 00:20:19,440
+as a startup so the problem the way we'd
+
+515
+00:20:19,440 --> 00:20:21,690
+word this is it's hard for founders to
+
+516
+00:20:21,690 --> 00:20:23,730
+raise money without knowing someone in
+
+517
+00:20:23,730 --> 00:20:26,250
+venture capital so at the time it was
+
+518
+00:20:26,250 --> 00:20:29,130
+started you basically had to be an
+
+519
+00:20:29,130 --> 00:20:30,900
+insider it was the only way you can sort
+
+520
+00:20:30,900 --> 00:20:34,170
+of get money and that's super sucked and
+
+521
+00:20:34,170 --> 00:20:37,080
+the solution that basically Paul Graham
+
+522
+00:20:37,080 --> 00:20:39,809
+came up with is like investing companies
+
+523
+00:20:39,809 --> 00:20:41,460
+through an open application you don't
+
+524
+00:20:41,460 --> 00:20:42,990
+need to know anyone you just tell us
+
+525
+00:20:42,990 --> 00:20:45,270
+your idea tell us a bit about yourselves
+
+526
+00:20:45,270 --> 00:20:48,210
+and that should be enough for you to get
+
+527
+00:20:48,210 --> 00:20:51,870
+funding now there's a bunch of unfair
+
+528
+00:20:51,870 --> 00:20:56,130
+advantages that YC had number one the
+
+529
+00:20:56,130 --> 00:20:57,809
+founders are pretty incredible so Paul
+
+530
+00:20:57,809 --> 00:21:01,500
+Graham had wrote a textbook on Lisp RTM
+
+531
+00:21:01,500 --> 00:21:03,360
+like wrote the very first worm he's like
+
+532
+00:21:03,360 --> 00:21:06,090
+amazing programmer and they had built
+
+533
+00:21:06,090 --> 00:21:09,870
+and sold the first SAS company that was
+
+534
+00:21:09,870 --> 00:21:12,570
+via web to Yahoo so they were kind of
+
+535
+00:21:12,570 --> 00:21:15,210
+experts at both evaluating technology
+
+536
+00:21:15,210 --> 00:21:18,120
+and also understanding kind of starts in
+
+537
+00:21:18,120 --> 00:21:22,679
+that whole process the market basically
+
+538
+00:21:22,679 --> 00:21:23,880
+believed that future billion-dollar
+
+539
+00:21:23,880 --> 00:21:27,179
+companies would be technology companies
+
+540
+00:21:27,179 --> 00:21:29,910
+they'd be powered by software and the
+
+541
+00:21:29,910 --> 00:21:32,790
+wonderful thing about tech companies
+
+542
+00:21:32,790 --> 00:21:35,670
+especially at that time was Moore's law
+
+543
+00:21:35,670 --> 00:21:37,250
+was making it cheaper and cheaper for
+
+544
+00:21:37,250 --> 00:21:40,380
+software companies to be started and
+
+545
+00:21:40,380 --> 00:21:41,610
+they furred they needed a whole lot less
+
+546
+00:21:41,610 --> 00:21:43,530
+money and he could make a lot more bets
+
+547
+00:21:43,530 --> 00:21:47,760
+as a result the product so basically you
+
+548
+00:21:47,760 --> 00:21:51,840
+know they pay the founders that come for
+
+549
+00:21:51,840 --> 00:21:54,150
+three months they get some advice they
+
+550
+00:21:54,150 --> 00:21:56,190
+work on their product for a relatively
+
+551
+00:21:56,190 --> 00:21:59,400
+small amount of money and then at the
+
+552
+00:21:59,400 --> 00:22:01,170
+end of the time instead of offering
+
+553
+00:22:01,170 --> 00:22:02,640
+co-working space they work from their
+
+554
+00:22:02,640 --> 00:22:04,740
+own home and then they pitch to a bunch
+
+555
+00:22:04,740 --> 00:22:08,010
+of different investors and the idea was
+
+556
+00:22:08,010 --> 00:22:10,230
+like that would be so valuable to a
+
+557
+00:22:10,230 --> 00:22:12,300
+potential founder who had no connections
+
+558
+00:22:12,300 --> 00:22:14,610
+that it would attract a lot of really
+
+559
+00:22:14,610 --> 00:22:15,020
+great
+
+560
+00:22:15,020 --> 00:22:17,270
+or a lot of people who were hungry to
+
+561
+00:22:17,270 --> 00:22:21,410
+get into the space acquisition so most
+
+562
+00:22:21,410 --> 00:22:23,420
+people don't realize this is like PG was
+
+563
+00:22:23,420 --> 00:22:25,610
+able to sort of build up YC and attract
+
+564
+00:22:25,610 --> 00:22:27,590
+the right talent because he had a huge
+
+565
+00:22:27,590 --> 00:22:30,020
+reach or audience when he got started he
+
+566
+00:22:30,020 --> 00:22:32,150
+had written that textbook yes but he
+
+567
+00:22:32,150 --> 00:22:33,320
+also brought all these popular online
+
+568
+00:22:33,320 --> 00:22:36,410
+essays and had a large audience of his
+
+569
+00:22:36,410 --> 00:22:39,830
+target users hackers to come and
+
+570
+00:22:39,830 --> 00:22:41,809
+evaluate his product and you can acquire
+
+571
+00:22:41,809 --> 00:22:44,570
+them relatively cheaply just by baking a
+
+572
+00:22:44,570 --> 00:22:47,300
+website and letting it be known and then
+
+573
+00:22:47,300 --> 00:22:49,130
+the last one is something he didn't even
+
+574
+00:22:49,130 --> 00:22:51,380
+realize when he started YC and that is
+
+575
+00:22:51,380 --> 00:22:54,590
+that as the YC alumni network grew it
+
+576
+00:22:54,590 --> 00:22:56,960
+got more powerful and more valuable over
+
+577
+00:22:56,960 --> 00:23:00,530
+time the results are funded 2,000
+
+578
+00:23:00,530 --> 00:23:03,260
+companies there's 4,000 founders they're
+
+579
+00:23:03,260 --> 00:23:04,640
+the CEOs of some of the biggest
+
+580
+00:23:04,640 --> 00:23:08,690
+companies in the world they are over 15
+
+581
+00:23:08,690 --> 00:23:10,100
+companies worth a billion dollar a
+
+582
+00:23:10,100 --> 00:23:10,880
+billion dollars
+
+583
+00:23:10,880 --> 00:23:12,559
+there's 93 companies with over 100
+
+584
+00:23:12,559 --> 00:23:14,840
+million dollars and our total market
+
+585
+00:23:14,840 --> 00:23:16,730
+capitalization is over a hundred billion
+
+586
+00:23:16,730 --> 00:23:18,710
+dollars I'm gonna do one more example
+
+587
+00:23:18,710 --> 00:23:20,300
+with you guys so we flew this was my
+
+588
+00:23:20,300 --> 00:23:22,820
+startup and it's an online forum and
+
+589
+00:23:22,820 --> 00:23:24,860
+survey builder and so for us it was
+
+590
+00:23:24,860 --> 00:23:28,520
+basically every website needs to collect
+
+591
+00:23:28,520 --> 00:23:30,860
+some kind of data at some point but you
+
+592
+00:23:30,860 --> 00:23:34,400
+need to know how to code or hire a
+
+593
+00:23:34,400 --> 00:23:37,250
+programmer to be able to do it and so
+
+594
+00:23:37,250 --> 00:23:38,840
+the solution was to build something that
+
+595
+00:23:38,840 --> 00:23:40,640
+what they see is what they got like
+
+596
+00:23:40,640 --> 00:23:43,220
+basically a drag-and-drop visual editor
+
+597
+00:23:43,220 --> 00:23:45,740
+and that any non-technical person sort
+
+598
+00:23:45,740 --> 00:23:47,929
+of create and then if we did that we
+
+599
+00:23:47,929 --> 00:23:49,580
+would solve that sort of specific
+
+600
+00:23:49,580 --> 00:23:53,450
+problem so very quickly the market it's
+
+601
+00:23:53,450 --> 00:23:55,490
+kind of ridiculous like we were asked in
+
+602
+00:23:55,490 --> 00:23:57,500
+the early days calculate our Tam but it
+
+603
+00:23:57,500 --> 00:23:59,660
+was like every website needs I don't
+
+604
+00:23:59,660 --> 00:24:01,460
+really understand like what website
+
+605
+00:24:01,460 --> 00:24:04,700
+doesn't need a forum eventually it
+
+606
+00:24:04,700 --> 00:24:07,179
+allowed us to grow really really quickly
+
+607
+00:24:07,179 --> 00:24:10,070
+our product was easily shown to be 10x
+
+608
+00:24:10,070 --> 00:24:11,929
+faster and it's against the direct
+
+609
+00:24:11,929 --> 00:24:14,270
+competition with other builders because
+
+610
+00:24:14,270 --> 00:24:16,100
+it was so much faster to do the drag and
+
+611
+00:24:16,100 --> 00:24:17,780
+dropping and visually see and then
+
+612
+00:24:17,780 --> 00:24:19,880
+usually a hundred X faster than like a
+
+613
+00:24:19,880 --> 00:24:21,530
+lot of traditional routes for very
+
+614
+00:24:21,530 --> 00:24:23,690
+custom forums for hiring a programmer
+
+615
+00:24:23,690 --> 00:24:25,970
+and very cheaper because we had this
+
+616
+00:24:25,970 --> 00:24:27,480
+freemium model
+
+617
+00:24:27,480 --> 00:24:30,690
+that also led to an acquisition unfair
+
+618
+00:24:30,690 --> 00:24:33,120
+advantage and so we actually had started
+
+619
+00:24:33,120 --> 00:24:34,950
+off with building a blog and building an
+
+620
+00:24:34,950 --> 00:24:35,789
+audience as well
+
+621
+00:24:35,789 --> 00:24:37,169
+started off with a hundred thousand
+
+622
+00:24:37,169 --> 00:24:38,909
+developers subscribe to our blog we
+
+623
+00:24:38,909 --> 00:24:40,889
+launched it out to them after building
+
+624
+00:24:40,889 --> 00:24:42,690
+up that audience for a year and that's
+
+625
+00:24:42,690 --> 00:24:44,669
+actually what we applied to YC with it's
+
+626
+00:24:44,669 --> 00:24:47,010
+like we had built up this audience we
+
+627
+00:24:47,010 --> 00:24:50,010
+had proved that all these other things
+
+628
+00:24:50,010 --> 00:24:53,039
+are like in place and then part of the
+
+629
+00:24:53,039 --> 00:24:54,299
+other acquisition model is that you
+
+630
+00:24:54,299 --> 00:24:55,559
+could embed these forms on people's
+
+631
+00:24:55,559 --> 00:24:57,419
+websites and then our users basically
+
+632
+00:24:57,419 --> 00:25:01,320
+spread our form and software for us as a
+
+633
+00:25:01,320 --> 00:25:03,240
+result so we never had that hire any
+
+634
+00:25:03,240 --> 00:25:05,730
+salespeople and the results are our
+
+635
+00:25:05,730 --> 00:25:07,440
+product was used by every industry
+
+636
+00:25:07,440 --> 00:25:10,019
+market and vertical you can imagine the
+
+637
+00:25:10,019 --> 00:25:12,000
+homes of super large companies and we
+
+638
+00:25:12,000 --> 00:25:13,440
+did this with a relatively small amount
+
+639
+00:25:13,440 --> 00:25:15,539
+of team when we were acquired we were
+
+640
+00:25:15,539 --> 00:25:18,230
+weird outlier compared to all the other
+
+641
+00:25:18,230 --> 00:25:21,360
+acquisitions the average company raises
+
+642
+00:25:21,360 --> 00:25:22,860
+only raises like twenty five million
+
+643
+00:25:22,860 --> 00:25:25,110
+dollars before an exit and this is their
+
+644
+00:25:25,110 --> 00:25:27,570
+average return and for Ruffo we only
+
+645
+00:25:27,570 --> 00:25:29,279
+raised 118 thousands for the whole life
+
+646
+00:25:29,279 --> 00:25:31,429
+of the company and our returns are over
+
+647
+00:25:31,429 --> 00:25:36,659
+thirty thousand percent okay so in the
+
+648
+00:25:36,659 --> 00:25:38,340
+end this is very simple exercise but
+
+649
+00:25:38,340 --> 00:25:40,649
+super enlightening once you actually go
+
+650
+00:25:40,649 --> 00:25:42,600
+through it and to try to figure out that
+
+651
+00:25:42,600 --> 00:25:45,840
+narrative and story so I turn it back to
+
+652
+00:25:45,840 --> 00:25:48,720
+you go through and try to answer those
+
+653
+00:25:48,720 --> 00:25:50,460
+questions about problems solution your
+
+654
+00:25:50,460 --> 00:25:53,429
+unfair advantage figure out where are my
+
+655
+00:25:53,429 --> 00:25:55,559
+holes do I have one and then the
+
+656
+00:25:55,559 --> 00:25:58,559
+question becomes Oh what do I need to
+
+657
+00:25:58,559 --> 00:26:00,510
+prove what do I need to work on to make
+
+658
+00:26:00,510 --> 00:26:03,600
+that happen your startup idea is a
+
+659
+00:26:03,600 --> 00:26:05,580
+hypothesis about why you're going to
+
+660
+00:26:05,580 --> 00:26:08,760
+grow quickly for our next lecture we're
+
+661
+00:26:08,760 --> 00:26:11,190
+gonna talk about the first ways we try
+
+662
+00:26:11,190 --> 00:26:14,309
+to prove it out so to basically test our
+
+663
+00:26:14,309 --> 00:26:19,100
+hunches and that is by talking to users
+
+664
+00:26:24,800 --> 00:26:26,860
+you

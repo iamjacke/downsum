@@ -1,67 +1,87 @@
-WATCHER = fswatch -o frontend | xargs -n1 -I{} make build-ext
-
-build-ext:
-	cd frontend && npm run build
-	cp frontend/dist/index.html extension/popup.html
-	cp frontend/dist/style.css extension/style.css
-	cp frontend/dist/script.js extension/script.js
-	echo "✅ Extension built."
-
-watch:
-	make run & make build-ext && fswatch -o frontend | xargs -n1 -I{} make build-ext
-
 # ==== CONFIG ====
-EXT_DIR=extension
-SRC_DIR=frontend
-WATCHER = fswatch -o $(SRC_DIR) | xargs -n1 -I{} make frontend
 
-# ==== TARGETS ====
+SRC_DIR := frontend
+EXT_DIR := extension
+BACKEND_DIR := backend
+WATCHER := fswatch -o $(SRC_DIR) | xargs -n1 -I{} make build-extension
 
-# Установка зависимостей Python
-install-deps:
+# ==== PYTHON DEPS ====
+
+.PHONY: install-python-deps
+install-python-deps:
 	pip install pycryptodome requests
-
-# Сборка Go-сервера
-run:
-	reflex -r '\.go$$' -s -- sh -c 'go run backend/main.go'
+	@echo "🐍 Python dependencies installed."
 
 # ==== FRONTEND ====
-.PHONY: frontend
 
-frontend:
+.PHONY: build-frontend
+build-frontend:
 	cd $(SRC_DIR) && npm install && npm run build
 	@echo "✅ Frontend built successfully."
 
-watch-frontend:
+.PHONY: dev-frontend
+dev-frontend:
 	cd $(SRC_DIR) && npm run dev
 
-# ==== COMBO ====
+# ==== EXTENSION ====
 
-run-dev:
-	@echo "🚀 Starting Go server + watching frontend..."
-	@{ \
-		$(MAKE) run & \
-		$(MAKE) watch-frontend; \
-	}
+.PHONY: build-extension
+build-extension:
+	cd $(SRC_DIR) && npm run build
+	@echo "🔌 Chrome Extension assets copied to $(EXT_DIR)/"
 
-# (если хочешь вотчить по fswatch)
-watch-ext:
-	@echo "👁️ Watching $(SRC_DIR)... Press Ctrl+C to stop."
-	@$(WATCHER)
-
-# ==== EXTENSION COPY ====
-
-.PHONY: ext
-
-ext:
-	@mkdir -p $(EXT_DIR)
-	@cp $(SRC_DIR)/manifest.json $(EXT_DIR)/
-	@cp $(SRC_DIR)/icon.png $(EXT_DIR)/
-	@cp $(SRC_DIR)/style.css $(EXT_DIR)/style.css
-	@cp $(SRC_DIR)/script.js $(EXT_DIR)/script.js
-	@cp $(SRC_DIR)/popup.html $(EXT_DIR)/popup.html
-	@echo "📦 Extension files built into $(EXT_DIR)/"
-
-clean-ext:
+.PHONY: clean-extension
+clean-extension:
 	@rm -rf $(EXT_DIR)/*.html $(EXT_DIR)/*.js $(EXT_DIR)/*.css
 	@echo "🧹 Extension build cleaned."
+
+.PHONY: watch-extension
+watch-extension:
+	@echo "👀 Watching $(SRC_DIR)... Press Ctrl+C to stop."
+	@$(WATCHER)
+
+# ==== BACKEND ====
+
+.PHONY: dev-backend
+dev-backend:
+	cd $(BACKEND_DIR) && go run .
+
+.PHONY: watch-backend
+watch-backend:
+	cd $(BACKEND_DIR) && reflex -r '\.go$$' -s -- sh -c 'go run .'
+
+# ==== COMBINED DEV ====
+
+.PHONY: dev
+dev:
+	@echo "🚀 Starting local Go server + frontend watcher..."
+	@{ \
+		$(MAKE) watch-backend & \
+		$(MAKE) dev-frontend; \
+	}
+
+# ==== PRODUCTION (RAILWAY) ====
+
+.PHONY: build-prod
+build-prod:
+	@echo "🔧 Preparing production build for Railway..."
+	$(MAKE) build-frontend
+	@echo "🚢 Railway build ready. Make sure Dockerfile and railway.json are set up."
+
+.PHONY: run-prod
+run-prod:
+	cd $(BACKEND_DIR) && go build -o app main.go && ./app
+
+# ==== HELP ====
+
+.PHONY: help
+help:
+	@echo "🛠️  Available make commands:"
+	@echo "  make dev               - Start local dev server and frontend dev server"
+	@echo "  make watch-backend     - Watch and reload Go backend"
+	@echo "  make dev-frontend      - Start frontend in dev mode"
+	@echo "  make build-frontend    - Build frontend for production"
+	@echo "  make build-extension   - Build extension from frontend dist"
+	@echo "  make clean-extension   - Clean extension files"
+	@echo "  make build-prod        - Full Railway-ready build"
+	@echo "  make run-prod          - Build and run backend binary"

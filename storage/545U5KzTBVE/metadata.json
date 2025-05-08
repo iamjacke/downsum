@@ -1,8 +1,13 @@
 {
-  "videoId": "",
+  "videoId": "545U5KzTBVE",
   "title": "7 NEW SaaS Ideas You Can Steal 👤💰",
-  "files": null,
-  "createdAt": "2025-05-05T17:05:27Z",
+  "files": [
+    "subtitle.txt",
+    "subtitle.srt"
+  ],
+  "createdAt": "2025-05-08T17:00:36Z",
   "author": "MicroConf",
+  "authorUrl": "https://www.youtube.com/@MicroConf",
+  "url": "https://www.youtube.com/watch?v=545U5KzTBVE",
   "thumbnail": "https://i.ytimg.com/vi/545U5KzTBVE/hqdefault.jpg"
 }

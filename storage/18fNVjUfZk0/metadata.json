@@ -1,8 +1,13 @@
 {
-  "videoId": "",
+  "videoId": "18fNVjUfZk0",
   "title": "Как устроен рынок труда в IT и почему так вышло?",
-  "files": null,
-  "createdAt": "2025-05-05T17:05:27Z",
+  "files": [
+    "subtitle.txt",
+    "subtitle.srt"
+  ],
+  "createdAt": "2025-05-08T17:00:24Z",
   "author": "Герман Севостьянов",
+  "authorUrl": "https://www.youtube.com/@german-sevostyanov",
+  "url": "https://www.youtube.com/watch?v=18fNVjUfZk0",
   "thumbnail": "https://i.ytimg.com/vi/18fNVjUfZk0/hqdefault.jpg"
 }
