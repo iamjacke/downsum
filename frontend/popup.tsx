@@ -19,7 +19,7 @@ import {
   DropdownMenuTrigger,
 } from "./components/ui/dropdown";
 import { DropdownMenuSeparator } from "@radix-ui/react-dropdown-menu";
-import { API_HOST, INITIAL_DATE } from "@/constants";
+import { API_HOST, PRODUCTION_URL, LOCAL_URL, INITIAL_DATE } from "@/constants";
 import { cn, extractYouTubeVideoId } from "@/lib/utils";
 import { fetchWithTimeout } from "@/lib/utils";
 import { FETCH_TIMEOUT_MS } from "@/constants";
@@ -156,10 +156,29 @@ export const Popup = () => {
     }
   });
 
+  const [apiHost, setApiHost] = useState<string>(() =>
+    localStorage.getItem("apiHost") || LOCAL_URL
+  );
+
+  useEffect(() => {
+    localStorage.setItem("apiHost", apiHost);
+  }, [apiHost]);
+
+  const toggleHost = () => {
+    setApiHost((prev) => (prev === LOCAL_URL ? PRODUCTION_URL : LOCAL_URL));
+  };
+
   return (
     <div className="relative w-[380px] h-[480px] bg-background text-foreground border border-muted rounded-md overflow-hidden">
       <div className="absolute inset-0 overflow-y-auto">
         <h1 className="text-lg pl-4 mt-3 font-medium">YouTube Subtitles</h1>
+        <button
+      className="text-xs px-2 py-1 border rounded mt-2 text-lg pl-4 font-medium"
+      onClick={toggleHost}
+    >
+      API: {apiHost === LOCAL_URL ? "Local" : "Production"}
+    </button>
+
         <div className="sticky top-0 z-20 bg-background px-4 pt-4 pb-3 space-y-2">
           <div className="relative flex items-center gap-2">
             <Input

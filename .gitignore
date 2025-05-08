@@ -2,9 +2,9 @@
 # ---- General ----
 .DS_Store
 *.log
-*.env
+#*.env
 *.local
-.env.*
+#.env.*
 .vscode/
 .idea/
 
@@ -42,7 +42,7 @@ yarn.lock
 bin/
 vendor/
 tmp/
-*.mod
+#*.mod
 *.sum
 
 # GoLand / JetBrains IDEs

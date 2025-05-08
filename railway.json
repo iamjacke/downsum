@@ -3,6 +3,9 @@
     "builder": "DOCKERFILE",
     "dockerfilePath": "./Dockerfile"
   },
+  "env": {
+    "GO_ENV": "production"
+  },
   "deploy": {
     "startCommand": "./app"
   }
