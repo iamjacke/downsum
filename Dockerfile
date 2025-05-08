@@ -1,23 +1,20 @@
-FROM golang:1.22 AS builder
+# syntax=docker/dockerfile:1
+FROM golang:1.23-alpine as builder
 
 WORKDIR /app
-COPY . .
-RUN go build -o app ./backend/main.go
+COPY backend/ ./backend/
+COPY storage/ ./storage/
+WORKDIR /app/backend
 
-FROM python:3.11-slim
+RUN go mod tidy
+RUN go build -o app .
 
-# Установим зависимости Python
-RUN apt-get update && apt-get install -y ffmpeg
-COPY --from=builder /app/app /app/app
-COPY ./scripts /app/scripts
-COPY ./storage /app/storage
-COPY ./main.py /app/main.py
+# --- Final image
+FROM alpine:latest
 WORKDIR /app
+COPY --from=builder /app/backend/app .
+COPY .env .env
 
-# Установим необходимые библиотеки Python
-RUN pip install --no-cache-dir youtube_dl
-
-ENV PORT=8080
 EXPOSE 8080
 
 CMD ["./app"]

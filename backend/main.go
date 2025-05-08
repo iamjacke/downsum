@@ -506,10 +506,12 @@ func withCORS(h http.Handler) http.Handler {
 }
 
 func main() {
-	host := os.Getenv("HOSTAPI")
-	if host == "" {
-		host = "localhost:8080"
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "8080"
 	}
+	host := fmt.Sprintf("0.0.0.0:%s", port)
+
 	forceUpdate := os.Getenv("FORCE") != ""
 
 	s3Client = initS3Client()
@@ -548,7 +550,7 @@ func fetchAndSaveMetadata(videoID string, targetDir string, force bool) (Subtitl
 			}
 
 			var meta SubtitleInfo
-			if err := json.Unmarshal(data, &meta); err != nil {
+			if err := json.Unmarshal(cleanJSONBody(data), &meta); err != nil {
 				return SubtitleInfo{}, err
 			}
 
