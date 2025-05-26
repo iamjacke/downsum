@@ -84,15 +84,17 @@ def execute_downsub_request(url: str, output_type: str = None):
 
     subtitles = response_data.get("subtitles", [])
     title = response_data.get("title", "subtitle")
+    logger.warning(response_data)
 
     if not subtitles:
         logger.warning("No subtitles found.")
+        print(json.dumps({"title": title, "status": "404"}))
         return
 
     subtitle_token = subtitles[0].get("url")
     if subtitle_token:
         # download_subtitle(title, subtitle_token, video_id)
-        print(json.dumps({"title": title, "token": subtitle_token}))
+        print(json.dumps({"title": title, "status": "200", "token": subtitle_token}))
     else:
         logger.error("Subtitle token not found.")
 

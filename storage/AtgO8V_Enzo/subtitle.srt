@@ -1,0 +1,3495 @@
+1
+00:00:00,120 --> 00:00:01,959
+I think one of the reasons we can fall
+
+2
+00:00:01,959 --> 00:00:04,240
+into using drugs is there's a lot of
+
+3
+00:00:04,240 --> 00:00:05,799
+these corporate parties you hear the
+
+4
+00:00:05,799 --> 00:00:07,759
+saying you know we work hard and play
+
+5
+00:00:07,759 --> 00:00:10,000
+hard and that's usually just an example
+
+6
+00:00:10,000 --> 00:00:12,679
+of a company that uh does not know about
+
+7
+00:00:12,679 --> 00:00:14,759
+healthy work life balance they think
+
+8
+00:00:14,759 --> 00:00:16,720
+that by throwing these huge parties
+
+9
+00:00:16,720 --> 00:00:19,000
+where everybody gets effed up um that's
+
+10
+00:00:19,000 --> 00:00:20,840
+going to you know somehow make up for
+
+11
+00:00:20,840 --> 00:00:22,640
+the the amount of pressure or stress
+
+12
+00:00:22,640 --> 00:00:26,119
+that people are are going through
+
+13
+00:00:26,580 --> 00:00:28,960
+[Music]
+
+14
+00:00:28,960 --> 00:00:31,960
+normally
+
+15
+00:00:35,200 --> 00:00:37,320
+did you know many people in Tech
+
+16
+00:00:37,320 --> 00:00:39,559
+struggle with drug addiction if you
+
+17
+00:00:39,559 --> 00:00:42,360
+don't I'm really happy for you but this
+
+18
+00:00:42,360 --> 00:00:45,520
+episode might be a real eyeopener and if
+
+19
+00:00:45,520 --> 00:00:47,320
+you are somebody who's struggling with
+
+20
+00:00:47,320 --> 00:00:49,840
+addiction I hope this episode gives you
+
+21
+00:00:49,840 --> 00:00:52,840
+some hope gut checks you a little bit
+
+22
+00:00:52,840 --> 00:00:55,359
+and shows you that it really is a
+
+23
+00:00:55,359 --> 00:00:58,079
+serious problem for your career here at
+
+24
+00:00:58,079 --> 00:01:00,000
+healthy software developer I talk about
+
+25
+00:01:00,000 --> 00:01:03,480
+four things career progression working
+
+26
+00:01:03,480 --> 00:01:06,200
+healthy having purpose and meaning to
+
+27
+00:01:06,200 --> 00:01:08,680
+your work and escaping the corporate
+
+28
+00:01:08,680 --> 00:01:11,759
+grind this episode is specifically about
+
+29
+00:01:11,759 --> 00:01:14,200
+working healthy and I want to start off
+
+30
+00:01:14,200 --> 00:01:17,080
+by sharing a couple true personal
+
+31
+00:01:17,080 --> 00:01:20,159
+stories about how drug addiction made
+
+32
+00:01:20,159 --> 00:01:23,040
+its way into the workplace to set up
+
+33
+00:01:23,040 --> 00:01:24,360
+some of the information I'm going to
+
+34
+00:01:24,360 --> 00:01:26,159
+share with you today to hopefully help
+
+35
+00:01:26,159 --> 00:01:28,720
+you get out of it if you're in it or at
+
+36
+00:01:28,720 --> 00:01:30,960
+least see what big problem in the
+
+37
+00:01:30,960 --> 00:01:35,759
+industry it really is about 5 years into
+
+38
+00:01:35,759 --> 00:01:37,640
+working at one of the companies I worked
+
+39
+00:01:37,640 --> 00:01:40,640
+for for a pretty long time I was invited
+
+40
+00:01:40,640 --> 00:01:43,320
+to go to a company meeting and I'd
+
+41
+00:01:43,320 --> 00:01:46,040
+already been to a couple before and this
+
+42
+00:01:46,040 --> 00:01:49,119
+was at a restaurant it was somewhat of a
+
+43
+00:01:49,119 --> 00:01:52,439
+steakhouse and a whole bunch of the
+
+44
+00:01:52,439 --> 00:01:54,880
+developers and managers and people got
+
+45
+00:01:54,880 --> 00:01:58,079
+together and all were celebrating the
+
+46
+00:01:58,079 --> 00:02:00,759
+year and we were most most L drinking
+
+47
+00:02:00,759 --> 00:02:02,680
+you know eating dinner and people were
+
+48
+00:02:02,680 --> 00:02:05,840
+having drinks and about halfway through
+
+49
+00:02:05,840 --> 00:02:09,360
+the time there I went out to my car and
+
+50
+00:02:09,360 --> 00:02:12,800
+I started to smoke a joint and I had a
+
+51
+00:02:12,800 --> 00:02:15,319
+friend that I was pretty sure got high
+
+52
+00:02:15,319 --> 00:02:18,360
+but I wasn't totally sure and he sure
+
+53
+00:02:18,360 --> 00:02:21,040
+enough walked up to the car and kind of
+
+54
+00:02:21,040 --> 00:02:23,000
+saw what was going on and I let him in
+
+55
+00:02:23,000 --> 00:02:26,360
+and so we started smoking and then 5
+
+56
+00:02:26,360 --> 00:02:28,760
+minutes later the woman from marketing
+
+57
+00:02:28,760 --> 00:02:31,680
+that I had never talked to shows up gets
+
+58
+00:02:31,680 --> 00:02:33,879
+in the car starts cracking up you know
+
+59
+00:02:33,879 --> 00:02:36,040
+had had a couple drinks we're getting
+
+60
+00:02:36,040 --> 00:02:38,920
+high with her and then another woman
+
+61
+00:02:38,920 --> 00:02:41,159
+who's a programmer shows up and the next
+
+62
+00:02:41,159 --> 00:02:42,879
+thing you know this car is full of pot
+
+63
+00:02:42,879 --> 00:02:46,040
+smoke and it's got you know an architect
+
+64
+00:02:46,040 --> 00:02:49,159
+uh a a devops architect the marketing
+
+65
+00:02:49,159 --> 00:02:50,879
+lead person A
+
+66
+00:02:50,879 --> 00:02:53,360
+salesperson and you know at the time
+
+67
+00:02:53,360 --> 00:02:55,959
+because I smoked marijuana I've shared
+
+68
+00:02:55,959 --> 00:02:57,480
+this with you in the episode that you
+
+69
+00:02:57,480 --> 00:03:00,159
+can go back and listen to or watch on my
+
+70
+00:03:00,159 --> 00:03:02,640
+burnout I thought this was great I was
+
+71
+00:03:02,640 --> 00:03:04,480
+like oh I feel so much comfortable I
+
+72
+00:03:04,480 --> 00:03:06,120
+don't have to hide this as much or at
+
+73
+00:03:06,120 --> 00:03:08,239
+least I know other people at the company
+
+74
+00:03:08,239 --> 00:03:11,959
+you know also in my case smoke weed but
+
+75
+00:03:11,959 --> 00:03:13,879
+if you fast forward a couple years
+
+76
+00:03:13,879 --> 00:03:16,519
+beyond that I was actually at Austin
+
+77
+00:03:16,519 --> 00:03:18,959
+City Limits Festival here in Austin
+
+78
+00:03:18,959 --> 00:03:21,000
+where I live and I'd already gone a
+
+79
+00:03:21,000 --> 00:03:23,799
+couple times and this year that I was
+
+80
+00:03:23,799 --> 00:03:25,239
+there I was in the middle of I think I
+
+81
+00:03:25,239 --> 00:03:28,640
+was watching spoon perform and I was
+
+82
+00:03:28,640 --> 00:03:30,360
+there with my wife
+
+83
+00:03:30,360 --> 00:03:32,640
+and we both again got out some weed and
+
+84
+00:03:32,640 --> 00:03:35,319
+started you know smoking getting high
+
+85
+00:03:35,319 --> 00:03:38,760
+and one of the sort of leads for the
+
+86
+00:03:38,760 --> 00:03:41,239
+practice was there another person very
+
+87
+00:03:41,239 --> 00:03:43,439
+high up in the company was there and I
+
+88
+00:03:43,439 --> 00:03:45,920
+was surprised that they both smoked
+
+89
+00:03:45,920 --> 00:03:50,000
+marijuana also and if you go forward
+
+90
+00:03:50,000 --> 00:03:53,319
+another six years uh there was somebody
+
+91
+00:03:53,319 --> 00:03:56,040
+I really looked up to in the company
+
+92
+00:03:56,040 --> 00:03:58,599
+they had been there three four years y
+
+93
+00:03:58,599 --> 00:04:00,360
+longer than me
+
+94
+00:04:00,360 --> 00:04:02,879
+and they had gotten a new job and I got
+
+95
+00:04:02,879 --> 00:04:06,120
+a chance to go out to lunch with them
+
+96
+00:04:06,120 --> 00:04:08,680
+before they took the new job and during
+
+97
+00:04:08,680 --> 00:04:10,640
+that lunch they confided in me that
+
+98
+00:04:10,640 --> 00:04:13,840
+they'd been basically doing coke during
+
+99
+00:04:13,840 --> 00:04:17,280
+the day the entire time like you know 8
+
+100
+00:04:17,280 --> 00:04:19,880
+10 years however long their tenure was
+
+101
+00:04:19,880 --> 00:04:23,639
+at this company and so I know these are
+
+102
+00:04:23,639 --> 00:04:26,080
+just a few personal experiences I'm
+
+103
+00:04:26,080 --> 00:04:28,800
+sharing with you but there are many more
+
+104
+00:04:28,800 --> 00:04:31,240
+that I won't get into detail on and I
+
+105
+00:04:31,240 --> 00:04:33,919
+know that if you're watching this you
+
+106
+00:04:33,919 --> 00:04:36,320
+may have struggled with addiction at
+
+107
+00:04:36,320 --> 00:04:37,960
+some point and I want to before I get
+
+108
+00:04:37,960 --> 00:04:39,960
+into any of this information today be
+
+109
+00:04:39,960 --> 00:04:42,320
+really honest with you that I don't
+
+110
+00:04:42,320 --> 00:04:44,520
+consider myself better than you if
+
+111
+00:04:44,520 --> 00:04:46,800
+you're still struggling with addiction
+
+112
+00:04:46,800 --> 00:04:48,479
+if you never have struggled with
+
+113
+00:04:48,479 --> 00:04:50,440
+addiction I want to really encourage you
+
+114
+00:04:50,440 --> 00:04:53,039
+to watch the rest of this episode or
+
+115
+00:04:53,039 --> 00:04:54,759
+again listen if if you're listening as a
+
+116
+00:04:54,759 --> 00:04:57,240
+podcast so you can understand what some
+
+117
+00:04:57,240 --> 00:05:00,199
+of your co-workers are going through and
+
+118
+00:05:00,199 --> 00:05:01,960
+I really just hope that this episode
+
+119
+00:05:01,960 --> 00:05:04,520
+today even though I know this either may
+
+120
+00:05:04,520 --> 00:05:06,800
+be unpopular or it may be some things
+
+121
+00:05:06,800 --> 00:05:09,080
+that you don't really want to hear helps
+
+122
+00:05:09,080 --> 00:05:11,960
+you be a healthy software developer
+
+123
+00:05:11,960 --> 00:05:14,160
+that's the name of this Channel and
+
+124
+00:05:14,160 --> 00:05:16,520
+unfortunately sometimes if I'm going to
+
+125
+00:05:16,520 --> 00:05:18,880
+help you be healthy I have to confront
+
+126
+00:05:18,880 --> 00:05:21,680
+topics that my opinion on may be
+
+127
+00:05:21,680 --> 00:05:24,880
+unpopular but I feel very strongly that
+
+128
+00:05:24,880 --> 00:05:26,960
+I'm in a position where I can tell you
+
+129
+00:05:26,960 --> 00:05:29,639
+from real experience over a very long
+
+130
+00:05:29,639 --> 00:05:32,639
+career the ramifications of some of this
+
+131
+00:05:32,639 --> 00:05:36,080
+so why do programmers use drugs the
+
+132
+00:05:36,080 --> 00:05:38,160
+first reason I think we often fall into
+
+133
+00:05:38,160 --> 00:05:40,400
+using drugs is an attempt to be more
+
+134
+00:05:40,400 --> 00:05:43,880
+creative with our problem solving back
+
+135
+00:05:43,880 --> 00:05:45,680
+when I was in high school I've talked
+
+136
+00:05:45,680 --> 00:05:47,919
+about this in other episodes of the show
+
+137
+00:05:47,919 --> 00:05:50,000
+I had a band that really meant a lot to
+
+138
+00:05:50,000 --> 00:05:52,639
+me and the music scene at least like
+
+139
+00:05:52,639 --> 00:05:55,280
+psychedelic music like we played was
+
+140
+00:05:55,280 --> 00:05:57,720
+full of people that did drugs myself
+
+141
+00:05:57,720 --> 00:06:00,120
+included and when I got a job job in the
+
+142
+00:06:00,120 --> 00:06:03,720
+tech industry I suddenly found that a
+
+143
+00:06:03,720 --> 00:06:06,000
+lot of the same attributes of Music were
+
+144
+00:06:06,000 --> 00:06:07,919
+present in programming there was
+
+145
+00:06:07,919 --> 00:06:09,520
+patterns there were areas you could
+
+146
+00:06:09,520 --> 00:06:11,520
+break outside of patterns there was a
+
+147
+00:06:11,520 --> 00:06:14,120
+lot to learn people could creatively
+
+148
+00:06:14,120 --> 00:06:17,240
+collaborate and so I think our industry
+
+149
+00:06:17,240 --> 00:06:20,599
+draws you know creative types to it
+
+150
+00:06:20,599 --> 00:06:23,000
+sometimes but the bigger part of this is
+
+151
+00:06:23,000 --> 00:06:24,919
+you know you know if you're trying to
+
+152
+00:06:24,919 --> 00:06:27,960
+implement some code or get a you know
+
+153
+00:06:27,960 --> 00:06:29,960
+some sophisticated difficult aspect of
+
+154
+00:06:29,960 --> 00:06:31,919
+your deployment pipeline or some you
+
+155
+00:06:31,919 --> 00:06:34,680
+know data analytics package to transform
+
+156
+00:06:34,680 --> 00:06:37,039
+or work properly sometimes you just hit
+
+157
+00:06:37,039 --> 00:06:39,639
+a break wall a brick wall and sometimes
+
+158
+00:06:39,639 --> 00:06:41,160
+it's really hard to just get through
+
+159
+00:06:41,160 --> 00:06:43,400
+that and I think you know if you ever
+
+160
+00:06:43,400 --> 00:06:45,319
+have done drugs and you know me
+
+161
+00:06:45,319 --> 00:06:48,160
+personally I used you know acid in high
+
+162
+00:06:48,160 --> 00:06:50,280
+school but I mostly smoked weed as an
+
+163
+00:06:50,280 --> 00:06:52,639
+adult uh but you know this can be true
+
+164
+00:06:52,639 --> 00:06:57,000
+of caffeine any drug um it can give you
+
+165
+00:06:57,000 --> 00:06:59,840
+sometimes a temporary breakthrough and
+
+166
+00:06:59,840 --> 00:07:02,680
+that you can use the drug and it helps
+
+167
+00:07:02,680 --> 00:07:04,440
+you come up with a solution that maybe
+
+168
+00:07:04,440 --> 00:07:05,919
+would have taken you
+
+169
+00:07:05,919 --> 00:07:09,080
+longer but I'm going to talk about why
+
+170
+00:07:09,080 --> 00:07:11,560
+if you use it for that purpose it
+
+171
+00:07:11,560 --> 00:07:14,360
+actually becomes a crippling problem
+
+172
+00:07:14,360 --> 00:07:16,400
+because the longer you use it the less
+
+173
+00:07:16,400 --> 00:07:18,919
+creativity you have and the harder time
+
+174
+00:07:18,919 --> 00:07:20,440
+you have breaking through things because
+
+175
+00:07:20,440 --> 00:07:22,520
+of some other impacts it has to your
+
+176
+00:07:22,520 --> 00:07:24,599
+cognitive function that you probably
+
+177
+00:07:24,599 --> 00:07:26,240
+don't want to hear but I'm going to talk
+
+178
+00:07:26,240 --> 00:07:28,400
+about in a minute the second reason I
+
+179
+00:07:28,400 --> 00:07:30,639
+think programmers often use drugs or
+
+180
+00:07:30,639 --> 00:07:33,759
+just people in Tech roles in general is
+
+181
+00:07:33,759 --> 00:07:36,440
+high stress and pressure you know the
+
+182
+00:07:36,440 --> 00:07:38,599
+pressure to perform that we all
+
+183
+00:07:38,599 --> 00:07:41,479
+experience many companies are driven by
+
+184
+00:07:41,479 --> 00:07:44,400
+unrealistic deadlines they have
+
+185
+00:07:44,400 --> 00:07:47,400
+measurements like kpis that are really
+
+186
+00:07:47,400 --> 00:07:49,720
+focused around things that are easy to
+
+187
+00:07:49,720 --> 00:07:52,840
+measure where a lot of our work in Tech
+
+188
+00:07:52,840 --> 00:07:55,479
+isn't easy to measure for example if
+
+189
+00:07:55,479 --> 00:07:57,800
+you're leading or supporting a team
+
+190
+00:07:57,800 --> 00:07:59,599
+sometimes the things that you do or an
+
+191
+00:07:59,599 --> 00:08:02,199
+architect let's say are much harder to
+
+192
+00:08:02,199 --> 00:08:04,560
+measure on the productivity of the team
+
+193
+00:08:04,560 --> 00:08:06,520
+everybody on the team knows that without
+
+194
+00:08:06,520 --> 00:08:08,080
+the impact that you made or the
+
+195
+00:08:08,080 --> 00:08:10,159
+influence that you had they wouldn't be
+
+196
+00:08:10,159 --> 00:08:11,840
+as productive but sometimes you can't
+
+197
+00:08:11,840 --> 00:08:14,400
+measure that and so often I think we're
+
+198
+00:08:14,400 --> 00:08:17,400
+under incredible pressure and that day
+
+199
+00:08:17,400 --> 00:08:19,240
+in and day out pressure is something
+
+200
+00:08:19,240 --> 00:08:21,960
+that drugs can be again a temporary way
+
+201
+00:08:21,960 --> 00:08:24,759
+to use to escape from those you know if
+
+202
+00:08:24,759 --> 00:08:26,919
+I think back to my first job in high
+
+203
+00:08:26,919 --> 00:08:28,759
+school when I made pizzas and I worked
+
+204
+00:08:28,759 --> 00:08:30,039
+at a grill
+
+205
+00:08:30,039 --> 00:08:31,759
+that was a stressful job and that it was
+
+206
+00:08:31,759 --> 00:08:33,360
+very fast-paced there were all these
+
+207
+00:08:33,360 --> 00:08:35,200
+orders coming in you know I had to keep
+
+208
+00:08:35,200 --> 00:08:37,760
+up with them but when the day was done I
+
+209
+00:08:37,760 --> 00:08:39,919
+was done with those pizzas I was done
+
+210
+00:08:39,919 --> 00:08:42,120
+with you know whatever I grilled and I
+
+211
+00:08:42,120 --> 00:08:43,839
+had you know I wasn't thinking about it
+
+212
+00:08:43,839 --> 00:08:46,000
+at night time went to bed you know got
+
+213
+00:08:46,000 --> 00:08:47,480
+up in the morning did whatever I had to
+
+214
+00:08:47,480 --> 00:08:48,920
+do and then when I went into work there
+
+215
+00:08:48,920 --> 00:08:51,800
+was a completely fresh batch of new work
+
+216
+00:08:51,800 --> 00:08:53,839
+available for me when we're on these
+
+217
+00:08:53,839 --> 00:08:56,240
+Tech projects you know they'll last 3
+
+218
+00:08:56,240 --> 00:08:59,800
+months 6 months 2 years 5 years
+
+219
+00:08:59,800 --> 00:09:01,560
+and so some of these problems that you
+
+220
+00:09:01,560 --> 00:09:03,680
+and I are solving create I think immense
+
+221
+00:09:03,680 --> 00:09:06,640
+stress because it's difficult often for
+
+222
+00:09:06,640 --> 00:09:10,560
+us to find healthy ways to release that
+
+223
+00:09:10,560 --> 00:09:13,519
+stress and and really separate the work
+
+224
+00:09:13,519 --> 00:09:16,720
+day from the time afterwards and so you
+
+225
+00:09:16,720 --> 00:09:18,360
+know if if you're struggling with drug
+
+226
+00:09:18,360 --> 00:09:19,800
+addiction or you know somebody who's
+
+227
+00:09:19,800 --> 00:09:21,560
+struggling with drug addiction just know
+
+228
+00:09:21,560 --> 00:09:23,720
+that one of the reasons that that we
+
+229
+00:09:23,720 --> 00:09:25,480
+when we're addicts we can be using it
+
+230
+00:09:25,480 --> 00:09:27,440
+again I I've been clean for 5 years but
+
+231
+00:09:27,440 --> 00:09:30,279
+I I was an addict for 25 years
+
+232
+00:09:30,279 --> 00:09:32,360
+uh one of the ways that we can you know
+
+233
+00:09:32,360 --> 00:09:34,079
+one of the reasons sorry that we can
+
+234
+00:09:34,079 --> 00:09:36,040
+decide to use drugs is because we just
+
+235
+00:09:36,040 --> 00:09:38,000
+haven't learned coping skills to deal
+
+236
+00:09:38,000 --> 00:09:40,320
+with the anxiety and stress that comes
+
+237
+00:09:40,320 --> 00:09:42,399
+from a high-press tech job and I think
+
+238
+00:09:42,399 --> 00:09:45,160
+this is one of the reasons why many
+
+239
+00:09:45,160 --> 00:09:46,880
+people I've learned over the years I've
+
+240
+00:09:46,880 --> 00:09:49,880
+been doing coaching have been somewhat
+
+241
+00:09:49,880 --> 00:09:52,600
+successful as programmers or product
+
+242
+00:09:52,600 --> 00:09:54,640
+managers or engineering managers or you
+
+243
+00:09:54,640 --> 00:09:56,120
+know whatever their job was that they
+
+244
+00:09:56,120 --> 00:09:58,320
+started out in but there's certain
+
+245
+00:09:58,320 --> 00:10:00,959
+attributes of the job that are really
+
+246
+00:10:00,959 --> 00:10:03,839
+stressful and they're more stressful to
+
+247
+00:10:03,839 --> 00:10:07,240
+that person or you than another person
+
+248
+00:10:07,240 --> 00:10:10,079
+but they stay stuck in it and this is
+
+249
+00:10:10,079 --> 00:10:11,800
+why I recommend people check out Tech
+
+250
+00:10:11,800 --> 00:10:13,680
+redia I've got a link in the description
+
+251
+00:10:13,680 --> 00:10:16,040
+if you haven't gotten access to it yet
+
+252
+00:10:16,040 --> 00:10:18,399
+it's a set of really great information
+
+253
+00:10:18,399 --> 00:10:20,160
+that I collected for you about the top
+
+254
+00:10:20,160 --> 00:10:23,279
+25 job roles in Tech and it's made to
+
+255
+00:10:23,279 --> 00:10:26,160
+help you find way more information about
+
+256
+00:10:26,160 --> 00:10:28,079
+whether the job role you're doing right
+
+257
+00:10:28,079 --> 00:10:30,399
+now might be extra stressful for you
+
+258
+00:10:30,399 --> 00:10:32,279
+because it just doesn't actually
+
+259
+00:10:32,279 --> 00:10:34,519
+basically jive with the type of person
+
+260
+00:10:34,519 --> 00:10:36,480
+you are so if stress is one of the
+
+261
+00:10:36,480 --> 00:10:38,760
+things that's causing you to use drugs
+
+262
+00:10:38,760 --> 00:10:40,639
+or it has in the past let's say and
+
+263
+00:10:40,639 --> 00:10:42,600
+you're still dealing with it you know
+
+264
+00:10:42,600 --> 00:10:44,000
+that's one of the biggest things you can
+
+265
+00:10:44,000 --> 00:10:46,720
+consider doing is take a look at whether
+
+266
+00:10:46,720 --> 00:10:48,480
+the job role you've been doing or the
+
+267
+00:10:48,480 --> 00:10:50,320
+direction you've been going really
+
+268
+00:10:50,320 --> 00:10:52,959
+serves you
+
+269
+00:10:58,040 --> 00:11:01,040
+anymore
+
+270
+00:11:06,600 --> 00:11:09,600
+[Music]
+
+271
+00:11:09,600 --> 00:11:11,519
+the third thing that I think can cause
+
+272
+00:11:11,519 --> 00:11:14,639
+us to use drugs as people in Tech
+
+273
+00:11:14,639 --> 00:11:17,720
+positions is just being too isolated and
+
+274
+00:11:17,720 --> 00:11:20,880
+not having enough social support it's
+
+275
+00:11:20,880 --> 00:11:23,399
+really a bummer that in our industry
+
+276
+00:11:23,399 --> 00:11:26,040
+most of us are measured independently
+
+277
+00:11:26,040 --> 00:11:29,000
+you know if you think of it back in the
+
+278
+00:11:29,000 --> 00:11:31,279
+you know manufacturing era the peak of
+
+279
+00:11:31,279 --> 00:11:34,160
+it you know the manufacturing boom like
+
+280
+00:11:34,160 --> 00:11:36,560
+during World War II you had all these
+
+281
+00:11:36,560 --> 00:11:38,279
+different line workers that weren't
+
+282
+00:11:38,279 --> 00:11:39,680
+collaborating together they might be
+
+283
+00:11:39,680 --> 00:11:42,440
+building a car or a warhead or something
+
+284
+00:11:42,440 --> 00:11:45,279
+and they had one job or one task that
+
+285
+00:11:45,279 --> 00:11:47,639
+they did and so you could measure that
+
+286
+00:11:47,639 --> 00:11:49,720
+individual on you know how productive
+
+287
+00:11:49,720 --> 00:11:53,120
+are they at that one job but in software
+
+288
+00:11:53,120 --> 00:11:55,040
+development much of our work is
+
+289
+00:11:55,040 --> 00:11:57,240
+interdependent with everybody else on
+
+290
+00:11:57,240 --> 00:12:00,480
+the team and if I only focus on my own
+
+291
+00:12:00,480 --> 00:12:02,880
+productivity I can block other people
+
+292
+00:12:02,880 --> 00:12:06,160
+and really block the entire project and
+
+293
+00:12:06,160 --> 00:12:08,680
+I think this causes us to not socialize
+
+294
+00:12:08,680 --> 00:12:12,000
+as much we get tempted to in the stress
+
+295
+00:12:12,000 --> 00:12:14,279
+again of being measured independently
+
+296
+00:12:14,279 --> 00:12:16,600
+not give each other the support that we
+
+297
+00:12:16,600 --> 00:12:18,800
+need and we also spend a lot of time
+
+298
+00:12:18,800 --> 00:12:21,519
+isolated you know that especially postco
+
+299
+00:12:21,519 --> 00:12:24,480
+but even before our industry benefits in
+
+300
+00:12:24,480 --> 00:12:26,639
+if you look at it as a benefit from the
+
+301
+00:12:26,639 --> 00:12:28,560
+ability to do a lot of these jobs
+
+302
+00:12:28,560 --> 00:12:31,000
+remotely Ely and even though it can feel
+
+303
+00:12:31,000 --> 00:12:33,800
+really great to be in your home and be
+
+304
+00:12:33,800 --> 00:12:35,560
+able to control maybe a little bit more
+
+305
+00:12:35,560 --> 00:12:38,079
+of of your schedule and do work at hours
+
+306
+00:12:38,079 --> 00:12:39,839
+that normally you wouldn't be able to to
+
+307
+00:12:39,839 --> 00:12:41,560
+make sure that you have you know more
+
+308
+00:12:41,560 --> 00:12:43,240
+time to let's say get things done that
+
+309
+00:12:43,240 --> 00:12:45,440
+you could only normally do during the
+
+310
+00:12:45,440 --> 00:12:48,160
+workday but you'd be in an office that
+
+311
+00:12:48,160 --> 00:12:50,040
+isolation that we experience when we
+
+312
+00:12:50,040 --> 00:12:52,040
+spend so much time on the computer can
+
+313
+00:12:52,040 --> 00:12:54,880
+cause us to be really lonely and I think
+
+314
+00:12:54,880 --> 00:12:56,720
+when you become really lonely and
+
+315
+00:12:56,720 --> 00:12:58,920
+despondent and like you know I be this
+
+316
+00:12:58,920 --> 00:13:01,399
+may sound weird it may not I became very
+
+317
+00:13:01,399 --> 00:13:04,040
+lonely even though I was a husband with
+
+318
+00:13:04,040 --> 00:13:06,800
+three children because you know I was
+
+319
+00:13:06,800 --> 00:13:09,800
+expecting my wife for example to be the
+
+320
+00:13:09,800 --> 00:13:12,959
+main social outlet for everything in my
+
+321
+00:13:12,959 --> 00:13:15,880
+life and my kids when I needed other men
+
+322
+00:13:15,880 --> 00:13:18,000
+in my case you know that I could talk to
+
+323
+00:13:18,000 --> 00:13:19,639
+about some of the stress I was going
+
+324
+00:13:19,639 --> 00:13:22,040
+through and I think you know I if we
+
+325
+00:13:22,040 --> 00:13:24,360
+don't go into an office or even let's
+
+326
+00:13:24,360 --> 00:13:26,199
+say if we do go into an office and we
+
+327
+00:13:26,199 --> 00:13:28,519
+don't have co-workers that we can trust
+
+328
+00:13:28,519 --> 00:13:29,560
+enough
+
+329
+00:13:29,560 --> 00:13:31,240
+that we have a relationship with that we
+
+330
+00:13:31,240 --> 00:13:33,199
+can actually share the stress we're
+
+331
+00:13:33,199 --> 00:13:35,440
+going through that can lead us to using
+
+332
+00:13:35,440 --> 00:13:37,920
+drugs the fourth thing I think that can
+
+333
+00:13:37,920 --> 00:13:40,120
+lead us to use drugs whether we're
+
+334
+00:13:40,120 --> 00:13:41,800
+programmers or whatever we're doing in
+
+335
+00:13:41,800 --> 00:13:44,320
+the tech industry is just this culture
+
+336
+00:13:44,320 --> 00:13:46,680
+that we have of normalizing and
+
+337
+00:13:46,680 --> 00:13:49,680
+glorifying use of drugs you know this
+
+338
+00:13:49,680 --> 00:13:52,000
+has been going back since the 60s but
+
+339
+00:13:52,000 --> 00:13:54,240
+there are so many popular movies and
+
+340
+00:13:54,240 --> 00:13:57,399
+YouTube channels and music groups and TV
+
+341
+00:13:57,399 --> 00:14:00,040
+shows where people people do drugs and
+
+342
+00:14:00,040 --> 00:14:02,800
+it's pretty much become accepted and
+
+343
+00:14:02,800 --> 00:14:03,959
+even though if you look at the
+
+344
+00:14:03,959 --> 00:14:05,759
+literature on it and I don't mean on you
+
+345
+00:14:05,759 --> 00:14:07,720
+know High Times magazine I mean you look
+
+346
+00:14:07,720 --> 00:14:09,800
+at real scientific literature that's
+
+347
+00:14:09,800 --> 00:14:12,240
+that's peer-reviewed and independent you
+
+348
+00:14:12,240 --> 00:14:14,279
+probably know there's you know negative
+
+349
+00:14:14,279 --> 00:14:16,279
+side effects to this especially to your
+
+350
+00:14:16,279 --> 00:14:17,399
+career and that's what I'm going to talk
+
+351
+00:14:17,399 --> 00:14:19,800
+about as the video goes on I think one
+
+352
+00:14:19,800 --> 00:14:21,839
+of the reasons we can fall into using
+
+353
+00:14:21,839 --> 00:14:23,720
+drugs is there's a lot of these
+
+354
+00:14:23,720 --> 00:14:25,320
+corporate parties you hear this saying
+
+355
+00:14:25,320 --> 00:14:27,880
+you know we work hard and play hard and
+
+356
+00:14:27,880 --> 00:14:29,519
+that's usually just an example of a
+
+357
+00:14:29,519 --> 00:14:31,920
+company that uh does not know about
+
+358
+00:14:31,920 --> 00:14:34,000
+healthy work life balance they think
+
+359
+00:14:34,000 --> 00:14:35,959
+that by throwing these huge parties
+
+360
+00:14:35,959 --> 00:14:38,199
+where everybody gets effed up um that's
+
+361
+00:14:38,199 --> 00:14:40,079
+going to you know somehow make up for
+
+362
+00:14:40,079 --> 00:14:41,880
+the the amount of pressure or stress
+
+363
+00:14:41,880 --> 00:14:43,360
+that people are are going through
+
+364
+00:14:43,360 --> 00:14:46,160
+normally so you know if you're if you're
+
+365
+00:14:46,160 --> 00:14:47,839
+trying to understand how did you become
+
+366
+00:14:47,839 --> 00:14:49,519
+an addict or you're trying to understand
+
+367
+00:14:49,519 --> 00:14:51,399
+you know why are there so many addicts
+
+368
+00:14:51,399 --> 00:14:53,279
+in our industry one of the biggest
+
+369
+00:14:53,279 --> 00:14:56,040
+reasons is it's just accepted in our
+
+370
+00:14:56,040 --> 00:14:58,800
+culture and the fifth thing that I think
+
+371
+00:14:58,800 --> 00:15:01,880
+is a big reason why many people in Tech
+
+372
+00:15:01,880 --> 00:15:05,320
+turn to drugs is burnout and mental
+
+373
+00:15:05,320 --> 00:15:07,519
+disorders you know you know that if
+
+374
+00:15:07,519 --> 00:15:09,399
+you're in a tech job especially
+
+375
+00:15:09,399 --> 00:15:11,959
+programming or anything related to that
+
+376
+00:15:11,959 --> 00:15:15,240
+the cognitive load on your brain is very
+
+377
+00:15:15,240 --> 00:15:19,560
+high you have to use way more Focus way
+
+378
+00:15:19,560 --> 00:15:22,360
+more energy just to get your work done
+
+379
+00:15:22,360 --> 00:15:24,360
+than some other jobs that might be let's
+
+380
+00:15:24,360 --> 00:15:27,120
+say more physical or more emotional and
+
+381
+00:15:27,120 --> 00:15:30,040
+so if you use drugs which alter your
+
+382
+00:15:30,040 --> 00:15:32,800
+mind they're interfering with or
+
+383
+00:15:32,800 --> 00:15:35,480
+changing the same part of you that you
+
+384
+00:15:35,480 --> 00:15:38,560
+rely on every day to get your job done
+
+385
+00:15:38,560 --> 00:15:40,839
+and I think if we also look at you know
+
+386
+00:15:40,839 --> 00:15:43,199
+the the modern times we live in drugs
+
+387
+00:15:43,199 --> 00:15:45,560
+are becoming more potent you know
+
+388
+00:15:45,560 --> 00:15:47,759
+luckily dabs for example if you've heard
+
+389
+00:15:47,759 --> 00:15:50,319
+of this uh a really strong form of
+
+390
+00:15:50,319 --> 00:15:52,959
+marijuana that kind of started coming in
+
+391
+00:15:52,959 --> 00:15:55,720
+right around the time that I personally
+
+392
+00:15:55,720 --> 00:15:58,360
+started to get out of smoking marijuana
+
+393
+00:15:58,360 --> 00:16:00,040
+but you know if if you do some searches
+
+394
+00:16:00,040 --> 00:16:01,440
+online there's people like there's a
+
+395
+00:16:01,440 --> 00:16:04,079
+hospital in San Diego that's admitting
+
+396
+00:16:04,079 --> 00:16:06,639
+people who are smoking dabs that are you
+
+397
+00:16:06,639 --> 00:16:08,839
+know going into paranoid psychosis and
+
+398
+00:16:08,839 --> 00:16:11,160
+they're having all these really really
+
+399
+00:16:11,160 --> 00:16:13,800
+bad things happen to them well you know
+
+400
+00:16:13,800 --> 00:16:15,639
+that's not I think we we can look at
+
+401
+00:16:15,639 --> 00:16:17,720
+that as an isolated incident like oh
+
+402
+00:16:17,720 --> 00:16:20,399
+that's my you know that's my party time
+
+403
+00:16:20,399 --> 00:16:22,560
+that's my free time that doesn't affect
+
+404
+00:16:22,560 --> 00:16:24,000
+my work but you know if you're using
+
+405
+00:16:24,000 --> 00:16:25,399
+drugs and again I'm not trying to harp
+
+406
+00:16:25,399 --> 00:16:27,519
+on you or or set myself up as better I'm
+
+407
+00:16:27,519 --> 00:16:29,199
+trying to help you
+
+408
+00:16:29,199 --> 00:16:30,959
+if you are struggling at all out there
+
+409
+00:16:30,959 --> 00:16:33,000
+and you're using drugs just remember
+
+410
+00:16:33,000 --> 00:16:36,079
+drugs do not have an opinion as to
+
+411
+00:16:36,079 --> 00:16:38,240
+whether they're going to affect you only
+
+412
+00:16:38,240 --> 00:16:40,240
+in your personal life and not in your
+
+413
+00:16:40,240 --> 00:16:42,639
+work life too if you affect you know
+
+414
+00:16:42,639 --> 00:16:44,800
+your ability to think straight and you
+
+415
+00:16:44,800 --> 00:16:47,560
+start to develop any kind of psychosis
+
+416
+00:16:47,560 --> 00:16:49,600
+or mental disorders because of your use
+
+417
+00:16:49,600 --> 00:16:52,000
+of drugs again it could be anything Coke
+
+418
+00:16:52,000 --> 00:16:53,959
+you know fentanyl what whatever people
+
+419
+00:16:53,959 --> 00:16:55,600
+are going through out there it's going
+
+420
+00:16:55,600 --> 00:16:58,000
+to have a direct relationship to your
+
+421
+00:16:58,000 --> 00:17:00,319
+ability to just program or get Tech work
+
+422
+00:17:00,319 --> 00:17:03,399
+done too so how does using drugs
+
+423
+00:17:03,399 --> 00:17:05,919
+actually make a programmer or somebody
+
+424
+00:17:05,919 --> 00:17:09,640
+in Tech job actually harder well I think
+
+425
+00:17:09,640 --> 00:17:12,039
+the first thing is it can impair your
+
+426
+00:17:12,039 --> 00:17:15,079
+cognitive ability and also your
+
+427
+00:17:15,079 --> 00:17:17,679
+productivity you know when we use drugs
+
+428
+00:17:17,679 --> 00:17:20,000
+they'll give us this initial sort of
+
+429
+00:17:20,000 --> 00:17:22,280
+burst of a false sense of clarity where
+
+430
+00:17:22,280 --> 00:17:24,480
+we feel like we understand things better
+
+431
+00:17:24,480 --> 00:17:26,480
+than we did before we did the drug and
+
+432
+00:17:26,480 --> 00:17:29,240
+they'll also give us this elev sense of
+
+433
+00:17:29,240 --> 00:17:31,799
+self-importance or an elevated sense of
+
+434
+00:17:31,799 --> 00:17:34,080
+Mastery over things and I think that
+
+435
+00:17:34,080 --> 00:17:36,320
+feeling is so strong that when you're
+
+436
+00:17:36,320 --> 00:17:37,600
+struggling with something whether it's
+
+437
+00:17:37,600 --> 00:17:39,840
+your personal life or again a career
+
+438
+00:17:39,840 --> 00:17:41,039
+thing that you're trying to break
+
+439
+00:17:41,039 --> 00:17:44,440
+through it can feel great but you know
+
+440
+00:17:44,440 --> 00:17:46,600
+over time and again here's where I have
+
+441
+00:17:46,600 --> 00:17:48,679
+to just kind of share based on my own
+
+442
+00:17:48,679 --> 00:17:50,799
+experience and hopefully you believe me
+
+443
+00:17:50,799 --> 00:17:54,160
+on this you actually realize that you
+
+444
+00:17:54,160 --> 00:17:56,520
+don't have a better sense of clarity
+
+445
+00:17:56,520 --> 00:17:58,760
+you're not any you know smarter than you
+
+446
+00:17:58,760 --> 00:18:01,159
+were it's actually just tricking you and
+
+447
+00:18:01,159 --> 00:18:04,679
+fooling you and actually over time it's
+
+448
+00:18:04,679 --> 00:18:07,720
+impairing your cognitive function uh I I
+
+449
+00:18:07,720 --> 00:18:10,159
+found the longer that I smoked weed the
+
+450
+00:18:10,159 --> 00:18:11,880
+harder it would be for me to speak
+
+451
+00:18:11,880 --> 00:18:13,600
+clearly and get to the point you know if
+
+452
+00:18:13,600 --> 00:18:15,240
+you've ever heard me ramble in these
+
+453
+00:18:15,240 --> 00:18:17,840
+YouTube videos I'm sorry you know you're
+
+454
+00:18:17,840 --> 00:18:20,320
+dealing with a recovering drug addict
+
+455
+00:18:20,320 --> 00:18:22,480
+here I try to be totally open about that
+
+456
+00:18:22,480 --> 00:18:24,600
+and unfortunately as much as I don't
+
+457
+00:18:24,600 --> 00:18:27,200
+like this it affects even my ability to
+
+458
+00:18:27,200 --> 00:18:30,280
+deliver content times but also your
+
+459
+00:18:30,280 --> 00:18:32,400
+logical reasoning can get impaired you
+
+460
+00:18:32,400 --> 00:18:33,840
+know if you're doing drugs all the time
+
+461
+00:18:33,840 --> 00:18:35,760
+and they're messing with your brain they
+
+462
+00:18:35,760 --> 00:18:37,440
+can be messing with your ability to
+
+463
+00:18:37,440 --> 00:18:39,400
+reason decisions that can affect your
+
+464
+00:18:39,400 --> 00:18:42,200
+ability to let's say program logic or
+
+465
+00:18:42,200 --> 00:18:44,400
+even your ability to when you have
+
+466
+00:18:44,400 --> 00:18:46,960
+interactions with people on the job have
+
+467
+00:18:46,960 --> 00:18:48,240
+sensical
+
+468
+00:18:48,240 --> 00:18:51,080
+interactions so you know if if you're
+
+469
+00:18:51,080 --> 00:18:53,159
+thinking that by doing drugs you know
+
+470
+00:18:53,159 --> 00:18:55,240
+you can compartmentalize it and it's not
+
+471
+00:18:55,240 --> 00:18:57,159
+going to affect you you know all I can
+
+472
+00:18:57,159 --> 00:18:58,799
+say is if you're in your third 30s or
+
+473
+00:18:58,799 --> 00:19:01,240
+40s or Beyond you're probably already
+
+474
+00:19:01,240 --> 00:19:03,320
+starting to experience this but the the
+
+475
+00:19:03,320 --> 00:19:05,120
+quicker that you can deal with this
+
+476
+00:19:05,120 --> 00:19:07,320
+problem and actually find a way to have
+
+477
+00:19:07,320 --> 00:19:09,120
+some healthy coping skills which I'm
+
+478
+00:19:09,120 --> 00:19:11,600
+going to talk about in a moment you know
+
+479
+00:19:11,600 --> 00:19:13,600
+the better of a career you're going to
+
+480
+00:19:13,600 --> 00:19:14,919
+have the better of a life you're going
+
+481
+00:19:14,919 --> 00:19:16,480
+to have and the less you're going to
+
+482
+00:19:16,480 --> 00:19:19,000
+struggle with honestly your job getting
+
+483
+00:19:19,000 --> 00:19:21,559
+harder and harder as time goes on if you
+
+484
+00:19:21,559 --> 00:19:23,960
+continue to use drugs the second way
+
+485
+00:19:23,960 --> 00:19:26,679
+drugs can really make being a programmer
+
+486
+00:19:26,679 --> 00:19:29,240
+or having a tech job hard is it can
+
+487
+00:19:29,240 --> 00:19:32,240
+really disturb your mental health and
+
+488
+00:19:32,240 --> 00:19:35,760
+your physical health you may know that a
+
+489
+00:19:35,760 --> 00:19:38,000
+lot of people claim let's say smoking
+
+490
+00:19:38,000 --> 00:19:40,360
+marijuana they do it to
+
+491
+00:19:40,360 --> 00:19:42,600
+self-medicate they do it because well
+
+492
+00:19:42,600 --> 00:19:45,200
+I'm stressed out it reduces my stress or
+
+493
+00:19:45,200 --> 00:19:47,520
+I'm depressed it brings me back up and
+
+494
+00:19:47,520 --> 00:19:49,799
+hey I'm not judging you but I've made
+
+495
+00:19:49,799 --> 00:19:52,240
+the same exact claim when I was an
+
+496
+00:19:52,240 --> 00:19:56,159
+addict but honestly it does the opposite
+
+497
+00:19:56,159 --> 00:19:58,840
+and you have to be real with your s if
+
+498
+00:19:58,840 --> 00:20:00,600
+you want to get better and you want to
+
+499
+00:20:00,600 --> 00:20:03,679
+have a healthy career drug use causes
+
+500
+00:20:03,679 --> 00:20:07,799
+depression it causes anxiety so you know
+
+501
+00:20:07,799 --> 00:20:10,039
+look into again peer-reviewed
+
+502
+00:20:10,039 --> 00:20:13,039
+independent research don't go looking
+
+503
+00:20:13,039 --> 00:20:15,799
+for a study that confirms your bias that
+
+504
+00:20:15,799 --> 00:20:17,960
+you want to keep using drugs if you want
+
+505
+00:20:17,960 --> 00:20:20,880
+to do that they're out there you know
+
+506
+00:20:20,880 --> 00:20:24,039
+the internet is full of information that
+
+507
+00:20:24,039 --> 00:20:26,760
+will validate your opinion if you don't
+
+508
+00:20:26,760 --> 00:20:28,760
+want to actually get help but I think if
+
+509
+00:20:28,760 --> 00:20:31,159
+you really TR you know look to your
+
+510
+00:20:31,159 --> 00:20:33,520
+heart and your gut and you really are
+
+511
+00:20:33,520 --> 00:20:35,640
+ready to be honest with yourself like I
+
+512
+00:20:35,640 --> 00:20:39,640
+was 6 years ago you will admit that
+
+513
+00:20:39,640 --> 00:20:42,679
+there's nothing healthy and normal and
+
+514
+00:20:42,679 --> 00:20:45,600
+okay about drug use you know it may be
+
+515
+00:20:45,600 --> 00:20:48,200
+popular it may feel good but it's
+
+516
+00:20:48,200 --> 00:20:50,520
+damaging and it's also something that
+
+517
+00:20:50,520 --> 00:20:53,720
+can really screw up your physical health
+
+518
+00:20:53,720 --> 00:20:55,960
+I've shared in earlier episodes of the
+
+519
+00:20:55,960 --> 00:20:58,320
+show how what led me to start this
+
+520
+00:20:58,320 --> 00:21:00,440
+YouTube channel and led me to lose my
+
+521
+00:21:00,440 --> 00:21:04,360
+job six years ago was serious insomnia
+
+522
+00:21:04,360 --> 00:21:07,159
+and that was due to a variety of factors
+
+523
+00:21:07,159 --> 00:21:09,440
+in my life but one of the big factors
+
+524
+00:21:09,440 --> 00:21:11,960
+was my marijuana addiction you know when
+
+525
+00:21:11,960 --> 00:21:15,080
+I quit smoking weed I didn't have that
+
+526
+00:21:15,080 --> 00:21:17,159
+burnout period you know again if you've
+
+527
+00:21:17,159 --> 00:21:19,120
+if you've done drugs you know you do the
+
+528
+00:21:19,120 --> 00:21:21,240
+drug you get high and then there's a
+
+529
+00:21:21,240 --> 00:21:24,200
+come down period and you know that cown
+
+530
+00:21:24,200 --> 00:21:27,159
+period can te depending on the drug it
+
+531
+00:21:27,159 --> 00:21:28,799
+can help you sleep
+
+532
+00:21:28,799 --> 00:21:30,559
+well when you all of a sudden don't have
+
+533
+00:21:30,559 --> 00:21:32,559
+that and you've relied on that for like
+
+534
+00:21:32,559 --> 00:21:35,880
+25 years of your life it's going to be a
+
+535
+00:21:35,880 --> 00:21:37,919
+lot harder to sleep and if you don't
+
+536
+00:21:37,919 --> 00:21:39,559
+sleep well you're not going to be well
+
+537
+00:21:39,559 --> 00:21:41,279
+rested you're going to be irritable
+
+538
+00:21:41,279 --> 00:21:43,320
+you're going to have less energy how do
+
+539
+00:21:43,320 --> 00:21:44,559
+you think that's going to affect your
+
+540
+00:21:44,559 --> 00:21:46,039
+work performance how do you think that's
+
+541
+00:21:46,039 --> 00:21:48,400
+going to affect your ability to you know
+
+542
+00:21:48,400 --> 00:21:50,880
+do well on the job and the Third Way
+
+543
+00:21:50,880 --> 00:21:54,200
+using drugs can make your job really
+
+544
+00:21:54,200 --> 00:21:56,600
+hard or somebody you knows job really
+
+545
+00:21:56,600 --> 00:21:59,960
+hard as a programmer is it has real
+
+546
+00:21:59,960 --> 00:22:02,000
+legal and ethical consequences
+
+547
+00:22:02,000 --> 00:22:04,279
+potentially now I know marijuana has
+
+548
+00:22:04,279 --> 00:22:08,320
+become legal for example in many states
+
+549
+00:22:08,320 --> 00:22:10,760
+but think about this if you had a
+
+550
+00:22:10,760 --> 00:22:14,039
+manager or a CTO running your company
+
+551
+00:22:14,039 --> 00:22:15,720
+and you know that knew that they were
+
+552
+00:22:15,720 --> 00:22:18,480
+smoking weed all the time do you think
+
+553
+00:22:18,480 --> 00:22:20,440
+that might change your opinion of them a
+
+554
+00:22:20,440 --> 00:22:23,279
+little bit now you may say no especially
+
+555
+00:22:23,279 --> 00:22:26,279
+if you're an addict but I think most of
+
+556
+00:22:26,279 --> 00:22:28,080
+us know for example if you're about to
+
+557
+00:22:28,080 --> 00:22:30,480
+go get heart surgery you'd rather have
+
+558
+00:22:30,480 --> 00:22:34,120
+someone who's clean than a drug addict
+
+559
+00:22:34,120 --> 00:22:37,799
+operate on your heart so you know one of
+
+560
+00:22:37,799 --> 00:22:39,880
+the ethical consequences of drug
+
+561
+00:22:39,880 --> 00:22:42,640
+addiction if you you know fall into that
+
+562
+00:22:42,640 --> 00:22:44,039
+or you know somebody who's fallen into
+
+563
+00:22:44,039 --> 00:22:45,840
+that to try to help them with with tech
+
+564
+00:22:45,840 --> 00:22:49,640
+work is basically other people if they
+
+565
+00:22:49,640 --> 00:22:51,440
+find out that you use they're going to
+
+566
+00:22:51,440 --> 00:22:53,760
+lose some trust in you even if they use
+
+567
+00:22:53,760 --> 00:22:57,200
+to they're going to lose some faith in
+
+568
+00:22:57,200 --> 00:23:00,520
+that you have sound judgment so I just
+
+569
+00:23:00,520 --> 00:23:02,559
+want you to again I'm not here to harp
+
+570
+00:23:02,559 --> 00:23:04,960
+on you I'm here to help you take it
+
+571
+00:23:04,960 --> 00:23:07,640
+seriously that if you've chosen to use
+
+572
+00:23:07,640 --> 00:23:10,559
+drugs even if they're legal you know
+
+573
+00:23:10,559 --> 00:23:11,600
+it's the same with if you're an
+
+574
+00:23:11,600 --> 00:23:14,039
+alcoholic you know alcohol is legal but
+
+575
+00:23:14,039 --> 00:23:16,440
+if you know that you're you know CTO is
+
+576
+00:23:16,440 --> 00:23:18,960
+an alcoholic you're not going to have a
+
+577
+00:23:18,960 --> 00:23:21,120
+super positive opinion of them so just
+
+578
+00:23:21,120 --> 00:23:22,960
+you know consider that if that's the
+
+579
+00:23:22,960 --> 00:23:24,400
+excuse you're making or that's one of
+
+580
+00:23:24,400 --> 00:23:26,000
+the things you're struggling with the
+
+581
+00:23:26,000 --> 00:23:28,000
+other thing is the legal consequences
+
+582
+00:23:28,000 --> 00:23:30,279
+like I talked about now if it is illegal
+
+583
+00:23:30,279 --> 00:23:33,080
+and you get convicted well convictions
+
+584
+00:23:33,080 --> 00:23:35,480
+can be something that employers can see
+
+585
+00:23:35,480 --> 00:23:36,960
+depending on the state you live in and
+
+586
+00:23:36,960 --> 00:23:39,120
+what drug it is and that can make it
+
+587
+00:23:39,120 --> 00:23:41,840
+really hard to get a new job you can
+
+588
+00:23:41,840 --> 00:23:45,080
+also lose your job over it so you know I
+
+589
+00:23:45,080 --> 00:23:46,799
+don't say all these things again to harp
+
+590
+00:23:46,799 --> 00:23:49,039
+on you I just say them so that you you
+
+591
+00:23:49,039 --> 00:23:51,400
+really think seriously that if you're
+
+592
+00:23:51,400 --> 00:23:53,880
+stuck in drug addiction you want to have
+
+593
+00:23:53,880 --> 00:23:56,279
+a healthy career you want to move Beyond
+
+594
+00:23:56,279 --> 00:23:58,320
+where you are today you you know
+
+595
+00:23:58,320 --> 00:24:00,640
+consider some of these really serious
+
+596
+00:24:00,640 --> 00:24:03,159
+problems of continuing to use drugs to
+
+597
+00:24:03,159 --> 00:24:04,600
+get through your Tech job because there
+
+598
+00:24:04,600 --> 00:24:06,600
+are healthier ways to do it and let's
+
+599
+00:24:06,600 --> 00:24:07,530
+talk about them right
+
+600
+00:24:07,530 --> 00:24:17,849
+[Music]
+
+601
+00:24:20,080 --> 00:24:22,480
+now the first thing you can do that I
+
+602
+00:24:22,480 --> 00:24:24,520
+think is a much better alternative to
+
+603
+00:24:24,520 --> 00:24:27,799
+drugs to use as a programmer or someone
+
+604
+00:24:27,799 --> 00:24:30,640
+in a tech role to help you cope with all
+
+605
+00:24:30,640 --> 00:24:32,440
+the reasons I gave at the beginning of
+
+606
+00:24:32,440 --> 00:24:34,919
+the episode for why we fall into this is
+
+607
+00:24:34,919 --> 00:24:37,760
+to really have a supportive Community
+
+608
+00:24:37,760 --> 00:24:39,440
+this fights directly against that
+
+609
+00:24:39,440 --> 00:24:41,200
+isolation I talked about that often
+
+610
+00:24:41,200 --> 00:24:43,240
+leads us to using drugs in the first
+
+611
+00:24:43,240 --> 00:24:46,320
+place whether it's a church that you can
+
+612
+00:24:46,320 --> 00:24:49,159
+be a member of it's a recovery program
+
+613
+00:24:49,159 --> 00:24:51,399
+you know like 12 steps or AA something
+
+614
+00:24:51,399 --> 00:24:53,559
+like that it's just a group of other
+
+615
+00:24:53,559 --> 00:24:55,000
+developers that are much more
+
+616
+00:24:55,000 --> 00:24:56,360
+transparent that you can build
+
+617
+00:24:56,360 --> 00:24:58,559
+relationships with you know hopefully if
+
+618
+00:24:58,559 --> 00:25:01,320
+you're in a family your wife your kids
+
+619
+00:25:01,320 --> 00:25:03,279
+you can have some level of transparency
+
+620
+00:25:03,279 --> 00:25:05,440
+and openness with them but if you don't
+
+621
+00:25:05,440 --> 00:25:07,640
+have anybody that you can be real with
+
+622
+00:25:07,640 --> 00:25:09,520
+if if all day you're working your job
+
+623
+00:25:09,520 --> 00:25:10,760
+and you're kind of putting on that
+
+624
+00:25:10,760 --> 00:25:12,880
+artificial face of I've got it together
+
+625
+00:25:12,880 --> 00:25:14,399
+and I'm going to hit the deadlines which
+
+626
+00:25:14,399 --> 00:25:16,600
+we all can fall into image management
+
+627
+00:25:16,600 --> 00:25:18,320
+right if you don't have people in your
+
+628
+00:25:18,320 --> 00:25:21,480
+life that you can be really real with
+
+629
+00:25:21,480 --> 00:25:24,240
+and really authentic with it's a very
+
+630
+00:25:24,240 --> 00:25:26,640
+lonely place to be but if you do have
+
+631
+00:25:26,640 --> 00:25:28,279
+that I think if you've ever struggled
+
+632
+00:25:28,279 --> 00:25:29,840
+with drug addiction or if you are
+
+633
+00:25:29,840 --> 00:25:32,000
+struggling with drug addiction you know
+
+634
+00:25:32,000 --> 00:25:34,120
+I can speak from personal experience the
+
+635
+00:25:34,120 --> 00:25:37,279
+the the biggest things that really
+
+636
+00:25:37,279 --> 00:25:39,080
+pulled me out of my addiction was
+
+637
+00:25:39,080 --> 00:25:42,399
+Finding in my case through my church a a
+
+638
+00:25:42,399 --> 00:25:44,960
+group where I was able to go there be in
+
+639
+00:25:44,960 --> 00:25:47,159
+a small private group where you know
+
+640
+00:25:47,159 --> 00:25:48,520
+everybody agrees they're not going to
+
+641
+00:25:48,520 --> 00:25:50,960
+talk about who they saw anywhere else
+
+642
+00:25:50,960 --> 00:25:52,960
+and you're able to just share what's
+
+643
+00:25:52,960 --> 00:25:55,399
+really going on in your life as painful
+
+644
+00:25:55,399 --> 00:25:58,320
+as it may be and hear from other in our
+
+645
+00:25:58,320 --> 00:26:00,840
+case men uh that were also going through
+
+646
+00:26:00,840 --> 00:26:03,480
+the same thing and then get some support
+
+647
+00:26:03,480 --> 00:26:05,919
+and actually not just share but actually
+
+648
+00:26:05,919 --> 00:26:08,640
+have tools that they teach you to
+
+649
+00:26:08,640 --> 00:26:10,840
+recover from your addiction to heal your
+
+650
+00:26:10,840 --> 00:26:13,640
+wounds to own your mistakes to you know
+
+651
+00:26:13,640 --> 00:26:15,320
+confront maybe pain that you're
+
+652
+00:26:15,320 --> 00:26:16,799
+experiencing because I I don't know if
+
+653
+00:26:16,799 --> 00:26:18,559
+you know this or not but you know the
+
+654
+00:26:18,559 --> 00:26:20,279
+latest literature on addiction I think
+
+655
+00:26:20,279 --> 00:26:22,919
+it's a very stigmatized thing in society
+
+656
+00:26:22,919 --> 00:26:24,720
+we like to about addiction we like
+
+657
+00:26:24,720 --> 00:26:26,960
+to you know look down on homeless people
+
+658
+00:26:26,960 --> 00:26:29,799
+who are addict for example but addiction
+
+659
+00:26:29,799 --> 00:26:33,039
+usually is caused by pain it's it's what
+
+660
+00:26:33,039 --> 00:26:35,120
+we do to cover pain so if you know
+
+661
+00:26:35,120 --> 00:26:36,960
+someone who's an addict you know I'm not
+
+662
+00:26:36,960 --> 00:26:39,240
+saying you don't you shouldn't want
+
+663
+00:26:39,240 --> 00:26:41,360
+better for them but you need to have
+
+664
+00:26:41,360 --> 00:26:43,919
+some level of compassion to understand
+
+665
+00:26:43,919 --> 00:26:45,960
+they don't just use the drugs I sure
+
+666
+00:26:45,960 --> 00:26:48,240
+didn't just because they feel good and
+
+667
+00:26:48,240 --> 00:26:49,880
+just because they have no self-control
+
+668
+00:26:49,880 --> 00:26:51,240
+they're using the drugs because they're
+
+669
+00:26:51,240 --> 00:26:53,840
+in significant pain the second thing you
+
+670
+00:26:53,840 --> 00:26:56,600
+can do if you're in Tech or a programmer
+
+671
+00:26:56,600 --> 00:26:59,440
+that can really help help you to not go
+
+672
+00:26:59,440 --> 00:27:02,200
+to drugs or get out of it if you are is
+
+673
+00:27:02,200 --> 00:27:04,919
+to adopt prayer or mindfulness and
+
+674
+00:27:04,919 --> 00:27:08,000
+similar techniques you know breathing
+
+675
+00:27:08,000 --> 00:27:10,360
+for example I was a cigarette smoker for
+
+676
+00:27:10,360 --> 00:27:12,440
+a long time and like I said I smoked
+
+677
+00:27:12,440 --> 00:27:14,799
+marijuana uh you may or may not know
+
+678
+00:27:14,799 --> 00:27:17,159
+people who smoke um one of the things
+
+679
+00:27:17,159 --> 00:27:18,679
+that's actually happening this has come
+
+680
+00:27:18,679 --> 00:27:21,159
+out again in more current research is
+
+681
+00:27:21,159 --> 00:27:23,799
+they're taking in bigger deeper you know
+
+682
+00:27:23,799 --> 00:27:26,200
+inhalations of oxygen along with
+
+683
+00:27:26,200 --> 00:27:28,279
+whatever drug they're doing and
+
+684
+00:27:28,279 --> 00:27:30,279
+sometimes the reason why we're stressed
+
+685
+00:27:30,279 --> 00:27:32,360
+or we're anxious is because we have low
+
+686
+00:27:32,360 --> 00:27:34,679
+oxygen running through our body so you
+
+687
+00:27:34,679 --> 00:27:37,200
+know I know the yoga Community has ways
+
+688
+00:27:37,200 --> 00:27:40,279
+of doing deep breathing uh martial arts
+
+689
+00:27:40,279 --> 00:27:42,080
+have ways of doing deep breathing you
+
+690
+00:27:42,080 --> 00:27:44,600
+can certainly just sit you know in in
+
+691
+00:27:44,600 --> 00:27:46,640
+silence or just chill out you can take a
+
+692
+00:27:46,640 --> 00:27:49,039
+bath and and Just Breathe In and Out
+
+693
+00:27:49,039 --> 00:27:50,919
+deeply it doesn't have to be some big
+
+694
+00:27:50,919 --> 00:27:54,679
+woo woo thing but deep breathing I think
+
+695
+00:27:54,679 --> 00:27:56,279
+is something when I start to feel a
+
+696
+00:27:56,279 --> 00:27:58,080
+panic attack come on I've had had panic
+
+697
+00:27:58,080 --> 00:28:00,519
+attacks in my life uh you know that's
+
+698
+00:28:00,519 --> 00:28:02,039
+one of the only things that gets me out
+
+699
+00:28:02,039 --> 00:28:05,480
+of it but also adopting mindfulness or
+
+700
+00:28:05,480 --> 00:28:08,600
+prayer or or something that helps you
+
+701
+00:28:08,600 --> 00:28:11,080
+control the the thoughts that you're
+
+702
+00:28:11,080 --> 00:28:12,519
+having if you start spinning out of
+
+703
+00:28:12,519 --> 00:28:14,840
+control you know I I have a history of
+
+704
+00:28:14,840 --> 00:28:17,279
+uh rumination in my family this is where
+
+705
+00:28:17,279 --> 00:28:20,159
+you have a thought that just occurs over
+
+706
+00:28:20,159 --> 00:28:21,919
+and over and over again and it's it's
+
+707
+00:28:21,919 --> 00:28:23,760
+almost like a trap or a thread you get
+
+708
+00:28:23,760 --> 00:28:26,080
+in with your mind where you just can't
+
+709
+00:28:26,080 --> 00:28:28,080
+you can't let go you can't stop you know
+
+710
+00:28:28,080 --> 00:28:30,240
+thinking or worrying about this thing
+
+711
+00:28:30,240 --> 00:28:33,240
+you know in my case I pray and when I'm
+
+712
+00:28:33,240 --> 00:28:36,279
+praying I'm I'm often you know speaking
+
+713
+00:28:36,279 --> 00:28:38,519
+to God but also sometimes I'll just sit
+
+714
+00:28:38,519 --> 00:28:42,519
+there quiet and try to bring to mind hey
+
+715
+00:28:42,519 --> 00:28:44,320
+I'm not in control of the world no
+
+716
+00:28:44,320 --> 00:28:46,200
+matter how hard I work no matter how
+
+717
+00:28:46,200 --> 00:28:49,360
+hard I plan how much I try to do you
+
+718
+00:28:49,360 --> 00:28:51,679
+know there's so many things outside of
+
+719
+00:28:51,679 --> 00:28:53,960
+my control but in my case you know God
+
+720
+00:28:53,960 --> 00:28:56,480
+is in control and I can trust in him and
+
+721
+00:28:56,480 --> 00:28:58,120
+I understand his character I've I've
+
+722
+00:28:58,120 --> 00:28:59,799
+read enough of the Bible and I've prayed
+
+723
+00:28:59,799 --> 00:29:01,799
+to him enough you know I I have faith in
+
+724
+00:29:01,799 --> 00:29:04,080
+him and I trust in him and if if you
+
+725
+00:29:04,080 --> 00:29:07,000
+don't believe in God which I I think is
+
+726
+00:29:07,000 --> 00:29:09,279
+unfortunate but you know if you can
+
+727
+00:29:09,279 --> 00:29:11,600
+practice some form of mindfulness and be
+
+728
+00:29:11,600 --> 00:29:13,960
+able to basically you know clear your
+
+729
+00:29:13,960 --> 00:29:17,240
+mind allow thoughts to come to it allow
+
+730
+00:29:17,240 --> 00:29:19,399
+them to be processed allow yourself to
+
+731
+00:29:19,399 --> 00:29:21,200
+feel whatever difficult feelings you're
+
+732
+00:29:21,200 --> 00:29:22,760
+feeling again you might have to breathe
+
+733
+00:29:22,760 --> 00:29:25,240
+and confront really difficult feelings
+
+734
+00:29:25,240 --> 00:29:27,159
+if you never give yourself the ability
+
+735
+00:29:27,159 --> 00:29:29,720
+to have to sit and really face what
+
+736
+00:29:29,720 --> 00:29:31,559
+you're thinking about that's going to
+
+737
+00:29:31,559 --> 00:29:33,559
+force you again to escape to choose the
+
+738
+00:29:33,559 --> 00:29:36,039
+drugs and as kind of the easy way out
+
+739
+00:29:36,039 --> 00:29:37,640
+but you know when I went through my
+
+740
+00:29:37,640 --> 00:29:40,039
+recovery for example from drug addiction
+
+741
+00:29:40,039 --> 00:29:41,399
+that was one of the biggest
+
+742
+00:29:41,399 --> 00:29:43,559
+breakthroughs for me was having to stop
+
+743
+00:29:43,559 --> 00:29:47,080
+escaping from some really really painful
+
+744
+00:29:47,080 --> 00:29:49,559
+feelings about things that had happened
+
+745
+00:29:49,559 --> 00:29:52,240
+in my childhood stupid I did as an
+
+746
+00:29:52,240 --> 00:29:54,880
+adult uh you know mistakes I'd made and
+
+747
+00:29:54,880 --> 00:29:56,760
+where they'd led me to in my life when I
+
+748
+00:29:56,760 --> 00:30:00,519
+finally was forced to sit in that
+
+749
+00:30:00,519 --> 00:30:03,440
+difficult place of really feeling that
+
+750
+00:30:03,440 --> 00:30:05,039
+you know they they kind of say the way
+
+751
+00:30:05,039 --> 00:30:07,679
+up is is the way down in recovery you
+
+752
+00:30:07,679 --> 00:30:09,039
+know when I was able to go to sort of
+
+753
+00:30:09,039 --> 00:30:12,360
+the pit and really the hell almost of
+
+754
+00:30:12,360 --> 00:30:15,000
+how crappy I felt about my
+
+755
+00:30:15,000 --> 00:30:18,000
+situation once I was able to truly
+
+756
+00:30:18,000 --> 00:30:20,799
+experience that and feel that that beame
+
+757
+00:30:20,799 --> 00:30:23,440
+that began the process of healing for me
+
+758
+00:30:23,440 --> 00:30:24,799
+and the third thing you can do that I
+
+759
+00:30:24,799 --> 00:30:27,320
+think is a really better alternative for
+
+760
+00:30:27,320 --> 00:30:30,440
+for you if you've turn to drugs or you
+
+761
+00:30:30,440 --> 00:30:32,279
+know if you care about someone and and
+
+762
+00:30:32,279 --> 00:30:33,760
+maybe you don't use but you know that
+
+763
+00:30:33,760 --> 00:30:35,120
+they're struggling with drug addiction
+
+764
+00:30:35,120 --> 00:30:37,360
+and they're in the tech industry is
+
+765
+00:30:37,360 --> 00:30:40,640
+really to have much better nutrition and
+
+766
+00:30:40,640 --> 00:30:43,360
+do some physical exercise I know I harp
+
+767
+00:30:43,360 --> 00:30:45,200
+about this all the time on the channel
+
+768
+00:30:45,200 --> 00:30:46,679
+but you know there there's studies that
+
+769
+00:30:46,679 --> 00:30:48,600
+have come out that have shown
+
+770
+00:30:48,600 --> 00:30:50,720
+anti-depressants and regular physical
+
+771
+00:30:50,720 --> 00:30:53,640
+exercise are almost equal in a lot of
+
+772
+00:30:53,640 --> 00:30:56,360
+situations now I'm not saying if you're
+
+773
+00:30:56,360 --> 00:30:58,840
+currently on an anti-depressant you
+
+774
+00:30:58,840 --> 00:31:01,840
+should just on my advice you know quit
+
+775
+00:31:01,840 --> 00:31:03,360
+and start working out and everything's
+
+776
+00:31:03,360 --> 00:31:05,559
+going to work out fine for you you know
+
+777
+00:31:05,559 --> 00:31:08,799
+I'm not you I'm not a doctor you know
+
+778
+00:31:08,799 --> 00:31:09,960
+take what I'm saying with a grain of
+
+779
+00:31:09,960 --> 00:31:11,880
+salt but go out there look at the data
+
+780
+00:31:11,880 --> 00:31:13,200
+look at the information you know one
+
+781
+00:31:13,200 --> 00:31:14,760
+thing you may or may not know which is
+
+782
+00:31:14,760 --> 00:31:16,240
+really interesting I found this out
+
+783
+00:31:16,240 --> 00:31:18,919
+about 10 years ago is that you know you
+
+784
+00:31:18,919 --> 00:31:21,279
+know that every cell in your body for
+
+785
+00:31:21,279 --> 00:31:23,919
+example needs certain nutrients and
+
+786
+00:31:23,919 --> 00:31:26,000
+minerals for everything to work and for
+
+787
+00:31:26,000 --> 00:31:27,720
+you to not get sick and your brain to
+
+788
+00:31:27,720 --> 00:31:29,880
+work and for you to not get cancer and
+
+789
+00:31:29,880 --> 00:31:31,720
+if you're sedentary you're sitting
+
+790
+00:31:31,720 --> 00:31:33,600
+around or standing at a standing station
+
+791
+00:31:33,600 --> 00:31:36,360
+and you never exercise there's a
+
+792
+00:31:36,360 --> 00:31:38,440
+significant number of vitamins and
+
+793
+00:31:38,440 --> 00:31:40,240
+minerals in your body you can be eating
+
+794
+00:31:40,240 --> 00:31:42,559
+them you can be taking supplements and
+
+795
+00:31:42,559 --> 00:31:44,399
+they will never circulate through your
+
+796
+00:31:44,399 --> 00:31:47,320
+bloodstream and ever really reach the
+
+797
+00:31:47,320 --> 00:31:50,200
+cells so you're just going to get sick
+
+798
+00:31:50,200 --> 00:31:51,880
+so you know if you're sedentary right
+
+799
+00:31:51,880 --> 00:31:53,399
+now I I just want to really encourage
+
+800
+00:31:53,399 --> 00:31:55,279
+you again I've had coaching clients who
+
+801
+00:31:55,279 --> 00:31:57,720
+come to me and they're in a really
+
+802
+00:31:57,720 --> 00:31:59,799
+really difficult spot of burnout or
+
+803
+00:31:59,799 --> 00:32:02,320
+they're addicts and you know they're
+
+804
+00:32:02,320 --> 00:32:04,080
+trying to figure out how to get out and
+
+805
+00:32:04,080 --> 00:32:05,720
+one of the first things I'll find is
+
+806
+00:32:05,720 --> 00:32:07,840
+they don't exercise and I know when
+
+807
+00:32:07,840 --> 00:32:10,120
+you're in that place where you feel
+
+808
+00:32:10,120 --> 00:32:12,240
+really stressed and maybe your sleep is
+
+809
+00:32:12,240 --> 00:32:14,880
+really bad believe me I know how hard
+
+810
+00:32:14,880 --> 00:32:17,000
+that can be but you know you you can
+
+811
+00:32:17,000 --> 00:32:19,440
+start by really simple things go for a
+
+812
+00:32:19,440 --> 00:32:22,440
+walk for 15 minutes even 5 minutes if
+
+813
+00:32:22,440 --> 00:32:24,360
+that's all you can do and just get
+
+814
+00:32:24,360 --> 00:32:25,799
+yourself in the habit of something that
+
+815
+00:32:25,799 --> 00:32:27,440
+doesn't completely wipe you out and
+
+816
+00:32:27,440 --> 00:32:29,120
+start extending it you know start with
+
+817
+00:32:29,120 --> 00:32:31,760
+small steps the other thing is nutrition
+
+818
+00:32:31,760 --> 00:32:35,559
+wise you know sugar is also a drug you
+
+819
+00:32:35,559 --> 00:32:38,840
+know if you drink really sugary coffees
+
+820
+00:32:38,840 --> 00:32:41,559
+every day I used to or you know you eat
+
+821
+00:32:41,559 --> 00:32:43,880
+a lot of carbs and you don't exercise
+
+822
+00:32:43,880 --> 00:32:46,600
+you probably know carbs turn into sugar
+
+823
+00:32:46,600 --> 00:32:48,399
+and that's giving you that constant
+
+824
+00:32:48,399 --> 00:32:50,840
+spike in satisfaction and crash and
+
+825
+00:32:50,840 --> 00:32:52,919
+Spike and crash it's kind of like taking
+
+826
+00:32:52,919 --> 00:32:55,559
+a drug and then coming down from it
+
+827
+00:32:55,559 --> 00:32:57,559
+every time you eat you you know I've
+
+828
+00:32:57,559 --> 00:33:00,159
+I've I worked at this one Law Office
+
+829
+00:33:00,159 --> 00:33:01,919
+where I was there as a consultant and
+
+830
+00:33:01,919 --> 00:33:03,480
+there were all these women that worked
+
+831
+00:33:03,480 --> 00:33:04,720
+there in sort of their insurance
+
+832
+00:33:04,720 --> 00:33:06,799
+department they were really overweight
+
+833
+00:33:06,799 --> 00:33:10,320
+and they had these canisters of you know
+
+834
+00:33:10,320 --> 00:33:12,000
+I think they were like chocolate covered
+
+835
+00:33:12,000 --> 00:33:14,320
+almonds or some sort of nut with
+
+836
+00:33:14,320 --> 00:33:15,519
+chocolate on them and they would just
+
+837
+00:33:15,519 --> 00:33:17,279
+sit there and eat those and you know
+
+838
+00:33:17,279 --> 00:33:19,159
+work on their computer all day and it
+
+839
+00:33:19,159 --> 00:33:20,760
+was really sad because I'm thinking
+
+840
+00:33:20,760 --> 00:33:22,679
+about like they probably hate that
+
+841
+00:33:22,679 --> 00:33:24,559
+they're overweight like really
+
+842
+00:33:24,559 --> 00:33:27,080
+overweight um but they're also in this
+
+843
+00:33:27,080 --> 00:33:29,760
+you know I'm sure very stressful job but
+
+844
+00:33:29,760 --> 00:33:31,600
+they could be eating you know celery or
+
+845
+00:33:31,600 --> 00:33:33,120
+they could get themselves a standing
+
+846
+00:33:33,120 --> 00:33:35,559
+station or just try to do anything to
+
+847
+00:33:35,559 --> 00:33:37,519
+not make it worse but instead they're on
+
+848
+00:33:37,519 --> 00:33:40,000
+that Spike crash Spike crash Spike crash
+
+849
+00:33:40,000 --> 00:33:42,240
+kind of you know roller coaster of bad
+
+850
+00:33:42,240 --> 00:33:44,600
+nutrition so have you ever struggled
+
+851
+00:33:44,600 --> 00:33:47,960
+with using drugs specifically to try to
+
+852
+00:33:47,960 --> 00:33:50,200
+help you cope with the tech industry hey
+
+853
+00:33:50,200 --> 00:33:53,600
+I can relate I'm not here to judge you
+
+854
+00:33:53,600 --> 00:33:55,639
+I'm not here to say you're a bad person
+
+855
+00:33:55,639 --> 00:33:57,559
+you're not you're in pain
+
+856
+00:33:57,559 --> 00:34:00,080
+I know it I've been there but what are
+
+857
+00:34:00,080 --> 00:34:03,080
+you doing to overcome it are you even
+
+858
+00:34:03,080 --> 00:34:06,399
+trying what are you struggling with
+
+859
+00:34:06,399 --> 00:34:08,599
+leave us some comments and let me know
+
+860
+00:34:08,599 --> 00:34:12,000
+until next time
+
+861
+00:34:16,139 --> 00:34:19,829
+[Music]
+
+862
+00:34:23,070 --> 00:34:25,879
+[Music]
+
+863
+00:34:25,879 --> 00:34:28,879
+thanks
+
+864
+00:34:32,000 --> 00:34:34,340
+[Music]
+
+865
+00:34:34,340 --> 00:34:37,550
+[Applause]
+
+866
+00:34:38,489 --> 00:34:41,639
+[Music]
+
+867
+00:34:46,199 --> 00:34:46,650
+[Music]
+
+868
+00:34:46,650 --> 00:34:47,510
+[Applause]
+
+869
+00:34:47,510 --> 00:34:50,649
+[Music]
+
+870
+00:34:53,179 --> 00:34:55,879
+[Music]
+
+871
+00:34:55,879 --> 00:34:58,510
+a
+
+872
+00:34:58,510 --> 00:35:02,230
+[Applause]
+
+873
+00:35:02,230 --> 00:35:05,520
+[Music]
+
+874
+00:35:05,520 --> 00:35:08,520
+oh

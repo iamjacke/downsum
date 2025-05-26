@@ -1,0 +1,8663 @@
+1
+00:00:00,040 --> 00:00:02,040
+don't allow any kind of parts of the
+
+2
+00:00:02,040 --> 00:00:03,879
+business to speculate Banks blow up
+
+3
+00:00:03,879 --> 00:00:05,799
+right they invest they call it invest
+
+4
+00:00:05,799 --> 00:00:07,439
+customer money into financial
+
+5
+00:00:07,439 --> 00:00:09,320
+instruments I just don't do it I want
+
+6
+00:00:09,320 --> 00:00:11,240
+guaranteed Revenue very early on I
+
+7
+00:00:11,240 --> 00:00:12,840
+realize that all these managers are not
+
+8
+00:00:12,840 --> 00:00:15,200
+like me oneon-one how are you making
+
+9
+00:00:15,200 --> 00:00:17,720
+sure people feel great for me I never
+
+10
+00:00:17,720 --> 00:00:19,199
+bought it like great people don't need
+
+11
+00:00:19,199 --> 00:00:20,519
+how are you as soon as you start
+
+12
+00:00:20,519 --> 00:00:23,439
+spending time managing people they're
+
+13
+00:00:23,439 --> 00:00:25,000
+probably a failure people need to be
+
+14
+00:00:25,000 --> 00:00:27,439
+independent they need to self deliver it
+
+15
+00:00:27,439 --> 00:00:28,960
+without my help you feel a lot more
+
+16
+00:00:28,960 --> 00:00:31,240
+efficient and disciplined than most us
+
+17
+00:00:31,240 --> 00:00:33,239
+companies yeah us is a large Market if
+
+18
+00:00:33,239 --> 00:00:34,800
+you show traction product Market feed
+
+19
+00:00:34,800 --> 00:00:36,760
+okay throw it your infinite amount of
+
+20
+00:00:36,760 --> 00:00:39,040
+money and then you can afford not to be
+
+21
+00:00:39,040 --> 00:00:41,760
+efficient my kind of it was always every
+
+22
+00:00:41,760 --> 00:00:43,800
+day I want to be at 100% so I don't have
+
+23
+00:00:43,800 --> 00:00:44,870
+regret in the
+
+24
+00:00:44,870 --> 00:00:48,520
+[Music]
+
+25
+00:00:48,520 --> 00:00:50,600
+future I'm super excited to have this
+
+26
+00:00:50,600 --> 00:00:52,600
+conversation with Nick the founder of
+
+27
+00:00:52,600 --> 00:00:55,559
+revolute revolute is one of the largest
+
+28
+00:00:55,559 --> 00:00:57,600
+Neo banks in the world with over 40
+
+29
+00:00:57,600 --> 00:01:00,519
+million customers worldwide and Nick is
+
+30
+00:01:00,519 --> 00:01:01,920
+the founder having started the business
+
+31
+00:01:01,920 --> 00:01:04,239
+2015 so super excited to have Nick here
+
+32
+00:01:04,239 --> 00:01:06,040
+and talk about his personal story and
+
+33
+00:01:06,040 --> 00:01:08,759
+the story of Revol Nick first thanks for
+
+34
+00:01:08,759 --> 00:01:10,119
+so much for coming man and doing this I
+
+35
+00:01:10,119 --> 00:01:11,479
+know you don't do a lot of these so I
+
+36
+00:01:11,479 --> 00:01:13,320
+appreciate it thank you for inviting
+
+37
+00:01:13,320 --> 00:01:15,320
+yeah so I think we've
+
+38
+00:01:15,320 --> 00:01:19,720
+met in 2018 or 2019 I think in London
+
+39
+00:01:19,720 --> 00:01:20,640
+I'm trying to
+
+40
+00:01:20,640 --> 00:01:22,240
+remember
+
+41
+00:01:22,240 --> 00:01:25,479
+and I remember the the first impression
+
+42
+00:01:25,479 --> 00:01:27,240
+I had of you was like wow this guy's a
+
+43
+00:01:27,240 --> 00:01:30,479
+hardcore guy you know he's like super
+
+44
+00:01:30,479 --> 00:01:32,840
+intense and focused and you know and I
+
+45
+00:01:32,840 --> 00:01:35,840
+remember coming to revolut's office and
+
+46
+00:01:35,840 --> 00:01:38,320
+it was like 8:00 p.m. or something and
+
+47
+00:01:38,320 --> 00:01:40,000
+it was like everyone was there it was
+
+48
+00:01:40,000 --> 00:01:41,759
+like super late and like you know I was
+
+49
+00:01:41,759 --> 00:01:43,399
+like oh it reminds me of uh some of
+
+50
+00:01:43,399 --> 00:01:44,799
+these Chinese companies like people work
+
+51
+00:01:44,799 --> 00:01:46,200
+so hard and I was really impressed I
+
+52
+00:01:46,200 --> 00:01:47,680
+came back to brex was like we need to
+
+53
+00:01:47,680 --> 00:01:50,159
+work more like those guys you know like
+
+54
+00:01:50,159 --> 00:01:52,320
+they're crushing it there so so I'm
+
+55
+00:01:52,320 --> 00:01:54,840
+curious right like were you like that
+
+56
+00:01:54,840 --> 00:01:56,600
+since you were a kid you know were you
+
+57
+00:01:56,600 --> 00:01:58,280
+always like super hardworking super
+
+58
+00:01:58,280 --> 00:01:59,600
+intense in the beginning or is something
+
+59
+00:01:59,600 --> 00:02:02,360
+that crew later yeah I think when I was
+
+60
+00:02:02,360 --> 00:02:05,600
+s years old and uh I was at school
+
+61
+00:02:05,600 --> 00:02:09,720
+school was pretty tough and uh I was
+
+62
+00:02:09,720 --> 00:02:11,599
+also taking Parts in a lot of
+
+63
+00:02:11,599 --> 00:02:14,400
+competitions like in math physics also
+
+64
+00:02:14,400 --> 00:02:17,280
+swimming and because no one was really
+
+65
+00:02:17,280 --> 00:02:19,319
+preparing me for for these competitions
+
+66
+00:02:19,319 --> 00:02:21,200
+for Mass physics and then initially I
+
+67
+00:02:21,200 --> 00:02:22,840
+was losing them and because I was so
+
+68
+00:02:22,840 --> 00:02:25,239
+competitive from the childhood I really
+
+69
+00:02:25,239 --> 00:02:26,800
+kind of you know learned myself to work
+
+70
+00:02:26,800 --> 00:02:29,440
+hard to compensate for uh someone else
+
+71
+00:02:29,440 --> 00:02:31,080
+preparing because I was competing with
+
+72
+00:02:31,080 --> 00:02:33,800
+other kids who had Parents preparing
+
+73
+00:02:33,800 --> 00:02:37,040
+them for for olympiads and uh when I was
+
+74
+00:02:37,040 --> 00:02:38,400
+losing like in the first three four
+
+75
+00:02:38,400 --> 00:02:41,920
+years I was really kind of uh tough for
+
+76
+00:02:41,920 --> 00:02:44,440
+me so I kind of get used to you know
+
+77
+00:02:44,440 --> 00:02:46,640
+working hard and then putting myself
+
+78
+00:02:46,640 --> 00:02:50,319
+100% in in something I want to win and
+
+79
+00:02:50,319 --> 00:02:52,200
+was math and physics like your main
+
+80
+00:02:52,200 --> 00:02:54,840
+you're like a ma math physics or
+
+81
+00:02:54,840 --> 00:02:56,879
+economics as well economics us from a
+
+82
+00:02:56,879 --> 00:02:58,720
+young age well not from young age I
+
+83
+00:02:58,720 --> 00:03:00,599
+think you know I started competing in
+
+84
+00:03:00,599 --> 00:03:03,640
+olympas and economics when I was uh
+
+85
+00:03:03,640 --> 00:03:06,480
+probably like 13 14 years old is it like
+
+86
+00:03:06,480 --> 00:03:08,400
+science Olympics is that kind of science
+
+87
+00:03:08,400 --> 00:03:10,840
+yeah so it's uh very mathematical yes
+
+88
+00:03:10,840 --> 00:03:12,599
+but is it the kind that goes to like the
+
+89
+00:03:12,599 --> 00:03:15,480
+international physics Olympics like ifo
+
+90
+00:03:15,480 --> 00:03:16,760
+those kind of competition does yeah did
+
+91
+00:03:16,760 --> 00:03:19,239
+you ever uh go to uh do you do well or
+
+92
+00:03:19,239 --> 00:03:21,040
+do you kind of no no I actually won
+
+93
+00:03:21,040 --> 00:03:24,200
+twice uh International or I won uh when
+
+94
+00:03:24,200 --> 00:03:26,440
+I was in ninth grade and on 11th grade
+
+95
+00:03:26,440 --> 00:03:28,280
+as well oh wow the international one
+
+96
+00:03:28,280 --> 00:03:30,480
+international yeah for physics no it was
+
+97
+00:03:30,480 --> 00:03:32,400
+economics economics oh I didn't know
+
+98
+00:03:32,400 --> 00:03:33,799
+they have it for economics what do they
+
+99
+00:03:33,799 --> 00:03:36,480
+test you on uh so there are two parts
+
+100
+00:03:36,480 --> 00:03:39,319
+one is uh is effectivly problem solving
+
+101
+00:03:39,319 --> 00:03:42,040
+in economics like in a mathematical
+
+102
+00:03:42,040 --> 00:03:44,200
+Olympiad but in economics and second one
+
+103
+00:03:44,200 --> 00:03:48,560
+is practice this uh effectly you uh kind
+
+104
+00:03:48,560 --> 00:03:52,200
+of play a game uh setting up business
+
+105
+00:03:52,200 --> 00:03:54,280
+and then putting money in R&D in
+
+106
+00:03:54,280 --> 00:03:57,360
+marketing uh setting up the price and
+
+107
+00:03:57,360 --> 00:03:59,959
+there are many many other teams who have
+
+108
+00:03:59,959 --> 00:04:02,760
+companies uh and then you just uh
+
+109
+00:04:02,760 --> 00:04:04,920
+compete in a modeled environment so it's
+
+110
+00:04:04,920 --> 00:04:07,280
+all kind of computer program right it it
+
+111
+00:04:07,280 --> 00:04:08,920
+is based on rounds for each round you
+
+112
+00:04:08,920 --> 00:04:12,519
+set up price uh R&D spending marketing
+
+113
+00:04:12,519 --> 00:04:15,360
+spending uh like hiring employees firing
+
+114
+00:04:15,360 --> 00:04:18,479
+employees uh how many units you produce
+
+115
+00:04:18,479 --> 00:04:21,759
+and who wins uh so you've got many many
+
+116
+00:04:21,759 --> 00:04:24,600
+teams across many countries uh so
+
+117
+00:04:24,600 --> 00:04:26,919
+usually 100 plus teams and then we have
+
+118
+00:04:26,919 --> 00:04:29,199
+uh same as in football like in rounds
+
+119
+00:04:29,199 --> 00:04:32,600
+right yeah and then uh in Final Round
+
+120
+00:04:32,600 --> 00:04:34,440
+you compete against other I think seven
+
+121
+00:04:34,440 --> 00:04:37,280
+or eight companies and yeah I won twice
+
+122
+00:04:37,280 --> 00:04:41,440
+when I was uh 14 and 16 but how did they
+
+123
+00:04:41,440 --> 00:04:44,039
+sayde who wins it's uh it's competive
+
+124
+00:04:44,039 --> 00:04:46,720
+program so winning is uh is basically
+
+125
+00:04:46,720 --> 00:04:49,880
+how much profit you make overall so it's
+
+126
+00:04:49,880 --> 00:04:52,479
+combination of profit market share uh
+
+127
+00:04:52,479 --> 00:04:54,080
+quality of the product but how do they
+
+128
+00:04:54,080 --> 00:04:56,160
+run the simulations to make on computer
+
+129
+00:04:56,160 --> 00:04:57,600
+it's it's a computer program oh there's
+
+130
+00:04:57,600 --> 00:04:59,840
+a computer program that like you use a
+
+131
+00:04:59,840 --> 00:05:02,479
+you just input certain parameters right
+
+132
+00:05:02,479 --> 00:05:04,840
+then computer calculates everything for
+
+133
+00:05:04,840 --> 00:05:06,919
+all the teams interesting and then they
+
+134
+00:05:06,919 --> 00:05:08,479
+give you report on your company in terms
+
+135
+00:05:08,479 --> 00:05:10,400
+of what is the pel how much you sold and
+
+136
+00:05:10,400 --> 00:05:14,080
+so on and then you uh put input like you
+
+137
+00:05:14,080 --> 00:05:15,320
+know for the second round third round
+
+138
+00:05:15,320 --> 00:05:17,039
+and so and how did you find out I never
+
+139
+00:05:17,039 --> 00:05:18,440
+heard about this like how did you find
+
+140
+00:05:18,440 --> 00:05:20,919
+out about it I think my teacher just
+
+141
+00:05:20,919 --> 00:05:23,360
+introduced us to to it yeah interesting
+
+142
+00:05:23,360 --> 00:05:25,560
+so do you have econ class in Russia like
+
+143
+00:05:25,560 --> 00:05:27,280
+when that was part of the Core
+
+144
+00:05:27,280 --> 00:05:29,960
+Curriculum yeah yeah that's so cool yeah
+
+145
+00:05:29,960 --> 00:05:32,759
+yeah huh so you you and then you're like
+
+146
+00:05:32,759 --> 00:05:34,080
+okay now you have these econ classes
+
+147
+00:05:34,080 --> 00:05:35,960
+like go do this olympits and exactly
+
+148
+00:05:35,960 --> 00:05:39,120
+yeah and then when I went to un I went
+
+149
+00:05:39,120 --> 00:05:41,840
+to study Physics uh it's top university
+
+150
+00:05:41,840 --> 00:05:45,199
+in physics in Russia uh MIP is is
+
+151
+00:05:45,199 --> 00:05:48,000
+equivalent of MIT but in Russia uh and
+
+152
+00:05:48,000 --> 00:05:50,680
+uh yeah went specifically in the group
+
+153
+00:05:50,680 --> 00:05:53,720
+where they had economics class as well
+
+154
+00:05:53,720 --> 00:05:56,080
+so and why did you go study Physics not
+
+155
+00:05:56,080 --> 00:05:58,000
+economics just because it was the best
+
+156
+00:05:58,000 --> 00:06:00,639
+university and uh I always thinking it
+
+157
+00:06:00,639 --> 00:06:02,120
+doesn't matter where you study it
+
+158
+00:06:02,120 --> 00:06:03,440
+matters like you know how they develop
+
+159
+00:06:03,440 --> 00:06:05,440
+your brains and then in my mind
+
+160
+00:06:05,440 --> 00:06:07,639
+economics was much easier compared to
+
+161
+00:06:07,639 --> 00:06:09,479
+physics and I I was actually living
+
+162
+00:06:09,479 --> 00:06:11,639
+alone since I was 13 14 years old and
+
+163
+00:06:11,639 --> 00:06:13,199
+then I stayed with my brother oh
+
+164
+00:06:13,199 --> 00:06:15,080
+interesting at the flat and then yeah I
+
+165
+00:06:15,080 --> 00:06:16,759
+contined school so you're living by
+
+166
+00:06:16,759 --> 00:06:18,520
+yourself since you're 14 it was cool
+
+167
+00:06:18,520 --> 00:06:20,440
+yeah yeah that's that's very interesting
+
+168
+00:06:20,440 --> 00:06:21,479
+that's like a different thing you know
+
+169
+00:06:21,479 --> 00:06:22,880
+it's funny I actually had a similar
+
+170
+00:06:22,880 --> 00:06:25,000
+experience uh I went to do exchange
+
+171
+00:06:25,000 --> 00:06:26,360
+programs which kind of Liv in my family
+
+172
+00:06:26,360 --> 00:06:27,919
+but then I kind of was living by myself
+
+173
+00:06:27,919 --> 00:06:31,360
+since 1516 and I definitely think that
+
+174
+00:06:31,360 --> 00:06:34,160
+living by yourself you know makes you an
+
+175
+00:06:34,160 --> 00:06:37,199
+adult faster 100% yeah did you like have
+
+176
+00:06:37,199 --> 00:06:39,160
+any like funny stories about you know
+
+177
+00:06:39,160 --> 00:06:40,880
+that time you're living by
+
+178
+00:06:40,880 --> 00:06:44,680
+yourself there was so long time ago but
+
+179
+00:06:44,680 --> 00:06:47,360
+uh I mean preparing food for myself like
+
+180
+00:06:47,360 --> 00:06:49,280
+cleaning for myself I think it's it's
+
+181
+00:06:49,280 --> 00:06:50,400
+you have to do you were cooking for
+
+182
+00:06:50,400 --> 00:06:52,560
+yourself cleaning up after yourself and
+
+183
+00:06:52,560 --> 00:06:53,720
+and you're living in the home the day
+
+184
+00:06:53,720 --> 00:06:56,360
+left they left anday okay and then how
+
+185
+00:06:56,360 --> 00:06:57,879
+does the uni process work you just do a
+
+186
+00:06:57,879 --> 00:07:00,360
+test and you're kind of get in basically
+
+187
+00:07:00,360 --> 00:07:02,879
+in uni back then it was uh like more
+
+188
+00:07:02,879 --> 00:07:06,160
+than 20 years ago uh so they had exams
+
+189
+00:07:06,160 --> 00:07:09,440
+so they had uh exam in maths and then in
+
+190
+00:07:09,440 --> 00:07:12,039
+physics and we just passed two of them
+
+191
+00:07:12,039 --> 00:07:14,879
+with the like you know highest scores
+
+192
+00:07:14,879 --> 00:07:17,879
+and then got accepted to the our hardest
+
+193
+00:07:17,879 --> 00:07:19,960
+faculty how do you think like you know
+
+194
+00:07:19,960 --> 00:07:21,680
+growing up in like you know Russia now
+
+195
+00:07:21,680 --> 00:07:23,360
+pre like what do you think about the US
+
+196
+00:07:23,360 --> 00:07:24,840
+the Western you know like what was the
+
+197
+00:07:24,840 --> 00:07:26,280
+kind of like narrative that you grew up
+
+198
+00:07:26,280 --> 00:07:29,319
+with about what was the US for example I
+
+199
+00:07:29,319 --> 00:07:31,639
+to don't see back then there was no real
+
+200
+00:07:31,639 --> 00:07:34,319
+narrative I remember when um I was
+
+201
+00:07:34,319 --> 00:07:36,280
+studying in the University a lot of
+
+202
+00:07:36,280 --> 00:07:38,800
+people so basically I I was studied
+
+203
+00:07:38,800 --> 00:07:41,879
+physics and then simultaneously I um got
+
+204
+00:07:41,879 --> 00:07:46,240
+to se uh in the best economics School in
+
+205
+00:07:46,240 --> 00:07:47,680
+Russia as well so I was finishing
+
+206
+00:07:47,680 --> 00:07:49,280
+actually two universi simultaneously oh
+
+207
+00:07:49,280 --> 00:07:51,199
+so you went to sorry during your physics
+
+208
+00:07:51,199 --> 00:07:53,479
+one you applied to the other one too uh
+
+209
+00:07:53,479 --> 00:07:55,840
+yes so basically physics I was doing for
+
+210
+00:07:55,840 --> 00:07:57,759
+six years University so standard bachor
+
+211
+00:07:57,759 --> 00:07:59,879
+you do four years and then two you the
+
+212
+00:07:59,879 --> 00:08:02,039
+master so when I done Bachelor I also
+
+213
+00:08:02,039 --> 00:08:04,280
+applied for master degree in uh
+
+214
+00:08:04,280 --> 00:08:06,360
+economics and Finance in like top
+
+215
+00:08:06,360 --> 00:08:07,919
+university in Russia so I was finishing
+
+216
+00:08:07,919 --> 00:08:10,080
+to Masters and parallel for physics and
+
+217
+00:08:10,080 --> 00:08:11,800
+then oh wow and they're both in Moscow
+
+218
+00:08:11,800 --> 00:08:14,879
+both in Moscow yeah okay yeah but then a
+
+219
+00:08:14,879 --> 00:08:16,560
+lot of people they wanted to go to do
+
+220
+00:08:16,560 --> 00:08:19,240
+PhD in American universities even myself
+
+221
+00:08:19,240 --> 00:08:21,479
+yeah thanks God I haven't done it yet
+
+222
+00:08:21,479 --> 00:08:22,879
+yeah you didn't seem like the PHD kind
+
+223
+00:08:22,879 --> 00:08:26,080
+of guy uh and then back then uh what
+
+224
+00:08:26,080 --> 00:08:27,680
+actually changed my opinion on PhD
+
+225
+00:08:27,680 --> 00:08:30,159
+because all their uh in houses and
+
+226
+00:08:30,159 --> 00:08:32,440
+investment banks that came to uh to
+
+227
+00:08:32,440 --> 00:08:34,159
+recruit all the kind of know brightest
+
+228
+00:08:34,159 --> 00:08:36,440
+gradates from physics and economics in
+
+229
+00:08:36,440 --> 00:08:38,599
+Russia so I just decided to kind of
+
+230
+00:08:38,599 --> 00:08:41,320
+change career path from PhD to going
+
+231
+00:08:41,320 --> 00:08:43,080
+work to going to work yeah but like you
+
+232
+00:08:43,080 --> 00:08:44,920
+know the USSR had like a very different
+
+233
+00:08:44,920 --> 00:08:46,720
+economic model for a long time right
+
+234
+00:08:46,720 --> 00:08:48,480
+like did you study the economic model or
+
+235
+00:08:48,480 --> 00:08:50,360
+like you know it was like how do you
+
+236
+00:08:50,360 --> 00:08:52,440
+even think about was it fully capitalism
+
+237
+00:08:52,440 --> 00:08:54,200
+economics or like were there other ways
+
+238
+00:08:54,200 --> 00:08:55,640
+when you're studying it no in Russia
+
+239
+00:08:55,640 --> 00:08:58,920
+actually so you sck collapse when I was
+
+240
+00:08:58,920 --> 00:09:02,880
+uh um 80 years old right so actually
+
+241
+00:09:02,880 --> 00:09:05,240
+observed all the kind of capitalism
+
+242
+00:09:05,240 --> 00:09:07,480
+right it was like pure capitalism yeah
+
+243
+00:09:07,480 --> 00:09:09,120
+because uh there was nothing and then
+
+244
+00:09:09,120 --> 00:09:10,600
+suddenly all people started you know
+
+245
+00:09:10,600 --> 00:09:14,399
+building businesses or uh trading so you
+
+246
+00:09:14,399 --> 00:09:15,959
+were seeing that from very close how did
+
+247
+00:09:15,959 --> 00:09:17,399
+it feel like like what did it look like
+
+248
+00:09:17,399 --> 00:09:20,880
+like now I think I was uh too young
+
+249
+00:09:20,880 --> 00:09:22,200
+right to get something down so I kind of
+
+250
+00:09:22,200 --> 00:09:23,920
+you know observed everything as a kid
+
+251
+00:09:23,920 --> 00:09:25,519
+yeah but I I haven't done anything
+
+252
+00:09:25,519 --> 00:09:26,959
+myself because I was you know too young
+
+253
+00:09:26,959 --> 00:09:28,399
+but you were observing it right I was
+
+254
+00:09:28,399 --> 00:09:29,839
+observing it yeah what did think like
+
+255
+00:09:29,839 --> 00:09:31,200
+you think like hey I need to start a
+
+256
+00:09:31,200 --> 00:09:32,200
+business because everyone's starting
+
+257
+00:09:32,200 --> 00:09:33,839
+businesses here is making money like is
+
+258
+00:09:33,839 --> 00:09:36,079
+that kind of the conclusion you got I I
+
+259
+00:09:36,079 --> 00:09:38,320
+just observed that like a lot of people
+
+260
+00:09:38,320 --> 00:09:39,800
+you know become rich you see like
+
+261
+00:09:39,800 --> 00:09:41,640
+different cars you see people buying
+
+262
+00:09:41,640 --> 00:09:43,880
+cars before they they didn't have cars
+
+263
+00:09:43,880 --> 00:09:46,839
+and uh for was like motivation to kind
+
+264
+00:09:46,839 --> 00:09:48,800
+of you know earn money what was the was
+
+265
+00:09:48,800 --> 00:09:50,240
+cars like you really into cars growing
+
+266
+00:09:50,240 --> 00:09:52,680
+up as a kid as as a young kid yeah yeah
+
+267
+00:09:52,680 --> 00:09:54,480
+yeah you're like you know I want get get
+
+268
+00:09:54,480 --> 00:09:55,760
+many money I'm going to buy this awesome
+
+269
+00:09:55,760 --> 00:09:58,760
+car yeah yeah yeah yeah you know like
+
+270
+00:09:58,760 --> 00:10:00,800
+for me when I was growing up um I was
+
+271
+00:10:00,800 --> 00:10:02,560
+just a tall kid I'm like my height since
+
+272
+00:10:02,560 --> 00:10:05,360
+I'm 14 and sometimes I traveled and I
+
+273
+00:10:05,360 --> 00:10:06,640
+just I wonder even going to make money
+
+274
+00:10:06,640 --> 00:10:07,920
+I'm going to go on business class you
+
+275
+00:10:07,920 --> 00:10:09,800
+know cuz like this [ __ ] economy SE I
+
+276
+00:10:09,800 --> 00:10:12,680
+don't fit in it you know it's terrible I
+
+277
+00:10:12,680 --> 00:10:15,120
+remember that being a big motivation
+
+278
+00:10:15,120 --> 00:10:16,399
+yeah very cool okay so you said the
+
+279
+00:10:16,399 --> 00:10:19,200
+recruiters came to so yeah
+
+280
+00:10:19,200 --> 00:10:24,800
+basically after first year for uh ma um
+
+281
+00:10:24,800 --> 00:10:27,519
+so recruiters came for the internship uh
+
+282
+00:10:27,519 --> 00:10:29,640
+and then internship was in London so I
+
+283
+00:10:29,640 --> 00:10:33,240
+passed all the stages flew to London um
+
+284
+00:10:33,240 --> 00:10:36,200
+and there I liked it there right they
+
+285
+00:10:36,200 --> 00:10:38,560
+liked me so they gave me full-time offer
+
+286
+00:10:38,560 --> 00:10:40,440
+I think there were they had like
+
+287
+00:10:40,440 --> 00:10:42,760
+definitely 10,000 plus applicant lemon
+
+288
+00:10:42,760 --> 00:10:45,600
+Brothers lemon Brothers yeah yeah my my
+
+289
+00:10:45,600 --> 00:10:49,000
+last uh uh year in two universities I
+
+290
+00:10:49,000 --> 00:10:50,440
+was actually working full-time for Lon
+
+291
+00:10:50,440 --> 00:10:51,760
+brothers and then the parallel finishing
+
+292
+00:10:51,760 --> 00:10:54,240
+studies oh wow so you were doing like
+
+293
+00:10:54,240 --> 00:10:56,200
+two masters and working for Leman which
+
+294
+00:10:56,200 --> 00:11:00,880
+is not a chill job right not a chill job
+
+295
+00:11:00,880 --> 00:11:02,440
+to be hon University last year was
+
+296
+00:11:02,440 --> 00:11:04,320
+pretty chill sir yeah it wasn't that
+
+297
+00:11:04,320 --> 00:11:07,440
+hard yeah and did you want to leave
+
+298
+00:11:07,440 --> 00:11:10,760
+Russia yeah it was a good opportunity to
+
+299
+00:11:10,760 --> 00:11:13,480
+effectively learn how things work abroad
+
+300
+00:11:13,480 --> 00:11:15,800
+uh and uh yeah it just cool and you
+
+301
+00:11:15,800 --> 00:11:16,959
+thought at that time that you're going
+
+302
+00:11:16,959 --> 00:11:20,079
+to go back or no uh I thought actually
+
+303
+00:11:20,079 --> 00:11:21,560
+that I would work for someone for two
+
+304
+00:11:21,560 --> 00:11:23,399
+years and I start my own business in
+
+305
+00:11:23,399 --> 00:11:25,959
+Russia or outside uh doesn't matter I
+
+306
+00:11:25,959 --> 00:11:27,760
+just wanted to to start something on my
+
+307
+00:11:27,760 --> 00:11:31,519
+own but then reality uh Li Brothers cab
+
+308
+00:11:31,519 --> 00:11:34,600
+and I went to credit s and back then I
+
+309
+00:11:34,600 --> 00:11:38,560
+was on a rock permit Visa so you can't
+
+310
+00:11:38,560 --> 00:11:39,920
+really resign from the bank and start
+
+311
+00:11:39,920 --> 00:11:41,399
+your own business because then you will
+
+312
+00:11:41,399 --> 00:11:43,040
+lose access to the country right so I
+
+313
+00:11:43,040 --> 00:11:45,680
+had to wait I think 5 years until I get
+
+314
+00:11:45,680 --> 00:11:48,360
+passport and then day I got passport I
+
+315
+00:11:48,360 --> 00:11:50,760
+just resigned oh wow so okay so you're
+
+316
+00:11:50,760 --> 00:11:53,399
+at Leman and what was your first job
+
+317
+00:11:53,399 --> 00:11:55,959
+what was the kind of trading trading
+
+318
+00:11:55,959 --> 00:11:58,760
+yeah and what was the like he's probably
+
+319
+00:11:58,760 --> 00:11:59,959
+like a very you know it's a very intense
+
+320
+00:11:59,959 --> 00:12:01,360
+I imagine it's a very intense culture
+
+321
+00:12:01,360 --> 00:12:03,160
+like what was the culture like when you
+
+322
+00:12:03,160 --> 00:12:06,959
+joined uh it was actually quite fun
+
+323
+00:12:06,959 --> 00:12:08,800
+right and you know I I was always you
+
+324
+00:12:08,800 --> 00:12:10,680
+know enjoying trading myself because I
+
+325
+00:12:10,680 --> 00:12:12,160
+mean back then I thought it was like
+
+326
+00:12:12,160 --> 00:12:14,199
+quite intellectual challenge to what
+
+327
+00:12:14,199 --> 00:12:17,199
+were you training options options yeah
+
+328
+00:12:17,199 --> 00:12:20,519
+but in reality uh option Traders are not
+
+329
+00:12:20,519 --> 00:12:21,880
+really speculating in the bank I mean
+
+330
+00:12:21,880 --> 00:12:24,120
+they are speculating back then but the
+
+331
+00:12:24,120 --> 00:12:26,279
+majority is just Market making right so
+
+332
+00:12:26,279 --> 00:12:29,600
+you make prices on different derivatives
+
+333
+00:12:29,600 --> 00:12:32,040
+the customers come they buy and or sell
+
+334
+00:12:32,040 --> 00:12:34,639
+to you so explain to you know the how it
+
+335
+00:12:34,639 --> 00:12:36,000
+works right like what was options
+
+336
+00:12:36,000 --> 00:12:38,440
+trading job in practice doing there well
+
+337
+00:12:38,440 --> 00:12:40,040
+just come in the morning right usually
+
+338
+00:12:40,040 --> 00:12:42,800
+come 6:30 a.m. before the Market opens
+
+339
+00:12:42,800 --> 00:12:44,639
+uh you've got you have a book right
+
+340
+00:12:44,639 --> 00:12:46,839
+where you have all your positions Market
+
+341
+00:12:46,839 --> 00:12:50,079
+opens and you have incoming requests
+
+342
+00:12:50,079 --> 00:12:51,560
+okay some customer might buy you know
+
+343
+00:12:51,560 --> 00:12:54,160
+puts or calls or I want to buy like a
+
+344
+00:12:54,160 --> 00:12:56,680
+you know I don't know a you know six
+
+345
+00:12:56,680 --> 00:12:59,199
+Monon call from Barkley is at like 30
+
+346
+00:12:59,199 --> 00:13:00,120
+bucks a share or something like that
+
+347
+00:13:00,120 --> 00:13:01,920
+someone shows up yeah yeah and both
+
+348
+00:13:01,920 --> 00:13:03,480
+sizes are usually large because they're
+
+349
+00:13:03,480 --> 00:13:06,720
+all social ERS so they usually quotes
+
+350
+00:13:06,720 --> 00:13:09,639
+Inon 10 sometimes $100 million where the
+
+351
+00:13:09,639 --> 00:13:12,320
+index then you make a price then they
+
+352
+00:13:12,320 --> 00:13:14,839
+trade with you you put it on your book
+
+353
+00:13:14,839 --> 00:13:16,959
+then you hedge position then you go
+
+354
+00:13:16,959 --> 00:13:19,839
+through a broker to hedge your to resell
+
+355
+00:13:19,839 --> 00:13:22,680
+this option uh to to some other bank or
+
+356
+00:13:22,680 --> 00:13:24,600
+some other client so just uh Market
+
+357
+00:13:24,600 --> 00:13:26,480
+making and you were the one doing that
+
+358
+00:13:26,480 --> 00:13:28,040
+you're like talking to customers on both
+
+359
+00:13:28,040 --> 00:13:29,440
+ends or you're getting some some sales
+
+360
+00:13:29,440 --> 00:13:31,279
+guys sales guys were bringing deals yeah
+
+361
+00:13:31,279 --> 00:13:32,519
+sales guys were bringing deals you're
+
+362
+00:13:32,519 --> 00:13:34,079
+doing the job of like finding out what's
+
+363
+00:13:34,079 --> 00:13:36,199
+the right price yeah you you just as a
+
+364
+00:13:36,199 --> 00:13:39,079
+Trader you just ensuring that you make
+
+365
+00:13:39,079 --> 00:13:42,399
+the largest spinel on your book as so
+
+366
+00:13:42,399 --> 00:13:43,800
+you need to hedge the book sometimes you
+
+367
+00:13:43,800 --> 00:13:46,880
+also take uh propositions because you
+
+368
+00:13:46,880 --> 00:13:48,199
+think you know Market goes up Market
+
+369
+00:13:48,199 --> 00:13:50,040
+goes down and was there anything you
+
+370
+00:13:50,040 --> 00:13:52,480
+learned in unu that was you know helpful
+
+371
+00:13:52,480 --> 00:13:53,920
+for this or no you had to relearn
+
+372
+00:13:53,920 --> 00:13:56,360
+everything no you need you had to
+
+373
+00:13:56,360 --> 00:13:58,839
+relearn everything yeah just a core math
+
+374
+00:13:58,839 --> 00:14:01,519
+that learn at University I mean reality
+
+375
+00:14:01,519 --> 00:14:03,480
+back in un I was studying like you know
+
+376
+00:14:03,480 --> 00:14:05,360
+blacks and schs models how to price
+
+377
+00:14:05,360 --> 00:14:08,959
+options uh as as as a cause but reality
+
+378
+00:14:08,959 --> 00:14:10,880
+when when you work as a Trader as a
+
+379
+00:14:10,880 --> 00:14:12,759
+market maker you already have tools
+
+380
+00:14:12,759 --> 00:14:15,639
+which price options for you and uh you
+
+381
+00:14:15,639 --> 00:14:17,199
+just become you know so much more
+
+382
+00:14:17,199 --> 00:14:18,759
+practical in terms of how you value
+
+383
+00:14:18,759 --> 00:14:21,120
+options okay so then you're at Lan I
+
+384
+00:14:21,120 --> 00:14:22,160
+mean you're were a Trader and then it
+
+385
+00:14:22,160 --> 00:14:23,560
+collapsed right like you're there in a
+
+386
+00:14:23,560 --> 00:14:25,120
+collapse how that was uh I think I was
+
+387
+00:14:25,120 --> 00:14:28,440
+like 22 back then and 22 that's crazy
+
+388
+00:14:28,440 --> 00:14:30,759
+was fun fun experience so tell me like
+
+389
+00:14:30,759 --> 00:14:31,959
+what was the play by played when I
+
+390
+00:14:31,959 --> 00:14:35,279
+collapsed you were there so on Sunday
+
+391
+00:14:35,279 --> 00:14:38,480
+they announced uh that mer Lynch was
+
+392
+00:14:38,480 --> 00:14:40,920
+bought out by government or bailed out
+
+393
+00:14:40,920 --> 00:14:43,680
+and then limo Brothers was effect let go
+
+394
+00:14:43,680 --> 00:14:45,320
+so on Monday I came to work all the
+
+395
+00:14:45,320 --> 00:14:47,800
+systems were close you can't trade but
+
+396
+00:14:47,800 --> 00:14:50,279
+you and there were like other like you
+
+397
+00:14:50,279 --> 00:14:52,320
+know two 400 Traders on the trading
+
+398
+00:14:52,320 --> 00:14:54,240
+floor no access to the systems you just
+
+399
+00:14:54,240 --> 00:14:57,360
+see there and they were all playing uh
+
+400
+00:14:57,360 --> 00:14:59,160
+like the same computer game which which
+
+401
+00:14:59,160 --> 00:15:02,360
+one some shooting helicopters yeah web
+
+402
+00:15:02,360 --> 00:15:05,360
+based the only game which was not black
+
+403
+00:15:05,360 --> 00:15:08,959
+blocked by corporate system wow and but
+
+404
+00:15:08,959 --> 00:15:10,920
+like were the days before they already
+
+405
+00:15:10,920 --> 00:15:12,880
+think it was going to happen like was no
+
+406
+00:15:12,880 --> 00:15:14,519
+no no no one ever thought it would
+
+407
+00:15:14,519 --> 00:15:16,839
+happen to be H it was like completely
+
+408
+00:15:16,839 --> 00:15:20,000
+unexpected wow so like on the Friday
+
+409
+00:15:20,000 --> 00:15:21,279
+you're like I you know I'm just going to
+
+410
+00:15:21,279 --> 00:15:22,399
+come to Monday and then Monday they
+
+411
+00:15:22,399 --> 00:15:24,440
+showed it's like oh [ __ ] yeah it's done
+
+412
+00:15:24,440 --> 00:15:28,279
+well to was very young and uh very uh
+
+413
+00:15:28,279 --> 00:15:30,360
+confident my abilities to find any other
+
+414
+00:15:30,360 --> 00:15:32,360
+jobs so you weren't scared no not at all
+
+415
+00:15:32,360 --> 00:15:33,880
+for me it's like interesting what
+
+416
+00:15:33,880 --> 00:15:36,600
+happened yeah yeah good learning exactly
+
+417
+00:15:36,600 --> 00:15:37,920
+is there any learning that you took at
+
+418
+00:15:37,920 --> 00:15:41,079
+that time about like you know what to do
+
+419
+00:15:41,079 --> 00:15:42,759
+what not to do life anything that we
+
+420
+00:15:42,759 --> 00:15:45,240
+were thinking at that moment in time iil
+
+421
+00:15:45,240 --> 00:15:47,600
+I was so confident in myself that you
+
+422
+00:15:47,600 --> 00:15:51,120
+know I I in my mind I I can do anything
+
+423
+00:15:51,120 --> 00:15:53,360
+I I I would never be without like you
+
+424
+00:15:53,360 --> 00:15:55,800
+know man man or something yeah it's
+
+425
+00:15:55,800 --> 00:15:57,240
+where do you think all that confidence
+
+426
+00:15:57,240 --> 00:15:58,680
+kind of came from like did you just win
+
+427
+00:15:58,680 --> 00:16:00,480
+a when you're yeah exactly I think you
+
+428
+00:16:00,480 --> 00:16:02,240
+know when I was a kid because of all
+
+429
+00:16:02,240 --> 00:16:04,560
+these competitions because you build
+
+430
+00:16:04,560 --> 00:16:06,440
+certain track record also because you
+
+431
+00:16:06,440 --> 00:16:07,920
+know universities were very hard with
+
+432
+00:16:07,920 --> 00:16:10,519
+exams you kind of learned how to and you
+
+433
+00:16:10,519 --> 00:16:12,040
+were always like number one or something
+
+434
+00:16:12,040 --> 00:16:13,759
+then you were like uh First Years in
+
+435
+00:16:13,759 --> 00:16:16,560
+University I was U uh like always like
+
+436
+00:16:16,560 --> 00:16:18,639
+you know top grades and so on but then I
+
+437
+00:16:18,639 --> 00:16:20,880
+started working as well and then I I
+
+438
+00:16:20,880 --> 00:16:23,519
+realized you know what like G deep into
+
+439
+00:16:23,519 --> 00:16:25,680
+science is not for me so I started doing
+
+440
+00:16:25,680 --> 00:16:27,440
+like you know some side projects started
+
+441
+00:16:27,440 --> 00:16:31,079
+working as well like what side projects
+
+442
+00:16:31,079 --> 00:16:33,000
+like just to make money like different
+
+443
+00:16:33,000 --> 00:16:35,240
+things because back then uh like a lot
+
+444
+00:16:35,240 --> 00:16:37,279
+of students were trying for example
+
+445
+00:16:37,279 --> 00:16:39,720
+buying cell phones selling cell phones
+
+446
+00:16:39,720 --> 00:16:41,600
+this kind of so you got into the buying
+
+447
+00:16:41,600 --> 00:16:44,199
+cell phone business interesting how how
+
+448
+00:16:44,199 --> 00:16:45,680
+did it work like that was kind your
+
+449
+00:16:45,680 --> 00:16:47,800
+first you know I mean initially I
+
+450
+00:16:47,800 --> 00:16:50,199
+thought I I lost money right but then
+
+451
+00:16:50,199 --> 00:16:52,959
+yeah I actually made it all back and uh
+
+452
+00:16:52,959 --> 00:16:54,240
+I think I made like you know five to 10
+
+453
+00:16:54,240 --> 00:16:56,160
+X on on what I would in but what was the
+
+454
+00:16:56,160 --> 00:16:57,639
+business like what was this buying sell
+
+455
+00:16:57,639 --> 00:17:01,920
+on business so basically uh there were
+
+456
+00:17:01,920 --> 00:17:06,199
+guys who were kind of uh who had their
+
+457
+00:17:06,199 --> 00:17:08,679
+uh I think one shop and it was really
+
+458
+00:17:08,679 --> 00:17:10,160
+you know going well they were selling
+
+459
+00:17:10,160 --> 00:17:11,959
+cell phones they wanted to expand like a
+
+460
+00:17:11,959 --> 00:17:13,640
+retail shop a normal retail shop yeah
+
+461
+00:17:13,640 --> 00:17:17,720
+yeah so and uh so I gave the money and
+
+462
+00:17:17,720 --> 00:17:19,319
+uh they went into the business but then
+
+463
+00:17:19,319 --> 00:17:21,600
+business didn't do well initially so
+
+464
+00:17:21,600 --> 00:17:23,880
+that I know well lost at all how but how
+
+465
+00:17:23,880 --> 00:17:25,120
+do you get the money to give them at
+
+466
+00:17:25,120 --> 00:17:28,319
+that you're so young right like uh yeah
+
+467
+00:17:28,319 --> 00:17:30,120
+desire to make money right this desire
+
+468
+00:17:30,120 --> 00:17:32,320
+to take risk uh and but how do you have
+
+469
+00:17:32,320 --> 00:17:34,000
+the money to give to them oh because I
+
+470
+00:17:34,000 --> 00:17:35,760
+was also working part time as well oh
+
+471
+00:17:35,760 --> 00:17:37,080
+you were working part time part time yes
+
+472
+00:17:37,080 --> 00:17:40,400
+so I had uh so basically I was doing um
+
+473
+00:17:40,400 --> 00:17:42,480
+I was working part time at Institute of
+
+474
+00:17:42,480 --> 00:17:45,799
+economic research what uh it's economic
+
+475
+00:17:45,799 --> 00:17:47,679
+research institute I forgot his name but
+
+476
+00:17:47,679 --> 00:17:49,039
+it's kind of like a research job yeah
+
+477
+00:17:49,039 --> 00:17:50,559
+it's like a research job so basically
+
+478
+00:17:50,559 --> 00:17:53,240
+what you do they give you a problem then
+
+479
+00:17:53,240 --> 00:17:56,600
+you read many many articles of foreign
+
+480
+00:17:56,600 --> 00:17:59,120
+literature scientists on this problem
+
+481
+00:17:59,120 --> 00:18:01,760
+right then what you do you just design
+
+482
+00:18:01,760 --> 00:18:05,559
+certain way to solve the problem that
+
+483
+00:18:05,559 --> 00:18:07,120
+you discovered in this articles right
+
+484
+00:18:07,120 --> 00:18:10,320
+then you effectively program it in sta
+
+485
+00:18:10,320 --> 00:18:12,640
+you calculate you know certain things
+
+486
+00:18:12,640 --> 00:18:14,840
+then you write it down and then I think
+
+487
+00:18:14,840 --> 00:18:16,400
+they they resell research to the
+
+488
+00:18:16,400 --> 00:18:18,000
+government afterwards so this is the
+
+489
+00:18:18,000 --> 00:18:19,799
+first job yeah that was my first part
+
+490
+00:18:19,799 --> 00:18:21,760
+job yeah okay so you making some money
+
+491
+00:18:21,760 --> 00:18:24,440
+from this and then you're using it to I
+
+492
+00:18:24,440 --> 00:18:25,440
+still don't understand a cell phone
+
+493
+00:18:25,440 --> 00:18:27,280
+business you would like give them money
+
+494
+00:18:27,280 --> 00:18:29,480
+to expand their retail shs yeah so it's
+
+495
+00:18:29,480 --> 00:18:32,520
+kind of an investment oh kind of yeah
+
+496
+00:18:32,520 --> 00:18:34,320
+okay so they were doing super well just
+
+497
+00:18:34,320 --> 00:18:35,799
+retailing cell phones and you know you
+
+498
+00:18:35,799 --> 00:18:37,880
+gave some I mean it didn't work well ini
+
+499
+00:18:37,880 --> 00:18:40,360
+but they they then it worked well and
+
+500
+00:18:40,360 --> 00:18:42,360
+then in a year they they they they
+
+501
+00:18:42,360 --> 00:18:44,240
+returned this money so how old were you
+
+502
+00:18:44,240 --> 00:18:45,520
+when you made this like first cell phone
+
+503
+00:18:45,520 --> 00:18:49,120
+money I guess like uh like 19 probably
+
+504
+00:18:49,120 --> 00:18:50,640
+okay so you had some con like I made
+
+505
+00:18:50,640 --> 00:18:52,559
+money when I'm 19 I can probably keep
+
+506
+00:18:52,559 --> 00:18:55,400
+making money course yeah because I think
+
+507
+00:18:55,400 --> 00:18:56,520
+like there's a lot of people that like
+
+508
+00:18:56,520 --> 00:18:58,400
+that's not the like they're 22 and
+
+509
+00:18:58,400 --> 00:18:59,400
+they're like
+
+510
+00:18:59,400 --> 00:19:01,039
+not confident you know and I think
+
+511
+00:19:01,039 --> 00:19:02,919
+that's it does seem like a pattern I see
+
+512
+00:19:02,919 --> 00:19:04,640
+in a lot of people who are successful
+
+513
+00:19:04,640 --> 00:19:06,320
+that they're just like hyper confident
+
+514
+00:19:06,320 --> 00:19:07,840
+when they're young I had the same thing
+
+515
+00:19:07,840 --> 00:19:10,760
+I was like 100% sure everything was work
+
+516
+00:19:10,760 --> 00:19:12,440
+for the same 100% sure that I gonna make
+
+517
+00:19:12,440 --> 00:19:15,240
+money yeah yeah yeah and it's I try to
+
+518
+00:19:15,240 --> 00:19:18,120
+describe that to people today and
+
+519
+00:19:18,120 --> 00:19:19,320
+sometimes I come out as like not
+
+520
+00:19:19,320 --> 00:19:20,679
+relatable because people are like what
+
+521
+00:19:20,679 --> 00:19:22,159
+do you mean you were 100% I just don't
+
+522
+00:19:22,159 --> 00:19:25,240
+know I just 100% sure you know um and I
+
+523
+00:19:25,240 --> 00:19:26,679
+think part of it is then you're pitching
+
+524
+00:19:26,679 --> 00:19:27,760
+you're doing you're recruiting
+
+525
+00:19:27,760 --> 00:19:29,280
+everything you know that confidence kind
+
+526
+00:19:29,280 --> 00:19:31,039
+of transpires or exactly you just build
+
+527
+00:19:31,039 --> 00:19:32,559
+a track record and you're because you're
+
+528
+00:19:32,559 --> 00:19:34,159
+also young you have a track record I
+
+529
+00:19:34,159 --> 00:19:35,960
+mean you're extremely confident yeah
+
+530
+00:19:35,960 --> 00:19:37,720
+yeah exactly okay so Leman brothers
+
+531
+00:19:37,720 --> 00:19:39,360
+You're trading there it collapsed and
+
+532
+00:19:39,360 --> 00:19:42,159
+then what do you do so my boss he
+
+533
+00:19:42,159 --> 00:19:44,440
+actually went to credit s and then he
+
+534
+00:19:44,440 --> 00:19:47,679
+hired um myself with him as well so he
+
+535
+00:19:47,679 --> 00:19:50,159
+he was hiding great s and he hired me
+
+536
+00:19:50,159 --> 00:19:51,679
+for do same thing training same thing
+
+537
+00:19:51,679 --> 00:19:54,240
+yeah training well funny the credit s
+
+538
+00:19:54,240 --> 00:19:57,760
+also years later I was actually there uh
+
+539
+00:19:57,760 --> 00:20:01,000
+first head job in namura for one month
+
+540
+00:20:01,000 --> 00:20:03,200
+to namura namura yeah but then he kind
+
+541
+00:20:03,200 --> 00:20:05,480
+of hired me from namura to crazy okay
+
+542
+00:20:05,480 --> 00:20:07,240
+and trading was the same thing yeah well
+
+543
+00:20:07,240 --> 00:20:09,799
+but like and why didn't you do you think
+
+544
+00:20:09,799 --> 00:20:11,080
+you're G to have like a long period in
+
+545
+00:20:11,080 --> 00:20:12,240
+Wall Street because you could make a lot
+
+546
+00:20:12,240 --> 00:20:13,760
+of money at a time in Wall Street right
+
+547
+00:20:13,760 --> 00:20:14,919
+like if you just like kept doing what
+
+548
+00:20:14,919 --> 00:20:17,520
+you're doing and like big bonuses and
+
+549
+00:20:17,520 --> 00:20:19,080
+kind of yeah but to be honest I was
+
+550
+00:20:19,080 --> 00:20:21,120
+never satisfied because like in trading
+
+551
+00:20:21,120 --> 00:20:23,760
+job yes you have pnl but then uh Banks
+
+552
+00:20:23,760 --> 00:20:25,840
+became very political so a lot of people
+
+553
+00:20:25,840 --> 00:20:27,400
+who kind of you know lose money but they
+
+554
+00:20:27,400 --> 00:20:29,159
+still being paid you know
+
+555
+00:20:29,159 --> 00:20:31,360
+big bonuses as well yeah did you get
+
+556
+00:20:31,360 --> 00:20:33,799
+paay big bonus yeah of course yeah yeah
+
+557
+00:20:33,799 --> 00:20:36,520
+yeah um what was your like first bonus
+
+558
+00:20:36,520 --> 00:20:38,799
+you remember first bonus I don't
+
+559
+00:20:38,799 --> 00:20:41,400
+remember yeah but it was like you know
+
+560
+00:20:41,400 --> 00:20:43,640
+half a million or something what yeah
+
+561
+00:20:43,640 --> 00:20:45,679
+but that was your first
+
+562
+00:20:45,679 --> 00:20:47,919
+bonus uh maybe a bit less but it was
+
+563
+00:20:47,919 --> 00:20:49,360
+like definely close to half a million
+
+564
+00:20:49,360 --> 00:20:51,039
+that like kind of like order of Mag yeah
+
+565
+00:20:51,039 --> 00:20:53,039
+when I like started properly trading
+
+566
+00:20:53,039 --> 00:20:54,840
+yeah yeah makes sense makes sense makes
+
+567
+00:20:54,840 --> 00:20:56,280
+sense and what were your like kind of
+
+568
+00:20:56,280 --> 00:20:57,520
+hobbies at the time like what were you
+
+569
+00:20:57,520 --> 00:20:59,400
+doing as kind of like outside of work
+
+570
+00:20:59,400 --> 00:21:01,600
+around this time so I love the wind
+
+571
+00:21:01,600 --> 00:21:03,400
+surfing so I started you know wind
+
+572
+00:21:03,400 --> 00:21:05,400
+surfing oh you're where did you wind
+
+573
+00:21:05,400 --> 00:21:07,760
+surf uh I think initially I started
+
+574
+00:21:07,760 --> 00:21:10,200
+probably in Egypt Egypt in the hub yeah
+
+575
+00:21:10,200 --> 00:21:12,559
+that's where I learned wind surfing and
+
+576
+00:21:12,559 --> 00:21:14,320
+then uh I actually switched to kite
+
+577
+00:21:14,320 --> 00:21:17,840
+surfing after I went to daab or probably
+
+578
+00:21:17,840 --> 00:21:19,880
+I went to Croatia and then there was
+
+579
+00:21:19,880 --> 00:21:21,880
+wasn't enough wind for wind surfing but
+
+580
+00:21:21,880 --> 00:21:23,880
+k k still work kiting so I decided to
+
+581
+00:21:23,880 --> 00:21:25,240
+switch to kite do you need more win for
+
+582
+00:21:25,240 --> 00:21:30,000
+wind surfing than for kiting um I mean
+
+583
+00:21:30,000 --> 00:21:32,799
+reality for wind suffering yes to really
+
+584
+00:21:32,799 --> 00:21:35,600
+Glide you need more wind yeah and then
+
+585
+00:21:35,600 --> 00:21:37,279
+you move to kite setting watch year like
+
+586
+00:21:37,279 --> 00:21:39,440
+you said it was like 2011 or something
+
+587
+00:21:39,440 --> 00:21:41,360
+right that you moved King 2012 yeah
+
+588
+00:21:41,360 --> 00:21:43,520
+probably 2011 2012 yeah yeah you're a
+
+589
+00:21:43,520 --> 00:21:46,679
+very early ker the K were like kind of
+
+590
+00:21:46,679 --> 00:21:49,200
+dangerous back then right no not really
+
+591
+00:21:49,200 --> 00:21:51,159
+I mean to be honest you I looked at
+
+592
+00:21:51,159 --> 00:21:54,320
+equipment now and back then uh I mean it
+
+593
+00:21:54,320 --> 00:21:55,880
+didn't change much was it is it four
+
+594
+00:21:55,880 --> 00:21:57,799
+lines already when you started five
+
+595
+00:21:57,799 --> 00:21:59,799
+lines five okay because the early early
+
+596
+00:21:59,799 --> 00:22:01,200
+kiing I think it was two lines that
+
+597
+00:22:01,200 --> 00:22:03,799
+people had oh no it's two early now
+
+598
+00:22:03,799 --> 00:22:06,159
+already like four line far lers yeah
+
+599
+00:22:06,159 --> 00:22:08,080
+makes sense that was really dangerous
+
+600
+00:22:08,080 --> 00:22:09,760
+that was like you know there was no way
+
+601
+00:22:09,760 --> 00:22:11,240
+to stop you could just like get pulled
+
+602
+00:22:11,240 --> 00:22:14,640
+away and um and then okay so you you
+
+603
+00:22:14,640 --> 00:22:15,840
+know you're win surfing K surfing so you
+
+604
+00:22:15,840 --> 00:22:18,279
+went to credit s and then you were
+
+605
+00:22:18,279 --> 00:22:20,440
+trading same thing there just options
+
+606
+00:22:20,440 --> 00:22:22,400
+options yeah same same Market making
+
+607
+00:22:22,400 --> 00:22:24,240
+like you know hundreds of thousand doll
+
+608
+00:22:24,240 --> 00:22:25,960
+in bonus and Beyond and then what what
+
+609
+00:22:25,960 --> 00:22:27,760
+happened after that what do you do after
+
+610
+00:22:27,760 --> 00:22:29,480
+you got your VIs said right like yeah I
+
+611
+00:22:29,480 --> 00:22:33,480
+was already kind of Set uh to leave I
+
+612
+00:22:33,480 --> 00:22:36,200
+was just waiting for last year for for
+
+613
+00:22:36,200 --> 00:22:38,640
+the pport that's it so you already knew
+
+614
+00:22:38,640 --> 00:22:39,799
+you wanted to leave you just didn't want
+
+615
+00:22:39,799 --> 00:22:41,840
+to leave because of the passport yeah
+
+616
+00:22:41,840 --> 00:22:44,200
+exactly and then you already knew you
+
+617
+00:22:44,200 --> 00:22:45,919
+wanted to start a business or yeah
+
+618
+00:22:45,919 --> 00:22:47,480
+exactly I want to start a business and
+
+619
+00:22:47,480 --> 00:22:49,440
+then yeah just waiting for my passport
+
+620
+00:22:49,440 --> 00:22:51,159
+to arrive and is there anyone you were
+
+621
+00:22:51,159 --> 00:22:53,200
+like looking for like inspiration you
+
+622
+00:22:53,200 --> 00:22:54,840
+know or like which entrepreneurs did you
+
+623
+00:22:54,840 --> 00:22:56,480
+follow or track around that time like
+
+624
+00:22:56,480 --> 00:22:57,960
+what was how do you even know like what
+
+625
+00:22:57,960 --> 00:22:59,440
+to start you know like what's a good
+
+626
+00:22:59,440 --> 00:23:03,240
+business all that good question I don't
+
+627
+00:23:03,240 --> 00:23:06,559
+remember following anyone to me here uh
+
+628
+00:23:06,559 --> 00:23:07,960
+because back then it was all like you
+
+629
+00:23:07,960 --> 00:23:10,240
+know about banking Consulting all top
+
+630
+00:23:10,240 --> 00:23:12,480
+graders went into banking Consulting and
+
+631
+00:23:12,480 --> 00:23:15,480
+then back then uh no one actually talked
+
+632
+00:23:15,480 --> 00:23:17,520
+about tech and startups now everyone
+
+633
+00:23:17,520 --> 00:23:19,559
+talks about techs and startups it's hot
+
+634
+00:23:19,559 --> 00:23:21,400
+right but back then I mean which year
+
+635
+00:23:21,400 --> 00:23:25,279
+this you think 2014 it was 2014 yes 2013
+
+636
+00:23:25,279 --> 00:23:27,720
+2014 I remember around this time I had
+
+637
+00:23:27,720 --> 00:23:30,520
+just started my first business and I
+
+638
+00:23:30,520 --> 00:23:31,960
+remember Tech crunch was like a huge
+
+639
+00:23:31,960 --> 00:23:34,080
+thing for me I just like I was reading
+
+640
+00:23:34,080 --> 00:23:35,720
+Tech crunch a lot and that was like a
+
+641
+00:23:35,720 --> 00:23:37,600
+big inspiration oh interesting no I
+
+642
+00:23:37,600 --> 00:23:38,880
+didn't know anything about te you didn't
+
+643
+00:23:38,880 --> 00:23:41,240
+know any like like media websites online
+
+644
+00:23:41,240 --> 00:23:43,240
+about tech and stuff like that no no no
+
+645
+00:23:43,240 --> 00:23:45,039
+I I didn't really you know read it all
+
+646
+00:23:45,039 --> 00:23:46,640
+and for me it was because I was an
+
+647
+00:23:46,640 --> 00:23:48,039
+environment in London and London was
+
+648
+00:23:48,039 --> 00:23:49,960
+really Financial capital of Europe maybe
+
+649
+00:23:49,960 --> 00:23:52,279
+the world back then and uh I was
+
+650
+00:23:52,279 --> 00:23:54,559
+surrounded by Bankers or Traders or
+
+651
+00:23:54,559 --> 00:23:57,440
+salese my friends from Bankers as well
+
+652
+00:23:57,440 --> 00:24:00,159
+or or Traders and no one really talked
+
+653
+00:24:00,159 --> 00:24:02,320
+about startups but like when you thought
+
+654
+00:24:02,320 --> 00:24:03,559
+about starting a business you're like
+
+655
+00:24:03,559 --> 00:24:04,880
+I'm going to start the next Leman
+
+656
+00:24:04,880 --> 00:24:06,279
+Brothers was that was kind of going on
+
+657
+00:24:06,279 --> 00:24:08,640
+to your mind no to be honest I was much
+
+658
+00:24:08,640 --> 00:24:10,440
+more modest right I was just looking for
+
+659
+00:24:10,440 --> 00:24:13,400
+some business idea just to start uh and
+
+660
+00:24:13,400 --> 00:24:15,880
+I was looking for several ideas and uh
+
+661
+00:24:15,880 --> 00:24:17,440
+or several problems to
+
+662
+00:24:17,440 --> 00:24:19,840
+solve I was looking what's happening in
+
+663
+00:24:19,840 --> 00:24:21,880
+China what's happening in us what worked
+
+664
+00:24:21,880 --> 00:24:26,039
+in China what working in us uh and uh
+
+665
+00:24:26,039 --> 00:24:28,919
+yeah just looking for for ideas
+
+666
+00:24:28,919 --> 00:24:31,080
+and what it was tinkov already like
+
+667
+00:24:31,080 --> 00:24:35,039
+successful uh no back then tinkov
+
+668
+00:24:35,039 --> 00:24:36,559
+probably haven't launched yet oh it
+
+669
+00:24:36,559 --> 00:24:39,120
+didn't launch yet or maybe they had but
+
+670
+00:24:39,120 --> 00:24:40,520
+it wasn't like but back then I didn't
+
+671
+00:24:40,520 --> 00:24:42,640
+know about you didn't know about it yeah
+
+672
+00:24:42,640 --> 00:24:44,080
+which is is interesting like until you
+
+673
+00:24:44,080 --> 00:24:45,120
+know kind of recently it was probably
+
+674
+00:24:45,120 --> 00:24:47,080
+one of the most successful kind of Neo
+
+675
+00:24:47,080 --> 00:24:48,240
+Banks let's put it like that in the
+
+676
+00:24:48,240 --> 00:24:51,799
+world right yeah me yeah probably yeah
+
+677
+00:24:51,799 --> 00:24:53,760
+and so but what about like Venture like
+
+678
+00:24:53,760 --> 00:24:55,760
+did you know that VCS wouldn't invest in
+
+679
+00:24:55,760 --> 00:24:57,120
+startups like was that a thing you're
+
+680
+00:24:57,120 --> 00:24:59,200
+like kind of like aware and
+
+681
+00:24:59,200 --> 00:25:01,520
+no but then no I just wanted I had this
+
+682
+00:25:01,520 --> 00:25:03,240
+desire to build something myself right
+
+683
+00:25:03,240 --> 00:25:05,480
+to be kind of independent of all these
+
+684
+00:25:05,480 --> 00:25:09,320
+bosses who they are not very clever and
+
+685
+00:25:09,320 --> 00:25:11,399
+uh yeah just
+
+686
+00:25:11,399 --> 00:25:16,159
+left had this idea about a cut with zero
+
+687
+00:25:16,159 --> 00:25:18,320
+effects and transfers with Z so before
+
+688
+00:25:18,320 --> 00:25:19,559
+we get into Revel like what were the
+
+689
+00:25:19,559 --> 00:25:21,159
+other businesses you considered like
+
+690
+00:25:21,159 --> 00:25:24,520
+what were your uh so I was looking at uh
+
+691
+00:25:24,520 --> 00:25:25,600
+what was
+
+692
+00:25:25,600 --> 00:25:28,840
+it um loans business business like you
+
+693
+00:25:28,840 --> 00:25:32,120
+know microl loans business micr yeah
+
+694
+00:25:32,120 --> 00:25:34,640
+then I was looking into all in Europe or
+
+695
+00:25:34,640 --> 00:25:36,679
+were you looking like just UK um and
+
+696
+00:25:36,679 --> 00:25:41,039
+then I was looking for a Marketplace uh
+
+697
+00:25:41,039 --> 00:25:42,720
+uh I think you know buying and selling
+
+698
+00:25:42,720 --> 00:25:44,640
+clothes there was some kind of social
+
+699
+00:25:44,640 --> 00:25:46,279
+network in in China back then that
+
+700
+00:25:46,279 --> 00:25:47,600
+really you know took off and I thought
+
+701
+00:25:47,600 --> 00:25:49,360
+you know maybe I just copy it in Europe
+
+702
+00:25:49,360 --> 00:25:50,720
+how are you finding out what's happening
+
+703
+00:25:50,720 --> 00:25:52,640
+in China like how are we even knowing I
+
+704
+00:25:52,640 --> 00:25:53,960
+was just researching on the internet you
+
+705
+00:25:53,960 --> 00:25:55,520
+know trying to to find some business
+
+706
+00:25:55,520 --> 00:25:57,600
+ideas yeah interesting was there anyone
+
+707
+00:25:57,600 --> 00:25:59,279
+that you got really close close to doing
+
+708
+00:25:59,279 --> 00:26:01,279
+I I think I selected three or four ideas
+
+709
+00:26:01,279 --> 00:26:03,399
+and then I just went with revolute do
+
+710
+00:26:03,399 --> 00:26:05,799
+you remember what the other ones were uh
+
+711
+00:26:05,799 --> 00:26:08,480
+so yeah L ideas were loans right micro
+
+712
+00:26:08,480 --> 00:26:10,640
+loans like you know fast digital because
+
+713
+00:26:10,640 --> 00:26:13,000
+I think you know back then um there were
+
+714
+00:26:13,000 --> 00:26:14,640
+no service who who who would give you
+
+715
+00:26:14,640 --> 00:26:17,919
+know back loans you know very fast um
+
+716
+00:26:17,919 --> 00:26:21,000
+then um this Chinese website as well
+
+717
+00:26:21,000 --> 00:26:23,080
+replic and then it was Revol yeah was
+
+718
+00:26:23,080 --> 00:26:24,760
+and the other one was Revol yeah yeah
+
+719
+00:26:24,760 --> 00:26:26,080
+and what was the Chinese one exactly it
+
+720
+00:26:26,080 --> 00:26:27,520
+was like just I don't remember the name
+
+721
+00:26:27,520 --> 00:26:29,840
+but it was uh effective social social
+
+722
+00:26:29,840 --> 00:26:33,480
+network where people post uh about their
+
+723
+00:26:33,480 --> 00:26:35,480
+clothes and then you can also buy
+
+724
+00:26:35,480 --> 00:26:37,720
+clothes on this kind of social commerce
+
+725
+00:26:37,720 --> 00:26:40,080
+kind of yeah yeah interesting
+
+726
+00:26:40,080 --> 00:26:42,399
+interesting and you know Talk's talk did
+
+727
+00:26:42,399 --> 00:26:44,600
+you look a lot to China like what do you
+
+728
+00:26:44,600 --> 00:26:46,520
+think of China back
+
+729
+00:26:46,520 --> 00:26:49,960
+then yeah I looked a lot of China why I
+
+730
+00:26:49,960 --> 00:26:52,039
+guess like it's not an obvious thing for
+
+731
+00:26:52,039 --> 00:26:54,840
+someone to do back then I guess uh no
+
+732
+00:26:54,840 --> 00:26:56,399
+just because you look at growth right
+
+733
+00:26:56,399 --> 00:26:58,799
+and you look at number of people uh and
+
+734
+00:26:58,799 --> 00:27:01,360
+then you look at our Innovation what
+
+735
+00:27:01,360 --> 00:27:03,080
+happening so I was looking at us and
+
+736
+00:27:03,080 --> 00:27:05,399
+China then it does seem that like a lot
+
+737
+00:27:05,399 --> 00:27:07,320
+of your economic stuff from back in the
+
+738
+00:27:07,320 --> 00:27:09,120
+day did play a role in like how you
+
+739
+00:27:09,120 --> 00:27:11,960
+think about the world right yeah maybe
+
+740
+00:27:11,960 --> 00:27:14,520
+but for me it was just intuition right
+
+741
+00:27:14,520 --> 00:27:16,720
+yeah yeah interesting yeah usually
+
+742
+00:27:16,720 --> 00:27:18,039
+intuition you know you have to build it
+
+743
+00:27:18,039 --> 00:27:20,880
+from probably from something um you're
+
+744
+00:27:20,880 --> 00:27:23,399
+very kind of like numbers focused and
+
+745
+00:27:23,399 --> 00:27:24,679
+you always talk about like the growth
+
+746
+00:27:24,679 --> 00:27:26,880
+and the you know it's it's it's an
+
+747
+00:27:26,880 --> 00:27:28,360
+really interesting like way to think
+
+748
+00:27:28,360 --> 00:27:30,919
+when you're that young you know yeah
+
+749
+00:27:30,919 --> 00:27:33,000
+yeah um okay so then Revue well okay so
+
+750
+00:27:33,000 --> 00:27:34,640
+tell me what the first first idea for
+
+751
+00:27:34,640 --> 00:27:37,799
+Revue was so I simply wanted to have a
+
+752
+00:27:37,799 --> 00:27:41,279
+cut uh so basically what I've done I set
+
+753
+00:27:41,279 --> 00:27:42,840
+out myself multiple bank accounts with
+
+754
+00:27:42,840 --> 00:27:44,679
+different currencies and when I was
+
+755
+00:27:44,679 --> 00:27:46,640
+traveling I sending money I was trying
+
+756
+00:27:46,640 --> 00:27:48,960
+to spend from these bank
+
+757
+00:27:48,960 --> 00:27:51,080
+accounts and send money from these bank
+
+758
+00:27:51,080 --> 00:27:53,120
+accounts but it was like super clunky
+
+759
+00:27:53,120 --> 00:27:55,480
+like very difficult and then back then
+
+760
+00:27:55,480 --> 00:27:57,760
+online banking was also pretty [ __ ] so
+
+761
+00:27:57,760 --> 00:28:00,080
+you can really you know go on the
+
+762
+00:28:00,080 --> 00:28:01,799
+website you need to put you know T tons
+
+763
+00:28:01,799 --> 00:28:05,760
+of passwords some devices to it was like
+
+764
+00:28:05,760 --> 00:28:08,519
+really messy back then uh so I decided
+
+765
+00:28:08,519 --> 00:28:12,559
+to effectively uh build a company or a
+
+766
+00:28:12,559 --> 00:28:14,760
+product uh like a bank account Plus
+
+767
+00:28:14,760 --> 00:28:17,080
+account attached to it so you can go
+
+768
+00:28:17,080 --> 00:28:19,440
+abroad and then spend in multiple
+
+769
+00:28:19,440 --> 00:28:22,360
+currencies at into bank rate so I kind
+
+770
+00:28:22,360 --> 00:28:24,279
+of in my head I already knew how to do
+
+771
+00:28:24,279 --> 00:28:27,279
+infrastructure around it in terms of
+
+772
+00:28:27,279 --> 00:28:28,840
+hedging cation change because obviously
+
+773
+00:28:28,840 --> 00:28:31,840
+I was a Trader I I know how things work
+
+774
+00:28:31,840 --> 00:28:33,480
+uh but then in terms of cut payment
+
+775
+00:28:33,480 --> 00:28:35,519
+infrastructure I knew zero so what I've
+
+776
+00:28:35,519 --> 00:28:39,240
+done I started researching how to get it
+
+777
+00:28:39,240 --> 00:28:43,000
+done uh I found call it Partners in the
+
+778
+00:28:43,000 --> 00:28:45,440
+value chain like you know ising Bank
+
+779
+00:28:45,440 --> 00:28:47,760
+processor um cut
+
+780
+00:28:47,760 --> 00:28:50,679
+factory few few others to to put it all
+
+781
+00:28:50,679 --> 00:28:52,480
+together to integrate it all and I
+
+782
+00:28:52,480 --> 00:28:54,279
+launch a card and then I was trying to
+
+783
+00:28:54,279 --> 00:28:58,399
+find uh how to issue multicurrency card
+
+784
+00:28:58,399 --> 00:29:00,640
+how to stop infrastructure and everyone
+
+785
+00:29:00,640 --> 00:29:01,960
+told me from ising bank that you know
+
+786
+00:29:01,960 --> 00:29:04,200
+it's not possible doesn't exist so what
+
+787
+00:29:04,200 --> 00:29:07,519
+I've done I I I hired the best uh
+
+788
+00:29:07,519 --> 00:29:10,799
+consultant uh prepaid C consultant uh in
+
+789
+00:29:10,799 --> 00:29:12,880
+UK to help me with the infrastructure
+
+790
+00:29:12,880 --> 00:29:14,960
+how do you find that guy someone
+
+791
+00:29:14,960 --> 00:29:17,519
+recommended me to him and I called him
+
+792
+00:29:17,519 --> 00:29:19,840
+and then he said no like it's impossible
+
+793
+00:29:19,840 --> 00:29:22,440
+to get done I won't even charge charge
+
+794
+00:29:22,440 --> 00:29:25,480
+you for it m I said okay why don't you
+
+795
+00:29:25,480 --> 00:29:27,640
+wait why don't I pay you like you know
+
+796
+00:29:27,640 --> 00:29:29,399
+for days Consulting just come to the
+
+797
+00:29:29,399 --> 00:29:31,440
+office to explain me how M cut Works
+
+798
+00:29:31,440 --> 00:29:33,200
+Visa Works cut processing works and
+
+799
+00:29:33,200 --> 00:29:35,519
+maybe we'll figure something out so I
+
+800
+00:29:35,519 --> 00:29:37,840
+sat down with a team and then why do you
+
+801
+00:29:37,840 --> 00:29:40,279
+think it was impossible like why just
+
+802
+00:29:40,279 --> 00:29:42,360
+because no one ever done it before in in
+
+803
+00:29:42,360 --> 00:29:46,200
+the UK uh and uh so we kind of sat down
+
+804
+00:29:46,200 --> 00:29:47,960
+with the team and then we figure out how
+
+805
+00:29:47,960 --> 00:29:49,600
+to get it done we show the scheme to him
+
+806
+00:29:49,600 --> 00:29:51,720
+and yeah it might be possible so that's
+
+807
+00:29:51,720 --> 00:29:52,919
+what was the first version of it like
+
+808
+00:29:52,919 --> 00:29:55,559
+how did you get it done early on uh so
+
+809
+00:29:55,559 --> 00:29:57,320
+basically all the I think all the
+
+810
+00:29:57,320 --> 00:29:59,039
+prepaid card provid as they were putting
+
+811
+00:29:59,039 --> 00:30:00,840
+balances on the card right so it was
+
+812
+00:30:00,840 --> 00:30:02,480
+sitting with a processor but as soon as
+
+813
+00:30:02,480 --> 00:30:04,600
+you take it out right you create LED
+
+814
+00:30:04,600 --> 00:30:07,000
+yourself and then you just simply
+
+815
+00:30:07,000 --> 00:30:09,720
+authorize uh based on the signals then
+
+816
+00:30:09,720 --> 00:30:11,640
+it is definitely possible got it so what
+
+817
+00:30:11,640 --> 00:30:14,679
+you do is like you basically instead of
+
+818
+00:30:14,679 --> 00:30:16,600
+using the balances from the prepaid C
+
+819
+00:30:16,600 --> 00:30:18,559
+providers you would like just use them
+
+820
+00:30:18,559 --> 00:30:20,880
+as an authorization engine and then have
+
+821
+00:30:20,880 --> 00:30:23,159
+the balances yourself and in The Ledger
+
+822
+00:30:23,159 --> 00:30:25,080
+in The Ledger you know it's funny
+
+823
+00:30:25,080 --> 00:30:27,559
+it's it's it's not too dissimilar when
+
+824
+00:30:27,559 --> 00:30:29,640
+we started re because everyone told us
+
+825
+00:30:29,640 --> 00:30:31,679
+that doing a credit card was very hard
+
+826
+00:30:31,679 --> 00:30:33,600
+in the US because you know Banks and
+
+827
+00:30:33,600 --> 00:30:35,919
+credit like so what we did is we we got
+
+828
+00:30:35,919 --> 00:30:38,279
+a prepaid card and then we just pre fund
+
+829
+00:30:38,279 --> 00:30:40,279
+it but have a ledger on credit in the
+
+830
+00:30:40,279 --> 00:30:42,399
+back and we just like you know charge
+
+831
+00:30:42,399 --> 00:30:43,840
+people and then like keep funding it you
+
+832
+00:30:43,840 --> 00:30:46,640
+know for the for the amount ofing system
+
+833
+00:30:46,640 --> 00:30:48,360
+yeah exactly it's like similar I guess
+
+834
+00:30:48,360 --> 00:30:49,960
+what you guys did so so the value
+
+835
+00:30:49,960 --> 00:30:52,039
+proposition for the customer was I am
+
+836
+00:30:52,039 --> 00:30:54,159
+traveling around and I don't want to pay
+
+837
+00:30:54,159 --> 00:30:58,000
+FX yeah and you know I can just like
+
+838
+00:30:58,000 --> 00:31:00,559
+spend in different currencies for free
+
+839
+00:31:00,559 --> 00:31:02,519
+yeah I also wanted to to do transfers as
+
+840
+00:31:02,519 --> 00:31:04,120
+well so I wanted to to have an account
+
+841
+00:31:04,120 --> 00:31:06,480
+with a card which would also allow me to
+
+842
+00:31:06,480 --> 00:31:08,320
+send money abroad because I mean it's
+
+843
+00:31:08,320 --> 00:31:09,799
+just convenient and then everyone was
+
+844
+00:31:09,799 --> 00:31:11,240
+telling me no it's crazy like you know
+
+845
+00:31:11,240 --> 00:31:12,559
+two different products why would you put
+
+846
+00:31:12,559 --> 00:31:13,799
+two different products in kind of you
+
+847
+00:31:13,799 --> 00:31:16,480
+know one up like every single person
+
+848
+00:31:16,480 --> 00:31:18,240
+told me VCS told me like you know
+
+849
+00:31:18,240 --> 00:31:20,960
+Founders inch told me but I I just kept
+
+850
+00:31:20,960 --> 00:31:22,559
+insisting so I build their effect
+
+851
+00:31:22,559 --> 00:31:24,720
+account with the button transfer money
+
+852
+00:31:24,720 --> 00:31:26,919
+abroad and then with the card as well to
+
+853
+00:31:26,919 --> 00:31:28,559
+spend from the same balance
+
+854
+00:31:28,559 --> 00:31:30,039
+got it so you would be you able to put
+
+855
+00:31:30,039 --> 00:31:31,960
+like some balance there so you can like
+
+856
+00:31:31,960 --> 00:31:33,799
+transfer that to the card as well and
+
+857
+00:31:33,799 --> 00:31:35,360
+that was impossible well card was
+
+858
+00:31:35,360 --> 00:31:37,399
+attached to the wallet right so C was
+
+859
+00:31:37,399 --> 00:31:39,799
+simply authorization method but then
+
+860
+00:31:39,799 --> 00:31:41,480
+from this wallet from this balance you
+
+861
+00:31:41,480 --> 00:31:43,039
+could also send money in different
+
+862
+00:31:43,039 --> 00:31:45,000
+currencies to Def well and that was
+
+863
+00:31:45,000 --> 00:31:46,399
+probably hard to build too right like
+
+864
+00:31:46,399 --> 00:31:47,840
+that was hard to build too and like
+
+865
+00:31:47,840 --> 00:31:50,279
+where did you get the Insight of that
+
+866
+00:31:50,279 --> 00:31:52,039
+people would want that like how did you
+
+867
+00:31:52,039 --> 00:31:54,760
+build that intuition just because I
+
+868
+00:31:54,760 --> 00:31:57,440
+wanted it myself for here was obvious if
+
+869
+00:31:57,440 --> 00:32:00,039
+I save money that way plus it's sliek to
+
+870
+00:32:00,039 --> 00:32:02,000
+use why wouldn't other people use it as
+
+871
+00:32:02,000 --> 00:32:04,679
+well so you're like I travel and when I
+
+872
+00:32:04,679 --> 00:32:08,279
+travel I hate paying FX exactly yeah and
+
+873
+00:32:08,279 --> 00:32:10,039
+you know if it's easy why wouldn't and
+
+874
+00:32:10,039 --> 00:32:11,159
+were you doing some version of it
+
+875
+00:32:11,159 --> 00:32:12,399
+yourself like would you have multiple
+
+876
+00:32:12,399 --> 00:32:13,559
+cars that you were kind of using or
+
+877
+00:32:13,559 --> 00:32:15,240
+something yeah before this product yeah
+
+878
+00:32:15,240 --> 00:32:17,000
+I had multiple cards multiple accounts I
+
+879
+00:32:17,000 --> 00:32:18,200
+was you know transfering money from one
+
+880
+00:32:18,200 --> 00:32:19,679
+account to another to the broke as well
+
+881
+00:32:19,679 --> 00:32:22,519
+to exchange money so and like I guess
+
+882
+00:32:22,519 --> 00:32:24,240
+have you always like being optim
+
+883
+00:32:24,240 --> 00:32:27,080
+optimizing costs like that in your life
+
+884
+00:32:27,080 --> 00:32:31,600
+uh no I me to you like I was uh all
+
+885
+00:32:31,600 --> 00:32:33,440
+about revenues rather than cost like
+
+886
+00:32:33,440 --> 00:32:35,639
+cost I I never cared but for me it was
+
+887
+00:32:35,639 --> 00:32:38,600
+uh I just don't like waste you see what
+
+888
+00:32:38,600 --> 00:32:41,120
+I mean yeah uh so for me it was waste
+
+889
+00:32:41,120 --> 00:32:43,519
+right is H is okay one type of money
+
+890
+00:32:43,519 --> 00:32:45,159
+goes into another type of money and then
+
+891
+00:32:45,159 --> 00:32:47,200
+it's less I mean it's waste it's
+
+892
+00:32:47,200 --> 00:32:49,880
+commodity right so it's it's you felt
+
+893
+00:32:49,880 --> 00:32:51,799
+that like growing up it's now that
+
+894
+00:32:51,799 --> 00:32:53,080
+you're super focused on your cost you
+
+895
+00:32:53,080 --> 00:32:54,919
+would like spend money no problem yeah I
+
+896
+00:32:54,919 --> 00:32:55,960
+was like
+
+897
+00:32:55,960 --> 00:32:58,320
+completely I I I didn't really care
+
+898
+00:32:58,320 --> 00:33:00,080
+about cost for me it was always okay I
+
+899
+00:33:00,080 --> 00:33:01,720
+need to make more more money and then
+
+900
+00:33:01,720 --> 00:33:03,440
+cost I mean doesn't matter right because
+
+901
+00:33:03,440 --> 00:33:05,639
+okay you reduce cost by 10% 20% revenues
+
+902
+00:33:05,639 --> 00:33:08,320
+can grow th% 10 was is kind of what
+
+903
+00:33:08,320 --> 00:33:10,080
+bothers waste is always bothering me
+
+904
+00:33:10,080 --> 00:33:11,480
+yeah I I want to be as efficient as
+
+905
+00:33:11,480 --> 00:33:14,200
+possible oh interesting interesting
+
+906
+00:33:14,200 --> 00:33:15,760
+where do you think that came from like
+
+907
+00:33:15,760 --> 00:33:18,880
+is there anything that uh I don't know
+
+908
+00:33:18,880 --> 00:33:20,919
+I'm I was always in a perfectionist in
+
+909
+00:33:20,919 --> 00:33:24,480
+what I do right and for me to get
+
+910
+00:33:24,480 --> 00:33:26,399
+something done well I do not want to
+
+911
+00:33:26,399 --> 00:33:28,279
+have waste me is like
+
+912
+00:33:28,279 --> 00:33:30,159
+interesting okay so then you you doing
+
+913
+00:33:30,159 --> 00:33:31,880
+this first version and how long did it
+
+914
+00:33:31,880 --> 00:33:33,519
+take you to did you code it yourself
+
+915
+00:33:33,519 --> 00:33:34,480
+like how do you get the first people to
+
+916
+00:33:34,480 --> 00:33:37,320
+code you raise money basically uh so I
+
+917
+00:33:37,320 --> 00:33:39,080
+done first research myself like you know
+
+918
+00:33:39,080 --> 00:33:40,799
+figure out that is possible and I got
+
+919
+00:33:40,799 --> 00:33:42,840
+contracts done with all the providers
+
+920
+00:33:42,840 --> 00:33:43,760
+and you had a little bit of money at
+
+921
+00:33:43,760 --> 00:33:44,760
+this point yourself right because you
+
+922
+00:33:44,760 --> 00:33:47,120
+had made some bonuses and uh I had quite
+
+923
+00:33:47,120 --> 00:33:48,840
+a lot of money back then yeah oh you did
+
+924
+00:33:48,840 --> 00:33:53,279
+yeah because of trading right and uh
+
+925
+00:33:53,279 --> 00:33:55,760
+basically so first because I was very
+
+926
+00:33:55,760 --> 00:33:58,240
+new to Tech right and development I
+
+927
+00:33:58,240 --> 00:34:03,480
+hired a um kind of outsourcer like a
+
+928
+00:34:03,480 --> 00:34:05,240
+team on Outsourcing to to build a
+
+929
+00:34:05,240 --> 00:34:07,880
+product yeah like I I you like Engineers
+
+930
+00:34:07,880 --> 00:34:10,200
+Engineers plus design on Outsourcing and
+
+931
+00:34:10,200 --> 00:34:11,879
+uh and you paid up your shell I own Paca
+
+932
+00:34:11,879 --> 00:34:14,560
+at this point I just pay them like you
+
+933
+00:34:14,560 --> 00:34:16,320
+know transfer money to them they were
+
+934
+00:34:16,320 --> 00:34:18,000
+Freelancers but like it was it wasn't
+
+935
+00:34:18,000 --> 00:34:19,280
+Venture money yeah it was your own money
+
+936
+00:34:19,280 --> 00:34:22,280
+no no it was my own money yeah U and
+
+937
+00:34:22,280 --> 00:34:24,639
+uh so basically we kind of you know
+
+938
+00:34:24,639 --> 00:34:25,919
+build
+
+939
+00:34:25,919 --> 00:34:28,639
+their so we build something but I think
+
+940
+00:34:28,639 --> 00:34:30,159
+back then it wasn't really working and
+
+941
+00:34:30,159 --> 00:34:32,399
+it was like a very bad quality so I very
+
+942
+00:34:32,399 --> 00:34:33,679
+quickly realized that Outsourcing
+
+943
+00:34:33,679 --> 00:34:36,919
+doesn't work so I kind of oh no now I I
+
+944
+00:34:36,919 --> 00:34:39,800
+learn how to do like development right I
+
+945
+00:34:39,800 --> 00:34:41,399
+know who to hire I started hiring people
+
+946
+00:34:41,399 --> 00:34:44,359
+in house myself so I ended up hiring uh
+
+947
+00:34:44,359 --> 00:34:46,200
+six or seven people like Engineers plus
+
+948
+00:34:46,200 --> 00:34:48,399
+design in house and then we continue
+
+949
+00:34:48,399 --> 00:34:49,879
+building the product and we we build the
+
+950
+00:34:49,879 --> 00:34:52,359
+product did you know how to code yeah of
+
+951
+00:34:52,359 --> 00:34:54,720
+course yeah you did already yeah because
+
+952
+00:34:54,720 --> 00:34:56,560
+I learned it right Plus in in trading I
+
+953
+00:34:56,560 --> 00:34:58,359
+was also like you know doing in Python
+
+954
+00:34:58,359 --> 00:35:00,440
+and mlab as well yeah oh interest I
+
+955
+00:35:00,440 --> 00:35:01,520
+didn't know that so in trading you had
+
+956
+00:35:01,520 --> 00:35:04,400
+to code uh no not really but I was
+
+957
+00:35:04,400 --> 00:35:08,040
+always you know back testing different
+
+958
+00:35:08,040 --> 00:35:09,800
+[Music]
+
+959
+00:35:09,800 --> 00:35:12,079
+strategies yeah got so so you knew how
+
+960
+00:35:12,079 --> 00:35:13,480
+to interview Engineers for someone good
+
+961
+00:35:13,480 --> 00:35:16,200
+or bad at that point no I wasn't good at
+
+962
+00:35:16,200 --> 00:35:18,920
+it no no got so you just hired people
+
+963
+00:35:18,920 --> 00:35:21,240
+that you thought were smart yeah I just
+
+964
+00:35:21,240 --> 00:35:24,920
+hired first uh contractors and then I I
+
+965
+00:35:24,920 --> 00:35:27,000
+brought team in house and this is all
+
+966
+00:35:27,000 --> 00:35:28,240
+yourself you're just building you know
+
+967
+00:35:28,240 --> 00:35:29,560
+the prepaid card and you need to get
+
+968
+00:35:29,560 --> 00:35:30,760
+like a provider who was your first
+
+969
+00:35:30,760 --> 00:35:32,200
+provider for prepa card like the First
+
+970
+00:35:32,200 --> 00:35:35,920
+Bank partnership uh it was actually Big
+
+971
+00:35:35,920 --> 00:35:38,400
+L was called the optimal payments they
+
+972
+00:35:38,400 --> 00:35:40,480
+were issuing Bank uh I think they later
+
+973
+00:35:40,480 --> 00:35:43,320
+became paysafe paysafe yeah okay so they
+
+974
+00:35:43,320 --> 00:35:45,760
+were kind of like your bin sponsor yes
+
+975
+00:35:45,760 --> 00:35:47,560
+exactly early on and then you had a
+
+976
+00:35:47,560 --> 00:35:49,119
+processor back then that you used to so
+
+977
+00:35:49,119 --> 00:35:52,800
+it was GPS GPS GPS yeah got it got it so
+
+978
+00:35:52,800 --> 00:35:53,880
+okay so you started you brought this
+
+979
+00:35:53,880 --> 00:35:55,680
+team in house and they were building of
+
+980
+00:35:55,680 --> 00:35:58,040
+these partners that you got in and and
+
+981
+00:35:58,040 --> 00:35:59,520
+how long did it take you from starting
+
+982
+00:35:59,520 --> 00:36:02,760
+to build to launching or 18 months 18 oh
+
+983
+00:36:02,760 --> 00:36:04,359
+so it's kind of like a long build like
+
+984
+00:36:04,359 --> 00:36:07,839
+in you know uh yeah it was U I think in
+
+985
+00:36:07,839 --> 00:36:09,960
+know beta version like you know we were
+
+986
+00:36:09,960 --> 00:36:11,560
+testing already it was like within 12
+
+987
+00:36:11,560 --> 00:36:13,440
+months but on officially launch we
+
+988
+00:36:13,440 --> 00:36:15,280
+officially launch to external people to
+
+989
+00:36:15,280 --> 00:36:17,480
+a lot of external people to in 18 months
+
+990
+00:36:17,480 --> 00:36:19,040
+and did you fund all of it yourself or
+
+991
+00:36:19,040 --> 00:36:20,920
+you like kind of raise money in the Bine
+
+992
+00:36:20,920 --> 00:36:22,880
+yeah yeah no I I found it all myself
+
+993
+00:36:22,880 --> 00:36:24,160
+right and then when we started having
+
+994
+00:36:24,160 --> 00:36:25,920
+our first customers I I raised money
+
+995
+00:36:25,920 --> 00:36:27,440
+because I was running out of money oh
+
+996
+00:36:27,440 --> 00:36:29,520
+yeah interesting and you applied to YC
+
+997
+00:36:29,520 --> 00:36:31,240
+at some point I think right yeah did I
+
+998
+00:36:31,240 --> 00:36:34,319
+think you were YC's biggest Miss ever I
+
+999
+00:36:34,319 --> 00:36:35,359
+don't think there's I don't think
+
+1000
+00:36:35,359 --> 00:36:36,839
+there's a company that's more successful
+
+1001
+00:36:36,839 --> 00:36:39,640
+than revolute that like y missed when
+
+1002
+00:36:39,640 --> 00:36:44,000
+was this you remember kind of uh it
+
+1003
+00:36:44,000 --> 00:36:48,160
+was5 probably 20 2015 yeah and that's
+
+1004
+00:36:48,160 --> 00:36:50,040
+when you launch or that's when
+
+1005
+00:36:50,040 --> 00:36:52,920
+you uh I think I applied before we
+
+1006
+00:36:52,920 --> 00:36:54,400
+launched officially yes before you
+
+1007
+00:36:54,400 --> 00:36:56,160
+launch um so you're kind of trying to
+
+1008
+00:36:56,160 --> 00:36:58,200
+raise money a little bit at this point
+
+1009
+00:36:58,200 --> 00:37:00,440
+for me it was
+
+1010
+00:37:00,440 --> 00:37:03,319
+um yeah I think back then you know I I
+
+1011
+00:37:03,319 --> 00:37:05,119
+wanted to raise money already because I
+
+1012
+00:37:05,119 --> 00:37:06,880
+know I was you know running out of cash
+
+1013
+00:37:06,880 --> 00:37:09,440
+and the advice was first to go
+
+1014
+00:37:09,440 --> 00:37:12,960
+to like typ of you know accelerate YC
+
+1015
+00:37:12,960 --> 00:37:14,520
+because then they will promote you to to
+
+1016
+00:37:14,520 --> 00:37:16,280
+other investors because I was starting
+
+1017
+00:37:16,280 --> 00:37:18,079
+pitching to investors and uh like every
+
+1018
+00:37:18,079 --> 00:37:20,480
+single investor declined me and someone
+
+1019
+00:37:20,480 --> 00:37:21,960
+gave me advice okay why don't you go to
+
+1020
+00:37:21,960 --> 00:37:23,599
+accelerator and then you have a wider
+
+1021
+00:37:23,599 --> 00:37:24,920
+reach of investors and then they will
+
+1022
+00:37:24,920 --> 00:37:28,400
+also prepare you to raise m interesting
+
+1023
+00:37:28,400 --> 00:37:29,400
+what why do why do you think like
+
+1024
+00:37:29,400 --> 00:37:31,119
+looking at your pitch with you know now
+
+1025
+00:37:31,119 --> 00:37:32,119
+back then like why do you think you
+
+1026
+00:37:32,119 --> 00:37:33,040
+didn't get
+
+1027
+00:37:33,040 --> 00:37:36,040
+in I don't know to be honest back then
+
+1028
+00:37:36,040 --> 00:37:38,440
+already realized that
+
+1029
+00:37:38,440 --> 00:37:42,240
+uh at least accelerat to too much or
+
+1030
+00:37:42,240 --> 00:37:44,079
+take too much in equity right for what
+
+1031
+00:37:44,079 --> 00:37:45,640
+they provide and back then I was I
+
+1032
+00:37:45,640 --> 00:37:47,400
+wasn't already you know that motivated
+
+1033
+00:37:47,400 --> 00:37:49,800
+yeah to get it done because I just apply
+
+1034
+00:37:49,800 --> 00:37:53,079
+it and then see what happens and then if
+
+1035
+00:37:53,079 --> 00:37:54,359
+if they would accept then you know I was
+
+1036
+00:37:54,359 --> 00:37:56,079
+St really looking at this seriously oh
+
+1037
+00:37:56,079 --> 00:37:57,920
+interesting okay so it was like an
+
+1038
+00:37:57,920 --> 00:38:00,520
+optionality thing why not it happens
+
+1039
+00:38:00,520 --> 00:38:02,400
+nice you know it's another option but it
+
+1040
+00:38:02,400 --> 00:38:04,000
+doesn't and how much of your own money
+
+1041
+00:38:04,000 --> 00:38:06,400
+did you spend between raising money and
+
+1042
+00:38:06,400 --> 00:38:09,400
+uh uh well I wasn't working for two
+
+1043
+00:38:09,400 --> 00:38:13,000
+years right so I probably spent uh like
+
+1044
+00:38:13,000 --> 00:38:15,280
+700k on business plus and personal
+
+1045
+00:38:15,280 --> 00:38:17,400
+expense like but that was like a big
+
+1046
+00:38:17,400 --> 00:38:19,079
+percentage of your money again was that
+
+1047
+00:38:19,079 --> 00:38:20,280
+a big percentage of your money that
+
+1048
+00:38:20,280 --> 00:38:21,880
+point yeah it was yeah like I think over
+
+1049
+00:38:21,880 --> 00:38:23,560
+all my cost for for this years was 1
+
+1050
+00:38:23,560 --> 00:38:26,920
+million plus Personal Plus yeah so it's
+
+1051
+00:38:26,920 --> 00:38:28,839
+probably like risk there's a lot of risk
+
+1052
+00:38:28,839 --> 00:38:30,160
+right to like spend this out of your own
+
+1053
+00:38:30,160 --> 00:38:33,480
+money and like do it I mean to be H your
+
+1054
+00:38:33,480 --> 00:38:37,040
+like I always had this uh attitude that
+
+1055
+00:38:37,040 --> 00:38:39,359
+I can always you know make money so I
+
+1056
+00:38:39,359 --> 00:38:40,839
+wasn't really scared at all so you're
+
+1057
+00:38:40,839 --> 00:38:42,000
+like look worst case in here if this
+
+1058
+00:38:42,000 --> 00:38:44,440
+doesn't work job exactly yeah and
+
+1059
+00:38:44,440 --> 00:38:45,720
+finance and make millions of dollars
+
+1060
+00:38:45,720 --> 00:38:47,400
+again kind of thing kind of yeah yeah
+
+1061
+00:38:47,400 --> 00:38:48,800
+yeah makes sense that's a really good
+
+1062
+00:38:48,800 --> 00:38:52,079
+like uh safety net yeah yeah yeah cool
+
+1063
+00:38:52,079 --> 00:38:53,599
+so so then you started Revol you got
+
+1064
+00:38:53,599 --> 00:38:54,960
+these first team and then when you raise
+
+1065
+00:38:54,960 --> 00:38:58,119
+your first money 2015 as well it was
+
+1066
+00:38:58,119 --> 00:39:00,560
+after launch before launch it was just
+
+1067
+00:39:00,560 --> 00:39:03,160
+before launch so we I think we closed in
+
+1068
+00:39:03,160 --> 00:39:05,920
+uh May or we agreed the deal in May and
+
+1069
+00:39:05,920 --> 00:39:07,760
+then in June or July I launched what
+
+1070
+00:39:07,760 --> 00:39:10,599
+were the kind of like early terms back
+
+1071
+00:39:10,599 --> 00:39:13,920
+then pretty bad for me uh I think they
+
+1072
+00:39:13,920 --> 00:39:18,240
+gave me one or one a half million at uh
+
+1073
+00:39:18,240 --> 00:39:20,480
+six million pre six million pre yeah
+
+1074
+00:39:20,480 --> 00:39:21,839
+well I'll tell you my first deal and you
+
+1075
+00:39:21,839 --> 00:39:23,000
+can see you're going to feel better
+
+1076
+00:39:23,000 --> 00:39:25,359
+about yours my first deal was 300K for
+
+1077
+00:39:25,359 --> 00:39:28,520
+60% of the business oh that's crazy
+
+1078
+00:39:28,520 --> 00:39:29,280
+in
+
+1079
+00:39:29,280 --> 00:39:32,200
+Brazil um so you know the Market's
+
+1080
+00:39:32,200 --> 00:39:34,560
+definitely got fro here since then yeah
+
+1081
+00:39:34,560 --> 00:39:36,280
+I think it makes sense right because uh
+
+1082
+00:39:36,280 --> 00:39:38,720
+reality is uh I think back then like a
+
+1083
+00:39:38,720 --> 00:39:41,079
+lot of companies were undervalued yeah
+
+1084
+00:39:41,079 --> 00:39:42,640
+well they weren't the big outcomes right
+
+1085
+00:39:42,640 --> 00:39:44,960
+to kind of Justified yeah yeah and did
+
+1086
+00:39:44,960 --> 00:39:46,440
+you think it was a great valuation back
+
+1087
+00:39:46,440 --> 00:39:49,440
+then or no you thought it was okay um I
+
+1088
+00:39:49,440 --> 00:39:51,760
+was running out of money so I I took
+
+1089
+00:39:51,760 --> 00:39:54,040
+what but but did you think wow I got a
+
+1090
+00:39:54,040 --> 00:39:55,520
+great deal or no you were like I got a
+
+1091
+00:39:55,520 --> 00:39:58,119
+shitty deal but it is what it is
+
+1092
+00:39:58,119 --> 00:40:00,359
+no right I wanted to take money as soon
+
+1093
+00:40:00,359 --> 00:40:02,040
+as possible and then you just focus on
+
+1094
+00:40:02,040 --> 00:40:03,680
+so you won you're like hey I won you
+
+1095
+00:40:03,680 --> 00:40:05,280
+know I got money which is what I'm yeah
+
+1096
+00:40:05,280 --> 00:40:07,280
+and then you know because I was already
+
+1097
+00:40:07,280 --> 00:40:09,720
+fundraising it was U I spent already
+
+1098
+00:40:09,720 --> 00:40:11,040
+like five or six months fundraising
+
+1099
+00:40:11,040 --> 00:40:13,680
+everyone said no so for me it was uh it
+
+1100
+00:40:13,680 --> 00:40:15,720
+was a hard fundraising it was super hard
+
+1101
+00:40:15,720 --> 00:40:18,400
+yeah interesting it was London right
+
+1102
+00:40:18,400 --> 00:40:21,680
+Plus in London there is no kind of back
+
+1103
+00:40:21,680 --> 00:40:25,160
+then there wasn't that much many VCS so
+
+1104
+00:40:25,160 --> 00:40:26,720
+it was very very hard what was the
+
+1105
+00:40:26,720 --> 00:40:28,400
+biggest push back back that people had
+
+1106
+00:40:28,400 --> 00:40:31,079
+back then they were all selling now like
+
+1107
+00:40:31,079 --> 00:40:33,040
+un economics doesn't work how you make
+
+1108
+00:40:33,040 --> 00:40:34,960
+money it's
+
+1109
+00:40:34,960 --> 00:40:37,760
+monetization yeah there was so kind of
+
+1110
+00:40:37,760 --> 00:40:41,680
+uh spreadsheet focused rather than
+
+1111
+00:40:41,680 --> 00:40:44,200
+product focused and for me was always
+
+1112
+00:40:44,200 --> 00:40:46,200
+you know I I'll figure out economics
+
+1113
+00:40:46,200 --> 00:40:48,240
+later I just need volume
+
+1114
+00:40:48,240 --> 00:40:50,400
+first was that very obvious that you
+
+1115
+00:40:50,400 --> 00:40:51,200
+could you were going to be able to
+
+1116
+00:40:51,200 --> 00:40:53,800
+monetize to you for me it was obvious
+
+1117
+00:40:53,800 --> 00:40:56,960
+because uh again this mentality that I
+
+1118
+00:40:56,960 --> 00:40:59,720
+can uh compete right with other
+
+1119
+00:40:59,720 --> 00:41:01,920
+organizations other people because okay
+
+1120
+00:41:01,920 --> 00:41:04,920
+I was in ker wolf which is U London
+
+1121
+00:41:04,920 --> 00:41:06,240
+Foundation Center you look around all
+
+1122
+00:41:06,240 --> 00:41:08,400
+this you know huge buildings huge Banks
+
+1123
+00:41:08,400 --> 00:41:10,359
+making a lot of money right and then uh
+
+1124
+00:41:10,359 --> 00:41:12,240
+okay they make money how come I I I
+
+1125
+00:41:12,240 --> 00:41:14,200
+wouldn't be able to make money so you're
+
+1126
+00:41:14,200 --> 00:41:15,520
+like hey if I compete with these guys
+
+1127
+00:41:15,520 --> 00:41:17,599
+I'll win yeah of course so therefore I
+
+1128
+00:41:17,599 --> 00:41:18,839
+just need some volume so I get to
+
+1129
+00:41:18,839 --> 00:41:20,839
+compete with these guys exactly yeah
+
+1130
+00:41:20,839 --> 00:41:22,880
+very no one believe me the say no like
+
+1131
+00:41:22,880 --> 00:41:25,560
+econom doesn't work so the first product
+
+1132
+00:41:25,560 --> 00:41:27,400
+was this you know you launch and was it
+
+1133
+00:41:27,400 --> 00:41:28,880
+instant product Market fit or it took a
+
+1134
+00:41:28,880 --> 00:41:30,599
+little bit to kind of get right it took
+
+1135
+00:41:30,599 --> 00:41:32,400
+it took some time so it took like I
+
+1136
+00:41:32,400 --> 00:41:35,640
+remember we had the one one sign up a
+
+1137
+00:41:35,640 --> 00:41:38,880
+day then went to five signups a day 10
+
+1138
+00:41:38,880 --> 00:41:42,359
+signups um suddenly went to 100 signups
+
+1139
+00:41:42,359 --> 00:41:44,160
+a day so it just and retention was
+
+1140
+00:41:44,160 --> 00:41:46,000
+always good from the beginning or no to
+
+1141
+00:41:46,000 --> 00:41:47,440
+be honest here like first three four
+
+1142
+00:41:47,440 --> 00:41:49,000
+years I didn't even measure retention
+
+1143
+00:41:49,000 --> 00:41:50,839
+right all all those things I was so
+
+1144
+00:41:50,839 --> 00:41:53,119
+focused on product on product yeah
+
+1145
+00:41:53,119 --> 00:41:54,400
+infrastructure product product
+
+1146
+00:41:54,400 --> 00:41:56,640
+infrastructure yeah interesting and then
+
+1147
+00:41:56,640 --> 00:41:58,599
+was it how how long was it just like one
+
+1148
+00:41:58,599 --> 00:42:00,839
+product or like two I guess the wallet
+
+1149
+00:42:00,839 --> 00:42:05,160
+and the um not long to be hon here so we
+
+1150
+00:42:05,160 --> 00:42:08,000
+launched with s traction and then I
+
+1151
+00:42:08,000 --> 00:42:09,280
+started looking to other products like
+
+1152
+00:42:09,280 --> 00:42:13,040
+you know credit uh trading and then at
+
+1153
+00:42:13,040 --> 00:42:14,640
+this point when did fundraising kind of
+
+1154
+00:42:14,640 --> 00:42:17,240
+become easy I think second round was
+
+1155
+00:42:17,240 --> 00:42:20,440
+easier yes third round was even easier
+
+1156
+00:42:20,440 --> 00:42:22,319
+fourth round fifth round it was like
+
+1157
+00:42:22,319 --> 00:42:24,559
+really bumped because that was in a bad
+
+1158
+00:42:24,559 --> 00:42:26,559
+economic environment so it was very hard
+
+1159
+00:42:26,559 --> 00:42:28,280
+to raise money so it was
+
+1160
+00:42:28,280 --> 00:42:31,400
+hot um yeah sometimes like generally
+
+1161
+00:42:31,400 --> 00:42:34,160
+every single every consequent round was
+
+1162
+00:42:34,160 --> 00:42:37,280
+easier but sometimes we had bumps makes
+
+1163
+00:42:37,280 --> 00:42:39,480
+sense makes sense and then at this point
+
+1164
+00:42:39,480 --> 00:42:40,760
+do you think that the vision that you
+
+1165
+00:42:40,760 --> 00:42:42,880
+had back then kind of sticked or like
+
+1166
+00:42:42,880 --> 00:42:44,680
+what change in the vision not obviously
+
+1167
+00:42:44,680 --> 00:42:48,200
+changed right because uh like reality is
+
+1168
+00:42:48,200 --> 00:42:50,440
+you never have clearly defined Vision or
+
+1169
+00:42:50,440 --> 00:42:53,119
+clearly defined idea right like really
+
+1170
+00:42:53,119 --> 00:42:57,559
+need to uh start working on it to get
+
+1171
+00:42:57,559 --> 00:42:58,400
+more
+
+1172
+00:42:58,400 --> 00:43:00,520
+information uh to build something to
+
+1173
+00:43:00,520 --> 00:43:04,200
+rate uh it's like uh finding a gold
+
+1174
+00:43:04,200 --> 00:43:05,839
+right okay you try here you try there
+
+1175
+00:43:05,839 --> 00:43:08,599
+okay this thing sticks you go deeper and
+
+1176
+00:43:08,599 --> 00:43:10,400
+what is um what do you think if you had
+
+1177
+00:43:10,400 --> 00:43:12,119
+asked you know Nick back then like
+
+1178
+00:43:12,119 --> 00:43:14,440
+what's the vision for rol what is a 2015
+
+1179
+00:43:14,440 --> 00:43:16,839
+version of it what it looked
+
+1180
+00:43:16,839 --> 00:43:21,160
+like uh I mean it was just uh just a
+
+1181
+00:43:21,160 --> 00:43:24,000
+wallet and a card I wasn't even thinking
+
+1182
+00:43:24,000 --> 00:43:25,720
+about Vision to be honest back then I
+
+1183
+00:43:25,720 --> 00:43:29,240
+was always skep I about people who kind
+
+1184
+00:43:29,240 --> 00:43:31,240
+of have you know great vision for 10
+
+1185
+00:43:31,240 --> 00:43:33,800
+years forward they have strategy like I
+
+1186
+00:43:33,800 --> 00:43:36,079
+was never like that to be honest for me
+
+1187
+00:43:36,079 --> 00:43:37,800
+okay that's an obvious problem yeah
+
+1188
+00:43:37,800 --> 00:43:41,400
+let's let's get it done uh move on right
+
+1189
+00:43:41,400 --> 00:43:42,880
+that was my Approach and after you
+
+1190
+00:43:42,880 --> 00:43:44,760
+started like which were there companies
+
+1191
+00:43:44,760 --> 00:43:46,359
+that you admired more than others they
+
+1192
+00:43:46,359 --> 00:43:47,520
+were like oh yeah I kind of want to
+
+1193
+00:43:47,520 --> 00:43:49,440
+model these companies and you know did
+
+1194
+00:43:49,440 --> 00:43:51,160
+you keep looking to China as kind of
+
+1195
+00:43:51,160 --> 00:43:53,280
+like model companies as well yeah I
+
+1196
+00:43:53,280 --> 00:43:56,800
+looked at weot I think back then uh I
+
+1197
+00:43:56,800 --> 00:44:00,480
+looked that well because I I started
+
+1198
+00:44:00,480 --> 00:44:02,920
+looking at Tech obviously I looked at
+
+1199
+00:44:02,920 --> 00:44:04,559
+you know big Tech successes like you
+
+1200
+00:44:04,559 --> 00:44:07,480
+know stripe or airnb as well but like
+
+1201
+00:44:07,480 --> 00:44:09,559
+company culture operating model did you
+
+1202
+00:44:09,559 --> 00:44:10,559
+were those the company you kind of
+
+1203
+00:44:10,559 --> 00:44:12,240
+looked at like stripe and rbb because
+
+1204
+00:44:12,240 --> 00:44:13,280
+you guys seem to have a very different
+
+1205
+00:44:13,280 --> 00:44:16,160
+culture than they do yeah no I I looked
+
+1206
+00:44:16,160 --> 00:44:19,640
+at it but I I was never know going deep
+
+1207
+00:44:19,640 --> 00:44:21,720
+to understand how they operate I was
+
+1208
+00:44:21,720 --> 00:44:24,079
+just too busy to you yeah how did you
+
+1209
+00:44:24,079 --> 00:44:26,240
+like did you think you know
+
+1210
+00:44:26,240 --> 00:44:27,920
+intentionally about of company culture
+
+1211
+00:44:27,920 --> 00:44:29,200
+or was it something that you just did
+
+1212
+00:44:29,200 --> 00:44:31,480
+and it kind of just happened early on I
+
+1213
+00:44:31,480 --> 00:44:33,200
+think company culture is just a product
+
+1214
+00:44:33,200 --> 00:44:36,160
+of a Founder right uh itally replicates
+
+1215
+00:44:36,160 --> 00:44:39,000
+you who you are and because I was always
+
+1216
+00:44:39,000 --> 00:44:40,359
+extremely competitive extremely
+
+1217
+00:44:40,359 --> 00:44:42,160
+aggressive on what I do uh extremely
+
+1218
+00:44:42,160 --> 00:44:45,160
+wanted to win plus I was perfectionist
+
+1219
+00:44:45,160 --> 00:44:48,800
+as well so it uh as a result when I was
+
+1220
+00:44:48,800 --> 00:44:50,880
+hiring people when I was hiring people
+
+1221
+00:44:50,880 --> 00:44:54,400
+who are very different to me I mean we
+
+1222
+00:44:54,400 --> 00:44:55,680
+didn't really you know work together
+
+1223
+00:44:55,680 --> 00:44:58,800
+well so I ended up uh building interview
+
+1224
+00:44:58,800 --> 00:45:01,079
+process how to hire these types of
+
+1225
+00:45:01,079 --> 00:45:03,319
+people who I know they will deliver so
+
+1226
+00:45:03,319 --> 00:45:04,559
+you started hiring these people that's
+
+1227
+00:45:04,559 --> 00:45:06,079
+how cult is born right because then
+
+1228
+00:45:06,079 --> 00:45:07,319
+these people start hiring the same
+
+1229
+00:45:07,319 --> 00:45:10,200
+people and do you think that like you
+
+1230
+00:45:10,200 --> 00:45:11,920
+ended up hiring people that are similar
+
+1231
+00:45:11,920 --> 00:45:14,920
+to you um at some point you probably try
+
+1232
+00:45:14,920 --> 00:45:16,359
+the idea of hiring people that are
+
+1233
+00:45:16,359 --> 00:45:18,319
+different than you do you think that was
+
+1234
+00:45:18,319 --> 00:45:19,599
+a good idea or no you just kind of came
+
+1235
+00:45:19,599 --> 00:45:21,480
+back to like hiring people that all
+
+1236
+00:45:21,480 --> 00:45:22,720
+people are different right all people
+
+1237
+00:45:22,720 --> 00:45:24,160
+are different nationalities different
+
+1238
+00:45:24,160 --> 00:45:27,400
+background but uh like values are same
+
+1239
+00:45:27,400 --> 00:45:29,800
+right so for me very important was hard
+
+1240
+00:45:29,800 --> 00:45:33,559
+workking uh very important was uh kind
+
+1241
+00:45:33,559 --> 00:45:36,040
+of delivering things very fast very
+
+1242
+00:45:36,040 --> 00:45:37,640
+important was the perfectionist or
+
+1243
+00:45:37,640 --> 00:45:38,640
+quality of the
+
+1244
+00:45:38,640 --> 00:45:41,280
+product for me as soon as I saw people
+
+1245
+00:45:41,280 --> 00:45:43,599
+that are not fitting into this values
+
+1246
+00:45:43,599 --> 00:45:44,839
+right obviously you couldn't work
+
+1247
+00:45:44,839 --> 00:45:47,400
+together well for long so one of the
+
+1248
+00:45:47,400 --> 00:45:49,079
+things that I find very interesting on
+
+1249
+00:45:49,079 --> 00:45:50,960
+this people topic is that you you have a
+
+1250
+00:45:50,960 --> 00:45:52,920
+lot of direct reports right yeah how
+
+1251
+00:45:52,920 --> 00:45:56,280
+many do you have now like 40 around 40
+
+1252
+00:45:56,280 --> 00:45:59,040
+four zero yeah 4 Z I thought it was like
+
+1253
+00:45:59,040 --> 00:46:01,559
+30 and it was like already a lot yeah
+
+1254
+00:46:01,559 --> 00:46:04,359
+you know like 32 direct and then another
+
+1255
+00:46:04,359 --> 00:46:06,640
+like 10 15 indirect or function we call
+
+1256
+00:46:06,640 --> 00:46:07,760
+them
+
+1257
+00:46:07,760 --> 00:46:09,839
+so you know obviously as you know
+
+1258
+00:46:09,839 --> 00:46:12,119
+there's not a lot of CEOs that do that
+
+1259
+00:46:12,119 --> 00:46:14,000
+why do you think that's kind of what you
+
+1260
+00:46:14,000 --> 00:46:15,960
+do Jensen is a very successful one that
+
+1261
+00:46:15,960 --> 00:46:17,880
+does right like I he has 60 reports or
+
+1262
+00:46:17,880 --> 00:46:18,880
+something like
+
+1263
+00:46:18,880 --> 00:46:22,119
+that uh well reality is there My
+
+1264
+00:46:22,119 --> 00:46:25,040
+Philosophy is very simple right so uh as
+
+1265
+00:46:25,040 --> 00:46:27,720
+soon as you start spending time managing
+
+1266
+00:46:27,720 --> 00:46:30,119
+people they're probably a failure right
+
+1267
+00:46:30,119 --> 00:46:31,319
+because then you need to dive deep you
+
+1268
+00:46:31,319 --> 00:46:34,559
+need to tell them what to do my U
+
+1269
+00:46:34,559 --> 00:46:36,520
+approach was always people need to be
+
+1270
+00:46:36,520 --> 00:46:38,359
+independent they need to be self-guided
+
+1271
+00:46:38,359 --> 00:46:40,040
+right so they need to kind of
+
+1272
+00:46:40,040 --> 00:46:42,119
+self-identify what needs to be done they
+
+1273
+00:46:42,119 --> 00:46:45,119
+need to self deliver it without my help
+
+1274
+00:46:45,119 --> 00:46:47,200
+and then we have one-on-one of business
+
+1275
+00:46:47,200 --> 00:46:49,160
+reviews just to Sy on Direction what
+
+1276
+00:46:49,160 --> 00:46:51,280
+needs to be done across the whole
+
+1277
+00:46:51,280 --> 00:46:53,400
+company and but as soon as you kind of
+
+1278
+00:46:53,400 --> 00:46:56,240
+you know go deep as soon as you start uh
+
+1279
+00:46:56,240 --> 00:46:58,240
+telling people are doing things wrong
+
+1280
+00:46:58,240 --> 00:46:59,760
+and you do it consistently on a weekly
+
+1281
+00:46:59,760 --> 00:47:01,880
+basis so they just wrong people and
+
+1282
+00:47:01,880 --> 00:47:03,200
+remember when we talked you talked a lot
+
+1283
+00:47:03,200 --> 00:47:06,040
+about like building the systems right um
+
+1284
+00:47:06,040 --> 00:47:09,200
+what does that mean to you exactly well
+
+1285
+00:47:09,200 --> 00:47:12,079
+basically because I was always you know
+
+1286
+00:47:12,079 --> 00:47:14,359
+quantitative by Nature you know by my
+
+1287
+00:47:14,359 --> 00:47:16,839
+education and by trading job I was
+
+1288
+00:47:16,839 --> 00:47:19,119
+always you know trying to quantify
+
+1289
+00:47:19,119 --> 00:47:22,520
+things and uh uh not rely on emotions
+
+1290
+00:47:22,520 --> 00:47:25,040
+but rely on effec machines right to
+
+1291
+00:47:25,040 --> 00:47:27,559
+deliver outcomes that I want and then
+
+1292
+00:47:27,559 --> 00:47:30,680
+machines are obviously uh process and
+
+1293
+00:47:30,680 --> 00:47:33,280
+then people within processes so I think
+
+1294
+00:47:33,280 --> 00:47:36,240
+you know quite early on I figured out so
+
+1295
+00:47:36,240 --> 00:47:37,599
+usually I I kind of you know was
+
+1296
+00:47:37,599 --> 00:47:39,119
+managing myself directly like you know
+
+1297
+00:47:39,119 --> 00:47:42,000
+20 30 40 people and Company grew up say
+
+1298
+00:47:42,000 --> 00:47:44,720
+about 50 people and then I had to put
+
+1299
+00:47:44,720 --> 00:47:47,280
+management structure in place uh and
+
+1300
+00:47:47,280 --> 00:47:49,400
+then uh like very early on I realized
+
+1301
+00:47:49,400 --> 00:47:51,319
+that all these managers are not like me
+
+1302
+00:47:51,319 --> 00:47:54,160
+rather then don't go down into details
+
+1303
+00:47:54,160 --> 00:47:56,559
+they they just simply have all this
+
+1304
+00:47:56,559 --> 00:47:58,160
+class iCal management thing oneon-one
+
+1305
+00:47:58,160 --> 00:48:00,559
+how are you making sure people feel
+
+1306
+00:48:00,559 --> 00:48:03,000
+great for me I never bought it right
+
+1307
+00:48:03,000 --> 00:48:05,079
+like for me people don't need you know
+
+1308
+00:48:05,079 --> 00:48:07,240
+how are you right or like great people
+
+1309
+00:48:07,240 --> 00:48:08,520
+don't need how are you they they just
+
+1310
+00:48:08,520 --> 00:48:10,960
+need to have fun at the job and having
+
+1311
+00:48:10,960 --> 00:48:12,440
+fun at the job is when you build great
+
+1312
+00:48:12,440 --> 00:48:14,559
+products when you see results so I was
+
+1313
+00:48:14,559 --> 00:48:17,920
+always against uh classical management
+
+1314
+00:48:17,920 --> 00:48:20,559
+uh Styles and I also remember arguing
+
+1315
+00:48:20,559 --> 00:48:23,160
+with the my VCS they always wanted me to
+
+1316
+00:48:23,160 --> 00:48:25,720
+hire like you know sen Executives they
+
+1317
+00:48:25,720 --> 00:48:27,520
+gave me example how these guys are great
+
+1318
+00:48:27,520 --> 00:48:31,440
+and I just never kind of trusted their
+
+1319
+00:48:31,440 --> 00:48:33,680
+opinions uh for me people who are kind
+
+1320
+00:48:33,680 --> 00:48:36,280
+of senior Executives who are like in the
+
+1321
+00:48:36,280 --> 00:48:39,240
+market for sale right they probably like
+
+1322
+00:48:39,240 --> 00:48:42,760
+negative selection buyas Tot so I I was
+
+1323
+00:48:42,760 --> 00:48:45,160
+never like into like you know all the
+
+1324
+00:48:45,160 --> 00:48:47,680
+people saying Executives you know it's
+
+1325
+00:48:47,680 --> 00:48:50,319
+interesting that I think in I don't know
+
+1326
+00:48:50,319 --> 00:48:53,799
+the last couple years maybe 2019 2020
+
+1327
+00:48:53,799 --> 00:48:55,760
+2021 you know I would hear about
+
+1328
+00:48:55,760 --> 00:48:57,400
+revolute and and that be the I think the
+
+1329
+00:48:57,400 --> 00:48:58,720
+main criticism it would be something
+
+1330
+00:48:58,720 --> 00:49:01,960
+along the lines of you know Nick doesn't
+
+1331
+00:49:01,960 --> 00:49:04,160
+hire enough like great senior people you
+
+1332
+00:49:04,160 --> 00:49:05,720
+know like or or something along those
+
+1333
+00:49:05,720 --> 00:49:07,680
+lines and I felt really good like yeah
+
+1334
+00:49:07,680 --> 00:49:09,680
+we High great senior people you know and
+
+1335
+00:49:09,680 --> 00:49:11,680
+then like now 2025 come out like I'm
+
+1336
+00:49:11,680 --> 00:49:12,799
+like [ __ ] Nick was right from the
+
+1337
+00:49:12,799 --> 00:49:15,240
+beginning you know like you know very
+
+1338
+00:49:15,240 --> 00:49:16,720
+few of them actually work and you
+
+1339
+00:49:16,720 --> 00:49:19,119
+probably have to you overpay them and ex
+
+1340
+00:49:19,119 --> 00:49:20,400
+you know a lot of our leadership team
+
+1341
+00:49:20,400 --> 00:49:21,839
+today is just people who grew up at the
+
+1342
+00:49:21,839 --> 00:49:23,799
+company they're like really Talent like
+
+1343
+00:49:23,799 --> 00:49:25,000
+a lot of people they just career
+
+1344
+00:49:25,000 --> 00:49:26,480
+Harvesters I mean that's reality right
+
+1345
+00:49:26,480 --> 00:49:28,880
+they you know great CV then they sell
+
+1346
+00:49:28,880 --> 00:49:30,640
+the CV but they they they canot really
+
+1347
+00:49:30,640 --> 00:49:32,480
+deliver yeah what did you call them
+
+1348
+00:49:32,480 --> 00:49:34,400
+career Harvesters career Harvesters okay
+
+1349
+00:49:34,400 --> 00:49:37,319
+that's interesting career harv SEC yeah
+
+1350
+00:49:37,319 --> 00:49:39,680
+yeah I like that name um and but like
+
+1351
+00:49:39,680 --> 00:49:40,960
+what do you actually like you know when
+
+1352
+00:49:40,960 --> 00:49:43,400
+you say Building Systems right like I
+
+1353
+00:49:43,400 --> 00:49:44,920
+once you gave me an
+
+1354
+00:49:44,920 --> 00:49:48,640
+example um I remember you guys had
+
+1355
+00:49:48,640 --> 00:49:51,079
+this I remember which year was like some
+
+1356
+00:49:51,079 --> 00:49:53,119
+compliance care that was like all over
+
+1357
+00:49:53,119 --> 00:49:55,839
+the Press when was that uh it was like
+
+1358
+00:49:55,839 --> 00:49:58,280
+probably like some comp system yeah 2020
+
+1359
+00:49:58,280 --> 00:50:00,000
+2021 something along you know remember
+
+1360
+00:50:00,000 --> 00:50:01,359
+there was like some it's all over the
+
+1361
+00:50:01,359 --> 00:50:04,440
+press and yeah basically we were uh
+
+1362
+00:50:04,440 --> 00:50:06,240
+basically because I was never relying on
+
+1363
+00:50:06,240 --> 00:50:08,520
+uh Senor people how they did things
+
+1364
+00:50:08,520 --> 00:50:10,880
+because I saw in the past because I was
+
+1365
+00:50:10,880 --> 00:50:13,480
+very kind of system driven Tech driven
+
+1366
+00:50:13,480 --> 00:50:15,160
+systemizing everything yeah then
+
+1367
+00:50:15,160 --> 00:50:17,920
+obviously when I looked at compliance
+
+1368
+00:50:17,920 --> 00:50:20,359
+like all these people from Big Banks I
+
+1369
+00:50:20,359 --> 00:50:21,720
+don't know they they don't really have
+
+1370
+00:50:21,720 --> 00:50:23,480
+technical education they don't know math
+
+1371
+00:50:23,480 --> 00:50:25,799
+physics and they approach solving
+
+1372
+00:50:25,799 --> 00:50:27,720
+problems in the very
+
+1373
+00:50:27,720 --> 00:50:30,880
+um traditional way right and for me it
+
+1374
+00:50:30,880 --> 00:50:32,839
+was always about building models or
+
+1375
+00:50:32,839 --> 00:50:36,520
+building rules models to kind of solve
+
+1376
+00:50:36,520 --> 00:50:38,839
+compliance problems or systems because
+
+1377
+00:50:38,839 --> 00:50:41,160
+early on like I realize that machines
+
+1378
+00:50:41,160 --> 00:50:42,559
+are so much better a standardized
+
+1379
+00:50:42,559 --> 00:50:45,960
+problems compared to humans uh and I was
+
+1380
+00:50:45,960 --> 00:50:48,880
+always you know Building Systems to
+
+1381
+00:50:48,880 --> 00:50:51,559
+replace manual work uh and the same with
+
+1382
+00:50:51,559 --> 00:50:54,480
+managers I very early realize that okay
+
+1383
+00:50:54,480 --> 00:50:55,640
+this management structure doesn't work
+
+1384
+00:50:55,640 --> 00:50:58,160
+for me so a very early on started
+
+1385
+00:50:58,160 --> 00:50:59,880
+developing system in house to manage
+
+1386
+00:50:59,880 --> 00:51:01,839
+people like you know assigning kpis to
+
+1387
+00:51:01,839 --> 00:51:03,400
+each team on Department level on a
+
+1388
+00:51:03,400 --> 00:51:05,839
+company level U making sure everything
+
+1389
+00:51:05,839 --> 00:51:07,960
+is super transparent in terms of kpis
+
+1390
+00:51:07,960 --> 00:51:11,040
+dashboards analytics or P team in this
+
+1391
+00:51:11,040 --> 00:51:12,839
+system then building up the whole
+
+1392
+00:51:12,839 --> 00:51:15,319
+recruitment process uh defining people
+
+1393
+00:51:15,319 --> 00:51:19,359
+as their skill set then value set and
+
+1394
+00:51:19,359 --> 00:51:21,040
+then deliverable set and then actually
+
+1395
+00:51:21,040 --> 00:51:23,640
+testing each of their parameters within
+
+1396
+00:51:23,640 --> 00:51:26,599
+interview process U so yeah very alone
+
+1397
+00:51:26,599 --> 00:51:30,119
+so so like this is like you know I talk
+
+1398
+00:51:30,119 --> 00:51:31,440
+to a lot of C lot of compan this is like
+
+1399
+00:51:31,440 --> 00:51:32,920
+one of the most unique things I think
+
+1400
+00:51:32,920 --> 00:51:34,559
+about you and refl is like how much
+
+1401
+00:51:34,559 --> 00:51:36,400
+emphasis in time and energy you spend on
+
+1402
+00:51:36,400 --> 00:51:37,440
+like building the system so I want to
+
+1403
+00:51:37,440 --> 00:51:40,079
+make sure we I really understand it so
+
+1404
+00:51:40,079 --> 00:51:41,720
+like let me let's get an example right
+
+1405
+00:51:41,720 --> 00:51:43,440
+in this sense obviously every company
+
+1406
+00:51:43,440 --> 00:51:45,960
+has like kpis you know but I think the
+
+1407
+00:51:45,960 --> 00:51:47,119
+hard part
+
+1408
+00:51:47,119 --> 00:51:49,160
+is you know what is that you have a
+
+1409
+00:51:49,160 --> 00:51:50,799
+meeting and they're off the kpi for
+
+1410
+00:51:50,799 --> 00:51:52,359
+example like what do you
+
+1411
+00:51:52,359 --> 00:51:54,359
+do yeah I mean
+
+1412
+00:51:54,359 --> 00:51:57,119
+reality when you're doing one-onone so
+
+1413
+00:51:57,119 --> 00:51:59,240
+you do business reviews you do it two
+
+1414
+00:51:59,240 --> 00:52:00,599
+three or four times right you always
+
+1415
+00:52:00,599 --> 00:52:03,000
+start with kpis where they are the road
+
+1416
+00:52:03,000 --> 00:52:06,599
+map and then you dive deep okay what's
+
+1417
+00:52:06,599 --> 00:52:07,839
+what are you building why you building
+
+1418
+00:52:07,839 --> 00:52:09,880
+it what's wrong like within two three
+
+1419
+00:52:09,880 --> 00:52:11,520
+iterations you realize who is good who
+
+1420
+00:52:11,520 --> 00:52:13,000
+is going you know deep enough and who is
+
+1421
+00:52:13,000 --> 00:52:14,960
+not so you've got also intuition about
+
+1422
+00:52:14,960 --> 00:52:18,559
+person or team uh then this intuition is
+
+1423
+00:52:18,559 --> 00:52:21,200
+a lead indicator is a head of K even if
+
+1424
+00:52:21,200 --> 00:52:23,760
+kpi is not there but you agree what the
+
+1425
+00:52:23,760 --> 00:52:25,440
+team is doing you agree that they're
+
+1426
+00:52:25,440 --> 00:52:27,960
+delivering fast you agree that quality
+
+1427
+00:52:27,960 --> 00:52:29,920
+is good you know that KPS will catch up
+
+1428
+00:52:29,920 --> 00:52:32,079
+so you have the stion got it so you're
+
+1429
+00:52:32,079 --> 00:52:34,480
+saying is like look it's you need to
+
+1430
+00:52:34,480 --> 00:52:35,680
+build the when you do these business
+
+1431
+00:52:35,680 --> 00:52:37,640
+reviews with your like 40 direct reports
+
+1432
+00:52:37,640 --> 00:52:39,200
+what you're looking for is trying to see
+
+1433
+00:52:39,200 --> 00:52:41,079
+okay are they doing the right thing in
+
+1434
+00:52:41,079 --> 00:52:43,119
+order to drive this kpi is the logic
+
+1435
+00:52:43,119 --> 00:52:45,160
+right right is there is the direction
+
+1436
+00:52:45,160 --> 00:52:48,359
+right are they going uh deep enough into
+
+1437
+00:52:48,359 --> 00:52:50,440
+details sales right it's super important
+
+1438
+00:52:50,440 --> 00:52:52,400
+uh because a lot of managers I would say
+
+1439
+00:52:52,400 --> 00:52:55,200
+you know 95% plus managers are across
+
+1440
+00:52:55,200 --> 00:52:57,079
+all the areas they don't go into details
+
+1441
+00:52:57,079 --> 00:52:59,520
+and that's wrong for me manager is a
+
+1442
+00:52:59,520 --> 00:53:01,799
+person who goes down into details and is
+
+1443
+00:53:01,799 --> 00:53:03,440
+able to direct the team and then
+
+1444
+00:53:03,440 --> 00:53:05,400
+identify if something goes wrong because
+
+1445
+00:53:05,400 --> 00:53:07,920
+reality how do you achieve goals right
+
+1446
+00:53:07,920 --> 00:53:10,119
+so you define goals and then you define
+
+1447
+00:53:10,119 --> 00:53:12,280
+road map what needs to be done what
+
+1448
+00:53:12,280 --> 00:53:15,000
+direction um and then you execute right
+
+1449
+00:53:15,000 --> 00:53:16,839
+so team can be very good on execution
+
+1450
+00:53:16,839 --> 00:53:19,200
+but Direction can be wrong so they all
+
+1451
+00:53:19,200 --> 00:53:20,640
+kind of work half a year but Direction
+
+1452
+00:53:20,640 --> 00:53:22,440
+was wrong they all wasted all this
+
+1453
+00:53:22,440 --> 00:53:25,400
+effort right and then great manager or
+
+1454
+00:53:25,400 --> 00:53:27,160
+any manager in my view need to go down
+
+1455
+00:53:27,160 --> 00:53:29,319
+into details understand the quality of
+
+1456
+00:53:29,319 --> 00:53:32,559
+execution and then only details will
+
+1457
+00:53:32,559 --> 00:53:34,200
+help you understand direction as well
+
+1458
+00:53:34,200 --> 00:53:37,000
+you know in in a lot of cases you think
+
+1459
+00:53:37,000 --> 00:53:38,359
+okay you know this product would would
+
+1460
+00:53:38,359 --> 00:53:40,520
+work that's how you do it but then you
+
+1461
+00:53:40,520 --> 00:53:41,760
+go down into details you realize
+
+1462
+00:53:41,760 --> 00:53:43,240
+yourself no no that's not how you need
+
+1463
+00:53:43,240 --> 00:53:45,680
+to build it so you change but is you
+
+1464
+00:53:45,680 --> 00:53:47,440
+think your job when you're doing that is
+
+1465
+00:53:47,440 --> 00:53:50,319
+to kind of like also know the details or
+
+1466
+00:53:50,319 --> 00:53:51,760
+make sure they know the de like how do
+
+1467
+00:53:51,760 --> 00:53:53,200
+you know because the company is so big
+
+1468
+00:53:53,200 --> 00:53:54,760
+today like you can't Poss I go down into
+
+1469
+00:53:54,760 --> 00:53:56,920
+details myself like as soon as I see
+
+1470
+00:53:56,920 --> 00:53:58,200
+kind of you know refed flx I just go
+
+1471
+00:53:58,200 --> 00:54:00,760
+down details like on design level code
+
+1472
+00:54:00,760 --> 00:54:02,200
+level like in know structure level and
+
+1473
+00:54:02,200 --> 00:54:04,760
+then uh that's the best way to identify
+
+1474
+00:54:04,760 --> 00:54:06,119
+of week performance right you go down
+
+1475
+00:54:06,119 --> 00:54:09,400
+into details lower compared to them you
+
+1476
+00:54:09,400 --> 00:54:10,920
+see the difference and then they're not
+
+1477
+00:54:10,920 --> 00:54:12,319
+good right I mean how come you're doing
+
+1478
+00:54:12,319 --> 00:54:14,319
+it like 100% of your time yeah I just
+
+1479
+00:54:14,319 --> 00:54:16,599
+you know spend weekend diving deep into
+
+1480
+00:54:16,599 --> 00:54:18,880
+details and then yeah exactly like
+
+1481
+00:54:18,880 --> 00:54:20,760
+unacceptable interesting and then
+
+1482
+00:54:20,760 --> 00:54:22,559
+whenever someone leaves from that role
+
+1483
+00:54:22,559 --> 00:54:23,960
+like you know that makes it very easy to
+
+1484
+00:54:23,960 --> 00:54:25,480
+like put someone back there right
+
+1485
+00:54:25,480 --> 00:54:27,880
+because you kind of have the systems
+
+1486
+00:54:27,880 --> 00:54:30,599
+yeah exactly plus because you kind of
+
+1487
+00:54:30,599 --> 00:54:34,040
+into details you also know um each team
+
+1488
+00:54:34,040 --> 00:54:36,280
+member as well and that's pretty easy to
+
+1489
+00:54:36,280 --> 00:54:38,440
+kind of you know promote someone so if
+
+1490
+00:54:38,440 --> 00:54:39,760
+someone leaves you always have someone
+
+1491
+00:54:39,760 --> 00:54:41,359
+there kind of like in the back bur
+
+1492
+00:54:41,359 --> 00:54:43,040
+because yeah because you're into details
+
+1493
+00:54:43,040 --> 00:54:44,680
+yeah because you're into the details and
+
+1494
+00:54:44,680 --> 00:54:47,119
+of everything interesting but like are
+
+1495
+00:54:47,119 --> 00:54:48,839
+you not at the level now that like it's
+
+1496
+00:54:48,839 --> 00:54:50,520
+is so big that you can't get into the
+
+1497
+00:54:50,520 --> 00:54:52,240
+details of kind of everything or no
+
+1498
+00:54:52,240 --> 00:54:55,799
+everything no but uh again uh I have all
+
+1499
+00:54:55,799 --> 00:54:58,520
+this you know key kpis metrics and then
+
+1500
+00:54:58,520 --> 00:54:59,760
+if things go
+
+1501
+00:54:59,760 --> 00:55:03,839
+wrong uh you see it on kpis and if kpis
+
+1502
+00:55:03,839 --> 00:55:05,079
+are not moving the right direction for a
+
+1503
+00:55:05,079 --> 00:55:06,599
+long time I just got to go down into
+
+1504
+00:55:06,599 --> 00:55:08,599
+details so very selective where I go
+
+1505
+00:55:08,599 --> 00:55:10,440
+down into details and then you know
+
+1506
+00:55:10,440 --> 00:55:11,839
+obviously I I kind of feel that in
+
+1507
+00:55:11,839 --> 00:55:13,960
+product the way to do that is a little
+
+1508
+00:55:13,960 --> 00:55:15,720
+bit more obvious but you you feel you do
+
+1509
+00:55:15,720 --> 00:55:18,160
+it all in the entire company right like
+
+1510
+00:55:18,160 --> 00:55:20,920
+marketing and compliance and you know in
+
+1511
+00:55:20,920 --> 00:55:22,280
+every function yeah when when things are
+
+1512
+00:55:22,280 --> 00:55:23,760
+going well right you obviously don't
+
+1513
+00:55:23,760 --> 00:55:25,920
+dive deep right you you kind of know
+
+1514
+00:55:25,920 --> 00:55:28,160
+that okay okay this this person who
+
+1515
+00:55:28,160 --> 00:55:30,680
+manages self-guided they in details
+
+1516
+00:55:30,680 --> 00:55:33,480
+themselves as soon as things go wrong
+
+1517
+00:55:33,480 --> 00:55:34,960
+right you see it on metric and you dive
+
+1518
+00:55:34,960 --> 00:55:37,280
+deep yeah yeah yeah that's how you end
+
+1519
+00:55:37,280 --> 00:55:38,440
+up you know having you know many many
+
+1520
+00:55:38,440 --> 00:55:40,599
+reports because uh like if you have
+
+1521
+00:55:40,599 --> 00:55:42,280
+philosophy that you only work with
+
+1522
+00:55:42,280 --> 00:55:44,240
+self-guided people like with time you
+
+1523
+00:55:44,240 --> 00:55:45,799
+filter out a lot of you know bad people
+
+1524
+00:55:45,799 --> 00:55:47,480
+and good people stay and then you can
+
+1525
+00:55:47,480 --> 00:55:49,720
+actually uh have many direct reps in the
+
+1526
+00:55:49,720 --> 00:55:51,200
+system because they all self-guided they
+
+1527
+00:55:51,200 --> 00:55:53,119
+they deliver all the that and how do you
+
+1528
+00:55:53,119 --> 00:55:55,039
+know who to have a report to you versus
+
+1529
+00:55:55,039 --> 00:55:57,240
+who to like not report to you
+
+1530
+00:55:57,240 --> 00:55:59,880
+I mean if things go well right I usually
+
+1531
+00:55:59,880 --> 00:56:03,039
+kind of uh let them go on their own plus
+
+1532
+00:56:03,039 --> 00:56:04,440
+I might you know
+
+1533
+00:56:04,440 --> 00:56:08,200
+put uh someone to manage them uh but
+
+1534
+00:56:08,200 --> 00:56:13,319
+then in critical areas where I uh kind
+
+1535
+00:56:13,319 --> 00:56:16,200
+of don't trust my intuition you know I
+
+1536
+00:56:16,200 --> 00:56:18,480
+always you know manage like what was an
+
+1537
+00:56:18,480 --> 00:56:20,960
+example compliance fin crime got it so
+
+1538
+00:56:20,960 --> 00:56:22,520
+that part you manage yourself always
+
+1539
+00:56:22,520 --> 00:56:24,160
+because yeah I always into details
+
+1540
+00:56:24,160 --> 00:56:26,960
+because it's it's a complex area it's
+
+1541
+00:56:26,960 --> 00:56:29,160
+buiness yeah interesting and how do you
+
+1542
+00:56:29,160 --> 00:56:31,079
+think about experience right like hiring
+
+1543
+00:56:31,079 --> 00:56:33,400
+people with some experience in that area
+
+1544
+00:56:33,400 --> 00:56:37,079
+versus not just having smart hungry
+
+1545
+00:56:37,079 --> 00:56:39,680
+people uh reality ideally you need to
+
+1546
+00:56:39,680 --> 00:56:41,960
+have both right but that's very very
+
+1547
+00:56:41,960 --> 00:56:45,839
+rare so I usually prefer smart smartness
+
+1548
+00:56:45,839 --> 00:56:48,760
+and hunger to experience because reality
+
+1549
+00:56:48,760 --> 00:56:50,280
+if you if you hire a smart person who
+
+1550
+00:56:50,280 --> 00:56:52,440
+solve difficult problems in the past and
+
+1551
+00:56:52,440 --> 00:56:54,520
+they give them easier problem to solve
+
+1552
+00:56:54,520 --> 00:56:56,960
+that they didn't know about they they
+
+1553
+00:56:56,960 --> 00:56:58,640
+all figure it out right but as soon as
+
+1554
+00:56:58,640 --> 00:57:00,480
+you h a smart person and they give them
+
+1555
+00:57:00,480 --> 00:57:01,920
+super complex problem they haven't
+
+1556
+00:57:01,920 --> 00:57:04,079
+solved so above the IQ level then they
+
+1557
+00:57:04,079 --> 00:57:07,319
+they will fail and then uh in a lot of
+
+1558
+00:57:07,319 --> 00:57:10,880
+cases in finance and banking uh because
+
+1559
+00:57:10,880 --> 00:57:12,240
+they always you know rely on manual
+
+1560
+00:57:12,240 --> 00:57:15,760
+process and not Tech uh people with a
+
+1561
+00:57:15,760 --> 00:57:18,200
+tech background smart they can solve the
+
+1562
+00:57:18,200 --> 00:57:20,319
+problems through Tech uh much better
+
+1563
+00:57:20,319 --> 00:57:22,400
+compared to traditional people the only
+
+1564
+00:57:22,400 --> 00:57:24,559
+thing is they need to know the edge
+
+1565
+00:57:24,559 --> 00:57:26,400
+cases right from that problem like they
+
+1566
+00:57:26,400 --> 00:57:27,440
+need to know like what are they even
+
+1567
+00:57:27,440 --> 00:57:29,720
+solving for yeah exactly but then here
+
+1568
+00:57:29,720 --> 00:57:31,000
+is a trade-off right obviously if you
+
+1569
+00:57:31,000 --> 00:57:32,880
+have experience you know H case if you
+
+1570
+00:57:32,880 --> 00:57:34,839
+don't have experience okay you build
+
+1571
+00:57:34,839 --> 00:57:36,960
+system and then you know system is not
+
+1572
+00:57:36,960 --> 00:57:38,640
+complete because there are H keep
+
+1573
+00:57:38,640 --> 00:57:40,839
+improving yeah you keep improving and
+
+1574
+00:57:40,839 --> 00:57:42,480
+yeah they make mistakes obviously but
+
+1575
+00:57:42,480 --> 00:57:44,599
+then time they they fix it yeah
+
+1576
+00:57:44,599 --> 00:57:46,319
+interesting the other thing I found very
+
+1577
+00:57:46,319 --> 00:57:47,319
+interesting about how you run the
+
+1578
+00:57:47,319 --> 00:57:49,559
+company is um you know you're you're the
+
+1579
+00:57:49,559 --> 00:57:52,119
+first person that actually knew how much
+
+1580
+00:57:52,119 --> 00:57:55,079
+an engineering team cost like you know X
+
+1581
+00:57:55,079 --> 00:57:57,039
+people cost this much much you know and
+
+1582
+00:57:57,039 --> 00:57:59,079
+kind of think about the ROI I literally
+
+1583
+00:57:59,079 --> 00:58:01,480
+never heard a Techo talk about it like
+
+1584
+00:58:01,480 --> 00:58:03,039
+that which because I I buil it in my
+
+1585
+00:58:03,039 --> 00:58:04,839
+system as well so got we build this
+
+1586
+00:58:04,839 --> 00:58:06,559
+software right called revolute people
+
+1587
+00:58:06,559 --> 00:58:08,520
+which we sell now externally to to other
+
+1588
+00:58:08,520 --> 00:58:10,720
+companies which shows you kpi on a
+
+1589
+00:58:10,720 --> 00:58:12,319
+company level department level Team
+
+1590
+00:58:12,319 --> 00:58:16,160
+level individual road maps uh like all
+
+1591
+00:58:16,160 --> 00:58:18,839
+these trust metrics that we have NPS uh
+
+1592
+00:58:18,839 --> 00:58:21,079
+customer support tickets box audits
+
+1593
+00:58:21,079 --> 00:58:23,000
+findings and one of the tops there is
+
+1594
+00:58:23,000 --> 00:58:24,960
+the financial costs right so every time
+
+1595
+00:58:24,960 --> 00:58:27,440
+when I go when I kind of dive deep into
+
+1596
+00:58:27,440 --> 00:58:30,000
+team I see like apis road map I see
+
+1597
+00:58:30,000 --> 00:58:31,960
+total cost per year right I mean well
+
+1598
+00:58:31,960 --> 00:58:33,039
+that's another interesting thing it
+
+1599
+00:58:33,039 --> 00:58:35,559
+feels that like a lot of times the
+
+1600
+00:58:35,559 --> 00:58:37,319
+software that you have creates the
+
+1601
+00:58:37,319 --> 00:58:38,960
+system and not the system kind of like
+
+1602
+00:58:38,960 --> 00:58:40,359
+builds the
+
+1603
+00:58:40,359 --> 00:58:42,599
+software you know uh I think you start
+
+1604
+00:58:42,599 --> 00:58:45,520
+building uh you have IDE about system in
+
+1605
+00:58:45,520 --> 00:58:46,960
+your might right you first create
+
+1606
+00:58:46,960 --> 00:58:48,359
+spreadsheet then you put it in the
+
+1607
+00:58:48,359 --> 00:58:50,280
+software and then you look at it right
+
+1608
+00:58:50,280 --> 00:58:52,839
+and then your because certain user
+
+1609
+00:58:52,839 --> 00:58:54,319
+features don't satisfy you you kind of
+
+1610
+00:58:54,319 --> 00:58:56,400
+add add add and with time it becomes in
+
+1611
+00:58:56,400 --> 00:58:58,119
+a very good but like I kind of keep
+
+1612
+00:58:58,119 --> 00:58:59,920
+thinking about kind of like HR software
+
+1613
+00:58:59,920 --> 00:59:02,000
+and I feel that like for
+
+1614
+00:59:02,000 --> 00:59:04,599
+example you know it's kind of hard to
+
+1615
+00:59:04,599 --> 00:59:06,480
+pull from traditional HR software and
+
+1616
+00:59:06,480 --> 00:59:09,200
+like all everyone's salaries and like
+
+1617
+00:59:09,200 --> 00:59:10,960
+you know allocate that across teams you
+
+1618
+00:59:10,960 --> 00:59:12,400
+know like if you're workday or something
+
+1619
+00:59:12,400 --> 00:59:13,799
+it's like not the easiest thing in the
+
+1620
+00:59:13,799 --> 00:59:16,240
+world to kind of do that that's why I
+
+1621
+00:59:16,240 --> 00:59:17,520
+build my own system yeah no that's what
+
+1622
+00:59:17,520 --> 00:59:18,720
+I'm saying like I feel that a lot of
+
+1623
+00:59:18,720 --> 00:59:20,440
+companies just say okay like given this
+
+1624
+00:59:20,440 --> 00:59:22,280
+is the software I'll adapt my system
+
+1625
+00:59:22,280 --> 00:59:23,920
+instead of being like well this is my
+
+1626
+00:59:23,920 --> 00:59:25,799
+system you know what software can kind
+
+1627
+00:59:25,799 --> 00:59:27,000
+of
+
+1628
+00:59:27,000 --> 00:59:29,839
+support it yeah I mean that's also the
+
+1629
+00:59:29,839 --> 00:59:33,200
+reason why kind of we generally don't do
+
+1630
+00:59:33,200 --> 00:59:36,119
+Acquisitions because again I know how
+
+1631
+00:59:36,119 --> 00:59:38,480
+much a team one team of 10 people can
+
+1632
+00:59:38,480 --> 00:59:40,280
+deliver how much it cost per year right
+
+1633
+00:59:40,280 --> 00:59:43,559
+I know how long it takes to create a bet
+
+1634
+00:59:43,559 --> 00:59:44,799
+which is similar to the product you want
+
+1635
+00:59:44,799 --> 00:59:47,200
+to buy and then buying is always you
+
+1636
+00:59:47,200 --> 00:59:49,240
+know so much higher compared to building
+
+1637
+00:59:49,240 --> 00:59:50,680
+right so I kind of ended up you know
+
+1638
+00:59:50,680 --> 00:59:52,680
+passing a lot of deals yeah yeah I know
+
+1639
+00:59:52,680 --> 00:59:55,039
+it's it's very interesting you know and
+
+1640
+00:59:55,039 --> 00:59:56,559
+is launching your country similar to
+
+1641
+00:59:56,559 --> 00:59:57,680
+like you don't know how much it cost La
+
+1642
+00:59:57,680 --> 00:59:59,400
+your country and like all that yeah
+
+1643
+00:59:59,400 --> 01:00:01,119
+exactly so before I wasn't running
+
+1644
+01:00:01,119 --> 01:00:03,839
+expansion and uh we kind of you know did
+
+1645
+01:00:03,839 --> 01:00:05,640
+it all wrong I think you know just back
+
+1646
+01:00:05,640 --> 01:00:07,599
+then we were not ready to be honest
+
+1647
+01:00:07,599 --> 01:00:10,039
+system wise people wise started doing
+
+1648
+01:00:10,039 --> 01:00:13,799
+myself and system wise it um and we
+
+1649
+01:00:13,799 --> 01:00:15,960
+approach each country as a new bet so
+
+1650
+01:00:15,960 --> 01:00:18,200
+there is a clear Playbook what needs to
+
+1651
+01:00:18,200 --> 01:00:21,000
+be done so we first hire very small team
+
+1652
+01:00:21,000 --> 01:00:24,559
+including coo they tasked to get banking
+
+1653
+01:00:24,559 --> 01:00:26,760
+licenses after the get the license there
+
+1654
+01:00:26,760 --> 01:00:29,319
+is a kind of you know launch stage when
+
+1655
+01:00:29,319 --> 01:00:30,880
+uh there is a clearly defined road map
+
+1656
+01:00:30,880 --> 01:00:32,640
+for every single Central team to deliv
+
+1657
+01:00:32,640 --> 01:00:34,960
+with this country and after product is
+
+1658
+01:00:34,960 --> 01:00:37,200
+launched we go into on boarding
+
+1659
+01:00:37,200 --> 01:00:39,400
+optimization retention optimization unit
+
+1660
+01:00:39,400 --> 01:00:41,480
+economics optimization after this
+
+1661
+01:00:41,480 --> 01:00:43,240
+metrics I hit then we switch on
+
+1662
+01:00:43,240 --> 01:00:44,480
+marketing engine and then you know
+
+1663
+01:00:44,480 --> 01:00:46,079
+acquiring more customers in this country
+
+1664
+01:00:46,079 --> 01:00:47,520
+and in this case like you're describing
+
+1665
+01:00:47,520 --> 01:00:49,119
+now a little bit where you're op you're
+
+1666
+01:00:49,119 --> 01:00:50,839
+kind of coming up with that you know for
+
+1667
+01:00:50,839 --> 01:00:52,680
+expansion that's like your job yeah
+
+1668
+01:00:52,680 --> 01:00:53,880
+you're coming up like hey this is our
+
+1669
+01:00:53,880 --> 01:00:56,079
+playbook for expanding to a new country
+
+1670
+01:00:56,079 --> 01:00:57,400
+yeah before it wasn't done very
+
+1671
+01:00:57,400 --> 01:00:58,880
+structured way that's why we kind of
+
+1672
+01:00:58,880 --> 01:01:01,039
+failed do you feel that's true for like
+
+1673
+01:01:01,039 --> 01:01:02,160
+a lot of things in a company you're the
+
+1674
+01:01:02,160 --> 01:01:04,400
+one creating what the system is or yeah
+
+1675
+01:01:04,400 --> 01:01:06,079
+actually ultimately you end up solving
+
+1676
+01:01:06,079 --> 01:01:08,000
+the the hardest problems right because
+
+1677
+01:01:08,000 --> 01:01:09,960
+reality okay you've got your good people
+
+1678
+01:01:09,960 --> 01:01:12,720
+but then something blows up right that
+
+1679
+01:01:12,720 --> 01:01:15,640
+means that uh like raw horsep power of
+
+1680
+01:01:15,640 --> 01:01:17,119
+this person was not enough to solve this
+
+1681
+01:01:17,119 --> 01:01:18,880
+problem right and then you put someone
+
+1682
+01:01:18,880 --> 01:01:20,599
+else but it's still blows up right then
+
+1683
+01:01:20,599 --> 01:01:22,760
+you jump on it yourself and then solve
+
+1684
+01:01:22,760 --> 01:01:25,400
+it so you end up you know kind of be the
+
+1685
+01:01:25,400 --> 01:01:27,319
+last line sounds you know that's another
+
+1686
+01:01:27,319 --> 01:01:29,760
+interesting insight about Executives I
+
+1687
+01:01:29,760 --> 01:01:31,119
+think like these expensive Executives
+
+1688
+01:01:31,119 --> 01:01:32,760
+they also don't like if you do that they
+
+1689
+01:01:32,760 --> 01:01:33,720
+kind of like
+
+1690
+01:01:33,720 --> 01:01:36,920
+blockly that was like well really yeah
+
+1691
+01:01:36,920 --> 01:01:38,240
+like they they really do kind of like
+
+1692
+01:01:38,240 --> 01:01:39,400
+block you because they're like well
+
+1693
+01:01:39,400 --> 01:01:40,760
+that's my job if you're doing that what
+
+1694
+01:01:40,760 --> 01:01:42,599
+am I supposed to do kind of thing right
+
+1695
+01:01:42,599 --> 01:01:44,480
+and you're too close to their [ __ ] and
+
+1696
+01:01:44,480 --> 01:01:46,160
+they don't like it yeah because then you
+
+1697
+01:01:46,160 --> 01:01:47,440
+will figure out that they're not good at
+
+1698
+01:01:47,440 --> 01:01:50,480
+what they do I honestly yeah no I think
+
+1699
+01:01:50,480 --> 01:01:51,799
+that's like that's definitely seems like
+
+1700
+01:01:51,799 --> 01:01:53,960
+a big superpower from from you guys is
+
+1701
+01:01:53,960 --> 01:01:56,400
+like you're just so close to the details
+
+1702
+01:01:56,400 --> 01:01:58,279
+exactly I think you need to have a very
+
+1703
+01:01:58,279 --> 01:02:00,599
+high level and then very low level is
+
+1704
+01:02:00,599 --> 01:02:02,400
+super important otherwise you cannot
+
+1705
+01:02:02,400 --> 01:02:05,039
+identify people bulling you so what's
+
+1706
+01:02:05,039 --> 01:02:07,799
+the version of very high level well high
+
+1707
+01:02:07,799 --> 01:02:09,200
+level you kind of you know oversee all
+
+1708
+01:02:09,200 --> 01:02:10,720
+the portfolio of products that you have
+
+1709
+01:02:10,720 --> 01:02:13,200
+and portfolio of countries uh just high
+
+1710
+01:02:13,200 --> 01:02:14,880
+level metrics okay things are going well
+
+1711
+01:02:14,880 --> 01:02:17,160
+not not well then if things are not
+
+1712
+01:02:17,160 --> 01:02:19,200
+going well on on numbers you just go
+
+1713
+01:02:19,200 --> 01:02:20,920
+down deep into details and you figure
+
+1714
+01:02:20,920 --> 01:02:22,279
+out problems okay is it on boarding
+
+1715
+01:02:22,279 --> 01:02:24,520
+problem is it like financial problem un
+
+1716
+01:02:24,520 --> 01:02:26,680
+economics or is it like product problem
+
+1717
+01:02:26,680 --> 01:02:29,720
+uh than just going on the level zero and
+
+1718
+01:02:29,720 --> 01:02:32,119
+then understanding uh what went wrong
+
+1719
+01:02:32,119 --> 01:02:33,920
+like usually 95% just you know wrong
+
+1720
+01:02:33,920 --> 01:02:36,119
+people doing the job yeah not detailed
+
+1721
+01:02:36,119 --> 01:02:38,160
+enough not uh not good enough what about
+
+1722
+01:02:38,160 --> 01:02:40,359
+competitors do you think about
+
+1723
+01:02:40,359 --> 01:02:43,640
+it uh no not really uh I mean to be
+
+1724
+01:02:43,640 --> 01:02:46,880
+honest Well I obviously watch them but
+
+1725
+01:02:46,880 --> 01:02:51,440
+uh like uh early on since I was a kid I
+
+1726
+01:02:51,440 --> 01:02:56,520
+uh uh my kind of at was always uh not
+
+1727
+01:02:56,520 --> 01:02:58,680
+worry about competitors but uh like
+
+1728
+01:02:58,680 --> 01:03:00,839
+every day what you do you just need to
+
+1729
+01:03:00,839 --> 01:03:04,119
+be at 100% right then even if you lose
+
+1730
+01:03:04,119 --> 01:03:05,720
+you know what you you've done everything
+
+1731
+01:03:05,720 --> 01:03:07,319
+right I mean it's a bad luck or you you
+
+1732
+01:03:07,319 --> 01:03:09,480
+are not not as good but as soon as you
+
+1733
+01:03:09,480 --> 01:03:11,279
+are not kind of
+
+1734
+01:03:11,279 --> 01:03:15,440
+100% then if competition wins you don't
+
+1735
+01:03:15,440 --> 01:03:17,599
+know they the one because they better or
+
+1736
+01:03:17,599 --> 01:03:19,319
+because I didn't put additional energy
+
+1737
+01:03:19,319 --> 01:03:21,160
+right so every day I want to be at 100%
+
+1738
+01:03:21,160 --> 01:03:24,000
+so I don't have regret in the future
+
+1739
+01:03:24,000 --> 01:03:25,839
+right that's my Approach like every day
+
+1740
+01:03:25,839 --> 01:03:28,839
+harm some is there any battles on
+
+1741
+01:03:28,839 --> 01:03:30,880
+revolute that you felt that you lost or
+
+1742
+01:03:30,880 --> 01:03:32,880
+you know of course many I mean like
+
+1743
+01:03:32,880 --> 01:03:34,359
+obviously with experience you realize
+
+1744
+01:03:34,359 --> 01:03:36,400
+that many things are I started went
+
+1745
+01:03:36,400 --> 01:03:39,000
+wrong I should have avoided it what uh
+
+1746
+01:03:39,000 --> 01:03:40,839
+what it tell me an example of one you
+
+1747
+01:03:40,839 --> 01:03:43,160
+remember reality we applied for banking
+
+1748
+01:03:43,160 --> 01:03:45,920
+license too late right uh because when
+
+1749
+01:03:45,920 --> 01:03:47,520
+you're a large organization it's much
+
+1750
+01:03:47,520 --> 01:03:48,960
+more difficult to to receive a banking
+
+1751
+01:03:48,960 --> 01:03:51,520
+license to what sorry it's much more
+
+1752
+01:03:51,520 --> 01:03:52,720
+difficult to receive a banking license
+
+1753
+01:03:52,720 --> 01:03:53,839
+when you have millions of customers
+
+1754
+01:03:53,839 --> 01:03:55,079
+rather than a new bank without any
+
+1755
+01:03:55,079 --> 01:03:57,240
+customers oh really yeah of course I
+
+1756
+01:03:57,240 --> 01:03:59,319
+mean in in the views of regulator you're
+
+1757
+01:03:59,319 --> 01:04:02,880
+much less risk risky if you don't have
+
+1758
+01:04:02,880 --> 01:04:06,880
+customers then going to certain uh yeah
+
+1759
+01:04:06,880 --> 01:04:08,760
+remember when we're doing expansion the
+
+1760
+01:04:08,760 --> 01:04:10,599
+brexit happened we need to have like a
+
+1761
+01:04:10,599 --> 01:04:13,440
+base for Europe went to Ireland and then
+
+1762
+01:04:13,440 --> 01:04:15,720
+we didn't check statistics of licenses
+
+1763
+01:04:15,720 --> 01:04:17,400
+they gave and then if you check
+
+1764
+01:04:17,400 --> 01:04:19,000
+statistics for the last 10 years they
+
+1765
+01:04:19,000 --> 01:04:21,079
+gave zero licenses well it was pretty
+
+1766
+01:04:21,079 --> 01:04:22,839
+stupid to expect to to get license in
+
+1767
+01:04:22,839 --> 01:04:24,640
+Ireland quickly but who decided you're
+
+1768
+01:04:24,640 --> 01:04:26,400
+going to go to Ireland or why
+
+1769
+01:04:26,400 --> 01:04:28,880
+some lawyers yeah yeah was like I was
+
+1770
+01:04:28,880 --> 01:04:30,440
+young and stupid right obviously now we
+
+1771
+01:04:30,440 --> 01:04:32,039
+always look at statistics of success
+
+1772
+01:04:32,039 --> 01:04:35,079
+right of number of Li supplied granted
+
+1773
+01:04:35,079 --> 01:04:37,079
+rejected before going to the country
+
+1774
+01:04:37,079 --> 01:04:38,640
+yeah so it was just like someone else
+
+1775
+01:04:38,640 --> 01:04:40,920
+that kind of you know looked at it and
+
+1776
+01:04:40,920 --> 01:04:42,640
+made a decision because I was always
+
+1777
+01:04:42,640 --> 01:04:45,039
+like very Pro Focus I was I really love
+
+1778
+01:04:45,039 --> 01:04:46,480
+you know design I really love you know
+
+1779
+01:04:46,480 --> 01:04:48,200
+visuals I really love you know
+
+1780
+01:04:48,200 --> 01:04:50,760
+perfection in the product and back then
+
+1781
+01:04:50,760 --> 01:04:52,279
+when I was younger and less experienced
+
+1782
+01:04:52,279 --> 01:04:54,880
+I was putting uninteresting subjects to
+
+1783
+01:04:54,880 --> 01:04:59,720
+someone else like legal or compliance uh
+
+1784
+01:04:59,720 --> 01:05:02,520
+HR as well but then I quickly hit the
+
+1785
+01:05:02,520 --> 01:05:06,279
+wall uh with these areas so I kind of
+
+1786
+01:05:06,279 --> 01:05:09,520
+starting kind of managing myself I
+
+1787
+01:05:09,520 --> 01:05:12,720
+learned at all but I just hate doing it
+
+1788
+01:05:12,720 --> 01:05:14,839
+but I mean no one could so I had to do
+
+1789
+01:05:14,839 --> 01:05:16,640
+it yeah you know it's interesting as you
+
+1790
+01:05:16,640 --> 01:05:19,520
+describe revolute um in a very positive
+
+1791
+01:05:19,520 --> 01:05:22,400
+way it reminds me a lot of the kind of
+
+1792
+01:05:22,400 --> 01:05:24,920
+like Chinese companies actually you know
+
+1793
+01:05:24,920 --> 01:05:26,200
+yeah because like
+
+1794
+01:05:26,200 --> 01:05:27,640
+you know building a lot of software
+
+1795
+01:05:27,640 --> 01:05:29,960
+yourself you know operating like very
+
+1796
+01:05:29,960 --> 01:05:31,480
+aggressively you know working really
+
+1797
+01:05:31,480 --> 01:05:33,599
+hard having systems for everything you
+
+1798
+01:05:33,599 --> 01:05:35,279
+know at least when I visit China no have
+
+1799
+01:05:35,279 --> 01:05:37,400
+you ever uh visited the Chinese compan
+
+1800
+01:05:37,400 --> 01:05:39,000
+been to China no it's it's an
+
+1801
+01:05:39,000 --> 01:05:41,160
+interesting trip it's like uh it reminds
+
+1802
+01:05:41,160 --> 01:05:42,480
+me a lot of stuff you're saying as
+
+1803
+01:05:42,480 --> 01:05:44,119
+things that I've kind of like seen there
+
+1804
+01:05:44,119 --> 01:05:46,640
+in a very positive way like I think they
+
+1805
+01:05:46,640 --> 01:05:48,359
+you've obviously done an unbelievable
+
+1806
+01:05:48,359 --> 01:05:50,119
+job you know I think I think it's very
+
+1807
+01:05:50,119 --> 01:05:53,319
+important to uh look system systemically
+
+1808
+01:05:53,319 --> 01:05:55,480
+at things right yeah yeah more than like
+
+1809
+01:05:55,480 --> 01:05:57,720
+that you know us companies I feel you
+
+1810
+01:05:57,720 --> 01:05:59,000
+feel a lot more efficient and
+
+1811
+01:05:59,000 --> 01:06:01,799
+disciplined than most us companies yeah
+
+1812
+01:06:01,799 --> 01:06:04,640
+us is a large market right and the like
+
+1813
+01:06:04,640 --> 01:06:06,960
+almost unlimited Capital as well as you
+
+1814
+01:06:06,960 --> 01:06:08,599
+can raise so if you show traction
+
+1815
+01:06:08,599 --> 01:06:10,240
+product Market feed okay that throw it
+
+1816
+01:06:10,240 --> 01:06:12,960
+your infinite amount of money right and
+
+1817
+01:06:12,960 --> 01:06:15,559
+then you can afford not to be efficient
+
+1818
+01:06:15,559 --> 01:06:17,039
+obviously as as a company scales it
+
+1819
+01:06:17,039 --> 01:06:19,559
+become grow up and you know they ask for
+
+1820
+01:06:19,559 --> 01:06:21,760
+profits then a lot of companies St
+
+1821
+01:06:21,760 --> 01:06:23,319
+cutting people cutting costs
+
+1822
+01:06:23,319 --> 01:06:25,799
+renegotiating vendors uh we didn't have
+
+1823
+01:06:25,799 --> 01:06:28,119
+this luxury uh at all just because you
+
+1824
+01:06:28,119 --> 01:06:29,920
+know fundraising is much difficult in
+
+1825
+01:06:29,920 --> 01:06:32,400
+Europe is there what what is the moment
+
+1826
+01:06:32,400 --> 01:06:34,119
+of Revol that you remember that like was
+
+1827
+01:06:34,119 --> 01:06:36,359
+the hardest for
+
+1828
+01:06:36,359 --> 01:06:38,760
+you like a lot of negative media in the
+
+1829
+01:06:38,760 --> 01:06:41,079
+beginning right uh was was pretty hot
+
+1830
+01:06:41,079 --> 01:06:44,960
+because there was really unfair uh and
+
+1831
+01:06:44,960 --> 01:06:48,720
+uh uh dependencies when you start when
+
+1832
+01:06:48,720 --> 01:06:51,079
+you're not a bank uh you on issue bank
+
+1833
+01:06:51,079 --> 01:06:52,839
+and proc and so on and they so better
+
+1834
+01:06:52,839 --> 01:06:55,079
+what they do you know for me like I'm
+
+1835
+01:06:55,079 --> 01:06:57,200
+curious thoughts on this but like one of
+
+1836
+01:06:57,200 --> 01:07:00,480
+the really weird moments was like the
+
+1837
+01:07:00,480 --> 01:07:02,920
+Silicon Valley Bank blow up yes it made
+
+1838
+01:07:02,920 --> 01:07:04,760
+me think about FC and financial service
+
+1839
+01:07:04,760 --> 01:07:07,640
+is that like that was a 60-year-old plus
+
+1840
+01:07:07,640 --> 01:07:10,520
+institution they just like evaporated
+
+1841
+01:07:10,520 --> 01:07:13,559
+you know do you ever feel like scared
+
+1842
+01:07:13,559 --> 01:07:15,960
+about yeah also because I I I came
+
+1843
+01:07:15,960 --> 01:07:17,079
+through you know lion Brothers
+
+1844
+01:07:17,079 --> 01:07:19,920
+experience for me yeah that was your
+
+1845
+01:07:19,920 --> 01:07:23,400
+version of it for me I I had this U kind
+
+1846
+01:07:23,400 --> 01:07:27,359
+of SK uh scary of speculation right
+
+1847
+01:07:27,359 --> 01:07:30,720
+because I mean reason Banks uh die just
+
+1848
+01:07:30,720 --> 01:07:33,000
+not because uh they have you know bad
+
+1849
+01:07:33,000 --> 01:07:34,640
+product you know competition drives them
+
+1850
+01:07:34,640 --> 01:07:38,079
+out the market Banks blow up right and
+
+1851
+01:07:38,079 --> 01:07:41,680
+uh for me because of this I'm always
+
+1852
+01:07:41,680 --> 01:07:44,640
+afraid of kind of gambling speculation I
+
+1853
+01:07:44,640 --> 01:07:46,559
+just don't do it like full stop right I
+
+1854
+01:07:46,559 --> 01:07:49,839
+want guaranteed Revenue not like you buy
+
+1855
+01:07:49,839 --> 01:07:51,640
+something it goes up you sell it goes up
+
+1856
+01:07:51,640 --> 01:07:53,359
+goes down right like yeah I just don't
+
+1857
+01:07:53,359 --> 01:07:56,079
+allow in in in our organization any kind
+
+1858
+01:07:56,079 --> 01:07:59,319
+of uh gambling type of businesses right
+
+1859
+01:07:59,319 --> 01:08:00,720
+and what we see at a lot of banks there
+
+1860
+01:08:00,720 --> 01:08:03,000
+is Treasury Department and what they do
+
+1861
+01:08:03,000 --> 01:08:05,640
+effec they invest they call it invest
+
+1862
+01:08:05,640 --> 01:08:07,279
+customer money into financial
+
+1863
+01:08:07,279 --> 01:08:08,760
+instruments yeah that's in my opinion
+
+1864
+01:08:08,760 --> 01:08:10,880
+how you blow up right yeah some there is
+
+1865
+01:08:10,880 --> 01:08:13,160
+misprice you know something happens C
+
+1866
+01:08:13,160 --> 01:08:16,080
+goes that some hged so I just don't
+
+1867
+01:08:16,080 --> 01:08:18,000
+allow any kind of part of the business
+
+1868
+01:08:18,000 --> 01:08:21,080
+to speculate for me we want to be pure
+
+1869
+01:08:21,080 --> 01:08:23,440
+kind of you know commission based
+
+1870
+01:08:23,440 --> 01:08:26,880
+business um but just grows as a machine
+
+1871
+01:08:26,880 --> 01:08:28,520
+right it doesn't have you know downturns
+
+1872
+01:08:28,520 --> 01:08:30,120
+up turns now it's like always makes
+
+1873
+01:08:30,120 --> 01:08:32,239
+money yeah totally tot yeah and it's
+
+1874
+01:08:32,239 --> 01:08:33,359
+it's interesting because like you know
+
+1875
+01:08:33,359 --> 01:08:36,520
+CB was like treasury security right that
+
+1876
+01:08:36,520 --> 01:08:38,600
+kind of blew them up um it wasn't even
+
+1877
+01:08:38,600 --> 01:08:41,080
+that they were buying like you know
+
+1878
+01:08:41,080 --> 01:08:45,359
+options on uh no it's it's D1 risk right
+
+1879
+01:08:45,359 --> 01:08:47,600
+I if if they to borrow for customers and
+
+1880
+01:08:47,600 --> 01:08:50,400
+then long-term bonds y it's duration
+
+1881
+01:08:50,400 --> 01:08:52,359
+yeah duration yeah yeah I know but for
+
+1882
+01:08:52,359 --> 01:08:53,799
+me it was like very I maybe for you it's
+
+1883
+01:08:53,799 --> 01:08:55,839
+similar to the Leman brothers that you
+
+1884
+01:08:55,839 --> 01:08:57,359
+know such an institution can just like
+
+1885
+01:08:57,359 --> 01:08:59,359
+blow up you know it's it's crazy to
+
+1886
+01:08:59,359 --> 01:09:03,000
+think about it and and what do you think
+
+1887
+01:09:03,000 --> 01:09:06,480
+like you know looking forward right like
+
+1888
+01:09:06,480 --> 01:09:08,400
+you've been in building rol for 10 years
+
+1889
+01:09:08,400 --> 01:09:10,839
+now yeah what do you think is going to
+
+1890
+01:09:10,839 --> 01:09:13,199
+be different in the next 10 years I
+
+1891
+01:09:13,199 --> 01:09:14,839
+think every one or two years are so
+
+1892
+01:09:14,839 --> 01:09:17,199
+different right uh I think it's super
+
+1893
+01:09:17,199 --> 01:09:18,159
+important
+
+1894
+01:09:18,159 --> 01:09:23,440
+to to always be in uh in business right
+
+1895
+01:09:23,440 --> 01:09:24,560
+because you see all these things
+
+1896
+01:09:24,560 --> 01:09:26,279
+happening like you know
+
+1897
+01:09:26,279 --> 01:09:30,080
+before it was cryp now was ai ai now
+
+1898
+01:09:30,080 --> 01:09:33,520
+it's LM which is a really big thing and
+
+1899
+01:09:33,520 --> 01:09:36,480
+you always need to of dive deep and
+
+1900
+01:09:36,480 --> 01:09:37,440
+understand where you can apply to your
+
+1901
+01:09:37,440 --> 01:09:40,120
+business I think it's it's very valuable
+
+1902
+01:09:40,120 --> 01:09:41,560
+what what is that version for you guys
+
+1903
+01:09:41,560 --> 01:09:43,960
+in in R what what is LM going to do for
+
+1904
+01:09:43,960 --> 01:09:45,719
+you just we we again you know build
+
+1905
+01:09:45,719 --> 01:09:48,560
+almost everything in house and uh just
+
+1906
+01:09:48,560 --> 01:09:50,199
+ensuring we have infastructure platform
+
+1907
+01:09:50,199 --> 01:09:52,600
+to rolling out llms for all the use
+
+1908
+01:09:52,600 --> 01:09:55,440
+cases that we have and the same thing
+
+1909
+01:09:55,440 --> 01:09:57,440
+for models as well like machine Lear
+
+1910
+01:09:57,440 --> 01:09:59,719
+models so just like finding the you know
+
+1911
+01:09:59,719 --> 01:10:01,159
+is it mostly cost cutting you think
+
+1912
+01:10:01,159 --> 01:10:02,480
+that's going to be the
+
+1913
+01:10:02,480 --> 01:10:04,159
+applied is there anything customer
+
+1914
+01:10:04,159 --> 01:10:06,679
+facing in in our well customer facing as
+
+1915
+01:10:06,679 --> 01:10:09,239
+well uh but we are very focused on kind
+
+1916
+01:10:09,239 --> 01:10:11,760
+of improving all these cor cases process
+
+1917
+01:10:11,760 --> 01:10:13,760
+that are served by people so for us is
+
+1918
+01:10:13,760 --> 01:10:16,320
+very important to have them automated
+
+1919
+01:10:16,320 --> 01:10:18,280
+and you know you you started a fund a
+
+1920
+01:10:18,280 --> 01:10:20,040
+couple years ago right yeah yeah why why
+
+1921
+01:10:20,040 --> 01:10:21,199
+did you do
+
+1922
+01:10:21,199 --> 01:10:25,360
+that uh to be honest I was U very angry
+
+1923
+01:10:25,360 --> 01:10:28,960
+with certain investors I had and uh I
+
+1924
+01:10:28,960 --> 01:10:31,719
+don't remember the reason
+
+1925
+01:10:31,719 --> 01:10:34,800
+uh don't remember EXA exactly the reason
+
+1926
+01:10:34,800 --> 01:10:37,679
+but I thought you know what like why I
+
+1927
+01:10:37,679 --> 01:10:40,880
+so dependent on you right and why don't
+
+1928
+01:10:40,880 --> 01:10:42,920
+why why don't like compete with you
+
+1929
+01:10:42,920 --> 01:10:45,600
+that's how it started yeah interesting
+
+1930
+01:10:45,600 --> 01:10:46,760
+do what what do you feel towards
+
+1931
+01:10:46,760 --> 01:10:48,679
+investors today of
+
+1932
+01:10:48,679 --> 01:10:51,080
+Revue look I mean they they have
+
+1933
+01:10:51,080 --> 01:10:53,800
+business to make money on Founders right
+
+1934
+01:10:53,800 --> 01:10:58,159
+uh and uh yeah sometimes uh obviously as
+
+1935
+01:10:58,159 --> 01:11:00,000
+a Founder right I sometimes you feel
+
+1936
+01:11:00,000 --> 01:11:01,760
+there is you know a lot of free right
+
+1937
+01:11:01,760 --> 01:11:04,960
+yeah what I do uh but I mean it is how
+
+1938
+01:11:04,960 --> 01:11:06,760
+the world works but you think as you
+
+1939
+01:11:06,760 --> 01:11:08,280
+became an investor you have more empathy
+
+1940
+01:11:08,280 --> 01:11:12,400
+towards them to vs yeah um or less
+
+1941
+01:11:12,400 --> 01:11:14,560
+you're kind of like oh no yeah actually
+
+1942
+01:11:14,560 --> 01:11:16,159
+no just because I'm doing it in a very
+
+1943
+01:11:16,159 --> 01:11:19,560
+different way right and uh for me it's
+
+1944
+01:11:19,560 --> 01:11:21,360
+more like a statistical investment
+
+1945
+01:11:21,360 --> 01:11:23,440
+rather than what they do looking the I
+
+1946
+01:11:23,440 --> 01:11:26,400
+of f okay is a good F or not is the good
+
+1947
+01:11:26,400 --> 01:11:28,560
+business model or not so for for me it's
+
+1948
+01:11:28,560 --> 01:11:30,880
+rather model driven than human but
+
+1949
+01:11:30,880 --> 01:11:32,400
+there's a lot of like the you know after
+
+1950
+01:11:32,400 --> 01:11:33,960
+making the investment decision you know
+
+1951
+01:11:33,960 --> 01:11:36,480
+how you deal with the company
+
+1952
+01:11:36,480 --> 01:11:39,080
+right yeah for me to be honest you I
+
+1953
+01:11:39,080 --> 01:11:41,280
+think great Founders uh they just don't
+
+1954
+01:11:41,280 --> 01:11:44,840
+need they just don't need you help right
+
+1955
+01:11:44,840 --> 01:11:46,639
+uh it's
+
+1956
+01:11:46,639 --> 01:11:49,440
+uh if someone needs a lot of help I like
+
+1957
+01:11:49,440 --> 01:11:50,800
+the same in business right the same with
+
+1958
+01:11:50,800 --> 01:11:53,400
+my direct reps if if you want selfir
+
+1959
+01:11:53,400 --> 01:11:55,800
+people yeah if if they need my help a
+
+1960
+01:11:55,800 --> 01:11:57,199
+lot I mean they the wrong people right
+
+1961
+01:11:57,199 --> 01:12:00,080
+and for me just easy to write it off so
+
+1962
+01:12:00,080 --> 01:12:03,199
+do you think that Founders should
+
+1963
+01:12:03,199 --> 01:12:05,320
+maximize valuation in every round as
+
+1964
+01:12:05,320 --> 01:12:07,560
+much as possible given you know doesn't
+
+1965
+01:12:07,560 --> 01:12:10,520
+Nothing Else Matters pros and cons right
+
+1966
+01:12:10,520 --> 01:12:13,719
+so if maximizing valuation uh distracts
+
+1967
+01:12:13,719 --> 01:12:15,560
+you from building business and then if
+
+1968
+01:12:15,560 --> 01:12:17,120
+you're running out of money then
+
+1969
+01:12:17,120 --> 01:12:21,480
+probably not I think buy and LGE I would
+
+1970
+01:12:21,480 --> 01:12:24,480
+say you need to maximize the valuation
+
+1971
+01:12:24,480 --> 01:12:25,840
+you need to maximize
+
+1972
+01:12:25,840 --> 01:12:28,719
+uh brand recognition by bringing top
+
+1973
+01:12:28,719 --> 01:12:31,280
+ties why why is that important you
+
+1974
+01:12:31,280 --> 01:12:34,159
+think uh I think it is important it's a
+
+1975
+01:12:34,159 --> 01:12:35,679
+good early signal so it allows actually
+
+1976
+01:12:35,679 --> 01:12:37,560
+to raise you to raise more money in the
+
+1977
+01:12:37,560 --> 01:12:39,560
+future so I think it is important so
+
+1978
+01:12:39,560 --> 01:12:40,960
+brand I think
+
+1979
+01:12:40,960 --> 01:12:43,080
+matters uh other than there is like
+
+1980
+01:12:43,080 --> 01:12:45,520
+function ofation valuation makes sense
+
+1981
+01:12:45,520 --> 01:12:47,360
+so given it's a top tier youc optimized
+
+1982
+01:12:47,360 --> 01:12:49,080
+valuation kind of thing yeah just make
+
+1983
+01:12:49,080 --> 01:12:50,880
+sure they compete with each other and
+
+1984
+01:12:50,880 --> 01:12:54,040
+has any ofc ever [ __ ] you yeah yeah
+
+1985
+01:12:54,040 --> 01:12:56,920
+quite quite a few times really how
+
+1986
+01:12:56,920 --> 01:13:01,639
+come uh well many times right I
+
+1987
+01:13:01,639 --> 01:13:04,600
+remember once I had
+
+1988
+01:13:04,600 --> 01:13:07,000
+their fundraising done we send a ter
+
+1989
+01:13:07,000 --> 01:13:09,239
+shet and then uh next day S&P dropped
+
+1990
+01:13:09,239 --> 01:13:12,040
+like 10 10 10% it was like December
+
+1991
+01:13:12,040 --> 01:13:14,120
+close to Christmas and then uh the guy
+
+1992
+01:13:14,120 --> 01:13:15,560
+just you know with Drew ter [ __ ] I
+
+1993
+01:13:15,560 --> 01:13:17,360
+actually remember gave me like you know
+
+1994
+01:13:17,360 --> 01:13:19,840
+much lower valuation yeah did that that
+
+1995
+01:13:19,840 --> 01:13:21,679
+motivate you or was it just annoying
+
+1996
+01:13:21,679 --> 01:13:23,560
+you're like oh [ __ ] I want to no
+
+1997
+01:13:23,560 --> 01:13:26,960
+obviously like for me uh
+
+1998
+01:13:26,960 --> 01:13:29,440
+negative for emotions also kind of you
+
+1999
+01:13:29,440 --> 01:13:32,120
+know uh you can use them as additional
+
+2000
+01:13:32,120 --> 01:13:36,639
+energy yeah to to get done yeah yeah
+
+2001
+01:13:36,639 --> 01:13:38,440
+interesting like some people they they
+
+2002
+01:13:38,440 --> 01:13:40,000
+have this negative emotion they slow
+
+2003
+01:13:40,000 --> 01:13:43,320
+them down for me anger actually speds me
+
+2004
+01:13:43,320 --> 01:13:46,080
+up yeah I'm like a war type person
+
+2005
+01:13:46,080 --> 01:13:48,360
+rather war time yeah it's like you get
+
+2006
+01:13:48,360 --> 01:13:49,960
+angry you're just work harder and
+
+2007
+01:13:49,960 --> 01:13:52,120
+exactly yeah just additional stimulus
+
+2008
+01:13:52,120 --> 01:13:54,400
+obviously you're hyper successful right
+
+2009
+01:13:54,400 --> 01:13:56,239
+do you think like you know kids that
+
+2010
+01:13:56,239 --> 01:13:58,159
+have wealthy parents that don't have the
+
+2011
+01:13:58,159 --> 01:13:59,760
+necessity is just harder exactly yeah
+
+2012
+01:13:59,760 --> 01:14:00,960
+and I think you know every generation
+
+2013
+01:14:00,960 --> 01:14:03,840
+they R and R yeah yeah yeah that's why
+
+2014
+01:14:03,840 --> 01:14:06,000
+you look at you know wealthy
+
+2015
+01:14:06,000 --> 01:14:09,000
+societies it just goes down right I mean
+
+2016
+01:14:09,000 --> 01:14:11,679
+when one Society was you know poor there
+
+2017
+01:14:11,679 --> 01:14:13,080
+were some great people who build
+
+2018
+01:14:13,080 --> 01:14:15,679
+everything you know yeah made businesses
+
+2019
+01:14:15,679 --> 01:14:18,000
+make made money and then every single
+
+2020
+01:14:18,000 --> 01:14:19,760
+generation who don't have necessity
+
+2021
+01:14:19,760 --> 01:14:21,679
+right it gets worse it gets worse worse
+
+2022
+01:14:21,679 --> 01:14:23,920
+worse until they blow up Society becomes
+
+2023
+01:14:23,920 --> 01:14:25,960
+poor and then St again that's why we see
+
+2024
+01:14:25,960 --> 01:14:27,679
+like Cycles everywhere and they start
+
+2025
+01:14:27,679 --> 01:14:29,880
+you know when societies have too many
+
+2026
+01:14:29,880 --> 01:14:31,199
+they don't have enough problems they
+
+2027
+01:14:31,199 --> 01:14:32,800
+start caring about like micro problems
+
+2028
+01:14:32,800 --> 01:14:34,400
+you know they are not that big problems
+
+2029
+01:14:34,400 --> 01:14:35,679
+yeah exactly real what happens in the
+
+2030
+01:14:35,679 --> 01:14:37,520
+majority of soci because it's democracy
+
+2031
+01:14:37,520 --> 01:14:38,800
+right so you have you know each new
+
+2032
+01:14:38,800 --> 01:14:42,400
+generation is a bit uh kind of is a bit
+
+2033
+01:14:42,400 --> 01:14:46,080
+more entitled yeah right so they vote
+
+2034
+01:14:46,080 --> 01:14:49,199
+for politicians who give it to them and
+
+2035
+01:14:49,199 --> 01:14:52,360
+politicians are motivated right by
+
+2036
+01:14:52,360 --> 01:14:55,080
+promising things wrong things to be
+
+2037
+01:14:55,080 --> 01:14:57,400
+people so as the result we see kind of
+
+2038
+01:14:57,400 --> 01:14:58,840
+you know politicians getting more and
+
+2039
+01:14:58,840 --> 01:15:00,960
+more and more each generation becomes
+
+2040
+01:15:00,960 --> 01:15:03,639
+you know worse worse worser and then
+
+2041
+01:15:03,639 --> 01:15:05,920
+things collapse then starts over again
+
+2042
+01:15:05,920 --> 01:15:07,639
+you know it seems that Europe would fall
+
+2043
+01:15:07,639 --> 01:15:10,199
+into this uh into this trap but seems so
+
+2044
+01:15:10,199 --> 01:15:11,520
+yeah yeah but at the same time you
+
+2045
+01:15:11,520 --> 01:15:13,320
+managed to build like a massive business
+
+2046
+01:15:13,320 --> 01:15:15,920
+in Europe right like why do you think
+
+2047
+01:15:15,920 --> 01:15:18,120
+you think it's just like lack of good
+
+2048
+01:15:18,120 --> 01:15:20,239
+people like you that Europe hasn't have
+
+2049
+01:15:20,239 --> 01:15:22,080
+great outcomes you know in comparison to
+
+2050
+01:15:22,080 --> 01:15:24,000
+other places or or no there's something
+
+2051
+01:15:24,000 --> 01:15:25,840
+more systematic about it
+
+2052
+01:15:25,840 --> 01:15:26,800
+well first of all Europe is a
+
+2053
+01:15:26,800 --> 01:15:28,880
+combination of many countries many
+
+2054
+01:15:28,880 --> 01:15:31,000
+languages right different regulat
+
+2055
+01:15:31,000 --> 01:15:33,040
+regimes uh this number one is very
+
+2056
+01:15:33,040 --> 01:15:35,280
+fragmented it's not like us he launched
+
+2057
+01:15:35,280 --> 01:15:37,360
+business and then you sell it to like
+
+2058
+01:15:37,360 --> 01:15:40,159
+400 million people yeah in Europe you
+
+2059
+01:15:40,159 --> 01:15:41,520
+still need to go country by country
+
+2060
+01:15:41,520 --> 01:15:44,800
+that's number one uh number two uh
+
+2061
+01:15:44,800 --> 01:15:47,199
+because I think Europe is uh further
+
+2062
+01:15:47,199 --> 01:15:49,679
+away in this cycle when because first
+
+2063
+01:15:49,679 --> 01:15:52,600
+like Europe became Rich us became rich
+
+2064
+01:15:52,600 --> 01:15:55,120
+now Europe BEC You Know poor yeah and
+
+2065
+01:15:55,120 --> 01:15:57,880
+the so it's in the cycle when people are
+
+2066
+01:15:57,880 --> 01:16:00,840
+probably more entitled compared to us so
+
+2067
+01:16:00,840 --> 01:16:03,280
+they receive probably more better job
+
+2068
+01:16:03,280 --> 01:16:07,920
+Securities because of regulations uh so
+
+2069
+01:16:07,920 --> 01:16:09,120
+they're kind of you know lower in the
+
+2070
+01:16:09,120 --> 01:16:13,320
+cycle compared to us and as a result uh
+
+2071
+01:16:13,320 --> 01:16:15,280
+it just harder to to build a large
+
+2072
+01:16:15,280 --> 01:16:18,239
+company right yeah yeah and but you seem
+
+2073
+01:16:18,239 --> 01:16:21,840
+to be able to figure that out right like
+
+2074
+01:16:21,840 --> 01:16:23,600
+yeah good good interview process because
+
+2075
+01:16:23,600 --> 01:16:25,800
+ultimately in the when there are 400
+
+2076
+01:16:25,800 --> 01:16:27,400
+million people you can always fight you
+
+2077
+01:16:27,400 --> 01:16:29,040
+know very good ones like if we're
+
+2078
+01:16:29,040 --> 01:16:31,880
+talking about averages right if if High
+
+2079
+01:16:31,880 --> 01:16:33,480
+base on averages then yes probably a
+
+2080
+01:16:33,480 --> 01:16:35,679
+disadvantage compe yes but if you target
+
+2081
+01:16:35,679 --> 01:16:37,440
+like you know to 1% I think you know top
+
+2082
+01:16:37,440 --> 01:16:39,480
+1% of people everywhere they they're
+
+2083
+01:16:39,480 --> 01:16:41,440
+super good but still like I saying like
+
+2084
+01:16:41,440 --> 01:16:43,800
+top 1% is amazing in Europe 1% like
+
+2085
+01:16:43,800 --> 01:16:45,880
+there's just not a lot of big outcomes
+
+2086
+01:16:45,880 --> 01:16:48,400
+in Europe in comparison to us and China
+
+2087
+01:16:48,400 --> 01:16:50,880
+for example right um even with the top
+
+2088
+01:16:50,880 --> 01:16:52,880
+1% and I think what you're saying about
+
+2089
+01:16:52,880 --> 01:16:54,159
+the different countries is probably
+
+2090
+01:16:54,159 --> 01:16:56,280
+seems to me to be huge factor that like
+
+2091
+01:16:56,280 --> 01:16:59,360
+it's just so hard to do everything a
+
+2092
+01:16:59,360 --> 01:17:01,440
+cultural thing as well right because
+
+2093
+01:17:01,440 --> 01:17:02,880
+Society is like you a bit further away
+
+2094
+01:17:02,880 --> 01:17:04,880
+in the curve people are more kind of you
+
+2095
+01:17:04,880 --> 01:17:08,120
+know protected entitled and the value
+
+2096
+01:17:08,120 --> 01:17:10,400
+the work life balance much more compared
+
+2097
+01:17:10,400 --> 01:17:12,600
+to us or China as a result you just
+
+2098
+01:17:12,600 --> 01:17:14,520
+don't have people working hard enough to
+
+2099
+01:17:14,520 --> 01:17:16,040
+cheve success well that's another thing
+
+2100
+01:17:16,040 --> 01:17:18,120
+you have a lot of people in in Russia
+
+2101
+01:17:18,120 --> 01:17:20,400
+right uh no we used to have like 200
+
+2102
+01:17:20,400 --> 01:17:23,560
+people in Russia but then uh we uh
+
+2103
+01:17:23,560 --> 01:17:26,320
+transfered them to UK I thinkon as well
+
+2104
+01:17:26,320 --> 01:17:29,239
+after the war yeah yeah yeah um but like
+
+2105
+01:17:29,239 --> 01:17:30,719
+do you have do you feel that like you
+
+2106
+01:17:30,719 --> 01:17:32,679
+can hire great people in Europe or you
+
+2107
+01:17:32,679 --> 01:17:34,120
+hire just people elsewhere and they kind
+
+2108
+01:17:34,120 --> 01:17:35,920
+of build products for Europe we we hire
+
+2109
+01:17:35,920 --> 01:17:37,960
+people everywhere right within certain
+
+2110
+01:17:37,960 --> 01:17:41,719
+time zones yeah uh like we have so many
+
+2111
+01:17:41,719 --> 01:17:43,480
+kind of different people makes sense so
+
+2112
+01:17:43,480 --> 01:17:44,480
+like you kind of like I'm just going to
+
+2113
+01:17:44,480 --> 01:17:46,120
+find the best hardworking people in
+
+2114
+01:17:46,120 --> 01:17:47,840
+every country yeah it depends on the
+
+2115
+01:17:47,840 --> 01:17:50,040
+speciality right so for each speciality
+
+2116
+01:17:50,040 --> 01:17:51,520
+we have a Playbook where we Define which
+
+2117
+01:17:51,520 --> 01:17:52,920
+companies we hiring from which countries
+
+2118
+01:17:52,920 --> 01:17:55,159
+we hiring from cuz on the experience no
+
+2119
+01:17:55,159 --> 01:17:56,960
+that you know this particular companies
+
+2120
+01:17:56,960 --> 01:17:59,480
+for this particular speciality people
+
+2121
+01:17:59,480 --> 01:18:01,199
+are good what's your remote kind of
+
+2122
+01:18:01,199 --> 01:18:03,239
+situation today like we can work
+
+2123
+01:18:03,239 --> 01:18:04,800
+remotely can work in the office so we
+
+2124
+01:18:04,800 --> 01:18:06,360
+don't care as soon as you kind of you
+
+2125
+01:18:06,360 --> 01:18:09,120
+know KPS yeah yeah yeah yeah was that
+
+2126
+01:18:09,120 --> 01:18:12,000
+the same pre-co no no no like Co
+
+2127
+01:18:12,000 --> 01:18:14,960
+completely change how work yeah yeah and
+
+2128
+01:18:14,960 --> 01:18:16,800
+what do you think you like you you're
+
+2129
+01:18:16,800 --> 01:18:18,639
+bad
+
+2130
+01:18:18,639 --> 01:18:22,120
+at uh I bet probably social interactions
+
+2131
+01:18:22,120 --> 01:18:24,360
+social interactions interesting how does
+
+2132
+01:18:24,360 --> 01:18:26,639
+that manifest
+
+2133
+01:18:26,639 --> 01:18:28,639
+uh I mean to be honest I got bought very
+
+2134
+01:18:28,639 --> 01:18:31,440
+quickly right uh when uh chat is not
+
+2135
+01:18:31,440 --> 01:18:34,199
+deep enough and uh for me I just you
+
+2136
+01:18:34,199 --> 01:18:37,719
+know hate to waste time yeah and uh yeah
+
+2137
+01:18:37,719 --> 01:18:39,560
+so when interaction is not meaningful
+
+2138
+01:18:39,560 --> 01:18:41,000
+you know I just you know get both very
+
+2139
+01:18:41,000 --> 01:18:43,440
+very quickly because I'm so direct I I
+
+2140
+01:18:43,440 --> 01:18:45,480
+don't even bother to pretend and when
+
+2141
+01:18:45,480 --> 01:18:47,360
+does that hurt you like when is that
+
+2142
+01:18:47,360 --> 01:18:49,159
+negative for you I mean it's always
+
+2143
+01:18:49,159 --> 01:18:50,440
+negative right because I mean sometimes
+
+2144
+01:18:50,440 --> 01:18:52,480
+people think that you're are too cold or
+
+2145
+01:18:52,480 --> 01:18:55,040
+just you know not interested in them
+
+2146
+01:18:55,040 --> 01:18:57,400
+yeah and for me I just uh a lot of times
+
+2147
+01:18:57,400 --> 01:18:59,600
+it's
+
+2148
+01:18:59,719 --> 01:19:01,840
+true but when you are interested for me
+
+2149
+01:19:01,840 --> 01:19:05,239
+just you know so busy that like I really
+
+2150
+01:19:05,239 --> 01:19:06,840
+kind of you know try to save every
+
+2151
+01:19:06,840 --> 01:19:08,760
+minute right yeah yeah you're just like
+
+2152
+01:19:08,760 --> 01:19:10,760
+so efficient with your time and and
+
+2153
+01:19:10,760 --> 01:19:13,520
+dedicated cool well that's a it's it's a
+
+2154
+01:19:13,520 --> 01:19:15,800
+good note to end um on the on the
+
+2155
+01:19:15,800 --> 01:19:18,199
+podcast but um I really appreciate you
+
+2156
+01:19:18,199 --> 01:19:20,239
+doing this I thought it was uh I got to
+
+2157
+01:19:20,239 --> 01:19:21,719
+know you know we know each other for for
+
+2158
+01:19:21,719 --> 01:19:22,920
+a while but I feel I got to know you a
+
+2159
+01:19:22,920 --> 01:19:24,719
+lot better after this so I appreciate
+
+2160
+01:19:24,719 --> 01:19:25,800
+appreciate you during the time and I
+
+2161
+01:19:25,800 --> 01:19:27,639
+feel everyone will will know you a lot
+
+2162
+01:19:27,639 --> 01:19:30,040
+better as well cool aome thank you thank
+
+2163
+01:19:30,040 --> 01:19:31,280
+you so
+
+2164
+01:19:31,280 --> 01:19:33,639
+much thanks to our friends at Atomic
+
+2165
+01:19:33,639 --> 01:19:35,120
+growth for helping with production and
+
+2166
+01:19:35,120 --> 01:19:38,120
+distribution

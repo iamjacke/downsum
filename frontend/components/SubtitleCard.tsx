@@ -1,20 +1,215 @@
-import { useState } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { Button } from "./ui/button";
-import { Clipboard, FileText, Trash } from "lucide-react";
-import { SubtitleData } from "@/types";
+import { BrainCircuit, FileType2, FileText, Trash } from "lucide-react";
+import { SubtitleData, SubtitleStatus } from "@/types";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import { API_HOST } from "@/constants";
 
-type Props = {
-  video: SubtitleData;
-  onOpen: (video: SubtitleData, format: "txt" | "srt") => void;
-  onDelete: (id: string) => void;
+// ========================
+// ПОЛЛИНГ СТАТУСА
+// ========================
+type UseSubtitleStatusPollingProps = {
+  videoId: string;
+  status: string;
+  onStatusUpdate: (
+    status: SubtitleStatus,
+    data?: Partial<SubtitleData>
+  ) => void;
+  pollInterval?: number;
+  timeoutMs?: number;
+  maxFails?: number;
 };
 
-export const SubtitleCard = ({ video, onOpen, onDelete }: Props) => {
+export function useSubtitleStatusPolling({
+  videoId,
+  status,
+  onStatusUpdate,
+  pollInterval = 2000,
+  timeoutMs = 45000,
+  maxFails = 50,
+}: UseSubtitleStatusPollingProps) {
+  const failCount = useRef(0);
+  const stopped = useRef(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const timeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const iterationCount = useRef(0);
+  const repeatedCount = useRef(0);
+  const lastStatus = useRef<string | null>(null);
+  const maxIterations = Math.ceil(timeoutMs / pollInterval);
+  const maxRepeats = 5;
+
+  useEffect(() => {
+    stopped.current = false;
+    failCount.current = 0;
+    iterationCount.current = 0;
+    repeatedCount.current = 0;
+    lastStatus.current = null;
+
+    const stop = () => {
+      stopped.current = true;
+      if (timer.current) clearTimeout(timer.current);
+      if (timeout.current) clearTimeout(timeout.current);
+      console.log(`[poll] ⛔️ Polling stopped for videoId=${videoId}`);
+    };
+
+    const poll = async () => {
+      console.log(
+        `[poll] 🚦 Start polling for videoId=${videoId} status=${status}`
+      );
+
+      if (stopped.current) {
+        console.log(
+          `[poll] 💤 Early exit, stopped=true for videoId=${videoId}`
+        );
+        return;
+      }
+
+      iterationCount.current += 1;
+      if (iterationCount.current > maxIterations) {
+        console.error(
+          `[poll] 🛑 Max iterations reached for videoId=${videoId}`
+        );
+        onStatusUpdate({ state: "error", progress: 0 });
+        stop();
+        return;
+      }
+
+      try {
+        console.log(`[poll] 🔄 Requesting /api/v1/view/${videoId}/status`);
+        const res = await fetch(`${API_HOST}/api/v1/view/${videoId}/status`);
+        if (!res.ok) throw new Error("HTTP error " + res.status);
+        const data = await res.json();
+
+        const status = data.status ?? { state: "error", progress: 0 };
+
+        // Проверка финального статуса
+        if (["completed", "error", "unknown"].includes(status.state)) {
+          console.log(
+            `[poll] ✅ Final status "${status.state}" for videoId=${videoId}, stopping`
+          );
+          onStatusUpdate(status, data.status);
+          stop();
+          return;
+        }
+
+        // Проверка на повторение статуса
+        if (
+          status.state === lastStatus.current &&
+          status.state != "downloading"
+        ) {
+          repeatedCount.current += 1;
+          if (repeatedCount.current >= maxRepeats) {
+            console.warn(
+              `[poll] 🔁 Status "${status.state}" repeated ${maxRepeats} times, stopping`
+            );
+            onStatusUpdate({ state: "error", progress: 0 });
+            stop();
+            return;
+          }
+        } else {
+          repeatedCount.current = 0;
+          lastStatus.current = status.state;
+        }
+
+        failCount.current = 0;
+        onStatusUpdate(status, data.data);
+        console.log(
+          `[poll] 🟢 Status "${status.state}" — scheduling next poll`
+        );
+        timer.current = setTimeout(poll, pollInterval);
+      } catch (err) {
+        failCount.current += 1;
+        console.warn(
+          `[poll] ⚠️ Error polling (failCount=${failCount.current}):`,
+          err
+        );
+        if (failCount.current >= maxFails) {
+          console.error(
+            `[poll] 🚫 Max fails reached for videoId=${videoId}. Stopping`
+          );
+          onStatusUpdate({ state: "error", progress: 0 });
+          stop();
+        } else {
+          timer.current = setTimeout(poll, pollInterval);
+        }
+      }
+    };
+    console.log(status);
+    if (status != "completed") {
+      poll();
+    } else {
+      console.log(
+        `[poll] 🚦 Start polling for videoId=${videoId} status=${status}`
+      );
+    }
+
+    timeout.current = setTimeout(() => {
+      if (!stopped.current) {
+        console.error(
+          `[poll] ⏰ Timeout after ${timeoutMs}ms for videoId=${videoId}`
+        );
+        onStatusUpdate({ state: "error", progress: 0 });
+        stop();
+      }
+    }, timeoutMs);
+
+    return () => {
+      console.log(`[poll] 🔁 Cleanup effect for videoId=${videoId}`);
+      stop();
+    };
+  }, [videoId, pollInterval, timeoutMs, maxFails, onStatusUpdate]);
+}
+
+// ========================
+// КОМПОНЕНТ SUBTITLE CARD
+// ========================
+type Props = {
+  video: SubtitleData;
+  onSumOpen: (video: SubtitleData) => void;
+  onSubOpen: (video: SubtitleData, format: "txt" | "srt") => void;
+  onDelete: (id: string) => void;
+  onStatusUpdate: (
+    videoId: string,
+    status: SubtitleStatus,
+    data?: Partial<SubtitleData>
+  ) => void;
+};
+
+export const SubtitleCard = ({
+  video,
+  onDelete,
+  onSubOpen,
+  onSumOpen,
+  onStatusUpdate,
+}: Props) => {
   const [hovered, setHovered] = useState(false);
+
+  // === ПОЛЛИНГ СТАТУСА ===
+  const memoizedStatusUpdate = useCallback(
+    (status: SubtitleStatus, data?: Partial<SubtitleData>) => {
+      onStatusUpdate(video.videoId, status, data);
+    },
+    [video.videoId, onStatusUpdate]
+  );
+  const subtitleStatus = video.status?.state as string;
+
+  if (!(subtitleStatus === "unknown")) {
+    useSubtitleStatusPolling({
+      videoId: video.videoId,
+      status: video.status?.state || "unknown",
+      onStatusUpdate: memoizedStatusUpdate,
+      pollInterval: 2000,
+      timeoutMs: 45000,
+    });
+  }
 
   return (
     <div
-      className="relative border border-border rounded-md p-3 bg-card shadow-sm transition-all hover:shadow-md"
+      className="relative p-3 transition-all border rounded-md shadow-sm border-border bg-card hover:shadow-md"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
@@ -24,7 +219,7 @@ export const SubtitleCard = ({ video, onOpen, onDelete }: Props) => {
             <img
               src={video.thumbnail}
               alt="Thumbnail"
-              className="w-16 h-10 object-cover rounded"
+              className="object-cover w-16 h-10 rounded"
             />
           </a>
         )}
@@ -32,26 +227,39 @@ export const SubtitleCard = ({ video, onOpen, onDelete }: Props) => {
           {video.title ? (
             <a
               href={video.url}
-              className="text-sm font-medium hover:underline block truncate"
+              className="block text-sm font-medium truncate hover:underline"
               target="_blank"
               rel="noopener noreferrer"
             >
               {video.title}
             </a>
           ) : (
-            <span className="text-sm text-muted-foreground truncate">
+            <span className="text-sm truncate text-muted-foreground">
               {video.videoId}
             </span>
           )}
           {video.author && (
             <p className="text-xs text-muted-foreground">
-<a
-              href={video.authorUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {video.author}
-            </a></p>
+              <a
+                href={video.authorUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {video.author}
+              </a>
+            </p>
+          )}
+          {video.status && (
+            <p className="text-xs text-muted-foreground">
+              <span>{video.status.progress}</span>
+              <span>
+                {video.status.state === "downloading" && "⬇️ Downloading..."}
+                {video.status.state === "summarizing" && "💡 Summarizing..."}
+                {video.status.state === "completed" && "✅ Completed"}
+                {video.status.state === "error" && "❌ Error"}
+                {video.status.state === "unknown" && "⬇️ Unknown"}
+              </span>
+            </p>
           )}
         </div>
 
@@ -60,32 +268,60 @@ export const SubtitleCard = ({ video, onOpen, onDelete }: Props) => {
             onClick={() => onDelete(video.videoId)}
             variant="destructive"
             size="icon"
-            className="absolute top-2 right-2 z-10"
+            className="absolute z-10 top-2 right-2"
             title="Удалить"
           >
-            <Trash className="h-4 w-4" />
+            <Trash className="w-4 h-4" />
           </Button>
         )}
       </div>
 
-      <div className="flex gap-2 mt-2">
-        <Button
-          variant="outline"
-          className="flex-1"
-          onClick={() => onOpen(video, "txt")}
-        >
-          <Clipboard className="w-4 h-4 mr-1" />
-          TXT
-        </Button>
-        <Button
-          variant="outline"
-          className="flex-1"
-          onClick={() => onOpen(video, "srt")}
-        >
-          <FileText className="w-4 h-4 mr-1" />
-          SRT
-        </Button>
-      </div>
+      {video.status && video.status.state === "completed" && (
+        <div className="flex items-center justify-around mt-2">
+          <Button
+            variant="outline"
+            className="h-8 px-3 py-1 text-sm"
+            onClick={() => onSubOpen(video, "txt")}
+          >
+            <FileType2 className="w-3 h-3 mr-1" />
+            TXT
+          </Button>
+          <Button
+            variant="outline"
+            className="h-8 px-3 py-1 text-sm"
+            onClick={() => onSubOpen(video, "srt")}
+          >
+            <FileText className="w-3 h-3 mr-1" />
+            SRT
+          </Button>
+          {!video.summary ? (
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <span tabIndex={0}>
+                  <Button
+                    variant="secondary"
+                    className="h-8 px-3 py-1 text-sm"
+                    onClick={() => onSumOpen?.(video)}
+                  >
+                    <BrainCircuit className="w-3 h-3 mr-1" />
+                    Summary
+                  </Button>
+                </span>
+              </TooltipTrigger>
+              <TooltipContent side="top">Not ready yet</TooltipContent>
+            </Tooltip>
+          ) : (
+            <Button
+              variant="outline"
+              className="h-8 px-3 py-1 text-sm"
+              onClick={() => onSumOpen?.(video)}
+            >
+              <BrainCircuit className="w-3 h-3 mr-1" />
+              Summary
+            </Button>
+          )}
+        </div>
+      )}
     </div>
   );
 };

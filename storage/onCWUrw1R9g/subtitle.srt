@@ -1,0 +1,1464 @@
+1
+00:00:00,480 --> 00:00:07,120
+Steph Smith, I've been trying to get you to come 
+on the podcast for eternity. Eternity. And it's  
+
+2
+00:00:07,120 --> 00:00:14,160
+finally happened. You're the queen of trends, 
+the queen of ideas. You can't set me up that.  
+
+3
+00:00:14,160 --> 00:00:20,400
+And I heard you're bringing the sauce today, so 
+I'm excited about it. We'll see. We'll see. So  
+
+4
+00:00:20,400 --> 00:00:29,840
+what do we got? So I'm giving away $5,000 so you 
+can build your startup idea. Now, $5,000, you can  
+
+5
+00:00:29,840 --> 00:00:36,800
+actually do a lot with nowadays. You probably can 
+build a startup with $500. So the way to win the  
+
+6
+00:00:36,800 --> 00:00:44,080
+$5,000 that I'm giving away to one of you is 
+you got to drop a to this YouTube video. Takes a  
+
+7
+00:00:44,080 --> 00:00:53,520
+second. Comment. What startup idea would you build 
+with $5,000? Let the comment section know. The  
+
+8
+00:00:53,520 --> 00:00:58,640
+third thing is subscribe to the YouTube channel. 
+You've probably subscribed already, but you aren't  
+
+9
+00:00:58,640 --> 00:01:05,520
+subscribed. And the last thing is you're going to 
+want to head to the pinned comment of this video.  
+
+10
+00:01:05,520 --> 00:01:10,880
+There's a link to gregeisenberg.com, and you're 
+going to subscribe to Greg's letter. This is the  
+
+11
+00:01:10,880 --> 00:01:18,880
+email which I send occasionally with startup ideas 
+and frameworks for you. And the next email that I  
+
+12
+00:01:18,880 --> 00:01:27,600
+send, just reply to it and say, I want to win the 
+giveaway. And I'm going to pick one lucky person,  
+
+13
+00:01:27,600 --> 00:01:34,880
+a random person, who replies to that email. And 
+I'm excited for one of you to win $5,000 to see  
+
+14
+00:01:34,880 --> 00:01:40,320
+what you built. And shout out to the folks at 
+Beehive because they're the ones that put up the  
+
+15
+00:01:40,320 --> 00:01:44,880
+$5,000. They want to see you build your 
+ideas. And I think that's really cool.  
+
+16
+00:01:44,880 --> 00:01:50,320
+So show them some love. You probably already 
+know them. They're the email platform loved by  
+
+17
+00:01:50,320 --> 00:02:10,000
+creators. Excited to see who wins. and enjoy this 
+episode. Your prompt to me was, you know, we're in  
+
+18
+00:02:10,000 --> 00:02:15,600
+this crazy new AI world, and so I have two groups 
+of ideas. One of them is, you know, kind of using  
+
+19
+00:02:15,600 --> 00:02:21,360
+AI to build different ideas, but then the second 
+half is, , we're in this world where things are  
+
+20
+00:02:21,360 --> 00:02:27,600
+changing quickly. what still stays the same or 
+what is actually kind of tech agnostic that I  
+
+21
+00:02:27,600 --> 00:02:32,560
+think becomes even more important, kind of along 
+the thread where people are , oh, chess, you know,  
+
+22
+00:02:32,560 --> 00:02:36,720
+computers beat humans a long time ago, but somehow 
+people are still watching humans, something along  
+
+23
+00:02:36,720 --> 00:02:42,160
+that thread of just what actually doesn't really 
+get disrupted in this new world. And by the end of  
+
+24
+00:02:42,160 --> 00:02:47,520
+this episode, what do you think people are going 
+to get out of this? Hopefully a way of thinking  
+
+25
+00:02:47,520 --> 00:02:52,240
+about, again, this kind of barbelled world and 
+then just a bunch of new ideas in both categories.  
+
+26
+00:02:52,240 --> 00:02:57,680
+For free. For free. Oh my God. All right, let's 
+get into it. All right. So a few of these are  
+
+27
+00:02:57,680 --> 00:03:05,280
+kind of just things my requests for startups. 
+So one of them is, you know, an open pages,  
+
+28
+00:03:05,840 --> 00:03:11,120
+right? Lots of startups have them, right? They 
+basically are these pages where people who choose  
+
+29
+00:03:11,120 --> 00:03:18,000
+to share their stats openly often, revenue users, 
+things that, decide to put that in the open. And  
+
+30
+00:03:18,000 --> 00:03:24,160
+there's these cool open pages with charts and 
+things that. Not that many people have been able  
+
+31
+00:03:24,160 --> 00:03:31,600
+to build those pages in the past, and they've been 
+kind of selective in that they only cover revenue.  
+
+32
+00:03:31,600 --> 00:03:36,480
+But a few years ago, I created an open page that 
+was more about my life, right? So it's , what  
+
+33
+00:03:36,480 --> 00:03:41,920
+books am I reading? I'm trying to exercise X 
+percent of days. How am I doing with that? And  
+
+34
+00:03:41,920 --> 00:03:46,160
+I think we're now in this world where, as you 
+know, just about anyone can create something,  
+
+35
+00:03:46,160 --> 00:03:52,480
+whip up a page in Cursor or Bolt or some of these 
+new companies. But I also think there's an opening  
+
+36
+00:03:52,480 --> 00:03:58,960
+for someone to create the open page creator for 
+just about anything. What supplements is someone  
+
+37
+00:03:58,960 --> 00:04:04,240
+taking? Again, how are they exercising? What is 
+their glucose monitor saying? And obviously they  
+
+38
+00:04:04,240 --> 00:04:11,520
+can select what they want to show. But I feel 
+that is something that in the past people just,  
+
+39
+00:04:11,520 --> 00:04:16,400
+it would have been too difficult to create and 
+too difficult to create the slew of different  
+
+40
+00:04:16,400 --> 00:04:22,720
+kind of categories or things to display on the 
+page. , but what do you think? I, I think it's,  
+
+41
+00:04:22,720 --> 00:04:27,360
+it's, it's kind of two things. One, I think it's, 
+you know, the technology allows you to actually  
+
+42
+00:04:27,360 --> 00:04:33,440
+create these pages. So that's huge. But also I 
+think people want the social, social motivation to  
+
+43
+00:04:33,440 --> 00:04:44,320
+actually, you know, , do things, right so Strava 
+yes I'm not a runner but every runner I meet talks  
+
+44
+00:04:44,320 --> 00:04:50,240
+it's hey what's your name I'm on Strava you know 
+it's it's they they love talking about it so I  
+
+45
+00:04:50,240 --> 00:04:58,480
+just feel for me that's validation that there's an 
+opportunity to people care about leaderboards and  
+
+46
+00:04:58,480 --> 00:05:04,720
+social motivation yeah and the open page I created 
+years ago still to date is one of the things, even  
+
+47
+00:05:04,720 --> 00:05:09,120
+though I never promote it, that I get contacted 
+about the most. And often it's , how do I create  
+
+48
+00:05:09,120 --> 00:05:14,960
+my own? Or , basically, , I want to set up the 
+same thing, but as you're saying for running or  
+
+49
+00:05:14,960 --> 00:05:19,680
+some other part of my life. Let me show you an 
+example of this is I'm biased because my husband  
+
+50
+00:05:19,680 --> 00:05:26,000
+created this, but he learned to use cursor, and he 
+never coded before. And he created this stats page  
+
+51
+00:05:26,000 --> 00:05:32,560
+for his surfing. And so it's basically, again, the 
+same idea that you might for a startup and their  
+
+52
+00:05:32,560 --> 00:05:37,680
+revenue. But instead, it's thanks to his tracker 
+for how often he's surfing, where he's surfing,  
+
+53
+00:05:37,680 --> 00:05:44,800
+who he's surfing with, his GitHub tracker for his 
+surfing and how often he's getting a session in,  
+
+54
+00:05:44,800 --> 00:05:50,560
+how he's tracking against his goal. How did he 
+create this? He used Cursor. Literally. Yes. And  
+
+55
+00:05:50,560 --> 00:05:55,360
+so that's the thing. I think a lot of people think 
+that Cursor is the one shot. You get a static  
+
+56
+00:05:55,360 --> 00:06:00,480
+landing page and that's all. But if you actually 
+learn to use the tool, we're at a point where he,  
+
+57
+00:06:00,480 --> 00:06:05,040
+by the way, was the kind of person who I tried to 
+get to learn to code so many times and never did  
+
+58
+00:06:05,040 --> 00:06:09,920
+it. And now, you know, this is a pretty there's 
+dynamic animations on the page. When you come  
+
+59
+00:06:09,920 --> 00:06:15,280
+in here waving, you can email him. Again, there's 
+this tracker of how often he's doing something. If  
+
+60
+00:06:15,280 --> 00:06:21,200
+you go to the breaks page, you can see the breaks 
+he's surfing at. You can learn about them. So this  
+
+61
+00:06:21,200 --> 00:06:27,120
+is a kind of one, a solid representation of what 
+he's doing. But I also think the interesting thing  
+
+62
+00:06:27,120 --> 00:06:31,920
+about open pages is it's almost a reflection of 
+your personality. And I know that sounds woo woo,  
+
+63
+00:06:31,920 --> 00:06:38,000
+but it's you are kind of creating a combination of 
+art and data that reflects your life. And for him,  
+
+64
+00:06:38,000 --> 00:06:42,480
+that's surfing. But for someone else, it might be 
+running, as you said, or , what would you create  
+
+65
+00:06:42,480 --> 00:06:48,800
+an open page for? Right now, probably tennis. 
+There you go. Yeah, right now, tennis. Yeah. And  
+
+66
+00:06:48,800 --> 00:06:53,920
+there's no tool today that would represent tennis 
+probably in the way you want, both visually,  
+
+67
+00:06:53,920 --> 00:06:58,320
+but also the metrics that you want to track or 
+the things that you care about, who you're facing,  
+
+68
+00:06:58,320 --> 00:07:04,160
+how you're doing, how you're improving. , and 
+so today more than for sure three years ago,  
+
+69
+00:07:04,160 --> 00:07:09,040
+you can do that and you can do this by the way 
+in a matter of days or weeks. I think another  
+
+70
+00:07:09,040 --> 00:07:16,400
+big trend obviously is sobriety Yeah So I think 
+having that how many days you been sober you know  
+
+71
+00:07:16,400 --> 00:07:21,120
+how many you know the last time you had a drink 
+I think that could be huge also Exactly So there  
+
+72
+00:07:21,120 --> 00:07:25,280
+both the software for one if someone wants to go 
+create this on their own behalf where they yes I  
+
+73
+00:07:25,280 --> 00:07:30,320
+on this sobriety journey and I want to be able to 
+display this in my own unique unique way to people  
+
+74
+00:07:30,320 --> 00:07:34,080
+but then there's also who can go and create 
+this software for someone who's not willing  
+
+75
+00:07:34,080 --> 00:07:40,080
+to learn cursor and spend a few weeks in there to 
+basically create something that's modular and that  
+
+76
+00:07:40,080 --> 00:07:45,920
+is customizable for people and their unique tennis 
+or drinking goals. Also people if you don't have a  
+
+77
+00:07:45,920 --> 00:07:51,120
+personal website yeah just make a personal website 
+yeah I feel do you have a personal website I do  
+
+78
+00:07:51,120 --> 00:07:56,160
+I imagine you didn't I just try I just trashed 
+everyone who didn't no no I have one and by the  
+
+79
+00:07:56,160 --> 00:08:00,240
+way that was one of the first things I created 
+when I started you know being a quote creator in  
+
+80
+00:08:00,240 --> 00:08:07,200
+2017 or 2018. And that got me connected to so many 
+people as well, because instead of creating it  
+
+81
+00:08:07,200 --> 00:08:13,280
+on some, you know, website creator Squarespace, I 
+also taught myself to code and made it custom to,  
+
+82
+00:08:13,280 --> 00:08:18,240
+again, the way I wanted to show up. And I had 
+so many people David Perel in his very first  
+
+83
+00:08:18,960 --> 00:08:24,640
+writing cohort for Rite of Passage. He featured 
+that because he was , look at this creator who is  
+
+84
+00:08:24,640 --> 00:08:29,440
+not creating the kind of standard landing page. 
+And again, I think it's a way to tell people how  
+
+85
+00:08:29,440 --> 00:08:36,000
+you want to show up by actually creating something 
+that's , again, a visual representation of you. If  
+
+86
+00:08:36,000 --> 00:08:39,920
+you were building this startup, you know, how much 
+would you charge for it? How much do you think  
+
+87
+00:08:39,920 --> 00:08:45,200
+people are willing to pay for something this? I 
+mean, I think you could create the equivalent of  
+
+88
+00:08:45,200 --> 00:08:50,240
+the existing, you know, landing page creators 
+where you get a free page that's very simple.  
+
+89
+00:08:50,240 --> 00:08:54,800
+And then you just upcharge based on, again, 
+the modules that you want to add. So imagine a  
+
+90
+00:08:54,800 --> 00:08:59,920
+fitness influencer who specifically wants to show 
+Andrew Huberman, he has certain advertisers and  
+
+91
+00:08:59,920 --> 00:09:04,640
+he wants to show who he's affiliated with or the 
+types of supplements he's taking on Thorne. Well,  
+
+92
+00:09:04,640 --> 00:09:09,600
+you could upcharge for that and you could upcharge 
+for, you know, runners who want to right now,  
+
+93
+00:09:09,600 --> 00:09:14,320
+the Strava embed is horrible. I love Strava, but 
+if you want to actually show how often you're  
+
+94
+00:09:14,320 --> 00:09:19,200
+running or again, your progress towards certain 
+PRs, you can't show any of that. And so you  
+
+95
+00:09:19,200 --> 00:09:28,160
+could have upcharges based on your affinity for 
+customization. One thing I to do is to look at ads  
+
+96
+00:09:28,160 --> 00:09:33,760
+that come up because that shows me if it's a good 
+business or not. And website builders advertise  
+
+97
+00:09:33,760 --> 00:09:40,960
+everywhere. Every podcast. Every podcast. VPNs. 
+Well, because it's also recurring revenue. There's  
+
+98
+00:09:40,960 --> 00:09:46,080
+a bunch of other startups as well, but that people 
+kind of throw shade on because they're , oh, it's  
+
+99
+00:09:46,080 --> 00:09:51,760
+just a link page, right? There's so many startups 
+that are just building link pages. And that's  
+
+100
+00:09:51,760 --> 00:09:56,240
+because there's limited real estate on , you know, 
+you have you've built up an Instagram profile and  
+
+101
+00:09:56,240 --> 00:10:01,520
+you only have one link. But imagine if instead 
+of that link page just directing to your personal  
+
+102
+00:10:01,520 --> 00:10:06,800
+website or your podcast, you actually, again, had 
+something modular that represented the things that  
+
+103
+00:10:06,800 --> 00:10:12,240
+you care about. And then to your point, there's 
+all kinds of things you can add there, too. If you  
+
+104
+00:10:12,240 --> 00:10:17,040
+want to monetize as well, you can monetize on that 
+page. So imagine you had a supplement section,  
+
+105
+00:10:17,040 --> 00:10:21,440
+and you truly included the supplements that you're 
+taking and that you care about, but then you also  
+
+106
+00:10:21,440 --> 00:10:27,280
+had AG1 in there, and it's clearly represented as 
+an ad. But that gives you real estate now to play  
+
+107
+00:10:27,280 --> 00:10:32,960
+with that's a lot more creative than just your 
+standard, hey, it's Steph, or hey, it's Greg page.  
+
+108
+00:10:32,960 --> 00:10:36,800
+By the way, OpenPages, I don't know if that 
+domain's available, but that's the perfect  
+
+109
+00:10:36,800 --> 00:10:45,840
+name. We're going to find out. Namecheap. You're 
+a Namecheap girl? I am. What are you? On my worst  
+
+110
+00:10:45,840 --> 00:10:52,720
+days, I'm a GoDaddy guy. On my best days, I'm an 
+Amcheap guy. One day you'll be a Cloudflare guy.  
+
+111
+00:10:52,720 --> 00:11:00,640
+So openpages.com is not... I got confused because 
+there's openpages.it.com, which we obviously don't  
+
+112
+00:11:00,640 --> 00:11:12,880
+want. It was registered in 1996. But openpages.me 
+is available. OpenPages.me is pretty legit. And  
+
+113
+00:11:12,880 --> 00:11:20,000
+.xyz.inc. Yeah, .gg. Go grab it. Okay, I had 
+an idea related to this. Yeah. And I want  
+
+114
+00:11:20,000 --> 00:11:28,320
+your opinion on it. Okay. So go to my website, 
+GregEisenberg.com. When you scroll down, you see  
+
+115
+00:11:28,320 --> 00:11:36,800
+this popular guide section? Yes. So you, I create 
+a lot of content and people bookmark my stuff. So  
+
+116
+00:11:36,800 --> 00:11:45,440
+I started basically taking some of my most popular 
+tweets, basically, and putting them into guides.  
+
+117
+00:11:46,000 --> 00:11:55,040
+And so I made these landing pages and thousands 
+of people every month download them. And it got  
+
+118
+00:11:55,040 --> 00:12:01,200
+me thinking that every personal webpage, just 
+every personal webpage should have an open page,  
+
+119
+00:12:01,200 --> 00:12:09,600
+should have essentially a knowledge open page that 
+you gate so you can get people's email address.  
+
+120
+00:12:09,600 --> 00:12:20,320
+Interesting. Why that's important is because 
+we're all on social and the algorithms change  
+
+121
+00:12:20,320 --> 00:12:26,320
+sometimes and we want to own the email address so 
+we can connect with our community, our audience.  
+
+122
+00:12:26,320 --> 00:12:33,280
+And I don't know, and maybe you know, but I don't 
+know of any specific platform that helps me manage  
+
+123
+00:12:33,280 --> 00:12:41,280
+this lead magnet for personal web pages. I don't 
+know if that's dedicated to personal web pages,  
+
+124
+00:12:41,280 --> 00:12:46,400
+but yeah, you can create a lead magnet site that 
+pushes people through the funnel through things  
+
+125
+00:12:46,400 --> 00:12:51,760
+HubSpot. But give me an example of, so you've got 
+this one that's , find winning startup ideas. So  
+
+126
+00:12:51,760 --> 00:12:55,440
+how would you change this page? Or you're just 
+saying you think a product should exist that helps  
+
+127
+00:12:55,440 --> 00:13:00,400
+you create these. Yeah, if I go to Squarespace, 
+for example, and I make a personal website,  
+
+128
+00:13:00,400 --> 00:13:06,800
+which is where millions of people are doing that, 
+it's strictly informational. informational. It's  
+
+129
+00:13:06,800 --> 00:13:16,640
+strictly about me, who I am, maybe some pictures, 
+social media links, but it's nothing around taking  
+
+130
+00:13:16,640 --> 00:13:23,360
+the next step. Of course, you can have a link 
+that says, subscribe to my newsletter, but that  
+
+131
+00:13:23,360 --> 00:13:30,400
+just doesn't work anymore. I guess that's the 
+insight. Saying, hey, subscribe to my newsletter,  
+
+132
+00:13:30,400 --> 00:13:34,560
+people have hit fatigue in terms of newsletter 
+fatigue, but they are willing to put in their  
+
+133
+00:13:34,560 --> 00:13:38,800
+email address if they're going to get something 
+out of it. Yeah. Yeah. I mean, I think your point  
+
+134
+00:13:38,800 --> 00:13:44,960
+just about what worked in 2010 for marketing on 
+the web is just out the door. And so that's why I  
+
+135
+00:13:44,960 --> 00:13:50,080
+think people should absolutely, there was always 
+this gap between people knew that, you know,  
+
+136
+00:13:50,080 --> 00:13:55,360
+static landing pages from the past were outdated, 
+but I don't know how to actually create something  
+
+137
+00:13:55,360 --> 00:14:00,400
+new. And we're now at a point where actually you 
+can create just about anything through a tool  
+
+138
+00:14:00,400 --> 00:14:07,280
+cursor, right? Where you can actually code and 
+dictate your creative vision on a digital page  
+
+139
+00:14:07,280 --> 00:14:11,680
+and it not being hard at all. And you can actually 
+differentiate in that way. And so I think that's  
+
+140
+00:14:11,680 --> 00:14:16,080
+maybe the prompt that people should take is just 
+, sure, you can whip up something very quickly on  
+
+141
+00:14:16,720 --> 00:14:22,480
+insert marketing tool here, but then you're just 
+going to look everyone else. And that's just not  
+
+142
+00:14:22,480 --> 00:14:29,040
+good enough today. So I think maybe that's the 
+takeaway. All right. What else you got? Okay so  
+
+143
+00:14:29,040 --> 00:14:35,200
+this one is we were talking a lot about health 
+so this is a personal request And I sure people  
+
+144
+00:14:35,200 --> 00:14:40,240
+are working on this In fact I feel I know people 
+working on bits of this but just there needs to be  
+
+145
+00:14:40,240 --> 00:14:45,440
+some centralized platform that integrates all of 
+the information that you are capturing regarding  
+
+146
+00:14:45,440 --> 00:14:49,600
+your health. So , I'm wearing a CGM right now. I'm 
+one of those people who have, , I've got an eight  
+
+147
+00:14:49,600 --> 00:14:54,960
+slate people of Aura range. CGM is a glucose? 
+Continuous glucose monitor. Yeah. Yeah. But  
+
+148
+00:14:54,960 --> 00:15:01,440
+also it's if you use Strava, that data should 
+be in there. If you go and use function health  
+
+149
+00:15:01,440 --> 00:15:06,160
+and get your blood done, that should be integrated 
+into the same platform. If you go see your doctor,  
+
+150
+00:15:06,160 --> 00:15:12,080
+I'm taking medication right now. So it's that 
+should be in there as well. An example of why  
+
+151
+00:15:12,080 --> 00:15:18,480
+this matters is so I ran my first marathon on 
+Sunday, did not go as well as I was hoping,  
+
+152
+00:15:18,480 --> 00:15:24,960
+despite a year of training. but I've been facing 
+this nausea thing which feels very different from  
+
+153
+00:15:24,960 --> 00:15:32,480
+a fueling issue or an energy or training issue and 
+it's been so hard to figure out and only after the  
+
+154
+00:15:32,480 --> 00:15:36,480
+marathon it dawned on me that oh my gosh this 
+medication that I've been taking for the last  
+
+155
+00:15:36,480 --> 00:15:42,080
+few months only might be playing a role in what's 
+going on here because again it's this weird nausea  
+
+156
+00:15:42,080 --> 00:15:46,960
+thing that I've asked so many runners and they're 
+I've experienced other stuff but nausea not so  
+
+157
+00:15:46,960 --> 00:15:54,000
+much and if I had this tool that was integrating 
+all of the information, it could triangulate and  
+
+158
+00:15:54,000 --> 00:15:58,160
+at least give me suggestions or at least, you 
+know, imagine a chat GPT interface where I could  
+
+159
+00:15:58,160 --> 00:16:04,880
+probe it and be , is there anything happening in 
+my whole health ecosystem that you might think  
+
+160
+00:16:04,880 --> 00:16:09,120
+could be causing this? And that just does not 
+exist. In theory, a doctor should do this, right?  
+
+161
+00:16:09,120 --> 00:16:14,560
+In theory, a doctor should have the wholesale 
+understanding of what is happening in your body,  
+
+162
+00:16:14,560 --> 00:16:20,880
+but it doesn't. Right. In theory, the doctor 
+should be the data warehouse. and there should be  
+
+163
+00:16:20,880 --> 00:16:29,040
+an AI layer that you can ask it based on the data. 
+Yeah, and so this is again my request for startup  
+
+164
+00:16:29,040 --> 00:16:35,200
+because all of these tools, whether it's Dexcom or 
+Abbott, they have CGM APIs that you can integrate  
+
+165
+00:16:35,200 --> 00:16:41,360
+into. Strava has an API. So all of these things 
+exist and the data can be imported in, but there  
+
+166
+00:16:41,360 --> 00:16:46,000
+needs to be some sort of good application that 
+aggregates it and makes sense of it. And then to  
+
+167
+00:16:46,000 --> 00:16:50,800
+your point, has kind of your digital doctor layer 
+where it's not prescribing anything, but where you  
+
+168
+00:16:50,800 --> 00:16:56,800
+can interrogate it and I can say, hey, this was 
+my HR or my heart rate during my marathon, and  
+
+169
+00:16:56,800 --> 00:17:01,920
+this is the point where I hit an issue and I felt 
+nausea, , what's going on? And obviously it can  
+
+170
+00:17:02,880 --> 00:17:07,760
+integrate information from the web as well, 
+which would actually be much more effective  
+
+171
+00:17:07,760 --> 00:17:11,920
+than a doctor because the doctor can't actually 
+be probing the web in real time and pulling in  
+
+172
+00:17:11,920 --> 00:17:17,200
+all that information. So that's my request for 
+someone to build, which is an integrated layer of  
+
+173
+00:17:17,200 --> 00:17:23,040
+everything. And obviously you can pick and choose 
+what you want to bring in. But to date, I haven't  
+
+174
+00:17:23,040 --> 00:17:26,400
+seen this. And I think that's actually been a 
+limitation of many of these products, too, where  
+
+175
+00:17:26,400 --> 00:17:30,400
+people wear an Oura ring and they're , it's good 
+because I can see the data, but I don't know how  
+
+176
+00:17:30,400 --> 00:17:38,240
+to relate this to my life and actually take action 
+on it. Yeah. And it's it feels this is a business,  
+
+177
+00:17:38,240 --> 00:17:44,400
+I mean, that people would pay for. I would pay for 
+it. How much would you pay for something this? i  
+
+178
+00:17:44,400 --> 00:17:50,720
+mean i think i would pay substantially more than 
+the classic ten dollar per month subscription  
+
+179
+00:17:50,720 --> 00:17:55,520
+just because it is i mean if you think about 
+an eight sleep costs thousands of dollars an  
+
+180
+00:17:55,520 --> 00:18:00,480
+aura ring costs hundreds of dollars many of these 
+other things strava you're paying ten dollars a  
+
+181
+00:18:00,480 --> 00:18:06,160
+month for so i think there's an awareness that 
+those things that people are spending money on  
+
+182
+00:18:06,160 --> 00:18:12,560
+are not quite giving them the information that 
+they need to make it actionable and so maybe  
+
+183
+00:18:12,560 --> 00:18:17,760
+I'm more ready to pay than the average person, 
+but I would for sure pay at least $30 per month,  
+
+184
+00:18:17,760 --> 00:18:23,440
+especially in instances where I'm trying to solve 
+an issue the example I just gave. And it could be  
+
+185
+00:18:23,440 --> 00:18:28,080
+one of those businesses that you actually sell 
+to, I don't know how this works, maybe you know,  
+
+186
+00:18:28,080 --> 00:18:36,240
+but as a perk to businesses, right? So the 
+companies would pay for their employees at no  
+
+187
+00:18:36,240 --> 00:18:40,400
+cost to employees to basically use this product. 
+Totally. I don't know why I haven't seen this more  
+
+188
+00:18:40,400 --> 00:18:47,200
+in the U.S., but when I was in the U.K., friends 
+of mine would be on health insurance plans that  
+
+189
+00:18:47,200 --> 00:18:51,920
+would incentivize them to do healthy things. , 
+this already existed. My friend's , do you want  
+
+190
+00:18:51,920 --> 00:18:55,760
+a free coffee at Starbucks? And I'm , why do you 
+have a free coffee at Starbucks? And he's , well,  
+
+191
+00:18:55,760 --> 00:19:01,840
+my insurance plan has given me points or, you 
+know, free dollars to certain things because  
+
+192
+00:19:01,840 --> 00:19:06,720
+I have, you know, if he's wearing an Oura ring, I 
+have achieved a good health score or sleep score.  
+
+193
+00:19:06,720 --> 00:19:11,920
+or because I've gone to the gym a certain number 
+of times or I've seen my doctor on a regular  
+
+194
+00:19:11,920 --> 00:19:18,000
+basis. I don't remember what the inputs were, but 
+he specifically was , my health insurance plan has  
+
+195
+00:19:18,000 --> 00:19:24,960
+done the data analysis to determine this is worth 
+X to us for someone to be a healthier person. And  
+
+196
+00:19:24,960 --> 00:19:32,080
+therefore we're going to incentivize this through 
+rewards. Incredible. I mean, health is wealth.  
+
+197
+00:19:32,080 --> 00:19:37,120
+Maybe that's what you call this thing. Maybe 
+you call it healthiswealth.ai. Yeah. And I mean,  
+
+198
+00:19:37,120 --> 00:19:41,200
+there's tiny little things. People are going 
+to find them silly. But I swear there is demand  
+
+199
+00:19:41,200 --> 00:19:47,600
+for this where you could also just be this ongoing 
+health assistant for folks where there are so many  
+
+200
+00:19:47,600 --> 00:19:52,560
+things that, for example, I don't drink enough 
+water. I just am never thirsty, never have been.  
+
+201
+00:19:52,560 --> 00:19:58,160
+But I know I should drink more water. I tweeted 
+about this two days ago and there was 400 comments  
+
+202
+00:19:58,160 --> 00:20:03,280
+of people being , either I have the same thing 
+or I fixed it with these really simple tricks.  
+
+203
+00:20:03,280 --> 00:20:08,000
+But I think at the end of the day, if I read 
+all of the comments in that thread, the answer  
+
+204
+00:20:08,000 --> 00:20:14,080
+was just building a habit. I'm , I can't build 
+a habit on my own. I need an assistant to remind  
+
+205
+00:20:14,080 --> 00:20:19,440
+me as silly as it sounds to be , it's time to 
+drink water. And I know there are apps for this,  
+
+206
+00:20:19,440 --> 00:20:25,680
+but if it's a lot more customized, personalized 
+to your way of operating, instead of me having to  
+
+207
+00:20:25,680 --> 00:20:31,040
+open an app and remember, I think there's little 
+things that. posture is another thing where if you  
+
+208
+00:20:31,040 --> 00:20:37,920
+have this ai assistant and it knows your issues 
+i feel there's just ample opportunity to be that  
+
+209
+00:20:37,920 --> 00:20:44,320
+micro fix in order to build the habit and to you 
+know help someone i guess address the issues that  
+
+210
+00:20:44,320 --> 00:20:50,240
+are unique to them i love it by the way just so 
+you know this you think this is water barking  
+
+211
+00:20:50,240 --> 00:20:56,800
+water but i actually put put a little Celsius in 
+here. So it's sort of a melange. So I'm also one  
+
+212
+00:20:56,800 --> 00:21:01,920
+of those people who don't drink enough water. It's 
+so funny. Celsius water doesn't count. It's funny  
+
+213
+00:21:01,920 --> 00:21:07,040
+because there's for sure, I don't know what the 
+percentages are. There's people who hear that we  
+
+214
+00:21:07,040 --> 00:21:11,120
+don't drink much water and they're just , what's 
+wrong with you? You're a mammal and you need water  
+
+215
+00:21:11,120 --> 00:21:16,080
+and this makes no sense. But then I don't know. 
+There's, I don't know if you're this, but I just  
+
+216
+00:21:16,080 --> 00:21:20,640
+have never drank much water. I think it's kind 
+of the late debate where people who are late just  
+
+217
+00:21:20,640 --> 00:21:26,640
+will never understand people who are not late and 
+vice versa. I think it's a lot of us heard that  
+
+218
+00:21:26,640 --> 00:21:32,560
+you need to drink two liters a day and we're just 
+, it's outlandish. So then I just lose all trust  
+
+219
+00:21:32,560 --> 00:21:39,440
+in the system. It's , it's the, , breakfast is the 
+most important meal of the day. And then it's the  
+
+220
+00:21:39,440 --> 00:21:44,720
+egg companies that sponsor that, that message. And 
+it's , okay, obviously I'm not eating breakfast  
+
+221
+00:21:44,720 --> 00:21:50,160
+anymore Yeah The water thing though I feel I 
+trust that we need water I just don understand  
+
+222
+00:21:50,160 --> 00:21:57,440
+the mechanic of why some bodies don seem to have 
+as clear a signal that they thirsty I guess we've  
+
+223
+00:21:57,440 --> 00:22:02,800
+just gotten used to being constantly dehydrated. 
+Could you give us one last idea before we leave?  
+
+224
+00:22:02,800 --> 00:22:10,800
+Yeah. What kind of idea do you want? You want 
+something more still in the AI world? Okay, well,  
+
+225
+00:22:10,800 --> 00:22:18,800
+here's just a – let me give you two quick ones. 
+One of them is just when you think of the Internet  
+
+226
+00:22:18,800 --> 00:22:24,880
+five, ten years ago, there was this huge wave of 
+once information became digitized, that there was  
+
+227
+00:22:24,880 --> 00:22:29,840
+this opportunity to create directories. So you 
+have things Nomad List, which was just , let  
+
+228
+00:22:29,840 --> 00:22:35,120
+me take all the data that exists and aggregate it 
+to make sense of what cities nomads should go to.  
+
+229
+00:22:35,120 --> 00:22:40,080
+There's tons of other examples where literally 
+directory companies became really sizable.  
+
+230
+00:22:40,080 --> 00:22:47,280
+but today my prompt for people again this is a 
+really quick idea is just what directory companies  
+
+231
+00:22:47,280 --> 00:22:54,960
+or websites can become custom gpts so nomad list 
+is great but what's better is the ability to have  
+
+232
+00:22:54,960 --> 00:23:00,000
+your custom gpt where you say hey i care about 
+these things or i want to you know i really over  
+
+233
+00:23:00,000 --> 00:23:04,240
+index on wanting good weather or i actually 
+have no money and so i really need this place  
+
+234
+00:23:04,240 --> 00:23:09,760
+to be less than a thousand dollars per month and 
+to be able to chat with it, which places don't,  
+
+235
+00:23:09,760 --> 00:23:16,400
+or do I need a visa for, et cetera. And so I 
+just think using the frame of what exists as  
+
+236
+00:23:16,400 --> 00:23:24,560
+a directory that can be improved through a custom 
+GPT, nomad visas is one, one frame. And then. Are  
+
+237
+00:23:24,560 --> 00:23:35,440
+you seeing people make money through custom GPTs? 
+Not yet. have you seen any i heard one story of a  
+
+238
+00:23:35,440 --> 00:23:46,720
+lawyer who owns all the top legal gpt and and he 
+buys all the custom if something comes up he'll  
+
+239
+00:23:46,720 --> 00:23:52,640
+just go and reach out to the developer and be i'll 
+buy it and he's using it as a legion so basically  
+
+240
+00:23:52,640 --> 00:24:02,000
+people are and millions and millions and millions 
+of people are, , you know, prompting for, I need a  
+
+241
+00:24:02,000 --> 00:24:06,880
+contract for this or I need that. And then he's 
+just basically reaching out and being , Hey,  
+
+242
+00:24:06,880 --> 00:24:11,760
+do you want a real lawyer? , so I've only heard of 
+from a lead gen perspective, which by the way is  
+
+243
+00:24:11,760 --> 00:24:18,240
+interesting. That's super interesting actually. 
+Yeah. So to that point, I think I'm trying to,  
+
+244
+00:24:18,240 --> 00:24:25,360
+so in order for custom GPT to, I think be able 
+to monetize, you do need some sort of specialized  
+
+245
+00:24:25,360 --> 00:24:31,360
+data that other people don't have. Because if that 
+same thing can be done through ChatGPT or Claude,  
+
+246
+00:24:31,360 --> 00:24:37,920
+you don't have a business. But to your point, if 
+there is a custom GPT that is uniquely effective  
+
+247
+00:24:37,920 --> 00:24:43,680
+at answering someone's specific set of needs, you 
+might be able to monetize that. But just creators  
+
+248
+00:24:43,680 --> 00:24:47,840
+have different ways of monetizing through ads, 
+affiliates, or their own products, I think your  
+
+249
+00:24:47,840 --> 00:24:53,120
+point about it being a lead gen mechanism is 
+equally interesting and I think would work for  
+
+250
+00:24:53,120 --> 00:24:59,600
+many of these topics. So my last thing is I feel 
+with AI, there's got to be better dating apps.  
+
+251
+00:24:59,600 --> 00:25:05,280
+Neither of us are single, but I think if you look 
+at the prior wave... Yeah, let's get the married  
+
+252
+00:25:05,280 --> 00:25:09,680
+people to come up with ideas for dating apps. 
+We're that annoying person where we're , I think I  
+
+253
+00:25:09,680 --> 00:25:15,920
+can solve your problem. But okay, my seed for this 
+one is just simply that dating apps today, and  
+
+254
+00:25:15,920 --> 00:25:20,160
+maybe this is just a reflection of the way that 
+humans think are all based on looks. So you're  
+
+255
+00:25:20,160 --> 00:25:25,280
+swiping and you're , in theory, you're adding all 
+this other information about, you know, I to do  
+
+256
+00:25:25,280 --> 00:25:32,160
+this, or this is my favorite thing to do with my 
+friends. But it's all swiping based on do I the  
+
+257
+00:25:32,160 --> 00:25:37,280
+way this person looks. But if you think about the 
+mechanisms for people to actually come together,  
+
+258
+00:25:37,280 --> 00:25:44,160
+it's things humor, it's things intelligence, 
+and none of the AI or none of the apps today,  
+
+259
+00:25:44,160 --> 00:25:50,400
+I think accurately capture those things. And 
+obviously different people index on, again, humor,  
+
+260
+00:25:50,400 --> 00:25:55,280
+intelligence, all of those things in terms of what 
+they care about. But I met someone in Bali years  
+
+261
+00:25:55,280 --> 00:26:00,720
+ago who was creating an app. I guess it didn't 
+work. So worth noting. But he was basically , what  
+
+262
+00:26:00,720 --> 00:26:07,440
+if the app was instead of scrolling on someone's 
+face, it was scrolling on memes? So you're just or  
+
+263
+00:26:08,080 --> 00:26:12,000
+swiping rather. So you're swiping on things and 
+it's basically getting a sense of your sense of  
+
+264
+00:26:12,000 --> 00:26:18,000
+humor, right? And basically, according to that, 
+it then is going to match you with different  
+
+265
+00:26:18,000 --> 00:26:21,760
+folks. And obviously, then you can still be , am 
+I attracted to this person? Do I want to chat with  
+
+266
+00:26:21,760 --> 00:26:27,440
+this person? You still have agency to choose. 
+But I just think, especially with AI today,  
+
+267
+00:26:27,440 --> 00:26:33,440
+this is easier than ever for you to base to be 
+able to create, whether swiping or otherwise, a  
+
+268
+00:26:33,440 --> 00:26:39,440
+mechanism for determining if people are compatible 
+based on those other traits. I'll take your idea  
+
+269
+00:26:39,440 --> 00:26:47,040
+further. So I think from what I hear from people 
+in single land, they are tired of swiping. So why  
+
+270
+00:26:47,040 --> 00:26:54,640
+don't we just remove the swipe? You download 
+the app, you figure out, you know, the memes,  
+
+271
+00:26:54,640 --> 00:27:00,960
+the memes that you . Do you it? Maybe there's an 
+initial, you know, onboarding where you do swipe  
+
+272
+00:27:00,960 --> 00:27:09,200
+for , I this meme, I don't that meme. and then it 
+just assigns you to a person to meet basically a  
+
+273
+00:27:09,200 --> 00:27:15,120
+blind date 7 p.m. You know you're going to meet 
+over here. They know where both of you live.  
+
+274
+00:27:15,120 --> 00:27:20,240
+Yeah. And good luck. And it gives you some sort 
+of prompt. I mean these AIs are so good at being  
+
+275
+00:27:20,240 --> 00:27:26,240
+you guys right both this movie or you both enjoy 
+running or whatever it is and it can even get  
+
+276
+00:27:26,240 --> 00:27:30,800
+more specific than that. But imagine taking the 
+idea further. It's you don't even have to swipe.  
+
+277
+00:27:30,800 --> 00:27:35,120
+You can choose what applications you want to 
+integrate. So maybe it connects to your Goodreads  
+
+278
+00:27:35,120 --> 00:27:40,480
+or maybe it connects to your Netflix or your 
+Strava or insert thing here that has information  
+
+279
+00:27:40,480 --> 00:27:44,880
+about the way that you live and the things that 
+you . Your open page. There you go. I mean,  
+
+280
+00:27:44,880 --> 00:27:50,240
+in a future world when everyone has an open page, 
+that would be the perfect mechanic to identify if  
+
+281
+00:27:50,240 --> 00:27:56,560
+people may be at least initially compatible. 
+I do think that the future of dating is with  
+
+282
+00:27:56,560 --> 00:28:04,240
+no swiping. Yeah. Yeah. Yeah, basically your 
+personalized AI matchmaker. Basically arranged  
+
+283
+00:28:04,240 --> 00:28:11,440
+marriages. By the AI. You still get to choose if 
+you want to stay in the relationship. But yeah,  
+
+284
+00:28:11,440 --> 00:28:16,240
+I that. And I the idea of it just setting up. 
+I think I heard of a company that's doing well  
+
+285
+00:28:16,240 --> 00:28:20,560
+doing this. I can't remember the name, but it's 
+just it sets up a time for you. It says meet at  
+
+286
+00:28:20,560 --> 00:28:26,320
+this time and it picks a location as well. So 
+you don't have to think about any of the dating  
+
+287
+00:28:26,320 --> 00:28:31,920
+mechanics of , oh, maybe we'll meet in two weeks. 
+and it never happens kind of thing. Steph Smith,  
+
+288
+00:28:31,920 --> 00:28:39,360
+you exceeded my expectations. Did I? I had high 
+expectations. What do you want to, anything you  
+
+289
+00:28:39,360 --> 00:28:44,800
+want to plug or say or leave people with? No, I 
+mean, you can just find me at my personal website,  
+
+290
+00:28:44,800 --> 00:28:49,760
+stephsmith.io. I also have a product project 
+that teaches people how to find interesting  
+
+291
+00:28:49,760 --> 00:28:55,120
+things around the web called Internet Pipes, 
+internetpipes.com. We'll include the links so  
+
+292
+00:28:55,120 --> 00:29:01,600
+people don't have to do hard work. Thank you. And 
+thanks for, thanks you for doing the hard work,  
+
+293
+00:29:01,600 --> 00:29:06,449
+for coming up with these ideas. Thank you 
+so much. Steph Smith. This has been Real.

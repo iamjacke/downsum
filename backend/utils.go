@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	"database/sql"
 	"fmt"
 	"io"
 	"log"
@@ -9,17 +10,21 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
-	"regexp"
 	"strings"
 )
 
+var SubtitleTypes = []string{"txt", "srt"}
+
 func getStoragePath() string {
+	if custom := os.Getenv("STORAGE_PATH"); custom != "" {
+		return custom
+	}
+
 	root, err := os.Getwd()
 	if err != nil {
 		log.Fatal("Cannot get working directory:", err)
 	}
-	storagePath := filepath.Join(root, "../storage")
-	return storagePath
+	return filepath.Join(root, "../storage")
 }
 
 func downloadSubtitle(title, token, videoID string) (map[string]string, error) {
@@ -27,26 +32,26 @@ func downloadSubtitle(title, token, videoID string) (map[string]string, error) {
 	encodedTitle := strings.ReplaceAll(url.QueryEscape(title), "+", "%20")
 
 	results := make(map[string]string)
-	for _, ext := range []string{"txt", "srt"} {
+	for _, ext := range SubtitleTypes {
 		downloadURL := fmt.Sprintf("%s?title=%s&url=%s&type=%s", baseURL, encodedTitle, token, ext)
 		log.Printf("📥 Загружаем %s из: %s", ext, downloadURL)
 
 		resp, err := http.Get(downloadURL)
 		if err != nil {
-			log.Printf("❌ Ошибка при загрузке .%s: %v", ext, err)
+			log.Printf("❌ Download error .%s: %v", ext, err)
 			continue
 		}
 		defer resp.Body.Close()
 
 		if resp.StatusCode != http.StatusOK {
-			log.Printf("⚠️ Не удалось загрузить .%s: HTTP %d", ext, resp.StatusCode)
+			log.Printf("⚠️ Can't load .%s: HTTP %d", ext, resp.StatusCode)
 			continue
 		}
 
 		// Создаем директорию для хранения субтитров
 		dirPath := filepath.Join(getStoragePath(), videoID)
 		if err := os.MkdirAll(dirPath, os.ModePerm); err != nil {
-			log.Printf("❌ Ошибка при создании директории: %v", err)
+			log.Printf("❌ Dir create error: %v", err)
 			continue
 		}
 
@@ -54,19 +59,19 @@ func downloadSubtitle(title, token, videoID string) (map[string]string, error) {
 		filePath := filepath.Join(dirPath, fmt.Sprintf("subtitle.%s", ext))
 		outFile, err := os.Create(filePath)
 		if err != nil {
-			log.Printf("❌ Ошибка при создании файла: %v", err)
+			log.Printf("❌ Create file error: %v", err)
 			continue
 		}
 		defer outFile.Close()
 
 		_, err = io.Copy(outFile, resp.Body)
 		if err != nil {
-			log.Printf("❌ Ошибка при сохранении файла: %v", err)
+			log.Printf("❌ Save file error: %v", err)
 			continue
 		}
 
 		results[ext] = filePath
-		log.Printf("✅ Субтитры .%s сохранены в: %s", ext, filePath)
+		log.Printf("✅ Subtitles .%s saved at: %s", ext, filePath)
 	}
 
 	return results, nil
@@ -101,61 +106,6 @@ func cleanAwsBody(body []byte) []byte {
 	return bytes.Join(lines, []byte("\n"))
 }
 
-func extractYouTubeID(link string) string {
-	u, err := url.Parse(link)
-	if err != nil {
-		return ""
-	}
-	if u.Host == "youtu.be" {
-		return strings.TrimPrefix(u.Path, "/")
-	}
-	if u.Host == "www.youtube.com" || u.Host == "youtube.com" {
-		query := u.Query()
-		if v := query.Get("v"); v != "" {
-			return v
-		}
-		parts := strings.Split(u.Path, "/")
-		if len(parts) > 1 {
-			return parts[len(parts)-1]
-		}
-	}
-	re := regexp.MustCompile(`(?i)(?:v=|\/)([a-zA-Z0-9_-]{11})`)
-	match := re.FindStringSubmatch(link)
-	if len(match) > 1 {
-		return match[1]
-	}
-	return ""
-}
-
-func normalizeYouTubeURL(raw string) string {
-	u, err := url.Parse(raw)
-	if err != nil {
-		return raw
-	}
-
-	switch {
-	case u.Host == "youtu.be":
-		return "https://www.youtube.com/watch?v=" + strings.Trim(u.Path, "/")
-
-	case strings.HasPrefix(u.Path, "/watch"):
-		q := u.Query()
-		id := q.Get("v")
-		if id != "" {
-			return "https://www.youtube.com/watch?v=" + id
-		}
-
-	case strings.HasPrefix(u.Path, "/embed/"):
-		return "https://www.youtube.com/watch?v=" + strings.TrimPrefix(u.Path, "/embed/")
-
-	case strings.HasPrefix(u.Path, "/shorts/"):
-		return "https://www.youtube.com/watch?v=" + strings.TrimPrefix(u.Path, "/shorts/")
-	}
-
-	// fallback: try to extract video ID from any path
-	re := regexp.MustCompile(`[a-zA-Z0-9_-]{11}`)
-	if id := re.FindString(raw); len(id) == 11 {
-		return "https://www.youtube.com/watch?v=" + id
-	}
-
-	return raw
+func nullStr(s string) sql.NullString {
+	return sql.NullString{String: s, Valid: s != ""}
 }

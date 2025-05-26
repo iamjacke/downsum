@@ -1,0 +1,347 @@
+so last year I became the lead software
+engineer in a new tech startup with two
+co-founders we were building the startup
+for around 6 months ending around
+December of last year and today I'm here
+to tell you the story of how the startup
+failed miserably so that you can laugh
+at me and hopefully learn something so
+you don't make the same mistakes as me
+and so that you don't end up spending 6
+months working 70 hours a week only to
+make 0 at the end of it I will briefly
+tell you the story of what we were
+trying to build what our idea was why we
+thought it was a good idea and then my
+theories on why it basically did not end
+up working and why people did not want
+this product and I will sort of try to
+explain to you the brutal process of
+what you will have to go through if you
+try to build a tech company on your own
+just how difficult it is and just how
+many things there are to consider that
+you probably not even thinking about
+right now if you've never done this
+before and then I will tell you what I
+would do differently to day which I will
+be once I eventually try again with
+building a tech startup and by the way
+before anyone worries about me I'm fine
+I already have and already had a
+successful business that was making me
+and still is making me tens of thousands
+of dollars a month so this was not the
+kind of thing that was like makeup break
+for me where I have to succeed where if
+I don't succeed I'm going to be broke or
+anything like that like I'm doing fine
+you don't have to worry about me but
+this is the story of how this particular
+business completely failed so I made a
+full video before on our process of how
+we buil the product the entire story and
+everything like that while we were
+essentially still working on this so you
+can watch that right here for the full
+details was essentially the idea started
+when an old high school friend of mine
+invited me for coffee in Finland where
+he basically told me about this idea
+that that he had for this productivity
+app that would essentially solve the
+problem that a lot of us have on our
+computers when we're trying to work on
+many different things at the same time
+which leads our computers to get very
+cluttered we have a a lot of different
+things open a million tabs open on our
+computer so it would essentially build
+this almost AI powered productivity tool
+that would like automate everything
+where everything is organized and you
+can almost open these like folders what
+we call boxes where everything that is
+related to one particular project would
+open up at the same time and everything
+else that you don't need while you're
+working on that thing would close and
+that would sort of be the value
+proposition initially I was like well I
+don't really have time because I have
+this YouTube thing and everything like
+that but eventually after I finished on
+working on my course and things like
+this and now I suddenly had a bunch more
+time I decided that I was going to join
+so we started coding the app we coded
+the app for a few months just between
+the two of us everything was going well
+although it was taking already much
+longer than it was supposed take the
+common advice for stter Founders is that
+you should build something as fast as
+possible to the point where you can
+actually give some very broken demo
+version to someone and to sort of start
+to see if there is any demand for this
+product and you can start to see how
+people are using it things like this so
+that was already sort of the first
+mistake we had underestimated how long
+it would take to build this app that we
+wanted to build and it ended up being
+much more complicated as things usually
+are than we anticipated at some point we
+got a third co-founder to sort of focus
+on the non-technical sides of the
+business like marketing things like this
+and eventually we did get our app to the
+point where we were able to start giving
+it to uses we had like a beta version
+that was honestly pretty good already
+like it worked there were some bucks but
+that is completely normal so we started
+giving it out to users and this is where
+actually our morale was at the highest
+because initially the feedback was
+actually really good it seemed like
+everyone we were giving this app to was
+liking it but this is where the second
+mistake comes in the feedback we got was
+deceiving and we were listening to it in
+the wrong way if you ever build anything
+and especially if you're putting a lot
+of effort and especially if you then
+give that app to someone who is your
+friend or who has some reason to be nice
+to you they are going to say only nice
+things about the thing not because they
+actually like it but because they want
+to be nice to you and we ended up in
+this situation a lot where we were
+giving this thing to people they were
+giving good feedback and they were like
+oh if it just had this one thing then I
+would definitely use it so then what did
+we do well we went ahead and built that
+thing that they were asking for so we
+ended up with this massive list of
+features that we just kept adding to the
+app because we were like oh if it just
+has this one more thing or this one more
+thing then it's going to be good enough
+for for us to finally release it and
+then people are really going to love it
+but really what was going on here is
+that people don't really even know what
+they want it's sort of your job as the
+entrepreneur to figure out what the core
+problem is that you're trying to solve
+and make the simplest possible thing to
+only solve that problem and then give it
+to people and see if they use it or not
+so the reality is that we simply made
+the app way too complicated it had way
+too many features which made it very
+difficult for people to start using it a
+lot of people who downloaded it simply
+didn't even know how to use it because
+it was so complicated and there was so
+many things on the screen which to us
+because we had spent months every single
+day working on it for us it was obvious
+well obviously you do this but for
+someone seeing it for the first time it
+was not obvious at all so what we
+started noticing is that while we were
+ostensibly getting this really good
+feedback and people were excited and
+they were excited to try and things like
+this after a few days or sometimes even
+the first day of people using it because
+we were tracking in the analytics of how
+much people used it people simply
+dropped off they stopped using it and we
+like well why is this they were asking
+for these things and we build these
+things so why are people using it and I
+think the core problem with this app was
+that the problem was not enough of a
+pain like it was not a painful enough
+problem for people to even bother
+learning this new tool to solve this
+problem of having too many things open
+on your computer like it's a problem all
+of us can understand and recognize in
+our lives like right now I have freaking
+10 tabs open on my computer as I'm
+filming this video but it's not enough
+of a problem where I would go out of my
+way to seek out out and learn some tool
+to solve this problem so that's another
+lesson here if you're building a startup
+if you're building a business you want
+to make sure that the problem you're
+solving is a real problem that's
+actually really painful for people so
+that they will be willing to actually
+get some new tool or especially even pay
+for a new tool to solve that problem so
+given that this was still a free app we
+never charged any money for this app
+because we were going to have a paid
+version later on after we perfect the
+first version yet given that people were
+not even using this free version you're
+like well no one's probably going to pay
+for this thing So eventually we just
+sort of left it and by the way the app
+still exist you can download it down
+below in the description if you want to
+use it there's still actually some
+people who actively use this so at least
+that makes us feel good at least there's
+some people in the world who have found
+enough use in this app to keep using it
+every single day but for most people
+that simply wasn't the case so we
+decided it's probably not worth the
+effort to keep working on these all of
+us proba have better higher leverage
+things that we could be focused on like
+I still have my YouTube business I have
+a second YouTube channel as well that's
+already making more than $10,000 a month
+as well so I have all of these things
+that already generating all this cash
+flow so it's much better use of my time
+for me to just for now Focus my
+attention on that and then only once I'm
+at the point where I really had a good
+problem a good idea to focus on and I
+have the time for it that is when I'm
+going to try again with a different
+business and a few things that I will do
+differently next time when when I will
+try to build an app on my own number one
+I will absolutely not build a
+productivity app one thing about
+building a business that I've learned is
+that you only want to get into business
+in something if you have some unfair
+advantage in that thing the thing with
+something like a productivity app anyone
+has the ability to understand and to
+build a productivity app which leads to
+the fact that there's a million
+bazillion productivity tools out there
+because when you're thinking about
+building some kind of app usually the
+first thing you think about is something
+related to productivity like automating
+some things or something like that which
+makes it a great thing for beginners to
+Tinker in things like that but for a
+serious business it's very very
+difficult because you have so much
+competition but if you think about
+something very very specific where you
+specifically have experience or some
+expertise that most people are not going
+to have that's going to be a much better
+area for you to build a business and in
+the future I'm only going to build
+things related to these kinds of things
+where I have some unfair Advantage the
+second thing is build something that we
+can launch in 1 month the thing with
+this app is that it was so technically
+complex to achieve the thing that we
+were trying to build that it just ended
+up taking so long for us to even get to
+the point where we were able to give
+this to people and determine that in the
+end it wasn't a good idea that we simply
+wasted so much time where if we had
+focused on something where it's simple
+to build it solves a real problem but
+it's simple to actually build some kind
+of working version of it we could have
+realized in like 2 weeks or one month
+that actually this doesn't make sense
+and then we could have moved on do the
+new thing and that's very very key when
+you're building a startup especially if
+you don't have a lot of resources you
+want to ship fast this is what people
+say ship fast see what doesn't work see
+what works see what doesn't work and if
+it doesn't work just kill it and move
+forward because usually when you're
+building a business the first 10 ideas
+are not going to work but then there's
+going to be that one that works so the
+faster you can get to the point where
+you try these 10 ideas first the faster
+you're going to get your first success
+and the third reason is I'm only going
+to focus on some problem that I
+personally know as an entrepreneur you
+have to solve a problem but
+understanding what is a real problem can
+be really difficult you might look at
+some industry you have no idea about
+like in the background there's a bunch
+of banks out there you might think about
+okay how can I build an app to solve a
+problem for banks the thing is if you're
+not a banker if you have no experience
+with working in a bank it's unlikely
+that you're going to know the real
+painful problems that Bankers have if
+you don't have any experience and it's
+very very unlikely that you're going to
+know exactly what is a good solution for
+some Banker if you haven't been a banker
+yourself so for me next time what I'm
+specifically going to do is I'm only
+going to look at what are some problems
+that I really understand and sort of
+this ties in with Point number one is
+with having an unfair Advantage if you
+yourself have experienced that problem
+you have an unfair Advantage with
+solving that problem because you
+actually understand that problem which
+makes you so much more equipped to
+actually build a solution for it so I'm
+only going to look at spaces that I have
+experience in and build something
+related to that that doesn't mean that
+my next idea is going to succeed it's
+still probably going to fail but at
+least it's going to have a higher
+likelihood of success and if I keep
+trying enough times then eventually I'm
+going to succeed as happened with my
+YouTube businesses I actually had
+several YouTube channels before the
+first one succeeded that is just usually
+how it works I hope you can learn
+something out of this video and have
+some ideas or some insight on what you
+could do better than me if you're
+building a business if you yourself are
+looking for business ideas that you can
+build with coding actually made a list
+of the five ideas that I think have a
+lot of potential so I recommend you
+watch this video right here and
+previously I actually interviewed my
+startup Mentor my startup coach on the
+sort of philosophy of building a startup
+with coding so if you want to see that
+video you can watch start right here so
+watch one of these videos next I'll see
+you in the next one

@@ -1,0 +1,1859 @@
+1
+00:00:00,440 --> 00:00:04,200
+I am a wannabe Indie hacker right now
+
+2
+00:00:04,200 --> 00:00:06,200
+and I feel like I'm at the same point
+
+3
+00:00:06,200 --> 00:00:07,680
+that I was when I was kind of learning
+
+4
+00:00:07,680 --> 00:00:09,679
+how to code there's a lot of impostor
+
+5
+00:00:09,679 --> 00:00:12,320
+syndrome even though I'm taking a lot of
+
+6
+00:00:12,320 --> 00:00:14,799
+action I don't feel like I'm doing it
+
+7
+00:00:14,799 --> 00:00:17,520
+right and I feel like I've consumed
+
+8
+00:00:17,520 --> 00:00:19,359
+enough content on it where I kind of
+
+9
+00:00:19,359 --> 00:00:21,359
+know what to do and even though I'm
+
+10
+00:00:21,359 --> 00:00:23,720
+getting a lot of good advice by like
+
+11
+00:00:23,720 --> 00:00:26,560
+reading books like the million dooll
+
+12
+00:00:26,560 --> 00:00:29,359
+weekend or start small stay small or the
+
+13
+00:00:29,359 --> 00:00:31,439
+lean start up I'm not reading I'm
+
+14
+00:00:31,439 --> 00:00:33,360
+listening to those books but like having
+
+15
+00:00:33,360 --> 00:00:35,920
+consumed that content and knowing enough
+
+16
+00:00:35,920 --> 00:00:38,239
+to like what I should do even though I'm
+
+17
+00:00:38,239 --> 00:00:40,440
+not necessarily doing all those things
+
+18
+00:00:40,440 --> 00:00:43,079
+that I should be doing in order to have
+
+19
+00:00:43,079 --> 00:00:45,840
+a successful SAS product like skipping
+
+20
+00:00:45,840 --> 00:00:48,879
+the marketing or like the validating an
+
+21
+00:00:48,879 --> 00:00:51,440
+idea I'm going straight to the code and
+
+22
+00:00:51,440 --> 00:00:53,600
+building and there's a lot of fumbling
+
+23
+00:00:53,600 --> 00:00:56,120
+around and I think that's normal for
+
+24
+00:00:56,120 --> 00:00:58,480
+anything that you do self-taught or try
+
+25
+00:00:58,480 --> 00:01:01,600
+to do without having done it before it's
+
+26
+00:01:01,600 --> 00:01:03,840
+just you kind of fumble around for a
+
+27
+00:01:03,840 --> 00:01:05,560
+little bit and figure things out and you
+
+28
+00:01:05,560 --> 00:01:06,920
+make mistakes and you learn from your
+
+29
+00:01:06,920 --> 00:01:08,240
+mistakes and even though you get good
+
+30
+00:01:08,240 --> 00:01:10,720
+advice or consume good content on it you
+
+31
+00:01:10,720 --> 00:01:12,520
+still got to like burn your hand to
+
+32
+00:01:12,520 --> 00:01:14,360
+realize that the stove is hot even
+
+33
+00:01:14,360 --> 00:01:15,479
+though you've been told that you're
+
+34
+00:01:15,479 --> 00:01:17,080
+going to get burned if you touch it and
+
+35
+00:01:17,080 --> 00:01:19,720
+that's kind of where I'm at now there's
+
+36
+00:01:19,720 --> 00:01:22,159
+just so many things that make Indie
+
+37
+00:01:22,159 --> 00:01:25,240
+hacking or being a solar preneur or a
+
+38
+00:01:25,240 --> 00:01:27,720
+micropreneur difficult that I am kind of
+
+39
+00:01:27,720 --> 00:01:30,479
+learning right now and even though I
+
+40
+00:01:30,479 --> 00:01:33,680
+haven't made my official first dollar
+
+41
+00:01:33,680 --> 00:01:36,320
+from any of my little SAS ideas that
+
+42
+00:01:36,320 --> 00:01:38,399
+I've built I know that I'm on the way
+
+43
+00:01:38,399 --> 00:01:41,079
+and I'm getting close to an MVP on my
+
+44
+00:01:41,079 --> 00:01:45,000
+second SAS idea that I am working on now
+
+45
+00:01:45,000 --> 00:01:46,640
+that feels like it has a lot of
+
+46
+00:01:46,640 --> 00:01:49,920
+potential and I'm so close to that mvp
+
+47
+00:01:49,920 --> 00:01:52,079
+and I've been working my ass off for the
+
+48
+00:01:52,079 --> 00:01:54,159
+last like month and a half two months
+
+49
+00:01:54,159 --> 00:01:55,719
+and right around the end of the
+
+50
+00:01:55,719 --> 00:01:57,439
+two-month Mark I'll probably be
+
+51
+00:01:57,439 --> 00:02:00,799
+releasing an MVP with users uh signed up
+
+52
+00:02:00,799 --> 00:02:02,719
+to an email so it's it's looking good
+
+53
+00:02:02,719 --> 00:02:03,719
+but
+
+54
+00:02:03,719 --> 00:02:07,240
+then I go and I look on Twitter and you
+
+55
+00:02:07,240 --> 00:02:09,800
+know I have my Shrine of Peter levels
+
+56
+00:02:09,800 --> 00:02:11,920
+and all of these other Indie hackers
+
+57
+00:02:11,920 --> 00:02:14,000
+that I look up to and I see how
+
+58
+00:02:14,000 --> 00:02:16,080
+successful they are and they like
+
+59
+00:02:16,080 --> 00:02:19,840
+accidentally make money by building like
+
+60
+00:02:19,840 --> 00:02:22,680
+little [ __ ] luggage tracker apps and
+
+61
+00:02:22,680 --> 00:02:24,840
+not calling his app [ __ ] but it's
+
+62
+00:02:24,840 --> 00:02:26,959
+just like things that feel like a
+
+63
+00:02:26,959 --> 00:02:29,599
+feature are built into SAS ideas and
+
+64
+00:02:29,599 --> 00:02:32,239
+then end up making thousands of dollars
+
+65
+00:02:32,239 --> 00:02:34,519
+monthly off of like the simplest little
+
+66
+00:02:34,519 --> 00:02:37,000
+idea and here I am hacking away at like
+
+67
+00:02:37,000 --> 00:02:39,760
+a full blown client management app
+
+68
+00:02:39,760 --> 00:02:41,800
+that's going to do all types of
+
+69
+00:02:41,800 --> 00:02:43,800
+different stuff and just does so much
+
+70
+00:02:43,800 --> 00:02:47,360
+more than just consuming API and display
+
+71
+00:02:47,360 --> 00:02:50,680
+data and like I'm working super hard and
+
+72
+00:02:50,680 --> 00:02:53,519
+seeing other people who are successful
+
+73
+00:02:53,519 --> 00:02:55,560
+and it makes you feel like you're doing
+
+74
+00:02:55,560 --> 00:02:57,560
+things wrong I feel like I'm ranting a
+
+75
+00:02:57,560 --> 00:02:58,959
+little bit but I just wanted to like
+
+76
+00:02:58,959 --> 00:03:02,440
+emphasize like how how hard it is to get
+
+77
+00:03:02,440 --> 00:03:05,599
+started in this Indie hacking Endeavor
+
+78
+00:03:05,599 --> 00:03:07,480
+and I want to like talk about some of
+
+79
+00:03:07,480 --> 00:03:09,239
+that and get it off my chest but I want
+
+80
+00:03:09,239 --> 00:03:11,560
+to I just maybe go into a little bit
+
+81
+00:03:11,560 --> 00:03:13,159
+more of the bullet points that I wrote
+
+82
+00:03:13,159 --> 00:03:14,480
+down that are a little bit better
+
+83
+00:03:14,480 --> 00:03:16,000
+structured so that this doesn't turn
+
+84
+00:03:16,000 --> 00:03:18,560
+into a rant but take that as the intro
+
+85
+00:03:18,560 --> 00:03:20,680
+of like my frustrations with how hard
+
+86
+00:03:20,680 --> 00:03:22,959
+this is and me just learning from this
+
+87
+00:03:22,959 --> 00:03:24,560
+right now and I'll say that like one of
+
+88
+00:03:24,560 --> 00:03:25,959
+the hardest things that I'm like
+
+89
+00:03:25,959 --> 00:03:28,760
+struggling with right now is that you
+
+90
+00:03:28,760 --> 00:03:32,360
+wear so many hats as an entrepreneur or
+
+91
+00:03:32,360 --> 00:03:34,599
+an indie hacker you're not just a
+
+92
+00:03:34,599 --> 00:03:37,080
+developer and you have to change that
+
+93
+00:03:37,080 --> 00:03:40,159
+mindset and it's a hard mindset for me
+
+94
+00:03:40,159 --> 00:03:42,799
+to shift from even though I've consumed
+
+95
+00:03:42,799 --> 00:03:46,120
+all these different contents that tell
+
+96
+00:03:46,120 --> 00:03:49,239
+me like I need to Market more than just
+
+97
+00:03:49,239 --> 00:03:51,080
+open up a text editor and start building
+
+98
+00:03:51,080 --> 00:03:53,280
+my idea I need to validate the idea I
+
+99
+00:03:53,280 --> 00:03:55,439
+need to get a paying user before I
+
+100
+00:03:55,439 --> 00:03:58,360
+actually build anything like I still am
+
+101
+00:03:58,360 --> 00:04:01,480
+having a hard time doing that and it's
+
+102
+00:04:01,480 --> 00:04:03,560
+the memes of developers not being
+
+103
+00:04:03,560 --> 00:04:05,159
+marketers and it's the memes that you
+
+104
+00:04:05,159 --> 00:04:08,319
+see people put out there that you know
+
+105
+00:04:08,319 --> 00:04:10,400
+that this is a mistake but I'm still
+
+106
+00:04:10,400 --> 00:04:12,560
+struggling with that and I think it's
+
+107
+00:04:12,560 --> 00:04:14,920
+that I'm not used to wearing so many
+
+108
+00:04:14,920 --> 00:04:18,600
+different hats professionally as a
+
+109
+00:04:18,600 --> 00:04:21,440
+developer and my short time as a
+
+110
+00:04:21,440 --> 00:04:25,520
+designer I have always been a developer
+
+111
+00:04:25,520 --> 00:04:29,160
+and a designer I understand how to work
+
+112
+00:04:29,160 --> 00:04:33,039
+in a structured corporate setting I
+
+113
+00:04:33,039 --> 00:04:35,960
+don't know how to be a developer a
+
+114
+00:04:35,960 --> 00:04:39,280
+designer a marketer a project manager a
+
+115
+00:04:39,280 --> 00:04:42,479
+a product owner a scrum master I'm not
+
+116
+00:04:42,479 --> 00:04:44,400
+doing agile or scrum but I'm just saying
+
+117
+00:04:44,400 --> 00:04:46,160
+like I don't know how to do all of those
+
+118
+00:04:46,160 --> 00:04:48,039
+things all of these different hats that
+
+119
+00:04:48,039 --> 00:04:50,320
+I'm trying to wear at the same exact
+
+120
+00:04:50,320 --> 00:04:53,880
+time is difficult to do and it's hard to
+
+121
+00:04:53,880 --> 00:04:57,080
+learn and it's a strange like shift in
+
+122
+00:04:57,080 --> 00:04:59,280
+mentality that you have to make when you
+
+123
+00:04:59,280 --> 00:05:01,600
+start like Indie hacking and
+
+124
+00:05:01,600 --> 00:05:04,800
+micropreneur and solopreneur and trying
+
+125
+00:05:04,800 --> 00:05:08,240
+to actually build like software as a
+
+126
+00:05:08,240 --> 00:05:12,919
+service applications and it's just one
+
+127
+00:05:12,919 --> 00:05:14,680
+of my current struggles the next
+
+128
+00:05:14,680 --> 00:05:17,080
+struggle that I'm having is the lack of
+
+129
+00:05:17,080 --> 00:05:20,479
+stability and income this line that I'm
+
+130
+00:05:20,479 --> 00:05:22,360
+having to walk it's this thing I'm
+
+131
+00:05:22,360 --> 00:05:24,840
+having to do where I make YouTube videos
+
+132
+00:05:24,840 --> 00:05:28,000
+and I'm so fortunate and lucky enough
+
+133
+00:05:28,000 --> 00:05:30,720
+that YouTube is able to bring me in
+
+134
+00:05:30,720 --> 00:05:32,600
+income because there are so many people
+
+135
+00:05:32,600 --> 00:05:34,360
+that try to become Indie hackers and
+
+136
+00:05:34,360 --> 00:05:36,680
+solopreneurs who are living off of
+
+137
+00:05:36,680 --> 00:05:40,280
+savings but now as I am trying to move
+
+138
+00:05:40,280 --> 00:05:43,000
+more into let me use my skills as a
+
+139
+00:05:43,000 --> 00:05:45,440
+developer to build products that I can
+
+140
+00:05:45,440 --> 00:05:50,479
+sell to people and doing that and not
+
+141
+00:05:50,479 --> 00:05:52,400
+being able to focus on YouTube or not
+
+142
+00:05:52,400 --> 00:05:54,360
+trying to focus on YouTube as much and
+
+143
+00:05:54,360 --> 00:05:56,240
+then hurting my income there and then
+
+144
+00:05:56,240 --> 00:05:58,479
+like knowing that like I have just a
+
+145
+00:05:58,479 --> 00:06:00,880
+certain amount of money that I am
+
+146
+00:06:00,880 --> 00:06:04,280
+making consistently on a monthly basis
+
+147
+00:06:04,280 --> 00:06:05,800
+and I am fortunate to have that money
+
+148
+00:06:05,800 --> 00:06:08,039
+but it's still so much less than what I
+
+149
+00:06:08,039 --> 00:06:10,400
+was used to making as a developer and
+
+150
+00:06:10,400 --> 00:06:12,880
+there's no steadiness and sense of
+
+151
+00:06:12,880 --> 00:06:15,680
+security in the income because if I
+
+152
+00:06:15,680 --> 00:06:17,639
+don't upload videos I don't make as much
+
+153
+00:06:17,639 --> 00:06:20,520
+money if anything happens with Google
+
+154
+00:06:20,520 --> 00:06:24,520
+AdSense or YouTube if they cut ads in
+
+155
+00:06:24,520 --> 00:06:27,919
+half if I get demonetized if I don't
+
+156
+00:06:27,919 --> 00:06:30,639
+upload anything like I'm not in control
+
+157
+00:06:30,639 --> 00:06:32,680
+of that money and then I'm building and
+
+158
+00:06:32,680 --> 00:06:35,800
+building and building and building and
+
+159
+00:06:35,800 --> 00:06:38,160
+not seeing any return like I have been
+
+160
+00:06:38,160 --> 00:06:41,520
+working a [ __ ] ton like you don't
+
+161
+00:06:41,520 --> 00:06:43,599
+realize how hard Indie hacking is until
+
+162
+00:06:43,599 --> 00:06:45,680
+you work for two months straight and not
+
+163
+00:06:45,680 --> 00:06:47,840
+make a single dollar from all that work
+
+164
+00:06:47,840 --> 00:06:49,960
+you've done and the idea is is that you
+
+165
+00:06:49,960 --> 00:06:51,840
+can maybe make some money once this
+
+166
+00:06:51,840 --> 00:06:53,319
+thing's released and eventually that
+
+167
+00:06:53,319 --> 00:06:55,120
+could become passive if it becomes
+
+168
+00:06:55,120 --> 00:06:57,000
+automated or you can sell it and exit
+
+169
+00:06:57,000 --> 00:06:58,560
+and then make like a chunk of change off
+
+170
+00:06:58,560 --> 00:07:00,960
+of it if you are in fact able to do that
+
+171
+00:07:00,960 --> 00:07:03,400
+which I don't know if I will be and you
+
+172
+00:07:03,400 --> 00:07:06,440
+you are of the mindset that you will
+
+173
+00:07:06,440 --> 00:07:08,560
+eventually get a return of investment in
+
+174
+00:07:08,560 --> 00:07:10,240
+the time that you are putting into
+
+175
+00:07:10,240 --> 00:07:11,520
+building this thing that you are
+
+176
+00:07:11,520 --> 00:07:13,520
+building or at least hoping that you
+
+177
+00:07:13,520 --> 00:07:16,919
+will and and then like not making any
+
+178
+00:07:16,919 --> 00:07:18,720
+money right there and then like having
+
+179
+00:07:18,720 --> 00:07:20,160
+something else that makes you money but
+
+180
+00:07:20,160 --> 00:07:22,080
+then not really focusing on that because
+
+181
+00:07:22,080 --> 00:07:23,759
+you want to work on these other things
+
+182
+00:07:23,759 --> 00:07:25,360
+or you want to be successful in these
+
+183
+00:07:25,360 --> 00:07:26,599
+other things because you know that that
+
+184
+00:07:26,599 --> 00:07:29,280
+will have a better long-term achievement
+
+185
+00:07:29,280 --> 00:07:32,599
+of financial success for you and is more
+
+186
+00:07:32,599 --> 00:07:34,199
+in line with what you're trying to do
+
+187
+00:07:34,199 --> 00:07:36,280
+long term rather than be on a Content
+
+188
+00:07:36,280 --> 00:07:38,000
+hamster wheel and now I'm ranting again
+
+189
+00:07:38,000 --> 00:07:39,520
+but I'm just saying the lack of security
+
+190
+00:07:39,520 --> 00:07:42,280
+and stability in my income and working
+
+191
+00:07:42,280 --> 00:07:44,039
+working working and not seeing any
+
+192
+00:07:44,039 --> 00:07:46,599
+return on all that work I'm doing it's
+
+193
+00:07:46,599 --> 00:07:48,840
+super hard like I said I come from
+
+194
+00:07:48,840 --> 00:07:51,520
+working a day job and a good job like as
+
+195
+00:07:51,520 --> 00:07:54,240
+a software developer you make good money
+
+196
+00:07:54,240 --> 00:07:57,800
+I never really had to worry about money
+
+197
+00:07:57,800 --> 00:08:01,400
+in the last like 5 years I've been
+
+198
+00:08:01,400 --> 00:08:03,400
+pretty damn good except for when I leave
+
+199
+00:08:03,400 --> 00:08:05,479
+my job and try to do YouTube or when I
+
+200
+00:08:05,479 --> 00:08:07,919
+leave my job and now try to Indie hack
+
+201
+00:08:07,919 --> 00:08:09,199
+there have been the only times where
+
+202
+00:08:09,199 --> 00:08:10,919
+I've had any kind of financial
+
+203
+00:08:10,919 --> 00:08:15,479
+instability and it's it's just so hard
+
+204
+00:08:15,479 --> 00:08:18,759
+like I don't know how people who do this
+
+205
+00:08:18,759 --> 00:08:22,159
+with just savings like commit to this
+
+206
+00:08:22,159 --> 00:08:24,159
+and not have like a panic attack because
+
+207
+00:08:24,159 --> 00:08:27,120
+it's it's seriously hard to do another
+
+208
+00:08:27,120 --> 00:08:31,120
+thing is that I am working a lot and I
+
+209
+00:08:31,120 --> 00:08:34,039
+work in isolation which I pride myself
+
+210
+00:08:34,039 --> 00:08:36,640
+in being an introvert I feel like I am
+
+211
+00:08:36,640 --> 00:08:40,200
+really good at that but I will say that
+
+212
+00:08:40,200 --> 00:08:43,760
+working on a team and having feedback
+
+213
+00:08:43,760 --> 00:08:47,000
+and working with other developers and
+
+214
+00:08:47,000 --> 00:08:51,959
+just kind of having some form of you
+
+215
+00:08:51,959 --> 00:08:55,800
+know people to just bounce ideas off of
+
+216
+00:08:55,800 --> 00:08:57,920
+and those kind of things like it's
+
+217
+00:08:57,920 --> 00:08:59,839
+really hard when you are Indie hacker or
+
+218
+00:08:59,839 --> 00:09:00,480
+a
+
+219
+00:09:00,480 --> 00:09:03,720
+solopreneur and you are a oneman team
+
+220
+00:09:03,720 --> 00:09:05,240
+not only do you have to wear all the
+
+221
+00:09:05,240 --> 00:09:09,000
+different hats you are on your own and I
+
+222
+00:09:09,000 --> 00:09:13,000
+do well enough I know that maybe this is
+
+223
+00:09:13,000 --> 00:09:15,200
+good for me because I am able to deal
+
+224
+00:09:15,200 --> 00:09:17,640
+with it better than others and if I was
+
+225
+00:09:17,640 --> 00:09:19,240
+like an extrovert and I really needed
+
+226
+00:09:19,240 --> 00:09:20,880
+people maybe I would be bouncing off the
+
+227
+00:09:20,880 --> 00:09:23,760
+walls and like miserable right now but I
+
+228
+00:09:23,760 --> 00:09:25,920
+do have to say that I do feel a sense of
+
+229
+00:09:25,920 --> 00:09:29,160
+isolation and loneliness in the amount
+
+230
+00:09:29,160 --> 00:09:29,920
+of
+
+231
+00:09:29,920 --> 00:09:32,800
+time I've spent working by myself in
+
+232
+00:09:32,800 --> 00:09:34,320
+front of my computer in front of the
+
+233
+00:09:34,320 --> 00:09:36,680
+code right now in my current app that
+
+234
+00:09:36,680 --> 00:09:38,760
+I'm building I have a buddy of mine
+
+235
+00:09:38,760 --> 00:09:41,240
+who's kind of like the co-founder and
+
+236
+00:09:41,240 --> 00:09:43,000
+there's been a few phone calls that
+
+237
+00:09:43,000 --> 00:09:45,040
+we've had and there's been some WhatsApp
+
+238
+00:09:45,040 --> 00:09:47,240
+messaging and like we've been like
+
+239
+00:09:47,240 --> 00:09:49,160
+talking in that sense and bouncing ideas
+
+240
+00:09:49,160 --> 00:09:52,040
+in that sense but there's still so many
+
+241
+00:09:52,040 --> 00:09:54,839
+hours that go into me coding and
+
+242
+00:09:54,839 --> 00:09:56,800
+building this thing and just sitting in
+
+243
+00:09:56,800 --> 00:09:58,920
+front of the computer and working and
+
+244
+00:09:58,920 --> 00:10:01,560
+working and working and just being by
+
+245
+00:10:01,560 --> 00:10:03,800
+myself it it kind of sucks and when our
+
+246
+00:10:03,800 --> 00:10:05,760
+situation changes and we leave uh KL
+
+247
+00:10:05,760 --> 00:10:08,880
+where we're at now I do plan on our next
+
+248
+00:10:08,880 --> 00:10:10,320
+place that we're at I'm going to get a
+
+249
+00:10:10,320 --> 00:10:12,279
+co-working space so that I kind of at
+
+250
+00:10:12,279 --> 00:10:14,560
+least leave and get a change of scenery
+
+251
+00:10:14,560 --> 00:10:16,560
+and go work where other people are so
+
+252
+00:10:16,560 --> 00:10:19,760
+that I don't feel so isolated and even
+
+253
+00:10:19,760 --> 00:10:21,800
+though I am an
+
+254
+00:10:21,800 --> 00:10:24,279
+introvert that feels weird to say
+
+255
+00:10:24,279 --> 00:10:25,880
+because I don't really like working in
+
+256
+00:10:25,880 --> 00:10:28,120
+cafes I think that the amount of
+
+257
+00:10:28,120 --> 00:10:30,399
+isolation and Lon less that comes with
+
+258
+00:10:30,399 --> 00:10:32,320
+being an indie hacker has driven me to
+
+259
+00:10:32,320 --> 00:10:35,360
+that point if it can break an introvert
+
+260
+00:10:35,360 --> 00:10:38,040
+it you know it's rough so just just
+
+261
+00:10:38,040 --> 00:10:39,680
+that's another thing I've been dealing
+
+262
+00:10:39,680 --> 00:10:42,320
+with with like just working in Indie
+
+263
+00:10:42,320 --> 00:10:44,839
+hacking and solar preneur recently and
+
+264
+00:10:44,839 --> 00:10:46,880
+this is another thing I pride myself in
+
+265
+00:10:46,880 --> 00:10:49,519
+but I'm finding myself struggling I
+
+266
+00:10:49,519 --> 00:10:51,720
+finding myself struggling with a bit of
+
+267
+00:10:51,720 --> 00:10:55,560
+the self- motivation and staying focused
+
+268
+00:10:55,560 --> 00:10:57,480
+and trying to like get deep work done
+
+269
+00:10:57,480 --> 00:10:59,680
+and not just sitting in front of the
+
+270
+00:10:59,680 --> 00:11:01,680
+computer doing busy work and like really
+
+271
+00:11:01,680 --> 00:11:03,200
+trying to get stuff done it's really
+
+272
+00:11:03,200 --> 00:11:05,079
+hard to wake up day in and day out and
+
+273
+00:11:05,079 --> 00:11:07,399
+sit in front of this computer for hours
+
+274
+00:11:07,399 --> 00:11:11,120
+on end and hack away at an app that you
+
+275
+00:11:11,120 --> 00:11:13,480
+are not seeing any immediately results
+
+276
+00:11:13,480 --> 00:11:15,000
+in and there's a bit of a honeymoon
+
+277
+00:11:15,000 --> 00:11:16,839
+phase when you first start a new project
+
+278
+00:11:16,839 --> 00:11:19,160
+that's super fun and you're like getting
+
+279
+00:11:19,160 --> 00:11:20,720
+to learn some new things and you're
+
+280
+00:11:20,720 --> 00:11:23,639
+implementing features and then you hit
+
+281
+00:11:23,639 --> 00:11:27,399
+this Grind Mode that I feel comes like
+
+282
+00:11:27,399 --> 00:11:29,440
+after a few weeks or like the first
+
+283
+00:11:29,440 --> 00:11:31,839
+month where now like that honeymoon
+
+284
+00:11:31,839 --> 00:11:33,360
+phase of building something new is
+
+285
+00:11:33,360 --> 00:11:35,040
+starting to fade and you're getting to
+
+286
+00:11:35,040 --> 00:11:37,519
+the point where it's just work work work
+
+287
+00:11:37,519 --> 00:11:40,279
+work work and you are so focused on
+
+288
+00:11:40,279 --> 00:11:43,399
+trying to get to that mvp point that the
+
+289
+00:11:43,399 --> 00:11:46,720
+honeymoon phase to MVP there's this this
+
+290
+00:11:46,720 --> 00:11:48,360
+Valley of
+
+291
+00:11:48,360 --> 00:11:52,040
+Despair that you have to like trudge
+
+292
+00:11:52,040 --> 00:11:54,440
+through and get through where you're
+
+293
+00:11:54,440 --> 00:11:56,560
+working you're by yourself you're not
+
+294
+00:11:56,560 --> 00:11:58,399
+making any money and you're spending a
+
+295
+00:11:58,399 --> 00:12:00,639
+whole bunch of time trying to get this
+
+296
+00:12:00,639 --> 00:12:05,160
+thing done that is it's very hard to
+
+297
+00:12:05,160 --> 00:12:07,240
+stay motivated through and I would be
+
+298
+00:12:07,240 --> 00:12:09,200
+lying if I said that there weren't some
+
+299
+00:12:09,200 --> 00:12:11,600
+days where I just didn't feel like
+
+300
+00:12:11,600 --> 00:12:15,199
+working and I'm wise enough to be able
+
+301
+00:12:15,199 --> 00:12:16,880
+to recognize that that's like early
+
+302
+00:12:16,880 --> 00:12:19,000
+signs of burnout and I take the breaks
+
+303
+00:12:19,000 --> 00:12:20,680
+when I need them but the problem is that
+
+304
+00:12:20,680 --> 00:12:22,279
+when you step away from the code for a
+
+305
+00:12:22,279 --> 00:12:23,800
+little while and you got another idea
+
+306
+00:12:23,800 --> 00:12:25,360
+and you're like oh I should really
+
+307
+00:12:25,360 --> 00:12:27,279
+execute on that idea cuz I want to build
+
+308
+00:12:27,279 --> 00:12:29,399
+that but you started this idea and need
+
+309
+00:12:29,399 --> 00:12:31,959
+to stay dedicated and you have to
+
+310
+00:12:31,959 --> 00:12:33,639
+motivate yourself in order to finish
+
+311
+00:12:33,639 --> 00:12:35,279
+that first idea before you move on to
+
+312
+00:12:35,279 --> 00:12:37,519
+the next that's super hard and having
+
+313
+00:12:37,519 --> 00:12:39,720
+that self motivation and that discipline
+
+314
+00:12:39,720 --> 00:12:44,440
+to stay in it and work through those
+
+315
+00:12:44,440 --> 00:12:48,000
+long long times when you just don't want
+
+316
+00:12:48,000 --> 00:12:50,440
+to is really hard and it's something
+
+317
+00:12:50,440 --> 00:12:52,399
+about Indie hacking that I didn't
+
+318
+00:12:52,399 --> 00:12:54,320
+realize was going to be like that and
+
+319
+00:12:54,320 --> 00:12:55,959
+it's probably because of all those Indie
+
+320
+00:12:55,959 --> 00:12:58,360
+hackers on Twitter who just post their
+
+321
+00:12:58,360 --> 00:13:01,440
+Mr and uh you know their pictures from
+
+322
+00:13:01,440 --> 00:13:03,519
+Bali that made me think that this was
+
+323
+00:13:03,519 --> 00:13:05,760
+not going to be so hard to be motivated
+
+324
+00:13:05,760 --> 00:13:08,920
+for but it's okay I got this I know I
+
+325
+00:13:08,920 --> 00:13:11,079
+got this it's just uh that's why I make
+
+326
+00:13:11,079 --> 00:13:13,320
+these videos so I can vent get it off my
+
+327
+00:13:13,320 --> 00:13:16,040
+chest teach and maybe share some of my
+
+328
+00:13:16,040 --> 00:13:18,839
+experience and then keep keep on keeping
+
+329
+00:13:18,839 --> 00:13:22,000
+on I talked about like the learning curb
+
+330
+00:13:22,000 --> 00:13:25,199
+or like being able to like learn a new
+
+331
+00:13:25,199 --> 00:13:28,480
+stack and learn a new tech is super fun
+
+332
+00:13:28,480 --> 00:13:31,800
+we as develop Vel opers love doing that
+
+333
+00:13:31,800 --> 00:13:34,320
+I really believe that if you don't enjoy
+
+334
+00:13:34,320 --> 00:13:36,440
+learning new things it's very hard to be
+
+335
+00:13:36,440 --> 00:13:39,519
+a developer and I feel that I have
+
+336
+00:13:39,519 --> 00:13:42,120
+trained myself to be good at a lot of
+
+337
+00:13:42,120 --> 00:13:44,920
+the things that would make me a good
+
+338
+00:13:44,920 --> 00:13:48,959
+Indie hacker learning is great and it's
+
+339
+00:13:48,959 --> 00:13:52,120
+fun to learn but at some point there's
+
+340
+00:13:52,120 --> 00:13:53,560
+so many different things that you have
+
+341
+00:13:53,560 --> 00:13:55,360
+to learn that there's like a steep
+
+342
+00:13:55,360 --> 00:13:57,079
+learning curve you don't know how to
+
+343
+00:13:57,079 --> 00:13:59,720
+handle that it can be overwhelming
+
+344
+00:13:59,720 --> 00:14:01,519
+and there have been points where I'm
+
+345
+00:14:01,519 --> 00:14:04,920
+just like I don't I don't want to figure
+
+346
+00:14:04,920 --> 00:14:06,800
+out how to do this thing like I don't
+
+347
+00:14:06,800 --> 00:14:09,680
+luckily I have ai and like been using
+
+348
+00:14:09,680 --> 00:14:11,880
+Claude a lot and that's been great and
+
+349
+00:14:11,880 --> 00:14:14,279
+that's helped with some of that stuff
+
+350
+00:14:14,279 --> 00:14:16,480
+but I do find myself sometimes where
+
+351
+00:14:16,480 --> 00:14:18,959
+like you know I used to at the beginning
+
+352
+00:14:18,959 --> 00:14:22,279
+I used to read every little line from
+
+353
+00:14:22,279 --> 00:14:24,279
+Claude when I was trying to figure out
+
+354
+00:14:24,279 --> 00:14:26,279
+how to do something in filament PHP
+
+355
+00:14:26,279 --> 00:14:27,720
+which is something that I'm using now or
+
+356
+00:14:27,720 --> 00:14:31,399
+in laravel and then towards towards this
+
+357
+00:14:31,399 --> 00:14:32,959
+time now where I've been building this
+
+358
+00:14:32,959 --> 00:14:34,360
+thing for a while I find myself like
+
+359
+00:14:34,360 --> 00:14:36,240
+just copying and pasting I'm not reading
+
+360
+00:14:36,240 --> 00:14:38,600
+anything because I'm like I am
+
+361
+00:14:38,600 --> 00:14:41,160
+overlearning right now like I I feel
+
+362
+00:14:41,160 --> 00:14:44,079
+like there's a time when learning feels
+
+363
+00:14:44,079 --> 00:14:46,000
+great and there's a time where you just
+
+364
+00:14:46,000 --> 00:14:48,079
+don't want to learn anything anymore and
+
+365
+00:14:48,079 --> 00:14:49,759
+you just want to get done with the thing
+
+366
+00:14:49,759 --> 00:14:51,519
+that you were trying to do and then when
+
+367
+00:14:51,519 --> 00:14:53,360
+you move on to the next thing you
+
+368
+00:14:53,360 --> 00:14:54,839
+realize that there's more learning and
+
+369
+00:14:54,839 --> 00:14:55,839
+you move on to the next thing you
+
+370
+00:14:55,839 --> 00:14:58,160
+realize that there's more learning and
+
+371
+00:14:58,160 --> 00:15:00,519
+the learning curve can be very difficult
+
+372
+00:15:00,519 --> 00:15:02,480
+and it's something to be aware of if
+
+373
+00:15:02,480 --> 00:15:03,839
+you're thinking about doing this stuff
+
+374
+00:15:03,839 --> 00:15:05,959
+because as someone who enjoys learning
+
+375
+00:15:05,959 --> 00:15:09,160
+and loves taking on new task and doing
+
+376
+00:15:09,160 --> 00:15:11,480
+stuff that's challenging there is a
+
+377
+00:15:11,480 --> 00:15:12,600
+point where you don't want any
+
+378
+00:15:12,600 --> 00:15:16,480
+challenges and and you kind of miss the
+
+379
+00:15:16,480 --> 00:15:19,519
+mundane work that you could do on
+
+380
+00:15:19,519 --> 00:15:22,519
+autopilot I've had very little work that
+
+381
+00:15:22,519 --> 00:15:25,600
+I can do on autopilot because I'm not
+
+382
+00:15:25,600 --> 00:15:28,680
+working a regular job where my task and
+
+383
+00:15:28,680 --> 00:15:30,759
+all my my work is exactly the same every
+
+384
+00:15:30,759 --> 00:15:33,920
+day and that is something that has been
+
+385
+00:15:33,920 --> 00:15:37,560
+a bit of a challenge to learn funny
+
+386
+00:15:37,560 --> 00:15:39,360
+enough right it's hard for me to learn
+
+387
+00:15:39,360 --> 00:15:43,199
+to learn and to get comfortable learning
+
+388
+00:15:43,199 --> 00:15:45,279
+and to realize that I actually miss some
+
+389
+00:15:45,279 --> 00:15:48,120
+of the autopilot of having a job that I
+
+390
+00:15:48,120 --> 00:15:50,399
+don't really have with like this Indie
+
+391
+00:15:50,399 --> 00:15:52,759
+hacking Endeavor that I have decided to
+
+392
+00:15:52,759 --> 00:15:54,639
+pursue because while I know the
+
+393
+00:15:54,639 --> 00:15:56,160
+development part there's stuff that I'm
+
+394
+00:15:56,160 --> 00:15:57,880
+learning there and then I'm learning
+
+395
+00:15:57,880 --> 00:15:59,240
+about marketing and then I'm learning
+
+396
+00:15:59,240 --> 00:16:00,639
+about devops and I'm learning how to
+
+397
+00:16:00,639 --> 00:16:02,560
+deploy my application I'm learning about
+
+398
+00:16:02,560 --> 00:16:04,319
+payment processing I'm learning about
+
+399
+00:16:04,319 --> 00:16:05,759
+this I'm learning about that and I am
+
+400
+00:16:05,759 --> 00:16:08,319
+just so overlearning and I just want to
+
+401
+00:16:08,319 --> 00:16:11,240
+just get this stuff done but the truth
+
+402
+00:16:11,240 --> 00:16:14,160
+is that all of this learning is a big
+
+403
+00:16:14,160 --> 00:16:16,720
+load up front and what ends up happening
+
+404
+00:16:16,720 --> 00:16:18,399
+is that I will take all of these things
+
+405
+00:16:18,399 --> 00:16:21,000
+that I have learned and apply it to the
+
+406
+00:16:21,000 --> 00:16:22,319
+next thing and apply it to the next
+
+407
+00:16:22,319 --> 00:16:24,079
+thing and then by the time I am building
+
+408
+00:16:24,079 --> 00:16:27,160
+app number five I'm on number two right
+
+409
+00:16:27,160 --> 00:16:29,440
+now the time I'm building app app number
+
+410
+00:16:29,440 --> 00:16:32,160
+five I I'll be breezing through stuff
+
+411
+00:16:32,160 --> 00:16:34,079
+and all of the work that I've done up
+
+412
+00:16:34,079 --> 00:16:36,519
+front and this learning curve that I am
+
+413
+00:16:36,519 --> 00:16:40,279
+dealing with now ends up kind of
+
+414
+00:16:40,279 --> 00:16:42,240
+plateauing and then a lot of those
+
+415
+00:16:42,240 --> 00:16:44,720
+things that I've been learning do become
+
+416
+00:16:44,720 --> 00:16:47,000
+autopilot later and I know that that's
+
+417
+00:16:47,000 --> 00:16:49,240
+how the process goes but holy [ __ ]
+
+418
+00:16:49,240 --> 00:16:51,279
+there's so much to learn when you're
+
+419
+00:16:51,279 --> 00:16:53,120
+like trying to become an entrepreneur
+
+420
+00:16:53,120 --> 00:16:55,480
+and pursue Indie hacking and
+
+421
+00:16:55,480 --> 00:16:57,880
+micropreneur and solopreneurship and all
+
+422
+00:16:57,880 --> 00:16:59,920
+those p
+
+423
+00:16:59,920 --> 00:17:02,120
+ish words that people make up for this
+
+424
+00:17:02,120 --> 00:17:03,720
+stuff that sound cheesy as hell and I
+
+425
+00:17:03,720 --> 00:17:05,959
+hate saying them but I don't know what
+
+426
+00:17:05,959 --> 00:17:07,480
+what other term I'm going to use and I'm
+
+427
+00:17:07,480 --> 00:17:09,959
+calling it what it is and that's just
+
+428
+00:17:09,959 --> 00:17:11,079
+kind of some of the stuff I've been
+
+429
+00:17:11,079 --> 00:17:12,520
+wanting to talk about and I've been
+
+430
+00:17:12,520 --> 00:17:14,799
+dealing with and been frustrating with
+
+431
+00:17:14,799 --> 00:17:16,480
+it's way harder than I thought it was
+
+432
+00:17:16,480 --> 00:17:18,760
+going to be I'm up for the challenge
+
+433
+00:17:18,760 --> 00:17:20,480
+this is all going to be worth it in the
+
+434
+00:17:20,480 --> 00:17:22,360
+long run or at least I hope it will I
+
+435
+00:17:22,360 --> 00:17:23,959
+guess I don't know what the outcomes
+
+436
+00:17:23,959 --> 00:17:26,120
+will be but I know that if I keep
+
+437
+00:17:26,120 --> 00:17:27,799
+putting in this kind of effort if I keep
+
+438
+00:17:27,799 --> 00:17:29,880
+getting better if I keep learning if I
+
+439
+00:17:29,880 --> 00:17:33,080
+keep building if I decide to you know
+
+440
+00:17:33,080 --> 00:17:35,520
+actually heed and take in some of the
+
+441
+00:17:35,520 --> 00:17:38,039
+advice that I have been consuming
+
+442
+00:17:38,039 --> 00:17:42,160
+content and all that crap that I'll get
+
+443
+00:17:42,160 --> 00:17:43,520
+to where I want to be and I think that
+
+444
+00:17:43,520 --> 00:17:45,799
+that's what I have learned from so many
+
+445
+00:17:45,799 --> 00:17:47,080
+different things that I have pursued
+
+446
+00:17:47,080 --> 00:17:50,320
+over the years that many of these things
+
+447
+00:17:50,320 --> 00:17:52,720
+have very similar overlap in a lot of
+
+448
+00:17:52,720 --> 00:17:54,720
+the feeling and sentiment and emotions
+
+449
+00:17:54,720 --> 00:17:56,280
+that you go through and you will go
+
+450
+00:17:56,280 --> 00:17:57,640
+through a lot of different emotions when
+
+451
+00:17:57,640 --> 00:17:59,120
+you set out to do a lot of different
+
+452
+00:17:59,120 --> 00:18:01,039
+things that are challenging and nobody
+
+453
+00:18:01,039 --> 00:18:02,600
+said that this was going to be easy in
+
+454
+00:18:02,600 --> 00:18:04,120
+fact I knew this was going to be very
+
+455
+00:18:04,120 --> 00:18:07,559
+hard going into it and I am again just
+
+456
+00:18:07,559 --> 00:18:09,679
+trying to vent and rant and express a
+
+457
+00:18:09,679 --> 00:18:11,919
+little bit of my frustrations and what I
+
+458
+00:18:11,919 --> 00:18:13,440
+am going through in order to share this
+
+459
+00:18:13,440 --> 00:18:15,120
+experience with other people out there
+
+460
+00:18:15,120 --> 00:18:17,240
+who might be interested in doing this
+
+461
+00:18:17,240 --> 00:18:19,520
+have done it and can relate or just want
+
+462
+00:18:19,520 --> 00:18:22,039
+to hear me [ __ ] and moan on YouTube
+
+463
+00:18:22,039 --> 00:18:23,799
+with that said I hope this video was
+
+464
+00:18:23,799 --> 00:18:26,200
+helpful thanks for watching and I'll see
+
+465
+00:18:26,200 --> 00:18:28,960
+you next time

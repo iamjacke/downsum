@@ -1,0 +1,879 @@
+1
+00:00:00,160 --> 00:00:03,480
+I tried building SS for 300 days and I
+
+2
+00:00:03,480 --> 00:00:05,279
+think it's about time somebody tells you
+
+3
+00:00:05,279 --> 00:00:07,520
+the truth let's go back to day one I was
+
+4
+00:00:07,520 --> 00:00:09,360
+sitting at my computer trying to figure
+
+5
+00:00:09,360 --> 00:00:11,960
+out ways to make money without going
+
+6
+00:00:11,960 --> 00:00:14,280
+back to a software development job I
+
+7
+00:00:14,280 --> 00:00:16,720
+tried freelancing but I didn't enjoy
+
+8
+00:00:16,720 --> 00:00:19,640
+having clients I tried selling a course
+
+9
+00:00:19,640 --> 00:00:22,359
+but I quickly grew bored of the topic
+
+10
+00:00:22,359 --> 00:00:24,599
+and stopped updating it and I even wrote
+
+11
+00:00:24,599 --> 00:00:26,480
+books for developers but I didn't like
+
+12
+00:00:26,480 --> 00:00:28,039
+selling information that was already
+
+13
+00:00:28,039 --> 00:00:30,400
+available online that's when I found
+
+14
+00:00:30,400 --> 00:00:33,239
+something called SAS software as a
+
+15
+00:00:33,239 --> 00:00:35,640
+service there were all these developers
+
+16
+00:00:35,640 --> 00:00:37,440
+who were building small software
+
+17
+00:00:37,440 --> 00:00:39,920
+products and selling them to Consumers
+
+18
+00:00:39,920 --> 00:00:42,719
+all while living their ideal lifestyle
+
+19
+00:00:42,719 --> 00:00:45,600
+which quite often seemed to be in barley
+
+20
+00:00:45,600 --> 00:00:47,440
+the fact that I could use my software
+
+21
+00:00:47,440 --> 00:00:49,520
+development skills to actually build
+
+22
+00:00:49,520 --> 00:00:51,559
+something useful become an independent
+
+23
+00:00:51,559 --> 00:00:55,039
+developer and make $10,000 per month or
+
+24
+00:00:55,039 --> 00:00:57,640
+more sounded like the ideal opportunity
+
+25
+00:00:57,640 --> 00:00:59,600
+so this is what happened for the next
+
+26
+00:00:59,600 --> 00:01:03,280
+three 00 days this is my unfiltered take
+
+27
+00:01:03,280 --> 00:01:05,799
+these are my Real Results well first
+
+28
+00:01:05,799 --> 00:01:08,119
+thing I needed was an idea for software
+
+29
+00:01:08,119 --> 00:01:10,159
+product to create at the time I'd been
+
+30
+00:01:10,159 --> 00:01:12,320
+mixing with a group of people interested
+
+31
+00:01:12,320 --> 00:01:15,560
+in YouTube I decided to create a YouTube
+
+32
+00:01:15,560 --> 00:01:18,159
+thumbnail comparison tool and My Hope
+
+33
+00:01:18,159 --> 00:01:19,920
+was that this group of people might
+
+34
+00:01:19,920 --> 00:01:22,200
+decide to buy it problem was my front
+
+35
+00:01:22,200 --> 00:01:25,400
+end development skills were very basic
+
+36
+00:01:25,400 --> 00:01:27,799
+it took me a while to get up to speed
+
+37
+00:01:27,799 --> 00:01:30,320
+with Dynamic JavaScript Frameworks but
+
+38
+00:01:30,320 --> 00:01:32,840
+once I did it was pretty easy to create
+
+39
+00:01:32,840 --> 00:01:34,840
+a web page that showed YouTube
+
+40
+00:01:34,840 --> 00:01:37,240
+thumbnails just like on YouTube and
+
+41
+00:01:37,240 --> 00:01:39,680
+after a month I had a prototype that I
+
+42
+00:01:39,680 --> 00:01:42,200
+sent to the group of people I mentioned
+
+43
+00:01:42,200 --> 00:01:44,479
+well they all seemed to like it after
+
+44
+00:01:44,479 --> 00:01:46,799
+great feedback I assumed I was onto a
+
+45
+00:01:46,799 --> 00:01:49,159
+winner problem was at this point the
+
+46
+00:01:49,159 --> 00:01:51,799
+product was free so it wasn't generating
+
+47
+00:01:51,799 --> 00:01:54,360
+me any Revenue I spent one more month
+
+48
+00:01:54,360 --> 00:01:57,200
+adding new features behind a oneoff
+
+49
+00:01:57,200 --> 00:01:59,320
+payment and when I told all those people
+
+50
+00:01:59,320 --> 00:02:01,159
+that they could now pay for all these
+
+51
+00:02:01,159 --> 00:02:03,119
+extra features for the product that they
+
+52
+00:02:03,119 --> 00:02:05,680
+said they liked so much well only one
+
+53
+00:02:05,680 --> 00:02:07,320
+person bought and even though it was a
+
+54
+00:02:07,320 --> 00:02:10,479
+bit disappointing that I only made $29 I
+
+55
+00:02:10,479 --> 00:02:12,560
+had to remind myself this was the first
+
+56
+00:02:12,560 --> 00:02:16,000
+SAS product I had ever made so was ready
+
+57
+00:02:16,000 --> 00:02:18,080
+to move on to the next one there's this
+
+58
+00:02:18,080 --> 00:02:20,519
+Indie hacker who builds SAS that I've
+
+59
+00:02:20,519 --> 00:02:22,599
+been following at the time and he talks
+
+60
+00:02:22,599 --> 00:02:24,640
+about the benefit of creating a free
+
+61
+00:02:24,640 --> 00:02:27,120
+product and put an advert on it to push
+
+62
+00:02:27,120 --> 00:02:29,560
+people towards his paid product around
+
+63
+00:02:29,560 --> 00:02:31,680
+that time time I was watching a lot of
+
+64
+00:02:31,680 --> 00:02:34,200
+daily YouTube uploaders they publish a
+
+65
+00:02:34,200 --> 00:02:36,720
+vlog every single day and I wanted an
+
+66
+00:02:36,720 --> 00:02:40,200
+easy way to discover those so I created
+
+67
+00:02:40,200 --> 00:02:43,560
+a vlog ranking tool Vlog rank this tool
+
+68
+00:02:43,560 --> 00:02:46,239
+was a lot simpler I finished it in 5
+
+69
+00:02:46,239 --> 00:02:49,000
+days but once I hit the launch button I
+
+70
+00:02:49,000 --> 00:02:52,400
+wasn't really sure how to Market it in
+
+71
+00:02:52,400 --> 00:02:54,360
+fact the only people that I thought
+
+72
+00:02:54,360 --> 00:02:55,840
+might be interested were the daily
+
+73
+00:02:55,840 --> 00:02:58,120
+vloggers themselves and I only knew one
+
+74
+00:02:58,120 --> 00:03:01,200
+of those and he ignored my message well
+
+75
+00:03:01,200 --> 00:03:02,680
+even though my site didn't get any
+
+76
+00:03:02,680 --> 00:03:04,280
+visitors and still doesn't get many
+
+77
+00:03:04,280 --> 00:03:06,799
+visitors today I at least had a tool
+
+78
+00:03:06,799 --> 00:03:09,360
+that I could use myself so I told myself
+
+79
+00:03:09,360 --> 00:03:11,599
+for my next product it was going to be
+
+80
+00:03:11,599 --> 00:03:13,319
+another paid product guess what the
+
+81
+00:03:13,319 --> 00:03:16,200
+topic was y YouTube again around this
+
+82
+00:03:16,200 --> 00:03:18,440
+time I was struggling to come up with
+
+83
+00:03:18,440 --> 00:03:20,720
+ideas I was excited to build and the
+
+84
+00:03:20,720 --> 00:03:23,519
+only one that was of interest to me and
+
+85
+00:03:23,519 --> 00:03:25,400
+potentially of interest to someone else
+
+86
+00:03:25,400 --> 00:03:28,280
+and easy to build was a tool to
+
+87
+00:03:28,280 --> 00:03:31,480
+automatically overlay Tech on your
+
+88
+00:03:31,480 --> 00:03:34,000
+YouTube channel Banner thing is I was a
+
+89
+00:03:34,000 --> 00:03:36,200
+little bit lukewarm about this product
+
+90
+00:03:36,200 --> 00:03:38,280
+but I managed to entice myself to build
+
+91
+00:03:38,280 --> 00:03:40,879
+it by first of all building the landing
+
+92
+00:03:40,879 --> 00:03:43,480
+page and that actually got me a bit more
+
+93
+00:03:43,480 --> 00:03:46,480
+excited to build the product which I did
+
+94
+00:03:46,480 --> 00:03:49,439
+within the next 7 days once I launched
+
+95
+00:03:49,439 --> 00:03:52,040
+it I had another problem I didn't really
+
+96
+00:03:52,040 --> 00:03:54,040
+know anyone that would want to use this
+
+97
+00:03:54,040 --> 00:03:56,079
+product and I realized I didn't really
+
+98
+00:03:56,079 --> 00:03:58,480
+want to use it either I felt like I'd
+
+99
+00:03:58,480 --> 00:04:01,360
+gone backwards from my first product the
+
+100
+00:04:01,360 --> 00:04:04,000
+thumbnail tool because at least I wanted
+
+101
+00:04:04,000 --> 00:04:06,360
+to use that one that's when I got a bit
+
+102
+00:04:06,360 --> 00:04:08,959
+demotivated because I felt like time and
+
+103
+00:04:08,959 --> 00:04:11,079
+time again I couldn't hit that sweet
+
+104
+00:04:11,079 --> 00:04:13,400
+spot of a product that I wanted to use
+
+105
+00:04:13,400 --> 00:04:15,599
+myself other people might want to use
+
+106
+00:04:15,599 --> 00:04:17,880
+and would be willing to pay for so yeah
+
+107
+00:04:17,880 --> 00:04:20,079
+not all of those 300 days were spent
+
+108
+00:04:20,079 --> 00:04:23,120
+working on SAS some of it was just spent
+
+109
+00:04:23,120 --> 00:04:25,600
+thinking what am I going to do next one
+
+110
+00:04:25,600 --> 00:04:28,479
+thing I hear the online gurus say is to
+
+111
+00:04:28,479 --> 00:04:30,479
+take what's already working working and
+
+112
+00:04:30,479 --> 00:04:32,280
+build your own version of it well one
+
+113
+00:04:32,280 --> 00:04:34,080
+product I'd seen that I thought was
+
+114
+00:04:34,080 --> 00:04:36,720
+really clever was this same Indie
+
+115
+00:04:36,720 --> 00:04:39,199
+hacking influencers bootstrap project
+
+116
+00:04:39,199 --> 00:04:41,919
+which is a shortcut to starting a web
+
+117
+00:04:41,919 --> 00:04:43,960
+app quickly and even though I'd only
+
+118
+00:04:43,960 --> 00:04:46,160
+Built three web apps I still had a lot
+
+119
+00:04:46,160 --> 00:04:48,320
+of experience from all the software
+
+120
+00:04:48,320 --> 00:04:50,199
+development jobs I've done so thought I
+
+121
+00:04:50,199 --> 00:04:52,360
+could build my own version but first of
+
+122
+00:04:52,360 --> 00:04:55,440
+all I had to go to
+
+123
+00:04:56,520 --> 00:04:59,440
+Japan of course I packed my tiny laptop
+
+124
+00:04:59,440 --> 00:05:01,520
+with me and after recovering from jet
+
+125
+00:05:01,520 --> 00:05:03,160
+lag I thought well what am I going to do
+
+126
+00:05:03,160 --> 00:05:05,039
+in the morning before I knew it every
+
+127
+00:05:05,039 --> 00:05:07,680
+morning I started building my own
+
+128
+00:05:07,680 --> 00:05:10,120
+bootstrap project and by the time I got
+
+129
+00:05:10,120 --> 00:05:12,320
+back from Japan it was almost ready to
+
+130
+00:05:12,320 --> 00:05:15,160
+launch I felt like this time I had a
+
+131
+00:05:15,160 --> 00:05:17,000
+product that I wanted to use and it was
+
+132
+00:05:17,000 --> 00:05:18,560
+potentially something that people who
+
+133
+00:05:18,560 --> 00:05:20,319
+watch my YouTube videos might want to
+
+134
+00:05:20,319 --> 00:05:23,120
+use well I launched this product to my
+
+135
+00:05:23,120 --> 00:05:25,639
+email list and I created several YouTube
+
+136
+00:05:25,639 --> 00:05:27,960
+videos where I mentioned it and it's got
+
+137
+00:05:27,960 --> 00:05:31,000
+three sales for a total of
+
+138
+00:05:31,000 --> 00:05:33,960
+$177 so actually this is my most
+
+139
+00:05:33,960 --> 00:05:36,680
+profitable SAS so far but I'm still not
+
+140
+00:05:36,680 --> 00:05:38,600
+hitting the numbers that make all this
+
+141
+00:05:38,600 --> 00:05:40,800
+effort worthwhile having built four
+
+142
+00:05:40,800 --> 00:05:43,440
+products I still see this as a big
+
+143
+00:05:43,440 --> 00:05:45,319
+opportunity because there are so many
+
+144
+00:05:45,319 --> 00:05:47,000
+problems that could potentially be
+
+145
+00:05:47,000 --> 00:05:49,560
+solved with software if you can find one
+
+146
+00:05:49,560 --> 00:05:51,479
+that's painful enough and solve it in an
+
+147
+00:05:51,479 --> 00:05:54,160
+efficient way then I don't see how you
+
+148
+00:05:54,160 --> 00:05:55,919
+can't make a lot of money from that as
+
+149
+00:05:55,919 --> 00:05:57,720
+long as you've got your laptop with you
+
+150
+00:05:57,720 --> 00:05:59,880
+you could live your ideal lifestyle from
+
+151
+00:05:59,880 --> 00:06:01,919
+anywhere in the world that's the path
+
+152
+00:06:01,919 --> 00:06:04,080
+I'm still following but here are five
+
+153
+00:06:04,080 --> 00:06:07,240
+things I'd wish I'd known from day one
+
+154
+00:06:07,240 --> 00:06:10,319
+number one is to solve a problem for
+
+155
+00:06:10,319 --> 00:06:12,880
+someone or a group of people you already
+
+156
+00:06:12,880 --> 00:06:15,960
+know for my second and third projects I
+
+157
+00:06:15,960 --> 00:06:17,720
+kind of made up a problem but a better
+
+158
+00:06:17,720 --> 00:06:20,199
+approach is to identify a problem first
+
+159
+00:06:20,199 --> 00:06:22,319
+that a real human being actually has and
+
+160
+00:06:22,319 --> 00:06:24,080
+then build a solution for that number
+
+161
+00:06:24,080 --> 00:06:26,080
+two not to build something that you're
+
+162
+00:06:26,080 --> 00:06:28,479
+not that's too many negatives only build
+
+163
+00:06:28,479 --> 00:06:30,919
+something you're excited to use yourself
+
+164
+00:06:30,919 --> 00:06:33,280
+the YouTube Banner automation tool I
+
+165
+00:06:33,280 --> 00:06:35,919
+created I literally have not used since
+
+166
+00:06:35,919 --> 00:06:37,759
+I built it nobody else has signed up to
+
+167
+00:06:37,759 --> 00:06:40,759
+the tool either it's not valuable enough
+
+168
+00:06:40,759 --> 00:06:43,160
+I think the answer to that is rather
+
+169
+00:06:43,160 --> 00:06:46,280
+than do something that you think is cool
+
+170
+00:06:46,280 --> 00:06:48,840
+is to do something that solves a problem
+
+171
+00:06:48,840 --> 00:06:50,280
+in your life and then you're going to be
+
+172
+00:06:50,280 --> 00:06:52,400
+more tempted to use it number three is
+
+173
+00:06:52,400 --> 00:06:54,800
+to take the quick and dirty approach
+
+174
+00:06:54,800 --> 00:06:57,240
+it's really easy for perfectionists to
+
+175
+00:06:57,240 --> 00:06:59,639
+get caught up in making all the code
+
+176
+00:06:59,639 --> 00:07:01,400
+perfect when all the customer really
+
+177
+00:07:01,400 --> 00:07:03,759
+cares about is the experience they have
+
+178
+00:07:03,759 --> 00:07:06,319
+using the front end through the browser
+
+179
+00:07:06,319 --> 00:07:07,840
+as long as that works that's all that
+
+180
+00:07:07,840 --> 00:07:10,039
+really matters so focus on getting
+
+181
+00:07:10,039 --> 00:07:12,639
+something done rather than perfect
+
+182
+00:07:12,639 --> 00:07:16,280
+number three is to launch and move on
+
+183
+00:07:16,280 --> 00:07:18,639
+when you launch a single product and it
+
+184
+00:07:18,639 --> 00:07:20,319
+doesn't get the attention that you think
+
+185
+00:07:20,319 --> 00:07:23,160
+it deserves it's easy to get emotionally
+
+186
+00:07:23,160 --> 00:07:24,960
+caught up in that tell yourself you're
+
+187
+00:07:24,960 --> 00:07:27,400
+on completely the wrong path and take a
+
+188
+00:07:27,400 --> 00:07:29,639
+few weeks off from building software
+
+189
+00:07:29,639 --> 00:07:31,479
+whereas a better approach is the Peter
+
+190
+00:07:31,479 --> 00:07:34,639
+levels approach when he did 12 startups
+
+191
+00:07:34,639 --> 00:07:37,039
+in 12 months if you give yourself just
+
+192
+00:07:37,039 --> 00:07:39,000
+one month then you know as soon as that
+
+193
+00:07:39,000 --> 00:07:41,160
+month is up you've got to move on to the
+
+194
+00:07:41,160 --> 00:07:44,440
+next project fifth point is don't go in
+
+195
+00:07:44,440 --> 00:07:46,919
+with the wrong expectations it's very
+
+196
+00:07:46,919 --> 00:07:48,599
+unlikely you're going to make it with
+
+197
+00:07:48,599 --> 00:07:50,800
+your first product and in my case not
+
+198
+00:07:50,800 --> 00:07:53,560
+even your second third or fourth but
+
+199
+00:07:53,560 --> 00:07:55,960
+rather than giving up when this happens
+
+200
+00:07:55,960 --> 00:07:58,680
+instead go in with these expectations
+
+201
+00:07:58,680 --> 00:08:01,639
+every project you build is a small
+
+202
+00:08:01,639 --> 00:08:03,720
+experiment one where you're increasing
+
+203
+00:08:03,720 --> 00:08:05,960
+your skills if you can increase the
+
+204
+00:08:05,960 --> 00:08:08,159
+speed with which you build product
+
+205
+00:08:08,159 --> 00:08:10,039
+you're basically running more small
+
+206
+00:08:10,039 --> 00:08:11,879
+experiments and you're learning more
+
+207
+00:08:11,879 --> 00:08:14,360
+along the way the faster you iterate the
+
+208
+00:08:14,360 --> 00:08:17,120
+more chance you are of seeing success
+
+209
+00:08:17,120 --> 00:08:18,840
+the fact is there are people out there
+
+210
+00:08:18,840 --> 00:08:21,360
+who are building SAS products and are
+
+211
+00:08:21,360 --> 00:08:23,319
+earning a very good income from it
+
+212
+00:08:23,319 --> 00:08:25,400
+question to ask is given you already
+
+213
+00:08:25,400 --> 00:08:27,440
+have software development skills could
+
+214
+00:08:27,440 --> 00:08:29,759
+you do the same thing to earn an income
+
+215
+00:08:29,759 --> 00:08:32,599
+completely independently of a job live
+
+216
+00:08:32,599 --> 00:08:34,519
+anywhere you want in the world and
+
+217
+00:08:34,519 --> 00:08:36,599
+ultimately gain your Independence that's
+
+218
+00:08:36,599 --> 00:08:38,479
+been my experience of following this
+
+219
+00:08:38,479 --> 00:08:41,120
+path so far hope it was useful and I'll
+
+220
+00:08:41,120 --> 00:08:44,599
+see you in the next one

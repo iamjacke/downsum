@@ -1,0 +1,66 @@
+# ==== CONFIG ====
+set dotenv-load
+
+SRC_DIR := "frontend"
+EXT_DIR := "extension"
+BACKEND_DIR := "backend"
+
+# ==== PYTHON DEPS ====
+
+install-python-deps:
+    pip install pycryptodome requests
+    echo "🐍 Python dependencies installed."
+
+# ==== FRONTEND ====
+
+build-frontend:
+    cd {{SRC_DIR}} && npm install && npm run build
+    echo "✅ Frontend built successfully."
+
+dev-frontend:
+    cd {{SRC_DIR}} && npm run dev
+
+# ==== EXTENSION ====
+
+build-extension:
+    cd {{SRC_DIR}} && npm run build
+    echo "🔌 Chrome Extension assets copied to {{EXT_DIR}}/"
+
+clean-extension:
+    rm -rf {{EXT_DIR}}/*.html {{EXT_DIR}}/*.js {{EXT_DIR}}/*.css
+    echo "🧹 Extension build cleaned."
+
+watch-extension:
+    echo "👀 Watching {{SRC_DIR}}... Press Ctrl+C to stop."
+    fswatch -o {{SRC_DIR}} | xargs -n1 -I{} just build-extension
+
+# ==== BACKEND ====
+
+dev-backend:
+    cd {{BACKEND_DIR}} && go run .
+
+watch-backend:
+    cd {{BACKEND_DIR}} && reflex -r '\.go$$' -s -- sh -c 'go run .'
+
+# ==== COMBINED DEV ====
+
+dev:
+    echo "🚀 Starting local Go server + frontend watcher..."
+    just watch-backend &
+    just dev-frontend
+
+# ==== PRODUCTION ====
+
+build-prod:
+    echo "🔧 Preparing production build for Railway..."
+    just build-frontend
+    echo "🚢 Railway build ready. Make sure Dockerfile and railway.json are set up."
+
+run-prod:
+    cd {{BACKEND_DIR}} && go build -o app main.go && ./app
+
+# ==== HELP ====
+
+help:
+    echo "🛠️  Available just commands:"
+    just --summary

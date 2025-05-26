@@ -1,0 +1,1683 @@
+1
+00:00:00,080 --> 00:00:03,280
+The idea of getting rich as a solo
+
+2
+00:00:03,280 --> 00:00:05,680
+software developer, it's nothing new.
+
+3
+00:00:05,680 --> 00:00:08,160
+You have people with big followings like
+
+4
+00:00:08,160 --> 00:00:10,960
+Marklue and Levels.io who have a lot of
+
+5
+00:00:10,960 --> 00:00:12,719
+visibility and most of them talk about
+
+6
+00:00:12,719 --> 00:00:14,880
+how they left the the corporate or
+
+7
+00:00:14,880 --> 00:00:16,720
+writing code for other people in order
+
+8
+00:00:16,720 --> 00:00:18,560
+to build their own ventures and they're
+
+9
+00:00:18,560 --> 00:00:20,480
+making good money out of it. But what
+
+10
+00:00:20,480 --> 00:00:22,080
+happened in the last couple of months
+
+11
+00:00:22,080 --> 00:00:24,720
+and weeks is that this vibe coding virus
+
+12
+00:00:24,720 --> 00:00:26,960
+just added more gas onto the fire
+
+13
+00:00:26,960 --> 00:00:29,519
+because it made the whole idea seem a
+
+14
+00:00:29,519 --> 00:00:31,279
+lot easier. This is probably the most
+
+15
+00:00:31,279 --> 00:00:34,559
+famous case with Peter Levels, the
+
+16
+00:00:34,559 --> 00:00:36,640
+influencer I mentioned before building
+
+17
+00:00:36,640 --> 00:00:39,280
+this um flight simulator with AI and
+
+18
+00:00:39,280 --> 00:00:42,640
+supposedly getting it to 100k MRR. Soon
+
+19
+00:00:42,640 --> 00:00:44,000
+after that, uh, tons of other
+
+20
+00:00:44,000 --> 00:00:46,719
+influencers jumped onto the VIP coding
+
+21
+00:00:46,719 --> 00:00:49,920
+your own SAS idea and more and more of
+
+22
+00:00:49,920 --> 00:00:52,239
+these people started supposedly building
+
+23
+00:00:52,239 --> 00:00:54,879
+apps with VIP coding, launching them and
+
+24
+00:00:54,879 --> 00:00:57,520
+actually becoming profitable solo app
+
+25
+00:00:57,520 --> 00:00:59,120
+developers. And this is what I want to
+
+26
+00:00:59,120 --> 00:01:01,920
+talk about in this video about how tech
+
+27
+00:01:01,920 --> 00:01:04,159
+influencers selling this idea of vibe
+
+28
+00:01:04,159 --> 00:01:06,240
+coding your own app are only telling you
+
+29
+00:01:06,240 --> 00:01:09,040
+half of the truth. Why AI and VIP coding
+
+30
+00:01:09,040 --> 00:01:11,439
+did not made things easier but actually
+
+31
+00:01:11,439 --> 00:01:14,880
+harder. The financial reality of a solo
+
+32
+00:01:14,880 --> 00:01:17,280
+independent developer. Why staying an
+
+33
+00:01:17,280 --> 00:01:19,520
+employee it's a far better option for
+
+34
+00:01:19,520 --> 00:01:21,520
+most software engineers out there. And
+
+35
+00:01:21,520 --> 00:01:23,040
+finally, if you still want to become a
+
+36
+00:01:23,040 --> 00:01:25,040
+founder as a software engineer, what's
+
+37
+00:01:25,040 --> 00:01:26,720
+the best moment to do it and what you
+
+38
+00:01:26,720 --> 00:01:28,680
+should know before you take the
+
+39
+00:01:28,680 --> 00:01:32,000
+jump. But first, most developers I know
+
+40
+00:01:32,000 --> 00:01:34,240
+are smart. They're analytical and
+
+41
+00:01:34,240 --> 00:01:35,920
+they're also very skeptical people. How
+
+42
+00:01:35,920 --> 00:01:38,400
+come they fall so easy for this? I mean,
+
+43
+00:01:38,400 --> 00:01:39,600
+who wouldn't, right? We live in
+
+44
+00:01:39,600 --> 00:01:41,840
+capitalism. Why wouldn't you want to get
+
+45
+00:01:41,840 --> 00:01:43,840
+rich fast? The internet and social
+
+46
+00:01:43,840 --> 00:01:45,520
+media, it's very good at taking
+
+47
+00:01:45,520 --> 00:01:48,240
+advantage of our desires and make us
+
+48
+00:01:48,240 --> 00:01:50,640
+dream even more. And in the last couple
+
+49
+00:01:50,640 --> 00:01:53,119
+of months, people started joining about
+
+50
+00:01:53,119 --> 00:01:55,520
+how amazing is to become a solo founder.
+
+51
+00:01:55,520 --> 00:01:57,360
+They can, you know, work remotely. They
+
+52
+00:01:57,360 --> 00:01:59,280
+have flexibility. They have freedom.
+
+53
+00:01:59,280 --> 00:02:02,240
+They can be coding on the beach, then go
+
+54
+00:02:02,240 --> 00:02:04,399
+surfing. and they can travel the world
+
+55
+00:02:04,399 --> 00:02:07,119
+while posting very nice selfies. So you
+
+56
+00:02:07,119 --> 00:02:08,479
+must imagine you have this software
+
+57
+00:02:08,479 --> 00:02:10,080
+engineer working you know for a
+
+58
+00:02:10,080 --> 00:02:12,080
+corporate or a startup somewhere in you
+
+59
+00:02:12,080 --> 00:02:14,239
+know North America, Canada or even like
+
+60
+00:02:14,239 --> 00:02:16,319
+Germany. You know weather is not very
+
+61
+00:02:16,319 --> 00:02:18,959
+nice, winters are very tough. Cost of
+
+62
+00:02:18,959 --> 00:02:21,040
+living it's very high. Their job pays
+
+63
+00:02:21,040 --> 00:02:23,360
+well but taxes are also high. And then
+
+64
+00:02:23,360 --> 00:02:24,879
+they see these people who are like you
+
+65
+00:02:24,879 --> 00:02:26,319
+know all around the world living the
+
+66
+00:02:26,319 --> 00:02:28,480
+dream life and they say why not? I I
+
+67
+00:02:28,480 --> 00:02:29,760
+also want the same, you know, I don't
+
+68
+00:02:29,760 --> 00:02:31,360
+want to be stuck in this corporate job
+
+69
+00:02:31,360 --> 00:02:32,879
+and just, you know, having enough money
+
+70
+00:02:32,879 --> 00:02:34,879
+to to buy a home, maybe if I'm lucky,
+
+71
+00:02:34,879 --> 00:02:36,800
+and retire. So, of course, the side
+
+72
+00:02:36,800 --> 00:02:38,879
+hustle comes as a solution to
+
+73
+00:02:38,879 --> 00:02:40,160
+everything, right? And it seems like
+
+74
+00:02:40,160 --> 00:02:42,480
+it's even gives you a tan and a six-pack
+
+75
+00:02:42,480 --> 00:02:44,239
+included. And if you really think about
+
+76
+00:02:44,239 --> 00:02:46,640
+it, you can't really blame neither the
+
+77
+00:02:46,640 --> 00:02:48,400
+influencers who are kind of selling this
+
+78
+00:02:48,400 --> 00:02:50,319
+lifestyle, nor the people who are
+
+79
+00:02:50,319 --> 00:02:52,640
+actually, you know, trying to escape the
+
+80
+00:02:52,640 --> 00:02:54,319
+certain realities they don't like about
+
+81
+00:02:54,319 --> 00:02:56,720
+their life. Most software engineers are
+
+82
+00:02:56,720 --> 00:02:58,239
+in the producer class. You know, they
+
+83
+00:02:58,239 --> 00:02:59,840
+feel like they are writing all this code
+
+84
+00:02:59,840 --> 00:03:02,480
+just for the company to get rich. Their
+
+85
+00:03:02,480 --> 00:03:05,280
+salary is in most cases fixed and they
+
+86
+00:03:05,280 --> 00:03:06,800
+only receive the pressure, the
+
+87
+00:03:06,800 --> 00:03:08,720
+expectations from management and then
+
+88
+00:03:08,720 --> 00:03:10,560
+they get they get a salary that's highly
+
+89
+00:03:10,560 --> 00:03:12,800
+taxed. On the other side, the job market
+
+90
+00:03:12,800 --> 00:03:15,040
+became insanely competitive in the last
+
+91
+00:03:15,040 --> 00:03:17,519
+couple of months and years. Uh wages are
+
+92
+00:03:17,519 --> 00:03:19,760
+not getting better. In many cases, they
+
+93
+00:03:19,760 --> 00:03:21,360
+stayed flat, but because of inflation,
+
+94
+00:03:21,360 --> 00:03:22,959
+people lost money and ultimately
+
+95
+00:03:22,959 --> 00:03:24,800
+managers are demanding more and more. So
+
+96
+00:03:24,800 --> 00:03:26,720
+a lot of developers are getting the idea
+
+97
+00:03:26,720 --> 00:03:28,800
+that number one they won't get rich by
+
+98
+00:03:28,800 --> 00:03:30,560
+being an employee and number two they're
+
+99
+00:03:30,560 --> 00:03:32,560
+probably burned out and sick and tired
+
+100
+00:03:32,560 --> 00:03:34,239
+of all the pressure they have to face at
+
+101
+00:03:34,239 --> 00:03:36,560
+work. Then comes AI which made the idea
+
+102
+00:03:36,560 --> 00:03:38,959
+of building something very good very
+
+103
+00:03:38,959 --> 00:03:41,120
+easy and very fast which is only
+
+104
+00:03:41,120 --> 00:03:43,120
+partially true because yes it works for
+
+105
+00:03:43,120 --> 00:03:45,840
+MVPs but you know most users and we will
+
+106
+00:03:45,840 --> 00:03:47,680
+get onto that later will not actually
+
+107
+00:03:47,680 --> 00:03:49,680
+pay you money for an MVP. I think
+
+108
+00:03:49,680 --> 00:03:51,360
+there's also a promise of certain
+
+109
+00:03:51,360 --> 00:03:52,799
+freedom. Now, I think what a lot of
+
+110
+00:03:52,799 --> 00:03:54,319
+developers forget is that owning a
+
+111
+00:03:54,319 --> 00:03:56,480
+business and running a business actually
+
+112
+00:03:56,480 --> 00:03:58,400
+decreases your freedom because in the
+
+113
+00:03:58,400 --> 00:04:00,640
+end, as much as you own the business or
+
+114
+00:04:00,640 --> 00:04:02,480
+the app or whatever you're building, the
+
+115
+00:04:02,480 --> 00:04:04,560
+business owns you. It's like having a
+
+116
+00:04:04,560 --> 00:04:07,120
+small baby. If you leave, the baby dies.
+
+117
+00:04:07,120 --> 00:04:08,640
+These day it seems like the only way to
+
+118
+00:04:08,640 --> 00:04:11,120
+to be happy and and fulfilled is by
+
+119
+00:04:11,120 --> 00:04:13,760
+having your own thing, which might be
+
+120
+00:04:13,760 --> 00:04:15,840
+true for some people, but I can tell you
+
+121
+00:04:15,840 --> 00:04:18,560
+now that happiness is not having your
+
+122
+00:04:18,560 --> 00:04:20,239
+own company. Finally, I believe there is
+
+123
+00:04:20,239 --> 00:04:22,880
+a big distortion and miscalculation of
+
+124
+00:04:22,880 --> 00:04:24,320
+everything it takes to build a
+
+125
+00:04:24,320 --> 00:04:25,919
+successful company. And that's what
+
+126
+00:04:25,919 --> 00:04:27,680
+we're going to talk next. Because while
+
+127
+00:04:27,680 --> 00:04:29,680
+I do believe that these influencers u
+
+128
+00:04:29,680 --> 00:04:31,840
+many of them have some good intentions,
+
+129
+00:04:31,840 --> 00:04:34,199
+I do believe they claims are highly
+
+130
+00:04:34,199 --> 00:04:36,000
+misleading. And what I'm talking about
+
+131
+00:04:36,000 --> 00:04:37,600
+is these kind of videos where people are
+
+132
+00:04:37,600 --> 00:04:40,400
+making huge income claims talking about
+
+133
+00:04:40,400 --> 00:04:42,160
+how much money they make. And the truth
+
+134
+00:04:42,160 --> 00:04:44,880
+is these influencers are not telling you
+
+135
+00:04:44,880 --> 00:04:46,560
+the whole truth. The truth is most of
+
+136
+00:04:46,560 --> 00:04:48,560
+these people are only sharing wins and
+
+137
+00:04:48,560 --> 00:04:50,560
+upsides making it look like it's you
+
+138
+00:04:50,560 --> 00:04:52,320
+know it's possible for you too and it's
+
+139
+00:04:52,320 --> 00:04:54,479
+just a matter of how hard you try and I
+
+140
+00:04:54,479 --> 00:04:56,000
+don't blame that. I just believe that
+
+141
+00:04:56,000 --> 00:04:57,759
+when it comes to revenue specifically
+
+142
+00:04:57,759 --> 00:05:00,479
+and the numbers they share they are only
+
+143
+00:05:00,479 --> 00:05:02,320
+sharing the good months this is very
+
+144
+00:05:02,320 --> 00:05:04,320
+true in business you can have a month
+
+145
+00:05:04,320 --> 00:05:06,720
+where you are making you know 12k 30k
+
+146
+00:05:06,720 --> 00:05:08,880
+and next month you can make zero and the
+
+147
+00:05:08,880 --> 00:05:11,280
+month after which is why a single metric
+
+148
+00:05:11,280 --> 00:05:13,360
+never tells the full story. The truth is
+
+149
+00:05:13,360 --> 00:05:14,960
+that the probability of success it's
+
+150
+00:05:14,960 --> 00:05:17,520
+very small when building a SAS or an
+
+151
+00:05:17,520 --> 00:05:19,759
+app. The reason being it's the market is
+
+152
+00:05:19,759 --> 00:05:21,759
+already very saturated. And of course,
+
+153
+00:05:21,759 --> 00:05:24,639
+VIP coding might make building an MVP a
+
+154
+00:05:24,639 --> 00:05:26,960
+lot easier. I agree with that. But in
+
+155
+00:05:26,960 --> 00:05:29,759
+SAS, the barrier of entry is not
+
+156
+00:05:29,759 --> 00:05:32,080
+building nor coding. That's the easy
+
+157
+00:05:32,080 --> 00:05:34,320
+part. The hard part, the barrier, it's
+
+158
+00:05:34,320 --> 00:05:37,120
+actually the cost per user acquisition
+
+159
+00:05:37,120 --> 00:05:38,639
+and the churn. Like people, you know,
+
+160
+00:05:38,639 --> 00:05:40,560
+even if you get some users, they use the
+
+161
+00:05:40,560 --> 00:05:42,720
+app for for a few weeks or months, they
+
+162
+00:05:42,720 --> 00:05:44,800
+pay for it once, but then they leave.
+
+163
+00:05:44,800 --> 00:05:46,560
+And what these people are not telling
+
+164
+00:05:46,560 --> 00:05:50,000
+you is that they had already very big
+
+165
+00:05:50,000 --> 00:05:52,160
+followings that they used in order to
+
+166
+00:05:52,160 --> 00:05:54,080
+launch their products and have zero cost
+
+167
+00:05:54,080 --> 00:05:55,759
+of marketing. But again, I feel like
+
+168
+00:05:55,759 --> 00:05:57,759
+what most developers are confused about
+
+169
+00:05:57,759 --> 00:06:00,160
+is that at this stage, at this MVP
+
+170
+00:06:00,160 --> 00:06:02,560
+stage, is not the building again. It's
+
+171
+00:06:02,560 --> 00:06:04,720
+marketing and sales skills. Why do I
+
+172
+00:06:04,720 --> 00:06:05,919
+mean? Because it's not even about
+
+173
+00:06:05,919 --> 00:06:08,240
+getting a first sale. It's about getting
+
+174
+00:06:08,240 --> 00:06:09,919
+leads, getting people to talk to you,
+
+175
+00:06:09,919 --> 00:06:11,600
+talking to those people, understanding
+
+176
+00:06:11,600 --> 00:06:13,199
+what do they actually want, what are
+
+177
+00:06:13,199 --> 00:06:15,680
+they willing to pay for, then selling it
+
+178
+00:06:15,680 --> 00:06:18,080
+to them, and then maybe start building
+
+179
+00:06:18,080 --> 00:06:20,720
+something. And you can use tragipity and
+
+180
+00:06:20,720 --> 00:06:22,880
+AI to write your landing page and to
+
+181
+00:06:22,880 --> 00:06:24,880
+write copy. And I can guarantee you, you
+
+182
+00:06:24,880 --> 00:06:26,960
+will make almost zero sales because it
+
+183
+00:06:26,960 --> 00:06:29,039
+will sound like every other marketing
+
+184
+00:06:29,039 --> 00:06:30,880
+crap out there. And most people have
+
+185
+00:06:30,880 --> 00:06:32,800
+been exposed to so much advertising that
+
+186
+00:06:32,800 --> 00:06:34,319
+when it sounds like advertising, they
+
+187
+00:06:34,319 --> 00:06:36,800
+don't even see it. It is indeed a gold
+
+188
+00:06:36,800 --> 00:06:39,680
+rush and most people will die digging
+
+189
+00:06:39,680 --> 00:06:41,840
+and yet some of them might be successful
+
+190
+00:06:41,840 --> 00:06:44,560
+but most success does not last and again
+
+191
+00:06:44,560 --> 00:06:46,319
+it's due to this zero cost in marketing
+
+192
+00:06:46,319 --> 00:06:48,160
+because the founders have big social
+
+193
+00:06:48,160 --> 00:06:49,840
+media presence you know they have a big
+
+194
+00:06:49,840 --> 00:06:51,840
+YouTube channel they have social media
+
+195
+00:06:51,840 --> 00:06:53,600
+and what many of those people are not
+
+196
+00:06:53,600 --> 00:06:54,720
+telling you is that they're probably
+
+197
+00:06:54,720 --> 00:06:57,360
+spending more time on social media than
+
+198
+00:06:57,360 --> 00:06:59,039
+on actually building a good product
+
+199
+00:06:59,039 --> 00:07:00,639
+because a lot of these founders are just
+
+200
+00:07:00,639 --> 00:07:02,319
+focus on marketing marketing marketing
+
+201
+00:07:02,319 --> 00:07:03,599
+and actually what they are pushing into
+
+202
+00:07:03,599 --> 00:07:05,520
+the market it's a crappy every product.
+
+203
+00:07:05,520 --> 00:07:07,599
+The next point is that the financial
+
+204
+00:07:07,599 --> 00:07:10,160
+reality of a solo developer is very far
+
+205
+00:07:10,160 --> 00:07:13,199
+away from you know having branches and
+
+206
+00:07:13,199 --> 00:07:15,440
+surfing and then working 4 hours a week
+
+207
+00:07:15,440 --> 00:07:17,440
+because most projects don't make any
+
+208
+00:07:17,440 --> 00:07:19,680
+money. This is a a developer who quitted
+
+209
+00:07:19,680 --> 00:07:22,720
+their job at Google to become a solo
+
+210
+00:07:22,720 --> 00:07:24,960
+founder and build side projects and see
+
+211
+00:07:24,960 --> 00:07:26,800
+if they can monetize them. And going
+
+212
+00:07:26,800 --> 00:07:29,120
+back to Mark Lou who it's one of the
+
+213
+00:07:29,120 --> 00:07:31,520
+most transparent person in this industry
+
+214
+00:07:31,520 --> 00:07:34,000
+and actually publishes their numbers.
+
+215
+00:07:34,000 --> 00:07:35,360
+The first thing you can see looking at
+
+216
+00:07:35,360 --> 00:07:37,680
+this slide is that his revenue
+
+217
+00:07:37,680 --> 00:07:40,000
+fluctuates a lot. Actually, in this last
+
+218
+00:07:40,000 --> 00:07:42,960
+month, he made about 1,200 income um
+
+219
+00:07:42,960 --> 00:07:45,759
+from around six different apps. Six apps
+
+220
+00:07:45,759 --> 00:07:48,319
+that require your attention. And if you
+
+221
+00:07:48,319 --> 00:07:50,720
+factor for taxes, if you factor cost of
+
+222
+00:07:50,720 --> 00:07:53,599
+living, he had probably zero or negative
+
+223
+00:07:53,599 --> 00:07:55,759
+income these last months. Keep in mind
+
+224
+00:07:55,759 --> 00:07:58,800
+that the salary before tax of a US-based
+
+225
+00:07:58,800 --> 00:08:01,039
+mid-level developer, it's already at
+
+226
+00:08:01,039 --> 00:08:04,240
+around 10K, maybe 11. So it would take
+
+227
+00:08:04,240 --> 00:08:07,199
+you a lot of work just to replicate the
+
+228
+00:08:07,199 --> 00:08:09,039
+income you get from a mid-level
+
+229
+00:08:09,039 --> 00:08:11,280
+developer job. And and the main economic
+
+230
+00:08:11,280 --> 00:08:13,520
+reason for this is that big companies
+
+231
+00:08:13,520 --> 00:08:15,280
+who have specialized people for
+
+232
+00:08:15,280 --> 00:08:17,039
+different functions are able to take
+
+233
+00:08:17,039 --> 00:08:18,960
+advantage of economies of scale. So if
+
+234
+00:08:18,960 --> 00:08:20,560
+you're a developer working for a big
+
+235
+00:08:20,560 --> 00:08:22,800
+software company, the little feature
+
+236
+00:08:22,800 --> 00:08:24,479
+that you built and it took you a few
+
+237
+00:08:24,479 --> 00:08:26,240
+hours, this will be rolled out to
+
+238
+00:08:26,240 --> 00:08:28,240
+hundreds of users and the company is
+
+239
+00:08:28,240 --> 00:08:30,400
+able with small changes to deliver
+
+240
+00:08:30,400 --> 00:08:33,120
+immense amounts of value because of
+
+241
+00:08:33,120 --> 00:08:34,880
+economies of scale. In in the case of
+
+242
+00:08:34,880 --> 00:08:37,039
+Mike, a lot of his income you will see
+
+243
+00:08:37,039 --> 00:08:39,120
+comes from actually selling courses on
+
+244
+00:08:39,120 --> 00:08:40,959
+how to start your SAS. And I'm not
+
+245
+00:08:40,959 --> 00:08:42,479
+saying that's not legit or anything like
+
+246
+00:08:42,479 --> 00:08:44,080
+that. I'm just saying is that the
+
+247
+00:08:44,080 --> 00:08:45,839
+expectations that he might be creating
+
+248
+00:08:45,839 --> 00:08:48,240
+are a bit overboard. Finally, cheers to
+
+249
+00:08:48,240 --> 00:08:49,920
+him. I think he's a very capable, very
+
+250
+00:08:49,920 --> 00:08:51,519
+smart guy and he's being very
+
+251
+00:08:51,519 --> 00:08:53,440
+transparent with his numbers, which you
+
+252
+00:08:53,440 --> 00:08:55,040
+know, most people in this industry are
+
+253
+00:08:55,040 --> 00:08:56,560
+not. Now, of course, some people will
+
+254
+00:08:56,560 --> 00:08:58,240
+say, "Hey, you just have to work harder,
+
+255
+00:08:58,240 --> 00:09:00,480
+right?" Like you can see levels.io only
+
+256
+00:09:00,480 --> 00:09:03,360
+four out of his 70s something projects
+
+257
+00:09:03,360 --> 00:09:05,120
+ever made money and grew. And I think
+
+258
+00:09:05,120 --> 00:09:07,200
+this is a very dangerous mentality when
+
+259
+00:09:07,200 --> 00:09:09,040
+it comes to business. I see many
+
+260
+00:09:09,040 --> 00:09:10,959
+developers falling victims of this. I
+
+261
+00:09:10,959 --> 00:09:12,560
+see many other business owners and
+
+262
+00:09:12,560 --> 00:09:14,320
+thinking about business like a lottery
+
+263
+00:09:14,320 --> 00:09:15,920
+like you just have to get lucky. then
+
+264
+00:09:15,920 --> 00:09:17,120
+the best strategy is just to throw
+
+265
+00:09:17,120 --> 00:09:19,279
+things at the wall and see what sticks.
+
+266
+00:09:19,279 --> 00:09:21,120
+Unfortunately, that's not how business
+
+267
+00:09:21,120 --> 00:09:23,760
+works. Yes, there is experimentation.
+
+268
+00:09:23,760 --> 00:09:25,440
+There is trial and error. But there is
+
+269
+00:09:25,440 --> 00:09:27,200
+also strategic understanding of a
+
+270
+00:09:27,200 --> 00:09:29,040
+certain product and a certain industry.
+
+271
+00:09:29,040 --> 00:09:30,399
+And you have people who actually try
+
+272
+00:09:30,399 --> 00:09:32,320
+this. They try building a SAS for 300
+
+273
+00:09:32,320 --> 00:09:34,800
+days. He made almost zero money. Then
+
+274
+00:09:34,800 --> 00:09:36,399
+you know Dorian develops also built a
+
+275
+00:09:36,399 --> 00:09:39,200
+SAS and indie hacking is hard as hell.
+
+276
+00:09:39,200 --> 00:09:41,600
+He tells his his own story and why my
+
+277
+00:09:41,600 --> 00:09:44,160
+indie hacker's dreams are dying. What
+
+278
+00:09:44,160 --> 00:09:46,160
+all these people have in common is they
+
+279
+00:09:46,160 --> 00:09:48,160
+underestimated the amount of work it
+
+280
+00:09:48,160 --> 00:09:49,920
+takes to actually promote and get
+
+281
+00:09:49,920 --> 00:09:51,600
+someone to use the product. And maybe
+
+282
+00:09:51,600 --> 00:09:53,040
+you don't like that job, that marketing
+
+283
+00:09:53,040 --> 00:09:54,720
+and sales job as a software engineer,
+
+284
+00:09:54,720 --> 00:09:57,040
+which is not what you enjoy doing, but
+
+285
+00:09:57,040 --> 00:09:59,040
+that's what it takes to build and launch
+
+286
+00:09:59,040 --> 00:10:01,360
+a product in today's noisy world. And
+
+287
+00:10:01,360 --> 00:10:02,560
+the other question is, do you really
+
+288
+00:10:02,560 --> 00:10:04,240
+want to become this person? I mean, if
+
+289
+00:10:04,240 --> 00:10:05,519
+you decide to go there and build your
+
+290
+00:10:05,519 --> 00:10:07,279
+own app or your own software, you will
+
+291
+00:10:07,279 --> 00:10:09,120
+stop being a developer. You will be an
+
+292
+00:10:09,120 --> 00:10:10,720
+accountant. You will be a marketer. You
+
+293
+00:10:10,720 --> 00:10:12,240
+will be a salesperson. you will be
+
+294
+00:10:12,240 --> 00:10:14,079
+everything the company needs for you to
+
+295
+00:10:14,079 --> 00:10:15,680
+succeed. The first problem is you are
+
+296
+00:10:15,680 --> 00:10:17,600
+probably incompetent in many of those
+
+297
+00:10:17,600 --> 00:10:20,480
+areas. Upskilling will take you years
+
+298
+00:10:20,480 --> 00:10:21,920
+and that's okay because you don't need
+
+299
+00:10:21,920 --> 00:10:23,680
+to know it all. This is why it's better
+
+300
+00:10:23,680 --> 00:10:25,200
+for you to find a team and become a
+
+301
+00:10:25,200 --> 00:10:27,040
+co-founder. The other thing is maybe you
+
+302
+00:10:27,040 --> 00:10:28,079
+don't like being on the phone with
+
+303
+00:10:28,079 --> 00:10:29,440
+people. Maybe you don't like you know
+
+304
+00:10:29,440 --> 00:10:31,279
+writing copy, writing emails, writing
+
+305
+00:10:31,279 --> 00:10:33,120
+advertisements, making YouTube videos.
+
+306
+00:10:33,120 --> 00:10:34,640
+Maybe you are not going to enjoy it. Of
+
+307
+00:10:34,640 --> 00:10:35,680
+course, at the beginning everything is
+
+308
+00:10:35,680 --> 00:10:37,680
+so new and it's so cool. But do you see
+
+309
+00:10:37,680 --> 00:10:39,760
+yourself doing this for the next 5 to 10
+
+310
+00:10:39,760 --> 00:10:41,600
+years? In the case of many developers,
+
+311
+00:10:41,600 --> 00:10:43,600
+the answer will be no. Then stay a
+
+312
+00:10:43,600 --> 00:10:45,120
+developer. Stay an employee. It's a
+
+313
+00:10:45,120 --> 00:10:47,360
+perfectly valid way to live your life
+
+314
+00:10:47,360 --> 00:10:49,360
+and to make your money. Which leads me
+
+315
+00:10:49,360 --> 00:10:50,959
+to the next point. Why staying an
+
+316
+00:10:50,959 --> 00:10:52,800
+employee is better for most developers.
+
+317
+00:10:52,800 --> 00:10:54,800
+And the main reason is this. Because you
+
+318
+00:10:54,800 --> 00:10:57,120
+might end up losing a lot more money
+
+319
+00:10:57,120 --> 00:10:58,560
+than you make. You see, let's suppose
+
+320
+00:10:58,560 --> 00:11:00,800
+you make 130K. Then you you quit your
+
+321
+00:11:00,800 --> 00:11:03,120
+job to become a solo dev. From January
+
+322
+00:11:03,120 --> 00:11:04,640
+to September, you give it nine months.
+
+323
+00:11:04,640 --> 00:11:06,640
+You make zero money. Then maybe you make
+
+324
+00:11:06,640 --> 00:11:08,240
+some money, but of course, you need to
+
+325
+00:11:08,240 --> 00:11:09,600
+cover your expenses. you need to pay
+
+326
+00:11:09,600 --> 00:11:11,440
+tax. And even if you eventually become
+
+327
+00:11:11,440 --> 00:11:13,680
+successful and start making some money,
+
+328
+00:11:13,680 --> 00:11:15,440
+it will still be hard for you to
+
+329
+00:11:15,440 --> 00:11:17,519
+replicate the amount of money you'd get
+
+330
+00:11:17,519 --> 00:11:20,000
+as a salary in a fixed job while working
+
+331
+00:11:20,000 --> 00:11:22,240
+a 100 week days, which is the opposite
+
+332
+00:11:22,240 --> 00:11:24,000
+of what you want to do if you want to
+
+333
+00:11:24,000 --> 00:11:26,160
+become rich. As Warren Buffett says, the
+
+334
+00:11:26,160 --> 00:11:28,240
+rule number one is never lose money. And
+
+335
+00:11:28,240 --> 00:11:30,160
+rule number two, it's never forget
+
+336
+00:11:30,160 --> 00:11:33,279
+number one. And yes, you can get rich
+
+337
+00:11:33,279 --> 00:11:35,040
+by, you know, properly managing your
+
+338
+00:11:35,040 --> 00:11:36,720
+money, controlling your expenses, and
+
+339
+00:11:36,720 --> 00:11:38,720
+just being a good employee. So the real
+
+340
+00:11:38,720 --> 00:11:40,399
+cost of opportunity for developers who
+
+341
+00:11:40,399 --> 00:11:42,160
+try to go that path it's you dip into
+
+342
+00:11:42,160 --> 00:11:43,920
+your savings. You have no health
+
+343
+00:11:43,920 --> 00:11:45,600
+insurance or retirement contribution.
+
+344
+00:11:45,600 --> 00:11:47,680
+You lose your future income. It's a huge
+
+345
+00:11:47,680 --> 00:11:49,600
+financial risk. The odds of success
+
+346
+00:11:49,600 --> 00:11:51,760
+again are very small. The barrier of
+
+347
+00:11:51,760 --> 00:11:53,920
+entry again is not building or coding
+
+348
+00:11:53,920 --> 00:11:55,440
+the product. The barrier of entry it's
+
+349
+00:11:55,440 --> 00:11:57,600
+cost of acquisition, market penetration
+
+350
+00:11:57,600 --> 00:12:00,000
+and churn. Most niches are already full
+
+351
+00:12:00,000 --> 00:12:02,000
+of competitors who are much better
+
+352
+00:12:02,000 --> 00:12:03,760
+funded. You compete with companies from
+
+353
+00:12:03,760 --> 00:12:05,680
+Silicon Valley who have a marketing
+
+354
+00:12:05,680 --> 00:12:07,200
+team. They have a sales team and they
+
+355
+00:12:07,200 --> 00:12:08,720
+have money to stay in the business
+
+356
+00:12:08,720 --> 00:12:10,560
+longer than you. Again, it's a gold
+
+357
+00:12:10,560 --> 00:12:12,880
+rush. Most people will die digging, but
+
+358
+00:12:12,880 --> 00:12:15,040
+we only hear the stories of the ones
+
+359
+00:12:15,040 --> 00:12:16,720
+that found gold. This is also called
+
+360
+00:12:16,720 --> 00:12:18,800
+survivorship bias. And the thing you
+
+361
+00:12:18,800 --> 00:12:20,240
+want to remember is that just because
+
+362
+00:12:20,240 --> 00:12:22,639
+something is possible doesn't mean it's
+
+363
+00:12:22,639 --> 00:12:24,560
+probable. I love this quote from Naval
+
+364
+00:12:24,560 --> 00:12:26,000
+where he says in a thousand parallel
+
+365
+00:12:26,000 --> 00:12:29,360
+universes, you want to be wealthy in 999
+
+366
+00:12:29,360 --> 00:12:31,600
+of them. You don't want to be wealthy in
+
+367
+00:12:31,600 --> 00:12:33,760
+the 50 of them where you get lucky. So
+
+368
+00:12:33,760 --> 00:12:36,240
+we want to factor luck out of it. And if
+
+369
+00:12:36,240 --> 00:12:37,920
+you want to have a good life and get
+
+370
+00:12:37,920 --> 00:12:39,600
+rich as a software engineer and you want
+
+371
+00:12:39,600 --> 00:12:41,600
+to factor luck out of it, then you won't
+
+372
+00:12:41,600 --> 00:12:43,440
+try to build your own app or start your
+
+373
+00:12:43,440 --> 00:12:45,519
+own company unless and that's why we
+
+374
+00:12:45,519 --> 00:12:47,040
+come to the last point in this video.
+
+375
+00:12:47,040 --> 00:12:48,639
+There might be moments when becoming a
+
+376
+00:12:48,639 --> 00:12:49,920
+founder as a software engineering might
+
+377
+00:12:49,920 --> 00:12:51,519
+make sense. For example, if you're
+
+378
+00:12:51,519 --> 00:12:53,760
+already at senior or lead level, you
+
+379
+00:12:53,760 --> 00:12:55,200
+have contacts, you have the experience,
+
+380
+00:12:55,200 --> 00:12:56,560
+and you're extremely employable, then
+
+381
+00:12:56,560 --> 00:12:57,680
+you can say, "Hey, I'm going to give a
+
+382
+00:12:57,680 --> 00:12:59,519
+year to this. I can always go back to my
+
+383
+00:12:59,519 --> 00:13:01,200
+day job." If you have at least six
+
+384
+00:13:01,200 --> 00:13:03,200
+months of savings in the bank or maybe
+
+385
+00:13:03,200 --> 00:13:04,880
+you have unemployment insurance that
+
+386
+00:13:04,880 --> 00:13:06,480
+might give you some cash while you are
+
+387
+00:13:06,480 --> 00:13:08,320
+busy building this thing or moving back
+
+388
+00:13:08,320 --> 00:13:10,880
+with your mom and dad, you know, any way
+
+389
+00:13:10,880 --> 00:13:13,360
+where you can decrease your expenses for
+
+390
+00:13:13,360 --> 00:13:15,920
+a long period of time until your app
+
+391
+00:13:15,920 --> 00:13:17,600
+starts making money, then it makes sense
+
+392
+00:13:17,600 --> 00:13:18,959
+for you to found it. If you don't have
+
+393
+00:13:18,959 --> 00:13:20,560
+major liabilities in your life, if you
+
+394
+00:13:20,560 --> 00:13:23,200
+have small kids or you have your partner
+
+395
+00:13:23,200 --> 00:13:24,880
+that you need to support financially,
+
+396
+00:13:24,880 --> 00:13:26,720
+then building an app, it's not for you.
+
+397
+00:13:26,720 --> 00:13:28,560
+It's okay. You don't have to do it.
+
+398
+00:13:28,560 --> 00:13:30,399
+Also, you don't want to start this only
+
+399
+00:13:30,399 --> 00:13:32,480
+because you hate your job or because you
+
+400
+00:13:32,480 --> 00:13:33,760
+want to make more money. If you don't
+
+401
+00:13:33,760 --> 00:13:35,839
+like your job, you can switch it. If you
+
+402
+00:13:35,839 --> 00:13:37,360
+want to make money, then don't become a
+
+403
+00:13:37,360 --> 00:13:39,279
+developer. Then become a salesperson and
+
+404
+00:13:39,279 --> 00:13:41,519
+start selling real estate. That's not my
+
+405
+00:13:41,519 --> 00:13:43,600
+area of expertise. But there are very
+
+406
+00:13:43,600 --> 00:13:45,600
+good resources on that because this kind
+
+407
+00:13:45,600 --> 00:13:48,800
+of motivation, money or hate of your
+
+408
+00:13:48,800 --> 00:13:51,200
+previous job will not last. All business
+
+409
+00:13:51,200 --> 00:13:52,480
+founders you know that build big
+
+410
+00:13:52,480 --> 00:13:54,160
+businesses, they had a certain passion
+
+411
+00:13:54,160 --> 00:13:56,160
+about a problem or they learned that
+
+412
+00:13:56,160 --> 00:13:58,320
+passion with time. But money was not
+
+413
+00:13:58,320 --> 00:14:00,240
+their only motivator. Also, if you're
+
+414
+00:14:00,240 --> 00:14:01,920
+willing to sink five years of your life
+
+415
+00:14:01,920 --> 00:14:03,839
+into something that might not work, or
+
+416
+00:14:03,839 --> 00:14:05,519
+if you have a co-founder who has the
+
+417
+00:14:05,519 --> 00:14:07,120
+marketing and sales skills, and they
+
+418
+00:14:07,120 --> 00:14:09,199
+also have integrity and work ethic,
+
+419
+00:14:09,199 --> 00:14:10,800
+until then, you're better off selling
+
+420
+00:14:10,800 --> 00:14:12,240
+your time for money as a software
+
+421
+00:14:12,240 --> 00:14:15,440
+engineer, enjoying knife.

@@ -45,3 +45,7 @@ export async function fetchWithTimeout(
     throw error;
   }
 }
+
+export const isExtensionPopup = () => {
+  return window.innerWidth <= 400 && window.innerHeight <= 700;
+};

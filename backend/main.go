@@ -5,326 +5,452 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
-	"io/fs"
 	"log"
 	"net/http"
 	"os"
 	"os/exec"
 	"path/filepath"
+	"slices"
 	"strings"
 	"sync"
 	"time"
 
+	"github.com/go-chi/chi/v5"
+
 	"github.com/aws/aws-sdk-go-v2/aws"
 	"github.com/aws/aws-sdk-go-v2/service/s3"
+	"github.com/sashabaranov/go-openai"
+	"go.uber.org/zap"
+
+	"github.com/Jacke/downsub/config"
+	"github.com/Jacke/downsub/db"
+	"github.com/Jacke/downsub/internal/repository"
+	"github.com/Jacke/downsub/models"
+	"github.com/Jacke/downsub/svc"
 )
 
-var s3Client *s3.Client
+var (
+	s3Client *s3.Client
+	repo     *repository.SubtitleRepository
+	mu       sync.Mutex
+)
 
-type SubtitleInfo struct {
-	VideoID   string   `json:"videoId"`
-	Title     string   `json:"title,omitempty"`
-	Files     []string `json:"files"`
-	AddedAt   string   `json:"createdAt,omitempty"`
-	Author    string   `json:"author,omitempty"`
-	AuthorURL string   `json:"authorUrl,omitempty"`
-	URL       string   `json:"url,omitempty"`
-	Thumbnail string   `json:"thumbnail,omitempty"`
-}
-type PyOutput struct {
-	Title string `json:"title"`
-	Token string `json:"token"`
+// SubtitleState represents the possible states of subtitle processing
+type SubtitleState string
+
+const (
+	StateUnknown     SubtitleState = "unknown"
+	StateDownloading SubtitleState = "downloading"
+	StateSummarizing SubtitleState = "summarizing"
+	StateCompleted   SubtitleState = "completed"
+	StateError       SubtitleState = "error"
+)
+
+// SubtitleProgress represents progress within a specific state
+type SubtitleProgress struct {
+	State     SubtitleState `json:"state"`
+	Progress  uint8         `json:"progress"`
+	Error     string        `json:"error,omitempty"`
+	UpdatedAt time.Time     `json:"updated_at"`
 }
 
-func fetchHandler(w http.ResponseWriter, r *http.Request) {
-	url := strings.TrimPrefix(r.URL.Path, "/api/v1/fetch/")
-	if url == "" {
-		http.Error(w, "URL not provided", http.StatusBadRequest)
-		return
+// SubtitleStateManager handles state transitions and progress tracking
+type SubtitleStateManager struct {
+	states sync.Map // map[string]SubtitleProgress
+}
+
+// NewSubtitleStateManager creates a new state manager
+func NewSubtitleStateManager() *SubtitleStateManager {
+	return &SubtitleStateManager{}
+}
+
+// SetState sets the state and progress for a video
+func (m *SubtitleStateManager) SetState(videoID string, state SubtitleState, progress uint8, err error) {
+	if progress > 100 {
+		progress = 100
 	}
-	normalizedUrl := normalizeYouTubeURL(url)
 
+	var errMsg string
+	if err != nil {
+		errMsg = err.Error()
+	}
+
+	m.states.Store(videoID, SubtitleProgress{
+		State:     state,
+		Progress:  progress,
+		Error:     errMsg,
+		UpdatedAt: time.Now(),
+	})
+}
+
+// GetState returns the current state and progress for a video
+func (m *SubtitleStateManager) GetState(videoID string) SubtitleProgress {
+	if v, ok := m.states.Load(videoID); ok {
+		return v.(SubtitleProgress)
+	}
+	return SubtitleProgress{
+		State:     StateUnknown,
+		Progress:  0,
+		UpdatedAt: time.Now(),
+	}
+}
+
+// UpdateProgress updates only the progress for a video
+func (m *SubtitleStateManager) UpdateProgress(videoID string, progress uint8) {
+	if v, ok := m.states.Load(videoID); ok {
+		current := v.(SubtitleProgress)
+		m.SetState(videoID, current.State, progress, nil)
+	}
+}
+
+// ValidateStateTransition checks if a state transition is valid
+func (m *SubtitleStateManager) ValidateStateTransition(from, to SubtitleState) bool {
+	validTransitions := map[SubtitleState][]SubtitleState{
+		StateUnknown:     {StateDownloading, StateError},
+		StateDownloading: {StateSummarizing, StateError},
+		StateSummarizing: {StateCompleted, StateError},
+		StateCompleted:   {StateError},
+		StateError:       {StateDownloading},
+	}
+
+	if allowed, ok := validTransitions[from]; ok {
+		for _, state := range allowed {
+			if state == to {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+var stateManager = NewSubtitleStateManager()
+
+// Update the SetSubtitleStatus function to use the new state manager
+func SetSubtitleStatus(videoID string, state SubtitleState, progress uint8) {
+	stateManager.SetState(videoID, state, progress, nil)
+}
+
+// Update the GetSubtitleStatus function to use the new state manager
+func GetSubtitleStatus(s *svc.SubtitleService, videoID string) models.SubtitleStatus {
+	state := stateManager.GetState(videoID)
+	if state.State == StateUnknown && s.HasSubtitles(videoID) {
+		return models.SubtitleStatus{
+			State:    string(StateCompleted),
+			Progress: 100,
+		}
+	}
+	return models.SubtitleStatus{
+		State:    string(state.State),
+		Progress: state.Progress,
+	}
+}
+
+// Только обновить прогресс, не меняя статус
+func UpdateSubtitleProgress(s *svc.SubtitleService, videoID string, progress uint8) {
+	state := stateManager.GetState(videoID)
+	stateManager.SetState(videoID, state.State, progress, nil)
+}
+
+func statusHandler(s *svc.SubtitleService) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		videoID := chi.URLParam(r, "videoId")
+		status := GetSubtitleStatus(s, videoID)
+
+		// Базовая структура (все поля пустые по умолчанию)
+		res := models.SubtitleInfo{
+			VideoID: videoID,
+		}
+
+		// Если статус "completed", пробуем подгрузить метаданные
+		if status.State == "completed" {
+			meta, err := FetchAndSaveMetadata(videoID, filepath.Join(getStoragePath(), videoID), false)
+			if err == nil {
+				res = meta
+			} else {
+				status.State = "error"
+				// Если не получилось — остаётся только VideoID, остальное пусто
+			}
+		}
+
+		type resp struct {
+			Status models.SubtitleStatus `json:"status"`
+			Data   models.SubtitleInfo   `json:"data"`
+		}
+
+		w.Header().Set("Content-Type", "application/json")
+		_ = json.NewEncoder(w).Encode(resp{
+			Status: status,
+			Data:   res,
+		})
+	}
+}
+
+func fetchHandler(s *svc.SubtitleService) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		// ctx := r.Context()
+		logger := s.Logger
+
+		normalizedUrl, err := svc.NormalizeYouTubeURLWithValidation(strings.TrimPrefix(r.URL.Path, "/api/v1/fetch/"))
+		if err != nil {
+			logger.Error("failed to normalize URL", zap.Error(err))
+			http.Error(w, "internal error", http.StatusInternalServerError)
+			return
+		}
+		videoID := svc.ExtractYouTubeID(normalizedUrl)
+		if videoID == "" {
+			http.Error(w, "Invalid video URL", http.StatusBadRequest)
+			return
+		}
+
+		// 1. Ставим статус "downloading"
+		SetSubtitleStatus(videoID, "downloading", 10)
+
+		logger.Info("Started goroutine for videoID=%s", zap.String("videoID", videoID))
+		// 2. Запускаем фоновую обработку!
+		go func() {
+			ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
+			defer cancel()
+
+			errCh := make(chan error, 1)
+
+			go func() {
+				errCh <- processVideoJob(ctx, s, normalizedUrl, videoID, logger)
+			}()
+
+			select {
+			case err := <-errCh:
+				if err != nil {
+					logger.Error("processVideoJob error", zap.String("videoID", videoID), zap.Error(err))
+				} else {
+					logger.Info("processVideoJob completed", zap.String("videoID", videoID))
+				}
+			case <-ctx.Done():
+				logger.Warn("processVideoJob timed out", zap.String("videoID", videoID), zap.Error(ctx.Err()))
+			}
+		}()
+		// 3. Сразу пробуем достать метаданные (или частичные)
+		meta, err := FetchAndSaveMetadata(videoID, filepath.Join(getStoragePath(), videoID), false)
+		// meta может быть nil, если метаданные ещё не появились
+
+		// 4. Формируем ответ: даже если meta пустая — всегда возвращаем videoID и статус
+		res := models.SubtitleInfo{
+			VideoID: videoID,
+		}
+		status := GetSubtitleStatus(s, videoID)
+		res.Status = &status
+		log.Printf("Fetched metadata %v %v", meta, err)
+		if err == nil {
+			res.Title = meta.Title
+			res.Files = meta.Files
+			res.AddedAt = meta.AddedAt
+			res.Author = meta.Author
+			res.AuthorURL = meta.AuthorURL
+			res.URL = meta.URL
+			res.Thumbnail = meta.Thumbnail
+		}
+		w.Header().Set("Content-Type", "application/json")
+		_ = json.NewEncoder(w).Encode(res)
+	}
+}
+
+// --------------- Фоновая задача -----------------
+
+func processVideoJob(ctx context.Context, s *svc.SubtitleService, normalizedUrl, videoID string, logger *zap.Logger) error {
+	defer func() {
+		if r := recover(); r != nil {
+			SetSubtitleStatus(videoID, "error", 0)
+			logger.Error("panic in processVideoJob", zap.Any("err", r))
+		}
+	}()
+
+	logger.Info("starting subtitle processing", zap.String("videoID", videoID))
+	select {
+	case <-ctx.Done():
+		logger.Warn("context cancelled", zap.Error(ctx.Err()))
+		SetSubtitleStatus(videoID, "error", 0)
+		return ctx.Err()
+	default:
+		// continue execution
+	}
+
+	// 1. Запуск main.py
 	cmd := exec.Command("python3", "../main.py", normalizedUrl)
-
-	stdoutPipe, err := cmd.StdoutPipe()
-	if err != nil {
-		log.Fatalf("Ошибка при получении stdout: %v", err)
+	stdoutPipe, err1 := cmd.StdoutPipe()
+	stderrPipe, err2 := cmd.StderrPipe()
+	if err := errors.Join(err1, err2); err != nil {
+		logger.Error("failed to create pipes", zap.Error(err))
+		SetSubtitleStatus(videoID, "error", 0)
+		return fmt.Errorf("pipe creation failed: %w", err)
 	}
 
-	stderrPipe, err := cmd.StderrPipe()
-	if err != nil {
-		log.Fatalf("Ошибка при получении stderr: %v", err)
-	}
-
+	logger.Info("starting python script", zap.String("videoID", videoID))
 	if err := cmd.Start(); err != nil {
-		log.Fatalf("Ошибка при запуске команды: %v", err)
+		logger.Error("failed to start python script", zap.Error(err))
+		SetSubtitleStatus(videoID, "error", 0)
+		return fmt.Errorf("failed to start python script: %w", err)
 	}
 
 	var stdoutBuf bytes.Buffer
 	stdoutScanner := bufio.NewScanner(stdoutPipe)
+	done := make(chan struct{})
+
 	go func() {
 		for stdoutScanner.Scan() {
 			line := stdoutScanner.Text()
 			stdoutBuf.WriteString(line)
+			logger.Debug("python stdout", zap.String("videoID", videoID), zap.String("line", line))
 		}
+		close(done)
 	}()
 
-	stderrScanner := bufio.NewScanner(stderrPipe)
 	go func() {
-		for stderrScanner.Scan() {
-			log.Printf("stderr: %s", stderrScanner.Text())
+		for stderrScanner := bufio.NewScanner(stderrPipe); stderrScanner.Scan(); {
+			logger.Warn("stderr python", zap.String("videoID", videoID), zap.String("stderr", stderrScanner.Text()))
 		}
 	}()
 
+	<-done
 	if err := cmd.Wait(); err != nil {
-		log.Fatalf("Команда завершилась с ошибкой: %v", err)
+		logger.Error("python script failed", zap.Error(err))
+		SetSubtitleStatus(videoID, "error", 0)
+		return fmt.Errorf("python script failed: %w", err)
 	}
+	SetSubtitleStatus(videoID, "downloading", 30)
+	logger.Info("python script completed", zap.String("videoID", videoID))
 
-	var pyOut PyOutput
+	var pyOut models.PyOutput
 	if err := json.Unmarshal(stdoutBuf.Bytes(), &pyOut); err != nil {
-		log.Fatalf("Ошибка при разборе JSON: %v\nВывод:\n%s", err, stdoutBuf.String())
+		logger.Error("invalid python JSON output", zap.Error(err), zap.String("raw", stdoutBuf.String()))
+		SetSubtitleStatus(videoID, "error", 0)
+		return fmt.Errorf("invalid python JSON output: %w", err)
 	}
 
-	videoID := extractYouTubeID(normalizedUrl)
-	if videoID == "" {
-		http.Error(w, "Invalid video URL", http.StatusBadRequest)
-		return
+	if pyOut.Status == "404" {
+		logger.Error("video not found or returned 404", zap.String("videoID", videoID))
+		SetSubtitleStatus(videoID, "error", 0)
+		return fmt.Errorf("video not found: status 404")
 	}
 
-	_, err = downloadSubtitle(pyOut.Title, pyOut.Token, videoID)
+	// 2. Скачать субтитры
+	logger.Info("downloading subtitles", zap.String("videoID", videoID))
+	if _, err := downloadSubtitle(pyOut.Title, pyOut.Token, videoID); err != nil {
+		logger.Error("failed to download subtitle", zap.String("videoID", videoID), zap.Error(err))
+		SetSubtitleStatus(videoID, "error", 0)
+		return fmt.Errorf("failed to download subtitle: %w", err)
+	}
+	SetSubtitleStatus(videoID, "downloading", 50)
+	logger.Info("subtitle downloaded", zap.String("videoID", videoID))
+
+	// 3. Получить и сохранить метаданные
+	logger.Info("fetching metadata", zap.String("videoID", videoID))
+	meta, err := FetchAndSaveMetadata(videoID, filepath.Join(getStoragePath(), videoID), false)
 	if err != nil {
-		log.Printf("Ошибка при загрузке субтитров: %v", err)
-		http.Error(w, "Ошибка при загрузке субтитров", http.StatusInternalServerError)
-		return
+		logger.Warn("metadata fetch failed", zap.String("videoID", videoID), zap.Error(err))
 	}
+	SetSubtitleStatus(videoID, "downloading", 70)
+	logger.Info("metadata processed", zap.String("videoID", videoID))
 
-	meta, err := fetchAndSaveMetadata(videoID, filepath.Join(getStoragePath(), videoID), false)
-	if err != nil {
-		log.Printf("⚠️ Could not fetch metadata for %s %s", filepath.Join(getStoragePath(), videoID), videoID)
+	// 4. Загрузка в S3
+	logger.Info("uploading to S3", zap.String("videoID", videoID))
+	if err := UploadDirectoryToS3(s3Client, "subs", filepath.Join(getStoragePath(), videoID), videoID); err != nil {
+		logger.Error("s3 upload failed", zap.String("videoID", videoID), zap.Error(err))
+		SetSubtitleStatus(videoID, "error", 0)
+		return fmt.Errorf("s3 upload failed: %w", err)
 	}
+	SetSubtitleStatus(videoID, "downloading", 90)
+	logger.Info("upload to S3 completed", zap.String("videoID", videoID))
 
-	if videoID == "" {
-		http.Error(w, "Invalid video URL", http.StatusBadRequest)
-		return
-	}
-
-	localDir := filepath.Join(getStoragePath(), videoID)
-	s3Prefix := videoID
-
-	err = uploadDirectoryToS3(s3Client, "subs", localDir, s3Prefix)
-	if err != nil {
-		log.Printf("Ошибка при загрузке папки в S3: %v", err)
-		http.Error(w, "Ошибка при загрузке папки в S3", http.StatusInternalServerError)
-		return
-	}
-
-	res := SubtitleInfo{
+	// 5. Запись в БД
+	logger.Info("inserting into DB", zap.String("videoID", videoID))
+	err = repository.New(db.DB).InsertSubtitle(context.Background(), repository.InsertSubtitleParams{
 		VideoID:   videoID,
-		Title:     meta.Title,
-		Files:     meta.Files,
-		AddedAt:   meta.AddedAt,
-		Author:    meta.Author,
-		AuthorURL: meta.AuthorURL,
-		URL:       meta.URL,
-		Thumbnail: meta.Thumbnail,
+		Title:     nullStr(meta.Title),
+		AddedAt:   nullStr(meta.AddedAt),
+		Author:    nullStr(meta.Author),
+		AuthorUrl: nullStr(meta.AuthorURL),
+		Url:       nullStr(meta.URL),
+		Thumbnail: nullStr(meta.Thumbnail),
+	})
+	if err != nil {
+		logger.Warn("failed to save in DB", zap.String("videoID", videoID), zap.Error(err))
 	}
+	logger.Info("DB insert completed", zap.String("videoID", videoID))
 
-	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(res)
+	// 6. Успешно
+	SetSubtitleStatus(videoID, "completed", 100)
+	logger.Info("subtitle processing complete", zap.String("videoID", videoID))
+	return nil
 }
 
-func listHandler2(w http.ResponseWriter, r *http.Request) {
-	var results []SubtitleInfo
-
-	filepath.WalkDir(getStoragePath(), func(path string, d fs.DirEntry, err error) error {
+func listHandler(sv *svc.SubtitleService) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		// Получаем все субтитры из базы данных
+		subtitles, err := repo.GetAllSubtitles(context.Background())
 		if err != nil {
-			return nil
+			http.Error(w, "❌ Ошибка при получении субтитров из базы", http.StatusInternalServerError)
+			return
 		}
-		if d.IsDir() && path != getStoragePath() {
-			videoID := filepath.Base(path)
-			files := []string{}
 
-			if _, err := os.Stat(filepath.Join(path, "subtitle.txt")); err == nil {
+		var results []models.SubtitleInfo
+
+		// Для каждого субтитра проверяем, есть ли локальные файлы
+		for _, s := range subtitles {
+			videoID := s.VideoID
+			localDir := filepath.Join(getStoragePath(), videoID)
+
+			var files []string
+			var summary *string
+
+			if _, err := os.Stat(filepath.Join(localDir, "subtitle.txt")); err == nil {
 				files = append(files, "subtitle.txt")
 			}
-			if _, err := os.Stat(filepath.Join(path, "subtitle.srt")); err == nil {
+			if _, err := os.Stat(filepath.Join(localDir, "subtitle.srt")); err == nil {
 				files = append(files, "subtitle.srt")
 			}
 
-			var title, author, authorURL, URL, thumbnail string
-			var addedAt string
-
-			metadataPath := filepath.Join(path, "metadata.json")
-			if data, err := os.ReadFile(metadataPath); err == nil {
-				var meta map[string]interface{}
-				if err := json.Unmarshal(data, &meta); err == nil {
-					if t, ok := meta["title"].(string); ok {
-						title = t
-					}
-					if a, ok := meta["createdAt"].(string); ok {
-						addedAt = a
-					}
-					if auth, ok := meta["author"].(string); ok {
-						author = auth
-					}
-					if a, ok := meta["authorUrl"].(string); ok {
-						authorURL = a
-					}
-					if url, ok := meta["url"].(string); ok && url != "" {
-						URL = url
-					} else {
-						URL = "https://www.youtube.com/watch?v=" + videoID
-					}
-					if thumb, ok := meta["thumbnail"].(string); ok {
-						thumbnail = thumb
-					}
-				}
+			if _, err := os.Stat(filepath.Join(localDir, "summary_common.txt")); err == nil {
+				path := "summary_common.txt"
+				summary = &path
 			}
+			subtitleStatus := GetSubtitleStatus(sv, videoID)
+			status := &subtitleStatus
 
-			// Fallback thumbnail if not present in metadata
-			if thumbnail == "" {
-				thumbnail = "https://i.ytimg.com/vi/" + videoID + "/hqdefault.jpg"
-			}
-
+			// Возвращаем только те, у которых есть локальные файлы
 			if len(files) > 0 {
-				results = append(results, SubtitleInfo{
-					VideoID:   videoID,
-					Title:     title,
+				results = append(results, models.SubtitleInfo{
+					VideoID:   s.VideoID,
+					Title:     s.Title,
 					Files:     files,
-					AddedAt:   addedAt,
-					Author:    author,
-					AuthorURL: authorURL,
-					URL:       URL,
-					Thumbnail: thumbnail,
+					AddedAt:   s.AddedAt,
+					Author:    s.Author,
+					AuthorURL: s.AuthorURL,
+					URL:       s.URL,
+					Thumbnail: s.Thumbnail,
+					Summary:   summary,
+					Status:    status,
 				})
 			}
 		}
-		return nil
-	})
 
-	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(results)
-}
-
-func listHandler(w http.ResponseWriter, r *http.Request) {
-	const bucket = "subs"
-
-	existing, err := listObjectsMap(s3Client, bucket, "")
-	if err != nil {
-		http.Error(w, "❌ Ошибка при получении списка объектов из S3", http.StatusInternalServerError)
-		return
+		w.Header().Set("Content-Type", "application/json")
+		json.NewEncoder(w).Encode(results)
 	}
-
-	videoMap := make(map[string][]string)
-	for key := range existing {
-		parts := strings.SplitN(key, "/", 2)
-		if len(parts) == 2 {
-			videoID := parts[0]
-			file := parts[1]
-			videoMap[videoID] = append(videoMap[videoID], file)
-		}
-	}
-
-	type job struct {
-		videoID string
-		files   []string
-	}
-
-	jobs := make(chan job, len(videoMap))
-	results := make(chan SubtitleInfo, len(videoMap))
-
-	var wg sync.WaitGroup
-	workerCount := 100 // Adjust the number of workers as needed
-
-	for i := 0; i < workerCount; i++ {
-		wg.Add(1)
-		go func() {
-			defer wg.Done()
-			for j := range jobs {
-				meta := SubtitleInfo{
-					VideoID:   j.videoID,
-					Files:     j.files,
-					URL:       "https://www.youtube.com/watch?v=" + j.videoID,
-					Thumbnail: "https://i.ytimg.com/vi/" + j.videoID + "/hqdefault.jpg",
-				}
-
-				key := fmt.Sprintf("%s/metadata.json", j.videoID)
-				if existing[key] {
-					resp, err := s3Client.GetObject(context.TODO(), &s3.GetObjectInput{
-						Bucket: aws.String(bucket),
-						Key:    aws.String(key),
-					})
-					if err == nil {
-						defer resp.Body.Close()
-						uglyBody, _ := io.ReadAll(resp.Body)
-						body := cleanJSONBody(uglyBody)
-
-						var raw map[string]interface{}
-						if json.Unmarshal(body, &raw) == nil {
-							if t, ok := raw["title"].(string); ok {
-								meta.Title = t
-							}
-							if a, ok := raw["createdAt"].(string); ok {
-								meta.AddedAt = a
-							}
-							if auth, ok := raw["author"].(string); ok {
-								meta.Author = auth
-							}
-							if authU, ok := raw["authorUrl"].(string); ok {
-								meta.AuthorURL = authU
-							}
-							if url, ok := raw["url"].(string); ok && url != "" {
-								meta.URL = url
-							}
-							if thumb, ok := raw["thumbnail"].(string); ok && thumb != "" {
-								meta.Thumbnail = thumb
-							}
-						}
-					}
-				}
-
-				results <- meta
-			}
-		}()
-	}
-
-	for videoID, files := range videoMap {
-		jobs <- job{videoID: videoID, files: files}
-	}
-	close(jobs)
-
-	wg.Wait()
-	close(results)
-
-	var finalResults []SubtitleInfo
-	for r := range results {
-		finalResults = append(finalResults, r)
-	}
-
-	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(finalResults)
 }
 
 func viewSubtitleHandler(w http.ResponseWriter, r *http.Request) {
-	path := strings.TrimPrefix(r.URL.Path, "/api/v1/view/")
-	parts := strings.SplitN(path, "/", 2)
+	videoID := chi.URLParam(r, "videoId")
+	format := chi.URLParam(r, "format")
 
-	if len(parts) != 2 {
-		http.Error(w, "Invalid path format", http.StatusBadRequest)
-		return
-	}
-
-	videoID := parts[0]
-	fileType := parts[1]
-	if fileType != "txt" && fileType != "srt" {
+	if !slices.Contains(SubtitleTypes, format) {
 		http.Error(w, "Invalid file type", http.StatusBadRequest)
 		return
 	}
 
-	key := fmt.Sprintf("%s/subtitle.%s", videoID, fileType)
-	resp, err := s3Client.GetObject(context.TODO(), &s3.GetObjectInput{
+	key := fmt.Sprintf("%s/subtitle.%s", videoID, format)
+	resp, err := s3Client.GetObject(context.Background(), &s3.GetObjectInput{
 		Bucket: aws.String("subs"),
 		Key:    aws.String(key),
 	})
@@ -334,49 +460,35 @@ func viewSubtitleHandler(w http.ResponseWriter, r *http.Request) {
 	}
 	defer resp.Body.Close()
 
-	w.Header().Set("Content-Type", "text/plain; charset=utf-8")
 	raw, _ := io.ReadAll(resp.Body)
+	response := models.SubtitleResponse{
+		VideoID: videoID,
+		Format:  format,
+		Content: string(cleanAwsBody(raw)),
+	}
 
-	w.Write(cleanAwsBody(raw))
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(response)
 }
 
-func uploadIfNotExists(client *s3.Client, bucket string, videoID string, existing map[string]bool, forced bool) {
-	dirPath := filepath.Join(getStoragePath(), videoID)
+func getVideoSummaryHandler(w http.ResponseWriter, r *http.Request) {
+	videoID := chi.URLParam(r, "videoId")
+	summaryPath := filepath.Join(getStoragePath(), videoID, "summary_common.txt")
 
-	for _, file := range SubtitleFiles {
-		fullPath := filepath.Join(dirPath, file)
-
-		if _, err := os.Stat(fullPath); err != nil {
-			log.Printf("⚠️ Локальный файл не найден: %s", fullPath)
-			continue
-		}
-
-		key := fmt.Sprintf("%s/%s", videoID, file)
-
-		if forced == false {
-			if existing[key] {
-				log.Printf("ℹ️ Уже загружен в S3: %s", key)
-				continue
-			}
-		}
-
-		content, err := os.ReadFile(fullPath)
-		if err != nil {
-			log.Printf("❌ Ошибка при чтении файла %s: %v", fullPath, err)
-			continue
-		}
-
-		_, err = client.PutObject(context.TODO(), &s3.PutObjectInput{
-			Bucket: aws.String(bucket),
-			Key:    aws.String(key),
-			Body:   bytes.NewReader(content),
-		})
-		if err != nil {
-			log.Printf("❌ Не удалось загрузить %s: %v", key, err)
-		} else {
-			log.Printf("✅ Загружено: %s", key)
-		}
+	var summary *string
+	if data, err := os.ReadFile(summaryPath); err == nil {
+		text := string(data)
+		summary = &text
 	}
+	log.Printf("⚠️ Sumamry: %s %s", summary, summaryPath)
+
+	resp := models.SummaryResponse{
+		VideoID: videoID,
+		Summary: summary,
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(resp)
 }
 
 func metadataHandler(w http.ResponseWriter, r *http.Request) {
@@ -413,7 +525,7 @@ func deleteHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	// Удаление файлов из S3
-	if err := deleteS3Prefix(context.TODO(), s3Client, "subs", id+"/"); err != nil {
+	if err := deleteS3Prefix(context.Background(), s3Client, "subs", id+"/"); err != nil {
 		log.Printf("❌ Не удалось удалить файлы из S3 с префиксом %s: %v", id+"/", err)
 		http.Error(w, "Failed to delete S3 files", http.StatusInternalServerError)
 		return
@@ -422,76 +534,57 @@ func deleteHandler(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusNoContent)
 }
 
-func setup(s3Client *s3.Client, forceUpdate bool) {
-	log.Println("📦 Running metadata migration...")
-	bucket := "subs"
-
-	localDirs := map[string]bool{}
-	_ = filepath.WalkDir(getStoragePath(), func(path string, d fs.DirEntry, err error) error {
-		if err != nil || path == getStoragePath() || !d.IsDir() {
-			return nil
-		}
-		localDirs[filepath.Base(path)] = true
-		return nil
-	})
-
-	// Получаем все объекты в бакете
-	existingObjects, err := listObjectsMap(s3Client, bucket, "")
-	if err != nil {
-		log.Printf("❌ Ошибка при получении всех объектов S3: %v", err)
-		return
+func initOpenAIClient() *openai.Client {
+	apiKey := os.Getenv("OPENAI_API_KEY")
+	if apiKey == "" {
+		log.Fatal("❌ OPENAI_API_KEY not set")
 	}
-
-	videoMap := make(map[string][]string)
-	for key := range existingObjects {
-		parts := strings.SplitN(key, "/", 2)
-		if len(parts) == 2 {
-			videoID := parts[0]
-			file := parts[1]
-			videoMap[videoID] = append(videoMap[videoID], file)
-		}
-	}
-
-	for videoID, files := range videoMap {
-		localPath := filepath.Join(getStoragePath(), videoID)
-		_, err := os.Stat(localPath)
-		if os.IsNotExist(err) || forceUpdate {
-			log.Printf("⬇️ Загрузка %s из S3...", videoID)
-			if err := os.MkdirAll(localPath, os.ModePerm); err != nil {
-				log.Printf("❌ Не удалось создать директорию %s: %v", localPath, err)
-				continue
-			}
-			for _, file := range files {
-				key := fmt.Sprintf("%s/%s", videoID, file)
-				outPath := filepath.Join(localPath, file)
-
-				resp, err := s3Client.GetObject(context.TODO(), &s3.GetObjectInput{
-					Bucket: aws.String(bucket),
-					Key:    aws.String(key),
-				})
-				if err != nil {
-					log.Printf("⚠️ Не удалось скачать %s: %v", key, err)
-					continue
-				}
-				defer resp.Body.Close()
-
-				data, _ := io.ReadAll(resp.Body)
-				_ = os.WriteFile(outPath, data, 0644)
-				log.Printf("✅ Скачан: %s", outPath)
-			}
-		}
-	}
-	for videoID := range videoMap {
-		path := filepath.Join(getStoragePath(), videoID)
-		log.Printf("🔍 Updating metadata for %s...", videoID)
-		_, err := fetchAndSaveMetadata(videoID, path, forceUpdate)
-		if err != nil {
-			log.Printf("⚠️ Failed to update metadata for %s: %v", videoID, err)
-		}
-	}
+	return openai.NewClient(apiKey)
 }
 
-func withCORS(h http.Handler) http.Handler {
+func main() {
+	config := config.Init()
+	db.InitDB(config.DBPath)
+	repo = repository.NewSubtitleRepository(db.DB)
+
+	port := config.ServerPort
+	host := fmt.Sprintf("0.0.0.0:%s", port)
+	forceUpdate := config.ForceRefresh
+
+	s3Client = initS3Client()
+	openAIClient := initOpenAIClient()
+	setup(s3Client, forceUpdate, openAIClient)
+
+	r := chi.NewRouter()
+	r.Use(corsMiddleware)
+
+	logger, _ := zap.NewDevelopment()
+	zap.ReplaceGlobals(logger)
+
+	subService := &svc.SubtitleService{
+		Logger:        logger,
+		Repo:          repo,
+		S3Uploader:    nil,
+		Downloader:    nil,
+		MetaFetcher:   nil,
+		StoragePathFn: getStoragePath,
+	}
+
+	r.Handle("/", http.FileServer(http.Dir("frontend")))
+	r.Get("/api/v1/fetch/*", fetchHandler(subService))
+	r.Get("/api/v1/list", listHandler(subService))
+	r.Get("/api/v1/view/{videoId}/status", statusHandler(subService))
+	r.Get("/api/v1/view/{videoId}/summary", getVideoSummaryHandler)
+	r.Get("/api/v1/view/{videoId}/summary", getVideoSummaryHandler)
+	r.Get("/api/v1/view/{videoId}/{format}", viewSubtitleHandler)
+	r.Get("/api/v1/metadata/*", metadataHandler)
+	r.Delete("/api/v1/delete/*", deleteHandler)
+
+	log.Printf("✅ Server running at http://%s", host)
+	log.Fatal(http.ListenAndServe(host, r))
+}
+
+func corsMiddleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Access-Control-Allow-Origin", "*")
 		w.Header().Set("Access-Control-Allow-Methods", "GET, POST, PUT, OPTIONS, DELETE")
@@ -501,123 +594,6 @@ func withCORS(h http.Handler) http.Handler {
 			w.WriteHeader(http.StatusOK)
 			return
 		}
-		h.ServeHTTP(w, r)
+		next.ServeHTTP(w, r)
 	})
-}
-
-func main() {
-	port := os.Getenv("PORT")
-	if port == "" {
-		port = "8080"
-	}
-	host := fmt.Sprintf("0.0.0.0:%s", port)
-
-	forceUpdate := os.Getenv("FORCE") != ""
-
-	s3Client = initS3Client()
-	setup(s3Client, forceUpdate)
-
-	mux := http.NewServeMux()
-
-	mux.Handle("/", http.FileServer(http.Dir("frontend")))
-	mux.HandleFunc("/api/v1/fetch/", fetchHandler)
-	mux.HandleFunc("/api/v1/list", listHandler)
-	mux.HandleFunc("/api/v1/view/", viewSubtitleHandler)
-	mux.HandleFunc("/api/v1/metadata/", metadataHandler)
-	mux.HandleFunc("/api/v1/delete/", deleteHandler)
-
-	log.Printf("✅ Server running at http://%s", host)
-	log.Fatal(http.ListenAndServe(host, withCORS(mux)))
-}
-
-type NoEmbedResponse struct {
-	Title        string `json:"title"`
-	AuthorName   string `json:"author_name"`
-	AuthorURL    string `json:"author_url"`
-	ProviderName string `json:"provider_name"`
-	ThumbnailURL string `json:"thumbnail_url"`
-}
-
-func fetchAndSaveMetadata(videoID string, targetDir string, force bool) (SubtitleInfo, error) {
-	metadataPath := filepath.Join(targetDir, "metadata.json")
-
-	// Check if metadata.json already exists
-	if force != true {
-		if _, err := os.Stat(metadataPath); err == nil {
-			data, err := os.ReadFile(metadataPath)
-			if err != nil {
-				return SubtitleInfo{}, err
-			}
-
-			var meta SubtitleInfo
-			if err := json.Unmarshal(cleanJSONBody(data), &meta); err != nil {
-				return SubtitleInfo{}, err
-			}
-
-			// Add AddedAt if missing
-			if meta.AddedAt == "" {
-				meta.AddedAt = time.Now().UTC().Format(time.RFC3339)
-				newData, _ := json.MarshalIndent(meta, "", "  ")
-				_ = os.WriteFile(metadataPath, newData, 0644)
-			}
-
-			return meta, nil
-		}
-	}
-
-	// Fetch metadata from noembed API
-	url := fmt.Sprintf("https://www.youtube.com/watch?v=%s", videoID)
-	apiURL := fmt.Sprintf("https://noembed.com/embed?url=%s", url)
-
-	client := &http.Client{Timeout: 10 * time.Second}
-	resp, err := client.Get(apiURL)
-	if err != nil {
-		return SubtitleInfo{}, fmt.Errorf("error fetching metadata: %v", err)
-	}
-	defer resp.Body.Close()
-
-	if resp.StatusCode != http.StatusOK {
-		return SubtitleInfo{}, fmt.Errorf("non-OK HTTP status: %s", resp.Status)
-	}
-
-	body, err := io.ReadAll(resp.Body)
-	if err != nil {
-		return SubtitleInfo{}, fmt.Errorf("error reading response body: %v", err)
-	}
-
-	var noembedResp NoEmbedResponse
-	if err := json.Unmarshal(body, &noembedResp); err != nil {
-		return SubtitleInfo{}, fmt.Errorf("error unmarshalling JSON: %v", err)
-	}
-
-	meta := SubtitleInfo{
-		VideoID:   videoID,
-		Title:     noembedResp.Title,
-		Author:    noembedResp.AuthorName,
-		AuthorURL: noembedResp.AuthorURL,
-		Thumbnail: noembedResp.ThumbnailURL,
-		URL:       url,
-		AddedAt:   time.Now().UTC().Format(time.RFC3339),
-		Files:     []string{},
-	}
-
-	// Check for existing subtitle files
-	if _, err := os.Stat(filepath.Join(targetDir, "subtitle.txt")); err == nil {
-		meta.Files = append(meta.Files, "subtitle.txt")
-	}
-	if _, err := os.Stat(filepath.Join(targetDir, "subtitle.srt")); err == nil {
-		meta.Files = append(meta.Files, "subtitle.srt")
-	}
-
-	// Save metadata to file
-	final, err := json.MarshalIndent(meta, "", "  ")
-	if err != nil {
-		return SubtitleInfo{}, fmt.Errorf("error marshalling metadata: %v", err)
-	}
-
-	if err := os.WriteFile(metadataPath, final, 0644); err != nil {
-		return SubtitleInfo{}, fmt.Errorf("error writing metadata file: %v", err)
-	}
-
-	return meta, nil
 }

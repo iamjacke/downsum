@@ -1,0 +1,959 @@
+1
+00:00:00,320 --> 00:00:02,879
+Some startup ideas are so seductive
+
+2
+00:00:02,879 --> 00:00:04,720
+they're almost irresistible. You'll hear
+
+3
+00:00:04,720 --> 00:00:06,799
+them pitched at every coffee shop, on
+
+4
+00:00:06,799 --> 00:00:08,960
+every forum, at every hackathon. I've
+
+5
+00:00:08,960 --> 00:00:11,120
+spent two decades building businesses,
+
+6
+00:00:11,120 --> 00:00:12,400
+and I've talked to thousands of
+
+7
+00:00:12,400 --> 00:00:14,240
+founders. I can tell you some ideas are
+
+8
+00:00:14,240 --> 00:00:16,080
+almost guaranteed to waste your time,
+
+9
+00:00:16,080 --> 00:00:18,320
+your money, and your sanity. Today, I'm
+
+10
+00:00:18,320 --> 00:00:19,760
+pulling back the curtain on seven
+
+11
+00:00:19,760 --> 00:00:21,920
+startup ideas I would never build, and
+
+12
+00:00:21,920 --> 00:00:23,680
+why you probably shouldn't either. I'm
+
+13
+00:00:23,680 --> 00:00:25,920
+Rob Walling. I've started six companies,
+
+14
+00:00:25,920 --> 00:00:27,760
+written five books on entrepreneurship,
+
+15
+00:00:27,760 --> 00:00:31,199
+and invested in more than 220 startups.
+
+16
+00:00:31,199 --> 00:00:33,200
+If you're an earlystage founder or just
+
+17
+00:00:33,200 --> 00:00:34,559
+dreaming about launching your own
+
+18
+00:00:34,559 --> 00:00:36,320
+startup, you want to maximize your odds
+
+19
+00:00:36,320 --> 00:00:38,160
+of success. But here's the thing, not
+
+20
+00:00:38,160 --> 00:00:40,559
+all ideas are created equal. Some are so
+
+21
+00:00:40,559 --> 00:00:42,800
+tempting, so popular that you'll see
+
+22
+00:00:42,800 --> 00:00:44,640
+them everywhere. But they're actually
+
+23
+00:00:44,640 --> 00:00:46,800
+traps that have burned more founders
+
+24
+00:00:46,800 --> 00:00:48,399
+than I can count. I've watched countless
+
+25
+00:00:48,399 --> 00:00:50,399
+founders pour years of their lives into
+
+26
+00:00:50,399 --> 00:00:53,280
+these ideas only to hit a brick wall. I
+
+27
+00:00:53,280 --> 00:00:54,879
+want you to skip the heartbreak and
+
+28
+00:00:54,879 --> 00:00:57,039
+focus on ideas that actually work. Stick
+
+29
+00:00:57,039 --> 00:00:58,719
+around to the end because I'll also
+
+30
+00:00:58,719 --> 00:01:00,559
+share a resource that can help you find
+
+31
+00:01:00,559 --> 00:01:03,359
+startup ideas with real traction so you
+
+32
+00:01:03,359 --> 00:01:05,040
+can spend your time building something
+
+33
+00:01:05,040 --> 00:01:07,520
+that lasts. Let's dive in. Idea number
+
+34
+00:01:07,520 --> 00:01:10,080
+one I would never build is anything ad
+
+35
+00:01:10,080 --> 00:01:12,000
+supported. Unless you're going to raise
+
+36
+00:01:12,000 --> 00:01:14,400
+buckets of venture capital and plan to
+
+37
+00:01:14,400 --> 00:01:17,080
+push off revenue for years and years and
+
+38
+00:01:17,080 --> 00:01:19,280
+profitability even further than that,
+
+39
+00:01:19,280 --> 00:01:22,000
+advertising as a sole revenue source is
+
+40
+00:01:22,000 --> 00:01:24,320
+a really bad model for a tech startup.
+
+41
+00:01:24,320 --> 00:01:26,479
+When I talk about being ad supported, I
+
+42
+00:01:26,479 --> 00:01:29,119
+mean needing ad revenue to survive. So
+
+43
+00:01:29,119 --> 00:01:31,600
+think maybe a free mobile app or a news
+
+44
+00:01:31,600 --> 00:01:33,759
+website. Adup supported businesses sound
+
+45
+00:01:33,759 --> 00:01:34,880
+great, right? You just need to get
+
+46
+00:01:34,880 --> 00:01:36,560
+enough eyeballs and then the money pours
+
+47
+00:01:36,560 --> 00:01:38,880
+in. The problem is ads mean you're not
+
+48
+00:01:38,880 --> 00:01:41,119
+only beholden to advertisers, but you
+
+49
+00:01:41,119 --> 00:01:43,520
+need massive scale to make any real kind
+
+50
+00:01:43,520 --> 00:01:45,680
+of money. And your users often hate the
+
+51
+00:01:45,680 --> 00:01:48,399
+ads. So they put in ad blockers is a
+
+52
+00:01:48,399 --> 00:01:50,399
+lot. It's so much really the scale is
+
+53
+00:01:50,399 --> 00:01:52,159
+the hardest thing. And I know few if any
+
+54
+00:01:52,159 --> 00:01:53,680
+bootstrappers who have successfully
+
+55
+00:01:53,680 --> 00:01:56,159
+built incredible businesses based on ad
+
+56
+00:01:56,159 --> 00:01:59,000
+revenue alone. Bad idea number two is a
+
+57
+00:01:59,000 --> 00:02:01,360
+percentageon revenue model. This is
+
+58
+00:02:01,360 --> 00:02:03,360
+where you start a startup that charges
+
+59
+00:02:03,360 --> 00:02:05,759
+only a tiny percentage of transactions
+
+60
+00:02:05,759 --> 00:02:07,920
+or the savings that you generate. So,
+
+61
+00:02:07,920 --> 00:02:10,160
+for example, a fintech app taking a
+
+62
+00:02:10,160 --> 00:02:12,400
+small slice of each financial
+
+63
+00:02:12,400 --> 00:02:14,480
+transaction. This is even a business
+
+64
+00:02:14,480 --> 00:02:16,000
+like Stripe. And you might say, well,
+
+65
+00:02:16,000 --> 00:02:17,920
+Stripe is very successful. That's true.
+
+66
+00:02:17,920 --> 00:02:20,160
+They've also raised a cajillion dollars.
+
+67
+00:02:20,160 --> 00:02:22,000
+They went through Y Combinator and they
+
+68
+00:02:22,000 --> 00:02:24,080
+are on that venture path, a decacorn,
+
+69
+00:02:24,080 --> 00:02:25,280
+but they're even beyond that. Aren't
+
+70
+00:02:25,280 --> 00:02:26,800
+they worth 100 billion or 70 billion?
+
+71
+00:02:26,800 --> 00:02:28,640
+It's incredible valuation, but they're
+
+72
+00:02:28,640 --> 00:02:30,560
+the one, you know, and if you want to go
+
+73
+00:02:30,560 --> 00:02:33,040
+down that path, then this channel is
+
+74
+00:02:33,040 --> 00:02:34,800
+probably not the channel for you. And
+
+75
+00:02:34,800 --> 00:02:36,239
+that's what I mean when I say I wouldn't
+
+76
+00:02:36,239 --> 00:02:37,599
+start that type of business because I
+
+77
+00:02:37,599 --> 00:02:38,720
+want freedom, purpose, and
+
+78
+00:02:38,720 --> 00:02:40,080
+relationships. I want to be in control
+
+79
+00:02:40,080 --> 00:02:41,519
+of my business. I want to mostly
+
+80
+00:02:41,519 --> 00:02:43,440
+bootstrap things. And so this model of
+
+81
+00:02:43,440 --> 00:02:44,959
+just taking a percentage, it's called
+
+82
+00:02:44,959 --> 00:02:47,200
+GMV. It's the gross merchant volume that
+
+83
+00:02:47,200 --> 00:02:49,519
+is processed through your platform. So
+
+84
+00:02:49,519 --> 00:02:51,440
+taking a percentage of GMV sounds
+
+85
+00:02:51,440 --> 00:02:53,760
+appealing, right? Easy sale, no upfront
+
+86
+00:02:53,760 --> 00:02:56,080
+costs. But the problem is unless you
+
+87
+00:02:56,080 --> 00:02:58,319
+handle enormous volumes, tiny
+
+88
+00:02:58,319 --> 00:03:00,160
+percentages almost never add up to
+
+89
+00:03:00,160 --> 00:03:02,159
+anything sustainable. Even Shopify,
+
+90
+00:03:02,159 --> 00:03:04,040
+which started years ago in what maybe
+
+91
+00:03:04,040 --> 00:03:06,720
+2005, they only took a percentage of
+
+92
+00:03:06,720 --> 00:03:08,879
+GMBB at the start. Then they quickly
+
+93
+00:03:08,879 --> 00:03:10,480
+realized we can't make enough money
+
+94
+00:03:10,480 --> 00:03:12,640
+doing this. And so they moved to monthly
+
+95
+00:03:12,640 --> 00:03:14,080
+pricing plans. And if you go to their
+
+96
+00:03:14,080 --> 00:03:15,760
+pricing page today, that's what you'll
+
+97
+00:03:15,760 --> 00:03:17,840
+see. Another startup idea I would never
+
+98
+00:03:17,840 --> 00:03:20,720
+pursue is one that requires me to invent
+
+99
+00:03:20,720 --> 00:03:23,519
+a new category. This is where you try to
+
+100
+00:03:23,519 --> 00:03:25,599
+create a completely new type of product
+
+101
+00:03:25,599 --> 00:03:27,920
+or a market segment from scratch. It's
+
+102
+00:03:27,920 --> 00:03:30,799
+visionary. It's romantic. It's amazing.
+
+103
+00:03:30,799 --> 00:03:33,120
+But inventing a new category typically
+
+104
+00:03:33,120 --> 00:03:34,720
+means spending, I don't know, 5 to 10
+
+105
+00:03:34,720 --> 00:03:38,640
+years and 5 to$50 million educating your
+
+106
+00:03:38,640 --> 00:03:41,360
+customers before you can have an
+
+107
+00:03:41,360 --> 00:03:42,799
+incredible business, right? Category
+
+108
+00:03:42,799 --> 00:03:44,400
+creation requires huge upfront
+
+109
+00:03:44,400 --> 00:03:46,799
+investment, deep pockets, and patience
+
+110
+00:03:46,799 --> 00:03:49,360
+that most bootstrap founders don't have
+
+111
+00:03:49,360 --> 00:03:51,840
+the luxury of having. If you're enjoying
+
+112
+00:03:51,840 --> 00:03:53,440
+this video, I'd love it if you'd hit the
+
+113
+00:03:53,440 --> 00:03:54,799
+like button and subscribe to the
+
+114
+00:03:54,799 --> 00:03:57,840
+channel. I'm almost at 100,000
+
+115
+00:03:57,840 --> 00:03:59,519
+subscribers, and I'd really appreciate
+
+116
+00:03:59,519 --> 00:04:01,439
+your help getting there. The fourth
+
+117
+00:04:01,439 --> 00:04:03,200
+startup idea I would not pursue is
+
+118
+00:04:03,200 --> 00:04:05,920
+anything that sells to consumers. When
+
+119
+00:04:05,920 --> 00:04:07,599
+you sell directly to consumers, like if
+
+120
+00:04:07,599 --> 00:04:09,280
+you're selling a mobile app, a consumer
+
+121
+00:04:09,280 --> 00:04:12,000
+gadget, a lifestyle product, or BTOC
+
+122
+00:04:12,000 --> 00:04:14,319
+SAS, it looks glamorous, but these are
+
+123
+00:04:14,319 --> 00:04:15,840
+incredibly difficult businesses to
+
+124
+00:04:15,840 --> 00:04:17,519
+bootstrap because your customer
+
+125
+00:04:17,519 --> 00:04:20,160
+acquisition costs have to be almost
+
+126
+00:04:20,160 --> 00:04:23,040
+zero. Consumers are fickle. They take a
+
+127
+00:04:23,040 --> 00:04:24,960
+lot of support. Their churn rates are
+
+128
+00:04:24,960 --> 00:04:27,520
+high. Profit margins are typically razor
+
+129
+00:04:27,520 --> 00:04:29,040
+thin. Everyone complains when you raise
+
+130
+00:04:29,040 --> 00:04:30,479
+your prices. You know, you think about
+
+131
+00:04:30,479 --> 00:04:33,360
+Netflix or HBO Max raising their prices
+
+132
+00:04:33,360 --> 00:04:35,440
+a dollar and everyone panics. So unless
+
+133
+00:04:35,440 --> 00:04:37,440
+you have significant funding, strong
+
+134
+00:04:37,440 --> 00:04:39,600
+marketing skills, and real knowledge of
+
+135
+00:04:39,600 --> 00:04:41,840
+BTOC, I would avoid it. The fifth
+
+136
+00:04:41,840 --> 00:04:43,600
+business idea that I would not pursue is
+
+137
+00:04:43,600 --> 00:04:45,759
+a two-sided marketplace, unless I
+
+138
+00:04:45,759 --> 00:04:47,919
+already had one side of the market in
+
+139
+00:04:47,919 --> 00:04:49,600
+place. Two-sided marketplaces are
+
+140
+00:04:49,600 --> 00:04:51,360
+platforms that connect two groups, like
+
+141
+00:04:51,360 --> 00:04:53,440
+Uber connects drivers with passengers,
+
+142
+00:04:53,440 --> 00:04:56,160
+and Airbnb connects guests and hosts.
+
+143
+00:04:56,160 --> 00:04:57,840
+Marketplace startups have the chicken
+
+144
+00:04:57,840 --> 00:05:00,320
+and egg problem, the cold start problem.
+
+145
+00:05:00,320 --> 00:05:02,960
+You need users to attract providers and
+
+146
+00:05:02,960 --> 00:05:05,520
+providers to attract users. Solving this
+
+147
+00:05:05,520 --> 00:05:07,840
+issue usually requires significant
+
+148
+00:05:07,840 --> 00:05:10,160
+upfront capital and extensive time.
+
+149
+00:05:10,160 --> 00:05:12,240
+Bootstrapping two-sided marketplaces is
+
+150
+00:05:12,240 --> 00:05:14,160
+extremely challenging, often leaving
+
+151
+00:05:14,160 --> 00:05:16,000
+founders stuck without enough traction
+
+152
+00:05:16,000 --> 00:05:18,720
+on either side. Building a SAS company,
+
+153
+00:05:18,720 --> 00:05:20,080
+which is what this channel is about, is
+
+154
+00:05:20,080 --> 00:05:21,520
+hard enough. But if you make it a
+
+155
+00:05:21,520 --> 00:05:23,919
+two-sided marketplace, you've now at
+
+156
+00:05:23,919 --> 00:05:26,479
+least doubled the difficulty of the task
+
+157
+00:05:26,479 --> 00:05:28,639
+at hand. Idea number six I would not
+
+158
+00:05:28,639 --> 00:05:31,759
+pursue is trying to bootstrap a venture
+
+159
+00:05:31,759 --> 00:05:34,000
+scale business. A business that requires
+
+160
+00:05:34,000 --> 00:05:36,080
+venture capital but you figure ah maybe
+
+161
+00:05:36,080 --> 00:05:37,759
+I can just bootstrap this thing to
+
+162
+00:05:37,759 --> 00:05:39,680
+success. So bootstrapping a startup that
+
+163
+00:05:39,680 --> 00:05:41,759
+inherently requires massive scale to
+
+164
+00:05:41,759 --> 00:05:44,320
+work like a social network or say a
+
+165
+00:05:44,320 --> 00:05:46,080
+hardware company. It's just not going to
+
+166
+00:05:46,080 --> 00:05:47,840
+work right. Bootstrapping is amazing.
+
+167
+00:05:47,840 --> 00:05:49,840
+It's super powerful. But venture scale
+
+168
+00:05:49,840 --> 00:05:51,840
+businesses require significant capital
+
+169
+00:05:51,840 --> 00:05:53,919
+for growth, rapid customer acquisition
+
+170
+00:05:53,919 --> 00:05:55,600
+and infrastructure. and trying to
+
+171
+00:05:55,600 --> 00:05:57,039
+bootstrap these types of businesses
+
+172
+00:05:57,039 --> 00:05:59,199
+means constantly being outspent by
+
+173
+00:05:59,199 --> 00:06:01,280
+competitors who are venture funded. You
+
+174
+00:06:01,280 --> 00:06:03,280
+will inevitably exhaust yourself trying
+
+175
+00:06:03,280 --> 00:06:05,039
+to compete without the necessary
+
+176
+00:06:05,039 --> 00:06:07,600
+resources. And the seventh and final
+
+177
+00:06:07,600 --> 00:06:10,000
+business I would not start is an AI
+
+178
+00:06:10,000 --> 00:06:13,520
+model, an underlying LLM. Creating your
+
+179
+00:06:13,520 --> 00:06:15,759
+own foundational AI model or a
+
+180
+00:06:15,759 --> 00:06:18,240
+generalized AI solution from scratch is
+
+181
+00:06:18,240 --> 00:06:20,080
+something that I'm going to leave to
+
+182
+00:06:20,080 --> 00:06:23,199
+Google, Facebook, Open AAI, whoever else
+
+183
+00:06:23,199 --> 00:06:25,280
+is in the game right now. They have
+
+184
+00:06:25,280 --> 00:06:27,039
+billions, if not tens of billions of
+
+185
+00:06:27,039 --> 00:06:28,479
+dollars in the bank, and that's what
+
+186
+00:06:28,479 --> 00:06:30,319
+it's going to take to compete in that
+
+187
+00:06:30,319 --> 00:06:32,479
+landscape. AI is so incredibly tempting
+
+188
+00:06:32,479 --> 00:06:33,919
+right now, but building your own model
+
+189
+00:06:33,919 --> 00:06:36,319
+is just ridiculously expensive and
+
+190
+00:06:36,319 --> 00:06:38,240
+ridiculously technical. You're going to
+
+191
+00:06:38,240 --> 00:06:40,319
+spend huge sums just on compute costs
+
+192
+00:06:40,319 --> 00:06:42,800
+and AI talent with no guaranteed income.
+
+193
+00:06:42,800 --> 00:06:44,319
+And in fact, all of these companies that
+
+194
+00:06:44,319 --> 00:06:45,600
+are building these models are losing a
+
+195
+00:06:45,600 --> 00:06:47,039
+tremendous amount of money on them right
+
+196
+00:06:47,039 --> 00:06:49,039
+now because that's how venture capital
+
+197
+00:06:49,039 --> 00:06:50,720
+works. You need to invest a ton of money
+
+198
+00:06:50,720 --> 00:06:52,319
+and a ton of time and lose a bunch of
+
+199
+00:06:52,319 --> 00:06:54,160
+money usually upfront to seize as much
+
+200
+00:06:54,160 --> 00:06:55,840
+of the market as you can and then you
+
+201
+00:06:55,840 --> 00:06:57,840
+monetize that over the long term. So
+
+202
+00:06:57,840 --> 00:06:59,360
+unless you're already sitting on
+
+203
+00:06:59,360 --> 00:07:01,840
+millions or hundreds of millions or
+
+204
+00:07:01,840 --> 00:07:03,840
+billions in funding and you have an
+
+205
+00:07:03,840 --> 00:07:06,240
+elite technical team, creating your own
+
+206
+00:07:06,240 --> 00:07:08,080
+foundational AI model is a quick way to
+
+207
+00:07:08,080 --> 00:07:10,000
+burn through cash without meaningful
+
+208
+00:07:10,000 --> 00:07:11,680
+progress. So in this video, you've
+
+209
+00:07:11,680 --> 00:07:13,280
+learned what not to build, but you're
+
+210
+00:07:13,280 --> 00:07:15,120
+probably thinking, "Okay, Rob, but what
+
+211
+00:07:15,120 --> 00:07:16,880
+should I build?" And I get asked that
+
+212
+00:07:16,880 --> 00:07:19,520
+question like 19 times a week. So I
+
+213
+00:07:19,520 --> 00:07:21,120
+built something to help. It's called the
+
+214
+00:07:21,120 --> 00:07:23,599
+SAS Launchpad. I packed everything I
+
+215
+00:07:23,599 --> 00:07:25,520
+know about finding and validating
+
+216
+00:07:25,520 --> 00:07:28,080
+profitable SAS ideas into a 9 and a
+
+217
+00:07:28,080 --> 00:07:30,080
+halfhour video course. But you don't
+
+218
+00:07:30,080 --> 00:07:31,680
+have to dive in all at once. I'm giving
+
+219
+00:07:31,680 --> 00:07:33,599
+away my favorite part for free. It's the
+
+220
+00:07:33,599 --> 00:07:36,080
+28minute module called the DNA of a
+
+221
+00:07:36,080 --> 00:07:38,240
+great SAS idea. In it, I break down the
+
+222
+00:07:38,240 --> 00:07:40,639
+exact criteria I'd use to choose the
+
+223
+00:07:40,639 --> 00:07:42,880
+right idea to work on next if I was
+
+224
+00:07:42,880 --> 00:07:44,479
+starting over from scratch. And you can
+
+225
+00:07:44,479 --> 00:07:45,800
+grab that now at
+
+226
+00:07:45,800 --> 00:07:47,840
+saslaunchpad.co or find the link in the
+
+227
+00:07:47,840 --> 00:07:49,440
+description for this video. Once you
+
+228
+00:07:49,440 --> 00:07:51,440
+think you found a great SAS idea, the
+
+229
+00:07:51,440 --> 00:07:53,520
+next step is making sure your idea is
+
+230
+00:07:53,520 --> 00:07:55,759
+actually solving a real problem for
+
+231
+00:07:55,759 --> 00:07:57,599
+people who are willing to pay you real
+
+232
+00:07:57,599 --> 00:07:59,840
+money. In this next video, I'll show you
+
+233
+00:07:59,840 --> 00:08:02,080
+exactly how to validate your SAS idea
+
+234
+00:08:02,080 --> 00:08:03,759
+before you start building. Go check it
+
+235
+00:08:03,759 --> 00:08:05,759
+out to get the step-by-step plan I would
+
+236
+00:08:05,759 --> 00:08:07,520
+use to make sure I was building
+
+237
+00:08:07,520 --> 00:08:09,520
+something worthwhile. Make sure you've
+
+238
+00:08:09,520 --> 00:08:10,879
+subscribed to the channel for more
+
+239
+00:08:10,879 --> 00:08:12,560
+videos like this, and I'll see you next
+
+240
+00:08:12,560 --> 00:08:14,960
+time.
