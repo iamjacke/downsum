@@ -1,0 +1,874 @@
+I think one of the reasons we can fall
+into using drugs is there's a lot of
+these corporate parties you hear the
+saying you know we work hard and play
+hard and that's usually just an example
+of a company that uh does not know about
+healthy work life balance they think
+that by throwing these huge parties
+where everybody gets effed up um that's
+going to you know somehow make up for
+the the amount of pressure or stress
+that people are are going through
+[Music]
+normally
+did you know many people in Tech
+struggle with drug addiction if you
+don't I'm really happy for you but this
+episode might be a real eyeopener and if
+you are somebody who's struggling with
+addiction I hope this episode gives you
+some hope gut checks you a little bit
+and shows you that it really is a
+serious problem for your career here at
+healthy software developer I talk about
+four things career progression working
+healthy having purpose and meaning to
+your work and escaping the corporate
+grind this episode is specifically about
+working healthy and I want to start off
+by sharing a couple true personal
+stories about how drug addiction made
+its way into the workplace to set up
+some of the information I'm going to
+share with you today to hopefully help
+you get out of it if you're in it or at
+least see what big problem in the
+industry it really is about 5 years into
+working at one of the companies I worked
+for for a pretty long time I was invited
+to go to a company meeting and I'd
+already been to a couple before and this
+was at a restaurant it was somewhat of a
+steakhouse and a whole bunch of the
+developers and managers and people got
+together and all were celebrating the
+year and we were most most L drinking
+you know eating dinner and people were
+having drinks and about halfway through
+the time there I went out to my car and
+I started to smoke a joint and I had a
+friend that I was pretty sure got high
+but I wasn't totally sure and he sure
+enough walked up to the car and kind of
+saw what was going on and I let him in
+and so we started smoking and then 5
+minutes later the woman from marketing
+that I had never talked to shows up gets
+in the car starts cracking up you know
+had had a couple drinks we're getting
+high with her and then another woman
+who's a programmer shows up and the next
+thing you know this car is full of pot
+smoke and it's got you know an architect
+uh a a devops architect the marketing
+lead person A
+salesperson and you know at the time
+because I smoked marijuana I've shared
+this with you in the episode that you
+can go back and listen to or watch on my
+burnout I thought this was great I was
+like oh I feel so much comfortable I
+don't have to hide this as much or at
+least I know other people at the company
+you know also in my case smoke weed but
+if you fast forward a couple years
+beyond that I was actually at Austin
+City Limits Festival here in Austin
+where I live and I'd already gone a
+couple times and this year that I was
+there I was in the middle of I think I
+was watching spoon perform and I was
+there with my wife
+and we both again got out some weed and
+started you know smoking getting high
+and one of the sort of leads for the
+practice was there another person very
+high up in the company was there and I
+was surprised that they both smoked
+marijuana also and if you go forward
+another six years uh there was somebody
+I really looked up to in the company
+they had been there three four years y
+longer than me
+and they had gotten a new job and I got
+a chance to go out to lunch with them
+before they took the new job and during
+that lunch they confided in me that
+they'd been basically doing coke during
+the day the entire time like you know 8
+10 years however long their tenure was
+at this company and so I know these are
+just a few personal experiences I'm
+sharing with you but there are many more
+that I won't get into detail on and I
+know that if you're watching this you
+may have struggled with addiction at
+some point and I want to before I get
+into any of this information today be
+really honest with you that I don't
+consider myself better than you if
+you're still struggling with addiction
+if you never have struggled with
+addiction I want to really encourage you
+to watch the rest of this episode or
+again listen if if you're listening as a
+podcast so you can understand what some
+of your co-workers are going through and
+I really just hope that this episode
+today even though I know this either may
+be unpopular or it may be some things
+that you don't really want to hear helps
+you be a healthy software developer
+that's the name of this Channel and
+unfortunately sometimes if I'm going to
+help you be healthy I have to confront
+topics that my opinion on may be
+unpopular but I feel very strongly that
+I'm in a position where I can tell you
+from real experience over a very long
+career the ramifications of some of this
+so why do programmers use drugs the
+first reason I think we often fall into
+using drugs is an attempt to be more
+creative with our problem solving back
+when I was in high school I've talked
+about this in other episodes of the show
+I had a band that really meant a lot to
+me and the music scene at least like
+psychedelic music like we played was
+full of people that did drugs myself
+included and when I got a job job in the
+tech industry I suddenly found that a
+lot of the same attributes of Music were
+present in programming there was
+patterns there were areas you could
+break outside of patterns there was a
+lot to learn people could creatively
+collaborate and so I think our industry
+draws you know creative types to it
+sometimes but the bigger part of this is
+you know you know if you're trying to
+implement some code or get a you know
+some sophisticated difficult aspect of
+your deployment pipeline or some you
+know data analytics package to transform
+or work properly sometimes you just hit
+a break wall a brick wall and sometimes
+it's really hard to just get through
+that and I think you know if you ever
+have done drugs and you know me
+personally I used you know acid in high
+school but I mostly smoked weed as an
+adult uh but you know this can be true
+of caffeine any drug um it can give you
+sometimes a temporary breakthrough and
+that you can use the drug and it helps
+you come up with a solution that maybe
+would have taken you
+longer but I'm going to talk about why
+if you use it for that purpose it
+actually becomes a crippling problem
+because the longer you use it the less
+creativity you have and the harder time
+you have breaking through things because
+of some other impacts it has to your
+cognitive function that you probably
+don't want to hear but I'm going to talk
+about in a minute the second reason I
+think programmers often use drugs or
+just people in Tech roles in general is
+high stress and pressure you know the
+pressure to perform that we all
+experience many companies are driven by
+unrealistic deadlines they have
+measurements like kpis that are really
+focused around things that are easy to
+measure where a lot of our work in Tech
+isn't easy to measure for example if
+you're leading or supporting a team
+sometimes the things that you do or an
+architect let's say are much harder to
+measure on the productivity of the team
+everybody on the team knows that without
+the impact that you made or the
+influence that you had they wouldn't be
+as productive but sometimes you can't
+measure that and so often I think we're
+under incredible pressure and that day
+in and day out pressure is something
+that drugs can be again a temporary way
+to use to escape from those you know if
+I think back to my first job in high
+school when I made pizzas and I worked
+at a grill
+that was a stressful job and that it was
+very fast-paced there were all these
+orders coming in you know I had to keep
+up with them but when the day was done I
+was done with those pizzas I was done
+with you know whatever I grilled and I
+had you know I wasn't thinking about it
+at night time went to bed you know got
+up in the morning did whatever I had to
+do and then when I went into work there
+was a completely fresh batch of new work
+available for me when we're on these
+Tech projects you know they'll last 3
+months 6 months 2 years 5 years
+and so some of these problems that you
+and I are solving create I think immense
+stress because it's difficult often for
+us to find healthy ways to release that
+stress and and really separate the work
+day from the time afterwards and so you
+know if if you're struggling with drug
+addiction or you know somebody who's
+struggling with drug addiction just know
+that one of the reasons that that we
+when we're addicts we can be using it
+again I I've been clean for 5 years but
+I I was an addict for 25 years
+uh one of the ways that we can you know
+one of the reasons sorry that we can
+decide to use drugs is because we just
+haven't learned coping skills to deal
+with the anxiety and stress that comes
+from a high-press tech job and I think
+this is one of the reasons why many
+people I've learned over the years I've
+been doing coaching have been somewhat
+successful as programmers or product
+managers or engineering managers or you
+know whatever their job was that they
+started out in but there's certain
+attributes of the job that are really
+stressful and they're more stressful to
+that person or you than another person
+but they stay stuck in it and this is
+why I recommend people check out Tech
+redia I've got a link in the description
+if you haven't gotten access to it yet
+it's a set of really great information
+that I collected for you about the top
+25 job roles in Tech and it's made to
+help you find way more information about
+whether the job role you're doing right
+now might be extra stressful for you
+because it just doesn't actually
+basically jive with the type of person
+you are so if stress is one of the
+things that's causing you to use drugs
+or it has in the past let's say and
+you're still dealing with it you know
+that's one of the biggest things you can
+consider doing is take a look at whether
+the job role you've been doing or the
+direction you've been going really
+serves you
+anymore
+[Music]
+the third thing that I think can cause
+us to use drugs as people in Tech
+positions is just being too isolated and
+not having enough social support it's
+really a bummer that in our industry
+most of us are measured independently
+you know if you think of it back in the
+you know manufacturing era the peak of
+it you know the manufacturing boom like
+during World War II you had all these
+different line workers that weren't
+collaborating together they might be
+building a car or a warhead or something
+and they had one job or one task that
+they did and so you could measure that
+individual on you know how productive
+are they at that one job but in software
+development much of our work is
+interdependent with everybody else on
+the team and if I only focus on my own
+productivity I can block other people
+and really block the entire project and
+I think this causes us to not socialize
+as much we get tempted to in the stress
+again of being measured independently
+not give each other the support that we
+need and we also spend a lot of time
+isolated you know that especially postco
+but even before our industry benefits in
+if you look at it as a benefit from the
+ability to do a lot of these jobs
+remotely Ely and even though it can feel
+really great to be in your home and be
+able to control maybe a little bit more
+of of your schedule and do work at hours
+that normally you wouldn't be able to to
+make sure that you have you know more
+time to let's say get things done that
+you could only normally do during the
+workday but you'd be in an office that
+isolation that we experience when we
+spend so much time on the computer can
+cause us to be really lonely and I think
+when you become really lonely and
+despondent and like you know I be this
+may sound weird it may not I became very
+lonely even though I was a husband with
+three children because you know I was
+expecting my wife for example to be the
+main social outlet for everything in my
+life and my kids when I needed other men
+in my case you know that I could talk to
+about some of the stress I was going
+through and I think you know I if we
+don't go into an office or even let's
+say if we do go into an office and we
+don't have co-workers that we can trust
+enough
+that we have a relationship with that we
+can actually share the stress we're
+going through that can lead us to using
+drugs the fourth thing I think that can
+lead us to use drugs whether we're
+programmers or whatever we're doing in
+the tech industry is just this culture
+that we have of normalizing and
+glorifying use of drugs you know this
+has been going back since the 60s but
+there are so many popular movies and
+YouTube channels and music groups and TV
+shows where people people do drugs and
+it's pretty much become accepted and
+even though if you look at the
+literature on it and I don't mean on you
+know High Times magazine I mean you look
+at real scientific literature that's
+that's peer-reviewed and independent you
+probably know there's you know negative
+side effects to this especially to your
+career and that's what I'm going to talk
+about as the video goes on I think one
+of the reasons we can fall into using
+drugs is there's a lot of these
+corporate parties you hear this saying
+you know we work hard and play hard and
+that's usually just an example of a
+company that uh does not know about
+healthy work life balance they think
+that by throwing these huge parties
+where everybody gets effed up um that's
+going to you know somehow make up for
+the the amount of pressure or stress
+that people are are going through
+normally so you know if you're if you're
+trying to understand how did you become
+an addict or you're trying to understand
+you know why are there so many addicts
+in our industry one of the biggest
+reasons is it's just accepted in our
+culture and the fifth thing that I think
+is a big reason why many people in Tech
+turn to drugs is burnout and mental
+disorders you know you know that if
+you're in a tech job especially
+programming or anything related to that
+the cognitive load on your brain is very
+high you have to use way more Focus way
+more energy just to get your work done
+than some other jobs that might be let's
+say more physical or more emotional and
+so if you use drugs which alter your
+mind they're interfering with or
+changing the same part of you that you
+rely on every day to get your job done
+and I think if we also look at you know
+the the modern times we live in drugs
+are becoming more potent you know
+luckily dabs for example if you've heard
+of this uh a really strong form of
+marijuana that kind of started coming in
+right around the time that I personally
+started to get out of smoking marijuana
+but you know if if you do some searches
+online there's people like there's a
+hospital in San Diego that's admitting
+people who are smoking dabs that are you
+know going into paranoid psychosis and
+they're having all these really really
+bad things happen to them well you know
+that's not I think we we can look at
+that as an isolated incident like oh
+that's my you know that's my party time
+that's my free time that doesn't affect
+my work but you know if you're using
+drugs and again I'm not trying to harp
+on you or or set myself up as better I'm
+trying to help you
+if you are struggling at all out there
+and you're using drugs just remember
+drugs do not have an opinion as to
+whether they're going to affect you only
+in your personal life and not in your
+work life too if you affect you know
+your ability to think straight and you
+start to develop any kind of psychosis
+or mental disorders because of your use
+of drugs again it could be anything Coke
+you know fentanyl what whatever people
+are going through out there it's going
+to have a direct relationship to your
+ability to just program or get Tech work
+done too so how does using drugs
+actually make a programmer or somebody
+in Tech job actually harder well I think
+the first thing is it can impair your
+cognitive ability and also your
+productivity you know when we use drugs
+they'll give us this initial sort of
+burst of a false sense of clarity where
+we feel like we understand things better
+than we did before we did the drug and
+they'll also give us this elev sense of
+self-importance or an elevated sense of
+Mastery over things and I think that
+feeling is so strong that when you're
+struggling with something whether it's
+your personal life or again a career
+thing that you're trying to break
+through it can feel great but you know
+over time and again here's where I have
+to just kind of share based on my own
+experience and hopefully you believe me
+on this you actually realize that you
+don't have a better sense of clarity
+you're not any you know smarter than you
+were it's actually just tricking you and
+fooling you and actually over time it's
+impairing your cognitive function uh I I
+found the longer that I smoked weed the
+harder it would be for me to speak
+clearly and get to the point you know if
+you've ever heard me ramble in these
+YouTube videos I'm sorry you know you're
+dealing with a recovering drug addict
+here I try to be totally open about that
+and unfortunately as much as I don't
+like this it affects even my ability to
+deliver content times but also your
+logical reasoning can get impaired you
+know if you're doing drugs all the time
+and they're messing with your brain they
+can be messing with your ability to
+reason decisions that can affect your
+ability to let's say program logic or
+even your ability to when you have
+interactions with people on the job have
+sensical
+interactions so you know if if you're
+thinking that by doing drugs you know
+you can compartmentalize it and it's not
+going to affect you you know all I can
+say is if you're in your third 30s or
+40s or Beyond you're probably already
+starting to experience this but the the
+quicker that you can deal with this
+problem and actually find a way to have
+some healthy coping skills which I'm
+going to talk about in a moment you know
+the better of a career you're going to
+have the better of a life you're going
+to have and the less you're going to
+struggle with honestly your job getting
+harder and harder as time goes on if you
+continue to use drugs the second way
+drugs can really make being a programmer
+or having a tech job hard is it can
+really disturb your mental health and
+your physical health you may know that a
+lot of people claim let's say smoking
+marijuana they do it to
+self-medicate they do it because well
+I'm stressed out it reduces my stress or
+I'm depressed it brings me back up and
+hey I'm not judging you but I've made
+the same exact claim when I was an
+addict but honestly it does the opposite
+and you have to be real with your s if
+you want to get better and you want to
+have a healthy career drug use causes
+depression it causes anxiety so you know
+look into again peer-reviewed
+independent research don't go looking
+for a study that confirms your bias that
+you want to keep using drugs if you want
+to do that they're out there you know
+the internet is full of information that
+will validate your opinion if you don't
+want to actually get help but I think if
+you really TR you know look to your
+heart and your gut and you really are
+ready to be honest with yourself like I
+was 6 years ago you will admit that
+there's nothing healthy and normal and
+okay about drug use you know it may be
+popular it may feel good but it's
+damaging and it's also something that
+can really screw up your physical health
+I've shared in earlier episodes of the
+show how what led me to start this
+YouTube channel and led me to lose my
+job six years ago was serious insomnia
+and that was due to a variety of factors
+in my life but one of the big factors
+was my marijuana addiction you know when
+I quit smoking weed I didn't have that
+burnout period you know again if you've
+if you've done drugs you know you do the
+drug you get high and then there's a
+come down period and you know that cown
+period can te depending on the drug it
+can help you sleep
+well when you all of a sudden don't have
+that and you've relied on that for like
+25 years of your life it's going to be a
+lot harder to sleep and if you don't
+sleep well you're not going to be well
+rested you're going to be irritable
+you're going to have less energy how do
+you think that's going to affect your
+work performance how do you think that's
+going to affect your ability to you know
+do well on the job and the Third Way
+using drugs can make your job really
+hard or somebody you knows job really
+hard as a programmer is it has real
+legal and ethical consequences
+potentially now I know marijuana has
+become legal for example in many states
+but think about this if you had a
+manager or a CTO running your company
+and you know that knew that they were
+smoking weed all the time do you think
+that might change your opinion of them a
+little bit now you may say no especially
+if you're an addict but I think most of
+us know for example if you're about to
+go get heart surgery you'd rather have
+someone who's clean than a drug addict
+operate on your heart so you know one of
+the ethical consequences of drug
+addiction if you you know fall into that
+or you know somebody who's fallen into
+that to try to help them with with tech
+work is basically other people if they
+find out that you use they're going to
+lose some trust in you even if they use
+to they're going to lose some faith in
+that you have sound judgment so I just
+want you to again I'm not here to harp
+on you I'm here to help you take it
+seriously that if you've chosen to use
+drugs even if they're legal you know
+it's the same with if you're an
+alcoholic you know alcohol is legal but
+if you know that you're you know CTO is
+an alcoholic you're not going to have a
+super positive opinion of them so just
+you know consider that if that's the
+excuse you're making or that's one of
+the things you're struggling with the
+other thing is the legal consequences
+like I talked about now if it is illegal
+and you get convicted well convictions
+can be something that employers can see
+depending on the state you live in and
+what drug it is and that can make it
+really hard to get a new job you can
+also lose your job over it so you know I
+don't say all these things again to harp
+on you I just say them so that you you
+really think seriously that if you're
+stuck in drug addiction you want to have
+a healthy career you want to move Beyond
+where you are today you you know
+consider some of these really serious
+problems of continuing to use drugs to
+get through your Tech job because there
+are healthier ways to do it and let's
+talk about them right
+[Music]
+now the first thing you can do that I
+think is a much better alternative to
+drugs to use as a programmer or someone
+in a tech role to help you cope with all
+the reasons I gave at the beginning of
+the episode for why we fall into this is
+to really have a supportive Community
+this fights directly against that
+isolation I talked about that often
+leads us to using drugs in the first
+place whether it's a church that you can
+be a member of it's a recovery program
+you know like 12 steps or AA something
+like that it's just a group of other
+developers that are much more
+transparent that you can build
+relationships with you know hopefully if
+you're in a family your wife your kids
+you can have some level of transparency
+and openness with them but if you don't
+have anybody that you can be real with
+if if all day you're working your job
+and you're kind of putting on that
+artificial face of I've got it together
+and I'm going to hit the deadlines which
+we all can fall into image management
+right if you don't have people in your
+life that you can be really real with
+and really authentic with it's a very
+lonely place to be but if you do have
+that I think if you've ever struggled
+with drug addiction or if you are
+struggling with drug addiction you know
+I can speak from personal experience the
+the the biggest things that really
+pulled me out of my addiction was
+Finding in my case through my church a a
+group where I was able to go there be in
+a small private group where you know
+everybody agrees they're not going to
+talk about who they saw anywhere else
+and you're able to just share what's
+really going on in your life as painful
+as it may be and hear from other in our
+case men uh that were also going through
+the same thing and then get some support
+and actually not just share but actually
+have tools that they teach you to
+recover from your addiction to heal your
+wounds to own your mistakes to you know
+confront maybe pain that you're
+experiencing because I I don't know if
+you know this or not but you know the
+latest literature on addiction I think
+it's a very stigmatized thing in society
+we like to about addiction we like
+to you know look down on homeless people
+who are addict for example but addiction
+usually is caused by pain it's it's what
+we do to cover pain so if you know
+someone who's an addict you know I'm not
+saying you don't you shouldn't want
+better for them but you need to have
+some level of compassion to understand
+they don't just use the drugs I sure
+didn't just because they feel good and
+just because they have no self-control
+they're using the drugs because they're
+in significant pain the second thing you
+can do if you're in Tech or a programmer
+that can really help help you to not go
+to drugs or get out of it if you are is
+to adopt prayer or mindfulness and
+similar techniques you know breathing
+for example I was a cigarette smoker for
+a long time and like I said I smoked
+marijuana uh you may or may not know
+people who smoke um one of the things
+that's actually happening this has come
+out again in more current research is
+they're taking in bigger deeper you know
+inhalations of oxygen along with
+whatever drug they're doing and
+sometimes the reason why we're stressed
+or we're anxious is because we have low
+oxygen running through our body so you
+know I know the yoga Community has ways
+of doing deep breathing uh martial arts
+have ways of doing deep breathing you
+can certainly just sit you know in in
+silence or just chill out you can take a
+bath and and Just Breathe In and Out
+deeply it doesn't have to be some big
+woo woo thing but deep breathing I think
+is something when I start to feel a
+panic attack come on I've had had panic
+attacks in my life uh you know that's
+one of the only things that gets me out
+of it but also adopting mindfulness or
+prayer or or something that helps you
+control the the thoughts that you're
+having if you start spinning out of
+control you know I I have a history of
+uh rumination in my family this is where
+you have a thought that just occurs over
+and over and over again and it's it's
+almost like a trap or a thread you get
+in with your mind where you just can't
+you can't let go you can't stop you know
+thinking or worrying about this thing
+you know in my case I pray and when I'm
+praying I'm I'm often you know speaking
+to God but also sometimes I'll just sit
+there quiet and try to bring to mind hey
+I'm not in control of the world no
+matter how hard I work no matter how
+hard I plan how much I try to do you
+know there's so many things outside of
+my control but in my case you know God
+is in control and I can trust in him and
+I understand his character I've I've
+read enough of the Bible and I've prayed
+to him enough you know I I have faith in
+him and I trust in him and if if you
+don't believe in God which I I think is
+unfortunate but you know if you can
+practice some form of mindfulness and be
+able to basically you know clear your
+mind allow thoughts to come to it allow
+them to be processed allow yourself to
+feel whatever difficult feelings you're
+feeling again you might have to breathe
+and confront really difficult feelings
+if you never give yourself the ability
+to have to sit and really face what
+you're thinking about that's going to
+force you again to escape to choose the
+drugs and as kind of the easy way out
+but you know when I went through my
+recovery for example from drug addiction
+that was one of the biggest
+breakthroughs for me was having to stop
+escaping from some really really painful
+feelings about things that had happened
+in my childhood stupid I did as an
+adult uh you know mistakes I'd made and
+where they'd led me to in my life when I
+finally was forced to sit in that
+difficult place of really feeling that
+you know they they kind of say the way
+up is is the way down in recovery you
+know when I was able to go to sort of
+the pit and really the hell almost of
+how crappy I felt about my
+situation once I was able to truly
+experience that and feel that that beame
+that began the process of healing for me
+and the third thing you can do that I
+think is a really better alternative for
+for you if you've turn to drugs or you
+know if you care about someone and and
+maybe you don't use but you know that
+they're struggling with drug addiction
+and they're in the tech industry is
+really to have much better nutrition and
+do some physical exercise I know I harp
+about this all the time on the channel
+but you know there there's studies that
+have come out that have shown
+anti-depressants and regular physical
+exercise are almost equal in a lot of
+situations now I'm not saying if you're
+currently on an anti-depressant you
+should just on my advice you know quit
+and start working out and everything's
+going to work out fine for you you know
+I'm not you I'm not a doctor you know
+take what I'm saying with a grain of
+salt but go out there look at the data
+look at the information you know one
+thing you may or may not know which is
+really interesting I found this out
+about 10 years ago is that you know you
+know that every cell in your body for
+example needs certain nutrients and
+minerals for everything to work and for
+you to not get sick and your brain to
+work and for you to not get cancer and
+if you're sedentary you're sitting
+around or standing at a standing station
+and you never exercise there's a
+significant number of vitamins and
+minerals in your body you can be eating
+them you can be taking supplements and
+they will never circulate through your
+bloodstream and ever really reach the
+cells so you're just going to get sick
+so you know if you're sedentary right
+now I I just want to really encourage
+you again I've had coaching clients who
+come to me and they're in a really
+really difficult spot of burnout or
+they're addicts and you know they're
+trying to figure out how to get out and
+one of the first things I'll find is
+they don't exercise and I know when
+you're in that place where you feel
+really stressed and maybe your sleep is
+really bad believe me I know how hard
+that can be but you know you you can
+start by really simple things go for a
+walk for 15 minutes even 5 minutes if
+that's all you can do and just get
+yourself in the habit of something that
+doesn't completely wipe you out and
+start extending it you know start with
+small steps the other thing is nutrition
+wise you know sugar is also a drug you
+know if you drink really sugary coffees
+every day I used to or you know you eat
+a lot of carbs and you don't exercise
+you probably know carbs turn into sugar
+and that's giving you that constant
+spike in satisfaction and crash and
+Spike and crash it's kind of like taking
+a drug and then coming down from it
+every time you eat you you know I've
+I've I worked at this one Law Office
+where I was there as a consultant and
+there were all these women that worked
+there in sort of their insurance
+department they were really overweight
+and they had these canisters of you know
+I think they were like chocolate covered
+almonds or some sort of nut with
+chocolate on them and they would just
+sit there and eat those and you know
+work on their computer all day and it
+was really sad because I'm thinking
+about like they probably hate that
+they're overweight like really
+overweight um but they're also in this
+you know I'm sure very stressful job but
+they could be eating you know celery or
+they could get themselves a standing
+station or just try to do anything to
+not make it worse but instead they're on
+that Spike crash Spike crash Spike crash
+kind of you know roller coaster of bad
+nutrition so have you ever struggled
+with using drugs specifically to try to
+help you cope with the tech industry hey
+I can relate I'm not here to judge you
+I'm not here to say you're a bad person
+you're not you're in pain
+I know it I've been there but what are
+you doing to overcome it are you even
+trying what are you struggling with
+leave us some comments and let me know
+until next time
+[Music]
+[Music]
+thanks
+[Music]
+[Applause]
+[Music]
+[Music]
+[Applause]
+[Music]
+[Music]
+a
+[Applause]
+[Music]
+oh

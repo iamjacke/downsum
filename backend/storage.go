@@ -44,7 +44,7 @@ func listObjectsMap(client *s3.Client, bucket string, prefix string) (map[string
 	return existing, nil
 }
 
-func uploadDirectoryToS3(client *s3.Client, bucketName, localDir, s3Prefix string) error {
+func UploadDirectoryToS3(client *s3.Client, bucketName, localDir, s3Prefix string) error {
 	uploader := manager.NewUploader(client)
 
 	err := filepath.WalkDir(localDir, func(path string, d os.DirEntry, err error) error {
@@ -78,7 +78,7 @@ func uploadDirectoryToS3(client *s3.Client, bucketName, localDir, s3Prefix strin
 			return err
 		}
 
-		log.Printf("✅ Загружено: %s", s3Key)
+		log.Printf("✅ Uploaded to S3 by bucket/key: %s/%s", bucketName, s3Key)
 		return nil
 	})
 

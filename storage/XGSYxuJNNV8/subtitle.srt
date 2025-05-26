@@ -1,0 +1,2347 @@
+1
+00:00:17,279 --> 00:00:19,680
+Dude, I have no idea how it got so messy
+
+2
+00:00:19,680 --> 00:00:22,800
+in here, bro. Yeah, but pretty crazy.
+
+3
+00:00:22,800 --> 00:00:24,560
+We're actually going to be starting to
+
+4
+00:00:24,560 --> 00:00:26,720
+fund raise actually. And the goal is to
+
+5
+00:00:26,720 --> 00:00:29,279
+raise a million and that will allow us
+
+6
+00:00:29,279 --> 00:00:31,359
+to get a couple key hires in and
+
+7
+00:00:31,359 --> 00:00:34,320
+different things like that. But if you
+
+8
+00:00:34,320 --> 00:00:35,760
+watch the last video, you know that our
+
+9
+00:00:35,760 --> 00:00:37,520
+startup Clova recently went viral on
+
+10
+00:00:37,520 --> 00:00:39,600
+Twitter. So it got about like 700,000
+
+11
+00:00:39,600 --> 00:00:42,079
+views on there. It got 200k on threads
+
+12
+00:00:42,079 --> 00:00:44,320
+and it got like 100k on Instagram. So
+
+13
+00:00:44,320 --> 00:00:46,399
+basically now I think we have found
+
+14
+00:00:46,399 --> 00:00:47,920
+something that we know that we can build
+
+15
+00:00:47,920 --> 00:00:49,920
+out that people will actually like. And
+
+16
+00:00:49,920 --> 00:00:51,600
+now I definitely need to move fast
+
+17
+00:00:51,600 --> 00:00:53,840
+because the space is getting competitive
+
+18
+00:00:53,840 --> 00:00:55,360
+really quickly already. need more
+
+19
+00:00:55,360 --> 00:00:57,360
+engineers, need more people to just
+
+20
+00:00:57,360 --> 00:00:58,960
+really get this going and obviously also
+
+21
+00:00:58,960 --> 00:01:00,640
+riding the momentum right of the viral
+
+22
+00:01:00,640 --> 00:01:02,000
+post. But you know what's really crazy,
+
+23
+00:01:02,000 --> 00:01:05,360
+Ryan, is just that if you told me two
+
+24
+00:01:05,360 --> 00:01:06,880
+weeks ago, remember two weeks ago, we
+
+25
+00:01:06,880 --> 00:01:08,000
+still weren't even sure what we're
+
+26
+00:01:08,000 --> 00:01:10,880
+building. Yeah, we have like a builder
+
+27
+00:01:10,880 --> 00:01:12,560
+check from Fink and we were like, "Okay,
+
+28
+00:01:12,560 --> 00:01:14,320
+this is pretty cool. We're going to
+
+29
+00:01:14,320 --> 00:01:16,400
+start keep building with this and off
+
+30
+00:01:16,400 --> 00:01:17,759
+side projects and two weeks later now
+
+31
+00:01:17,759 --> 00:01:19,280
+we're going to be fundraising." I try to
+
+32
+00:01:19,280 --> 00:01:21,439
+be as authentic as possible and try to
+
+33
+00:01:21,439 --> 00:01:23,360
+share as much as possible, not just a
+
+34
+00:01:23,360 --> 00:01:25,200
+good and a bad. So, I'll take you guys
+
+35
+00:01:25,200 --> 00:01:26,960
+with me on this fundraising journey.
+
+36
+00:01:26,960 --> 00:01:30,000
+Even if it doesn't go well, I'll still
+
+37
+00:01:30,000 --> 00:01:31,600
+share the stuff of why it's not going
+
+38
+00:01:31,600 --> 00:01:33,280
+well. But we'll see, man. We'll see how
+
+39
+00:01:33,280 --> 00:01:35,600
+the fundraising process goes. Just got
+
+40
+00:01:35,600 --> 00:01:37,520
+to lock in now since there's so much
+
+41
+00:01:37,520 --> 00:01:39,840
+stuff going on. And Ryan's going to be
+
+42
+00:01:39,840 --> 00:01:41,200
+focused on coding while I'm focused on
+
+43
+00:01:41,200 --> 00:01:42,960
+fundraising. And hopefully we can get to
+
+44
+00:01:42,960 --> 00:01:46,439
+the next level soon.
+
+45
+00:01:57,119 --> 00:02:01,280
+been fundraising this week and just been
+
+46
+00:02:01,280 --> 00:02:03,439
+pitching, man. Like a lot of pitches
+
+47
+00:02:03,439 --> 00:02:05,280
+lined up every day. Just calls after
+
+48
+00:02:05,280 --> 00:02:07,920
+calls after calls and I I mean, this is
+
+49
+00:02:07,920 --> 00:02:09,520
+my first time fundraising and I'm I'm
+
+50
+00:02:09,520 --> 00:02:11,599
+really seeing why people say fundraising
+
+51
+00:02:11,599 --> 00:02:13,680
+is a full-time job and really trying to
+
+52
+00:02:13,680 --> 00:02:15,440
+get this round closed soon because it is
+
+53
+00:02:15,440 --> 00:02:18,080
+a massive distraction. like I want to
+
+54
+00:02:18,080 --> 00:02:20,319
+work on YouTube to do, you know, to to
+
+55
+00:02:20,319 --> 00:02:21,840
+make more content. I want to do more
+
+56
+00:02:21,840 --> 00:02:23,599
+growth. I want to be coding, but this
+
+57
+00:02:23,599 --> 00:02:25,599
+fundraising just takes up so much of
+
+58
+00:02:25,599 --> 00:02:27,920
+your time, but also at the same time is
+
+59
+00:02:27,920 --> 00:02:29,599
+something that needs to be done, right?
+
+60
+00:02:29,599 --> 00:02:31,920
+Because we need more hands, man. Like
+
+61
+00:02:31,920 --> 00:02:34,080
+Ryan and I were working all day 24/7,
+
+62
+00:02:34,080 --> 00:02:36,560
+but there's only so much output we can
+
+63
+00:02:36,560 --> 00:02:38,560
+produce. Just having a couple extra team
+
+64
+00:02:38,560 --> 00:02:39,760
+members would just be extremely helpful
+
+65
+00:02:39,760 --> 00:02:41,680
+for us to just move things faster and
+
+66
+00:02:41,680 --> 00:02:43,840
+scale things up, right? But what is
+
+67
+00:02:43,840 --> 00:02:45,599
+really interesting about fundraising,
+
+68
+00:02:45,599 --> 00:02:47,360
+I've been talking to a lot of founders
+
+69
+00:02:47,360 --> 00:02:50,640
+here and myself and be like experiencing
+
+70
+00:02:50,640 --> 00:02:53,360
+about this is to manage your emotions.
+
+71
+00:02:53,360 --> 00:02:55,040
+It's a very very challenging thing
+
+72
+00:02:55,040 --> 00:02:56,640
+because when you're pitching you go up
+
+73
+00:02:56,640 --> 00:02:58,239
+and down a lot, your emotions and I
+
+74
+00:02:58,239 --> 00:02:59,760
+think that is how people get crushed
+
+75
+00:02:59,760 --> 00:03:01,040
+when they fundra because you don't know
+
+76
+00:03:01,040 --> 00:03:02,319
+what's going on. Next thing you know, a
+
+77
+00:03:02,319 --> 00:03:03,519
+deal can fall through. Maybe you thought
+
+78
+00:03:03,519 --> 00:03:05,200
+you had a good conversation but maybe
+
+79
+00:03:05,200 --> 00:03:06,959
+they actually weren't interested at all
+
+80
+00:03:06,959 --> 00:03:09,200
+because in a VC's perspective in their
+
+81
+00:03:09,200 --> 00:03:10,480
+in their eyes, why would they ever be
+
+82
+00:03:10,480 --> 00:03:11,599
+mean to you, right? Why would they ever
+
+83
+00:03:11,599 --> 00:03:12,959
+disagree to you? disagree with you.
+
+84
+00:03:12,959 --> 00:03:14,239
+There's no interest for them on that
+
+85
+00:03:14,239 --> 00:03:17,440
+part. So, as I talk to more founders
+
+86
+00:03:17,440 --> 00:03:19,920
+too, what I realize that is your
+
+87
+00:03:19,920 --> 00:03:21,280
+emotions will always go up and down.
+
+88
+00:03:21,280 --> 00:03:23,120
+That's just how it is. And the key thing
+
+89
+00:03:23,120 --> 00:03:24,560
+I think a lot of times we think about is
+
+90
+00:03:24,560 --> 00:03:26,159
+like, okay, well, just don't go up and
+
+91
+00:03:26,159 --> 00:03:28,239
+down. But instead of think about as in
+
+92
+00:03:28,239 --> 00:03:29,680
+like not going up and down, it's about
+
+93
+00:03:29,680 --> 00:03:31,680
+how to minimize it. So, just lining up
+
+94
+00:03:31,680 --> 00:03:33,519
+these calls and keep going with this.
+
+95
+00:03:33,519 --> 00:03:34,720
+Just trying to get this done as quickly
+
+96
+00:03:34,720 --> 00:03:35,840
+as possible to get back to building
+
+97
+00:03:35,840 --> 00:03:38,840
+product.
+
+98
+00:03:40,000 --> 00:03:44,239
+Go ahead. Sure. Uh, I'm Davis. The Greg
+
+99
+00:03:44,239 --> 00:03:46,400
+event, Greg Iceber event just happened.
+
+100
+00:03:46,400 --> 00:03:48,400
+Unfortunately, I missed most of it just
+
+101
+00:03:48,400 --> 00:03:50,959
+because so slam with fundraising,
+
+102
+00:03:50,959 --> 00:03:52,239
+everything going on. And honestly, I
+
+103
+00:03:52,239 --> 00:03:53,519
+haven't been recording much either. Just
+
+104
+00:03:53,519 --> 00:03:55,680
+been super super busy trying to get this
+
+105
+00:03:55,680 --> 00:03:57,920
+round closed. But basically, uh, it was
+
+106
+00:03:57,920 --> 00:04:00,560
+a good event, man, for Con and him talk
+
+107
+00:04:00,560 --> 00:04:02,959
+a lot about content, the classic stuff,
+
+108
+00:04:02,959 --> 00:04:04,720
+and a lot of big show out. It's pretty
+
+109
+00:04:04,720 --> 00:04:06,159
+crazy, too. Like, Greg had like a whole
+
+110
+00:04:06,159 --> 00:04:08,480
+camera crew with him and basically
+
+111
+00:04:08,480 --> 00:04:09,599
+recording everything. I think they're
+
+112
+00:04:09,599 --> 00:04:10,959
+making a little documentary. So, really
+
+113
+00:04:10,959 --> 00:04:13,360
+cool stuff. On the side note, if you
+
+114
+00:04:13,360 --> 00:04:15,599
+want to work with a cool videographer,
+
+115
+00:04:15,599 --> 00:04:17,359
+I'll be a filmmaker. I hardcore need a
+
+116
+00:04:17,359 --> 00:04:19,280
+new phone, bro.
+
+117
+00:04:19,280 --> 00:04:24,120
+You're hiring. Oh [ __ ] Yo, bro. 100 to
+
+118
+00:04:24,120 --> 00:04:28,240
+$150,000. 5 to 1.5% equity in a VC fund.
+
+119
+00:04:28,240 --> 00:04:29,280
+I don't give a [ __ ] if it's a
+
+120
+00:04:29,280 --> 00:04:31,040
+documentary. If you tell stories, I want
+
+121
+00:04:31,040 --> 00:04:32,680
+to hear them. You understand
+
+122
+00:04:32,680 --> 00:04:35,600
+me? I'm hiring people. I I need another
+
+123
+00:04:35,600 --> 00:04:37,360
+person. It'll be between It'll be
+
+124
+00:04:37,360 --> 00:04:39,759
+between a hundred and $150,000 a year.
+
+125
+00:04:39,759 --> 00:04:41,120
+But that's not why you do this. You do
+
+126
+00:04:41,120 --> 00:04:43,360
+this to tell stories. The best the best
+
+127
+00:04:43,360 --> 00:04:45,360
+photographer in SF, bro. Don't call me
+
+128
+00:04:45,360 --> 00:04:46,960
+dude. Stop saying that. Best film. Thank
+
+129
+00:04:46,960 --> 00:04:49,960
+you.
+
+130
+00:04:54,639 --> 00:04:56,720
+So, we just closed 100K today, right?
+
+131
+00:04:56,720 --> 00:04:59,360
+Hell yeah. Crazy, man. Today was
+
+132
+00:04:59,360 --> 00:05:01,120
+definitely a good day. I think the whole
+
+133
+00:05:01,120 --> 00:05:02,560
+theme about this vlog about fundraising
+
+134
+00:05:02,560 --> 00:05:04,160
+is that emotion just going up and down a
+
+135
+00:05:04,160 --> 00:05:05,759
+lot, right? So today's definitely an
+
+136
+00:05:05,759 --> 00:05:07,759
+update though. So trying to not get too
+
+137
+00:05:07,759 --> 00:05:09,680
+excited too as well since obviously job
+
+138
+00:05:09,680 --> 00:05:11,360
+is far from done and the angel is
+
+139
+00:05:11,360 --> 00:05:14,800
+actually someone who's uh pretty uh
+
+140
+00:05:14,800 --> 00:05:17,120
+pretty badass person, you know. Got 100K
+
+141
+00:05:17,120 --> 00:05:20,560
+in now. So finally got uh the first two
+
+142
+00:05:20,560 --> 00:05:22,960
+main checks. Now hopefully momentum just
+
+143
+00:05:22,960 --> 00:05:25,280
+keeps on rolling because I think a lot
+
+144
+00:05:25,280 --> 00:05:26,240
+of times like people say with
+
+145
+00:05:26,240 --> 00:05:28,160
+fundraising the first check is always
+
+146
+00:05:28,160 --> 00:05:31,440
+the hardest since most of the time all
+
+147
+00:05:31,440 --> 00:05:33,360
+the VCs are kind of just like like that.
+
+148
+00:05:33,360 --> 00:05:34,720
+Yeah. You ever see that Spider-Man meme,
+
+149
+00:05:34,720 --> 00:05:35,919
+Ryan? You know when they go? Yeah. Were
+
+150
+00:05:35,919 --> 00:05:37,680
+they pointing each other? Like, who's
+
+151
+00:05:37,680 --> 00:05:39,600
+going to go first? So, we don't have
+
+152
+00:05:39,600 --> 00:05:41,759
+like a lead investor yet, but at least
+
+153
+00:05:41,759 --> 00:05:43,120
+we have a couple of these checks coming
+
+154
+00:05:43,120 --> 00:05:45,600
+in. So, got to keep it pushing. Keep
+
+155
+00:05:45,600 --> 00:05:48,479
+doing meetings. And dude, I don't think
+
+156
+00:05:48,479 --> 00:05:50,080
+I ever gotten this many calls in a week
+
+157
+00:05:50,080 --> 00:05:52,280
+before. Yo, that's
+
+158
+00:05:52,280 --> 00:05:54,240
+defin tough, man. They're they're not
+
+159
+00:05:54,240 --> 00:05:55,520
+easy calls either. You got to be locked
+
+160
+00:05:55,520 --> 00:05:57,520
+in talking about it. They they take a
+
+161
+00:05:57,520 --> 00:05:59,120
+lot of energy. But I talked to Ryan
+
+162
+00:05:59,120 --> 00:06:01,199
+about this, too, for a couple days. Not
+
+163
+00:06:01,199 --> 00:06:02,000
+going to lie, I was kind of complaining
+
+164
+00:06:02,000 --> 00:06:03,120
+about fundraising just cuz I want to
+
+165
+00:06:03,120 --> 00:06:05,360
+work on products so much that I am done
+
+166
+00:06:05,360 --> 00:06:07,440
+complaining about this now. So, the new
+
+167
+00:06:07,440 --> 00:06:09,600
+me, I'm gifying the game, trying to get
+
+168
+00:06:09,600 --> 00:06:11,919
+as meeting as many meetings as possible
+
+169
+00:06:11,919 --> 00:06:13,919
+and hopefully we have a big fund coming
+
+170
+00:06:13,919 --> 00:06:16,919
+soon.
+
+171
+00:06:20,400 --> 00:06:24,000
+Pre-in right now, Ryan. Yep. Yeah. So,
+
+172
+00:06:24,000 --> 00:06:27,280
+basically, right now, we are at uh the
+
+173
+00:06:27,280 --> 00:06:29,759
+A16Z office outside of it. We're
+
+174
+00:06:29,759 --> 00:06:30,960
+actually going to be pitching to one of
+
+175
+00:06:30,960 --> 00:06:32,960
+the GPS about speedrun today. So that's
+
+176
+00:06:32,960 --> 00:06:35,039
+like the accelerated program they have.
+
+177
+00:06:35,039 --> 00:06:37,680
+Uh basically what happened was our post
+
+178
+00:06:37,680 --> 00:06:39,759
+went viral, right? And we have a lot of
+
+179
+00:06:39,759 --> 00:06:41,360
+inbound and stuff and obviously founders
+
+180
+00:06:41,360 --> 00:06:43,520
+in help us reach out to a couple people
+
+181
+00:06:43,520 --> 00:06:45,440
+and they saw the post. So they were
+
+182
+00:06:45,440 --> 00:06:46,960
+interested actually invited us to go
+
+183
+00:06:46,960 --> 00:06:48,720
+pitch in person with them right now.
+
+184
+00:06:48,720 --> 00:06:49,919
+Been preparing for this a little bit.
+
+185
+00:06:49,919 --> 00:06:51,600
+But also like to be frankly I'm just so
+
+186
+00:06:51,600 --> 00:06:52,880
+focused on like customers right now.
+
+187
+00:06:52,880 --> 00:06:54,720
+Really want to get this done and it is
+
+188
+00:06:54,720 --> 00:06:56,720
+pretty interesting cuz fundraising is a
+
+189
+00:06:56,720 --> 00:06:58,319
+uh something I haven't really done
+
+190
+00:06:58,319 --> 00:07:00,080
+before. I just kind of want to as an
+
+191
+00:07:00,080 --> 00:07:01,199
+entrepreneur really want to just focus
+
+192
+00:07:01,199 --> 00:07:02,720
+on the product and work on it. But this
+
+193
+00:07:02,720 --> 00:07:04,000
+is also something that's needed, right?
+
+194
+00:07:04,000 --> 00:07:05,360
+If I have more cash and we get more
+
+195
+00:07:05,360 --> 00:07:07,199
+people, more things going. So kind of
+
+196
+00:07:07,199 --> 00:07:08,479
+going through this loop right now. So
+
+197
+00:07:08,479 --> 00:07:10,720
+about to go pitch for them right now. Do
+
+198
+00:07:10,720 --> 00:07:12,400
+I feel nervous? I guess that's probably
+
+199
+00:07:12,400 --> 00:07:14,720
+what people are wondering. Yeah, I think
+
+200
+00:07:14,720 --> 00:07:16,560
+you used to be nervous because we didn't
+
+201
+00:07:16,560 --> 00:07:18,000
+have a lot of traction, you know, but
+
+202
+00:07:18,000 --> 00:07:19,360
+now I got to realize that like I
+
+203
+00:07:19,360 --> 00:07:20,960
+actually have traction. We have a post
+
+204
+00:07:20,960 --> 00:07:23,680
+that got 700k views and we have users
+
+205
+00:07:23,680 --> 00:07:25,680
+and we have people uploading videos and
+
+206
+00:07:25,680 --> 00:07:27,840
+people trying out the product. Also, I'm
+
+207
+00:07:27,840 --> 00:07:29,120
+not nervous because you can't have
+
+208
+00:07:29,120 --> 00:07:31,440
+scarcity mindset. And the truth is that
+
+209
+00:07:31,440 --> 00:07:33,280
+there are more VCs out there. There are
+
+210
+00:07:33,280 --> 00:07:35,280
+more money out there in tech. And
+
+211
+00:07:35,280 --> 00:07:36,960
+thinking that way, having scarcity
+
+212
+00:07:36,960 --> 00:07:38,160
+mindset is never the right way to do it.
+
+213
+00:07:38,160 --> 00:07:39,840
+Just got to go in and just have a nice
+
+214
+00:07:39,840 --> 00:07:44,440
+conversation and we'll see what happens.
+
+215
+00:07:48,479 --> 00:07:51,520
+All of a sudden, you're back. Yo, how
+
+216
+00:07:51,520 --> 00:07:56,039
+you been, bro? Been good, man.
+
+217
+00:07:57,039 --> 00:07:58,240
+How many How many months were you gone
+
+218
+00:07:58,240 --> 00:08:00,720
+for? Uh about 5 months. You just flew to
+
+219
+00:08:00,720 --> 00:08:03,520
+Mexico? Yeah. Was in Mexico City for the
+
+220
+00:08:03,520 --> 00:08:05,039
+whole time. Me and this guy, we were
+
+221
+00:08:05,039 --> 00:08:08,000
+literally here all day for the whole
+
+222
+00:08:08,000 --> 00:08:09,520
+month of December or what? All day,
+
+223
+00:08:09,520 --> 00:08:12,160
+every day, holidays, seven days a week
+
+224
+00:08:12,160 --> 00:08:13,520
+and then he just disappeared one day. He
+
+225
+00:08:13,520 --> 00:08:14,879
+was like, I'm going to Mexico. And he
+
+226
+00:08:14,879 --> 00:08:16,400
+just went for 5 months and did nomad
+
+227
+00:08:16,400 --> 00:08:17,599
+there to build a startup and just left
+
+228
+00:08:17,599 --> 00:08:19,840
+me and Ryan at dust, man. No, I wouldn't
+
+229
+00:08:19,840 --> 00:08:22,319
+say that. Clover to the moon. meta
+
+230
+00:08:22,319 --> 00:08:24,240
+engineer, quit his job, went full-time
+
+231
+00:08:24,240 --> 00:08:25,280
+building a startup. What are you working
+
+232
+00:08:25,280 --> 00:08:26,960
+on now, bro? Right now, I'm working on a
+
+233
+00:08:26,960 --> 00:08:28,879
+Head Hunter agent. Uh, we just launched
+
+234
+00:08:28,879 --> 00:08:30,400
+like a prototype on Saturday. So, I'm
+
+235
+00:08:30,400 --> 00:08:31,599
+getting feedback from a handful of
+
+236
+00:08:31,599 --> 00:08:33,200
+recruiters, and they could use it to get
+
+237
+00:08:33,200 --> 00:08:34,880
+better at their job. And founders can
+
+238
+00:08:34,880 --> 00:08:36,880
+also use it to do their own kind of
+
+239
+00:08:36,880 --> 00:08:38,399
+outbound sourcing. When you when you
+
+240
+00:08:38,399 --> 00:08:39,599
+leaving again, dude, you can't you can't
+
+241
+00:08:39,599 --> 00:08:41,279
+leave this time. You're stuck with me
+
+242
+00:08:41,279 --> 00:08:42,640
+now, bro. I'll be I'll be in the Bay for
+
+243
+00:08:42,640 --> 00:08:44,000
+like two weeks and then what? Going back
+
+244
+00:08:44,000 --> 00:08:46,959
+to uh Mexico after uh see some fam, then
+
+245
+00:08:46,959 --> 00:08:48,399
+back to Mexico. Bro, we in love with
+
+246
+00:08:48,399 --> 00:08:50,320
+that place now, bro. This is that indie
+
+247
+00:08:50,320 --> 00:08:52,080
+life right there, bro. empty hacker like
+
+248
+00:08:52,080 --> 00:08:53,440
+you got all that freedom, bro. I'm
+
+249
+00:08:53,440 --> 00:08:56,440
+jealous.
+
+250
+00:09:02,320 --> 00:09:04,920
+What are you working on? Not
+
+251
+00:09:04,920 --> 00:09:07,760
+fundraising. No, I'm actually uh working
+
+252
+00:09:07,760 --> 00:09:09,760
+on making a new website right now. I'm
+
+253
+00:09:09,760 --> 00:09:11,360
+actually not coding up this time just
+
+254
+00:09:11,360 --> 00:09:13,760
+because I realized that my design skills
+
+255
+00:09:13,760 --> 00:09:15,680
+are honestly so garbage, right? And
+
+256
+00:09:15,680 --> 00:09:17,760
+that's something I do want to get better
+
+257
+00:09:17,760 --> 00:09:21,040
+at. So, I'm actually using uh Framer to
+
+258
+00:09:21,040 --> 00:09:22,800
+make this website because a lot of
+
+259
+00:09:22,800 --> 00:09:25,839
+founders here also use Framer and I
+
+260
+00:09:25,839 --> 00:09:27,440
+really like some of the templates and a
+
+261
+00:09:27,440 --> 00:09:28,480
+couple of the founders just gave me a
+
+262
+00:09:28,480 --> 00:09:30,000
+crash course and I just been messing
+
+263
+00:09:30,000 --> 00:09:31,279
+around with it. It looks pretty sick. If
+
+264
+00:09:31,279 --> 00:09:33,200
+you see right now, like right now, not
+
+265
+00:09:33,200 --> 00:09:34,959
+going to lie to you, Ryan, our landing
+
+266
+00:09:34,959 --> 00:09:39,040
+page is trash. Yeah. And I think it's
+
+267
+00:09:39,040 --> 00:09:42,240
+just because of my poor design skills.
+
+268
+00:09:42,240 --> 00:09:43,600
+So, I'm going to remake that right now
+
+269
+00:09:43,600 --> 00:09:44,720
+because I think that's really, really
+
+270
+00:09:44,720 --> 00:09:46,240
+important. Plus, we're actually not
+
+271
+00:09:46,240 --> 00:09:48,560
+going to be really focusing on a desktop
+
+272
+00:09:48,560 --> 00:09:50,399
+anymore. We're going to be focused on
+
+273
+00:09:50,399 --> 00:09:52,880
+making a mobile app for this idea.
+
+274
+00:09:52,880 --> 00:09:55,279
+That's part of a good thing I think of
+
+275
+00:09:55,279 --> 00:09:56,800
+launching without a weight list. We're
+
+276
+00:09:56,800 --> 00:09:58,240
+able to get a lot of data, right, that
+
+277
+00:09:58,240 --> 00:09:59,760
+we have talked about. I also like to
+
+278
+00:09:59,760 --> 00:10:01,920
+kind of get some like website ideas, I
+
+279
+00:10:01,920 --> 00:10:04,000
+guess, or like um advice of what you
+
+280
+00:10:04,000 --> 00:10:05,279
+guys can think be better. So, I'll
+
+281
+00:10:05,279 --> 00:10:06,880
+probably also like record a quick little
+
+282
+00:10:06,880 --> 00:10:08,240
+screen recording. This is kind of the
+
+283
+00:10:08,240 --> 00:10:10,000
+site I have. I basically just took this
+
+284
+00:10:10,000 --> 00:10:12,240
+template and the idea, you know, with
+
+285
+00:10:12,240 --> 00:10:13,600
+our idea. Now, we're kind of be going to
+
+286
+00:10:13,600 --> 00:10:14,880
+be focused on like being like the best
+
+287
+00:10:14,880 --> 00:10:17,360
+vibe editor on your phone. What I do
+
+288
+00:10:17,360 --> 00:10:20,399
+like a lot about Framer is that there's
+
+289
+00:10:20,399 --> 00:10:22,240
+a lot of these like pre-made sections
+
+290
+00:10:22,240 --> 00:10:23,760
+already and a lot of these icons are
+
+291
+00:10:23,760 --> 00:10:26,079
+very like creative. I do already like
+
+292
+00:10:26,079 --> 00:10:28,079
+this minimalistic look. But if you guys
+
+293
+00:10:28,079 --> 00:10:29,920
+have any suggestions, just like let me
+
+294
+00:10:29,920 --> 00:10:32,000
+know too because try to launch this like
+
+295
+00:10:32,000 --> 00:10:34,079
+as soon as possible. But also, Framer is
+
+296
+00:10:34,079 --> 00:10:36,160
+actually also the sponsor for this
+
+297
+00:10:36,160 --> 00:10:39,200
+video. But like always, I would never
+
+298
+00:10:39,200 --> 00:10:41,120
+take a sponsor if it's not a brand that
+
+299
+00:10:41,120 --> 00:10:43,120
+I would use myself, right? And please,
+
+300
+00:10:43,120 --> 00:10:44,880
+please give me some critique on my
+
+301
+00:10:44,880 --> 00:10:48,320
+website so I can make it better. Thanks,
+
+302
+00:10:51,720 --> 00:10:55,519
+guys. How's the code coming, man?
+
+303
+00:10:55,519 --> 00:10:58,079
+Good. It's moving. Trying to get the
+
+304
+00:10:58,079 --> 00:11:00,240
+rough cuts to
+
+305
+00:11:00,240 --> 00:11:02,560
+uh work properly.
+
+306
+00:11:02,560 --> 00:11:03,920
+It's not as good as you expected, you
+
+307
+00:11:03,920 --> 00:11:06,240
+see? for this one. Yeah. But it's
+
+308
+00:11:06,240 --> 00:11:08,240
+fixable. When it comes out and it's not
+
+309
+00:11:08,240 --> 00:11:09,760
+what you expected, it's not a good
+
+310
+00:11:09,760 --> 00:11:11,279
+feeling.
+
+311
+00:11:11,279 --> 00:11:12,880
+I didn't expect it to work to be honest
+
+312
+00:11:12,880 --> 00:11:14,399
+with you. Yeah. So, I just been holding
+
+313
+00:11:14,399 --> 00:11:16,240
+this down, man. It's uh it's pretty
+
+314
+00:11:16,240 --> 00:11:17,839
+tough, man. You've been so busy with the
+
+315
+00:11:17,839 --> 00:11:19,279
+the fundraising talks and everything,
+
+316
+00:11:19,279 --> 00:11:21,519
+but uh we have so many users trying to
+
+317
+00:11:21,519 --> 00:11:22,959
+use the product and we got to push
+
+318
+00:11:22,959 --> 00:11:25,120
+updates for it. But I feel I feel bad,
+
+319
+00:11:25,120 --> 00:11:26,880
+man. You just been in here like 12 hours
+
+320
+00:11:26,880 --> 00:11:29,279
+a day in this room. I mean, we go to FA,
+
+321
+00:11:29,279 --> 00:11:30,399
+actually. Maybe when I think sometimes,
+
+322
+00:11:30,399 --> 00:11:31,760
+but sometimes it's science just to work
+
+323
+00:11:31,760 --> 00:11:33,120
+from home. Kind of peace and quiet,
+
+324
+00:11:33,120 --> 00:11:35,040
+hacking away at it, dude. So, you're
+
+325
+00:11:35,040 --> 00:11:36,480
+working on making the rough cuts better
+
+326
+00:11:36,480 --> 00:11:37,519
+right now cuz it's a little bit off or
+
+327
+00:11:37,519 --> 00:11:39,680
+what? Yeah, it's a little bit off, but
+
+328
+00:11:39,680 --> 00:11:41,200
+no, I I think it's something we can't
+
+329
+00:11:41,200 --> 00:11:42,800
+fix, dude. This is why I like don't like
+
+330
+00:11:42,800 --> 00:11:45,360
+fundraising cuz like I just feel you
+
+331
+00:11:45,360 --> 00:11:47,920
+just been in here like going at it. I
+
+332
+00:11:47,920 --> 00:11:49,839
+want to be there with you, man. I want I
+
+333
+00:11:49,839 --> 00:11:51,200
+want to be there coding with you, dude.
+
+334
+00:11:51,200 --> 00:11:52,320
+Can't happen. That's right. Don't worry
+
+335
+00:11:52,320 --> 00:11:53,279
+about me, man. I'm holding it down.
+
+336
+00:11:53,279 --> 00:11:54,640
+Wait, no. No EMV keys, right? There's
+
+337
+00:11:54,640 --> 00:11:56,320
+nothing. Oh, yeah. There's only logs
+
+338
+00:11:56,320 --> 00:11:58,079
+right there. So, logs coding just takes
+
+339
+00:11:58,079 --> 00:11:59,519
+time, man. But this time we're really
+
+340
+00:11:59,519 --> 00:12:00,640
+trying to do it right because last time
+
+341
+00:12:00,640 --> 00:12:02,640
+we paid the price. We did a lot of like
+
+342
+00:12:02,640 --> 00:12:04,000
+hacky things that didn't really turn out
+
+343
+00:12:04,000 --> 00:12:05,040
+too well. So I'm really trying to make
+
+344
+00:12:05,040 --> 00:12:06,880
+sure we do it right this time because
+
+345
+00:12:06,880 --> 00:12:08,240
+luckily we have some traction on this
+
+346
+00:12:08,240 --> 00:12:09,600
+and hopefully we can stick with this
+
+347
+00:12:09,600 --> 00:12:11,760
+product for a long time. So if we're
+
+348
+00:12:11,760 --> 00:12:12,880
+going to be using this codebase for a
+
+349
+00:12:12,880 --> 00:12:13,839
+while, we want to make sure it's done
+
+350
+00:12:13,839 --> 00:12:15,120
+right. It's funny, huh? This is the
+
+351
+00:12:15,120 --> 00:12:16,240
+first time we finally dealt with this
+
+352
+00:12:16,240 --> 00:12:18,720
+problem. But good problems honestly. We
+
+353
+00:12:18,720 --> 00:12:20,240
+finally at least we're at this spot
+
+354
+00:12:20,240 --> 00:12:22,240
+right now. Good problems to have. Try to
+
+355
+00:12:22,240 --> 00:12:23,519
+actually write it clean. Write it
+
+356
+00:12:23,519 --> 00:12:25,839
+properly so that we don't get you know
+
+357
+00:12:25,839 --> 00:12:29,720
+uh screwed later.
+
+358
+00:12:35,200 --> 00:12:36,959
+Yeah. So, Ryan and I actually drove back
+
+359
+00:12:36,959 --> 00:12:39,920
+to Southern California yesterday for
+
+360
+00:12:39,920 --> 00:12:41,519
+Mother's Day. It's funny because, you
+
+361
+00:12:41,519 --> 00:12:43,519
+know, this whole week we're fundraising,
+
+362
+00:12:43,519 --> 00:12:44,959
+right? So, we've been like the busiest
+
+363
+00:12:44,959 --> 00:12:46,800
+we ever been. And we actually originally
+
+364
+00:12:46,800 --> 00:12:49,000
+were just going to like burn the ticket
+
+365
+00:12:49,000 --> 00:12:52,079
+and not come back. But on Sunday
+
+366
+00:12:52,079 --> 00:12:53,360
+morning, we had a little bit of time.
+
+367
+00:12:53,360 --> 00:12:55,360
+And so, we just decided to actually just
+
+368
+00:12:55,360 --> 00:12:56,480
+say, you know what? [ __ ] it. Let's
+
+369
+00:12:56,480 --> 00:12:57,680
+actually come down. We drove down just
+
+370
+00:12:57,680 --> 00:13:00,000
+for a quick dinner and today morning
+
+371
+00:13:00,000 --> 00:13:01,279
+about like 8:00 right now we're going to
+
+372
+00:13:01,279 --> 00:13:02,959
+fly back to S7 obviously keep
+
+373
+00:13:02,959 --> 00:13:04,560
+fundraising going and Randy need to get
+
+374
+00:13:04,560 --> 00:13:05,680
+a lot of the code stuff done just to
+
+375
+00:13:05,680 --> 00:13:06,880
+keep the product going as well. But
+
+376
+00:13:06,880 --> 00:13:08,079
+that's the main reason that we came back
+
+377
+00:13:08,079 --> 00:13:09,519
+too because I don't really want to
+
+378
+00:13:09,519 --> 00:13:11,040
+regret like missing Mother's Day and
+
+379
+00:13:11,040 --> 00:13:12,160
+like important moments of hanging out
+
+380
+00:13:12,160 --> 00:13:14,639
+with my family. Like it's been already 5
+
+381
+00:13:14,639 --> 00:13:16,639
+months since I have been home. My mom
+
+382
+00:13:16,639 --> 00:13:18,320
+visited me once and I just really want
+
+383
+00:13:18,320 --> 00:13:21,040
+to be home for the weekend. But also it
+
+384
+00:13:21,040 --> 00:13:24,000
+really helps with the work side too. A
+
+385
+00:13:24,000 --> 00:13:26,160
+lot of times when me and him, Ryan were
+
+386
+00:13:26,160 --> 00:13:28,880
+working a lot, what ends up happening is
+
+387
+00:13:28,880 --> 00:13:30,800
+that we start turning like delusional
+
+388
+00:13:30,800 --> 00:13:32,320
+because you're just looking at the
+
+389
+00:13:32,320 --> 00:13:34,079
+problem so deeply, right? And you don't
+
+390
+00:13:34,079 --> 00:13:36,560
+get new perspective. So we also thought
+
+391
+00:13:36,560 --> 00:13:38,240
+on the drive back, ironically, Ryan and
+
+392
+00:13:38,240 --> 00:13:39,760
+I both really enjoyed it even though it
+
+393
+00:13:39,760 --> 00:13:41,839
+was 6 hours because we were finally able
+
+394
+00:13:41,839 --> 00:13:43,200
+to do something different and just clear
+
+395
+00:13:43,200 --> 00:13:45,360
+the mind. I really miss my mom and my
+
+396
+00:13:45,360 --> 00:13:47,279
+sister and it was just so good seeing
+
+397
+00:13:47,279 --> 00:13:50,320
+them. So feel really recharged and
+
+398
+00:13:50,320 --> 00:13:51,920
+seeing my mom happy seeing me just
+
+399
+00:13:51,920 --> 00:13:53,440
+really made my day. So it's nice to just
+
+400
+00:13:53,440 --> 00:13:54,639
+get out of the bubble because it reminds
+
+401
+00:13:54,639 --> 00:13:56,160
+you that at the end of the day it is
+
+402
+00:13:56,160 --> 00:13:57,680
+just work and there are like more
+
+403
+00:13:57,680 --> 00:13:59,199
+important things in life than just
+
+404
+00:13:59,199 --> 00:14:00,399
+working all the time. You know hanging
+
+405
+00:14:00,399 --> 00:14:01,920
+out with family, having a good time,
+
+406
+00:14:01,920 --> 00:14:03,600
+enjoying a good meal. Those are my
+
+407
+00:14:03,600 --> 00:14:04,720
+opinion at the end of the day like
+
+408
+00:14:04,720 --> 00:14:06,639
+something to cherish more than just
+
+409
+00:14:06,639 --> 00:14:10,040
+grinding 24/7.
+
+410
+00:14:13,120 --> 00:14:15,279
+Is this only one?
+
+411
+00:14:15,279 --> 00:14:17,680
+This one? What are you doing? He has the
+
+412
+00:14:17,680 --> 00:14:21,199
+wrong control. Oh man. Oh, there we go.
+
+413
+00:14:21,199 --> 00:14:22,800
+Shoot. [ __ ] with this one. Also the
+
+414
+00:14:22,800 --> 00:14:26,360
+viewers the screen.
+
+415
+00:14:27,920 --> 00:14:30,000
+Can you add some like aliens and [ __ ] I
+
+416
+00:14:30,000 --> 00:14:31,279
+can add aliens and [ __ ] bro. I can't
+
+417
+00:14:31,279 --> 00:14:33,120
+even make multiplayer. Oh, can we can we
+
+418
+00:14:33,120 --> 00:14:35,120
+can we get like double like this? Like
+
+419
+00:14:35,120 --> 00:14:37,199
+so I can go like this. I can be like
+
+420
+00:14:37,199 --> 00:14:41,440
+this. I can be like cursor prompt away.
+
+421
+00:14:41,440 --> 00:14:42,880
+You got You got to do the dual wheel,
+
+422
+00:14:42,880 --> 00:14:44,639
+bro. Yeah, I'll let that one prompt the
+
+423
+00:14:44,639 --> 00:14:48,079
+dual wheel right now. One prompt away to
+
+424
+00:14:48,079 --> 00:14:49,680
+be able to use two guns. Everyone just
+
+425
+00:14:49,680 --> 00:14:52,000
+vibe coding right now. What language are
+
+426
+00:14:52,000 --> 00:14:55,279
+you? Beats me the do wheel now. Let's
+
+427
+00:14:55,279 --> 00:14:58,600
+see. Nah, I didn't one shot a voice.
+
+428
+00:14:58,600 --> 00:15:01,680
+Ah, it was it was a worthy try, bro.
+
+429
+00:15:01,680 --> 00:15:02,959
+Just ask some comments. Good run. You're
+
+430
+00:15:02,959 --> 00:15:04,160
+telling me I got to use my brain to
+
+431
+00:15:04,160 --> 00:15:05,600
+actually program now. Honestly, a little
+
+432
+00:15:05,600 --> 00:15:08,320
+embarrassing. No, cursor should be
+
+433
+00:15:08,320 --> 00:15:10,000
+embarrassed right now. Bro, use old
+
+434
+00:15:10,000 --> 00:15:12,480
+tree. That should Someone get the cursor
+
+435
+00:15:12,480 --> 00:15:15,120
+founders here. So, I'm actually editing
+
+436
+00:15:15,120 --> 00:15:17,199
+this video right now and we got Ryan
+
+437
+00:15:17,199 --> 00:15:18,639
+there just locked in coding. Want to say
+
+438
+00:15:18,639 --> 00:15:20,800
+hi, Ryan? What up, guys?
+
+439
+00:15:20,800 --> 00:15:22,560
+And we actually also have a seat open
+
+440
+00:15:22,560 --> 00:15:24,000
+over here. So, we're actually looking to
+
+441
+00:15:24,000 --> 00:15:25,279
+hire an intern for the summer. So, if
+
+442
+00:15:25,279 --> 00:15:26,560
+you want to be in San Francisco and
+
+443
+00:15:26,560 --> 00:15:28,480
+you'll crack that A IML, uh definitely
+
+444
+00:15:28,480 --> 00:15:30,079
+apply in the link in description. But
+
+445
+00:15:30,079 --> 00:15:31,120
+also, if you're remote, we're also
+
+446
+00:15:31,120 --> 00:15:32,399
+looking at that as well. So, feel free
+
+447
+00:15:32,399 --> 00:15:35,519
+to apply as well. But anyway, sorry for
+
+448
+00:15:35,519 --> 00:15:37,199
+disrupting your regular vlog schedule.
+
+449
+00:15:37,199 --> 00:15:40,320
+I'll let you guys get back to it.
+
+450
+00:15:40,320 --> 00:15:42,000
+I don't know. I just want to do I don't
+
+451
+00:15:42,000 --> 00:15:45,120
+do on camera unless like I calls calls
+
+452
+00:15:45,120 --> 00:15:46,639
+calls, man. Just getting on a lot of
+
+453
+00:15:46,639 --> 00:15:48,639
+calls, Ryan. Right. Yeah. I thought
+
+454
+00:15:48,639 --> 00:15:49,839
+we're not even co-founders at this
+
+455
+00:15:49,839 --> 00:15:51,519
+point, you're just working on product
+
+456
+00:15:51,519 --> 00:15:54,480
+all day and I'm just getting on a
+
+457
+00:15:54,480 --> 00:15:56,320
+bazillion calls. But that's a good good
+
+458
+00:15:56,320 --> 00:15:57,600
+thing though. I think when you fund
+
+459
+00:15:57,600 --> 00:16:00,160
+raise, how we think about it, at least
+
+460
+00:16:00,160 --> 00:16:02,079
+from our side, is to try to get it done
+
+461
+00:16:02,079 --> 00:16:04,079
+like two to three weeks because every
+
+462
+00:16:04,079 --> 00:16:05,680
+time you're fundraising, you're not
+
+463
+00:16:05,680 --> 00:16:07,199
+actually really working on the product.
+
+464
+00:16:07,199 --> 00:16:08,399
+Obviously, fundraising is important too,
+
+465
+00:16:08,399 --> 00:16:11,040
+so you can get the resources right. But
+
+466
+00:16:11,040 --> 00:16:12,480
+I figure a lot of you guys are probably
+
+467
+00:16:12,480 --> 00:16:14,240
+asking, I can already see in the Discord
+
+468
+00:16:14,240 --> 00:16:15,360
+when I'm talking to you guys in the
+
+469
+00:16:15,360 --> 00:16:17,839
+community channel is that how do you get
+
+470
+00:16:17,839 --> 00:16:21,519
+on calls and how we've been approaching
+
+471
+00:16:21,519 --> 00:16:23,839
+fundraising and talking to VCs is kind
+
+472
+00:16:23,839 --> 00:16:27,839
+of like sales. It's that we try to um
+
+473
+00:16:27,839 --> 00:16:29,759
+first obviously warm intro is the best
+
+474
+00:16:29,759 --> 00:16:31,680
+part. So I have a lot of good founders
+
+475
+00:16:31,680 --> 00:16:32,880
+friends I met already obvious from
+
+476
+00:16:32,880 --> 00:16:35,120
+Founders Inc. from the whole time being
+
+477
+00:16:35,120 --> 00:16:37,040
+at SF. So I'm just talking asking a lot
+
+478
+00:16:37,040 --> 00:16:38,240
+of these different people to open up
+
+479
+00:16:38,240 --> 00:16:39,600
+like warm intro and I think that's why
+
+480
+00:16:39,600 --> 00:16:42,240
+it's also important to to just have good
+
+481
+00:16:42,240 --> 00:16:43,759
+relationships with people right and I'm
+
+482
+00:16:43,759 --> 00:16:45,120
+very thankful for a lot of my friends
+
+483
+00:16:45,120 --> 00:16:46,959
+like Savannah all these other people
+
+484
+00:16:46,959 --> 00:16:48,880
+right like right there Savannah did
+
+485
+00:16:48,880 --> 00:16:51,199
+somebody say my name
+
+486
+00:16:51,199 --> 00:16:53,920
+for for giving me like a tons of intros
+
+487
+00:16:53,920 --> 00:16:56,160
+so warm is always better than cold and
+
+488
+00:16:56,160 --> 00:16:57,279
+obviously the second method at the top
+
+489
+00:16:57,279 --> 00:16:59,040
+of the funnel will be cold outreach but
+
+490
+00:16:59,040 --> 00:17:00,880
+I would say don't just like spray and
+
+491
+00:17:00,880 --> 00:17:03,519
+pray actually look to see like if the
+
+492
+00:17:03,519 --> 00:17:05,120
+fund is funding like the stage you're in
+
+493
+00:17:05,120 --> 00:17:06,880
+for example we're raising a preced/
+
+494
+00:17:06,880 --> 00:17:08,640
+seed. It wouldn't make any sense for me
+
+495
+00:17:08,640 --> 00:17:10,400
+to be reaching out to series A firms,
+
+496
+00:17:10,400 --> 00:17:13,039
+right? Or series B firms because they
+
+497
+00:17:13,039 --> 00:17:14,799
+they they they simply can't fund us
+
+498
+00:17:14,799 --> 00:17:16,559
+because that is not in their fund
+
+499
+00:17:16,559 --> 00:17:18,799
+thesis. And obviously write custom
+
+500
+00:17:18,799 --> 00:17:20,319
+emails for each of them and actually
+
+501
+00:17:20,319 --> 00:17:21,919
+make it interesting and keep everything
+
+502
+00:17:21,919 --> 00:17:24,079
+concise. But to also go into a little
+
+503
+00:17:24,079 --> 00:17:26,160
+bit more about the warm intro, what
+
+504
+00:17:26,160 --> 00:17:28,079
+we're doing is that when I message my
+
+505
+00:17:28,079 --> 00:17:30,000
+friends, if they are willing to intro
+
+506
+00:17:30,000 --> 00:17:31,679
+me, then what I'll do, I'll ask them to
+
+507
+00:17:31,679 --> 00:17:33,200
+send me a couple a list of VCs that they
+
+508
+00:17:33,200 --> 00:17:34,799
+think it can be good fit, right? So when
+
+509
+00:17:34,799 --> 00:17:36,080
+they send me the list, I write up a
+
+510
+00:17:36,080 --> 00:17:37,600
+custom email for each one of them and
+
+511
+00:17:37,600 --> 00:17:39,600
+then they forward it to that VC. You
+
+512
+00:17:39,600 --> 00:17:41,600
+want to lower the friction as make it as
+
+513
+00:17:41,600 --> 00:17:43,679
+easy as possible for people to you know
+
+514
+00:17:43,679 --> 00:17:45,520
+do these warm intros for you. And this
+
+515
+00:17:45,520 --> 00:17:47,039
+method I haven't done is I have heard a
+
+516
+00:17:47,039 --> 00:17:48,160
+couple people they will go to like
+
+517
+00:17:48,160 --> 00:17:50,320
+different uh pitching competition type
+
+518
+00:17:50,320 --> 00:17:52,480
+of thing where a lot of VCs do go. So
+
+519
+00:17:52,480 --> 00:17:53,919
+they will go pitch at those things and
+
+520
+00:17:53,919 --> 00:17:55,679
+then after that a lot of times VCs will
+
+521
+00:17:55,679 --> 00:17:57,039
+reach out if they do like your pitch and
+
+522
+00:17:57,039 --> 00:17:58,640
+stuff. So the key thing is just to try
+
+523
+00:17:58,640 --> 00:18:00,080
+to get as much top of funnel as
+
+524
+00:18:00,080 --> 00:18:01,840
+possible. It's already been about a week
+
+525
+00:18:01,840 --> 00:18:03,120
+and a half since we've been fundraising.
+
+526
+00:18:03,120 --> 00:18:04,400
+Every day I'm just getting on calls. For
+
+527
+00:18:04,400 --> 00:18:06,160
+example, tomorrow I'm getting on like
+
+528
+00:18:06,160 --> 00:18:08,240
+about six calls, six to seven calls,
+
+529
+00:18:08,240 --> 00:18:09,840
+just back to back to back to back.
+
+530
+00:18:09,840 --> 00:18:12,160
+Really trying to knock it out because at
+
+531
+00:18:12,160 --> 00:18:13,679
+the end of the day, you really just need
+
+532
+00:18:13,679 --> 00:18:16,080
+one VC to say yes. And if someone leads
+
+533
+00:18:16,080 --> 00:18:18,080
+you around, the rest usually comes a lot
+
+534
+00:18:18,080 --> 00:18:21,080
+easier.
+
+535
+00:18:26,200 --> 00:18:27,799
+Oh,
+
+536
+00:18:27,799 --> 00:18:29,880
+what?
+
+537
+00:18:29,880 --> 00:18:33,039
+No. What?
+
+538
+00:18:33,039 --> 00:18:36,520
+Wait, what?
+
+539
+00:18:36,799 --> 00:18:39,600
+That was a joke. That was a joke.
+
+540
+00:18:39,600 --> 00:18:41,280
+Wait, what? What happened? It was a Yo,
+
+541
+00:18:41,280 --> 00:18:44,480
+that was It was a two. It was a two. I
+
+542
+00:18:44,480 --> 00:18:47,640
+know it was a two,
+
+543
+00:18:47,640 --> 00:18:51,360
+bro. It was a two.
+
+544
+00:18:51,360 --> 00:18:53,760
+It was a two, dude. The New York Knicks
+
+545
+00:18:53,760 --> 00:18:55,400
+are Bro, what was
+
+546
+00:18:55,400 --> 00:18:56,960
+that?
+
+547
+00:18:56,960 --> 00:18:59,039
+And don't forget the game where Reggie
+
+548
+00:18:59,039 --> 00:19:03,280
+Miller did this, the Pacers lost. He did
+
+549
+00:19:03,280 --> 00:19:06,280
+the
+
+550
+00:19:08,000 --> 00:19:10,559
+about to actually head to bed soon. Just
+
+551
+00:19:10,559 --> 00:19:12,919
+wrapping up some work, lining up the
+
+552
+00:19:12,919 --> 00:19:15,760
+meetings and, you know, finishing up
+
+553
+00:19:15,760 --> 00:19:17,120
+some things up, sending out some more
+
+554
+00:19:17,120 --> 00:19:20,240
+emails. But yeah, been about two weeks
+
+555
+00:19:20,240 --> 00:19:23,039
+since we've been fundraising and have
+
+556
+00:19:23,039 --> 00:19:24,480
+obviously, you know, some second and
+
+557
+00:19:24,480 --> 00:19:26,000
+third meetings rolling in and stuff. I
+
+558
+00:19:26,000 --> 00:19:27,200
+just been talking to people, right? And
+
+559
+00:19:27,200 --> 00:19:28,480
+at the end of days, a lot of like people
+
+560
+00:19:28,480 --> 00:19:30,320
+connection stuff, but I'm just
+
+561
+00:19:30,320 --> 00:19:32,240
+exhausted, you know, from my social
+
+562
+00:19:32,240 --> 00:19:33,919
+battery. And it's interesting, too,
+
+563
+00:19:33,919 --> 00:19:36,000
+because I'm not exhausted when I talk to
+
+564
+00:19:36,000 --> 00:19:38,000
+customers, but for some reasons, when I
+
+565
+00:19:38,000 --> 00:19:40,720
+talk to VCs, uh, I I do get really
+
+566
+00:19:40,720 --> 00:19:42,720
+tired. And it's not like because they're
+
+567
+00:19:42,720 --> 00:19:43,760
+bad people or anything like that, but
+
+568
+00:19:43,760 --> 00:19:45,600
+what I what I realized is that as an
+
+569
+00:19:45,600 --> 00:19:46,799
+entrepreneur, you always want to be
+
+570
+00:19:46,799 --> 00:19:48,400
+doing the work that will move the needle
+
+571
+00:19:48,400 --> 00:19:51,440
+forward. And yes, raising funds do move
+
+572
+00:19:51,440 --> 00:19:54,240
+the needle forward. But what I want to
+
+573
+00:19:54,240 --> 00:19:56,320
+do is the game of growing the company.
+
+574
+00:19:56,320 --> 00:19:58,880
+And the other type of work, but a lot of
+
+575
+00:19:58,880 --> 00:20:01,200
+times it's really important to to do
+
+576
+00:20:01,200 --> 00:20:02,760
+what you don't want to do because it is
+
+577
+00:20:02,760 --> 00:20:05,520
+necessary to fund raise, to do these
+
+578
+00:20:05,520 --> 00:20:07,360
+things because having more capital does
+
+579
+00:20:07,360 --> 00:20:08,559
+help the, you know, everything move
+
+580
+00:20:08,559 --> 00:20:10,000
+faster and such. But I'm definitely
+
+581
+00:20:10,000 --> 00:20:11,760
+going to break these vlogs up to two
+
+582
+00:20:11,760 --> 00:20:14,160
+different series just because I already
+
+583
+00:20:14,160 --> 00:20:15,760
+have so much footage from these past two
+
+584
+00:20:15,760 --> 00:20:17,760
+weeks. So after this, back to work.
+
+585
+00:20:17,760 --> 00:20:19,840
+Going to get a good night rest and I'll
+
+586
+00:20:19,840 --> 00:20:21,600
+keep you guys updated on the next video.
+
+587
+00:20:21,600 --> 00:20:23,840
+Peace.

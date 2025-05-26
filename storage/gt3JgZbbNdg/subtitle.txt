@@ -1,0 +1,323 @@
+I'm going to show you five ways to make
+$10,000 per month with AI that are
+simple, scalable, and perfect for
+beginners. And listen, most people tend
+to over complicate this, but you'd be
+surprised of how many business owners
+are willing to pay thousands of dollars
+for a service that literally only takes
+a few hours a month to implement and is
+mainly done with AI. And I say that with
+full confidence because I've sold well
+over $1.6 million worth of services and
+90% of those services is fulfilled with
+AI. Now, it takes me less than an hour a
+month per client and I still charge $500
+per month. So, when I tell you this
+stuff, I'm speaking from experience.
+Now, with that being said, let's dive
+in. First things first, let's start with
+the one that changed everything for me,
+which is leveraging AI for a productized
+service business. Now, this one is one
+of the easiest ways to make recurring
+income with AI. And the only three tools
+that you need for this is Canva, Google
+Drive, and a CHP account. That's
+literally it. And here is how it works.
+You offer a simply monthly package of
+social media posts to small businesses,
+something like 15 or 30 social media
+posts per month. And you design these
+posts with pre-built Canva templates
+that you lightly customize with the
+logo, the branding colors, and their
+fonts. Now, once the visuals are done,
+you drop them into Google Drive and
+you're already halfway done. Now, here
+is where the AI kicks in. ChachiPT will
+do all the thinking for you. It comes up
+with the topics, it writes the captions,
+and it helps you adjust the tone for
+each and every client that you work
+with. Now, if you want to make this even
+more powerful, you can build a custom
+GPT that remembers the client's brand
+voice and the past feedback that the
+client gave you. So, that means that the
+next time that you generate captions or
+ideas, the AI is already trained to
+avoid mistakes and match the style that
+this client wants. And that's how you
+save tons of time and eliminate
+unpredictable feedback. It's literally
+like having a full-time content
+strategist, a writer, and a brand
+manager without hiring anyone. Now, from
+the outside to the client, this feels
+like a custom service. But on the
+inside, on your end, it's like a
+product. Everything is templatized, and
+you don't even need to talk to clients
+every week or every month. You literally
+just onboard them once and from that
+point forward, you send them the post
+once a month. Now, clients are happy
+because they don't have to worry about
+the posts. And you're happy because it
+only takes a few hours to fulfill the
+service, and you still get paid $500 per
+month in return. And that's exactly what
+I help people with in my mentorship
+program. I will help you start a
+productized service business leveraging
+AI and scale it to $10,000 per month in
+just a couple of weeks. So, if that
+sounds interesting, check out the link
+in the description below to apply to
+work with me. All right, moving on to
+the second way to make $10,000 a month
+with AI, which is leveraging AI to
+promote affiliate offers. Now, affiliate
+marketing is one of the most beginner
+friendly online business models out
+there. You simply promote somebody
+else's product, and every time somebody
+buys through your link, you get paid a
+commission. Now the real challenge is
+getting traffic to your links. You can
+use AI to automate the entire
+promotional side of affiliate marketing.
+And here are three simple scalable ways
+to do it. Option number one is AI
+generated niche blocks. Now this one is
+perfect if you want something passive
+that builds over time. So the first step
+is to pick a niche. Let's say skincare,
+travel gear, or even personal finance.
+And then Chachip writes all the
+articles, the titles and even the
+product comparisons. And then you embed
+your affiliate links inside of the post.
+And then once the site starts ranking,
+you will get clicks and commissions
+without having to lift a finger. Now,
+this is a long-term play, but it can
+stack up fast over time once you have 10
+to 20 solid post that all rank for these
+long-term keywords. All right. Now,
+option number two to leverage AI for
+affiliate marketing is AI created lead
+magnets and funnels. So, let's say
+you're promoting an online course, a
+software tool, or even an Amazon
+product. You can then have Chachi PT
+create a lead magnet like a checklist, a
+guide or a mini ebook that solves a
+problem related to the product that
+you're promoting. And then you pair that
+with a simple landing page and a few
+emails to follow up with. Now, the
+entire funnel from opt-in page to thank
+you page to the email copy can be
+written by AI. You don't need to be a
+designer or a copywriter. You just need
+a good offer and a clear delivery. And
+this turns affiliate marketing into a
+system instead of just a random link in
+your bio. Now, the third way to leverage
+AI for affiliate marketing is AIdriven
+email campaigns. If you already have an
+audience or you're building one, this is
+a killer move. Let's say you have a
+niche newsletter or you're growing a
+list from lead magnets, you can ask
+Chachi PT to write the entire 5 to seven
+part email sequence that educates your
+audience and softly promotes your
+affiliate offer. So, each one of these
+emails builds trust, tells a story, and
+then it can casually drop your link when
+the timing is right. Now, the cool thing
+here is that once the sequence is set
+up, it runs automatically. And every
+time a new subscriber joins your list,
+they will go through the funnel and get
+exposed to your offer. So whether you
+want to write blog content, build a
+funnel, or automate email follow-ups, AI
+gives you a way to start affiliate
+marketing without guessing, without
+having to start from scratch, and
+without spending months building it all
+manually. All right, moving on to the
+third way to leverage AI to make $10,000
+per month, and that's by doing an AI
+chatbot setup for small businesses. Now,
+this one here is a gold mine because it
+feels like high-tech to the business
+owner, but it's actually ridiculously
+simple for you to set up. And I'll give
+you a few examples here. Let's say there
+is a local hairdresser or a beauty salon
+that gets a bunch of DMs on Instagram.
+People asking for pricing, availability,
+services, how to book, what hair types
+that they work with, all of that. Now,
+imagine that you step in and you offer
+to set up a chatbot using ManyHat that
+automatically answers all of those
+questions. Or even better, it guides
+them straight to the booking page,
+collects all their info, and follows up
+if they don't complete the appointment.
+Now, that right there is a gamecher for
+small businesses. And here is the best
+part. If you already have the templates
+from a previous build out for a client,
+this will take you less than 30 minutes
+to implement. The only thing that you
+have to do is swap out the names, make a
+few changes to the templates, and it's
+live. So, to you, this sounds very
+basic, but to the business owner, this
+is crazy. I mean, it's like having their
+own 24/7 receptionist that is always
+live and never makes any mistakes.
+Because you have to keep in mind that
+most of these business owners, they're
+used to juggling replies between
+clients, different messaging platforms,
+losing money left and right because
+they're not booking appointments. And
+now all of the sudden they have an
+automated system that saves them hours
+every day and brings in more revenue.
+And you're the one that's making that
+happen. That's why this is such an easy
+win because even though it takes you a
+small amount of time to implement, it
+delivers a huge return for the business
+owner. And that's also why it's easy to
+charge anywhere from $500 to even up to
+$3,000 for a setup fee and even offer a
+monthly retainer to keep on making
+updates to the chatbot and make sure it
+keeps running smoothly. And again, this
+is one of these services that feels
+custom to the client, but in reality on
+the back end, it's all built on
+templates. So, it's very much a
+productized service business. All right,
+moving on to number four, which is
+repurposing content with AI. Now, this
+one is a no-brainer, especially if you
+want a business that is fast to fulfill,
+easy to sell, and super valuable to
+creators and entrepreneurs. And here is
+how it works. You grab an original piece
+of content, let's say a 30-inute video
+from a podcast, and then you run it
+through tools like Opus Clips or Dcript
+to automatically generate clips. And
+then CHPT is going to write the
+captions, the hooks, the titles, and the
+call to actions. And optionally, you can
+also use something like Cap Cut to add
+automated captions or effects. Now, the
+AI literally handles everything. It
+finds the best clips to clip. It writes
+the attention grabbing headlines. It
+gives you five to 10 pieces of content
+from a single video. That's all done by
+AI. The only thing that you're really
+doing is reviewing the content, editing,
+and then sending it over to the clients.
+Now, here's the crazy part. This service
+is worth thousands of dollars per month
+to your clients. But once the service is
+dialed in and you have a system, it will
+literally only take you a couple of
+hours to create an entire month's worth
+of content. All right, so the fifth way
+to leverage AI to make $10,000 per month
+is by running an AI powered cold
+outreach agency. Now, this one is
+underrated, and I know this from
+personal experience because cold email
+and cold outreach is how I've personally
+booked over 10,000 sales calls for my
+own business. Now, I never sold this as
+a standalone service, but I've been
+using AI for cold outreach for years,
+and it's one of the most scalable and
+efficient ways to get booked
+appointments on your calendar for your
+business. And I use AI in three key
+areas for this process. Number one is
+writing the cold email copy. So instead
+of starting from scratch or having to
+figure out what to write yourself, we
+simply use AI to write the email copy
+for us. Now number two is in
+personalizing the message. And I'm not
+talking about just adding somebody's
+name. I mean full custom first lines,
+introductions, tailored emails. Like the
+amount of sequences that we have created
+and the amount of email copies that we
+have that are personalized line by line
+to the prospect is insane. And it's all
+done by AI, completely automated. And
+the best part, this can all be done in
+bulk, thousands of emails at a time
+without you actually having to go in and
+manually do anything yourself. And
+number three is sending everything out
+on autopilot. And this is actually
+really cool. Once you have the email
+copies and the personalized first lines,
+the only thing that you have to do is
+take all of these things, plug them into
+a system, and let AI run the system for
+you. It will literally figure out when
+to send the emails and which volumes to
+send the emails, how to avoid spam
+traps. It will do all of that completely
+for you. And that's literally the same
+system that I use to send tens of
+thousands of emails per day and to book
+20 to 30 sales appointments on my
+calendar every single day for my
+business. And even though I never sold
+the service myself, I have a friend with
+us. My friend Philipe and his business
+partner Michael, they have a cold email
+agency that brings in over $100,000 a
+month. And his team uses AI all the time
+to write the email copies, send them
+out, and overall just manage his
+business. All right. Now, you may be
+watching all of this and you may say,
+"All right, Frederick, that sounds
+great, but where do I start?" Well, that
+is literally what I help people with
+inside of my mentorship program. I show
+beginners how to leverage AI to build a
+simple, scalable system that makes you
+$5 to $10,000 per month. Even if you're
+starting from scratch without running
+ads, without complicated funnels, and
+even if you have no experience, we keep
+it lean. We keep it systemized. And
+everything is built to run off tools
+that you already have like Chachet, a
+Canva account, and a free Google Drive
+account. So, if you want my help to
+start a business like this and to scale
+to $5,000 per month in the next few
+weeks, click the link in the description
+below to apply to work with me. And with
+that being said, I hope this video found
+you well, and I'll see you in the next
+one.

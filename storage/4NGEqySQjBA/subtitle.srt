@@ -1,0 +1,851 @@
+1
+00:00:00,080 --> 00:00:03,840
+We launched 36 hours ago. 68,000 went so
+
+2
+00:00:03,840 --> 00:00:06,319
+viral it made like I think like 150k in
+
+3
+00:00:06,319 --> 00:00:08,000
+a week or something. It's the most money
+
+4
+00:00:08,000 --> 00:00:10,559
+ever made. We made almost 5k in the past
+
+5
+00:00:10,559 --> 00:00:12,960
+24 hours. If making money from indie
+
+6
+00:00:12,960 --> 00:00:14,960
+hacking is so easy, why aren't all
+
+7
+00:00:14,960 --> 00:00:17,359
+software engineers doing this? In over
+
+8
+00:00:17,359 --> 00:00:19,680
+13 years of coding, I met dozens of
+
+9
+00:00:19,680 --> 00:00:21,240
+software engineers who became
+
+10
+00:00:21,240 --> 00:00:24,080
+millionaires. But over that time, I met
+
+11
+00:00:24,080 --> 00:00:26,480
+only one developer who made serious
+
+12
+00:00:26,480 --> 00:00:28,960
+money from indie hacking. Give me a few
+
+13
+00:00:28,960 --> 00:00:31,279
+minutes and I will show you why most
+
+14
+00:00:31,279 --> 00:00:32,880
+software engineers never become
+
+15
+00:00:32,880 --> 00:00:34,880
+entrepreneurs and what the best indie
+
+16
+00:00:34,880 --> 00:00:36,719
+hackers do to launch successful
+
+17
+00:00:36,719 --> 00:00:39,280
+startups. To start, let me show you why
+
+18
+00:00:39,280 --> 00:00:41,200
+developers choose indie hacking over
+
+19
+00:00:41,200 --> 00:00:43,760
+tech careers. First, let's talk about
+
+20
+00:00:43,760 --> 00:00:46,120
+the elephant in the room.
+
+21
+00:00:46,120 --> 00:00:48,640
+Layoffs. Tech layoffs rate the entire
+
+22
+00:00:48,640 --> 00:00:50,640
+industry in the past few years. Giants
+
+23
+00:00:50,640 --> 00:00:53,360
+like Google, Meta, and Amazon have shown
+
+24
+00:00:53,360 --> 00:00:55,760
+that even the most stable jobs aren't
+
+25
+00:00:55,760 --> 00:00:58,239
+immune. You can spend years climbing the
+
+26
+00:00:58,239 --> 00:01:00,239
+corporate ladder to see your job
+
+27
+00:01:00,239 --> 00:01:02,719
+disappear overnight. When everything was
+
+28
+00:01:02,719 --> 00:01:05,360
+about to get to normal, open AI released
+
+29
+00:01:05,360 --> 00:01:07,560
+chat GPT and it ruined coding for
+
+30
+00:01:07,560 --> 00:01:10,080
+everybody. On top of that, even as
+
+31
+00:01:10,080 --> 00:01:12,000
+inflation and unemployment rates
+
+32
+00:01:12,000 --> 00:01:14,640
+returned back to 2%, cost of living are
+
+33
+00:01:14,640 --> 00:01:16,960
+rising faster than salaries and even
+
+34
+00:01:16,960 --> 00:01:18,880
+software engineers working for the tech
+
+35
+00:01:18,880 --> 00:01:21,680
+giants feel financially squeezed. That's
+
+36
+00:01:21,680 --> 00:01:23,680
+why many of us started looking for
+
+37
+00:01:23,680 --> 00:01:26,240
+alternative ways to secure our future.
+
+38
+00:01:26,240 --> 00:01:28,560
+So what's the alternative? Welcome to
+
+39
+00:01:28,560 --> 00:01:31,159
+the world of indie
+
+40
+00:01:31,159 --> 00:01:34,079
+hacking. Take Peter Le's example. He
+
+41
+00:01:34,079 --> 00:01:36,240
+built multiple solo startups making
+
+42
+00:01:36,240 --> 00:01:38,320
+millions by creating products people
+
+43
+00:01:38,320 --> 00:01:41,439
+love without boss without meetings and
+
+44
+00:01:41,439 --> 00:01:44,079
+without worrying about the layoffs.
+
+45
+00:01:44,079 --> 00:01:46,479
+Another great example is Mark Lujon who
+
+46
+00:01:46,479 --> 00:01:48,240
+turned his passion for programming into
+
+47
+00:01:48,240 --> 00:01:50,960
+thriving businesses. and he did it all
+
+48
+00:01:50,960 --> 00:01:53,320
+while living in Bali and surfing every
+
+49
+00:01:53,320 --> 00:01:55,600
+day. The promise of India hacking is
+
+50
+00:01:55,600 --> 00:01:57,600
+compelling. Location independence,
+
+51
+00:01:57,600 --> 00:01:59,759
+creative freedom, and the potential to
+
+52
+00:01:59,759 --> 00:02:01,960
+make more money than any 9
+
+53
+00:02:01,960 --> 00:02:04,320
+to5. Instead of relying on someone
+
+54
+00:02:04,320 --> 00:02:06,799
+else's business decisions, indie hackers
+
+55
+00:02:06,799 --> 00:02:09,119
+control their own destiny. You will set
+
+56
+00:02:09,119 --> 00:02:10,800
+your own hours. You will pick up your
+
+57
+00:02:10,800 --> 00:02:13,280
+own projects. And you will take 100% of
+
+58
+00:02:13,280 --> 00:02:16,080
+the profit. But here is the catch. Can
+
+59
+00:02:16,080 --> 00:02:18,319
+you actually replicate their success?
+
+60
+00:02:18,319 --> 00:02:21,599
+Sure. Peter Levels made $150,000 in a
+
+61
+00:02:21,599 --> 00:02:24,319
+week from his AI startup and Mark Luvian
+
+62
+00:02:24,319 --> 00:02:27,680
+made over $1 million in one year. But
+
+63
+00:02:27,680 --> 00:02:29,840
+are these results even realistic for
+
+64
+00:02:29,840 --> 00:02:32,080
+most developers out there? Let me show
+
+65
+00:02:32,080 --> 00:02:34,800
+you the data. Marlon has a startup
+
+66
+00:02:34,800 --> 00:02:37,200
+called Shipfast. It is a Nex.js boiler
+
+67
+00:02:37,200 --> 00:02:38,879
+plate that is designed to speed up
+
+68
+00:02:38,879 --> 00:02:41,440
+development of tiny indie projects. It
+
+69
+00:02:41,440 --> 00:02:43,519
+contains all the puzzles every
+
+70
+00:02:43,519 --> 00:02:46,160
+successful startup needs like payments,
+
+71
+00:02:46,160 --> 00:02:48,239
+emails, or even landing pages. Every
+
+72
+00:02:48,239 --> 00:02:50,720
+Sheas user can connect their Stripe
+
+73
+00:02:50,720 --> 00:02:52,800
+account into the leaderboard and show
+
+74
+00:02:52,800 --> 00:02:55,120
+how much they make every single month. I
+
+75
+00:02:55,120 --> 00:02:56,720
+thought I could take a sneak peek into
+
+76
+00:02:56,720 --> 00:02:59,120
+this leaderboard to analyze how much and
+
+77
+00:02:59,120 --> 00:03:01,720
+hackers actually
+
+78
+00:03:01,720 --> 00:03:04,159
+make. To start, let me give you an
+
+79
+00:03:04,159 --> 00:03:07,200
+overview. Shipfest has about 7,000 users
+
+80
+00:03:07,200 --> 00:03:09,920
+and only 230 of them decided to publish
+
+81
+00:03:09,920 --> 00:03:11,840
+the revenue on the leaderboard. To be
+
+82
+00:03:11,840 --> 00:03:13,840
+fair, it is a tiny data set, but that's
+
+83
+00:03:13,840 --> 00:03:15,760
+all we have, so we are going to use it.
+
+84
+00:03:15,760 --> 00:03:18,000
+According to this leaderboard, only five
+
+85
+00:03:18,000 --> 00:03:21,200
+indie hackers made over $100,000 from
+
+86
+00:03:21,200 --> 00:03:22,760
+their
+
+87
+00:03:22,760 --> 00:03:25,200
+products. And three of those people are
+
+88
+00:03:25,200 --> 00:03:27,200
+really nailing it, making tens of
+
+89
+00:03:27,200 --> 00:03:30,400
+thousands per
+
+90
+00:03:30,680 --> 00:03:33,599
+month. Worth to mention that two of the
+
+91
+00:03:33,599 --> 00:03:35,280
+most successful makers are serial
+
+92
+00:03:35,280 --> 00:03:37,200
+entrepreneurs and they have two products
+
+93
+00:03:37,200 --> 00:03:39,480
+on the
+
+94
+00:03:39,480 --> 00:03:41,760
+leaderboard. But what does it even mean?
+
+95
+00:03:41,760 --> 00:03:44,000
+If we extrapolate this data to an entire
+
+96
+00:03:44,000 --> 00:03:46,400
+indie hacking scene, we will realize
+
+97
+00:03:46,400 --> 00:03:49,519
+that only 2% of makers make more than
+
+98
+00:03:49,519 --> 00:03:52,720
+$10,000 per month. It means you have a
+
+99
+00:03:52,720 --> 00:03:54,799
+higher chance of making $10,000 per
+
+100
+00:03:54,799 --> 00:03:56,480
+month from your job rather than from
+
+101
+00:03:56,480 --> 00:03:59,200
+indie hacking because about 5% of
+
+102
+00:03:59,200 --> 00:04:01,360
+software engineers worldwide make
+
+103
+00:04:01,360 --> 00:04:04,080
+$10,000 or more every single month. To
+
+104
+00:04:04,080 --> 00:04:06,400
+understand why the statistic is so grim,
+
+105
+00:04:06,400 --> 00:04:08,560
+let me show you the reality of indie
+
+106
+00:04:08,560 --> 00:04:10,239
+hacking.
+
+107
+00:04:10,239 --> 00:04:12,000
+The technical skills that made you a
+
+108
+00:04:12,000 --> 00:04:14,319
+rockol developer are less valuable when
+
+109
+00:04:14,319 --> 00:04:16,320
+it comes to indie hacking. When you step
+
+110
+00:04:16,320 --> 00:04:18,160
+into indie hacking, you quickly realize
+
+111
+00:04:18,160 --> 00:04:21,680
+that the coding is only 20% of your job.
+
+112
+00:04:21,680 --> 00:04:24,720
+What about the other 80%? Marketing,
+
+113
+00:04:24,720 --> 00:04:28,000
+sales, copywriting, customer support,
+
+114
+00:04:28,000 --> 00:04:30,400
+branding, and other skills that most
+
+115
+00:04:30,400 --> 00:04:33,199
+developers never had to learn. Imagine
+
+116
+00:04:33,199 --> 00:04:35,199
+you're an experienced fullstack
+
+117
+00:04:35,199 --> 00:04:37,840
+developer and you build an awesome SAS.
+
+118
+00:04:37,840 --> 00:04:39,600
+It's way better than the product of your
+
+119
+00:04:39,600 --> 00:04:43,919
+competition you lounge and
+
+120
+00:04:44,919 --> 00:04:47,120
+crickets. No one wants to use your
+
+121
+00:04:47,120 --> 00:04:50,040
+product. You are wondering what went
+
+122
+00:04:50,040 --> 00:04:53,280
+wrong. The problem is indie hacking
+
+123
+00:04:53,280 --> 00:04:55,199
+isn't about building products. It's
+
+124
+00:04:55,199 --> 00:04:57,759
+about selling them. Just look at the
+
+125
+00:04:57,759 --> 00:04:59,919
+most successful indie makers. People
+
+126
+00:04:59,919 --> 00:05:02,639
+like Peter Levers or Mark Levon. They
+
+127
+00:05:02,639 --> 00:05:04,960
+didn't just build great products. They
+
+128
+00:05:04,960 --> 00:05:07,039
+built powerful personal brands. They
+
+129
+00:05:07,039 --> 00:05:08,720
+have thousands of followers who trust
+
+130
+00:05:08,720 --> 00:05:11,039
+them, listen to them, and buy whatever
+
+131
+00:05:11,039 --> 00:05:13,840
+they make. And you know what? They have
+
+132
+00:05:13,840 --> 00:05:16,400
+very average coding skills. Their
+
+133
+00:05:16,400 --> 00:05:18,320
+ability to communicate, inspire, and
+
+134
+00:05:18,320 --> 00:05:20,160
+market themselves, that's the thing that
+
+135
+00:05:20,160 --> 00:05:22,880
+makes a difference. Most indie hackers
+
+136
+00:05:22,880 --> 00:05:26,080
+underestimate how crucial marketing is.
+
+137
+00:05:26,080 --> 00:05:27,919
+They assume great products sell
+
+138
+00:05:27,919 --> 00:05:30,560
+themselves, but that's not true. If you
+
+139
+00:05:30,560 --> 00:05:32,080
+don't know how to sell your products,
+
+140
+00:05:32,080 --> 00:05:33,840
+then indie hacking will ruin you
+
+141
+00:05:33,840 --> 00:05:36,080
+financially and emotionally. But this
+
+142
+00:05:36,080 --> 00:05:38,080
+brings us to another point which is sell
+
+143
+00:05:38,080 --> 00:05:41,000
+showers in the indie hacking gold
+
+144
+00:05:41,000 --> 00:05:43,360
+rush. Have you noticed something very
+
+145
+00:05:43,360 --> 00:05:45,199
+interesting about the most successful
+
+146
+00:05:45,199 --> 00:05:48,400
+indie hackers? They don't dig for gold.
+
+147
+00:05:48,400 --> 00:05:51,600
+They sell shovels. Think about it. Mark
+
+148
+00:05:51,600 --> 00:05:53,919
+isn't building random products. He's
+
+149
+00:05:53,919 --> 00:05:55,919
+selling tools and courses made for indie
+
+150
+00:05:55,919 --> 00:05:58,000
+hackers. He sells products that speed up
+
+151
+00:05:58,000 --> 00:05:59,759
+development workflow and courses
+
+152
+00:05:59,759 --> 00:06:02,160
+teaching you how to build tiny startups
+
+153
+00:06:02,160 --> 00:06:04,720
+without even knowing how to code. On the
+
+154
+00:06:04,720 --> 00:06:06,880
+other hand, Peter Levers built a nomad
+
+155
+00:06:06,880 --> 00:06:09,039
+list, a widely successful platform for
+
+156
+00:06:09,039 --> 00:06:11,039
+digital nomads, many of whom are
+
+157
+00:06:11,039 --> 00:06:13,280
+aspiring indie hackers themselves. And
+
+158
+00:06:13,280 --> 00:06:15,360
+he also proves that you don't need elite
+
+159
+00:06:15,360 --> 00:06:17,039
+coding skills to build profitable
+
+160
+00:06:17,039 --> 00:06:21,080
+products. But why the strategy even
+
+161
+00:06:21,080 --> 00:06:23,919
+work? According to a recent credit karma
+
+162
+00:06:23,919 --> 00:06:26,160
+study, almost half of millennials and
+
+163
+00:06:26,160 --> 00:06:30,000
+Gen Z are obsessed about becoming rich.
+
+164
+00:06:30,000 --> 00:06:34,319
+48% of Gen Z and 59% of millennials feel
+
+165
+00:06:34,319 --> 00:06:37,360
+financially left behind. It means our
+
+166
+00:06:37,360 --> 00:06:39,280
+generation is vulnerable to get rich
+
+167
+00:06:39,280 --> 00:06:41,440
+quick schemes such as crypto trading and
+
+168
+00:06:41,440 --> 00:06:43,840
+making Wi-Fi money. And indie hacking
+
+169
+00:06:43,840 --> 00:06:46,000
+promises exactly that, a shortcut to
+
+170
+00:06:46,000 --> 00:06:48,000
+financial freedom. But here is the
+
+171
+00:06:48,000 --> 00:06:51,120
+catch. In any gold rush, the people who
+
+172
+00:06:51,120 --> 00:06:53,600
+made the money aren't miners. They are
+
+173
+00:06:53,600 --> 00:06:56,400
+selling pigs, showers, and maps. The
+
+174
+00:06:56,400 --> 00:06:58,560
+same rules apply to indie hacking. If
+
+175
+00:06:58,560 --> 00:07:00,720
+you create content, tools, or courses
+
+176
+00:07:00,720 --> 00:07:02,479
+that will help other indie makers
+
+177
+00:07:02,479 --> 00:07:05,440
+succeed, you tap into the right market.
+
+178
+00:07:05,440 --> 00:07:07,360
+During the California gold rush,
+
+179
+00:07:07,360 --> 00:07:10,000
+thousands of prospectors traveled west
+
+180
+00:07:10,000 --> 00:07:12,160
+dreaming of striking and rich. But the
+
+181
+00:07:12,160 --> 00:07:14,319
+real fortunes were made by entrepreneurs
+
+182
+00:07:14,319 --> 00:07:17,039
+like Levy Strauss who sold durable jeans
+
+183
+00:07:17,039 --> 00:07:20,639
+to miners or Samuel Bran who sold picss
+
+184
+00:07:20,639 --> 00:07:23,280
+and shovels. They didn't chase for gold,
+
+185
+00:07:23,280 --> 00:07:26,080
+they sold dreams. So before you quit
+
+186
+00:07:26,080 --> 00:07:27,840
+your job to launch your own indie
+
+187
+00:07:27,840 --> 00:07:30,240
+startup, consider different path. Start
+
+188
+00:07:30,240 --> 00:07:33,199
+making content for other indie makers.
+
+189
+00:07:33,199 --> 00:07:35,680
+Build your audience and establish trust.
+
+190
+00:07:35,680 --> 00:07:37,840
+After a while, you will find out you can
+
+191
+00:07:37,840 --> 00:07:40,400
+successfully sell them almost anything
+
+192
+00:07:40,400 --> 00:07:42,880
+until you are selling them a tool that
+
+193
+00:07:42,880 --> 00:07:45,520
+becomes solution to their dreams. But
+
+194
+00:07:45,520 --> 00:07:46,880
+you need to understand one very
+
+195
+00:07:46,880 --> 00:07:48,800
+important thing first. The most
+
+196
+00:07:48,800 --> 00:07:51,199
+successful indie hackers aren't software
+
+197
+00:07:51,199 --> 00:07:53,919
+engineers. Indie hackers are one-man
+
+198
+00:07:53,919 --> 00:07:56,479
+show. They impersonate the entire
+
+199
+00:07:56,479 --> 00:07:59,440
+companies in a single person. That's why
+
+200
+00:07:59,440 --> 00:08:02,080
+99% of software engineers fail because
+
+201
+00:08:02,080 --> 00:08:04,240
+the technical knowledge is just the tip
+
+202
+00:08:04,240 --> 00:08:06,639
+of the iceberg. And it isn't enough to
+
+203
+00:08:06,639 --> 00:08:09,199
+build any successful business. For most
+
+204
+00:08:09,199 --> 00:08:11,360
+developers out there, mastering craft
+
+205
+00:08:11,360 --> 00:08:13,440
+and growing career can be far more
+
+206
+00:08:13,440 --> 00:08:16,160
+lucrative than chasing indie riches. And
+
+207
+00:08:16,160 --> 00:08:17,840
+that's why you should watch my next
+
+208
+00:08:17,840 --> 00:08:20,160
+video and I will teach you the strategy
+
+209
+00:08:20,160 --> 00:08:22,639
+that made me over 1.2 $.2 million from
+
+210
+00:08:22,639 --> 00:08:25,039
+my job as a software engineer. No side
+
+211
+00:08:25,039 --> 00:08:27,599
+hustles, no 80our work weeks, just
+
+212
+00:08:27,599 --> 00:08:30,160
+strategic career positioning. So, see
+
+213
+00:08:30,160 --> 00:08:32,720
+you there.

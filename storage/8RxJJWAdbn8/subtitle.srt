@@ -1,0 +1,1359 @@
+1
+00:00:00,080 --> 00:00:02,159
+to get to human level intelligence and
+
+2
+00:00:02,159 --> 00:00:03,760
+you're going to have you know within a
+
+3
+00:00:03,760 --> 00:00:06,400
+few years two years I think for some
+
+4
+00:00:06,400 --> 00:00:10,639
+predictions u a country of geniuses in a
+
+5
+00:00:10,639 --> 00:00:14,400
+data center to quote uh someone who will
+
+6
+00:00:14,400 --> 00:00:17,440
+remain nameless I think it's nonsense
+
+7
+00:00:17,440 --> 00:00:19,680
+all right guys so I'm a bit late on this
+
+8
+00:00:19,680 --> 00:00:23,199
+but Yan Lakun Meta's chief AI scientist
+
+9
+00:00:23,199 --> 00:00:26,080
+basically just said he's done with LMS
+
+10
+00:00:26,080 --> 00:00:28,480
+he's ready to move on he thinks LLMs
+
+11
+00:00:28,480 --> 00:00:30,800
+alone will never get us to human level
+
+12
+00:00:30,800 --> 00:00:32,880
+intelligence. And anyone who says
+
+13
+00:00:32,880 --> 00:00:34,960
+otherwise, according to him, they're
+
+14
+00:00:34,960 --> 00:00:37,280
+delusional. So, today we're looking at
+
+15
+00:00:37,280 --> 00:00:39,520
+why he thinks that, what he believes
+
+16
+00:00:39,520 --> 00:00:41,840
+comes after LLM's, something he's
+
+17
+00:00:41,840 --> 00:00:43,680
+already working on, by the way, and
+
+18
+00:00:43,680 --> 00:00:45,680
+whether or not he might actually be
+
+19
+00:00:45,680 --> 00:00:48,960
+right. So, yeah, a lot to unpack here.
+
+20
+00:00:48,960 --> 00:00:51,120
+Let's get into the first clip. This was
+
+21
+00:00:51,120 --> 00:00:52,960
+actually the opening question of the
+
+22
+00:00:52,960 --> 00:00:55,280
+interview where he was asked, "What has
+
+23
+00:00:55,280 --> 00:00:57,680
+been the most exciting AI development in
+
+24
+00:00:57,680 --> 00:01:00,399
+the past year?" uh too many to count.
+
+25
+00:01:00,399 --> 00:01:02,480
+But I tell you one thing which may
+
+26
+00:01:02,480 --> 00:01:06,320
+surprise a few of you. Um I'm not so
+
+27
+00:01:06,320 --> 00:01:08,920
+interested in LM
+
+28
+00:01:08,920 --> 00:01:12,159
+anymore. You know the kind of the last
+
+29
+00:01:12,159 --> 00:01:14,479
+thing they are in the hands of you know
+
+30
+00:01:14,479 --> 00:01:16,479
+industry product people kind of you know
+
+31
+00:01:16,479 --> 00:01:20,799
+improving at the margin uh trying to get
+
+32
+00:01:20,799 --> 00:01:22,439
+you know more data more compute
+
+33
+00:01:22,439 --> 00:01:25,600
+generating synthetic data. Um, I think
+
+34
+00:01:25,600 --> 00:01:28,799
+there are more interesting questions in
+
+35
+00:01:28,799 --> 00:01:31,439
+uh four four things. How do you get
+
+36
+00:01:31,439 --> 00:01:32,799
+machines to understand the physical
+
+37
+00:01:32,799 --> 00:01:35,280
+world? And Jensen talked about this this
+
+38
+00:01:35,280 --> 00:01:37,439
+morning in this keynote. How do you get
+
+39
+00:01:37,439 --> 00:01:39,360
+get them to have persistent memory,
+
+40
+00:01:39,360 --> 00:01:41,840
+which not too many people talk about and
+
+41
+00:01:41,840 --> 00:01:43,759
+then the last two are how do you get
+
+42
+00:01:43,759 --> 00:01:45,680
+them to reason and plan? And there is
+
+43
+00:01:45,680 --> 00:01:47,280
+some effort of course to get you know
+
+44
+00:01:47,280 --> 00:01:49,920
+LLMs to reason but in my opinion it's a
+
+45
+00:01:49,920 --> 00:01:54,479
+very kind of simplistic way of viewing
+
+46
+00:01:54,479 --> 00:01:56,560
+um viewing reasoning. I think there are
+
+47
+00:01:56,560 --> 00:01:58,880
+probably kind of more you know better
+
+48
+00:01:58,880 --> 00:02:01,920
+way of of doing this. So um so I'm
+
+49
+00:02:01,920 --> 00:02:04,479
+excited about things that a lot of
+
+50
+00:02:04,479 --> 00:02:06,240
+people in this community in the tech
+
+51
+00:02:06,240 --> 00:02:08,399
+community might get excited about five
+
+52
+00:02:08,399 --> 00:02:12,560
+years from now. Um, but right now
+
+53
+00:02:12,560 --> 00:02:14,160
+doesn't look so exciting because it's
+
+54
+00:02:14,160 --> 00:02:17,440
+some obscure academic paper. So he's no
+
+55
+00:02:17,440 --> 00:02:19,440
+longer interested in large language
+
+56
+00:02:19,440 --> 00:02:21,760
+models and he's now focusing on four
+
+57
+00:02:21,760 --> 00:02:24,160
+things. Getting AI to understand the
+
+58
+00:02:24,160 --> 00:02:26,319
+physical world, giving it persistent
+
+59
+00:02:26,319 --> 00:02:29,200
+memory, and teaching it to actually plan
+
+60
+00:02:29,200 --> 00:02:31,599
+and reason? Now you might be thinking,
+
+61
+00:02:31,599 --> 00:02:34,480
+don't LM already do this? Like we
+
+62
+00:02:34,480 --> 00:02:36,400
+already have reasoning models and
+
+63
+00:02:36,400 --> 00:02:39,200
+multimodal models? I mean these models
+
+64
+00:02:39,200 --> 00:02:41,519
+can definitely reason to an extent. They
+
+65
+00:02:41,519 --> 00:02:44,480
+can also generate images and videos and
+
+66
+00:02:44,480 --> 00:02:46,879
+understand images and videos which means
+
+67
+00:02:46,879 --> 00:02:48,480
+they have to at least have a general
+
+68
+00:02:48,480 --> 00:02:51,040
+understanding of physics right and how
+
+69
+00:02:51,040 --> 00:02:53,120
+the laws of physics affect how objects
+
+70
+00:02:53,120 --> 00:02:55,200
+in the scene move and interact with each
+
+71
+00:02:55,200 --> 00:02:57,120
+other. So as we're going to see in this
+
+72
+00:02:57,120 --> 00:02:59,840
+next clip the interviewer asks him if
+
+73
+00:02:59,840 --> 00:03:03,120
+not LMS then what? This is where Yan Lun
+
+74
+00:03:03,120 --> 00:03:05,120
+briefly talks about what he believes
+
+75
+00:03:05,120 --> 00:03:07,599
+will be the next phase in AI world
+
+76
+00:03:07,599 --> 00:03:09,760
+models. Take a look. But if it's not an
+
+77
+00:03:09,760 --> 00:03:11,599
+LLM that's reasoning about the physical
+
+78
+00:03:11,599 --> 00:03:14,000
+world and having persistent memory and
+
+79
+00:03:14,000 --> 00:03:15,360
+planning, what is it? What is the
+
+80
+00:03:15,360 --> 00:03:18,000
+underlying model going to be? Um, so a
+
+81
+00:03:18,000 --> 00:03:19,120
+lot of people are working on world
+
+82
+00:03:19,120 --> 00:03:21,280
+models, right? So what is a world model?
+
+83
+00:03:21,280 --> 00:03:23,760
+World model is uh we all have world
+
+84
+00:03:23,760 --> 00:03:25,920
+models in our in our mind. Uh this is
+
+85
+00:03:25,920 --> 00:03:29,200
+what allows us to um kind of you know
+
+86
+00:03:29,200 --> 00:03:32,000
+manipulate thoughts essentially. So, you
+
+87
+00:03:32,000 --> 00:03:34,319
+know, we have a model of the of the
+
+88
+00:03:34,319 --> 00:03:36,159
+current world. You you know that if I if
+
+89
+00:03:36,159 --> 00:03:38,879
+I push on this on this bottle here from
+
+90
+00:03:38,879 --> 00:03:40,159
+the top, it's probably going to flip,
+
+91
+00:03:40,159 --> 00:03:41,840
+but if I push on it at the bottom, it's
+
+92
+00:03:41,840 --> 00:03:44,879
+it's going to slide. Um, and you know,
+
+93
+00:03:44,879 --> 00:03:46,879
+if I press on it too hard, it's might
+
+94
+00:03:46,879 --> 00:03:50,480
+pop. So, we have models of the physical
+
+95
+00:03:50,480 --> 00:03:52,640
+world that we acquire in the first few
+
+96
+00:03:52,640 --> 00:03:54,239
+months of life. And that's what allows
+
+97
+00:03:54,239 --> 00:03:55,920
+us to deal with the real world. And it's
+
+98
+00:03:55,920 --> 00:03:57,280
+much more difficult to deal with the
+
+99
+00:03:57,280 --> 00:03:59,439
+real world than to deal with language.
+
+100
+00:03:59,439 --> 00:04:01,200
+And so the the type of architectures
+
+101
+00:04:01,200 --> 00:04:04,000
+that I think we need for systems that
+
+102
+00:04:04,000 --> 00:04:06,000
+really can deal with the real world is
+
+103
+00:04:06,000 --> 00:04:07,280
+completely different from the ones that
+
+104
+00:04:07,280 --> 00:04:09,360
+we deal with at the moment. So what
+
+105
+00:04:09,360 --> 00:04:12,159
+exactly are these world models and what
+
+106
+00:04:12,159 --> 00:04:15,200
+makes them so different to LM? Well, Lun
+
+107
+00:04:15,200 --> 00:04:16,799
+believes there's a fundamental
+
+108
+00:04:16,799 --> 00:04:19,040
+difference between the way LLM's reason
+
+109
+00:04:19,040 --> 00:04:21,840
+and the way humans reason and that that
+
+110
+00:04:21,840 --> 00:04:24,000
+difference comes from our ability to
+
+111
+00:04:24,000 --> 00:04:26,400
+think in latent space. You know, when
+
+112
+00:04:26,400 --> 00:04:28,320
+when we reason, when we think, we do
+
+113
+00:04:28,320 --> 00:04:30,759
+this in some sort of abstract mental
+
+114
+00:04:30,759 --> 00:04:32,960
+mental state that has nothing to do with
+
+115
+00:04:32,960 --> 00:04:34,479
+language. You don't like kicking the
+
+116
+00:04:34,479 --> 00:04:35,919
+tokens out. You want to be reasoning in
+
+117
+00:04:35,919 --> 00:04:38,479
+your um latent space and not abstract
+
+118
+00:04:38,479 --> 00:04:40,160
+space, right? I mean, if I if I tell
+
+119
+00:04:40,160 --> 00:04:42,240
+you, you know, imagine a cube floating
+
+120
+00:04:42,240 --> 00:04:44,479
+in front of you and now rotate that cube
+
+121
+00:04:44,479 --> 00:04:47,120
+by 90 degrees around a vertical axis.
+
+122
+00:04:47,120 --> 00:04:49,040
+Okay, you can do this mentally. It has
+
+123
+00:04:49,040 --> 00:04:51,680
+nothing to do with language. Um, you
+
+124
+00:04:51,680 --> 00:04:53,759
+know, a cat could do this. uh we can't
+
+125
+00:04:53,759 --> 00:04:55,680
+specify the problem to a cat obviously
+
+126
+00:04:55,680 --> 00:04:57,840
+through language but you know cats do
+
+127
+00:04:57,840 --> 00:04:59,040
+things that are much more complex than
+
+128
+00:04:59,040 --> 00:05:01,199
+this when they plan like a you know some
+
+129
+00:05:01,199 --> 00:05:02,560
+trajectories to jump on a piece of
+
+130
+00:05:02,560 --> 00:05:04,320
+furniture right they they do things that
+
+131
+00:05:04,320 --> 00:05:06,720
+are much more complex than that and um
+
+132
+00:05:06,720 --> 00:05:08,960
+that is not related to language it's
+
+133
+00:05:08,960 --> 00:05:11,039
+certainly not done in so you know token
+
+134
+00:05:11,039 --> 00:05:12,960
+space which would be kind of actions
+
+135
+00:05:12,960 --> 00:05:14,800
+it's done in sort of abstract mental
+
+136
+00:05:14,800 --> 00:05:17,360
+space so that's uh that's kind of the
+
+137
+00:05:17,360 --> 00:05:20,639
+challenge of of the next few years um
+
+138
+00:05:20,639 --> 00:05:22,479
+which is to figure out new architectures
+
+139
+00:05:22,479 --> 00:05:23,919
+that allow this type of of things.
+
+140
+00:05:23,919 --> 00:05:25,600
+That's what I've been working on for the
+
+141
+00:05:25,600 --> 00:05:27,520
+last. So, so is there a new model we
+
+142
+00:05:27,520 --> 00:05:29,199
+should be expecting that allows us to do
+
+143
+00:05:29,199 --> 00:05:31,280
+reasoning in this abstract space? Um,
+
+144
+00:05:31,280 --> 00:05:34,320
+it's called we call it Japa uh or Japa
+
+145
+00:05:34,320 --> 00:05:37,840
+world models and we've you know um my my
+
+146
+00:05:37,840 --> 00:05:39,440
+colleagues and I have kind of put out a
+
+147
+00:05:39,440 --> 00:05:41,680
+bunch of uh papers on this kind of you
+
+148
+00:05:41,680 --> 00:05:43,520
+know first steps towards towards this
+
+149
+00:05:43,520 --> 00:05:45,039
+over the last few years. So, jetpack
+
+150
+00:05:45,039 --> 00:05:46,639
+means jointing predictive architecture.
+
+151
+00:05:46,639 --> 00:05:49,360
+This is those world models that learn
+
+152
+00:05:49,360 --> 00:05:51,039
+abstract representations and are capable
+
+153
+00:05:51,039 --> 00:05:52,160
+of sort of manipulating those
+
+154
+00:05:52,160 --> 00:05:54,800
+representation uh and and and perhaps
+
+155
+00:05:54,800 --> 00:05:56,479
+reason and produce sequences of actions
+
+156
+00:05:56,479 --> 00:05:58,960
+to you know arrive at a particular goal.
+
+157
+00:05:58,960 --> 00:06:01,600
+I I think that's the that's the future.
+
+158
+00:06:01,600 --> 00:06:03,280
+I wrote a long paper about this that
+
+159
+00:06:03,280 --> 00:06:06,160
+explains uh how this might work about
+
+160
+00:06:06,160 --> 00:06:08,560
+about three years ago. So this is
+
+161
+00:06:08,560 --> 00:06:11,039
+honestly a great point. We don't always
+
+162
+00:06:11,039 --> 00:06:13,120
+think in words. I mean, as he was
+
+163
+00:06:13,120 --> 00:06:14,880
+saying, a cat doesn't understand
+
+164
+00:06:14,880 --> 00:06:16,960
+language, at least not anywhere near the
+
+165
+00:06:16,960 --> 00:06:19,360
+level we do. And yet, it can still plan
+
+166
+00:06:19,360 --> 00:06:21,919
+and carry out highly complex movements.
+
+167
+00:06:21,919 --> 00:06:24,000
+Like, your cat knows that if it jumps
+
+168
+00:06:24,000 --> 00:06:25,840
+from the couch to the shelf that it has
+
+169
+00:06:25,840 --> 00:06:28,319
+to account for distance, momentum,
+
+170
+00:06:28,319 --> 00:06:31,280
+potential obstacles, gravity, all these
+
+171
+00:06:31,280 --> 00:06:33,120
+things that it doesn't even have words
+
+172
+00:06:33,120 --> 00:06:35,520
+for. And yet, it can do this because it
+
+173
+00:06:35,520 --> 00:06:37,680
+has a mental model of the world. Humans
+
+174
+00:06:37,680 --> 00:06:39,680
+do this, too. We don't consciously think
+
+175
+00:06:39,680 --> 00:06:41,759
+about the laws of physics every day, but
+
+176
+00:06:41,759 --> 00:06:44,160
+we still catch a ball, pour coffee,
+
+177
+00:06:44,160 --> 00:06:46,639
+navigate a crowded room. We reason in
+
+178
+00:06:46,639 --> 00:06:50,800
+images, memories, instincts, sensations,
+
+179
+00:06:50,800 --> 00:06:53,440
+even internal simulations, not just
+
+180
+00:06:53,440 --> 00:06:55,600
+words. I mean, if you think about it,
+
+181
+00:06:55,600 --> 00:06:58,000
+humans are the original omnimodal
+
+182
+00:06:58,000 --> 00:07:00,880
+models. So, yeah, Lun's right in a
+
+183
+00:07:00,880 --> 00:07:02,880
+sense. We do need something more than
+
+184
+00:07:02,880 --> 00:07:04,800
+just LMS to replicate the full
+
+185
+00:07:04,800 --> 00:07:06,960
+complexity of the human mind. But at the
+
+186
+00:07:06,960 --> 00:07:09,759
+same time, LLMs aren't useless. They've
+
+187
+00:07:09,759 --> 00:07:12,000
+gotten us incredibly far, incredibly
+
+188
+00:07:12,000 --> 00:07:14,240
+fast, and they're still evolving. The
+
+189
+00:07:14,240 --> 00:07:16,880
+real question is, are they enough to get
+
+190
+00:07:16,880 --> 00:07:19,440
+us to AGI, or do we need something
+
+191
+00:07:19,440 --> 00:07:21,840
+entirely different? In this next clip,
+
+192
+00:07:21,840 --> 00:07:23,759
+Lun makes it clear where he stands on
+
+193
+00:07:23,759 --> 00:07:25,919
+that. Yeah. Yeah. We I don't like the
+
+194
+00:07:25,919 --> 00:07:28,800
+term AGI because uh you know, people use
+
+195
+00:07:28,800 --> 00:07:31,120
+the term to designate systems that have
+
+196
+00:07:31,120 --> 00:07:34,080
+human level intelligence. And the sad
+
+197
+00:07:34,080 --> 00:07:35,520
+thing is that human intelligence is
+
+198
+00:07:35,520 --> 00:07:37,680
+super specialized. So calling this
+
+199
+00:07:37,680 --> 00:07:40,800
+general I think is a is a misnomer. Um
+
+200
+00:07:40,800 --> 00:07:43,039
+so I prefer the phrase AMI that we
+
+201
+00:07:43,039 --> 00:07:44,880
+pronounce AMI that means advanced
+
+202
+00:07:44,880 --> 00:07:46,599
+machine intelligence. Okay, it's just
+
+203
+00:07:46,599 --> 00:07:50,639
+vocabulary. Um I think the this concept
+
+204
+00:07:50,639 --> 00:07:52,800
+that I'm I'm describing of systems that
+
+205
+00:07:52,800 --> 00:07:56,000
+you know can learn uh abstract mental
+
+206
+00:07:56,000 --> 00:07:57,360
+models of the world and use them for
+
+207
+00:07:57,360 --> 00:07:59,280
+reasoning and planning. I think we're
+
+208
+00:07:59,280 --> 00:08:01,039
+probably going to have a good handle on
+
+209
+00:08:01,039 --> 00:08:02,800
+getting this to work at least at a small
+
+210
+00:08:02,800 --> 00:08:04,879
+scale within three years, three to five
+
+211
+00:08:04,879 --> 00:08:06,800
+years and then it's going to be a matter
+
+212
+00:08:06,800 --> 00:08:10,080
+of you know scaling them up etc. Um
+
+213
+00:08:10,080 --> 00:08:12,479
+until we get to human level AI. Now
+
+214
+00:08:12,479 --> 00:08:15,440
+here's the thing historically in AI
+
+215
+00:08:15,440 --> 00:08:17,680
+um there's generation after generation
+
+216
+00:08:17,680 --> 00:08:20,639
+of AI researchers who have discovered a
+
+217
+00:08:20,639 --> 00:08:23,360
+new paradigm and have claimed that's it
+
+218
+00:08:23,360 --> 00:08:24,879
+within 10 years we're going to have or
+
+219
+00:08:24,879 --> 00:08:26,720
+five years or whatever. Uh we're going
+
+220
+00:08:26,720 --> 00:08:28,160
+to have human level intelligence. we'll
+
+221
+00:08:28,160 --> 00:08:29,280
+have machines that are smarter than
+
+222
+00:08:29,280 --> 00:08:31,759
+humans in in all domains and that's been
+
+223
+00:08:31,759 --> 00:08:34,320
+the case for 70 years. Um and it's been
+
+224
+00:08:34,320 --> 00:08:35,919
+those you know those waves every 10
+
+225
+00:08:35,919 --> 00:08:38,800
+years or so. Um the current wave is also
+
+226
+00:08:38,800 --> 00:08:41,039
+wrong. So the idea that you know you
+
+227
+00:08:41,039 --> 00:08:44,080
+just need to scale scale up LLMs or have
+
+228
+00:08:44,080 --> 00:08:45,680
+them generate you know thousands of
+
+229
+00:08:45,680 --> 00:08:47,200
+sequence of tokens and select the good
+
+230
+00:08:47,200 --> 00:08:49,440
+ones to get to human level intelligence
+
+231
+00:08:49,440 --> 00:08:50,959
+and you're going to have you know within
+
+232
+00:08:50,959 --> 00:08:53,839
+a few years two years I think for some
+
+233
+00:08:53,839 --> 00:08:58,000
+predictions u a country of geniuses in a
+
+234
+00:08:58,000 --> 00:09:01,839
+data center to quote uh someone who will
+
+235
+00:09:01,839 --> 00:09:04,279
+remain nameless I think it's
+
+236
+00:09:04,279 --> 00:09:07,200
+nonsense it's complete nonsense I mean
+
+237
+00:09:07,200 --> 00:09:09,600
+sure there are going to
+
+238
+00:09:09,600 --> 00:09:12,320
+a lot of applications for which you know
+
+239
+00:09:12,320 --> 00:09:15,040
+systems in the near future are going to
+
+240
+00:09:15,040 --> 00:09:17,920
+be you know PhD level if you want but in
+
+241
+00:09:17,920 --> 00:09:20,480
+terms of you know overall uh
+
+242
+00:09:20,480 --> 00:09:22,160
+intelligence no we're still very far
+
+243
+00:09:22,160 --> 00:09:23,920
+from it I mean you know when I say very
+
+244
+00:09:23,920 --> 00:09:25,839
+far it might happen within a decade or
+
+245
+00:09:25,839 --> 00:09:29,040
+so so it's not that far so he believes
+
+246
+00:09:29,040 --> 00:09:32,720
+we may achieve AGI or as he calls it AMI
+
+247
+00:09:32,720 --> 00:09:34,880
+advanced machine intelligence within the
+
+248
+00:09:34,880 --> 00:09:37,600
+next decade and he thinks it won't come
+
+249
+00:09:37,600 --> 00:09:40,480
+from LMS but from a new paradigm, world
+
+250
+00:09:40,480 --> 00:09:42,720
+models, which he expects to emerge in
+
+251
+00:09:42,720 --> 00:09:44,959
+the next 3 to 5 years. These are world
+
+252
+00:09:44,959 --> 00:09:46,880
+models that can essentially think in
+
+253
+00:09:46,880 --> 00:09:49,120
+latent space. They won't just process
+
+254
+00:09:49,120 --> 00:09:51,360
+words. They'll need to actually see,
+
+255
+00:09:51,360 --> 00:09:54,320
+hear, remember, and reason over time,
+
+256
+00:09:54,320 --> 00:09:57,600
+just like animals and like humans. Now,
+
+257
+00:09:57,600 --> 00:09:59,519
+this also means these models will have
+
+258
+00:09:59,519 --> 00:10:02,080
+to be trained on everything, text,
+
+259
+00:10:02,080 --> 00:10:05,440
+images, video, audio, literally every
+
+260
+00:10:05,440 --> 00:10:07,440
+modality possible to give them a
+
+261
+00:10:07,440 --> 00:10:09,519
+well-rounded sense of the world. And
+
+262
+00:10:09,519 --> 00:10:11,200
+while it might feel like we're already
+
+263
+00:10:11,200 --> 00:10:13,200
+doing that, I mean, we keep hearing
+
+264
+00:10:13,200 --> 00:10:14,720
+about how companies are running out of
+
+265
+00:10:14,720 --> 00:10:16,480
+data, how the internet's already been
+
+266
+00:10:16,480 --> 00:10:18,959
+scraped to the bone, but the truth is
+
+267
+00:10:18,959 --> 00:10:21,120
+the amount of data you were trained on,
+
+268
+00:10:21,120 --> 00:10:23,760
+just living life as a human being, still
+
+269
+00:10:23,760 --> 00:10:26,240
+far exceeds what any AI model can
+
+270
+00:10:26,240 --> 00:10:28,399
+feasibly be exposed to. In this next
+
+271
+00:10:28,399 --> 00:10:31,279
+clip, Lun explains just how big that gap
+
+272
+00:10:31,279 --> 00:10:34,079
+really is and the unbelievable costs
+
+273
+00:10:34,079 --> 00:10:35,760
+that will come with trying to shorten
+
+274
+00:10:35,760 --> 00:10:38,640
+it. We think of language as kind of the
+
+275
+00:10:38,640 --> 00:10:41,519
+epitome of human uh capability, you
+
+276
+00:10:41,519 --> 00:10:43,360
+know, intellectual capabilities. But in
+
+277
+00:10:43,360 --> 00:10:45,399
+fact, language is simple because it's
+
+278
+00:10:45,399 --> 00:10:48,160
+discrete. And it's discreet because it's
+
+279
+00:10:48,160 --> 00:10:50,560
+a communication mechanism and it needs
+
+280
+00:10:50,560 --> 00:10:51,920
+to be discreet otherwise it wouldn't be
+
+281
+00:10:51,920 --> 00:10:53,839
+noise resistant. You wouldn't be able to
+
+282
+00:10:53,839 --> 00:10:56,399
+understand what I'm saying right now.
+
+283
+00:10:56,399 --> 00:10:59,360
+And so it's simple for that reason. Uh
+
+284
+00:10:59,360 --> 00:11:00,800
+but the real world is just much more
+
+285
+00:11:00,800 --> 00:11:03,279
+complicated. like okay here's uh
+
+286
+00:11:03,279 --> 00:11:04,959
+something that you some of you may have
+
+287
+00:11:04,959 --> 00:11:07,920
+heard me say in the past uh current LLMs
+
+288
+00:11:07,920 --> 00:11:09,760
+are trained typically with something
+
+289
+00:11:09,760 --> 00:11:11,920
+like on the order of 30 trillion tokens
+
+290
+00:11:11,920 --> 00:11:14,079
+right tokens typically is about three
+
+291
+00:11:14,079 --> 00:11:17,360
+bytes so that's 0.9 10^ the 13 bytes
+
+292
+00:11:17,360 --> 00:11:20,200
+let's say 10^ the 14 bytes
+
+293
+00:11:20,200 --> 00:11:23,200
+um that would take any of us over
+
+294
+00:11:23,200 --> 00:11:24,880
+400,000 years to read through that
+
+295
+00:11:24,880 --> 00:11:27,120
+because that's kind of the totality of
+
+296
+00:11:27,120 --> 00:11:28,880
+all the text available on the internet
+
+297
+00:11:28,880 --> 00:11:33,160
+right Now, a the psychologists tell us
+
+298
+00:11:33,160 --> 00:11:36,560
+that a 4-year-old has been awake a total
+
+299
+00:11:36,560 --> 00:11:38,120
+of 16,000
+
+300
+00:11:38,120 --> 00:11:40,720
+hours, and we have about 2 megabytes
+
+301
+00:11:40,720 --> 00:11:42,399
+going to our visual cortex through our
+
+302
+00:11:42,399 --> 00:11:44,279
+optic nerve.
+
+303
+00:11:44,279 --> 00:11:48,279
+Um, every second, 2 megabytes per second
+
+304
+00:11:48,279 --> 00:11:51,920
+roughly. Multiply this by 16,000 hours
+
+305
+00:11:51,920 --> 00:11:55,279
+times 3600, it's about 10^ the 14 bytes.
+
+306
+00:11:55,279 --> 00:11:58,399
+In four years through vision,
+
+307
+00:11:58,399 --> 00:12:02,959
+you see as much data as text that would
+
+308
+00:12:02,959 --> 00:12:05,360
+take you 400,000 years to read. I mean,
+
+309
+00:12:05,360 --> 00:12:06,800
+that tells you we're never going to get
+
+310
+00:12:06,800 --> 00:12:09,920
+to AGI, whatever you mean by this, um,
+
+311
+00:12:09,920 --> 00:12:11,519
+by just training from text. It's just
+
+312
+00:12:11,519 --> 00:12:14,959
+not happening. So, yeah, whether or not
+
+313
+00:12:14,959 --> 00:12:17,600
+Lun ends up being right, he does make
+
+314
+00:12:17,600 --> 00:12:20,079
+some valid points. Personally, I think
+
+315
+00:12:20,079 --> 00:12:22,399
+LLMs are really only a piece of the
+
+316
+00:12:22,399 --> 00:12:24,480
+puzzle. They might not directly get us
+
+317
+00:12:24,480 --> 00:12:26,880
+to AGI, but they will at least get us
+
+318
+00:12:26,880 --> 00:12:29,760
+closer to it and fast. And honestly, we
+
+319
+00:12:29,760 --> 00:12:31,360
+haven't even scratched the surface of
+
+320
+00:12:31,360 --> 00:12:33,600
+what LLMs are capable of. There's still
+
+321
+00:12:33,600 --> 00:12:35,839
+a ton of untapped potential there. But
+
+322
+00:12:35,839 --> 00:12:38,240
+maybe Lun's right. Maybe the future
+
+323
+00:12:38,240 --> 00:12:40,880
+isn't just language models, but models
+
+324
+00:12:40,880 --> 00:12:42,880
+that can understand the world the way we
+
+325
+00:12:42,880 --> 00:12:44,959
+do, and that we should probably start
+
+326
+00:12:44,959 --> 00:12:47,040
+working on building them now. Let me
+
+327
+00:12:47,040 --> 00:12:48,320
+know what you guys think in the
+
+328
+00:12:48,320 --> 00:12:50,000
+comments, though. Do you think it's over
+
+329
+00:12:50,000 --> 00:12:52,880
+for LLMs? Are world models really next
+
+330
+00:12:52,880 --> 00:12:55,600
+up? Or is this just cope from someone
+
+331
+00:12:55,600 --> 00:12:57,920
+leading AI at a company that's falling
+
+332
+00:12:57,920 --> 00:13:00,079
+behind in the AI race? There's a lot of
+
+333
+00:13:00,079 --> 00:13:01,920
+ways to look at this, so I'm definitely
+
+334
+00:13:01,920 --> 00:13:03,519
+curious to hear your take. If you made
+
+335
+00:13:03,519 --> 00:13:05,360
+it this far, thank you so much for
+
+336
+00:13:05,360 --> 00:13:06,800
+watching. Make sure to hit that
+
+337
+00:13:06,800 --> 00:13:08,480
+subscribe button if you want to stay
+
+338
+00:13:08,480 --> 00:13:10,720
+uptodate on future AI news just like
+
+339
+00:13:10,720 --> 00:13:13,279
+this. And as always, I'll catch you in
+
+340
+00:13:13,279 --> 00:13:15,440
+the next

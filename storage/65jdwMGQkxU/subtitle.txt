@@ -1,0 +1,290 @@
+a lot of uh developers think that you
+know building like 500 little mini SAS
+micro SAS applications is uh going to
+make them a bunch of money and um the
+unfortunate reality is I think that's
+really not true um and and that's
+basically because you lack Focus um and
+focus is one of the most crucial
+elements in basically making anything
+big work and um if you look at the
+people who've done that basically
+they've usually had one thing that works
+out um and that one
+thing like makes you know most of their
+money and so I will say you know Indie
+hacking maybe it makes you better at
+building apps but it's not the thing
+that's going to like in it of itself the
+the the the idea of trying to create
+multiple income streams and stuff like
+that it's not the thing that's going to
+make you the amount of money that you
+think it
+is and I say this because I used to have
+that mindset as well for context I've
+run a development company a software
+development company for the past
+almost 3 years now two and a half three
+years um but before that I spent
+seven know may five years like just
+trying stuff loads of stuff part of the
+stuff that I tried at some point I
+thought Indie hacking was you know the
+way to go like just trying to build
+little micro applications and stuff like
+that um and I never really went through
+it because I realized that building
+little micro applications like it's a
+lot of work to build a lot of them and
+then the problem is promotion like
+people don't understand like building
+your product in it of itself does not
+just make you a business that's going to
+spit out money uh you need to promote
+people you need to distribute my company
+is not bigger because there are not
+enough humans on the planet that know
+about the the damn thing like it it
+cannot be bigger because people do not
+know about it and and and that is the
+same thing for whatever product you
+build and I think there's this thing
+which is like you know if if you build
+in public and if you have a Twitter
+audience and you make a product and it
+goes well
+like you see the guy the Indie hackers
+who are successful they have audiences
+that's the part that most people miss
+the success is not in making the
+application successes in distribution
+distribution is where you win and if you
+look at the guys on Twitter who do it
+that's what they have they have an
+audience they have somebody to pass it
+on to and they produce Little Indie
+applications that you know their
+followers can use and and it's it's a
+perfectly fine way to go about things
+but you you you cannot neglect the part
+about distribution
+Indie hacking that that part of it does
+not make you any money it's the
+marketing that does marketing 100% And
+and a lot of developers neglect that
+part I know this because when I started
+this development company I basically
+went into it thinking okay well you know
+I know how to do some engineering um why
+don't I help other people do this and
+and I'll have a business and I'll grow
+it and you know happy days and I'll I'll
+hit 100K a month and and you know and it
+it was very naive of course but the main
+thing that that I didn't realize was
+that I was stepping into a business game
+and fundamentally like engineering is
+such a small fraction of what I have to
+do and I didn't see that for a long time
+and distribution is a painful game to
+play especially because you have no idea
+how to do it when you're going to
+business for the first time and you have
+to play a losing game which is I have no
+idea how to do this probably nobody to
+help me pretty limited resources and I
+need to make money because otherwise I'm
+going under right and um you know it's
+it's a stressful situation that's what
+makes business hard it's not the
+physical actions that you know business
+isn't like a heavy rock that you have to
+lift it is it's the mental burden of of
+the uncertainty the risk all that stuff
+not knowing what the hell is next um and
+I you know and like you know I'm I'm
+making more money now than I have ever
+and I've made more in the past maybe six
+months or whatever than I have in the
+entirety of this business before and
+still I feel incredibly
+like pretty lost not not lost not I
+wouldn't say lost I have to write C but
+incompetent basically I just feel
+incompetent um it's it's confusing but
+anyway I think I'm going on a little bit
+of a tangent but my main point was still
+that
+like you need to focus it's only because
+I I I decided that I was going to focus
+on this one thing that I actually
+finally made it into something but I
+tried co-founding a ntech company I was
+there for about a year I tried doing
+some fre onut say you know I just I
+didn't stick to things and I thought you
+know oh I'm going to try and do all the
+things and and be here and be there be
+everywhere you know that doesn't it's
+it's extraordinarily hard when you have
+limited resources um and and so you have
+to like focus and pick on one thing um
+that's actually going to work and so if
+you if you want to make money from
+products as a developer then you know
+you need to figure out the one that has
+product Market fit Indie hacking can
+help you find product Market fit I
+suppose but you if it's s like it's it's
+going to make it's going to be a very
+painfully slow process cuz most of the
+time you build a little application
+nobody's going to use it you need the
+distribu the distributions the part that
+people forget they don't they don't they
+don't realize like you make an
+application there are not enough
+humans like you have to make something
+so extraordinary that one human tells
+like three or four
+others and and if you think about like
+how lazy distracted everything that
+normal people are people don't care
+about what you do right so the number of
+people who will tell other people about
+your product unless it's something
+unless it's something that makes their
+life so incredibly better right
+something so revolutionary there's like
+oh my God I didn't have this before I
+have this now I could never go back to
+not having it in that case you know I'm
+going to tell all my friends about it
+but if if that's not the
+case you you're not going to grow
+because people don't know about it
+fundamentally like you cannot you cannot
+make money from something that people
+don't use um yeah anyway I think I think
+I just I think this is such a big trap
+uh for so many developers especially
+like on Twitter uh Tech Twitter that
+kind of stuff you see so many people who
+build a bunch of stuff and they're
+trying to build building in public I
+think is really good um you know but
+just be aware that like you have to
+focus on one project if if some project
+starts to get traction you focus on that
+and build distribution and make it
+better and iterate again and again and
+again because the other the other part
+of things is like as well let's say you
+have five different projects and you're
+like a little oneman team if somebody
+else picks one of those projects that
+does well and they just focus on that
+and your attention is split between five
+others who's going to win the guy you
+know one guy will take you out of
+business on this one because he focused
+on this that another one will take this
+one another one like that that's how you
+know and then you your Jackall trades
+mat n mat and so they're the the five of
+the guys who are masters of something
+will put you out of business basically
+um yeah I think I think those thoughts
+are a little bit scattered
+but fundamentally just like people
+really struggle with that idea of of
+trying to stick to one thing because
+there's so much opportunity I think
+that's one of the worst things about
+like social media is that it over
+stimulates you with possibilities I
+speak from experience like I I I really
+limit the amount that I consume because
+as somebody who's ambitious as
+well M like there's so much going on
+there's so many people doing great ideas
+and great building great apps great
+things and if I look at them it becomes
+too many things that I'm like trying to
+see the reality is none of those things
+help me like you can build there are so
+many million dollar businesses 10
+million 100 million billion 10 billion
+100 billion businesses in so many
+different Industries there's no one
+that's better than the other it's just
+you have to stick to something for long
+enough and like it's it's really hard
+because you get flooded
+with the stimuli on what you could do
+why don't you do this business model why
+don't want inter this Hey listen there's
+actually this guy who's doing this and
+he's making all this money so it's just
+like yeah um so I get it I get like the
+that want to do a lot of things but the
+most progress I have ever made was when
+I decided to stick to one business and
+drop everything else and within that
+business the most progress I have ever
+made in this business that I have been
+running for the past two and a half
+years the most progress is when I pick
+to when I stick to one thing and I and I
+focus and that you know it just it helps
+me get to the next stage and even today
+I'm still struggling with it and I'm
+like okay how do I how do I get things
+off of my plate how do I focus how do I
+limit the number of things that I do
+fewer and fewer fewer fewer fewer things
+make my life
+simple um and focus on the right
+things Focus will take you so much
+further than just like pure heart work
+in my opinion anyway all right
+um uh if you haven't already do
+subscribe because apparently 85% of
+people or who watch my videos don't
+subscribe so that'd be nice
+um but yeah I'm headed to Lisbon today
+which is nice going to be there for a
+week just for family stuff and
+um yeah working a lot in about Outreach
+at the minute Outreach to like very
+highly personalized Outreach
+um basically just made some friends here
+in London
+and hopefully I have a bunch of meetings
+when I'm
+back that is pretty much my plan at the
+minute also a little bonus for anybody
+who's watched all the way to the end but
+turn out this little mag sa charger
+thing is such a great replacement for a
+phone stand so I just I I hooked it up
+on my computer my my camera's really
+dirty hold so I hooked it up on on on to
+my laptop here and I like I put the
+cable behind and I just I hung it and
+then I like my my my phone attaches to
+this thing and that works really well I
+have done the last I have recorded every
+single day for some 200 days something
+like that and um not once have I
+invested in any kit for for recording I
+just use this phone standand sometimes
+that I have of
+mine my God I can't be bothered to get
+it out um but this little Minds saave
+charger is brilliant it's really great
+great highly recommend if you if you
+like putting your phone in position like
+you can just you can hang this anywhere
+and attach your phone to it it's great

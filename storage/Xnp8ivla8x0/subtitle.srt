@@ -1,0 +1,1183 @@
+1
+00:00:00,320 --> 00:00:03,919
+So over the year 2023 and 2024, I was
+
+2
+00:00:03,919 --> 00:00:05,359
+trying to become like an indie hacker. I
+
+3
+00:00:05,359 --> 00:00:07,520
+wanted to build my own SAS product and I
+
+4
+00:00:07,520 --> 00:00:08,960
+actually built out a decent amount of
+
+5
+00:00:08,960 --> 00:00:10,719
+side projects and tried to like, you
+
+6
+00:00:10,719 --> 00:00:12,400
+know, market them on X, make videos
+
+7
+00:00:12,400 --> 00:00:14,639
+about them and try to get some users.
+
+8
+00:00:14,639 --> 00:00:16,080
+But overall, I don't think I've ever
+
+9
+00:00:16,080 --> 00:00:17,920
+found too much success with the indie
+
+10
+00:00:17,920 --> 00:00:19,920
+hacking. And I wanted to make a video to
+
+11
+00:00:19,920 --> 00:00:21,359
+kind of warn others that like, hey,
+
+12
+00:00:21,359 --> 00:00:22,800
+indie hacking is not something that you
+
+13
+00:00:22,800 --> 00:00:24,800
+just can easily do. A lot of people you
+
+14
+00:00:24,800 --> 00:00:27,279
+see online like Levels.io or Mark Lou
+
+15
+00:00:27,279 --> 00:00:28,880
+with his starter kit and they have like
+
+16
+00:00:28,880 --> 00:00:30,560
+tons of money that they're making or
+
+17
+00:00:30,560 --> 00:00:32,000
+just you're scrolling through this indie
+
+18
+00:00:32,000 --> 00:00:33,280
+hacker space and you see these people
+
+19
+00:00:33,280 --> 00:00:34,640
+making like hundreds of thousands of
+
+20
+00:00:34,640 --> 00:00:36,960
+dollars like from their application
+
+21
+00:00:36,960 --> 00:00:38,879
+every year and then you try to build
+
+22
+00:00:38,879 --> 00:00:40,559
+something yourself you try to emulate
+
+23
+00:00:40,559 --> 00:00:42,559
+their success and it just never works
+
+24
+00:00:42,559 --> 00:00:44,559
+like whatever you build it seems like
+
+25
+00:00:44,559 --> 00:00:46,160
+you just can't find that success and
+
+26
+00:00:46,160 --> 00:00:47,440
+that's something I did over the past two
+
+27
+00:00:47,440 --> 00:00:49,280
+years is like I built project planner AI
+
+28
+00:00:49,280 --> 00:00:51,039
+this like project management tool has
+
+29
+00:00:51,039 --> 00:00:53,199
+like conbon flows it has like event
+
+30
+00:00:53,199 --> 00:00:55,840
+tracking it has all this cool stuff in
+
+31
+00:00:55,840 --> 00:00:57,120
+It's one of those things where like even
+
+32
+00:00:57,120 --> 00:00:58,399
+if you can build it, it doesn't
+
+33
+00:00:58,399 --> 00:00:59,840
+necessarily mean people will come use
+
+34
+00:00:59,840 --> 00:01:01,680
+it. Another application, this is
+
+35
+00:01:01,680 --> 00:01:03,760
+actually the first indie hacking app I
+
+36
+00:01:03,760 --> 00:01:05,519
+built was this icon generator. This is
+
+37
+00:01:05,519 --> 00:01:06,640
+the application where you can like come
+
+38
+00:01:06,640 --> 00:01:08,479
+in here, you can like generate an icon.
+
+39
+00:01:08,479 --> 00:01:09,520
+You can like pick from all these
+
+40
+00:01:09,520 --> 00:01:11,360
+different types and then you'll get like
+
+41
+00:01:11,360 --> 00:01:13,280
+the icon that you can download and use
+
+42
+00:01:13,280 --> 00:01:14,640
+it for your like personal website or
+
+43
+00:01:14,640 --> 00:01:16,479
+something. This wasn't even my idea. I
+
+44
+00:01:16,479 --> 00:01:17,920
+was just scrolling through uh X and I
+
+45
+00:01:17,920 --> 00:01:19,840
+saw someone post this idea and I'm like,
+
+46
+00:01:19,840 --> 00:01:21,040
+okay, if he can do it, I can go ahead
+
+47
+00:01:21,040 --> 00:01:22,880
+and do it as well. This has been one of
+
+48
+00:01:22,880 --> 00:01:24,479
+my most successful indie hacking
+
+49
+00:01:24,479 --> 00:01:27,360
+projects. like it has 176,000 users. So,
+
+50
+00:01:27,360 --> 00:01:28,720
+this is a lot of emails. I could
+
+51
+00:01:28,720 --> 00:01:30,640
+potentially do like a newsletter and
+
+52
+00:01:30,640 --> 00:01:32,880
+sell ad space. I could just try to sell
+
+53
+00:01:32,880 --> 00:01:34,400
+this application. Right now, it's making
+
+54
+00:01:34,400 --> 00:01:36,880
+like 300 something dollars a month. But
+
+55
+00:01:36,880 --> 00:01:39,200
+last year, I got to like,200 revenue
+
+56
+00:01:39,200 --> 00:01:41,439
+every month and then subtract costs for
+
+57
+00:01:41,439 --> 00:01:42,560
+like the uh you know, the image
+
+58
+00:01:42,560 --> 00:01:44,320
+generation which costs some money. So,
+
+59
+00:01:44,320 --> 00:01:46,079
+this has been one of my most successful
+
+60
+00:01:46,079 --> 00:01:48,159
+indie hacking project. But, if you zoom
+
+61
+00:01:48,159 --> 00:01:50,479
+out, it just doesn't make enough money
+
+62
+00:01:50,479 --> 00:01:52,320
+to like for me to care about it, right?
+
+63
+00:01:52,320 --> 00:01:53,680
+Me making a sponsored video on my
+
+64
+00:01:53,680 --> 00:01:54,960
+channel makes so much more than any of
+
+65
+00:01:54,960 --> 00:01:56,880
+these little side projects I worked on.
+
+66
+00:01:56,880 --> 00:01:58,880
+And although I truly want to become like
+
+67
+00:01:58,880 --> 00:02:01,360
+an indie hacker, like I want to be a
+
+68
+00:02:01,360 --> 00:02:03,200
+person who owns a SAS company and a
+
+69
+00:02:03,200 --> 00:02:05,520
+successful SAS company, it almost feels
+
+70
+00:02:05,520 --> 00:02:07,200
+like a goal that's just not worth
+
+71
+00:02:07,200 --> 00:02:08,560
+pursuing because you're going to put all
+
+72
+00:02:08,560 --> 00:02:10,120
+this work into building out an
+
+73
+00:02:10,120 --> 00:02:12,319
+application. And unless you are really
+
+74
+00:02:12,319 --> 00:02:14,720
+good at marketing and spend a majority
+
+75
+00:02:14,720 --> 00:02:16,879
+of your time marketing, people are just
+
+76
+00:02:16,879 --> 00:02:18,160
+going to not know about it and they're
+
+77
+00:02:18,160 --> 00:02:20,160
+also just not going to sign up for it.
+
+78
+00:02:20,160 --> 00:02:21,599
+And I know I should probably be more
+
+79
+00:02:21,599 --> 00:02:22,959
+positive when it comes to like building
+
+80
+00:02:22,959 --> 00:02:24,239
+out these products, but again, I tried
+
+81
+00:02:24,239 --> 00:02:25,840
+like a starter kit. I saw people online
+
+82
+00:02:25,840 --> 00:02:27,440
+making some successful starter kits,
+
+83
+00:02:27,440 --> 00:02:29,360
+making a ton of money. But of course, I
+
+84
+00:02:29,360 --> 00:02:31,280
+went down a different path for revenue.
+
+85
+00:02:31,280 --> 00:02:33,200
+I decided to make like a tutorial video
+
+86
+00:02:33,200 --> 00:02:35,120
+walkth through. I'm only charging like
+
+87
+00:02:35,120 --> 00:02:36,959
+25 bucks for it, which has made like a
+
+88
+00:02:36,959 --> 00:02:38,080
+decent amount of money over the past
+
+89
+00:02:38,080 --> 00:02:39,680
+like year or so. But again, it's like
+
+90
+00:02:39,680 --> 00:02:42,480
+every project I create, there's more
+
+91
+00:02:42,480 --> 00:02:44,319
+burden mentally for me to like maintain
+
+92
+00:02:44,319 --> 00:02:46,080
+these things. The code is slowly going
+
+93
+00:02:46,080 --> 00:02:48,879
+out of date. Like I've used NexJS 13
+
+94
+00:02:48,879 --> 00:02:50,879
+with TRPC with this one and now I have
+
+95
+00:02:50,879 --> 00:02:52,400
+to come back and like update it because
+
+96
+00:02:52,400 --> 00:02:54,879
+it's becoming so far behind in versions.
+
+97
+00:02:54,879 --> 00:02:56,560
+This is like Nex 14. I have to come
+
+98
+00:02:56,560 --> 00:02:58,879
+through and update this the next 15.
+
+99
+00:02:58,879 --> 00:03:00,879
+This is probably using next 14 as well.
+
+100
+00:03:00,879 --> 00:03:02,640
+The starter kit is just one more thing I
+
+101
+00:03:02,640 --> 00:03:05,280
+have to like maintain and keep updating.
+
+102
+00:03:05,280 --> 00:03:06,720
+And then I have my personal websites.
+
+103
+00:03:06,720 --> 00:03:07,920
+And then I have like this course
+
+104
+00:03:07,920 --> 00:03:09,519
+platform I'm building. I have all these
+
+105
+00:03:09,519 --> 00:03:11,280
+like random sites. I also have a game
+
+106
+00:03:11,280 --> 00:03:13,040
+that it's not online right now, but like
+
+107
+00:03:13,040 --> 00:03:14,959
+I I worked on building that game out.
+
+108
+00:03:14,959 --> 00:03:16,720
+And I think what happens if you're an
+
+109
+00:03:16,720 --> 00:03:18,640
+indie hacker is one some of the advice
+
+110
+00:03:18,640 --> 00:03:20,080
+that you're going to hear online is like
+
+111
+00:03:20,080 --> 00:03:21,760
+try a bunch of different stuff and get
+
+112
+00:03:21,760 --> 00:03:23,519
+it deployed out there and see if it
+
+113
+00:03:23,519 --> 00:03:24,959
+sticks and see if you start getting
+
+114
+00:03:24,959 --> 00:03:26,400
+customers. And if you do, then that's
+
+115
+00:03:26,400 --> 00:03:28,000
+when you know you should like focus in
+
+116
+00:03:28,000 --> 00:03:30,319
+on building more functionality to it and
+
+117
+00:03:30,319 --> 00:03:32,480
+marketing it more. But you would think
+
+118
+00:03:32,480 --> 00:03:34,080
+that even with my YouTube channel, like
+
+119
+00:03:34,080 --> 00:03:37,120
+I have 250,000 subscribers, that
+
+120
+00:03:37,120 --> 00:03:39,360
+anything I build could generate a bunch
+
+121
+00:03:39,360 --> 00:03:41,360
+of income. But it turns out that that is
+
+122
+00:03:41,360 --> 00:03:42,640
+just not the case. Like even with
+
+123
+00:03:42,640 --> 00:03:44,159
+building educational courses, I know
+
+124
+00:03:44,159 --> 00:03:45,360
+there's people out there who have made
+
+125
+00:03:45,360 --> 00:03:47,360
+like over half a million dollars selling
+
+126
+00:03:47,360 --> 00:03:49,959
+a course for like 150 bucks or 250
+
+127
+00:03:49,959 --> 00:03:53,360
+bucks, but it seems like whenever I try
+
+128
+00:03:53,360 --> 00:03:54,959
+to do stuff, maybe I just suck at doing
+
+129
+00:03:54,959 --> 00:03:56,799
+stuff and I suck at marketing or just my
+
+130
+00:03:56,799 --> 00:03:58,640
+products aren't good, but whenever I try
+
+131
+00:03:58,640 --> 00:04:00,959
+to emulate the success that I'm seeing
+
+132
+00:04:00,959 --> 00:04:03,840
+on social media, I just can never get it
+
+133
+00:04:03,840 --> 00:04:06,239
+over that that line of like making it
+
+134
+00:04:06,239 --> 00:04:08,400
+worth doing. Now, if you want to be an
+
+135
+00:04:08,400 --> 00:04:10,080
+indie hacker, I'm not saying like don't
+
+136
+00:04:10,080 --> 00:04:12,159
+do it because I will be honest, all the
+
+137
+00:04:12,159 --> 00:04:14,400
+different applications I built, I have
+
+138
+00:04:14,400 --> 00:04:16,560
+learned so much along the way and I have
+
+139
+00:04:16,560 --> 00:04:17,840
+generated, you know, a little bit of
+
+140
+00:04:17,840 --> 00:04:20,639
+side income from these. But just keep a
+
+141
+00:04:20,639 --> 00:04:22,240
+realistic mindset that like these are
+
+142
+00:04:22,240 --> 00:04:23,680
+just side projects for me. I work
+
+143
+00:04:23,680 --> 00:04:26,320
+full-time, so I have a full-time income
+
+144
+00:04:26,320 --> 00:04:28,240
+coming in. Like I get a paycheck every
+
+145
+00:04:28,240 --> 00:04:31,360
+two weeks and that paycheck by far is
+
+146
+00:04:31,360 --> 00:04:33,520
+way more than any of these like little
+
+147
+00:04:33,520 --> 00:04:35,440
+side projects that I work on.
+
+148
+00:04:35,440 --> 00:04:36,880
+Additionally, I have a YouTube channel
+
+149
+00:04:36,880 --> 00:04:39,040
+that is my second side hustle that
+
+150
+00:04:39,040 --> 00:04:40,560
+brings in the most revenue, right? I
+
+151
+00:04:40,560 --> 00:04:42,400
+could do a sponsor video and it makes
+
+152
+00:04:42,400 --> 00:04:44,800
+more from one video than like all these
+
+153
+00:04:44,800 --> 00:04:46,560
+projects revenue combined over the past
+
+154
+00:04:46,560 --> 00:04:48,960
+like 2 years. And so once in a while I
+
+155
+00:04:48,960 --> 00:04:50,160
+kind of just like get discouraged and
+
+156
+00:04:50,160 --> 00:04:51,600
+I'm like uh this is just not worth
+
+157
+00:04:51,600 --> 00:04:53,759
+doing. And then I realize like watching
+
+158
+00:04:53,759 --> 00:04:55,440
+all these other indie hackers like I
+
+159
+00:04:55,440 --> 00:04:56,639
+don't think they're married. I don't
+
+160
+00:04:56,639 --> 00:04:57,840
+think they have kids. They don't have
+
+161
+00:04:57,840 --> 00:04:59,759
+responsibilities. So, they can literally
+
+162
+00:04:59,759 --> 00:05:01,919
+just spend all their time, eight hours a
+
+163
+00:05:01,919 --> 00:05:03,520
+day, like hacking and building and
+
+164
+00:05:03,520 --> 00:05:05,759
+shipping and seeing if it works versus
+
+165
+00:05:05,759 --> 00:05:08,000
+me, I have to work full-time to keep my
+
+166
+00:05:08,000 --> 00:05:09,520
+life insurance and my health insurance
+
+167
+00:05:09,520 --> 00:05:11,600
+and all this other stuff and to keep uh,
+
+168
+00:05:11,600 --> 00:05:13,520
+you know, a roof over my head. And so, I
+
+169
+00:05:13,520 --> 00:05:15,039
+don't have much time after work to
+
+170
+00:05:15,039 --> 00:05:16,960
+actually work on these side projects.
+
+171
+00:05:16,960 --> 00:05:18,400
+So, I can never actually take them to
+
+172
+00:05:18,400 --> 00:05:20,479
+that next level because I think taking
+
+173
+00:05:20,479 --> 00:05:22,880
+them to the next level requires a ton of
+
+174
+00:05:22,880 --> 00:05:25,680
+time marketing, building up a
+
+175
+00:05:25,680 --> 00:05:27,360
+newsletter, promoting it on different
+
+176
+00:05:27,360 --> 00:05:29,520
+social media platforms. And in all
+
+177
+00:05:29,520 --> 00:05:32,320
+honesty, like who has all that time?
+
+178
+00:05:32,320 --> 00:05:34,160
+Like no one has that time. But I think
+
+179
+00:05:34,160 --> 00:05:36,000
+at the very end of last year, like I
+
+180
+00:05:36,000 --> 00:05:37,199
+just reached a breaking point where it's
+
+181
+00:05:37,199 --> 00:05:39,840
+like I can't keep trying to do all these
+
+182
+00:05:39,840 --> 00:05:41,520
+projects. Like I just can't juggle them
+
+183
+00:05:41,520 --> 00:05:43,440
+all. I can't keep maintaining them. I
+
+184
+00:05:43,440 --> 00:05:45,840
+can see the code is slowly like becoming
+
+185
+00:05:45,840 --> 00:05:47,440
+rotted. I don't have time to maintain
+
+186
+00:05:47,440 --> 00:05:49,520
+all this stuff. So, my advice if you're
+
+187
+00:05:49,520 --> 00:05:51,919
+trying to become an indie hacker and you
+
+188
+00:05:51,919 --> 00:05:53,039
+work full-time, you don't really have
+
+189
+00:05:53,039 --> 00:05:55,600
+that much side project time. Honestly, I
+
+190
+00:05:55,600 --> 00:05:58,160
+think the best goal is to pick one thing
+
+191
+00:05:58,160 --> 00:05:59,520
+because that's one of my issues. I could
+
+192
+00:05:59,520 --> 00:06:00,880
+jump around from different projects and
+
+193
+00:06:00,880 --> 00:06:02,320
+try different stuff and I feel like I
+
+194
+00:06:02,320 --> 00:06:04,479
+have some type of like inability to stay
+
+195
+00:06:04,479 --> 00:06:05,600
+focused at time. I don't know if it's
+
+196
+00:06:05,600 --> 00:06:09,280
+ADHD, undiagnosed ADHD, but my main
+
+197
+00:06:09,280 --> 00:06:11,680
+advice to you is like pick one thing and
+
+198
+00:06:11,680 --> 00:06:13,680
+just keep trying to build it out for
+
+199
+00:06:13,680 --> 00:06:15,840
+like a while. I know there's advice from
+
+200
+00:06:15,840 --> 00:06:17,680
+like big indie hackers like Levels.io
+
+201
+00:06:17,680 --> 00:06:19,440
+who basically tries to say build a new
+
+202
+00:06:19,440 --> 00:06:21,600
+project every month and get it out there
+
+203
+00:06:21,600 --> 00:06:24,240
+and see how it works, but it's very hard
+
+204
+00:06:24,240 --> 00:06:26,080
+and I'd be hesitant to follow advice
+
+205
+00:06:26,080 --> 00:06:27,919
+from Levels because he already has a
+
+206
+00:06:27,919 --> 00:06:30,479
+giant cult following and anything he
+
+207
+00:06:30,479 --> 00:06:32,479
+makes like people are going to load up
+
+208
+00:06:32,479 --> 00:06:34,639
+and try and probably just buy. For
+
+209
+00:06:34,639 --> 00:06:36,160
+example, that Flight Simulator game, I
+
+210
+00:06:36,160 --> 00:06:37,919
+think he's making over like 40,000 a
+
+211
+00:06:37,919 --> 00:06:40,240
+month from sponsorships and ads. Again,
+
+212
+00:06:40,240 --> 00:06:41,600
+I don't know if this is actually true or
+
+213
+00:06:41,600 --> 00:06:44,080
+if he just makes stuff up, but if it is
+
+214
+00:06:44,080 --> 00:06:46,639
+true, the only reason it is generating
+
+215
+00:06:46,639 --> 00:06:48,639
+that much revenue is because he has that
+
+216
+00:06:48,639 --> 00:06:50,639
+giant following behind him. He's already
+
+217
+00:06:50,639 --> 00:06:53,360
+like a person. He's a figurehead and you
+
+218
+00:06:53,360 --> 00:06:55,360
+can make a lot of money if you have a
+
+219
+00:06:55,360 --> 00:06:57,680
+well-known name or brand. And so, you'll
+
+220
+00:06:57,680 --> 00:06:59,039
+look at these people and be like, "Oh, I
+
+221
+00:06:59,039 --> 00:07:01,360
+want to be like them." But honestly, you
+
+222
+00:07:01,360 --> 00:07:03,039
+could probably build the same products
+
+223
+00:07:03,039 --> 00:07:05,440
+that they built and get it out there and
+
+224
+00:07:05,440 --> 00:07:07,840
+you will not get the views or the
+
+225
+00:07:07,840 --> 00:07:09,199
+momentum that you think you're going to
+
+226
+00:07:09,199 --> 00:07:10,479
+get because you just don't have that
+
+227
+00:07:10,479 --> 00:07:12,960
+following already who can help slingshot
+
+228
+00:07:12,960 --> 00:07:15,280
+it to the next level. I think also in
+
+229
+00:07:15,280 --> 00:07:17,199
+this indie hacking space, there's just a
+
+230
+00:07:17,199 --> 00:07:19,039
+bunch of snake oil salesmen who are
+
+231
+00:07:19,039 --> 00:07:22,000
+trying to sell you shovels to help you
+
+232
+00:07:22,000 --> 00:07:23,840
+achieve your dream of becoming like the
+
+233
+00:07:23,840 --> 00:07:25,840
+next big indie hacker when in reality
+
+234
+00:07:25,840 --> 00:07:28,080
+like you're just not going to be right.
+
+235
+00:07:28,080 --> 00:07:29,199
+you're just not going to be unless
+
+236
+00:07:29,199 --> 00:07:30,720
+you're someone who can just like live in
+
+237
+00:07:30,720 --> 00:07:32,240
+you don't have to pay for like rent, you
+
+238
+00:07:32,240 --> 00:07:33,520
+don't have to pay for electricity, then
+
+239
+00:07:33,520 --> 00:07:35,599
+yeah, maybe you can, you know, just put
+
+240
+00:07:35,599 --> 00:07:37,199
+all your effort and time into these side
+
+241
+00:07:37,199 --> 00:07:38,639
+projects and you can start growing them
+
+242
+00:07:38,639 --> 00:07:40,080
+off the ground and make a decent
+
+243
+00:07:40,080 --> 00:07:42,080
+revenue. But, but for a majority of us,
+
+244
+00:07:42,080 --> 00:07:43,520
+the ones who have to like actually work
+
+245
+00:07:43,520 --> 00:07:44,479
+full-time because we have
+
+246
+00:07:44,479 --> 00:07:46,000
+responsibilities and like stuff we have
+
+247
+00:07:46,000 --> 00:07:48,160
+to pay for, it is just not a
+
+248
+00:07:48,160 --> 00:07:49,840
+possibility. I think it's just a more
+
+249
+00:07:49,840 --> 00:07:51,440
+difficult goal, right? It's just a lot
+
+250
+00:07:51,440 --> 00:07:53,039
+more difficult for us to achieve. And
+
+251
+00:07:53,039 --> 00:07:54,319
+the last thing I would ever recommend,
+
+252
+00:07:54,319 --> 00:07:55,759
+especially in this economy, is to quit
+
+253
+00:07:55,759 --> 00:07:58,080
+your job to try to become like a indie
+
+254
+00:07:58,080 --> 00:08:00,160
+hacker and make it big because like just
+
+255
+00:08:00,160 --> 00:08:01,440
+be realistic. And I think following
+
+256
+00:08:01,440 --> 00:08:02,639
+certain people on social media, like for
+
+257
+00:08:02,639 --> 00:08:04,160
+example, I don't even go on X anymore. I
+
+258
+00:08:04,160 --> 00:08:05,520
+don't like the platform. I don't like,
+
+259
+00:08:05,520 --> 00:08:06,800
+you know, the owners of the platform,
+
+260
+00:08:06,800 --> 00:08:08,560
+but I also just don't like the idea of
+
+261
+00:08:08,560 --> 00:08:10,160
+me scrolling and seeing people with like
+
+262
+00:08:10,160 --> 00:08:12,080
+these huge successes of all the revenue
+
+263
+00:08:12,080 --> 00:08:13,759
+they're generating. And then I look back
+
+264
+00:08:13,759 --> 00:08:15,440
+at all my projects and I'm like, dude, I
+
+265
+00:08:15,440 --> 00:08:17,440
+haven't really achieved much. So, I know
+
+266
+00:08:17,440 --> 00:08:18,800
+this has been kind of a a negative,
+
+267
+00:08:18,800 --> 00:08:20,879
+pessimistic talk. And I don't want to
+
+268
+00:08:20,879 --> 00:08:22,560
+discourage you from becoming an indie
+
+269
+00:08:22,560 --> 00:08:24,240
+hacker. I just want you to have a
+
+270
+00:08:24,240 --> 00:08:26,000
+realistic expectation of like it's going
+
+271
+00:08:26,000 --> 00:08:28,479
+to be a lot of work and I would not put
+
+272
+00:08:28,479 --> 00:08:30,160
+all your eggs in the indie hacking
+
+273
+00:08:30,160 --> 00:08:32,479
+bucket because it's only like the
+
+274
+00:08:32,479 --> 00:08:34,800
+success stories you see online and
+
+275
+00:08:34,800 --> 00:08:36,000
+there's a lot of people that I know
+
+276
+00:08:36,000 --> 00:08:37,680
+tried to become indie hackers and like
+
+277
+00:08:37,680 --> 00:08:39,200
+they keep trying to build new projects
+
+278
+00:08:39,200 --> 00:08:40,719
+and like promote them and market them
+
+279
+00:08:40,719 --> 00:08:42,320
+and they get no users. So, I don't know.
+
+280
+00:08:42,320 --> 00:08:43,599
+I guess leave a comment about what you
+
+281
+00:08:43,599 --> 00:08:45,680
+think about the whole indie hacking
+
+282
+00:08:45,680 --> 00:08:47,839
+scene. Again, I would love to make one
+
+283
+00:08:47,839 --> 00:08:50,080
+successful SAS product. It's just like I
+
+284
+00:08:50,080 --> 00:08:51,680
+don't know if I have the time or the
+
+285
+00:08:51,680 --> 00:08:53,279
+energy to do it. But I'm not going to
+
+286
+00:08:53,279 --> 00:08:54,640
+give up. I'm going to keep going. I'm
+
+287
+00:08:54,640 --> 00:08:56,640
+going to try to build out one more idea
+
+288
+00:08:56,640 --> 00:08:58,240
+that I have in the back of my head and
+
+289
+00:08:58,240 --> 00:08:59,760
+then I'm going to try to stick with it
+
+290
+00:08:59,760 --> 00:09:01,600
+until I can actually get like a decent
+
+291
+00:09:01,600 --> 00:09:03,360
+amount of monthly subscriptions because
+
+292
+00:09:03,360 --> 00:09:04,560
+these other things I just don't think
+
+293
+00:09:04,560 --> 00:09:06,480
+they're really going to go anywhere.
+
+294
+00:09:06,480 --> 00:09:08,080
+Anyway, I'm open for advice. If you guys
+
+295
+00:09:08,080 --> 00:09:09,680
+have advice for me, uh, let me know.
+
+296
+00:09:09,680 --> 00:09:13,040
+Have a good day. Epic coding.

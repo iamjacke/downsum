@@ -1,0 +1,57 @@
+All right, let's get this out of the
+way. Working at Fang is impressive. It's
+competitive. It takes effort. And yeah,
+the free lunches are probably better
+than yours. But let's stop pretending
+that everyone who lands a job at Google
+is some untouchable code wizard blessed
+by the programming gods. Because here's
+the truth. Most fang devs aren't that
+special. They're just regular people who
+figured out how to beat the interview
+system. That's it. They studied leak
+code until their brain went numb,
+memorized 87 tree traversal patterns,
+and said just enough in their system
+design interview to sound like they knew
+what they were doing. They're not
+smarter than you. They're not better
+than you. They just passed a very
+specific test. And that test looks
+nothing like real life software
+engineering. I've talked to people who
+work at these companies. And you know
+what? Most of them are doing meetings,
+ticket grooming, refactoring the same
+internal tool for the third quarter in a
+row. Some haven't written new code in
+months. But hey, at least their LinkedIn
+says building scalable infrastructure
+for global impact. Look, this isn't to
+hate on people working at big tech. If
+you're there, congrats. You earned it.
+But this weird worship we have for fang
+devs, it's got to stop. Because while
+you're out here grinding, building full
+stack projects solo, fixing bugs in your
+sleep, and learning on your own, some
+dev at Meta is spending their day
+reviewing PRs that change font sizes.
+And no one's talking about the devs at
+small startups, solving actual user
+problems, shipping features in days, or
+building products from scratch. They
+might not have a billion-dollar logo
+behind them, but they're doing real
+engineering. We act like is the peak of
+success, but it's just a job. And just
+like any job, it comes with trade-offs.
+So, no, you're not behind. And no, your
+career isn't less valuable because you
+didn't make it past Google's fourth
+behavioral round. The real flex, solving
+problems, building stuff, getting better
+every day. Fang devs do it. Non-Fang
+devs do it. You can do it. Thank you for
+watching. I believe in you.
+[Music]
