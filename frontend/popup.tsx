@@ -7,6 +7,7 @@ import {
   Text,
   X,
 } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { useEffect, useRef, useState, useTransition, useCallback } from "react";
 import { Button } from "./components/ui/button";
 import { Input } from "./components/ui/input";
@@ -20,7 +21,7 @@ import {
 } from "./components/ui/dropdown";
 import { DropdownMenuSeparator } from "@radix-ui/react-dropdown-menu";
 import { API_HOST, PRODUCTION_URL, LOCAL_URL, INITIAL_DATE } from "@/constants";
-import { cn, extractYouTubeVideoId, fetchWithTimeout } from "@/lib/utils";
+import { cn, extractYouTubeVideoId, fetchWithTimeout, isChromeExtension } from "@/lib/utils";
 import { FETCH_TIMEOUT_MS } from "@/constants";
 import { CSSTransition } from "react-transition-group";
 import { SubtitleData, SubtitleStatus, ContentFormat } from "@/types";
@@ -221,14 +222,27 @@ export const Popup = () => {
   return (
     <div className="relative w-[380px] h-[480px] bg-background text-foreground border border-muted rounded-md overflow-hidden">
       <div className="absolute inset-0 overflow-y-auto">
-        <h1 className="pl-4 mt-3 text-lg font-medium">YouTube Subtitles</h1>
-        <button
-          className="px-2 py-1 mt-3 ml-4 text-xs text-lg font-medium border rounded"
-          onClick={toggleHost}
-        >
-          API: {apiHost === LOCAL_URL ? "Local" : "Production"}
-          {error && <div style={{ color: "red" }}>{error}</div>}
-        </button>
+        <div className="flex items-center justify-between px-4 mt-3 space-x-2">
+          <h1 className="text-lg font-medium">YouTube Subtitles</h1>
+          {isChromeExtension() && (
+            <a
+              href={apiHost === LOCAL_URL ? "http://localhost:5173/" : "https://positive-comfort-production.up.railway.app/"}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center text-sm text-blue-500 hover:underline"
+            >
+              <ExternalLink className="w-4 h-4 mr-1" />
+            </a>
+          )}
+          <button
+            className="px-2 py-1 text-xs text-lg font-medium border rounded"
+            onClick={toggleHost}
+          >
+            API: {apiHost === LOCAL_URL ? "Local" : "Production"}
+            {error && <div style={{ color: "red" }}>{error}</div>}
+          </button>
+        </div>
+
         <div className="sticky top-0 z-20 px-4 pt-4 pb-3 space-y-2 bg-background">
           <div className="relative flex items-center gap-2">
             <Input

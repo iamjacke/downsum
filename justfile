@@ -17,7 +17,7 @@ init-venv:
     echo "✅ Virtual environment and uv installed."
 
 install-python-deps:
-    {{UV}} pip install pycryptodome requests
+    {{UV}} pip install pycryptodome requests youtube-transcript-api
     echo "🐍 Python dependencies installed via uv."
 
 activate-venv:

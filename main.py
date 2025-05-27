@@ -6,6 +6,22 @@ import urllib.parse
 import requests
 from encrypt_post_token import main as encrypt_main
 from urllib.parse import urlparse, parse_qs
+# YouTube transcript API imports
+from youtube_transcript_api import YouTubeTranscriptApi
+from youtube_transcript_api.formatters import TextFormatter
+from youtube_transcript_api._errors import TranscriptsDisabled, NoTranscriptFound
+def fetch_transcript_from_youtube(video_id: str, lang_priority=["en", "ru"]) -> str:
+    try:
+        transcript = YouTubeTranscriptApi().fetch(video_id, languages=lang_priority)
+        text = TextFormatter().format_transcript(transcript)
+        return text
+    except TranscriptsDisabled:
+        logger.warning("Transcripts are disabled for this video.")
+    except NoTranscriptFound:
+        logger.warning("No transcript found for this video.")
+    except Exception as e:
+        logger.error(f"Error fetching transcript: {e}")
+    return None
 
 # Setup logging
 logging.basicConfig(format='[%(levelname)s] %(message)s', level=logging.INFO)
@@ -97,6 +113,16 @@ def execute_downsub_request(url: str, output_type: str = None):
         print(json.dumps({"title": title, "status": "200", "token": subtitle_token}))
     else:
         logger.error("Subtitle token not found.")
+
+    # ✅ Fallback: attempt YouTubeTranscriptApi if no token-based subtitles
+    logger.info("Attempting to fetch transcript from YouTubeTranscriptApi")
+    yt_transcript = fetch_transcript_from_youtube(video_id)
+
+    if yt_transcript:
+        logger.info("Successfully fetched transcript from YouTubeTranscriptApi.")
+        save_subtitle_file(video_id, "txt", yt_transcript)
+    else:
+        logger.warning("Failed to fetch transcript from YouTubeTranscriptApi.")
 
 # CLI Entry Point
 if __name__ == "__main__":
