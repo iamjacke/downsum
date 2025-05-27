@@ -4,12 +4,25 @@ set dotenv-load
 SRC_DIR := "frontend"
 EXT_DIR := "extension"
 BACKEND_DIR := "backend"
+VENV_DIR := ".venv"
+PY := ".venv/bin/python"
+UV := ".venv/bin/uv"
 
-# ==== PYTHON DEPS ====
+# ==== PYTHON & UV ====
+
+init-venv:
+    python3 -m venv {{VENV_DIR}}
+    {{PY}} -m pip install --upgrade pip
+    {{PY}} -m pip install uv
+    echo "✅ Virtual environment and uv installed."
 
 install-python-deps:
-    pip install pycryptodome requests
-    echo "🐍 Python dependencies installed."
+    {{UV}} pip install pycryptodome requests
+    echo "🐍 Python dependencies installed via uv."
+
+activate-venv:
+    echo "Run this to activate the venv:"
+    echo "source {{VENV_DIR}}/bin/activate"
 
 # ==== FRONTEND ====
 
@@ -23,7 +36,7 @@ dev-frontend:
 # ==== EXTENSION ====
 
 build-extension:
-    cd {{SRC_DIR}} && npm run build
+    cd {{SRC_DIR}} && npm run build && npm run build-ext
     echo "🔌 Chrome Extension assets copied to {{EXT_DIR}}/"
 
 clean-extension:
