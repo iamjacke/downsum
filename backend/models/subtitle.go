@@ -1,14 +1,16 @@
 package models
 
+import "database/sql"
+
 type Subtitle struct {
-	Id        int64  `db:"id"`
-	VideoID   string `db:"video_id"`
-	Title     string `db:"title"`
-	AddedAt   string `db:"added_at"`
-	Author    string `db:"author"`
-	AuthorURL string `db:"author_url"`
-	URL       string `db:"url"`
-	Thumbnail string `db:"thumbnail"`
+	Id        int64          `db:"id"`
+	VideoID   string         `db:"video_id"`
+	Title     sql.NullString `db:"title"`
+	AddedAt   string         `db:"added_at"`
+	Author    string         `db:"author"`
+	AuthorURL string         `db:"author_url"`
+	URL       string         `db:"url"`
+	Thumbnail string         `db:"thumbnail"`
 }
 
 type SubtitleInfo struct {
