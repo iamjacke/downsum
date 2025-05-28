@@ -138,13 +138,13 @@ export function useSubtitleStatusPolling({
         }
       }
     };
+
     console.log(status);
-    if (status != "completed") {
-      poll();
-    } else {
+    if (!["completed", "error", "unknown"].includes(status)) {
       console.log(
         `[poll] 🚦 Start polling for videoId=${videoId} status=${status}`
       );
+      poll();
     }
 
     timeout.current = setTimeout(() => {
@@ -188,7 +188,6 @@ export const SubtitleCard = ({
 }: Props) => {
   const [hovered, setHovered] = useState(false);
 
-  // === ПОЛЛИНГ СТАТУСА ===
   const memoizedStatusUpdate = useCallback(
     (status: SubtitleStatus, data?: Partial<SubtitleData>) => {
       onStatusUpdate(video.videoId, status, data);
@@ -197,22 +196,45 @@ export const SubtitleCard = ({
   );
   const subtitleStatus = video.status?.state as string;
 
-  if (!(subtitleStatus === "unknown")) {
+  // Disabled overlay flag
+  const isInactive = ["error", "unknown"].includes(subtitleStatus);
+
+  // Поллинг только если не финальный статус
+  if (!["completed", "error", "unknown"].includes(subtitleStatus)) {
     useSubtitleStatusPolling({
       videoId: video.videoId,
       status: video.status?.state || "unknown",
       onStatusUpdate: memoizedStatusUpdate,
       pollInterval: 2000,
-      timeoutMs: 45000,
+      timeoutMs: 9000,
     });
   }
 
   return (
     <div
-      className="relative p-3 transition-all border rounded-md shadow-sm border-border bg-card hover:shadow-md"
+      className={
+        "relative p-3 transition-all border rounded-md shadow-sm border-border bg-card hover:shadow-md" +
+        (isInactive ? " opacity-60 pointer-events-none" : "")
+      }
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
+      {/* Overlay for disabled state */}
+      {isInactive && (
+        <div
+          className="absolute inset-0 z-20 flex items-center justify-center bg-black rounded-md bg-opacity-40"
+          style={{ pointerEvents: "all" }}
+        >
+          <span className="text-xs font-bold text-white select-none">
+            {subtitleStatus === "error"
+              ? "❌ Error"
+              : subtitleStatus === "unknown"
+              ? "Unknown"
+              : ""}
+          </span>
+        </div>
+      )}
+
       <div className="flex items-start gap-3">
         {video.thumbnail && (
           <a href={video.url} target="_blank" rel="noopener noreferrer">
@@ -263,7 +285,8 @@ export const SubtitleCard = ({
           )}
         </div>
 
-        {hovered && (
+        {/* Не показываем кнопку, если неактивно */}
+        {!isInactive && hovered && (
           <Button
             onClick={() => onDelete(video.videoId)}
             variant="destructive"
@@ -276,7 +299,8 @@ export const SubtitleCard = ({
         )}
       </div>
 
-      {video.status && video.status.state === "completed" && (
+      {/* Не показываем экшены, если неактивно */}
+      {!isInactive && video.status && video.status.state === "completed" && (
         <div className="flex items-center justify-between mt-2">
           <Button
             variant="outline"

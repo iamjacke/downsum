@@ -28,28 +28,16 @@ activate-venv:
 
 ensure-yt-dlp:
     if ! command -v yt-dlp >/dev/null 2>&1; then \
-      echo "yt-dlp не найден, устанавливаю..."; \
-      python3 -m pip install --user -U yt-dlp || brew install yt-dlp || sudo apt install yt-dlp -y; \
+      echo "yt-dlp not found, installing..."; \
+      {{UV}} -m pip install --user -U yt-dlp || brew install yt-dlp || sudo apt install yt-dlp -y || apt install yt-dlp -y; \
       echo "✅ yt-dlp installed."; \
     else \
       echo "✅ yt-dlp already installed."; \
     fi
 
-dev: ensure-yt-dlp
-    echo "🚀 Starting local Go server + frontend watcher..."
-    just watch-backend &
-    just dev-frontend
-
-build-frontend: ensure-yt-dlp
-    cd {{SRC_DIR}} && npm install && npm run build
-    echo "✅ Frontend built successfully."
-
-dev-backend: ensure-yt-dlp
-    cd {{BACKEND_DIR}} && go run .
 # ==== FRONTEND ====
-
-build-frontend:
-    cd {{SRC_DIR}} && npm install && npm run build
+build-frontend: ensure-yt-dlp
+    cd {{SRC_DIR}} && npm cache clean --force && npm install && npm run build
     echo "✅ Frontend built successfully."
 
 dev-frontend:
@@ -71,7 +59,7 @@ watch-extension:
 
 # ==== BACKEND ====
 
-dev-backend:
+dev-backend: ensure-yt-dlp
     cd {{BACKEND_DIR}} && go run .
 
 watch-backend:
@@ -79,7 +67,7 @@ watch-backend:
 
 # ==== COMBINED DEV ====
 
-dev:
+dev: ensure-yt-dlp
     echo "🚀 Starting local Go server + frontend watcher..."
     just watch-backend &
     just dev-frontend

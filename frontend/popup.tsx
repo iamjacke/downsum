@@ -31,6 +31,7 @@ import {
   TooltipTrigger,
   TooltipContent,
 } from "@/components/ui/tooltip";
+import { SubtitleWindow } from "./components/SubtitleWindow";
 
 
 const MAX_RETRIES = 1;
@@ -55,9 +56,10 @@ export const Popup = () => {
   const [subtitles, setSubtitles] = useState<SubtitleData[]>([]);
   const [modalSubContent, setModalSubContent] = useState<string | null>(null);
   const [modalSumContent, setModalSumContent] = useState<string | null>(null);
-
   const [modalFormat, setModalFormat] = useState<ContentFormat | null>(null);
   const [currentVideo, setCurrentVideo] = useState<SubtitleData | null>(null);
+  // Track if the first subtitle fetch has completed
+  const [subtitlesLoaded, setSubtitlesLoaded] = useState(false);
   const [sortMode, setSortMode] = useState<"date" | "alpha">("date");
   const [sortDirection, setSortDirection] = useState<"asc" | "desc">("desc");
   const inputRef = useRef<HTMLInputElement>(null);
@@ -92,6 +94,7 @@ export const Popup = () => {
           console.log("Subtitles fetched successfully");
           if (!cancelled) setSubtitles(data);
           if (!cancelled) setIsLoading(false);
+          if (!cancelled) setSubtitlesLoaded(true); // Mark as loaded
         })
         .catch(() => {
           console.log("Fetch failed, retrying...");
@@ -143,7 +146,7 @@ export const Popup = () => {
       );
       if (status.state === "error") {
         console.error(
-          `SubtitleStatus error videoId: ${videoId}, status: ${status}`
+          `SubtitleStatus error videoId: ${videoId}, status: ${status.state}`
         );
         setErrorMessage("Ошибка: не удалось получить статус субтитров");
       }
@@ -185,34 +188,98 @@ export const Popup = () => {
     );
   };
 
-  const openSubModal = (video: SubtitleData, format: ContentFormat) => {
-    fetch(`${API_HOST}/api/v1/view/${video.videoId}/${format}`)
-      .then((res) => res.json())
-      .then((json) => json.content)
-      .then((text) => {
-        setModalSubContent(text);
-        setModalFormat(format);
-        setCurrentVideo(video);
-      });
+  // Update hash for subtitle modals
+  const handleOpenLocation = (type: "txt" | "srt" | "sum", videoId: string | undefined) => {
+    if (!videoId) return;
+    window.location.hash = `#sub-${videoId}-${type}`;
   };
 
-  const openSumModal = (video: SubtitleData) => {
-    fetch(`${API_HOST}/api/v1/view/${video.videoId}/summary`)
-      .then((res) => res.json())
-      .then((json) => json.summary)
-      .then((text) => {
-        setModalSumContent(text);
-        setModalFormat("sum");
-        setCurrentVideo(video);
-      });
-  };
-
-  const closeModal = () => {
+  // Helper: close all modals and reset modal state
+  const closeModal = useCallback(() => {
     setModalSumContent(null);
     setModalSubContent(null);
     setModalFormat(null);
     setCurrentVideo(null);
-  };
+    // Always reset hash when closing modal
+    window.location.hash = "";
+  }, []);
+
+  // Helper to open subtitle modal, closing any currently open modal first
+  const openSubModal = useCallback(
+    (video: SubtitleData, format: ContentFormat) => {
+      // Перед открытием нового окна всегда сначала сбрасываем hash, затем выставляем нужный
+      window.location.hash = "";
+      // If another modal is open, close it first, then open the new one after state reset
+      if (modalSumContent || modalSubContent) {
+        closeModal();
+        setTimeout(() => {
+          window.location.hash = `#sub-${video.videoId}-${format}`;
+          if (!subtitlesLoaded) return;
+          fetch(`${API_HOST}/api/v1/view/${video.videoId}/${format}`)
+            .then((res) => res.json())
+            .then((json) => json.content)
+            .then((text) => {
+              setModalSubContent(text);
+              setModalFormat(format);
+              setCurrentVideo(video);
+              // handleOpenLocation(format, video.videoId); // hash уже установлен выше
+            });
+        }, 0);
+      } else {
+        window.location.hash = `#sub-${video.videoId}-${format}`;
+        if (!subtitlesLoaded) return;
+        fetch(`${API_HOST}/api/v1/view/${video.videoId}/${format}`)
+          .then((res) => res.json())
+          .then((json) => json.content)
+          .then((text) => {
+            setModalSubContent(text);
+            setModalFormat(format);
+            setCurrentVideo(video);
+            // handleOpenLocation(format, video.videoId); // hash уже установлен выше
+          });
+      }
+    },
+    [modalSumContent, modalSubContent, closeModal, subtitlesLoaded]
+  );
+
+  // Helper to open summary modal, closing any currently open modal first
+  const openSumModal = useCallback(
+    (video: SubtitleData) => {
+      // Перед открытием нового окна всегда сначала сбрасываем hash, затем выставляем нужный
+      window.location.hash = "";
+      if (modalSumContent || modalSubContent) {
+        closeModal();
+        setTimeout(() => {
+          window.location.hash = `#sub-${video.videoId}-sum`;
+          if (!subtitlesLoaded) return;
+          fetch(`${API_HOST}/api/v1/view/${video.videoId}/summary`)
+            .then((res) => res.json())
+            .then((json) => json.summary)
+            .then((text) => {
+              setModalSumContent(text);
+              setModalFormat("sum");
+              setCurrentVideo(video);
+              // handleOpenLocation("sum", video.videoId); // hash уже установлен выше
+            });
+        }, 0);
+      } else {
+        window.location.hash = `#sub-${video.videoId}-sum`;
+        if (!subtitlesLoaded) return;
+        fetch(`${API_HOST}/api/v1/view/${video.videoId}/summary`)
+          .then((res) => res.json())
+          .then((json) => json.summary)
+          .then((text) => {
+            setModalSumContent(text);
+            setModalFormat("sum");
+            setCurrentVideo(video);
+            // handleOpenLocation("sum", video.videoId); // hash уже установлен выше
+          });
+      }
+    },
+    [modalSumContent, modalSubContent, closeModal, subtitlesLoaded]
+  );
+
+  // closeModal is now defined above as useCallback
 
   const filtered = subtitles.filter((s) => {
     const videoIdMatch = s.videoId?.includes(search);
@@ -246,211 +313,272 @@ export const Popup = () => {
     setApiHost((prev) => (prev === LOCAL_URL ? PRODUCTION_URL : LOCAL_URL));
   };
 
+  // Handle location.hash after subtitles are loaded
+  useEffect(() => {
+    if (!subtitlesLoaded) return;
+    // Only process hash if not loading and subtitles exist
+    const hash = window.location.hash;
+    // Example hash: #sub-VIDEOID-txt, #sub-VIDEOID-srt, #sub-VIDEOID-sum
+    const match = hash.match(/^#sub-([a-zA-Z0-9_-]{11,})-(txt|srt|sum)$/);
+    if (match) {
+      const videoId = match[1];
+      const type = match[2] as ContentFormat | "sum";
+      const video = subtitles.find((s) => s.videoId === videoId);
+      if (!video) return;
+      if (type === "sum") {
+        // Only open if not already open or for different video
+        if (!(modalSumContent && currentVideo?.videoId === videoId)) {
+          openSumModal(video);
+        }
+      } else if (type === "txt" || type === "srt") {
+        if (!(modalSubContent && currentVideo?.videoId === videoId && modalFormat === type)) {
+          openSubModal(video, type);
+        }
+      }
+    }
+    // If hash doesn't match, close modal
+    else if ((modalSumContent || modalSubContent) && !hash) {
+      closeModal();
+    }
+    // eslint-disable-next-line
+  }, [subtitlesLoaded, subtitles, openSubModal, openSumModal]);
+
   console.log("rendered", this);
   return (
-    <div
-      className={cn(
-        "relative bg-background text-foreground border border-muted rounded-md overflow-hidden",
-        isChromeExtension() ? "w-[380px] h-[480px]" : "w-[380px] h-screen"
-      )}
-    >
-      <div className="absolute inset-0 overflow-y-auto">
-        <div className="flex items-center justify-between px-4 mt-3">
-          <div className="flex items-center space-x-2">
-            <h1 className="text-lg font-medium">YouTube Subtitles</h1>
-            {isChromeExtension() && (
-              <a
-                href={apiHost === LOCAL_URL ? "http://localhost:5173/" : "https://positive-comfort-production.up.railway.app/"}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center text-sm text-blue-500 hover:underline"
-              >
-                <ExternalLink className="w-4 h-4" />
-              </a>
-            )}
-          </div>
-          <button
-            className="px-2 py-1 text-xs text-lg font-medium border rounded"
-            onClick={toggleHost}
-          >
-            API: {apiHost === LOCAL_URL ? "Local" : "Production"}
-            {error && <div style={{ color: "red" }}>{error}</div>}
-          </button>
-        </div>
-
-        {!isFetching ? (
-          <>
-            <div className="sticky top-0 z-20 px-4 pt-4 pb-3 space-y-2 bg-background">
-              <div className="relative flex items-center gap-2">
-                <Input
-                  ref={inputRef}
-                  placeholder="Paste a link or search"
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  className="flex-1 pr-20 border-border"
-                />
-                {search.length > 0 ? (
-                  <button
-                    onClick={() => setSearch("")}
-                    className="absolute -translate-y-1/2 right-3 top-1/2 text-muted-foreground hover:text-foreground"
-                  >
-                    <X className="w-4 h-4" />
-                  </button>
-                ) : (
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        onClick={handlePaste}
-                        className="absolute right-0 -translate-y-1/2 top-1/2"
-                      >
-                        <Clipboard className="w-4 h-4" />
-                      </Button>
-                    </TooltipTrigger>
-                    <TooltipContent side="top">Paste</TooltipContent>
-                  </Tooltip>
-                )}
-              </div>
-
-              {isValidYoutubeURL(search) &&
-                !subtitles.some(
-                  (s) => s.videoId === extractYouTubeVideoId(search)
-                ) && (
-                  <Button
-                    onClick={handleSubmit}
-                    disabled={isLoading}
-                    className="w-full"
-                  >
-                    {isLoading ? (
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                    ) : (
-                      "Скачать"
-                    )}
-                  </Button>
-                )}
-            </div>
-
-            <div className="px-4 pb-4 space-y-3">
-              <div className="flex items-center justify-between text-sm text-muted-foreground">
-                {!errorMessage && sorted.length > 0 && (
-                  <span>Found: {sorted.length}</span>
-                )}
-                <CSSTransition
-                  in={!!errorMessage}
-                  timeout={300}
-                  classNames="fade"
-                  unmountOnExit
-                  nodeRef={nodeRef}
+    <div className="flex w-screen h-screen">
+      <div
+        className={cn(
+          "relative bg-background text-foreground border border-muted rounded-md overflow-hidden w-[380px] flex-shrink-0",
+          isChromeExtension() ? "h-[480px]" : "h-screen"
+        )}
+      >
+        <div className="absolute inset-0 overflow-y-auto">
+          <div className="flex items-center justify-between px-4 mt-3">
+            <div className="flex items-center space-x-2">
+              <h1 className="text-lg font-medium">YouTube Subtitles</h1>
+              {isChromeExtension() && (
+                <a
+                  href={
+                    apiHost === LOCAL_URL
+                      ? "http://localhost:5173/"
+                      : "https://positive-comfort-production.up.railway.app/"
+                  }
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center text-sm text-blue-500 hover:underline"
                 >
-                  <span ref={nodeRef} className="text-red-500">
-                    {errorMessage}
-                  </span>
-                </CSSTransition>
-                {sorted.length > 0 && (
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        className="hover:bg-transparent ring-0 ring-offset-0 focus:outline-none focus:ring-0 focus:ring-offset-0"
-                      >
-                        {sortMode === "date" ? (
-                          sortDirection === "asc" ? (
-                            <CalendarDays className="w-4 h-4 transition-transform rotate-180 text-primary" />
-                          ) : (
-                            <CalendarDays className="w-4 h-4 transition-transform text-primary" />
-                          )
-                        ) : sortDirection === "asc" ? (
-                          <Text className="w-4 h-4 transition-transform rotate-180 text-primary" />
-                        ) : (
-                          <Text className="w-4 h-4 transition-transform text-primary" />
-                        )}
-                      </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent className="bg-background border border-border p-1 rounded z-30 shadow-md min-w-[160px] text-sm">
-                      <DropdownMenuItem
-                        onSelect={() => setSortMode("date")}
-                        className={cn(
-                          "flex items-center gap-2 px-2 py-1.5 rounded-md cursor-pointer",
-                          sortMode === "date" && "text-muted-foreground"
-                        )}
-                      >
-                        <CalendarDays className="w-4 h-4" /> By Date
-                      </DropdownMenuItem>
-                      <DropdownMenuItem
-                        onSelect={() => setSortMode("alpha")}
-                        className={cn(
-                          "flex items-center gap-2 px-2 py-1.5 rounded-md cursor-pointer",
-                          sortMode === "alpha" && "text-muted-foreground"
-                        )}
-                      >
-                        <Text className="w-4 h-4" /> By Alphabet
-                      </DropdownMenuItem>
-                      <DropdownMenuSeparator className="h-px my-1 bg-border" />
-                      <DropdownMenuItem
-                        onSelect={() => setSortDirection("desc")}
-                        className={cn(
-                          "flex items-center gap-2 px-2 py-1.5 rounded-md cursor-pointer",
-                          sortDirection === "desc" && "text-muted-foreground"
-                        )}
-                      >
-                        <ChevronDown className="w-4 h-4" /> Newest First
-                      </DropdownMenuItem>
-                      <DropdownMenuItem
-                        onSelect={() => setSortDirection("asc")}
-                        className={cn(
-                          "flex items-center gap-2 px-2 py-1.5 rounded-md cursor-pointer",
-                          sortDirection === "asc" && "text-muted-foreground"
-                        )}
-                      >
-                        <ChevronUp className="w-4 h-4" /> Oldest First
-                      </DropdownMenuItem>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                )}
-              </div>
-              {isRetrying && (
-                <div className="flex flex-col items-center justify-center py-6 text-center text-muted-foreground animate-pulse">
-                  <Loader2 className="w-5 h-5 mb-2 animate-spin" />
-                  <p>Connection not working</p>
-                  <p>Retrying in {retryCountdown} second{retryCountdown !== 1 ? "s" : ""}...</p>
-                </div>
+                  <ExternalLink className="w-4 h-4" />
+                </a>
               )}
-              {(isRetrying || isLoading) &&
-                Array.from({ length: 3 }).map((_, i) => (
-                  <div key={i} className="w-full h-20 p-4 mb-2 border rounded border-border animate-pulse bg-muted/30" />
-                ))}
-              {sorted.map((video) => (
-                <SubtitleCard
-                  key={video.videoId}
-                  video={video}
-                  onSumOpen={openSumModal}
-                  onSubOpen={openSubModal}
-                  onDelete={handleDelete}
-                  onStatusUpdate={handleStatusUpdate}
-                />
-              ))}
             </div>
+            <button
+              className="px-2 py-1 text-xs text-lg font-medium border rounded"
+              onClick={toggleHost}
+            >
+              API: {apiHost === LOCAL_URL ? "Local" : "Production"}
+              {error && <div style={{ color: "red" }}>{error}</div>}
+            </button>
+          </div>
+
+          {!isFetching ? (
+            <>
+              <div className="sticky top-0 z-20 px-4 pt-4 pb-3 space-y-2 bg-background">
+                <div className="relative flex items-center gap-2">
+                  <Input
+                    ref={inputRef}
+                    placeholder="Paste a link or search"
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    className="flex-1 pr-20 border-border"
+                  />
+                  {search.length > 0 ? (
+                    <button
+                      onClick={() => setSearch("")}
+                      className="absolute -translate-y-1/2 right-3 top-1/2 text-muted-foreground hover:text-foreground"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  ) : (
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          onClick={handlePaste}
+                          className="absolute right-0 -translate-y-1/2 top-1/2"
+                        >
+                          <Clipboard className="w-4 h-4" />
+                        </Button>
+                      </TooltipTrigger>
+                      <TooltipContent side="top">Paste</TooltipContent>
+                    </Tooltip>
+                  )}
+                </div>
+
+                {isValidYoutubeURL(search) &&
+                  !subtitles.some(
+                    (s) => s.videoId === extractYouTubeVideoId(search)
+                  ) && (
+                    <Button
+                      onClick={handleSubmit}
+                      disabled={isLoading}
+                      className="w-full"
+                    >
+                      {isLoading ? (
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                      ) : (
+                        "Скачать"
+                      )}
+                    </Button>
+                  )}
+              </div>
+
+              <div className="px-4 pb-4 space-y-3">
+                <div className="flex items-center justify-between text-sm text-muted-foreground">
+                  {!errorMessage && sorted.length > 0 && (
+                    <span>Found: {sorted.length}</span>
+                  )}
+                  <CSSTransition
+                    in={!!errorMessage}
+                    timeout={300}
+                    classNames="fade"
+                    unmountOnExit
+                    nodeRef={nodeRef}
+                  >
+                    <span ref={nodeRef} className="text-red-500">
+                      {errorMessage}
+                    </span>
+                  </CSSTransition>
+                  {sorted.length > 0 && (
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="hover:bg-transparent ring-0 ring-offset-0 focus:outline-none focus:ring-0 focus:ring-offset-0"
+                        >
+                          {sortMode === "date" ? (
+                            sortDirection === "asc" ? (
+                              <CalendarDays className="w-4 h-4 transition-transform rotate-180 text-primary" />
+                            ) : (
+                              <CalendarDays className="w-4 h-4 transition-transform text-primary" />
+                            )
+                          ) : sortDirection === "asc" ? (
+                            <Text className="w-4 h-4 transition-transform rotate-180 text-primary" />
+                          ) : (
+                            <Text className="w-4 h-4 transition-transform text-primary" />
+                          )}
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent className="bg-background border border-border p-1 rounded z-30 shadow-md min-w-[160px] text-sm">
+                        <DropdownMenuItem
+                          onSelect={() => setSortMode("date")}
+                          className={cn(
+                            "flex items-center gap-2 px-2 py-1.5 rounded-md cursor-pointer",
+                            sortMode === "date" && "text-muted-foreground"
+                          )}
+                        >
+                          <CalendarDays className="w-4 h-4" /> By Date
+                        </DropdownMenuItem>
+                        <DropdownMenuItem
+                          onSelect={() => setSortMode("alpha")}
+                          className={cn(
+                            "flex items-center gap-2 px-2 py-1.5 rounded-md cursor-pointer",
+                            sortMode === "alpha" && "text-muted-foreground"
+                          )}
+                        >
+                          <Text className="w-4 h-4" /> By Alphabet
+                        </DropdownMenuItem>
+                        <DropdownMenuSeparator className="h-px my-1 bg-border" />
+                        <DropdownMenuItem
+                          onSelect={() => setSortDirection("desc")}
+                          className={cn(
+                            "flex items-center gap-2 px-2 py-1.5 rounded-md cursor-pointer",
+                            sortDirection === "desc" && "text-muted-foreground"
+                          )}
+                        >
+                          <ChevronDown className="w-4 h-4" /> Newest First
+                        </DropdownMenuItem>
+                        <DropdownMenuItem
+                          onSelect={() => setSortDirection("asc")}
+                          className={cn(
+                            "flex items-center gap-2 px-2 py-1.5 rounded-md cursor-pointer",
+                            sortDirection === "asc" && "text-muted-foreground"
+                          )}
+                        >
+                          <ChevronUp className="w-4 h-4" /> Oldest First
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  )}
+                </div>
+                {isRetrying && (
+                  <div className="flex flex-col items-center justify-center py-6 text-center text-muted-foreground animate-pulse">
+                    <Loader2 className="w-5 h-5 mb-2 animate-spin" />
+                    <p>Connection not working</p>
+                    <p>
+                      Retrying in {retryCountdown} second
+                      {retryCountdown !== 1 ? "s" : ""}
+                      ...
+                    </p>
+                  </div>
+                )}
+                {(isRetrying || isLoading) &&
+                  Array.from({ length: 3 }).map((_, i) => (
+                    <div
+                      key={i}
+                      className="w-full h-20 p-4 mb-2 border rounded border-border animate-pulse bg-muted/30"
+                    />
+                  ))}
+                {sorted.map((video) => (
+                  <SubtitleCard
+                    key={video.videoId}
+                    video={video}
+                    onSumOpen={openSumModal}
+                    onSubOpen={openSubModal}
+                    onDelete={handleDelete}
+                    onStatusUpdate={handleStatusUpdate}
+                  />
+                ))}
+              </div>
+            </>
+          ) : (
+            <LoadingPlaceholder />
+          )}
+        </div>
+        {/* SubtitleModal only for chrome extension */}
+        {isChromeExtension() && (
+          <>
+            <SubtitleModal
+              open={!!modalSubContent}
+              onClose={closeModal}
+              content={modalSubContent || ""}
+              format={modalFormat}
+              video={currentVideo}
+              onOpenLocation={handleOpenLocation}
+            />
+            <SubtitleModal
+              open={!!modalSumContent}
+              onClose={closeModal}
+              content={modalSumContent || ""}
+              format={"sum"}
+              video={currentVideo}
+              onOpenLocation={handleOpenLocation}
+            />
           </>
-        ) : (
-          <LoadingPlaceholder />
         )}
       </div>
-      <SubtitleModal
-        open={!!modalSubContent}
-        onClose={closeModal}
-        content={modalSubContent || ""}
-        format={modalFormat}
-        video={currentVideo}
-      />
-      <SubtitleModal
-        open={!!modalSumContent}
-        onClose={closeModal}
-        content={modalSumContent || ""}
-        format={"sum"}
-        video={currentVideo}
-      />
+      {/* Sidebar справа для web */}
+      {!isChromeExtension() && (
+        <SubtitleWindow
+          open={!!modalSubContent || !!modalSumContent}
+          onClose={closeModal}
+          content={modalSumContent ? modalSumContent : (modalSubContent || "")}
+          format={modalSumContent ? "sum" : modalFormat}
+          video={currentVideo}
+          onOpenLocation={handleOpenLocation}
+        />
+      )}
     </div>
   );
 };
