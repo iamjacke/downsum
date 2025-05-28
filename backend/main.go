@@ -422,7 +422,7 @@ func listHandler(sv *svc.SubtitleService) http.HandlerFunc {
 			if len(files) > 0 {
 				results = append(results, models.SubtitleInfo{
 					VideoID:   s.VideoID,
-					Title:     s.Title,
+					Title:     s.Title.String,
 					Files:     files,
 					AddedAt:   s.AddedAt,
 					Author:    s.Author,

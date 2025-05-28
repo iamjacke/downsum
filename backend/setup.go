@@ -12,6 +12,7 @@ import (
 	"strings"
 	"sync"
 
+	"github.com/Jacke/downsub/internal/repository"
 	"github.com/Jacke/downsub/models"
 	"github.com/Jacke/downsub/summarizer"
 	"github.com/aws/aws-sdk-go-v2/aws"
@@ -156,7 +157,7 @@ func syncMetadata(videoMap map[string][]string, forceUpdate bool) {
 			}
 			sub := &models.Subtitle{
 				VideoID:   meta.VideoID,
-				Title:     meta.Title,
+				Title:     repository.NewNullString(meta.Title),
 				AddedAt:   meta.AddedAt,
 				Author:    meta.Author,
 				AuthorURL: meta.AuthorURL,

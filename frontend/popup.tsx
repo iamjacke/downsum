@@ -11,6 +11,7 @@ import { ExternalLink } from "lucide-react";
 import { useEffect, useRef, useState, useTransition, useCallback } from "react";
 import { Button } from "./components/ui/button";
 import { Input } from "./components/ui/input";
+import { LoadingPlaceholder } from "@/components/ui/loading";
 import { SubtitleCard } from "./components/SubtitleCard";
 import { SubtitleModal } from "./components/SubtitleModal";
 import {
@@ -31,11 +32,17 @@ import {
   TooltipContent,
 } from "@/components/ui/tooltip";
 
-const MAX_RETRIES = 5;
+
+const MAX_RETRIES = 1;
 const RETRY_DELAY_MS = 2000;
+
+let retryTimeout: NodeJS.Timeout;
 
 export const Popup = () => {
   const [errorMessage, setErrorMessage] = useState("");
+  const RETRY_INTERVAL = 30;
+  const [retryCountdown, setRetryCountdown] = useState(RETRY_INTERVAL);
+  const [isRetrying, setIsRetrying] = useState(false);
   useEffect(() => {
     if (errorMessage) {
       const timer = setTimeout(() => setErrorMessage(""), 3000);
@@ -57,6 +64,7 @@ export const Popup = () => {
   const [isPending, startTransition] = useTransition();
   const nodeRef = useRef(null);
   const [error, setError] = useState<string | null>(null);
+  const isFetching = (isRetrying || isLoading) && subtitles.length === 0;
 
   // Validate YouTube URL
   const isValidYoutubeURL = (value: string) =>
@@ -68,24 +76,44 @@ export const Popup = () => {
   useEffect(() => {
     inputRef.current?.focus();
 
-    let attempts = 0;
     let cancelled = false;
+    let attempts = 0;
 
     function fetchWithRetry() {
+      setIsLoading(true);
+      console.log("Initial loading set to true");
+      console.log("Fetching subtitles...");
       fetch(`${API_HOST}/api/v1/list`)
         .then((res) => {
           if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
           return res.json();
         })
         .then((data: SubtitleData[]) => {
+          console.log("Subtitles fetched successfully");
           if (!cancelled) setSubtitles(data);
+          if (!cancelled) setIsLoading(false);
         })
         .catch(() => {
+          console.log("Fetch failed, retrying...");
+          if (!cancelled) setIsLoading(false);
           attempts++;
           if (attempts < MAX_RETRIES && !cancelled) {
             setTimeout(fetchWithRetry, RETRY_DELAY_MS);
           } else if (!cancelled) {
-            setError("❌ Cannot load subtitles");
+            if (!cancelled) setIsLoading(false);
+            setRetryCountdown(RETRY_INTERVAL);
+            setIsRetrying(true);
+            retryTimeout = setInterval(() => {
+              setRetryCountdown((prev) => {
+                if (prev <= 1) {
+                  clearInterval(retryTimeout);
+                  setIsRetrying(false);
+                  fetchWithRetry();
+                  return RETRY_INTERVAL;
+                }
+                return prev - 1;
+              });
+            }, 1000);
           }
         });
     }
@@ -220,20 +248,27 @@ export const Popup = () => {
 
   console.log("rendered", this);
   return (
-    <div className="relative w-[380px] h-[480px] bg-background text-foreground border border-muted rounded-md overflow-hidden">
+    <div
+      className={cn(
+        "relative bg-background text-foreground border border-muted rounded-md overflow-hidden",
+        isChromeExtension() ? "w-[380px] h-[480px]" : "w-[380px] h-screen"
+      )}
+    >
       <div className="absolute inset-0 overflow-y-auto">
-        <div className="flex items-center justify-between px-4 mt-3 space-x-2">
-          <h1 className="text-lg font-medium">YouTube Subtitles</h1>
-          {isChromeExtension() && (
-            <a
-              href={apiHost === LOCAL_URL ? "http://localhost:5173/" : "https://positive-comfort-production.up.railway.app/"}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center text-sm text-blue-500 hover:underline"
-            >
-              <ExternalLink className="w-4 h-4 mr-1" />
-            </a>
-          )}
+        <div className="flex items-center justify-between px-4 mt-3">
+          <div className="flex items-center space-x-2">
+            <h1 className="text-lg font-medium">YouTube Subtitles</h1>
+            {isChromeExtension() && (
+              <a
+                href={apiHost === LOCAL_URL ? "http://localhost:5173/" : "https://positive-comfort-production.up.railway.app/"}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center text-sm text-blue-500 hover:underline"
+              >
+                <ExternalLink className="w-4 h-4" />
+              </a>
+            )}
+          </div>
           <button
             className="px-2 py-1 text-xs text-lg font-medium border rounded"
             onClick={toggleHost}
@@ -243,149 +278,165 @@ export const Popup = () => {
           </button>
         </div>
 
-        <div className="sticky top-0 z-20 px-4 pt-4 pb-3 space-y-2 bg-background">
-          <div className="relative flex items-center gap-2">
-            <Input
-              ref={inputRef}
-              placeholder="Paste a link or search"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="flex-1 pr-20 border-border"
-            />
-            {search.length > 0 ? (
-              <button
-                onClick={() => setSearch("")}
-                className="absolute -translate-y-1/2 right-3 top-1/2 text-muted-foreground hover:text-foreground"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            ) : (
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    onClick={handlePaste}
-                    className="absolute right-0 -translate-y-1/2 top-1/2"
+        {!isFetching ? (
+          <>
+            <div className="sticky top-0 z-20 px-4 pt-4 pb-3 space-y-2 bg-background">
+              <div className="relative flex items-center gap-2">
+                <Input
+                  ref={inputRef}
+                  placeholder="Paste a link or search"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  className="flex-1 pr-20 border-border"
+                />
+                {search.length > 0 ? (
+                  <button
+                    onClick={() => setSearch("")}
+                    className="absolute -translate-y-1/2 right-3 top-1/2 text-muted-foreground hover:text-foreground"
                   >
-                    <Clipboard className="w-4 h-4" />
-                  </Button>
-                </TooltipTrigger>
-                <TooltipContent side="top">Paste</TooltipContent>
-              </Tooltip>
-            )}
-          </div>
-
-          {isValidYoutubeURL(search) &&
-            !subtitles.some(
-              (s) => s.videoId === extractYouTubeVideoId(search)
-            ) && (
-              <Button
-                onClick={handleSubmit}
-                disabled={isLoading}
-                className="w-full"
-              >
-                {isLoading ? (
-                  <Loader2 className="w-4 h-4 animate-spin" />
+                    <X className="w-4 h-4" />
+                  </button>
                 ) : (
-                  "Скачать"
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        onClick={handlePaste}
+                        className="absolute right-0 -translate-y-1/2 top-1/2"
+                      >
+                        <Clipboard className="w-4 h-4" />
+                      </Button>
+                    </TooltipTrigger>
+                    <TooltipContent side="top">Paste</TooltipContent>
+                  </Tooltip>
                 )}
-              </Button>
-            )}
-        </div>
+              </div>
 
-        <div className="px-4 pb-4 space-y-3">
-          <div className="flex items-center justify-between text-sm text-muted-foreground">
-            {!errorMessage && sorted.length > 0 && (
-              <span>Found: {sorted.length}</span>
-            )}
-            <CSSTransition
-              in={!!errorMessage}
-              timeout={300}
-              classNames="fade"
-              unmountOnExit
-              nodeRef={nodeRef}
-            >
-              <span ref={nodeRef} className="text-red-500">
-                {errorMessage}
-              </span>
-            </CSSTransition>
-            {sorted.length > 0 && (
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
+              {isValidYoutubeURL(search) &&
+                !subtitles.some(
+                  (s) => s.videoId === extractYouTubeVideoId(search)
+                ) && (
                   <Button
-                    variant="ghost"
-                    size="icon"
-                    className="hover:bg-transparent ring-0 ring-offset-0 focus:outline-none focus:ring-0 focus:ring-offset-0"
+                    onClick={handleSubmit}
+                    disabled={isLoading}
+                    className="w-full"
                   >
-                    {sortMode === "date" ? (
-                      sortDirection === "asc" ? (
-                        <CalendarDays className="w-4 h-4 transition-transform rotate-180 text-primary" />
-                      ) : (
-                        <CalendarDays className="w-4 h-4 transition-transform text-primary" />
-                      )
-                    ) : sortDirection === "asc" ? (
-                      <Text className="w-4 h-4 transition-transform rotate-180 text-primary" />
+                    {isLoading ? (
+                      <Loader2 className="w-4 h-4 animate-spin" />
                     ) : (
-                      <Text className="w-4 h-4 transition-transform text-primary" />
+                      "Скачать"
                     )}
                   </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent className="bg-background border border-border p-1 rounded z-30 shadow-md min-w-[160px] text-sm">
-                  <DropdownMenuItem
-                    onSelect={() => setSortMode("date")}
-                    className={cn(
-                      "flex items-center gap-2 px-2 py-1.5 rounded-md cursor-pointer",
-                      sortMode === "date" && "text-muted-foreground"
-                    )}
-                  >
-                    <CalendarDays className="w-4 h-4" /> By Date
-                  </DropdownMenuItem>
-                  <DropdownMenuItem
-                    onSelect={() => setSortMode("alpha")}
-                    className={cn(
-                      "flex items-center gap-2 px-2 py-1.5 rounded-md cursor-pointer",
-                      sortMode === "alpha" && "text-muted-foreground"
-                    )}
-                  >
-                    <Text className="w-4 h-4" /> By Alphabet
-                  </DropdownMenuItem>
-                  <DropdownMenuSeparator className="h-px my-1 bg-border" />
-                  <DropdownMenuItem
-                    onSelect={() => setSortDirection("desc")}
-                    className={cn(
-                      "flex items-center gap-2 px-2 py-1.5 rounded-md cursor-pointer",
-                      sortDirection === "desc" && "text-muted-foreground"
-                    )}
-                  >
-                    <ChevronDown className="w-4 h-4" /> Newest First
-                  </DropdownMenuItem>
-                  <DropdownMenuItem
-                    onSelect={() => setSortDirection("asc")}
-                    className={cn(
-                      "flex items-center gap-2 px-2 py-1.5 rounded-md cursor-pointer",
-                      sortDirection === "asc" && "text-muted-foreground"
-                    )}
-                  >
-                    <ChevronUp className="w-4 h-4" /> Oldest First
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
-            )}
-          </div>
-          {sorted.map((video) => (
-            <SubtitleCard
-              key={video.videoId}
-              video={video}
-              onSumOpen={openSumModal}
-              onSubOpen={openSubModal}
-              onDelete={handleDelete}
-              onStatusUpdate={handleStatusUpdate}
-            />
-          ))}
-        </div>
-      </div>
+                )}
+            </div>
 
+            <div className="px-4 pb-4 space-y-3">
+              <div className="flex items-center justify-between text-sm text-muted-foreground">
+                {!errorMessage && sorted.length > 0 && (
+                  <span>Found: {sorted.length}</span>
+                )}
+                <CSSTransition
+                  in={!!errorMessage}
+                  timeout={300}
+                  classNames="fade"
+                  unmountOnExit
+                  nodeRef={nodeRef}
+                >
+                  <span ref={nodeRef} className="text-red-500">
+                    {errorMessage}
+                  </span>
+                </CSSTransition>
+                {sorted.length > 0 && (
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="hover:bg-transparent ring-0 ring-offset-0 focus:outline-none focus:ring-0 focus:ring-offset-0"
+                      >
+                        {sortMode === "date" ? (
+                          sortDirection === "asc" ? (
+                            <CalendarDays className="w-4 h-4 transition-transform rotate-180 text-primary" />
+                          ) : (
+                            <CalendarDays className="w-4 h-4 transition-transform text-primary" />
+                          )
+                        ) : sortDirection === "asc" ? (
+                          <Text className="w-4 h-4 transition-transform rotate-180 text-primary" />
+                        ) : (
+                          <Text className="w-4 h-4 transition-transform text-primary" />
+                        )}
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent className="bg-background border border-border p-1 rounded z-30 shadow-md min-w-[160px] text-sm">
+                      <DropdownMenuItem
+                        onSelect={() => setSortMode("date")}
+                        className={cn(
+                          "flex items-center gap-2 px-2 py-1.5 rounded-md cursor-pointer",
+                          sortMode === "date" && "text-muted-foreground"
+                        )}
+                      >
+                        <CalendarDays className="w-4 h-4" /> By Date
+                      </DropdownMenuItem>
+                      <DropdownMenuItem
+                        onSelect={() => setSortMode("alpha")}
+                        className={cn(
+                          "flex items-center gap-2 px-2 py-1.5 rounded-md cursor-pointer",
+                          sortMode === "alpha" && "text-muted-foreground"
+                        )}
+                      >
+                        <Text className="w-4 h-4" /> By Alphabet
+                      </DropdownMenuItem>
+                      <DropdownMenuSeparator className="h-px my-1 bg-border" />
+                      <DropdownMenuItem
+                        onSelect={() => setSortDirection("desc")}
+                        className={cn(
+                          "flex items-center gap-2 px-2 py-1.5 rounded-md cursor-pointer",
+                          sortDirection === "desc" && "text-muted-foreground"
+                        )}
+                      >
+                        <ChevronDown className="w-4 h-4" /> Newest First
+                      </DropdownMenuItem>
+                      <DropdownMenuItem
+                        onSelect={() => setSortDirection("asc")}
+                        className={cn(
+                          "flex items-center gap-2 px-2 py-1.5 rounded-md cursor-pointer",
+                          sortDirection === "asc" && "text-muted-foreground"
+                        )}
+                      >
+                        <ChevronUp className="w-4 h-4" /> Oldest First
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                )}
+              </div>
+              {isRetrying && (
+                <div className="flex flex-col items-center justify-center py-6 text-center text-muted-foreground animate-pulse">
+                  <Loader2 className="w-5 h-5 mb-2 animate-spin" />
+                  <p>Connection not working</p>
+                  <p>Retrying in {retryCountdown} second{retryCountdown !== 1 ? "s" : ""}...</p>
+                </div>
+              )}
+              {(isRetrying || isLoading) &&
+                Array.from({ length: 3 }).map((_, i) => (
+                  <div key={i} className="w-full h-20 p-4 mb-2 border rounded border-border animate-pulse bg-muted/30" />
+                ))}
+              {sorted.map((video) => (
+                <SubtitleCard
+                  key={video.videoId}
+                  video={video}
+                  onSumOpen={openSumModal}
+                  onSubOpen={openSubModal}
+                  onDelete={handleDelete}
+                  onStatusUpdate={handleStatusUpdate}
+                />
+              ))}
+            </div>
+          </>
+        ) : (
+          <LoadingPlaceholder />
+        )}
+      </div>
       <SubtitleModal
         open={!!modalSubContent}
         onClose={closeModal}

@@ -251,7 +251,7 @@ export const SubtitleCard = ({
           )}
           {video.status && (
             <p className="text-xs text-muted-foreground">
-              <span>{video.status.progress}</span>
+              {video.status.progress !== 100 && <span>{video.status.progress} </span>}
               <span>
                 {video.status.state === "downloading" && "⬇️ Downloading..."}
                 {video.status.state === "summarizing" && "💡 Summarizing..."}
@@ -277,7 +277,7 @@ export const SubtitleCard = ({
       </div>
 
       {video.status && video.status.state === "completed" && (
-        <div className="flex items-center justify-around mt-2">
+        <div className="flex items-center justify-between mt-2">
           <Button
             variant="outline"
             className="h-8 px-3 py-1 text-sm"

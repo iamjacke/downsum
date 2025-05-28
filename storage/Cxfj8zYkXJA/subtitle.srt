@@ -1,0 +1,1735 @@
+1
+00:00:04,880 --> 00:00:06,480
+This video is brought to you by Ground
+
+2
+00:00:06,480 --> 00:00:07,759
+News. Stick around to hear more about
+
+3
+00:00:07,759 --> 00:00:08,960
+the special offer they are providing to
+
+4
+00:00:08,960 --> 00:00:11,599
+the entire Upper Echelon community. How
+
+5
+00:00:11,599 --> 00:00:12,880
+many people watching this have heard of
+
+6
+00:00:12,880 --> 00:00:16,480
+a concept called BNPL or buy now pay
+
+7
+00:00:16,480 --> 00:00:18,640
+later? Odds are pretty high that most of
+
+8
+00:00:18,640 --> 00:00:20,560
+you have in fact heard of it in some
+
+9
+00:00:20,560 --> 00:00:22,960
+capacity or another because BNPL is
+
+10
+00:00:22,960 --> 00:00:24,720
+actually an extremely popular trend
+
+11
+00:00:24,720 --> 00:00:26,800
+right now predominantly among generation
+
+12
+00:00:26,800 --> 00:00:29,279
+Z and millennial customers. Buy now pay
+
+13
+00:00:29,279 --> 00:00:31,119
+later represents a financing option that
+
+14
+00:00:31,119 --> 00:00:33,440
+they trust even more than credit cards.
+
+15
+00:00:33,440 --> 00:00:35,040
+But over the span of just three to four
+
+16
+00:00:35,040 --> 00:00:37,040
+years instead of becoming a cornerstone
+
+17
+00:00:37,040 --> 00:00:38,879
+in the world of consumer financing as it
+
+18
+00:00:38,879 --> 00:00:40,960
+was intended to be. One of the most
+
+19
+00:00:40,960 --> 00:00:42,879
+prominent financial technology startups
+
+20
+00:00:42,879 --> 00:00:45,120
+in history has more so crashed and
+
+21
+00:00:45,120 --> 00:00:46,960
+burned under the weight of its broken
+
+22
+00:00:46,960 --> 00:00:49,120
+economic business model which relies on
+
+23
+00:00:49,120 --> 00:00:51,600
+a perpetual spiral of debt which is
+
+24
+00:00:51,600 --> 00:00:54,079
+completely obviously unsustainable. Meet
+
+25
+00:00:54,079 --> 00:00:57,039
+CLA. CLA is a Swedish company widely
+
+26
+00:00:57,039 --> 00:01:00,399
+regarded back in 2021 and 2022 as one of
+
+27
+00:01:00,399 --> 00:01:02,559
+the most valuable startups in the entire
+
+28
+00:01:02,559 --> 00:01:04,559
+world. At that time, the company was
+
+29
+00:01:04,559 --> 00:01:07,840
+valued at over $45 billion, seemingly on
+
+30
+00:01:07,840 --> 00:01:09,520
+track to go public in the United States
+
+31
+00:01:09,520 --> 00:01:11,520
+stock market. But long before that could
+
+32
+00:01:11,520 --> 00:01:13,439
+ever happen, Clara would be subjected to
+
+33
+00:01:13,439 --> 00:01:16,159
+a frankly stunning level of managerial
+
+34
+00:01:16,159 --> 00:01:18,159
+and business model failure, which if
+
+35
+00:01:18,159 --> 00:01:20,159
+we're being completely honest here, was
+
+36
+00:01:20,159 --> 00:01:22,320
+entirely predictable for anyone with a
+
+37
+00:01:22,320 --> 00:01:25,600
+brain. Let me explain that. BNPL as a
+
+38
+00:01:25,600 --> 00:01:28,080
+concept isn't actually anything new. Far
+
+39
+00:01:28,080 --> 00:01:30,479
+from it. In fact, buy now pay later
+
+40
+00:01:30,479 --> 00:01:32,000
+conceptually is just the most recent
+
+41
+00:01:32,000 --> 00:01:34,560
+buzzword in a long history of different
+
+42
+00:01:34,560 --> 00:01:36,640
+financing options which include things
+
+43
+00:01:36,640 --> 00:01:38,840
+like credit cards, car loans, and
+
+44
+00:01:38,840 --> 00:01:41,520
+mortgages. Financing a purchase is not
+
+45
+00:01:41,520 --> 00:01:43,520
+by itself inherently bad. And one of the
+
+46
+00:01:43,520 --> 00:01:45,360
+best ways to think about that is a car
+
+47
+00:01:45,360 --> 00:01:47,759
+or a house. If you can't afford to buy a
+
+48
+00:01:47,759 --> 00:01:49,920
+car right now, but the car lets you
+
+49
+00:01:49,920 --> 00:01:52,079
+travel 35 minutes to a higherp paying
+
+50
+00:01:52,079 --> 00:01:54,560
+job in a different town, financing the
+
+51
+00:01:54,560 --> 00:01:56,640
+purchase has actual material value for
+
+52
+00:01:56,640 --> 00:01:58,560
+you. Yes, you can't afford to buy the
+
+53
+00:01:58,560 --> 00:02:00,399
+item itself all at once and you go in
+
+54
+00:02:00,399 --> 00:02:02,640
+debt to do so. But even if you splurge a
+
+55
+00:02:02,640 --> 00:02:04,159
+little bit and get the heated seats or
+
+56
+00:02:04,159 --> 00:02:06,799
+the better stereo, onboarding a cost of,
+
+57
+00:02:06,799 --> 00:02:09,280
+let's say, $400 per month, while
+
+58
+00:02:09,280 --> 00:02:10,879
+accessing job opportunities that give
+
+59
+00:02:10,879 --> 00:02:13,760
+you an increase of $900 per month or
+
+60
+00:02:13,760 --> 00:02:15,840
+more, is an extremely straightforward
+
+61
+00:02:15,840 --> 00:02:17,840
+financial calculation. In the case of
+
+62
+00:02:17,840 --> 00:02:19,360
+real estate, not only would you be
+
+63
+00:02:19,360 --> 00:02:21,360
+acquiring a place to live, which has
+
+64
+00:02:21,360 --> 00:02:23,280
+value inherently, but provided you
+
+65
+00:02:23,280 --> 00:02:24,800
+maintain the mortgage payments
+
+66
+00:02:24,800 --> 00:02:26,959
+responsibly, you're also building equity
+
+67
+00:02:26,959 --> 00:02:28,480
+in that purchase, which presumably
+
+68
+00:02:28,480 --> 00:02:30,319
+equates to much more value later down
+
+69
+00:02:30,319 --> 00:02:32,400
+the line. in terms of resale or
+
+70
+00:02:32,400 --> 00:02:35,120
+retirement. Financing a big purchase or
+
+71
+00:02:35,120 --> 00:02:37,200
+rather a necessary purchase can make
+
+72
+00:02:37,200 --> 00:02:39,360
+total sense. But things get a little bit
+
+73
+00:02:39,360 --> 00:02:41,120
+less clear when you start talking about
+
+74
+00:02:41,120 --> 00:02:43,120
+credit cards. Credit cards are
+
+75
+00:02:43,120 --> 00:02:45,760
+fundamentally very similar to a buy now
+
+76
+00:02:45,760 --> 00:02:47,760
+pay later type of loan, but there's
+
+77
+00:02:47,760 --> 00:02:49,360
+still some key differences. For
+
+78
+00:02:49,360 --> 00:02:51,280
+starters, credit cards operate with a
+
+79
+00:02:51,280 --> 00:02:53,360
+fixed interest rate, so you're never
+
+80
+00:02:53,360 --> 00:02:55,360
+really dealing with unexpected payments
+
+81
+00:02:55,360 --> 00:02:57,840
+and late fees. Second, the barrier of
+
+82
+00:02:57,840 --> 00:02:59,920
+entry for actually getting and using a
+
+83
+00:02:59,920 --> 00:03:02,159
+credit card is relatively high with
+
+84
+00:03:02,159 --> 00:03:04,080
+certain offers requiring down payments
+
+85
+00:03:04,080 --> 00:03:06,720
+or having low initial credit limits. But
+
+86
+00:03:06,720 --> 00:03:08,720
+the bottom line is that credit cards
+
+87
+00:03:08,720 --> 00:03:11,360
+often can be predatory, misused, or
+
+88
+00:03:11,360 --> 00:03:13,840
+damaging. However, credit cards, for all
+
+89
+00:03:13,840 --> 00:03:16,000
+of their many flaws, pale in comparison
+
+90
+00:03:16,000 --> 00:03:18,239
+to something like CLA, in part because
+
+91
+00:03:18,239 --> 00:03:20,159
+they're far more regulated, but I'll
+
+92
+00:03:20,159 --> 00:03:22,000
+talk about that later on. More so
+
+93
+00:03:22,000 --> 00:03:23,599
+because much the same way credit cards
+
+94
+00:03:23,599 --> 00:03:25,599
+opened up broader access to unaffordable
+
+95
+00:03:25,599 --> 00:03:28,000
+spending for some people, CLA and
+
+96
+00:03:28,000 --> 00:03:30,080
+companies with a similar business model
+
+97
+00:03:30,080 --> 00:03:32,319
+take it like 15 intentional steps
+
+98
+00:03:32,319 --> 00:03:34,159
+further. This is an imperfect
+
+99
+00:03:34,159 --> 00:03:36,000
+explanation. I know that fully and
+
+100
+00:03:36,000 --> 00:03:37,200
+there's different laws in different
+
+101
+00:03:37,200 --> 00:03:38,879
+countries as well, but for the sake of
+
+102
+00:03:38,879 --> 00:03:40,959
+time here it is. Traditional credit
+
+103
+00:03:40,959 --> 00:03:42,640
+companies operate around essential
+
+104
+00:03:42,640 --> 00:03:44,400
+ranking systems before even letting you
+
+105
+00:03:44,400 --> 00:03:46,400
+become a customer. If you do get a
+
+106
+00:03:46,400 --> 00:03:47,920
+credit card or if you don't make your
+
+107
+00:03:47,920 --> 00:03:50,080
+payments, they'll pursue you. But when
+
+108
+00:03:50,080 --> 00:03:52,319
+that happens, either one, it becomes
+
+109
+00:03:52,319 --> 00:03:54,480
+known to pretty much every other similar
+
+110
+00:03:54,480 --> 00:03:57,200
+company out there. However, buy now pay
+
+111
+00:03:57,200 --> 00:04:00,239
+later firms such as CLA don't quite
+
+112
+00:04:00,239 --> 00:04:02,319
+operate like that. Instead of having a
+
+113
+00:04:02,319 --> 00:04:04,720
+front-loaded check system, which other
+
+114
+00:04:04,720 --> 00:04:06,640
+companies can see, or an increase in
+
+115
+00:04:06,640 --> 00:04:08,239
+credit limit, which is visible to all of
+
+116
+00:04:08,239 --> 00:04:10,640
+them if you're approved, CLA operates by
+
+117
+00:04:10,640 --> 00:04:12,159
+offering the ability to finance all
+
+118
+00:04:12,159 --> 00:04:14,400
+sorts of small individual purchases
+
+119
+00:04:14,400 --> 00:04:16,720
+directly at checkout. As evidence of
+
+120
+00:04:16,720 --> 00:04:18,639
+this, you can look at how CLA became the
+
+121
+00:04:18,639 --> 00:04:21,359
+exclusive provider of BNPL loans for the
+
+122
+00:04:21,359 --> 00:04:23,440
+retail giant Walmart in advance of a
+
+123
+00:04:23,440 --> 00:04:25,600
+highly anticipated IPO or how they
+
+124
+00:04:25,600 --> 00:04:27,600
+partnered directly with Door Dash so
+
+125
+00:04:27,600 --> 00:04:29,120
+that people can finance the purchase of
+
+126
+00:04:29,120 --> 00:04:31,520
+individual fast food meals and pay for
+
+127
+00:04:31,520 --> 00:04:34,080
+them later. Of course, if you don't pay,
+
+128
+00:04:34,080 --> 00:04:36,160
+companies such as CLA can certainly
+
+129
+00:04:36,160 --> 00:04:38,160
+report that activity to credit bureaus,
+
+130
+00:04:38,160 --> 00:04:39,919
+which then affects you in a variety of
+
+131
+00:04:39,919 --> 00:04:42,240
+ways. But as per their website, they
+
+132
+00:04:42,240 --> 00:04:44,240
+typically run soft checks, not hard
+
+133
+00:04:44,240 --> 00:04:46,240
+checks at the onset, which means that
+
+134
+00:04:46,240 --> 00:04:48,000
+not only are they deliberately focusing
+
+135
+00:04:48,000 --> 00:04:50,639
+as much as possible on financing small
+
+136
+00:04:50,639 --> 00:04:52,720
+purchases, they're also doing this with
+
+137
+00:04:52,720 --> 00:04:54,960
+a softer check system, which isn't
+
+138
+00:04:54,960 --> 00:04:57,520
+visible to other lenders. Functionally,
+
+139
+00:04:57,520 --> 00:04:59,919
+buy now pay later lending companies are
+
+140
+00:04:59,919 --> 00:05:01,919
+facilitating debt spirals and
+
+141
+00:05:01,919 --> 00:05:03,840
+deliberately targeting a more vulnerable
+
+142
+00:05:03,840 --> 00:05:05,840
+demographic of people that have less
+
+143
+00:05:05,840 --> 00:05:08,160
+money and lower financial literacy in
+
+144
+00:05:08,160 --> 00:05:10,080
+the first place. Hopefully that makes
+
+145
+00:05:10,080 --> 00:05:12,160
+sense. Fun fact about the channel here.
+
+146
+00:05:12,160 --> 00:05:14,320
+I get absolutely bombarded by potential
+
+147
+00:05:14,320 --> 00:05:16,160
+video sponsors, sometimes on a daily
+
+148
+00:05:16,160 --> 00:05:18,000
+basis. But the problem with that is that
+
+149
+00:05:18,000 --> 00:05:19,840
+it's almost always some sort of crypto
+
+150
+00:05:19,840 --> 00:05:22,000
+company, AI, or a mobile game. And those
+
+151
+00:05:22,000 --> 00:05:23,120
+aren't the companies I want to work
+
+152
+00:05:23,120 --> 00:05:25,120
+with. They typically offer to pay the
+
+153
+00:05:25,120 --> 00:05:26,479
+most, which is annoying. But one of the
+
+154
+00:05:26,479 --> 00:05:28,320
+requirements I have is to provide value,
+
+155
+00:05:28,320 --> 00:05:29,680
+which is why I'm very happy to say that
+
+156
+00:05:29,680 --> 00:05:31,199
+today's video sponsor is something
+
+157
+00:05:31,199 --> 00:05:33,840
+called Ground News. Ground News is best
+
+158
+00:05:33,840 --> 00:05:35,280
+classified as an aggregate service,
+
+159
+00:05:35,280 --> 00:05:36,880
+gathering up all sorts of mainstream and
+
+160
+00:05:36,880 --> 00:05:38,320
+independent news sources, putting them
+
+161
+00:05:38,320 --> 00:05:39,919
+together in a single feed, and providing
+
+162
+00:05:39,919 --> 00:05:41,280
+as much information as possible to the
+
+163
+00:05:41,280 --> 00:05:43,199
+readers. The website gives bias ratings,
+
+164
+00:05:43,199 --> 00:05:44,560
+clarifies corporate ownership, and
+
+165
+00:05:44,560 --> 00:05:46,000
+considering that every so often YouTube
+
+166
+00:05:46,000 --> 00:05:47,600
+has some sort of mainstream sponsor
+
+167
+00:05:47,600 --> 00:05:49,440
+scandal on the platform. The last one
+
+168
+00:05:49,440 --> 00:05:51,520
+being a third party browser extension.
+
+169
+00:05:51,520 --> 00:05:53,280
+Before I agreed to work with them, I did
+
+170
+00:05:53,280 --> 00:05:55,039
+a six-month trial period using the
+
+171
+00:05:55,039 --> 00:05:56,560
+service myself, deep diving on their
+
+172
+00:05:56,560 --> 00:05:58,400
+methodology and basically treating them
+
+173
+00:05:58,400 --> 00:05:59,919
+like I would any other company that I
+
+174
+00:05:59,919 --> 00:06:01,520
+ever investigate, which is why I
+
+175
+00:06:01,520 --> 00:06:03,120
+continue working with them on a regular
+
+176
+00:06:03,120 --> 00:06:05,199
+basis. Having a top- down view of news
+
+177
+00:06:05,199 --> 00:06:06,639
+stories from all over the political and
+
+178
+00:06:06,639 --> 00:06:08,720
+geographic spectrum is far more valuable
+
+179
+00:06:08,720 --> 00:06:10,639
+than falling into an echo chamber on one
+
+180
+00:06:10,639 --> 00:06:12,479
+particular side, which is sadly
+
+181
+00:06:12,479 --> 00:06:14,639
+happening far too often these days. So,
+
+182
+00:06:14,639 --> 00:06:16,000
+a tool that manages to pull things
+
+183
+00:06:16,000 --> 00:06:17,440
+together and expose readers to content
+
+184
+00:06:17,440 --> 00:06:19,280
+they otherwise would never see, even if
+
+185
+00:06:19,280 --> 00:06:20,639
+they choose not to believe it or pursue
+
+186
+00:06:20,639 --> 00:06:22,560
+it, which is their own prerogative, has
+
+187
+00:06:22,560 --> 00:06:25,360
+no possible downside. Okay? Having more
+
+188
+00:06:25,360 --> 00:06:27,680
+context is never bad. The biggest danger
+
+189
+00:06:27,680 --> 00:06:29,759
+facing modern America, in my opinion, at
+
+190
+00:06:29,759 --> 00:06:32,080
+least, is political polarization with
+
+191
+00:06:32,080 --> 00:06:34,240
+minimal context. Ground News is an
+
+192
+00:06:34,240 --> 00:06:35,919
+effort to solve that problem. There's a
+
+193
+00:06:35,919 --> 00:06:37,440
+bunch of other tools available on the
+
+194
+00:06:37,440 --> 00:06:38,720
+website as well, like blind spot
+
+195
+00:06:38,720 --> 00:06:40,639
+coverage or personal bias checkers. But
+
+196
+00:06:40,639 --> 00:06:42,160
+for whatever reason you decide, if you
+
+197
+00:06:42,160 --> 00:06:43,360
+click the link down below in the
+
+198
+00:06:43,360 --> 00:06:45,039
+description or scan the QR code to sign
+
+199
+00:06:45,039 --> 00:06:47,520
+up, you'll get 40% off the Vantage plan
+
+200
+00:06:47,520 --> 00:06:50,199
+today. Again, link down below,
+
+201
+00:06:50,199 --> 00:06:52,880
+ground.news/chelon for 40% off a Vantage
+
+202
+00:06:52,880 --> 00:06:54,720
+plan today. Big thank you to Ground News
+
+203
+00:06:54,720 --> 00:06:56,479
+for continuing to sponsor the channel.
+
+204
+00:06:56,479 --> 00:06:58,479
+So, how do we think this business model
+
+205
+00:06:58,479 --> 00:07:01,039
+is serving them? How is CLA doing under
+
+206
+00:07:01,039 --> 00:07:02,720
+this framework that we've now fully
+
+207
+00:07:02,720 --> 00:07:05,599
+discussed? Well, it's going just about
+
+208
+00:07:05,599 --> 00:07:07,199
+how you should probably expect it to be
+
+209
+00:07:07,199 --> 00:07:08,800
+going because when you target that kind
+
+210
+00:07:08,800 --> 00:07:11,440
+of demographic with predatory loans for
+
+211
+00:07:11,440 --> 00:07:13,280
+individual fast food or consumer
+
+212
+00:07:13,280 --> 00:07:15,440
+electronics purchases, you run into an
+
+213
+00:07:15,440 --> 00:07:17,440
+issue where maybe the person taking out
+
+214
+00:07:17,440 --> 00:07:20,319
+the loan to buy Chipotle or imitation
+
+215
+00:07:20,319 --> 00:07:22,720
+off-brand sneakers doesn't really have a
+
+216
+00:07:22,720 --> 00:07:25,280
+burning desire to pay that loan off or
+
+217
+00:07:25,280 --> 00:07:27,199
+far more likely in this case doesn't
+
+218
+00:07:27,199 --> 00:07:29,199
+even pay attention to it. The closest
+
+219
+00:07:29,199 --> 00:07:30,800
+comparison I can draw here is something
+
+220
+00:07:30,800 --> 00:07:32,560
+called payday loans, which are
+
+221
+00:07:32,560 --> 00:07:34,319
+relatively small short-term loan
+
+222
+00:07:34,319 --> 00:07:36,160
+agreements, sometimes with insane
+
+223
+00:07:36,160 --> 00:07:37,919
+interest rate costs attached to them,
+
+224
+00:07:37,919 --> 00:07:39,120
+that are widely considered to be
+
+225
+00:07:39,120 --> 00:07:41,599
+horrifically predatory. They do not care
+
+226
+00:07:41,599 --> 00:07:42,880
+whether or not you can meet other
+
+227
+00:07:42,880 --> 00:07:44,720
+financial obligations, often using
+
+228
+00:07:44,720 --> 00:07:46,639
+something called automatic repayment
+
+229
+00:07:46,639 --> 00:07:48,639
+authorization forms, so that they'll
+
+230
+00:07:48,639 --> 00:07:50,160
+automatically get back the money that
+
+231
+00:07:50,160 --> 00:07:52,479
+you borrowed plus interest on a
+
+232
+00:07:52,479 --> 00:07:54,000
+particular date when you get your next
+
+233
+00:07:54,000 --> 00:07:55,759
+paycheck. They'll just pull it directly
+
+234
+00:07:55,759 --> 00:07:57,919
+out of your bank account. Buy now pay
+
+235
+00:07:57,919 --> 00:08:00,800
+later as a format is basically payday
+
+236
+00:08:00,800 --> 00:08:02,720
+loans. They just have less of the safety
+
+237
+00:08:02,720 --> 00:08:04,960
+measures. It's mainstream adoption of a
+
+238
+00:08:04,960 --> 00:08:07,039
+predatory lending system with less of
+
+239
+00:08:07,039 --> 00:08:09,360
+the predatory enforcement practices,
+
+240
+00:08:09,360 --> 00:08:11,120
+which may sound good on paper to some
+
+241
+00:08:11,120 --> 00:08:13,039
+people. I get that. But there is a
+
+242
+00:08:13,039 --> 00:08:14,879
+reason that loan companies use those
+
+243
+00:08:14,879 --> 00:08:16,960
+predatory tactics when dealing with the
+
+244
+00:08:16,960 --> 00:08:18,879
+concept of small individual purchase
+
+245
+00:08:18,879 --> 00:08:20,879
+loans from people who don't necessarily
+
+246
+00:08:20,879 --> 00:08:22,960
+have a readily available option or
+
+247
+00:08:22,960 --> 00:08:25,199
+intention of ever paying it back.
+
+248
+00:08:25,199 --> 00:08:26,879
+Hopefully, it's already becoming quite
+
+249
+00:08:26,879 --> 00:08:29,039
+obvious why CLA has one of the most
+
+250
+00:08:29,039 --> 00:08:30,879
+asinine business models I can possibly
+
+251
+00:08:30,879 --> 00:08:32,800
+think of. But let's really paint the
+
+252
+00:08:32,800 --> 00:08:35,680
+picture, okay? In 2021, CLA was raising
+
+253
+00:08:35,680 --> 00:08:39,599
+over $600 million at a record $45.6
+
+254
+00:08:39,599 --> 00:08:42,719
+billion valuation. That's insane for a
+
+255
+00:08:42,719 --> 00:08:44,720
+startup company. But just one year
+
+256
+00:08:44,720 --> 00:08:47,680
+later, July of 2022, they tried to fund
+
+257
+00:08:47,680 --> 00:08:50,320
+raise again with a valuation of only 6
+
+258
+00:08:50,320 --> 00:08:53,200
+billion this time. That is a stunning
+
+259
+00:08:53,200 --> 00:08:55,360
+decline in value. But the problems were
+
+260
+00:08:55,360 --> 00:08:57,519
+only getting started. Most recently,
+
+261
+00:08:57,519 --> 00:08:59,760
+first quarter 2025, the company reported
+
+262
+00:08:59,760 --> 00:09:02,399
+that they'd lost almost $und00 million
+
+263
+00:09:02,399 --> 00:09:04,560
+so far in the year. Obviously, that's
+
+264
+00:09:04,560 --> 00:09:06,240
+not a good thing. But plenty of
+
+265
+00:09:06,240 --> 00:09:08,240
+companies out there operate at a loss.
+
+266
+00:09:08,240 --> 00:09:10,040
+So, how does it compare to the year
+
+267
+00:09:10,040 --> 00:09:12,640
+prior? Not so good, actually, because in
+
+268
+00:09:12,640 --> 00:09:14,560
+2024, as per their financial
+
+269
+00:09:14,560 --> 00:09:16,800
+disclosures, first quarter losses were
+
+270
+00:09:16,800 --> 00:09:19,600
+roughly 47 million. after you convert
+
+271
+00:09:19,600 --> 00:09:21,519
+Swedish crona to American dollars. That
+
+272
+00:09:21,519 --> 00:09:24,279
+is, they doubled their quarterly losses
+
+273
+00:09:24,279 --> 00:09:26,000
+year-over-year. Because it turns out
+
+274
+00:09:26,000 --> 00:09:28,240
+when you mass lend money to people that
+
+275
+00:09:28,240 --> 00:09:30,640
+can't or just don't care to pay you
+
+276
+00:09:30,640 --> 00:09:33,279
+back, the business suffers. It gets so
+
+277
+00:09:33,279 --> 00:09:35,440
+much better, though. CLA isn't just a
+
+278
+00:09:35,440 --> 00:09:37,680
+predatory company. Predatory in my
+
+279
+00:09:37,680 --> 00:09:39,360
+opinion at least. They're also
+
+280
+00:09:39,360 --> 00:09:41,600
+trendchasers. What I mean by this is
+
+281
+00:09:41,600 --> 00:09:43,760
+that in 2024 during the height of the
+
+282
+00:09:43,760 --> 00:09:46,560
+Silicon Valley AI craze, Clara decided
+
+283
+00:09:46,560 --> 00:09:48,160
+to replace their existing customer
+
+284
+00:09:48,160 --> 00:09:51,279
+support options with AI agents. This was
+
+285
+00:09:51,279 --> 00:09:53,360
+described as a tremendous costcutting
+
+286
+00:09:53,360 --> 00:09:55,120
+initiative that would allegedly supply
+
+287
+00:09:55,120 --> 00:09:56,640
+the company with tens of millions of
+
+288
+00:09:56,640 --> 00:09:58,399
+dollars in additional revenue. Later
+
+289
+00:09:58,399 --> 00:10:01,040
+that year, December of 2024, CEO
+
+290
+00:10:01,040 --> 00:10:03,760
+Sebastian Shimekovski doubled and
+
+291
+00:10:03,760 --> 00:10:05,519
+tripled down on this move after the
+
+292
+00:10:05,519 --> 00:10:07,200
+company ceased hiring and made it clear
+
+293
+00:10:07,200 --> 00:10:09,120
+that AI would allegedly be capable of
+
+294
+00:10:09,120 --> 00:10:11,680
+replacing all jobs eventually, saying
+
+295
+00:10:11,680 --> 00:10:13,760
+things like, quote, "People internally
+
+296
+00:10:13,760 --> 00:10:16,160
+at CLA are just rallying to deploy as
+
+297
+00:10:16,160 --> 00:10:18,959
+much efficiency AI as they can. We're
+
+298
+00:10:18,959 --> 00:10:20,160
+going to give some of the improvements
+
+299
+00:10:20,160 --> 00:10:22,480
+that the efficiency that AI provides by
+
+300
+00:10:22,480 --> 00:10:24,079
+increasing the pace at which the
+
+301
+00:10:24,079 --> 00:10:26,560
+salaries of our employees increase." End
+
+302
+00:10:26,560 --> 00:10:28,560
+quote. Sounds good, right? Great
+
+303
+00:10:28,560 --> 00:10:30,320
+company, solid business model,
+
+304
+00:10:30,320 --> 00:10:32,000
+ostentatious display of modern
+
+305
+00:10:32,000 --> 00:10:34,000
+technology. What could possibly go
+
+306
+00:10:34,000 --> 00:10:36,560
+wrong? Everything. Everything can go
+
+307
+00:10:36,560 --> 00:10:38,560
+wrong. Once again, speaking to Bloomberg
+
+308
+00:10:38,560 --> 00:10:41,600
+in mid 2025, May 8th to be precise,
+
+309
+00:10:41,600 --> 00:10:44,320
+Shimikovsky had this to say. Quote,
+
+310
+00:10:44,320 --> 00:10:46,720
+"From a brand perspective, a company
+
+311
+00:10:46,720 --> 00:10:48,640
+perspective, I just think it's so
+
+312
+00:10:48,640 --> 00:10:50,160
+critical that you are clear to your
+
+313
+00:10:50,160 --> 00:10:52,480
+customer that there will always be a
+
+314
+00:10:52,480 --> 00:10:55,279
+human if you want." and further down as
+
+315
+00:10:55,279 --> 00:10:57,440
+cost unfortunately seems to have been a
+
+316
+00:10:57,440 --> 00:10:59,680
+too predominant evaluation factor when
+
+317
+00:10:59,680 --> 00:11:01,839
+organizing this what you end up having
+
+318
+00:11:01,839 --> 00:11:04,480
+is lower quality really investing in the
+
+319
+00:11:04,480 --> 00:11:06,640
+quality of the human support is the way
+
+320
+00:11:06,640 --> 00:11:09,440
+of the future for us end quote that's a
+
+321
+00:11:09,440 --> 00:11:11,200
+pretty shocking about face when you
+
+322
+00:11:11,200 --> 00:11:12,480
+really think about it especially when
+
+323
+00:11:12,480 --> 00:11:14,079
+you consider that he was crowing to high
+
+324
+00:11:14,079 --> 00:11:15,920
+heaven about how effective AI would be
+
+325
+00:11:15,920 --> 00:11:18,160
+in saving up to $40 million for the
+
+326
+00:11:18,160 --> 00:11:20,079
+company but I guess it's not all bad
+
+327
+00:11:20,079 --> 00:11:23,040
+news right in August of 2024 issued a
+
+328
+00:11:23,040 --> 00:11:25,160
+press release about how revenue was up
+
+329
+00:11:25,160 --> 00:11:28,399
+27% and further affirmed or reaffirmed
+
+330
+00:11:28,399 --> 00:11:30,079
+their commitment to having CLA be
+
+331
+00:11:30,079 --> 00:11:33,040
+available at every retail checkout.
+
+332
+00:11:33,040 --> 00:11:35,519
+Later on in March of 2025, they
+
+333
+00:11:35,519 --> 00:11:37,200
+officially filed their prospectus with
+
+334
+00:11:37,200 --> 00:11:39,519
+the SEC, confirming their intention to
+
+335
+00:11:39,519 --> 00:11:42,320
+go public. It all sounds good on the
+
+336
+00:11:42,320 --> 00:11:44,320
+surface with the corporate doublespeak
+
+337
+00:11:44,320 --> 00:11:46,480
+lens applied to it. But if you have a
+
+338
+00:11:46,480 --> 00:11:48,720
+faulty business model, increasing the
+
+339
+00:11:48,720 --> 00:11:50,880
+availability of your service does not
+
+340
+00:11:50,880 --> 00:11:52,880
+increase profit. Increasing the amount
+
+341
+00:11:52,880 --> 00:11:54,480
+of people that you're lending to, if
+
+342
+00:11:54,480 --> 00:11:56,320
+those people aren't paying you back,
+
+343
+00:11:56,320 --> 00:11:58,480
+which they're not, only increases your
+
+344
+00:11:58,480 --> 00:12:00,640
+losses. And as far as I can tell, that's
+
+345
+00:12:00,640 --> 00:12:02,560
+precisely what's happening to CLA.
+
+346
+00:12:02,560 --> 00:12:04,880
+According to CNBC sources, in April of
+
+347
+00:12:04,880 --> 00:12:07,279
+2025, just one short month after they
+
+348
+00:12:07,279 --> 00:12:08,959
+initially filed with the SEC to begin
+
+349
+00:12:08,959 --> 00:12:11,279
+with, CLA was deciding to delay their
+
+350
+00:12:11,279 --> 00:12:13,600
+plans for an IPO, citing market
+
+351
+00:12:13,600 --> 00:12:15,040
+turbulence in the wake of the Trump
+
+352
+00:12:15,040 --> 00:12:17,040
+tariffs. But I think it's important to
+
+353
+00:12:17,040 --> 00:12:18,880
+understand that this is right around the
+
+354
+00:12:18,880 --> 00:12:20,720
+same exact time that the company is
+
+355
+00:12:20,720 --> 00:12:23,040
+publicly losing twice as much money as
+
+356
+00:12:23,040 --> 00:12:25,519
+last year despite a massively expanded
+
+357
+00:12:25,519 --> 00:12:27,839
+customer base supposedly. Do we see the
+
+358
+00:12:27,839 --> 00:12:29,760
+problem here? They cut their workforce
+
+359
+00:12:29,760 --> 00:12:32,480
+by like 20 to 40% easily on the basis
+
+360
+00:12:32,480 --> 00:12:34,480
+that AI would save them tens of millions
+
+361
+00:12:34,480 --> 00:12:36,800
+of dollars and now they're backtracking
+
+362
+00:12:36,800 --> 00:12:38,880
+quickly. They massively increase the
+
+363
+00:12:38,880 --> 00:12:40,480
+number of people using the service
+
+364
+00:12:40,480 --> 00:12:42,240
+generally making it more and more
+
+365
+00:12:42,240 --> 00:12:44,160
+ubiquitously available. And yet the
+
+366
+00:12:44,160 --> 00:12:46,160
+losses are spiraling. More and more
+
+367
+00:12:46,160 --> 00:12:48,959
+people are using multiple BNPL loans.
+
+368
+00:12:48,959 --> 00:12:51,440
+23% say that they've had three or more
+
+369
+00:12:51,440 --> 00:12:53,920
+active at one time. Twothirds of their
+
+370
+00:12:53,920 --> 00:12:56,000
+users, according to Lending Tree survey
+
+371
+00:12:56,000 --> 00:12:57,839
+data, say that they'd consider using the
+
+372
+00:12:57,839 --> 00:12:59,760
+service for food delivery, like Door
+
+373
+00:12:59,760 --> 00:13:03,440
+Dash. And over 60% of users incorrectly
+
+374
+00:13:03,440 --> 00:13:06,000
+believe that making on-time payments can
+
+375
+00:13:06,000 --> 00:13:08,639
+help your credit score. But it can't do
+
+376
+00:13:08,639 --> 00:13:12,160
+that. Only 13% of buy now pay later
+
+377
+00:13:12,160 --> 00:13:14,399
+service users. Okay. And that's a
+
+378
+00:13:14,399 --> 00:13:18,240
+horrifying statistic. Only 13% correctly
+
+379
+00:13:18,240 --> 00:13:20,399
+understand that you have all of the
+
+380
+00:13:20,399 --> 00:13:23,040
+downside credit score risk with none of
+
+381
+00:13:23,040 --> 00:13:25,440
+the upside credit score benefits. Using
+
+382
+00:13:25,440 --> 00:13:27,680
+the service cannot improve your credit
+
+383
+00:13:27,680 --> 00:13:30,160
+score ever. It can only hurt it.
+
+384
+00:13:30,160 --> 00:13:32,160
+Meanwhile, as we remember that BNPL
+
+385
+00:13:32,160 --> 00:13:33,839
+services have a customer base that
+
+386
+00:13:33,839 --> 00:13:36,240
+primarily skews younger such as Gen Z
+
+387
+00:13:36,240 --> 00:13:38,959
+and millennials. Meanwhile, student loan
+
+388
+00:13:38,959 --> 00:13:41,680
+delinquency rates are surging eightfold
+
+389
+00:13:41,680 --> 00:13:43,760
+as the federal pause in the United
+
+390
+00:13:43,760 --> 00:13:45,360
+States at least on reporting those
+
+391
+00:13:45,360 --> 00:13:47,600
+delinquencies came to an end. All in
+
+392
+00:13:47,600 --> 00:13:49,200
+context, because I'm throwing a lot of
+
+393
+00:13:49,200 --> 00:13:50,880
+data at people right now. All in
+
+394
+00:13:50,880 --> 00:13:53,839
+context, my point is this. CLA, one of
+
+395
+00:13:53,839 --> 00:13:56,160
+the darling fintech startups of the past
+
+396
+00:13:56,160 --> 00:13:58,639
+decade or so, at least internationally,
+
+397
+00:13:58,639 --> 00:14:01,199
+is a predatory, ill-conceived business
+
+398
+00:14:01,199 --> 00:14:03,120
+model which fails to consider the fact
+
+399
+00:14:03,120 --> 00:14:05,279
+that lending obscene amounts of money to
+
+400
+00:14:05,279 --> 00:14:06,959
+people who likely will never pay you
+
+401
+00:14:06,959 --> 00:14:08,959
+back so that they can buy Door Dash,
+
+402
+00:14:08,959 --> 00:14:11,279
+AirPods, and cheap electronics is
+
+403
+00:14:11,279 --> 00:14:13,279
+probably not the way to generate real
+
+404
+00:14:13,279 --> 00:14:16,399
+revenue. Sure. In May of 2025, the Trump
+
+405
+00:14:16,399 --> 00:14:18,320
+administration voided a previous rule
+
+406
+00:14:18,320 --> 00:14:20,160
+that would hold BNPL companies
+
+407
+00:14:20,160 --> 00:14:22,160
+accountable under the same regulations
+
+408
+00:14:22,160 --> 00:14:24,480
+as credit cards, which gives them a
+
+409
+00:14:24,480 --> 00:14:25,760
+little bit more runway to be
+
+410
+00:14:25,760 --> 00:14:28,320
+increasingly predatory. But that runway
+
+411
+00:14:28,320 --> 00:14:30,480
+will end eventually. And a faulty
+
+412
+00:14:30,480 --> 00:14:32,079
+business model built around the premise
+
+413
+00:14:32,079 --> 00:14:34,160
+of high-risisk lending when there's also
+
+414
+00:14:34,160 --> 00:14:35,839
+basically nothing for you to repossess
+
+415
+00:14:35,839 --> 00:14:37,760
+if your customer can't pay. What are you
+
+416
+00:14:37,760 --> 00:14:39,680
+going to do? Take back the take the
+
+417
+00:14:39,680 --> 00:14:42,240
+Chipotle burrito back from them to get
+
+418
+00:14:42,240 --> 00:14:44,720
+your money? A faulty business model like
+
+419
+00:14:44,720 --> 00:14:46,959
+that doesn't just miraculously fix
+
+420
+00:14:46,959 --> 00:14:49,040
+itself, which leaves the doomed
+
+421
+00:14:49,040 --> 00:14:52,480
+economics of CLA as a buy now pay never
+
+422
+00:14:52,480 --> 00:14:54,800
+type of lifestyle. Like I said early in
+
+423
+00:14:54,800 --> 00:14:56,959
+the video, it kind of feels like anyone
+
+424
+00:14:56,959 --> 00:14:58,800
+with a brain should have been able to
+
+425
+00:14:58,800 --> 00:15:00,720
+see that coming. Anyway, if you want to
+
+426
+00:15:00,720 --> 00:15:01,920
+support the channel, check out the links
+
+427
+00:15:01,920 --> 00:15:03,680
+down below. The video sponsor, Ground
+
+428
+00:15:03,680 --> 00:15:05,600
+News, of course, locals and Patreon.
+
+429
+00:15:05,600 --> 00:15:07,839
+Best ways by far to support the channel,
+
+430
+00:15:07,839 --> 00:15:10,240
+special product deals, etc., etc. But
+
+431
+00:15:10,240 --> 00:15:11,839
+I'll cut it there and stop rambling. As
+
+432
+00:15:11,839 --> 00:15:13,600
+always, thank you all for watching.
+
+433
+00:15:13,600 --> 00:15:15,680
+Question everything and have a nice
+
+434
+00:15:15,680 --> 00:15:18,680
+night.

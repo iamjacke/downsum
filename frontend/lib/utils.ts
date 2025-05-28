@@ -51,6 +51,8 @@ export const isExtensionPopup = () => {
   return window.innerWidth <= 400 && window.innerHeight <= 700;
 };
 
-export const isChromeExtension = () => {
-  return typeof chrome !== "undefined" && typeof chrome.runtime !== "undefined";
+export const isChromeExtension = (): boolean => {
+  return typeof window !== "undefined" &&
+    typeof (window as any).chrome !== "undefined" &&
+    typeof (window as any).chrome.runtime !== "undefined";
 };

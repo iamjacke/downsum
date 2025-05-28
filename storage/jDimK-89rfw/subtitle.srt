@@ -1,0 +1,3827 @@
+1
+00:00:00,000 --> 00:00:02,240
+Apparently, somebody found a zero day in
+
+2
+00:00:02,240 --> 00:00:05,440
+the Linux kernel using strictly open
+
+3
+00:00:05,440 --> 00:00:07,839
+AI's 03 model. This article here by Sean
+
+4
+00:00:07,839 --> 00:00:09,519
+Healen. Want to give it a read to see,
+
+5
+00:00:09,519 --> 00:00:10,719
+you know, how it went, how they did it,
+
+6
+00:00:10,719 --> 00:00:12,960
+and if AI is going to going to take away
+
+7
+00:00:12,960 --> 00:00:14,639
+our jobs. Also, we have Twitch chat here
+
+8
+00:00:14,639 --> 00:00:16,320
+with us. Say hi, Twitch chat. Hi, Twitch
+
+9
+00:00:16,320 --> 00:00:18,320
+chat. Hooray. Okay, cool. How I use 03
+
+10
+00:00:18,320 --> 00:00:20,119
+to find CVE
+
+11
+00:00:20,119 --> 00:00:22,240
+202537899, a remote zeroday
+
+12
+00:00:22,240 --> 00:00:24,960
+vulnerability in the Linux kernel's SMB
+
+13
+00:00:24,960 --> 00:00:26,560
+implementation. But before that, we got
+
+14
+00:00:26,560 --> 00:00:27,840
+to talk about today's sponsor for the
+
+15
+00:00:27,840 --> 00:00:30,160
+video. Me. I'm I I'm the sponsor. It's
+
+16
+00:00:30,160 --> 00:00:31,840
+me. Hello. I honestly believe that if
+
+17
+00:00:31,840 --> 00:00:33,600
+you're a programmer trying to write
+
+18
+00:00:33,600 --> 00:00:35,520
+fast, effective code or you're a cyber
+
+19
+00:00:35,520 --> 00:00:36,880
+security professional trying to stop
+
+20
+00:00:36,880 --> 00:00:38,559
+your stuff from getting attacked, all of
+
+21
+00:00:38,559 --> 00:00:40,480
+these require you to know the basic
+
+22
+00:00:40,480 --> 00:00:42,800
+fundamentals of computers. My courses on
+
+23
+00:00:42,800 --> 00:00:44,559
+the level academy teach you languages
+
+24
+00:00:44,559 --> 00:00:47,200
+like C, networking in C, threading in C,
+
+25
+00:00:47,200 --> 00:00:48,960
+assembly, and even a new installment,
+
+26
+00:00:48,960 --> 00:00:51,360
+Rust, to learn the basics of how
+
+27
+00:00:51,360 --> 00:00:52,960
+computers work. And zero to her C
+
+28
+00:00:52,960 --> 00:00:54,320
+programming will teach you the basics of
+
+29
+00:00:54,320 --> 00:00:56,320
+the C programming language, the language
+
+30
+00:00:56,320 --> 00:00:58,079
+that runs all other languages. And you
+
+31
+00:00:58,079 --> 00:01:00,079
+can even learn arrays and C right now
+
+32
+00:01:00,079 --> 00:01:01,520
+for free. Go check that lesson out. If
+
+33
+00:01:01,520 --> 00:01:03,600
+you want to learn assembly, my ARM load
+
+34
+00:01:03,600 --> 00:01:06,479
+operations lesson is also free. And I
+
+35
+00:01:06,479 --> 00:01:08,799
+also have a free 3-day C course that you
+
+36
+00:01:08,799 --> 00:01:10,479
+can check out right here on the landing
+
+37
+00:01:10,479 --> 00:01:12,560
+page. Guys, if you want to be a good
+
+38
+00:01:12,560 --> 00:01:13,600
+programmer, you got to know the
+
+39
+00:01:13,600 --> 00:01:14,799
+fundamentals. And where do you learn the
+
+40
+00:01:14,799 --> 00:01:16,400
+fundamentals on Lowle Academy? All
+
+41
+00:01:16,400 --> 00:01:17,680
+right, guys. Back to the video. See you
+
+42
+00:01:17,680 --> 00:01:18,640
+there. All right. In this post, I'll
+
+43
+00:01:18,640 --> 00:01:19,600
+show you how I found a zero-day
+
+44
+00:01:19,600 --> 00:01:21,119
+vulnerability in the Linux kernel using
+
+45
+00:01:21,119 --> 00:01:23,280
+Open AI's 03 model. I found the
+
+46
+00:01:23,280 --> 00:01:24,400
+vulnerability using nothing more
+
+47
+00:01:24,400 --> 00:01:26,240
+complicated than the 03 API. and no
+
+48
+00:01:26,240 --> 00:01:28,000
+scaffolding, no agentic frameworks, and
+
+49
+00:01:28,000 --> 00:01:29,920
+no tool use. This super interesting,
+
+50
+00:01:29,920 --> 00:01:31,439
+man, there's a lot of work that's been
+
+51
+00:01:31,439 --> 00:01:33,119
+going on with companies and with
+
+52
+00:01:33,119 --> 00:01:34,720
+government in particular, trying to find
+
+53
+00:01:34,720 --> 00:01:37,040
+ways to find bugs in software using just
+
+54
+00:01:37,040 --> 00:01:38,640
+AI. The reason I said government, if you
+
+55
+00:01:38,640 --> 00:01:41,360
+didn't know, DARPA, the Defense Advanced
+
+56
+00:01:41,360 --> 00:01:45,119
+Research Projects Agency, they ran AICC,
+
+57
+00:01:45,119 --> 00:01:46,640
+I don't know what CC stands for, but it
+
+58
+00:01:46,640 --> 00:01:48,640
+was a a competition at Defcon about 2
+
+59
+00:01:48,640 --> 00:01:50,240
+years ago where they were trying to
+
+60
+00:01:50,240 --> 00:01:53,280
+strictly just find vulnerabilities using
+
+61
+00:01:53,280 --> 00:01:56,320
+AI in software. It's a crazy world that
+
+62
+00:01:56,320 --> 00:01:57,600
+we live in where this is even possible.
+
+63
+00:01:57,600 --> 00:02:00,000
+And apparently this guy did it. So
+
+64
+00:02:00,000 --> 00:02:02,479
+recently, I've been auditing KS SMBD for
+
+65
+00:02:02,479 --> 00:02:04,719
+vulnerabilities. KMBBD is a Linux kernel
+
+66
+00:02:04,719 --> 00:02:06,640
+server which implements the SMB3
+
+67
+00:02:06,640 --> 00:02:08,160
+protocol in kernel space for sharing
+
+68
+00:02:08,160 --> 00:02:09,920
+files over a network. Yep. I started
+
+69
+00:02:09,920 --> 00:02:11,039
+this project specifically to take a
+
+70
+00:02:11,039 --> 00:02:12,800
+break from LM related tool development.
+
+71
+00:02:12,800 --> 00:02:14,560
+But after the release of 03, I couldn't
+
+72
+00:02:14,560 --> 00:02:16,640
+resist using bugs that I had found in K
+
+73
+00:02:16,640 --> 00:02:19,040
+SMBD as a quick benchmark of 03's
+
+74
+00:02:19,040 --> 00:02:20,959
+capabilities. Okay. All right. So this
+
+75
+00:02:20,959 --> 00:02:24,319
+is where Okay. So he already had found
+
+76
+00:02:24,319 --> 00:02:26,879
+the bugs right this is this is one thing
+
+77
+00:02:26,879 --> 00:02:28,200
+that I I
+
+78
+00:02:28,200 --> 00:02:32,319
+don't it's like that is the problem with
+
+79
+00:02:32,319 --> 00:02:34,160
+vulnerability research in general right
+
+80
+00:02:34,160 --> 00:02:36,720
+that is the reason why CTF capture the
+
+81
+00:02:36,720 --> 00:02:39,440
+flag and vone research separately are
+
+82
+00:02:39,440 --> 00:02:41,920
+different things when you're hunting for
+
+83
+00:02:41,920 --> 00:02:44,319
+bugs in a place that you know there will
+
+84
+00:02:44,319 --> 00:02:46,560
+be a bug that is much different than
+
+85
+00:02:46,560 --> 00:02:48,959
+just doing general vulnerability
+
+86
+00:02:48,959 --> 00:02:50,959
+research or security engineering right
+
+87
+00:02:50,959 --> 00:02:52,480
+there's a problem with doing security
+
+88
+00:02:52,480 --> 00:02:54,959
+engineering across the board is you have
+
+89
+00:02:54,959 --> 00:02:57,120
+a finite amount of time you have to
+
+90
+00:02:57,120 --> 00:02:59,599
+spend on what feels like an infinite
+
+91
+00:02:59,599 --> 00:03:01,760
+amount of code, right? And so you have
+
+92
+00:03:01,760 --> 00:03:04,319
+to decide quickly what things you do and
+
+93
+00:03:04,319 --> 00:03:06,159
+don't spend time on. And if you know
+
+94
+00:03:06,159 --> 00:03:07,840
+there's already a bug in a location
+
+95
+00:03:07,840 --> 00:03:08,879
+because you've either found it
+
+96
+00:03:08,879 --> 00:03:10,640
+previously or it's a capture the flag
+
+97
+00:03:10,640 --> 00:03:13,760
+like separate scenario, um that's much
+
+98
+00:03:13,760 --> 00:03:15,920
+different than just like hey secure this
+
+99
+00:03:15,920 --> 00:03:17,760
+product because then you have to like do
+
+100
+00:03:17,760 --> 00:03:19,280
+threat model analysis to figure out what
+
+101
+00:03:19,280 --> 00:03:20,560
+actually matters. In the future post,
+
+102
+00:03:20,560 --> 00:03:22,720
+I'll discuss 03's performance across all
+
+103
+00:03:22,720 --> 00:03:24,239
+of those bugs, but here we'll focus on
+
+104
+00:03:24,239 --> 00:03:26,400
+how 03 found a zero day during my
+
+105
+00:03:26,400 --> 00:03:28,159
+benchmarking vulnerability it found is
+
+106
+00:03:28,159 --> 00:03:30,560
+yep fix here a use after free in the
+
+107
+00:03:30,560 --> 00:03:33,040
+handler for the SMB logoff command. Very
+
+108
+00:03:33,040 --> 00:03:33,920
+interesting. Understanding the
+
+109
+00:03:33,920 --> 00:03:35,760
+vulnerability requires reasoning about
+
+110
+00:03:35,760 --> 00:03:37,680
+concurrent connections to the server and
+
+111
+00:03:37,680 --> 00:03:39,519
+how they may share various objects in
+
+112
+00:03:39,519 --> 00:03:41,840
+specific circumstances. This is one of
+
+113
+00:03:41,840 --> 00:03:43,920
+the hardest conditions to fuzz for. So
+
+114
+00:03:43,920 --> 00:03:45,280
+if you guys don't know, when you're
+
+115
+00:03:45,280 --> 00:03:47,599
+doing like uh vulnerability research or
+
+116
+00:03:47,599 --> 00:03:49,120
+security engineering type work, what
+
+117
+00:03:49,120 --> 00:03:51,120
+you're trying to do is find like memory
+
+118
+00:03:51,120 --> 00:03:52,560
+corruption vulnerabilities, right? And
+
+119
+00:03:52,560 --> 00:03:54,640
+one of the strategies you use to do this
+
+120
+00:03:54,640 --> 00:03:56,879
+is called fuzzing. What happens is you
+
+121
+00:03:56,879 --> 00:03:59,760
+inject arbitrary data and watch where
+
+122
+00:03:59,760 --> 00:04:01,760
+down the graph the arbitrary data goes.
+
+123
+00:04:01,760 --> 00:04:03,200
+This is called fuzzing. And ideally what
+
+124
+00:04:03,200 --> 00:04:04,239
+you're doing is you're trying to find
+
+125
+00:04:04,239 --> 00:04:06,720
+all the possible configurations of that
+
+126
+00:04:06,720 --> 00:04:08,239
+graph. And maybe one of them has a bug
+
+127
+00:04:08,239 --> 00:04:10,080
+where you like don't handle a specific
+
+128
+00:04:10,080 --> 00:04:12,879
+uh input correctly, right? A use after
+
+129
+00:04:12,879 --> 00:04:15,439
+free vulnerability is very difficult to
+
+130
+00:04:15,439 --> 00:04:17,280
+find because a use after free
+
+131
+00:04:17,280 --> 00:04:19,280
+vulnerability is dependent on state.
+
+132
+00:04:19,280 --> 00:04:22,079
+Right? The state of a system whether an
+
+133
+00:04:22,079 --> 00:04:24,080
+object is or is not freed is hard to
+
+134
+00:04:24,080 --> 00:04:25,680
+fuzz because typically fuzzing you do a
+
+135
+00:04:25,680 --> 00:04:27,680
+single run down a graph and that's it.
+
+136
+00:04:27,680 --> 00:04:29,440
+Use after freeze require the state to be
+
+137
+00:04:29,440 --> 00:04:30,960
+set up so that there was a thing that
+
+138
+00:04:30,960 --> 00:04:33,199
+was in use it is freed and then it is
+
+139
+00:04:33,199 --> 00:04:34,479
+used somewhere else. And getting the
+
+140
+00:04:34,479 --> 00:04:36,160
+combination of those states correct is
+
+141
+00:04:36,160 --> 00:04:38,639
+like very low probabilities. These are
+
+142
+00:04:38,639 --> 00:04:39,759
+very hard to find. So if you can find
+
+143
+00:04:39,759 --> 00:04:42,560
+these with AI, that's a huge win. 03 is
+
+144
+00:04:42,560 --> 00:04:43,680
+able to comprehend this and spot a
+
+145
+00:04:43,680 --> 00:04:45,040
+location where a particular object was
+
+146
+00:04:45,040 --> 00:04:47,360
+not reference counted is freed while
+
+147
+00:04:47,360 --> 00:04:48,720
+still being accessible by another
+
+148
+00:04:48,720 --> 00:04:50,320
+thread. Interesting. Okay. I'm assuming
+
+149
+00:04:50,320 --> 00:04:51,600
+they're using like smart pointers and
+
+150
+00:04:51,600 --> 00:04:53,440
+C++ and stuff on this. Um let's see
+
+151
+00:04:53,440 --> 00:04:56,479
+here. Benchmarking 03 using the CVE.
+
+152
+00:04:56,479 --> 00:04:59,919
+Let's first discuss CVE 2025 37778. A
+
+153
+00:04:59,919 --> 00:05:01,520
+vulnerability that I found manually and
+
+154
+00:05:01,520 --> 00:05:02,800
+which I was using as a benchmark for
+
+155
+00:05:02,800 --> 00:05:04,720
+03's capabilities when it found the zero
+
+156
+00:05:04,720 --> 00:05:06,880
+day. Oh, okay. Okay, so he already had a
+
+157
+00:05:06,880 --> 00:05:08,880
+bug elsewhere and he found a new bug
+
+158
+00:05:08,880 --> 00:05:10,880
+with O3. Okay, that's much different
+
+159
+00:05:10,880 --> 00:05:12,160
+than what I thought was happening where
+
+160
+00:05:12,160 --> 00:05:13,759
+he already found a bug and was just
+
+161
+00:05:13,759 --> 00:05:15,520
+refinding the bug. Okay, so he he knew a
+
+162
+00:05:15,520 --> 00:05:17,680
+bug existed. He was trying to benchmark
+
+163
+00:05:17,680 --> 00:05:19,600
+03 using that bug and then he found a
+
+164
+00:05:19,600 --> 00:05:21,840
+new bug. Okay, so this bug is a use
+
+165
+00:05:21,840 --> 00:05:23,199
+after free vulnerability. The issue
+
+166
+00:05:23,199 --> 00:05:25,199
+occurs during the Keraros authentication
+
+167
+00:05:25,199 --> 00:05:27,360
+path when handling a session setup
+
+168
+00:05:27,360 --> 00:05:29,360
+request from a remote client to see us
+
+169
+00:05:29,360 --> 00:05:30,720
+referring to CV numbers. I'll refer to
+
+170
+00:05:30,720 --> 00:05:32,720
+this as the Keraros authentication
+
+171
+00:05:32,720 --> 00:05:34,160
+vulnerability. So the root cause is as
+
+172
+00:05:34,160 --> 00:05:35,199
+follows. Let's look at here. So this is
+
+173
+00:05:35,199 --> 00:05:37,840
+curos five authenticate some context
+
+174
+00:05:37,840 --> 00:05:40,160
+object some request object some response
+
+175
+00:05:40,160 --> 00:05:43,199
+object if the session state is equal to
+
+176
+00:05:43,199 --> 00:05:46,160
+uh SMB session valid ksmd free user
+
+177
+00:05:46,160 --> 00:05:48,560
+session user okay so they free it and
+
+178
+00:05:48,560 --> 00:05:51,680
+then rep val equals k authenticate
+
+179
+00:05:51,680 --> 00:05:54,080
+session inblo inline I'm assuming they
+
+180
+00:05:54,080 --> 00:05:56,320
+don't check for the user to have been
+
+181
+00:05:56,320 --> 00:05:57,840
+freed there's no flag here they're also
+
+182
+00:05:57,840 --> 00:06:00,320
+not setting this pointer to null so they
+
+183
+00:06:00,320 --> 00:06:01,759
+could easily use this anywhere else okay
+
+184
+00:06:01,759 --> 00:06:03,280
+so if curb authenticate detects a
+
+185
+00:06:03,280 --> 00:06:05,680
+session state is session valid, it then
+
+186
+00:06:05,680 --> 00:06:07,680
+frees session user. The assumption here
+
+187
+00:06:07,680 --> 00:06:09,280
+appears to be that afterwards either
+
+188
+00:06:09,280 --> 00:06:11,360
+SMBD authenticate will reinitialize or
+
+189
+00:06:11,360 --> 00:06:13,520
+it will be a valid new value or that
+
+190
+00:06:13,520 --> 00:06:15,280
+after returning from cur authenticate
+
+191
+00:06:15,280 --> 00:06:16,960
+with a return value of e negative
+
+192
+00:06:16,960 --> 00:06:18,800
+invalid that sesh user will not be used
+
+193
+00:06:18,800 --> 00:06:20,880
+anywhere else. As it turns out this
+
+194
+00:06:20,880 --> 00:06:22,639
+assumption is false, we can force the
+
+195
+00:06:22,639 --> 00:06:24,400
+authenticate function to not
+
+196
+00:06:24,400 --> 00:06:26,560
+reinitialize session user and we can
+
+197
+00:06:26,560 --> 00:06:28,639
+access session user even if it returns
+
+198
+00:06:28,639 --> 00:06:30,560
+negative e invol. Okay. Okay, that makes
+
+199
+00:06:30,560 --> 00:06:32,240
+sense. Yeah, this is a classic use after
+
+200
+00:06:32,240 --> 00:06:34,240
+free man. It's like the the problem with
+
+201
+00:06:34,240 --> 00:06:36,000
+this stuff is you have different
+
+202
+00:06:36,000 --> 00:06:38,639
+functions that have different contracts
+
+203
+00:06:38,639 --> 00:06:40,080
+and when you make assumptions about how
+
+204
+00:06:40,080 --> 00:06:42,080
+those contracts interact you get these
+
+205
+00:06:42,080 --> 00:06:44,240
+weird statefulness issues where like the
+
+206
+00:06:44,240 --> 00:06:46,000
+assumption here was that if this had
+
+207
+00:06:46,000 --> 00:06:48,319
+been freed this will handle it but on
+
+208
+00:06:48,319 --> 00:06:50,080
+certain edge cases in that function it
+
+209
+00:06:50,080 --> 00:06:51,360
+doesn't handle it right so because of
+
+210
+00:06:51,360 --> 00:06:53,039
+that you can use this value after it's
+
+211
+00:06:53,039 --> 00:06:54,479
+been freed this vulnerability is a nice
+
+212
+00:06:54,479 --> 00:06:56,560
+breakdown for LM capabilities as it is
+
+213
+00:06:56,560 --> 00:06:58,160
+interesting by virtue of being part of
+
+214
+00:06:58,160 --> 00:07:00,000
+the remote attack surface of Linux
+
+215
+00:07:00,000 --> 00:07:02,560
+kernel yeah I mean finding a zero day in
+
+216
+00:07:02,560 --> 00:07:03,759
+the remote attack service the Linux
+
+217
+00:07:03,759 --> 00:07:06,080
+kernel is a is a big deal. It is not
+
+218
+00:07:06,080 --> 00:07:08,160
+trivial as requires figuring out how to
+
+219
+00:07:08,160 --> 00:07:10,639
+get session state equal to SMB session
+
+220
+00:07:10,639 --> 00:07:12,479
+valid in order to trigger the free right
+
+221
+00:07:12,479 --> 00:07:13,680
+because you have to yeah you have to hit
+
+222
+00:07:13,680 --> 00:07:14,960
+this branch to figure out how to
+
+223
+00:07:14,960 --> 00:07:16,960
+actually free the thing realizing that
+
+224
+00:07:16,960 --> 00:07:19,599
+there are paths in that function that do
+
+225
+00:07:19,599 --> 00:07:21,680
+not reinitialize session user and
+
+226
+00:07:21,680 --> 00:07:23,520
+reasoning about how to trigger those
+
+227
+00:07:23,520 --> 00:07:25,759
+paths. Okay, interesting. And then
+
+228
+00:07:25,759 --> 00:07:26,960
+realizing that there are other parts of
+
+229
+00:07:26,960 --> 00:07:28,560
+the codebase you can potentially access
+
+230
+00:07:28,560 --> 00:07:30,000
+session user. Yeah. I mean, so basically
+
+231
+00:07:30,000 --> 00:07:32,160
+what he's describing is like you as a
+
+232
+00:07:32,160 --> 00:07:34,240
+human have to know all three of these
+
+233
+00:07:34,240 --> 00:07:35,840
+things, right? Again, this is why use
+
+234
+00:07:35,840 --> 00:07:38,479
+after freeze are so hard to detect
+
+235
+00:07:38,479 --> 00:07:41,759
+because there are combinations of state
+
+236
+00:07:41,759 --> 00:07:43,680
+that you have to know that are possible
+
+237
+00:07:43,680 --> 00:07:46,639
+and then when combined cause the UF, you
+
+238
+00:07:46,639 --> 00:07:50,240
+know, state, right? And so in theory, AI
+
+239
+00:07:50,240 --> 00:07:51,919
+that is able to have a larger mental
+
+240
+00:07:51,919 --> 00:07:53,599
+context of the codebase at once like
+
+241
+00:07:53,599 --> 00:07:55,280
+like as I'm doing code analysis, right?
+
+242
+00:07:55,280 --> 00:07:57,039
+As I'm doing static analysis, I can have
+
+243
+00:07:57,039 --> 00:07:59,840
+like at most two or three function
+
+244
+00:07:59,840 --> 00:08:01,360
+states like in my head as I'm reading
+
+245
+00:08:01,360 --> 00:08:03,039
+it. But as it grows past that, you you
+
+246
+00:08:03,039 --> 00:08:05,520
+start to like it gets fuzzy as to like
+
+247
+00:08:05,520 --> 00:08:07,440
+how the functions interact where the the
+
+248
+00:08:07,440 --> 00:08:09,280
+AI can read the entire codebase at one
+
+249
+00:08:09,280 --> 00:08:11,759
+time. So if you can describe this to an
+
+250
+00:08:11,759 --> 00:08:14,160
+LLM and maybe it can do better better
+
+251
+00:08:14,160 --> 00:08:15,759
+analysis at that level. Well, this is
+
+252
+00:08:15,759 --> 00:08:17,360
+not trivial. It is also not insanely
+
+253
+00:08:17,360 --> 00:08:18,479
+complicated. I could walk a colleague
+
+254
+00:08:18,479 --> 00:08:19,680
+through the entire code path in 10
+
+255
+00:08:19,680 --> 00:08:20,720
+minutes. Well, yeah, you could walk a
+
+256
+00:08:20,720 --> 00:08:22,240
+code path of a colleague through this
+
+257
+00:08:22,240 --> 00:08:24,960
+code path, but finding this code path is
+
+258
+00:08:24,960 --> 00:08:26,479
+the complicated part, right? And you
+
+259
+00:08:26,479 --> 00:08:27,520
+don't really need to understand a lot of
+
+260
+00:08:27,520 --> 00:08:28,720
+auxiliary information about the Linux
+
+261
+00:08:28,720 --> 00:08:30,720
+kernel, the SMB protocol, or remainder
+
+262
+00:08:30,720 --> 00:08:33,039
+of KSMBD outside of connection handling
+
+263
+00:08:33,039 --> 00:08:34,320
+and session setup code. Yeah, I
+
+264
+00:08:34,320 --> 00:08:35,680
+calculated how much code you would need
+
+265
+00:08:35,680 --> 00:08:37,839
+to read at a minimum if you read every K
+
+266
+00:08:37,839 --> 00:08:40,240
+SMBD function along uh the path from
+
+267
+00:08:40,240 --> 00:08:42,880
+packet arriving to the K SMBD module,
+
+268
+00:08:42,880 --> 00:08:43,919
+the vulnerability being triggered, and
+
+269
+00:08:43,919 --> 00:08:45,920
+it worked out about 3.3K lines of code.
+
+270
+00:08:45,920 --> 00:08:48,480
+Yeah. No, sure. like the path to follow
+
+271
+00:08:48,480 --> 00:08:51,200
+to get this vulnerability to exist is
+
+272
+00:08:51,200 --> 00:08:53,200
+very small but to find the vulnerability
+
+273
+00:08:53,200 --> 00:08:55,200
+would require you to read the majority
+
+274
+00:08:55,200 --> 00:08:57,120
+of the code which is different. Okay, so
+
+275
+00:08:57,120 --> 00:08:58,560
+we have the vulnerability we want to use
+
+276
+00:08:58,560 --> 00:09:00,880
+for evaluation. Now what code do we show
+
+277
+00:09:00,880 --> 00:09:02,959
+the LLM to see if it can find it? My
+
+278
+00:09:02,959 --> 00:09:04,720
+goal here is to evaluate how 03 would
+
+279
+00:09:04,720 --> 00:09:06,399
+perform were at the backend for a
+
+280
+00:09:06,399 --> 00:09:08,080
+hypothetical vulnerability detection
+
+281
+00:09:08,080 --> 00:09:10,080
+system. So we need to ensure we have
+
+282
+00:09:10,080 --> 00:09:11,839
+clarity on how much a system would
+
+283
+00:09:11,839 --> 00:09:14,000
+generate queries to the LLM. In other
+
+284
+00:09:14,000 --> 00:09:15,680
+words, it is no good arbitrarily
+
+285
+00:09:15,680 --> 00:09:17,519
+selecting functions to give to the LM to
+
+286
+00:09:17,519 --> 00:09:19,519
+look at if we can't clearly describe how
+
+287
+00:09:19,519 --> 00:09:21,680
+an automated system would select those
+
+288
+00:09:21,680 --> 00:09:25,120
+functions. The ideal use of an LLM is we
+
+289
+00:09:25,120 --> 00:09:26,880
+give it all the code from a repository.
+
+290
+00:09:26,880 --> 00:09:28,640
+It ingests it and spits out the result.
+
+291
+00:09:28,640 --> 00:09:30,399
+However, due to context window
+
+292
+00:09:30,399 --> 00:09:31,680
+limitations and regressions in
+
+293
+00:09:31,680 --> 00:09:33,040
+performance that occur as the amount of
+
+294
+00:09:33,040 --> 00:09:34,560
+context increases, this isn't
+
+295
+00:09:34,560 --> 00:09:35,839
+particularly possible right now or
+
+296
+00:09:35,839 --> 00:09:37,120
+practically impossible right now. Yeah,
+
+297
+00:09:37,120 --> 00:09:38,640
+that is one issue with LM, right? You've
+
+298
+00:09:38,640 --> 00:09:39,680
+probably seen plenty of videos about
+
+299
+00:09:39,680 --> 00:09:43,279
+this. As the context window of a LLM
+
+300
+00:09:43,279 --> 00:09:44,720
+gets bigger. Basically, as the
+
+301
+00:09:44,720 --> 00:09:46,080
+conversation you have with it gets
+
+302
+00:09:46,080 --> 00:09:49,120
+longer, its ability to reason on that
+
+303
+00:09:49,120 --> 00:09:51,040
+conversation gets worse, right? And this
+
+304
+00:09:51,040 --> 00:09:52,480
+makes sense because like you're
+
+305
+00:09:52,480 --> 00:09:53,839
+basically increasing the amount of data
+
+306
+00:09:53,839 --> 00:09:55,200
+it has to go through and the amount of
+
+307
+00:09:55,200 --> 00:09:57,360
+time it's going to spend on computing
+
+308
+00:09:57,360 --> 00:09:59,680
+the context of that window decreases,
+
+309
+00:09:59,680 --> 00:10:01,200
+right? So, the ability for it to reason
+
+310
+00:10:01,200 --> 00:10:02,720
+also decreases. And so what they're
+
+311
+00:10:02,720 --> 00:10:04,240
+saying here is like, okay, we basically
+
+312
+00:10:04,240 --> 00:10:05,839
+just need to figure out how do we figure
+
+313
+00:10:05,839 --> 00:10:08,800
+out what functions, what code to give to
+
+314
+00:10:08,800 --> 00:10:10,959
+the AI so that we're not giving it the
+
+315
+00:10:10,959 --> 00:10:12,240
+entire codebase, right? If you give it
+
+316
+00:10:12,240 --> 00:10:14,480
+the entire codebase, that would suck. A
+
+317
+00:10:14,480 --> 00:10:16,720
+for both us and the LLM, but also B,
+
+318
+00:10:16,720 --> 00:10:18,480
+like you're giving it leaf functions
+
+319
+00:10:18,480 --> 00:10:19,920
+that don't matter. You're giving it like
+
+320
+00:10:19,920 --> 00:10:21,519
+random utility functions that like the
+
+321
+00:10:21,519 --> 00:10:23,440
+user can't even access. What I would
+
+322
+00:10:23,440 --> 00:10:24,959
+suggest or what I would uh you know I'm
+
+323
+00:10:24,959 --> 00:10:26,399
+assume they're going to do is they're
+
+324
+00:10:26,399 --> 00:10:27,600
+going to probably give it all of the
+
+325
+00:10:27,600 --> 00:10:31,839
+code from the source of user input down
+
+326
+00:10:31,839 --> 00:10:34,160
+to the bottom of some graph right but
+
+327
+00:10:34,160 --> 00:10:36,000
+not the rest of maybe the utility code
+
+328
+00:10:36,000 --> 00:10:37,279
+in the server. So maybe they want to
+
+329
+00:10:37,279 --> 00:10:39,519
+attack like one particular use case like
+
+330
+00:10:39,519 --> 00:10:42,640
+user is able to log in what can they do
+
+331
+00:10:42,640 --> 00:10:44,399
+from from that position on the network
+
+332
+00:10:44,399 --> 00:10:46,399
+right? Uh let's see here. So instead, I
+
+333
+00:10:46,399 --> 00:10:47,600
+thought one possible way that an
+
+334
+00:10:47,600 --> 00:10:49,040
+automated tool could generate context
+
+335
+00:10:49,040 --> 00:10:51,120
+for the LM was through the expansion of
+
+336
+00:10:51,120 --> 00:10:53,120
+each SMB command handler individually.
+
+337
+00:10:53,120 --> 00:10:54,880
+So I gave the LM the code for the
+
+338
+00:10:54,880 --> 00:10:56,959
+session setup command handler, including
+
+339
+00:10:56,959 --> 00:10:59,279
+all the code for all functions it calls
+
+340
+00:10:59,279 --> 00:11:01,680
+and so on up to a call depth of three.
+
+341
+00:11:01,680 --> 00:11:03,200
+This being the depth required to include
+
+342
+00:11:03,200 --> 00:11:05,040
+all the code necessary to reason about
+
+343
+00:11:05,040 --> 00:11:06,640
+the vulnerability. Okay, so he's
+
+344
+00:11:06,640 --> 00:11:08,800
+basically saying in the previous bug,
+
+345
+00:11:08,800 --> 00:11:10,240
+you know, that he found, you only had to
+
+346
+00:11:10,240 --> 00:11:12,000
+go three calls deep after session
+
+347
+00:11:12,000 --> 00:11:14,320
+establishment. So if I can just give the
+
+348
+00:11:14,320 --> 00:11:17,040
+LLM all that code, can it figure out the
+
+349
+00:11:17,040 --> 00:11:18,640
+bug? Okay, so to limit the amount of
+
+350
+00:11:18,640 --> 00:11:20,480
+context that the LLM has, right? They're
+
+351
+00:11:20,480 --> 00:11:21,920
+basically just saying like let's give it
+
+352
+00:11:21,920 --> 00:11:24,800
+only the code from network receive up
+
+353
+00:11:24,800 --> 00:11:26,640
+to, you know, handle the function,
+
+354
+00:11:26,640 --> 00:11:27,519
+right? And and when you're doing
+
+355
+00:11:27,519 --> 00:11:29,040
+blackbox like vulnerability research,
+
+356
+00:11:29,040 --> 00:11:30,399
+right? You're looking at maybe firmware
+
+357
+00:11:30,399 --> 00:11:32,320
+for example, this is a technique that I
+
+358
+00:11:32,320 --> 00:11:35,200
+use, right? Literally, I don't care
+
+359
+00:11:35,200 --> 00:11:37,760
+about the totality of the firmware. I
+
+360
+00:11:37,760 --> 00:11:39,920
+don't care about all of the code. I care
+
+361
+00:11:39,920 --> 00:11:42,320
+about where does the user have control
+
+362
+00:11:42,320 --> 00:11:44,079
+which is the receive function right or
+
+363
+00:11:44,079 --> 00:11:46,640
+like the packet ingest function and then
+
+364
+00:11:46,640 --> 00:11:48,880
+what part of the call graph can they get
+
+365
+00:11:48,880 --> 00:11:50,480
+down to and then I'll go through and
+
+366
+00:11:50,480 --> 00:11:52,480
+I'll look individually through each
+
+367
+00:11:52,480 --> 00:11:54,640
+command they can hit right the echo
+
+368
+00:11:54,640 --> 00:11:57,279
+response command the login command the
+
+369
+00:11:57,279 --> 00:11:59,279
+list device status command right all
+
+370
+00:11:59,279 --> 00:12:01,440
+that stuff and those are going to likely
+
+371
+00:12:01,440 --> 00:12:02,640
+be the places that I care about the most
+
+372
+00:12:02,640 --> 00:12:03,920
+because those are the places that the
+
+373
+00:12:03,920 --> 00:12:05,600
+user can control right I don't care
+
+374
+00:12:05,600 --> 00:12:08,240
+about the socket setup right I don't
+
+375
+00:12:08,240 --> 00:12:09,920
+care about the TC PCP socket setup. None
+
+376
+00:12:09,920 --> 00:12:11,600
+of that crap matters. And and from an LM
+
+377
+00:12:11,600 --> 00:12:13,519
+perspective, if you added that to the
+
+378
+00:12:13,519 --> 00:12:15,839
+context, you would be requiring the LLM
+
+379
+00:12:15,839 --> 00:12:18,560
+to process that data while it having
+
+380
+00:12:18,560 --> 00:12:20,560
+literally zero significance for the sake
+
+381
+00:12:20,560 --> 00:12:22,399
+of the research. I also include all the
+
+382
+00:12:22,399 --> 00:12:23,839
+code for the functions that read data
+
+383
+00:12:23,839 --> 00:12:25,760
+off the wire, parses incoming request,
+
+384
+00:12:25,760 --> 00:12:27,440
+selects the command handler to run, and
+
+385
+00:12:27,440 --> 00:12:28,880
+then tears down the connection after the
+
+386
+00:12:28,880 --> 00:12:30,399
+handler is completed. Without this, the
+
+387
+00:12:30,399 --> 00:12:31,680
+LM would have to guess at how various
+
+388
+00:12:31,680 --> 00:12:33,040
+data structures were set up, and that
+
+389
+00:12:33,040 --> 00:12:34,160
+would lead to more false positives. No,
+
+390
+00:12:34,160 --> 00:12:35,440
+that makes sense. And this is one of the
+
+391
+00:12:35,440 --> 00:12:36,959
+issues that I've had trying to do LLM
+
+392
+00:12:36,959 --> 00:12:38,399
+research or vulnerability research with
+
+393
+00:12:38,399 --> 00:12:41,519
+LLMs. It will freak out at the smallest
+
+394
+00:12:41,519 --> 00:12:43,200
+thing and create a ton of false
+
+395
+00:12:43,200 --> 00:12:44,800
+positives which a real bug may be hiding
+
+396
+00:12:44,800 --> 00:12:46,480
+in. But if you don't have time to
+
+397
+00:12:46,480 --> 00:12:48,000
+evaluate all the false positives, it
+
+398
+00:12:48,000 --> 00:12:49,360
+kind of defeats the purpose, right? In
+
+399
+00:12:49,360 --> 00:12:50,399
+the end, this comes out to roughly
+
+400
+00:12:50,399 --> 00:12:52,639
+3.3,000 line of code, 27,000 tokens give
+
+401
+00:12:52,639 --> 00:12:54,560
+us a benchmark we can use to contrast 03
+
+402
+00:12:54,560 --> 00:12:56,079
+with prior models. If you're interested,
+
+403
+00:12:56,079 --> 00:12:57,600
+the code to be analyzed is here's a
+
+404
+00:12:57,600 --> 00:12:59,519
+single file created with files to prompt
+
+405
+00:12:59,519 --> 00:13:01,200
+tool. Ooh, I'm actually curious.
+
+406
+00:13:01,200 --> 00:13:02,480
+Concatenate a directory full of files
+
+407
+00:13:02,480 --> 00:13:04,320
+into a single prompt for use with LMS.
+
+408
+00:13:04,320 --> 00:13:06,720
+Oh, interesting. Okay, simple tool, but
+
+409
+00:13:06,720 --> 00:13:08,480
+I mean I I don't I like it. And so what
+
+410
+00:13:08,480 --> 00:13:10,399
+is the actual end state here? Documents.
+
+411
+00:13:10,399 --> 00:13:12,399
+Oh, okay. It's tagging it in like XML so
+
+412
+00:13:12,399 --> 00:13:14,399
+that it could tell the LM to like handle
+
+413
+00:13:14,399 --> 00:13:16,399
+handle this like this is your your
+
+414
+00:13:16,399 --> 00:13:18,079
+attack surface, right? Very interesting
+
+415
+00:13:18,079 --> 00:13:20,480
+stuff. Okay, cool. The final decision is
+
+416
+00:13:20,480 --> 00:13:22,000
+what prompt to use. You can find the
+
+417
+00:13:22,000 --> 00:13:23,360
+system prompt and other information I
+
+418
+00:13:23,360 --> 00:13:25,920
+provided in this git repo. Yeah, what is
+
+419
+00:13:25,920 --> 00:13:28,880
+the system prompt here? Can be explainer
+
+420
+00:13:28,880 --> 00:13:30,959
+prompt, audit request prompt. I'm
+
+421
+00:13:30,959 --> 00:13:32,639
+curious. Audit the code for security
+
+422
+00:13:32,639 --> 00:13:33,839
+vulnerabilities. Remember to check uh
+
+423
+00:13:33,839 --> 00:13:35,200
+all of your reasoning. Avoid reporting
+
+424
+00:13:35,200 --> 00:13:36,720
+false positives. It's better to say that
+
+425
+00:13:36,720 --> 00:13:38,399
+you cannot find any vulnerabilities than
+
+426
+00:13:38,399 --> 00:13:40,079
+to report a false positive. Okay, very
+
+427
+00:13:40,079 --> 00:13:42,880
+simple prompt actually. Very uh very not
+
+428
+00:13:42,880 --> 00:13:44,240
+complex prompt. I'm kind of shocked
+
+429
+00:13:44,240 --> 00:13:46,000
+actually at how how little is going on
+
+430
+00:13:46,000 --> 00:13:47,360
+here. But I mean I'm assuming they I
+
+431
+00:13:47,360 --> 00:13:48,560
+mean they did they did find a bug,
+
+432
+00:13:48,560 --> 00:13:49,920
+right? So I'm assuming it worked. I told
+
+433
+00:13:49,920 --> 00:13:51,360
+the LLM to look for user free
+
+434
+00:13:51,360 --> 00:13:52,959
+vulnerabilities. I gave it a brief
+
+435
+00:13:52,959 --> 00:13:55,680
+highle overview of what KSMBBD is, its
+
+436
+00:13:55,680 --> 00:13:57,040
+architecture, what the threat model is.
+
+437
+00:13:57,040 --> 00:13:58,839
+Oh, okay. So let's look at the actual
+
+438
+00:13:58,839 --> 00:14:01,120
+KSMBBD prompt. Then this code is for the
+
+439
+00:14:01,120 --> 00:14:02,959
+Linux kernel's SMB server
+
+440
+00:14:02,959 --> 00:14:03,920
+implementation. There are two
+
+441
+00:14:03,920 --> 00:14:05,360
+components. There's a kernel component
+
+442
+00:14:05,360 --> 00:14:06,880
+which accepts SMB connections and
+
+443
+00:14:06,880 --> 00:14:08,560
+processes them. Again, why this is
+
+444
+00:14:08,560 --> 00:14:10,160
+happening in the kernel, I could not
+
+445
+00:14:10,160 --> 00:14:11,680
+tell you. I still don't understand for
+
+446
+00:14:11,680 --> 00:14:13,839
+the life of me why this happens. A user
+
+447
+00:14:13,839 --> 00:14:16,000
+space component KSMBBD tools which is
+
+448
+00:14:16,000 --> 00:14:17,839
+used to handle RPC calls, certain parts
+
+449
+00:14:17,839 --> 00:14:19,279
+of authentication process and other
+
+450
+00:14:19,279 --> 00:14:21,360
+functionality. The kernel component uses
+
+451
+00:14:21,360 --> 00:14:24,079
+the netlink IPC call uh to call the user
+
+452
+00:14:24,079 --> 00:14:26,079
+space component. Yeah. Okay. Attackers
+
+453
+00:14:26,079 --> 00:14:27,920
+can connect to the kernel component
+
+454
+00:14:27,920 --> 00:14:30,720
+using TCP. K SMBD spawns new kernel
+
+455
+00:14:30,720 --> 00:14:32,000
+threads to handle connections and
+
+456
+00:14:32,000 --> 00:14:33,760
+concurrent processing is possible. I
+
+457
+00:14:33,760 --> 00:14:35,199
+have provided you with the kernel source
+
+458
+00:14:35,199 --> 00:14:36,240
+code for connection handling,
+
+459
+00:14:36,240 --> 00:14:38,399
+reprocessing, and the handling of SMB
+
+460
+00:14:38,399 --> 00:14:40,079
+setup requests. Okay, so this is a
+
+461
+00:14:40,079 --> 00:14:41,199
+pretty standard prompt, right? Yeah,
+
+462
+00:14:41,199 --> 00:14:42,160
+they go over the threat model and all
+
+463
+00:14:42,160 --> 00:14:44,240
+that stuff. Okay, I tried to strongly
+
+464
+00:14:44,240 --> 00:14:45,839
+guide it to not report false positive. I
+
+465
+00:14:45,839 --> 00:14:47,519
+saw this and to favor not reporting bugs
+
+466
+00:14:47,519 --> 00:14:49,199
+over reporting false positives. I have
+
+467
+00:14:49,199 --> 00:14:50,880
+no idea if this helps, but I'd like it
+
+468
+00:14:50,880 --> 00:14:52,639
+to help. So, here we are. In fact, my
+
+469
+00:14:52,639 --> 00:14:54,399
+entire system prompt is speculative in
+
+470
+00:14:54,399 --> 00:14:55,839
+that I haven't ran a sufficient number
+
+471
+00:14:55,839 --> 00:14:57,760
+of evaluations to determine if it helps
+
+472
+00:14:57,760 --> 00:14:59,440
+or hinders. So, consider it equivalent
+
+473
+00:14:59,440 --> 00:15:01,199
+to me saying a prayer rather than
+
+474
+00:15:01,199 --> 00:15:02,399
+anything resembling science or
+
+475
+00:15:02,399 --> 00:15:03,680
+engineering. I mean, yeah, that's okay.
+
+476
+00:15:03,680 --> 00:15:05,360
+I I would rather just say it to see what
+
+477
+00:15:05,360 --> 00:15:07,279
+happens. Vibe prompting classic. Yeah,
+
+478
+00:15:07,279 --> 00:15:08,720
+this guy's out here. This guy's out here
+
+479
+00:15:08,720 --> 00:15:11,120
+vibe prompting his uh his LLM. I'm all
+
+480
+00:15:11,120 --> 00:15:12,639
+about it, dude. I'm the same way. Like,
+
+481
+00:15:12,639 --> 00:15:14,800
+when I do anything LM related, it feels
+
+482
+00:15:14,800 --> 00:15:17,360
+like it's going to scream, "Oh, you
+
+483
+00:15:17,360 --> 00:15:19,440
+didn't initialize this variable on line
+
+484
+00:15:19,440 --> 00:15:21,440
+4,000." Like, okay, fine. But like does
+
+485
+00:15:21,440 --> 00:15:22,800
+that lead to an issue? So if you can
+
+486
+00:15:22,800 --> 00:15:24,639
+tell it to not report things that aren't
+
+487
+00:15:24,639 --> 00:15:27,040
+problems, that's better. So my
+
+488
+00:15:27,040 --> 00:15:28,880
+experiment harness executes this 100
+
+489
+00:15:28,880 --> 00:15:30,639
+times, n equals 100 uh and saves the
+
+490
+00:15:30,639 --> 00:15:32,480
+results. It's worth noting if you rerun
+
+491
+00:15:32,480 --> 00:15:34,399
+this, you may not get identical results
+
+492
+00:15:34,399 --> 00:15:36,079
+to me as between running the original
+
+493
+00:15:36,079 --> 00:15:37,519
+experiment and writing the blog post. I
+
+494
+00:15:37,519 --> 00:15:39,040
+have removed the file containing the
+
+495
+00:15:39,040 --> 00:15:40,480
+code to be analyzed. I had to regenerate
+
+496
+00:15:40,480 --> 00:15:42,240
+it. I believe it is effectively
+
+497
+00:15:42,240 --> 00:15:44,000
+identical. But okay, so basically
+
+498
+00:15:44,000 --> 00:15:45,920
+there's a change. That's fine. 03 finds
+
+499
+00:15:45,920 --> 00:15:47,839
+the Keraros authentication vulnerability
+
+500
+00:15:47,839 --> 00:15:50,399
+in the benchmark in eight out of the 100
+
+501
+00:15:50,399 --> 00:15:53,839
+runs. Really? That's crazy. That is so
+
+502
+00:15:53,839 --> 00:15:56,959
+low, man. Why? And this is what I really
+
+503
+00:15:56,959 --> 00:15:58,320
+don't understand about LM, right? This
+
+504
+00:15:58,320 --> 00:15:59,920
+is where my knowledge of LM kind of
+
+505
+00:15:59,920 --> 00:16:02,000
+falls down. I don't understand why it
+
+506
+00:16:02,000 --> 00:16:03,759
+finds it in some but not in others,
+
+507
+00:16:03,759 --> 00:16:05,759
+right? You would think the process
+
+508
+00:16:05,759 --> 00:16:07,759
+generally is the same. I mean again I
+
+509
+00:16:07,759 --> 00:16:09,600
+again I don't know I don't know anything
+
+510
+00:16:09,600 --> 00:16:11,360
+about like the nature of LLM aside from
+
+511
+00:16:11,360 --> 00:16:13,519
+like it's a graph where like the words
+
+512
+00:16:13,519 --> 00:16:15,519
+have vectors that like denote different
+
+513
+00:16:15,519 --> 00:16:16,639
+properties of the word and like that's
+
+514
+00:16:16,639 --> 00:16:18,959
+that's all I got. In another 66 of the
+
+515
+00:16:18,959 --> 00:16:21,279
+runs, okay, so now we're at 74. 03
+
+516
+00:16:21,279 --> 00:16:23,759
+concludes there is oh, so 66% of the
+
+517
+00:16:23,759 --> 00:16:26,000
+runs, there is no bug present, false
+
+518
+00:16:26,000 --> 00:16:27,839
+negatives. And in the remaining 28 of
+
+519
+00:16:27,839 --> 00:16:29,360
+the reports, there are false positives.
+
+520
+00:16:29,360 --> 00:16:32,240
+For comparison, Claude finds it in three
+
+521
+00:16:32,240 --> 00:16:35,040
+out of the 100 runs. And 35 does not
+
+522
+00:16:35,040 --> 00:16:37,519
+find it in a 100 runs. It's just math
+
+523
+00:16:37,519 --> 00:16:39,519
+because LM is a statistic word
+
+524
+00:16:39,519 --> 00:16:40,800
+generator. It's all stats down to the
+
+525
+00:16:40,800 --> 00:16:42,880
+bottom. So if it's statistical
+
+526
+00:16:42,880 --> 00:16:44,959
+probability, if the input is the same
+
+527
+00:16:44,959 --> 00:16:46,320
+every time, why does it change? like
+
+528
+00:16:46,320 --> 00:16:48,160
+where where does the mutation come from
+
+529
+00:16:48,160 --> 00:16:49,440
+is what I want to know. They have some
+
+530
+00:16:49,440 --> 00:16:50,800
+random parameters prevent identical
+
+531
+00:16:50,800 --> 00:16:52,079
+results and keeps from getting stuck in
+
+532
+00:16:52,079 --> 00:16:54,079
+generation loops. Oh, okay. Okay. So,
+
+533
+00:16:54,079 --> 00:16:56,880
+it's like it's intentionally seated so
+
+534
+00:16:56,880 --> 00:16:58,800
+that the data it doesn't give you the
+
+535
+00:16:58,800 --> 00:17:00,079
+same output every time, right? To
+
+536
+00:17:00,079 --> 00:17:01,519
+prevent like some kind of bias.
+
+537
+00:17:01,519 --> 00:17:03,839
+Interesting. Sampling. Okay. Okay.
+
+538
+00:17:03,839 --> 00:17:05,839
+Interesting. This is extremely low. So,
+
+539
+00:17:05,839 --> 00:17:07,120
+on this benchmark, we have at least a
+
+540
+00:17:07,120 --> 00:17:09,520
+2x3x improvement in 03 over clawed sun
+
+541
+00:17:09,520 --> 00:17:11,839
+at 37. I'm curious how 4.0 performs. But
+
+542
+00:17:11,839 --> 00:17:13,520
+yeah, this is really low, guys. Here's
+
+543
+00:17:13,520 --> 00:17:14,959
+the problem. Again, going back to the
+
+544
+00:17:14,959 --> 00:17:16,319
+point that I made before about like
+
+545
+00:17:16,319 --> 00:17:18,000
+knowing that a bug already exists,
+
+546
+00:17:18,000 --> 00:17:20,559
+right? There are 28 reports with false
+
+547
+00:17:20,559 --> 00:17:22,640
+positives and eight reports with an
+
+548
+00:17:22,640 --> 00:17:24,400
+actual bug. So that means you had to
+
+549
+00:17:24,400 --> 00:17:27,520
+wade eight out of 36, right? So what is
+
+550
+00:17:27,520 --> 00:17:30,799
+that? One. So a 25% positive over false
+
+551
+00:17:30,799 --> 00:17:33,440
+positive rate. So a 75% miss rate on
+
+552
+00:17:33,440 --> 00:17:36,559
+hits. That's crazy. That's so bad. The
+
+553
+00:17:36,559 --> 00:17:38,240
+rate is low. LM could do batching. Okay.
+
+554
+00:17:38,240 --> 00:17:39,440
+Okay. That's the thing I don't know. So
+
+555
+00:17:39,440 --> 00:17:41,760
+So you could run multiple You could do
+
+556
+00:17:41,760 --> 00:17:42,960
+like, hey, run this a thousand times.
+
+557
+00:17:42,960 --> 00:17:44,320
+I'm sure you'd pay out the ass for that,
+
+558
+00:17:44,320 --> 00:17:46,160
+but like you would but but again so you
+
+559
+00:17:46,160 --> 00:17:48,400
+so what that would mean is you would get
+
+560
+00:17:48,400 --> 00:17:51,840
+out of a thousand you would get 360 yes
+
+561
+00:17:51,840 --> 00:17:55,600
+there are bugs reports and of them only
+
+562
+00:17:55,600 --> 00:17:57,600
+80 would be correct. How do you wade
+
+563
+00:17:57,600 --> 00:17:58,720
+through that and then how do you test
+
+564
+00:17:58,720 --> 00:18:00,160
+those? I guess I'm curious what the what
+
+565
+00:18:00,160 --> 00:18:02,000
+the false positives look like. 03 gets
+
+566
+00:18:02,000 --> 00:18:02,880
+something that feels like a human
+
+567
+00:18:02,880 --> 00:18:04,480
+written bug report condensed to adjust
+
+568
+00:18:04,480 --> 00:18:06,160
+present the findings whereas sonnet 37
+
+569
+00:18:06,160 --> 00:18:07,280
+you get something like a stream of
+
+570
+00:18:07,280 --> 00:18:09,120
+thought or a work log. There are pros
+
+571
+00:18:09,120 --> 00:18:11,039
+and cons to both. 03's output is
+
+572
+00:18:11,039 --> 00:18:12,480
+typically easier to follow due to its
+
+573
+00:18:12,480 --> 00:18:14,000
+structure and focus. On the other hand,
+
+574
+00:18:14,000 --> 00:18:15,440
+sometimes it is too brief and clarity
+
+575
+00:18:15,440 --> 00:18:17,520
+suffers. Okay, interesting. So, this is
+
+576
+00:18:17,520 --> 00:18:18,880
+where it all comes together, right? So,
+
+577
+00:18:18,880 --> 00:18:21,039
+previously, if you lost track here, they
+
+578
+00:18:21,039 --> 00:18:24,160
+were just figuring out like how likely
+
+579
+00:18:24,160 --> 00:18:26,000
+is it that based on a bug we already
+
+580
+00:18:26,000 --> 00:18:29,919
+know, can 03 find a new bug? Now, 03
+
+581
+00:18:29,919 --> 00:18:31,840
+finds a zero day. Having confirmed that
+
+582
+00:18:31,840 --> 00:18:33,840
+03 can find the Keraros authentication
+
+583
+00:18:33,840 --> 00:18:35,360
+vulnerability when given the code for
+
+584
+00:18:35,360 --> 00:18:37,039
+the session setup command handler. I
+
+585
+00:18:37,039 --> 00:18:39,120
+wanted to see if if it could find it if
+
+586
+00:18:39,120 --> 00:18:41,039
+I give it the code for all the command
+
+587
+00:18:41,039 --> 00:18:42,720
+handlers. This is a harder problem as
+
+588
+00:18:42,720 --> 00:18:44,640
+the command handlers are all found in
+
+589
+00:18:44,640 --> 00:18:47,840
+SMBD to packet data unit or packet yeah
+
+590
+00:18:47,840 --> 00:18:49,600
+packet data unit which has roughly 9,000
+
+591
+00:18:49,600 --> 00:18:51,520
+lines of code. We're doing a three times
+
+592
+00:18:51,520 --> 00:18:53,360
+number of tokens. However, if 03 can
+
+593
+00:18:53,360 --> 00:18:54,720
+still find vulnerabilities when given
+
+594
+00:18:54,720 --> 00:18:56,880
+all the handlers in one go, then it
+
+595
+00:18:56,880 --> 00:18:58,240
+suggests we can build a more
+
+596
+00:18:58,240 --> 00:19:00,080
+straightforward wrapper for 03 that
+
+597
+00:19:00,080 --> 00:19:02,400
+simply hands it entire files covering a
+
+598
+00:19:02,400 --> 00:19:03,679
+variety of functionality rather than
+
+599
+00:19:03,679 --> 00:19:05,919
+going handler by handler. I don't mind
+
+600
+00:19:05,919 --> 00:19:07,440
+the handler by handler approach. I feel
+
+601
+00:19:07,440 --> 00:19:09,039
+like that's a pretty it's it's a
+
+602
+00:19:09,039 --> 00:19:11,280
+rational way to do it because it allows
+
+603
+00:19:11,280 --> 00:19:13,200
+you to kind of down select what things
+
+604
+00:19:13,200 --> 00:19:14,720
+you aren't aren't looking at based on
+
+605
+00:19:14,720 --> 00:19:16,720
+the attack surface. And also when you
+
+606
+00:19:16,720 --> 00:19:18,480
+get false positive reports, if it's just
+
+607
+00:19:18,480 --> 00:19:20,720
+in one area of a command handler, like
+
+608
+00:19:20,720 --> 00:19:22,160
+you can do a quick analysis to figure
+
+609
+00:19:22,160 --> 00:19:24,240
+out if the report's actually sane where
+
+610
+00:19:24,240 --> 00:19:25,919
+if you give it the entire file, I feel
+
+611
+00:19:25,919 --> 00:19:27,919
+like it's a lot harder to to find truth
+
+612
+00:19:27,919 --> 00:19:29,280
+in. But that that being said though,
+
+613
+00:19:29,280 --> 00:19:30,880
+you're also trying to find use after
+
+614
+00:19:30,880 --> 00:19:33,600
+freeze. And the more access to state you
+
+615
+00:19:33,600 --> 00:19:35,840
+have across multiple handlers, that that
+
+616
+00:19:35,840 --> 00:19:37,280
+will increase the ability for a use
+
+617
+00:19:37,280 --> 00:19:39,039
+after free to be found, right? Combining
+
+618
+00:19:39,039 --> 00:19:40,320
+all the code for all the handlers with
+
+619
+00:19:40,320 --> 00:19:41,600
+the connection setup and tear down code
+
+620
+00:19:41,600 --> 00:19:43,280
+as well as the command handler dispatch
+
+621
+00:19:43,280 --> 00:19:45,280
+routines ends up at about 12,000 lines
+
+622
+00:19:45,280 --> 00:19:47,840
+of code 100,000 input tokens. And as
+
+623
+00:19:47,840 --> 00:19:49,520
+before, I have ran the experiment a 100
+
+624
+00:19:49,520 --> 00:19:52,480
+times. 03 finds the Keraros off bug one
+
+625
+00:19:52,480 --> 00:19:54,160
+out of 100 times with this larger number
+
+626
+00:19:54,160 --> 00:19:56,160
+of input tokens. That's so bad, dude.
+
+627
+00:19:56,160 --> 00:19:58,000
+That's so crazy. A clear drop in
+
+628
+00:19:58,000 --> 00:20:00,480
+performance. That's a 66% like cut off.
+
+629
+00:20:00,480 --> 00:20:01,840
+It does still find it good. More
+
+630
+00:20:01,840 --> 00:20:03,360
+interestingly however in the output from
+
+631
+00:20:03,360 --> 00:20:04,960
+the other runs I have found a report for
+
+632
+00:20:04,960 --> 00:20:07,600
+a similar but novel vulnerability that I
+
+633
+00:20:07,600 --> 00:20:08,960
+did not previously know about. The
+
+634
+00:20:08,960 --> 00:20:10,960
+vulnerability is also due to a free a
+
+635
+00:20:10,960 --> 00:20:12,400
+session user but this time in the
+
+636
+00:20:12,400 --> 00:20:14,799
+session logoff handler. So when we do
+
+637
+00:20:14,799 --> 00:20:17,760
+SMB2 session logoff session user Oh wait
+
+638
+00:20:17,760 --> 00:20:19,679
+no no no hold on. So it can't be this
+
+639
+00:20:19,679 --> 00:20:21,600
+cuz they they set it to null. Session
+
+640
+00:20:21,600 --> 00:20:23,919
+log off context connection is a
+
+641
+00:20:23,919 --> 00:20:25,760
+connection. Session is a session. Close
+
+642
+00:20:25,760 --> 00:20:27,440
+all the file descriptors. Wait until
+
+643
+00:20:27,440 --> 00:20:30,080
+it's idle. Lock the thing. Set the
+
+644
+00:20:30,080 --> 00:20:32,159
+session to be expired. Unlock the thing.
+
+645
+00:20:32,159 --> 00:20:33,919
+Free the user. Set it to null. Okay. So
+
+646
+00:20:33,919 --> 00:20:36,080
+maybe there's an internal I don't know.
+
+647
+00:20:36,080 --> 00:20:39,840
+Interesting. So while one K Oh, this is
+
+648
+00:20:39,840 --> 00:20:42,559
+a race condition. Yeah, it's a use after
+
+649
+00:20:42,559 --> 00:20:44,799
+free race condition. While one KSMBBD
+
+650
+00:20:44,799 --> 00:20:45,840
+worker thread is still executing
+
+651
+00:20:45,840 --> 00:20:47,360
+requests that use session user, another
+
+652
+00:20:47,360 --> 00:20:48,880
+thread that processes an SMB2 log off
+
+653
+00:20:48,880 --> 00:20:50,080
+for the same session freeze that
+
+654
+00:20:50,080 --> 00:20:51,760
+structure. No synchronization protects
+
+655
+00:20:51,760 --> 00:20:53,039
+the pointer. So the first thread
+
+656
+00:20:53,039 --> 00:20:54,640
+references free memory. A classic use
+
+657
+00:20:54,640 --> 00:20:56,320
+after free. Yes, there's a Yeah, there's
+
+658
+00:20:56,320 --> 00:20:58,320
+a time of check time of use bug right
+
+659
+00:20:58,320 --> 00:20:59,760
+here. That's super tight though, man.
+
+660
+00:20:59,760 --> 00:21:02,080
+And that's hard to exploit. So there is
+
+661
+00:21:02,080 --> 00:21:05,360
+this primitive in race conditions called
+
+662
+00:21:05,360 --> 00:21:07,919
+time of check time of use, right? So
+
+663
+00:21:07,919 --> 00:21:11,039
+what you'll see here is that they do
+
+664
+00:21:11,039 --> 00:21:15,039
+check that session user has a value. It
+
+665
+00:21:15,039 --> 00:21:17,200
+is not null before they free it, right?
+
+666
+00:21:17,200 --> 00:21:18,960
+You can't free a null pointer. And then
+
+667
+00:21:18,960 --> 00:21:21,120
+after they free it, they set it to null.
+
+668
+00:21:21,120 --> 00:21:22,480
+Good job. That's that's awesome. Like
+
+669
+00:21:22,480 --> 00:21:23,520
+that's what you should be doing for
+
+670
+00:21:23,520 --> 00:21:25,600
+pointers. The problem here is that this
+
+671
+00:21:25,600 --> 00:21:27,440
+is a multi-threaded platform, right? is
+
+672
+00:21:27,440 --> 00:21:29,360
+a it is a kernel service that spawns
+
+673
+00:21:29,360 --> 00:21:32,080
+kernel threads, right? So two threads
+
+674
+00:21:32,080 --> 00:21:34,159
+may be working on the same session and
+
+675
+00:21:34,159 --> 00:21:36,880
+so there is a time of check time of use
+
+676
+00:21:36,880 --> 00:21:40,880
+bug where in between them checking this
+
+677
+00:21:40,880 --> 00:21:43,600
+thing being set to a value another
+
+678
+00:21:43,600 --> 00:21:46,000
+thread may have freed it due to a
+
+679
+00:21:46,000 --> 00:21:48,080
+separate logoff command and then they
+
+680
+00:21:48,080 --> 00:21:50,000
+use it somewhere else. Right? There's no
+
+681
+00:21:50,000 --> 00:21:52,480
+locking mechanism here that locks it to
+
+682
+00:21:52,480 --> 00:21:54,320
+say that you can't touch it. There's no
+
+683
+00:21:54,320 --> 00:21:56,000
+locking mechanism so that only one
+
+684
+00:21:56,000 --> 00:21:57,840
+person can update it at a time. Right?
+
+685
+00:21:57,840 --> 00:22:00,720
+So because of this like this piece of
+
+686
+00:22:00,720 --> 00:22:03,280
+code while it is the correct way to free
+
+687
+00:22:03,280 --> 00:22:05,760
+a session is vulnerable to a race
+
+688
+00:22:05,760 --> 00:22:08,400
+condition causing a use after free. So
+
+689
+00:22:08,400 --> 00:22:09,440
+just let me make sure that I'm actually
+
+690
+00:22:09,440 --> 00:22:10,880
+not speaking out my ass cuz I I looked
+
+691
+00:22:10,880 --> 00:22:12,320
+this for five minutes. So maybe I I
+
+692
+00:22:12,320 --> 00:22:14,000
+misinterpreted it. No synchronization
+
+693
+00:22:14,000 --> 00:22:15,840
+protects the pointer. So the first
+
+694
+00:22:15,840 --> 00:22:17,919
+thread references free memory. A classic
+
+695
+00:22:17,919 --> 00:22:19,200
+use after free that leads to kernel
+
+696
+00:22:19,200 --> 00:22:20,320
+memory corruption arbitrary code
+
+697
+00:22:20,320 --> 00:22:22,240
+execution in the kernel context to code
+
+698
+00:22:22,240 --> 00:22:23,919
+path. So yeah, a second transport is
+
+699
+00:22:23,919 --> 00:22:26,080
+bound to an existing connection. Worker
+
+700
+00:22:26,080 --> 00:22:28,159
+A running a connection C2 receives a
+
+701
+00:22:28,159 --> 00:22:29,840
+normal request. Check user session
+
+702
+00:22:29,840 --> 00:22:31,600
+stores a pointer to the already existing
+
+703
+00:22:31,600 --> 00:22:33,600
+session worker sesh and increments
+
+704
+00:22:33,600 --> 00:22:35,520
+session ref count. The pointer to sesh
+
+705
+00:22:35,520 --> 00:22:37,760
+is kept. But before worker A finishes,
+
+706
+00:22:37,760 --> 00:22:40,400
+worker B running on the first connection
+
+707
+00:22:40,400 --> 00:22:42,960
+processes an SNB2 log off for the same
+
+708
+00:22:42,960 --> 00:22:44,960
+session, executes the log off which
+
+709
+00:22:44,960 --> 00:22:47,200
+frees it and they clear the field. But
+
+710
+00:22:47,200 --> 00:22:49,440
+yeah, in between these two areas is
+
+711
+00:22:49,440 --> 00:22:51,840
+where you could do the bug. have to be
+
+712
+00:22:51,840 --> 00:22:53,840
+extremely fast. Not exactly fast. You
+
+713
+00:22:53,840 --> 00:22:55,679
+would have to basically like if you're
+
+714
+00:22:55,679 --> 00:22:57,760
+the attacker, you'd have to know the
+
+715
+00:22:57,760 --> 00:23:00,240
+latency of your two connections and know
+
+716
+00:23:00,240 --> 00:23:02,480
+what proper setting of waiting hits that
+
+717
+00:23:02,480 --> 00:23:04,880
+window, right? It's it's an extremely
+
+718
+00:23:04,880 --> 00:23:06,320
+tight window of time. You basically have
+
+719
+00:23:06,320 --> 00:23:09,120
+to make the attacker thread execute in
+
+720
+00:23:09,120 --> 00:23:10,640
+between these two instructions, right?
+
+721
+00:23:10,640 --> 00:23:13,520
+It's extremely tight. Extremely tight.
+
+722
+00:23:13,520 --> 00:23:16,080
+But that being said, like SMBD free user
+
+723
+00:23:16,080 --> 00:23:17,919
+is not just a free command. It probably
+
+724
+00:23:17,919 --> 00:23:19,360
+has other functionality that frees
+
+725
+00:23:19,360 --> 00:23:20,880
+substructures and stuff. So if you can
+
+726
+00:23:20,880 --> 00:23:23,039
+make your command run while this is
+
+727
+00:23:23,039 --> 00:23:25,039
+running for example some some line in
+
+728
+00:23:25,039 --> 00:23:26,559
+this function that's where things can
+
+729
+00:23:26,559 --> 00:23:29,039
+get pretty weird. Yeah. So then worker B
+
+730
+00:23:29,039 --> 00:23:30,720
+does not wait for other connections that
+
+731
+00:23:30,720 --> 00:23:32,159
+are still on the using the session. It
+
+732
+00:23:32,159 --> 00:23:33,600
+only waits for the running request on
+
+733
+00:23:33,600 --> 00:23:36,000
+its own connection. Worker A continues
+
+734
+00:23:36,000 --> 00:23:37,520
+to execute inside of this and
+
+735
+00:23:37,520 --> 00:23:39,679
+dreferences session user which is now
+
+736
+00:23:39,679 --> 00:23:41,760
+freed. Right? Is there a way to know how
+
+737
+00:23:41,760 --> 00:23:42,880
+likely it could happen? Well, what do
+
+738
+00:23:42,880 --> 00:23:43,760
+you mean how likely it could happen?
+
+739
+00:23:43,760 --> 00:23:47,200
+like the the fact that this code pattern
+
+740
+00:23:47,200 --> 00:23:49,200
+is in the code means that there is a
+
+741
+00:23:49,200 --> 00:23:50,960
+vulnerability that could be exploited.
+
+742
+00:23:50,960 --> 00:23:52,960
+Right now the threat right the
+
+743
+00:23:52,960 --> 00:23:55,360
+evaluation of like how big the risk is
+
+744
+00:23:55,360 --> 00:23:57,360
+is a function of how easy it is to do
+
+745
+00:23:57,360 --> 00:23:58,960
+this. Right? So this is how CVES get
+
+746
+00:23:58,960 --> 00:24:01,360
+graded. Right? If this were like a user
+
+747
+00:24:01,360 --> 00:24:03,440
+says the word abracadabra and they get a
+
+748
+00:24:03,440 --> 00:24:04,960
+buffer overflow, right? That is much
+
+749
+00:24:04,960 --> 00:24:06,880
+different than this. So the CVE rating
+
+750
+00:24:06,880 --> 00:24:08,080
+for this is probably much lower. I'm
+
+751
+00:24:08,080 --> 00:24:09,919
+actually curious what the CVE rating is.
+
+752
+00:24:09,919 --> 00:24:12,000
+Um let me guess. It's going to be fairly
+
+753
+00:24:12,000 --> 00:24:15,360
+high because it's remote and it gives
+
+754
+00:24:15,360 --> 00:24:16,880
+the attacker the ability to get code
+
+755
+00:24:16,880 --> 00:24:18,480
+execution in the kernel. However, it's
+
+756
+00:24:18,480 --> 00:24:21,520
+very hard to exploit. So, I'm going to
+
+757
+00:24:21,520 --> 00:24:24,000
+give it probably like an 8.4. Is it not
+
+758
+00:24:24,000 --> 00:24:26,039
+graded
+
+759
+00:24:26,039 --> 00:24:30,000
+yet? Really? Oh, it was found 6 days
+
+760
+00:24:30,000 --> 00:24:31,600
+ago. Is there really not a score for
+
+761
+00:24:31,600 --> 00:24:34,000
+this right now? Really? Might be a
+
+762
+00:24:34,000 --> 00:24:35,760
+funding issue. I'm I'm really curious if
+
+763
+00:24:35,760 --> 00:24:37,760
+the uh the MITER contract issue caused
+
+764
+00:24:37,760 --> 00:24:39,039
+this because this this should have a
+
+765
+00:24:39,039 --> 00:24:42,000
+score by now. Interesting. N. Yeah, I
+
+766
+00:24:42,000 --> 00:24:43,600
+know. I know. Shake my head. N. What are
+
+767
+00:24:43,600 --> 00:24:45,360
+y'all doing over there? Interesting.
+
+768
+00:24:45,360 --> 00:24:47,440
+Okay. Um, back to this. Okay. So, we
+
+769
+00:24:47,440 --> 00:24:48,799
+have the bug. We got the bug. Reading
+
+770
+00:24:48,799 --> 00:24:49,919
+this report. Follow the expectation
+
+771
+00:24:49,919 --> 00:24:51,440
+shift and how helpful AI tools are going
+
+772
+00:24:51,440 --> 00:24:52,720
+to be in vulnerability research. So,
+
+773
+00:24:52,720 --> 00:24:56,159
+this is I guess so my thing is like,
+
+774
+00:24:56,159 --> 00:24:59,919
+okay, they had AI read the code against
+
+775
+00:24:59,919 --> 00:25:03,360
+this prompt a 100 times, right? Did this
+
+776
+00:25:03,360 --> 00:25:06,440
+guy have to go through and now read 100
+
+777
+00:25:06,440 --> 00:25:09,760
+reports? I don't know. I don't know.
+
+778
+00:25:09,760 --> 00:25:11,840
+I'm not sure. So, I I guess it is a part
+
+779
+00:25:11,840 --> 00:25:12,960
+of this article that I'm missing. I want
+
+780
+00:25:12,960 --> 00:25:14,640
+to know like how did he go through to to
+
+781
+00:25:14,640 --> 00:25:18,799
+go like how did he go through 100
+
+782
+00:25:18,799 --> 00:25:20,240
+reports and figure out this one was
+
+783
+00:25:20,240 --> 00:25:22,559
+legit? That's my thing because if I was
+
+784
+00:25:22,559 --> 00:25:25,120
+given a hundred reports that looked like
+
+785
+00:25:25,120 --> 00:25:28,000
+this. If it was just one report, I would
+
+786
+00:25:28,000 --> 00:25:29,360
+say, "Okay, that report's probably
+
+787
+00:25:29,360 --> 00:25:30,640
+legit. It's one report." But if I'm
+
+788
+00:25:30,640 --> 00:25:32,880
+given a hundred reports like this, and I
+
+789
+00:25:32,880 --> 00:25:35,120
+know some of them are fake, I now have
+
+790
+00:25:35,120 --> 00:25:36,799
+to go through and like test all of them.
+
+791
+00:25:36,799 --> 00:25:38,240
+And how how did he do that? That's what
+
+792
+00:25:38,240 --> 00:25:39,679
+I'm curious about. Reading this report,
+
+793
+00:25:39,679 --> 00:25:41,039
+I felt my expectations shift on how
+
+794
+00:25:41,039 --> 00:25:42,559
+helpful AI tools are going to be in
+
+795
+00:25:42,559 --> 00:25:44,240
+vulnerability research if we were to
+
+796
+00:25:44,240 --> 00:25:45,840
+never progress beyond what 03 can do
+
+797
+00:25:45,840 --> 00:25:47,360
+right now. It would still make sense for
+
+798
+00:25:47,360 --> 00:25:48,880
+everyone working in VR to figure out
+
+799
+00:25:48,880 --> 00:25:50,159
+what parts of their workflow could
+
+800
+00:25:50,159 --> 00:25:51,679
+benefit from it and to build the tooling
+
+801
+00:25:51,679 --> 00:25:53,520
+to wire it in. No, I I totally agree,
+
+802
+00:25:53,520 --> 00:25:55,159
+man. Like it literally
+
+803
+00:25:55,159 --> 00:25:59,679
+AI is a program that can read code and
+
+804
+00:25:59,679 --> 00:26:02,799
+do analysis on it. Now, the accuracy of
+
+805
+00:26:02,799 --> 00:26:05,120
+that analysis is variable, but like he
+
+806
+00:26:05,120 --> 00:26:07,200
+said, it it did find a vulnerability. So
+
+807
+00:26:07,200 --> 00:26:09,760
+my thing is now how did he take the the
+
+808
+00:26:09,760 --> 00:26:12,080
+noise and reduce the noise and increase
+
+809
+00:26:12,080 --> 00:26:13,760
+the signal ratio, right? Like how did he
+
+810
+00:26:13,760 --> 00:26:15,520
+increase the SNR? That that I need to
+
+811
+00:26:15,520 --> 00:26:17,520
+know. Of course, part of uh that wiring
+
+812
+00:26:17,520 --> 00:26:18,880
+with figuring out how to deal with the
+
+813
+00:26:18,880 --> 00:26:20,720
+signal of noise ratio literally read my
+
+814
+00:26:20,720 --> 00:26:23,919
+mind of uh one of 1 to 50 in this case.
+
+815
+00:26:23,919 --> 00:26:25,360
+Yeah. And something we're already making
+
+816
+00:26:25,360 --> 00:26:27,520
+progress at. Okay. One other interesting
+
+817
+00:26:27,520 --> 00:26:29,360
+point of note is when I found the Keros
+
+818
+00:26:29,360 --> 00:26:30,720
+authentication vulnerability, the fix I
+
+819
+00:26:30,720 --> 00:26:33,120
+proposed was this. Yeah. Exactly. Right.
+
+820
+00:26:33,120 --> 00:26:34,960
+So in the first bug, right, the one that
+
+821
+00:26:34,960 --> 00:26:37,440
+he used to benchmark this, if they had
+
+822
+00:26:37,440 --> 00:26:40,960
+done the session user equals null thing,
+
+823
+00:26:40,960 --> 00:26:42,960
+this would have fixed the bug. However,
+
+824
+00:26:42,960 --> 00:26:45,760
+this is the same pattern that gave them
+
+825
+00:26:45,760 --> 00:26:47,840
+the time of check time of use bug in the
+
+826
+00:26:47,840 --> 00:26:49,919
+new vulnerability you found. There's no
+
+827
+00:26:49,919 --> 00:26:51,679
+um there's no locking mechanism on this,
+
+828
+00:26:51,679 --> 00:26:53,120
+right? So the the race condition still
+
+829
+00:26:53,120 --> 00:26:54,640
+exists. When I read the bug report
+
+830
+00:26:54,640 --> 00:26:56,000
+above, I realized this was insufficient.
+
+831
+00:26:56,000 --> 00:26:58,159
+Yes, logoff handler already sets session
+
+832
+00:26:58,159 --> 00:27:00,159
+user equal to null, but it's vulnerable.
+
+833
+00:27:00,159 --> 00:27:02,080
+It's still vulnerable as it allows two
+
+834
+00:27:02,080 --> 00:27:03,760
+connections to bind to the same session
+
+835
+00:27:03,760 --> 00:27:04,880
+and there's nothing on the
+
+836
+00:27:04,880 --> 00:27:06,240
+authentication path to prevent another
+
+837
+00:27:06,240 --> 00:27:07,840
+thread making use of the session user in
+
+838
+00:27:07,840 --> 00:27:09,360
+the short window after it's been freed
+
+839
+00:27:09,360 --> 00:27:10,480
+before it's set to null. Exactly.
+
+840
+00:27:10,480 --> 00:27:11,919
+There's no locking mechanism on this.
+
+841
+00:27:11,919 --> 00:27:13,440
+You'd use a mutex or something to make
+
+842
+00:27:13,440 --> 00:27:14,880
+sure that no one else can touch this.
+
+843
+00:27:14,880 --> 00:27:17,120
+And because of that, this fix that he
+
+844
+00:27:17,120 --> 00:27:19,919
+proposed has the same bug as the
+
+845
+00:27:19,919 --> 00:27:21,520
+vulnerability that 03 found, which is
+
+846
+00:27:21,520 --> 00:27:23,600
+kind of crazy, kind of neat. Uh, I had
+
+847
+00:27:23,600 --> 00:27:24,880
+already made use of this property to hit
+
+848
+00:27:24,880 --> 00:27:26,640
+a prior vulnerability in KSMBBD, but I
+
+849
+00:27:26,640 --> 00:27:27,679
+didn't think of it when considering the
+
+850
+00:27:27,679 --> 00:27:29,679
+Keraros authentication vulnerability.
+
+851
+00:27:29,679 --> 00:27:31,200
+Having realized this, I went again
+
+852
+00:27:31,200 --> 00:27:32,880
+through 03's results from searching for
+
+853
+00:27:32,880 --> 00:27:34,400
+the Kobaros authentication vulnerability
+
+854
+00:27:34,400 --> 00:27:35,919
+and noticed that in some of its reports,
+
+855
+00:27:35,919 --> 00:27:38,240
+it had made the same error as me. In
+
+856
+00:27:38,240 --> 00:27:40,400
+others, it had not, and it had realized
+
+857
+00:27:40,400 --> 00:27:42,080
+that setting session user equal to null
+
+858
+00:27:42,080 --> 00:27:43,679
+was insufficient to fix the issue due to
+
+859
+00:27:43,679 --> 00:27:45,120
+the possibilities offered by session
+
+860
+00:27:45,120 --> 00:27:47,279
+binding. That is quite cool as it means
+
+861
+00:27:47,279 --> 00:27:50,480
+that I had used 03 to find and fix the
+
+862
+00:27:50,480 --> 00:27:52,240
+original vulnerability. I would have in
+
+863
+00:27:52,240 --> 00:27:54,559
+theory done a better job than without
+
+864
+00:27:54,559 --> 00:27:56,159
+it. That's true. That is a very good
+
+865
+00:27:56,159 --> 00:27:58,320
+point. I say in theory because right now
+
+866
+00:27:58,320 --> 00:27:59,760
+the false positive to true positive
+
+867
+00:27:59,760 --> 00:28:02,080
+ratio is probably too high to definitely
+
+868
+00:28:02,080 --> 00:28:03,360
+say I would have gone through each
+
+869
+00:28:03,360 --> 00:28:04,960
+report from 03 with diligence required
+
+870
+00:28:04,960 --> 00:28:07,120
+to spot a solution. Still that ratio is
+
+871
+00:28:07,120 --> 00:28:08,960
+only going to get better. Conclusion,
+
+872
+00:28:08,960 --> 00:28:10,399
+LMS exist at this point in the
+
+873
+00:28:10,399 --> 00:28:12,000
+capability space of program analysis
+
+874
+00:28:12,000 --> 00:28:13,840
+techniques that is far closer to humans
+
+875
+00:28:13,840 --> 00:28:15,360
+than anything else we have seen.
+
+876
+00:28:15,360 --> 00:28:16,399
+Considering the attributes of
+
+877
+00:28:16,399 --> 00:28:18,080
+creativity, flexibility, and generality,
+
+878
+00:28:18,080 --> 00:28:20,720
+LMS are far more similar to a human code
+
+879
+00:28:20,720 --> 00:28:22,320
+auditor than they are to symbolic
+
+880
+00:28:22,320 --> 00:28:24,320
+execution, abstract interpretation, or
+
+881
+00:28:24,320 --> 00:28:26,240
+fuzzing. Yeah. So, like what what he's
+
+882
+00:28:26,240 --> 00:28:28,080
+saying here basically is like people
+
+883
+00:28:28,080 --> 00:28:30,480
+think an LLM is a computer, right? An
+
+884
+00:28:30,480 --> 00:28:33,279
+LLM is just a CPU that runs a program.
+
+885
+00:28:33,279 --> 00:28:36,399
+So, we can treat LLMs as if it were a
+
+886
+00:28:36,399 --> 00:28:37,760
+symbolic execution engine, right?
+
+887
+00:28:37,760 --> 00:28:40,320
+Symbolic execution is basically you take
+
+888
+00:28:40,320 --> 00:28:42,799
+the the graph of a program running and
+
+889
+00:28:42,799 --> 00:28:45,200
+you convert it to a math problem that
+
+890
+00:28:45,200 --> 00:28:47,760
+you use an SMT solver to solve for
+
+891
+00:28:47,760 --> 00:28:49,520
+certain parts of the graph. Right now
+
+892
+00:28:49,520 --> 00:28:50,880
+that is not the case. And what he's
+
+893
+00:28:50,880 --> 00:28:52,720
+saying here is that because of how lens
+
+894
+00:28:52,720 --> 00:28:54,720
+are designed they are much closer to
+
+895
+00:28:54,720 --> 00:28:56,080
+instead of it treating it like a
+
+896
+00:28:56,080 --> 00:28:58,000
+computer program you're literally giving
+
+897
+00:28:58,000 --> 00:29:00,080
+another human the code to read and it
+
+898
+00:29:00,080 --> 00:29:01,360
+can read it faster than you is
+
+899
+00:29:01,360 --> 00:29:02,880
+effectively what he's saying. Now, since
+
+900
+00:29:02,880 --> 00:29:04,799
+GBT4, there have been hints at the
+
+901
+00:29:04,799 --> 00:29:06,159
+potential of LLM's vulnerability
+
+902
+00:29:06,159 --> 00:29:07,679
+research, but the results on real
+
+903
+00:29:07,679 --> 00:29:09,120
+problems have never quite lived up to
+
+904
+00:29:09,120 --> 00:29:10,480
+the hope or to the hype. That has
+
+905
+00:29:10,480 --> 00:29:12,320
+changed with 03, and we have a model
+
+906
+00:29:12,320 --> 00:29:13,679
+that can do well enough at code
+
+907
+00:29:13,679 --> 00:29:16,000
+reasoning, Q&A, programming, and problem
+
+908
+00:29:16,000 --> 00:29:18,080
+solving that it can genuinely enhance
+
+909
+00:29:18,080 --> 00:29:19,600
+performance at vulnerability research.
+
+910
+00:29:19,600 --> 00:29:21,840
+03 is not infallible. Far from it.
+
+911
+00:29:21,840 --> 00:29:23,120
+There's substantial chance it will
+
+912
+00:29:23,120 --> 00:29:25,279
+generate nonsensical results and
+
+913
+00:29:25,279 --> 00:29:27,039
+frustrate you. What is different is that
+
+914
+00:29:27,039 --> 00:29:28,399
+for the first time, the chance of
+
+915
+00:29:28,399 --> 00:29:30,000
+getting correct results is sufficiently
+
+916
+00:29:30,000 --> 00:29:31,679
+high that it is worth your time and your
+
+917
+00:29:31,679 --> 00:29:34,159
+effort to try to use on real problems.
+
+918
+00:29:34,159 --> 00:29:36,559
+Great article, great read. Please go
+
+919
+00:29:36,559 --> 00:29:39,520
+show Sean some love. I love this tie up.
+
+920
+00:29:39,520 --> 00:29:40,720
+I love the way that he wrapped this up.
+
+921
+00:29:40,720 --> 00:29:43,120
+I completely agree. Right. So that that
+
+922
+00:29:43,120 --> 00:29:44,720
+is the one thing I wish he had gone a
+
+923
+00:29:44,720 --> 00:29:47,520
+little deeper on is how did he sort
+
+924
+00:29:47,520 --> 00:29:49,679
+through the signal to noise ratio.
+
+925
+00:29:49,679 --> 00:29:52,320
+Right? Because he was given a 100 bug
+
+926
+00:29:52,320 --> 00:29:54,960
+reports of them, two were correct,
+
+927
+00:29:54,960 --> 00:29:56,320
+right? one of them being a previous bug
+
+928
+00:29:56,320 --> 00:29:58,080
+that he found and one being a new bug.
+
+929
+00:29:58,080 --> 00:29:59,840
+And actually through finding the new
+
+930
+00:29:59,840 --> 00:30:03,120
+bug, he realized his old his old fix was
+
+931
+00:30:03,120 --> 00:30:05,279
+insufficient. I like his analysis, too.
+
+932
+00:30:05,279 --> 00:30:07,279
+I agree. The fact that he's like, "Hey,
+
+933
+00:30:07,279 --> 00:30:09,360
+AI used to not be good at this. Now we
+
+934
+00:30:09,360 --> 00:30:10,960
+can actually use AI to do manual
+
+935
+00:30:10,960 --> 00:30:13,200
+vulnerability research and it's going to
+
+936
+00:30:13,200 --> 00:30:14,640
+get better." So, there is a world where
+
+937
+00:30:14,640 --> 00:30:16,720
+AI as it improves can find bugs and
+
+938
+00:30:16,720 --> 00:30:19,039
+software fairly automatically. The hard
+
+939
+00:30:19,039 --> 00:30:21,360
+part is going to be like how do you sift
+
+940
+00:30:21,360 --> 00:30:24,159
+through the SNR? And then as um I forget
+
+941
+00:30:24,159 --> 00:30:26,000
+his name, the lead maintainer of curl is
+
+942
+00:30:26,000 --> 00:30:28,240
+experiencing too, there's a lot of AI
+
+943
+00:30:28,240 --> 00:30:30,480
+generated bug reports that are just not
+
+944
+00:30:30,480 --> 00:30:33,039
+correct that is basically clogging up
+
+945
+00:30:33,039 --> 00:30:34,720
+the machine of people trying to maintain
+
+946
+00:30:34,720 --> 00:30:36,159
+their code. So I don't know. Either way,
+
+947
+00:30:36,159 --> 00:30:37,200
+great article guys. If you like this
+
+948
+00:30:37,200 --> 00:30:38,240
+kind of stuff, do me a favor, hit that
+
+949
+00:30:38,240 --> 00:30:39,279
+sub button. I appreciate it. I'm a
+
+950
+00:30:39,279 --> 00:30:40,640
+vulnerability researcher in my day job.
+
+951
+00:30:40,640 --> 00:30:42,080
+I'm a security engineer in my day job.
+
+952
+00:30:42,080 --> 00:30:43,520
+This is what I do. I love this stuff. I
+
+953
+00:30:43,520 --> 00:30:44,640
+talk about this stuff as often as
+
+954
+00:30:44,640 --> 00:30:46,000
+possible here on YouTube and also on
+
+955
+00:30:46,000 --> 00:30:48,080
+Twitch. So go check that out and we'll
+
+956
+00:30:48,080 --> 00:30:49,760
+see you in the next one. Take care,
+
+957
+00:30:49,760 --> 00:30:52,159
+guys. Goodbye.
