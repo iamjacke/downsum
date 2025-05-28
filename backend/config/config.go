@@ -14,7 +14,7 @@ var AppConfig *Config
 
 func Init() *Config {
 	AppConfig = &Config{
-		DBPath:       getEnv("DB_PATH", "../storage/subtitles.db"),
+		DBPath:       getEnv("DB_PATH", "./storage/subtitles.db"),
 		ServerPort:   getEnv("PORT", "8080"),
 		ForceRefresh: os.Getenv("FORCE") != "",
 	}

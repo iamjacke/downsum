@@ -11,6 +11,7 @@ import (
 	"path/filepath"
 	"strings"
 	"sync"
+	"time"
 
 	"github.com/Jacke/downsub/internal/repository"
 	"github.com/Jacke/downsub/models"
@@ -231,4 +232,209 @@ func uploadIfNotExists(client *s3.Client, bucket string, videoID string, existin
 		}(fullPath, key)
 	}
 	wg.Wait()
+}
+
+// RestoreStorageFromS3 downloads missing folders/files from S3 into local storage and updates/creates metadata in DB.
+// Steps:
+//  1. Synchronize local storage structure with S3 (download missing directories/files).
+//  2. Update/create metadata in DB using repo.SaveSubtitle.
+//
+// All concurrency, logging, context, and error handling are managed inside.
+func RestoreStorageFromS3(
+	ctx context.Context,
+	s3Client *s3.Client,
+	repo *repository.SubtitleRepository,
+	bucket string,
+	storagePath string,
+	maxConcurrency int,
+	timeoutPerFolder time.Duration, // per-folder timeout
+) error {
+	// --- Step 1: List S3 structure ---
+	existingObjects, err := listObjectsMap(s3Client, bucket, "")
+	if err != nil {
+		log.Printf("❌ Ошибка при получении объектов S3: %v", err)
+		return err
+	}
+	// Group S3 keys by videoID (first path part)
+	videoMap := make(map[string][]string)
+	for key := range existingObjects {
+		parts := strings.SplitN(key, "/", 2)
+		if len(parts) == 2 {
+			videoMap[parts[0]] = append(videoMap[parts[0]], parts[1])
+		}
+	}
+
+	// --- Step 2: Scan local storage for existing directories ---
+	localDirs := map[string]bool{}
+	_ = filepath.WalkDir(storagePath, func(path string, d fs.DirEntry, err error) error {
+		if err != nil || path == storagePath || !d.IsDir() {
+			return nil
+		}
+		localDirs[filepath.Base(path)] = true
+		return nil
+	})
+
+	// --- Step 3: Synchronize storage structure (download missing folders/files) ---
+	type folderSyncResult struct {
+		VideoID string
+		Err     error
+	}
+	folderCh := make(chan string)
+	resultCh := make(chan folderSyncResult)
+	var wg sync.WaitGroup
+
+	// Worker pool for concurrency
+	for i := 0; i < maxConcurrency; i++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			for videoID := range folderCh {
+				select {
+				case <-ctx.Done():
+					resultCh <- folderSyncResult{videoID, ctx.Err()}
+					continue
+				default:
+				}
+				// Per-folder timeout context
+				folderCtx, cancel := context.WithTimeout(ctx, timeoutPerFolder)
+				defer cancel()
+				localPath := filepath.Join(storagePath, videoID)
+				// Download if missing
+				if _, err := os.Stat(localPath); os.IsNotExist(err) {
+					if err := os.MkdirAll(localPath, os.ModePerm); err != nil {
+						log.Printf("❌ Не удалось создать директорию %s: %v", localPath, err)
+						resultCh <- folderSyncResult{videoID, err}
+						continue
+					}
+					files := videoMap[videoID]
+					for _, file := range files {
+						key := fmt.Sprintf("%s/%s", videoID, file)
+						outPath := filepath.Join(localPath, file)
+						resp, err := s3Client.GetObject(folderCtx, &s3.GetObjectInput{
+							Bucket: aws.String(bucket),
+							Key:    aws.String(key),
+						})
+						if err != nil {
+							log.Printf("⚠️ Не удалось скачать %s: %v", key, err)
+							resultCh <- folderSyncResult{videoID, err}
+							continue
+						}
+						func() {
+							defer resp.Body.Close()
+							data, err := io.ReadAll(resp.Body)
+							if err != nil {
+								log.Printf("❌ Ошибка чтения данных %s: %v", key, err)
+								resultCh <- folderSyncResult{videoID, err}
+								return
+							}
+							if err := os.WriteFile(outPath, data, 0o644); err != nil {
+								log.Printf("❌ Ошибка записи файла %s: %v", outPath, err)
+								resultCh <- folderSyncResult{videoID, err}
+								return
+							}
+							log.Printf("✅ Скачан: %s", outPath)
+						}()
+					}
+				}
+				// If already exists, skip (or could check for missing files)
+				resultCh <- folderSyncResult{videoID, nil}
+			}
+		}()
+	}
+	// Feed videoIDs to folderCh
+	go func() {
+		for videoID := range videoMap {
+			folderCh <- videoID
+		}
+		close(folderCh)
+	}()
+	// Collect results
+	go func() {
+		wg.Wait()
+		close(resultCh)
+	}()
+	var syncErrs []error
+	for res := range resultCh {
+		if res.Err != nil {
+			log.Printf("❌ Ошибка синхронизации папки %s: %v", res.VideoID, res.Err)
+			syncErrs = append(syncErrs, res.Err)
+		}
+	}
+	if len(syncErrs) > 0 {
+		return fmt.Errorf("ошибки при синхронизации storage: %v", syncErrs)
+	}
+
+	// --- Step 4: Update/Create metadata in DB ---
+	type metaResult struct {
+		Sub     *models.Subtitle
+		VideoID string
+		Err     error
+	}
+	metaCh := make(chan string)
+	dbResCh := make(chan metaResult)
+	var metaWG sync.WaitGroup
+	// Metadata fetch workers
+	for i := 0; i < maxConcurrency; i++ {
+		metaWG.Add(1)
+		go func() {
+			defer metaWG.Done()
+			for videoID := range metaCh {
+				select {
+				case <-ctx.Done():
+					dbResCh <- metaResult{nil, videoID, ctx.Err()}
+					continue
+				default:
+				}
+				path := filepath.Join(storagePath, videoID)
+				meta, err := FetchAndSaveMetadata(videoID, path, false)
+				if err != nil {
+					log.Printf("⚠️ Failed to update metadata for %s: %v", videoID, err)
+					dbResCh <- metaResult{nil, videoID, err}
+					continue
+				}
+				sub := &models.Subtitle{
+					VideoID:   meta.VideoID,
+					Title:     repository.NewNullString(meta.Title),
+					AddedAt:   meta.AddedAt,
+					Author:    meta.Author,
+					AuthorURL: meta.AuthorURL,
+					URL:       meta.URL,
+					Thumbnail: meta.Thumbnail,
+				}
+				dbResCh <- metaResult{sub, videoID, nil}
+			}
+		}()
+	}
+	// Feed videoIDs
+	go func() {
+		for videoID := range videoMap {
+			metaCh <- videoID
+		}
+		close(metaCh)
+	}()
+	// Close dbResCh after workers
+	go func() {
+		metaWG.Wait()
+		close(dbResCh)
+	}()
+	var metaErrs []error
+	for res := range dbResCh {
+		if res.Err != nil || res.Sub == nil {
+			if res.Err != nil {
+				log.Printf("❌ Ошибка метаданных для %s: %v", res.VideoID, res.Err)
+				metaErrs = append(metaErrs, res.Err)
+			}
+			continue
+		}
+		if err := repo.SaveSubtitle(ctx, res.Sub); err != nil {
+			log.Printf("❌ Ошибка при сохранении субтитров в SQLite: %v", err)
+			metaErrs = append(metaErrs, err)
+		} else {
+			log.Printf("✅ Сохранены субтитры: %s", res.Sub.VideoID)
+		}
+	}
+	if len(metaErrs) > 0 {
+		return fmt.Errorf("ошибки при обновлении метаданных: %v", metaErrs)
+	}
+	return nil
 }

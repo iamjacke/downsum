@@ -1,0 +1,1263 @@
+I thought we'd start by a quick round of
+introductions of the panelists. So, I'll
+start. Um, so my name is Joey Gonzalez.
+I'm a professor at UC Berkeley. I'm also
+a co-founder at RunLM and involved in a
+bunch of other startups in the AI AI
+system space. Um, I do research in AI
+systems broadly. We have projects in my
+lab like the chatbot arena, um, VLM, uh,
+we do work on on post- training, RL, a
+lot of different technologies in the
+machine learning space and then a lot of
+in the data and data system space. We're
+thinking about how to bring AI into data
+systems. Today, I'm going to I'm going
+to ask each of the my my colleagues, the
+panelists up here to talk about where we
+see the world headed. And for me, one of
+the things I'm really excited about is
+this kind of convergence of these
+technologies for data training and
+inference to unlock new capabilities in
+the future and the kind of systems that
+will bring these things together.
+That's me. Cool. Uh I'm Sharon. Good to
+meet you all. Uh I'm the founder and CEO
+of Lami. We're a developer platform to
+make these models not hallucinate um and
+more broadly um building out tools to
+steer these models more effectively
+using post-training techniques. Um my
+background before this was I was adjunct
+faculty at Stanford leading a research
+group in generative AI um where I also
+did my PhD in generative AI under Dr.
+Andrew Ing. Um and now I get the great
+pleasure of teaching u millions of
+people online in you guessed it
+generative AI. Um, and something I'm
+really excited about in uh, moving into
+the future is beyond just vibe coding,
+can we vibe train these models uh, to
+improve themselves? Uh, and we we have
+an we have a designer internally who's
+actually vibe training models uh, today.
+Um, so I I just find that direction
+really exciting. How can we get these
+models to edit their own training data,
+improve themselves um, and create a
+virtuous cycle?
+Um, I'm Dennis, co-founder at
+Perplexity. Um um I guess perplexity is
+a sort of like a search search engine.
+Um prior to that I was uh um doing PhD
+at NYU kind of like doing reinforcement
+learning uh AI research. Um yeah and
+prior to that I also worked at the
+search company. Um and so kind of like
+my passion about search and LMS
+connected together in perplexity.
+Right. I am Katasa, company president of
+Replet. We are a software creation
+platform for literally everyone. We
+empower nontechnical people to create
+software and deploy it in production. In
+our previous life, I was training both
+small language models at Stanford, large
+language models at Google. I always
+focus on uh code problems uh with AI.
+And what I find exciting about LLM
+systems especially in the last 12 months
+is the fact that few years ago we
+thought of LLM as kind of this black box
+with input text output text and right
+now I think we're starting to
+differentiate them by different level of
+skills and competencies. So uh every
+provider out there is specializing their
+models towards like a specific use case.
+Uh there are companies that are helping
+you to fine-tune models and also say
+data use cases. So we're starting to see
+different ways in which we're going to
+be building LLM systems based on what LM
+are actually capable of doing. So on one
+hand we have this force pushing us
+towards the GI like making AI as generic
+as possible. But I think in the present
+what I found exciting is that we're
+starting to see a variety of systems
+because these LLMs are getting better at
+very specific niches today and one of
+them of course is coding agents which is
+what I've been doing for a living in the
+last few years. Awesome. Um so we'll
+start with rags and they'll hopefully
+get to riches. Um let's start with just
+rags. So at my company RunLM we're
+building a support engineer and a key
+part of that technology is being aware
+of the data the code and so on behind uh
+our customers um applications. So I want
+to ask my panelists here many of which
+have expertise in this space what is the
+state-of-the-art in rag? Where is it
+headed? And maybe as we think about
+that, how does this story of long
+context change the way we interact with
+data?
+Maybe Dennis, you can start. Sure, I can
+go. Um, yeah, I mean, I think it's uh uh
+I think like long context is super
+useful. Um, I think it's still, you
+know, uh, you need a retrieval engine
+and and kind of like um, stitch things
+together. Um, you know, I think like a
+very good example of where it's heading
+is probably things like deep research.
+Um you guys probably have seen it.
+There's like many different companies
+doing this right now. Um the the thing
+there is just like you know people would
+love to sort of like retrieve not just
+like a couple of documents uh but
+thousands of documents and of different
+types and and so it's kind of like the
+same thing, right? Before maybe you had
+like a context size of 10,000 tokens and
+you have like five documents to deal
+with. So now you have a million uh
+tokens but uh you have like also tens of
+thousands of documents that you want to
+sort of like analyze over. Um so I think
+the uh use cases just become much more
+complicated and um improvements needs to
+be made both on the LLM sides sort of
+like how do you scale attention over
+like long horizon long context of tokens
+uh but also I think like what uh
+retrieval techniques are needed u to
+still kind of like not um stupidly put
+everything into LLM and to you know
+figure out what to do cuz it's it's a
+it's a it's very easy to do But
+attention is not uh cheap, right? So
+it's there's like much uh more efficient
+ways of um extracting information. I
+think it's not just more efficient um
+but also more effective. Uh I think a
+lot about you know hallucinations and
+kind of what causes the model to make up
+a fact. Um and very frequently it comes
+from um ineffective you know retrieval
+system, imperfect retrieval system which
+um is always going to be imperfect so to
+speak. Uh and so just giving the model
+the wrong context or giving it um
+something that's slightly off or giving
+it something that's even extraneous and
+not totally wrong can focus it uh to
+produce the wrong output tokens like
+essentially condition it to to go off in
+a different space that you didn't expect
+it to do. And I'm sure a lot of us have
+experienced that. I mean, when you're
+using a tool um and you add, you know,
+arbitrary files um uh for the model to
+either retrieve from or add it to the
+context, it might um it's more likely to
+make something up from it. Um so being
+uh better in that selection process or
+search process uh is is a really really
+important step. Um but I would also uh
+kind of share that um I think a lot of
+people think of it as like oh this is
+another like big important AI step. Um I
+think search information retrieval is um
+pretty separate as a technology from uh
+AI like the actual brain of the model.
+Um and thinking of them as separate
+technologies is important in how they
+come together. Um information retrieval
+has been around for much longer than
+than AI. Um it's more many more decades
+old. Um and it's been around for a long
+time. And so I think Google has been
+like the search engine for a long time
+in in its ability to retrieve and that's
+a very important technology to like wed
+with the actual model itself. But
+they're going to influence each other
+especially as new checkpoints, new
+versions of of the models come out as
+well.
+I can close with a positive outlook. I
+do think that rug is a necessary evol
+today and I'm glad that you know we are
+mastering this technique because it's
+the only way you know to scale our
+systems today. Um, of course I agree
+that attention systems don't don't scale
+as much as we we would like. Uh, at the
+same time what I've been seeing is that
+we're
+finally making better use of context uh
+tokens. Um, and I see like models
+becoming more and more proficient at
+doing that on larger windows. Definitely
+not the size that vendors give us. I
+haven't seen a model capable of
+different making reasoning on a million
+tokens, but I do see that number growing
+over time. So the techn optimist in me
+would love to see that happening maybe
+in a few years where you could actually
+drop a million tokens in context and the
+model will be capable of reasoning there
+correctly. It's less important maybe for
+use cases such as perplexity that mostly
+focus on like retrieving and showing
+only highly relevant information to a
+user. In the case of building agents
+especially you know in my case sometimes
+hundreds of thousands of tokens in
+context are actually useful and it's a
+limitation for me the fact that I have
+to resort to rather than passing on a
+much wider context today makes sense
+yeah certainly in the research we're
+also looking at how to think about
+structured data in context like do I
+retrieve a database it's a little bit
+weird um how do I use my SQL as a
+mechanism in part of my rag process all
+right well so a lot of people have been
+using rag in sort of in the past year
+year and a half you you were doing rag
+and then you changed what you called it.
+Uh and nowadays if you're building an AI
+you don't say it's rag you're building
+an agent. Um and so I want to spend a
+little bit of time talking about what is
+an agent. Um what are the technologies
+that make it work and you know what are
+the steps needed to make agents
+successful.
+I think of agents as um a different lens
+into the model. Uh so I think of it as
+like a different way we structure it
+similar to um you know object-oriented
+programming versus uh functional
+programming. Uh so I think instead of a
+modelcentric view of the world an
+agentcentric view of the world is more
+like viewing it as a virtual person that
+can take certain actions use certain
+tools get a you know response from that
+tool and be able to operate on that
+response and not just be an assistant or
+an autocomplete type tool that can give
+you suggestions. um it can actually go
+actively take those steps and then
+respond to them. Um and and I know
+that's broad, but I think like uh that
+encompasses a lot of what agents do
+today and what we expect them to do into
+the future. Um and I think it's almost
+an extension of the Turing test uh
+effectively like seeing how can this
+like more person individual centric view
+of of this model uh called an agent that
+can call either multiple models or have
+multiple prompts for one model. um be
+able to uh take actions as if it were a
+person and be able to achieve certain
+tasks like Swelancer, if you're familiar
+with that um new benchmark. Uh it
+basically is saying, okay, can we get a
+model or can we get an agent to be able
+to do uh freelancing tasks up to a
+million dollars like a person would,
+right? Um on Upwork and the like. And I
+find that really interesting because
+that gets us closer to um like can this
+can the can this technology affect um
+like create economic value and then
+affect things like GDP.
+Um yeah, I guess I can I can add. I
+mean, yeah, very similar to what just
+been said. The way I think about agent
+is is just like a model that can
+interact with the environment in uh I
+guess many different modalities in many
+different ways and sort of like stay
+coherent over a long horizon um and sort
+of like can plan like what it's going to
+do like not just uh reactively but kind
+of like over over the period of uh
+between steps. Um so yeah that that is
+kind of like a pretty general concept. I
+think it can like essentially this is
+kind of like how like reinforcement
+learning is defined. So uh and that one
+uh in theory should uh basically enable
+any kind of like learning any kind of
+like communication with the environment
+and yeah doing like hopefully like
+positive things in the in the real
+world.
+Maybe we can use a sister's point of
+view now on agents just to complement
+everything that has been said until now.
+I I love to use the definition from
+Arizona chase the the founder online
+chain and if if I recall correctly
+saying agents are systems where the
+control flow is influenced or determined
+by an LLM. The reason why I like that is
+because it probably forces all of us to
+think of building software in a
+completely different way today. Uh which
+is on one end exciting. I think you know
+that's the reason why we all gather
+today because we want to discuss how to
+build powerful and reliable agents with
+other lamps. At the same time, it also
+makes understand that we're introducing
+a level of nondeterminism in the system
+that didn't exist beforehand. And I see
+people that are experts in creating
+distributed systems carrying over those
+skills to building agents today. they
+they cannot adapt very well because you
+you need to have a similar mindset in
+the way in which these systems fail and
+in the way you have to make them
+recover. So aside from the fact that you
+know agents are our way to create
+systems are capable of automatically
+accomplishing task on behalf of a human.
+Um I I like the system angle angle on
+how we we look at them because it's it's
+forcing us to change as an industry very
+quickly. So like in a couple of years
+basically yeah I like this framing
+agents as things that must interact with
+the world have control agency over over
+what would happen next in a program and
+I agree it makes them much more
+complicated. Um I'm curious do you all
+use agents at your company and what what
+are the kind of interesting failure
+modes you see? Well I have to otherwise
+it will farm me right that's that's what
+we build. So we we we have lead dog food
+the product but what I like about it is
+that our non-technical uh uh employees
+are rapid they use rapid agent all the
+time and I see them building internal
+tools I see them building also personal
+projects on their own so that's that's
+when I started to feel this product is
+becoming good enough you know is getting
+the level of adoption that I also wanted
+to see internally we use agents uh in
+the data pipeline so uh to get training
+data ready uh for the models uh you you
+know you need the data in a certain
+format for the model to learn
+effectively. Um and we use agents for
+that and we call it an agentic data
+pipeline. Um and I guess the the
+thinking is okay if we can get um these
+agents to be able to edit the data
+appropriately based on you know feedback
+from a person then um that can create
+this you know future of that of that
+flywheel of editing its own training
+data or data pipeline um to improve
+itself based on uh arguably vibes based
+feedback from a person.
+Yeah. You know, it's funny you bring up
+training and you mo most of you guys
+have mentioned some dimension of
+reinforcement learning. Maybe I wanted
+to step back and say we think of
+training models. We have sort of two
+main modalities. One is from
+demonstration. I show you what to do. I
+give you an example of what a good
+response looks like. And the other is to
+say good job, bad job, like to reward or
+punish the model and hope that it would
+discover what is a good answer. The
+second being reinforcement learning.
+Historically, the field of reinforcement
+learning has struggled uh to produce
+things that actually work. Um I think in
+the past three years, we've seen
+reinforcement learning emerging as a as
+a powerful tool in this space. Um when
+you look at the technologies you're
+building and and you hopefully you're
+doing some of these internally, how much
+do you mix these two technologies,
+demonstration, you know, supervised
+fine-tuning um and reinforcement
+learning, learning from feedback?
+Yeah, I can go. Uh, I mean I guess you
+you you want to use both of them. I
+think like you know you I guess it's
+just like much easier to get you to like
+a good optimization point with the good
+demonstrations. And then cuz essentially
+like reinforcement is is all about like
+finding rewards in a large exploration
+space. And if you you know like randomly
+going to do this, it's going to take a
+lot of time for you to find the reward.
+And so sometimes it makes sense to sort
+of like pre-initialize the model uh and
+get give you like a higher probability
+to to get to the reward model to to to
+the reward signal and and so I think uh
+uh yeah that that's how you want to do
+it. Obviously there is like sometimes
+you kind of like you don't want to
+overdo things because you you will
+through like SFT you're going to
+introduce a lot of like bias and then
+it's uh might even make it harder for
+you to find a reward. So um that's
+definitely like a balance here but um
+yeah ultimately obviously we want to
+just you know just uh have reinforcement
+learning and don't have anything but
+that's I think it's still um far away.
+Okay. I think having um powerful
+pre-trained models has made it more
+stable to do things like RL or even you
+know different variants of small bits of
+SFT um without just getting the model
+off the rails really really quickly
+especially um if you uh don't have as
+much expertise operating on these
+models. So I feel like that's why RL has
+um been much more effective. It's not
+like we're fully pre-training from
+scratch with RL uh here and we're doing
+it on top of a pre-trained checkpoint.
+Um I would say that we found it to be
+effective and have been working with it.
+Um of course it has trade-offs with SFT.
+Um uh the way I view SFT is interesting
+too. Um it is demonstrating like
+positive examples. Uh but you could also
+kind of view it from the lens of um like
+really hard rejection sampling on like
+the examples you never show the model as
+well. Um but RL gives you uh or through
+your reward model you have more um you
+have an ability to kind of like give
+negative rewards as well. And I think
+that gives a little bit more flexibility
+in terms of signal back to the model
+where it's less control is like you
+can't do it on like a sample by sample
+basis. The model's going to find some
+adversarial way to um get around your
+your scoring mechanism. Um and so I
+think there there are trade-offs between
+the two approaches and I find that
+mixing them does help and I think that's
+um generally accepted in the literature
+as well today.
+We haven't ventured too much in post
+training uh at rapid and maybe it's
+useful to explain the reason why
+especially in terms of RL defining a
+reward function for the task where we
+work on is proven to be extremely
+challenging as a reminder for those who
+haven't used the product we go literally
+from a prompting natural language to a
+fully built full stack application and
+it's hard to encode what was the goal of
+the user first of all and if you
+accomplished if you're align with prompt
+or not. So we have um the on the good
+side is that we are in an environment
+with a lot of richness of data. We have
+millions of traces at this point and one
+of the largest coding agents deployment
+in the world to my to my knowledge. Uh
+at the same time thinking of jumping
+from F SFT to RL uh is harder than
+expected and I hope that someone in the
+research side would solve the problem
+soon for us.
+Yeah. So it's a lot of excitement around
+around RL. I agree. In fact, at my
+company, we're not using RL yet either.
+Um, I think that's something down the
+road that I think many of us will be
+exploring um as these technologies
+mature. Um, I I want to roll back
+because the reason I brought this up is
+that uh RL is a mechanism to teach
+agents to give them if they have
+multiple steps to say that sequence of
+steps. I didn't know what you did right,
+but it was good or was bad and you need
+to figure that out. Um, I want to go
+back to this kind of agents interacting
+with the world. When we've studied them
+in research, we've seen some really
+crazy failure modes. uh for example
+we've brought reasoning uh into agents
+this ability to think in long context
+opens up new capabilities for models but
+when you ask them to do software
+engineering and reasoning we see them do
+things like imagine what the codebase
+would look like think through the whole
+process and say I'm
+done without taking a single action
+because they've reasoned through what
+the world would look like assume that
+that outcome had been done maybe like a
+professor they never actually did the
+work um so when you look at at at agents
+in your in your companies do you see
+interesting failure modes that emerge
+I mean I I I guess it's I mean it all
+comes down into um like how easy or how
+hard it is to define reward function
+right so like some of the problems maybe
+even like you know alpha go right so
+there's very easy to define reward
+function or even like more recently when
+when why why for example like reasoning
+models uh you know like work so well for
+like coding or like math because there
+is just like you know ways of formal
+only prove uh things you know but it's
+yeah for the example that you said it's
+just okay so I want to like write some
+code base and then launch a product and
+see if it's going to be successful or
+not uh you can define word function but
+the action space is like so vast and the
+horizon is like so long so it's just
+like going to take forever to find so um
+I think that yeah kind of like reward
+misp misspecification is is a big thing
+so sometimes like I guess those agents
+essentially they they just want to like
+maximize reward and uh sometimes if
+reward is
+uh not exactly what you wanted to do
+then it was just going to learn like
+behaviors that it's should not learn and
+then you can only realize this later. Um
+but how have things gone bad? That's
+what like are there interesting stories
+about the agents you've built? They
+search forever. This this was back in
+the when I was um at Facebook um doing
+actually
+pre-transformers. We did like uh this
+chat bots that are you know trying to
+negotiate between each other through
+reinforcement learning and essentially I
+was just you know training for like a
+little bit like too long and they they
+kind of like the language diverged and
+they start like talking into you know uh
+human unreadable language but the but
+the reward was like going up. So they're
+like doing better job, but like humans
+couldn't understand what they're doing.
+So that's that's kind of like an effect
+of this. But uh I mean there's there's
+been a lot a lot of like other examples
+in literature where um you know for
+games for example where they would uh
+you know um kind of like optimize the
+find like some bug in the game and then
+they would like start exploiting it. Uh
+I I guess like more practically let's
+see in the perplexity I would say
+sometimes you so like one of the things
+we're trying to do is just like trying
+to like back prop um for like
+hallucinations like we trying to measure
+if there's a if the sentence is
+hallucinated or not and and sometimes we
+see that uh models were trying to just
+like be essentially like recite all the
+sources instead of just like kind of
+like generating. So that's that's kind
+of like a a rewarding specification.
+So we we've talked about learning a lot.
+I want to this is a systems audience as
+well. I also want to talk through some
+of the system side of of these problems.
+So we're building agents, building these
+more complex systems that have weird
+parts in it that do strange things. Um
+can you talk through what does it take
+to build these? Like do we need to
+rethink the way we build software? As we
+build software around AI, what changes
+in particular agents?
+I don't know if this is particularly
+agents. It is definitely relevant to
+agents but I think it's relevant to all
+of building with AI which I think agents
+introduces into software engineering as
+like um specifically around iteration.
+Uh I think in traditional software
+engineering um taking an iterative
+approach I don't think it comes
+naturally to all software developers. Um
+I think uh in AI you have to take an
+extremely iterative and almost slightly
+empirical approach to operating with the
+model. It's I I see a lot of people
+saying oh I I read about all the best
+practices for how to create a prompt and
+I created the perfect prompt and I
+submitted it to the model. It didn't
+work so guess we're going to go
+fine-tune now. And I'm like wait like
+you didn't do any prompt engineering on
+this. And I I believe people have moved
+away from that. That was a bit ago. Um,
+but I think that just comes to show like
+how iterative you should be operating on
+that prompt or on your rag pipeline or
+on your fine-tuning data set. And it's
+not like a one-shot and done. Let me
+throw all my like thing my data at scale
+to this problem. Um, it's a highly
+iterative approach where you're kind of
+trying to figure out oh based on the
+errors of the model um whether whatever
+technique I'm I'm applying to it, what
+kind of error analysis you do there to
+improve the model further is extremely
+important. And I think what people don't
+realize is uh and this is how it impacts
+your system is how you think about this
+iteration and iterative approach at
+every single layer of the stack. And
+what I mean by that is people think of
+like OGPD4 as like one model. Maybe
+there are a couple models of different
+versions. Um but the path to getting
+there was not one model. There were
+20,000 runs, right, to get there. And so
+maybe if you're also trying to maybe not
+pre-train a GPD4 level model, but get to
+one of your own models, you also
+probably want to expect many checkpoints
+um before you get there. And that's a
+very very iterative process of tens,
+hundreds um of of little models in
+between. Maybe they're not like god runs
+or anything, but like they're they're
+little bits and pieces experiments to
+figure that out. And I think that
+mindset of iteration and experimentation
+is one that I find um novel uh for for
+for software developers and and software
+engineering uh more broadly. Um but one
+that I find actually oddly very closely
+aligned with uh like product design like
+I think designers think about things
+like prototyping and iterating really
+quickly. Um uh but but that is a very
+different approach and that affects the
+entire system and how you're how you're
+building it all out. Um, it also kind of
+affects like how you think about errors
+and errors propagating and where you
+want to focus and how you how narrowly
+you want to scope a task for an agent or
+a model to um to tackle um and how you
+scale that out.
+That helps. There are mainly two pillars
+that know I follow. One is evaluations.
+The one is observability. uh having
+spent a lot of years in academia I think
+the value evaluations has been like very
+clear to me over the years and I think
+we all share that feeling uh the past
+year I've become a observability
+maximalist and the the reason is I think
+the approach especially not to observe
+agents has to be way more radical than
+how we build distributed systems in the
+in the last decades the reason is it's
+not enough to show aggregates many
+people are probably using data dog or
+something similar to that um the key
+difference with an agent is the fact
+that you have in a sense you have brand
+new code flowing into your codebase
+while you're running an LLM code and
+that brings a level of deter
+nondeterminism that is crazy to imagine.
+So the the way in which you have to
+observe the system is not only by
+checking the aggregate metrics but is
+also doing a deep dive every single time
+the agent fails and literally seeing
+what has been the LLM output which tools
+have we called why did it underperform
+why did it misbehave in a certain way
+and that requires a level of patience
+that I don't think an average engineer
+has been used to that unless they're
+really passionate about AI so it really
+changed the approach in which we observe
+those systems makes sense one thing that
+we've noticed in in research with like
+projects like MEGBT and Guerrilla is
+this interaction with tools and data
+around the context seems to be very
+central. In fact, we're starting to
+think as not data management systems but
+context management systems ensuring that
+the right data you know echoing the rag
+narrative here the right context the
+right data is exposed to model at any
+point in time to get the best results
+and and that seems to be a new kind of
+system or new new niche of the system
+space that needs to be kind of thought
+through. Um and interestingly one that's
+very central to the data community. Um
+and so how do we manage data as it's
+exposed to model and the models
+manipulating that data seems to be a big
+opportunity for innovation. I think new
+tools will be born because of this. I
+think this field of LLMs is really nent
+and we're going to see a lot more
+advances in the next years. Let's flip
+it around. So we've talked about you
+know the software systems we build to
+enable AI. Um what about the how will AI
+change the way we build software? Um
+what are the most interesting ways in
+which uh we you know advances AI are
+changing the the software development
+process? I can kickstart this one and
+then and then I'll pass it over. I I
+think in the coding together are
+changing mainly like two two different
+things. On one hand of course I'm sure
+I'm preaching to the choir is making
+developers much more efficient. It's
+probably not worth to go too much in
+depth there. Each one of you has been
+using cursor github copilot or replet
+any of the other tools that are out
+there. Um on the other hand though I
+think the way in which we are writing
+software ch is changing because of how
+widespread is AI adoption and this is
+basically everything that we've been
+saying like in the last half an hour or
+so the complexity of building the system
+has been increasing uh by orders of
+magnitude because we are injecting a lot
+of additional nondeterminism into them
+and at the same time also because we
+need new layers in the software stack
+that before end didn't exist or maybe
+they didn't exist exactly in the same
+way like you were mentioning man GBT um
+we probably had database management
+system for several decades but it's such
+a niche one built to do just context
+management and we're figuring out today
+how they have to be designed and people
+building products are also driving those
+requirements so I think again we're
+going to be seeing like the next decade
+data systems will shape around the
+product needs that of things that we're
+building as we
+Yeah, I mean I guess yeah, it's pretty
+obvious that maybe we're going to be
+writing code like very differently like
+in a very short time. Um but I think
+it's still you know like the I guess
+where people going to be effective is
+just uh you know creating like ideas
+like and and sort of like verifying if
+if the code is actually working and so
+yeah especially in the nondeterministic
+system where there's a lot of um uh yeah
+things like can randomly happen. So I
+think you need like great uh way of like
+verifying if if if you know you get like
+result that you want to get with the
+high probability. So it's it's never
+going to be like I guess deterministic
+anymore. Uh so I think you have to deal
+with that. Uh but but yeah, I mean I
+think people going to find the different
+ways to I I I'm fairly confident that a
+lot of code is going to be written by AI
+but uh I don't think it's uh going to
+diminish what people will be able to do
+with that. Like I I guess I'm curious
+how you think will change. I give you an
+example. I was in a meeting one of my
+grad students and she had really
+documented every single step of a of a a
+script we were writing. It's like why is
+there so much documentation? It's like
+well that way the AI will know what to
+do when I ask it further questions. It's
+like it's an epiphany to me that that
+we're changing the way we interact, the
+way we do things so that the AI can be
+more effective to help us. And I'm kind
+of curious like as you think of software
+and as it evolves, how will we change?
+think your students is at one side of
+the equation. The other extreme is
+probably V coding where you don't even
+think about the code is actually being
+generated. You just test the end
+application, right? Um I don't know if
+there will be a lot of intermediate
+states in there. Probably it's only for
+the very specialized you know high level
+software engineers. I think that
+category will last for much longer than
+a lot of you know pundits love to talk
+about on axe. The these jobs will be
+there for for a while longer for sure.
+I'm also interested in kind of who it
+enables um and how it allows something
+I've seen internally at least on my team
+is this cross team collaboration that I
+hadn't seen previously even between
+different you know software groups like
+we have an infrastructure team we have
+um an ML like more architecture focused
+team and we have an ML like data focused
+team and um maybe they don't all in a
+product team and and they kind of don't
+always speak the same uh language
+anguage and traditionally I think we
+would have had to kind of go to the
+drawing board and and try to figure out
+like oh exactly what do you mean in a
+meeting but I think now um because
+everyone can kind of prototype in
+everyone else's work uh it it becomes
+really interesting cuz that
+communication um becomes easier to have
+uh between between them. Um but yeah
+it's really interesting to think through
+like how we create um how we write code
+or write documentation for models moving
+forward. Um, and also like how we how we
+make content in general. Right now, a
+lot of that is geared towards people,
+but I think we're going to be creating
+content for for models moving forward as
+well. Um, and I think people already
+kind of do that in really weird funny
+ways where they like hack their um
+descriptions of them, right? Like what
+what Gemini or Perplexity says is
+description of them because they posted
+something about themselves that might
+not be true. Um, so we're already
+hacking that a little bit, but I think
+there's going to be more of that into
+the future.
+One thing I've noticed at RunLM that was
+kind of cool is that people are more
+honest. Uh, when they talk to our
+support engineers, they ask a question
+like, I don't really understand what the
+database does. Can you explain that
+before I, you know, I have a technical
+question, but I just I'm missing a high
+level detail that you wouldn't maybe ask
+another engineer, but you're like, it's
+an AI, no one's looking at it, so I'll
+ask whatever really is bothering me. Um,
+so I think people are being more honest
+when they interact these technologies.
+The other thing that we saw was kind of
+cool is that people when they're asking
+for support, they won't go how like I've
+got this problem. They'll go here's my
+goal. Here's my script. Here's my
+arguments. Help me figure this out. Uh
+which again, if you're on a support
+call, you wouldn't expect the other
+engineer at the other end to like do
+your job for you. Um and so I I think
+we're changing the way we interact with
+the technologies that represent other
+companies. Um, I think the other side
+that's kind of neat is that because
+we're looking at people's code, uh, you
+don't have it to document everything and
+we can still help. And so maybe there's
+a transition away from focusing on the
+documentation like my student, but to
+more focusing on the high level
+structure of the code and letting AI try
+to interpret what it means and and try
+to communicate that with other people.
+Um, so to me it's it's fascinating to
+see what's evolving in this space and
+you know what you guys are experiencing.
+most extreme case is uh asking for help
+and then saying please I have a family
+and all this stuff to like implore the
+AI to fix it for them AI
+bribery. Yeah.
+All right.
+Um maybe one last question in this space
+we move on. Uh what makes AI better for
+software when I'm building software? How
+do I make my software AI native so that
+AI can help other
+engineers use my software?
+Wait, so you're asking if uh is it
+documentation like when we're designing
+software, how do we build the next
+generation of our products or APIs so
+that uh that people using AI will be
+more effective of what we're building.
+Well, I guess if if if it's written in
+by I, it's going to be easier for the
+other LM to understand it because it's
+going to be in
+distribution. So that's So maybe one
+thing we've been asking in research like
+how would I test that? Like could I
+assess whether or not my API that I'm
+designing will be useful for AIS in the
+future? If I'm building tools, if I'm
+using MCP, how do I make sure what I'm
+building is something that's you know
+again AI compatible? If the future
+engineers will be, you know, AIS with
+people, right? Maybe I guess like focus
+on the things that are I guess it's
+going to be hard for LM to master you
+know one of the things that we've seen
+like calculations right so just
+attention is it's probably not never
+going to be like very good at doing that
+and so and and there is like no reason
+to do this because it's it's just like
+much less efficient way of doing things
+maybe uh you know I guess like
+information retrievable is is another
+example where it's like it's you don't
+want to like feed everything into LLM
+weights because information is always
+like being generated um constantly and
+so you kind of like have to figure out a
+tool for this. So kind of like focusing
+on the things that it's going to be at
+least for the current like architecture
+of LLM which is transformers is going to
+be like challenging to master. Uh and I
+think those things I guess going to be
+valuable. Makes sense. All right, maybe
+we'll change gears. I want to leave a
+little bit of time hopefully Dan for
+some questions.
+Um, many of us are building products.
+What makes a good AI product? How do you
+think about product design in the world
+of
+AI? I think it's the same thing, right?
+It's has to be user experience. It's
+like easier to understand what what are
+you what are you doing? Like how cuz uh
+I mean LLM's I feel like we're like in
+in this like very early stage of this,
+right? Even though it's been like I
+guess over two years now. Um I think
+it's the same problem as it used to be
+before like how can you build a better
+product because like LM is eventually
+it's going to be like a a tool. It's
+going to be just like same as like
+programming language or whatever. So
+it's nothing special about I mean it's
+it's very powerful technology but like
+most of the people probably not even
+going to care about it what what it is
+as long as it does the job. One thing
+we've seen early on is this building of
+trust. If I'm you building a technology
+around AI, how do I build trust with my
+users? They know they're interacting
+with AI. They know that it hallucinates
+make stuff up. So, how do you build
+trust? And and for us at least, it was,
+you know, it was grounding what we have
+when we answer things. Being willing to
+say, we don't know. Um, and then being
+willing to take feedback, which I think
+is really important when you're
+interacting AI. If your user says that
+that doesn't make sense, learn from that
+and don't make that mistake again. And
+that was something we kind of built into
+our our product philosophy. But I'm
+curious like other things that you've
+you've seen companies do or maybe you've
+done to build a product that's better
+with AI. I think another piece is just
+uh chat GPT from the start has set a
+very you can call it high or low bar for
+um uh the user to be very lazy. Uh so uh
+the like the expectation is to go in and
+be able to do things closer to like
+vibes based and people don't have um a
+combination. They don't have patience.
+they don't have they want to be able to
+see results very quickly. I think
+Perplexity Day has actually done a
+really good job of responding very fast
+and it turns out people would prefer
+that over like something slow and
+accurate um for for a lot of different
+tasks if they can like iterate quickly
+with it. So I think the combination of
+being able to iterate quickly whether
+it's through a chat interface that
+elicits or encourages that um or like
+being able to respond very quickly um
+those are very I think important things
+for for the end user and that's an
+expectation that has been set by the
+market by by chat GPD from the
+start. I think engaging with your
+community as soon as possible is vital
+to build a successful AI product. uh
+almost do it to the extent that whenever
+you're shipping something you're almost
+ashamed of it and you you're in a sense
+you can be almost apologetic with the
+user base you can you should be very
+upfront about what are the limitations
+and apologize for them and work hard uh
+you know to to catch up at the same time
+getting that early feedback will allow
+you to criticize a lot of the wrong
+assumptions you're going to be making
+like the truth is there are no good
+playbooks for how to be successful AI
+products aside from like
+very few big success stories perplexes
+each at GBT um especially like for
+agents I think we're discovering right
+now what people like and dislike and the
+best way to make that happen is to run a
+giant user interview which you do by
+means of shipping early and talking to
+your users
+sense all right we have a few minutes
+left I want to try to open up for uh
+questions from the audience people have
+questions they want uh the panel to try
+to address I think we have people with
+mics running around yeah so people in
+green shirts We'll pass out mics. We
+raise your hand if you have a
+question. Push in the
+back. Give you guys five more seconds
+before I ask another. You got a
+question? There's a question on there.
+All
+right. Okay. Oh, hi. I'm in the corner.
+Thank you so much for this talk. I was
+wondering if you have any advice. Um, a
+number of you have are educators or
+clearly have um, you know, done a lot of
+um, done a lot of schooling. I I'm I
+think a lot about how this technology is
+going to impact the learning curve
+particularly for younger engineers. And
+I'm curious what advice you have for
+people who are at the beginning of their
+career or for managers, you know,
+managing teams of people learning about
+how to use these tools both to become
+more productive but also not, I guess,
+endanger their kind of fundamental
+understanding of um these topics as they
+move through their career.
+I guess I can start. Um so at UC
+Berkeley this is a big debate among all
+the faculty. Uh should we allow AI or
+not? Uh should we force students to use
+it or not? Um in the the classes I teach
+I teach the giant data science and
+computer science classes. Um we
+currently don't allow it. And I think
+that's a mistake. Um I think it's
+important that students learn this
+technology. They learn to use it. They
+learn to see its limitations and how
+those are evolving. Um, what I
+encouraging, what we're hoping to do in
+the near future at UC Berkeley is to
+push students to use these in a more
+critical mindset in their class. I give
+you a problem, give me five solutions,
+then you as a student reason through
+which one is better, which one is worse.
+Uh, when you see a bug, how would you
+teach a model to fix the bug? Uh, that
+means you can you communicate what's
+going on. Uh, can you use the model in
+that process? And so my hope at least at
+at Berkeley is that this becomes a
+mechanism for more effective learning
+but also to better understand what these
+technologies can do and what they can't.
+Yeah, I totally agree. I don't think it
+endangers learning speed runs the
+learning process and the reason is
+especially with coding you are in front
+of much more complexity in a much
+shorter window of time and before you
+were bogged down understanding the
+syntax of a language and the primitives
+and it took you months or years to be in
+front of a complex system. right now you
+can spin that off in a day with an
+agent. So like if you want to have
+success with that and if you want to
+solve some debugs you're facing you're
+forced to learn as as fast as you can.
+I think of it as like the next or the
+new calculator. Um so I think it's going
+to be a de facto tool that people will
+have access to. Um I think unlike the
+calculator it is a bit harder to um
+create uh questions um or like exams
+that uh
+uh you know require them maybe could
+leverage the model but the model can't
+um fully achieve on its own. Uh so I
+think that's made it difficult for um
+probably academic institutions to adopt
+them. Uh but I do think it's I mean uh I
+think it's uh the next tool that we have
+to kind of leverage and I think it
+actually encourages those who are very
+curious and self-motivated to learn much
+much more than before um and to learn in
+areas that they're actually interested
+in since they are general purpose.
+Forecasting is always fraught. But if
+you were to put yourself into the
+future, what's the thing that you're
+most optimistic about and what keeps you
+up at night?
+Good
+question. Let's go.
+Um, I guess I didn't. So, what what what
+should I if I go back like what should I
+do in the future? In the future, what
+are you most optimistic about? I see.
+And then what keeps you up at night? I
+see. Um yeah, I think I I mean I think
+I'm like very optimistic where AI is
+going to take us. Um I think
+um you know whatever I guess like all
+all these people saying you know maybe
+we're going to have like a better
+medicine. Maybe I guess we're going to
+solve like global warming and stuff like
+that. I think that's for sure. I I
+subscribe to that. I think it's it has
+to be possible.
+Um uh I think maybe yeah the problem is
+I guess maybe how uh universal if this
+is going to be right
+uh that that I'm not sure about I feel
+like you know uh probably going to be
+going to increase like
+disproportion between countries
+particularly maybe within the country as
+well but I think that's uh cuz yeah if
+AI is like such a powerful tool I think
+you know it's going to like
+exponentially
+um keep increasing like GDP or whatever.
+Uh and it's going to be very hard for
+people to for the other people to catch
+up. I think the pace of change keeps me
+up at night but as a professional
+because it forces me to work around the
+clock which is a good problem to have.
+Uh but at the same time also if you
+think of this at a macro scale uh
+expecting bically mankind to adapt so
+quickly to to this rate of change is
+probably something that is not going to
+happen organically and on its own. So
+not not for me to solve this problem as
+you can imagine but uh it's something I
+think of all the time. I think I'm
+long-term very optimistic about how this
+technology will will help us as you know
+humanity. Um, I think what keeps me up
+at night is I'm not sure what it'll look
+like towards that optimistic future. Um,
+kind of like the path towards that since
+I know that um, again it will probably
+affect people disproportionately, but
+then at the same time it improves
+accessibility. Um, so I find that it it
+helps in this like really high tension
+way on both sides. You know, on the one
+hand, oh these these few companies, this
+handful of companies, they're getting
+all the data and they're getting all the
+compute resources. Oh, just kidding. Um,
+open- source models are showing up um
+from another country even and are are
+showing that they can have incredible
+reason capabilities democratizing access
+to this technology. And so it just feels
+like it it it changes and there's this
+tension um on both ends that makes me
+actually optimistic because I think that
+tension is um healthy um whereas it you
+know it's not toppling one one way or
+the other um and that's going to
+continue improving the technology. Um
+yeah.
+All right. So it is the end of the
+session. We're at the end of the hour.
+Uh these were a great perspective of the
+future, a great great note to end on. Um
+I we'll try to stay around the end if
+people have any remaining questions. But
+thank you all. Thank our panel.
+[Applause]

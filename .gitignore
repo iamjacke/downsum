@@ -53,7 +53,7 @@ tmp/
 
 # ---- Misc ----
 *.sqlite
-*.db
+#*.db
 *.bak
 *.log
 *.pid
