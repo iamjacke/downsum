@@ -1,5 +1,4 @@
 # ==== CONFIG ====
-set dotenv-load
 
 SRC_DIR := "frontend"
 EXT_DIR := "extension"
