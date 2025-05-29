@@ -586,7 +586,7 @@ func main() {
 
 	// --- Admin Routes ---
 	r.Get("/api/v1/admin/list", adminListHandler(subService))
-	r.Get("/api/v1/admin/refetch/{videoId}", adminRefetchHandler(subService))
+	// r.Get("/api/v1/admin/refetch/{videoId}", adminRefetchHandler(subService))
 	r.Get("/api/v1/admin/summarize", adminSummarizeHandler(openAIClient))
 
 	log.Printf("✅ Server running at http://%s", host)
@@ -653,37 +653,37 @@ func adminListHandler(sv *svc.SubtitleService) http.HandlerFunc {
 }
 
 // /api/v1/admin/refetch/{videoId} — повторное скачивание субтитров по videoId.
-func adminRefetchHandler(sv *svc.SubtitleService) http.HandlerFunc {
-	return func(w http.ResponseWriter, r *http.Request) {
-		videoID := chi.URLParam(r, "videoId")
-		if videoID == "" {
-			http.Error(w, "Missing videoId", http.StatusBadRequest)
-			return
-		}
-		// TODO: выделить downloadSubtitleOnly как отдельную функцию, если потребуется.
-		// Здесь повторяем только скачивание субтитров (без метаданных и прочего)
-		storageDir := filepath.Join(getStoragePath(), videoID)
-		// Удаляем только subtitle.txt и subtitle.srt для повторной загрузки
-		_ = os.Remove(filepath.Join(storageDir, "subtitle.txt"))
-		_ = os.Remove(filepath.Join(storageDir, "subtitle.srt"))
-		// Попробуем загрузить субтитры снова (реализация зависит от существующего пайплайна)
-		// В данном проекте нет чистой функции "downloadSubtitleOnly", только через processVideoJob.
-		// Поэтому повторяем processVideoJob только для скачивания субтитров — в реальной ситуации лучше вынести отдельную функцию.
-		// Для простоты: вызываем processVideoJob с пустым normalizedUrl (или можно получить url из БД)
-		sub, err := repo.GetSubtitleByID(context.Background(), videoID)
-		if err != nil || !sub.URL.Valid {
-			http.Error(w, "Video not found in DB or URL missing", http.StatusNotFound)
-			return
-		}
-		normalizedUrl := sub.URL.String
-		go func() {
-			// Только скачивание субтитров — но processVideoJob выполнит весь пайплайн
-			_ = processVideoJob(context.Background(), sv, normalizedUrl, videoID, sv.Logger)
-		}()
-		w.Header().Set("Content-Type", "application/json")
-		json.NewEncoder(w).Encode(map[string]string{"status": "refetch started"})
-	}
-}
+// func adminRefetchHandler(sv *svc.SubtitleService) http.HandlerFunc {
+// 	return func(w http.ResponseWriter, r *http.Request) {
+// 		videoID := chi.URLParam(r, "videoId")
+// 		if videoID == "" {
+// 			http.Error(w, "Missing videoId", http.StatusBadRequest)
+// 			return
+// 		}
+// 		// TODO: выделить downloadSubtitleOnly как отдельную функцию, если потребуется.
+// 		// Здесь повторяем только скачивание субтитров (без метаданных и прочего)
+// 		storageDir := filepath.Join(getStoragePath(), videoID)
+// 		// Удаляем только subtitle.txt и subtitle.srt для повторной загрузки
+// 		_ = os.Remove(filepath.Join(storageDir, "subtitle.txt"))
+// 		_ = os.Remove(filepath.Join(storageDir, "subtitle.srt"))
+// 		// Попробуем загрузить субтитры снова (реализация зависит от существующего пайплайна)
+// 		// В данном проекте нет чистой функции "downloadSubtitleOnly", только через processVideoJob.
+// 		// Поэтому повторяем processVideoJob только для скачивания субтитров — в реальной ситуации лучше вынести отдельную функцию.
+// 		// Для простоты: вызываем processVideoJob с пустым normalizedUrl (или можно получить url из БД)
+// 		sub, err := repo.GetSubtitleByID(context.Background(), videoID)
+// 		if err != nil || !sub.URL.Valid {
+// 			http.Error(w, "Video not found in DB or URL missing", http.StatusNotFound)
+// 			return
+// 		}
+// 		normalizedUrl := sub.URL.String
+// 		go func() {
+// 			// Только скачивание субтитров — но processVideoJob выполнит весь пайплайн
+// 			_ = processVideoJob(context.Background(), sv, normalizedUrl, videoID, sv.Logger)
+// 		}()
+// 		w.Header().Set("Content-Type", "application/json")
+// 		json.NewEncoder(w).Encode(map[string]string{"status": "refetch started"})
+// 	}
+// }
 
 // /api/v1/admin/summarize — запуск SummarizeSubtitlesFromStorage.
 func adminSummarizeHandler(openAIClient *openai.Client) http.HandlerFunc {
