@@ -1,113 +1,3 @@
-// --- Admin Handlers ---
-
-// /api/v1/admin/list — расширенный список SubtitleInfo c файловой и metadata-информацией.
-func adminListHandler(sv *svc.SubtitleService) http.HandlerFunc {
-	return func(w http.ResponseWriter, r *http.Request) {
-		subtitles, err := repo.GetAllSubtitles(context.Background())
-		if err != nil {
-			http.Error(w, "❌ Ошибка при получении субтитров из базы", http.StatusInternalServerError)
-			return
-		}
-		var results []map[string]interface{}
-		for _, s := range subtitles {
-			videoID := s.VideoID
-			localDir := filepath.Join(getStoragePath(), videoID)
-			info := map[string]interface{}{
-				"video_id":   s.VideoID,
-				"title":      s.Title.String,
-				"added_at":   s.AddedAt,
-				"author":     s.Author,
-				"author_url": s.AuthorURL,
-				"url":        s.URL,
-				"thumbnail":  s.Thumbnail,
-			}
-			// Файлы в директории
-			files, _ := os.ReadDir(localDir)
-			var fileList []string
-			for _, f := range files {
-				fileList = append(fileList, f.Name())
-			}
-			info["files"] = fileList
-			// metadata.json (если есть)
-			metaPath := filepath.Join(localDir, "metadata.json")
-			if metaBytes, err := os.ReadFile(metaPath); err == nil {
-				var meta map[string]interface{}
-				if err := json.Unmarshal(metaBytes, &meta); err == nil {
-					info["metadata"] = meta
-				}
-			}
-			results = append(results, info)
-		}
-		w.Header().Set("Content-Type", "application/json")
-		json.NewEncoder(w).Encode(results)
-	}
-}
-
-// /api/v1/admin/refetch/{videoId} — повторное скачивание субтитров по videoId.
-func adminRefetchHandler(sv *svc.SubtitleService) http.HandlerFunc {
-	return func(w http.ResponseWriter, r *http.Request) {
-		videoID := chi.URLParam(r, "videoId")
-		if videoID == "" {
-			http.Error(w, "Missing videoId", http.StatusBadRequest)
-			return
-		}
-		// TODO: выделить downloadSubtitleOnly как отдельную функцию, если потребуется.
-		// Здесь повторяем только скачивание субтитров (без метаданных и прочего)
-		storageDir := filepath.Join(getStoragePath(), videoID)
-		// Удаляем только subtitle.txt и subtitle.srt для повторной загрузки
-		_ = os.Remove(filepath.Join(storageDir, "subtitle.txt"))
-		_ = os.Remove(filepath.Join(storageDir, "subtitle.srt"))
-		// Попробуем загрузить субтитры снова (реализация зависит от существующего пайплайна)
-		// В данном проекте нет чистой функции "downloadSubtitleOnly", только через processVideoJob.
-		// Поэтому повторяем processVideoJob только для скачивания субтитров — в реальной ситуации лучше вынести отдельную функцию.
-		// Для простоты: вызываем processVideoJob с пустым normalizedUrl (или можно получить url из БД)
-		sub, err := repo.GetSubtitleByID(context.Background(), videoID)
-		if err != nil || !sub.URL.Valid {
-			http.Error(w, "Video not found in DB or URL missing", http.StatusNotFound)
-			return
-		}
-		normalizedUrl := sub.URL.String
-		go func() {
-			// Только скачивание субтитров — но processVideoJob выполнит весь пайплайн
-			_ = processVideoJob(context.Background(), sv, normalizedUrl, videoID, sv.Logger)
-		}()
-		w.Header().Set("Content-Type", "application/json")
-		json.NewEncoder(w).Encode(map[string]string{"status": "refetch started"})
-	}
-}
-
-// /api/v1/admin/summarize — запуск SummarizeSubtitlesFromStorage.
-func adminSummarizeHandler(openAIClient *openai.Client) http.HandlerFunc {
-	return func(w http.ResponseWriter, r *http.Request) {
-		// maxSummaries — по умолчанию 10, можно задать через query param
-		maxSummaries := 10
-		if ms := r.URL.Query().Get("max"); ms != "" {
-			if n, err := strconv.Atoi(ms); err == nil {
-				maxSummaries = n
-			}
-		}
-		storagePath := getStoragePath()
-		go func() {
-			// SummarizeSubtitlesFromStorage работает асинхронно
-			imported := false
-			// Импортируем summarizer только здесь, чтобы не ломать основной импорт
-			if !imported {
-				// nothing to do, already imported at top
-			}
-			// Вызов summarizer
-			// summarizer.SummarizeSubtitlesFromStorage(openAIClient, storagePath, maxSummaries)
-			// Пакет импортирован, вызываем напрямую:
-			// (импорт summarizer уже есть в go.mod)
-			// (импортируйте summarizer, если потребуется)
-			// Импорт summarizer в начале файла:
-			// "github.com/Jacke/downsub/summarizer"
-			// Вызываем:
-			summarizer.SummarizeSubtitlesFromStorage(openAIClient, storagePath, maxSummaries)
-		}()
-		w.Header().Set("Content-Type", "application/json")
-		json.NewEncoder(w).Encode(map[string]string{"status": "summarization started"})
-	}
-}
 package main
 
 import (
@@ -130,8 +20,9 @@ import (
 
 	"github.com/go-chi/chi/v5"
 
-	"github.com/Jacke/downsub/summarizer"
 	"strconv"
+
+	"github.com/Jacke/downsub/summarizer"
 
 	"github.com/aws/aws-sdk-go-v2/aws"
 	"github.com/aws/aws-sdk-go-v2/service/s3"
@@ -648,7 +539,7 @@ func deleteHandler(w http.ResponseWriter, r *http.Request) {
 }
 
 func initOpenAIClient() *openai.Client {
-	apiKey := os.Getenv("OPENAI_API_KEY", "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")
+	apiKey := os.Getenv("OPENAI_API_KEY")
 	if apiKey == "" {
 		log.Fatal("❌ OPENAI_API_KEY not set")
 	}
@@ -714,4 +605,115 @@ func corsMiddleware(next http.Handler) http.Handler {
 		}
 		next.ServeHTTP(w, r)
 	})
+}
+
+// --- Admin Handlers ---
+
+// /api/v1/admin/list — расширенный список SubtitleInfo c файловой и metadata-информацией.
+func adminListHandler(sv *svc.SubtitleService) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		subtitles, err := repo.GetAllSubtitles(context.Background())
+		if err != nil {
+			http.Error(w, "❌ Ошибка при получении субтитров из базы", http.StatusInternalServerError)
+			return
+		}
+		var results []map[string]interface{}
+		for _, s := range subtitles {
+			videoID := s.VideoID
+			localDir := filepath.Join(getStoragePath(), videoID)
+			info := map[string]interface{}{
+				"video_id":   s.VideoID,
+				"title":      s.Title.String,
+				"added_at":   s.AddedAt,
+				"author":     s.Author,
+				"author_url": s.AuthorURL,
+				"url":        s.URL,
+				"thumbnail":  s.Thumbnail,
+			}
+			// Файлы в директории
+			files, _ := os.ReadDir(localDir)
+			var fileList []string
+			for _, f := range files {
+				fileList = append(fileList, f.Name())
+			}
+			info["files"] = fileList
+			// metadata.json (если есть)
+			metaPath := filepath.Join(localDir, "metadata.json")
+			if metaBytes, err := os.ReadFile(metaPath); err == nil {
+				var meta map[string]interface{}
+				if err := json.Unmarshal(metaBytes, &meta); err == nil {
+					info["metadata"] = meta
+				}
+			}
+			results = append(results, info)
+		}
+		w.Header().Set("Content-Type", "application/json")
+		json.NewEncoder(w).Encode(results)
+	}
+}
+
+// /api/v1/admin/refetch/{videoId} — повторное скачивание субтитров по videoId.
+func adminRefetchHandler(sv *svc.SubtitleService) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		videoID := chi.URLParam(r, "videoId")
+		if videoID == "" {
+			http.Error(w, "Missing videoId", http.StatusBadRequest)
+			return
+		}
+		// TODO: выделить downloadSubtitleOnly как отдельную функцию, если потребуется.
+		// Здесь повторяем только скачивание субтитров (без метаданных и прочего)
+		storageDir := filepath.Join(getStoragePath(), videoID)
+		// Удаляем только subtitle.txt и subtitle.srt для повторной загрузки
+		_ = os.Remove(filepath.Join(storageDir, "subtitle.txt"))
+		_ = os.Remove(filepath.Join(storageDir, "subtitle.srt"))
+		// Попробуем загрузить субтитры снова (реализация зависит от существующего пайплайна)
+		// В данном проекте нет чистой функции "downloadSubtitleOnly", только через processVideoJob.
+		// Поэтому повторяем processVideoJob только для скачивания субтитров — в реальной ситуации лучше вынести отдельную функцию.
+		// Для простоты: вызываем processVideoJob с пустым normalizedUrl (или можно получить url из БД)
+		sub, err := repo.GetSubtitleByID(context.Background(), videoID)
+		if err != nil || !sub.URL.Valid {
+			http.Error(w, "Video not found in DB or URL missing", http.StatusNotFound)
+			return
+		}
+		normalizedUrl := sub.URL.String
+		go func() {
+			// Только скачивание субтитров — но processVideoJob выполнит весь пайплайн
+			_ = processVideoJob(context.Background(), sv, normalizedUrl, videoID, sv.Logger)
+		}()
+		w.Header().Set("Content-Type", "application/json")
+		json.NewEncoder(w).Encode(map[string]string{"status": "refetch started"})
+	}
+}
+
+// /api/v1/admin/summarize — запуск SummarizeSubtitlesFromStorage.
+func adminSummarizeHandler(openAIClient *openai.Client) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		// maxSummaries — по умолчанию 10, можно задать через query param
+		maxSummaries := 10
+		if ms := r.URL.Query().Get("max"); ms != "" {
+			if n, err := strconv.Atoi(ms); err == nil {
+				maxSummaries = n
+			}
+		}
+		storagePath := getStoragePath()
+		go func() {
+			// SummarizeSubtitlesFromStorage работает асинхронно
+			imported := false
+			// Импортируем summarizer только здесь, чтобы не ломать основной импорт
+			if !imported {
+				// nothing to do, already imported at top
+			}
+			// Вызов summarizer
+			// summarizer.SummarizeSubtitlesFromStorage(openAIClient, storagePath, maxSummaries)
+			// Пакет импортирован, вызываем напрямую:
+			// (импорт summarizer уже есть в go.mod)
+			// (импортируйте summarizer, если потребуется)
+			// Импорт summarizer в начале файла:
+			// "github.com/Jacke/downsub/summarizer"
+			// Вызываем:
+			summarizer.SummarizeSubtitlesFromStorage(openAIClient, storagePath, maxSummaries)
+		}()
+		w.Header().Set("Content-Type", "application/json")
+		json.NewEncoder(w).Encode(map[string]string{"status": "summarization started"})
+	}
 }
