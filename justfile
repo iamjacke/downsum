@@ -1,3 +1,5 @@
+set dotenv-load := true
+
 # ==== CONFIG ====
 
 SRC_DIR := "frontend"
@@ -86,3 +88,6 @@ run-prod:
 help:
     echo "🛠️  Available just commands:"
     just --summary
+
+show-env:
+    echo "OPENAI_API_KEY: $OPENAI_API_KEY"		
