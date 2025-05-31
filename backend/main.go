@@ -12,10 +12,13 @@ import (
 	"net/http"
 	"os"
 	"os/exec"
+	"os/signal"
 	"path/filepath"
+	"runtime/debug"
 	"slices"
 	"strings"
 	"sync"
+	"syscall"
 	"time"
 
 	"github.com/go-chi/chi/v5"
@@ -546,7 +549,28 @@ func initOpenAIClient() *openai.Client {
 	return openai.NewClient(apiKey)
 }
 
+func recoveryMiddleware(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		defer func() {
+			if err := recover(); err != nil {
+				zap.L().Error("panic in http handler",
+					zap.Any("err", err),
+					zap.ByteString("stack", debug.Stack()),
+					zap.String("path", r.URL.Path),
+				)
+				http.Error(w, "Internal server error", http.StatusInternalServerError)
+			}
+		}()
+		next.ServeHTTP(w, r)
+	})
+}
+
 func main() {
+	defer func() {
+		if r := recover(); r != nil {
+			log.Printf("PANIC in main: %v\n%s", r, debug.Stack())
+		}
+	}()
 	config := config.Init()
 	db.InitDB(config.DBPath)
 	repo = repository.NewSubtitleRepository(db.DB)
@@ -561,6 +585,7 @@ func main() {
 
 	r := chi.NewRouter()
 	r.Use(corsMiddleware)
+	r.Use(recoveryMiddleware)
 
 	logger, _ := zap.NewDevelopment()
 	zap.ReplaceGlobals(logger)
@@ -589,8 +614,29 @@ func main() {
 	// r.Get("/api/v1/admin/refetch/{videoId}", adminRefetchHandler(subService))
 	r.Get("/api/v1/admin/summarize", adminSummarizeHandler(openAIClient))
 
-	log.Printf("✅ Server running at http://%s", host)
-	log.Fatal(http.ListenAndServe(host, r))
+	srv := &http.Server{
+		Addr:    host,
+		Handler: r,
+	}
+	go func() {
+		log.Printf("✅ Server running at http://%s", host)
+		if err := srv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
+			log.Fatalf("ListenAndServe error: %v", err)
+		}
+	}()
+
+	stop := make(chan os.Signal, 1)
+	signal.Notify(stop, syscall.SIGINT, syscall.SIGTERM)
+	<-stop
+
+	log.Println("⏳ Shutting down server...")
+
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+	if err := srv.Shutdown(ctx); err != nil {
+		log.Fatalf("Graceful shutdown failed: %v", err)
+	}
+	log.Println("✅ Server gracefully stopped")
 }
 
 func corsMiddleware(next http.Handler) http.Handler {

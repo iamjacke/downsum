@@ -1,0 +1,8047 @@
+1
+00:00:00,160 --> 00:00:01,839
+Welcome back to the Free Code Campamp
+
+2
+00:00:01,839 --> 00:00:03,919
+podcast. I'm Quincy Larson, teacher and
+
+3
+00:00:03,919 --> 00:00:04,920
+founder of
+
+4
+00:00:04,920 --> 00:00:07,279
+freecodeamp.org. Today we are talking
+
+5
+00:00:07,279 --> 00:00:10,639
+with Joe Atardi. He is a software
+
+6
+00:00:10,639 --> 00:00:13,360
+engineer and a prolific author of
+
+7
+00:00:13,360 --> 00:00:15,679
+programming books. Joe, how's the summer
+
+8
+00:00:15,679 --> 00:00:17,920
+over there in Boston? Hasn't really
+
+9
+00:00:17,920 --> 00:00:19,359
+gotten started yet. We are dealing with
+
+10
+00:00:19,359 --> 00:00:20,960
+the Norrisa right now. It's in the 40s
+
+11
+00:00:20,960 --> 00:00:23,600
+and rainy. All right, that's 40 degrees
+
+12
+00:00:23,600 --> 00:00:25,359
+Fahrenheit, which is pretty darn cold.
+
+13
+00:00:25,359 --> 00:00:28,320
+It's like practically zero degrees
+
+14
+00:00:28,320 --> 00:00:31,279
+in Celsius. Um, and for our
+
+15
+00:00:31,279 --> 00:00:33,840
+international audience, um, Joe, I'm so
+
+16
+00:00:33,840 --> 00:00:35,280
+stoked to talk with you because you've
+
+17
+00:00:35,280 --> 00:00:37,360
+been in the industry for a long time.
+
+18
+00:00:37,360 --> 00:00:40,960
+You've been here 21 years. Um, and
+
+19
+00:00:40,960 --> 00:00:42,320
+you've done a lot of stuff. We're going
+
+20
+00:00:42,320 --> 00:00:43,360
+to we're going to delve into that.
+
+21
+00:00:43,360 --> 00:00:45,200
+You've you've risen through the ranks.
+
+22
+00:00:45,200 --> 00:00:48,000
+Uh, and, uh, you have just built a
+
+23
+00:00:48,000 --> 00:00:50,719
+really broad skill set. Um, so we're
+
+24
+00:00:50,719 --> 00:00:52,000
+going to talk about how software
+
+25
+00:00:52,000 --> 00:00:53,840
+development change has changed over the
+
+26
+00:00:53,840 --> 00:00:55,760
+past 21 years. We're going to talk about
+
+27
+00:00:55,760 --> 00:00:58,559
+tips for surviving AI's sweeping changes
+
+28
+00:00:58,559 --> 00:01:00,559
+to the field and I know you're you're in
+
+29
+00:01:00,559 --> 00:01:02,879
+on like what's going on with AI and
+
+30
+00:01:02,879 --> 00:01:04,159
+you've talked a little bit about it on
+
+31
+00:01:04,159 --> 00:01:05,600
+social media. Uh we're going to talk
+
+32
+00:01:05,600 --> 00:01:07,439
+about the evolving role of computer
+
+33
+00:01:07,439 --> 00:01:08,799
+science degrees. You yourself are a
+
+34
+00:01:08,799 --> 00:01:10,320
+computer science degree holder. You've
+
+35
+00:01:10,320 --> 00:01:11,840
+kind of seen kind of like how they've
+
+36
+00:01:11,840 --> 00:01:14,400
+waxed and waned in popularity among uh
+
+37
+00:01:14,400 --> 00:01:16,000
+hiring managers. We're going to talk
+
+38
+00:01:16,000 --> 00:01:18,240
+about why people should still read
+
+39
+00:01:18,240 --> 00:01:20,240
+O'Reilly style programming books printed
+
+40
+00:01:20,240 --> 00:01:22,720
+on dead trees. Uh again, you're working
+
+41
+00:01:22,720 --> 00:01:25,840
+on your fourth O'Reilly style book. Uh
+
+42
+00:01:25,840 --> 00:01:27,520
+and I'm I'm hyped to hear about all
+
+43
+00:01:27,520 --> 00:01:29,680
+that. All right, sounds good. I'm
+
+44
+00:01:29,680 --> 00:01:31,680
+looking forward to it. First, I want to
+
+45
+00:01:31,680 --> 00:01:33,520
+start off with like acknowledging that
+
+46
+00:01:33,520 --> 00:01:35,360
+you have the skills, the experience to
+
+47
+00:01:35,360 --> 00:01:37,840
+potentially be a founding CTO at a tech
+
+48
+00:01:37,840 --> 00:01:39,680
+company. If you wanted to get into
+
+49
+00:01:39,680 --> 00:01:42,960
+startups, uh you have, as I said, risen
+
+50
+00:01:42,960 --> 00:01:44,640
+through the ranks as a dev. You worked
+
+51
+00:01:44,640 --> 00:01:47,040
+with a broad array of different tools.
+
+52
+00:01:47,040 --> 00:01:49,920
+Uh you are renowned for your writing and
+
+53
+00:01:49,920 --> 00:01:52,079
+things like that. Uh, you're listed as a
+
+54
+00:01:52,079 --> 00:01:54,960
+public figure when I Google you. I like
+
+55
+00:01:54,960 --> 00:01:57,439
+that. Yeah. But you have zero interest
+
+56
+00:01:57,439 --> 00:01:59,759
+in being a founding CTO or doing
+
+57
+00:01:59,759 --> 00:02:01,600
+anything related to like startups or
+
+58
+00:02:01,600 --> 00:02:03,920
+entrepreneurship. Is that accurate?
+
+59
+00:02:03,920 --> 00:02:06,560
+Yeah, I thought I did. Um, but I felt I
+
+60
+00:02:06,560 --> 00:02:07,759
+was trying to force it and it just
+
+61
+00:02:07,759 --> 00:02:09,920
+wasn't really I wasn't feeling it, you
+
+62
+00:02:09,920 --> 00:02:12,000
+know, and I I I I lack some of the skill
+
+63
+00:02:12,000 --> 00:02:13,840
+set. I don't have, you know, the kind of
+
+64
+00:02:13,840 --> 00:02:15,200
+marketing side of things, business side
+
+65
+00:02:15,200 --> 00:02:17,520
+of things. I'm not very good at it and
+
+66
+00:02:17,520 --> 00:02:19,120
+I'm not too interested in it to be
+
+67
+00:02:19,120 --> 00:02:21,040
+honest. So I think being on the
+
+68
+00:02:21,040 --> 00:02:23,200
+technical side is is where I fit best.
+
+69
+00:02:23,200 --> 00:02:25,040
+Well, in Boston there's so many startups
+
+70
+00:02:25,040 --> 00:02:26,720
+being funded. And do you think that devs
+
+71
+00:02:26,720 --> 00:02:28,000
+feel a pressure when they get to a
+
+72
+00:02:28,000 --> 00:02:29,360
+certain point in their career to like go
+
+73
+00:02:29,360 --> 00:02:32,080
+out and do something entrepreneurial? I
+
+74
+00:02:32,080 --> 00:02:33,519
+certainly did, but although it wasn't
+
+75
+00:02:33,519 --> 00:02:35,280
+anything local, it was mostly seeing,
+
+76
+00:02:35,280 --> 00:02:37,599
+you know, people on on Twitter all this
+
+77
+00:02:37,599 --> 00:02:39,120
+building in public and seems like
+
+78
+00:02:39,120 --> 00:02:41,360
+everybody now is is building a SAS on
+
+79
+00:02:41,360 --> 00:02:44,000
+the side. Um, so I kind of got caught up
+
+80
+00:02:44,000 --> 00:02:46,000
+in that, but I never got past the idea
+
+81
+00:02:46,000 --> 00:02:47,760
+stage. you know, I kept I racked my
+
+82
+00:02:47,760 --> 00:02:48,959
+brain for so long trying to think of a
+
+83
+00:02:48,959 --> 00:02:50,800
+good idea and I probably overthought it
+
+84
+00:02:50,800 --> 00:02:53,200
+a bit, but I finally just realized, you
+
+85
+00:02:53,200 --> 00:02:55,280
+know what, I'm just going to focus on
+
+86
+00:02:55,280 --> 00:02:57,920
+staying employable as a dev and um you
+
+87
+00:02:57,920 --> 00:03:01,920
+know, working that angle. Yeah. And uh
+
+88
+00:03:01,920 --> 00:03:03,360
+we're going to get into some of the
+
+89
+00:03:03,360 --> 00:03:04,640
+projects that you do because you do a
+
+90
+00:03:04,640 --> 00:03:05,680
+lot of projects. Obviously, you write
+
+91
+00:03:05,680 --> 00:03:08,159
+these books um on various topics like
+
+92
+00:03:08,159 --> 00:03:12,560
+CSS um and you also uh contribute to
+
+93
+00:03:12,560 --> 00:03:14,239
+open source and we'll delve into some of
+
+94
+00:03:14,239 --> 00:03:15,840
+your open source successes over the
+
+95
+00:03:15,840 --> 00:03:18,400
+years as well. But um I I think it is
+
+96
+00:03:18,400 --> 00:03:20,319
+notable that you're just like content
+
+97
+00:03:20,319 --> 00:03:23,519
+working as you know a staff engineer for
+
+98
+00:03:23,519 --> 00:03:25,280
+uh or what's your exact title? I know
+
+99
+00:03:25,280 --> 00:03:26,720
+you've written engineer principal
+
+100
+00:03:26,720 --> 00:03:29,280
+engineer. Yeah. which for people that
+
+101
+00:03:29,280 --> 00:03:31,440
+are not familiar with like kind of like
+
+102
+00:03:31,440 --> 00:03:33,680
+software development job descriptions
+
+103
+00:03:33,680 --> 00:03:36,400
+like how high up is that? Um I mean it's
+
+104
+00:03:36,400 --> 00:03:38,000
+it's slightly different at every company
+
+105
+00:03:38,000 --> 00:03:39,599
+you know at my company it's basically
+
+106
+00:03:39,599 --> 00:03:41,840
+below architect level it's like the step
+
+107
+00:03:41,840 --> 00:03:44,319
+before that. Okay. So there's like
+
+108
+00:03:44,319 --> 00:03:46,319
+engineer senior engineer staff engineer
+
+109
+00:03:46,319 --> 00:03:48,000
+principal engineer at least at my
+
+110
+00:03:48,000 --> 00:03:52,239
+company. Yeah. Very cool. And uh you
+
+111
+00:03:52,239 --> 00:03:54,400
+could be working with SAS. I just want
+
+112
+00:03:54,400 --> 00:03:55,599
+to be clear because there are a lot of
+
+113
+00:03:55,599 --> 00:03:58,159
+people out there who who think that like
+
+114
+00:03:58,159 --> 00:04:00,720
+are you primarily like an IC like an
+
+115
+00:04:00,720 --> 00:04:03,680
+individual contributor? Are totally you
+
+116
+00:04:03,680 --> 00:04:06,720
+do you manage anybody? No. Wow. So,
+
+117
+00:04:06,720 --> 00:04:09,760
+you've managed 21 years in into your
+
+118
+00:04:09,760 --> 00:04:12,000
+career to not have somebody say, "Hey,
+
+119
+00:04:12,000 --> 00:04:14,080
+could you uh you know, take take over
+
+120
+00:04:14,080 --> 00:04:15,280
+this department or something like that?"
+
+121
+00:04:15,280 --> 00:04:17,440
+Yeah. Nope. Not yet. I don't know if
+
+122
+00:04:17,440 --> 00:04:19,199
+that reflects on my skills or I've just
+
+123
+00:04:19,199 --> 00:04:21,040
+been lucky, but I don't know. Yeah. I
+
+124
+00:04:21,040 --> 00:04:22,800
+mean, you like being just an IC and
+
+125
+00:04:22,800 --> 00:04:24,639
+focusing on engineering problems. Yeah,
+
+126
+00:04:24,639 --> 00:04:26,320
+I do. I'm I'm not really interested in
+
+127
+00:04:26,320 --> 00:04:28,320
+in any kind of management stuff. It's
+
+128
+00:04:28,320 --> 00:04:30,800
+not for me. That's cool. So, I just want
+
+129
+00:04:30,800 --> 00:04:32,160
+to compliment like knowing kind of like
+
+130
+00:04:32,160 --> 00:04:33,840
+what where your interests lie and being
+
+131
+00:04:33,840 --> 00:04:35,759
+able to focus on those just focusing on
+
+132
+00:04:35,759 --> 00:04:38,320
+the engineering and uh because I I do
+
+133
+00:04:38,320 --> 00:04:39,840
+think that a lot of people feel pressure
+
+134
+00:04:39,840 --> 00:04:42,240
+like, oh, I've got to get involved in
+
+135
+00:04:42,240 --> 00:04:43,440
+management or I've got to go back to
+
+136
+00:04:43,440 --> 00:04:44,880
+school and get my MBA or I've got to
+
+137
+00:04:44,880 --> 00:04:46,479
+like launch some successful project or
+
+138
+00:04:46,479 --> 00:04:48,880
+something like that in order to continue
+
+139
+00:04:48,880 --> 00:04:50,720
+to stay relevant and ascend within this
+
+140
+00:04:50,720 --> 00:04:53,199
+organization. Yeah. Uh in in your work,
+
+141
+00:04:53,199 --> 00:04:54,880
+have you have you felt pressure to do
+
+142
+00:04:54,880 --> 00:04:57,759
+that? No, I think the only pressure I
+
+143
+00:04:57,759 --> 00:04:59,680
+felt has been from myself, you know, as
+
+144
+00:04:59,680 --> 00:05:01,120
+you know, I'm not getting any younger
+
+145
+00:05:01,120 --> 00:05:04,000
+and it seems like a lot of, you know,
+
+146
+00:05:04,000 --> 00:05:05,680
+developers as they get older sometimes
+
+147
+00:05:05,680 --> 00:05:07,759
+do go into more management type roles.
+
+148
+00:05:07,759 --> 00:05:10,639
+Um, you know, escaped the the grind, but
+
+149
+00:05:10,639 --> 00:05:12,400
+um, you know, I haven't felt any
+
+150
+00:05:12,400 --> 00:05:14,000
+external pressure for that really. I I
+
+151
+00:05:14,000 --> 00:05:16,080
+feel well supported. Um, I I have felt
+
+152
+00:05:16,080 --> 00:05:17,680
+well supported at all my recent
+
+153
+00:05:17,680 --> 00:05:19,840
+companies as I've gotten further in my
+
+154
+00:05:19,840 --> 00:05:22,000
+career to keep going the path I'm going.
+
+155
+00:05:22,000 --> 00:05:23,440
+Awesome. Do you think that that's
+
+156
+00:05:23,440 --> 00:05:25,080
+representative of like like do you think
+
+157
+00:05:25,080 --> 00:05:28,080
+that many developers out there are like
+
+158
+00:05:28,080 --> 00:05:30,919
+you know maybe 25 30 million people
+
+159
+00:05:30,919 --> 00:05:33,759
+working developing software for their
+
+160
+00:05:33,759 --> 00:05:35,199
+living. Do you think that that's
+
+161
+00:05:35,199 --> 00:05:36,479
+something that a lot of people can
+
+162
+00:05:36,479 --> 00:05:38,479
+enjoy? Like when you talk to your peers,
+
+163
+00:05:38,479 --> 00:05:39,759
+do you think you're like an aberration
+
+164
+00:05:39,759 --> 00:05:41,360
+or do you think they're actually a lot
+
+165
+00:05:41,360 --> 00:05:44,080
+of opportunities? I think there's a lot
+
+166
+00:05:44,080 --> 00:05:45,759
+of people in the same boat. Um you know
+
+167
+00:05:45,759 --> 00:05:47,840
+I think it takes a certain type of
+
+168
+00:05:47,840 --> 00:05:50,160
+person both in temperament and skill set
+
+169
+00:05:50,160 --> 00:05:52,560
+to want to be a manager. Um, I'm sure
+
+170
+00:05:52,560 --> 00:05:53,919
+some people have done it because they
+
+171
+00:05:53,919 --> 00:05:55,919
+felt like they had to and you know,
+
+172
+00:05:55,919 --> 00:05:57,600
+maybe the the Peter principle applied
+
+173
+00:05:57,600 --> 00:05:59,280
+there where you know they they maybe
+
+174
+00:05:59,280 --> 00:06:00,400
+weren't ready for that. They didn't have
+
+175
+00:06:00,400 --> 00:06:01,759
+the right skill set and weren't so
+
+176
+00:06:01,759 --> 00:06:04,160
+successful in that role. So I think
+
+177
+00:06:04,160 --> 00:06:06,000
+trying to prevent that from happening to
+
+178
+00:06:06,000 --> 00:06:08,319
+me. Okay. So the Peter principle is
+
+179
+00:06:08,319 --> 00:06:10,400
+people will rise to their highest level
+
+180
+00:06:10,400 --> 00:06:12,639
+of incompetence, right? I believe is how
+
+181
+00:06:12,639 --> 00:06:14,400
+it's worded. Yep. Exactly. Can you
+
+182
+00:06:14,400 --> 00:06:17,199
+describe how that phenomenon works?
+
+183
+00:06:17,199 --> 00:06:19,600
+Well, I think you know you you figure I
+
+184
+00:06:19,600 --> 00:06:20,800
+keep have to having having to climb the
+
+185
+00:06:20,800 --> 00:06:23,440
+ladder and each rung on the ladder has
+
+186
+00:06:23,440 --> 00:06:26,639
+you know higher levels of skills. Um but
+
+187
+00:06:26,639 --> 00:06:29,000
+once once you move from the technical
+
+188
+00:06:29,000 --> 00:06:31,919
+ladder sometimes you hit a ceiling and
+
+189
+00:06:31,919 --> 00:06:33,120
+if you want to keep climbing you have to
+
+190
+00:06:33,120 --> 00:06:34,479
+hop over to the management ladder which
+
+191
+00:06:34,479 --> 00:06:36,560
+is a totally different set of skills.
+
+192
+00:06:36,560 --> 00:06:38,800
+Some people have both. Um some people
+
+193
+00:06:38,800 --> 00:06:41,919
+don't. I I don't. So if I got to be a
+
+194
+00:06:41,919 --> 00:06:44,000
+manager I think I would be feeling it
+
+195
+00:06:44,000 --> 00:06:45,600
+over my head. I don't know what I'm
+
+196
+00:06:45,600 --> 00:06:48,000
+doing. definitely um wouldn't go well.
+
+197
+00:06:48,000 --> 00:06:51,680
+Yeah. So, do you uh like do you think
+
+198
+00:06:51,680 --> 00:06:53,360
+you could like if somebody like put the
+
+199
+00:06:53,360 --> 00:06:54,800
+proverbial gun to your head and said you
+
+200
+00:06:54,800 --> 00:06:56,880
+got to like read this, you know, you go
+
+201
+00:06:56,880 --> 00:06:58,400
+go read all these airport management
+
+202
+00:06:58,400 --> 00:07:01,599
+books and like like the hour manager or
+
+203
+00:07:01,599 --> 00:07:05,599
+whatever. I think if I had to um maybe
+
+204
+00:07:05,599 --> 00:07:07,120
+maybe I would and and maybe I will go
+
+205
+00:07:07,120 --> 00:07:08,720
+that way as if I've you know with the
+
+206
+00:07:08,720 --> 00:07:10,240
+job market what it is right now
+
+207
+00:07:10,240 --> 00:07:12,960
+especially for for programmers you know
+
+208
+00:07:12,960 --> 00:07:15,599
+maybe it maybe it'll become more
+
+209
+00:07:15,599 --> 00:07:17,599
+realistic at some point but I do read
+
+210
+00:07:17,599 --> 00:07:19,840
+some kind some types of like management
+
+211
+00:07:19,840 --> 00:07:22,039
+type books too to try
+
+212
+00:07:22,039 --> 00:07:24,720
+to just understand how to manage up a
+
+213
+00:07:24,720 --> 00:07:25,680
+little bit you know try to understand
+
+214
+00:07:25,680 --> 00:07:27,599
+how my my management is thinking but
+
+215
+00:07:27,599 --> 00:07:30,400
+also you know maybe to prepare some
+
+216
+00:07:30,400 --> 00:07:32,880
+dormant skills you in case um in case I
+
+217
+00:07:32,880 --> 00:07:34,639
+do go that way at some point. That's a
+
+218
+00:07:34,639 --> 00:07:36,960
+little takeaway. So, managing up like
+
+219
+00:07:36,960 --> 00:07:38,960
+essentially managing your managers and
+
+220
+00:07:38,960 --> 00:07:40,560
+empathizing with them and understanding
+
+221
+00:07:40,560 --> 00:07:43,120
+like why they're asking you to do the
+
+222
+00:07:43,120 --> 00:07:44,400
+things they're doing and what what
+
+223
+00:07:44,400 --> 00:07:46,560
+pressure they're under. So, you be I
+
+224
+00:07:46,560 --> 00:07:48,720
+guess kind of a a more empathetic
+
+225
+00:07:48,720 --> 00:07:51,120
+charge. Uh which shout out to you for
+
+226
+00:07:51,120 --> 00:07:52,400
+like a lot of people are just like screw
+
+227
+00:07:52,400 --> 00:07:55,120
+my manager. I don't like the guy. You
+
+228
+00:07:55,120 --> 00:07:56,639
+know, like the whole office space. Has
+
+229
+00:07:56,639 --> 00:07:58,639
+anybody seen Office Space? You know,
+
+230
+00:07:58,639 --> 00:08:00,479
+like like basically the whole theme in
+
+231
+00:08:00,479 --> 00:08:01,919
+that movie is it sucks to work for
+
+232
+00:08:01,919 --> 00:08:04,639
+somebody else. Uh and uh you know, your
+
+233
+00:08:04,639 --> 00:08:06,800
+managers are always a bunch of fools
+
+234
+00:08:06,800 --> 00:08:08,800
+like like the the Dilbert comics and
+
+235
+00:08:08,800 --> 00:08:10,479
+stuff like that. Um Oh, yeah. I mean,
+
+236
+00:08:10,479 --> 00:08:11,599
+that's where the Peter principle comes
+
+237
+00:08:11,599 --> 00:08:14,080
+from, right? Is just that that people
+
+238
+00:08:14,080 --> 00:08:16,400
+eventually they pointing boss. Yeah. The
+
+239
+00:08:16,400 --> 00:08:18,240
+point boss who doesn't understand the
+
+240
+00:08:18,240 --> 00:08:21,120
+actual technical details like do do your
+
+241
+00:08:21,120 --> 00:08:23,280
+managers uh like have you had a lot of
+
+242
+00:08:23,280 --> 00:08:25,440
+managers who used to be devs themselves?
+
+243
+00:08:25,440 --> 00:08:26,400
+Yes.
+
+244
+00:08:26,400 --> 00:08:28,639
+And those tend to be the better ones, I
+
+245
+00:08:28,639 --> 00:08:31,039
+think. Yeah. And this is one of the
+
+246
+00:08:31,039 --> 00:08:33,120
+reasons, by the way, little aside, that
+
+247
+00:08:33,120 --> 00:08:35,120
+I always encourage people to learn
+
+248
+00:08:35,120 --> 00:08:37,120
+programming and hard technical skills
+
+249
+00:08:37,120 --> 00:08:39,519
+because even if you intend to, you know,
+
+250
+00:08:39,519 --> 00:08:42,000
+go into like a managerial role like like
+
+251
+00:08:42,000 --> 00:08:44,080
+I I genuinely believe pretty much
+
+252
+00:08:44,080 --> 00:08:45,360
+everybody in tech needs to understand
+
+253
+00:08:45,360 --> 00:08:47,200
+these things because yeah, if you don't
+
+254
+00:08:47,200 --> 00:08:48,720
+understand like the field you're working
+
+255
+00:08:48,720 --> 00:08:50,560
+in, it's going to limit people's respect
+
+256
+00:08:50,560 --> 00:08:52,320
+for you and your ability to empathize
+
+257
+00:08:52,320 --> 00:08:53,760
+with your charges and all that. So,
+
+258
+00:08:53,760 --> 00:08:55,120
+that's just like I'll get off my soap
+
+259
+00:08:55,120 --> 00:08:57,040
+box, but uh I think that is really chill
+
+260
+00:08:57,040 --> 00:08:58,800
+that like uh a lot of your managers have
+
+261
+00:08:58,800 --> 00:09:01,680
+been devs themselves um and not just
+
+262
+00:09:01,680 --> 00:09:03,680
+pointy-haired bosses. Yeah. Yeah. I've
+
+263
+00:09:03,680 --> 00:09:05,279
+been very lucky. I I haven't had a bad
+
+264
+00:09:05,279 --> 00:09:07,279
+manager yet. So, hopefully that'll keep
+
+265
+00:09:07,279 --> 00:09:10,160
+going. Right on. Well, um I want to talk
+
+266
+00:09:10,160 --> 00:09:12,080
+about some of the changes in the field
+
+267
+00:09:12,080 --> 00:09:14,320
+uh that you mentioned. You said like how
+
+268
+00:09:14,320 --> 00:09:15,680
+things shape up. You might have to move
+
+269
+00:09:15,680 --> 00:09:17,279
+into management. Uh, I'm not sure if
+
+270
+00:09:17,279 --> 00:09:19,120
+that was just like a nervous aside or if
+
+271
+00:09:19,120 --> 00:09:20,320
+if that's something you've seriously
+
+272
+00:09:20,320 --> 00:09:21,839
+considered, but we are going to delve
+
+273
+00:09:21,839 --> 00:09:24,080
+into that real quick. I just want to
+
+274
+00:09:24,080 --> 00:09:27,320
+thank the
+
+275
+00:09:27,320 --> 00:09:30,080
+11,423 kind folks who support Free Code
+
+276
+00:09:30,080 --> 00:09:32,080
+Camp through a monthly donation. You can
+
+277
+00:09:32,080 --> 00:09:34,480
+join these hu chill human beings and you
+
+278
+00:09:34,480 --> 00:09:36,320
+can support our charity's mission by
+
+279
+00:09:36,320 --> 00:09:37,720
+going to
+
+280
+00:09:37,720 --> 00:09:39,360
+donate.freeccoamp.org. I also want to
+
+281
+00:09:39,360 --> 00:09:41,760
+say that support for this podcast comes
+
+282
+00:09:41,760 --> 00:09:44,399
+from a grant from Wix Studio. Wix Studio
+
+283
+00:09:44,399 --> 00:09:47,440
+provides developers tools to rapidly
+
+284
+00:09:47,440 --> 00:09:48,959
+build websites with everything out of
+
+285
+00:09:48,959 --> 00:09:50,720
+the box, then extend, replace, and break
+
+286
+00:09:50,720 --> 00:09:53,800
+boundaries with code. Learn more at
+
+287
+00:09:53,800 --> 00:09:56,800
+wixstudio.com. So Joe, is that just like
+
+288
+00:09:56,800 --> 00:09:58,240
+nervous energy or like do you think
+
+289
+00:09:58,240 --> 00:10:00,000
+things are fundamentally changing that
+
+290
+00:10:00,000 --> 00:10:01,519
+the labor market for devs is
+
+291
+00:10:01,519 --> 00:10:03,760
+fundamentally changing? I think for me
+
+292
+00:10:03,760 --> 00:10:07,760
+it's mostly nerves. I I you know partly
+
+293
+00:10:07,760 --> 00:10:09,760
+because the the the job market is is
+
+294
+00:10:09,760 --> 00:10:11,440
+changing and I'm I I can't help but
+
+295
+00:10:11,440 --> 00:10:13,839
+think as I you know approach my mid-40s
+
+296
+00:10:13,839 --> 00:10:15,320
+now you know
+
+297
+00:10:15,320 --> 00:10:18,160
+um maybe it will become my only viable
+
+298
+00:10:18,160 --> 00:10:19,600
+option at some point. I don't know. I
+
+299
+00:10:19,600 --> 00:10:23,040
+mean I I I hope not because I love love
+
+300
+00:10:23,040 --> 00:10:26,000
+working on technical stuff you know um
+
+301
+00:10:26,000 --> 00:10:28,560
+that's that's my thing. Yeah. Well, I
+
+302
+00:10:28,560 --> 00:10:30,880
+want to delve into like how you came to
+
+303
+00:10:30,880 --> 00:10:33,279
+love technical skills and and so this is
+
+304
+00:10:33,279 --> 00:10:34,959
+the autobiographical portion of the
+
+305
+00:10:34,959 --> 00:10:37,519
+podcast. Let's quickly recap the last 43
+
+306
+00:10:37,519 --> 00:10:38,640
+years of your life if you're cool with
+
+307
+00:10:38,640 --> 00:10:40,880
+me telling you. I'm 44, you're 43,
+
+308
+00:10:40,880 --> 00:10:43,600
+you're like right behind me. 1980 1980
+
+309
+00:10:43,600 --> 00:10:47,360
+1981 81. Right on. Yep. Uh so maybe you
+
+310
+00:10:47,360 --> 00:10:49,680
+can tell us a little bit about like your
+
+311
+00:10:49,680 --> 00:10:52,320
+childhood and how you fell in love with
+
+312
+00:10:52,320 --> 00:10:54,640
+computers. Yeah, sure. So, I had an
+
+313
+00:10:54,640 --> 00:10:57,519
+uncle who was big into computers and I
+
+314
+00:10:57,519 --> 00:10:58,959
+would always, you know, go over to his
+
+315
+00:10:58,959 --> 00:11:00,959
+house, have sleepovers and all that. And
+
+316
+00:11:00,959 --> 00:11:02,800
+he would, you know, show me stuff on his
+
+317
+00:11:02,800 --> 00:11:04,640
+computer. I'd play with his computer and
+
+318
+00:11:04,640 --> 00:11:06,880
+he finally bought me I got a it was a um
+
+319
+00:11:06,880 --> 00:11:09,760
+an IBM 286 clone or something was my
+
+320
+00:11:09,760 --> 00:11:12,000
+first computer I got. And I was the only
+
+321
+00:11:12,000 --> 00:11:13,600
+12-year-old I know of that was playing
+
+322
+00:11:13,600 --> 00:11:15,519
+around with MS DOS and and this kind of
+
+323
+00:11:15,519 --> 00:11:18,240
+stuff. But, um I just I don't know. I I
+
+324
+00:11:18,240 --> 00:11:19,920
+can't place what it is that that lit a
+
+325
+00:11:19,920 --> 00:11:21,600
+fire in me about it, but I just I've
+
+326
+00:11:21,600 --> 00:11:23,120
+just loved it ever since. and you know
+
+327
+00:11:23,120 --> 00:11:25,600
+got into programming in high school. Um
+
+328
+00:11:25,600 --> 00:11:27,440
+writing Qbasic code. I'm really dating
+
+329
+00:11:27,440 --> 00:11:30,279
+myself there but um you know and then
+
+330
+00:11:30,279 --> 00:11:32,720
+it's going to school for computer
+
+331
+00:11:32,720 --> 00:11:34,399
+science just seemed like the natural
+
+332
+00:11:34,399 --> 00:11:37,600
+next step for me. Um and I wasn't sure
+
+333
+00:11:37,600 --> 00:11:38,880
+it you know it was for for a while I
+
+334
+00:11:38,880 --> 00:11:39,760
+wasn't sure if I wanted to do
+
+335
+00:11:39,760 --> 00:11:41,760
+programming. I was more of had more of
+
+336
+00:11:41,760 --> 00:11:44,320
+an interest in IT type stuff. Um, but
+
+337
+00:11:44,320 --> 00:11:46,079
+once I got to my first first year
+
+338
+00:11:46,079 --> 00:11:47,519
+computer science class, I was like, "Oh,
+
+339
+00:11:47,519 --> 00:11:49,360
+this is so cool." Writing code and
+
+340
+00:11:49,360 --> 00:11:51,680
+building stuff is just that just it
+
+341
+00:11:51,680 --> 00:11:53,600
+hooked me, you know. So, um, yeah. Tell
+
+342
+00:11:53,600 --> 00:11:54,959
+me a little bit more about your uncle.
+
+343
+00:11:54,959 --> 00:11:57,680
+Like, what what was uh his role in your
+
+344
+00:11:57,680 --> 00:11:58,800
+like were you hanging out with him
+
+345
+00:11:58,800 --> 00:12:00,240
+regularly? Was he in the the Boston
+
+346
+00:12:00,240 --> 00:12:02,480
+area? Yeah. Yeah. Yeah. He was he he was
+
+347
+00:12:02,480 --> 00:12:04,320
+local. Um, you know, he he they didn't
+
+348
+00:12:04,320 --> 00:12:05,920
+have any kids of their own, so that my
+
+349
+00:12:05,920 --> 00:12:07,600
+my brother and sister and I were always
+
+350
+00:12:07,600 --> 00:12:09,839
+hanging out with them. Um, you know,
+
+351
+00:12:09,839 --> 00:12:12,000
+giving my parents a break. But uh yeah,
+
+352
+00:12:12,000 --> 00:12:13,160
+he
+
+353
+00:12:13,160 --> 00:12:16,240
+um I I think he worked in IT an IT
+
+354
+00:12:16,240 --> 00:12:18,240
+related role um at the time, but he was
+
+355
+00:12:18,240 --> 00:12:19,680
+he had all kinds of technical stuff at
+
+356
+00:12:19,680 --> 00:12:22,560
+his house. So he was like a pretty big
+
+357
+00:12:22,560 --> 00:12:24,240
+force like just having kind Would you
+
+358
+00:12:24,240 --> 00:12:25,600
+say he's like kind of a role model of
+
+359
+00:12:25,600 --> 00:12:26,720
+yours when you were growing up? I would
+
+360
+00:12:26,720 --> 00:12:28,079
+say. Yeah, definitely. That's that's
+
+361
+00:12:28,079 --> 00:12:29,839
+what shaped me into my interest in
+
+362
+00:12:29,839 --> 00:12:31,360
+computers and technology that I have
+
+363
+00:12:31,360 --> 00:12:33,839
+today. Yeah. Well, may everybody have a
+
+364
+00:12:33,839 --> 00:12:35,920
+cool uncle like you did. That's right.
+
+365
+00:12:35,920 --> 00:12:37,600
+Yeah. Or maybe you can be that cool
+
+366
+00:12:37,600 --> 00:12:40,240
+uncle if you're listening to this for
+
+367
+00:12:40,240 --> 00:12:42,639
+some of your nieces and nephews.
+
+368
+00:12:42,639 --> 00:12:44,399
+Yeah, I've got one of each. Yeah.
+
+369
+00:12:44,399 --> 00:12:45,839
+Awesome. And and you've got a son as
+
+370
+00:12:45,839 --> 00:12:48,000
+well. Uh six years old. Six. Yep. Yeah.
+
+371
+00:12:48,000 --> 00:12:51,440
+Very cool. So, um let's talk about like
+
+372
+00:12:51,440 --> 00:12:53,839
+AI. Uh that is the big thing that
+
+373
+00:12:53,839 --> 00:12:55,519
+everybody is concerned about the the
+
+374
+00:12:55,519 --> 00:12:59,360
+topic to Jour and it is changing
+
+375
+00:12:59,360 --> 00:13:00,959
+software development a little bit, but
+
+376
+00:13:00,959 --> 00:13:03,040
+it may be changing software development
+
+377
+00:13:03,040 --> 00:13:05,440
+a lot going forward. A lot of that is
+
+378
+00:13:05,440 --> 00:13:07,360
+still to be determined and a lot of that
+
+379
+00:13:07,360 --> 00:13:10,279
+is kind of in the eye of the beholder.
+
+380
+00:13:10,279 --> 00:13:14,079
+Um what is your perspective on AI and uh
+
+381
+00:13:14,079 --> 00:13:16,800
+how it's impacting software development?
+
+382
+00:13:16,800 --> 00:13:18,240
+Well, I think it's it's absolutely
+
+383
+00:13:18,240 --> 00:13:20,760
+changing things a lot. I think that
+
+384
+00:13:20,760 --> 00:13:24,720
+um you know the just like coding skills
+
+385
+00:13:24,720 --> 00:13:26,000
+on their own I think will probably
+
+386
+00:13:26,000 --> 00:13:29,480
+become less valuable um as AI become
+
+387
+00:13:29,480 --> 00:13:32,639
+more better at at writing you know the
+
+388
+00:13:32,639 --> 00:13:34,240
+code on their own. I think you know the
+
+389
+00:13:34,240 --> 00:13:36,720
+fundamentals um architecture type skills
+
+390
+00:13:36,720 --> 00:13:39,040
+you know data structure algorithm type
+
+391
+00:13:39,040 --> 00:13:40,800
+things you know hate to say the kind of
+
+392
+00:13:40,800 --> 00:13:42,800
+things you learn in the more formal CS
+
+393
+00:13:42,800 --> 00:13:45,760
+type education um I think are going to
+
+394
+00:13:45,760 --> 00:13:48,240
+be more important as the kind of menial
+
+395
+00:13:48,240 --> 00:13:51,600
+coding becomes replaced by by AIS and AI
+
+396
+00:13:51,600 --> 00:13:54,639
+agents and that kind of stuff.
+
+397
+00:13:54,639 --> 00:13:56,480
+Yeah. So, let's talk let's go. One of
+
+398
+00:13:56,480 --> 00:13:58,639
+your recent uh tweets and I'm I'm going
+
+399
+00:13:58,639 --> 00:14:00,240
+to quote it directly because I think
+
+400
+00:14:00,240 --> 00:14:03,279
+it's it's important is uh you said CS
+
+401
+00:14:03,279 --> 00:14:05,360
+degrees are going to be seen as more
+
+402
+00:14:05,360 --> 00:14:08,399
+valuable again. Was there a period when
+
+403
+00:14:08,399 --> 00:14:10,320
+they were kind of denatured or or
+
+404
+00:14:10,320 --> 00:14:13,199
+debased a little bit uh and employers
+
+405
+00:14:13,199 --> 00:14:15,560
+were like less interested in CS
+
+406
+00:14:15,560 --> 00:14:17,920
+fundamentals? I think so. I think you
+
+407
+00:14:17,920 --> 00:14:19,519
+know for a while you know the the
+
+408
+00:14:19,519 --> 00:14:21,399
+self-taught
+
+409
+00:14:21,399 --> 00:14:24,160
+um movement if you want to call it that
+
+410
+00:14:24,160 --> 00:14:25,760
+I think became really big. You know we
+
+411
+00:14:25,760 --> 00:14:27,680
+saw boot camps come up real big a lot of
+
+412
+00:14:27,680 --> 00:14:29,360
+you know awesome resources like free
+
+413
+00:14:29,360 --> 00:14:31,120
+code camp where anybody could just go
+
+414
+00:14:31,120 --> 00:14:33,680
+and and learn you know teach themselves.
+
+415
+00:14:33,680 --> 00:14:35,920
+Um so I think the CS degree maybe wasn't
+
+416
+00:14:35,920 --> 00:14:38,839
+less valuable but it wasn't a mustave
+
+417
+00:14:38,839 --> 00:14:41,199
+anymore. Um you know and I think a lot
+
+418
+00:14:41,199 --> 00:14:42,560
+of I think a lot of companies felt that
+
+419
+00:14:42,560 --> 00:14:43,920
+way because I mean I've worked with very
+
+420
+00:14:43,920 --> 00:14:45,279
+talented people who don't have CS
+
+421
+00:14:45,279 --> 00:14:47,920
+degrees. So, it's not the only path to
+
+422
+00:14:47,920 --> 00:14:51,440
+success. Um, but I I do think that, like
+
+423
+00:14:51,440 --> 00:14:53,519
+I said, as AI is writing more of our
+
+424
+00:14:53,519 --> 00:14:56,079
+daily code for us, I think knowing some
+
+425
+00:14:56,079 --> 00:14:58,959
+of those larger skills is going to make
+
+426
+00:14:58,959 --> 00:15:00,800
+you more attractive. I think, yeah,
+
+427
+00:15:00,800 --> 00:15:02,720
+let's say hypothetically you had, you
+
+428
+00:15:02,720 --> 00:15:04,079
+know, a niece or a nephew. You mentioned
+
+429
+00:15:04,079 --> 00:15:06,639
+you had one of each. Uh that that wanted
+
+430
+00:15:06,639 --> 00:15:08,079
+to go to school and wanted to get like a
+
+431
+00:15:08,079 --> 00:15:12,000
+stable job uh at the end of it and was
+
+432
+00:15:12,000 --> 00:15:14,000
+kind of like looking at you know getting
+
+433
+00:15:14,000 --> 00:15:16,160
+like a business degree or like you know
+
+434
+00:15:16,160 --> 00:15:18,160
+liberal arts degree or a you know a
+
+435
+00:15:18,160 --> 00:15:19,600
+computer science degree or like
+
+436
+00:15:19,600 --> 00:15:21,199
+electrical engineering like like how
+
+437
+00:15:21,199 --> 00:15:22,639
+would you advise them based on your
+
+438
+00:15:22,639 --> 00:15:26,240
+experience and your current feel of
+
+439
+00:15:26,240 --> 00:15:28,079
+where things are going? Like that's a
+
+440
+00:15:28,079 --> 00:15:30,000
+very good question. Um, I'd have to
+
+441
+00:15:30,000 --> 00:15:31,839
+think about it, but I don't know now if
+
+442
+00:15:31,839 --> 00:15:34,639
+I would if I would recommend going on
+
+443
+00:15:34,639 --> 00:15:36,480
+this on a, you know, software
+
+444
+00:15:36,480 --> 00:15:39,040
+development path for at least for a CS
+
+445
+00:15:39,040 --> 00:15:40,720
+degree education because I mean, I don't
+
+446
+00:15:40,720 --> 00:15:42,240
+know. It might replace all of us
+
+447
+00:15:42,240 --> 00:15:44,079
+someday, you know. So, I don't know how
+
+448
+00:15:44,079 --> 00:15:45,839
+viable of a career path it will remain,
+
+449
+00:15:45,839 --> 00:15:48,800
+you know. Um, I'm hoping it'll stay stay
+
+450
+00:15:48,800 --> 00:15:50,800
+that way, you know, for for my own
+
+451
+00:15:50,800 --> 00:15:52,880
+reasons, too, because I always I always
+
+452
+00:15:52,880 --> 00:15:54,240
+joke I say I'm not good at anything
+
+453
+00:15:54,240 --> 00:15:56,880
+else. It's it's it's programming or or
+
+454
+00:15:56,880 --> 00:15:59,519
+that's it. So yeah, that's that's that's
+
+455
+00:15:59,519 --> 00:16:01,519
+my hope. But um I mean even my son, I
+
+456
+00:16:01,519 --> 00:16:02,560
+was always like, "Oh, I'm going to get
+
+457
+00:16:02,560 --> 00:16:04,880
+him into coding at an early age." And um
+
+458
+00:16:04,880 --> 00:16:06,800
+now I'm not so sure. Although they are
+
+459
+00:16:06,800 --> 00:16:08,160
+doing some coding related things in his
+
+460
+00:16:08,160 --> 00:16:09,600
+kindergarten class, which blows my mind
+
+461
+00:16:09,600 --> 00:16:11,600
+that they're starting so early. Yeah.
+
+462
+00:16:11,600 --> 00:16:15,680
+Well, like what are some aspects of, you
+
+463
+00:16:15,680 --> 00:16:16,959
+know, software develop or like really
+
+464
+00:16:16,959 --> 00:16:20,000
+the the modern economy at large that you
+
+465
+00:16:20,000 --> 00:16:22,800
+understand it that are like less likely
+
+466
+00:16:22,800 --> 00:16:24,480
+to be automated based on your
+
+467
+00:16:24,480 --> 00:16:27,600
+perspective on AI tools? Um, I think the
+
+468
+00:16:27,600 --> 00:16:29,040
+trades for, you know, it's be a long
+
+469
+00:16:29,040 --> 00:16:30,880
+time before you have an AI electrician.
+
+470
+00:16:30,880 --> 00:16:33,040
+You know, I I I would hope. Um, you
+
+471
+00:16:33,040 --> 00:16:35,000
+know, I think things that that have a
+
+472
+00:16:35,000 --> 00:16:37,360
+more human touch. I think things like,
+
+473
+00:16:37,360 --> 00:16:39,120
+you know, I'd be really worried if I was
+
+474
+00:16:39,120 --> 00:16:40,880
+a graphic designer. Um, I'm a little
+
+475
+00:16:40,880 --> 00:16:43,759
+worried as a writer, you know, um, I
+
+476
+00:16:43,759 --> 00:16:47,199
+think those kinds of um, paths are going
+
+477
+00:16:47,199 --> 00:16:49,040
+to be more at risk, but I think, you
+
+478
+00:16:49,040 --> 00:16:51,440
+know, a car mechanic, as an electrician,
+
+479
+00:16:51,440 --> 00:16:53,800
+that kind of stuff. And I think you know
+
+480
+00:16:53,800 --> 00:16:56,399
+more business type roles I think will
+
+481
+00:16:56,399 --> 00:16:58,560
+still be valuable um at least for a
+
+482
+00:16:58,560 --> 00:17:00,240
+while. Who like who knows what's going
+
+483
+00:17:00,240 --> 00:17:02,480
+to happen right? You know I just claude
+
+484
+00:17:02,480 --> 00:17:05,120
+4.0 just came out and it's supposedly
+
+485
+00:17:05,120 --> 00:17:06,880
+huge and revolutionary and so like who
+
+486
+00:17:06,880 --> 00:17:08,880
+knows it changes dayto-day you know can
+
+487
+00:17:08,880 --> 00:17:11,919
+only plan from what we know. How much of
+
+488
+00:17:11,919 --> 00:17:14,000
+this do you think might be just like the
+
+489
+00:17:14,000 --> 00:17:16,160
+marketing hype around companies wanting
+
+490
+00:17:16,160 --> 00:17:18,240
+very much to get these developers off
+
+491
+00:17:18,240 --> 00:17:19,520
+their balance sheets because developers
+
+492
+00:17:19,520 --> 00:17:22,160
+are very expensive? And how much of it
+
+493
+00:17:22,160 --> 00:17:23,679
+how much of it do you think is actual
+
+494
+00:17:23,679 --> 00:17:25,839
+like how much is stake and how much is
+
+495
+00:17:25,839 --> 00:17:28,960
+sizzle? Yeah, I mean there's definitely
+
+496
+00:17:28,960 --> 00:17:30,320
+there's definitely some of that. And I
+
+497
+00:17:30,320 --> 00:17:32,160
+think that if if companies start
+
+498
+00:17:32,160 --> 00:17:34,080
+replacing software engineers wholesale
+
+499
+00:17:34,080 --> 00:17:35,360
+with AI, there's going to be a lot of
+
+500
+00:17:35,360 --> 00:17:36,799
+mess to clean up and then they're going
+
+501
+00:17:36,799 --> 00:17:38,000
+to hire us all back and we're going to
+
+502
+00:17:38,000 --> 00:17:39,760
+make great consulting rates, you know,
+
+503
+00:17:39,760 --> 00:17:41,840
+cleaning up all the vibe coding cleanup,
+
+504
+00:17:41,840 --> 00:17:44,720
+but um I I I think there is there's
+
+505
+00:17:44,720 --> 00:17:48,960
+definitely still some of it there. Yeah.
+
+506
+00:17:48,960 --> 00:17:50,400
+And so that sounds like a pretty
+
+507
+00:17:50,400 --> 00:17:54,720
+balanced take. um when you like do you
+
+508
+00:17:54,720 --> 00:17:56,320
+have you've been in the industry for 21
+
+509
+00:17:56,320 --> 00:17:58,080
+years so like there was this big push
+
+510
+00:17:58,080 --> 00:18:00,080
+like offshore things and like let's move
+
+511
+00:18:00,080 --> 00:18:01,760
+everything over to India for example and
+
+512
+00:18:01,760 --> 00:18:04,080
+I've talked with like I have a very high
+
+513
+00:18:04,080 --> 00:18:06,720
+opinion of Indian engineers but
+
+514
+00:18:06,720 --> 00:18:08,480
+fundamentally there are a lot of
+
+515
+00:18:08,480 --> 00:18:10,240
+cultural cross-cultural communication
+
+516
+00:18:10,240 --> 00:18:11,919
+issues there's a lot of coordination
+
+517
+00:18:11,919 --> 00:18:12,960
+we're working with people in a
+
+518
+00:18:12,960 --> 00:18:15,039
+completely different culture uh like
+
+519
+00:18:15,039 --> 00:18:17,679
+halfway around the world like how much
+
+520
+00:18:17,679 --> 00:18:19,919
+would you compare the fervor this is
+
+521
+00:18:19,919 --> 00:18:21,520
+maybe a loaded question the fervor
+
+522
+00:18:21,520 --> 00:18:23,679
+around replacing devs with dev and data
+
+523
+00:18:23,679 --> 00:18:26,320
+AI or like uh Nvidia just offering a
+
+524
+00:18:26,320 --> 00:18:27,919
+developer as a service for $1,000
+
+525
+00:18:27,919 --> 00:18:30,080
+instead of like the you know5,000
+
+526
+00:18:30,080 --> 00:18:32,080
+$10,000 you'd be paying to an engineer
+
+527
+00:18:32,080 --> 00:18:35,280
+like how much of that is just wishful
+
+528
+00:18:35,280 --> 00:18:37,760
+thinking on their part and how much of
+
+529
+00:18:37,760 --> 00:18:41,919
+it do you think is actual like this
+
+530
+00:18:41,919 --> 00:18:44,080
+could actually happen with with current
+
+531
+00:18:44,080 --> 00:18:46,720
+capabilities let's not assume that AI is
+
+532
+00:18:46,720 --> 00:18:48,559
+going to geometrically continue to
+
+533
+00:18:48,559 --> 00:18:50,320
+increase everybody wants to believe that
+
+534
+00:18:50,320 --> 00:18:51,760
+but like there we may be approaching
+
+535
+00:18:51,760 --> 00:18:53,679
+limits. We don't know uh we don't know
+
+536
+00:18:53,679 --> 00:18:55,039
+whether there are step changes around
+
+537
+00:18:55,039 --> 00:18:58,320
+the corner or whether like this is about
+
+538
+00:18:58,320 --> 00:19:00,480
+as good like we we may have kind of
+
+539
+00:19:00,480 --> 00:19:02,960
+reached the you know like 80% of
+
+540
+00:19:02,960 --> 00:19:04,640
+goodness and then it's just like
+
+541
+00:19:04,640 --> 00:19:07,120
+incremental gains from here on out um
+
+542
+00:19:07,120 --> 00:19:09,360
+right for until like the next big
+
+543
+00:19:09,360 --> 00:19:11,280
+breakthrough and LMS were a big
+
+544
+00:19:11,280 --> 00:19:12,559
+breakthrough. It was a big discovery
+
+545
+00:19:12,559 --> 00:19:14,080
+that if you just put enough data in
+
+546
+00:19:14,080 --> 00:19:16,400
+there you can you know get really good
+
+547
+00:19:16,400 --> 00:19:18,320
+generative AI output and stuff like
+
+548
+00:19:18,320 --> 00:19:20,400
+that. I consider that to be kind of like
+
+549
+00:19:20,400 --> 00:19:22,960
+a discovery uh rather than like some
+
+550
+00:19:22,960 --> 00:19:25,120
+particular invention because you know
+
+551
+00:19:25,120 --> 00:19:27,200
+Chinese hedge funds are reproducing
+
+552
+00:19:27,200 --> 00:19:28,880
+comparable quality for like a pretty
+
+553
+00:19:28,880 --> 00:19:32,559
+tiny budget uh you know uh so so it may
+
+554
+00:19:32,559 --> 00:19:34,160
+not be this big proprietary technology
+
+555
+00:19:34,160 --> 00:19:36,880
+but LM may just be like you know one of
+
+556
+00:19:36,880 --> 00:19:39,280
+those things where everybody has like a
+
+557
+00:19:39,280 --> 00:19:40,880
+spreadsheet and it's not that profound
+
+558
+00:19:40,880 --> 00:19:43,440
+of a thing to write your own spreadsheet
+
+559
+00:19:43,440 --> 00:19:45,120
+uh it's one of the free co-amp exercises
+
+560
+00:19:45,120 --> 00:19:46,559
+in functional programming your own
+
+561
+00:19:46,559 --> 00:19:48,320
+spreadsheet right or create your own TW
+
+562
+00:19:48,320 --> 00:19:50,000
+Twitter, right? Twitter is not some big
+
+563
+00:19:50,000 --> 00:19:51,760
+thing. It's just like the the discovery
+
+564
+00:19:51,760 --> 00:19:53,200
+that you could get like a social network
+
+565
+00:19:53,200 --> 00:19:55,440
+in them to be useful. Uh so so I
+
+566
+00:19:55,440 --> 00:19:57,600
+consider AI or like LLM specifically to
+
+567
+00:19:57,600 --> 00:19:59,440
+be a discovery more than an invention.
+
+568
+00:19:59,440 --> 00:20:02,720
+Um but there are vested interests, you
+
+569
+00:20:02,720 --> 00:20:04,440
+know, these companies that have
+
+570
+00:20:04,440 --> 00:20:07,039
+multi-billion dollar uh market
+
+571
+00:20:07,039 --> 00:20:09,520
+capitalizations and stuff like that. And
+
+572
+00:20:09,520 --> 00:20:11,919
+so I guess what I'm trying to say very
+
+573
+00:20:11,919 --> 00:20:14,080
+long wind up for the question given
+
+574
+00:20:14,080 --> 00:20:15,760
+current
+
+575
+00:20:15,760 --> 00:20:18,000
+uh you know abilities of these systems
+
+576
+00:20:18,000 --> 00:20:19,760
+that you understand them assuming that
+
+577
+00:20:19,760 --> 00:20:22,240
+there's not just some crazy growth in
+
+578
+00:20:22,240 --> 00:20:23,600
+capability that's right around the
+
+579
+00:20:23,600 --> 00:20:26,000
+corner. Um but like if we just had if
+
+580
+00:20:26,000 --> 00:20:27,919
+everything was frozen in time how much
+
+581
+00:20:27,919 --> 00:20:29,600
+do you think it would gradually come to
+
+582
+00:20:29,600 --> 00:20:31,840
+impact the industry? Because nothing
+
+583
+00:20:31,840 --> 00:20:33,600
+happens instantaneously. it takes a
+
+584
+00:20:33,600 --> 00:20:35,760
+while for things to get dispersed and
+
+585
+00:20:35,760 --> 00:20:37,760
+for you know the small business down the
+
+586
+00:20:37,760 --> 00:20:40,559
+road to like adopt uh you know different
+
+587
+00:20:40,559 --> 00:20:42,240
+tools and stuff like that. How much of
+
+588
+00:20:42,240 --> 00:20:43,840
+an impact do you think the current tools
+
+589
+00:20:43,840 --> 00:20:46,720
+would have on software development? I
+
+590
+00:20:46,720 --> 00:20:48,159
+think it'll it'll definitely have an
+
+591
+00:20:48,159 --> 00:20:50,480
+impact. Um you know it's not going to I
+
+592
+00:20:50,480 --> 00:20:52,240
+I'm not I'm not one of these believers
+
+593
+00:20:52,240 --> 00:20:53,600
+it's going to put us all out of a job in
+
+594
+00:20:53,600 --> 00:20:54,880
+12 months. You know I don't think that's
+
+595
+00:20:54,880 --> 00:20:58,000
+going to happen. Um the human aspect is
+
+596
+00:20:58,000 --> 00:21:00,159
+still very important I think but of
+
+597
+00:21:00,159 --> 00:21:02,000
+course it is going to you know companies
+
+598
+00:21:02,000 --> 00:21:04,480
+will probably not need to employ as many
+
+599
+00:21:04,480 --> 00:21:06,400
+engineers you know because of the the
+
+600
+00:21:06,400 --> 00:21:07,919
+productivity gains that the ones that
+
+601
+00:21:07,919 --> 00:21:11,360
+are left get from from AI tools. So you
+
+602
+00:21:11,360 --> 00:21:14,640
+know the way things like you said the
+
+603
+00:21:14,640 --> 00:21:16,400
+way things are today I think there'll
+
+604
+00:21:16,400 --> 00:21:17,919
+definitely be an impact but it's not
+
+605
+00:21:17,919 --> 00:21:19,080
+it's not over
+
+606
+00:21:19,080 --> 00:21:22,960
+yet I don't think. Okay. So when you
+
+607
+00:21:22,960 --> 00:21:24,159
+said that like you wouldn't necessarily
+
+608
+00:21:24,159 --> 00:21:25,919
+advise your your nephews and nieces to
+
+609
+00:21:25,919 --> 00:21:28,400
+go study computer
+
+610
+00:21:28,400 --> 00:21:30,320
+uh related fields like computer science
+
+611
+00:21:30,320 --> 00:21:33,200
+or software engineering.
+
+612
+00:21:33,200 --> 00:21:35,360
+How do you feel about your own career?
+
+613
+00:21:35,360 --> 00:21:37,679
+Because you're pretty young. I'm 43. You
+
+614
+00:21:37,679 --> 00:21:39,120
+think you're going to be working 20
+
+615
+00:21:39,120 --> 00:21:40,880
+years from now, 25 years from now? I
+
+616
+00:21:40,880 --> 00:21:43,280
+really hope I really hope so. Um you
+
+617
+00:21:43,280 --> 00:21:44,480
+know, because again, like I said, I
+
+618
+00:21:44,480 --> 00:21:47,200
+don't know what else I would do. Um you
+
+619
+00:21:47,200 --> 00:21:48,640
+know, it's something I think about a
+
+620
+00:21:48,640 --> 00:21:50,240
+lot. gives me some anxiety to think
+
+621
+00:21:50,240 --> 00:21:51,840
+about. So, I try not to dwell on it too
+
+622
+00:21:51,840 --> 00:21:54,240
+much. I try to just try to stay as
+
+623
+00:21:54,240 --> 00:21:56,000
+relevant as I can for as long as I can
+
+624
+00:21:56,000 --> 00:21:57,679
+and and hope I have enough save for
+
+625
+00:21:57,679 --> 00:21:59,520
+retirement when machines take over.
+
+626
+00:21:59,520 --> 00:22:02,720
+Yeah. Uh well, let's talk about computer
+
+627
+00:22:02,720 --> 00:22:03,840
+science and the things that you've
+
+628
+00:22:03,840 --> 00:22:06,000
+learned and the things that you think
+
+629
+00:22:06,000 --> 00:22:07,840
+were really helpful about your
+
+630
+00:22:07,840 --> 00:22:09,200
+undergraduate degree. And we could talk
+
+631
+00:22:09,200 --> 00:22:10,559
+about your college experience. You went
+
+632
+00:22:10,559 --> 00:22:13,679
+to a public university. Uh it's not like
+
+633
+00:22:13,679 --> 00:22:16,159
+a super selective fancy pants
+
+634
+00:22:16,159 --> 00:22:18,159
+university. It's just like where a lot
+
+635
+00:22:18,159 --> 00:22:20,080
+of people who want to get like a an
+
+636
+00:22:20,080 --> 00:22:21,600
+engineering degree and not go super
+
+637
+00:22:21,600 --> 00:22:24,320
+duper into debt go. Right. Right. Uh
+
+638
+00:22:24,320 --> 00:22:28,159
+University of Massachusetts at Lel.
+
+639
+00:22:28,159 --> 00:22:31,520
+Okay. Yeah. And uh you were able to get
+
+640
+00:22:31,520 --> 00:22:34,159
+through your degree. Uh you my
+
+641
+00:22:34,159 --> 00:22:35,039
+understanding is you got some
+
+642
+00:22:35,039 --> 00:22:36,480
+scholarships and and you just took out
+
+643
+00:22:36,480 --> 00:22:37,919
+student loans and you you walked out
+
+644
+00:22:37,919 --> 00:22:41,520
+with like around 20k in debt. Yeah. that
+
+645
+00:22:41,520 --> 00:22:43,760
+was it was pretty manageable and um you
+
+646
+00:22:43,760 --> 00:22:45,440
+know I I I paid off you know just the
+
+647
+00:22:45,440 --> 00:22:46,720
+monthly payments for a while and then
+
+648
+00:22:46,720 --> 00:22:48,559
+eventually I just decided you know what
+
+649
+00:22:48,559 --> 00:22:50,080
+let's just get rid of this debt and I
+
+650
+00:22:50,080 --> 00:22:51,360
+just you know I was fortunate enough to
+
+651
+00:22:51,360 --> 00:22:52,799
+be able to pay off the student loan debt
+
+652
+00:22:52,799 --> 00:22:55,200
+and have that be gone that's you know
+
+653
+00:22:55,200 --> 00:22:56,960
+some people are saddled with a lot of
+
+654
+00:22:56,960 --> 00:22:59,120
+debt it's not really an option um which
+
+655
+00:22:59,120 --> 00:23:02,480
+is which is it's tough but um yeah what
+
+656
+00:23:02,480 --> 00:23:04,480
+what did you learn during that four
+
+657
+00:23:04,480 --> 00:23:09,120
+years that you were at UMass LOL that uh
+
+658
+00:23:09,120 --> 00:23:11,440
+you use the most in your dayto today
+
+659
+00:23:11,440 --> 00:23:14,880
+work as a as a software engineer. So the
+
+660
+00:23:14,880 --> 00:23:16,799
+most memorable courses and and things
+
+661
+00:23:16,799 --> 00:23:19,039
+that I did it was it was it was a two
+
+662
+00:23:19,039 --> 00:23:22,880
+semester sequence all on um UI stuff you
+
+663
+00:23:22,880 --> 00:23:25,120
+know back then it was Java applets and
+
+664
+00:23:25,120 --> 00:23:27,440
+things I'm dating myself again but it
+
+665
+00:23:27,440 --> 00:23:29,360
+just it really lit a fire in me got me
+
+666
+00:23:29,360 --> 00:23:30,559
+really excited about front-end
+
+667
+00:23:30,559 --> 00:23:32,320
+development user interfaces human
+
+668
+00:23:32,320 --> 00:23:34,880
+factors and that stuck with me to this
+
+669
+00:23:34,880 --> 00:23:38,880
+day. Um you know that was the other than
+
+670
+00:23:38,880 --> 00:23:40,240
+you know of course the fundamentals you
+
+671
+00:23:40,240 --> 00:23:42,240
+know the you know algorithms and graph
+
+672
+00:23:42,240 --> 00:23:44,640
+traversal things which I have used here
+
+673
+00:23:44,640 --> 00:23:46,480
+and there over the years um you know
+
+674
+00:23:46,480 --> 00:23:48,159
+it's not all you know you always say
+
+675
+00:23:48,159 --> 00:23:49,520
+when am I ever going to use this but you
+
+676
+00:23:49,520 --> 00:23:52,080
+you use you use a good amount of it and
+
+677
+00:23:52,080 --> 00:23:54,200
+I think even if you don't use some of it
+
+678
+00:23:54,200 --> 00:23:56,720
+directly you still have the background
+
+679
+00:23:56,720 --> 00:23:58,640
+and might spark some ideas you might
+
+680
+00:23:58,640 --> 00:24:00,240
+think of an algorithm that's sort of
+
+681
+00:24:00,240 --> 00:24:02,159
+like an algorithm you learned about back
+
+682
+00:24:02,159 --> 00:24:03,600
+in the day you know those kinds of
+
+683
+00:24:03,600 --> 00:24:05,520
+things I think make it valuable
+
+684
+00:24:05,520 --> 00:24:09,200
+Yeah. Just having like kind of like this
+
+685
+00:24:09,200 --> 00:24:11,440
+associative network in your head of like
+
+686
+00:24:11,440 --> 00:24:13,919
+sure how computers work fundamentally
+
+687
+00:24:13,919 --> 00:24:16,320
+allows you to draw like analogies and
+
+688
+00:24:16,320 --> 00:24:18,480
+make kind of inductive leaps and try
+
+689
+00:24:18,480 --> 00:24:19,520
+things that you wouldn't necessarily
+
+690
+00:24:19,520 --> 00:24:21,760
+think to try if you had just gone to a
+
+691
+00:24:21,760 --> 00:24:23,760
+pure technical program where they're go
+
+692
+00:24:23,760 --> 00:24:25,600
+like like you know the 12-month boot
+
+693
+00:24:25,600 --> 00:24:27,919
+camp or 12-week boot camps uh that like
+
+694
+00:24:27,919 --> 00:24:29,440
+all the Wall Street guys would go to
+
+695
+00:24:29,440 --> 00:24:31,360
+like I was but this is true. This is
+
+696
+00:24:31,360 --> 00:24:32,880
+actually who was going to boot camps who
+
+697
+00:24:32,880 --> 00:24:34,000
+was going to boot camps and getting
+
+698
+00:24:34,000 --> 00:24:35,760
+jobs. It was people from Wall Street who
+
+699
+00:24:35,760 --> 00:24:37,520
+were like, "Hey, I can make even more as
+
+700
+00:24:37,520 --> 00:24:39,440
+a software engineer and it's less risky
+
+701
+00:24:39,440 --> 00:24:42,159
+than working at this bank and uh so I'm
+
+702
+00:24:42,159 --> 00:24:43,200
+going to, you know, pay a bunch of
+
+703
+00:24:43,200 --> 00:24:44,720
+money. I'm going to pay 20K. I'm going
+
+704
+00:24:44,720 --> 00:24:46,960
+to go through Hack Reactor, which is one
+
+705
+00:24:46,960 --> 00:24:49,919
+of the many now defunct uh programs and
+
+706
+00:24:49,919 --> 00:24:52,159
+I'm going to just go get a job at like
+
+707
+00:24:52,159 --> 00:24:54,400
+Uber or something afterward." And and
+
+708
+00:24:54,400 --> 00:24:55,440
+there were people that were able to do
+
+709
+00:24:55,440 --> 00:24:57,279
+that, but most of them already had like,
+
+710
+00:24:57,279 --> 00:24:58,960
+you know, college degrees and tons of
+
+711
+00:24:58,960 --> 00:25:00,159
+work experience and stuff like that, but
+
+712
+00:25:00,159 --> 00:25:02,240
+they were just learning kind of like the
+
+713
+00:25:02,240 --> 00:25:04,159
+I I would say like the the tip top of
+
+714
+00:25:04,159 --> 00:25:06,159
+the iceberg in terms of the skills that
+
+715
+00:25:06,159 --> 00:25:07,840
+you actually need to work as a dev and
+
+716
+00:25:07,840 --> 00:25:08,960
+they were just kind of like filling in
+
+717
+00:25:08,960 --> 00:25:11,440
+the blanks, I guess, on the job or um
+
+718
+00:25:11,440 --> 00:25:12,960
+maybe they just weren't doing a very
+
+719
+00:25:12,960 --> 00:25:14,080
+good job. I don't know because they
+
+720
+00:25:14,080 --> 00:25:15,600
+didn't have the CS degree. They didn't
+
+721
+00:25:15,600 --> 00:25:18,000
+have the fundamentals in in place. But
+
+722
+00:25:18,000 --> 00:25:19,360
+that was something you could do during
+
+723
+00:25:19,360 --> 00:25:22,679
+the boom times in, you know, 2010, 2012.
+
+724
+00:25:22,679 --> 00:25:25,120
+Um, and I'd argue you probably can't do
+
+725
+00:25:25,120 --> 00:25:26,320
+that now. You probably do need to build
+
+726
+00:25:26,320 --> 00:25:28,080
+those fundamentals. Yeah, I would say
+
+727
+00:25:28,080 --> 00:25:31,200
+so. Yeah. So, if somebody didn't have
+
+728
+00:25:31,200 --> 00:25:32,880
+the resources to go to a computer
+
+729
+00:25:32,880 --> 00:25:34,720
+science degree program or they just
+
+730
+00:25:34,720 --> 00:25:35,919
+didn't have time, they're a busy parent,
+
+731
+00:25:35,919 --> 00:25:38,559
+they're 40 years old, uh, and they still
+
+732
+00:25:38,559 --> 00:25:40,720
+want to work as a software engineer,
+
+733
+00:25:40,720 --> 00:25:42,320
+like how would you recommend they go
+
+734
+00:25:42,320 --> 00:25:43,520
+about doing this? Because you have
+
+735
+00:25:43,520 --> 00:25:45,200
+written several books about different
+
+736
+00:25:45,200 --> 00:25:47,360
+things like, you know, web API, CSS,
+
+737
+00:25:47,360 --> 00:25:49,279
+things like that. and you clearly know a
+
+738
+00:25:49,279 --> 00:25:52,240
+lot about like developer education like
+
+739
+00:25:52,240 --> 00:25:54,720
+how would you advise someone to go about
+
+740
+00:25:54,720 --> 00:25:56,159
+getting that kind of foundational
+
+741
+00:25:56,159 --> 00:25:57,679
+knowledge.
+
+742
+00:25:57,679 --> 00:25:59,440
+I think the most important first step is
+
+743
+00:25:59,440 --> 00:26:01,600
+to know your learning style. You know
+
+744
+00:26:01,600 --> 00:26:04,159
+books are great. I love books but some
+
+745
+00:26:04,159 --> 00:26:05,679
+people don't learn so well don't retain
+
+746
+00:26:05,679 --> 00:26:07,360
+so well from books. Other people learn
+
+747
+00:26:07,360 --> 00:26:10,080
+well from interactive tutorials or
+
+748
+00:26:10,080 --> 00:26:12,799
+videos or you know some people learn
+
+749
+00:26:12,799 --> 00:26:15,039
+well from all of it. Um, so I think
+
+750
+00:26:15,039 --> 00:26:17,120
+identifying your learning style is is
+
+751
+00:26:17,120 --> 00:26:20,000
+the most important to make sure that the
+
+752
+00:26:20,000 --> 00:26:21,760
+the things you learn are stick with
+
+753
+00:26:21,760 --> 00:26:24,159
+without you having to really force it
+
+754
+00:26:24,159 --> 00:26:27,360
+too hard, you know, if that makes sense.
+
+755
+00:26:27,360 --> 00:26:29,039
+Yeah. Have you identified your own
+
+756
+00:26:29,039 --> 00:26:31,840
+learning style? I find I do best with
+
+757
+00:26:31,840 --> 00:26:34,559
+videos and also reading.
+
+758
+00:26:34,559 --> 00:26:36,640
+Yeah. So like let's say hypothetically
+
+759
+00:26:36,640 --> 00:26:38,880
+your boss comes to you, they're like,
+
+760
+00:26:38,880 --> 00:26:43,679
+"Joe, we need you to learn Kubernetes.
+
+761
+00:26:43,679 --> 00:26:45,440
+something like that you don't know
+
+762
+00:26:45,440 --> 00:26:47,520
+anything about, right? Like like your
+
+763
+00:26:47,520 --> 00:26:50,080
+job depends on you knowing Kubernetes in
+
+764
+00:26:50,080 --> 00:26:52,640
+you know eight weeks from now. Yeah.
+
+765
+00:26:52,640 --> 00:26:54,080
+Walk us through how you would go about
+
+766
+00:26:54,080 --> 00:26:55,520
+like doing that based on all the other
+
+767
+00:26:55,520 --> 00:26:57,360
+things you've learned over the years. I
+
+768
+00:26:57,360 --> 00:26:59,120
+would probably start honestly by going
+
+769
+00:26:59,120 --> 00:27:01,279
+to like Udemy and looking for like a
+
+770
+00:27:01,279 --> 00:27:04,080
+Kubernetes course. Um I've had a lot of
+
+771
+00:27:04,080 --> 00:27:06,240
+good results with with courses on there.
+
+772
+00:27:06,240 --> 00:27:07,600
+You know there are some that are not so
+
+773
+00:27:07,600 --> 00:27:09,840
+good. Um but um there are some really
+
+774
+00:27:09,840 --> 00:27:11,279
+really good ones. Um, and then I would
+
+775
+00:27:11,279 --> 00:27:12,799
+probably find a good book on it as well
+
+776
+00:27:12,799 --> 00:27:15,039
+and kind of use one to support the
+
+777
+00:27:15,039 --> 00:27:17,760
+other, you know, like like, you know, I
+
+778
+00:27:17,760 --> 00:27:19,120
+watch a segment of the course and then
+
+779
+00:27:19,120 --> 00:27:20,559
+find part in the book that talks about
+
+780
+00:27:20,559 --> 00:27:23,760
+the same stuff and try to correlate it
+
+781
+00:27:23,760 --> 00:27:26,640
+together. Um, and and the most important
+
+782
+00:27:26,640 --> 00:27:28,120
+thing actually I didn't even mention,
+
+783
+00:27:28,120 --> 00:27:31,360
+but try to build something because you
+
+784
+00:27:31,360 --> 00:27:34,559
+can learn all you want, but if you don't
+
+785
+00:27:34,559 --> 00:27:36,400
+use it for anything, you're going to
+
+786
+00:27:36,400 --> 00:27:39,120
+forget it. I mean I to I've you know
+
+787
+00:27:39,120 --> 00:27:42,120
+totally honestly I've learned Python,
+
+788
+00:27:42,120 --> 00:27:46,400
+Ruby, PHP, Elixir. I've forgotten all of
+
+789
+00:27:46,400 --> 00:27:48,880
+it because I never use it. I'm redoing a
+
+790
+00:27:48,880 --> 00:27:51,120
+Python tutorial right now because I um I
+
+791
+00:27:51,120 --> 00:27:53,919
+forgot all all of it, you know. So I
+
+792
+00:27:53,919 --> 00:27:56,080
+think when you build stuff with what
+
+793
+00:27:56,080 --> 00:27:57,679
+you're learning, it really solidifies it
+
+794
+00:27:57,679 --> 00:27:59,120
+in another part of your brain and it
+
+795
+00:27:59,120 --> 00:28:01,279
+it's it sticks around for longer. For
+
+796
+00:28:01,279 --> 00:28:04,080
+sure. Absolutely. Yeah, I will second
+
+797
+00:28:04,080 --> 00:28:05,600
+that. And the free codeam core
+
+798
+00:28:05,600 --> 00:28:07,679
+curriculum is extremely project focused
+
+799
+00:28:07,679 --> 00:28:09,440
+because we want you to be like kind of
+
+800
+00:28:09,440 --> 00:28:11,440
+learning while you're building because I
+
+801
+00:28:11,440 --> 00:28:13,200
+strongly believe project-oriented
+
+802
+00:28:13,200 --> 00:28:15,840
+learning is like kind of probably the
+
+803
+00:28:15,840 --> 00:28:17,840
+most universal of learning styles. I
+
+804
+00:28:17,840 --> 00:28:19,919
+understand that some people prefer um
+
+805
+00:28:19,919 --> 00:28:22,080
+just you know reading a book. Uh but
+
+806
+00:28:22,080 --> 00:28:24,799
+like I I think just building something
+
+807
+00:28:24,799 --> 00:28:28,799
+the proof is kind of uh in the fact that
+
+808
+00:28:28,799 --> 00:28:31,760
+so many people I talk to uh emphasize
+
+809
+00:28:31,760 --> 00:28:35,760
+the role of actually building right so
+
+810
+00:28:35,760 --> 00:28:37,679
+you have built a lot of open source
+
+811
+00:28:37,679 --> 00:28:40,159
+projects over the years which is super
+
+812
+00:28:40,159 --> 00:28:41,760
+chill. thanks for your contributions to
+
+813
+00:28:41,760 --> 00:28:44,720
+open source. Uh and maybe you could talk
+
+814
+00:28:44,720 --> 00:28:47,760
+about like an open source project that
+
+815
+00:28:47,760 --> 00:28:50,000
+has been like successful for you and
+
+816
+00:28:50,000 --> 00:28:53,039
+your Sure. Yeah. So the the one that
+
+817
+00:28:53,039 --> 00:28:54,799
+comes to mind first is I I built this
+
+818
+00:28:54,799 --> 00:28:58,000
+emoji picker component. I wanted to
+
+819
+00:28:58,000 --> 00:28:59,520
+challenge myself to just build something
+
+820
+00:28:59,520 --> 00:29:01,120
+in plain JavaScript without using
+
+821
+00:29:01,120 --> 00:29:03,200
+frameworks or anything like that. And I
+
+822
+00:29:03,200 --> 00:29:04,960
+I don't really remember at the time an
+
+823
+00:29:04,960 --> 00:29:06,960
+emoji picker seemed like a cool idea. So
+
+824
+00:29:06,960 --> 00:29:09,360
+I I went with that and um I spent a lot
+
+825
+00:29:09,360 --> 00:29:11,520
+of time working on it and it was really
+
+826
+00:29:11,520 --> 00:29:12,960
+hard by the way. Building something
+
+827
+00:29:12,960 --> 00:29:15,039
+non-trivial in JavaScript without some
+
+828
+00:29:15,039 --> 00:29:16,640
+kind of framework or library is really
+
+829
+00:29:16,640 --> 00:29:19,440
+hard and I honestly kind of ended up
+
+830
+00:29:19,440 --> 00:29:21,440
+creating my own mini framework within
+
+831
+00:29:21,440 --> 00:29:25,039
+that to to make it doable. But it was I
+
+832
+00:29:25,039 --> 00:29:26,320
+don't know if I would say it was super
+
+833
+00:29:26,320 --> 00:29:28,480
+successful, but the the biggest claim to
+
+834
+00:29:28,480 --> 00:29:30,559
+fame I have for it is um Starbucks one
+
+835
+00:29:30,559 --> 00:29:33,360
+year they did a promotion some kind of
+
+836
+00:29:33,360 --> 00:29:35,120
+fall promotion around pumpkins and
+
+837
+00:29:35,120 --> 00:29:37,440
+pumpkin spice lattes and they had some I
+
+838
+00:29:37,440 --> 00:29:38,640
+don't remember it's been a while but it
+
+839
+00:29:38,640 --> 00:29:40,399
+was some kind of emoji scavenger hunt
+
+840
+00:29:40,399 --> 00:29:42,720
+type thing and they and someone someone
+
+841
+00:29:42,720 --> 00:29:45,039
+has asked they posted a question on on
+
+842
+00:29:45,039 --> 00:29:46,640
+GitHub about it and they were and they
+
+843
+00:29:46,640 --> 00:29:48,159
+mentioned they're working on it and they
+
+844
+00:29:48,159 --> 00:29:50,000
+used my my emoji picker in the Starbucks
+
+845
+00:29:50,000 --> 00:29:52,960
+thing. So that was pretty cool. Um,
+
+846
+00:29:52,960 --> 00:29:54,799
+that's about as far as that got and and
+
+847
+00:29:54,799 --> 00:29:56,960
+it kind of the usage kind of went down
+
+848
+00:29:56,960 --> 00:29:59,120
+and other things happened in life and I
+
+849
+00:29:59,120 --> 00:30:00,880
+decided, no, I think it's time to put
+
+850
+00:30:00,880 --> 00:30:02,559
+this thing to rest. So, but it was it
+
+851
+00:30:02,559 --> 00:30:04,640
+was a cool project when while it lasted.
+
+852
+00:30:04,640 --> 00:30:06,080
+Yeah. When do you know that you need to
+
+853
+00:30:06,080 --> 00:30:07,840
+take your proverbial open source project
+
+854
+00:30:07,840 --> 00:30:11,600
+out behind the shed?
+
+855
+00:30:11,600 --> 00:30:14,720
+Well, I think it depends um on what you
+
+856
+00:30:14,720 --> 00:30:16,399
+hope to accomplish with it. you know, if
+
+857
+00:30:16,399 --> 00:30:18,320
+if you if you want it to become a big
+
+858
+00:30:18,320 --> 00:30:19,840
+popular project and it's just not
+
+859
+00:30:19,840 --> 00:30:22,159
+getting traction, maybe that's when it's
+
+860
+00:30:22,159 --> 00:30:25,360
+time. Um or if you know, other things
+
+861
+00:30:25,360 --> 00:30:27,279
+happen in life you you get busy with,
+
+862
+00:30:27,279 --> 00:30:28,640
+like you have a kid that's, you know,
+
+863
+00:30:28,640 --> 00:30:31,039
+now a few years old and a lot more fun
+
+864
+00:30:31,039 --> 00:30:33,320
+to spend time with, um you know, maybe
+
+865
+00:30:33,320 --> 00:30:36,080
+then it's time to scale that back, you
+
+866
+00:30:36,080 --> 00:30:38,320
+know. Um it depends depends on what you
+
+867
+00:30:38,320 --> 00:30:39,520
+hope to accomplish with it and what's
+
+868
+00:30:39,520 --> 00:30:41,440
+going on with your life. Yeah. One of
+
+869
+00:30:41,440 --> 00:30:43,279
+the things I really admire about you is
+
+870
+00:30:43,279 --> 00:30:45,760
+that you seem to have like this really
+
+871
+00:30:45,760 --> 00:30:48,960
+good balance. Like you work and a lot of
+
+872
+00:30:48,960 --> 00:30:50,559
+people are just content working and not
+
+873
+00:30:50,559 --> 00:30:52,159
+doing really anything outside of work.
+
+874
+00:30:52,159 --> 00:30:54,640
+And yet you do you you have projects um
+
+875
+00:30:54,640 --> 00:30:56,240
+but you still take time for your your
+
+876
+00:30:56,240 --> 00:30:57,440
+family and you take a lot of time for
+
+877
+00:30:57,440 --> 00:30:58,799
+yourself. We'll get into that in a
+
+878
+00:30:58,799 --> 00:31:02,640
+little bit. But you could just kind of
+
+879
+00:31:02,640 --> 00:31:04,880
+be content with your job. And I know
+
+880
+00:31:04,880 --> 00:31:06,159
+lots of devs who like they don't even
+
+881
+00:31:06,159 --> 00:31:07,279
+have a social media presence. They don't
+
+882
+00:31:07,279 --> 00:31:08,960
+even have a LinkedIn, right? They're
+
+883
+00:31:08,960 --> 00:31:11,039
+literally just working at their job and
+
+884
+00:31:11,039 --> 00:31:12,720
+they're logging off and they're going
+
+885
+00:31:12,720 --> 00:31:14,960
+and just playing video games or going
+
+886
+00:31:14,960 --> 00:31:16,399
+out and hiking or something like that,
+
+887
+00:31:16,399 --> 00:31:19,679
+right? Um, and yet you're building open
+
+888
+00:31:19,679 --> 00:31:22,240
+source and you're writing a bunch of
+
+889
+00:31:22,240 --> 00:31:24,159
+books. Uh, and my understanding is
+
+890
+00:31:24,159 --> 00:31:25,360
+you're working on your fourth book right
+
+891
+00:31:25,360 --> 00:31:27,039
+now. These are like the big O'Reilly
+
+892
+00:31:27,039 --> 00:31:28,640
+books that you go to Barnes & Noble and
+
+893
+00:31:28,640 --> 00:31:29,919
+you see them on a shelf and stuff like
+
+894
+00:31:29,919 --> 00:31:32,320
+that. Uh or you order them through the
+
+895
+00:31:32,320 --> 00:31:34,799
+online, but they're physical dead trees
+
+896
+00:31:34,799 --> 00:31:37,679
+like Yes. printed that you can like set
+
+897
+00:31:37,679 --> 00:31:40,799
+your computer monitor on if it's too low
+
+898
+00:31:40,799 --> 00:31:42,240
+or that you can put under your kid if
+
+899
+00:31:42,240 --> 00:31:44,159
+you can't like quite reach the table,
+
+900
+00:31:44,159 --> 00:31:45,760
+right? But like after you read them and
+
+901
+00:31:45,760 --> 00:31:47,919
+you can keep on a shelf and look really
+
+902
+00:31:47,919 --> 00:31:49,279
+smart because you got a technical book
+
+903
+00:31:49,279 --> 00:31:52,159
+on your shelf. Uh or uh you can use them
+
+904
+00:31:52,159 --> 00:31:54,320
+as a reference, right? um as you
+
+905
+00:31:54,320 --> 00:31:55,840
+continue to to go and you can like flip
+
+906
+00:31:55,840 --> 00:31:57,039
+through the pages and look at the index
+
+907
+00:31:57,039 --> 00:31:58,720
+and like there's something about having
+
+908
+00:31:58,720 --> 00:32:01,519
+a physical paper book. Uh but but what I
+
+909
+00:32:01,519 --> 00:32:03,120
+wanted to ask about is like what drives
+
+910
+00:32:03,120 --> 00:32:06,640
+you to do stuff outside of just being
+
+911
+00:32:06,640 --> 00:32:09,039
+that person that you know just logs off
+
+912
+00:32:09,039 --> 00:32:12,000
+and goes and enjoys life. Well, full
+
+913
+00:32:12,000 --> 00:32:14,159
+transparency, one reason is definitely I
+
+914
+00:32:14,159 --> 00:32:16,799
+want to have it help me be more
+
+915
+00:32:16,799 --> 00:32:19,120
+employable hopefully. You know, that's
+
+916
+00:32:19,120 --> 00:32:20,559
+that's one for sure. You know, get more
+
+917
+00:32:20,559 --> 00:32:22,559
+exposure out there. But it's not just
+
+918
+00:32:22,559 --> 00:32:24,640
+that. I just I just really love doing
+
+919
+00:32:24,640 --> 00:32:26,640
+it. I think it's a lot of fun. Um doing
+
+920
+00:32:26,640 --> 00:32:28,320
+this kind of stuff. You know, the
+
+921
+00:32:28,320 --> 00:32:30,080
+analogy I like to use, I mentioned this
+
+922
+00:32:30,080 --> 00:32:31,360
+to you before, you know, someone who
+
+923
+00:32:31,360 --> 00:32:32,720
+might work as a carpenter in
+
+924
+00:32:32,720 --> 00:32:34,399
+construction or whatever, they have
+
+925
+00:32:34,399 --> 00:32:36,159
+their woodworking projects they do on
+
+926
+00:32:36,159 --> 00:32:37,679
+the weekend as well because they just
+
+927
+00:32:37,679 --> 00:32:39,440
+they just love to do it. It's kind of
+
+928
+00:32:39,440 --> 00:32:43,840
+like that to me. Yeah. One thing that
+
+929
+00:32:43,840 --> 00:32:45,760
+strikes me is you don't seem to have
+
+930
+00:32:45,760 --> 00:32:47,279
+like a big ego like I'm this big
+
+931
+00:32:47,279 --> 00:32:49,120
+powerful like super smart software
+
+932
+00:32:49,120 --> 00:32:51,360
+engineer. Like you talk about carpenters
+
+933
+00:32:51,360 --> 00:32:53,200
+like they're they're your peers, right?
+
+934
+00:32:53,200 --> 00:32:54,640
+You talk about plumbers and electricians
+
+935
+00:32:54,640 --> 00:32:56,559
+like they're they're on the same level
+
+936
+00:32:56,559 --> 00:32:59,799
+as you.
+
+937
+00:32:59,840 --> 00:33:01,679
+Go ahead. Is I mean, is that how you
+
+938
+00:33:01,679 --> 00:33:05,360
+feel? Yeah. I I I don't have an ego. Um
+
+939
+00:33:05,360 --> 00:33:06,720
+I think if anything, it's the opposite.
+
+940
+00:33:06,720 --> 00:33:09,360
+I've imposter syndrome is still with me
+
+941
+00:33:09,360 --> 00:33:12,080
+after 21 years. You know, I I deal with
+
+942
+00:33:12,080 --> 00:33:14,240
+it all the time. Always comparing myself
+
+943
+00:33:14,240 --> 00:33:15,919
+to others, especially, you know, big
+
+944
+00:33:15,919 --> 00:33:17,360
+names out there on Twitter that are
+
+945
+00:33:17,360 --> 00:33:18,960
+building all these crazy big cool
+
+946
+00:33:18,960 --> 00:33:21,120
+things. And you it's inevitable that you
+
+947
+00:33:21,120 --> 00:33:24,440
+know you compare it to yourself. Um but
+
+948
+00:33:24,440 --> 00:33:27,360
+um yeah and I think I think every job is
+
+949
+00:33:27,360 --> 00:33:29,600
+important in this world. You know the
+
+950
+00:33:29,600 --> 00:33:31,039
+the world keeps turning because all
+
+951
+00:33:31,039 --> 00:33:32,640
+these different jobs are all getting
+
+952
+00:33:32,640 --> 00:33:34,960
+done. You know I got to call a plumber
+
+953
+00:33:34,960 --> 00:33:36,320
+about something in my basement soon. You
+
+954
+00:33:36,320 --> 00:33:38,080
+know I can't do that. And you know and
+
+955
+00:33:38,080 --> 00:33:40,320
+and and and the plumber he he cares
+
+956
+00:33:40,320 --> 00:33:42,480
+about his craft. Well I hope the one I
+
+957
+00:33:42,480 --> 00:33:44,159
+call cares about his craft. He's
+
+958
+00:33:44,159 --> 00:33:45,519
+constantly learning new stuff and it's
+
+959
+00:33:45,519 --> 00:33:47,519
+it's there's a lot of parallels I think.
+
+960
+00:33:47,519 --> 00:33:49,039
+Yeah. Yeah. That's a really cool
+
+961
+00:33:49,039 --> 00:33:50,720
+perspective and I just I just want to
+
+962
+00:33:50,720 --> 00:33:53,440
+call that out uh because I do sometimes
+
+963
+00:33:53,440 --> 00:33:55,360
+talk to people who are like oh well I've
+
+964
+00:33:55,360 --> 00:33:58,159
+got this fancy degree and uh like this
+
+965
+00:33:58,159 --> 00:33:59,679
+many Twitter followers and all this
+
+966
+00:33:59,679 --> 00:34:02,399
+stuff and that's and yet like it is
+
+967
+00:34:02,399 --> 00:34:03,919
+really chill just meet people who like
+
+968
+00:34:03,919 --> 00:34:06,000
+this is just my job I'm getting like
+
+969
+00:34:06,000 --> 00:34:08,639
+everybody is part of society and trying
+
+970
+00:34:08,639 --> 00:34:10,639
+to get what they're done uh needs to get
+
+971
+00:34:10,639 --> 00:34:13,839
+done and then as a result trash gets
+
+972
+00:34:13,839 --> 00:34:16,639
+collected the trash guy gets post office
+
+973
+00:34:16,639 --> 00:34:18,960
+workers deliver my mail and I can
+
+974
+00:34:18,960 --> 00:34:21,200
+reliably post something to a friend or
+
+975
+00:34:21,200 --> 00:34:23,679
+we can send out a free coam shirt uh to
+
+976
+00:34:23,679 --> 00:34:25,359
+people. By the way, we have free coam
+
+977
+00:34:25,359 --> 00:34:27,679
+shirts just like this one. No shipping.
+
+978
+00:34:27,679 --> 00:34:30,399
+Uh it's, you know, you can get one and
+
+979
+00:34:30,399 --> 00:34:32,879
+thanks to the up USPS for sending those
+
+980
+00:34:32,879 --> 00:34:36,320
+anywhere in the US and and yeah, um but
+
+981
+00:34:36,320 --> 00:34:38,639
+but they they make that possible. So,
+
+982
+00:34:38,639 --> 00:34:40,159
+uh, you know, like when I see like
+
+983
+00:34:40,159 --> 00:34:41,760
+postal workers at McDonald's, when I'm
+
+984
+00:34:41,760 --> 00:34:43,679
+like getting a, uh, you know, morning
+
+985
+00:34:43,679 --> 00:34:44,879
+coffee for my wife or something like
+
+986
+00:34:44,879 --> 00:34:46,720
+that, like usually we just burn the
+
+987
+00:34:46,720 --> 00:34:47,679
+coffee. But like, let's say we're
+
+988
+00:34:47,679 --> 00:34:49,200
+driving through, we're on a road trip to
+
+989
+00:34:49,200 --> 00:34:52,240
+go see the van, right? Um, and and like
+
+990
+00:34:52,240 --> 00:34:53,679
+when I see post office workers, I'm
+
+991
+00:34:53,679 --> 00:34:55,119
+like, "Hey, thanks for thanks for
+
+992
+00:34:55,119 --> 00:34:57,359
+helping out." Like I I genuinely feel it
+
+993
+00:34:57,359 --> 00:34:59,599
+like and and I get the vibe that you
+
+994
+00:34:59,599 --> 00:35:01,680
+feel it, too. And that that you know,
+
+995
+00:35:01,680 --> 00:35:04,079
+you you think that everybody's job is
+
+996
+00:35:04,079 --> 00:35:05,680
+important. Now, I would argue there are
+
+997
+00:35:05,680 --> 00:35:08,720
+jobs that are maybe bad for society
+
+998
+00:35:08,720 --> 00:35:10,560
+where people are working in the opposite
+
+999
+00:35:10,560 --> 00:35:12,480
+direction of the interests of humanity
+
+1000
+00:35:12,480 --> 00:35:14,640
+and things like that. Um, where they're
+
+1001
+00:35:14,640 --> 00:35:17,200
+involved in some zero sum type game like
+
+1002
+00:35:17,200 --> 00:35:19,440
+maybe a lot of like the finance related
+
+1003
+00:35:19,440 --> 00:35:22,240
+stuff. Um, I hope I'm not uh offending
+
+1004
+00:35:22,240 --> 00:35:23,760
+anybody listening to this, but like
+
+1005
+00:35:23,760 --> 00:35:26,000
+there are jobs that like where okay, is
+
+1006
+00:35:26,000 --> 00:35:28,640
+this actually a good job? Am I actually
+
+1007
+00:35:28,640 --> 00:35:31,599
+doing that positive? Right. Um, but what
+
+1008
+00:35:31,599 --> 00:35:32,880
+you're doing, like let's talk about your
+
+1009
+00:35:32,880 --> 00:35:36,160
+job. And again, you work at a big
+
+1010
+00:35:36,160 --> 00:35:38,079
+security firm. And I don't want to dive
+
+1011
+00:35:38,079 --> 00:35:40,160
+too deep into what you do because I know
+
+1012
+00:35:40,160 --> 00:35:42,640
+some of it is, you know, I I don't want
+
+1013
+00:35:42,640 --> 00:35:44,000
+them to have to redact parts of the
+
+1014
+00:35:44,000 --> 00:35:47,440
+interview, but my understanding is you
+
+1015
+00:35:47,440 --> 00:35:49,800
+all create software that helps people
+
+1016
+00:35:49,800 --> 00:35:52,400
+identify uh, you know, supply chain type
+
+1017
+00:35:52,400 --> 00:35:54,720
+attacks and things like that. Uh, uh,
+
+1018
+00:35:54,720 --> 00:35:57,119
+CVE uh, common vulnerability and
+
+1019
+00:35:57,119 --> 00:35:59,520
+exposure type stuff. and you write
+
+1020
+00:35:59,520 --> 00:36:02,560
+software that essentially scans people's
+
+1021
+00:36:02,560 --> 00:36:05,040
+texts uh for like dependencies and
+
+1022
+00:36:05,040 --> 00:36:06,560
+libraries that they're pulling in and
+
+1023
+00:36:06,560 --> 00:36:08,880
+make sure there aren't any outstanding
+
+1024
+00:36:08,880 --> 00:36:11,440
+known issues uh security wise. Is that
+
+1025
+00:36:11,440 --> 00:36:15,119
+accurate? Yeah. Yeah. So maybe you can
+
+1026
+00:36:15,119 --> 00:36:17,200
+talk about why the work you're doing is
+
+1027
+00:36:17,200 --> 00:36:19,200
+important and what would happen if
+
+1028
+00:36:19,200 --> 00:36:20,720
+people just stopped caring about
+
+1029
+00:36:20,720 --> 00:36:22,400
+security.
+
+1030
+00:36:22,400 --> 00:36:24,720
+Oh, all all kinds of bad things would
+
+1031
+00:36:24,720 --> 00:36:26,320
+happen. I think security is is super
+
+1032
+00:36:26,320 --> 00:36:28,480
+important. um especially the the supply
+
+1033
+00:36:28,480 --> 00:36:30,640
+chain type things. I mean you hear
+
+1034
+00:36:30,640 --> 00:36:31,920
+stories all the time about you know
+
+1035
+00:36:31,920 --> 00:36:34,160
+these npm packages that do evil things
+
+1036
+00:36:34,160 --> 00:36:37,200
+that you know they get installed and
+
+1037
+00:36:37,200 --> 00:36:39,119
+infects your whole app and steals your
+
+1038
+00:36:39,119 --> 00:36:40,880
+API keys and all kinds of nasty stuff
+
+1039
+00:36:40,880 --> 00:36:42,960
+and I think without tools like that
+
+1040
+00:36:42,960 --> 00:36:45,920
+you're you're taking big chance.
+
+1041
+00:36:45,920 --> 00:36:48,160
+What have been the most prominent like
+
+1042
+00:36:48,160 --> 00:36:49,680
+instances of these kinds of things
+
+1043
+00:36:49,680 --> 00:36:52,000
+happening over over the past 21 years
+
+1044
+00:36:52,000 --> 00:36:54,160
+that you've seen where like oh damn they
+
+1045
+00:36:54,160 --> 00:36:56,960
+should have used our software?
+
+1046
+00:36:56,960 --> 00:36:59,040
+Yeah. I mean I I know there's um I
+
+1047
+00:36:59,040 --> 00:37:00,079
+forget what it was called but there was
+
+1048
+00:37:00,079 --> 00:37:02,160
+that big uh OpenSSL
+
+1049
+00:37:02,160 --> 00:37:04,880
+um vulnerability. Was that heart bleed?
+
+1050
+00:37:04,880 --> 00:37:06,800
+That's it. Yeah. Yeah. That was that big
+
+1051
+00:37:06,800 --> 00:37:08,800
+one I remember. That's one one stands
+
+1052
+00:37:08,800 --> 00:37:12,160
+out to me. But um I think it it you know
+
+1053
+00:37:12,160 --> 00:37:14,400
+it it it changes so often and actually
+
+1054
+00:37:14,400 --> 00:37:17,160
+one one one kind of maybe unique
+
+1055
+00:37:17,160 --> 00:37:20,240
+vulnerability vector now is someone was
+
+1056
+00:37:20,240 --> 00:37:21,280
+telling me I was talking to one of my
+
+1057
+00:37:21,280 --> 00:37:23,119
+co-workers about this once that you know
+
+1058
+00:37:23,119 --> 00:37:24,800
+sometimes you're working with an LLM and
+
+1059
+00:37:24,800 --> 00:37:26,800
+it might hallucinate an npm package that
+
+1060
+00:37:26,800 --> 00:37:28,160
+doesn't exist and advise you to go and
+
+1061
+00:37:28,160 --> 00:37:30,079
+install it. Well, maybe me as an evil
+
+1062
+00:37:30,079 --> 00:37:31,440
+person, I might go, "Hey, I'm going to
+
+1063
+00:37:31,440 --> 00:37:33,599
+go create that npm package and make it
+
+1064
+00:37:33,599 --> 00:37:35,359
+do some bad stuff, steal some API keys
+
+1065
+00:37:35,359 --> 00:37:36,720
+or something and publish it." So then
+
+1066
+00:37:36,720 --> 00:37:38,400
+the next time an LLM hallucinates that
+
+1067
+00:37:38,400 --> 00:37:40,640
+for somebody else, hey, now I got their
+
+1068
+00:37:40,640 --> 00:37:43,880
+API keys, they package, like
+
+1069
+00:37:43,880 --> 00:37:46,960
+registering packages just on the hopes
+
+1070
+00:37:46,960 --> 00:37:49,119
+that maybe APM hallucinates that or that
+
+1071
+00:37:49,119 --> 00:37:51,119
+an LLM hallucinates that or even typo
+
+1072
+00:37:51,119 --> 00:37:52,960
+squatting too, you Yeah, typos squatting
+
+1073
+00:37:52,960 --> 00:37:54,800
+is a huge issue. Like free cooking owns
+
+1074
+00:37:54,800 --> 00:37:56,400
+like I don't know 60 plus domains
+
+1075
+00:37:56,400 --> 00:37:58,079
+because people keep forgetting our name
+
+1076
+00:37:58,079 --> 00:38:00,800
+or like you know putting an S at the end
+
+1077
+00:38:00,800 --> 00:38:02,720
+of our name or something like that. And
+
+1078
+00:38:02,720 --> 00:38:04,880
+uh Google Google actually owns like
+
+1079
+00:38:04,880 --> 00:38:07,440
+numbers that convert into Google like uh
+
+1080
+00:38:07,440 --> 00:38:09,599
+on a phone.
+
+1081
+00:38:09,599 --> 00:38:11,440
+Like those domains, anything that could
+
+1082
+00:38:11,440 --> 00:38:14,000
+potentially be like typo squatted or uh
+
+1083
+00:38:14,000 --> 00:38:16,240
+you know like a SSL cert like where you
+
+1084
+00:38:16,240 --> 00:38:17,680
+get the fishing link and you're like is
+
+1085
+00:38:17,680 --> 00:38:19,599
+this actually like you check the SSLert
+
+1086
+00:38:19,599 --> 00:38:21,119
+before you enter your password and it's
+
+1087
+00:38:21,119 --> 00:38:23,599
+like you know Google is a Mountain View
+
+1088
+00:38:23,599 --> 00:38:24,800
+certain and you're like all right is
+
+1089
+00:38:24,800 --> 00:38:27,280
+this legit? like then you open you try
+
+1090
+00:38:27,280 --> 00:38:28,880
+to like open it in a different window or
+
+1091
+00:38:28,880 --> 00:38:30,640
+try to navigate to it some manual way so
+
+1092
+00:38:30,640 --> 00:38:31,920
+you're not using the direct link in the
+
+1093
+00:38:31,920 --> 00:38:34,160
+email. Uh I got one the other day with
+
+1094
+00:38:34,160 --> 00:38:36,000
+like some sort of trademark dispute
+
+1095
+00:38:36,000 --> 00:38:39,280
+thing on like x.com Twitter, right? U
+
+1096
+00:38:39,280 --> 00:38:41,040
+and I'm almost certain that it was just
+
+1097
+00:38:41,040 --> 00:38:42,280
+a fishing
+
+1098
+00:38:42,280 --> 00:38:45,599
+attempt. Certain. But like yeah, it's
+
+1099
+00:38:45,599 --> 00:38:48,640
+scary like um and and I can imagine it's
+
+1100
+00:38:48,640 --> 00:38:50,640
+even scarier when you don't have time to
+
+1101
+00:38:50,640 --> 00:38:52,960
+go and look at the code uh of the
+
+1102
+00:38:52,960 --> 00:38:54,320
+different package and you got this
+
+1103
+00:38:54,320 --> 00:38:56,160
+person just vibe coding like just you
+
+1104
+00:38:56,160 --> 00:38:57,680
+know wholesale including a whole bunch
+
+1105
+00:38:57,680 --> 00:38:59,040
+of vulnerabilities in their their
+
+1106
+00:38:59,040 --> 00:39:01,079
+software. with a tool like
+
+1107
+00:39:01,079 --> 00:39:03,920
+yours, it could identify like a typo
+
+1108
+00:39:03,920 --> 00:39:07,040
+squatted uh package.
+
+1109
+00:39:07,040 --> 00:39:09,200
+I think if there's if there's a
+
+1110
+00:39:09,200 --> 00:39:10,720
+vulnerability record out there that that
+
+1111
+00:39:10,720 --> 00:39:12,800
+that that talks about it, then yeah, I
+
+1112
+00:39:12,800 --> 00:39:15,119
+think so. So, let's talk about how these
+
+1113
+00:39:15,119 --> 00:39:17,119
+CVE documents get to put together in
+
+1114
+00:39:17,119 --> 00:39:19,040
+these lists of known vulnerabilities and
+
+1115
+00:39:19,040 --> 00:39:20,480
+stuff like that. How much do you know
+
+1116
+00:39:20,480 --> 00:39:23,119
+about like a a little bit? I'm I'm not
+
+1117
+00:39:23,119 --> 00:39:26,240
+I'm not an expert on it for sure. Um,
+
+1118
+00:39:26,240 --> 00:39:28,800
+yeah. But, um, I I I I will say actually
+
+1119
+00:39:28,800 --> 00:39:30,560
+my I think it was my emoji picker
+
+1120
+00:39:30,560 --> 00:39:32,320
+library actually has one CVE that was
+
+1121
+00:39:32,320 --> 00:39:34,240
+filed against it some years ago. So,
+
+1122
+00:39:34,240 --> 00:39:35,760
+Okay.
+
+1123
+00:39:35,760 --> 00:39:37,359
+of this. Yeah. Yeah. How did you did you
+
+1124
+00:39:37,359 --> 00:39:38,560
+like tell people like, "Oh, there's
+
+1125
+00:39:38,560 --> 00:39:40,480
+nothing wrong with this or like was it
+
+1126
+00:39:40,480 --> 00:39:42,400
+an actual thing that you had to patch?"
+
+1127
+00:39:42,400 --> 00:39:44,400
+No, it was a valid thing. Yeah. And I I
+
+1128
+00:39:44,400 --> 00:39:45,680
+don't remember. I didn't find it.
+
+1129
+00:39:45,680 --> 00:39:48,200
+somebody else um reported it through
+
+1130
+00:39:48,200 --> 00:39:50,720
+GitHub um and I created they created
+
+1131
+00:39:50,720 --> 00:39:52,640
+GitHub security advisory and then that
+
+1132
+00:39:52,640 --> 00:39:55,119
+that also created a CVE but it was I
+
+1133
+00:39:55,119 --> 00:39:57,599
+think it was a might have been a cross-
+
+1134
+00:39:57,599 --> 00:39:59,440
+sight scripting um vulnerability I don't
+
+1135
+00:39:59,440 --> 00:40:01,359
+remember exactly because a few years ago
+
+1136
+00:40:01,359 --> 00:40:04,079
+but um I think some you know really
+
+1137
+00:40:04,079 --> 00:40:05,760
+smart researchers out there that
+
+1138
+00:40:05,760 --> 00:40:08,240
+hopefully responsiblylo disclose these
+
+1139
+00:40:08,240 --> 00:40:10,880
+things that they find um that's probably
+
+1140
+00:40:10,880 --> 00:40:12,560
+one of the biggest sources of these of
+
+1141
+00:40:12,560 --> 00:40:14,800
+these um these things being found and
+
+1142
+00:40:14,800 --> 00:40:16,560
+published Yeah. Hopefully, like I said,
+
+1143
+00:40:16,560 --> 00:40:18,400
+in a responsible way so that companies
+
+1144
+00:40:18,400 --> 00:40:20,560
+have a chance to patch them before
+
+1145
+00:40:20,560 --> 00:40:22,320
+before we tell the whole world about it.
+
+1146
+00:40:22,320 --> 00:40:23,680
+Yeah. And I'll take this opportunity to
+
+1147
+00:40:23,680 --> 00:40:25,520
+publicly thank all the people who have
+
+1148
+00:40:25,520 --> 00:40:28,079
+responsibly disclosed vulnerabilities in
+
+1149
+00:40:28,079 --> 00:40:30,839
+the free code camp open source platform
+
+1150
+00:40:30,839 --> 00:40:33,359
+over. Yeah. It's super chill. like these
+
+1151
+00:40:33,359 --> 00:40:34,640
+people are out there and a lot of them
+
+1152
+00:40:34,640 --> 00:40:36,000
+are like looking for bug bounties which
+
+1153
+00:40:36,000 --> 00:40:38,640
+we don't have bug bennies but if if you
+
+1154
+00:40:38,640 --> 00:40:40,079
+so please don't write us about asking
+
+1155
+00:40:40,079 --> 00:40:41,920
+for like you know thousands of dollars
+
+1156
+00:40:41,920 --> 00:40:43,280
+because you discovered this very common
+
+1157
+00:40:43,280 --> 00:40:44,480
+vulnerability that is not actually a
+
+1158
+00:40:44,480 --> 00:40:46,000
+vulnerability that we get so many spam
+
+1159
+00:40:46,000 --> 00:40:48,160
+emails uh people trying to do that just
+
+1160
+00:40:48,160 --> 00:40:50,240
+hoping that like maybe yeah no that's a
+
+1161
+00:40:50,240 --> 00:40:52,320
+known that's like an intentional you
+
+1162
+00:40:52,320 --> 00:40:53,680
+know functionality or something like
+
+1163
+00:40:53,680 --> 00:40:54,720
+that and you have to correct them and
+
+1164
+00:40:54,720 --> 00:40:56,160
+they take up a lot of your time but for
+
+1165
+00:40:56,160 --> 00:40:57,280
+every person who's doing that there
+
+1166
+00:40:57,280 --> 00:40:59,200
+there's somebody who's responsibly
+
+1167
+00:40:59,200 --> 00:41:00,960
+disclosing something we genuinely missed
+
+1168
+00:41:00,960 --> 00:41:02,480
+and that's one of the great things about
+
+1169
+00:41:02,480 --> 00:41:04,400
+open source with enough bug with enough
+
+1170
+00:41:04,400 --> 00:41:06,480
+eyeballs, all bugs are shallow because
+
+1171
+00:41:06,480 --> 00:41:08,319
+you got these security researchers out
+
+1172
+00:41:08,319 --> 00:41:10,480
+there looking out for you. Um, and these
+
+1173
+00:41:10,480 --> 00:41:12,160
+people are super smart. Like I read some
+
+1174
+00:41:12,160 --> 00:41:14,319
+of these these CVEs and like the the way
+
+1175
+00:41:14,319 --> 00:41:16,560
+the exploit is is done and I'm like, how
+
+1176
+00:41:16,560 --> 00:41:18,319
+does anybody even think to try that?
+
+1177
+00:41:18,319 --> 00:41:21,520
+It's wild. It blows my mind. Yeah. Very
+
+1178
+00:41:21,520 --> 00:41:24,880
+cool. So, um I want to talk a little bit
+
+1179
+00:41:24,880 --> 00:41:28,000
+about like the actual book publishing
+
+1180
+00:41:28,000 --> 00:41:29,520
+process because I think that's really
+
+1181
+00:41:29,520 --> 00:41:31,680
+interesting that I have had some
+
+1182
+00:41:31,680 --> 00:41:34,560
+published authors on the free cocaine
+
+1183
+00:41:34,560 --> 00:41:36,560
+podcast before like Dr. Chuck who
+
+1184
+00:41:36,560 --> 00:41:38,160
+teaches at U Michigan. He's he's
+
+1185
+00:41:38,160 --> 00:41:39,280
+published some books and stuff like that
+
+1186
+00:41:39,280 --> 00:41:44,240
+and he's um but you have written three
+
+1187
+00:41:44,240 --> 00:41:45,599
+books and you're working on your fourth
+
+1188
+00:41:45,599 --> 00:41:47,839
+one. So there's like an uh I think it's
+
+1189
+00:41:47,839 --> 00:41:51,280
+like web APIs, there's a CSS book. Um
+
+1190
+00:41:51,280 --> 00:41:53,440
+and the the third one is a bit of it's
+
+1191
+00:41:53,440 --> 00:41:56,480
+it's an older um book and it's all about
+
+1192
+00:41:56,480 --> 00:41:58,720
+Gatsby and Netlefi CMS which are both
+
+1193
+00:41:58,720 --> 00:42:02,079
+kind of all but dead now. So very very
+
+1194
+00:42:02,079 --> 00:42:04,800
+narrow niche book that never did very
+
+1195
+00:42:04,800 --> 00:42:06,480
+well. Well, I've heard that like
+
+1196
+00:42:06,480 --> 00:42:08,240
+contemporary books often have kind of
+
+1197
+00:42:08,240 --> 00:42:09,520
+like a shelf life like you think of like
+
+1198
+00:42:09,520 --> 00:42:11,200
+a magazine having a shelf life of like a
+
+1199
+00:42:11,200 --> 00:42:12,960
+month and then the new issue comes out
+
+1200
+00:42:12,960 --> 00:42:14,560
+or a newspaper has like a shelf life of
+
+1201
+00:42:14,560 --> 00:42:17,040
+a day. How long would you say the the
+
+1202
+00:42:17,040 --> 00:42:19,280
+shelf life of the typical programming
+
+1203
+00:42:19,280 --> 00:42:20,960
+book is? Like the typical we think of I
+
+1204
+00:42:20,960 --> 00:42:22,240
+just call them O'Reilly books. I know
+
+1205
+00:42:22,240 --> 00:42:23,839
+there are lots of other great publishers
+
+1206
+00:42:23,839 --> 00:42:25,520
+like Manning, Operas, all these other
+
+1207
+00:42:25,520 --> 00:42:27,119
+publishers too, but I'll just call them
+
+1208
+00:42:27,119 --> 00:42:28,160
+O'Reilly because that's the brand
+
+1209
+00:42:28,160 --> 00:42:30,480
+everybody's most familiar with, right? I
+
+1210
+00:42:30,480 --> 00:42:32,560
+think it it depends on the topic, but I
+
+1211
+00:42:32,560 --> 00:42:33,839
+mean speaking from experience, the book
+
+1212
+00:42:33,839 --> 00:42:35,599
+I'm working on now is a second edition
+
+1213
+00:42:35,599 --> 00:42:38,800
+of my CSS book, and that was published
+
+1214
+00:42:38,800 --> 00:42:41,680
+about about five almost five years ago.
+
+1215
+00:42:41,680 --> 00:42:44,000
+Um, so I mean it depends how quickly
+
+1216
+00:42:44,000 --> 00:42:46,240
+things change. You know, if it's um
+
+1217
+00:42:46,240 --> 00:42:48,319
+something like CSS where it's there's
+
+1218
+00:42:48,319 --> 00:42:49,760
+new stuff getting added all the time,
+
+1219
+00:42:49,760 --> 00:42:51,440
+but the stuff that's there is not going
+
+1220
+00:42:51,440 --> 00:42:54,240
+to change. So maybe that lasts relevant
+
+1221
+00:42:54,240 --> 00:42:56,319
+for a little bit longer, which is why it
+
+1222
+00:42:56,319 --> 00:42:57,760
+took five years for them to be
+
+1223
+00:42:57,760 --> 00:43:00,000
+interested into a second.
+
+1224
+00:43:00,000 --> 00:43:01,599
+So how does the workflow work? Like
+
+1225
+00:43:01,599 --> 00:43:03,440
+let's say hypothetically somebody's
+
+1226
+00:43:03,440 --> 00:43:05,440
+working in dev. They've got like five or
+
+1227
+00:43:05,440 --> 00:43:07,680
+10 years experience working at, you
+
+1228
+00:43:07,680 --> 00:43:09,520
+know, a bank or a hospital or maybe at a
+
+1229
+00:43:09,520 --> 00:43:11,200
+big tech firm or something like that.
+
+1230
+00:43:11,200 --> 00:43:13,200
+maybe uh you know software as a service
+
+1231
+00:43:13,200 --> 00:43:15,760
+or some sort of like uh you know tool
+
+1232
+00:43:15,760 --> 00:43:17,599
+like the tool that you're working on uh
+
+1233
+00:43:17,599 --> 00:43:18,880
+one of the one of the many tools you're
+
+1234
+00:43:18,880 --> 00:43:21,119
+probably working on at your uh your job
+
+1235
+00:43:21,119 --> 00:43:22,599
+like they get
+
+1236
+00:43:22,599 --> 00:43:24,720
+approached do they get approached does
+
+1237
+00:43:24,720 --> 00:43:26,319
+somebody from the book publisher reach
+
+1238
+00:43:26,319 --> 00:43:28,160
+out to you or did you reach out to them
+
+1239
+00:43:28,160 --> 00:43:30,000
+I reached out to them I mean it it can
+
+1240
+00:43:30,000 --> 00:43:31,440
+happen both ways I've seen stories of
+
+1241
+00:43:31,440 --> 00:43:33,280
+people you know maybe blogged a lot
+
+1242
+00:43:33,280 --> 00:43:34,640
+about a certain topic and then a
+
+1243
+00:43:34,640 --> 00:43:35,760
+publisher reached out to them said hey
+
+1244
+00:43:35,760 --> 00:43:37,520
+would you be interested in doing a book
+
+1245
+00:43:37,520 --> 00:43:39,280
+um in my case actually my book started
+
+1246
+00:43:39,280 --> 00:43:43,599
+out self-published on um on LeanPub um
+
+1247
+00:43:43,599 --> 00:43:46,240
+and they did not sell pretty much at all
+
+1248
+00:43:46,240 --> 00:43:48,160
+and I just kind of on a whim said you
+
+1249
+00:43:48,160 --> 00:43:49,680
+know what why not I'll pitch it to a
+
+1250
+00:43:49,680 --> 00:43:50,960
+publisher what's the worst that could
+
+1251
+00:43:50,960 --> 00:43:52,480
+happen and they basically you already
+
+1252
+00:43:52,480 --> 00:43:53,920
+written the book at this point it was
+
+1253
+00:43:53,920 --> 00:43:57,119
+just a distribution consider right yeah
+
+1254
+00:43:57,119 --> 00:43:58,720
+um I mean they have these acquisition
+
+1255
+00:43:58,720 --> 00:44:00,400
+editors so their full-time job is to
+
+1256
+00:44:00,400 --> 00:44:02,560
+find new authors and and get new books
+
+1257
+00:44:02,560 --> 00:44:04,480
+underway and they basically just have a
+
+1258
+00:44:04,480 --> 00:44:06,640
+long proposal form you fill out you do
+
+1259
+00:44:06,640 --> 00:44:08,960
+like the outline of the book what other
+
+1260
+00:44:08,960 --> 00:44:10,800
+books would compete with this, you know,
+
+1261
+00:44:10,800 --> 00:44:12,480
+what's the unique selling points, all
+
+1262
+00:44:12,480 --> 00:44:13,839
+this kind of stuff. And you could if you
+
+1263
+00:44:13,839 --> 00:44:15,599
+can make a good enough case for it and
+
+1264
+00:44:15,599 --> 00:44:18,560
+they'll they'll do a book for you. Yeah.
+
+1265
+00:44:18,560 --> 00:44:20,319
+And how does that work like from a
+
+1266
+00:44:20,319 --> 00:44:22,160
+monetary perspective? Because it's a lot
+
+1267
+00:44:22,160 --> 00:44:25,440
+of work to write a book. Yes. You know,
+
+1268
+00:44:25,440 --> 00:44:27,280
+Yeah. Just walk us through in as much
+
+1269
+00:44:27,280 --> 00:44:29,040
+detail as possible. If anybody's ever
+
+1270
+00:44:29,040 --> 00:44:30,800
+considered writing a technical book,
+
+1271
+00:44:30,800 --> 00:44:34,319
+Joe's about to drop. Give us the skinny.
+
+1272
+00:44:34,319 --> 00:44:36,160
+Don't do it to get rich. You don't do it
+
+1273
+00:44:36,160 --> 00:44:37,920
+for the money. That's for sure. And
+
+1274
+00:44:37,920 --> 00:44:39,440
+unless you're one of these rare cases
+
+1275
+00:44:39,440 --> 00:44:41,200
+where you have this insanely successful
+
+1276
+00:44:41,200 --> 00:44:44,000
+cracking the coding interview like uh
+
+1277
+00:44:44,000 --> 00:44:46,640
+McDow I think is her name. She's over on
+
+1278
+00:44:46,640 --> 00:44:48,400
+my bookshelf. Yeah. I mean she's
+
+1279
+00:44:48,400 --> 00:44:49,440
+probably made millions of dollars off
+
+1280
+00:44:49,440 --> 00:44:51,040
+that book over the years. Oh yeah. But
+
+1281
+00:44:51,040 --> 00:44:53,359
+the way it typically works is they'll
+
+1282
+00:44:53,359 --> 00:44:55,760
+give you an advance um which is an
+
+1283
+00:44:55,760 --> 00:44:58,240
+upfront payment which counts against
+
+1284
+00:44:58,240 --> 00:45:00,400
+future royalties. So you know one of my
+
+1285
+00:45:00,400 --> 00:45:03,119
+books I got an advance for $1,000 and
+
+1286
+00:45:03,119 --> 00:45:05,599
+then the book starts selling. I don't
+
+1287
+00:45:05,599 --> 00:45:07,760
+get any more royalty money until that
+
+1288
+00:45:07,760 --> 00:45:09,359
+thousand dollars is exhausted from
+
+1289
+00:45:09,359 --> 00:45:12,000
+people buying the books. Um, and it it
+
+1290
+00:45:12,000 --> 00:45:14,079
+happened eventually. You know, I I
+
+1291
+00:45:14,079 --> 00:45:16,000
+probably make about 20 or 30 bucks a
+
+1292
+00:45:16,000 --> 00:45:17,520
+month on book royalties, which, you
+
+1293
+00:45:17,520 --> 00:45:20,160
+know, buys me a coffee, maybe every
+
+1294
+00:45:20,160 --> 00:45:21,680
+couple months buys me a new video game,
+
+1295
+00:45:21,680 --> 00:45:23,359
+but that's about it. But it's it's all
+
+1296
+00:45:23,359 --> 00:45:25,119
+right. I I used to have a hangup about,
+
+1297
+00:45:25,119 --> 00:45:26,400
+oh, it's not selling well. It's it's
+
+1298
+00:45:26,400 --> 00:45:29,280
+it's it's a flop. But, you know, that's
+
+1299
+00:45:29,280 --> 00:45:30,880
+that's not what it's about to me
+
+1300
+00:45:30,880 --> 00:45:33,760
+anymore. Anyways, what is it about? the
+
+1301
+00:45:33,760 --> 00:45:36,240
+process of writing. I just love writing.
+
+1302
+00:45:36,240 --> 00:45:38,960
+It's really fun for me. Um, also you
+
+1303
+00:45:38,960 --> 00:45:41,119
+learn a lot of stuff. Like some parts of
+
+1304
+00:45:41,119 --> 00:45:44,000
+these books I didn't know a ton about
+
+1305
+00:45:44,000 --> 00:45:45,839
+the, you know, the material in certain
+
+1306
+00:45:45,839 --> 00:45:47,520
+sections. So I had I had to learn a lot
+
+1307
+00:45:47,520 --> 00:45:50,319
+about it first to to to then write about
+
+1308
+00:45:50,319 --> 00:45:52,400
+it. Um, which is actually was one of the
+
+1309
+00:45:52,400 --> 00:45:54,400
+biggest benefits I think is I I'm a lot
+
+1310
+00:45:54,400 --> 00:45:56,400
+better with CSS now after having written
+
+1311
+00:45:56,400 --> 00:46:00,240
+that book than before. Yeah. And what
+
+1312
+00:46:00,240 --> 00:46:02,000
+are some things that have changed since
+
+1313
+00:46:02,000 --> 00:46:04,240
+the first edition of your book that you
+
+1314
+00:46:04,240 --> 00:46:06,240
+published about five years ago and CSS
+
+1315
+00:46:06,240 --> 00:46:08,640
+today? Because you have Sure. spend a
+
+1316
+00:46:08,640 --> 00:46:10,400
+lot of time learning and keeping up on
+
+1317
+00:46:10,400 --> 00:46:12,000
+CSS and the many changes and
+
+1318
+00:46:12,000 --> 00:46:14,480
+improvements to CSS over the past five
+
+1319
+00:46:14,480 --> 00:46:16,160
+years. Like what are some of the biggest
+
+1320
+00:46:16,160 --> 00:46:17,760
+changes that are going to be in the
+
+1321
+00:46:17,760 --> 00:46:19,599
+second edition of your book?
+
+1322
+00:46:19,599 --> 00:46:20,960
+So some of the things like so for
+
+1323
+00:46:20,960 --> 00:46:22,640
+example the first edition covers things
+
+1324
+00:46:22,640 --> 00:46:24,880
+like CSS grid already but then there's
+
+1325
+00:46:24,880 --> 00:46:27,599
+now CSS subgrid which is this whole
+
+1326
+00:46:27,599 --> 00:46:29,760
+other thing when you have nested grids
+
+1327
+00:46:29,760 --> 00:46:32,000
+and how the layouts all work together.
+
+1328
+00:46:32,000 --> 00:46:34,560
+Um, another thing is actually there
+
+1329
+00:46:34,560 --> 00:46:35,680
+there's quite a few things like this
+
+1330
+00:46:35,680 --> 00:46:37,599
+that you used to need a a pre-processor
+
+1331
+00:46:37,599 --> 00:46:39,680
+framework like less or SAS for that. Now
+
+1332
+00:46:39,680 --> 00:46:41,960
+CSS just does for you, you know, like
+
+1333
+00:46:41,960 --> 00:46:44,960
+variables, nested rules. There's even a
+
+1334
+00:46:44,960 --> 00:46:47,119
+function now in CSS where you can mix
+
+1335
+00:46:47,119 --> 00:46:48,960
+colors, you know, blend different colors
+
+1336
+00:46:48,960 --> 00:46:50,480
+together at certain ratios and things
+
+1337
+00:46:50,480 --> 00:46:52,240
+like that. Um, which is one of the
+
+1338
+00:46:52,240 --> 00:46:54,520
+things I'm I'm adding to the the second
+
+1339
+00:46:54,520 --> 00:46:57,200
+edition. But it it just changes so fast.
+
+1340
+00:46:57,200 --> 00:47:00,119
+There's um there's an anchoring
+
+1341
+00:47:00,119 --> 00:47:02,800
+position. I'm anchor positioning. So you
+
+1342
+00:47:02,800 --> 00:47:04,880
+can if you have like a like a popup
+
+1343
+00:47:04,880 --> 00:47:07,760
+element, you can um float it relative to
+
+1344
+00:47:07,760 --> 00:47:08,960
+another element, you can have it
+
+1345
+00:47:08,960 --> 00:47:10,400
+anchored so that when you scroll the
+
+1346
+00:47:10,400 --> 00:47:12,160
+page, it moves with it and that kind of
+
+1347
+00:47:12,160 --> 00:47:13,680
+stuff. Um there's just so much
+
+1348
+00:47:13,680 --> 00:47:16,079
+happening. It's it's it's hard to keep
+
+1349
+00:47:16,079 --> 00:47:17,760
+up with for sure. But writing a book
+
+1350
+00:47:17,760 --> 00:47:19,280
+about it helps you to learn some of it.
+
+1351
+00:47:19,280 --> 00:47:24,160
+For sure. Yeah. And uh what are some of
+
+1352
+00:47:24,160 --> 00:47:25,359
+the things that people should consider
+
+1353
+00:47:25,359 --> 00:47:26,720
+if they're considering to write a book
+
+1354
+00:47:26,720 --> 00:47:29,280
+like in terms of the time investment? Uh
+
+1355
+00:47:29,280 --> 00:47:31,200
+it is yeah it is a big time investment
+
+1356
+00:47:31,200 --> 00:47:33,680
+each book. So the the one I did with
+
+1357
+00:47:33,680 --> 00:47:35,760
+O'Reilly web API cookbook um that took
+
+1358
+00:47:35,760 --> 00:47:37,880
+me about a year from start to finish of
+
+1359
+00:47:37,880 --> 00:47:41,520
+writing. Um the CSS one the one I'm
+
+1360
+00:47:41,520 --> 00:47:43,119
+writing now I started in December and
+
+1361
+00:47:43,119 --> 00:47:44,800
+I'm going to be wrapping up the first
+
+1362
+00:47:44,800 --> 00:47:47,280
+draft in a couple of weeks probably. So,
+
+1363
+00:47:47,280 --> 00:47:48,560
+not quite as long, but you're you're
+
+1364
+00:47:48,560 --> 00:47:50,560
+definitely looking to a 6 months to a
+
+1365
+00:47:50,560 --> 00:47:52,960
+year of writing, but then it doesn't end
+
+1366
+00:47:52,960 --> 00:47:54,720
+there because that's just the the draft.
+
+1367
+00:47:54,720 --> 00:47:56,319
+Then you have typically you have
+
+1368
+00:47:56,319 --> 00:47:58,000
+technical reviewers who provide their
+
+1369
+00:47:58,000 --> 00:48:00,000
+feedback. Um, you know, you make sure
+
+1370
+00:48:00,000 --> 00:48:02,240
+what you're writing is actually true.
+
+1371
+00:48:02,240 --> 00:48:05,440
+And then um you need to go through and
+
+1372
+00:48:05,440 --> 00:48:07,280
+and make make changes there. Then you
+
+1373
+00:48:07,280 --> 00:48:09,119
+have copy editors, they want to change
+
+1374
+00:48:09,119 --> 00:48:11,200
+how you word certain things. So, it's a
+
+1375
+00:48:11,200 --> 00:48:12,720
+long drawn out process. I mean you're
+
+1376
+00:48:12,720 --> 00:48:14,319
+it's it's could be a year and a half or
+
+1377
+00:48:14,319 --> 00:48:15,920
+more before your book actually hits the
+
+1378
+00:48:15,920 --> 00:48:18,480
+shelves. Okay, awesome. And you have
+
+1379
+00:48:18,480 --> 00:48:20,359
+published a handbook on the free co
+
+1380
+00:48:20,359 --> 00:48:22,559
+publication. Uh and we do have an
+
+1381
+00:48:22,559 --> 00:48:25,040
+editorial team uh that like looks over
+
+1382
+00:48:25,040 --> 00:48:27,520
+it and does some basic fact check. We
+
+1383
+00:48:27,520 --> 00:48:28,800
+don't have like the full technical
+
+1384
+00:48:28,800 --> 00:48:30,720
+review process and like panel of experts
+
+1385
+00:48:30,720 --> 00:48:32,800
+that like O'Reilly would offer. Can you
+
+1386
+00:48:32,800 --> 00:48:34,720
+compare and contrast the process of
+
+1387
+00:48:34,720 --> 00:48:36,640
+writing that handbook that you published
+
+1388
+00:48:36,640 --> 00:48:37,839
+which I'm linking to in the show notes.
+
+1389
+00:48:37,839 --> 00:48:39,599
+I'm linking to lots of exciting stuff in
+
+1390
+00:48:39,599 --> 00:48:42,880
+the show notes, including Joe, uh your
+
+1391
+00:48:42,880 --> 00:48:44,640
+collection of like recently finished
+
+1392
+00:48:44,640 --> 00:48:46,800
+video games. Yes. Because you're a
+
+1393
+00:48:46,800 --> 00:48:48,160
+hardcore gaming. I'll talk about that in
+
+1394
+00:48:48,160 --> 00:48:51,680
+a minute. But but but for books, um like
+
+1395
+00:48:51,680 --> 00:48:53,440
+like maybe you can compare and contrast
+
+1396
+00:48:53,440 --> 00:48:55,599
+like that experience getting published
+
+1397
+00:48:55,599 --> 00:48:57,839
+at like a was it O'Reilly? Which which
+
+1398
+00:48:57,839 --> 00:49:00,960
+uh publisher was? What one was O'Reilly?
+
+1399
+00:49:00,960 --> 00:49:02,880
+The web API cookbook was O'Reilly and
+
+1400
+00:49:02,880 --> 00:49:04,800
+then the other two were with Apress.
+
+1401
+00:49:04,800 --> 00:49:06,559
+Okay. Apress. Uh so maybe you can
+
+1402
+00:49:06,559 --> 00:49:09,200
+compare and contrast those two processes
+
+1403
+00:49:09,200 --> 00:49:12,079
+and the the time involved. Yeah. So of
+
+1404
+00:49:12,079 --> 00:49:13,520
+course writing you know for the the one
+
+1405
+00:49:13,520 --> 00:49:15,839
+I did free code camp was it was a lot
+
+1406
+00:49:15,839 --> 00:49:20,559
+less time. Um it's it's it it was it was
+
+1407
+00:49:20,559 --> 00:49:22,960
+quicker you know it was because well
+
+1408
+00:49:22,960 --> 00:49:24,960
+first of all it's it's a shorter form
+
+1409
+00:49:24,960 --> 00:49:27,119
+content. It's not you know a 300page
+
+1410
+00:49:27,119 --> 00:49:30,800
+book. um which which is why you know
+
+1411
+00:49:30,800 --> 00:49:32,400
+some of this takes a lot of time but um
+
+1412
+00:49:32,400 --> 00:49:34,079
+these these kind of shorter form things
+
+1413
+00:49:34,079 --> 00:49:37,359
+and it's they they tend to go through in
+
+1414
+00:49:37,359 --> 00:49:38,960
+a more streamlined fashion and it
+
+1415
+00:49:38,960 --> 00:49:40,559
+depends too on the editorial process
+
+1416
+00:49:40,559 --> 00:49:43,200
+too. So, in terms of writing technical
+
+1417
+00:49:43,200 --> 00:49:44,480
+books and and going through this
+
+1418
+00:49:44,480 --> 00:49:47,040
+process, what is the technical review
+
+1419
+00:49:47,040 --> 00:49:48,800
+process like when you're publishing with
+
+1420
+00:49:48,800 --> 00:49:50,800
+a big uh like do you actually know the
+
+1421
+00:49:50,800 --> 00:49:52,800
+people or they send is it sent through
+
+1422
+00:49:52,800 --> 00:49:54,640
+emails back and forth or is there some
+
+1423
+00:49:54,640 --> 00:49:56,800
+big Google doc everybody's on or some
+
+1424
+00:49:56,800 --> 00:49:59,440
+more proprietary power tool for that?
+
+1425
+00:49:59,440 --> 00:50:01,520
+Yeah, it differs um depending on the
+
+1426
+00:50:01,520 --> 00:50:03,760
+publisher. When I when I did O'Reilly,
+
+1427
+00:50:03,760 --> 00:50:05,599
+most of the feedback came in through um
+
+1428
+00:50:05,599 --> 00:50:07,119
+through Google Docs or sent through
+
+1429
+00:50:07,119 --> 00:50:09,599
+email. Um that was more rigorous. I had
+
+1430
+00:50:09,599 --> 00:50:11,760
+four technical reviewers um on that
+
+1431
+00:50:11,760 --> 00:50:14,520
+book. Um and it was a pretty rigorous
+
+1432
+00:50:14,520 --> 00:50:17,440
+process. Um and the with with AP press
+
+1433
+00:50:17,440 --> 00:50:19,119
+it was a little scaled back. I have one
+
+1434
+00:50:19,119 --> 00:50:21,040
+technical reviewer and they just leave
+
+1435
+00:50:21,040 --> 00:50:22,960
+um comments in the word document. That's
+
+1436
+00:50:22,960 --> 00:50:27,119
+the first draft. That's cool. So the
+
+1437
+00:50:27,119 --> 00:50:28,559
+revision process, you said it takes like
+
+1438
+00:50:28,559 --> 00:50:30,640
+a year and a half or so to just get the
+
+1439
+00:50:30,640 --> 00:50:32,480
+first like the book written in draft
+
+1440
+00:50:32,480 --> 00:50:34,400
+form. And then the revision process,
+
+1441
+00:50:34,400 --> 00:50:36,319
+what chunk of time is that?
+
+1442
+00:50:36,319 --> 00:50:38,160
+That could take, you know, it could take
+
+1443
+00:50:38,160 --> 00:50:40,160
+a few more months at least for sure,
+
+1444
+00:50:40,160 --> 00:50:42,000
+depending on how many changes, how many
+
+1445
+00:50:42,000 --> 00:50:43,839
+rounds of changes there needs to be. The
+
+1446
+00:50:43,839 --> 00:50:45,440
+most timeconuming thing for me actually
+
+1447
+00:50:45,440 --> 00:50:47,760
+is after a round of changes been through
+
+1448
+00:50:47,760 --> 00:50:49,200
+and they update the proof of the book
+
+1449
+00:50:49,200 --> 00:50:50,319
+and then I basically have to read the
+
+1450
+00:50:50,319 --> 00:50:52,480
+whole book multiple times and make sure
+
+1451
+00:50:52,480 --> 00:50:54,480
+that everything looks good and we don't
+
+1452
+00:50:54,480 --> 00:50:57,119
+find something else. Okay, so the book
+
+1453
+00:50:57,119 --> 00:50:59,520
+is basically done. Uh you've gotten your
+
+1454
+00:50:59,520 --> 00:51:02,000
+your advance. uh the book is ready to
+
+1455
+00:51:02,000 --> 00:51:03,920
+like start shipping out to bookstores or
+
+1456
+00:51:03,920 --> 00:51:05,839
+or listed on online storefronts and
+
+1457
+00:51:05,839 --> 00:51:07,440
+stuff like that. Can you walk us through
+
+1458
+00:51:07,440 --> 00:51:10,240
+what happens after you know the final
+
+1459
+00:51:10,240 --> 00:51:13,040
+gold record so to speak has been uh has
+
+1460
+00:51:13,040 --> 00:51:14,720
+been fabricated and and now you're
+
+1461
+00:51:14,720 --> 00:51:16,400
+printing.
+
+1462
+00:51:16,400 --> 00:51:18,079
+I mean that's that's that's the end of
+
+1463
+00:51:18,079 --> 00:51:20,559
+the main process. The the the big role
+
+1464
+00:51:20,559 --> 00:51:22,319
+you that you have after that is trying
+
+1465
+00:51:22,319 --> 00:51:24,480
+to to market it. You know the publishers
+
+1466
+00:51:24,480 --> 00:51:27,040
+can only do so much. Um which is why I
+
+1467
+00:51:27,040 --> 00:51:28,559
+will say this might be a controversial
+
+1468
+00:51:28,559 --> 00:51:30,559
+statement. I don't know. But people that
+
+1469
+00:51:30,559 --> 00:51:32,720
+have much larger online followings, I
+
+1470
+00:51:32,720 --> 00:51:34,400
+think, will have an easier time having a
+
+1471
+00:51:34,400 --> 00:51:36,720
+hit book because you've got more people
+
+1472
+00:51:36,720 --> 00:51:38,720
+seeing your promotional tweets and posts
+
+1473
+00:51:38,720 --> 00:51:41,520
+about it. Um, you know, Yeah. I mean,
+
+1474
+00:51:41,520 --> 00:51:43,680
+it's no surprise like a lot of the best
+
+1475
+00:51:43,680 --> 00:51:45,200
+children's authors are just celebrities
+
+1476
+00:51:45,200 --> 00:51:46,960
+who had somebody ghost a children's
+
+1477
+00:51:46,960 --> 00:51:48,800
+book. Exactly. I mean, maybe Matthew
+
+1478
+00:51:48,800 --> 00:51:51,280
+McConna really wrote that kids book that
+
+1479
+00:51:51,280 --> 00:51:53,680
+I see that every library in America had
+
+1480
+00:51:53,680 --> 00:51:55,680
+like felt obligated to buy a copy of,
+
+1481
+00:51:55,680 --> 00:51:57,520
+but I I think it's they just slapped his
+
+1482
+00:51:57,520 --> 00:51:59,440
+name on it, right? Yeah, probably. We'll
+
+1483
+00:51:59,440 --> 00:52:01,119
+see.
+
+1484
+00:52:01,119 --> 00:52:02,960
+No shade to fellow Texan Matthew
+
+1485
+00:52:02,960 --> 00:52:05,680
+McConnA. Um
+
+1486
+00:52:05,680 --> 00:52:11,040
+but uh like so the book you're out there
+
+1487
+00:52:11,040 --> 00:52:12,640
+essentially cheerleading for your book
+
+1488
+00:52:12,640 --> 00:52:14,079
+and like trying like hey check out this
+
+1489
+00:52:14,079 --> 00:52:16,240
+book. This book like did you do like any
+
+1490
+00:52:16,240 --> 00:52:18,800
+sort of like signings or go to any
+
+1491
+00:52:18,800 --> 00:52:20,559
+conferences or like throwing your book
+
+1492
+00:52:20,559 --> 00:52:22,480
+up in the air? No, I did a couple of
+
+1493
+00:52:22,480 --> 00:52:25,599
+giveaways of signed copies um on on
+
+1494
+00:52:25,599 --> 00:52:27,040
+Twitter which was was was pretty cool.
+
+1495
+00:52:27,040 --> 00:52:28,240
+there was a pretty good response to
+
+1496
+00:52:28,240 --> 00:52:31,359
+those. Um, but no, I've never been to
+
+1497
+00:52:31,359 --> 00:52:33,200
+any conferences in a capacity for
+
+1498
+00:52:33,200 --> 00:52:34,720
+promoting Booker that, you know, I would
+
+1499
+00:52:34,720 --> 00:52:36,400
+love to do something like that. Um, but
+
+1500
+00:52:36,400 --> 00:52:38,839
+the opportunity just hasn't come around.
+
+1501
+00:52:38,839 --> 00:52:43,119
+Yeah. Um, and do you think you'll write
+
+1502
+00:52:43,119 --> 00:52:44,800
+more books? Like is this like a big
+
+1503
+00:52:44,800 --> 00:52:46,319
+long-term thing? Like I know you're
+
+1504
+00:52:46,319 --> 00:52:49,040
+updating this CSS thing. Do you think
+
+1505
+00:52:49,040 --> 00:52:51,200
+because it does sound extremely time
+
+1506
+00:52:51,200 --> 00:52:54,480
+inensive and it um hasn't generated a
+
+1507
+00:52:54,480 --> 00:52:55,920
+lot of money, is it just like a passion
+
+1508
+00:52:55,920 --> 00:52:57,040
+thing for you? like, are you going to
+
+1509
+00:52:57,040 --> 00:52:59,040
+keep doing this? I don't know. Cuz every
+
+1510
+00:52:59,040 --> 00:53:00,480
+time I finish one and then the sales
+
+1511
+00:53:00,480 --> 00:53:01,839
+aren't what I hope, I always say, "Okay,
+
+1512
+00:53:01,839 --> 00:53:03,839
+I think I'm done doing books and then
+
+1513
+00:53:03,839 --> 00:53:04,880
+something else comes along, it's like
+
+1514
+00:53:04,880 --> 00:53:07,440
+maybe I'll do another one." So, anything
+
+1515
+00:53:07,440 --> 00:53:08,960
+could happen. I think I don't have any
+
+1516
+00:53:08,960 --> 00:53:10,960
+other plans for anything else after this
+
+1517
+00:53:10,960 --> 00:53:12,880
+one for now. But, you know, who knows? I
+
+1518
+00:53:12,880 --> 00:53:14,880
+might get some great idea, go write a
+
+1519
+00:53:14,880 --> 00:53:16,880
+book on MCP or something. I don't know.
+
+1520
+00:53:16,880 --> 00:53:19,280
+Model context protocol. Yeah. Basically,
+
+1521
+00:53:19,280 --> 00:53:21,520
+an API for talking with LLMs is my
+
+1522
+00:53:21,520 --> 00:53:23,440
+understanding. Yeah. Yeah. So, so as
+
+1523
+00:53:23,440 --> 00:53:25,680
+technology continues to Okay. And then
+
+1524
+00:53:25,680 --> 00:53:27,200
+technical writing. I I can't help but
+
+1525
+00:53:27,200 --> 00:53:29,359
+ask the question about AI because
+
+1526
+00:53:29,359 --> 00:53:30,880
+everybody's asking like is technical
+
+1527
+00:53:30,880 --> 00:53:32,160
+writing dead? Are we just going to have
+
+1528
+00:53:32,160 --> 00:53:34,480
+AIs writing our documentation and by
+
+1529
+00:53:34,480 --> 00:53:36,480
+extension writing our technical books?
+
+1530
+00:53:36,480 --> 00:53:37,720
+Uh are people just going to have
+
+1531
+00:53:37,720 --> 00:53:40,079
+conversational learning through talking
+
+1532
+00:53:40,079 --> 00:53:42,720
+with an LLM? Uh or there going to be AI
+
+1533
+00:53:42,720 --> 00:53:44,400
+overviews in Google that like summarize
+
+1534
+00:53:44,400 --> 00:53:46,720
+the entire book? Like what do you think
+
+1535
+00:53:46,720 --> 00:53:48,319
+is going to happen to the future of
+
+1536
+00:53:48,319 --> 00:53:49,760
+technical books? And do you think that
+
+1537
+00:53:49,760 --> 00:53:51,520
+like you you said that's a big part of
+
+1538
+00:53:51,520 --> 00:53:53,040
+your learning style, but do you think
+
+1539
+00:53:53,040 --> 00:53:54,960
+people are going to replace that aspect
+
+1540
+00:53:54,960 --> 00:53:56,240
+of their learning style and and the
+
+1541
+00:53:56,240 --> 00:53:58,880
+youngans, the Tik Tok raised kids are
+
+1542
+00:53:58,880 --> 00:54:00,480
+just going to jump straight to the
+
+1543
+00:54:00,480 --> 00:54:03,359
+cliffnotes like the AI summaries? I I I
+
+1544
+00:54:03,359 --> 00:54:04,800
+think that's a real possibility. I think
+
+1545
+00:54:04,800 --> 00:54:07,760
+it's going to become harder to for
+
+1546
+00:54:07,760 --> 00:54:09,760
+authors to create to write their own
+
+1547
+00:54:09,760 --> 00:54:11,599
+content that that really stands out
+
+1548
+00:54:11,599 --> 00:54:13,760
+because AI is getting pretty good at at
+
+1549
+00:54:13,760 --> 00:54:16,800
+writing this stuff on their own. Um,
+
+1550
+00:54:16,800 --> 00:54:18,240
+well, does it have an unfair advantage
+
+1551
+00:54:18,240 --> 00:54:19,920
+in having read everything you've ever
+
+1552
+00:54:19,920 --> 00:54:21,040
+written and everything I've ever
+
+1553
+00:54:21,040 --> 00:54:22,880
+written? That anyone's ever written.
+
+1554
+00:54:22,880 --> 00:54:25,440
+Exactly. Right. Yeah. Um, it's like
+
+1555
+00:54:25,440 --> 00:54:27,119
+trying to compete with the uh the ghost
+
+1556
+00:54:27,119 --> 00:54:29,200
+or yourself basically. Yeah. Exactly.
+
+1557
+00:54:29,200 --> 00:54:32,800
+Right. Yeah. Like uh Yeah. But uh yeah,
+
+1558
+00:54:32,800 --> 00:54:34,160
+I think it's going to become more
+
+1559
+00:54:34,160 --> 00:54:36,240
+challenging and I think the human touch
+
+1560
+00:54:36,240 --> 00:54:39,760
+is still a you know an advantage, you I
+
+1561
+00:54:39,760 --> 00:54:41,280
+mean they they have things that can
+
+1562
+00:54:41,280 --> 00:54:43,920
+detect AI writing because it is still
+
+1563
+00:54:43,920 --> 00:54:47,520
+kind of detectable, predictable. Um but
+
+1564
+00:54:47,520 --> 00:54:49,200
+I think that things are going to improve
+
+1565
+00:54:49,200 --> 00:54:50,559
+and it's going to become more of a
+
+1566
+00:54:50,559 --> 00:54:54,240
+challenge probably. Yeah. So do you
+
+1567
+00:54:54,240 --> 00:54:56,319
+think if somebody has like a decent
+
+1568
+00:54:56,319 --> 00:54:57,839
+Twitter following like let's say they've
+
+1569
+00:54:57,839 --> 00:54:59,680
+got I don't know like 20k people on
+
+1570
+00:54:59,680 --> 00:55:01,520
+Twitter or 20k LinkedIn is actually much
+
+1571
+00:55:01,520 --> 00:55:03,119
+more important now for building a
+
+1572
+00:55:03,119 --> 00:55:04,480
+following than than Twitter is in my
+
+1573
+00:55:04,480 --> 00:55:06,640
+humble opinion. Uh, but like let's say
+
+1574
+00:55:06,640 --> 00:55:09,359
+they're on LinkedIn and they've got like
+
+1575
+00:55:09,359 --> 00:55:11,520
+maybe like 20k followers from just
+
+1576
+00:55:11,520 --> 00:55:13,280
+giving conference talks and like being
+
+1577
+00:55:13,280 --> 00:55:15,200
+around and like talking to people, being
+
+1578
+00:55:15,200 --> 00:55:16,960
+in the industry for a while. Do you
+
+1579
+00:55:16,960 --> 00:55:18,559
+think that they would benefit from doing
+
+1580
+00:55:18,559 --> 00:55:20,400
+a technical book? And do you think
+
+1581
+00:55:20,400 --> 00:55:22,160
+they'd have the means through which to
+
+1582
+00:55:22,160 --> 00:55:25,200
+publicize it? Yeah, I I think Oh, they
+
+1583
+00:55:25,200 --> 00:55:26,079
+would definitely have the means to
+
+1584
+00:55:26,079 --> 00:55:28,400
+publicize it for sure. I mean, you know,
+
+1585
+00:55:28,400 --> 00:55:29,839
+even probably a lot of people with big
+
+1586
+00:55:29,839 --> 00:55:31,040
+followings like that, you could probably
+
+1587
+00:55:31,040 --> 00:55:34,079
+just self-publish and you probably sell
+
+1588
+00:55:34,079 --> 00:55:35,440
+a ton of them that way. You know, you
+
+1589
+00:55:35,440 --> 00:55:37,040
+don't need the publisher in that case
+
+1590
+00:55:37,040 --> 00:55:38,319
+and your royalty rates will be much
+
+1591
+00:55:38,319 --> 00:55:40,960
+higher if you self-publish. For sure.
+
+1592
+00:55:40,960 --> 00:55:42,559
+Yeah. And if you were to self-publish,
+
+1593
+00:55:42,559 --> 00:55:43,920
+how would you go about that? Like just
+
+1594
+00:55:43,920 --> 00:55:45,760
+for perspective, not that it really
+
+1595
+00:55:45,760 --> 00:55:47,920
+matters that much, but you've got about,
+
+1596
+00:55:47,920 --> 00:55:49,160
+you know,
+
+1597
+00:55:49,160 --> 00:55:52,559
+uh 2,000 plus followers on Twitter and
+
+1598
+00:55:52,559 --> 00:55:54,319
+you've got about uh a thousand plus
+
+1599
+00:55:54,319 --> 00:55:56,720
+followers on LinkedIn.
+
+1600
+00:55:56,720 --> 00:55:58,400
+Yeah. So, so self-publishing, I mean,
+
+1601
+00:55:58,400 --> 00:56:00,880
+it's it's really easy. You you just you
+
+1602
+00:56:00,880 --> 00:56:02,400
+build like a PDF of your book and then
+
+1603
+00:56:02,400 --> 00:56:04,880
+you use a site like Gumroad or or or one
+
+1604
+00:56:04,880 --> 00:56:06,640
+of these to to sell it. I shouldn't say
+
+1605
+00:56:06,640 --> 00:56:07,760
+it's easy. You still got to write the
+
+1606
+00:56:07,760 --> 00:56:09,040
+content and format the book and all
+
+1607
+00:56:09,040 --> 00:56:10,720
+that. But the actual like distribution
+
+1608
+00:56:10,720 --> 00:56:12,960
+aspect, you don't have people providing
+
+1609
+00:56:12,960 --> 00:56:14,480
+technical reviews. Do you get a friend
+
+1610
+00:56:14,480 --> 00:56:16,000
+to technical review it? Do you just talk
+
+1611
+00:56:16,000 --> 00:56:18,160
+to an LLM, see if it catches typos?
+
+1612
+00:56:18,160 --> 00:56:20,319
+Like, how would you go about doing that
+
+1613
+00:56:20,319 --> 00:56:22,799
+if if you wanted to self-publish a book?
+
+1614
+00:56:22,799 --> 00:56:24,880
+I I think probably now I probably would
+
+1615
+00:56:24,880 --> 00:56:27,520
+leverage an LLM at least to a certain
+
+1616
+00:56:27,520 --> 00:56:29,040
+point to try to you know check some of
+
+1617
+00:56:29,040 --> 00:56:30,960
+this stuff you know is this the is this
+
+1618
+00:56:30,960 --> 00:56:32,720
+paragraph you know is very is this
+
+1619
+00:56:32,720 --> 00:56:35,200
+accurate you know and but I would still
+
+1620
+00:56:35,200 --> 00:56:37,599
+then I would double check what it says
+
+1621
+00:56:37,599 --> 00:56:38,880
+you know because it might say oh yeah
+
+1622
+00:56:38,880 --> 00:56:40,319
+that's you know this this isn't right
+
+1623
+00:56:40,319 --> 00:56:41,839
+because this actually means this and I
+
+1624
+00:56:41,839 --> 00:56:43,520
+look it up and it's like invalid CSS
+
+1625
+00:56:43,520 --> 00:56:45,280
+syntax for something you know which can
+
+1626
+00:56:45,280 --> 00:56:48,160
+still happen so I think it's a tool in
+
+1627
+00:56:48,160 --> 00:56:50,400
+the toolbox but it's not it's not the
+
+1628
+00:56:50,400 --> 00:56:52,480
+whole it's not the whole package
+
+1629
+00:56:52,480 --> 00:56:55,040
+Yeah, 100%. Keep saying yet, but you
+
+1630
+00:56:55,040 --> 00:56:58,000
+know. Yeah. Yeah. And it will it will be
+
+1631
+00:56:58,000 --> 00:56:59,599
+interesting to see what happens. Uh
+
+1632
+00:56:59,599 --> 00:57:02,559
+again, for sure I remain not completely
+
+1633
+00:57:02,559 --> 00:57:04,640
+convinced that we're going to have, you
+
+1634
+00:57:04,640 --> 00:57:08,240
+know, uh the equivalent of u Mark Twain
+
+1635
+00:57:08,240 --> 00:57:10,640
+like in Star Star Trek like Mark Twain
+
+1636
+00:57:10,640 --> 00:57:12,000
+hanging out with you or Leonardo da
+
+1637
+00:57:12,000 --> 00:57:14,079
+Vinci hanging out with you, giving you
+
+1638
+00:57:14,079 --> 00:57:16,400
+advice and stuff like that like in she
+
+1639
+00:57:16,400 --> 00:57:18,160
+always she always goes and talks to
+
+1640
+00:57:18,160 --> 00:57:20,400
+Leonardo da Vinci on the holiday, right?
+
+1641
+00:57:20,400 --> 00:57:21,960
+Um
+
+1642
+00:57:21,960 --> 00:57:26,400
+but I guess with your current lifestyle
+
+1643
+00:57:26,400 --> 00:57:28,799
+of you know publishing books every few
+
+1644
+00:57:28,799 --> 00:57:31,599
+years and uh continuing to work as a
+
+1645
+00:57:31,599 --> 00:57:33,359
+software engineer continue to
+
+1646
+00:57:33,359 --> 00:57:35,280
+occasionally uh build open source
+
+1647
+00:57:35,280 --> 00:57:37,040
+software like where do you see the next
+
+1648
+00:57:37,040 --> 00:57:39,040
+few years of your career assuming AI
+
+1649
+00:57:39,040 --> 00:57:41,599
+doesn't completely upend everything like
+
+1650
+00:57:41,599 --> 00:57:43,599
+uh where do you think you'll be 20 years
+
+1651
+00:57:43,599 --> 00:57:46,240
+from now? Um, well, one thing I'm trying
+
+1652
+00:57:46,240 --> 00:57:49,599
+to plan for now is is is try to m maybe
+
+1653
+00:57:49,599 --> 00:57:51,520
+look at a more like architect type role
+
+1654
+00:57:51,520 --> 00:57:52,960
+in the future. You know, what would be
+
+1655
+00:57:52,960 --> 00:57:54,960
+really nice is like a niche like a UI
+
+1656
+00:57:54,960 --> 00:57:57,119
+architect, which is because UI is really
+
+1657
+00:57:57,119 --> 00:58:00,799
+my my strong point. Um, which, you know,
+
+1658
+00:58:00,799 --> 00:58:02,079
+sometimes I wonder why haven't I done
+
+1659
+00:58:02,079 --> 00:58:03,280
+that already? Because I know people that
+
+1660
+00:58:03,280 --> 00:58:04,720
+are architects that are way younger than
+
+1661
+00:58:04,720 --> 00:58:07,200
+me with way fewer years of experience.
+
+1662
+00:58:07,200 --> 00:58:08,640
+But everybody's journey is different and
+
+1663
+00:58:08,640 --> 00:58:09,839
+you're not going to all get there at the
+
+1664
+00:58:09,839 --> 00:58:12,480
+same time. But I I think that's that's
+
+1665
+00:58:12,480 --> 00:58:14,079
+probably a direction I would like to go.
+
+1666
+00:58:14,079 --> 00:58:15,599
+I would still like to be able to write
+
+1667
+00:58:15,599 --> 00:58:18,240
+some code though. Yeah. And how do you
+
+1668
+00:58:18,240 --> 00:58:20,160
+think you would go about getting to
+
+1669
+00:58:20,160 --> 00:58:22,520
+architect level?
+
+1670
+00:58:22,520 --> 00:58:25,760
+Well, for in my case, I you know, I
+
+1671
+00:58:25,760 --> 00:58:27,280
+think one of the mistakes that I've made
+
+1672
+00:58:27,280 --> 00:58:29,599
+over these past couple decades is I've
+
+1673
+00:58:29,599 --> 00:58:32,640
+focused way too much on the technical
+
+1674
+00:58:32,640 --> 00:58:35,760
+skills and the code and like make that
+
+1675
+00:58:35,760 --> 00:58:39,359
+my focus. I think soft skills,
+
+1676
+00:58:39,359 --> 00:58:41,400
+communication,
+
+1677
+00:58:41,400 --> 00:58:44,960
+um you know, kind of business knowhow to
+
+1678
+00:58:44,960 --> 00:58:46,319
+a certain degree. I think these are all
+
+1679
+00:58:46,319 --> 00:58:48,000
+things that I need to really work on
+
+1680
+00:58:48,000 --> 00:58:50,160
+before I'm ready for a role like that.
+
+1681
+00:58:50,160 --> 00:58:52,079
+Um, you know, leader leadership type
+
+1682
+00:58:52,079 --> 00:58:53,520
+skills, which, you know, as I mentioned,
+
+1683
+00:58:53,520 --> 00:58:55,359
+I've never haven't managed anybody yet,
+
+1684
+00:58:55,359 --> 00:58:56,880
+so I don't really have the leadership
+
+1685
+00:58:56,880 --> 00:58:58,640
+skills maybe that some others might have
+
+1686
+00:58:58,640 --> 00:59:02,079
+at this point. Um, so yeah. What role do
+
+1687
+00:59:02,079 --> 00:59:04,480
+you think conferences play? Do you go to
+
+1688
+00:59:04,480 --> 00:59:06,160
+very many conferences or have you in the
+
+1689
+00:59:06,160 --> 00:59:09,040
+past? I've I I've gone to a few. I I'd
+
+1690
+00:59:09,040 --> 00:59:12,040
+like to go to more. Um, but I think that
+
+1691
+00:59:12,040 --> 00:59:14,799
+um I mean I don't know I I for me
+
+1692
+00:59:14,799 --> 00:59:16,640
+anyways they've just reinforced learning
+
+1693
+00:59:16,640 --> 00:59:18,480
+the technical stuff. You know I I've
+
+1694
+00:59:18,480 --> 00:59:20,880
+I've gone to some talks in the past that
+
+1695
+00:59:20,880 --> 00:59:24,079
+are less technical but um I haven't
+
+1696
+00:59:24,079 --> 00:59:26,960
+gotten much kind of soft skills type of
+
+1697
+00:59:26,960 --> 00:59:28,960
+content from from conference talks that
+
+1698
+00:59:28,960 --> 00:59:31,680
+I've seen so far and they're I'm sure
+
+1699
+00:59:31,680 --> 00:59:33,359
+they're out there. You know I I probably
+
+1700
+00:59:33,359 --> 00:59:35,520
+just tend to gravitate more towards the
+
+1701
+00:59:35,520 --> 00:59:37,920
+the more technical topics. Um, you know,
+
+1702
+00:59:37,920 --> 00:59:39,200
+I think I need to break out of my
+
+1703
+00:59:39,200 --> 00:59:43,119
+comfort zone more. Yeah. By that aspect.
+
+1704
+00:59:43,119 --> 00:59:47,359
+Aside from work and being this identity,
+
+1705
+00:59:47,359 --> 00:59:48,720
+this software engineering hat that you
+
+1706
+00:59:48,720 --> 00:59:50,480
+wear uh during the day when you're
+
+1707
+00:59:50,480 --> 00:59:52,160
+writing books, when you're working on
+
+1708
+00:59:52,160 --> 00:59:53,359
+open source, when you're working at your
+
+1709
+00:59:53,359 --> 00:59:56,400
+day job, you do have other aspects. It's
+
+1710
+00:59:56,400 --> 00:59:58,160
+not like you're just like an android
+
+1711
+00:59:58,160 --> 00:59:59,920
+that like powers down as soon as the job
+
+1712
+00:59:59,920 --> 01:00:02,160
+is done, right? You go home and you do
+
+1713
+01:00:02,160 --> 01:00:03,680
+other stuff. I want to talk a little bit
+
+1714
+01:00:03,680 --> 01:00:05,440
+about that. And one of my goals in
+
+1715
+01:00:05,440 --> 01:00:06,720
+talking about this is seeing whether
+
+1716
+01:00:06,720 --> 01:00:08,559
+there are potential ways that you can
+
+1717
+01:00:08,559 --> 01:00:10,640
+laterally like use your hobbies and
+
+1718
+01:00:10,640 --> 01:00:12,720
+other things like that to as a potential
+
+1719
+01:00:12,720 --> 01:00:14,880
+vector for meeting additional people
+
+1720
+01:00:14,880 --> 01:00:16,799
+outside of just what you said like
+
+1721
+01:00:16,799 --> 01:00:19,119
+purely like people focused on security
+
+1722
+01:00:19,119 --> 01:00:21,760
+software people focused on you know uh
+
+1723
+01:00:21,760 --> 01:00:24,079
+right a lot of things you're focused on.
+
+1724
+01:00:24,079 --> 01:00:26,960
+Um but but maybe you can talk about what
+
+1725
+01:00:26,960 --> 01:00:29,520
+you spend the other you know 100 plus
+
+1726
+01:00:29,520 --> 01:00:31,119
+hours of your week doing that you're not
+
+1727
+01:00:31,119 --> 01:00:33,599
+working. Well, usually right out, you
+
+1728
+01:00:33,599 --> 01:00:35,280
+know, the hours after work, it's family
+
+1729
+01:00:35,280 --> 01:00:37,200
+time. Usually, you know, that's when I
+
+1730
+01:00:37,200 --> 01:00:38,799
+get to spend the most time with my son.
+
+1731
+01:00:38,799 --> 01:00:41,680
+And um once he goes to bed and you know,
+
+1732
+01:00:41,680 --> 01:00:42,960
+once everyone else is in bed, usually
+
+1733
+01:00:42,960 --> 01:00:44,720
+it's it's gaming time. I do. That's like
+
+1734
+01:00:44,720 --> 01:00:46,240
+I said, that's probably my biggest hobby
+
+1735
+01:00:46,240 --> 01:00:48,000
+outside of of software development is is
+
+1736
+01:00:48,000 --> 01:00:50,640
+is gaming. I've always been since I was
+
+1737
+01:00:50,640 --> 01:00:52,640
+in like middle school or or even
+
+1738
+01:00:52,640 --> 01:00:54,000
+younger. I kind of took a break the
+
+1739
+01:00:54,000 --> 01:00:55,359
+first few years of my son was born. I
+
+1740
+01:00:55,359 --> 01:00:56,960
+just didn't have time for it. But then I
+
+1741
+01:00:56,960 --> 01:00:59,119
+came out of retirement and do a lot of
+
+1742
+01:00:59,119 --> 01:01:02,880
+that. Um, I also like a lot of like kind
+
+1743
+01:01:02,880 --> 01:01:04,400
+of tabletop gaming. I'm actually going
+
+1744
+01:01:04,400 --> 01:01:06,160
+to be starting a D and D campaign with
+
+1745
+01:01:06,160 --> 01:01:07,359
+some friends in a couple weeks. I'm
+
+1746
+01:01:07,359 --> 01:01:08,559
+looking forward to that. Yeah, I haven't
+
+1747
+01:01:08,559 --> 01:01:09,920
+done it in so long, so that should be
+
+1748
+01:01:09,920 --> 01:01:12,960
+cool. Um, but uh, yeah, that's the
+
+1749
+01:01:12,960 --> 01:01:14,480
+that's the main thing. I I I like to
+
+1750
+01:01:14,480 --> 01:01:17,480
+read a lot. Sci-fi fantasy especially.
+
+1751
+01:01:17,480 --> 01:01:20,799
+Um, kind of my my other my when I want
+
+1752
+01:01:20,799 --> 01:01:22,319
+to escape from the world, that's
+
+1753
+01:01:22,319 --> 01:01:24,559
+sometimes what I do. Yeah. So, you've
+
+1754
+01:01:24,559 --> 01:01:26,720
+got knowledge of video games, uh, you
+
+1755
+01:01:26,720 --> 01:01:28,240
+got knowledge of tabletop games, you've
+
+1756
+01:01:28,240 --> 01:01:29,599
+got knowledge of software development.
+
+1757
+01:01:29,599 --> 01:01:31,040
+Has it ever occurred to you, man, I
+
+1758
+01:01:31,040 --> 01:01:32,880
+should I mean, you're a writer. Have you
+
+1759
+01:01:32,880 --> 01:01:35,200
+ever thought about building a game? I
+
+1760
+01:01:35,200 --> 01:01:37,119
+have. I thought about that to be honest.
+
+1761
+01:01:37,119 --> 01:01:39,040
+And I never could think of a good idea
+
+1762
+01:01:39,040 --> 01:01:40,559
+for a game that would I think would be
+
+1763
+01:01:40,559 --> 01:01:42,960
+interesting enough to do. Um, but I've
+
+1764
+01:01:42,960 --> 01:01:45,599
+the the I'll never say never about that
+
+1765
+01:01:45,599 --> 01:01:47,359
+because if I if I could think of a cool
+
+1766
+01:01:47,359 --> 01:01:49,040
+game idea with some cool game mechanics,
+
+1767
+01:01:49,040 --> 01:01:50,480
+you know, even though I don't have much
+
+1768
+01:01:50,480 --> 01:01:52,480
+of a background
+
+1769
+01:01:52,480 --> 01:01:54,400
+um any background really in in game
+
+1770
+01:01:54,400 --> 01:01:55,680
+development, I think, you know, working
+
+1771
+01:01:55,680 --> 01:01:57,200
+with with an LLM, I could probably do
+
+1772
+01:01:57,200 --> 01:01:58,240
+something. I mean, look at what people
+
+1773
+01:01:58,240 --> 01:02:00,720
+are turning out just vibe coding these
+
+1774
+01:02:00,720 --> 01:02:02,960
+games now. It's It's unbelievable. Yeah.
+
+1775
+01:02:02,960 --> 01:02:04,480
+If ever there was a time to try it,
+
+1776
+01:02:04,480 --> 01:02:06,319
+maybe now would be a good time. Yeah.
+
+1777
+01:02:06,319 --> 01:02:07,839
+Well, the tools for developing games are
+
+1778
+01:02:07,839 --> 01:02:09,920
+pretty powerful. Like Yeah. Uh I mean
+
+1779
+01:02:09,920 --> 01:02:11,920
+like there was this game Hotline Miami
+
+1780
+01:02:11,920 --> 01:02:14,079
+that was great. Oh yeah. Yeah. And it
+
+1781
+01:02:14,079 --> 01:02:16,240
+was built in like some sort of like game
+
+1782
+01:02:16,240 --> 01:02:18,720
+maker studio or something like some
+
+1783
+01:02:18,720 --> 01:02:21,920
+tool. Yeah. That's crazy. And that like
+
+1784
+01:02:21,920 --> 01:02:24,000
+now imagine like what an indie dev could
+
+1785
+01:02:24,000 --> 01:02:25,599
+do with something like Unreal Engine or
+
+1786
+01:02:25,599 --> 01:02:27,680
+something like that, right? or oh yeah
+
+1787
+01:02:27,680 --> 01:02:29,680
+or something. Yeah. So the tools have
+
+1788
+01:02:29,680 --> 01:02:31,119
+progressed. We we published tons of
+
+1789
+01:02:31,119 --> 01:02:33,520
+tutorials on game development uh on
+
+1790
+01:02:33,520 --> 01:02:37,839
+YouTube. Uh but again like what is the
+
+1791
+01:02:37,839 --> 01:02:39,200
+game supposed to be like? Have you ever
+
+1792
+01:02:39,200 --> 01:02:40,720
+thought like oh I'm just going to like
+
+1793
+01:02:40,720 --> 01:02:42,960
+build like a JRPG or I'm going to build
+
+1794
+01:02:42,960 --> 01:02:44,640
+like an interactive Dungeons and Dragons
+
+1795
+01:02:44,640 --> 01:02:46,480
+type game or even like a rogike dungeon
+
+1796
+01:02:46,480 --> 01:02:48,079
+crawler type game or something like
+
+1797
+01:02:48,079 --> 01:02:49,680
+that. I mean it feels like there are
+
+1798
+01:02:49,680 --> 01:02:52,240
+these defined genres the these forms
+
+1799
+01:02:52,240 --> 01:02:54,880
+that you you can play with essentially.
+
+1800
+01:02:54,880 --> 01:02:56,559
+I think I would pro if I were to build a
+
+1801
+01:02:56,559 --> 01:02:57,760
+game, I would probably want to do some
+
+1802
+01:02:57,760 --> 01:02:59,839
+kind of a story driven RPG type game
+
+1803
+01:02:59,839 --> 01:03:01,440
+because that's, you know, other than
+
+1804
+01:03:01,440 --> 01:03:02,880
+first-person shooters, that's probably
+
+1805
+01:03:02,880 --> 01:03:05,920
+my my favorite other type of genre.
+
+1806
+01:03:05,920 --> 01:03:08,000
+Yeah, I' been playing a lot of uh
+
+1807
+01:03:08,000 --> 01:03:09,760
+Assassin's Creed games and the the newer
+
+1808
+01:03:09,760 --> 01:03:11,680
+ones that have the more RPG aspects, and
+
+1809
+01:03:11,680 --> 01:03:13,920
+I've thought that's really fun. Although
+
+1810
+01:03:13,920 --> 01:03:16,480
+I'm not always the best at those types
+
+1811
+01:03:16,480 --> 01:03:18,799
+of games, but I do enjoy them. Yeah.
+
+1812
+01:03:18,799 --> 01:03:20,240
+Well, tell me about your D and D group
+
+1813
+01:03:20,240 --> 01:03:21,839
+because this is something this is a huge
+
+1814
+01:03:21,839 --> 01:03:23,119
+phenomenon. Tons of people, especially
+
+1815
+01:03:23,119 --> 01:03:25,200
+during the pandemic, D&D got really
+
+1816
+01:03:25,200 --> 01:03:26,640
+popular and people were playing it like
+
+1817
+01:03:26,640 --> 01:03:28,880
+remotely through like, you know, video.
+
+1818
+01:03:28,880 --> 01:03:30,799
+Do you you actually meet with people at
+
+1819
+01:03:30,799 --> 01:03:33,520
+in and around the Boston metro area. You
+
+1820
+01:03:33,520 --> 01:03:36,240
+get together like around a big table and
+
+1821
+01:03:36,240 --> 01:03:38,559
+play. Well, in this the game we have the
+
+1822
+01:03:38,559 --> 01:03:39,760
+campaign we have coming up, we're going
+
+1823
+01:03:39,760 --> 01:03:41,520
+to do it virtually. Um because one of
+
+1824
+01:03:41,520 --> 01:03:43,280
+the guys is in in like Pittsburgh, I
+
+1825
+01:03:43,280 --> 01:03:44,960
+think. But um but I've I've done that in
+
+1826
+01:03:44,960 --> 01:03:46,319
+the past. Actually, when I was in high
+
+1827
+01:03:46,319 --> 01:03:47,599
+school, this is going way back. There
+
+1828
+01:03:47,599 --> 01:03:50,160
+was like a gaming store in my hometown
+
+1829
+01:03:50,160 --> 01:03:51,760
+that people would go. We would go and we
+
+1830
+01:03:51,760 --> 01:03:53,280
+we did a D and D campaign there. We
+
+1831
+01:03:53,280 --> 01:03:55,599
+would play like Access and Allies and it
+
+1832
+01:03:55,599 --> 01:03:56,960
+it was awesome. They had computers you
+
+1833
+01:03:56,960 --> 01:03:58,720
+could rent time on. Play Warcraft 2. It
+
+1834
+01:03:58,720 --> 01:04:00,319
+was the best. But uh what was the name
+
+1835
+01:04:00,319 --> 01:04:01,760
+of the store? Do you remember? Uh
+
+1836
+01:04:01,760 --> 01:04:03,680
+Paradox Books it was called. Paradox
+
+1837
+01:04:03,680 --> 01:04:05,760
+Books. Very cool. Yeah. Yeah. Like those
+
+1838
+01:04:05,760 --> 01:04:08,880
+local game stores. LGS. Uh yeah. Have
+
+1839
+01:04:08,880 --> 01:04:10,400
+you been to any of those types of places
+
+1840
+01:04:10,400 --> 01:04:12,559
+recently? I haven't in a long time. And
+
+1841
+01:04:12,559 --> 01:04:14,160
+I and I know there are groups in the a
+
+1842
+01:04:14,160 --> 01:04:15,680
+lot of groups in the Boston area that do
+
+1843
+01:04:15,680 --> 01:04:17,680
+tabletop gaming and stuff and that might
+
+1844
+01:04:17,680 --> 01:04:19,039
+be something cool to look into and you
+
+1845
+01:04:19,039 --> 01:04:20,799
+know actually you know get away from the
+
+1846
+01:04:20,799 --> 01:04:22,480
+computer screen and do something with
+
+1847
+01:04:22,480 --> 01:04:26,960
+real people. Yeah. MIT has a a board
+
+1848
+01:04:26,960 --> 01:04:28,640
+game night and I went and I just hung
+
+1849
+01:04:28,640 --> 01:04:30,720
+out like I don't know like 10 years ago,
+
+1850
+01:04:30,720 --> 01:04:33,760
+12 years ago. Um and I just maybe it was
+
+1851
+01:04:33,760 --> 01:04:35,359
+like 15 years ago. It was a long ass
+
+1852
+01:04:35,359 --> 01:04:37,599
+time ago, but basically I went there and
+
+1853
+01:04:37,599 --> 01:04:39,839
+I just sat out and like played uh this
+
+1854
+01:04:39,839 --> 01:04:41,280
+game through the ages with a bunch of
+
+1855
+01:04:41,280 --> 01:04:42,960
+really smart people and it was pretty
+
+1856
+01:04:42,960 --> 01:04:44,880
+chill. Like they they didn't care that I
+
+1857
+01:04:44,880 --> 01:04:47,520
+wasn't sleep or anything. Yeah. So uh
+
+1858
+01:04:47,520 --> 01:04:50,000
+pro tip, Boston's awesome. Don't another
+
+1859
+01:04:50,000 --> 01:04:52,720
+pro tip. Don't go in the winter. Um and
+
+1860
+01:04:52,720 --> 01:04:55,599
+then unless you really really like so
+
+1861
+01:04:55,599 --> 01:04:59,200
+and cold. Uh but uh but yeah, like that.
+
+1862
+01:04:59,200 --> 01:05:01,520
+Shout out to the MIT Board Game Club for
+
+1863
+01:05:01,520 --> 01:05:03,359
+uh welcoming me, let me hang out with
+
+1864
+01:05:03,359 --> 01:05:06,319
+them for the night. Um tabletop gaming
+
+1865
+01:05:06,319 --> 01:05:09,440
+is a great way to build uh social
+
+1866
+01:05:09,440 --> 01:05:11,119
+connections and not stare at a rectangle
+
+1867
+01:05:11,119 --> 01:05:14,960
+all day. Um yes, yeah, no, no shade to
+
+1868
+01:05:14,960 --> 01:05:16,240
+people who want to play video games, but
+
+1869
+01:05:16,240 --> 01:05:17,520
+there is definitely something to be said
+
+1870
+01:05:17,520 --> 01:05:20,400
+for just sitting talking, having like a
+
+1871
+01:05:20,400 --> 01:05:23,039
+lot more for physical paper and
+
+1872
+01:05:23,039 --> 01:05:24,720
+figurines and stuff like that and and
+
+1873
+01:05:24,720 --> 01:05:27,520
+moving things around. Yeah. Yeah. Yeah.
+
+1874
+01:05:27,520 --> 01:05:28,559
+We used to play I don't know if you ever
+
+1875
+01:05:28,559 --> 01:05:30,079
+played the game Imperial Assault, but
+
+1876
+01:05:30,079 --> 01:05:31,760
+it's a a board game with miniatures, and
+
+1877
+01:05:31,760 --> 01:05:33,440
+we would play that all the time. Used to
+
+1878
+01:05:33,440 --> 01:05:34,880
+go with a group. We would play at the
+
+1879
+01:05:34,880 --> 01:05:36,400
+Red Hat office that was near my house,
+
+1880
+01:05:36,400 --> 01:05:37,839
+and we'd be there till like 2 in the
+
+1881
+01:05:37,839 --> 01:05:39,599
+morning playing. It was great. What is
+
+1882
+01:05:39,599 --> 01:05:41,680
+it, do you think that draws so many
+
+1883
+01:05:41,680 --> 01:05:44,640
+wouldbe software engineers to tabletop
+
+1884
+01:05:44,640 --> 01:05:46,880
+gaming? And why do you think it is that
+
+1885
+01:05:46,880 --> 01:05:50,559
+so many uh tabletop gaming enthusiasts
+
+1886
+01:05:50,559 --> 01:05:53,440
+ultimately go into like engineering?
+
+1887
+01:05:53,440 --> 01:05:55,920
+Well, I think there's a lot of kind of
+
+1888
+01:05:55,920 --> 01:05:57,680
+parallels, you know, as far as like
+
+1889
+01:05:57,680 --> 01:06:00,240
+planning and and strategizing. Um, you
+
+1890
+01:06:00,240 --> 01:06:01,599
+know, you have to really understand
+
+1891
+01:06:01,599 --> 01:06:04,079
+sometimes very technical game mechanics.
+
+1892
+01:06:04,079 --> 01:06:05,920
+Um, and I think that if you have that
+
+1893
+01:06:05,920 --> 01:06:07,680
+kind of a mind that understands that
+
+1894
+01:06:07,680 --> 01:06:09,440
+kind of stuff, you could also apply it
+
+1895
+01:06:09,440 --> 01:06:11,039
+to things like building software or
+
+1896
+01:06:11,039 --> 01:06:13,480
+building games of your own.
+
+1897
+01:06:13,480 --> 01:06:15,920
+Um, you know, some of these games as you
+
+1898
+01:06:15,920 --> 01:06:18,480
+as you know are really have complicated
+
+1899
+01:06:18,480 --> 01:06:19,880
+rule sets and
+
+1900
+01:06:19,880 --> 01:06:22,480
+um, you know, I think that I think it
+
+1901
+01:06:22,480 --> 01:06:24,240
+just it attracts a certain type of
+
+1902
+01:06:24,240 --> 01:06:27,680
+person maybe. Yeah. Yeah. Awesome. Well,
+
+1903
+01:06:27,680 --> 01:06:29,440
+I've really enjoyed talking with you and
+
+1904
+01:06:29,440 --> 01:06:32,640
+I have a one final question for you. Uh,
+
+1905
+01:06:32,640 --> 01:06:35,440
+that is like so right now you're pretty
+
+1906
+01:06:35,440 --> 01:06:37,359
+successful. You've you providing for
+
+1907
+01:06:37,359 --> 01:06:38,559
+your family. You're doing meaningful
+
+1908
+01:06:38,559 --> 01:06:40,640
+work. You're publishing books, working
+
+1909
+01:06:40,640 --> 01:06:42,160
+on open source. You're you're kind of
+
+1910
+01:06:42,160 --> 01:06:43,680
+living the dream. I think a lot of
+
+1911
+01:06:43,680 --> 01:06:45,599
+people would love to be where you are
+
+1912
+01:06:45,599 --> 01:06:47,520
+right now, Joe, and living in a really
+
+1913
+01:06:47,520 --> 01:06:50,480
+cool city. Uh yeah, like being able to
+
+1914
+01:06:50,480 --> 01:06:51,920
+experiment with new tech as it comes
+
+1915
+01:06:51,920 --> 01:06:54,599
+down the pipes.
+
+1916
+01:06:54,599 --> 01:06:57,440
+Uh but maybe there are some other things
+
+1917
+01:06:57,440 --> 01:06:58,880
+that like you could be even further
+
+1918
+01:06:58,880 --> 01:07:02,079
+along than you are now. And I want to
+
+1919
+01:07:02,079 --> 01:07:03,440
+take this opportunity for you to like
+
+1920
+01:07:03,440 --> 01:07:04,799
+send a little time capsule back to
+
+1921
+01:07:04,799 --> 01:07:06,960
+yourself when you were in high school.
+
+1922
+01:07:06,960 --> 01:07:08,079
+Maybe you're like trying to figure out
+
+1923
+01:07:08,079 --> 01:07:10,400
+what to do, what to prioritize. like
+
+1924
+01:07:10,400 --> 01:07:11,920
+what advice would you send back to
+
+1925
+01:07:11,920 --> 01:07:16,720
+yourself uh you know 20 23 years ago?
+
+1926
+01:07:16,720 --> 01:07:18,640
+Well, I don't know about high school. Um
+
+1927
+01:07:18,640 --> 01:07:20,799
+I don't know how much actionable advice
+
+1928
+01:07:20,799 --> 01:07:22,960
+I could give to high school age me but I
+
+1929
+01:07:22,960 --> 01:07:25,200
+would definitely say to myself at least
+
+1930
+01:07:25,200 --> 01:07:26,880
+earlier in my career because another
+
+1931
+01:07:26,880 --> 01:07:29,440
+mistake I made I find a mentor because I
+
+1932
+01:07:29,440 --> 01:07:31,280
+never did that and I think that held me
+
+1933
+01:07:31,280 --> 01:07:33,520
+back from a lot of growth too. I didn't
+
+1934
+01:07:33,520 --> 01:07:35,520
+have a a mentor figure that that taught
+
+1935
+01:07:35,520 --> 01:07:36,799
+me the ropes of some of this stuff. if I
+
+1936
+01:07:36,799 --> 01:07:38,000
+had to kind of figure it out on my own,
+
+1937
+01:07:38,000 --> 01:07:41,880
+which took longer. Um, but I would also
+
+1938
+01:07:41,880 --> 01:07:46,079
+say, I guess be more well-rounded. Maybe
+
+1939
+01:07:46,079 --> 01:07:48,799
+don't just focus so much on coding all
+
+1940
+01:07:48,799 --> 01:07:51,039
+the time, you know, learn about
+
+1941
+01:07:51,039 --> 01:07:53,520
+business, learn about life, that kind of
+
+1942
+01:07:53,520 --> 01:07:54,960
+stuff to make, you know, and maybe if I
+
+1943
+01:07:54,960 --> 01:07:56,640
+did that, I'd be I'd already be in an
+
+1944
+01:07:56,640 --> 01:07:58,240
+architect position or maybe I'd have
+
+1945
+01:07:58,240 --> 01:08:00,160
+started a SAS and be filthy rich now.
+
+1946
+01:08:00,160 --> 01:08:03,280
+Who knows? But yeah. Um, but I think
+
+1947
+01:08:03,280 --> 01:08:04,720
+those are the two main pieces of advice
+
+1948
+01:08:04,720 --> 01:08:06,559
+I would give myself. I mean in in
+
+1949
+01:08:06,559 --> 01:08:08,160
+general I think things were on a pretty
+
+1950
+01:08:08,160 --> 01:08:09,839
+good trajectory in my high school days.
+
+1951
+01:08:09,839 --> 01:08:13,400
+Um I think and in terms of mentorship
+
+1952
+01:08:13,400 --> 01:08:18,000
+just tiny follow-up question uh have you
+
+1953
+01:08:18,000 --> 01:08:20,400
+gotten any sort of mentorship since or
+
+1954
+01:08:20,400 --> 01:08:22,560
+like maybe not in formally called
+
+1955
+01:08:22,560 --> 01:08:24,159
+mentorship but like somebody that you've
+
+1956
+01:08:24,159 --> 01:08:25,679
+worked with closely who's who's helped
+
+1957
+01:08:25,679 --> 01:08:27,520
+you or have you turned around and helped
+
+1958
+01:08:27,520 --> 01:08:30,159
+some somebody else in such a capacity? I
+
+1959
+01:08:30,159 --> 01:08:32,480
+I've I mean I haven't been a formal kind
+
+1960
+01:08:32,480 --> 01:08:34,719
+of mentor to every to anybody. Um, I've
+
+1961
+01:08:34,719 --> 01:08:36,480
+definitely taken that kind of a role, I
+
+1962
+01:08:36,480 --> 01:08:38,080
+think, with some people. I've I never
+
+1963
+01:08:38,080 --> 01:08:40,080
+really did, even in the later years,
+
+1964
+01:08:40,080 --> 01:08:42,480
+have somebody for me to look up to to
+
+1965
+01:08:42,480 --> 01:08:43,839
+kind of help me with some of that stuff.
+
+1966
+01:08:43,839 --> 01:08:45,839
+Um, I kind of, it is hard because it's
+
+1967
+01:08:45,839 --> 01:08:46,880
+sometimes that has to happen
+
+1968
+01:08:46,880 --> 01:08:48,640
+organically, and it doesn't just doesn't
+
+1969
+01:08:48,640 --> 01:08:51,120
+happen sometimes for some people. Um,
+
+1970
+01:08:51,120 --> 01:08:53,440
+but it is one of my regrets. I never did
+
+1971
+01:08:53,440 --> 01:08:55,520
+have that type of relationship um, with
+
+1972
+01:08:55,520 --> 01:08:58,880
+somebody to to to help me grow. Um, but
+
+1973
+01:08:58,880 --> 01:09:02,239
+I think I think now helping more junior
+
+1974
+01:09:02,239 --> 01:09:05,920
+people is still been been helpful to me.
+
+1975
+01:09:05,920 --> 01:09:07,920
+It it helps it helps reinforce a certain
+
+1976
+01:09:07,920 --> 01:09:09,759
+skill set also because that's more soft
+
+1977
+01:09:09,759 --> 01:09:12,159
+skills I guess you could say. Um, the
+
+1978
+01:09:12,159 --> 01:09:15,279
+kind of human aspect of it. I'm some and
+
+1979
+01:09:15,279 --> 01:09:16,560
+I'm that's something I'm still trying to
+
+1980
+01:09:16,560 --> 01:09:18,159
+learn more and get better at for sure.
+
+1981
+01:09:18,159 --> 01:09:19,960
+Yeah.
+
+1982
+01:09:19,960 --> 01:09:23,040
+Yeah. Final final question. that uncle
+
+1983
+01:09:23,040 --> 01:09:25,120
+you mentioned earlier who who proved
+
+1984
+01:09:25,120 --> 01:09:26,880
+such like a pivotal role in like giving
+
+1985
+01:09:26,880 --> 01:09:28,880
+you something to aspire to uh and
+
+1986
+01:09:28,880 --> 01:09:30,239
+getting you interested in techn is he
+
+1987
+01:09:30,239 --> 01:09:32,560
+still alive? Yes, he is. What's his
+
+1988
+01:09:32,560 --> 01:09:35,600
+name? Mark Robert. Mark Robert. Well, if
+
+1989
+01:09:35,600 --> 01:09:36,880
+you're tuning into this, thanks for
+
+1990
+01:09:36,880 --> 01:09:39,440
+everything you've done to be a posit.
+
+1991
+01:09:39,440 --> 01:09:41,759
+Yeah. In Joe's life. And uh may
+
+1992
+01:09:41,759 --> 01:09:44,560
+everybody be so fortunate to have uh an
+
+1993
+01:09:44,560 --> 01:09:48,480
+Uncle Mark in their lives. uh or uh to
+
+1994
+01:09:48,480 --> 01:09:51,600
+serve as somebody like Uncle Mark for uh
+
+1995
+01:09:51,600 --> 01:09:53,839
+the you know the kids and the fan,
+
+1996
+01:09:53,839 --> 01:09:55,920
+right? Yeah, that's what it's all about.
+
+1997
+01:09:55,920 --> 01:09:57,920
+Well, uh Joe, it's been an absolute
+
+1998
+01:09:57,920 --> 01:09:59,360
+pleasure having you on, learning from
+
+1999
+01:09:59,360 --> 01:10:03,840
+you, and best of luck book. Thank you.
+
+2000
+01:10:03,840 --> 01:10:08,960
+Yeah, until next. Oh, thanks. Yeah. Um
+
+2001
+01:10:08,960 --> 01:10:10,480
+we're not going anywhere. Free Code Camp
+
+2002
+01:10:10,480 --> 01:10:11,840
+is going to be here. We're going to keep
+
+2003
+01:10:11,840 --> 01:10:14,320
+uh cranking out these uh open learning
+
+2004
+01:10:14,320 --> 01:10:16,719
+resources for everyone. Uh again, if you
+
+2005
+01:10:16,719 --> 01:10:18,480
+want to support Freo Camp's mission,
+
+2006
+01:10:18,480 --> 01:10:20,800
+consider uh becoming one of the super
+
+2007
+01:10:20,800 --> 01:10:22,560
+chill people who support us through a
+
+2008
+01:10:22,560 --> 01:10:25,679
+monthly donation. Um Joe, thanks again
+
+2009
+01:10:25,679 --> 01:10:27,679
+for coming on, man. Thank you. I really
+
+2010
+01:10:27,679 --> 01:10:29,840
+had a great time. Thank you. Yeah. And
+
+2011
+01:10:29,840 --> 01:10:31,679
+until next week, everybody, happy
+
+2012
+01:10:31,679 --> 01:10:35,280
+coding. Happy coding.
