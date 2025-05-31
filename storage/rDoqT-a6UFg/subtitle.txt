@@ -1,0 +1,1125 @@
+when we write programs in rust we tend
+to focus more on how the memory layout
+of our program will be
+if you don't do some upfront design of
+your data structures the rust compiler
+will likely make things difficult
+because of its ownership models and
+lifetimes
+is important to understand the memory
+layout of individual data types for
+better intuition when writing the
+programs and dealing with compiler
+errors
+in this video we will be discussing what
+happens when an operating system
+executes your binary the memory layout
+of common data types like integer types
+tuple slices vectors strings structs
+enums smart pointers trade objects and
+the various fn traits
+you write a rust program you usually
+either invoke the rust compiler directly
+or through cargo to generate an
+executable file
+you can then execute it using a terminal
+or by double clicking it on some
+operating systems that support it
+such an executable binary stores data
+inside it in specific formats
+linux systems the most common format is
+elf 64.
+each operating system like linux mac and
+windows uses a different executable
+format
+even though the binary format is
+different how it gets executed remains
+almost the same across all these
+operating systems
+executable format basically says the
+first x bytes will be some header the
+next y bytes mean something else and so
+on
+when you execute the binary the kernel
+provides a continuous range of memory
+addresses for the program to use
+this is not the actual memory address in
+ram the kernel and the hardware will map
+them to actual physical memory addresses
+when the program starts to use them
+this is called the virtual address space
+of the program
+a running program is called a process
+from a process's point of view it sees a
+continuous range of memory from zero to
+the highest value
+the executable format like elf 64
+specifies a set of segments that the
+kernel will map into the memory when you
+execute the binary
+the number of such segments varies
+depending on the compiler i'm only
+showing the most important ones for our
+purpose
+compiler takes the code that we write in
+a high-level language like rust and
+converts it into machine instructions
+that a cpu can execute
+text segment contains these executable
+instructions
+text segment is also known as the code
+segment
+these instructions vary depending on the
+cpu architecture
+for example the binary compiled 4x 8664
+cpu won't work on an arm 64 cpu
+text segment is a read-only part
+running program cannot change it
+data segment contains initialized static
+variables that is global variables and
+local static variables which have a
+defined value and can be modified
+bss stands for blocks started by symbol
+and this segment contains uninitialized
+global variables
+kernel maps some additional data like
+the environment variables the arguments
+passed to the program when executing it
+and the count of the arguments
+stack segment is allocated after this at
+the high end of the memory address
+mention that the running program is
+called a process
+this is an abstraction used by the
+operating system to store all the
+details like the process name process id
+etc
+a process will have at least one thread
+of execution
+each such thread will have its own stack
+on 64-bit linux systems rust programs
+use an eight megabyte stack for the main
+thread
+for any thread your program might create
+rust standard library supports
+specifying the stack size
+default value is 2 megabytes
+even though 8 megabytes is the stack
+size of the main thread the 8 megabytes
+is not immediately allocated
+it's only allocated by the kernel when
+your program uses it
+stack grows downwards that is towards
+the low memory
+can only grow up to the total stack size
+of that thread that is in the case of
+the main thread up to eight megabytes
+if your program's thread uses more than
+the stack memory it will be terminated
+by the kernel and you will see a stack
+overflow error
+stack memory is used for executing
+functions we will investigate more of
+that in a minute
+last segment we are interested in is
+heap memory
+like stack this is not per thread
+all threads of the same process share a
+common heat memory area
+heat memory grows upwards
+the operating systems usually provide
+some ways to inspect these memory
+mappings of a running program
+linux this can be seen in the maps file
+specific to a process under the slash
+proc directory
+for example the one shown here is part
+of the memory mapping of a running ls
+command
+might have wondered if the heap and
+stack memory areas will overwrite since
+both grow towards each other
+if you check the difference between the
+highest address of the heat memory and
+the lowest address of the stack memory
+the difference is around 47 terabytes
+so it's highly unlikely that either one
+of them will overwrite the other
+colonel provides guards to abort the
+program if such a situation arises
+note that these are virtual addresses
+the colonel can use such large address
+ranges even if your computer only has 16
+gigabytes ram
+the virtual memory is only mapped to the
+physical memory when your program uses
+them
+the memory address range is determined
+by the word size of the cpu
+the word size of a cpu basically means
+the amount of data the cpu can process
+at a time
+the word size of a 64 bit cpu is 64 bits
+or 8 bytes
+most or all the cpu's registers will
+also have the same size
+a 64-bit cpu can address from 0 to 2 to
+the power 64-1 which is basically the
+value by setting all its bits to 1.
+this is a huge value
+this was the limitation with the older
+32-bit cpus
+it can only address up to two to the
+power 32 memory addresses which is only
+around four gigabytes
+currently on 64-bit cpus we only use the
+48 bits for memory addressing purposes
+with 48 bits itself we can address up to
+around 282 terabytes of memory
+out of this only the first 47 bits is
+used for the user space memory
+that means around 141 terabytes of
+virtual memory is allocated for the
+program the higher 141 terabytes is
+reserved for the kernel's use
+with 47 bits the highest address you can
+use is this value
+so if you check the memory mapping of
+your program you are like to see the
+stack at around this value
+next let's dive into the purpose of the
+stack memory region
+in this example there is a main function
+which calls the add1 function
+we are not spawning any threads so there
+is only one thread of execution here
+we saw that the total allowed stack size
+for the main thread is eight megabytes
+let this white box represent this total
+eight megabytes region
+the memory is only allocated when the
+program uses them
+the main purpose of the stack memory is
+to store data of the currently executing
+function
+this includes the functions parameters
+its local variables and its return
+address
+the total memory allocated on the stack
+for the execution of one function is
+called its stack frame
+here the main function is the entry
+point
+first a stack frame for the main
+function is created
+main has a local variable a with a value
+of 22.
+main also has another local variable b
+which is also on a 32 data type
+the i32 data type requires four bytes
+the stack frame of the main will also
+contain enough space to store it
+the top of the currently used stack is
+tracked using a stack pointer
+the main calls the add 1 function
+so a new stack frame is created with
+enough memory to store its data
+the stack pointer is changed to the
+current top of the stack
+the add one function accepts an input
+parameter i which is an i32 data type
+so four bytes will be reserved for it on
+its stack frame the add1 function
+doesn't have any local variables
+it also stores a return address
+this is the next instruction in the main
+function to which execution should
+return when they add one function
+completes
+once they add one function returns the
+return value 23 is stored in its local
+variable b
+also the stack pointer is changed
+note that the stack frame on add1 isn't
+deallocated it will just be overwritten
+when your program calls the next
+function
+focus on what it took to allocate on the
+stack
+the allocation and deallocation only
+required incrementing and decrementing
+the stack pointer
+allocating on the stack is fast because
+it doesn't require you to make any
+system calls
+there are also some limitations
+only variables that have a fixed size
+known at compile time can be stored on
+the stack
+also you cannot return a reference to a
+local variable defined in another
+function
+this is obvious from the working of the
+stack that we just saw
+let's say you tried to return a
+reference to the local variable defined
+in add one function
+but when add one returns it's
+essentially like de-allocating its
+memory
+when the next function is called its
+stack frame will overwrite this memory
+in a language with a garbage collector
+the compiler will automatically detect
+this and allocate the variable on the
+heat memory and return a reference to it
+but there is some extra cost to
+allocating on the heap
+we will get into the details of heat
+memory in a minute
+since russ doesn't have a garbage
+collector and forces you to make such
+heap allocation explicit the compiler
+will not even compile this code
+if you read the error message by now it
+should be obvious to you why the
+compiler raises such an error
+next let's see the purpose of the heap
+memory
+here our main function is calling the
+heap function
+just like we saw it creates a stack
+frame for this function
+then we are allocating the value 23 on
+the heap memory using the box and
+storing it in the local variable b
+so the stack frame of the heap function
+will have enough size to store this box
+since the box is nothing but a pointer
+the value stored in b is the address of
+value 23 in the heap
+on 64-bit systems the memory allocated
+for pointers is 8 bytes so the size of b
+on the stack is 8 bytes
+the value pointed by it is 23 which is
+an i32 type
+so that needs a 4 bytes on the heap
+the heap function returns a box by 32
+the return value is stored in the local
+variable result of the main function
+whenever you assign one value to another
+its stack allocation is copied
+in this case the eight bytes used to
+store the address are copied from the
+heap function stack frame to the result
+variable
+now even though the stack frame of the
+heap function is deallocated the result
+variable contains the address of the
+data in the heap
+heap allows you to share data
+we also mentioned that each thread has
+its own stack but they all share the
+common heat memory region
+let's suppose your program allocated
+more and more data on the heat and the
+currently allocated memory is almost
+full
+programs usually will have a memory
+manager which will request the operating
+system for more heat memory using system
+calls
+in the case of a linux operating system
+this is done using brk or sbrk system
+calls
+this increases your program's heap size
+and thus the total memory used by your
+program
+in rust the heap allocators are
+described by the global alec trait
+the global alec trait defines the
+functions that a heap allocator must
+provide
+as a programmer you rarely use it
+directly
+instead the compiler will automatically
+insert the appropriate calls to the
+trait methods when needed
+you might be familiar with the malloc
+function in the c standard library
+this is not a system call the malloc
+will call the brk or sbrk system calls
+when more memory needs to be requested
+from the kernel
+rust's memory allocator uses this malloc
+function provided by the c library
+when you use a tool like ldd to inspect
+the dynamic dependencies of your binary
+you will see one of them is lib c
+this means that this rust binary expects
+the c standard library or lib c as a
+shared object or compiled library in the
+operating system at that location
+this is a safe assumption because libc
+is more like part of the operating
+system and such dynamic linking allows
+rust to have smaller binary sizes
+also the memory allocator doesn't always
+use system calls to allocate more memory
+on the heap every time your program
+allocates something on the heap using
+box or something similar
+programs memory allocator requests
+memory and chunks to reduce the number
+of system calls
+also unlike stack memory is not always
+freed from one end of the heap
+and when some regions of memory are
+freed it's not immediately returned to
+the operating system
+the memory allocator keeps track of the
+memory pages which are used and which
+are free so that when more data needs to
+be allocated on the heap it can do it
+without waiting for the operating system
+or kernel
+i assume you've got some idea why the
+heap allocation comes with a bit of
+performance overhead compared to the
+stack
+it may involve system calls and the
+memory allocator will have to find a
+free slot on the heap for every
+allocation
+now let's start looking at how rust's
+data types are laid out in memory
+both signed in and signed integers data
+type itself shows the number of bits
+each one can take
+for example both i-16 and u16 take two
+bytes in memory
+they are allocated completely on the
+function stack frame
+the i size and you size data types are
+machine word size dependent on 32 bit
+systems they use 32 bits or 4 bytes and
+on 64-bit systems they use 8 bytes the
+char data type stores unicode characters
+some example values are shown here
+they take 4 bytes in memory
+they are also allocated on the stack
+a tuple is a collection of values of
+different data types
+here variable a is a tuple consisting of
+char u8 and a 32 data types
+its memory layout is just placing its
+members next to each other
+in this case the chart takes 4 bytes u8
+takes 1 byte and a 32 takes 4 bytes
+since all these members are stack only
+data types the tuple is also allocated
+completely on the stack
+note that even though it looks like this
+tuple will only use nine bytes in memory
+that's not the case
+you can use the size of function in the
+standard library to inspect the actual
+size of a data type
+every data type also has an alignment
+value and the total bytes allocated for
+the data type should be a multiple of
+this alignment value
+this is not particular to rust every
+compiler does this
+this is done so that cpus can read data
+more efficiently
+the line of function shows the alignment
+value of a data type
+for this tuple the alignment value is 4
+rust will use 12 bytes to represent this
+tuple even though it needs 9 bytes
+extra 3 bytes will be added as padding
+next is the reference data type
+in our code the variable a is an i32
+data type and we store 25 in it
+variable b is a reference to a
+from now on i won't be showing the
+actual number of bytes a data type takes
+we will be focusing more on the overall
+structure and whether they are stored on
+stack or heap
+here a is stored on stack and it takes 4
+bytes
+the reference b is also stored on the
+stack and it will contain the address of
+the variable a storing addresses
+requires a machine word so on 64-bit
+systems variable b takes eight bytes
+if we store a reference to be in another
+variable c the data type of c will be a
+reference to reference to i-32
+the variable c will also take 8 bytes
+and will contain the address of b
+note that the reference can also be
+pointers to data on the heap
+the mutable references also have the
+same layout in memory
+the difference between shared and
+mutable references is in how they can be
+used and the additional restrictions
+compiler enforces on mutable references
+next is the array data type
+an array is fixed in size and that size
+is part of its data type
+here each i32 element of the array will
+be placed next to each other on the
+stack
+however it's not possible to change the
+size of the array after it's created
+remember only data types whose size is
+fixed and known at compile time can only
+be placed on the stack
+the resizable or growable alternative to
+an array is a vector data type
+here the vector v also contains the same
+elements as that of our array
+however the data is allocated on the
+heap and the function stack frame where
+v is declared will contain three machine
+words
+the first word contains the address of
+the heap allocated data the rest of them
+are used to store the capacity and the
+length of the vector
+the capacity field indicates how much
+memory is reserved for the heap data
+when we add more data to the vector if
+we haven't reached its currently
+allocated capacity russ doesn't have to
+allocate more space for the heap data
+when the length and capacity become the
+same and more elements need to be added
+to the vector rust will have to allocate
+a larger size array in the heap copy the
+elements from the current location to
+the new array and update the pointer to
+the new memory location
+notice that the stack side of the vector
+always remains fixed size
+another related data type is a slice of
+t
+notice how similar the data type is to a
+fixed size array except we don't need to
+specify the size in the data type
+a slice is like a view of some elements
+of an underlying array
+here s1 represents the first two
+elements of our array and s2 represents
+the first two elements of the vector in
+the heap
+the problem with a slice is that it
+doesn't specify the number of elements
+which means at compile time russ doesn't
+know how many bytes are needed to
+represent a slice
+this also means that you cannot store it
+in variables since it doesn't have a
+known size and thus cannot be allocated
+on the stack frame of a function
+such types are called dynamically sized
+types
+there are other dynamically sized types
+like string slices and trade objects
+we will discuss them in a few minutes
+almost always we use a reference to a
+slice
+we already saw that a reference is just
+a pointer and takes one machine word to
+store the address to which it is
+pointing
+when you use a reference to a
+dynamically sized type like a slice rust
+uses an additional machine word to store
+the length of the data
+this kind of reference is also known as
+a fat pointer since we are storing
+additional information along with an
+actual pointer
+since the reference to slice can be
+represented using two machine words it
+can be stored on a function stack frame
+remember that the actual data pointed by
+the reference can either be on the stack
+or the heap
+next we will discuss the string data
+type
+the string data type has the same memory
+layout as that of a vector
+the only difference is that strings are
+guaranteed to be utf-8 encoded
+if you store a string literal directly
+in a variable the data type of that
+variable will be a reference to the
+string slice
+this string data is not allocated on the
+heap memory
+instead it is stored directly in the
+compiled binary
+as far as i know russ doesn't specify in
+which segment the string will be stored
+but it's likely to be in the code
+segment itself
+these kinds of strings also have a
+static lifetime meaning they are never
+deallocated and are available throughout
+the life of your program
+just like a reference to a slice a
+reference to a string slice is also a
+fat pointer
+it is represented using two machine
+words one for storing the starting
+memory address of its data and another
+for storing the length
+it's possible to get a portion of a
+string using range operations
+but this returns a string slice
+however since a string slice doesn't
+have a known size at compile time it
+cannot be stored in the stack frame of a
+function and thus rust doesn't allow you
+to assign it to a variable
+so you should use a reference here also
+next is the struct data type
+rust has three kinds of struct types
+the struct shown here is the one with
+named fields
+there is also a tuple like struct and a
+unit like struct
+the unit like struct doesn't have any
+data so the rust compiler will not even
+allocate any memory for it
+the other two have a similar
+representation based on their members
+and it is very similar to the tuple data
+type that we saw previously
+let's look at how a value the first
+struct with named fields will look like
+in memory
+it has two fields a vector and a tuple
+the stack representation of the struct
+will be equivalent to placing the member
+elements side by side
+here the vector member will take three
+machine words and the tuple will take
+another two
+remember that we are ignoring the
+alignment and padding here also
+if the nums member has elements those
+values will be allocated on the heap
+the next data type is enum
+just like structs rust supports a few
+different syntaxes for enums also
+the one shown here is a c style enum
+in memory they are stored as integers
+starting from zero
+rust compiler will choose the shortest
+integer type that can store the highest
+variant of that enum type
+here the highest value is one and it can
+be stored using one byte
+you can also specify integer values for
+variants
+here the largest value is 404 two bytes
+are required to store it in memory so
+each value of this enum will require two
+bytes
+in the next example our enum has three
+variants
+that empty variant doesn't store any
+other values
+the number variant has an i-32
+the array variant has a vector of i-32
+first let's look at the memory layout of
+the array variant
+there will be an integer tag here it is
+two
+then there will be three machine words
+for storing the vector
+the compiler will also add some padding
+to make the proper alignment
+in total this variant takes 32 bytes on
+my 64-bit computer
+now let's take a look at the number
+variant
+it stores a single i-32 which takes 4
+bytes
+it also has an integer tag value of 1
+which will only take one byte
+since all variants should have the same
+size the compiler will add padding bytes
+to make it 32 bytes
+in the case of the empty variant it only
+requires one byte for storing the
+integer tag
+however padding of 31 bytes must be
+added for every use of this value
+the memory required for values of an
+enum is determined by its largest
+variant
+the obvious trick to reduce memory usage
+is to limit the size of the largest
+variant
+in this example instead of storing the
+vector directly inside the array variant
+if we chose to store a pointer to a
+vector the memory required for this
+variant is reduced in half
+a box is a pointer to some memory
+allocated on the heap so the stack part
+of a box only requires one machine word
+to store the memory address of the heap
+allocation which is 8 bytes on a 64-bit
+system
+the memory layout of a boxed vector will
+be like this
+on the function stack frame one machine
+word will be allocated to store the
+memory address to which it points
+in the heap the three machine words will
+be stored which is required to represent
+a vector
+remember that if the vector has values
+those values also will be in the heap
+itself and a pointer to that allocation
+will be stored in the pointer field of
+the vector
+one of the most used enum is the option
+it is used to represent values that can
+be null or empty
+for example suppose you want to
+represent a pointer to when i 32 value
+allocated on the heap
+you also want to represent its zero
+value that is the case when you haven't
+even allocated the value
+in other programming languages with
+pointers it is usually represented using
+a null or nil pointer
+in rust it is represented as an option
+of box of i32
+this allows the rust compiler to ensure
+that your code doesn't make any mistakes
+with the pointer like to referencing a
+null pointer
+the option has two variants
+the none variant doesn't store any
+values it only stores the integer tag
+the sum variance stores actual data
+along with its integer tag
+in this example since the t is a box
+pointer one machine word is required to
+store it
+if you think about it there is some
+memory wastage here
+other programming languages can
+represent a pointer with one machine
+word but rust requires another byte for
+integer tag and then some padding
+because of this extra byte
+the rust compiler can make some
+optimization if the value stored in an
+option is a box or other similar smart
+pointer types
+since none of the smart pointers are
+allowed to be zero rust can represent an
+option of box of i-32 using a single
+machine word
+it doesn't need the integer tag
+a value of zero can be used to represent
+the non-variant and if the value is not
+zero then it's the sum variant
+this makes rust's wrapping of smart
+pointers inside option equivalent to the
+pointers in other programming languages
+the difference is that rust can
+eliminate null pointer to references
+before going any further let's quickly
+see the difference between copying and
+moving in rust
+for primitive data types like integers
+if you assign a variable to another the
+new variable gets a copy of the data
+stored in the right-hand side variable
+rust is a bit-by-bit copy of the value
+here
+this is possible because these values
+can be represented only using bytes on
+the stack
+rust allows you to use both variables in
+later parts of your code
+the stack frames are automatically
+cleaned up when a function returns
+now let's look at values that require
+some data on the heat too
+here we have a vector of heap allocated
+strings
+each string is represented using three
+machine words for storing a pointer to
+the actual data its capacity and length
+within the memory allocated for the
+vector in the heap these machine words
+used for storing the string header will
+be placed side by side
+the actual bytes used to store the value
+of the strings will be allocated
+somewhere else in the heap and pointers
+to that memory will be saved in the
+string headers
+within the stack frame of the function
+three machine words will be allocated
+for variable v to store the header of a
+vector and it will have a pointer to the
+heap allocation
+in terms of ownership we say the
+variable v owns the whole heap
+allocation
+since russ doesn't have a garbage
+collector this variable is responsible
+for cleaning up the heap allocation when
+it goes out of scope
+next we assign variable v to a new
+variable v2
+assume we did a bit by bit copy of the
+stack side of the variable
+at this point v2 will also have a
+pointer to the same heap value
+this is what happens in a language with
+a garbage collector
+this is cheap in terms of memory since
+we only have to copy a few bytes no
+matter what the size of the memory in
+the heap
+the garbage collector can keep track of
+the number of references to the heap
+allocation and when all of them goes out
+of scope the garbage collector will
+de-allocate this memory
+but rust doesn't have a garbage
+collector instead it has ownership
+models
+at this point it's not clear who is
+responsible for cleaning up the heat
+memory
+another option is to create a copy of
+the entire heap value when assigning it
+to a new variable
+however this can cause increased memory
+usage and lower performance due to all
+those copies
+rust's policy is to make such choices
+explicit
+if you want to create a variable with
+its own copy of the entire data
+allocated on the heap for that value you
+should explicitly use the clone method
+if you don't ask it to clone this value
+the rust compiler doesn't allow you to
+use the variable v in the later part of
+your code the value is said to be moved
+now variable v2 is the owner of the
+value and it will be deallocated when v2
+goes out of scope
+sometimes you want multiple owners of
+the same value
+in many cases you can use normal
+references to share value but the
+problem with that approach is that when
+the owner goes out of scope you can't
+use those references anymore
+instead what we want is a situation with
+shared ownership where every variable is
+an owner of the value and the value will
+only be deallocated when all of them
+goes out of scope
+this is the purpose of the rc smart
+pointer
+when you wrap a vector inside an rc the
+three machine words which constitute the
+vector header is allocated on the heap
+along with some additional memory to
+store the number of references to the
+value
+on the function stack frame the variable
+v will consist of a single machine word
+which will contain the address of heap
+allocation for rc
+you can then create a second variable by
+cloning the first rc variable v
+this clone doesn't clone anything in the
+heat memory instead it creates a copy of
+the stack side of the pointer and simply
+increments the reference count value
+now both v and v2 are owners of the same
+data
+this is why it is called a reference
+counted pointer
+but rc has a limitation that the value
+pointed to it is immutable
+there are ways to get around this using
+interior mutability but we won't be
+discussing it in this video
+when each of the shared owners goes out
+of scope the reference count is
+decrement and when it becomes zero the
+entire heat value will be deallocated
+rust has some special marker traits like
+send and sync
+basically if a type is send it means a
+value of that type can be moved from one
+thread to another
+if a value is sync it means multiple
+threads can share the value of that type
+using shared references
+the rc smart pointer is neither send nor
+sync
+assume that two threads had rc pointer
+to the same data
+at some point if your code in both
+threads clones the rc pointer both will
+try to update the common reference count
+value
+this is a data race
+one of the main advantages of rust is
+that it eliminates all such memory
+related bugs
+if you really want shared data across
+threads like this use the atomically
+reference counted pointer arc
+the working of arc is almost the same as
+rc except that the reference count is
+updated by atomic operations which is
+safe to do from multiple threads
+however there is a small extra
+performance cost for atomic operations
+that's why you have rc and arc as
+separate types
+if you don't need it you don't have to
+pay the extra cost
+note that by default arc is immutable so
+even though multiple threads have a
+pointer to the same data they are not
+allowed to mutate the data
+if you need mutable access to shared
+data from multiple threads you can wrap
+a mutex inside an arc pointer
+now even if two threads try to access
+the data at the same time they need to
+acquire the lock first
+only one thread can have the lock at any
+time and thus there can only be one
+writer at a time
+the mutex guards the data
+next is the trade object
+a reference to a trait type is called a
+trade object
+there are multiple ways to convert a
+concrete type to a trade object
+in the first example the conversion
+happens when assigning to variable w and
+in the second example the conversion
+happens when you pass the concrete type
+to a function that accepts a trade
+object
+in both cases a vector of u8 is
+converted into a trait object that
+implements write
+in memory a trait object is a fat
+pointer consisting of two pointers
+each trait object therefore takes up two
+machine words
+the first one is a pointer to the value
+in this case the value is the vector
+the second part is a pointer to the
+table representing that values type
+this table is called a virtual table or
+v table
+the v table is generated once at compile
+time and shared by all objects of the
+same type
+the v table contains pointers to the
+machine code of the functions that must
+be present for a type to be a writer
+rust automatically uses the v table when
+you call a method of a trade object
+notice that the dine right is also a
+dynamically sized type like slices
+that's why we always use a reference to
+it
+also in these examples we converted a
+vector of u8 to a writer trade object
+this is possible because of the standard
+library implements the writer trait for
+a vector of u8 type
+we just saw that rust can convert
+ordinary references to trait objects
+rust can do the same for smart pointers
+like box and rc also
+in those cases they will also become fat
+pointers
+a box of dine right means a value that
+owns a writer in the heap
+in all cases whether it is an ordinary
+reference or a smart pointer
+at the point where this conversion
+happens russ knows the reference true
+type
+in this case a vector of u8
+so it just adds the address of the
+appropriate v table turning the regular
+pointer to a fat pointer
+next is the function pointer
+a function pointer just takes one
+machine word to store the address of the
+actual machine code for the function
+here test underscore func is a function
+that returns a boolean
+we are storing it in a variable in the
+main function
+finally let's look at closures
+russ doesn't have a concrete type for
+closures
+instead the language specifies three
+traits fn fn mute and fn ones
+first we will take a look at a f and
+once closure
+here we declared the create underscore
+closure function returns something that
+implements the fn once trait
+within the body of the function we are
+creating an own string
+as we already saw a string is three
+machine words on the stack
+then we create a closure
+a closure can use data that belongs to
+an enclosing function
+within the body of that closure we
+simply deallocate or drop the string
+value we created
+remember that fn once is a trait which
+means it only defines the behavior or
+what methods an object has
+rust internally uses structs to
+represent closures
+rust will create an appropriate struct
+depending on the variables the closure
+uses and implements the most appropriate
+traits on that struct
+the actual signature of the closure
+traits is a bit complex what i'm showing
+here is the simplest version of it
+in this case our closure will be
+represented using a struct like this
+it only has one number the own string it
+captures from its enclosing function
+the call once is the function that must
+be implemented on the object for fn once
+since the struct used to represent the
+closure only has the string field its
+memory layout will be the same as a
+string
+notice the syntax of the call once
+method
+it consumes self
+this means it can only be called once
+this is obvious in this case if we had
+called the closure a second time it
+would try to drop the string that was
+already deallocated
+in the next example we create a fn mute
+closure
+this is fn mute because we are mutating
+the variable i that was defined in the
+enclosing function
+in this case the struct used to
+represent the closure will have a
+mutable reference to the original
+variable i
+also the call mute method required by
+the fnmu trait takes immutable reference
+to self which means we can call the
+closure any number of times
+notice that in the first code snippet
+i'm declaring the variable f in which
+closure is stored as mutable
+this must be mutable because the call
+mute method takes immutable reference to
+self when called
+try making f not mutable
+the compiler will show an error message
+which makes sense when we understand the
+details we just saw
+the error essentially says calling the
+closure requires borrowing it is mutable
+the last among the closure traits is the
+fn trait
+in this example within the body of the
+closure we simply print the value of the
+message variable
+the print macro takes arguments by
+reference
+so rust will implement the fn trait here
+the struct will only have a reference to
+the actual string
+also notice that the call method
+required by the fn trait takes a
+reference to self
+so you can call the closure any number
+of times and the variable in which
+closure is stored doesn't have to be
+mutable
+in the next example we are using the
+same closure that we just saw but
+instead of storing it in a variable in
+the same function we are returning it
+but in this case the compiler will show
+an error message like this
+it says that the borrowed string message
+may outlive the current function
+if you think about the memory layout of
+the struct created for representing the
+closure the closure has only a reference
+to the string
+we already saw at the beginning of this
+video that when a function returns its
+stack frame is deallocated
+so our closure cannot have a reference
+to a memory location in that function
+stack frame
+rust is asking us to use the move
+keyword to explicitly say that we want
+our closure to take ownership of the
+thing we use inside the closure
+when we use the move keyword the struct
+representing our closure no longer has a
+reference but the actual string itself
+till now we only saw closures that have
+only one number
+this example shows a closure that takes
+two objects a string and a vector
+there isn't anything special here
+the memory layout of the struct used to
+represent this closure will be
+equivalent to placing the stack side
+representation of both string and vector
+side by side
+this pattern follows in other places
+also
+for example the async ecosystem heavily
+uses the future trait
+in memory the compiler uses an enum to
+represent the actual object and
+implements the future trade on it
+i'm not going into the details of it i
+will provide a link in the description
+which explains the implementation
+details of async functions

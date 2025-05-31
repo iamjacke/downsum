@@ -1,0 +1,636 @@
+I've been working on bit record for
+pause-press for several years and today
+I want to tell you about its internals
+first hand from developer so bit rate
+data structure emerged in 80s and it was
+perfected since then and this is
+actually a really mature data structure
+and it's used in many database systems
+in many operational systems in any other
+applications and you may think that it
+have been optimized in any possible way
+since then but in reality there is still
+room for improvement and I hope that
+this talk will be useful for both users
+who'll gain better understanding and how
+to use and maintain indexes in Postgres
+efficiently and for core developers if
+any are here who I hope will have more
+enthusiasm to work on future projects or
+maybe even join Bosworth's community if
+you haven't yet so let's go to agenda of
+today's talk first of all I will remind
+you some details about Posterous indexes
+in general that are essential to
+understand the the next ideas after that
+we'll look at the B tree implementation
+internals and go over its major features
+and finally I'm going to present two new
+features that I developed first of them
+is not that new it was introduced in
+Postgres 11 release two years ago but I
+know that not all the B's are early
+adaptors a little wait for several years
+before they upgrade to the new the more
+stable releases and the second one
+features the brand new it was just added
+a week ago and it will be your future of
+a command post press release so let me
+introduce myself my name is Anastasia
+hey Nico and I'm Posterous contributor
+officially just since this year but
+actually I can contribute to Posterous
+since 2013 currently I work for Russian
+vendor company posters professional
+where I have opportunity to
+contribute to Posterous in many
+different ways primarily first of all I
+do core development for both open-source
+and enterprise Postgres versions and
+also I teach databases and mentor new
+developers so in Postgres I primarily
+focus on optimizing indexes storage and
+backup solutions also a common tenure of
+one the cap solution for posters so
+let's start with indexes first of all I
+want to briefly remind some important
+things about indexes and Postgres in
+general how many of you are actually
+used Posterous or maintain it daily
+please raise your hand
+okay so for people with other background
+I think it will be very useful to learn
+this stuff so first of all all indexes
+in Postgres are secondary indexes it
+means that the index file is physically
+separated from table that it describes
+typically index stores a key and a
+pointer to its location in a heap in
+table file which is called table'
+identifier or tab lady index files are
+divided into standard sized pages of
+eight kilobytes and its standard Basra's
+layout for pages so they can use
+standard storage and memory managers and
+all the details of the page layout are
+provided by access method we will
+discuss b3 access methods but there are
+many more like Jean gist indexes hash
+brain and and other also most of the
+locks are applied at the page level of
+granularity so it's important to know
+that actually index consists of pages
+and also data type specific support of
+comparison operations is provided by a
+special structure called operator class
+naturally you compare integers
+differently not the same way as you
+compare text or
+some other data types and this is this
+logic is encapsulated in operator class
+there is no visibility information in
+Postgres in texas so by default when we
+perform index scan both course and jaian
+must access at first index and then it
+must access hip tape or table to reject
+apple's visibility there is optimization
+that allows us to avoid hip access and
+it's called index on the scan it uses
+special structure visibility map to
+check that all information can be
+retrieved directly from index and thus
+it helps you to save some access to disk
+some IO
+according to concurrency control rules
+rules
+MVCC in Postgres multi-version
+concurrency control updates overall
+always create all new index entry except
+hot update optimization which will also
+discuss later and finally dead tuples
+that appear because of those updates or
+deletions are deleted by vacuum protein
+it also has an optimization that is
+called micro vacuum it uses special flag
+to mark dead tuples and speed up the
+process let's move to B tree the tree is
+a balanced tree that consists of nodes
+or pages that contain sorted keys so in
+Postgres
+actually we have B+ tree modification
+which means that only leaf nodes contain
+keys and pointers to the heap and all
+the internal nodes which are green at
+the side only contain pointers to
+lower-level level nodes
+besides all leaf nodes are linked with
+their siblings with a left and right
+siblings which makes this data structure
+efficient not only for point queries but
+also for range queries so for order by
+queries and so on
+in Postgres be trees used not only to
+satisfy queries that compare values such
+as greater or equal equal values but
+also to speed up order by clause
+table choice the tree is default index
+type and currently is the only index
+type that can be used for unique and
+primary key constraints most of the
+foreign keys are also backed up by
+betray so this is core functionality of
+database and join which makes b3 a very
+important component a heart of of the
+database is the default index tybo tree
+is also used to support system and toast
+indexes so even in the empty freshly
+initialize database you already have
+more than hundreds of b3 indexes so if
+you think that you don't use them you
+still use them just implicitly posters
+implementation of v3 is based on lemon
+and yellow paper from 80s and there's
+any theoretical paper it has some
+assumptions some of them are met and
+implemented and prosperous just Darrow
+play jazz in theory and other requires
+some changes the most important thing
+that this paper introduces is an idea of
+high key it's an upper bound of of keys
+that can feed the page this allows to
+provide concurrent operations inside the
+tree such as page splits and page
+deletions and so on
+so you can access bit trick and
+currently also it assumes that page can
+fit at least 3 items that tree can fit
+at least 3 items per page I think it's
+pretty obvious assumption because if you
+have less items it will be more likely
+not not that tree usually post rest page
+with integers or some other numeric data
+type contains 500 elements or something
+something like that so the tree is not
+very high actually it only contains
+three levels or so or maybe four levels
+for really large trees so when you have
+when you search for some particular
+for some particular key you only need to
+access three pages that is much faster
+than the in sequential scan and any
+other kind of scan and also it
+introduces right pointer to the pages
+right zip sibling those are assumptions
+that are not exactly met in Posterous
+they help to simplify some theoretical
+considerations so the paper assumes
+fixed key set fixed size keys assumes
+the fact that in-memory copies of pages
+aren't shared so it doesn't have to
+bother with locking or all the stuff and
+also it assumes that all be three keys
+are unique so let's look how those ideas
+are handled in Postgres
+so first difference of fosters algorithm
+from the paper is that it also
+introduces left link link to the pages
+left sibling for backward scan purposes
+so it can use the same index to scan in
+ascending and descending order it's
+pretty simple also Posterous has
+variable size keys and it requires
+special handling on page splits because
+when we split the page we have to
+equalize the number of bytes not items
+on on each page so that tree was
+balanced and finally all the pages are
+shared they're located in Postgres
+shader buffers and thus they require
+read locking and red locking provided by
+phosphorus lock manager if you want to
+dig into details you can find all this
+information in v3 readme which is very
+well written and very detailed so if
+you're really interested in the details
+of algorithm please check it next
+specific detail is about assumption of
+unique keys even unique b3 index in
+Postgres actually can have non unique
+keys because of MVCC copies so when you
+update some row some key
+yo will insert yo copy of it into both
+table and index to disambiguate multiple
+occurrences of the same key at the same
+level of tree we use the link field this
+pointer to the table that is unique one
+more thing to say about non any keys
+that in case we have enough equal keys
+to spread across several leaf pages we
+also need to change search algorithm to
+check not only this exact page but also
+its siblings to ensure that we found all
+the equal values from this from this
+index this stuff was heavily optimized
+in Postgres version 12 these changes are
+internal they are not exposed to user
+level but they allowed to at first
+simplify algorithm which means that we
+can be sure that there will be less
+mistakes or errors in future and also to
+make it more optimal for consequence
+writes so before was grows 12 possible
+12 optimizations when you insert it some
+data into into your B 3 pages was were
+always splitted in the middle of the
+page so they were always splitted evenly
+and if you for example use these index
+to support some sequence some sequential
+ID it was not the best strategy because
+when you insert subject consequent data
+those pages will be filled only only
+health filled and half empty this is
+split after new table optimization
+checks that
+if your index follows the pattern of
+consequent writes it will try to keep
+pages as filled as possible and thus
+your indexes will be smaller so if you
+will for some if you'll be surprised
+while your index is smaller in postures
+12 probably that's because of this
+optimization and finally I simply have
+to mention this feature somewhere since
+version 11 Postgres provides the ability
+to create indexes in parallel which
+dramatically improves the usability on
+large database deployments we hadn´t
+this feature before but now you can use
+all all the parallel algorithm parallel
+algorithm to build indexes in Postgres
+and also there is an check extension
+that allows to verify logical structure
+of indexes so if you it's mostly used
+for debugging purposes but if you care
+about your database about the fact that
+your database is valid and videos check
+sounds and you want to insure it on some
+other level like to be more paranoid you
+can also use this extension to verify
+that all indexes are logically fine so
+let's go to the features first of them
+is covering indexes that is introduced
+in Postgres 11 it's not exactly covered
+in index is not exactly the feature
+itself it's rather an idea that is based
+on combination of two other features
+it's multi-column indexes and index on
+the scan so multi-column betray indexes
+are present in Postgres since version
+6.1 which is I don't know exactly what
+year it was but it's like for forever so
+multiple keys are stored in a single
+tuple and they can satisfy queries that
+access both fields and for example when
+you want to select both fields
+you can use index analyst can when you
+can when you want to apply this we're
+close to both fields you can also use
+multi column index to satisfy this query
+and index only scan allows such queries
+to retrieve data only from index
+avoiding here access technical setup is
+when one wants to retrieve data by ID
+just some other data some other column
+from your table by ID which can be
+unique or primary key if you want to do
+this faster and use index only scan
+optimization you can create cover in
+index on all needed columns so let's say
+if you want to extract column C 3 by ID
+which is column C 1 and C 2 we can use
+this covering index the problem with
+this approach is that now yo not you but
+database and join have to maintain two
+indexes it means that Enterprise double
+disk space and also it means some slow
+down on insertions because every your
+value must go to a both indexes and also
+requires some more overhead for
+maintenance separations here comes the
+new feature it allows to combine
+constraint index with covering one using
+keyboard include so constraint doesn't
+apply to included columns and you can
+just command those two indexes avoid
+overhead and still enjoy index unless
+can functionality so here we created
+index own both columns included included
+third column and it still it still works
+exactly as in previous example just with
+smaller overhead so here is just an
+example of syntax you can create this
+index separately you can also create
+constraint while while you're creating
+table so included in the included
+columns they exist solely to allow more
+queries to benefit from index and less
+can by including them in
+index so yeah that's it you can create
+none you can create non unique index or
+non primary key index with included
+columns but to be honest I don't see
+much much use of it if you maybe have
+some example of Lord world can be
+helpful please share it with me but the
+primary purpose is to combine it with
+unique indexes so to conclude on include
+this feature can be advantageous if you
+already use some covering indexes for
+index and erskine purpose so this will
+allow you to create space requirements
+to allow extra maintenance overhead and
+another interesting use case is that now
+if you want to add some data that have
+no suitable b3 up class you can you can
+do this with with this feature because
+it doesn't require between a class 4
+included payload columns it's important
+to understand that those columns they
+those indexes they work not the same as
+regular multi-column indexes because
+index ordering doesn't apply to included
+columns it allows to avoid requesting up
+class which means that you can for
+example feed some geographical date into
+your index and requested by ID with
+index analyst can and so on but if you
+want if you need to query and filter
+data on both attributes it will require
+extra filtering or sorting step one more
+thing that we need to understand before
+we will fully understand the advantages
+and disadvantages of covering indexes is
+the heap only table optimization so this
+feature allows to eliminate redundant
+index entries let's look at the example
+ok let's look at the example imagine
+that we want to update
+in index table it means that we also
+must insert euro into index I hope you
+can see the slide let's let's update
+this table ID which is indexed field and
+yeah just update its value here the key
+was updated and your chapel is in index
+but if we do not change value of indexed
+column new index entry will be redundant
+so if we will update data attribute we
+don't actually need to insert new key
+into into the index the heart of data
+optimization allows to do exactly exact
+exactly this so when we add new tuple to
+the table we can and it doesn't touch
+any indexed column we can link it with
+previous version of these tuples and
+this structure is called Hachi if her
+chain exceeds the size of the page you
+will have to insert new value into index
+but still it's quite a lot of wellies
+that can feel there so this optimization
+allows to to the world like decrease
+index size and to speed up insertions
+and which means that it is not
+compatible with indexes with included
+columns so if you add more fields into
+your index it means that you disable
+what updates for them so to conclude I
+can say that covering indexes can be
+considered a good feature for read load
+while you should think twice before
+using in on heavily updated tables with
+indexes
+that was all about previous feature and
+next feature is betrayed deduplication I
+am really excited that it was committed
+just a week ago after many months of
+work as I already mentioned betray is a
+crucial component of Postgres and that's
+cool because you can when you're working
+it you can improve explore improve
+something for many people you can
+improve the performance you can improve
+experience for many people but as well
+you can break everything and less like
+for everyone unless this feature is very
+well tested and it took about three or
+even more years before this patch patch
+was actually accepted to possible score
+and I think it's it's very excited to
+finally have it there the idea of the
+future is as simple as itself it's just
+effective storage of duplicates in
+regular index like for now in betray we
+have we have to store key repeatedly so
+if I have many non unique values we have
+to every time store key and pointer
+keepo Enter key pointer to the hip which
+which is not effective at all the new
+feature introduces the idea of posting
+lists if you're familiar with gene index
+it's basically the same it doesn't
+introduce post entry it has different
+performance performance optimization so
+it only uses posting lists which means
+that we only store key once and then we
+store list of links that follows it so
+that is all the idea of this feature and
+it's really impressive how how much
+performance it can add judging by
+performance testing so
+first of all it will be a feature of
+Postgres 13 and i encourage you to join
+better testing it will help if you have
+any ideas on how to make it more
+convenient convenient to use it
+introduces new v3 parameter the
+duplicate items which allow to enable or
+disable this feature for each particular
+index by default it's enabled for all
+indexes except system indexes because we
+have no way to disable it back and yeah
+now it's the only parameter that allows
+you to to maintain this feature if you
+think that some more parameters will be
+useful please please share your ideas
+another this feature has one restriction
+it's up class restriction and it does
+not it means that this feature is not
+supported with numeric float and
+container types it's because compression
+is only applicable where two data types
+which for which logical equality implies
+physical equality which is not true for
+listed data types for example if we will
+compress equal numeric datums it could
+destroy destroy display scale if we'll
+just lump them together so if we had two
+floats which can be plus infinity or and
+minus infinity logically they're equal
+but physically they have different
+representation and we cannot just
+compress them together also it won't
+work with non-deterministic text
+collisions if you use them and
+yeah and the good thing about this patch
+is which took that much time of testing
+and improving is that it doesn't
+introduce almost no its introduces
+almost no overhead it all the overhead
+is amortized across insertions and it's
+only it's two-person overhead on
+append-only benchmark which considered
+to be the worst case for for this
+feature so let's look at the number
+according to tests it it helps to
+transparently make indexes like three
+times two to four times smaller
+naturally it depends on how many
+duplicates you have in your in your
+index and and so on but just for regular
+for regular test it shows some numbers
+like this for TPC each benchmark it
+saves 40 percent of overall index space
+it was about six megabytes for 10
+megabyte TPC each benchmark table and
+now it's three and a half megabytes
+which i think is very good because you
+just get it for free with no like with
+no drawbacks here are some more numbers
+on
+tcch benchmark that we used you can see
+that two indexes doesn't use
+deduplication it's because they have
+numeric column in them
+most of those indexes they're not unique
+there most of those contain several
+columns and yeah you can see that size
+is decreased at about three times
+one more interesting thing that this
+feature and it introduces is the tree
+deduplication in unique indexes to
+understand how it works let's look at
+the micro become micro victim
+optimization so on the fly deletion is
+useful to avoid unnecessary page splits
+and index bloating when it's possible
+and also to speed up vacuuming so you
+may be aware of problem of index blood
+in Postgres the problem is the following
+when you insert some more data into your
+index you have to split the page and if
+this page contain some dead items or if
+this page contains some dead items you
+will split this page into two pages and
+then you will clean up those pages and
+you will end with two Health half empty
+pages in the worst case like the where
+worst case is where every page on the
+contain one value and like your index is
+it's very bloated that requires index
+rebuild that requires some concurrent
+built in rebuilding index concurrently
+and that's a problem for for database
+maintenance micro vacuum optimization
+helps to fix this problem
+at some use cases and it works as
+following when we read index keys and
+recheck their visibility in the table we
+can find that some couples are invisible
+to all transactions and during this
+index rate we can mark them as dead
+tuples
+after that when we will insert some data
+some Yukie new key on on a full page
+before page split we can check whether
+we have any garbage any dead tuples and
+if you have we can simply remove them
+and if there is room for new table we
+can just fit it into the page and
+avoid page split thus avoiding
+blood and between deduplication
+in synergy with micro vacuum can help to
+delay splits they that are caused by
+MVCC copies so it's just the idea that
+the more values you can fit into into
+one page the more time micro vacuum has
+to to eventually clean up this garbage
+before it has displayed the page and
+benchmark with pity bench it's somewhat
+like TBC the benchmark with with heavy
+updating of the index so they chose the
+following result for the old index we
+have indexes growth for about two times
+so we started benchmark with ten
+gigabytes index and then we did a lot of
+updates and micro become micro vacuum
+was wasn't able to keep up with this
+pace it wasn't able to prevent index
+bloat that's index grew just two times
+with the same the same logical amount of
+data it's just because of index blood
+and with new index when we have these
+did application in unique index when
+were we combine MVCC copies where we
+compress MVCC copies into into one entry
+we can delay these those page splits and
+thus provide better performance so in
+your index during the same test time it
+only grew at about 30% which is I think
+we're a good number it was really really
+heavy workload so if you have less
+intensive updates the numbers will be
+even better so that was all about the
+existing features of PostgreSQL so
+what's the future in
+between and other index area first
+feature is Canon key nearest neighbors
+for v3 this feature allows you to answer
+the questions find the closest points to
+this exact point it's already exist in
+ingest index it's supported in just
+index but it likes in v3 and this patch
+introduces this feature I hope it will
+be committed to phosphorous 13 because
+it was almost ready just locked by the
+previous huge work another feature is
+index skip scan which will speed up
+which will speed up selecting distinct
+yeah thank you
+we shall helps to select distant values
+from index much faster it's just work in
+progress I haven't checked it for for a
+while and I do not sure that it will be
+in progress
+13 but maybe next way in next versions
+and one more feature that is in work
+although it also was stashed and it
+probably won't be ready for 13 version
+is index deletion optimisation it's the
+idea that when you do make young of
+index that only have you updated only if
+you deleted values you can you don't
+have to check all the index pages and
+that match IO operations you can only
+check particular pages and and do the
+deletion and vacuum and faster the
+distant future is index organized tables
+which will probably introduce
+primary indexes for stress and some more
+work on indexes on partition tables like
+global indexes or global partitioned
+indexes those are all those features
+were already discussed for some time but
+as far as I know there is no real work
+in progress on them so maybe it'll be my
+next project so thank you that's all for
+this presentation if you have any
+questions I'm here to to answer

@@ -1,0 +1,316 @@
+everyone welcome in this session we will
+see how to find out the slow running
+queries in postgraduate school so this
+is a very obvious kind of situation
+wherein you have to find like uh what
+all statements which is running in
+postgrad sql and if there is a benchmark
+which says that a particular sql
+statement
+was running
+in 10 seconds earlier but now it is
+taking 15 or 20 seconds so
+just in case you have to create some
+benchmark and you have to find out
+a particular statement how much time it
+is going to take
+then you wanted to log it the
+information somewhere so we have some of
+the
+the methods available due to which we
+can find like like what all is happening
+in my database
+so this is my postgresql 13 which is
+running on an ec2 instance
+and all the steps are here mentioned in
+courses.multischools.com
+if you wanted some subscription you can
+apply for that
+excuse me
+so um
+this is this is one of the i i believe
+if you have some temporary problem or
+once in a while if you wanted to log
+your information in a return format
+somewhere into the log file then then
+you have to do something
+differently
+so
+using this way which we are going to
+discuss wherein what we are going to do
+is we are going to log
+the sql statement which takes let's say
+more than five seconds in the database
+so what i will do is
+i log into psql and i'll show you a
+parameter
+which is going to help you in this case
+so there is something called as log
+underscore min underscore duration
+so i'll say show
+log main duration underscore statements
+if you see this
+okay
+let me
+show you it using the
+postgresql.com file
+and the parameter which we wanted to see
+is
+i wanted to show
+the
+default parameter though i have already
+changed it
+so log underscore state underscore
+a log underscore min underscore duration
+underscore statement what it says is
+this particular parameter by default is
+minus 1 that means it is disabled
+if you put this parameter to 0 then any
+action or statement which is
+executing in your database
+postgresql
+cluster this is going to be logged
+that means all the information will be
+logged into your postgresql
+log file
+and if you wanted to mention a
+particular
+timeline then you can mention the
+parameter greater than zero
+the time which you mentioned over here
+it is mentioned in milliseconds
+so just ensure that you put the duration
+in milliseconds then it will be
+automatically converted into
+seconds and whatever way you wanted to
+see so i have already changed it from
+log underscore minimum duration
+underscore statements from -1 to
+500 milliseconds
+the next thing which you have to do is
+you have to generate some data so what i
+will do is
+i have already created a pg branch or
+or what you can do is you can create
+some table let's say if i say
+and if you
+mention this parameter into
+postgresql.com file this is for all the
+databases which are there in the cluster
+so that may not be efficient for you
+but you can do it for the individual
+database as well
+let's say if i say if i wanted to make
+it
+1000
+or let's say 100 milliseconds
+then if i say
+it is going to be done for the entire
+cluster all the databases inside this
+cluster
+and you do not need to reload
+you do not need to
+recycle the instance just reload it and
+it is going to work
+another thing is
+which is very very important is from
+where can i get the data so this is
+going to be very very important
+so you have some inbuilt tool which is
+called as bg bench using the pg bench
+you can generate some data so i'm just
+exporting the path of the binary
+location of
+postgresql
+and then what i will do is i already
+have a pg bench
+database which i have already created
+i'm going to drop it and
+i'm going to recreate it
+excuse me
+it is already in use so i think the way
+so i'll just say remove connection
+i've already made some connection
+through the
+yes
+this should allow me to drop the
+database now
+i think still there is some connection
+over here
+i believe this is
+okay let me
+though we can find out but
+let's let's delete this
+what's gone
+now what we will do is we are going to
+create the database and then we are
+going to populate it this is one of the
+fastest way to
+generate some data or we will see other
+way as well
+let's initialize the pg bench
+and then we are going to execute this
+so this is going to create 50
+connections and 1000 transactions
+this may take a minute or so in the
+meantime what we can do is
+uh
+we can generate uh some
+random data
+in some particular table
+so let's okay let me create a duplicate
+a session
+ac to hyphen user
+so i'll say sudo seo space minus postgre
+uh psql
+and
+then what we will do is
+okay this is this is going to take uh
+a minute or so
+what we will do is
+let's
+create a table
+i'm connected
+to
+psql and i'll say create
+table slow underscore demo select star
+from generate underscore series this is
+a good function to generate the numbers
+so it is going to generate i believe uh
+550 millions uh 50 million rows
+it already exists so i'll say
+instead of uh
+slow demols let me drop this
+uh drop table
+and we will see
+slow underscore demo okay this is
+dropped
+let's create
+create
+table slow disco demo and select star
+from generate underscore series so this
+is going to
+insert 50 million rows and once it is
+done
+we will do some operation on this just
+to see how it is being captured
+let's create an index on the slow
+underscore demo table
+so anything uh greater than one
+millisecond we are going to capture in
+in our
+postgresql log file this that will be
+used later on for the analysis for as of
+now it is just like we wanted to capture
+the
+data
+just i'll say
+just display the number that doesn't
+make any sense but this is just
+i wanted to display the number and i
+wanted to see
+how long it is going to take and how to
+capture that information in in some
+recorded format
+okay so i think everything is done from
+our side
+and even the pg bench data is already
+generated so
+we will go to cd dollar pg data
+slash log in the log file you will be
+able to see
+the log you can see the log is here with
+the today's
+escape shift g go to the bottom and you
+can see
+all the statements
+uh this is 14 uh
+uh
+foreign milliseconds 14 000 milliseconds
+11 000 milliseconds
+1334 milliseconds
+so what we did is anything greater than
+100 millisecond it is being captured so
+it is like updating the pg bench
+table pg band generous code tellers you
+can see that all these update statements
+are captured
+so 131 milliseconds under 10
+milliseconds 140
+and
+11 000 milliseconds so
+this is the statement which has taken
+the highest amount of the time
+that is 14 000 milliseconds so using
+this way
+we can find out and it can be logged but
+not for the entire cluster for
+particular database if you wanted to set
+you can set it using this way so i have
+mentioned this
+the statement over here so you you can
+simply
+say
+alter database database name set
+log minimum duration
+statement instead of 10 000 seconds
+milliseconds whatever you wanted to find
+out you can you can check out
+so we have the uh sql statement find out
+now
+the you can start the next set of
+analysis from here let's say if you
+wanted to check out
+uh the explain plan and if you find
+if you wanted to find out like
+how is the execution of the statements
+going on at a particular time of
+the day
+then this this
+actually helps sometimes but there's not
+a replacement of pg underscore stat
+underscore statement in case yes that's
+a great utility so what you can do is so
+i have mentioned some more steps those
+who are having the subscription they
+will be able to
+use all the steps
+what else you can do is uh the the
+another way is using the pg underscore
+stat underscore statement so you can
+put this parameter in shared preload
+library
+and before that you have to make sure
+that
+you have
+the contrib file downloaded on your
+system so that you don't fall into some
+problem so once it is it is installed
+you will be able to capture what all
+is happening into the database but that
+will be printed over the screen just in
+case if you wanted to log it into some
+file
+uh so that will be there into postgresql
+log file so both the methods this is
+more prominent this
+pg underscore stat underscore statement
+but logging into your log file is also
+available so whatever
+you are finding convenient and useful
+you can use both of them
+so but don't forget to
+come out just disable
+the
+login score statement score statements
+so that those are not unnecessarily
+captured
+so once your
+analysis is done like this particular
+statement has been taking this much of
+time
+then you can put it to the default one
+or whatever you have set it in your
+environment i hope this is going to help
+and
+thanks

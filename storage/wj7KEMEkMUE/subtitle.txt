@@ -1,0 +1,378 @@
+what's going on guys my name is hussein
+and
+in this video i want to discuss uh the
+idea of working with a
+billion row tables in general and this
+is a
+very very interesting point because as
+you design
+a system it will force you
+to ask a question your table design your
+document design whatever
+flavor of a database you use how
+do you anticipate this table to grow in
+the future
+after one three four years do you
+anticipate these
+tables to grow so large they're gonna
+reach the billion
+uh level so in this video i wanna kind
+of discuss
+how do we work with such
+huge volume of data right because
+there are many ways of tackling this
+problem and i want to just
+discuss some of them i have three
+concepts here to discuss
+obviously guys if i missed anything let
+me know in the comment section
+below before we jump into the video guys
+this video was basically inspired
+from my comment section specifically
+with
+vinnie he's a great database engineer
+and he always finds
+mistakes and things that i say wrong and
+then
+obviously has a great feedback in
+general
+on my videos so i like this is just a
+shout out for him
+so it was spawn as a discussion on my
+twitter system design video when i came
+up with with this arbitrary design
+for the fellow feature which i'm going
+to reference the video right here go
+check it out
+and so as a result
+that design um
+generated a table which is
+very very huge right so what i basically
+did is
+i have this following feature right so i
+have this person
+following this person so i put the whole
+thing in one table
+and had added two rows with their ids so
+this person following this table and and
+i said in the video this
+is going to be a huge table so what do
+we do i'm
+we had a discussion back and forth of uh
+what do we do with these
+kind of situation which inspired me to
+actually make a video to discuss
+what do we do what do people do today if
+you have a large table
+how about we discuss it so i have three
+basically concepts the first one is
+brute forcing your way
+to to process the table or work with the
+table so
+if you're trying to find a row
+inside this table right what you can do
+without the concept of indexing without
+exposure of anything
+brute force your way which is do
+multi-threading do multi-processing and
+chunk the table into multiple
+uh segments and search
+in parallel right that's how basically
+big data essentially and canon hadoop
+works right so it's like
+map and reduce the subset of the table
+into smaller concepts so you can
+run in parallel and brute force your way
+and and find
+what you're looking for what and try to
+do the process yourself right so that's
+the idea
+can i break this table in two minutes
+hundreds of pieces and search these
+spaces in parallel
+concurrently throwing this problem on on
+100 machine cluster that will work
+sometimes that's why i want to discuss
+the second point which is
+can i avoid
+processing the entire table can i avoid
+processing the entire table
+and instead process subset of this table
+only how do i do that the
+best best approach is use indexing right
+because that's what we do if we index a
+column
+on a table then you essentially create a
+structure
+on the disk that will
+basically it's a b3 or lsm3 that will
+help you
+reduce the subset on what you're
+searching so
+instead of searching the entire table
+for what you want
+right you search only a small subset
+which is the index and that
+even it's its own it's a scan
+to find what you want and then you by
+finding that you you kind of narrow what
+you
+were looking for it's like a binder and
+then in the secretary's office right
+where you have
+okay there is the book and there is the
+letter a
+and any contract that starts with a is
+is this any kind of that start with b
+is this and then connect that start with
+c is this so you see it in color coded
+right so if you
+if your contract is i don't know uh
+companies called zebra so you only
+immediately go to the z
+color and then you start searching right
+so you minimize
+what you're searching for however that's
+indexing so let's search with a smaller
+set
+right so instead of having the whole
+table let's reduce the set
+right so instead of working with a
+billion rows maybe we're working with
+few millions in this case right
+can i even go and reduce that set
+even more that's where database people
+do tricks like partitioning so
+partitioning is
+on disk by this huge table
+is now broken into
+and i'm talking about here uh
+essentially horizontal partitioning not
+vertical partitioning right
+so horizontal partitioning means like
+slice the table in half
+almost like in the middle and then you
+say okay
+rose from this to this is is
+on this location on disk right and then
+rows from
+this range to this range and then this
+location is different than indexing so
+the whole thing is
+still indexed but we're literally
+partitioning in the table into multiple
+parts
+so now
+how do i know which partition to search
+for
+you need another concept
+that tells you which partition to hit
+and if you're lucky you might search one
+partition only
+or couple and this is called the
+partition key so you always partition on
+a key
+very similar to indexing except the
+indexing work on the whole table
+partitioning works also on the whole
+table but
+but it will partitioning will break down
+the table into
+smaller smaller pieces and now you can
+you can
+you will have different indexes per
+partition
+right and usually the database take care
+of
+my god what the was that usually
+the database take care of
+all that stuff for you so it's almost
+transparent working with indexes
+was working with what partition is
+transparent
+from you as a client who queries this
+table
+so it's incredibly fast right so if you
+know where to search
+for you can hit the right
+partition and only hoping that you the
+partition that you're
+searching for is in that and indexing
+also make that
+even smaller set so that's pretty cool
+right
+and that's still we're so we have one
+database still
+we have uh one machine and we
+broken this into multiple partitions and
+now i can search exactly what i want to
+now you can distribute that even
+further across multiple hosts by doing
+sharding
+right so so similarly to the concept of
+partition
+you can still have partitioning and also
+add the idea of sharding on top of that
+which adds a little bit of complexity to
+your system
+but now you put the first
+hundred thousand customers in one
+database and you put the second hundred
+thousand in one database
+and they don't talk to each other and
+here's now the problem of transactions
+right because
+they are two different databases
+you just reduce the size of the table
+obviously but
+now you complicated the client because
+the client is now
+should be aware of the shards like okay
+i am searching for customer number 500
+which chart should i hit oh you hit shot
+one because that's where it is
+right and now going down deep into that
+shard
+there are partitions of that table and
+going down into each partition
+there are indexes right or index and now
+you just you basically narrowed the
+billion row into
+maybe a few thousand or few hundred
+thousand
+rows which is pretty good so that's the
+idea of what we do
+right shard partition and then
+index and then find the row exactly what
+we're looking for so that's the idea
+of of limiting what we want to work with
+and the final
+thing is and and as i
+started thinking about it's like okay
+maybe we can avoid
+all this together why do you
+have a billion raw table to begin with
+so that's on the database designer which
+was me in that case right so
+okay maybe it's not a good idea to have
+a table
+so large can we solve this
+problem so that i don't need
+to have a billion row table and in case
+of the
+of the of the twitter following example
+we might actually be able to
+i still didn't complete the thought yet
+but if you have like a profile table
+okay okay this is my id this is my name
+this is my picture
+we can add a field called
+followers count it's an integer
+we'll come to that now there is another
+field
+now most relational databases support
+json you can put a json there
+or a list field and add your
+followers in your profile so now we
+don't have
+a relational table that tells you oh
+this guy is following this guy this guy
+that's
+following this gal now we have one
+profile
+and if you want to get your followers
+then you go to your profile and
+fetch the row and and pull that
+information and that's you have all the
+profile and
+and every time someone follows you or
+some you follow someone
+now the hit is on the right
+level if i want to write hey someone
+just followed me
+i need to update those two columns i
+need to update the countdown
+to that i didn't have this problem in
+the first design
+but the first design wouldn't scale as
+better as this
+in my opinion right you can now
+we we start worrying about the right
+throughput but i don't want to go
+through that stuff like we can do
+message queues where we can okay let's
+write it
+asynchronously update that yeah there
+will be a little bit delay
+who cares it's a follower count anyway
+we're gonna
+pick the queue and then slowly just
+update these things so
+we have many ways to solve a problem so
+instead of
+is to summarize the whole video instead
+of working with the whole
+billion table row
+try first concurrently process it
+processing it
+maybe i'll flip that a little bit maybe
+try to avoid having a billion row
+that's the first thing i i kind of said
+it last
+right the second one if you can't avoid
+it then can you index it of your
+obviously what field to index them can
+you partition it
+right on the same table on the same disk
+right
+can you partition your table so that
+they are smaller sizes
+and if if you can partition and you can
+end this can you even if
+do you really need to shard it so that
+if it's even
+smaller and smaller smaller pieces on
+multiple hosts right
+because if that host dies then that's a
+problem right so you
+even partition it on on
+horizontally essentially on multiple
+databases right shards that will it
+create complexity which i
+try to avoid i talked about that a
+little bit and then finally if you can't
+do any of that stuff just do do
+mapreduce to just
+run parallel processing and try to
+process
+run your work so that you process the
+billion row
+concurrently with a massive army of
+machines
+if possible if you're there with
+transactional
+then that's kind of pointless because
+the moment you start
+the army searching or working with your
+huge table
+partitioned right spliced
+then it will go out of date the moment
+you start because people are start
+editing right
+people changing all the time all right
+guys i'm not going to make the video
+more than that but i just wanted to
+discuss this point
+it is very interesting what did i miss
+guys what do you think what other ideas
+do you have
+i'm gonna i love to hear them obviously
+guys everything i say here can be
+debated can be discussed
+that's what is the beauty of of this
+channel we discuss we learn from each
+other all the time
+and then we crawl this way thank you so
+much
+love you gonna see you in the next one
+you guys stay awesome goodbye

@@ -1,0 +1,803 @@
+1
+00:00:00,000 --> 00:00:01,589
+and welcome to e multi skills video
+
+2
+00:00:01,589 --> 00:00:03,540
+tutorial in this video tutorial we will
+
+3
+00:00:03,540 --> 00:00:06,509
+learn what is how to perform the routine
+
+4
+00:00:06,509 --> 00:00:09,210
+maintenance tasks in Postgres equal
+
+5
+00:00:09,210 --> 00:00:13,110
+using PG admin for graphical tool so
+
+6
+00:00:13,110 --> 00:00:15,030
+what is the requirement of doing the
+
+7
+00:00:15,030 --> 00:00:17,310
+routine maintenance tasks in Postgres
+
+8
+00:00:17,310 --> 00:00:21,689
+equal or any other re VMs so it is very
+
+9
+00:00:21,689 --> 00:00:24,080
+very important to perform the routine
+
+10
+00:00:24,080 --> 00:00:28,519
+manitous tasks so that whatever
+
+11
+00:00:29,000 --> 00:00:33,200
+degeneration of the file system or
+
+12
+00:00:33,200 --> 00:00:35,550
+fragmentation has happened on the table
+
+13
+00:00:35,550 --> 00:00:38,250
+or index level or the file system level
+
+14
+00:00:38,250 --> 00:00:40,500
+that can be reclaimed we will not be
+
+15
+00:00:40,500 --> 00:00:42,149
+talking about the file system we will
+
+16
+00:00:42,149 --> 00:00:44,760
+talking about only the table and the
+
+17
+00:00:44,760 --> 00:00:47,789
+index fragmentation and some of the
+
+18
+00:00:47,789 --> 00:00:50,520
+other other commands so there are the
+
+19
+00:00:50,520 --> 00:00:52,199
+certain tasks which we have to perform
+
+20
+00:00:52,199 --> 00:00:55,260
+to attain the optimum performance in
+
+21
+00:00:55,260 --> 00:00:57,570
+Postgres equals some of them is here
+
+22
+00:00:57,570 --> 00:00:59,850
+like vacuuming we have a separate
+
+23
+00:00:59,850 --> 00:01:02,100
+tutorial detailed tutorial on vacuuming
+
+24
+00:01:02,100 --> 00:01:06,360
+what is vacuuming and and vacuuming is
+
+25
+00:01:06,360 --> 00:01:11,130
+nothing like whenever there is an update
+
+26
+00:01:11,130 --> 00:01:15,270
+or delete in post gray tables the the
+
+27
+00:01:15,270 --> 00:01:18,090
+the rows which has to be deleted or
+
+28
+00:01:18,090 --> 00:01:21,170
+updated do not go out of the tables they
+
+29
+00:01:21,170 --> 00:01:24,180
+remain there in that particular table as
+
+30
+00:01:24,180 --> 00:01:28,320
+the dead tuples and if there are too
+
+31
+00:01:28,320 --> 00:01:30,960
+many updates or deletes than the size of
+
+32
+00:01:30,960 --> 00:01:33,090
+those dead tuples dead rules will keep
+
+33
+00:01:33,090 --> 00:01:37,400
+on increasing and that leads to the
+
+34
+00:01:37,400 --> 00:01:42,360
+degeneration in in the table performance
+
+35
+00:01:42,360 --> 00:01:44,909
+so that whenever any queries using those
+
+36
+00:01:44,909 --> 00:01:48,450
+tables or the indexes where vacuuming
+
+37
+00:01:48,450 --> 00:01:52,229
+has where data pulse has happened then
+
+38
+00:01:52,229 --> 00:01:54,840
+it is going to degrade the performance
+
+39
+00:01:54,840 --> 00:01:58,439
+of the query so using the vacuum what we
+
+40
+00:01:58,439 --> 00:02:02,310
+do is we we try to remove those dead
+
+41
+00:02:02,310 --> 00:02:04,729
+tuples if it if you are doing the
+
+42
+00:02:04,729 --> 00:02:07,829
+standard vacuuming what it will do the
+
+43
+00:02:07,829 --> 00:02:10,289
+dead tuples will be removed and it will
+
+44
+00:02:10,289 --> 00:02:12,480
+be available as free storage in that
+
+45
+00:02:12,480 --> 00:02:13,990
+particular table when you do
+
+46
+00:02:13,990 --> 00:02:17,500
+full vacuum what it does in it it
+
+47
+00:02:17,500 --> 00:02:21,370
+creates a new table and it removes all
+
+48
+00:02:21,370 --> 00:02:24,790
+the dad topples from there and there is
+
+49
+00:02:24,790 --> 00:02:26,860
+another routine in dari indexing if the
+
+50
+00:02:26,860 --> 00:02:30,540
+table has has what do you say the
+
+51
+00:02:30,540 --> 00:02:33,670
+defragmented and then it is surely going
+
+52
+00:02:33,670 --> 00:02:37,450
+to depend the impact the index as well
+
+53
+00:02:37,450 --> 00:02:40,480
+so what we do in database maintenance we
+
+54
+00:02:40,480 --> 00:02:42,940
+do the defragmentation of the tables or
+
+55
+00:02:42,940 --> 00:02:46,030
+the indexes or the real files using some
+
+56
+00:02:46,030 --> 00:02:48,580
+of the methods which is given by default
+
+57
+00:02:48,580 --> 00:02:51,300
+in the PG admin tool and why those
+
+58
+00:02:51,300 --> 00:02:54,430
+fragmentation happen it is due to it is
+
+59
+00:02:54,430 --> 00:02:55,900
+happening due to the insert or the
+
+60
+00:02:55,900 --> 00:02:58,240
+delete operations on the tables which is
+
+61
+00:02:58,240 --> 00:03:00,760
+causing or leading to the dead tipples
+
+62
+00:03:00,760 --> 00:03:04,360
+or or bloating as well so when we do the
+
+63
+00:03:04,360 --> 00:03:06,550
+maintenance it helps in reorganizing the
+
+64
+00:03:06,550 --> 00:03:09,480
+table and the index is eternal and
+
+65
+00:03:09,480 --> 00:03:11,710
+enhance the performance of the database
+
+66
+00:03:11,710 --> 00:03:14,560
+so we will be talking about the format
+
+67
+00:03:14,560 --> 00:03:16,930
+enhance process one is vacuum where and
+
+68
+00:03:16,930 --> 00:03:19,660
+the data poles will be removed from the
+
+69
+00:03:19,660 --> 00:03:21,160
+table if we are doing a standard
+
+70
+00:03:21,160 --> 00:03:25,270
+vacuuming then those those data poles
+
+71
+00:03:25,270 --> 00:03:28,030
+will be available as free rows and the
+
+72
+00:03:28,030 --> 00:03:30,340
+storage and they can be used later on
+
+73
+00:03:30,340 --> 00:03:33,460
+when we say analyze analyze is going to
+
+74
+00:03:33,460 --> 00:03:36,580
+analyze the tables and that will be used
+
+75
+00:03:36,580 --> 00:03:39,310
+by the query optimizer so that it can
+
+76
+00:03:39,310 --> 00:03:42,850
+pick up the latest statistics of the
+
+77
+00:03:42,850 --> 00:03:44,770
+table when you say your re-indexing
+
+78
+00:03:44,770 --> 00:03:47,710
+re-indexing is going to what you say
+
+79
+00:03:47,710 --> 00:03:49,450
+create the new index where and there
+
+80
+00:03:49,450 --> 00:03:51,670
+will not be any fragmentation and last
+
+81
+00:03:51,670 --> 00:03:54,940
+is the color string of the tables so
+
+82
+00:03:54,940 --> 00:03:56,620
+vacuum we have already discussed like
+
+83
+00:03:56,620 --> 00:03:58,630
+what is vacuuming then we have discussed
+
+84
+00:03:58,630 --> 00:04:01,930
+about what is the use of analyze analyze
+
+85
+00:04:01,930 --> 00:04:05,800
+what it does it tells the query planner
+
+86
+00:04:05,800 --> 00:04:09,130
+to update the statistics and it is going
+
+87
+00:04:09,130 --> 00:04:11,400
+to generate a good plan when those
+
+88
+00:04:11,400 --> 00:04:14,950
+tables are getting involved in the query
+
+89
+00:04:14,950 --> 00:04:17,650
+and how do you generate the statistics
+
+90
+00:04:17,650 --> 00:04:20,109
+on those tables using the analyse
+
+91
+00:04:20,109 --> 00:04:22,270
+command it is one of the optional step
+
+92
+00:04:22,270 --> 00:04:25,690
+in vacuum by default it is disabled but
+
+93
+00:04:25,690 --> 00:04:27,740
+you can enable
+
+94
+00:04:27,740 --> 00:04:30,210
+reenacting can be done to remove the
+
+95
+00:04:30,210 --> 00:04:33,060
+fragmentation from the index so we will
+
+96
+00:04:33,060 --> 00:04:36,479
+see how to do that and the last one in
+
+97
+00:04:36,479 --> 00:04:38,490
+this is the demo I will see how to
+
+98
+00:04:38,490 --> 00:04:44,129
+perform the demo that's and I'm logged
+
+99
+00:04:44,129 --> 00:04:50,999
+in to two PG admin for GOI tool and I
+
+100
+00:04:50,999 --> 00:04:53,159
+have some of the database which I had
+
+101
+00:04:53,159 --> 00:04:55,469
+imported one of them is DVD rental so
+
+102
+00:04:55,469 --> 00:04:57,180
+what I am going to do just right click
+
+103
+00:04:57,180 --> 00:04:59,669
+and say maintenance and window will be
+
+104
+00:04:59,669 --> 00:05:01,770
+popping up and you can see there are
+
+105
+00:05:01,770 --> 00:05:04,229
+four things vacuum analyze index and
+
+106
+00:05:04,229 --> 00:05:06,060
+cluster vacuum by default it is no
+
+107
+00:05:06,060 --> 00:05:09,990
+because when you say full full vacuuming
+
+108
+00:05:09,990 --> 00:05:11,699
+that means it is going to lock all the
+
+109
+00:05:11,699 --> 00:05:13,469
+tables it is going to freeze all the
+
+110
+00:05:13,469 --> 00:05:16,080
+updates and this that means there will
+
+111
+00:05:16,080 --> 00:05:18,089
+you cannot do any kind of update on the
+
+112
+00:05:18,089 --> 00:05:22,740
+table and if you say analyze you you can
+
+113
+00:05:22,740 --> 00:05:25,050
+do the analyze so by default for Less no
+
+114
+00:05:25,050 --> 00:05:28,620
+freezes no analyzers no and if you just
+
+115
+00:05:28,620 --> 00:05:32,759
+say Burroughs you can run this analyze
+
+116
+00:05:32,759 --> 00:05:36,240
+vacuum come and just say ok and it will
+
+117
+00:05:36,240 --> 00:05:38,969
+show you the progress so more details
+
+118
+00:05:38,969 --> 00:05:41,460
+you will see how it is going to do it's
+
+119
+00:05:41,460 --> 00:05:43,889
+just a vacuum verbose command on to the
+
+120
+00:05:43,889 --> 00:05:47,240
+particular database so it is a standard
+
+121
+00:05:47,240 --> 00:05:49,469
+you know vacuuming happening on to the
+
+122
+00:05:49,469 --> 00:05:51,629
+database but it is not going to log the
+
+123
+00:05:51,629 --> 00:05:55,560
+tables or it is not going to run the the
+
+124
+00:05:55,560 --> 00:05:58,110
+analyze command if we have to do it you
+
+125
+00:05:58,110 --> 00:05:59,370
+can see that it is successfully
+
+126
+00:05:59,370 --> 00:06:02,189
+completed you just go and just say
+
+127
+00:06:02,189 --> 00:06:04,889
+maintenance and if you are sure that it
+
+128
+00:06:04,889 --> 00:06:06,990
+is a complete downtime you just say full
+
+129
+00:06:06,990 --> 00:06:08,759
+vacuuming and depending upon the size of
+
+130
+00:06:08,759 --> 00:06:11,669
+the tables it is going to take its own
+
+131
+00:06:11,669 --> 00:06:14,479
+time so you will have to do some kind of
+
+132
+00:06:14,479 --> 00:06:17,250
+testing how long it is going to take and
+
+133
+00:06:17,250 --> 00:06:18,839
+if you want it to analyze which should
+
+134
+00:06:18,839 --> 00:06:22,379
+be done if you believe that the the
+
+135
+00:06:22,379 --> 00:06:25,800
+table statistics have changed then you
+
+136
+00:06:25,800 --> 00:06:28,379
+need to let's say the insert or the
+
+137
+00:06:28,379 --> 00:06:30,389
+update and the deletes have changed at
+
+138
+00:06:30,389 --> 00:06:32,580
+least 10 or 20 percent of the data and
+
+139
+00:06:32,580 --> 00:06:34,379
+it is going to impact the performance of
+
+140
+00:06:34,379 --> 00:06:36,539
+your database then you can run this just
+
+141
+00:06:36,539 --> 00:06:37,810
+say ok
+
+142
+00:06:37,810 --> 00:06:40,419
+and you will see that maintenance job is
+
+143
+00:06:40,419 --> 00:06:43,990
+created and it will pop up yeah more
+
+144
+00:06:43,990 --> 00:06:46,870
+detail so what it is doing is vacuum
+
+145
+00:06:46,870 --> 00:06:51,070
+full freeze verbose and it is going to
+
+146
+00:06:51,070 --> 00:06:52,960
+run this command so in the first we saw
+
+147
+00:06:52,960 --> 00:06:55,990
+that vacuum were was only now it is
+
+148
+00:06:55,990 --> 00:06:58,660
+doing the full vacuum it is freezing the
+
+149
+00:06:58,660 --> 00:07:00,490
+tables also and it is showing you the
+
+150
+00:07:00,490 --> 00:07:03,639
+output as well successfully completed
+
+151
+00:07:03,639 --> 00:07:06,190
+since it is a database which is just in
+
+152
+00:07:06,190 --> 00:07:09,150
+KB that's why it is taking lesser time
+
+153
+00:07:09,150 --> 00:07:11,290
+going to maintenance again and just
+
+154
+00:07:11,290 --> 00:07:13,360
+doing the analyze if you just do analyze
+
+155
+00:07:13,360 --> 00:07:15,760
+it is going to analyze all the tables in
+
+156
+00:07:15,760 --> 00:07:18,310
+this particular data we just say ok and
+
+157
+00:07:18,310 --> 00:07:19,960
+you will be able to see what it is going
+
+158
+00:07:19,960 --> 00:07:22,180
+to do so the maintenance job is created
+
+159
+00:07:22,180 --> 00:07:25,330
+it will pop up just say more details and
+
+160
+00:07:25,330 --> 00:07:29,200
+it is saying analyze verbose that means
+
+161
+00:07:29,200 --> 00:07:30,910
+it is going to analyze all the tables
+
+162
+00:07:30,910 --> 00:07:32,290
+which are there in this particular
+
+163
+00:07:32,290 --> 00:07:36,940
+database so if you see the tables over
+
+164
+00:07:36,940 --> 00:07:40,930
+here are these so it is going to analyze
+
+165
+00:07:40,930 --> 00:07:42,820
+all these tables so you can see here
+
+166
+00:07:42,820 --> 00:07:45,310
+also analyzing public dot address that
+
+167
+00:07:45,310 --> 00:07:47,770
+is one of the table and if you see it
+
+168
+00:07:47,770 --> 00:07:50,919
+should be so we're here yep so it is
+
+169
+00:07:50,919 --> 00:07:53,710
+going to analyze all the tables so
+
+170
+00:07:53,710 --> 00:07:55,270
+analyze increases the performance of
+
+171
+00:07:55,270 --> 00:08:00,340
+your database because the query planner
+
+172
+00:08:00,340 --> 00:08:02,500
+updates the statistics and that is used
+
+173
+00:08:02,500 --> 00:08:06,639
+during the the execution the execution
+
+174
+00:08:06,639 --> 00:08:11,350
+of the the sequel query we can check one
+
+175
+00:08:11,350 --> 00:08:13,960
+more thing and just right click on to
+
+176
+00:08:13,960 --> 00:08:17,610
+the database just say maintenance and
+
+177
+00:08:17,610 --> 00:08:21,000
+you can do the reindex just say ok and
+
+178
+00:08:21,000 --> 00:08:25,120
+you just have to tap on that particular
+
+179
+00:08:25,120 --> 00:08:27,610
+tab whatever you want it to do just say
+
+180
+00:08:27,610 --> 00:08:31,330
+more detail reindex reindex database
+
+181
+00:08:31,330 --> 00:08:33,370
+database name and it is going to reindex
+
+182
+00:08:33,370 --> 00:08:37,659
+the entire database so Rhian taxing is
+
+183
+00:08:37,659 --> 00:08:42,339
+completed the final in this is the last
+
+184
+00:08:42,339 --> 00:08:44,470
+one which is maintenance and you just
+
+185
+00:08:44,470 --> 00:08:47,260
+see cluster and if you just say ok and
+
+186
+00:08:47,260 --> 00:08:51,160
+this is not the the task which we have
+
+187
+00:08:51,160 --> 00:08:51,490
+water
+
+188
+00:08:51,490 --> 00:08:54,040
+this is just we are doing an ad hoc if
+
+189
+00:08:54,040 --> 00:08:55,870
+you wanted to do it and scheduled way
+
+190
+00:08:55,870 --> 00:08:59,589
+either you do it put it into a cron job
+
+191
+00:08:59,589 --> 00:09:04,589
+or you do it using the PG agent as well
+
+192
+00:09:04,589 --> 00:09:07,089
+so we are doing the cluster work so it
+
+193
+00:09:07,089 --> 00:09:10,980
+is going to run it it is showing
+
+194
+00:09:10,980 --> 00:09:14,350
+successfully completed so this is how do
+
+195
+00:09:14,350 --> 00:09:18,790
+we do the routine maintenance in in post
+
+196
+00:09:18,790 --> 00:09:21,279
+gray using the PG at mid four and it is
+
+197
+00:09:21,279 --> 00:09:22,810
+very very easy you just right click on
+
+198
+00:09:22,810 --> 00:09:24,790
+to the database just to maintenance and
+
+199
+00:09:24,790 --> 00:09:28,060
+all the four options will be available I
+
+200
+00:09:28,060 --> 00:09:30,850
+hope this is going to help and thanks
+
+201
+00:09:30,850 --> 00:09:33,000
+for watching

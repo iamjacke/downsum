@@ -1,0 +1,1263 @@
+okay so
+let's get started here
+let me quickly reorganize that a bit
+okay so the last time the
+slide that we finished with that is
+this slide over here i believe and what
+we see here
+that is a tree index
+which indexes by student
+names so if you have a table for
+instance like enrollment information
+and you want to quickly find entries
+that satisfy certain conditions
+then an index is probably a good idea
+and in general those indexes as we have
+seen they work pretty much like the
+indexes at the end of a book
+for a given search key they provide you
+with references
+to the pages where you find the
+associated information
+now last time we have been looking at
+those at three indexes that you
+see here so in order to use this tree
+index here for instance in order to look
+up
+a data associated with one specific
+student
+we would start at the root node which is
+page one
+p1 on top of the page and if you are
+searching for instance for student aaron
+then we would compare aaron against the
+keys that we
+see here and we see that in alphabetical
+order adam comes before
+holly so that is why i want to
+continue with page two and on page two
+i'm comparing allen against the students
+again
+and it comes before dora so that's why i
+continue with page 10
+and on page 10 indeed i see
+the student named alan
+if i want to find for instance all
+students within a certain
+range of names everything between allen
+and
+kyle for instance then i would start
+as if i wanted to find all the
+information about allen
+but then afterwards after have reached
+page 10 i would use
+those links between the least pages in
+order to continue to page 11 page 12
+page 13 page 14 and here i find kyle
+and the names that come after kyle in
+alphabetical order
+so this is where my search stops so this
+is how you can
+use those indexes
+and you can have multiple indexes for
+the same table
+with different index search keys one
+index
+for student names for index for instance
+for course deformation
+all right
+now this here summarizes more formally
+the treatment of inequality predicates
+which i have
+just done so if you are searching for
+search keys within certain bounds
+l and u then what we do with the index
+is that we first search
+for the first page for the first leaf
+page on which we find entries for
+l and then we use those links between
+the leaf pages
+in order to traverse the index and we
+keep reading
+until the entries the encounter
+come after you in the key order
+all right so this is ways we can use
+those
+indexes and so far we have been
+discussing
+about search keys that correspond to one
+single column
+in the examples before that was always
+the student name
+column but in practice it is more
+flexible
+than that if you imagine for instance an
+example that we have
+a big table with information about our
+customers
+let's say that we are a web shop for
+instance
+now for instance in this table we could
+have information about the customer zip
+code
+and about the last product that the
+customer bought
+so if i want to start a targeted
+advertisement campaign
+it might be useful to retrieve customers
+that are defined by a specific sip and
+by a specific product that they bought
+last so i want the combination of the
+two properties
+and in those cases an index which
+uses the combination of the zip code
+and of the last product as a search key
+might be useful and you can do this in
+relational database management systems
+you can define indexers that use a
+search key
+a combination of columns from the same
+table
+what you need to do in that case is to
+decide on some
+priority order between the different
+columns that appear in your key you must
+decide
+whether it is first zip code then
+product or whether it's first product
+and then zip code for instance now
+this order matters for the key
+comparisons
+now in order to use one of those indexes
+you have already seen that
+what you essentially need to do is that
+you go from one index node to another
+one
+and in each index node you must perform
+a couple of comparisons between
+different keys
+in order to establish which key comes
+first
+in the key sort order and the priority
+between different columns in your
+composite keys
+matters for how those comparisons are
+executed
+for instance if we decide to
+start the index key with the zip code
+and then later comes the product it
+would mean that then comparing those
+composite keys when comparing two keys
+i would first look at their zip codes
+and only if their zip code is the same
+one
+then i'm going further to the product
+and see which one comes first according
+to the product
+so during those comparisons i treat
+those
+component columns of your composite key
+in the order in which they appear in the
+key
+and because of that it means i can use
+those
+index data structures in order to uh
+retrieve entries that satisfy predicates
+which are either equalities or
+inequalities
+on all key columns or on some
+prefix of key columns so if you have
+decided
+to first use the zip code and then the
+product in your composite key
+then you can use this index to answer
+queries that restrict only the zip code
+but you cannot use them
+in order to answer queries that only
+restrict the product
+or at least it's not recommended to try
+that it would be inefficient
+can anyone tell me why we have this
+restriction to key prefixes
+in your own words in the chat
+some intuition for why that is the case
+or you don't even need to put it in the
+chat just
+think about it a little bit um for a
+minute
+it's good to verify your understanding
+of
+indexing structures so we have a
+composite key the order for instance the
+zip code before the product in our
+composite key
+then i can only use this index for
+single
+restrictions on the zip code but not for
+single restrictions on the product can
+anyone have some intuition for
+why that might be the case if you
+imagine
+what the index looks like
+particularly if you think about what you
+have in the leaf nodes of the index
+ordering the zip code before the product
+means that the zip code will be
+prioritized in the key comparisons
+you a few seconds to marinate over it
+okay yes
+very good and i think i see the right
+yes
+so here i basically i see the right
+references okay very good
+you have to think about the the source
+order indeed
+now if you think about
+the order in which the entries appear
+only
+in the leaf nodes for instance if we
+prioritize the zip code in our
+comparisons as opposed to the product
+it means that things with the same or
+similar zip codes
+will appear close together in the leaf
+nodes of the index
+and on the other side if we prioritize
+the zip code in the comparisons
+then things that have the same product
+customers who bought the same product
+they might appear all over the place
+basically
+they are not necessarily close together
+and those index structures there are
+only efficient
+if they are used to retrieve data that
+appears close together in the index
+so if you have prioritized the zip code
+in your comparisons
+then customers with similar zip codes
+will appear close together in the index
+and that is why you can retrieve them
+quite efficiently
+on the other side if you want to
+retrieve
+customers who bought the same product
+for any zip code
+then those customers will be distributed
+over the whole range in your leaf nodes
+so it is not particularly efficient to
+retrieve them
+with the index right so
+maybe as a little homework it might make
+sense to imagine
+how that index with the composite key
+looks like and for instance make a
+little drawing but here
+the core idea why we want to restrict
+ourselves to the prefix of the
+key columns is right here
+and was in the chat good
+now let's have a look at postgres so far
+we have been discussing about indexes
+in a rather abstract manner now let's
+see how they
+actually appear in a real database
+management system
+now in postgres for instance and in most
+other database systems too
+you can decide which indexes the
+database system
+should create there is a commands for
+that
+they might look slightly differently in
+different database management systems in
+postgres we simply
+write create index then some index name
+on the table that is being indexed
+and here between those parentheses you
+have a comma separated list of
+table columns and those are the columns
+that the index should refer to so it can
+be one column
+or it can be multiple columns in that
+case it's a composite index
+now here
+yes so here you have the syntax
+and the reason that you can give a name
+to the index is that you can refer to
+that name later for instance maybe at
+some point
+you want to delete the index again and
+then you can do this with the command
+that you see below
+drop index and then you write again the
+index name
+i'm quickly going to demonstrate that in
+postgres just that you have seen
+in index creation once
+all right now you should be able to see
+my terminal here
+let's actually look in and log into the
+database
+all right and what i have here for
+instance
+is um okay and you have by the way an
+interesting question in the chat
+um the question is whether we have to
+explicitly tell the database management
+system to create indexes or whether it
+does this automatically
+the answer is it depends on the database
+management system
+some of them do this automatically most
+of them
+allow you to control which indexes are
+created
+because it's a decision that is
+difficult to make automatically
+i'm going to say a little bit more on
+this in the
+following in the following slide about
+the pros and cons of
+creating indexes and how to decide which
+ones to create
+but for the moment let's first of all
+look at the
+concrete example where we are creating
+indexes in a database
+so what i have here in the database that
+is the results of the stack overflow
+developer survey they make a big
+survey among software developers every
+year
+and they publish the results and they
+ask
+questions about all kind of details
+about
+their job and so on and here i have the
+data
+from that survey and here you see it
+has many columns which correspond to
+different questions that were asked
+and um the number of entries
+the number of entries here that is
+about 90 000 respondents so
+for as far as surveys go this is
+actually pretty large
+as far as data sets go in general of
+course this is
+not yet that large all right
+so um for instance
+[Music]
+there's a column about the
+country that the developers come from
+i could for instance want to count how
+many participants we had from different
+regions of the world and in order to
+make that efficient
+maybe i want to create an index on the
+country
+a column let's maybe first try the query
+without
+the index if we oh and by the way
+let's quickly enable timing of queries
+in order to be able to compare
+performance with
+and without indexes in the following so
+we enable timing
+and now let's first of all count
+the a number of participants for
+instance from
+a country in europe let's for instance
+say
+germany all right
+okay and that took a little bit
+and we have something like about 6 000
+participants
+um i'm running the query again
+and now it actually gets already much
+faster
+that is something that we discuss in
+more detail
+in the following lectures those database
+management systems they're able to cache
+data that was recently accessed so as
+you see here that
+query suddenly gets much faster i wanted
+to get the
+faster more realistic time in order to
+make the following comparisons more
+realistic
+all right now let's see what happens if
+we create
+an index on the country column
+create index country index on the stack
+overflow
+table um and
+the columns that we want that is the
+country column right so now we have
+created the index it was actually pretty
+fast
+and now let's run the same query from
+before
+all right now what you see here is the
+time for the query after we created the
+index and as you see here
+it's about five milliseconds now without
+the index here
+we had something like 124
+milliseconds so this is i mean both are
+very small
+times of course so right now for data of
+this size it doesn't matter so much
+but you see that there's a difference of
+several orders of magnitude
+if you imagine that typically would work
+with much larger datasets than that
+then you can see that having one of
+those indexes
+actually makes a big difference because
+this country index now has allowed us
+to immediately retrieve references to
+those entries that are associated with
+country germany
+and that is much faster than having to
+go to all the through all the pages
+of the table in order to check whether
+there's any entries
+for germany for instance now
+let's drop the index again just to see
+whether it was all the coincidence maybe
+let's run the same query again all right
+so it's still getting a little bit
+faster due to caching effects probably
+but still it is the same order of
+magnitude as before
+you are much faster than using the index
+and the command i used to get the
+time it is backslash timing exactly
+thanks all right now perhaps
+one more example um for a composite
+index just that you have seen this as
+well
+i could for instance use the
+um i think it was called employed or
+employment
+column
+and here i'm first of all showing you uh
+what distinct values
+appear in that column so this select
+distinct is in my experience pretty
+useful
+if you want to get a first impression of
+the data set you want to find out which
+values appear
+in a certain column which is what i'm
+doing here not sure whether the column
+was called employed or employment
+let's see okay it was actually called
+employment and here you see
+a useful feature of postgres it actually
+it tries to correct the queries that you
+are entering by making suggestions
+here we have referred to the column
+employed
+and it suggests that maybe i wanted to
+refer to the column employment instead
+because it's a similar name
+and it is right so that is useful
+let's uh look at the employment uh
+columns there
+all right so here there's a couple of
+different employment statuses
+and perhaps for instance i want to count
+the number of retired
+employees in germany or in france or in
+the us
+um so let's actually create an index
+that allows me to quickly
+look up uh entries that satisfy a
+predicate on
+the employment status and another
+predicate
+on the country
+so let's create the country employment
+index on the stack overflow
+table which uses the columns a country
+comma deployment
+all right okay so now we have created
+this index
+which is also quite quick to do and
+now for instance we could select uh the
+number
+of um developers um
+the country equals uh germany
+um let's actually take france for a
+change
+um and employment status
+is retired
+all right so that takes 1.006
+milliseconds
+it's actually very fast to do we only
+have six entries because it's quite a
+specific combination of properties
+um let's actually drop the index in
+order to see what we get
+then
+all right and as you see here again we
+have an execution time
+that is by orders of magnitude above the
+one without the index
+uh even though for those small data
+sizes of course it doesn't
+matter too much but if you have a large
+database
+and your query is processed slowly then
+thinking about creating some
+indexes to support them is probably a
+good idea
+okay
+all right let's go back to the slides
+so this is the syntax in postgres and as
+always i encourage you to play with it a
+little bit
+yourselves if you have already tried
+some data sets
+uh in principle those commands also work
+in the
+db fiddle now
+one question that was already erased
+here is
+which indexes should we
+create generally or whether the database
+management system
+can decide all by itself which indexes
+to
+create now first of all let's discuss a
+little bit about how you can decide
+which indexes to create in a specific
+situation
+and in order to decide which indexes to
+create you generally have to look at the
+typical queries
+in particular you have to look at the
+predicates meaning the where clause of
+those queries
+which gives you some ideas for
+candidates
+that might make good indexes
+now in the examples that we've seen here
+creating the index
+um always reduced query execution time
+so
+i don't want to mislead you into
+thinking that indexes
+are always a good thing to use for
+performance because that is
+definitely not the case now um
+first of all indexers they are
+for instance not useful if your
+predicates are not selective
+enough so if your predicate actually is
+satisfied by most of the entries in your
+table
+you don't really need an index for that
+query
+another reason is that and we will see
+this
+in more detail in the following if your
+data often gets
+updated it means that each associated
+index also needs to get updated which
+also causes some overheads
+so if you have too many indexes then
+it will be very expensive to update your
+data we're going to discuss
+more about index updates in the
+following and
+then finally of course each index is a
+data structure again so it needs some
+space
+that means the more indexes you create
+the more space you use up on hard disk
+so at some point
+you probably run out of space but a
+question about which index to create
+is really an interesting one and it's a
+difficult one so in the database
+research community you're already
+looking at that question how to decide
+which are the ideal indexes to create
+all these since decades basically and
+research is still ongoing so it is a
+tough problem
+there are some tools available which
+allow you to do this just for instance
+the dexter tool for postgres
+which tries to figure out automatically
+what indexes you could create
+and there are some database management
+systems that
+essentially automatically decide to
+create indexes for instance the
+so-called
+money db database management system
+and those database management systems
+they
+might create or drop indexes
+independently in a background
+but in general it's very hard to decide
+what are good indexes to create
+all right now in the following we're
+going to discuss
+about a couple of different
+optimizations to indexes
+and also about how we can handle updates
+in the context
+of indexes one thing that i believe was
+already
+pointed out by one of your peers in the
+last lecture
+is that sometimes you have the situation
+where you index stores duplicate keys
+for instance
+maybe for the enrollment table there's
+many entries for the same student
+somebody who is enrolled in lots of
+courses
+and then the question is do we really
+want to
+store the name of that student
+repeatedly in our index
+each time referencing the corresponding
+enrollment row there is
+a more efficient alternative which is
+simply that we store the
+name of the student once in a leaf node
+and
+then we store a list of associated
+references
+so we just avoid repeating
+the duplicate key and index data
+structures
+do that there's a slight disadvantage to
+doing that which refers back to the
+lecture on data layout where we have
+seen
+how we decompose the space on one of
+those pages
+into smaller and smaller units and we
+have seen
+that having having for instance records
+of the same length
+often makes it easier to partition
+the space of a page now
+if we say that we
+allow variable length lists of
+references for one key
+it means that we might turn a fixed
+length
+record into a variable length record
+when we are talking about the entries in
+the
+index and that makes a few things a
+little bit more difficult
+than when handling all the bookkeeping
+associated to data layout but that is
+a reasonable trade-off and in practice
+you would typically avoid repeating
+the same key in your index
+another thing is this right now the
+indexes that we have discussed they
+store references to the actual
+data in the leave page of the index we
+have the so-called data entries but
+often those data entries
+correspond to references to the actual
+data instead of that
+you could also just store directly the
+data
+that you're interested in in the leaf
+nodes
+and if you do so it's called a clustered
+index now as long as you don't want to
+store
+your data repeatedly you can only have
+at most one of those clustered indexes
+per table but that can actually be
+quite efficient because first of all
+with this cluster
+index you save one reference
+in like if you don't store the data and
+the leaf nodes
+then you would have to follow up a
+reference to the data
+if you store the data directly then you
+can save the time for that
+but even more importantly if
+your index stores in the leave pages
+references to the data then in order to
+retrieve
+the data you have to follow all of those
+references and even if those references
+are stored close together in the index
+leaf node
+the associated data might actually be
+widely distributed in the
+in the data pages and that means in
+order to collect
+for instance all entries for the same
+student
+you might actually have to access lots
+of different
+locations in your actual data set
+and that can be inefficient as we have
+seen for instance if you store the data
+on hard disk it means you have to move
+your
+read and write head quite a few times
+which takes time
+so if you store the data instead inside
+of the index
+it means that you are guaranteed that
+all the data for the same student
+appears close together and can be
+retrieved efficiently with one or at
+most a few
+page read operations so that's why you
+might want to use clustered indexes if
+you can
+now this is just some um
+overview of the indexes
+and the optimizations that we can apply
+to them
+what we have seen so far pretty much
+corresponds to a very popular
+brand of index which is the b plus tree
+that is also the default
+index created by postgres which we have
+just done
+there's several variants of that for
+instance
+there are three index variants that put
+a data entries meaning references to
+data or actual data
+in the inner nodes of your tree as
+opposed to the leaf nodes only
+there's some variants that omit for
+instance those
+used for links between the leaf nodes
+and so on and so forth there's many
+variants of that
+but in practice one of the most common
+indexes
+is this b plus tree which essentially
+we have been discussing about so far now
+one important topic in the context of
+indexes
+is data updates the index indexes the
+data
+so if the data changes the index must
+change
+as well and has different ways to handle
+data updates now
+generally um you might have inserts
+or deletes your data or updates but you
+can imagine as a combination of a
+delete and insert even during practice
+it is typically implemented more
+efficiently
+um if your data keeps
+changing back and forth then uh
+one thing that you might want
+is that you keep your index tree
+somewhat balanced throughout all those
+insertion
+and deletion operations and you might
+already have
+seen that in the context of general
+search trees
+now often with those search trees it's a
+good idea
+to keep them somewhat balanced
+in order to maximize efficiency
+now in the following let's first of all
+see what happens
+if we don't balance the tree after
+updates so
+here we have the index free for students
+again
+and now we are inserting a new student
+called bella for instance
+now if we start from the root and go
+down to the leaf nodes
+page 10 is where the student bella
+should be inserted
+according to the alphabetical key order
+but unfortunately you see that the page
+is full
+we don't have any free space left now
+what we can do
+is that we create a new page
+19 and we insert the student name
+there and that here is called
+an overflow page in this context because
+it becomes necessary
+as the data in page 10 is overflowing so
+to speak
+and you also see this little arrow in
+red pointing from page 10 to page 19.
+that essentially represents a little
+pointer
+reference that we store as metadata on
+page 10
+which points to the following overflow
+pages as long as there is no overflow
+page we simply set that pointer to
+to now essentially now we are inserting
+bruce as well and we still have
+space on page 19. now we insert cara
+and now we want to insert connor but
+here we are running out of space again
+so um we are creating again a new
+overflow page here page 101
+and then the first overflow page has a
+pointer
+to the second overflow page right
+and now before we start deleting
+things i want to point out that having
+those overflow pages
+might make retrieval inefficient because
+if you're searching for instance for
+conor
+then in order to get there i would have
+to pass one two
+three four five pages while for
+most other entries i would only have to
+pass
+three pages in order to find them so
+those overflow pages
+which make the tree in balance they are
+not good for
+retrieval performance
+now let's also delete a few students
+let's say we are deleting
+rosa um
+let me quickly move the chat so i can
+see my slide
+um we are deleting ryan
+we are deleting sergey and at this point
+you see another inefficiency here
+because we don't
+rebalance the tree if you look at page
+17 where we have deleted the students
+now it has become completely empty so
+here we are using
+space we are reserving space for that at
+page 17
+but we don't actually store any entries
+on it so we are wasting space
+now those are the problems with those
+static index structures
+it has been done there have been index
+structures which
+uh do that and for instance the ether
+index is an older one and
+that is okay as long as your data
+remains
+relatively static but if your data is
+dynamic and you keep inserting and
+removing data then you might have lots
+of overflow pages which means
+bad retrieval performance and you might
+also have lots of empty
+pages which means that you are wasting
+storage space
+both are undesirable that is why data
+structures such as the v
+plus 3 they are doing things a bit
+differently in order to cope
+with more dynamic workloads that keep
+updating
+your data so we have already seen that
+this is the default index structure
+in postgres it is very popular and it
+balances the tree
+after insert or delete operations
+the primary goal of b plus trees is
+always to keep this
+index tree somewhat compact
+and that means um you
+want to make sure that your nodes
+are at least half full that was not the
+case for the previous index where one of
+the pages became completely empty
+a d plus 3 would not allow that to
+happen
+so recall also the
+number of minimum entries per node
+the order of a tree and it is often
+abbreviated with a little d
+in those textbooks and so
+since we require nodes to be at least
+half full
+with the exception of the root node by
+the way because maybe you only store one
+single entry in your entire index
+but besides the root node we require
+nodes to be half full
+and that means that the number of
+entries that we have per node
+is between the order d the minimum
+number of entries
+and two times d that is the maximum
+number of entries
+per page
+now in practice b plus trees
+are relatively shallow even for large
+data sets see a couple of
+back of the envelope calculations in
+order to demonstrate that point
+um a typical order is something like 100
+so you would be able to fit between 100
+and 200
+entries on each of those nodes
+like the number of entries per node is
+defined by the
+page size and by the size of the index
+entries
+so typically the page size is a couple
+of
+kilobytes and then with typical
+entry sizes you end up with something
+between 100 and 200 entries
+per node now in practice um your
+fill state somewhere in between the
+extremes something like two thirds four
+is typical and that means that the
+average
+fan out meaning the number of child
+nodes for your index nodes
+is about 133 so that means that the
+second level of your tree
+can already have something like nearly
+20 000 nodes
+the third level can have something over
+2 million nodes then we have
+over 312 million nodes and so on and so
+forth
+so just for demonstrating that even just
+with a handful of tree levels you can
+already index
+most even the large data sets and
+that is one reason why those trees are
+so popular
+it allows you to go to the data that
+you're looking for
+with only a few nodes with only a few
+page
+accesses on the way let's see
+how those trees deal with updates
+so let's again say that we're inserting
+student
+umbella and student
+banner should be inserted on page 10 but
+there's no space left so we have to
+create
+a new page in any case now here we have
+created
+page number 19 and that might look a
+little bit like overflow pages but it is
+actually not
+because with overflow pages now we would
+have inserted a pointer
+from page number 10 to page number 19
+and then we would be done
+easy here we are more ambitious
+and we actually want to insert a
+reference to page number 19
+in the parent node to page number 10
+which is the page number two so i didn't
+want to insert the reference to page 19
+here
+if that works then great we are done and
+we have a balanced tree
+in this case unfortunately it doesn't
+work because a pitch page
+2 is also full so we have to propagate
+the page split
+up the tree and here we have to
+introduce one more page which
+is page 20 and
+so page 2 and page 20
+they now divide the entries among
+themselves that have been formally
+stored on page
+number two together with the new
+reference to page 19.
+so now we have
+another dangling page page number 20
+that no other page is referencing
+currently
+so again you have to go to the next
+higher level in the tree
+in order to insert a reference to page
+20
+but again the current root node page
+number one is full
+so we want to insert the reference but
+there's no space left so we have to
+split the root node
+again now we have introduced one more
+node page 101 and now our entire tree
+is actually split into two trees which
+we don't want
+so in order to come back to an actual
+tree
+we need to introduce a new root note
+that references page 1 and page 101
+and we do that here with page 102 let me
+just rearrange the notes a little
+bit to make it easier to recognize it as
+a tree
+which is this and now we end up again
+with a balanced search tree into which a
+student
+bella has been inserted
+as you see here as well this tree has
+one two three
+four levels the original tree that we
+started with before inserting bella let
+me quickly go back to that one
+this one only had one two three levels
+so because we inserted that new student
+it actually
+caused several um reorganization
+operations and now we have
+a tree that has one more level
+all right so um
+now let's see a deletion operation
+in order to see the inverse
+and before we do that we should quickly
+um
+proactively discuss about one possible
+source of confusion
+um you might have noticed that um
+in my example each page has up to
+three entries i'm doing this because
+this is what just
+fits best on my slides um
+on the other side we have seen that
+according to the formulas we
+saw before the number of entries per
+node is always between
+d between the order d and two times
+d right and that means
+that you would expect an even number of
+entries
+per node now in this example i'm not
+doing this i'm working with at most the
+three
+entries per node but that is just
+motivated by the
+dimensions of the slides typically
+we would say that a node is considered
+under
+full below the field threshold that
+is required if it has less than d
+order entries here we have
+up to three entries per page so half of
+that would be 1.5 which is not an
+integer
+so for the example in the following we
+will say that a node is under 4
+if it has less than 2 entries on it
+all right so let's actually see what
+happens if we delete
+a couple of uh students here so let's
+first of all delete
+their sergey and now
+let's delete ryan
+and so here we have deleted sergey and
+now
+next one we are deleting ryan in page 17
+and as you see page 17 now ryan vanishes
+um and at this point we have
+the problem that page 17 has become
+under full because we require at least
+two entries per node
+and here we do not have that
+so what we can do in this case here
+is if we look at the siblings of p17
+in particular at p18 those nodes
+they can spare some entries they are
+comfortably
+above the minimum threshold of entries
+per node
+so we can essentially shift a couple of
+entries from page 18
+to page 17 over here
+we also need to change corresponding
+references on page four
+and now we have come back to a tree that
+is balanced and where each node is at
+least half
+full yeah that was the
+bad state with the under full note and
+here we are gonna
+getting back to the good state by
+shifting entries from page 18
+to page 17.
+all right and
+now i'm going to show you one more way
+to deal with imbalances caused by
+deletions um so in the previous example
+we have
+essentially redistributed entries from
+the sibling
+to the node that was under full another
+operation that we can do which tends to
+be a bit more expensive
+that is that the merged nodes in the
+tree together again
+and then once we merge two nodes then it
+means that the
+parent node will have one reference less
+so potentially the parent node also
+becomes
+underphone has to be merged again so
+similar to how those
+page splits can propagate
+up the tree which we have seen for
+insertions those
+uh node mergers can also propagate up
+the tree
+in case of deletions so for instance
+here let's see let's say that we are
+deleting
+student bella again and
+here student bella appears on page 10 on
+the left lower corner here so now i'm
+deleting that from page number 10
+and at this point page 10 has become
+under full
+now the problem is i cannot really
+redistribute entries from page 19
+because then page 19 would become enough
+for
+um i could think more about
+redistributing things but at some point
+it
+uh it becomes too expensive so instead
+of that i might rather want to merge
+a notes so
+if i do this then um so page number 10
+has become under full so if i merge
+together page 10
+and page 19 it means that page 2
+has one entry less so we might also want
+to merge it with page 20
+but then page one has one entry less
+than before so we might merge it
+with page 101 and so on and then the
+root note has
+one entry less so it becomes unnecessary
+so to speak
+so i leave it to you to trace
+the example back in more detail um after
+the lecture
+but what we are doing here is pretty
+much exactly the inverse of what we have
+been doing
+before before we have been inserting
+student bella
+this is why we had to add one level to
+our tree now we are doing the inverse
+we are merging together notes again and
+in the end
+you will end up with a tree that has one
+level
+less again it has three levels after
+deleting
+bella before it had four levels
+here again each of the nodes is at least
+half full
+and the tree is balanced that's always
+the state that we want to
+come back to
+so this is the slides that i wanted to
+go through today
+we are essentially at the end of the
+lecture i will quickly look whether
+there's any questions in the chat that
+should be answered immediately i see
+that
+often your peers are providing answers
+which is great
+um so mm-hmm
+and here one of the questions for
+instance is whether notes must be half
+a full whether does that means half full
+in terms of children
+or in terms of contents stored on the
+page
+essentially both are linked i would say
+so if your note has child sorts it must
+be
+an inner node and for the inner nodes
+the number of child nodes is always
+proportional
+to the number of entries that you have
+in the node
+um for the leaf nodes you don't have a
+child nodes by definitions
+so there i definitely talk about the
+number of entries
+so um in order to simplify things i
+would recommend you to think about
+the entries on the node but of course
+the number of entries
+for inner nodes is linked to the number
+of child nodes you have
+so it's a great question
+and there's another question about
+i mean if we are redistributing entries
+across different siblings you are
+very right that often we might have a
+choice uh
+in terms of which sibling we want to
+take the entries from because they could
+be
+multiple siblings and
+that depends a lot on the database
+management implementation
+it is true you could try to optimize
+that you could
+try to systematically compare different
+siblings or you could first check one
+sibling and if it is not possible you
+check a second sibling and so on
+you can't do that the question is always
+whether um
+those like checking multiple siblings as
+opposed to one
+uh fixed diploid always the the right
+most like the
+the sibling to the right of you
+whether that um increases the
+performance
+or not so that is an implementation
+question
+you might want to consider multiple
+siblings or only one
+depending on what is the fastest in
+practice
+all right good so
+great questions that was a three index
+data structures the next time we will
+start with an alternative which is hash
+based indexing
+structures that are based on a hash
+function
+i wish you a nice day and i see you on
+friday

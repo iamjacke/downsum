@@ -1,0 +1,328 @@
+welcome in this session we will see uh
+why postgresql is not able to use the
+indexes
+and we are going to have the first
+scenario in the first scenario we will
+see that the index is not available so
+this is very generic if the index is not
+available then it is not going to use
+so for this demo what we are going to do
+is we have the postgre already installed
+on ec2 linux
+and for the demo we are going to use the
+generate
+underscore series function and we are
+going to
+insert some 500 000 rows in our table
+so uh
+i have
+okay let me clear the screen and
+i'm logged into psql prompt now and what
+i will do is i'm going to
+create a table
+so i'll say create table uh table name i
+select star from generate underscore
+series
+1 to
+500 000 as id
+okay let's drop it drop
+table or
+table is dropped
+now let's create the table
+the table is created with the 500 000
+uh
+rows
+the next thing which we will do is
+when you do this kind of operation
+the large number of wall files will be
+generated so in case you have to remove
+them
+i have given the procedure to
+uh to remove them so you can utilize
+that and you can clean up those wall
+files as well
+so
+what we will do now is we will
+just do an explain
+and we will see how it is able to so
+i'll just say explain select id from
+uh the table name where id equal to 5000
+you can see that we have the
+parallel sequential scan on the table
+for one particular row
+so what we are going to do now is
+since there was no uh index created on
+this and this should be a candidate
+what we are going to do now is we are
+going to create an index on this
+particular table and then we will see
+how it is going to impact its very
+generic scenario not nothing great about
+it
+so it is create index index name on the
+table and the column name
+the index is created now instead of 5000
+i'll pick up
+let's
+let's do it for six thousand
+just to see how the
+explain plan is going to show the
+details
+you can see that index only scan using
+the index name on the particular
+table link
+and now what we this is first of the
+scenario let's say uh
+you have large number of queries which
+in uh
+in general senate you will be running
+and in that case you have to find out if
+you so index only scan if it is a large
+table and it suffice the condition then
+it is going to be useful in in most of
+the scenario the second scenario is when
+you are going to use the limit in the
+query
+so let's say if i say select id from no
+index where
+id is greater than 100 000 and i wanted
+to limit it to let's say 10 values or
+some of the values where in
+in the number of
+of uh
+display you wanted to shorten that in in
+that case also your postgre is not be
+able to
+to use the indexes so this is another
+scenario
+when you have to limit the
+uh the output so
+you can try this out it is very
+straightforward
+the way we have seen is let's let's
+create
+let's create another table and we will
+see how it is going to work
+we will see explain select id from no
+index underscore id where
+id is greater than this and
+you can see
+it is it is going for the
+sequential
+scan though
+uh there is a an index already available
+but it is not able to use that
+so it is it is not like that being an
+index available
+it is going to use it so there are some
+scenarios wherein though the index is
+available but it is not able to use that
+so you can see the first case wherein
+there was no index so it was going for
+parallel sequential
+scan then over here it is going for the
+the scenarios doesn't advocate that
+using the index always be beneficial but
+this is just to showcase what are the
+cases where in the index
+though it is available but it is not
+able to be utilized in the sql query
+let's go on to the next one uh the
+scenario three which says mismatch
+between query data type and column data
+type so you have something called svg
+underscore cast in postgresql which can
+do some kind of
+data type conversion in postgresql these
+can be
+the predefined one or something which
+you have defined yourself
+just in case
+they do not
+suffice the condition in that case it
+might be uh be possible that
+though there is an index available but
+it is not going to
+to be utilized um
+what happens in postgrad sql though the
+data
+matching is is not possible because of
+wrong data type given
+on the on the query query side or or
+something else is mentioned on the pg
+underscore cast so
+it will go through without giving any
+any sort of
+of error so
+if there is a mismatch between query
+data type and the column data type which
+is which is one of the use case of
+postgresql in that case also it is not
+going to
+to use the indexes though it is
+available on the table
+this is uh the fourth scenario which
+says that query is executing and
+it is displaying almost the complete
+content of the table so for our case
+wherein
+we have the
+the entire
+what do you say the entire content of
+the table being displayed let's let's
+see the scenario
+i just wanted to display
+one data
+that's uh select
+id from for table name where id equal to
+two
+so it is going to use the indexes and
+i'm using another case wherein i'm
+saying
+you display
+everything
+which is greater than
+id 10
+and
+and this is this is the scenario where
+and i have 500 000 rows
+in the table and
+and the id greater than 10 display
+everything though there is an index
+available but it is going for the
+sequential
+uh sequential
+scan that means it is going to uh
+scan all the blocks of the
+the table so this is much cheaper and
+this is beneficial
+and you can see the number of rows which
+are
+displayed is
+499
+990
+so it is going for the sequential scan
+in the previous case only one row was
+being displayed where we have said id
+equal to two
+so this is another scenario if you have
+to uh to display the larger data set in
+that case also though the index is
+available but it is not going to utilize
+it
+the next
+very much
+popular scenario
+we wanted the output of the table for
+those columns where
+the index is not been created it may be
+one of the index
+or it may be many indexes or it may be
+the
+the sequence of of display in that case
+also
+let's say
+this is
+this is a very generic scenario we are
+saying select x and y
+from table where x equal to some value
+if there is an index
+created on the column x and y
+then it is going to use the index only
+scan
+otherwise it is not going to use it
+the second scenario we are saying
+the two columns where indexes are
+already available
+and
+we wanted to have some different
+scenario in that case also it is going
+to display it is going to use the index
+only scan
+the third scenario we are using three
+columns two columns are indexed
+the third column is being used in the
+sql query is not indexed and we are
+trying to use that in that case also it
+is not going to utilize that
+so that is what we have to understand
+and this is very obvious in case of post
+gray so
+whatever
+columns you wanted to to utilize an sql
+query
+it is it is good to have the indexes on
+on them
+the last scenario would say is the table
+size is very very small and if you
+create
+an index on top of that and if you try
+to
+to
+to
+utilize the
+the index it will be not be able to do
+so let's say
+let's create a very small table which is
+just 5000 rows
+these are the very uh generic scenario
+and
+very
+frequently used so we have just 5000
+rows available and if i say
+i wanted to display
+the
+one of the id
+and
+from a very small table
+and if you create an index also in that
+case also it is going to use the
+sequential
+sequential scan
+and to go uh
+more uh detail about how to find the
+indexes if i simply say slash
+di
+i'll be able to find what all indexes
+are available
+and the other case you can use it
+slash dis
+you you will be able to see
+more details
+and the the final one this is a good one
+you can see uh there is an index on the
+table
+no index table there is the the name of
+the table the index name is given and
+the column name is also given
+so
+being indexes on the table is good if it
+is a large data set and if it suffice
+the requirement of the postgresql query
+but though it is available it is not
+being used these are some of the use
+cases where in the indexes being
+available but they are not being used so
+so this is this is going to i hope this
+is going to help and just just
+do a practice because a large number of
+scenarios are available five to six
+scenarios are available though all
+cannot be tested but four or five
+scenarios you can
+you can test it yourself and just
+remember it is going to generate huge
+amount of wall files so
+so you you need to make sure that you
+have uh
+enough storage for the walls or just
+clean up them regularly during this this
+demo so that step is already mentioned
+in the
+in the document so you can refer that as
+well
+and just in case you have some more
+questions so the paid subscription is
+available and uh here is the detail and
+i'll be posting it in the
+in

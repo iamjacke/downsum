@@ -1,0 +1,1127 @@
+1
+00:00:00,060 --> 00:00:02,040
+this code is horrible it's really bad
+
+2
+00:00:02,040 --> 00:00:04,259
+you can see here it's unsafe here we use
+
+3
+00:00:04,259 --> 00:00:06,240
+volatile and memory accesses as a way of
+
+4
+00:00:06,240 --> 00:00:08,340
+writing values to a variable it's all
+
+5
+00:00:08,340 --> 00:00:10,500
+trash in this video we're going to take
+
+6
+00:00:10,500 --> 00:00:12,059
+this code from my other tutorial on
+
+7
+00:00:12,059 --> 00:00:13,980
+doing embedded rust and make it a little
+
+8
+00:00:13,980 --> 00:00:16,440
+better using the idea of a peripheral
+
+9
+00:00:16,440 --> 00:00:18,359
+access crate that will create ourselves
+
+10
+00:00:18,359 --> 00:00:21,000
+using structures in Rust let's get into
+
+11
+00:00:21,000 --> 00:00:22,920
+it so if it isn't already incredibly
+
+12
+00:00:22,920 --> 00:00:26,039
+obvious this code is barely rust it is
+
+13
+00:00:26,039 --> 00:00:28,260
+rust in syntax and it does compile via
+
+14
+00:00:28,260 --> 00:00:31,380
+the rust compiler but the code is almost
+
+15
+00:00:31,380 --> 00:00:33,899
+entirely unsafe and uses things like
+
+16
+00:00:33,899 --> 00:00:36,780
+write vital and read volatile to put
+
+17
+00:00:36,780 --> 00:00:38,820
+memory at a memory location that's not
+
+18
+00:00:38,820 --> 00:00:40,500
+incredibly Rusty and in this video I
+
+19
+00:00:40,500 --> 00:00:42,660
+want to fix that so to make the code a
+
+20
+00:00:42,660 --> 00:00:44,940
+little more Rusty I'm going to create an
+
+21
+00:00:44,940 --> 00:00:47,460
+interface to the addresses that we have
+
+22
+00:00:47,460 --> 00:00:48,899
+written here in the video I made before
+
+23
+00:00:48,899 --> 00:00:51,120
+this we actually wrote bare metal code
+
+24
+00:00:51,120 --> 00:00:53,340
+that ran on the Raspberry Pi and we used
+
+25
+00:00:53,340 --> 00:00:56,699
+it to turn a gpio pin into an output and
+
+26
+00:00:56,699 --> 00:00:59,039
+then use that PIN to turn an LED on and
+
+27
+00:00:59,039 --> 00:01:00,000
+off we're going to create some
+
+28
+00:01:00,000 --> 00:01:02,100
+interfaces that we can use as a
+
+29
+00:01:02,100 --> 00:01:03,300
+programmer to make our code a little
+
+30
+00:01:03,300 --> 00:01:04,979
+cleaner and more accessible to someone
+
+31
+00:01:04,979 --> 00:01:06,420
+else that has to take that code on the
+
+32
+00:01:06,420 --> 00:01:07,320
+first thing we're going to do is we're
+
+33
+00:01:07,320 --> 00:01:09,479
+going to create a byteless or a sizeless
+
+34
+00:01:09,479 --> 00:01:11,460
+struct and call it gpio
+
+35
+00:01:11,460 --> 00:01:13,860
+and then use the gpio struct to
+
+36
+00:01:13,860 --> 00:01:15,299
+implement some functions that will
+
+37
+00:01:15,299 --> 00:01:17,040
+expose to the user that they can use to
+
+38
+00:01:17,040 --> 00:01:18,360
+do things so the first thing we have to
+
+39
+00:01:18,360 --> 00:01:22,200
+do is turn pin 21 into an output using a
+
+40
+00:01:22,200 --> 00:01:24,119
+function in the gpio interface so we'll
+
+41
+00:01:24,119 --> 00:01:25,680
+create a public function called set
+
+42
+00:01:25,680 --> 00:01:27,000
+output
+
+43
+00:01:27,000 --> 00:01:29,400
+and it'll take a parameter pin that is a
+
+44
+00:01:29,400 --> 00:01:31,740
+type u32 and the whole point of this
+
+45
+00:01:31,740 --> 00:01:33,659
+function returns nothing it just does
+
+46
+00:01:33,659 --> 00:01:36,540
+this functionality to turn a pin into an
+
+47
+00:01:36,540 --> 00:01:38,340
+output the way we do that is we consult
+
+48
+00:01:38,340 --> 00:01:40,200
+the data sheet and we go and find the
+
+49
+00:01:40,200 --> 00:01:42,720
+function selector register if you didn't
+
+50
+00:01:42,720 --> 00:01:44,220
+watch a previous video not a big deal
+
+51
+00:01:44,220 --> 00:01:45,960
+I'll show you real quick when we want to
+
+52
+00:01:45,960 --> 00:01:47,700
+turn a pin on the Raspberry Pi to be an
+
+53
+00:01:47,700 --> 00:01:49,259
+output we have to write a particular
+
+54
+00:01:49,259 --> 00:01:51,600
+value to a register called a function
+
+55
+00:01:51,600 --> 00:01:54,060
+selection register so for example in
+
+56
+00:01:54,060 --> 00:01:55,860
+this video we're turning pin 21 to be an
+
+57
+00:01:55,860 --> 00:01:58,799
+output so to do that we have to set bits
+
+58
+00:01:58,799 --> 00:02:03,119
+three through five equal to 0 0 1 in the
+
+59
+00:02:03,119 --> 00:02:05,520
+function select register two what the
+
+60
+00:02:05,520 --> 00:02:08,160
+math turns into is if you want to set a
+
+61
+00:02:08,160 --> 00:02:12,420
+pin 20 through 29 you use f cell 2. if
+
+62
+00:02:12,420 --> 00:02:14,819
+you want to use 10 through 19 you use
+
+63
+00:02:14,819 --> 00:02:17,879
+fsl1 and if you want to use 0 through 9
+
+64
+00:02:17,879 --> 00:02:20,640
+use f cell 0. the math here is pin
+
+65
+00:02:20,640 --> 00:02:22,920
+number divided by 10 gets you the
+
+66
+00:02:22,920 --> 00:02:24,959
+register that you want to use so we can
+
+67
+00:02:24,959 --> 00:02:26,940
+actually do that operation to figure out
+
+68
+00:02:26,940 --> 00:02:28,739
+you know programmatically how to access
+
+69
+00:02:28,739 --> 00:02:31,560
+the right register so we'll say that let
+
+70
+00:02:31,560 --> 00:02:32,940
+register
+
+71
+00:02:32,940 --> 00:02:36,599
+equal a match statement on reg where reg
+
+72
+00:02:36,599 --> 00:02:40,620
+is going to be pin over 10. and the
+
+73
+00:02:40,620 --> 00:02:42,300
+match statement will say if it's zero
+
+74
+00:02:42,300 --> 00:02:46,680
+gpio f cell 0 if it's one we'll do gpio
+
+75
+00:02:46,680 --> 00:02:50,480
+F cell one and if it's two we'll do gpio
+
+76
+00:02:50,480 --> 00:02:53,459
+fsl2 and if it's something else that's
+
+77
+00:02:53,459 --> 00:02:55,920
+the default case there we'll say Panic
+
+78
+00:02:55,920 --> 00:02:57,420
+which is a macro and we'll say something
+
+79
+00:02:57,420 --> 00:03:01,620
+has gone terribly wrong
+
+80
+00:03:01,620 --> 00:03:03,180
+Okay cool so by doing this we've
+
+81
+00:03:03,180 --> 00:03:05,580
+actually created a match statement that
+
+82
+00:03:05,580 --> 00:03:07,500
+produces the right address of the right
+
+83
+00:03:07,500 --> 00:03:09,480
+register these constants don't exist yet
+
+84
+00:03:09,480 --> 00:03:10,440
+we'll go up to the top of the screen
+
+85
+00:03:10,440 --> 00:03:12,000
+real quick and fix these so we want to
+
+86
+00:03:12,000 --> 00:03:13,379
+actually create variables that represent
+
+87
+00:03:13,379 --> 00:03:15,300
+the address of the function select
+
+88
+00:03:15,300 --> 00:03:17,700
+register we'll do that here by saying
+
+89
+00:03:17,700 --> 00:03:20,819
+that 0 1 this will be at four this will
+
+90
+00:03:20,819 --> 00:03:22,800
+be at zero and all these addresses in
+
+91
+00:03:22,800 --> 00:03:24,840
+case you weren't aware are coming from
+
+92
+00:03:24,840 --> 00:03:26,540
+the broadcom
+
+93
+00:03:26,540 --> 00:03:28,860
+2837 data sheet here are the addresses
+
+94
+00:03:28,860 --> 00:03:30,420
+right there and again I talked about in
+
+95
+00:03:30,420 --> 00:03:32,159
+the previous video but instead of 7e
+
+96
+00:03:32,159 --> 00:03:34,620
+it's 3F okay so now that we've created
+
+97
+00:03:34,620 --> 00:03:37,379
+the register that we want to read from
+
+98
+00:03:37,379 --> 00:03:39,360
+now we have to actually go through and
+
+99
+00:03:39,360 --> 00:03:40,560
+read from it so we're going to do is
+
+100
+00:03:40,560 --> 00:03:43,560
+create a variable called value that'll
+
+101
+00:03:43,560 --> 00:03:45,900
+be mutable it's a type i32 and we'll set
+
+102
+00:03:45,900 --> 00:03:48,420
+it equal to zero okay now what we can do
+
+103
+00:03:48,420 --> 00:03:51,000
+is use our unsafe code and essentially
+
+104
+00:03:51,000 --> 00:03:54,420
+steal this function here to read from
+
+105
+00:03:54,420 --> 00:03:56,819
+that register so we'll say that value is
+
+106
+00:03:56,819 --> 00:03:59,879
+equal to read volatile we're going to
+
+107
+00:03:59,879 --> 00:04:03,480
+read from just register as a mute 32 and
+
+108
+00:04:03,480 --> 00:04:05,099
+there's no value there so what we have
+
+109
+00:04:05,099 --> 00:04:06,840
+to do is we have to read the value out
+
+110
+00:04:06,840 --> 00:04:09,000
+to put our data in and then write it
+
+111
+00:04:09,000 --> 00:04:10,080
+back
+
+112
+00:04:10,080 --> 00:04:12,959
+okay so now that we've read the value
+
+113
+00:04:12,959 --> 00:04:14,760
+out of the register that we've selected
+
+114
+00:04:14,760 --> 00:04:16,979
+based off the pin number we then have to
+
+115
+00:04:16,979 --> 00:04:19,440
+actually make sure that our data is able
+
+116
+00:04:19,440 --> 00:04:20,579
+to be put into there the way we're going
+
+117
+00:04:20,579 --> 00:04:22,380
+to do that is we have to what's called
+
+118
+00:04:22,380 --> 00:04:25,320
+mask the value so for example if we
+
+119
+00:04:25,320 --> 00:04:28,139
+wanted to set pin 21 to be an output the
+
+120
+00:04:28,139 --> 00:04:31,320
+value would have to be 0 0 1 but what if
+
+121
+00:04:31,320 --> 00:04:34,440
+we read the value and it had 1 1 0 in
+
+122
+00:04:34,440 --> 00:04:36,540
+there by setting this one here for our
+
+123
+00:04:36,540 --> 00:04:38,759
+output we would actually turn it in to 1
+
+124
+00:04:38,759 --> 00:04:41,220
+1 1 which is no bueno we don't want that
+
+125
+00:04:41,220 --> 00:04:43,199
+right so we need to actually disable all
+
+126
+00:04:43,199 --> 00:04:45,960
+these first and then eventually turn on
+
+127
+00:04:45,960 --> 00:04:48,900
+our value step one we have to create a
+
+128
+00:04:48,900 --> 00:04:52,139
+mask step two we have to shift the mask
+
+129
+00:04:52,139 --> 00:04:55,199
+to the right location we then have to
+
+130
+00:04:55,199 --> 00:04:58,380
+end in the not of the Mask I'll show you
+
+131
+00:04:58,380 --> 00:04:59,940
+what that means here in a second and
+
+132
+00:04:59,940 --> 00:05:03,419
+then finally we have to set our value so
+
+133
+00:05:03,419 --> 00:05:07,020
+the mask is going to be a value that is
+
+134
+00:05:07,020 --> 00:05:08,940
+just one one because again we're dealing
+
+135
+00:05:08,940 --> 00:05:10,680
+with three bits here we'll make sure
+
+136
+00:05:10,680 --> 00:05:12,660
+that it's set as a u32
+
+137
+00:05:12,660 --> 00:05:15,360
+I don't want this to also be a u32
+
+138
+00:05:15,360 --> 00:05:18,479
+okay so now that we have the mask set up
+
+139
+00:05:18,479 --> 00:05:20,520
+we need to shift it to the right
+
+140
+00:05:20,520 --> 00:05:23,940
+location so for example I said that 21
+
+141
+00:05:23,940 --> 00:05:26,880
+divided by 10 gets you two how do we get
+
+142
+00:05:26,880 --> 00:05:30,479
+to bit 3 from 21 in general what it is
+
+143
+00:05:30,479 --> 00:05:34,800
+is it's the pin number which is 21 mod
+
+144
+00:05:34,800 --> 00:05:37,080
+10 times 3.
+
+145
+00:05:37,080 --> 00:05:44,039
+so say let pin num equal pin mod 10.
+
+146
+00:05:44,039 --> 00:05:47,039
+and then mask is going to be shifted
+
+147
+00:05:47,039 --> 00:05:49,759
+over by
+
+148
+00:05:50,940 --> 00:05:54,539
+pin num times three so that'll put the
+
+149
+00:05:54,539 --> 00:05:56,240
+ones we've created to the right position
+
+150
+00:05:56,240 --> 00:05:58,740
+and then now we want to actually take
+
+151
+00:05:58,740 --> 00:06:00,180
+the value we've read out from the
+
+152
+00:06:00,180 --> 00:06:02,280
+register and make sure that all of the
+
+153
+00:06:02,280 --> 00:06:04,259
+zeros in that location are cleared the
+
+154
+00:06:04,259 --> 00:06:06,300
+way we'll do that is we'll say that Val
+
+155
+00:06:06,300 --> 00:06:09,060
+is equal to Val and
+
+156
+00:06:09,060 --> 00:06:11,340
+the not
+
+157
+00:06:11,340 --> 00:06:14,419
+of the Mask
+
+158
+00:06:14,880 --> 00:06:17,220
+and then what we can do is finally set
+
+159
+00:06:17,220 --> 00:06:19,560
+our value we will do that as we'll say
+
+160
+00:06:19,560 --> 00:06:23,699
+that Val or equals one left shifted by
+
+161
+00:06:23,699 --> 00:06:26,160
+pin number times three so this will
+
+162
+00:06:26,160 --> 00:06:28,919
+actually put a 1 in bit 3's location
+
+163
+00:06:28,919 --> 00:06:31,319
+awesome so now that we've done that we
+
+164
+00:06:31,319 --> 00:06:33,780
+can use the same math here
+
+165
+00:06:33,780 --> 00:06:37,740
+same code here to right volatile we're
+
+166
+00:06:37,740 --> 00:06:40,259
+going to write value there
+
+167
+00:06:40,259 --> 00:06:41,819
+awesome
+
+168
+00:06:41,819 --> 00:06:43,680
+so let's make sure this code all builds
+
+169
+00:06:43,680 --> 00:06:49,100
+and I didn't make any uh Grievous errors
+
+170
+00:06:49,740 --> 00:06:51,900
+I forgot a semicolon on line 33 let's
+
+171
+00:06:51,900 --> 00:06:54,120
+see what we got here yep
+
+172
+00:06:54,120 --> 00:06:56,940
+boom and then I don't want to read in
+
+173
+00:06:56,940 --> 00:06:59,880
+about I just want to write
+
+174
+00:06:59,880 --> 00:07:01,680
+cannot assign twice to a mutable value
+
+175
+00:07:01,680 --> 00:07:03,900
+oh yeah I need to make this all mutable
+
+176
+00:07:03,900 --> 00:07:07,259
+I would say let mute mask
+
+177
+00:07:07,259 --> 00:07:08,819
+and
+
+178
+00:07:08,819 --> 00:07:12,060
+and mute vowel okay I think we're good
+
+179
+00:07:12,060 --> 00:07:13,800
+okay cool a couple warnings but uh we
+
+180
+00:07:13,800 --> 00:07:14,880
+will make sure we go through and fix
+
+181
+00:07:14,880 --> 00:07:16,860
+those yes it's mad that all of these uh
+
+182
+00:07:16,860 --> 00:07:18,660
+variables are not used but there's no
+
+183
+00:07:18,660 --> 00:07:20,819
+errors so we're good so we can do now
+
+184
+00:07:20,819 --> 00:07:22,080
+actually it's pretty cool but you can
+
+185
+00:07:22,080 --> 00:07:25,020
+actually use that code to replace our
+
+186
+00:07:25,020 --> 00:07:26,759
+first line of unsafe code how cool is
+
+187
+00:07:26,759 --> 00:07:29,699
+that so we can say gpio
+
+188
+00:07:29,699 --> 00:07:32,639
+set output pin 21 boom so at that point
+
+189
+00:07:32,639 --> 00:07:35,160
+after our code gets ran gpio is now set
+
+190
+00:07:35,160 --> 00:07:36,539
+to be an output pin and there's no
+
+191
+00:07:36,539 --> 00:07:38,639
+unsafe code so we can actually take the
+
+192
+00:07:38,639 --> 00:07:40,979
+exact same methodology of you know
+
+193
+00:07:40,979 --> 00:07:44,220
+choose a register read in a value do
+
+194
+00:07:44,220 --> 00:07:46,319
+some math on it and put it back to
+
+195
+00:07:46,319 --> 00:07:47,759
+create our next function which is pretty
+
+196
+00:07:47,759 --> 00:07:49,440
+awesome right so we'll say Pub function
+
+197
+00:07:49,440 --> 00:07:52,919
+set is going to take a pin it'll be i32
+
+198
+00:07:52,919 --> 00:07:54,900
+actually no it'll be a u32 I don't know
+
+199
+00:07:54,900 --> 00:07:57,720
+why I keep doing that go cool so here
+
+200
+00:07:57,720 --> 00:07:58,740
+we're going to do the same kind of
+
+201
+00:07:58,740 --> 00:08:01,080
+operation to turn our pin on and just
+
+202
+00:08:01,080 --> 00:08:03,720
+like before we have to write a value to
+
+203
+00:08:03,720 --> 00:08:04,919
+a special register to make that
+
+204
+00:08:04,919 --> 00:08:06,900
+operation happen so the way we do that
+
+205
+00:08:06,900 --> 00:08:10,139
+is we will write a bit to the bit
+
+206
+00:08:10,139 --> 00:08:12,539
+location that represents the PIN for
+
+207
+00:08:12,539 --> 00:08:15,539
+output set register zero so just like
+
+208
+00:08:15,539 --> 00:08:17,099
+before in our code we have that
+
+209
+00:08:17,099 --> 00:08:18,780
+commented out we're going to take it and
+
+210
+00:08:18,780 --> 00:08:21,660
+make it a global constant so const gpio
+
+211
+00:08:21,660 --> 00:08:23,759
+we'll call it set zero
+
+212
+00:08:23,759 --> 00:08:26,840
+is equal to the u32 of that address
+
+213
+00:08:26,840 --> 00:08:30,479
+we'll do the same exact thing
+
+214
+00:08:30,479 --> 00:08:34,140
+for Clear zero we'll make it two eight
+
+215
+00:08:34,140 --> 00:08:37,320
+awesome so for the set operation it's
+
+216
+00:08:37,320 --> 00:08:40,560
+the exact same thing the bit position is
+
+217
+00:08:40,560 --> 00:08:43,159
+going to be
+
+218
+00:08:44,820 --> 00:08:47,220
+is equal to the pin that's it and then
+
+219
+00:08:47,220 --> 00:08:49,260
+now we need to get the value so let mute
+
+220
+00:08:49,260 --> 00:08:52,140
+Val and a u32 equal to zero and we're
+
+221
+00:08:52,140 --> 00:08:53,820
+going to read
+
+222
+00:08:53,820 --> 00:08:56,339
+from our register
+
+223
+00:08:56,339 --> 00:09:00,980
+where it's going to always be the gpio
+
+224
+00:09:02,240 --> 00:09:05,760
+set register so now that we have Val we
+
+225
+00:09:05,760 --> 00:09:09,120
+can shift in our bit or equals one left
+
+226
+00:09:09,120 --> 00:09:11,399
+shifted by bit position
+
+227
+00:09:11,399 --> 00:09:12,959
+and then we can just write it back same
+
+228
+00:09:12,959 --> 00:09:15,500
+exact thing
+
+229
+00:09:16,500 --> 00:09:19,380
+and this will turn the pin on and again
+
+230
+00:09:19,380 --> 00:09:22,380
+register is now gpio set
+
+231
+00:09:22,380 --> 00:09:24,060
+pretty awesome and again no return there
+
+232
+00:09:24,060 --> 00:09:25,560
+we're all good to go if you can
+
+233
+00:09:25,560 --> 00:09:27,120
+literally take this exact same
+
+234
+00:09:27,120 --> 00:09:29,100
+functionality
+
+235
+00:09:29,100 --> 00:09:30,779
+call it clear
+
+236
+00:09:30,779 --> 00:09:34,440
+and then set the register to clear zero
+
+237
+00:09:34,440 --> 00:09:37,500
+not full clear just clear
+
+238
+00:09:37,500 --> 00:09:39,060
+let's make sure that our code compiled a
+
+239
+00:09:39,060 --> 00:09:40,440
+couple warnings but no issue there so we
+
+240
+00:09:40,440 --> 00:09:42,540
+can actually do the same thing and first
+
+241
+00:09:42,540 --> 00:09:44,820
+of all we can remove our entire unsafe
+
+242
+00:09:44,820 --> 00:09:47,100
+block that's pretty awesome
+
+243
+00:09:47,100 --> 00:09:49,620
+now our code is safe in air quotes even
+
+244
+00:09:49,620 --> 00:09:51,779
+though it's really not uh but here we
+
+245
+00:09:51,779 --> 00:09:54,899
+can do just like before gpio
+
+246
+00:09:54,899 --> 00:09:57,000
+set 21
+
+247
+00:09:57,000 --> 00:09:59,519
+and then gpio
+
+248
+00:09:59,519 --> 00:10:01,560
+clear
+
+249
+00:10:01,560 --> 00:10:03,839
+21.
+
+250
+00:10:03,839 --> 00:10:05,640
+uh use of inline assembly oh that's
+
+251
+00:10:05,640 --> 00:10:07,560
+actually unsafe yeah copy and paste it
+
+252
+00:10:07,560 --> 00:10:09,860
+real quick
+
+253
+00:10:10,320 --> 00:10:11,880
+okay it's mad about the mutability of
+
+254
+00:10:11,880 --> 00:10:13,200
+the value file but that's fine and then
+
+255
+00:10:13,200 --> 00:10:14,580
+one final thing we have to add is this
+
+256
+00:10:14,580 --> 00:10:16,620
+attribute here uh previously I had made
+
+257
+00:10:16,620 --> 00:10:18,300
+a pretty hacky modification using Global
+
+258
+00:10:18,300 --> 00:10:20,820
+assembly to put the start function at
+
+259
+00:10:20,820 --> 00:10:23,459
+the dot text Dot start section in the
+
+260
+00:10:23,459 --> 00:10:25,260
+code we can actually use the link
+
+261
+00:10:25,260 --> 00:10:27,420
+section notation here this will actually
+
+262
+00:10:27,420 --> 00:10:29,519
+put the code at the very beginning of
+
+263
+00:10:29,519 --> 00:10:31,260
+the file so it gets built properly into
+
+264
+00:10:31,260 --> 00:10:33,420
+our firmware and then also one thing
+
+265
+00:10:33,420 --> 00:10:35,160
+that I did is I made a make file the
+
+266
+00:10:35,160 --> 00:10:36,839
+make file here just removes our Target
+
+267
+00:10:36,839 --> 00:10:39,180
+directory and then properly invokes rust
+
+268
+00:10:39,180 --> 00:10:41,160
+C with our Linker script as the Linker
+
+269
+00:10:41,160 --> 00:10:43,320
+script Target so that it produces a
+
+270
+00:10:43,320 --> 00:10:46,680
+clean and sane uh you know file for our
+
+271
+00:10:46,680 --> 00:10:49,140
+uh our project so we'll go to my rusty
+
+272
+00:10:49,140 --> 00:10:50,459
+Pi here
+
+273
+00:10:50,459 --> 00:10:53,160
+we'll make it boom a couple uh you know
+
+274
+00:10:53,160 --> 00:10:54,839
+warnings no issue and then we'll
+
+275
+00:10:54,839 --> 00:10:56,399
+actually object copy that like we did in
+
+276
+00:10:56,399 --> 00:10:57,959
+the previous video to the kernel 7 that
+
+277
+00:10:57,959 --> 00:11:01,260
+image and I'll put that kernel 7 onto my
+
+278
+00:11:01,260 --> 00:11:04,019
+SD card and we'll go from there if you
+
+279
+00:11:04,019 --> 00:11:05,339
+enjoyed this video you should go watch
+
+280
+00:11:05,339 --> 00:11:07,019
+this next video on getting rust to run
+
+281
+00:11:07,019 --> 00:11:09,060
+on the Raspberry Pi Pico or this other
+
+282
+00:11:09,060 --> 00:11:12,320
+video I think you'll also enjoy

@@ -1,0 +1,1983 @@
+1
+00:00:01,090 --> 00:00:13,970
+[Music]
+
+2
+00:00:15,930 --> 00:00:18,700
+hello in this lecture we will look at
+
+3
+00:00:18,700 --> 00:00:20,350
+scheduling in the Linux operating
+
+4
+00:00:20,350 --> 00:00:23,260
+systems essentially we will look at how
+
+5
+00:00:23,260 --> 00:00:26,290
+the schedulers in the Linux kernel
+
+6
+00:00:26,290 --> 00:00:29,349
+evolved over time so the reference for
+
+7
+00:00:29,349 --> 00:00:31,029
+this particular lecture is this
+
+8
+00:00:31,029 --> 00:00:32,920
+particular book understanding the Linux
+
+9
+00:00:32,920 --> 00:00:36,160
+kernel third edition by daniel bhavet
+
+10
+00:00:36,160 --> 00:00:39,760
+and Marcos's Tosti Linux classifies
+
+11
+00:00:39,760 --> 00:00:41,980
+processes into two types one is a
+
+12
+00:00:41,980 --> 00:00:43,950
+real-time process and the other is
+
+13
+00:00:43,950 --> 00:00:47,290
+normal processes essentially a process
+
+14
+00:00:47,290 --> 00:00:49,629
+could be in either real-time or an
+
+15
+00:00:49,629 --> 00:00:52,510
+anomoly process real-time processes are
+
+16
+00:00:52,510 --> 00:00:55,410
+those which have very strict deadlines
+
+17
+00:00:55,410 --> 00:00:58,149
+for instance they could be processes
+
+18
+00:00:58,149 --> 00:01:01,600
+involving control of a robot or a data
+
+19
+00:01:01,600 --> 00:01:05,610
+acquisition systems or gic controllers
+
+20
+00:01:05,610 --> 00:01:07,870
+the real-time processor should never
+
+21
+00:01:07,870 --> 00:01:11,290
+miss a deadline and they should never be
+
+22
+00:01:11,290 --> 00:01:14,650
+blocked by a low priority task the other
+
+23
+00:01:14,650 --> 00:01:16,540
+type of processes are the non real-time
+
+24
+00:01:16,540 --> 00:01:19,240
+processes or in generally called normal
+
+25
+00:01:19,240 --> 00:01:22,870
+processes so normal processes are of two
+
+26
+00:01:22,870 --> 00:01:26,050
+types they are interactive or batch an
+
+27
+00:01:26,050 --> 00:01:29,110
+interactive process constantly interacts
+
+28
+00:01:29,110 --> 00:01:31,090
+with the users therefore spends a lot of
+
+29
+00:01:31,090 --> 00:01:33,160
+time waiting for key presses and mouse
+
+30
+00:01:33,160 --> 00:01:35,170
+operations so typically you could
+
+31
+00:01:35,170 --> 00:01:37,170
+consider these as IO bound processes
+
+32
+00:01:37,170 --> 00:01:39,880
+when an input R is received the process
+
+33
+00:01:39,880 --> 00:01:42,670
+typically should break up within 50 to
+
+34
+00:01:42,670 --> 00:01:45,370
+150 milliseconds if it gets delayed more
+
+35
+00:01:45,370 --> 00:01:46,690
+than 150 milliseconds
+
+36
+00:01:46,690 --> 00:01:48,880
+then the system begins to look sluggish
+
+37
+00:01:48,880 --> 00:01:51,490
+in the sense that a user will not feel
+
+38
+00:01:51,490 --> 00:01:53,770
+very comfortable using this system on
+
+39
+00:01:53,770 --> 00:01:57,850
+the other hand batch processes are most
+
+40
+00:01:57,850 --> 00:02:00,580
+closely similar to the CPU bound
+
+41
+00:02:00,580 --> 00:02:03,190
+processes which do not require any user
+
+42
+00:02:03,190 --> 00:02:05,260
+interaction and they often run in the
+
+43
+00:02:05,260 --> 00:02:05,800
+background
+
+44
+00:02:05,800 --> 00:02:09,399
+for instance GCC compilation or some
+
+45
+00:02:09,399 --> 00:02:11,670
+scientific operations like MATLAB are
+
+46
+00:02:11,670 --> 00:02:16,390
+fall into these type of processes once a
+
+47
+00:02:16,390 --> 00:02:18,099
+process is specified as a real-time
+
+48
+00:02:18,099 --> 00:02:21,400
+process it is always considered as a
+
+49
+00:02:21,400 --> 00:02:24,280
+real-time process in the sense that once
+
+50
+00:02:24,280 --> 00:02:26,560
+a user specifies that a process is a
+
+51
+00:02:26,560 --> 00:02:28,240
+real-time process
+
+52
+00:02:28,240 --> 00:02:32,890
+then it is always going to be a
+
+53
+00:02:32,890 --> 00:02:35,530
+real-time process even though it does
+
+54
+00:02:35,530 --> 00:02:39,210
+nothing but sleeping on the other hand
+
+55
+00:02:39,210 --> 00:02:42,880
+for processes which are non real-time
+
+56
+00:02:42,880 --> 00:02:45,400
+that is the normal processes it can
+
+57
+00:02:45,400 --> 00:02:47,590
+behave as either an interactive process
+
+58
+00:02:47,590 --> 00:02:50,740
+at one point of time or at other points
+
+59
+00:02:50,740 --> 00:02:54,070
+in time as a batch process essentially a
+
+60
+00:02:54,070 --> 00:02:56,530
+normal process could behave as an
+
+61
+00:02:56,530 --> 00:02:58,300
+interactive process or a batch process
+
+62
+00:02:58,300 --> 00:03:01,360
+and this behavior could vary from time
+
+63
+00:03:01,360 --> 00:03:04,120
+to time so in order to distinguish
+
+64
+00:03:04,120 --> 00:03:07,770
+between interactive and batch processes
+
+65
+00:03:07,770 --> 00:03:10,330
+Linux uses sophisticated heuristics
+
+66
+00:03:10,330 --> 00:03:13,300
+based on past behavior of the process to
+
+67
+00:03:13,300 --> 00:03:15,310
+decide whether a given process should be
+
+68
+00:03:15,310 --> 00:03:17,950
+considered at a batch or an interactive
+
+69
+00:03:17,950 --> 00:03:20,740
+process so we will look more into detail
+
+70
+00:03:20,740 --> 00:03:25,420
+about this so looking from a historic
+
+71
+00:03:25,420 --> 00:03:28,330
+perspective over the years starting from
+
+72
+00:03:28,330 --> 00:03:32,890
+Linux 2.4 to 2.6 there was a scheduler
+
+73
+00:03:32,890 --> 00:03:34,630
+which was adopted which was known as the
+
+74
+00:03:34,630 --> 00:03:40,180
+ONC jeweller then from linux 2.6 to 2.6
+
+75
+00:03:40,180 --> 00:03:43,240
+0.2 to the shed EULA was called the Oh 1
+
+76
+00:03:43,240 --> 00:03:46,870
+scheduler and the shuttle is currently
+
+77
+00:03:46,870 --> 00:03:48,730
+incorporated is known as the CFS
+
+78
+00:03:48,730 --> 00:03:50,890
+scheduler now we will look at each of
+
+79
+00:03:50,890 --> 00:03:52,270
+these schedulers in the following
+
+80
+00:03:52,270 --> 00:03:55,930
+lecture so let's start with the ONC
+
+81
+00:03:55,930 --> 00:03:59,920
+shuttler Oh in sherrilyn means that the
+
+82
+00:03:59,920 --> 00:04:01,690
+Shedd Euler looks into the queue of
+
+83
+00:04:01,690 --> 00:04:04,180
+ready processes which could be at most
+
+84
+00:04:04,180 --> 00:04:06,850
+in size and it looks into each of these
+
+85
+00:04:06,850 --> 00:04:09,760
+processes and then makes a choice about
+
+86
+00:04:09,760 --> 00:04:13,870
+the process that needs to execute so
+
+87
+00:04:13,870 --> 00:04:16,150
+essentially at every context which the
+
+88
+00:04:16,150 --> 00:04:18,040
+ONC areolar would scan the list of
+
+89
+00:04:18,040 --> 00:04:20,770
+runnable processes compute priorities
+
+90
+00:04:20,770 --> 00:04:25,150
+and select the best process to run so
+
+91
+00:04:25,150 --> 00:04:26,950
+scanning the list of runnable processes
+
+92
+00:04:26,950 --> 00:04:31,450
+is an order in job essentially we have
+
+93
+00:04:31,450 --> 00:04:34,660
+assumed that the ready queue has up to n
+
+94
+00:04:34,660 --> 00:04:38,470
+processes present so this obviously is
+
+95
+00:04:38,470 --> 00:04:41,830
+not scalable it's not scalable because
+
+96
+00:04:41,830 --> 00:04:46,180
+as n increases in number that is as more
+
+97
+00:04:46,180 --> 00:04:49,210
+and more processes or tasks enter the
+
+98
+00:04:49,210 --> 00:04:52,720
+ready queue the time to make a context
+
+99
+00:04:52,720 --> 00:04:56,140
+which increases essentially the context
+
+100
+00:04:56,140 --> 00:04:59,020
+which overheads increase and this is not
+
+101
+00:04:59,020 --> 00:05:02,520
+something which is wanted for so these
+
+102
+00:05:02,520 --> 00:05:04,870
+scalability issues with the open
+
+103
+00:05:04,870 --> 00:05:09,520
+scheduler was actually noticed when Java
+
+104
+00:05:09,520 --> 00:05:12,100
+was introduced roughly the early 2000s
+
+105
+00:05:12,100 --> 00:05:15,370
+and essentially due to the fact that JVM
+
+106
+00:05:15,370 --> 00:05:18,340
+the java virtual machine spawns multiple
+
+107
+00:05:18,340 --> 00:05:20,680
+tasks and each of these tasks are
+
+108
+00:05:20,680 --> 00:05:24,760
+present in the ready queue so the
+
+109
+00:05:24,760 --> 00:05:26,590
+scheduler would have to scan through
+
+110
+00:05:26,590 --> 00:05:28,750
+this ready queue in order to make their
+
+111
+00:05:28,750 --> 00:05:31,990
+choice another limitation of the owin
+
+112
+00:05:31,990 --> 00:05:34,210
+scheduler was that it used a single
+
+113
+00:05:34,210 --> 00:05:37,080
+global run queue for SMP systems
+
+114
+00:05:37,080 --> 00:05:39,430
+essentially when you had multiprocessor
+
+115
+00:05:39,430 --> 00:05:40,990
+systems as we seen in the previous
+
+116
+00:05:40,990 --> 00:05:43,630
+lecture a single global run queue was
+
+117
+00:05:43,630 --> 00:05:46,120
+used so this again as we have seen is
+
+118
+00:05:46,120 --> 00:05:49,480
+not scalable so the next choice was
+
+119
+00:05:49,480 --> 00:05:51,160
+something known as the oven scheduler
+
+120
+00:05:51,160 --> 00:05:53,200
+the oven scheduler would make a
+
+121
+00:05:53,200 --> 00:05:55,660
+scheduling decision in constant time
+
+122
+00:05:55,660 --> 00:05:57,730
+irrespective of the number of jobs which
+
+123
+00:05:57,730 --> 00:05:59,550
+are present in the ready queue
+
+124
+00:05:59,550 --> 00:06:02,440
+essentially it would take a constant
+
+125
+00:06:02,440 --> 00:06:04,930
+time to pick the next process to execute
+
+126
+00:06:04,930 --> 00:06:07,330
+in the CPU so this quite obviously
+
+127
+00:06:07,330 --> 00:06:09,310
+scales even with large number of
+
+128
+00:06:09,310 --> 00:06:11,320
+processes that are present in the ready
+
+129
+00:06:11,320 --> 00:06:15,100
+queue in the oven scheduler processes
+
+130
+00:06:15,100 --> 00:06:17,830
+are divided into two types the real time
+
+131
+00:06:17,830 --> 00:06:19,600
+processes and normal processes as we
+
+132
+00:06:19,600 --> 00:06:22,270
+have seen so the real time processes are
+
+133
+00:06:22,270 --> 00:06:25,690
+given priorities from 0 to 99 with 0
+
+134
+00:06:25,690 --> 00:06:28,000
+being the highest priority and 99 being
+
+135
+00:06:28,000 --> 00:06:30,700
+the least priority of a real-time task
+
+136
+00:06:30,700 --> 00:06:33,310
+now normal processes on the other hand
+
+137
+00:06:33,310 --> 00:06:36,790
+are given priorities between 100 to 139
+
+138
+00:06:36,790 --> 00:06:39,220
+so 100 is the highest priority that a
+
+139
+00:06:39,220 --> 00:06:42,310
+normal process could have while 139 is
+
+140
+00:06:42,310 --> 00:06:44,770
+the lowest priority that any process
+
+141
+00:06:44,770 --> 00:06:47,440
+could have and as we have seen before
+
+142
+00:06:47,440 --> 00:06:50,020
+the normal processes could be either
+
+143
+00:06:50,020 --> 00:06:53,200
+interactive or batch we will see later
+
+144
+00:06:53,200 --> 00:06:54,490
+how the
+
+145
+00:06:54,490 --> 00:06:56,590
+cellular distinguishes between the
+
+146
+00:06:56,590 --> 00:07:00,610
+interactive and batch processes now we
+
+147
+00:07:00,610 --> 00:07:03,250
+will talk about scheduling in normal
+
+148
+00:07:03,250 --> 00:07:05,169
+processes that is the non real-time
+
+149
+00:07:05,169 --> 00:07:07,949
+processes essentially the scheduling
+
+150
+00:07:07,949 --> 00:07:10,210
+algorithm which is used is very similar
+
+151
+00:07:10,210 --> 00:07:12,400
+to the multi-level feedback you with a
+
+152
+00:07:12,400 --> 00:07:16,690
+slight variation essentially there in
+
+153
+00:07:16,690 --> 00:07:19,479
+this particular scheduler there are 40
+
+154
+00:07:19,479 --> 00:07:21,520
+priority classes which are labeled from
+
+155
+00:07:21,520 --> 00:07:24,699
+100 to 139 and as we have discussed
+
+156
+00:07:24,699 --> 00:07:26,440
+before the lowest priority is
+
+157
+00:07:26,440 --> 00:07:29,259
+corresponds to the class 139 while the
+
+158
+00:07:29,259 --> 00:07:31,770
+highest priority for the normal task is
+
+159
+00:07:31,770 --> 00:07:37,750
+at hundred so corresponding to each of
+
+160
+00:07:37,750 --> 00:07:41,410
+these tasks there is a ready queue so
+
+161
+00:07:41,410 --> 00:07:44,710
+every process or every task present in
+
+162
+00:07:44,710 --> 00:07:45,970
+the radicchio corresponding to a
+
+163
+00:07:45,970 --> 00:07:48,970
+particular priority class has equal
+
+164
+00:07:48,970 --> 00:07:52,000
+priority to be executed on the CPU on
+
+165
+00:07:52,000 --> 00:07:55,599
+the other hand a process present in the
+
+166
+00:07:55,599 --> 00:07:58,000
+hundredth priority class has a higher
+
+167
+00:07:58,000 --> 00:08:01,090
+priority to execute with respect to a
+
+168
+00:08:01,090 --> 00:08:03,490
+process present in 1:02
+
+169
+00:08:03,490 --> 00:08:06,970
+that is a process present in the ready
+
+170
+00:08:06,970 --> 00:08:11,080
+queue corresponding to 1 0 2 now based
+
+171
+00:08:11,080 --> 00:08:14,770
+on this priority class the scheduler
+
+172
+00:08:14,770 --> 00:08:20,620
+maintains to such queues so one is known
+
+173
+00:08:20,620 --> 00:08:22,630
+as the active run queues and the other
+
+174
+00:08:22,630 --> 00:08:25,469
+one is known as the expired run queues
+
+175
+00:08:25,469 --> 00:08:28,210
+when a context switch occurs the
+
+176
+00:08:28,210 --> 00:08:30,699
+scheduler which can the active run
+
+177
+00:08:30,699 --> 00:08:33,430
+queues starting from the hundredth run
+
+178
+00:08:33,430 --> 00:08:36,459
+queue and going up to 139 it picks the
+
+179
+00:08:36,459 --> 00:08:39,279
+run queue which has a non zero or a
+
+180
+00:08:39,279 --> 00:08:41,829
+non-empty queue present in that so for
+
+181
+00:08:41,829 --> 00:08:44,200
+instance over here it starts from 100
+
+182
+00:08:44,200 --> 00:08:47,020
+and picks this first particular process
+
+183
+00:08:47,020 --> 00:08:49,810
+and this process is executed in the CPU
+
+184
+00:08:49,810 --> 00:08:52,390
+at the end of the time slice this
+
+185
+00:08:52,390 --> 00:08:55,089
+process is put into the expired run
+
+186
+00:08:55,089 --> 00:08:57,850
+queue so gradually you will see that as
+
+187
+00:08:57,850 --> 00:09:00,370
+time proceeds and time slice is complete
+
+188
+00:09:00,370 --> 00:09:01,270
+the sheduled
+
+189
+00:09:01,270 --> 00:09:03,790
+keeps picking out processes from the
+
+190
+00:09:03,790 --> 00:09:06,310
+active run queues execute them and puts
+
+191
+00:09:06,310 --> 00:09:07,270
+them into the
+
+192
+00:09:07,270 --> 00:09:10,420
+expired on Q's after a while we would
+
+193
+00:09:10,420 --> 00:09:13,510
+have a point where the entire processes
+
+194
+00:09:13,510 --> 00:09:15,630
+in the active run queue is complete
+
+195
+00:09:15,630 --> 00:09:17,760
+essentially become to the point that
+
+196
+00:09:17,760 --> 00:09:20,890
+none of these priority classes have any
+
+197
+00:09:20,890 --> 00:09:24,130
+processes with them on the other hand
+
+198
+00:09:24,130 --> 00:09:26,860
+the expired run queue is now filled up
+
+199
+00:09:26,860 --> 00:09:30,280
+essentially because the scheduler has
+
+200
+00:09:30,280 --> 00:09:32,680
+been adding processes to each priority
+
+201
+00:09:32,680 --> 00:09:36,880
+class in the expired run queue when this
+
+202
+00:09:36,880 --> 00:09:39,160
+happens the scheduler would switch
+
+203
+00:09:39,160 --> 00:09:41,230
+between the active run cues and the
+
+204
+00:09:41,230 --> 00:09:45,130
+expired run cues now this is the queues
+
+205
+00:09:45,130 --> 00:09:47,380
+which actually becomes active while this
+
+206
+00:09:47,380 --> 00:09:50,710
+becomes the expired run queues now for
+
+207
+00:09:50,710 --> 00:09:53,860
+consecutive time slice completions the
+
+208
+00:09:53,860 --> 00:09:55,930
+scheduler would pick tasks from this
+
+209
+00:09:55,930 --> 00:09:58,750
+particular queue and execute these tests
+
+210
+00:09:58,750 --> 00:10:01,150
+after execution these stars would be
+
+211
+00:10:01,150 --> 00:10:04,330
+moved to this queue over here which is
+
+212
+00:10:04,330 --> 00:10:07,960
+now the expired run queue in this way
+
+213
+00:10:07,960 --> 00:10:09,370
+there's a toggling between these two
+
+214
+00:10:09,370 --> 00:10:11,890
+queues all tasks present in one queue
+
+215
+00:10:11,890 --> 00:10:15,040
+are executed and moved on to the tasks
+
+216
+00:10:15,040 --> 00:10:17,530
+in the other queue then all tasks over
+
+217
+00:10:17,530 --> 00:10:19,900
+here executed and after executing the
+
+218
+00:10:19,900 --> 00:10:21,940
+tasks are moved to the previous queue
+
+219
+00:10:21,940 --> 00:10:24,610
+and so on so this process goes on
+
+220
+00:10:24,610 --> 00:10:27,280
+continuously the main reason for having
+
+221
+00:10:27,280 --> 00:10:29,800
+such a technique in the linux kernel's
+
+222
+00:10:29,800 --> 00:10:32,620
+scheduler is that it prevents starvation
+
+223
+00:10:32,620 --> 00:10:36,550
+it ensures that every process gets a
+
+224
+00:10:36,550 --> 00:10:41,290
+turn to execute in the cpu recall that
+
+225
+00:10:41,290 --> 00:10:43,360
+we call this particular scheduler as an
+
+226
+00:10:43,360 --> 00:10:46,330
+o1 scheduler essentially this means it
+
+227
+00:10:46,330 --> 00:10:47,590
+is a constant time scheduler
+
+228
+00:10:47,590 --> 00:10:50,020
+irrespective of the number of processes
+
+229
+00:10:50,020 --> 00:10:53,710
+present in the ready queues now let us
+
+230
+00:10:53,710 --> 00:10:55,650
+analyze how this particular thing is
+
+231
+00:10:55,650 --> 00:10:59,380
+constant time now if we recall there are
+
+232
+00:10:59,380 --> 00:11:02,740
+two steps involved in scheduling a
+
+233
+00:11:02,740 --> 00:11:05,710
+process first is to find the lowest
+
+234
+00:11:05,710 --> 00:11:08,890
+number queue with at least one task
+
+235
+00:11:08,890 --> 00:11:10,900
+present in that corresponding ready
+
+236
+00:11:10,900 --> 00:11:14,320
+queue second choose the first task from
+
+237
+00:11:14,320 --> 00:11:17,350
+that ready queue now how are these two
+
+238
+00:11:17,350 --> 00:11:19,420
+things constant time it is quite obvious
+
+239
+00:11:19,420 --> 00:11:20,790
+that
+
+240
+00:11:20,790 --> 00:11:23,370
+the second step is constant time
+
+241
+00:11:23,370 --> 00:11:25,380
+essentially we are choosing from the
+
+242
+00:11:25,380 --> 00:11:27,779
+head of the queue and that is obviously
+
+243
+00:11:27,779 --> 00:11:30,360
+done in a fixed amount of time
+
+244
+00:11:30,360 --> 00:11:32,100
+irrespective of the size of the
+
+245
+00:11:32,100 --> 00:11:34,740
+processes next question is how is step
+
+246
+00:11:34,740 --> 00:11:37,110
+one constant time so essentially we know
+
+247
+00:11:37,110 --> 00:11:40,950
+that the scheduler scans through all the
+
+248
+00:11:40,950 --> 00:11:42,720
+priority queue starting from 100 and
+
+249
+00:11:42,720 --> 00:11:45,750
+going up to 139 and chooses the lowest
+
+250
+00:11:45,750 --> 00:11:48,720
+numbered queue which has at least one
+
+251
+00:11:48,720 --> 00:11:51,480
+task essentially it chooses the lowest
+
+252
+00:11:51,480 --> 00:11:54,630
+non-empty queue so this doesn't seem to
+
+253
+00:11:54,630 --> 00:11:56,670
+be constant time so how does the
+
+254
+00:11:56,670 --> 00:11:59,220
+scheduler actually implement this so
+
+255
+00:11:59,220 --> 00:12:02,760
+that the time taken to actually find the
+
+256
+00:12:02,760 --> 00:12:06,720
+lowest non-empty queue is independent of
+
+257
+00:12:06,720 --> 00:12:09,630
+the number of processes in order to do
+
+258
+00:12:09,630 --> 00:12:12,390
+this the shell Euler or the linux shell
+
+259
+00:12:12,390 --> 00:12:15,180
+Euler makes use of two things the first
+
+260
+00:12:15,180 --> 00:12:19,130
+is a bitmap this is a 40-bit bitmap
+
+261
+00:12:19,130 --> 00:12:23,160
+which tows the run queues with nonzero
+
+262
+00:12:23,160 --> 00:12:25,260
+entities essentially this particular
+
+263
+00:12:25,260 --> 00:12:28,020
+bitmap store 0 charisma for a class
+
+264
+00:12:28,020 --> 00:12:30,959
+which has which is empty and it stores
+
+265
+00:12:30,959 --> 00:12:35,880
+one for a class which has nonzero
+
+266
+00:12:35,880 --> 00:12:40,680
+entities second in it uses a special
+
+267
+00:12:40,680 --> 00:12:43,350
+instruction known as find first bit set
+
+268
+00:12:43,350 --> 00:12:46,050
+so this particular instruction for
+
+269
+00:12:46,050 --> 00:12:49,500
+example there is a B SFL instruction on
+
+270
+00:12:49,500 --> 00:12:52,860
+Intel would look at this 40 bit bitmap
+
+271
+00:12:52,860 --> 00:12:56,510
+and choose the lowest index which is
+
+272
+00:12:56,510 --> 00:12:59,550
+nonzero essentially this would give us
+
+273
+00:12:59,550 --> 00:13:05,310
+the lowest numbered nonzero bit in the
+
+274
+00:13:05,310 --> 00:13:09,140
+bitmap and this corresponds to the
+
+275
+00:13:09,140 --> 00:13:14,660
+lowest nonzero or other lowest non-empty
+
+276
+00:13:14,660 --> 00:13:18,600
+priority queue now let's look more at
+
+277
+00:13:18,600 --> 00:13:21,570
+the priorities of the o1 scheduler so we
+
+278
+00:13:21,570 --> 00:13:24,480
+have seen that a priority is 0 to 99 I
+
+279
+00:13:24,480 --> 00:13:28,410
+mean for real-time tasks while priority
+
+280
+00:13:28,410 --> 00:13:30,930
+100 is the highest priority that can be
+
+281
+00:13:30,930 --> 00:13:33,930
+given to a normal process while
+
+282
+00:13:33,930 --> 00:13:36,810
+priority 139 is the lowest priority that
+
+283
+00:13:36,810 --> 00:13:39,570
+a normal process could have now these
+
+284
+00:13:39,570 --> 00:13:42,330
+are the ranges of the priorities for the
+
+285
+00:13:42,330 --> 00:13:43,920
+normal process that is a normal process
+
+286
+00:13:43,920 --> 00:13:46,350
+could have anything from a priority of
+
+287
+00:13:46,350 --> 00:13:50,430
+100 to a priority of 139 the priority
+
+288
+00:13:50,430 --> 00:13:53,779
+120 is known as the base priority and
+
+289
+00:13:53,779 --> 00:13:56,880
+taken by default so whenever you start a
+
+290
+00:13:56,880 --> 00:13:58,440
+program for example whenever you start
+
+291
+00:13:58,440 --> 00:14:00,630
+an a dot out program it has given the
+
+292
+00:14:00,630 --> 00:14:03,950
+priority 120 now you could change this
+
+293
+00:14:03,950 --> 00:14:07,410
+base priority by using the command
+
+294
+00:14:07,410 --> 00:14:09,930
+called nice the nice command line is
+
+295
+00:14:09,930 --> 00:14:11,700
+used to change the default priority of
+
+296
+00:14:11,700 --> 00:14:14,520
+the process from something from 120 to
+
+297
+00:14:14,520 --> 00:14:16,500
+something else so the command would look
+
+298
+00:14:16,500 --> 00:14:19,100
+something like this way so nice minus n
+
+299
+00:14:19,100 --> 00:14:22,140
+capital n dot slash a dot out where the
+
+300
+00:14:22,140 --> 00:14:24,899
+capital n can take a value of plus 19 to
+
+301
+00:14:24,899 --> 00:14:28,709
+minus 20 so essentially this the value
+
+302
+00:14:28,709 --> 00:14:33,390
+that we specified here gets added to the
+
+303
+00:14:33,390 --> 00:14:35,580
+base priority so for example if I say
+
+304
+00:14:35,580 --> 00:14:43,370
+nice minus N and plus 19 a dot out so my
+
+305
+00:14:43,370 --> 00:14:45,779
+the process that I'm starting will have
+
+306
+00:14:45,779 --> 00:14:49,140
+a priority 1 20 plus 19 so that is 1 39
+
+307
+00:14:49,140 --> 00:14:52,589
+so this would be the least priority and
+
+308
+00:14:52,589 --> 00:14:55,350
+that it could have on the other hand you
+
+309
+00:14:55,350 --> 00:14:57,360
+could also specify a priority like nice
+
+310
+00:14:57,360 --> 00:15:01,650
+minus n minus 20 dot slash a dot out so
+
+311
+00:15:01,650 --> 00:15:05,040
+this would give the process a priority
+
+312
+00:15:05,040 --> 00:15:07,440
+of 100 so this is the highest priority
+
+313
+00:15:07,440 --> 00:15:10,860
+that the process could get considering
+
+314
+00:15:10,860 --> 00:15:13,260
+that it is a normal process so these are
+
+315
+00:15:13,260 --> 00:15:15,750
+the static priorities that the process
+
+316
+00:15:15,750 --> 00:15:19,250
+could get during the start of execution
+
+317
+00:15:19,250 --> 00:15:21,420
+besides the static priority the
+
+318
+00:15:21,420 --> 00:15:23,520
+sherrilyn also sets something known as
+
+319
+00:15:23,520 --> 00:15:25,589
+the dynamic priority this dynamic
+
+320
+00:15:25,589 --> 00:15:28,800
+priority is based on heuristics and is
+
+321
+00:15:28,800 --> 00:15:31,529
+set based on whether the process acts
+
+322
+00:15:31,529 --> 00:15:34,050
+like a batch process or an interactive
+
+323
+00:15:34,050 --> 00:15:37,770
+process essentially it's set based on
+
+324
+00:15:37,770 --> 00:15:40,800
+whether the process has more of a Oh
+
+325
+00:15:40,800 --> 00:15:44,430
+operations or is more CPU bound so the
+
+326
+00:15:44,430 --> 00:15:46,339
+scheduler uses some
+
+327
+00:15:46,339 --> 00:15:48,230
+heuristics which is present over here to
+
+328
+00:15:48,230 --> 00:15:50,600
+compute the dynamic priority essentially
+
+329
+00:15:50,600 --> 00:15:52,699
+it takes the static priority which we
+
+330
+00:15:52,699 --> 00:15:55,449
+have set which is either 120 by default
+
+331
+00:15:55,449 --> 00:15:59,839
+given at the start of execution or this
+
+332
+00:15:59,839 --> 00:16:02,410
+a priority based on the nice value and
+
+333
+00:16:02,410 --> 00:16:04,490
+subtract something known as the bonus
+
+334
+00:16:04,490 --> 00:16:08,300
+and adds +5 so it takes min of this that
+
+335
+00:16:08,300 --> 00:16:11,689
+is static priority - bonus + 5 + 1 39
+
+336
+00:16:11,689 --> 00:16:15,490
+and it then takes the max of 100 and
+
+337
+00:16:15,490 --> 00:16:19,939
+this value so for instance let us say we
+
+338
+00:16:19,939 --> 00:16:22,999
+start the process with the default
+
+339
+00:16:22,999 --> 00:16:25,519
+static priority that is 120 and we give
+
+340
+00:16:25,519 --> 00:16:30,170
+a bonus of say 3 so then we have like
+
+341
+00:16:30,170 --> 00:16:37,490
+120 minus 3 + 5 that is 122
+
+342
+00:16:37,490 --> 00:16:42,350
+so min of 122 and 139 is 122 and you
+
+343
+00:16:42,350 --> 00:16:46,610
+take max of 100 and 122 is 122 so the
+
+344
+00:16:46,610 --> 00:16:48,230
+dynamic priority for this particular
+
+345
+00:16:48,230 --> 00:16:53,059
+example was 122 now the crucial thing is
+
+346
+00:16:53,059 --> 00:16:55,670
+this bonus so how is this particular
+
+347
+00:16:55,670 --> 00:16:58,490
+bone is set so essentially this bonus
+
+348
+00:16:58,490 --> 00:17:01,999
+has a value between 0 and 10 if the
+
+349
+00:17:01,999 --> 00:17:05,029
+bonus is less than 5 it implies there is
+
+350
+00:17:05,029 --> 00:17:09,709
+less interaction with the user thus the
+
+351
+00:17:09,709 --> 00:17:11,839
+process is assumed to be more of a CPU
+
+352
+00:17:11,839 --> 00:17:14,329
+bound process the dynamic priority is
+
+353
+00:17:14,329 --> 00:17:16,309
+therefore decrease essentially the
+
+354
+00:17:16,309 --> 00:17:19,069
+dynamic priority goes towards 139 of a
+
+355
+00:17:19,069 --> 00:17:21,289
+low priority task if the bonus is
+
+356
+00:17:21,289 --> 00:17:23,360
+greater than 5 on the other hand it
+
+357
+00:17:23,360 --> 00:17:25,459
+implies that more there is more
+
+358
+00:17:25,459 --> 00:17:27,799
+interaction with the user that is the
+
+359
+00:17:27,799 --> 00:17:31,460
+process acts more like a IO bound
+
+360
+00:17:31,460 --> 00:17:34,159
+process and essentially the process
+
+361
+00:17:34,159 --> 00:17:36,169
+behaves more like an interactive process
+
+362
+00:17:36,169 --> 00:17:39,110
+the dynamic priority is therefore
+
+363
+00:17:39,110 --> 00:17:43,460
+increased that is it goes towards 100 so
+
+364
+00:17:43,460 --> 00:17:46,399
+you can take two examples for instance
+
+365
+00:17:46,399 --> 00:17:50,120
+we have seen a bonus of 3 and we have
+
+366
+00:17:50,120 --> 00:17:51,710
+seen that it resulted in a dynamic
+
+367
+00:17:51,710 --> 00:17:54,919
+priority of 122 implying that it is more
+
+368
+00:17:54,919 --> 00:17:56,630
+of a CPU bound process therefore is
+
+369
+00:17:56,630 --> 00:17:58,510
+given a lower priority in
+
+370
+00:17:58,510 --> 00:18:00,370
+system on the other hand if you take a
+
+371
+00:18:00,370 --> 00:18:02,860
+bonus of eight and compute the same
+
+372
+00:18:02,860 --> 00:18:04,150
+thing you will see that the dynamic
+
+373
+00:18:04,150 --> 00:18:07,750
+priority actually reduces so the crucial
+
+374
+00:18:07,750 --> 00:18:09,700
+part is now how do we actually set the
+
+375
+00:18:09,700 --> 00:18:13,210
+value of bonus so the bonus is in the
+
+376
+00:18:13,210 --> 00:18:15,130
+scheduler is determined by the average
+
+377
+00:18:15,130 --> 00:18:17,560
+sleep time of a process the assumption
+
+378
+00:18:17,560 --> 00:18:20,590
+here is I owe bound processes will sleep
+
+379
+00:18:20,590 --> 00:18:23,590
+or in other words will block more
+
+380
+00:18:23,590 --> 00:18:25,330
+therefore should have get a higher
+
+381
+00:18:25,330 --> 00:18:28,180
+priority so therefore the IO bond
+
+382
+00:18:28,180 --> 00:18:31,600
+processes will have higher value of
+
+383
+00:18:31,600 --> 00:18:34,600
+bonus on the other hand CPU bran
+
+384
+00:18:34,600 --> 00:18:37,030
+processes will sleep less therefore
+
+385
+00:18:37,030 --> 00:18:39,940
+should get a lower priority if you look
+
+386
+00:18:39,940 --> 00:18:42,070
+at this table and if we see that the
+
+387
+00:18:42,070 --> 00:18:43,810
+average sleep time for the process is
+
+388
+00:18:43,810 --> 00:18:46,450
+greater than 200 but less than 300
+
+389
+00:18:46,450 --> 00:18:49,510
+milliseconds it is given a bonus of two
+
+390
+00:18:49,510 --> 00:18:53,530
+so this is just a heuristic and followed
+
+391
+00:18:53,530 --> 00:18:59,290
+as a as a formula in the in the kernel
+
+392
+00:18:59,290 --> 00:19:03,940
+on the other hand if the process has an
+
+393
+00:19:03,940 --> 00:19:05,590
+average sleep time greater than or equal
+
+394
+00:19:05,590 --> 00:19:08,350
+to 800 millisecond but smaller than 900
+
+395
+00:19:08,350 --> 00:19:10,390
+millisecond we give it a larger bonus of
+
+396
+00:19:10,390 --> 00:19:13,810
+eight thus these processes process with
+
+397
+00:19:13,810 --> 00:19:15,880
+a high value of bonus that is those
+
+398
+00:19:15,880 --> 00:19:17,920
+processes which sleep more are
+
+399
+00:19:17,920 --> 00:19:19,810
+considered interactive processes and
+
+400
+00:19:19,810 --> 00:19:21,850
+given a dynamic priority which is closer
+
+401
+00:19:21,850 --> 00:19:24,190
+to hundred on the other hand processes
+
+402
+00:19:24,190 --> 00:19:27,430
+which sleeps less are assumed to be CPU
+
+403
+00:19:27,430 --> 00:19:30,010
+bound processes and given a bonus which
+
+404
+00:19:30,010 --> 00:19:35,430
+is low and as a result the priority is
+
+405
+00:19:35,430 --> 00:19:37,930
+lowered the dynamic priority is lowered
+
+406
+00:19:37,930 --> 00:19:41,500
+that is it goes towards 139 so how are
+
+407
+00:19:41,500 --> 00:19:43,270
+these dynamic priorities affecting the
+
+408
+00:19:43,270 --> 00:19:45,610
+shed willing algorithm essentially if we
+
+409
+00:19:45,610 --> 00:19:47,380
+come back to the active and expired run
+
+410
+00:19:47,380 --> 00:19:49,990
+queues the dynamic priority determines
+
+411
+00:19:49,990 --> 00:19:53,980
+which queue the particular process would
+
+412
+00:19:53,980 --> 00:19:56,650
+be placed in for instance when we choose
+
+413
+00:19:56,650 --> 00:19:59,620
+a particular process to execute say from
+
+414
+00:19:59,620 --> 00:20:02,230
+the hundredth priority class and after
+
+415
+00:20:02,230 --> 00:20:04,690
+it executes its average sleep time is
+
+416
+00:20:04,690 --> 00:20:06,540
+then used to compute the bonus and
+
+417
+00:20:06,540 --> 00:20:09,550
+thereafter used to compute the dynamic
+
+418
+00:20:09,550 --> 00:20:10,800
+priority and
+
+419
+00:20:10,800 --> 00:20:13,740
+then this process is placed in the
+
+420
+00:20:13,740 --> 00:20:16,770
+corresponding priority class so as a
+
+421
+00:20:16,770 --> 00:20:18,750
+result based on the average sleep time
+
+422
+00:20:18,750 --> 00:20:20,970
+when the process is placed back in the
+
+423
+00:20:20,970 --> 00:20:23,910
+expired run queue the class in which is
+
+424
+00:20:23,910 --> 00:20:26,460
+placed it is placed in would depend on
+
+425
+00:20:26,460 --> 00:20:30,990
+its dynamic priority so besides the
+
+426
+00:20:30,990 --> 00:20:33,330
+dynamic priority there is also the time
+
+427
+00:20:33,330 --> 00:20:35,270
+slice which is adjusted by the scheduler
+
+428
+00:20:35,270 --> 00:20:38,280
+essentially interactive processes have
+
+429
+00:20:38,280 --> 00:20:41,400
+high priorities but they are more of Io
+
+430
+00:20:41,400 --> 00:20:45,990
+bound processes and they are like too
+
+431
+00:20:45,990 --> 00:20:48,480
+likely to have short cpu burst times
+
+432
+00:20:48,480 --> 00:20:51,270
+these processes essentially interactive
+
+433
+00:20:51,270 --> 00:20:53,370
+processes are given the largest time
+
+434
+00:20:53,370 --> 00:20:55,920
+slice to ensure that it completes its
+
+435
+00:20:55,920 --> 00:20:59,130
+burst without being premium preempted so
+
+436
+00:20:59,130 --> 00:21:00,780
+in order to set the time slice we are
+
+437
+00:21:00,780 --> 00:21:03,420
+using more heuristics such as this so
+
+438
+00:21:03,420 --> 00:21:05,550
+essentially if the priority is less than
+
+439
+00:21:05,550 --> 00:21:08,970
+120 that is it is an interactive process
+
+440
+00:21:08,970 --> 00:21:11,510
+then the time slice is given as 140
+
+441
+00:21:11,510 --> 00:21:14,630
+minus priority into 20 milliseconds
+
+442
+00:21:14,630 --> 00:21:18,240
+however if it is more of a batch process
+
+443
+00:21:18,240 --> 00:21:21,390
+that is using more of CPU activity then
+
+444
+00:21:21,390 --> 00:21:26,220
+the time slice is set by the lower
+
+445
+00:21:26,220 --> 00:21:28,740
+statement that is time size equal to 140
+
+446
+00:21:28,740 --> 00:21:31,950
+minus priority into 5 milliseconds so as
+
+447
+00:21:31,950 --> 00:21:33,210
+a result of this if you see this
+
+448
+00:21:33,210 --> 00:21:35,370
+particular table you see that if you
+
+449
+00:21:35,370 --> 00:21:38,600
+have a static priority of 100 that is
+
+450
+00:21:38,600 --> 00:21:41,670
+obtained by having a nice value of minus
+
+451
+00:21:41,670 --> 00:21:44,610
+20 so it means that this is a
+
+452
+00:21:44,610 --> 00:21:46,920
+interactive process and it's given a
+
+453
+00:21:46,920 --> 00:21:49,410
+large time slice of 800 millisecond on
+
+454
+00:21:49,410 --> 00:21:54,120
+the other hand a process with a static
+
+455
+00:21:54,120 --> 00:21:57,360
+priority of 139 that is 120 Plus having
+
+456
+00:21:57,360 --> 00:21:59,580
+a nice value of 19 it is given the
+
+457
+00:21:59,580 --> 00:22:02,040
+lowest time slice or the smallest time
+
+458
+00:22:02,040 --> 00:22:04,830
+slice of 5 milliseconds so thus we see
+
+459
+00:22:04,830 --> 00:22:08,250
+that based on the priority of the
+
+460
+00:22:08,250 --> 00:22:11,820
+process the corresponding time slice
+
+461
+00:22:11,820 --> 00:22:15,020
+given to that process is fixed so
+
+462
+00:22:15,020 --> 00:22:17,400
+summarizing the o1 scheduler it is a
+
+463
+00:22:17,400 --> 00:22:19,650
+multi-level feedback you with 40
+
+464
+00:22:19,650 --> 00:22:21,960
+priority classes the base priority is
+
+465
+00:22:21,960 --> 00:22:24,230
+set to 120 but a modifier
+
+466
+00:22:24,230 --> 00:22:26,600
+viable by the use of this command
+
+467
+00:22:26,600 --> 00:22:29,690
+colonize the dynamic priority set by
+
+468
+00:22:29,690 --> 00:22:31,909
+heuristics is based on the processes
+
+469
+00:22:31,909 --> 00:22:34,700
+average sleep time the time / interval
+
+470
+00:22:34,700 --> 00:22:37,639
+for each process is set based on the
+
+471
+00:22:37,639 --> 00:22:41,149
+dynamic priority so the limitations of
+
+472
+00:22:41,149 --> 00:22:44,450
+the oven scheduler is as follows so the
+
+473
+00:22:44,450 --> 00:22:46,880
+oven scheduler uses a lot of complex
+
+474
+00:22:46,880 --> 00:22:48,860
+heuristics to distinguish between
+
+475
+00:22:48,860 --> 00:22:50,720
+interactive and non interactive
+
+476
+00:22:50,720 --> 00:22:53,059
+processes so essentially there is a
+
+477
+00:22:53,059 --> 00:22:54,919
+dependency between the time slice and
+
+478
+00:22:54,919 --> 00:22:58,100
+the priority and the priority and time
+
+479
+00:22:58,100 --> 00:23:00,830
+slice values are not uniform that is for
+
+480
+00:23:00,830 --> 00:23:03,760
+processes with the priority of 100
+
+481
+00:23:03,760 --> 00:23:06,470
+compared to processes with the priority
+
+482
+00:23:06,470 --> 00:23:09,889
+of 139 if you compute the time slices in
+
+483
+00:23:09,889 --> 00:23:11,570
+these two ranges you see that there is
+
+484
+00:23:11,570 --> 00:23:14,210
+it is not uniform if you look back in
+
+485
+00:23:14,210 --> 00:23:17,269
+the table over here you see from going
+
+486
+00:23:17,269 --> 00:23:20,899
+from a priority of 100 to 110 has a time
+
+487
+00:23:20,899 --> 00:23:24,049
+quantum of 200 milliseconds however
+
+488
+00:23:24,049 --> 00:23:28,730
+going from 130 to 139 has a time slice
+
+489
+00:23:28,730 --> 00:23:31,580
+difference of just 45 milliseconds so
+
+490
+00:23:31,580 --> 00:23:33,169
+with this we'll end this particular
+
+491
+00:23:33,169 --> 00:23:36,080
+video lecture so in the next lecture we
+
+492
+00:23:36,080 --> 00:23:38,740
+look at the CFS scheduler which is the
+
+493
+00:23:38,740 --> 00:23:41,389
+latest scheduler or the current schedule
+
+494
+00:23:41,389 --> 00:23:45,200
+which is used in Linux kernels thank you
+
+495
+00:23:45,200 --> 00:23:46,250
+[Music]
+
+496
+00:23:46,250 --> 00:23:49,329
+[Applause]

@@ -1,0 +1,1430 @@
+all right there we go I'm Joshua I'm
+giving a talk about reverse engineering
+and reverse engineering is how to read
+programs without the source
+code um so this talk is online I'll post
+the link in chat so everyone can see
+it and you guys know where the group me
+is or you wouldn't be watching The Talk
+The the Discord is okay so what is
+reverse engineering reverse engineering
+is you take some program that's running
+your your machine that you just you
+haven't seen the source code for it
+right you just want to know what it does
+and you figure out how it works um and
+you're like why why would you do this
+right so there's a few different things
+you can do with this um the most like
+benign thing is you're writing a
+compiler and you want to know what the
+binary you've made is actually doing and
+to do that you have to look at the
+assembly because that's what a compiler
+generates um the security Focus aspect
+is you have like some virus that's on
+your machine and you want to figure out
+what it's going to do when it runs
+without actually running it cuz that's
+how you get infected computers um so to
+do that you'd take apart the assembly
+and see what it would do if you ran it
+um and you can also run it in a virtual
+machine and such but this is like if you
+need to know exactly what it
+does um the third one is really
+interesting so Minecraft originally did
+not have any mod tools or anything the
+way you moded Minecraft is you took the
+class files that the Java compiler
+generated and you modified those class
+files in place to do something else and
+that's how you wrote mods is you
+modified the generated code for
+Minecraft um there's a whole Wikipedia
+article about it you guys can read if
+you're
+interested um the the next thing is say
+you have like a benign program and
+you're trying to like bypass a security
+gate right and you can see what the
+program does and try and work around it
+um this works works best if you have the
+program like in a self-contained
+environment
+um cuz if you're if you're trying to
+reverse engineer something with a time
+limit it doesn't go super well it's kind
+of timec consuming um and then the fifth
+one is say you're running like Microsoft
+Word or something M Microsoft is never
+going to give out the source code for
+Microsoft Word um if you were like a
+malicious company you could take that
+binary and see what it was doing
+painstakingly one bit of code at a time
+now in practi Nobody Does this cuz it's
+easier to just write it from scratch
+than to read the assembly but in theory
+you
+could all right so let's let's take an
+example of say you want to know like the
+password for a program and you like try
+and type in the password and it says no
+you're wrong and what what can you do
+right well if you have source code you
+just look at what the source code says
+and we say all right there's there's the
+password It's Magic super secret
+constant and you type it in um but what
+happens if you don't have that source
+code what can you
+do well the string it's comparing it to
+if it hard if it's hardcoded in the
+binary that means it's in the binary so
+it's sitting on your disc right
+there so let's go
+to I think it's this one here uh print
+FD buug yeah so so everybody's favorite
+command is strings and you just run
+strings on the binary oh if I could type
+and you see all this junk here and you
+scroll through it and let's just filter
+out the things to start with
+underscore
+um well
+gy right and one of the things you see
+is uh Magic's different secret string
+you're like oh well that's probably it
+and you can type it in and all any
+string constant that's in a binary you
+can find with with with
+strings um but if you have something
+that's not a string you know it's it's a
+little more tricky like if it's if it's
+a number what do you do it's binaries
+are made of numbers you can't pick out
+the specific number you're looking for
+cuz it's all numbers so what you have to
+do um is take apart the assembly so
+here's here's the program that's running
+in that screencast a a. out and you type
+in something and it says it's wrong what
+you have to do is you have to see what
+it's actually doing so I'm going to take
+a brief digression here I've I've
+tricked you all this is not a talk about
+reverse engineering it do a talk about
+x86 assembly because that's what you
+have to know to do reverse engineering
+um so what what is going on in your
+program that you've compiled there's
+four main parts there's the stack which
+is like local variables like in I or X
+or whatever um there's Heap which is
+things that live longer than the current
+function so say you have I don't know
+like you you return a string from a
+function that string has to be somewhere
+in memory right if if you if you return
+a value then it has to be somewhere so
+that the other function can look at it
+and that somewhere is the Heap um and
+the Heap is just like a region of memory
+that that holds all these long lived
+values that live longer than a single
+function um there's static data static
+data is like data that lives for the
+entire lifetime of the program so like
+string constants and that sort of thing
+um and literals are basically the same
+as static data but read only and and
+then there's instructions and
+instructions are what are actually
+running on the CPU um so let's let's
+take a look at this program again and if
+we say disassemble main main is like the
+main function the entry point right um
+and these numbers here or what the CPU
+actually sees when it runs your code and
+it's you can think of the CPU as like an
+interpreter in hardware and it's it's
+interpreting you know this binary zeros
+and
+ones all right and then this is this is
+some more information about stack and
+Heap so uh there's the sack pointer is
+like where the current function
+starts
+um yeah here's here's your argument so
+say you have like int F or whatever
+right let me bring up some source
+code
+uh right so this this uh main function
+is a bad example all right say say this
+was int Main and it took arguments
+right in Arc has everyone taken 240 does
+do people know like what C looks like
+C++
+currently taking it makes sense okay
+it's it's the syntax is mostly the same
+as Java um even though some of the ideas
+are a little different so if you have
+you know argc and argv these variables
+have to be somewhere right they don't
+just appear out of nowhere um and the
+somewhere is this little region of
+memory here this is like the previous
+functions memory here they used this
+arguments is like the region memory
+where these arguments live um and then
+all this stuff about the stack poter is
+your local variables so like these have
+a specific address on the stack where it
+stores the value of these
+variables cool all right and then some
+more stuff um so C has an
+interesting model so what it does is if
+you have multiple C programs this is a
+bad example because it only has one
+um okay if you see here there's like a
+bunch of different C files in this
+directory and you can actually compile
+them one at a time if you run GCC on
+response.
+C right what it's doing is it's only
+compiling this one file and you can see
+it made here response. o but not any
+other files um and these are called
+object files and object files are like a
+sort of high level assembly you can
+think of it almost it's
+they
+have H well let me let me let me run a
+few more GDB programs and maybe it'll be
+more clear so a. out was our original
+program here
+right this assemble main okay and so
+there's there's some stuff here about
+the stack and Heap this is this is
+saying save where I was and give me some
+space for local variables and that sort
+of thing um when so okay so so you see
+here this call Q F right that call Q is
+coming
+from
+uh is coming from fput s right we're
+calling a function um but the
+interesting thing here is if you did the
+gc-c thing right where does it get print
+F from where does it get F right like
+that's not in your program it's part of
+the standard library right but it's not
+like the implementation isn't in these
+includes what these includes just have
+is like what the function looks like
+like what arguments you need to call it
+with but it doesn't have the
+implementation and so like where does
+that come from so what happens is
+there's a program called a Linker on
+Linux it's called LD and it takes that.
+o file that we made it's like one
+specific source code file and it links
+it to the standard Library um and the
+standard library is usually things
+actually we can I can show you uh so
+here
+is response.
+o u oh well that was a bad
+example okay here we go um so this is
+showing you the dynamic dependencies
+this program has now it might not seem
+like it's Dynamic cuz you run it and it
+runs right um but this this LD Linux so
+is actually when when you run a. out
+it's not run directly by the CPU LD
+Linux runs this program this is an
+executable um and it it's taking your
+executable and it's running it and it's
+linking it to the standard library and
+that's where it gets that printf from is
+from this libc.so
+okay right so you might say like why
+what what's all this stuff about LD
+Linux I can't can't you just take this
+so file and put it in the same file as
+the one I did and then they just be
+together right um and that works but if
+you have you know a thousand programs on
+your computer and they all use libc then
+you don't want to compile in libc a
+thousand times because it takes up a lot
+of dis space so what you can do instead
+is what's called Dynamic linking and
+dyamic linking takes a program uh it's
+called a shared object file but it's
+basically this Doo we saw before
+compiled in a special way and and it
+tells so your program says I want libc
+from somewhere on disk it doesn't know
+where that somewhere is it just says I
+want libc.so from somewhere um this this
+is the from somewhere and then this
+interpreter here this LD is in charge of
+finding where that somewhere is which in
+this case is sl/
+something okay then the other thing so
+when you write a c program you don't
+really care about all this stuff right
+like you don't care where the variables
+live in memory you don't you don't care
+like whether the arguments come before
+the local variables or not like it
+doesn't matter to you um but it matters
+a lot to the compiler because if that
+order were different if you like put the
+variables before the function arguments
+then suddenly it can't call any of the
+standard Library functions cu the
+standard Library functions expect them
+to be in that specific order and if you
+change that order then now they're
+they're looking at the wrong values and
+your program can do anything and it's
+it's not something you want happening
+it's called undefined behavior um so so
+this is called the application binary
+interface is is the order and the
+specific way that arguments are passed
+to functions like at the assembly
+level this is such a great link highly
+recommend I'm going to put this in chat
+um
+okay and then so this isn't like
+specific to Binary programs like say you
+have an TCP packet that's also an ABI
+because it has a very specific format
+and you can say I want bite six and by 6
+is exactly one thing um but it's you see
+it come up the most for programs because
+they there's so many
+different because at the library level
+it's the ABI
+matters and then the Linux chronal has
+to have a stable ABI because everything
+expects you know when when I call write
+I expect it to write to something so if
+you change the ABI suddenly they're
+doing something
+else all right so now we're going to
+start with assembly if if you haven't
+taken 212 that's okay this is like a 212
+trash
+course so we have two functions here and
+then we have like the int Main
+and then we call some standard Library
+functions and then we have a function
+sub that just does some basic math and
+there's all this like stuff going on
+over here the when the compiler sees
+this text it it can't run text right the
+CPU understands binary so it's turning
+all this text into assembly this is x86
+assembly which is the one almost
+everything uses now AMD and Intel and
+all them use
+x86 um I think Mac might be switching to
+to a different architecture soon but
+anyway not super relevant to the talk um
+so there's a few different things you
+can do in assembly first off to do
+operations on data you have to have
+somewhere to store it right and the the
+fastest and the simplest storage is
+registers so you have like a place on
+the CPU die that stores some data and
+these are some of the
+places um if you
+look at this program we had
+it's using a lot of these variables
+right it's using Rax and RDI sorry it
+doesn't say it here but if if you
+replace all these e with an R it's the
+same register because x86 is
+interesting um so it's it's using all
+these registers that are listed here to
+do things um and some registers are more
+specific than others but in general you
+don't have to worry too much about it I
+have a question if you don't mind yeah
+go ahead um what's the difference
+between like a cach and registers okay
+so there's a few different places you
+can store things you can store them in
+registers which is like on the CPU die
+it's the fastest way you can access data
+you can store them in memory which is
+like your RAM right it's like it it's
+for the lifetime of the program but
+you're not using it right now so it
+doesn't need to be as fast and then
+there's dis which is the slowest storage
+and then you can get into Network and
+blah blah blah and so what the cache is
+is going taking data from memory and
+bringing it onto your disc is kind of
+slow the fastest it can go is Light
+Speed and your CPU operates a lot faster
+than that your CPU counts in Nan seconds
+so the time it waits spending it spends
+waiting for the data to come from memory
+to the CPU is like kind of wasted right
+so what it does instead is it tries to
+minimize that time by caching the data
+it says you looked at this address in
+memory you know 20 milliseconds ago the
+data probably hasn't changed since and
+that way it doesn't have to look into
+memory every
+time and it speeds up
+execution does that answer your question
+mhm
+thanks one
+sec okay so there's different dialects
+of assembly x86 is the most common one
+for Consumer machines um but it's
+certainly not the most common one on say
+a phone phones normally run what's
+called A reduced instruction set
+computer Compu and the difference is
+that cisk is meant like for humans to
+write like back in the ' 80s and so it
+you can do like three different things
+at once with a single assembly
+instruction um my favorite is rep moo
+which is Sterling in one assembly
+instruction it's stir stir copy
+sorry um which is kind of crazy it's
+also horrifically slow don't use it but
+it's it's it's a very high High Lev
+instruction this is basically a w Loop
+in one assembly instruction um there's
+no such thing as as reps move and a
+reduced instruction set because
+interpreting those those complicated
+instructions takes more time it takes
+more um energy if you're on a phone
+energy matters a lot and so they're very
+simple instructions and it puts some
+more burden on the compiler but at the
+benefit of making the CPU simpler and
+smaller and
+faster um and these are all the
+different ways that x86 is
+complicated it x86 is a lot of backwards
+compatibility I have a question if
+that's okay yeah go ahead um so like as
+this pertains to reverse engineering
+like are you kind are we kind of getting
+to the point of like basically you know
+if you do understand assembly like that
+basically opens up like endless doors
+for reverse engineering correct yeah if
+got okay the program you have
+has a one toone correspondence with
+assembly so if you can read assembly you
+can read any binary
+program um so there's a whole bunch of
+x86 instructions we're just going do the
+more common ones um move is move data
+from somewhere to somewhere and the
+somewhere can be either a register or
+memory or like a constant value so this
+says move the constant zero into the
+register EDI
+um you can add things and then compare
+is like is 10 less than eax and if so
+jump to exit this is this is a label
+just so I can see and if not continue
+it's so you fall
+through um and so this is like a little
+wall Loop right it's saying while eax is
+not equal to 10 keep going in the loop
+otherwise exit the
+loop um and this is this adds one to the
+counter every time so you you can
+imagine it being the same as this sort
+of C
+code right
+while you have you have some your
+variable
+edx and you're saying W
+edx
+is um it's not equal to
+10 add one to edx
+or
+like that
+right and then this says move one to
+eax
+uh with an a not a
+d right so this is this is the C
+equivalent of this little assembly code
+over
+here um there's some other instructions
+you can exor you can push and pop so the
+the stack is um one the place in memory
+where you store local variables but two
+it's also like a regular stack like a
+data structure so you can add things
+onto the end and you can take them off
+very cheaply cu the adding thing onto
+the end is just incrementing the stack
+pointer uh let me go back so the stack
+pointer is ESP it's just another
+register um and what it's storing is
+where in memory the stack starts so
+saying I want more memory on the stack
+is just adding eight to the stack
+register let's see an example of that
+real
+quick uh so if you see here this sub RSP
+that's saying I want Ox 20 more bytes on
+the stack for my local
+variables um and then this push and pop
+is saying store something to this
+address like and and the address it
+means is like implicitly the stack
+pointer it says right whatever is that
+eax to the address at the stack pointer
+and then increment it by four four is
+the size of the
+register um and then you do and so what
+this FX you do is you can like say Okay
+I want this for later and then change it
+and do whatever and then get it back um
+and this is really important for calling
+functions because otherwise like your
+variables disappear every time you call
+a new function which is bad so you need
+to save them somehow so the other
+functions variables don't get
+clobbered and then call and return so
+you say all right call this function and
+then eax is where the return value of
+the function is stored so if you have
+the return one and C right that's stored
+in the register
+eax and this is just doing something um
+so it's
+moving variables in memory to
+registers and then it's returning
+one
+and then KN is no operation and this is
+a fast way to do math because x86 is
+strange um I'll come back to these
+because I want to do some Hands-On
+examples all right so here's here's our
+printf
+program uh if I could
+type right and this one has debug
+symbols so it's like annotated right let
+me put the numbers on this side
+too um well they're off by
+one I keep forgetting how to use that
+now anyway the the idea is you can you
+can add um what's called debug symbols
+to your assembly and it'll it'll say
+which line the assembly came from and
+that sort of
+thing
+um maybe it's p
+anyway if I can't figure out I can't
+figure it out but there we
+go okay so this when you declare a
+variable that's not just like a thing to
+the compiler that says this variable
+exists it has to actually store that
+variable somewhere um and that somewhere
+is 16 minus RBP so you're saying move
+zero into this specific address and this
+address is your variable like the spot
+where it's stored is land
+length right there um and then to call a
+function is super verbose you have to
+move every one of the arguments into
+place and then you have to say Okay this
+is the function I want to call and then
+you have to actually call it um it's not
+it's not simple like in see there's like
+all this setup right uh and actually one
+of the optimizations a compiler will do
+is it will say well this function is
+really small and the setup takes a lot
+of like instruction space what if we
+just move the body of that function into
+this function and that's called inlining
+is is taking the body of a function and
+moving
+it moving it into the function that
+calls
+it and then so this is this is like a
+simple example right you say oh enter
+the password get line compare it to a
+constant and there's there's all this
+stuff going on here so standard in is a
+global variable in C um because
+C and notice how it it says the word
+standard in right it's not a number
+anymore it's a symbol and this is going
+back to our bit about linkers before it
+it because the standard library is
+somewhere else that's not your program
+the compiler doesn't know the address
+it's at until you run the program so
+what it does instead is it says okay I
+have this symbol that's standard in and
+the Linker will at runtime replace that
+symbol with the actual address in
+memory um so there's it's it's like
+there there's a lot of pieces working
+together to make a binary
+run and then these are like some other
+temporaries on the stack so this is
+probably line and length right
+here and then this is the compiler not
+being very smart so it immed it put them
+in rcx and immediately moves it to
+another register to match the calling
+convention so what I said about ABI
+before that's that's a type of calling
+convention getline expects its first two
+arguments to be an RSI and
+RDI and if you put them anywhere else it
+won't
+work and then we've got a little if
+statement here move a value to the
+register um this is probably lying here
+and then compare some symbol to it so
+lc2 is this string constant here and if
+we look down here um
+oh well it's started the slow snippet
+here but let me I think it's object
+jump
+U yeah there we
+go one of these symbols will be
+lc2
+stop and anyway it's saying it's saying
+I want whatever's at this address to be
+in RSI so it's it's saying take the
+address of rip plus lc2 and put it into
+this register RSI um and the reason it
+says the address instead of loading the
+value itself is because a pointer in C
+is not like a pointer in C tells you
+where to find a string right so stir
+compare in in C says take these two
+addresses in memory and compare them to
+one
+another so the reason it uses the Lea
+it's saying give me the address of the
+string constant and then I can compare
+it to RX which is which is line we saw
+it before
+here um and then it calls error error
+doesn't take any arguments so notice
+this is really cheap to do there's no
+setup um and
+then notice how there's a jump here
+right it's comparing eax to eax um and
+what that does is if they're equal it
+will go here and otherwise it will fall
+through and call
+error and then it's doing the same thing
+similar as before it says take this
+string constant put it here and then
+call puts on that on that string
+constant so let's let's see it an action
+this is the same program here by the way
+we've been looking at
+it
+um right and so it jumps
+through and if you got it
+wrong then it jumps to error and error
+says you
+lose all right so does anyone want to
+try and figure out what this guy does I
+know it's a little long I don't know if
+I can get it in one screen
+um well clearly I didn't think this
+through one
+sec
+um
+so the tool I'm using is called GDB
+which stands for um G debugger I think
+and it can do all sorts of cool things
+with binary
+programs
+uh I think this is
+it yeah this looks right okay so who
+wants to take a guess at what this guy
+is
+doing so we've got the setup from before
+here right this is a new function this
+is some stack space
+um on the this is some space in the
+stack for the local variables and then
+there's like all this stuff here going
+on now does anyone have an idea like
+where you start or what it's doing
+here's here's the program Itself by the
+way um and you type in an integer and
+like how how would you figure out what
+this does well you see an F right here
+so this is probably where it's printing
+something right so
+let's you say so this is saying I want
+to stop when we get to the main function
+and so you run the program and it stops
+when you get to the main function and
+then
+layout uh sorry no we want layout
+register right and this is GDB is
+showing us everything that's going on in
+the registers of this program right now
+um so you you see you've got Rax you've
+got all these registers I was talking
+about before and it tells you where in
+the program you are so currently we're
+at the very first step which is give me
+some space for the local variables and
+this says go to the next instruction and
+it'll walk through these one at a time
+and these these are all the registers
+that changed in the last instruction so
+the stack pointer changed it was it
+subtracted ox20 from it and the
+instruction pointer changed the
+instruction pointer is this little guy
+on the side here it's where you are in
+the
+program um this is doing interesting
+things all right and this set this eax
+here if you ex or anything with itself
+you get zero so RX gets set to
+zero and then it's doing some things
+with local variables it looks out like
+and this standard out here is the same
+standard out from before so it's it's
+getting ready to print something to the
+console and there's like all this setup
+here
+again um I forget how to undo
+layout
+well maybe there's not a
+way well we'll come back to it anyway
+the the reason I want to change it is
+because GDP swallows output in this mode
+but if it hadn't swallowed output you
+would have seen the thing from before
+which is enter an integer and we can
+actually find where in the program that
+is it's a constant right so you can say
+um print that
+constant
+um forget how GDB Works sorry can can I
+raise my hand yeah yeah go for it all
+right um do you ever use uh the X over s
+x over s yeah Type X over s and then the
+register
+or not the register but the memory
+location sorry like that yeah that was
+the command I was looking for thank
+you and that that shows what's at that
+address in memory so what's at that
+address in memory is a string constant
+and this x overs is telling GDB to
+interpret it as a
+string all right and it's got like some
+more setup here which is like local
+variables right it's it's passing these
+as arguments to F scanf and scan f andc
+is like how you do
+input um all right so it says here enter
+an integer right so I put in 41 um jdb
+did not like
+that and no notice like how all these
+registers change right like f scan f is
+doing a lot of things under the hood
+that we just didn't notice we skipped
+right over it um if you wanted to
+do oh it's this is not a reverse
+debugger but if if you wanted to step
+into the function you could do stepi and
+that says Okay I I don't want to skip
+over it I want to see everything the
+function does I'm not doing that here
+cuz F scan f is complicated and not
+particularly
+interesting all right so what's this
+compare here eax is the return value
+remember so this is like the number that
+we typed in um and notice how it's 41
+like I typed in oh well it's not showing
+up but I typed in 41 and 41 what's is
+what's in Rax and it's comparing it to
+this string constant here well the
+numeric constant well what's this
+numeric constant it's
+43151 well okay maybe maybe that's the
+number it's looking
+for uh I think it was 43151 and that's
+it um and so you can see like if you
+were just looking for a random number in
+the binary you'd never find it but if
+you step through the instructions one at
+a time you kind of get an idea of what's
+going
+on questions before I go
+on
+okay well let's do something a little
+more
+complicated this is like a little wall
+Lo
+here okay we'll do the same thing you
+know break main stop when the program
+starts and this is showing the same
+thing as before with the registers and
+the
+assembly we we walk through it one at a
+time it print something to standard out
+um this was all set up it calls F right
+with standard out and it calls
+scanf all right and so it wants another
+password here so let's just put in I
+don't know
+501 um and it gets here and it says jump
+well why is it jumping we just got here
+let's see GDB is so odd sometimes okay
+um and it's so the these are like more
+local variables right and it says
+compare o X31 tax well we typed in 51
+which is not the same as 49 and it says
+if it's if what we typed in is less than
+49 then go back to where we just
+were um or sorry greater than
+49 right and then these are like some
+more local variables and it does some
+more
+Compares these are all in HEX because I
+don't know how to make GDB show them as
+decimals
+um and it's it's doing some things it
+says jump if those two were not
+equal right and then so we got an error
+here call Q error is going to say oh you
+lose oh oh
+no so clearly if we type in 52 or type
+in 50 41 typed in 51 before clearly
+that's not going to work right it goes
+straight through and it says you lose
+all right well we saw a couple constants
+before let's try one of those and so run
+just starts it over from the
+beginning um and we'll step through
+again and put in a different number and
+see what
+works and so we saw the magic constant
+51 before so let's or 52 before so let's
+try
+that GDP is so bad at it's
+okay right so we get here and remember
+Ox 34 is 52 which is the number we typed
+in so let's see see what happens
+here um and it's comparing zero to
+ox1 Ox C which is like some variable on
+the local stack um and it says if it's
+equal to Ox C then jump to main + 128
+all right well it didn't do that and now
+it's that error so we clearly lost well
+what was that number was trying to
+compare it to let's let's see if we can
+figure it out
+print um and then this is like normal C
+syntax RBP minus
+LXE and
+then
+sorry yes yes GDP is
+annoying I think I have to type cast it
+as an inch or
+something right wait four how can this
+be four it just said it had to be 52 how
+how how can we have
+both
+um and actually what's going
+on is was comparing it to zero before
+right so it expected zero and it got
+four but like where did it expect to get
+four from where's oxc being set so you
+you go up here and you have to you have
+to like kind of follow the chain back
+you know and and you see here there's
+like a little sub here and the sub here
+is inside of all these jumps you get an
+idea oh maybe this could be a loop
+counter right so it's it's like
+subtracting one from this variable in
+every iteration of the
+loop and all right well how could we do
+that so what's what's the loop doing
+like what's what's the exit condition so
+we get in here it gets the number it
+jumps to
+101 um and then eax is our input
+remember it's the return value so it
+moves that input to ox10 so we know that
+ox10 is like our input
+and then it Compares One at Ox 31 to eax
+right so this is this is like another
+condition for the loop it's saying while
+Ox 31 is less than or equal to eax
+continue doing this
+Loop um and this Loop is just like the
+same thing we saw over and over add five
+to
+eax um move it to the address on the
+stack subtract one from the index
+counter now does that does that give any
+ideas to people do you have like an idea
+how we could get get this to work now
+that we've seen how the loop kind of
+works and so remember that ox10 is the
+input and then
+oxc is the loop counter for the
+index
+and nothing else kind of really matters
+for the purposes of the loop that's the
+only thing it's comparing it to
+so are there any suggestions like how
+you might approach this
+now all right well I'll give you a hint
+um the thing it's changing every time is
+your input right every iteration of the
+loop it says add five to eax and store
+it back to where it came from and
+subtract one from the end and the exit
+condition is Ox 31 is equal to
+eax
+right which is 49 so the exit
+condition is eax =
+49 and we also need the counter variable
+to be equal to
+zero so how can we work backwards from
+there and find an input that would make
+all these things
+true
+right
+so other suggestions for how you do
+that we'll give you a hint um we saw
+what the counter started at it's this
+guy right here it's oxc is our counter
+so the counter starts at
+four and each the ration of the loop it
+goes down by one so that mean means we
+need to find a number
+such that if we add to it add five to it
+four times it's equal to
+49
+um and then this is just like a little
+algebra problem and you can see clearly
+it's like 29 right 49 minus 20 is 29 so
+let's try that let's see what
+happens uh not what I wanted to all
+right let's let's run it again and see
+where I went
+wrong or sorry I said next instead of
+next ey next is if you have debug
+symboles which we
+don't
+stop GDB is so painful to use it's it's
+very powerful but very painful at the
+same time what you mean it has the best
+interface I I I know right it's so
+intuitive and it shows you exactly how
+to use it and I feel like there's got to
+be a better tool by now now there
+probably is I just haven't bothered to
+learn them I've got a a kind of question
+um did you like up escate this code or
+no this is this is normal code with just
+without debug
+symbols I mean did you um like in your
+code did you put like a for Loop and
+just to make it a little harder nope the
+the code looks basically like
+this
+while
+I and then like some stuff with the
+input right like assembly is just super
+rup is
+all I got it yeah uh what do you call
+it like that's that's all the code
+looked
+like
+yeah I was just wondering if it was
+doing like really weird things on the
+stack to optimize cuz um that RVP is the
+stack pointer right um RVP is the base
+pointer it says where the previous
+function is like where to return
+to oh that's weird our R SP is the stack
+pointer it's it's using that like a
+register basic or like an actual address
+yeah function yeah it's so so registers
+are just like data like they just hold
+an integer um and so in assembly like
+the difference between integers and
+pointers is like kind of sketchy like
+you can just add one to a pointer and
+that's it's just like a numeric
+operation like anywhere else well that's
+um any any assembly right because it's
+just I'm just surprised that it's using
+the base pointer and not the stack
+pointer for that yeah well the base
+pointer is like changed what it does
+several times in the history of Unix
+but I don't I don't remember what it's
+for now yeah so so here we we subtracted
+10 from the stack pointer now it's
+different from the base pointer so the
+stack pointer is like where our locals
+start and the base pointers like where
+it was originally so it knows how to get
+back to the previous
+function um so let's let's try this
+again and see why 29 didn't work uh
+let's skip all this stuff let me get to
+input let's put in 29 like we thought
+would
+work um all right and it loads some
+stuff and it sees that 29 is not equal
+to 49 so it keeps going in the loop
+right and it adds five and it keeps
+going and notice how we can like see it
+being updated in every iteration right
+it's kind of
+useful all right and then finally it
+gets here and 54 is bigger than 52 so it
+stops going through the loop and exits
+all right um and then this was the
+compiler being D it didn't realize that
+we already had eax cached so it moved it
+from memory to the register again even
+though it didn't have
+to all right and then okay so I was I
+was too high I I said it was I said 29
+it should have been 27 notice notice how
+this say Ox 36 this says Ox 34 so we're
+exactly two over so let's let's try this
+over
+again and then I'm going to disable the
+breakpoint because I don't need it
+anymore
+right um yeah why did I set two break
+points all right and if we try
+27 it still doesn't work all right
+clearly I'm doing something wrong with
+my life all right let's try this
+again and oh so I forgot to set the
+break point and we don't actually have
+to stop at
+um at the start of the main function we
+can stop anywhere within the function so
+let's try that now uh this is way down
+in library functions that we don't care
+about all right so here's main again and
+I'm going to stop exactly at the scanf
+because that's the one we actually care
+about so let's say
+break at that address and this is like
+the instruction
+address and it's just going to go ahead
+and do that um I'll say disable one cuz
+we don't need it anymore and run this
+over okay and see how it stopped exactly
+before for that call Q exactly before
+it's it read the
+input um and so we tried 27 before and
+it didn't work and let's see why it
+didn't
+work
+oh G I hit next again this is annoying
+so this is like kind of a tedious thing
+right like when you when you're reverse
+engineering something you have to go
+with painstakingly like one assembly
+instruction at a time there's there's
+tools that make this less painful I
+think um
+um I'm sure Ronnie knows
+it's
+uh if I could spell
+wow anyway there's like a bunch of tools
+to do this if you Ida Pro that's the one
+I was thinking of um this is like the
+one professionals use and it cost a ton
+of money and you can like actually
+visualize the source code without
+staring at hex numbers
+um so if you were like actually doing
+this for a job you would probably use
+something like ad Ada Pro um but I'm I'm
+a student and I don't have money so I
+use
+GDB right so we're back here we've got
+27 and it
+jumps all right and let's let's see we
+go through here we go through the
+loop right we get to
+52 and it comp compar it to x34 which is
+in fact
+equal and it gets down here and it
+Compares zero to the counter well what's
+what's the counter we had it
+before
+um if I can find
+it here it is oh it's ne1 so we did this
+too many times it it subtracted five
+times instead of four all right well
+that tells us what we need to do it
+needs to be five greater so let's let's
+run it
+again
+uh C is for
+continue and there we go and now we got
+it questions on how I did that and how
+this assembly thing works and how jdb
+works is is the silence because you're
+not interested or you don't know where
+to start asking
+questions so they don't teach debugger
+with 145 and 146 anymore no they don't
+uh well JJ did um the debugger in 146 a
+little bit too brief introduction yeah
+it was like one class yeah I I took it
+last spring and we used it um actually
+relatively frequently but that was when
+in person yeah the last time JJ taught
+in person we covered the debugger for
+146 I mean that's good when I when I did
+145 and 146 it was like 30 years ago and
+we were learning in Pascal on Max and
+that's a very structured language
+strongly typ it's a perfect teaching
+language and the debugger was built in
+and as they taught us the language they
+taught us the debugger super super
+useful and that was the last time we
+used Pascal was like the very next class
+they just threw you into C whether you
+knew it or not and you know prf School
+of debugging at that
+point
+right yeah it's the the debuggers for SE
+are like working at kind of a low level
+it's you can have debug symbols to try
+and get so so let me give you an example
+of what this would look like if we had
+debug symbols and we actually knew like
+what the variables were named cuz it's a
+lot more
+pleasant uh so here's
+printf Source I think this is
+it um oh all right so I did not compile
+this with debug symbols so this DG means
+give me debug symbols for the source
+code and then if we run GDB on the
+program
+here um right and so we can actually see
+like what's going on now right like you
+you don't have to say print at this
+Assembly address you can say break at
+line 15 and that sort of
+thing and it's like a lot easier to
+use oh does this add um I wonder what
+the difference of the assembly or what
+the actual like binary says oh like how
+much space the debug symbols take up
+that as well because I mean what what do
+debug symbols look like an x86 code yeah
+so x86 instructions are different from
+debug symbols so debug symbols are
+dependent on the format in this case the
+format is
+um. right is executable Linker format I
+think um and elf is part of your when I
+keep saying tool chain I don't mean like
+the OS and stuff I mean the Linker and
+the compiler and the dynamic link are
+all working together and so elf is like
+the format this shared format that they
+know how to read and so not stripped
+means that it has debug symbols because
+that's a reasonable way to say has debug
+symbols and so you can you can say you
+know give me back
+the well give me back the symbols in
+this program and it has all these
+variables that you can look
+at um that makes sense I that was brain
+fart no you're good it was a good
+question know why I thought they would
+actually go down to
+assembly but that's very neat
+um I guess if everything gets compiled
+down to elf then um you should be able
+to use like a debugger on any
+outputed program right well not
+everything is debug
+symbols yeah but but yeah you can run a
+debugger on on any executable or any
+shared object even if if you remember we
+stopped in the middle of f FR didn't
+have debug symbols either but we could
+still look at the code that was in there
+let me do an example of
+that um so we can do break
+a and you can see here
+like like way in the guts of I.C
+wherever that is it doesn't know and you
+like step into
+it we we don't actually know what's
+going on because the debug symbols are
+missing actually this looks like it does
+have the debug symbols but it doesn't
+have the files to go with them that's
+interesting um but
+anyway yeah you can you can step into
+any any object
+file
+other
+questions yeah I'm not exactly sure how
+to ask questions about it just because I
+don't like have any experience with like
+working at this low of a level um until
+I take 212 I think that's because I
+literally just looked on my I'm taking
+that next semester so I I guess that'll
+definitely help um but I I don't I can
+kind of piece a few things together at
+what you're saying just because from C
+and I don't even really know c i no C++
+but it seems pretty similar but um at
+least on the on the surface obviously
+but uh yeah I I don't really know what
+to ask questions about it quite yet yeah
+it's it's like a whole different world
+you know it's you have to learn how
+things work under the
+hood I wouldn't even sweat it um I don't
+know much of this at all either um I
+just know Josh and that's good
+[Laughter]
+enough
+yeah and I don't remember most of it and
+I don't use it in my daily day-to-day
+life because I don't like programming so
+yeah I think one big plus for Josh is
+that he's written a compiler that
+compiles to x86 yeah oh my God I have
+had so much trouble debugging LS LS are
+the bane of my existence oh my God let
+me let me pull up this issue you can see
+like the six hours I spent on it that
+day
+um
+but yeah it's when when you're writing a
+compiler you have to like really care
+about all this stuff I think it was
+treating an array as a
+pointer and another cool thing about
+saltwater is um I don't know if Josh put
+it on Brew but it's on all of the major
+package managers I think it's only on
+Brew it's definitely not packaged with
+ap
+but
+oh so did you have to reference like
+what did what was a compiler four oh
+this is just me having fun oh okay
+because I just I was reading up on like
+the fact that there's no like official I
+guess documentation if you will for like
+C or C++ but rather it's just like a a
+manual or not even a man I don't really
+know what the word would be but like it
+would only be for people building
+compilers that you would reference yeah
+so C has a standard instead of a
+reference implementation and right yeah
+yeah so the standard says if you build a
+compiler this is what you have to do um
+but there's no like like simple version
+of the compiler that you can look at and
+take apart it's it's all you know
+playing your GCC or or TCC there's
+there's no reference compiler and that
+comes from um its history it's got a
+really neat history
+um yeah like most languages are really
+just like I mean even python has a
+strict grammar strict rules well I don't
+know if I'd say
+that like python definitely has a
+reference implementation in a standard
+yeah like C++ and C or at least C++ not
+not so much see um it's I think like 50
+years old 40 years old
+and it's just gotten really uh a lot of
+baggage yeah C++ and C both have a lot
+of backwards compatibility let's
+say um yeah so this one's here this is a
+little fun part of C this this bug here
+um so say you have like some array here
+it's 1 two 3
+whatever and you say print F you know
+some
+digit you don't have to say
+A1 um you can also say 1 a and it means
+exactly the same thing and it's valid
+code which is kind of crazy and the
+reason this works is because arrays and
+C are actually just pointers and pointer
+arithmetic is commutative which means if
+you treat the one as a pointer and you
+add a to it that that means it's the
+same
+address um is that because it's not
+object oriented so every every what
+would be an object is just a pointer
+well not everything is a pointer um
+it's it it's because C has like kind of
+loose rules more than that it's not
+objectoriented
+interesting like for another weird
+example of this is
+that you can add characters to
+numbers and it just
+works and it there there's like no
+warnings or anything like this warning
+is about the variable being unused so C
+has implicit conversion like this all
+over the place I could rant for hours
+about how much I hate
+see
+um and I think those those still hold in
+C++ because most of
+these most of these are still in C++
+yeah there's one thing which is not
+which is functions without a prototype
+uh so fun fact you can call this
+function with
+arguments you can say F of one and the
+compiler will just let you do
+that and it's like oh oh yeah
+I guess that works this is with W all by
+the way if you run it without W all
+then it will not warn you which is kind
+of crazy it why did they decide to make
+that position dependent
+okay oh I'm surprised that did warrn
+well good on you cling that's that's an
+improvement but yeah it's there's a lot
+of warnings and see that should be
+errors
+wait so what happens when you run it
+then um well in this case it does
+nothing because in F does nothing oh
+yeah um but in general so this is this
+is left over from pre c89 where there
+were no prototypes and you couldn't say
+in and what you would say instead was in
+F
+I like
+that yeah it's
+um and you and then you could like leave
+out the eye and it would let you do that
+and it's it's ugly
+yeah um oh interesting you can't do that
+you need you need one or the
+other and anyway it's yeah she has she
+has lots of
+baggage feel like you could give a talk
+on that by itself looks like if you guys
+want me to give a SE talk I can give one
+for ACM I'm happy to it's yeah I I mean
+I think it's super interesting
+personally yeah yeah it's I I like
+it C is like a neat language it's it's
+really simple but also really easy to
+Sho yourself in the foot
+with in my opinion C should only be
+reserved for like drivers and the Very
+bare minimum of operating systems right
+also common in networking
+devices I like C I do too it's my
+favorite out of all the ones I
+knew I just C
+Bashers i c has a very nice specific
+Niche which is doing the things that no
+other languages can do and it other than
+that I I don't like it it's it's too
+simple there's there's no guard
+rails exactly that's what I like about
+it I freaking work as Su minus yeah when
+you have like Mission critical stuff
+like just got to learn to program that's
+all right well right I I had a I had
+another talk about that is
+um is C's C's approach is do it right
+the first time and it's not a great way
+to write secure software
+so I'll put a link to that i' rather use
+C than Visual Basic that's for
+sure
+um other questions about assembly I know
+we kind of got off topic for a bit
+though I don't know if this was answered
+at all or even discussed but talk about
+the difference between jump and Branch I
+know x86 doesn't use Branch language or
+yeah so jump is an unconditional
+jump and branch is like a conditional
+jump jump if this condition is true
+um and so if you saw all those jump
+equals before those were those were
+branches those were conditional jumps y
+um I have a question that I mean it
+might seem silly but like I don't really
+care um and it would just be like so
+there's not like really like you're not
+going to really working with an
+interface that specifically like maybe
+like in the older days but like today
+like you're doing this all through like
+bash and you know GTB as opposed to like
+having assembly having its own inter
+yeah so assembly doesn't have an IDE but
+there are tools for working with it like
+it's not that they don't exist it's that
+I don't use them it's I'm you
+know you you can you can have like an an
+IDE whatever for working with assembly
+it's
+just there there's not a ton for writing
+assembly CU not a ton people write
+assembly anymore it's mostly for reading
+it does that answer your question
+I think my computer might have
+Frozen

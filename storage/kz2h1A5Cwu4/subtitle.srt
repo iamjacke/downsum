@@ -1,0 +1,4015 @@
+1
+00:00:00,000 --> 00:00:02,179
+foreign
+
+2
+00:00:03,350 --> 00:00:14,249
+[Music]
+
+3
+00:00:15,299 --> 00:00:18,660
+hi my name's Liz rice I'm the chief open
+
+4
+00:00:18,660 --> 00:00:22,740
+source officer at isovalent I'm also an
+
+5
+00:00:22,740 --> 00:00:25,820
+ambassador and board member for open UK
+
+6
+00:00:25,820 --> 00:00:28,920
+and until recently I was chair of the
+
+7
+00:00:28,920 --> 00:00:30,900
+technical oversight committee at the
+
+8
+00:00:30,900 --> 00:00:34,079
+cloud native Computing Foundation
+
+9
+00:00:34,079 --> 00:00:37,700
+I joined i7 just over a year ago because
+
+10
+00:00:37,700 --> 00:00:42,600
+that team has so much expertise in ebpf
+
+11
+00:00:42,600 --> 00:00:44,879
+which is the technology that I'm talking
+
+12
+00:00:44,879 --> 00:00:46,260
+about today
+
+13
+00:00:46,260 --> 00:00:48,719
+I've been excited about ebtf for a few
+
+14
+00:00:48,719 --> 00:00:52,020
+years now from my cncf work I've seen
+
+15
+00:00:52,020 --> 00:00:55,079
+some of the really incredible range of
+
+16
+00:00:55,079 --> 00:00:57,420
+things that ebpf can enable
+
+17
+00:00:57,420 --> 00:00:59,940
+and today I want to share some of the
+
+18
+00:00:59,940 --> 00:01:02,820
+reasons why I'm so excited about it and
+
+19
+00:01:02,820 --> 00:01:04,500
+specifically talk about the ways that
+
+20
+00:01:04,500 --> 00:01:08,159
+evpf can help us build more resilient
+
+21
+00:01:08,159 --> 00:01:09,780
+deployments
+
+22
+00:01:09,780 --> 00:01:11,700
+but before we get to that let's talk
+
+23
+00:01:11,700 --> 00:01:14,520
+about what evpf is
+
+24
+00:01:14,520 --> 00:01:17,880
+the acronym stands for extended Berkeley
+
+25
+00:01:17,880 --> 00:01:19,680
+packet filter
+
+26
+00:01:19,680 --> 00:01:21,479
+I don't think that's terribly helpful
+
+27
+00:01:21,479 --> 00:01:24,060
+what you really need to know is that
+
+28
+00:01:24,060 --> 00:01:28,200
+ebpf allows you to run custom code in
+
+29
+00:01:28,200 --> 00:01:30,180
+the kernel it makes the kernel
+
+30
+00:01:30,180 --> 00:01:32,159
+programmable
+
+31
+00:01:32,159 --> 00:01:33,900
+let's just pause for a moment and make
+
+32
+00:01:33,900 --> 00:01:36,000
+sure we're all on the same page about
+
+33
+00:01:36,000 --> 00:01:39,240
+what the kernel is so kernel is a core
+
+34
+00:01:39,240 --> 00:01:41,700
+part of your operating system which is
+
+35
+00:01:41,700 --> 00:01:45,900
+divided into user space and the kernel
+
+36
+00:01:45,900 --> 00:01:48,299
+we typically write applications that run
+
+37
+00:01:48,299 --> 00:01:50,399
+in user space
+
+38
+00:01:50,399 --> 00:01:53,340
+but whenever those applications want to
+
+39
+00:01:53,340 --> 00:01:55,920
+interface with Hardware in any way
+
+40
+00:01:55,920 --> 00:01:58,740
+whether they want to read or write to a
+
+41
+00:01:58,740 --> 00:02:00,240
+file
+
+42
+00:02:00,240 --> 00:02:02,600
+um send or receive Network packets
+
+43
+00:02:02,600 --> 00:02:05,640
+accessing memory all these things
+
+44
+00:02:05,640 --> 00:02:09,179
+require privileged access that only the
+
+45
+00:02:09,179 --> 00:02:10,500
+kernel has
+
+46
+00:02:10,500 --> 00:02:12,900
+so user space
+
+47
+00:02:12,900 --> 00:02:15,780
+applications have to make requests of
+
+48
+00:02:15,780 --> 00:02:17,940
+the kernel whenever they want to do any
+
+49
+00:02:17,940 --> 00:02:19,560
+of those things
+
+50
+00:02:19,560 --> 00:02:22,500
+the candle's also looking after things
+
+51
+00:02:22,500 --> 00:02:23,640
+like scheduling those different
+
+52
+00:02:23,640 --> 00:02:25,800
+applications making sure that uh
+
+53
+00:02:25,800 --> 00:02:29,660
+multiple processes can run at once
+
+54
+00:02:30,120 --> 00:02:32,220
+so normally normally we're writing
+
+55
+00:02:32,220 --> 00:02:35,520
+applications that run in user space
+
+56
+00:02:35,520 --> 00:02:37,980
+ebpf is allowing us to write kernels
+
+57
+00:02:37,980 --> 00:02:41,220
+that run within the kernel
+
+58
+00:02:41,220 --> 00:02:45,900
+and we load the eppf program into the
+
+59
+00:02:45,900 --> 00:02:49,200
+kernel and we attach it to an event
+
+60
+00:02:49,200 --> 00:02:51,540
+so whenever that event happens it's
+
+61
+00:02:51,540 --> 00:02:55,440
+going to trigger the ebpf program to run
+
+62
+00:02:55,440 --> 00:02:57,480
+events can be all sorts of different
+
+63
+00:02:57,480 --> 00:02:59,879
+things it could be the arrival of a
+
+64
+00:02:59,879 --> 00:03:03,540
+network packet it could be a function
+
+65
+00:03:03,540 --> 00:03:06,780
+call being made in the kernel or in user
+
+66
+00:03:06,780 --> 00:03:09,900
+space it could be a trace point it could
+
+67
+00:03:09,900 --> 00:03:11,099
+be
+
+68
+00:03:11,099 --> 00:03:13,080
+um a perf event there are lots of
+
+69
+00:03:13,080 --> 00:03:15,379
+different places where we can attach
+
+70
+00:03:15,379 --> 00:03:18,599
+ebpf programs
+
+71
+00:03:18,599 --> 00:03:21,420
+so to make this a bit more concrete I'm
+
+72
+00:03:21,420 --> 00:03:24,360
+going to show an example here so this is
+
+73
+00:03:24,360 --> 00:03:28,280
+going to be the hello world of ebpf
+
+74
+00:03:28,280 --> 00:03:31,019
+and let's just bring the right screen
+
+75
+00:03:31,019 --> 00:03:35,280
+across so here is my
+
+76
+00:03:35,280 --> 00:03:36,060
+um
+
+77
+00:03:36,060 --> 00:03:39,480
+here's my ebpf program the actual evpf
+
+78
+00:03:39,480 --> 00:03:42,000
+program are these few lines here they've
+
+79
+00:03:42,000 --> 00:03:43,560
+written in C
+
+80
+00:03:43,560 --> 00:03:48,480
+the rest of my program is uh in Python
+
+81
+00:03:48,480 --> 00:03:51,860
+so my python code
+
+82
+00:03:51,860 --> 00:03:55,739
+here is going to actually compile my C
+
+83
+00:03:55,739 --> 00:03:59,280
+program into BPF format
+
+84
+00:03:59,280 --> 00:04:00,659
+so
+
+85
+00:04:00,659 --> 00:04:03,840
+all my ebpf program is going to do is
+
+86
+00:04:03,840 --> 00:04:05,640
+write out some tracing here it's going
+
+87
+00:04:05,640 --> 00:04:07,500
+to say hello qcon
+
+88
+00:04:07,500 --> 00:04:10,200
+and I'm going to attach that to the
+
+89
+00:04:10,200 --> 00:04:15,060
+event of uh the exec ve system call
+
+90
+00:04:15,060 --> 00:04:19,680
+being made now exact fee is used to run
+
+91
+00:04:19,680 --> 00:04:21,540
+a new executable whenever a new
+
+92
+00:04:21,540 --> 00:04:24,419
+executable runs exactly is what causes
+
+93
+00:04:24,419 --> 00:04:25,860
+it to run
+
+94
+00:04:25,860 --> 00:04:27,259
+so
+
+95
+00:04:27,259 --> 00:04:30,360
+every time a new executable started on
+
+96
+00:04:30,360 --> 00:04:32,880
+my virtual machine that's going to cause
+
+97
+00:04:32,880 --> 00:04:37,160
+my tracing to be printed out
+
+98
+00:04:37,160 --> 00:04:40,740
+so if I run this program
+
+99
+00:04:40,740 --> 00:04:43,080
+first of all we should see we're not
+
+100
+00:04:43,080 --> 00:04:46,860
+allowed to load BPF unless we are
+
+101
+00:04:46,860 --> 00:04:48,540
+um well unless we have a privilege
+
+102
+00:04:48,540 --> 00:04:51,479
+called cat BPF which is typically only
+
+103
+00:04:51,479 --> 00:04:54,360
+it's reserved for route
+
+104
+00:04:54,360 --> 00:04:56,400
+so we need to see the user privileges to
+
+105
+00:04:56,400 --> 00:05:01,880
+run so let's try that with sudo
+
+106
+00:05:03,000 --> 00:05:06,479
+and we start seeing a lot of these Trace
+
+107
+00:05:06,479 --> 00:05:08,040
+events being written out
+
+108
+00:05:08,040 --> 00:05:13,320
+now I'm using a cloud VM I'm using vs
+
+109
+00:05:13,320 --> 00:05:16,259
+code remote to access it and that it
+
+110
+00:05:16,259 --> 00:05:18,780
+turns out is running quite a lot of
+
+111
+00:05:18,780 --> 00:05:20,759
+um executables
+
+112
+00:05:20,759 --> 00:05:23,820
+in a different Shell let's run something
+
+113
+00:05:23,820 --> 00:05:25,560
+let's run PS
+
+114
+00:05:25,560 --> 00:05:29,900
+and we can see the process ID
+
+115
+00:05:29,900 --> 00:05:34,320
+1063059 and here is the trace line that
+
+116
+00:05:34,320 --> 00:05:36,479
+was triggered by me running that PS
+
+117
+00:05:36,479 --> 00:05:39,300
+executable
+
+118
+00:05:39,300 --> 00:05:41,419
+foreign
+
+119
+00:05:41,419 --> 00:05:44,699
+output we don't just get the text we're
+
+120
+00:05:44,699 --> 00:05:47,039
+also getting some contextual information
+
+121
+00:05:47,039 --> 00:05:50,699
+about the event that triggered that
+
+122
+00:05:50,699 --> 00:05:53,400
+program to run
+
+123
+00:05:53,400 --> 00:05:55,380
+and I think that's an important part of
+
+124
+00:05:55,380 --> 00:05:58,100
+what bbpf is giving us we get this
+
+125
+00:05:58,100 --> 00:06:00,479
+contextual information that could be
+
+126
+00:06:00,479 --> 00:06:04,500
+used to generate observability data
+
+127
+00:06:04,500 --> 00:06:08,840
+about the events that we're attached to
+
+128
+00:06:11,220 --> 00:06:13,800
+when we load an ebps program into the
+
+129
+00:06:13,800 --> 00:06:17,340
+kernel it is crucial that it's safe to
+
+130
+00:06:17,340 --> 00:06:18,199
+run
+
+131
+00:06:18,199 --> 00:06:21,419
+if it crashes that would bring down the
+
+132
+00:06:21,419 --> 00:06:22,620
+whole machine
+
+133
+00:06:22,620 --> 00:06:24,720
+and in order to make sure that it is
+
+134
+00:06:24,720 --> 00:06:26,580
+safe
+
+135
+00:06:26,580 --> 00:06:29,520
+there's a process called verification as
+
+136
+00:06:29,520 --> 00:06:32,699
+we load the program into the kernel the
+
+137
+00:06:32,699 --> 00:06:34,500
+ebpf verifier
+
+138
+00:06:34,500 --> 00:06:36,479
+checks that the program
+
+139
+00:06:36,479 --> 00:06:39,720
+will run to completion that it
+
+140
+00:06:39,720 --> 00:06:41,880
+um never dereferences a null pointer
+
+141
+00:06:41,880 --> 00:06:44,220
+that all the memory accessing that it
+
+142
+00:06:44,220 --> 00:06:48,979
+will do is safe and correct
+
+143
+00:06:49,080 --> 00:06:53,759
+so that ensures that the ebpf programs
+
+144
+00:06:53,759 --> 00:06:55,620
+were running won't bring down our
+
+145
+00:06:55,620 --> 00:06:58,020
+machine and that they're um
+
+146
+00:06:58,020 --> 00:07:00,960
+that they're accessing memory correctly
+
+147
+00:07:00,960 --> 00:07:03,199
+and because of this verification process
+
+148
+00:07:03,199 --> 00:07:06,120
+sometimes ebpf is described as being a
+
+149
+00:07:06,120 --> 00:07:08,699
+Sandbox but I do want to be clear that
+
+150
+00:07:08,699 --> 00:07:10,860
+this is a different kind of sandboxing
+
+151
+00:07:10,860 --> 00:07:15,620
+from containerization for example
+
+152
+00:07:19,919 --> 00:07:21,599
+it is run
+
+153
+00:07:21,599 --> 00:07:24,660
+custom programs inside the kernel and by
+
+154
+00:07:24,660 --> 00:07:26,819
+doing so we're changing the way that the
+
+155
+00:07:26,819 --> 00:07:28,500
+kernel behaves
+
+156
+00:07:28,500 --> 00:07:32,099
+now this is a real game changer in the
+
+157
+00:07:32,099 --> 00:07:34,440
+past if you wanted to change the Linux
+
+158
+00:07:34,440 --> 00:07:38,479
+kernel well it takes a long time it it
+
+159
+00:07:38,479 --> 00:07:41,840
+requires expertise in kernel programming
+
+160
+00:07:41,840 --> 00:07:45,120
+the kernel if you make a change to the
+
+161
+00:07:45,120 --> 00:07:47,699
+kernel it then typically takes several
+
+162
+00:07:47,699 --> 00:07:52,259
+years to get from the kernel into the
+
+163
+00:07:52,259 --> 00:07:54,419
+different Linux distributions that we
+
+164
+00:07:54,419 --> 00:07:57,360
+all use in production
+
+165
+00:07:57,360 --> 00:08:00,120
+so it can be quite often five years
+
+166
+00:08:00,120 --> 00:08:02,940
+between a new feature in the kernel
+
+167
+00:08:02,940 --> 00:08:06,720
+arriving in your production deployments
+
+168
+00:08:06,720 --> 00:08:10,740
+now this is why ebtf has suddenly become
+
+169
+00:08:10,740 --> 00:08:14,819
+such a a kind of prevalent technology
+
+170
+00:08:14,819 --> 00:08:17,180
+as of you know the last year or so
+
+171
+00:08:17,180 --> 00:08:20,099
+almost all production environments are
+
+172
+00:08:20,099 --> 00:08:22,259
+running Linux kernels that are new
+
+173
+00:08:22,259 --> 00:08:24,120
+enough to have
+
+174
+00:08:24,120 --> 00:08:27,479
+ebpf capabilities in them
+
+175
+00:08:27,479 --> 00:08:30,240
+so that means pretty much everyone can
+
+176
+00:08:30,240 --> 00:08:32,520
+now take advantage of ebpf and that's
+
+177
+00:08:32,520 --> 00:08:34,979
+why you've suddenly seen so many more
+
+178
+00:08:34,979 --> 00:08:37,740
+tools using it
+
+179
+00:08:37,740 --> 00:08:40,320
+and of course with ebpf we don't have to
+
+180
+00:08:40,320 --> 00:08:42,899
+wait for the Linux kernel to be rolled
+
+181
+00:08:42,899 --> 00:08:46,680
+out if we can create a new kernel
+
+182
+00:08:46,680 --> 00:08:49,500
+capability in an ebpf program
+
+183
+00:08:49,500 --> 00:08:52,380
+we can just load it into the machine we
+
+184
+00:08:52,380 --> 00:08:55,680
+don't have to reboot the machine we can
+
+185
+00:08:55,680 --> 00:08:57,540
+just dynamically change the way that
+
+186
+00:08:57,540 --> 00:09:00,959
+that machine behaves we don't even have
+
+187
+00:09:00,959 --> 00:09:03,959
+to stop and restart the applications
+
+188
+00:09:03,959 --> 00:09:06,720
+that are running the changes affect the
+
+189
+00:09:06,720 --> 00:09:07,800
+kernel
+
+190
+00:09:07,800 --> 00:09:09,899
+immediately
+
+191
+00:09:09,899 --> 00:09:14,040
+and we can use this for a number of
+
+192
+00:09:14,040 --> 00:09:17,360
+different purposes one of which is for
+
+193
+00:09:17,360 --> 00:09:21,300
+dynamically patching uh vulnerabilities
+
+194
+00:09:21,300 --> 00:09:23,459
+so we can use ebpf to make ourselves
+
+195
+00:09:23,459 --> 00:09:26,820
+more resilient to exploits
+
+196
+00:09:26,820 --> 00:09:30,899
+one example that I like of this kind of
+
+197
+00:09:30,899 --> 00:09:34,380
+dynamic vulnerability patching is being
+
+198
+00:09:34,380 --> 00:09:37,260
+resilient to packets of death
+
+199
+00:09:37,260 --> 00:09:40,380
+so a packet of death is a
+
+200
+00:09:40,380 --> 00:09:42,779
+well it's a packet that takes advantage
+
+201
+00:09:42,779 --> 00:09:44,760
+of a kernel vulnerability there have
+
+202
+00:09:44,760 --> 00:09:47,940
+been a few of these over time where the
+
+203
+00:09:47,940 --> 00:09:49,160
+kernel
+
+204
+00:09:49,160 --> 00:09:52,380
+doesn't handle a packet correctly for
+
+205
+00:09:52,380 --> 00:09:55,019
+example maybe there's a if if you put a
+
+206
+00:09:55,019 --> 00:09:56,880
+length field into that Network packet
+
+207
+00:09:56,880 --> 00:09:58,920
+that's incorrect maybe the panel doesn't
+
+208
+00:09:58,920 --> 00:10:01,019
+handle it correctly and
+
+209
+00:10:01,019 --> 00:10:02,880
+um perhaps it crashes or bad things
+
+210
+00:10:02,880 --> 00:10:05,180
+happen
+
+211
+00:10:05,519 --> 00:10:09,839
+now this is pretty easy to mitigate with
+
+212
+00:10:09,839 --> 00:10:15,660
+with bbpf because we can attach an ebpf
+
+213
+00:10:15,660 --> 00:10:18,540
+program to the event that is the arrival
+
+214
+00:10:18,540 --> 00:10:21,120
+of a network packet we can look at the
+
+215
+00:10:21,120 --> 00:10:23,399
+packet see if it is formed in the way
+
+216
+00:10:23,399 --> 00:10:25,140
+that would
+
+217
+00:10:25,140 --> 00:10:27,839
+um exploit this vulnerability the packet
+
+218
+00:10:27,839 --> 00:10:30,420
+of debt is it a packet of death and if
+
+219
+00:10:30,420 --> 00:10:35,220
+it is we can just discard that packet
+
+220
+00:10:35,220 --> 00:10:38,399
+so as an example of of how easy this is
+
+221
+00:10:38,399 --> 00:10:41,580
+I'm just going to show a another example
+
+222
+00:10:41,580 --> 00:10:43,920
+of a program that will drop
+
+223
+00:10:43,920 --> 00:10:46,680
+pbpf sorry double drop Network packets
+
+224
+00:10:46,680 --> 00:10:48,360
+of a particular form
+
+225
+00:10:48,360 --> 00:10:51,000
+in this example I'm going to look for
+
+226
+00:10:51,000 --> 00:10:55,100
+Ping packets that's the protocol icmp
+
+227
+00:10:55,100 --> 00:10:58,860
+and I can drop them
+
+228
+00:10:58,860 --> 00:11:02,040
+so let's find my window for that here's
+
+229
+00:11:02,040 --> 00:11:04,019
+my program don't worry too much about
+
+230
+00:11:04,019 --> 00:11:06,779
+the details here I'm uh
+
+231
+00:11:06,779 --> 00:11:08,760
+essentially just looking at the
+
+232
+00:11:08,760 --> 00:11:11,339
+structure of the network packet
+
+233
+00:11:11,339 --> 00:11:14,279
+and here is a
+
+234
+00:11:14,279 --> 00:11:17,160
+looking I'm identifying that I've found
+
+235
+00:11:17,160 --> 00:11:19,140
+a ping packet
+
+236
+00:11:19,140 --> 00:11:21,420
+and for now I'm just going to allow them
+
+237
+00:11:21,420 --> 00:11:24,660
+to carry on XDP pass means just carry on
+
+238
+00:11:24,660 --> 00:11:26,640
+doing whatever you would have done with
+
+239
+00:11:26,640 --> 00:11:29,100
+this packet
+
+240
+00:11:29,100 --> 00:11:33,480
+I'm going to trace out uh whatever's
+
+241
+00:11:33,480 --> 00:11:35,579
+loaded into that actually let me stop
+
+242
+00:11:35,579 --> 00:11:37,680
+that other program that's still running
+
+243
+00:11:37,680 --> 00:11:39,120
+okay
+
+244
+00:11:39,120 --> 00:11:42,300
+so that has been merely tracing out
+
+245
+00:11:42,300 --> 00:11:46,019
+hello qcon for the last five minutes
+
+246
+00:11:46,019 --> 00:11:48,060
+okay so that should emit whatever
+
+247
+00:11:48,060 --> 00:11:50,279
+tracing you get
+
+248
+00:11:50,279 --> 00:11:53,459
+and I'm going to start pinging
+
+249
+00:11:53,459 --> 00:11:56,519
+uh the this is actually a container
+
+250
+00:11:56,519 --> 00:11:59,160
+called ping box so I'm gonna just start
+
+251
+00:11:59,160 --> 00:12:02,279
+sending pings to that address
+
+252
+00:12:02,279 --> 00:12:05,040
+and they're being responded to we can
+
+253
+00:12:05,040 --> 00:12:07,500
+see the sequence number here ticking up
+
+254
+00:12:07,500 --> 00:12:08,579
+nicely
+
+255
+00:12:08,579 --> 00:12:11,220
+at the moment my ebtf program is not
+
+256
+00:12:11,220 --> 00:12:12,600
+loaded
+
+257
+00:12:12,600 --> 00:12:15,600
+and I'm gonna run a make file that will
+
+258
+00:12:15,600 --> 00:12:18,120
+compile my program
+
+259
+00:12:18,120 --> 00:12:21,180
+um clean up any previous uh programs
+
+260
+00:12:21,180 --> 00:12:23,160
+attached to this network interface and
+
+261
+00:12:23,160 --> 00:12:24,899
+then load my program
+
+262
+00:12:24,899 --> 00:12:28,620
+so there's make running the compile and
+
+263
+00:12:28,620 --> 00:12:31,880
+then attaching to the network interface
+
+264
+00:12:31,880 --> 00:12:34,019
+F0 here
+
+265
+00:12:34,019 --> 00:12:36,060
+and you see immediately it started
+
+266
+00:12:36,060 --> 00:12:37,860
+tracing out
+
+267
+00:12:37,860 --> 00:12:40,860
+got icmp packet
+
+268
+00:12:40,860 --> 00:12:43,139
+okay so that hasn't affected the
+
+269
+00:12:43,139 --> 00:12:45,060
+behavior and my sequence numbers are
+
+270
+00:12:45,060 --> 00:12:48,120
+still just ticking up as before
+
+271
+00:12:48,120 --> 00:12:53,459
+let's change this to say drop
+
+272
+00:12:56,220 --> 00:13:00,079
+and we'll just make that
+
+273
+00:13:00,540 --> 00:13:03,300
+and what we should see is
+
+274
+00:13:03,300 --> 00:13:06,060
+the tracing here is still
+
+275
+00:13:06,060 --> 00:13:08,519
+being generated so it's continuing to
+
+276
+00:13:08,519 --> 00:13:09,720
+receive
+
+277
+00:13:09,720 --> 00:13:11,760
+those ping packets
+
+278
+00:13:11,760 --> 00:13:14,100
+but those packets have been dropped so
+
+279
+00:13:14,100 --> 00:13:16,680
+they never get responded to
+
+280
+00:13:16,680 --> 00:13:19,320
+and on this side here the sequence
+
+281
+00:13:19,320 --> 00:13:20,940
+numbers have stopped going up because
+
+282
+00:13:20,940 --> 00:13:24,079
+we're not getting the response back
+
+283
+00:13:24,079 --> 00:13:29,420
+so let's just change it back to pass
+
+284
+00:13:32,519 --> 00:13:33,959
+make it again
+
+285
+00:13:33,959 --> 00:13:36,779
+and we should see yeah oops
+
+286
+00:13:36,779 --> 00:13:39,480
+there's my secrets numbers that you know
+
+287
+00:13:39,480 --> 00:13:41,700
+there were 40 or so packets that were
+
+288
+00:13:41,700 --> 00:13:45,480
+missed out but now it's working again
+
+289
+00:13:45,480 --> 00:13:47,639
+so what I hope that illustrates is well
+
+290
+00:13:47,639 --> 00:13:50,519
+first of all how we can attach to a
+
+291
+00:13:50,519 --> 00:13:53,040
+network interface and do things with
+
+292
+00:13:53,040 --> 00:13:56,519
+network packets but also that we can
+
+293
+00:13:56,519 --> 00:13:58,620
+dynamically change that behavior we
+
+294
+00:13:58,620 --> 00:14:00,839
+didn't have to stop and start paying we
+
+295
+00:14:00,839 --> 00:14:02,600
+didn't have to stop and start anything
+
+296
+00:14:02,600 --> 00:14:05,940
+uh all we were doing was changing the
+
+297
+00:14:05,940 --> 00:14:10,260
+behavior of the kernel live
+
+298
+00:14:10,500 --> 00:14:13,320
+so I was illustrating that as
+
+299
+00:14:13,320 --> 00:14:16,920
+um a kind of an illustration of how
+
+300
+00:14:16,920 --> 00:14:20,760
+handling packet of death scenarios
+
+301
+00:14:20,760 --> 00:14:22,860
+um would work
+
+302
+00:14:22,860 --> 00:14:25,620
+we can be resilient to a number of other
+
+303
+00:14:25,620 --> 00:14:29,220
+different exploits using BPF Linux
+
+304
+00:14:29,220 --> 00:14:30,779
+security modules
+
+305
+00:14:30,779 --> 00:14:33,480
+so you may have come across Linux
+
+306
+00:14:33,480 --> 00:14:37,500
+security modules uh such as app armor or
+
+307
+00:14:37,500 --> 00:14:38,940
+SC Linux
+
+308
+00:14:38,940 --> 00:14:42,839
+and there's a Linux security module API
+
+309
+00:14:42,839 --> 00:14:44,279
+in the kernel
+
+310
+00:14:44,279 --> 00:14:45,899
+which gives us a number of different
+
+311
+00:14:45,899 --> 00:14:48,360
+events that
+
+312
+00:14:48,360 --> 00:14:51,600
+something like app armor can look at and
+
+313
+00:14:51,600 --> 00:14:55,079
+decide whether or not that event is in
+
+314
+00:14:55,079 --> 00:14:57,779
+or out of policy and either allow or
+
+315
+00:14:57,779 --> 00:15:01,380
+disallow that particular Behavior to to
+
+316
+00:15:01,380 --> 00:15:04,019
+go ahead so for example allowing or
+
+317
+00:15:04,019 --> 00:15:07,160
+disallowing file access
+
+318
+00:15:07,160 --> 00:15:10,680
+we can write BPF programs that attach to
+
+319
+00:15:10,680 --> 00:15:15,959
+that same LSM API and that gives us a
+
+320
+00:15:15,959 --> 00:15:18,899
+lot more flexibility a lot more Dynamic
+
+321
+00:15:18,899 --> 00:15:21,420
+security policies
+
+322
+00:15:21,420 --> 00:15:24,779
+um and as an example of that there's a
+
+323
+00:15:24,779 --> 00:15:27,060
+an application called Tracy that's
+
+324
+00:15:27,060 --> 00:15:29,639
+written by my former colleagues at Aqua
+
+325
+00:15:29,639 --> 00:15:33,180
+which will attach to LSM events and
+
+326
+00:15:33,180 --> 00:15:35,220
+decide whether they are in or out of
+
+327
+00:15:35,220 --> 00:15:37,760
+policy
+
+328
+00:15:39,660 --> 00:15:44,940
+bbpf to help us be resilient to exploits
+
+329
+00:15:44,940 --> 00:15:47,519
+what other kinds of resiliency can we
+
+330
+00:15:47,519 --> 00:15:51,120
+enable with ebpf
+
+331
+00:15:51,120 --> 00:15:54,240
+well one other example is load balancing
+
+332
+00:15:54,240 --> 00:15:58,560
+and load balancing can be used to scale
+
+333
+00:15:58,560 --> 00:16:00,959
+requests across a number of different
+
+334
+00:16:00,959 --> 00:16:01,800
+um
+
+335
+00:16:01,800 --> 00:16:05,639
+back-end instances
+
+336
+00:16:05,699 --> 00:16:08,040
+but we often do it not just for scaling
+
+337
+00:16:08,040 --> 00:16:11,940
+but also to allow for resilience to
+
+338
+00:16:11,940 --> 00:16:15,300
+failure High availability we might have
+
+339
+00:16:15,300 --> 00:16:17,579
+multiple instances so that if one of
+
+340
+00:16:17,579 --> 00:16:20,699
+those instances fails in some way we
+
+341
+00:16:20,699 --> 00:16:22,920
+still have enough other instances to
+
+342
+00:16:22,920 --> 00:16:26,360
+carry on handling that traffic
+
+343
+00:16:26,940 --> 00:16:28,380
+so
+
+344
+00:16:28,380 --> 00:16:32,000
+in that previous example I showed you
+
+345
+00:16:32,000 --> 00:16:34,980
+ebpf program attached to a network
+
+346
+00:16:34,980 --> 00:16:36,480
+interface
+
+347
+00:16:36,480 --> 00:16:39,180
+or rather it's attached to something
+
+348
+00:16:39,180 --> 00:16:42,180
+called the express data path
+
+349
+00:16:42,180 --> 00:16:45,740
+of a network interface
+
+350
+00:16:45,740 --> 00:16:50,519
+and express data path is is very cool in
+
+351
+00:16:50,519 --> 00:16:55,680
+my opinion and you may or may not have a
+
+352
+00:16:55,680 --> 00:16:59,220
+network card that allows you to actually
+
+353
+00:16:59,220 --> 00:17:03,060
+run the XDP program so run the ebpf
+
+354
+00:17:03,060 --> 00:17:06,299
+program on the hardware
+
+355
+00:17:06,299 --> 00:17:09,720
+of your network interface card
+
+356
+00:17:09,720 --> 00:17:11,720
+and
+
+357
+00:17:11,720 --> 00:17:15,720
+XDP is as close as possible it's run as
+
+358
+00:17:15,720 --> 00:17:18,720
+close as possible to that physical uh
+
+359
+00:17:18,720 --> 00:17:21,360
+arrival of a network packet so if your
+
+360
+00:17:21,360 --> 00:17:23,640
+network interface card supports it it
+
+361
+00:17:23,640 --> 00:17:25,079
+can run directly on the network
+
+362
+00:17:25,079 --> 00:17:27,959
+interface card in that case the kernels
+
+363
+00:17:27,959 --> 00:17:30,120
+Network stack would never even see that
+
+364
+00:17:30,120 --> 00:17:33,179
+packet blazingly fast handling
+
+365
+00:17:33,179 --> 00:17:35,760
+if the network card doesn't have uh
+
+366
+00:17:35,760 --> 00:17:38,039
+support for it the kernel can run your
+
+367
+00:17:38,039 --> 00:17:41,340
+evpf program again as early as possible
+
+368
+00:17:41,340 --> 00:17:44,100
+on receipts of that Network packet
+
+369
+00:17:44,100 --> 00:17:46,919
+um still super fast because
+
+370
+00:17:46,919 --> 00:17:49,799
+um there's no need for the the package
+
+371
+00:17:49,799 --> 00:17:51,720
+to Traverse the network stack certainly
+
+372
+00:17:51,720 --> 00:17:53,640
+never gets anywhere near being copied
+
+373
+00:17:53,640 --> 00:17:56,520
+into user space memory we can process
+
+374
+00:17:56,520 --> 00:18:01,140
+our packet very quickly using XDP
+
+375
+00:18:01,140 --> 00:18:04,320
+and we can make decisions like should we
+
+376
+00:18:04,320 --> 00:18:06,539
+redirect that packet
+
+377
+00:18:06,539 --> 00:18:08,940
+and we can do layer three layer four
+
+378
+00:18:08,940 --> 00:18:11,820
+load balancing in the kernel incredibly
+
+379
+00:18:11,820 --> 00:18:13,919
+quickly possibly not even in the kernel
+
+380
+00:18:13,919 --> 00:18:16,980
+possibly on a network card to decide
+
+381
+00:18:16,980 --> 00:18:21,419
+whether or not we should uh pass this
+
+382
+00:18:21,419 --> 00:18:24,299
+packet on up to the network stack and
+
+383
+00:18:24,299 --> 00:18:27,000
+through to user space on this machine or
+
+384
+00:18:27,000 --> 00:18:29,460
+perhaps we should be load balancing it
+
+385
+00:18:29,460 --> 00:18:30,960
+off to a different physical machine
+
+386
+00:18:30,960 --> 00:18:32,539
+altogether
+
+387
+00:18:32,539 --> 00:18:36,780
+so we can redirect packets
+
+388
+00:18:36,780 --> 00:18:40,440
+um we can do that very fast
+
+389
+00:18:40,440 --> 00:18:43,679
+we can use that for load balancing
+
+390
+00:18:43,679 --> 00:18:46,380
+let's just briefly turn our thoughts to
+
+391
+00:18:46,380 --> 00:18:48,179
+kubernetes I will be talking more about
+
+392
+00:18:48,179 --> 00:18:49,980
+kubernetes shortly
+
+393
+00:18:49,980 --> 00:18:52,380
+in kubernetes we have a load balancer
+
+394
+00:18:52,380 --> 00:18:54,299
+called the cube proxy
+
+395
+00:18:54,299 --> 00:18:56,340
+and the key proxy
+
+396
+00:18:56,340 --> 00:19:00,120
+balances or allows load balancing it
+
+397
+00:19:00,120 --> 00:19:03,419
+tells pod traffic how to reach other
+
+398
+00:19:03,419 --> 00:19:06,720
+pods how can a message from one pod get
+
+399
+00:19:06,720 --> 00:19:08,220
+to another pod
+
+400
+00:19:08,220 --> 00:19:11,460
+so it acts as a a proxy service and what
+
+401
+00:19:11,460 --> 00:19:12,780
+is a proxy
+
+402
+00:19:12,780 --> 00:19:17,240
+if not essentially a load balancer
+
+403
+00:19:17,520 --> 00:19:20,460
+with ebpf we have the option not just to
+
+404
+00:19:20,460 --> 00:19:25,799
+attach to the XDP interface close to the
+
+405
+00:19:25,799 --> 00:19:28,679
+um the physical interface as possible we
+
+406
+00:19:28,679 --> 00:19:31,620
+also have the opportunity to attach to
+
+407
+00:19:31,620 --> 00:19:34,080
+the socket interface so as close to the
+
+408
+00:19:34,080 --> 00:19:36,620
+application as possible applications
+
+409
+00:19:36,620 --> 00:19:40,320
+talk to networks through the socket
+
+410
+00:19:40,320 --> 00:19:42,299
+interface
+
+411
+00:19:42,299 --> 00:19:46,740
+so we can attach to a message arriving
+
+412
+00:19:46,740 --> 00:19:50,100
+from a pod and perhaps bypass the
+
+413
+00:19:50,100 --> 00:19:51,780
+network stack because we know we want to
+
+414
+00:19:51,780 --> 00:19:54,059
+send it to a different to a pod on a
+
+415
+00:19:54,059 --> 00:19:55,380
+different machine
+
+416
+00:19:55,380 --> 00:19:58,020
+or we can by class the network stack and
+
+417
+00:19:58,020 --> 00:20:01,440
+loop straight back to uh
+
+418
+00:20:01,440 --> 00:20:03,480
+an application running on the same
+
+419
+00:20:03,480 --> 00:20:05,760
+physical machine or the same virtual
+
+420
+00:20:05,760 --> 00:20:07,919
+machine
+
+421
+00:20:07,919 --> 00:20:11,640
+so we by intersecting packets kind of as
+
+422
+00:20:11,640 --> 00:20:13,799
+early as possible we can make these load
+
+423
+00:20:13,799 --> 00:20:16,679
+balancing decisions we can avoid having
+
+424
+00:20:16,679 --> 00:20:18,539
+to go through the whole kernels Network
+
+425
+00:20:18,539 --> 00:20:21,299
+stack and it gives us some incredible
+
+426
+00:20:21,299 --> 00:20:23,580
+performance improvements
+
+427
+00:20:23,580 --> 00:20:27,600
+so Cube proxy replacement performance
+
+428
+00:20:27,600 --> 00:20:30,600
+um compared to an IP tables based key
+
+429
+00:20:30,600 --> 00:20:36,360
+proxy can be dramatically quicker
+
+430
+00:20:36,860 --> 00:20:39,179
+and I want to now have died a little bit
+
+431
+00:20:39,179 --> 00:20:43,020
+more into why evpf can enable this
+
+432
+00:20:43,020 --> 00:20:45,240
+really efficient networking particularly
+
+433
+00:20:45,240 --> 00:20:47,160
+in kubernetes
+
+434
+00:20:47,160 --> 00:20:49,860
+so in that previous diagram I just
+
+435
+00:20:49,860 --> 00:20:52,919
+showed the kernel Network stack
+
+436
+00:20:52,919 --> 00:20:54,600
+as one box
+
+437
+00:20:54,600 --> 00:20:57,320
+networking stack is pretty complicated
+
+438
+00:20:57,320 --> 00:21:01,200
+typically a packet going through the
+
+439
+00:21:01,200 --> 00:21:03,240
+kernels Network stack goes through a
+
+440
+00:21:03,240 --> 00:21:05,580
+whole bunch of different steps and
+
+441
+00:21:05,580 --> 00:21:06,780
+stages
+
+442
+00:21:06,780 --> 00:21:08,940
+as the colonel decides what to do with
+
+443
+00:21:08,940 --> 00:21:10,559
+it
+
+444
+00:21:10,559 --> 00:21:14,280
+in kubernetes we have not just the
+
+445
+00:21:14,280 --> 00:21:16,620
+networking stack on the host
+
+446
+00:21:16,620 --> 00:21:19,260
+but we typically run a network namespace
+
+447
+00:21:19,260 --> 00:21:22,380
+for every pod and each pod
+
+448
+00:21:22,380 --> 00:21:24,380
+by having its own network
+
+449
+00:21:24,380 --> 00:21:28,020
+namespace has to run its own networking
+
+450
+00:21:28,020 --> 00:21:29,940
+stack
+
+451
+00:21:29,940 --> 00:21:32,700
+so imagine a packet that arrives on the
+
+452
+00:21:32,700 --> 00:21:35,640
+physical f-zero interface
+
+453
+00:21:35,640 --> 00:21:38,460
+and it traverses the whole kernels
+
+454
+00:21:38,460 --> 00:21:41,220
+networking stack to reach the virtual
+
+455
+00:21:41,220 --> 00:21:44,220
+ethernet connection to the Pod where
+
+456
+00:21:44,220 --> 00:21:46,520
+it's destined to go
+
+457
+00:21:46,520 --> 00:21:49,799
+then it goes through the pods networking
+
+458
+00:21:49,799 --> 00:21:52,620
+stack to reach the application via a
+
+459
+00:21:52,620 --> 00:21:54,980
+socket
+
+460
+00:21:55,020 --> 00:21:59,159
+now if we use ebpf we can
+
+461
+00:21:59,159 --> 00:22:01,440
+particularly if we know about kubernetes
+
+462
+00:22:01,440 --> 00:22:03,659
+identities and addresses
+
+463
+00:22:03,659 --> 00:22:08,100
+we can bypass that stack on the on the
+
+464
+00:22:08,100 --> 00:22:09,840
+host
+
+465
+00:22:09,840 --> 00:22:12,480
+when we receive a packet on that F0
+
+466
+00:22:12,480 --> 00:22:13,679
+interface
+
+467
+00:22:13,679 --> 00:22:18,240
+if we already know what pod well that IP
+
+468
+00:22:18,240 --> 00:22:20,159
+address is associated with a particular
+
+469
+00:22:20,159 --> 00:22:24,059
+pod we can essentially do a lookup and
+
+470
+00:22:24,059 --> 00:22:26,760
+just pass that packet straight to the
+
+471
+00:22:26,760 --> 00:22:28,740
+Pod where it then goes through the pods
+
+472
+00:22:28,740 --> 00:22:32,039
+networking stack but doesn't have to go
+
+473
+00:22:32,039 --> 00:22:33,419
+through all the complication of
+
+474
+00:22:33,419 --> 00:22:35,640
+everything happening on the hosts
+
+475
+00:22:35,640 --> 00:22:37,980
+networking stack
+
+476
+00:22:37,980 --> 00:22:42,240
+and using an ebpf enabled networking
+
+477
+00:22:42,240 --> 00:22:45,659
+interface for kubernetes like psyllium
+
+478
+00:22:45,659 --> 00:22:48,539
+we can enable this kind of network stack
+
+479
+00:22:48,539 --> 00:22:51,620
+shortcutting because we're aware of
+
+480
+00:22:51,620 --> 00:22:55,500
+kubernetes identity so we know what IP
+
+481
+00:22:55,500 --> 00:22:57,960
+addresses are associated with which pods
+
+482
+00:22:57,960 --> 00:23:01,080
+but also which pods are associated with
+
+483
+00:23:01,080 --> 00:23:04,200
+with which services with namespaces so
+
+484
+00:23:04,200 --> 00:23:05,820
+on and so forth
+
+485
+00:23:05,820 --> 00:23:08,039
+and with that knowledge
+
+486
+00:23:08,039 --> 00:23:11,880
+we can build up these service maps
+
+487
+00:23:11,880 --> 00:23:15,140
+showing how traffic is Flowing between
+
+488
+00:23:15,140 --> 00:23:17,640
+uh different components within our
+
+489
+00:23:17,640 --> 00:23:18,780
+cluster
+
+490
+00:23:18,780 --> 00:23:22,760
+and ebpf is giving us visibility into
+
+491
+00:23:22,760 --> 00:23:26,580
+the packet so we can see things like
+
+492
+00:23:26,580 --> 00:23:30,419
+uh what not just the um destination IP
+
+493
+00:23:30,419 --> 00:23:33,600
+address and Port but we can also see we
+
+494
+00:23:33,600 --> 00:23:35,159
+can uh
+
+495
+00:23:35,159 --> 00:23:37,380
+read through a proxy to find out what
+
+496
+00:23:37,380 --> 00:23:40,700
+HTTP type of request it is
+
+497
+00:23:40,700 --> 00:23:45,960
+and we can associate that flow data with
+
+498
+00:23:45,960 --> 00:23:48,600
+kubernetes identities
+
+499
+00:23:48,600 --> 00:23:50,880
+in a kubernetes network
+
+500
+00:23:50,880 --> 00:23:53,340
+IP addresses change all the time pods
+
+501
+00:23:53,340 --> 00:23:55,620
+come and go and
+
+502
+00:23:55,620 --> 00:23:58,080
+the an IP address one minute May mean
+
+503
+00:23:58,080 --> 00:24:01,080
+one thing and two minutes later it means
+
+504
+00:24:01,080 --> 00:24:03,120
+something completely different IP
+
+505
+00:24:03,120 --> 00:24:05,700
+addresses are not terribly helpful for
+
+506
+00:24:05,700 --> 00:24:08,460
+understanding the flows within a
+
+507
+00:24:08,460 --> 00:24:10,559
+kubernetes cluster
+
+508
+00:24:10,559 --> 00:24:11,700
+but
+
+509
+00:24:11,700 --> 00:24:15,179
+psyllium can map those IP addresses to
+
+510
+00:24:15,179 --> 00:24:17,760
+the correct pod the correct service at
+
+511
+00:24:17,760 --> 00:24:19,679
+any given point in time and give you
+
+512
+00:24:19,679 --> 00:24:23,220
+much more readable information
+
+513
+00:24:23,220 --> 00:24:27,000
+and it is measurably faster
+
+514
+00:24:27,000 --> 00:24:29,940
+whether you're using psyllium or other
+
+515
+00:24:29,940 --> 00:24:32,820
+implementations of ebpf networking
+
+516
+00:24:32,820 --> 00:24:36,419
+that ability to bypass the
+
+517
+00:24:36,419 --> 00:24:40,559
+kernels the get the networking stack on
+
+518
+00:24:40,559 --> 00:24:42,179
+the host
+
+519
+00:24:42,179 --> 00:24:44,340
+gives us measurable performance
+
+520
+00:24:44,340 --> 00:24:48,179
+improvements we can see here that the uh
+
+521
+00:24:48,179 --> 00:24:52,799
+well the blue line on the left is uh the
+
+522
+00:24:52,799 --> 00:24:55,020
+request response rate for number of
+
+523
+00:24:55,020 --> 00:24:56,580
+requests per second that we can achieve
+
+524
+00:24:56,580 --> 00:24:58,679
+without any containers at all just
+
+525
+00:24:58,679 --> 00:25:00,480
+directly sending and receiving traffic
+
+526
+00:25:00,480 --> 00:25:02,220
+between nodes
+
+527
+00:25:02,220 --> 00:25:04,620
+and we can get performance that's nearly
+
+528
+00:25:04,620 --> 00:25:05,940
+as fast
+
+529
+00:25:05,940 --> 00:25:08,039
+using ebpf
+
+530
+00:25:08,039 --> 00:25:10,799
+those yellow and green lower bars in the
+
+531
+00:25:10,799 --> 00:25:12,780
+middle show us what happens if we don't
+
+532
+00:25:12,780 --> 00:25:15,840
+use ebpf and we use the kind of Legacy
+
+533
+00:25:15,840 --> 00:25:18,960
+host routing approach through the host
+
+534
+00:25:18,960 --> 00:25:23,059
+Network stack it's measurably slower
+
+535
+00:25:23,059 --> 00:25:27,000
+and we can also take advantage of having
+
+536
+00:25:27,000 --> 00:25:30,120
+that knowledge of kubernetes identities
+
+537
+00:25:30,120 --> 00:25:33,779
+and the ability to drop packets to build
+
+538
+00:25:33,779 --> 00:25:36,919
+very efficient Network policy
+
+539
+00:25:36,919 --> 00:25:41,039
+implementations so you saw how easy it
+
+540
+00:25:41,039 --> 00:25:43,500
+was to drop packets rather than just
+
+541
+00:25:43,500 --> 00:25:45,120
+inspecting the packet and deciding that
+
+542
+00:25:45,120 --> 00:25:48,240
+it was a pain packet can compare the
+
+543
+00:25:48,240 --> 00:25:51,020
+packet to policy rules
+
+544
+00:25:51,020 --> 00:25:54,539
+and decide whether or not they should be
+
+545
+00:25:54,539 --> 00:25:56,340
+forwarded or not
+
+546
+00:25:56,340 --> 00:25:59,940
+and uh this is quite a nice tool that we
+
+547
+00:25:59,940 --> 00:26:01,620
+have uh you can find this at Network
+
+548
+00:26:01,620 --> 00:26:03,480
+policy.io
+
+549
+00:26:03,480 --> 00:26:04,340
+um
+
+550
+00:26:04,340 --> 00:26:09,919
+to visualize kubernetes Network policies
+
+551
+00:26:10,980 --> 00:26:14,340
+so we talked about load balancing and
+
+552
+00:26:14,340 --> 00:26:16,919
+how we can use load balancing within a
+
+553
+00:26:16,919 --> 00:26:19,440
+kubernetes cluster um in the form of Q
+
+554
+00:26:19,440 --> 00:26:20,520
+proxy
+
+555
+00:26:20,520 --> 00:26:22,380
+and after all
+
+556
+00:26:22,380 --> 00:26:24,600
+kubernetes gives us
+
+557
+00:26:24,600 --> 00:26:28,200
+a huge amount of resiliency if a
+
+558
+00:26:28,200 --> 00:26:31,200
+application pod crashes it can be
+
+559
+00:26:31,200 --> 00:26:33,240
+recreated dynamically without any
+
+560
+00:26:33,240 --> 00:26:36,440
+operator intervention we can scale
+
+561
+00:26:36,440 --> 00:26:38,760
+automatically without operator
+
+562
+00:26:38,760 --> 00:26:41,360
+intervention
+
+563
+00:26:41,460 --> 00:26:43,500
+but what about the resiliency of the
+
+564
+00:26:43,500 --> 00:26:45,720
+cluster as a whole if your cluster is
+
+565
+00:26:45,720 --> 00:26:49,080
+running in a particular Data Center and
+
+566
+00:26:49,080 --> 00:26:50,880
+you lose connectivity to that data
+
+567
+00:26:50,880 --> 00:26:52,200
+center
+
+568
+00:26:52,200 --> 00:26:56,820
+typically we we can use multiple
+
+569
+00:26:56,820 --> 00:26:59,520
+clusters and I want to show how ebtf can
+
+570
+00:26:59,520 --> 00:27:00,500
+make
+
+571
+00:27:00,500 --> 00:27:03,840
+the um connectivity between multiple
+
+572
+00:27:03,840 --> 00:27:07,380
+clusters really very straightforward and
+
+573
+00:27:07,380 --> 00:27:10,260
+uh in cilium we do this using a feature
+
+574
+00:27:10,260 --> 00:27:12,059
+called cluster mesh
+
+575
+00:27:12,059 --> 00:27:16,039
+so with cluster mesh if we have two
+
+576
+00:27:16,039 --> 00:27:18,900
+kubernetes clusters
+
+577
+00:27:18,900 --> 00:27:21,960
+the psyllium agent running in each
+
+578
+00:27:21,960 --> 00:27:24,779
+cluster will read a certain amount of
+
+579
+00:27:24,779 --> 00:27:28,080
+information about the state of other
+
+580
+00:27:28,080 --> 00:27:30,720
+clusters in that cluster mesh
+
+581
+00:27:30,720 --> 00:27:35,039
+each cluster has its own database of
+
+582
+00:27:35,039 --> 00:27:39,120
+configuration and state stored in etcd
+
+583
+00:27:39,120 --> 00:27:41,279
+and we run some actually the proxy
+
+584
+00:27:41,279 --> 00:27:44,520
+components that allow us to just find
+
+585
+00:27:44,520 --> 00:27:47,820
+out about the multi-cluster specific
+
+586
+00:27:47,820 --> 00:27:50,940
+inter information that we need so that
+
+587
+00:27:50,940 --> 00:27:54,840
+uh the psyllium agents on all the
+
+588
+00:27:54,840 --> 00:27:58,400
+Clusters can share that kind of multi
+
+589
+00:27:58,400 --> 00:28:01,679
+multi-cluster State what do I mean by
+
+590
+00:28:01,679 --> 00:28:05,100
+multi-cluster state well typically this
+
+591
+00:28:05,100 --> 00:28:07,860
+is going to be about creating highly
+
+592
+00:28:07,860 --> 00:28:10,200
+available services
+
+593
+00:28:10,200 --> 00:28:15,000
+so we might run multiple instances of a
+
+594
+00:28:15,000 --> 00:28:18,720
+service on multiple clusters to make
+
+595
+00:28:18,720 --> 00:28:20,700
+them highly available
+
+596
+00:28:20,700 --> 00:28:24,600
+with cluster mesh we simply Mark a
+
+597
+00:28:24,600 --> 00:28:26,520
+Services global
+
+598
+00:28:26,520 --> 00:28:30,240
+and that connects them together such
+
+599
+00:28:30,240 --> 00:28:34,320
+that uh pod accessing that global
+
+600
+00:28:34,320 --> 00:28:37,980
+Service can access it on its own cluster
+
+601
+00:28:37,980 --> 00:28:40,559
+or on a different cluster should that be
+
+602
+00:28:40,559 --> 00:28:41,760
+necessary
+
+603
+00:28:41,760 --> 00:28:44,700
+so I think this is a really nice feature
+
+604
+00:28:44,700 --> 00:28:47,820
+of psyllium and remarkably easy to set
+
+605
+00:28:47,820 --> 00:28:50,000
+up
+
+606
+00:28:50,039 --> 00:28:51,260
+so
+
+607
+00:28:51,260 --> 00:28:53,580
+if the
+
+608
+00:28:53,580 --> 00:28:56,340
+back end pod on one cluster
+
+609
+00:28:56,340 --> 00:28:59,100
+is destroyed for some reason or indeed
+
+610
+00:28:59,100 --> 00:29:01,500
+if the whole cluster goes down we still
+
+611
+00:29:01,500 --> 00:29:03,919
+have the ability to root requests from
+
+612
+00:29:03,919 --> 00:29:08,159
+other pods on that cluster to back end
+
+613
+00:29:08,159 --> 00:29:10,200
+pods on a different cluster they can be
+
+614
+00:29:10,200 --> 00:29:13,919
+treated as a global Service
+
+615
+00:29:13,919 --> 00:29:17,460
+so I think I have an example of this uh
+
+616
+00:29:17,460 --> 00:29:22,500
+I have two classes Let's uh so I think I
+
+617
+00:29:22,500 --> 00:29:25,200
+have let's just
+
+618
+00:29:25,200 --> 00:29:27,840
+my first cluster
+
+619
+00:29:27,840 --> 00:29:31,080
+is up we can see cm1 standard for
+
+620
+00:29:31,080 --> 00:29:33,659
+cluster mesh one and
+
+621
+00:29:33,659 --> 00:29:34,860
+um
+
+622
+00:29:34,860 --> 00:29:39,179
+and a second cluster that's cm2
+
+623
+00:29:39,179 --> 00:29:40,279
+okay
+
+624
+00:29:40,279 --> 00:29:45,779
+and they are both running some pods uh
+
+625
+00:29:45,779 --> 00:29:48,899
+we quite often in psyllium do uh some
+
+626
+00:29:48,899 --> 00:29:51,360
+demos with a Star Wars theme and in this
+
+627
+00:29:51,360 --> 00:29:54,179
+case we have some X-Wing Fighters that
+
+628
+00:29:54,179 --> 00:29:55,799
+want to be able to communicate with the
+
+629
+00:29:55,799 --> 00:29:57,000
+rebel base
+
+630
+00:29:57,000 --> 00:30:00,120
+we also have some uh
+
+631
+00:30:00,120 --> 00:30:03,899
+similar x-wings and rebel bases on the
+
+632
+00:30:03,899 --> 00:30:05,580
+second cluster
+
+633
+00:30:05,580 --> 00:30:07,919
+and let's just take a look at the
+
+634
+00:30:07,919 --> 00:30:10,320
+services
+
+635
+00:30:10,320 --> 00:30:14,279
+in fact let's describe that uh
+
+636
+00:30:14,279 --> 00:30:16,620
+rebel base
+
+637
+00:30:16,620 --> 00:30:18,960
+service
+
+638
+00:30:18,960 --> 00:30:20,640
+base
+
+639
+00:30:20,640 --> 00:30:22,559
+and you can see it's annotated by
+
+640
+00:30:22,559 --> 00:30:25,919
+psyllium as a global Service
+
+641
+00:30:25,919 --> 00:30:28,740
+and or it's allocate it's been annotated
+
+642
+00:30:28,740 --> 00:30:31,140
+by by me who's as part of the
+
+643
+00:30:31,140 --> 00:30:33,720
+configuration to say I want this to be a
+
+644
+00:30:33,720 --> 00:30:36,440
+global Service
+
+645
+00:30:37,260 --> 00:30:40,799
+and the same is true if I look on the uh
+
+646
+00:30:40,799 --> 00:30:42,960
+the second cluster there they're both
+
+647
+00:30:42,960 --> 00:30:45,360
+described as global
+
+648
+00:30:45,360 --> 00:30:48,899
+and what that means is I can issue
+
+649
+00:30:48,899 --> 00:30:51,179
+requests from an X-Wing
+
+650
+00:30:51,179 --> 00:30:54,620
+on either cluster and it will receive
+
+651
+00:30:54,620 --> 00:30:58,140
+responses from a kind of load balanced
+
+652
+00:30:58,140 --> 00:30:59,880
+across those two different clusters
+
+653
+00:30:59,880 --> 00:31:03,059
+across back ends on those two different
+
+654
+00:31:03,059 --> 00:31:05,340
+clusters
+
+655
+00:31:05,340 --> 00:31:08,220
+so let's try that let's
+
+656
+00:31:08,220 --> 00:31:10,559
+um let's run
+
+657
+00:31:10,559 --> 00:31:13,320
+run it in a loop let's hope I get this
+
+658
+00:31:13,320 --> 00:31:16,940
+right so let's
+
+659
+00:31:18,140 --> 00:31:21,960
+SEC into an X-Wing it doesn't really
+
+660
+00:31:21,960 --> 00:31:24,600
+matter which X-Wing
+
+661
+00:31:24,600 --> 00:31:27,240
+and we want to send a message to the
+
+662
+00:31:27,240 --> 00:31:29,779
+rebel base
+
+663
+00:31:30,059 --> 00:31:31,279
+and
+
+664
+00:31:31,279 --> 00:31:35,100
+hopefully what we should see is we're
+
+665
+00:31:35,100 --> 00:31:37,320
+getting responses from sometimes it's
+
+666
+00:31:37,320 --> 00:31:39,600
+cluster one sometimes it's cluster two
+
+667
+00:31:39,600 --> 00:31:42,559
+at random
+
+668
+00:31:42,659 --> 00:31:45,480
+so what if something bad were to happen
+
+669
+00:31:45,480 --> 00:31:49,020
+to the rebel based pods on one of those
+
+670
+00:31:49,020 --> 00:31:53,659
+clusters so uh let's
+
+671
+00:31:54,240 --> 00:31:57,720
+see which nodes of the cake let's delete
+
+672
+00:31:57,720 --> 00:32:00,299
+the pods on
+
+673
+00:32:00,299 --> 00:32:02,460
+cluster 2.
+
+674
+00:32:02,460 --> 00:32:05,159
+so I'm going to delete in fact I'll
+
+675
+00:32:05,159 --> 00:32:07,860
+delete the whole deployment
+
+676
+00:32:07,860 --> 00:32:12,960
+of rebel base on on the second cluster
+
+677
+00:32:12,960 --> 00:32:14,880
+thank you
+
+678
+00:32:14,880 --> 00:32:18,960
+and what we should see is that all the
+
+679
+00:32:18,960 --> 00:32:22,320
+requests are now handled by cluster one
+
+680
+00:32:22,320 --> 00:32:25,080
+and indeed you can see it's been cluster
+
+681
+00:32:25,080 --> 00:32:28,520
+one now for quite some time
+
+682
+00:32:30,720 --> 00:32:34,380
+that kind of resiliency where we
+
+683
+00:32:34,380 --> 00:32:36,600
+literally just have to mark our services
+
+684
+00:32:36,600 --> 00:32:38,399
+AS Global
+
+685
+00:32:38,399 --> 00:32:41,039
+um it's an incredibly powerful way of
+
+686
+00:32:41,039 --> 00:32:44,760
+enabling that kind of multi-cluster
+
+687
+00:32:44,760 --> 00:32:47,960
+High availability
+
+688
+00:32:48,480 --> 00:32:50,760
+now lest I give you the impression that
+
+689
+00:32:50,760 --> 00:32:53,059
+ebpf is just about
+
+690
+00:32:53,059 --> 00:32:56,100
+networking and advantages in networking
+
+691
+00:32:56,100 --> 00:32:58,620
+let me also talk a bit about how we can
+
+692
+00:32:58,620 --> 00:33:01,799
+use ebpf for observability which is
+
+693
+00:33:01,799 --> 00:33:04,679
+after all incredibly important if
+
+694
+00:33:04,679 --> 00:33:06,480
+something does go wrong we need
+
+695
+00:33:06,480 --> 00:33:08,100
+observability so that we can understand
+
+696
+00:33:08,100 --> 00:33:10,279
+what's happened
+
+697
+00:33:10,279 --> 00:33:13,679
+in a kubernetes cluster
+
+698
+00:33:13,679 --> 00:33:16,460
+we have a number of hosts and each host
+
+699
+00:33:16,460 --> 00:33:19,380
+has only one kernel
+
+700
+00:33:19,380 --> 00:33:22,019
+however many user space applications
+
+701
+00:33:22,019 --> 00:33:24,419
+we're running however many containers
+
+702
+00:33:24,419 --> 00:33:26,640
+were running they're all sharing that
+
+703
+00:33:26,640 --> 00:33:28,919
+one kernel per host
+
+704
+00:33:28,919 --> 00:33:31,440
+if they're in pods there's still only
+
+705
+00:33:31,440 --> 00:33:35,340
+one kernel however many pods there are
+
+706
+00:33:35,340 --> 00:33:37,980
+and whenever those applications in pods
+
+707
+00:33:37,980 --> 00:33:39,899
+want to do anything interesting like
+
+708
+00:33:39,899 --> 00:33:43,320
+read or write your file or send or
+
+709
+00:33:43,320 --> 00:33:45,600
+receive Network traffic whenever
+
+710
+00:33:45,600 --> 00:33:48,419
+kubernetes wants to create a container
+
+711
+00:33:48,419 --> 00:33:52,140
+anything complicated involves the kernel
+
+712
+00:33:52,140 --> 00:33:55,679
+so the kernel has visibility and
+
+713
+00:33:55,679 --> 00:33:58,799
+awareness of everything interesting
+
+714
+00:33:58,799 --> 00:34:03,620
+that's happening across the entire host
+
+715
+00:34:03,779 --> 00:34:06,539
+and that means if we use ebpf programs
+
+716
+00:34:06,539 --> 00:34:09,179
+to instrument the kernel we can be aware
+
+717
+00:34:09,179 --> 00:34:11,760
+of everything happening on that whole
+
+718
+00:34:11,760 --> 00:34:13,440
+host
+
+719
+00:34:13,440 --> 00:34:16,740
+and because we can instrument
+
+720
+00:34:16,740 --> 00:34:19,320
+pretty much anything that's happening in
+
+721
+00:34:19,320 --> 00:34:21,839
+the kernel we can use it for a wide
+
+722
+00:34:21,839 --> 00:34:24,260
+variety of different
+
+723
+00:34:24,260 --> 00:34:28,020
+metrics and observability tools
+
+724
+00:34:28,020 --> 00:34:30,300
+different kinds of tracing they can all
+
+725
+00:34:30,300 --> 00:34:32,580
+be built using ebpf
+
+726
+00:34:32,580 --> 00:34:35,339
+as an example this is a tool called
+
+727
+00:34:35,339 --> 00:34:39,080
+pixie which is a cncf Sandbox project
+
+728
+00:34:39,080 --> 00:34:43,020
+and it's giving us with this flame graph
+
+729
+00:34:43,020 --> 00:34:44,760
+um information about what's running
+
+730
+00:34:44,760 --> 00:34:47,760
+across the entire cluster so it's
+
+731
+00:34:47,760 --> 00:34:51,060
+aggregating information from ebps
+
+732
+00:34:51,060 --> 00:34:54,300
+programs running on every node in the
+
+733
+00:34:54,300 --> 00:34:59,760
+cluster to produce this overview of how
+
+734
+00:34:59,760 --> 00:35:02,160
+CPU time is being used across the whole
+
+735
+00:35:02,160 --> 00:35:05,520
+cluster with detail into you know
+
+736
+00:35:05,520 --> 00:35:07,080
+specific functions that those
+
+737
+00:35:07,080 --> 00:35:09,060
+applications are calling
+
+738
+00:35:09,060 --> 00:35:11,240
+foreign
+
+739
+00:35:12,320 --> 00:35:15,720
+thing about this is that you didn't have
+
+740
+00:35:15,720 --> 00:35:18,000
+to make any changes to your application
+
+741
+00:35:18,000 --> 00:35:19,440
+you don't have to change the
+
+742
+00:35:19,440 --> 00:35:21,720
+configuration even to get this
+
+743
+00:35:21,720 --> 00:35:23,160
+instrumentation
+
+744
+00:35:23,160 --> 00:35:25,619
+because as we saw when you make a change
+
+745
+00:35:25,619 --> 00:35:27,720
+in the kernel it
+
+746
+00:35:27,720 --> 00:35:30,420
+immediately affects whatever happens to
+
+747
+00:35:30,420 --> 00:35:32,400
+me running on that kernel we don't have
+
+748
+00:35:32,400 --> 00:35:35,660
+to restart those processes or anything
+
+749
+00:35:35,660 --> 00:35:38,579
+and this also has an interesting
+
+750
+00:35:38,579 --> 00:35:40,680
+um implication for what we call the
+
+751
+00:35:40,680 --> 00:35:42,660
+psychar model
+
+752
+00:35:42,660 --> 00:35:43,200
+um
+
+753
+00:35:43,200 --> 00:35:46,260
+in a lot of ways ebpf gives us a lot
+
+754
+00:35:46,260 --> 00:35:48,720
+more Simplicity compared to the sidecar
+
+755
+00:35:48,720 --> 00:35:51,180
+model and Nathan Leclair did this really
+
+756
+00:35:51,180 --> 00:35:55,200
+nice cartoon that um I've I've borrowed
+
+757
+00:35:55,200 --> 00:35:59,060
+um it's I I really like this cartoon
+
+758
+00:36:02,040 --> 00:36:03,960
+we have to inject
+
+759
+00:36:03,960 --> 00:36:05,460
+Tina into
+
+760
+00:36:05,460 --> 00:36:08,460
+pod that we want to instrument it has to
+
+761
+00:36:08,460 --> 00:36:10,560
+be inside the pods because
+
+762
+00:36:10,560 --> 00:36:13,440
+that's how one user space application
+
+763
+00:36:13,440 --> 00:36:16,740
+can get visibility over other things
+
+764
+00:36:16,740 --> 00:36:19,440
+that are happening in that pod it has to
+
+765
+00:36:19,440 --> 00:36:22,079
+share namespaces with that pod
+
+766
+00:36:22,079 --> 00:36:25,800
+so we have to inject that sidecar into
+
+767
+00:36:25,800 --> 00:36:29,579
+every pod and to do that that requires
+
+768
+00:36:29,579 --> 00:36:34,380
+some yaml be introduced into some into
+
+769
+00:36:34,380 --> 00:36:37,160
+the the definition of that pot
+
+770
+00:36:37,160 --> 00:36:40,440
+you probably don't write that yaml by
+
+771
+00:36:40,440 --> 00:36:42,900
+hand to inject a sidecar it's probably
+
+772
+00:36:42,900 --> 00:36:46,619
+done perhaps in admission control or as
+
+773
+00:36:46,619 --> 00:36:50,339
+part of a cicd process something will
+
+774
+00:36:50,339 --> 00:36:53,040
+likely automate the process of injecting
+
+775
+00:36:53,040 --> 00:36:55,680
+that sidecar but nevertheless it has to
+
+776
+00:36:55,680 --> 00:36:57,359
+be injected
+
+777
+00:36:57,359 --> 00:36:59,099
+so if something goes wrong with that
+
+778
+00:36:59,099 --> 00:37:00,540
+process
+
+779
+00:37:00,540 --> 00:37:03,480
+or perhaps you didn't mark a particular
+
+780
+00:37:03,480 --> 00:37:06,060
+pod as being something you want to
+
+781
+00:37:06,060 --> 00:37:07,920
+instrument
+
+782
+00:37:07,920 --> 00:37:10,520
+if it doesn't happen then your
+
+783
+00:37:10,520 --> 00:37:13,320
+instrumentation has no visibility into
+
+784
+00:37:13,320 --> 00:37:15,660
+that pod
+
+785
+00:37:15,660 --> 00:37:17,880
+on the other hand if we use
+
+786
+00:37:17,880 --> 00:37:20,760
+ebpf we're running our instrumentation
+
+787
+00:37:20,760 --> 00:37:24,240
+within the kernel then we don't need to
+
+788
+00:37:24,240 --> 00:37:25,800
+change the Pod definition we're
+
+789
+00:37:25,800 --> 00:37:27,859
+automatically getting that visibility
+
+790
+00:37:27,859 --> 00:37:30,660
+from the Kernel's perspective because
+
+791
+00:37:30,660 --> 00:37:32,640
+the kernel can see everything that's
+
+792
+00:37:32,640 --> 00:37:35,280
+happening on that host and so long as we
+
+793
+00:37:35,280 --> 00:37:38,700
+add evpf programs onto every host we
+
+794
+00:37:38,700 --> 00:37:41,820
+will get that comprehensive visibility
+
+795
+00:37:41,820 --> 00:37:45,359
+that also means that we can be resilient
+
+796
+00:37:45,359 --> 00:37:47,339
+to attacks
+
+797
+00:37:47,339 --> 00:37:48,920
+if
+
+798
+00:37:48,920 --> 00:37:51,540
+somehow are
+
+799
+00:37:51,540 --> 00:37:54,480
+host gets compromised if someone manages
+
+800
+00:37:54,480 --> 00:37:57,359
+to escape a container and get onto the
+
+801
+00:37:57,359 --> 00:37:58,500
+host
+
+802
+00:37:58,500 --> 00:38:00,720
+or even if they run a separate pod
+
+803
+00:38:00,720 --> 00:38:04,440
+somehow your attacker is probably not
+
+804
+00:38:04,440 --> 00:38:07,020
+going to bother instrumenting their
+
+805
+00:38:07,020 --> 00:38:09,780
+processes and their pods with your
+
+806
+00:38:09,780 --> 00:38:12,060
+observability tools
+
+807
+00:38:12,060 --> 00:38:15,180
+but if your observability tools are
+
+808
+00:38:15,180 --> 00:38:16,859
+running in the kernel
+
+809
+00:38:16,859 --> 00:38:19,440
+they will be seen regardless you can't
+
+810
+00:38:19,440 --> 00:38:22,320
+hide from tooling that's running in the
+
+811
+00:38:22,320 --> 00:38:24,619
+kernel
+
+812
+00:38:24,660 --> 00:38:25,920
+so
+
+813
+00:38:25,920 --> 00:38:28,260
+this ability to run instrumentation
+
+814
+00:38:28,260 --> 00:38:29,480
+without
+
+815
+00:38:29,480 --> 00:38:32,160
+sidecars is creating some really
+
+816
+00:38:32,160 --> 00:38:34,980
+powerful observability tools
+
+817
+00:38:34,980 --> 00:38:37,560
+but it also takes us to the idea of a
+
+818
+00:38:37,560 --> 00:38:41,220
+sidecarless service mesh service mesh is
+
+819
+00:38:41,220 --> 00:38:44,400
+there to be resilient and observable and
+
+820
+00:38:44,400 --> 00:38:46,560
+secure and
+
+821
+00:38:46,560 --> 00:38:49,320
+now with evpf we can Implement service
+
+822
+00:38:49,320 --> 00:38:53,660
+mesh without the use of sidecars
+
+823
+00:38:54,000 --> 00:38:55,680
+I showed before that
+
+824
+00:38:55,680 --> 00:38:57,780
+that Network diagram of um or the
+
+825
+00:38:57,780 --> 00:39:00,300
+diagram showing how we can bypass the
+
+826
+00:39:00,300 --> 00:39:04,859
+networking stack on the host using evpf
+
+827
+00:39:04,859 --> 00:39:07,260
+we can take that another step further
+
+828
+00:39:07,260 --> 00:39:10,740
+for service mesh and
+
+829
+00:39:10,740 --> 00:39:15,060
+in the traditional sidecar model we run
+
+830
+00:39:15,060 --> 00:39:18,180
+a proxy perhaps it's envoy inside every
+
+831
+00:39:18,180 --> 00:39:20,099
+pod that we want to be part of the
+
+832
+00:39:20,099 --> 00:39:22,859
+service mesh and every instance of that
+
+833
+00:39:22,859 --> 00:39:26,040
+proxy has routing information and every
+
+834
+00:39:26,040 --> 00:39:28,320
+packet has to pass
+
+835
+00:39:28,320 --> 00:39:30,599
+through that proxy
+
+836
+00:39:30,599 --> 00:39:32,820
+so you can see on the left hand side of
+
+837
+00:39:32,820 --> 00:39:34,859
+this diagram the path for Network
+
+838
+00:39:34,859 --> 00:39:37,560
+packets is pretty torturous it's going
+
+839
+00:39:37,560 --> 00:39:40,079
+through essentially five instances of
+
+840
+00:39:40,079 --> 00:39:41,780
+the networking stack
+
+841
+00:39:41,780 --> 00:39:44,640
+we can dramatically shortcut that with
+
+842
+00:39:44,640 --> 00:39:48,839
+evpf we can't always avoid a proxy we if
+
+843
+00:39:48,839 --> 00:39:50,940
+we're doing something at layer 7 we need
+
+844
+00:39:50,940 --> 00:39:54,660
+that proxy but we can avoid having a
+
+845
+00:39:54,660 --> 00:39:57,660
+proxy instance inside every pod so we
+
+846
+00:39:57,660 --> 00:40:01,200
+can be much more scalable by having far
+
+847
+00:40:01,200 --> 00:40:03,420
+fewer copies of of routing information
+
+848
+00:40:03,420 --> 00:40:06,119
+and configuration information
+
+849
+00:40:06,119 --> 00:40:08,280
+and we can bypass
+
+850
+00:40:08,280 --> 00:40:10,500
+so many of those networking steps
+
+851
+00:40:10,500 --> 00:40:13,619
+through evpf connections either at the
+
+852
+00:40:13,619 --> 00:40:16,740
+networking layer or well the XDP layer
+
+853
+00:40:16,740 --> 00:40:18,960
+within the networking stack or at the
+
+854
+00:40:18,960 --> 00:40:21,619
+socket layer
+
+855
+00:40:22,260 --> 00:40:24,180
+so
+
+856
+00:40:24,180 --> 00:40:27,560
+ebpf will give us service mesh that's
+
+857
+00:40:27,560 --> 00:40:31,079
+far less resource hungry that's much
+
+858
+00:40:31,079 --> 00:40:34,680
+more efficient
+
+859
+00:40:35,460 --> 00:40:38,760
+I hope that's given a flavor of some of
+
+860
+00:40:38,760 --> 00:40:42,020
+the things that I think ebpf is enabling
+
+861
+00:40:42,020 --> 00:40:45,660
+around networking observability and
+
+862
+00:40:45,660 --> 00:40:49,140
+security that's going to give us far
+
+863
+00:40:49,140 --> 00:40:53,180
+more resilient and scalable deployments
+
+864
+00:40:53,180 --> 00:40:56,400
+one last thing to note I've pretty much
+
+865
+00:40:56,400 --> 00:40:59,579
+been talking about Linux so far but it
+
+866
+00:40:59,579 --> 00:41:02,099
+is also coming to Windows Microsoft have
+
+867
+00:41:02,099 --> 00:41:05,640
+been working on ebpf on Windows
+
+868
+00:41:05,640 --> 00:41:06,740
+um
+
+869
+00:41:06,740 --> 00:41:09,660
+they've been part alongside I
+
+870
+00:41:09,660 --> 00:41:11,720
+surveillance and a number of other
+
+871
+00:41:11,720 --> 00:41:15,300
+massively scalable uh or companies that
+
+872
+00:41:15,300 --> 00:41:16,740
+are interested in massively scalable
+
+873
+00:41:16,740 --> 00:41:20,220
+networks we've come together to form the
+
+874
+00:41:20,220 --> 00:41:23,820
+ebpf foundation which is a foundation
+
+875
+00:41:23,820 --> 00:41:26,040
+under the Linux Foundation
+
+876
+00:41:26,040 --> 00:41:30,079
+ready to take care of ebpf Technology
+
+877
+00:41:30,079 --> 00:41:34,940
+across different operating systems
+
+878
+00:41:35,880 --> 00:41:40,320
+that gives a sense of why ebpf is so
+
+879
+00:41:40,320 --> 00:41:44,460
+important and it's so revolutionary for
+
+880
+00:41:44,460 --> 00:41:45,960
+resilient
+
+881
+00:41:45,960 --> 00:41:48,240
+deployments of software particularly in
+
+882
+00:41:48,240 --> 00:41:50,160
+the cloud native space but not
+
+883
+00:41:50,160 --> 00:41:53,579
+necessarily limited to regardless of
+
+884
+00:41:53,579 --> 00:41:55,700
+whether you're running Linux or Windows
+
+885
+00:41:55,700 --> 00:41:59,160
+there are ebpf tools to help you
+
+886
+00:41:59,160 --> 00:42:01,500
+optimize those deployments and make them
+
+887
+00:42:01,500 --> 00:42:02,940
+more resilient
+
+888
+00:42:02,940 --> 00:42:06,119
+you can find more information about ebpf
+
+889
+00:42:06,119 --> 00:42:11,220
+at the evpf.io site and psyllium is at
+
+890
+00:42:11,220 --> 00:42:14,339
+psyllium.io there's also a slack channel
+
+891
+00:42:14,339 --> 00:42:16,079
+that you'll find from both of those
+
+892
+00:42:16,079 --> 00:42:18,119
+sites where you'll find experts in
+
+893
+00:42:18,119 --> 00:42:20,940
+psyllium and in ebpf
+
+894
+00:42:20,940 --> 00:42:22,440
+of course if you want to find out more
+
+895
+00:42:22,440 --> 00:42:23,940
+about what we do at I surveillance
+
+896
+00:42:23,940 --> 00:42:26,940
+please visit I surveillance.com or just
+
+897
+00:42:26,940 --> 00:42:28,800
+have a chat with me I am everywhere on
+
+898
+00:42:28,800 --> 00:42:31,020
+the internet as Liz rice
+
+899
+00:42:31,020 --> 00:42:33,000
+thank you very much for your attention
+
+900
+00:42:33,000 --> 00:42:35,099
+and I really hope there will be lots of
+
+901
+00:42:35,099 --> 00:42:38,720
+questions because I love q a
+
+902
+00:42:42,599 --> 00:42:45,359
+so um I don't know if we have
+
+903
+00:42:45,359 --> 00:42:47,640
+um let's see some questions from the
+
+904
+00:42:47,640 --> 00:42:49,920
+audience I have I have one which I maybe
+
+905
+00:42:49,920 --> 00:42:52,500
+sort of kick off with and uh please if
+
+906
+00:42:52,500 --> 00:42:55,260
+anyone uh has some questions please do
+
+907
+00:42:55,260 --> 00:42:57,540
+pop them in so that we can get uh we can
+
+908
+00:42:57,540 --> 00:42:59,520
+get this to answer them
+
+909
+00:42:59,520 --> 00:43:00,599
+um
+
+910
+00:43:00,599 --> 00:43:03,660
+so I guess one of my questions is
+
+911
+00:43:03,660 --> 00:43:06,060
+um around sort of psyllium and stuff
+
+912
+00:43:06,060 --> 00:43:08,460
+um which which companies are using it in
+
+913
+00:43:08,460 --> 00:43:09,720
+production at the moment that that
+
+914
+00:43:09,720 --> 00:43:12,000
+you're kind of seeing and and sort of
+
+915
+00:43:12,000 --> 00:43:13,680
+know about
+
+916
+00:43:13,680 --> 00:43:17,460
+so we've actually got a list in the
+
+917
+00:43:17,460 --> 00:43:20,579
+psyllium GitHub repo of users who have
+
+918
+00:43:20,579 --> 00:43:22,500
+added themselves to the list of adopters
+
+919
+00:43:22,500 --> 00:43:24,960
+there are certainly dozens of them I
+
+920
+00:43:24,960 --> 00:43:26,339
+haven't actually looked at list for a
+
+921
+00:43:26,339 --> 00:43:28,260
+few weeks and I know there have been uh
+
+922
+00:43:28,260 --> 00:43:31,200
+quite a few more adding themselves into
+
+923
+00:43:31,200 --> 00:43:34,260
+it there's companies using it at
+
+924
+00:43:34,260 --> 00:43:36,420
+significant scale
+
+925
+00:43:36,420 --> 00:43:37,560
+um
+
+926
+00:43:37,560 --> 00:43:40,079
+Bell Canada for example using it in
+
+927
+00:43:40,079 --> 00:43:44,280
+Telco Adobe uh data dog these are just a
+
+928
+00:43:44,280 --> 00:43:47,040
+few examples of companies that I that I
+
+929
+00:43:47,040 --> 00:43:49,680
+know I can speak about publicly
+
+930
+00:43:49,680 --> 00:43:52,500
+um yeah it's it's pretty widely adopted
+
+931
+00:43:52,500 --> 00:43:54,660
+yeah that's that's great because um I
+
+932
+00:43:54,660 --> 00:43:56,220
+think as we were saying in the chat it's
+
+933
+00:43:56,220 --> 00:43:57,660
+it's certainly one of the Technologies
+
+934
+00:43:57,660 --> 00:43:59,579
+to to sort of on the up and coming Road
+
+935
+00:43:59,579 --> 00:44:01,319
+and I think the fact that there are
+
+936
+00:44:01,319 --> 00:44:03,240
+already some big players in the market
+
+937
+00:44:03,240 --> 00:44:05,579
+that are already kind of using this is
+
+938
+00:44:05,579 --> 00:44:07,680
+is Testament I think to where it's uh
+
+939
+00:44:07,680 --> 00:44:09,060
+where it's going
+
+940
+00:44:09,060 --> 00:44:11,579
+I guess the other two to mention all the
+
+941
+00:44:11,579 --> 00:44:14,339
+other two Integrations to really mention
+
+942
+00:44:14,339 --> 00:44:17,400
+would be that gke
+
+943
+00:44:17,400 --> 00:44:20,700
+you well the data plane V2 in gke is
+
+944
+00:44:20,700 --> 00:44:25,560
+actually based on cilia and Amazon chose
+
+945
+00:44:25,560 --> 00:44:29,339
+psyllium as the networking cni for their
+
+946
+00:44:29,339 --> 00:44:33,000
+eks anywhere distribution so I feel like
+
+947
+00:44:33,000 --> 00:44:34,800
+that's a very strong rate of confidence
+
+948
+00:44:34,800 --> 00:44:38,400
+in psyllium as a project and the evpf as
+
+949
+00:44:38,400 --> 00:44:41,240
+a as a technology
+
+950
+00:44:42,540 --> 00:44:45,180
+um so another another question
+
+951
+00:44:45,180 --> 00:44:47,040
+um and we can maybe um take some more
+
+952
+00:44:47,040 --> 00:44:49,500
+questions in the in the follow-up
+
+953
+00:44:49,500 --> 00:44:51,240
+um uh
+
+954
+00:44:51,240 --> 00:44:53,579
+a session where we go to after this
+
+955
+00:44:53,579 --> 00:44:55,740
+um but another thing one of the um one
+
+956
+00:44:55,740 --> 00:44:57,359
+of the areas we're looking at on the on
+
+957
+00:44:57,359 --> 00:44:59,099
+the track is around sort of chaos
+
+958
+00:44:59,099 --> 00:45:01,440
+engineering and and that sort of side of
+
+959
+00:45:01,440 --> 00:45:04,680
+things how do you see um sort of ebpf
+
+960
+00:45:04,680 --> 00:45:06,780
+potentially kind of helping out or or
+
+961
+00:45:06,780 --> 00:45:08,880
+sort of uh providing
+
+962
+00:45:08,880 --> 00:45:10,500
+um ways to do different things from a
+
+963
+00:45:10,500 --> 00:45:13,079
+sort of chaos engineering perspective
+
+964
+00:45:13,079 --> 00:45:15,180
+yeah I think this is something that we
+
+965
+00:45:15,180 --> 00:45:18,180
+just touched on briefly in qcon London
+
+966
+00:45:18,180 --> 00:45:22,800
+discussions about how you know with ebpf
+
+967
+00:45:22,800 --> 00:45:25,680
+inserting or having ebpf programs
+
+968
+00:45:25,680 --> 00:45:28,319
+running in the kernel and potentially
+
+969
+00:45:28,319 --> 00:45:30,300
+changing
+
+970
+00:45:30,300 --> 00:45:32,819
+you know events that could be a really
+
+971
+00:45:32,819 --> 00:45:36,839
+great way of triggering chaos tests so
+
+972
+00:45:36,839 --> 00:45:39,720
+for example if you wanted to drop some
+
+973
+00:45:39,720 --> 00:45:41,520
+percentage of packets and see how your
+
+974
+00:45:41,520 --> 00:45:43,859
+system behaved or
+
+975
+00:45:43,859 --> 00:45:47,339
+um insert errors or you know all all
+
+976
+00:45:47,339 --> 00:45:49,260
+manner of disruptive things that you
+
+977
+00:45:49,260 --> 00:45:51,900
+might want to do in chaos testing I
+
+978
+00:45:51,900 --> 00:45:55,740
+think evpf could be a really interesting
+
+979
+00:45:55,740 --> 00:45:59,339
+technology for building that on
+
+980
+00:45:59,339 --> 00:46:01,619
+fantastic
+
+981
+00:46:01,619 --> 00:46:04,680
+um I just seeing I think we are uh we're
+
+982
+00:46:04,680 --> 00:46:06,180
+going to be the room will be closing
+
+983
+00:46:06,180 --> 00:46:08,760
+probably in about three minutes or so
+
+984
+00:46:08,760 --> 00:46:11,460
+um so I do I do highly recommend please
+
+985
+00:46:11,460 --> 00:46:14,400
+please do join us uh in the hangout room
+
+986
+00:46:14,400 --> 00:46:17,700
+um so if you go to the schedule uh page
+
+987
+00:46:17,700 --> 00:46:20,099
+where uh where all where Liz's talk is
+
+988
+00:46:20,099 --> 00:46:21,839
+is listed you can click on the hangout
+
+989
+00:46:21,839 --> 00:46:24,000
+room and you can join there and it'd be
+
+990
+00:46:24,000 --> 00:46:25,920
+great to hear yeah some of your other
+
+991
+00:46:25,920 --> 00:46:27,240
+questions
+
+992
+00:46:27,240 --> 00:46:30,240
+um and you can ask Liz in person as well
+
+993
+00:46:30,240 --> 00:46:33,180
+um that would be awesome so um rather
+
+994
+00:46:33,180 --> 00:46:34,920
+than start new questions now I think
+
+995
+00:46:34,920 --> 00:46:37,920
+maybe we'll head over there and uh see
+
+996
+00:46:37,920 --> 00:46:40,020
+what people have to have to ask but
+
+997
+00:46:40,020 --> 00:46:42,359
+thank you so much Liz um fantastic talk
+
+998
+00:46:42,359 --> 00:46:44,400
+and uh thank you for joining us from
+
+999
+00:46:44,400 --> 00:46:45,780
+Spain as well
+
+1000
+00:46:45,780 --> 00:46:48,300
+thanks for having me it's a pleasure all
+
+1001
+00:46:48,300 --> 00:46:50,460
+right we'll hopefully hang out shortly
+
+1002
+00:46:50,460 --> 00:46:52,260
+indeed hopefully see you all there
+
+1003
+00:46:52,260 --> 00:46:54,920
+thanks very much
+
+1004
+00:46:57,260 --> 00:47:03,560
+[Music]

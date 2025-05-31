@@ -286,7 +286,7 @@ export const SubtitleCard = ({
         </div>
 
         {/* Не показываем кнопку, если неактивно */}
-        {!isInactive && hovered && (
+        {/*!isInactive && hovered &&*/ false && (
           <Button
             onClick={() => onDelete(video.videoId)}
             variant="destructive"

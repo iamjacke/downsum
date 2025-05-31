@@ -1,0 +1,8743 @@
+1
+00:00:00,670 --> 00:00:03,980
+[Music]
+
+2
+00:00:05,040 --> 00:00:07,600
+Stanford
+
+3
+00:00:23,480 --> 00:00:25,240
+University.
+
+4
+00:00:25,240 --> 00:00:28,880
+Okay. Can you hear me? Okay. Okay. Um,
+
+5
+00:00:28,880 --> 00:00:31,599
+welcome to I guess this is E380, but
+
+6
+00:00:31,599 --> 00:00:33,440
+it's also been sort of overridden with
+
+7
+00:00:33,440 --> 00:00:36,399
+our distinguished lecture series. Um,
+
+8
+00:00:36,399 --> 00:00:38,960
+today's speaker is Jeff Dean of Google.
+
+9
+00:00:38,960 --> 00:00:41,680
+And um, you know, Jeff, you know, I
+
+10
+00:00:41,680 --> 00:00:43,280
+don't want to use up all his time
+
+11
+00:00:43,280 --> 00:00:45,520
+describing all his accomplishments, but
+
+12
+00:00:45,520 --> 00:00:47,680
+I'll say he did get his degree at
+
+13
+00:00:47,680 --> 00:00:50,239
+University of Washington, but since his
+
+14
+00:00:50,239 --> 00:00:52,239
+adviser was a graduate of here, we can
+
+15
+00:00:52,239 --> 00:00:54,399
+claim him as a grandchild of our
+
+16
+00:00:54,399 --> 00:00:57,120
+institution, and we we certainly do
+
+17
+00:00:57,120 --> 00:00:59,920
+that. Um he he initially landed after
+
+18
+00:00:59,920 --> 00:01:02,480
+his degree at Deck um research lab
+
+19
+00:01:02,480 --> 00:01:04,080
+worked there for a while and then made
+
+20
+00:01:04,080 --> 00:01:06,159
+the smart move to jump over to Google in
+
+21
+00:01:06,159 --> 00:01:08,159
+the early days where he was an
+
+22
+00:01:08,159 --> 00:01:09,920
+instrumental in building a lot of the
+
+23
+00:01:09,920 --> 00:01:12,560
+systems that Google uses to make money
+
+24
+00:01:12,560 --> 00:01:15,520
+basically their search and language
+
+25
+00:01:15,520 --> 00:01:17,439
+translation all all these things and
+
+26
+00:01:17,439 --> 00:01:19,439
+along the way he was involved with some
+
+27
+00:01:19,439 --> 00:01:21,680
+very influential in um pieces of
+
+28
+00:01:21,680 --> 00:01:24,080
+infrastructure including big table map
+
+29
+00:01:24,080 --> 00:01:27,280
+reduce and protocol buffers and so um
+
+30
+00:01:27,280 --> 00:01:29,040
+that introduction, I'll let let Jeff
+
+31
+00:01:29,040 --> 00:01:31,280
+describe them to you. Thank you, Malle.
+
+32
+00:01:31,280 --> 00:01:33,400
+Um, so welcome. Uh, thank you for having
+
+33
+00:01:33,400 --> 00:01:35,320
+me.
+
+34
+00:01:35,320 --> 00:01:39,040
+Uh, I will try to speak louder. Um, so
+
+35
+00:01:39,040 --> 00:01:41,759
+the plan for today is, uh, I'm going to
+
+36
+00:01:41,759 --> 00:01:43,079
+connect my
+
+37
+00:01:43,079 --> 00:01:46,799
+microphone. Um, I'm going to talk about
+
+38
+00:01:46,799 --> 00:01:48,479
+the evolution of various different kinds
+
+39
+00:01:48,479 --> 00:01:50,640
+of systems at Google. One is how our
+
+40
+00:01:50,640 --> 00:01:52,799
+computing hardware has evolved over
+
+41
+00:01:52,799 --> 00:01:55,439
+about the last decade or so. And another
+
+42
+00:01:55,439 --> 00:01:57,439
+thing is about how our core web search
+
+43
+00:01:57,439 --> 00:02:00,240
+and uh retrieval systems have evolved.
+
+44
+00:02:00,240 --> 00:02:02,000
+Uh what we've done in order to scale
+
+45
+00:02:02,000 --> 00:02:04,479
+those systems as traffic and index sizes
+
+46
+00:02:04,479 --> 00:02:06,320
+have grown and so on. I'll talk a little
+
+47
+00:02:06,320 --> 00:02:07,520
+bit about some of the infrastructure
+
+48
+00:02:07,520 --> 00:02:09,520
+software we've built that also underlies
+
+49
+00:02:09,520 --> 00:02:12,720
+a bunch of Google products. uh and then
+
+50
+00:02:12,720 --> 00:02:14,080
+uh the sec the last little bit of the
+
+51
+00:02:14,080 --> 00:02:16,319
+talk I'm going to talk about uh some of
+
+52
+00:02:16,319 --> 00:02:17,920
+the techniques that we've developed to
+
+53
+00:02:17,920 --> 00:02:19,680
+de to build high performance and
+
+54
+00:02:19,680 --> 00:02:21,440
+reliable systems that have kind of
+
+55
+00:02:21,440 --> 00:02:23,040
+cropped up in the process of building
+
+56
+00:02:23,040 --> 00:02:24,720
+some of these systems and sort of
+
+57
+00:02:24,720 --> 00:02:26,800
+general patterns that seem useful uh
+
+58
+00:02:26,800 --> 00:02:28,319
+across a wide variety of kinds of
+
+59
+00:02:28,319 --> 00:02:30,560
+systems. Uh this is joint work with a
+
+60
+00:02:30,560 --> 00:02:32,720
+huge number of people at Google. Um I've
+
+61
+00:02:32,720 --> 00:02:34,400
+worked on all the systems I'm describing
+
+62
+00:02:34,400 --> 00:02:36,239
+but there were many many people involved
+
+63
+00:02:36,239 --> 00:02:38,360
+and I always appreciate my my
+
+64
+00:02:38,360 --> 00:02:41,400
+colleagues. Um
+
+65
+00:02:41,400 --> 00:02:44,000
+so when I started working on web search
+
+66
+00:02:44,000 --> 00:02:47,280
+in 1999 at Google uh these are some
+
+67
+00:02:47,280 --> 00:02:50,400
+metrics that uh I think you can use to
+
+68
+00:02:50,400 --> 00:02:52,640
+uh evaluate different dimensions of a
+
+69
+00:02:52,640 --> 00:02:54,000
+retrieval system. One is how many
+
+70
+00:02:54,000 --> 00:02:56,800
+documents you're indexing and that scale
+
+71
+00:02:56,800 --> 00:02:58,560
+has increased by about a factor of a
+
+72
+00:02:58,560 --> 00:03:01,440
+thousand from 1999 to today. Uh the
+
+73
+00:03:01,440 --> 00:03:04,000
+second thing that is another important
+
+74
+00:03:04,000 --> 00:03:06,000
+dimension is how many queries you have
+
+75
+00:03:06,000 --> 00:03:07,680
+to handle on a given day and that's also
+
+76
+00:03:07,680 --> 00:03:09,599
+grown by a factor of a thousand. I have
+
+77
+00:03:09,599 --> 00:03:11,760
+a quick experiment. How many of you use
+
+78
+00:03:11,760 --> 00:03:15,720
+Google regularly in 1999?
+
+79
+00:03:15,760 --> 00:03:18,200
+Yeah, this may be a biased audience
+
+80
+00:03:18,200 --> 00:03:22,319
+but how about 2002?
+
+81
+00:03:22,319 --> 00:03:23,239
+How about
+
+82
+00:03:23,239 --> 00:03:25,599
+now? Okay. Yeah. Well, so our traffic
+
+83
+00:03:25,599 --> 00:03:27,040
+has grown but I don't see a thousand
+
+84
+00:03:27,040 --> 00:03:29,879
+more hands than I did earlier.
+
+85
+00:03:29,879 --> 00:03:33,159
+Um, another important thing that is
+
+86
+00:03:33,159 --> 00:03:35,599
+uh pretty vital for improving your
+
+87
+00:03:35,599 --> 00:03:37,120
+ranking quality is often you want to
+
+88
+00:03:37,120 --> 00:03:38,879
+keep additional information about around
+
+89
+00:03:38,879 --> 00:03:41,200
+about each document in your index and
+
+90
+00:03:41,200 --> 00:03:43,360
+use that to uh you drive more
+
+91
+00:03:43,360 --> 00:03:44,799
+sophisticated ranking algorithms. And
+
+92
+00:03:44,799 --> 00:03:46,239
+the amount of information we keep in our
+
+93
+00:03:46,239 --> 00:03:48,239
+index today is about three times as much
+
+94
+00:03:48,239 --> 00:03:52,239
+as it was uh then per document. Um, one
+
+95
+00:03:52,239 --> 00:03:53,440
+of the things when I was making this
+
+96
+00:03:53,440 --> 00:03:54,640
+slide that was kind of surprising is
+
+97
+00:03:54,640 --> 00:03:56,480
+that the the metric that's grown the
+
+98
+00:03:56,480 --> 00:03:58,400
+most or improved the most is actually
+
+99
+00:03:58,400 --> 00:04:00,799
+our update latency. In 1999, we were
+
+100
+00:04:00,799 --> 00:04:02,959
+basically updating our index uh once a
+
+101
+00:04:02,959 --> 00:04:04,400
+month if we were lucky and once every
+
+102
+00:04:04,400 --> 00:04:06,000
+couple months if something horrible went
+
+103
+00:04:06,000 --> 00:04:08,879
+wrong. And now we have uh portions of
+
+104
+00:04:08,879 --> 00:04:10,400
+our index we can update within a matter
+
+105
+00:04:10,400 --> 00:04:12,640
+of seconds uh from crawling the page.
+
+106
+00:04:12,640 --> 00:04:14,000
+And so that's a pretty substantial
+
+107
+00:04:14,000 --> 00:04:16,239
+improvement. Uh the other important
+
+108
+00:04:16,239 --> 00:04:18,160
+factor for users is how quickly do you
+
+109
+00:04:18,160 --> 00:04:20,079
+get your responses? uh this is measured
+
+110
+00:04:20,079 --> 00:04:21,840
+at the server side not doesn't include
+
+111
+00:04:21,840 --> 00:04:24,080
+client side network latency but um
+
+112
+00:04:24,080 --> 00:04:25,919
+basically you know we've had about a 5x
+
+113
+00:04:25,919 --> 00:04:28,320
+improvement in there. Um so the
+
+114
+00:04:28,320 --> 00:04:30,080
+difficulty in kind of engineering a
+
+115
+00:04:30,080 --> 00:04:32,320
+retrieval system is in some sense the
+
+116
+00:04:32,320 --> 00:04:33,600
+product of all these things because
+
+117
+00:04:33,600 --> 00:04:35,360
+you're dealing with larger indices.
+
+118
+00:04:35,360 --> 00:04:37,440
+You're trying to handle more queries uh
+
+119
+00:04:37,440 --> 00:04:39,520
+with more information per document and
+
+120
+00:04:39,520 --> 00:04:40,960
+you're trying to update it more often
+
+121
+00:04:40,960 --> 00:04:43,120
+and you're trying to do it faster. Um,
+
+122
+00:04:43,120 --> 00:04:44,720
+now one thing that's really helped us a
+
+123
+00:04:44,720 --> 00:04:47,120
+lot is that we've uh been able to use
+
+124
+00:04:47,120 --> 00:04:50,160
+more machines and faster machines uh
+
+125
+00:04:50,160 --> 00:04:52,320
+since 1999. We've uh upgraded our
+
+126
+00:04:52,320 --> 00:04:54,639
+hardware a bit. Um, and that's given us
+
+127
+00:04:54,639 --> 00:04:56,960
+about a thousandx improvement in sort of
+
+128
+00:04:56,960 --> 00:04:59,240
+computational oomph.
+
+129
+00:04:59,240 --> 00:05:01,440
+Um, the other kind of cool thing about
+
+130
+00:05:01,440 --> 00:05:03,840
+working on search is that uh a lot of
+
+131
+00:05:03,840 --> 00:05:05,440
+the stuff kind of happens behind the
+
+132
+00:05:05,440 --> 00:05:07,199
+scenes and we don't necessarily change
+
+133
+00:05:07,199 --> 00:05:08,960
+the user interface every time we change
+
+134
+00:05:08,960 --> 00:05:10,720
+kind of how the guts of our search
+
+135
+00:05:10,720 --> 00:05:12,880
+system work. And so over the last 11
+
+136
+00:05:12,880 --> 00:05:15,759
+years, we've rolled out about seven very
+
+137
+00:05:15,759 --> 00:05:17,280
+significant revisions to how our search
+
+138
+00:05:17,280 --> 00:05:18,120
+system
+
+139
+00:05:18,120 --> 00:05:20,479
+works. And often these have been rolled
+
+140
+00:05:20,479 --> 00:05:22,639
+out without users really realizing we've
+
+141
+00:05:22,639 --> 00:05:24,639
+made major fundamental changes
+
+142
+00:05:24,639 --> 00:05:26,240
+underneath the covers. Other than
+
+143
+00:05:26,240 --> 00:05:28,160
+perhaps, you know, seeing a larger index
+
+144
+00:05:28,160 --> 00:05:31,320
+or responses uh faster, things like
+
+145
+00:05:31,320 --> 00:05:34,120
+that, the UI kind of looks the
+
+146
+00:05:34,120 --> 00:05:37,680
+same. Uh okay, so I will start at the
+
+147
+00:05:37,680 --> 00:05:39,240
+beginning.
+
+148
+00:05:39,240 --> 00:05:42,160
+Uh so as you obviously know Larry and
+
+149
+00:05:42,160 --> 00:05:44,160
+Sergey were grad students here and were
+
+150
+00:05:44,160 --> 00:05:46,400
+doing research on how to build sort of
+
+151
+00:05:46,400 --> 00:05:49,199
+uh search engines for web uh pages and
+
+152
+00:05:49,199 --> 00:05:51,120
+using the link structure of the web in
+
+153
+00:05:51,120 --> 00:05:52,720
+order to do interesting ranking
+
+154
+00:05:52,720 --> 00:05:54,720
+experiments. Uh, apparently their
+
+155
+00:05:54,720 --> 00:05:56,160
+advisers were very mean and would not
+
+156
+00:05:56,160 --> 00:05:58,400
+buy them enough computers. And so they
+
+157
+00:05:58,400 --> 00:06:01,039
+apparently survived by um going down to
+
+158
+00:06:01,039 --> 00:06:03,280
+the loading dock and uh volunteering to
+
+159
+00:06:03,280 --> 00:06:05,199
+set up other other research groups
+
+160
+00:06:05,199 --> 00:06:06,720
+machines and then living off the float
+
+161
+00:06:06,720 --> 00:06:07,759
+for a while while they would actually
+
+162
+00:06:07,759 --> 00:06:09,600
+use the machines for a little while. Uh,
+
+163
+00:06:09,600 --> 00:06:11,919
+one problem with this approach is um you
+
+164
+00:06:11,919 --> 00:06:13,520
+end up with kind of a heterogeneous mix
+
+165
+00:06:13,520 --> 00:06:15,759
+of suns and IBMs and all kinds of crazy
+
+166
+00:06:15,759 --> 00:06:18,400
+things um rather than a nice homogeneous
+
+167
+00:06:18,400 --> 00:06:20,080
+cluster which you might prefer from a
+
+168
+00:06:20,080 --> 00:06:22,960
+software standpoint. Um but the research
+
+169
+00:06:22,960 --> 00:06:24,960
+project essentially uh looked like this.
+
+170
+00:06:24,960 --> 00:06:27,440
+You have a system that takes in a query
+
+171
+00:06:27,440 --> 00:06:29,360
+uh received by a front-end web server.
+
+172
+00:06:29,360 --> 00:06:31,360
+Uh the index is actually divided into a
+
+173
+00:06:31,360 --> 00:06:33,120
+bunch of partitions by document. So some
+
+174
+00:06:33,120 --> 00:06:35,360
+of each of these partitions has some of
+
+175
+00:06:35,360 --> 00:06:37,520
+the documents across the whole system.
+
+176
+00:06:37,520 --> 00:06:39,840
+Uh you send a request to the index
+
+177
+00:06:39,840 --> 00:06:42,400
+serving system to each partition. It
+
+178
+00:06:42,400 --> 00:06:44,319
+computes the best results for its subset
+
+179
+00:06:44,319 --> 00:06:46,720
+of the documents and sends results back.
+
+180
+00:06:46,720 --> 00:06:50,160
+And the doc servers are used to uh
+
+181
+00:06:50,160 --> 00:06:51,840
+generate the actual title and snippets
+
+182
+00:06:51,840 --> 00:06:53,199
+you're going to show once you've decided
+
+183
+00:06:53,199 --> 00:06:55,360
+which of the documents that you uh
+
+184
+00:06:55,360 --> 00:06:57,520
+actually want to put on a results page.
+
+185
+00:06:57,520 --> 00:07:00,479
+Um so the basic principles of a system
+
+186
+00:07:00,479 --> 00:07:03,199
+designed like this uh given a query each
+
+187
+00:07:03,199 --> 00:07:05,919
+index server can return you a doc ID
+
+188
+00:07:05,919 --> 00:07:07,599
+which is just a numeric identifier for a
+
+189
+00:07:07,599 --> 00:07:10,720
+document and score for that document and
+
+190
+00:07:10,720 --> 00:07:14,160
+gives you a bunch of those pairs. Um and
+
+191
+00:07:14,160 --> 00:07:16,160
+the cost of the index serving portion of
+
+192
+00:07:16,160 --> 00:07:17,759
+the system is essentially order number
+
+193
+00:07:17,759 --> 00:07:19,360
+of queries times the number of documents
+
+194
+00:07:19,360 --> 00:07:21,919
+in the index that you're searching. Uh
+
+195
+00:07:21,919 --> 00:07:26,000
+on the doc server side the the goal is
+
+196
+00:07:26,000 --> 00:07:27,759
+given a doc ID and a query you want to
+
+197
+00:07:27,759 --> 00:07:30,240
+generate a title and a snippet. One of
+
+198
+00:07:30,240 --> 00:07:31,919
+the early things Google did that was
+
+199
+00:07:31,919 --> 00:07:33,120
+different from search engines at the
+
+200
+00:07:33,120 --> 00:07:35,440
+time other search engines at the time is
+
+201
+00:07:35,440 --> 00:07:37,440
+that the snippet was query dependent. So
+
+202
+00:07:37,440 --> 00:07:39,039
+given the search results, it would
+
+203
+00:07:39,039 --> 00:07:41,199
+actually use the words in the query to
+
+204
+00:07:41,199 --> 00:07:43,680
+decide what the summary of the document
+
+205
+00:07:43,680 --> 00:07:45,039
+uh that they would show as opposed to
+
+206
+00:07:45,039 --> 00:07:46,880
+just showing the first 30 words of the
+
+207
+00:07:46,880 --> 00:07:48,479
+document or something. That actually is
+
+208
+00:07:48,479 --> 00:07:51,440
+a really important innovation. Um but it
+
+209
+00:07:51,440 --> 00:07:55,120
+does mean that uh the snippet is query
+
+210
+00:07:55,120 --> 00:07:56,400
+dependent. So you can't sort of premp
+
+211
+00:07:56,400 --> 00:07:57,759
+compute what are the snippets you want
+
+212
+00:07:57,759 --> 00:07:59,120
+to show for every document. You have to
+
+213
+00:07:59,120 --> 00:08:01,520
+do it for every doc ID document
+
+214
+00:08:01,520 --> 00:08:04,280
+crossquery pair.
+
+215
+00:08:04,280 --> 00:08:07,919
+Um, and the cost of the doc servers is
+
+216
+00:08:07,919 --> 00:08:09,599
+really just order number of queries
+
+217
+00:08:09,599 --> 00:08:10,960
+because for every query you're just
+
+218
+00:08:10,960 --> 00:08:12,639
+going to show up to 10 results or 20
+
+219
+00:08:12,639 --> 00:08:16,000
+results or something. And so from a
+
+220
+00:08:16,000 --> 00:08:17,599
+performance standpoint in a search
+
+221
+00:08:17,599 --> 00:08:20,000
+engine, the cost is dominated by the
+
+222
+00:08:20,000 --> 00:08:22,000
+index serving portion. The doc serving
+
+223
+00:08:22,000 --> 00:08:23,599
+portion really doesn't matter at all,
+
+224
+00:08:23,599 --> 00:08:25,039
+which is why you won't hear me talk
+
+225
+00:08:25,039 --> 00:08:27,240
+about it too
+
+226
+00:08:27,240 --> 00:08:30,240
+much. Okay, so now that Google was a
+
+227
+00:08:30,240 --> 00:08:31,680
+real company, we decided we should build
+
+228
+00:08:31,680 --> 00:08:33,599
+our own hardware. and we were going to
+
+229
+00:08:33,599 --> 00:08:36,479
+live off the commodity hardware curve uh
+
+230
+00:08:36,479 --> 00:08:38,640
+that was driving you know a lot of the
+
+231
+00:08:38,640 --> 00:08:42,080
+um you know uh plummeting prices for
+
+232
+00:08:42,080 --> 00:08:44,320
+desktop computers. So we actually
+
+233
+00:08:44,320 --> 00:08:46,399
+decided that we would build our own
+
+234
+00:08:46,399 --> 00:08:48,000
+hardware from these commodity
+
+235
+00:08:48,000 --> 00:08:50,160
+components. Uh the the commodity
+
+236
+00:08:50,160 --> 00:08:51,680
+components were great because they were
+
+237
+00:08:51,680 --> 00:08:55,519
+really low price uh for what you got.
+
+238
+00:08:55,519 --> 00:08:57,279
+They didn't have a lot of fancy sort of
+
+239
+00:08:57,279 --> 00:08:59,200
+server level features that you might see
+
+240
+00:08:59,200 --> 00:09:00,880
+in higherend machines, but they were
+
+241
+00:09:00,880 --> 00:09:04,640
+pretty cheap. Uh so we actually bought
+
+242
+00:09:04,640 --> 00:09:06,800
+components, assembled them ourselves and
+
+243
+00:09:06,800 --> 00:09:09,120
+this was our first attempt uh before we
+
+244
+00:09:09,120 --> 00:09:12,640
+hired mechanical engineers. Uh
+
+245
+00:09:12,640 --> 00:09:14,560
+um they're affectionately known as
+
+246
+00:09:14,560 --> 00:09:17,680
+corkboards because uh we actually have
+
+247
+00:09:17,680 --> 00:09:20,480
+trays here. Uh there are several lessons
+
+248
+00:09:20,480 --> 00:09:23,040
+from this particular design. One is each
+
+249
+00:09:23,040 --> 00:09:24,800
+tray had four computers on it and they
+
+250
+00:09:24,800 --> 00:09:27,519
+all shared a power supply uh to save
+
+251
+00:09:27,519 --> 00:09:29,680
+some little bit of money. Uh but it kind
+
+252
+00:09:29,680 --> 00:09:31,680
+of induces additional failure modes that
+
+253
+00:09:31,680 --> 00:09:32,880
+you really don't like when the power
+
+254
+00:09:32,880 --> 00:09:35,360
+supply fails. Um it had four reset
+
+255
+00:09:35,360 --> 00:09:37,519
+switches for the so you can an operator
+
+256
+00:09:37,519 --> 00:09:39,480
+could reset the each individual
+
+257
+00:09:39,480 --> 00:09:42,320
+computer. Um and it had a thin layer of
+
+258
+00:09:42,320 --> 00:09:43,920
+cork to insulate the motherboards from
+
+259
+00:09:43,920 --> 00:09:46,680
+the metal tray that uh they were sitting
+
+260
+00:09:46,680 --> 00:09:51,600
+on. So the system in 1999 looked pretty
+
+261
+00:09:51,600 --> 00:09:53,440
+similar to the original research project
+
+262
+00:09:53,440 --> 00:09:55,440
+except it had grown a bit. Uh actually
+
+263
+00:09:55,440 --> 00:09:57,040
+the first thing I worked on when I
+
+264
+00:09:57,040 --> 00:09:58,240
+showed up at Google is they said we need
+
+265
+00:09:58,240 --> 00:10:00,480
+an ad system. So I said okay let's write
+
+266
+00:10:00,480 --> 00:10:02,160
+an ad system. So uh I'm not going to
+
+267
+00:10:02,160 --> 00:10:03,920
+talk much about it in the in the rest of
+
+268
+00:10:03,920 --> 00:10:05,040
+the talk but there's all kinds of
+
+269
+00:10:05,040 --> 00:10:06,959
+interesting features in the ad system.
+
+270
+00:10:06,959 --> 00:10:09,279
+You can view the advertising system as
+
+271
+00:10:09,279 --> 00:10:11,120
+really another form of information
+
+272
+00:10:11,120 --> 00:10:12,560
+retrieval with some additional kinds of
+
+273
+00:10:12,560 --> 00:10:14,560
+constraints like uh budgets for
+
+274
+00:10:14,560 --> 00:10:17,440
+advertisers and um cost perclick metrics
+
+275
+00:10:17,440 --> 00:10:19,200
+and so on. But I'm not going to really
+
+276
+00:10:19,200 --> 00:10:21,240
+dwell on it in this
+
+277
+00:10:21,240 --> 00:10:25,600
+talk. Uh, and in order to add more
+
+278
+00:10:25,600 --> 00:10:27,440
+search capacity in a system, you
+
+279
+00:10:27,440 --> 00:10:29,360
+essentially take the index data and you
+
+280
+00:10:29,360 --> 00:10:31,200
+replicate it so that you have a whole
+
+281
+00:10:31,200 --> 00:10:32,640
+bunch of machines that can deal with
+
+282
+00:10:32,640 --> 00:10:34,240
+index shard zero and a whole bunch of
+
+283
+00:10:34,240 --> 00:10:35,680
+machines that can deal with index shard
+
+284
+00:10:35,680 --> 00:10:38,160
+one and you send the request. You pick
+
+285
+00:10:38,160 --> 00:10:40,880
+one replica.
+
+286
+00:10:40,880 --> 00:10:43,040
+Um,
+
+287
+00:10:43,040 --> 00:10:47,720
+you got the light. Did I?
+
+288
+00:10:49,200 --> 00:10:51,399
+Thank you.
+
+289
+00:10:51,399 --> 00:10:54,560
+Um, so, uh, you pick one of the replicas
+
+290
+00:10:54,560 --> 00:10:56,240
+for each shard and you send the request
+
+291
+00:10:56,240 --> 00:10:58,800
+there. Uh, the other thing we added, uh,
+
+292
+00:10:58,800 --> 00:11:01,040
+obviously was cache servers. This is a
+
+293
+00:11:01,040 --> 00:11:03,040
+sort of a no-braining no-brainer thing
+
+294
+00:11:03,040 --> 00:11:06,800
+to do. Um, so caching in in web search
+
+295
+00:11:06,800 --> 00:11:10,079
+is, uh, a very useful thing to do. Uh we
+
+296
+00:11:10,079 --> 00:11:12,640
+actually cache both the results of index
+
+297
+00:11:12,640 --> 00:11:16,160
+results and doc requests. Um hit rates
+
+298
+00:11:16,160 --> 00:11:19,120
+you typically see are maybe 30 to 60%
+
+299
+00:11:19,120 --> 00:11:20,560
+depending a lot on a lot of different
+
+300
+00:11:20,560 --> 00:11:23,200
+factors. One is how often you flush the
+
+301
+00:11:23,200 --> 00:11:25,120
+cache or update the index and have to
+
+302
+00:11:25,120 --> 00:11:27,680
+invalidate the cache. Um the other is
+
+303
+00:11:27,680 --> 00:11:29,519
+kind of the mix of query traffic. You
+
+304
+00:11:29,519 --> 00:11:31,279
+know if it's a data center in Europe,
+
+305
+00:11:31,279 --> 00:11:34,000
+it'll see a wider variety of languages.
+
+306
+00:11:34,000 --> 00:11:35,760
+And so that will mean you'll typically
+
+307
+00:11:35,760 --> 00:11:37,920
+get fewer cache hits than a data center
+
+308
+00:11:37,920 --> 00:11:39,760
+in the US where you see mo more English
+
+309
+00:11:39,760 --> 00:11:41,160
+queries and fewer other language
+
+310
+00:11:41,160 --> 00:11:42,839
+queries.
+
+311
+00:11:42,839 --> 00:11:45,360
+Um how much you personalize the search
+
+312
+00:11:45,360 --> 00:11:47,040
+results and how that affects what you
+
+313
+00:11:47,040 --> 00:11:49,079
+can cache.
+
+314
+00:11:49,079 --> 00:11:51,839
+Um so the main benefits of the caching
+
+315
+00:11:51,839 --> 00:11:54,720
+system are obviously performance because
+
+316
+00:11:54,720 --> 00:11:57,600
+a few machines dedicated to caching uh
+
+317
+00:11:57,600 --> 00:12:00,079
+maintaining a cache on disk do the work
+
+318
+00:12:00,079 --> 00:12:02,480
+that hundreds or thousands of machines
+
+319
+00:12:02,480 --> 00:12:04,640
+in your backend systems are actually
+
+320
+00:12:04,640 --> 00:12:07,279
+trying to do. So a few machines do 50%
+
+321
+00:12:07,279 --> 00:12:08,720
+of your work and then the other thousand
+
+322
+00:12:08,720 --> 00:12:12,079
+do the other 50%. Um you also get much
+
+323
+00:12:12,079 --> 00:12:13,920
+lower query latency. So if you get cache
+
+324
+00:12:13,920 --> 00:12:15,360
+hits, you just basically have to do one
+
+325
+00:12:15,360 --> 00:12:17,120
+disc seek to read the data in the cache
+
+326
+00:12:17,120 --> 00:12:18,720
+and you return to the users. You don't
+
+327
+00:12:18,720 --> 00:12:22,240
+have to do any of this distributed uh um
+
+328
+00:12:22,240 --> 00:12:24,959
+u distribution of RPCs to to shard and
+
+329
+00:12:24,959 --> 00:12:26,959
+so on. Uh and also the queries that hit
+
+330
+00:12:26,959 --> 00:12:29,200
+in the cache tend to be both popular
+
+331
+00:12:29,200 --> 00:12:30,720
+because obviously they hit in the cache,
+
+332
+00:12:30,720 --> 00:12:32,000
+someone else has already issued this
+
+333
+00:12:32,000 --> 00:12:34,480
+query and expensive. you know, they tend
+
+334
+00:12:34,480 --> 00:12:36,560
+to be shorter queries, single word
+
+335
+00:12:36,560 --> 00:12:37,839
+queries that tend to have a lot of
+
+336
+00:12:37,839 --> 00:12:40,639
+results and you end up having uh lots of
+
+337
+00:12:40,639 --> 00:12:42,560
+documents that get retrieved for these
+
+338
+00:12:42,560 --> 00:12:44,880
+queries and lots of documents to score.
+
+339
+00:12:44,880 --> 00:12:46,880
+Um, one of the things to be aware of is
+
+340
+00:12:46,880 --> 00:12:49,200
+that there's a big latency spike and a
+
+341
+00:12:49,200 --> 00:12:50,800
+big capacity drop when you flush the
+
+342
+00:12:50,800 --> 00:12:52,800
+cache or you update the index. So we
+
+343
+00:12:52,800 --> 00:12:57,440
+also had to carefully stage when we uh
+
+344
+00:12:57,440 --> 00:13:00,079
+would roll out a new index uh when we
+
+345
+00:13:00,079 --> 00:13:02,639
+did it once a month um to make sure we
+
+346
+00:13:02,639 --> 00:13:04,480
+didn't do it at peak traffic times and
+
+347
+00:13:04,480 --> 00:13:07,639
+so on.
+
+348
+00:13:08,480 --> 00:13:10,480
+So uh I'm not going to talk too much
+
+349
+00:13:10,480 --> 00:13:13,839
+about our indexing system uh except uh
+
+350
+00:13:13,839 --> 00:13:15,680
+maybe in a little bit in the later
+
+351
+00:13:15,680 --> 00:13:17,240
+versions of it but in
+
+352
+00:13:17,240 --> 00:13:20,800
+1988 98 and 99 it was basically a simple
+
+353
+00:13:20,800 --> 00:13:23,360
+batch indexing system. It didn't the
+
+354
+00:13:23,360 --> 00:13:24,959
+initial versions didn't really even have
+
+355
+00:13:24,959 --> 00:13:26,480
+checkpointing. So you just kind of try
+
+356
+00:13:26,480 --> 00:13:28,240
+to take a whole bunch of raw documents
+
+357
+00:13:28,240 --> 00:13:31,360
+on disk uh take all the words from them
+
+358
+00:13:31,360 --> 00:13:34,399
+sort them and invert them and um you
+
+359
+00:13:34,399 --> 00:13:36,720
+would essentially then end up with data
+
+360
+00:13:36,720 --> 00:13:38,160
+structures that you could use to serve
+
+361
+00:13:38,160 --> 00:13:41,839
+the index shards. Uh we didn't actually
+
+362
+00:13:41,839 --> 00:13:43,760
+have check summing of the raw data and
+
+363
+00:13:43,760 --> 00:13:45,600
+the machines we bought at that time
+
+364
+00:13:45,600 --> 00:13:47,519
+consumer class machines typically didn't
+
+365
+00:13:47,519 --> 00:13:49,920
+have not only didn't they have ECC they
+
+366
+00:13:49,920 --> 00:13:52,639
+didn't even have par in their memory.
+
+367
+00:13:52,639 --> 00:13:55,200
+Um, so a rather frustrating thing when
+
+368
+00:13:55,200 --> 00:13:56,399
+you're sorting a terabyte of data
+
+369
+00:13:56,399 --> 00:13:57,839
+without any parody is that it ends up
+
+370
+00:13:57,839 --> 00:13:59,000
+mostly
+
+371
+00:13:59,000 --> 00:14:01,760
+sorted. Uh, and if you try it again, it
+
+372
+00:14:01,760 --> 00:14:03,600
+ends up mostly sorted a slightly
+
+373
+00:14:03,600 --> 00:14:06,959
+different way. Um, so it's especially
+
+374
+00:14:06,959 --> 00:14:09,120
+bad for merge sorts because you you flip
+
+375
+00:14:09,120 --> 00:14:10,480
+a bit and then all of a sudden you
+
+376
+00:14:10,480 --> 00:14:12,880
+ignore like all the data downstream of
+
+377
+00:14:12,880 --> 00:14:16,000
+that particular um, input file you're
+
+378
+00:14:16,000 --> 00:14:17,600
+merging.
+
+379
+00:14:17,600 --> 00:14:20,639
+Uh so a colleague of mine likened to the
+
+380
+00:14:20,639 --> 00:14:23,720
+this to programming with adversarial
+
+381
+00:14:23,720 --> 00:14:26,880
+memory and uh so we developed one of the
+
+382
+00:14:26,880 --> 00:14:29,760
+early kind of modules we developed was a
+
+383
+00:14:29,760 --> 00:14:32,079
+file abstraction for design for small
+
+384
+00:14:32,079 --> 00:14:33,600
+records that actually appended little
+
+385
+00:14:33,600 --> 00:14:35,839
+check sums and could recynchronize with
+
+386
+00:14:35,839 --> 00:14:38,399
+recynchronization patterns um when it
+
+387
+00:14:38,399 --> 00:14:41,120
+detected corruption. Uh this is still in
+
+388
+00:14:41,120 --> 00:14:43,680
+use today for a variety of things and
+
+389
+00:14:43,680 --> 00:14:47,760
+it's pretty useful. Um, so as we got uh
+
+390
+00:14:47,760 --> 00:14:50,639
+more mature, we kind of got more
+
+391
+00:14:50,639 --> 00:14:53,920
+comfortable with our uh computer design,
+
+392
+00:14:53,920 --> 00:14:56,880
+we ended up uh building computers with
+
+393
+00:14:56,880 --> 00:14:58,720
+cases and all the connections on the
+
+394
+00:14:58,720 --> 00:15:01,199
+front, which was a good idea. Um, so
+
+395
+00:15:01,199 --> 00:15:04,240
+basically this is kind of a design uh
+
+396
+00:15:04,240 --> 00:15:06,639
+where we still had pretty dense uh
+
+397
+00:15:06,639 --> 00:15:08,560
+computational power per rack. So we
+
+398
+00:15:08,560 --> 00:15:11,120
+actually were much denser than any other
+
+399
+00:15:11,120 --> 00:15:13,920
+sort of data center user at that time.
+
+400
+00:15:13,920 --> 00:15:16,959
+uh we had a single uh power cord and a
+
+401
+00:15:16,959 --> 00:15:19,040
+single network connection per machine.
+
+402
+00:15:19,040 --> 00:15:21,839
+That's all you had to plug in. Um and at
+
+403
+00:15:21,839 --> 00:15:23,199
+the time we were not running our own
+
+404
+00:15:23,199 --> 00:15:25,680
+data centers. We were in hosting centers
+
+405
+00:15:25,680 --> 00:15:27,680
+that uh charged us by the square foot
+
+406
+00:15:27,680 --> 00:15:31,920
+and not any other factors. So um which
+
+407
+00:15:31,920 --> 00:15:33,360
+was kind of a curious business model,
+
+408
+00:15:33,360 --> 00:15:36,079
+but what do we know? Uh so our our
+
+409
+00:15:36,079 --> 00:15:37,839
+incentives were to pack as many machines
+
+410
+00:15:37,839 --> 00:15:39,440
+as we possibly could into these square
+
+411
+00:15:39,440 --> 00:15:41,920
+feet. And uh we often had to help them a
+
+412
+00:15:41,920 --> 00:15:43,639
+little bit with some
+
+413
+00:15:43,639 --> 00:15:46,639
+cooling. Um as a consequence, we
+
+414
+00:15:46,639 --> 00:15:48,079
+actually got pretty good at moving out
+
+415
+00:15:48,079 --> 00:15:51,120
+of bankrupt uh service providers and
+
+416
+00:15:51,120 --> 00:15:53,839
+into other ones. Uh you know, you can
+
+417
+00:15:53,839 --> 00:15:56,240
+get pretty efficient at it. You can have
+
+418
+00:15:56,240 --> 00:15:57,680
+the racks all ready to go. You just
+
+419
+00:15:57,680 --> 00:15:59,680
+wheel them in and then you just uh kind
+
+420
+00:15:59,680 --> 00:16:01,600
+of cable together the top of rack
+
+421
+00:16:01,600 --> 00:16:05,560
+switches and away you go.
+
+422
+00:16:05,560 --> 00:16:07,560
+Um
+
+423
+00:16:07,560 --> 00:16:09,959
+so one of
+
+424
+00:16:09,959 --> 00:16:12,800
+the important things in this period of
+
+425
+00:16:12,800 --> 00:16:15,839
+99 kind of to 2001 is we were really
+
+426
+00:16:15,839 --> 00:16:18,240
+growing two of those dimensions at the
+
+427
+00:16:18,240 --> 00:16:21,199
+same time. Uh the index grew by a factor
+
+428
+00:16:21,199 --> 00:16:23,680
+of 20 or so over that period. At the
+
+429
+00:16:23,680 --> 00:16:26,000
+same time we were getting kind of 20 15
+
+430
+00:16:26,000 --> 00:16:29,360
+20% uh traffic increases per month and
+
+431
+00:16:29,360 --> 00:16:31,519
+signing uh big deals. So we signed a
+
+432
+00:16:31,519 --> 00:16:33,279
+deal with Yahoo to provide their search
+
+433
+00:16:33,279 --> 00:16:35,759
+service in July 2000 and basically our
+
+434
+00:16:35,759 --> 00:16:37,839
+traffic doubled overnight as a result of
+
+435
+00:16:37,839 --> 00:16:39,759
+that deal. So you know July 5th or
+
+436
+00:16:39,759 --> 00:16:41,839
+whatever it was we turn on the spigot
+
+437
+00:16:41,839 --> 00:16:43,519
+and now we have to handle twice as much
+
+438
+00:16:43,519 --> 00:16:46,320
+traffic. Um so we did a lot of work on
+
+439
+00:16:46,320 --> 00:16:48,160
+performance of of the index serving
+
+440
+00:16:48,160 --> 00:16:50,240
+system. We were deploying more machines
+
+441
+00:16:50,240 --> 00:16:53,120
+kind of as fast as we could but it uh
+
+442
+00:16:53,120 --> 00:16:54,720
+was still pretty challenging and you
+
+443
+00:16:54,720 --> 00:16:56,320
+couldn't really deploy we couldn't
+
+444
+00:16:56,320 --> 00:16:58,079
+operationally deploy them as fast as we
+
+445
+00:16:58,079 --> 00:17:00,000
+could. So we basically needed to come up
+
+446
+00:17:00,000 --> 00:17:01,680
+with lots of software improvements over
+
+447
+00:17:01,680 --> 00:17:04,480
+that period um as we kind of so we would
+
+448
+00:17:04,480 --> 00:17:05,839
+kind of roll out a new index then we
+
+449
+00:17:05,839 --> 00:17:07,039
+work on software improvements for a
+
+450
+00:17:07,039 --> 00:17:09,280
+while uh roll out the new index with
+
+451
+00:17:09,280 --> 00:17:11,520
+some new s server software that was
+
+452
+00:17:11,520 --> 00:17:15,240
+hopefully uh higher performance so on um
+
+453
+00:17:15,240 --> 00:17:18,640
+so over this period this is kind of the
+
+454
+00:17:18,640 --> 00:17:20,319
+way things went. We we wanted to
+
+455
+00:17:20,319 --> 00:17:21,760
+increase our index size because we
+
+456
+00:17:21,760 --> 00:17:24,079
+believed that index size was a very
+
+457
+00:17:24,079 --> 00:17:25,360
+important way of increasing search
+
+458
+00:17:25,360 --> 00:17:27,520
+quality. Basically, you want to be the
+
+459
+00:17:27,520 --> 00:17:29,280
+place where if you do a search and
+
+460
+00:17:29,280 --> 00:17:30,880
+there's a page on the web, you find that
+
+461
+00:17:30,880 --> 00:17:32,880
+page. And in order to do that, you have
+
+462
+00:17:32,880 --> 00:17:34,960
+to have a very large index. So, we're
+
+463
+00:17:34,960 --> 00:17:38,360
+constantly um increasing the size of the
+
+464
+00:17:38,360 --> 00:17:40,640
+index. When you increase the size of the
+
+465
+00:17:40,640 --> 00:17:42,320
+index, you have to keep partitioning it
+
+466
+00:17:42,320 --> 00:17:44,320
+more finely in order to keep response
+
+467
+00:17:44,320 --> 00:17:46,000
+times within a reasonable rate. If you
+
+468
+00:17:46,000 --> 00:17:48,080
+tried to have like one or two index
+
+469
+00:17:48,080 --> 00:17:50,000
+partitions, your latency would be too
+
+470
+00:17:50,000 --> 00:17:51,520
+high. So, essentially, as you're
+
+471
+00:17:51,520 --> 00:17:53,520
+increasing the index size, you're adding
+
+472
+00:17:53,520 --> 00:17:55,600
+more and more index partitions. And as
+
+473
+00:17:55,600 --> 00:17:56,960
+traffic is growing, you're adding more
+
+474
+00:17:56,960 --> 00:17:57,799
+and more
+
+475
+00:17:57,799 --> 00:18:01,760
+replicas. So there goes more shards,
+
+476
+00:18:01,760 --> 00:18:03,960
+bunch more shards, more
+
+477
+00:18:03,960 --> 00:18:06,120
+replicas, more
+
+478
+00:18:06,120 --> 00:18:09,760
+shards. Now, a rather large problem with
+
+479
+00:18:09,760 --> 00:18:12,799
+sharding the index this way is that you
+
+480
+00:18:12,799 --> 00:18:17,120
+end up um basically on every index shard
+
+481
+00:18:17,120 --> 00:18:18,720
+doing a seek for every term in the
+
+482
+00:18:18,720 --> 00:18:21,840
+query. And so discs are not the most uh
+
+483
+00:18:21,840 --> 00:18:24,640
+highly performant operations one can do.
+
+484
+00:18:24,640 --> 00:18:28,160
+um and so you end up basically being
+
+485
+00:18:28,160 --> 00:18:30,160
+very disseek limited and not really
+
+486
+00:18:30,160 --> 00:18:32,240
+utilizing all the disk bandwidth you you
+
+487
+00:18:32,240 --> 00:18:33,520
+have there. Now there are a lot of
+
+488
+00:18:33,520 --> 00:18:35,840
+tricks you can do. You can build uh
+
+489
+00:18:35,840 --> 00:18:37,520
+other kinds of auxiliary data structures
+
+490
+00:18:37,520 --> 00:18:39,679
+on disk that allow you to kind of get
+
+491
+00:18:39,679 --> 00:18:41,360
+more information per seek by
+
+492
+00:18:41,360 --> 00:18:43,679
+pre-intersecting terms that are commonly
+
+493
+00:18:43,679 --> 00:18:46,799
+appearing in queries. um you can try to
+
+494
+00:18:46,799 --> 00:18:50,720
+uh um compress the index data so you
+
+495
+00:18:50,720 --> 00:18:52,880
+have to read less data from disk which
+
+496
+00:18:52,880 --> 00:18:55,440
+will help you because then uh in the
+
+497
+00:18:55,440 --> 00:18:56,880
+time you're not seeking you have to read
+
+498
+00:18:56,880 --> 00:18:59,600
+less stuff. Um but essentially it
+
+499
+00:18:59,600 --> 00:19:01,880
+becomes more and more
+
+500
+00:19:01,880 --> 00:19:05,600
+problematic. Um now one issue is uh as
+
+501
+00:19:05,600 --> 00:19:08,799
+you try to work on index compression and
+
+502
+00:19:08,799 --> 00:19:11,280
+you add more and more machines you
+
+503
+00:19:11,280 --> 00:19:15,760
+eventually realize that hm you know if I
+
+504
+00:19:15,760 --> 00:19:17,280
+look at all these machines we're using
+
+505
+00:19:17,280 --> 00:19:19,919
+to serve this index I could actually
+
+506
+00:19:19,919 --> 00:19:22,080
+hold one copy of the index in memory
+
+507
+00:19:22,080 --> 00:19:25,360
+across all these machines. Uh so in 2001
+
+508
+00:19:25,360 --> 00:19:27,120
+that's actually what we did is we had a
+
+509
+00:19:27,120 --> 00:19:29,200
+completely in-memory index system and
+
+510
+00:19:29,200 --> 00:19:32,240
+we've had that pretty much ever since uh
+
+511
+00:19:32,240 --> 00:19:37,120
+for all of our uh index servers. Um so
+
+512
+00:19:37,120 --> 00:19:39,240
+this was basically the design we came up
+
+513
+00:19:39,240 --> 00:19:42,160
+with and there's another layer of
+
+514
+00:19:42,160 --> 00:19:43,600
+distribution in there what we call
+
+515
+00:19:43,600 --> 00:19:45,440
+balancers that we're sending the
+
+516
+00:19:45,440 --> 00:19:47,200
+front-end web server talks to each
+
+517
+00:19:47,200 --> 00:19:49,440
+balancer in a shard. The balancer then
+
+518
+00:19:49,440 --> 00:19:50,880
+talks to each machine in the shard
+
+519
+00:19:50,880 --> 00:19:52,400
+because there's now only one replica of
+
+520
+00:19:52,400 --> 00:19:55,120
+any given uh piece of index data. And so
+
+521
+00:19:55,120 --> 00:19:56,480
+it has to talk to all these machines
+
+522
+00:19:56,480 --> 00:20:00,160
+within the shard um and gets results.
+
+523
+00:20:00,160 --> 00:20:01,760
+The balancer kind of combines them and
+
+524
+00:20:01,760 --> 00:20:03,320
+sends them back up to the web
+
+525
+00:20:03,320 --> 00:20:05,679
+server. Uh we still have cache servers
+
+526
+00:20:05,679 --> 00:20:07,280
+and doc servers. Those work pretty much
+
+527
+00:20:07,280 --> 00:20:10,080
+the same way. Now there are a lot of
+
+528
+00:20:10,080 --> 00:20:12,480
+really good things about this. First you
+
+529
+00:20:12,480 --> 00:20:14,160
+get a really big increase in throughput
+
+530
+00:20:14,160 --> 00:20:16,400
+because you're no longer doing discs.
+
+531
+00:20:16,400 --> 00:20:18,240
+you're just reading from inmemory data
+
+532
+00:20:18,240 --> 00:20:20,640
+structures and you also get a very big
+
+533
+00:20:20,640 --> 00:20:23,440
+decrease in query latency because uh
+
+534
+00:20:23,440 --> 00:20:25,600
+you're not waiting for mechanical discs
+
+535
+00:20:25,600 --> 00:20:28,720
+and especially at the tail. So um really
+
+536
+00:20:28,720 --> 00:20:30,640
+expensive queries in a disk based
+
+537
+00:20:30,640 --> 00:20:33,120
+indexing system. Uh this was our kind of
+
+538
+00:20:33,120 --> 00:20:34,799
+canonical example that caused us all
+
+539
+00:20:34,799 --> 00:20:36,799
+kinds of headaches. We were looking
+
+540
+00:20:36,799 --> 00:20:38,240
+through query logs and trying to find
+
+541
+00:20:38,240 --> 00:20:39,760
+what queries were really expensive. And
+
+542
+00:20:39,760 --> 00:20:42,320
+this one uh was just orders of magnitude
+
+543
+00:20:42,320 --> 00:20:44,799
+more than the rest of the queries in the
+
+544
+00:20:44,799 --> 00:20:46,480
+sample of queries we were looking at.
+
+545
+00:20:46,480 --> 00:20:49,840
+Circle of life as a phrase. So uh the
+
+546
+00:20:49,840 --> 00:20:51,679
+problem with this query is all three of
+
+547
+00:20:51,679 --> 00:20:53,360
+these words are actually relatively
+
+548
+00:20:53,360 --> 00:20:56,320
+common. Of is extremely common and they
+
+549
+00:20:56,320 --> 00:20:58,159
+hardly ever occur as a phrase on the
+
+550
+00:20:58,159 --> 00:21:01,520
+web. And that's just the worst thing you
+
+551
+00:21:01,520 --> 00:21:03,520
+can possibly have in a retrieval system
+
+552
+00:21:03,520 --> 00:21:05,039
+because you're essentially streaming
+
+553
+00:21:05,039 --> 00:21:08,080
+through uh all this data for circle and
+
+554
+00:21:08,080 --> 00:21:11,039
+for of and for life looking for one rare
+
+555
+00:21:11,039 --> 00:21:12,799
+document that that has them next to each
+
+556
+00:21:12,799 --> 00:21:15,600
+other in a phrase. Um I think we did
+
+557
+00:21:15,600 --> 00:21:19,080
+like 30 gigabytes of IO for this
+
+558
+00:21:19,080 --> 00:21:20,679
+query.
+
+559
+00:21:20,679 --> 00:21:23,280
+Um and in the member system it's it's
+
+560
+00:21:23,280 --> 00:21:24,880
+very fast because the seks don't really
+
+561
+00:21:24,880 --> 00:21:27,039
+cost you much. you just kind of move to
+
+562
+00:21:27,039 --> 00:21:28,320
+a different position of the posting list
+
+563
+00:21:28,320 --> 00:21:32,320
+in memory and away you go. Um, now when
+
+564
+00:21:32,320 --> 00:21:34,480
+you have the index system in memory,
+
+565
+00:21:34,480 --> 00:21:36,159
+there are two main issues that really
+
+566
+00:21:36,159 --> 00:21:37,840
+kind of bite you as you're first
+
+567
+00:21:37,840 --> 00:21:40,200
+starting to deploy such a system. One is
+
+568
+00:21:40,200 --> 00:21:42,559
+variance. So the query is now going to
+
+569
+00:21:42,559 --> 00:21:44,360
+touch thousands of machines, not just
+
+570
+00:21:44,360 --> 00:21:47,440
+dozens. Um, and so things like
+
+571
+00:21:47,440 --> 00:21:49,280
+randomized crown jobs can cause you
+
+572
+00:21:49,280 --> 00:21:52,720
+trouble. And the reason uh our
+
+573
+00:21:52,720 --> 00:21:54,480
+operations folks had decided that we're
+
+574
+00:21:54,480 --> 00:21:55,840
+going to have crown jobs that run every
+
+575
+00:21:55,840 --> 00:21:57,120
+five minutes on the machine to do
+
+576
+00:21:57,120 --> 00:21:59,280
+various kinds of housekeeping things.
+
+577
+00:21:59,280 --> 00:22:01,039
+And it would be good to randomize those
+
+578
+00:22:01,039 --> 00:22:03,840
+across different machines so that not
+
+579
+00:22:03,840 --> 00:22:06,080
+all the machines were actually running
+
+580
+00:22:06,080 --> 00:22:07,440
+those crown jobs at five minute
+
+581
+00:22:07,440 --> 00:22:09,760
+intervals but were kind of uh spaced out
+
+582
+00:22:09,760 --> 00:22:11,919
+a bit. Uh and it turns out for an
+
+583
+00:22:11,919 --> 00:22:14,960
+in-memory index this is the entirely
+
+584
+00:22:14,960 --> 00:22:16,640
+opposite thing of what you actually
+
+585
+00:22:16,640 --> 00:22:18,640
+want. uh because at any given point if
+
+586
+00:22:18,640 --> 00:22:20,640
+you've randomized things at least one
+
+587
+00:22:20,640 --> 00:22:22,799
+machine is doing this conj job of
+
+588
+00:22:22,799 --> 00:22:25,919
+activity and so has less CPU or is like
+
+589
+00:22:25,919 --> 00:22:27,520
+busy churning its disc or something like
+
+590
+00:22:27,520 --> 00:22:30,480
+that um sending stuff over its network
+
+591
+00:22:30,480 --> 00:22:32,640
+whereas if you were to just fix it at
+
+592
+00:22:32,640 --> 00:22:34,159
+five minute intervals so that everyone
+
+593
+00:22:34,159 --> 00:22:36,640
+had a little hiccup every five minutes
+
+594
+00:22:36,640 --> 00:22:37,919
+that would actually be better because
+
+595
+00:22:37,919 --> 00:22:39,840
+most of the time all the machines would
+
+596
+00:22:39,840 --> 00:22:42,320
+be running uh at full throttle and
+
+597
+00:22:42,320 --> 00:22:44,480
+they'd be a slight hiccup that would
+
+598
+00:22:44,480 --> 00:22:46,000
+affect a relatively small number of
+
+599
+00:22:46,000 --> 00:22:48,320
+queries but not every query um
+
+600
+00:22:48,320 --> 00:22:50,480
+throughout the five minute period. Uh
+
+601
+00:22:50,480 --> 00:22:51,679
+the other big problem you have is
+
+602
+00:22:51,679 --> 00:22:53,440
+availability. So you used to have many
+
+603
+00:22:53,440 --> 00:22:55,760
+replicas in the disk based index system,
+
+604
+00:22:55,760 --> 00:22:59,360
+but now you only have one replica. Um
+
+605
+00:22:59,360 --> 00:23:02,080
+and so one thing that happens is
+
+606
+00:23:02,080 --> 00:23:04,640
+machines do fail periodically. And so
+
+607
+00:23:04,640 --> 00:23:06,960
+you'd like it to be the case that you
+
+608
+00:23:06,960 --> 00:23:09,520
+don't suddenly have CNN.com drop off the
+
+609
+00:23:09,520 --> 00:23:12,080
+face of the world when that happens. So
+
+610
+00:23:12,080 --> 00:23:14,880
+for very important documents uh you can
+
+611
+00:23:14,880 --> 00:23:16,159
+just pick like the top page rank
+
+612
+00:23:16,159 --> 00:23:17,760
+documents and you can just replicate
+
+613
+00:23:17,760 --> 00:23:19,919
+them across multiple different machines
+
+614
+00:23:19,919 --> 00:23:22,480
+so that you don't completely lose those
+
+615
+00:23:22,480 --> 00:23:24,080
+important documents. The other thing
+
+616
+00:23:24,080 --> 00:23:25,440
+that happens is you can have things
+
+617
+00:23:25,440 --> 00:23:27,760
+called queries of death where when you
+
+618
+00:23:27,760 --> 00:23:29,360
+receive the request and you start doing
+
+619
+00:23:29,360 --> 00:23:31,120
+some processing for it there's just some
+
+620
+00:23:31,120 --> 00:23:32,559
+bug in your software that all of a
+
+621
+00:23:32,559 --> 00:23:34,720
+sudden causes the process to abort. you
+
+622
+00:23:34,720 --> 00:23:36,640
+know, at SEG vaults or uh you didn't
+
+623
+00:23:36,640 --> 00:23:39,200
+allocate enough space in some buffer for
+
+624
+00:23:39,200 --> 00:23:41,919
+uh a really long query and you never
+
+625
+00:23:41,919 --> 00:23:44,720
+encountered this before. Um obviously
+
+626
+00:23:44,720 --> 00:23:46,080
+your system gets more and more robust
+
+627
+00:23:46,080 --> 00:23:48,320
+the more of these you you see, but it's
+
+628
+00:23:48,320 --> 00:23:50,360
+never going to be completely
+
+629
+00:23:50,360 --> 00:23:54,880
+prevented. Um and so if you're going to
+
+630
+00:23:54,880 --> 00:23:56,320
+send the same request to a thousand
+
+631
+00:23:56,320 --> 00:23:58,480
+machines and it's a query of death,
+
+632
+00:23:58,480 --> 00:24:00,720
+really really bad things will happen. in
+
+633
+00:24:00,720 --> 00:24:02,640
+particular, they'll all crash and your
+
+634
+00:24:02,640 --> 00:24:04,320
+whole data center kind of goes belly up
+
+635
+00:24:04,320 --> 00:24:07,120
+for many minutes at a time as it
+
+636
+00:24:07,120 --> 00:24:09,440
+recovers. Um, so the solution is you
+
+637
+00:24:09,440 --> 00:24:11,120
+basically can send what we call a canary
+
+638
+00:24:11,120 --> 00:24:14,640
+request first to one machine and if you
+
+639
+00:24:14,640 --> 00:24:16,720
+get a response, excellent. Yes. Then
+
+640
+00:24:16,720 --> 00:24:18,720
+you're free to send it to all of them.
+
+641
+00:24:18,720 --> 00:24:21,919
+Uh, if it fails, well, depending on how
+
+642
+00:24:21,919 --> 00:24:24,240
+how uh ambitious you're feeling, you
+
+643
+00:24:24,240 --> 00:24:26,240
+could say, well, okay, I give up. or you
+
+644
+00:24:26,240 --> 00:24:27,440
+can try another machine because it could
+
+645
+00:24:27,440 --> 00:24:28,880
+have just been a coincidence that the
+
+646
+00:24:28,880 --> 00:24:31,200
+RPC uh was sent to a machine and that
+
+647
+00:24:31,200 --> 00:24:32,799
+machine crashed but not because of that
+
+648
+00:24:32,799 --> 00:24:34,640
+query. If it crashes a second time,
+
+649
+00:24:34,640 --> 00:24:36,000
+you're you're pretty sure this is not
+
+650
+00:24:36,000 --> 00:24:37,279
+going to be a good thing to send to all
+
+651
+00:24:37,279 --> 00:24:39,360
+your backends. And so you can then just
+
+652
+00:24:39,360 --> 00:24:41,440
+reject reject that request. Uh and the
+
+653
+00:24:41,440 --> 00:24:43,120
+nice thing is you then crash only a few
+
+654
+00:24:43,120 --> 00:24:45,559
+servers uh not thousands of
+
+655
+00:24:45,559 --> 00:24:48,080
+them. And you can also it's also a good
+
+656
+00:24:48,080 --> 00:24:49,919
+idea to log what the query was there so
+
+657
+00:24:49,919 --> 00:24:52,240
+that you can then investigate further.
+
+658
+00:24:52,240 --> 00:24:55,279
+Where was your blacklist?
+
+659
+00:24:55,279 --> 00:24:56,559
+Oh, we didn't really have one. I mean,
+
+660
+00:24:56,559 --> 00:24:58,720
+we had a kind of a dynamic one in memory
+
+661
+00:24:58,720 --> 00:25:01,039
+that we would keep in the balancers so
+
+662
+00:25:01,039 --> 00:25:02,799
+that you would only crash a few backends
+
+663
+00:25:02,799 --> 00:25:04,559
+and then if the user hit reload, you
+
+664
+00:25:04,559 --> 00:25:06,000
+like then you'd say, "Okay, I'm going to
+
+665
+00:25:06,000 --> 00:25:07,840
+reject it beforehand." Were people
+
+666
+00:25:07,840 --> 00:25:10,400
+trying to screw you or this is just No,
+
+667
+00:25:10,400 --> 00:25:13,360
+not usually. It's just um you know, some
+
+668
+00:25:13,360 --> 00:25:15,279
+bug and some new release you've rolled
+
+669
+00:25:15,279 --> 00:25:17,360
+out. You're also remember rolling out
+
+670
+00:25:17,360 --> 00:25:19,440
+new releases really fast and you've
+
+671
+00:25:19,440 --> 00:25:21,039
+replayed, you know, all of last month's
+
+672
+00:25:21,039 --> 00:25:23,360
+logs or a large fraction of last month's
+
+673
+00:25:23,360 --> 00:25:25,120
+logs to make sure it doesn't crash, but
+
+674
+00:25:25,120 --> 00:25:26,320
+you're always getting new kinds of
+
+675
+00:25:26,320 --> 00:25:30,600
+queries and things like that. So, um,
+
+676
+00:25:30,600 --> 00:25:33,120
+so we kind of kind of caught our breath
+
+677
+00:25:33,120 --> 00:25:35,600
+a bit and then redesigned things of a
+
+678
+00:25:35,600 --> 00:25:39,080
+fair amount in,
+
+679
+00:25:39,080 --> 00:25:41,919
+uh, 2004.
+
+680
+00:25:41,919 --> 00:25:43,279
+This is kind of the first time we were
+
+681
+00:25:43,279 --> 00:25:46,840
+able to rethink things from
+
+682
+00:25:46,840 --> 00:25:50,880
+scratch, right? Uh and essentially we
+
+683
+00:25:50,880 --> 00:25:52,559
+unified the index servers and doc
+
+684
+00:25:52,559 --> 00:25:56,000
+servers. So we now have uh a multi-level
+
+685
+00:25:56,000 --> 00:25:58,080
+tree for query distributions kind of
+
+686
+00:25:58,080 --> 00:25:59,600
+generalized from what we had before
+
+687
+00:25:59,600 --> 00:26:02,200
+where we had a fixed number of levels.
+
+688
+00:26:02,200 --> 00:26:04,559
+Uh we have the leaf servers that are
+
+689
+00:26:04,559 --> 00:26:06,640
+able to handle both inmemory uh both
+
+690
+00:26:06,640 --> 00:26:09,240
+index and doc requests.
+
+691
+00:26:09,240 --> 00:26:11,679
+Um, we have a thing called a repository
+
+692
+00:26:11,679 --> 00:26:14,240
+manager sitting on the side that deals
+
+693
+00:26:14,240 --> 00:26:17,919
+with um, this index is made up of whole
+
+694
+00:26:17,919 --> 00:26:19,919
+bunch of shards, thousands of shards.
+
+695
+00:26:19,919 --> 00:26:21,840
+And as a new shard becomes available,
+
+696
+00:26:21,840 --> 00:26:23,600
+we'll just switch that one shard. So an
+
+697
+00:26:23,600 --> 00:26:25,679
+index switch is not kind of this big
+
+698
+00:26:25,679 --> 00:26:27,200
+monolithic event. It's now kind of a
+
+699
+00:26:27,200 --> 00:26:28,559
+very gradual process that's happening
+
+700
+00:26:28,559 --> 00:26:30,480
+all the time. And the cache servers
+
+701
+00:26:30,480 --> 00:26:33,200
+cache partial results and then you issue
+
+702
+00:26:33,200 --> 00:26:35,039
+requests for the p pieces of the index
+
+703
+00:26:35,039 --> 00:26:37,120
+that are new since you last had that
+
+704
+00:26:37,120 --> 00:26:39,960
+cache request.
+
+705
+00:26:39,960 --> 00:26:41,559
+Um
+
+706
+00:26:41,559 --> 00:26:44,960
+yeah, so we kind of were able to at that
+
+707
+00:26:44,960 --> 00:26:46,640
+point clean up a lot of the abstractions
+
+708
+00:26:46,640 --> 00:26:49,120
+that had kind of evolved over time. Um
+
+709
+00:26:49,120 --> 00:26:50,480
+one of the things we wanted in this
+
+710
+00:26:50,480 --> 00:26:52,080
+system was the ability to do easy
+
+711
+00:26:52,080 --> 00:26:53,840
+experiments. So when you have a new
+
+712
+00:26:53,840 --> 00:26:56,640
+ranking idea or a new um ranking
+
+713
+00:26:56,640 --> 00:26:58,240
+algorithm you want to try. Often you
+
+714
+00:26:58,240 --> 00:27:01,360
+need need to access some new kind of
+
+715
+00:27:01,360 --> 00:27:04,240
+information that you want to premputee
+
+716
+00:27:04,240 --> 00:27:07,279
+uh for every document in the index. And
+
+717
+00:27:07,279 --> 00:27:08,799
+the old way of doing that was you had to
+
+718
+00:27:08,799 --> 00:27:10,559
+kind of build a test index with the new
+
+719
+00:27:10,559 --> 00:27:12,880
+information baked in. Um, which was a
+
+720
+00:27:12,880 --> 00:27:15,279
+very painful process to build a whole
+
+721
+00:27:15,279 --> 00:27:16,799
+new index just to try out your ranking
+
+722
+00:27:16,799 --> 00:27:19,600
+idea. So we wanted it to be easy to
+
+723
+00:27:19,600 --> 00:27:21,120
+experiment so that you could attach new
+
+724
+00:27:21,120 --> 00:27:23,919
+data to an ex existing index, roll out a
+
+725
+00:27:23,919 --> 00:27:25,600
+new ranking algorithm, try that for a
+
+726
+00:27:25,600 --> 00:27:27,679
+fraction of the traffic. Uh, if things
+
+727
+00:27:27,679 --> 00:27:29,279
+look good, then roll it out to a larger
+
+728
+00:27:29,279 --> 00:27:32,640
+fraction. Um, we also uh wanted it to be
+
+729
+00:27:32,640 --> 00:27:33,760
+higher performance because we were
+
+730
+00:27:33,760 --> 00:27:36,000
+getting more queries all the time. Um,
+
+731
+00:27:36,000 --> 00:27:37,840
+and we'd actually gone a little too far
+
+732
+00:27:37,840 --> 00:27:39,200
+in terms of our index compression
+
+733
+00:27:39,200 --> 00:27:41,760
+schemes and we're using very dense
+
+734
+00:27:41,760 --> 00:27:44,320
+densely encoded bit level encodings
+
+735
+00:27:44,320 --> 00:27:46,240
+because the original scheme was designed
+
+736
+00:27:46,240 --> 00:27:49,679
+for uh things to be on disk. Ironically,
+
+737
+00:27:49,679 --> 00:27:51,520
+the fact that it was so small was what
+
+738
+00:27:51,520 --> 00:27:53,039
+made it actually end up fitting in
+
+739
+00:27:53,039 --> 00:27:56,559
+memory for the first time. But once you
+
+740
+00:27:56,559 --> 00:27:59,279
+uh have a system where you now care a
+
+741
+00:27:59,279 --> 00:28:00,720
+lot about throughput, you actually want
+
+742
+00:28:00,720 --> 00:28:03,120
+to relax how compressed you put things
+
+743
+00:28:03,120 --> 00:28:04,720
+to make it a little faster to decode
+
+744
+00:28:04,720 --> 00:28:06,799
+because now um you're not streaming it
+
+745
+00:28:06,799 --> 00:28:07,919
+off disk where you don't really care
+
+746
+00:28:07,919 --> 00:28:10,000
+about CPU usage because the CPUs are so
+
+747
+00:28:10,000 --> 00:28:11,600
+much faster than disk but you actually
+
+748
+00:28:11,600 --> 00:28:14,279
+care about CPU usage.
+
+749
+00:28:14,279 --> 00:28:16,480
+Um yeah, so this is basically just
+
+750
+00:28:16,480 --> 00:28:18,320
+saying we came up with a new format. So
+
+751
+00:28:18,320 --> 00:28:21,039
+I'm going to skip ahead. Uh the new
+
+752
+00:28:21,039 --> 00:28:23,039
+format we actually have a single flat
+
+753
+00:28:23,039 --> 00:28:24,799
+position space unlike the old format
+
+754
+00:28:24,799 --> 00:28:26,880
+which had a two-level document
+
+755
+00:28:26,880 --> 00:28:29,600
+identifier followed by word position uh
+
+756
+00:28:29,600 --> 00:28:35,520
+within that doc uh document pair. Um and
+
+757
+00:28:35,520 --> 00:28:37,360
+this new format needs to be compact. We
+
+758
+00:28:37,360 --> 00:28:39,200
+can't really afford to have a 32-bit
+
+759
+00:28:39,200 --> 00:28:40,559
+value for every word occurrence in the
+
+760
+00:28:40,559 --> 00:28:41,840
+index. We'd like it to be more compact
+
+761
+00:28:41,840 --> 00:28:43,760
+than that. We want it to be very fast to
+
+762
+00:28:43,760 --> 00:28:46,799
+decode. One of the great things about uh
+
+763
+00:28:46,799 --> 00:28:48,320
+retrieval systems is you get to work on
+
+764
+00:28:48,320 --> 00:28:51,600
+all kinds of uh fun encoding formats. Um
+
+765
+00:28:51,600 --> 00:28:53,640
+so I will take a brief
+
+766
+00:28:53,640 --> 00:28:57,039
+diversion. Uh so given that we wanted to
+
+767
+00:28:57,039 --> 00:28:58,399
+be fast, we know we're not going to be
+
+768
+00:28:58,399 --> 00:29:00,399
+using bit level encoding formats but
+
+769
+00:29:00,399 --> 00:29:02,720
+something bite aligned. Um so a very
+
+770
+00:29:02,720 --> 00:29:04,080
+simple thing you can do when you have
+
+771
+00:29:04,080 --> 00:29:06,440
+want to have variable length integers
+
+772
+00:29:06,440 --> 00:29:09,039
+encoded is to use seven bits out of
+
+773
+00:29:09,039 --> 00:29:11,760
+every bite to encode uh seven bits of
+
+774
+00:29:11,760 --> 00:29:13,600
+the value and then a continuation bit to
+
+775
+00:29:13,600 --> 00:29:16,240
+say are there more bit are there is
+
+776
+00:29:16,240 --> 00:29:17,520
+there another bite that follows this
+
+777
+00:29:17,520 --> 00:29:19,679
+that has another seven bits of data. So
+
+778
+00:29:19,679 --> 00:29:22,159
+numbers between 0 and 127 you can encode
+
+779
+00:29:22,159 --> 00:29:25,120
+with one bite. Uh those uh that need
+
+780
+00:29:25,120 --> 00:29:27,760
+seven more bits take two bytes and so
+
+781
+00:29:27,760 --> 00:29:30,240
+on. uh and then that continuation bit
+
+782
+00:29:30,240 --> 00:29:32,559
+tells you delimmits whether it's part of
+
+783
+00:29:32,559 --> 00:29:35,679
+the previous bytes number encoding or uh
+
+784
+00:29:35,679 --> 00:29:39,200
+as a new number. Um now one problem with
+
+785
+00:29:39,200 --> 00:29:40,640
+this is there's a lot of shifting and
+
+786
+00:29:40,640 --> 00:29:42,320
+masking and looking at continuation bits
+
+787
+00:29:42,320 --> 00:29:46,080
+in order to actually decode the number.
+
+788
+00:29:46,080 --> 00:29:47,600
+So one thing you could do is you can say
+
+789
+00:29:47,600 --> 00:29:50,880
+well maybe I'll just encode a number
+
+790
+00:29:50,880 --> 00:29:53,520
+between zero and three that tells me how
+
+791
+00:29:53,520 --> 00:29:57,679
+many bytes uh the number it the full
+
+792
+00:29:57,679 --> 00:29:59,679
+encoding of the number is and then use
+
+793
+00:29:59,679 --> 00:30:01,120
+the other 30 bits of the number to
+
+794
+00:30:01,120 --> 00:30:02,399
+actually encode the value. So I can
+
+795
+00:30:02,399 --> 00:30:04,080
+limit myself to 30- bit numbers instead
+
+796
+00:30:04,080 --> 00:30:07,120
+of 32 bits steal two bits and then zero
+
+797
+00:30:07,120 --> 00:30:08,880
+means it's a one bite number one means
+
+798
+00:30:08,880 --> 00:30:11,360
+it's a two- bite number and so on. Um
+
+799
+00:30:11,360 --> 00:30:13,279
+and this is actually faster. you have
+
+800
+00:30:13,279 --> 00:30:15,600
+fewer branches and less shifting and
+
+801
+00:30:15,600 --> 00:30:19,760
+masking to uh decode things um if you're
+
+802
+00:30:19,760 --> 00:30:21,240
+willing to limit yourself to 30- bit
+
+803
+00:30:21,240 --> 00:30:23,679
+numbers. Um what we actually have in our
+
+804
+00:30:23,679 --> 00:30:26,080
+index is obviously a whole stream of
+
+805
+00:30:26,080 --> 00:30:28,159
+numbers that we want to encode. And so
+
+806
+00:30:28,159 --> 00:30:30,080
+we can actually afford to do things
+
+807
+00:30:30,080 --> 00:30:31,320
+where
+
+808
+00:30:31,320 --> 00:30:34,159
+uh we can say we want to encode a group
+
+809
+00:30:34,159 --> 00:30:35,760
+of four numbers. That's the task we're
+
+810
+00:30:35,760 --> 00:30:38,320
+going to uh give to ourselves. And what
+
+811
+00:30:38,320 --> 00:30:39,520
+we're essentially going to do is take
+
+812
+00:30:39,520 --> 00:30:42,480
+that two-bit encoding from the second
+
+813
+00:30:42,480 --> 00:30:44,480
+thing on the previous slide and we're
+
+814
+00:30:44,480 --> 00:30:46,080
+going to pull those out into a one bite
+
+815
+00:30:46,080 --> 00:30:48,919
+prefix for this group of four numbers.
+
+816
+00:30:48,919 --> 00:30:51,200
+Um, and so now we have it all packed
+
+817
+00:30:51,200 --> 00:30:53,039
+together as a single bite that has the
+
+818
+00:30:53,039 --> 00:30:56,000
+length information for each of the four
+
+819
+00:30:56,000 --> 00:30:58,000
+numbers in this group. And then the rest
+
+820
+00:30:58,000 --> 00:31:00,600
+of the data will be in
+
+821
+00:31:00,600 --> 00:31:05,919
+uh 1 to 16 uh in the remaining um bytes
+
+822
+00:31:05,919 --> 00:31:07,600
+of the of the group. And so the whole
+
+823
+00:31:07,600 --> 00:31:09,919
+group will be between five and 17 bytes.
+
+824
+00:31:09,919 --> 00:31:11,279
+Then you just kind of encode the numbers
+
+825
+00:31:11,279 --> 00:31:12,760
+that way.
+
+826
+00:31:12,760 --> 00:31:15,840
+Um so one nice thing about this is
+
+827
+00:31:15,840 --> 00:31:17,440
+decoding is pretty fast. You basically
+
+828
+00:31:17,440 --> 00:31:20,240
+load this prefix bite. You can then use
+
+829
+00:31:20,240 --> 00:31:22,399
+that value to look up in a 256 entry
+
+830
+00:31:22,399 --> 00:31:24,399
+table and it tells you exactly where the
+
+831
+00:31:24,399 --> 00:31:27,360
+offsets are in uh the rest of the group
+
+832
+00:31:27,360 --> 00:31:29,279
+about for the numbers and what the masks
+
+833
+00:31:29,279 --> 00:31:32,200
+are that you should use to decode them.
+
+834
+00:31:32,200 --> 00:31:35,120
+Uh and furthermore, you get a lot of
+
+835
+00:31:35,120 --> 00:31:36,720
+instruction level parallelism. Once
+
+836
+00:31:36,720 --> 00:31:38,559
+you've done this lookup, you can
+
+837
+00:31:38,559 --> 00:31:40,080
+essentially decode all four of those
+
+838
+00:31:40,080 --> 00:31:42,399
+numbers in parallel and you don't take
+
+839
+00:31:42,399 --> 00:31:44,320
+any branch mispredicts or or anything
+
+840
+00:31:44,320 --> 00:31:46,720
+really. U it's actually, you know, a
+
+841
+00:31:46,720 --> 00:31:49,360
+factor of two roughly faster than most
+
+842
+00:31:49,360 --> 00:31:51,279
+of these alternatives. So, you know,
+
+843
+00:31:51,279 --> 00:31:52,480
+there's lots of different encoding
+
+844
+00:31:52,480 --> 00:31:57,000
+formats. It's all fun. Uh what's the raw
+
+845
+00:31:57,000 --> 00:32:02,279
+number? the raw number you didn't
+
+846
+00:32:02,399 --> 00:32:03,840
+Oh, it's probably quite a bit faster,
+
+847
+00:32:03,840 --> 00:32:05,519
+but it's kind of a memory trade-off,
+
+848
+00:32:05,519 --> 00:32:07,039
+right? So, if you just we're streaming
+
+849
+00:32:07,039 --> 00:32:08,159
+through memory, you could do it at
+
+850
+00:32:08,159 --> 00:32:09,840
+gigabytes per second, but it would cost
+
+851
+00:32:09,840 --> 00:32:14,279
+you, you know, 3 to 4x in memory
+
+852
+00:32:14,279 --> 00:32:16,039
+probably.
+
+853
+00:32:16,039 --> 00:32:18,559
+Um, so then the system obviously has
+
+854
+00:32:18,559 --> 00:32:20,240
+continued to evolve. One of the major
+
+855
+00:32:20,240 --> 00:32:23,039
+changes we made in 2007 was this notion
+
+856
+00:32:23,039 --> 00:32:24,880
+of universal search. So, previously we
+
+857
+00:32:24,880 --> 00:32:26,320
+would just search web documents when you
+
+858
+00:32:26,320 --> 00:32:28,559
+went to google.com and you'd have to go
+
+859
+00:32:28,559 --> 00:32:30,159
+to these other properties that we
+
+860
+00:32:30,159 --> 00:32:32,440
+developed over time like uh
+
+861
+00:32:32,440 --> 00:32:34,799
+books.google.com and news.goole.com to
+
+862
+00:32:34,799 --> 00:32:37,440
+search these other kinds of corpora. And
+
+863
+00:32:37,440 --> 00:32:39,120
+a problem with that is the user doesn't
+
+864
+00:32:39,120 --> 00:32:41,039
+really know necessarily that these other
+
+865
+00:32:41,039 --> 00:32:43,519
+corpora even exist in some cases or
+
+866
+00:32:43,519 --> 00:32:44,960
+they're certainly not going to take the
+
+867
+00:32:44,960 --> 00:32:46,799
+time to go to each one of these and
+
+868
+00:32:46,799 --> 00:32:48,120
+search
+
+869
+00:32:48,120 --> 00:32:50,240
+um perform their search on all the
+
+870
+00:32:50,240 --> 00:32:51,200
+different properties. So, we'd like to
+
+871
+00:32:51,200 --> 00:32:52,559
+actually search all the information we
+
+872
+00:32:52,559 --> 00:32:54,279
+have when they go to
+
+873
+00:32:54,279 --> 00:32:58,480
+google.com. Uh, and in order to do that,
+
+874
+00:32:58,480 --> 00:33:00,640
+uh, we essentially took all these
+
+875
+00:33:00,640 --> 00:33:02,799
+different properties and said, okay,
+
+876
+00:33:02,799 --> 00:33:04,640
+we're going to search them at full web
+
+877
+00:33:04,640 --> 00:33:05,559
+traffic
+
+878
+00:33:05,559 --> 00:33:08,080
+levels. And we have actually an indexing
+
+879
+00:33:08,080 --> 00:33:09,919
+service that sits underneath it that is
+
+880
+00:33:09,919 --> 00:33:12,159
+able to roll out new index updates to
+
+881
+00:33:12,159 --> 00:33:14,840
+these different corpora and
+
+882
+00:33:14,840 --> 00:33:19,279
+uh, switch things over. Um so the main
+
+883
+00:33:19,279 --> 00:33:21,840
+issues here are performance. Obviously
+
+884
+00:33:21,840 --> 00:33:23,679
+most of the corpora since they were just
+
+885
+00:33:23,679 --> 00:33:25,919
+their own isolated property were used to
+
+886
+00:33:25,919 --> 00:33:27,519
+traffic levels that were you know 10 to
+
+887
+00:33:27,519 --> 00:33:29,360
+100 times lower than what they were
+
+888
+00:33:29,360 --> 00:33:31,360
+going to get if we were um searching
+
+889
+00:33:31,360 --> 00:33:34,480
+them with all all web traffic. Uh so a
+
+890
+00:33:34,480 --> 00:33:35,679
+lot of them you know had ranking
+
+891
+00:33:35,679 --> 00:33:36,880
+functions that weren't necessarily
+
+892
+00:33:36,880 --> 00:33:38,640
+designed as efficiently as they could
+
+893
+00:33:38,640 --> 00:33:40,320
+be. So we had to do a lot of work there.
+
+894
+00:33:40,320 --> 00:33:42,480
+Um there's a bunch of issues in
+
+895
+00:33:42,480 --> 00:33:44,880
+information retrieval uh kind of area
+
+896
+00:33:44,880 --> 00:33:46,880
+about how do you decide which corpora
+
+897
+00:33:46,880 --> 00:33:49,760
+are relevant to a given query. Uh one
+
+898
+00:33:49,760 --> 00:33:51,279
+thing we found was that it's very hard
+
+899
+00:33:51,279 --> 00:33:54,399
+to predict just from the query which uh
+
+900
+00:33:54,399 --> 00:33:55,519
+corpora are going to give you good
+
+901
+00:33:55,519 --> 00:33:59,039
+results. Um and so actually what we
+
+902
+00:33:59,039 --> 00:34:01,120
+found easier is to issue the query to
+
+903
+00:34:01,120 --> 00:34:03,279
+all the corpora get the scores back and
+
+904
+00:34:03,279 --> 00:34:05,120
+then use that information to try to
+
+905
+00:34:05,120 --> 00:34:07,440
+decide which corpora are most relevant.
+
+906
+00:34:07,440 --> 00:34:09,040
+um it's it's a much harder problem to do
+
+907
+00:34:09,040 --> 00:34:10,639
+it just from the couple of words in the
+
+908
+00:34:10,639 --> 00:34:12,560
+query. And then there's lots of
+
+909
+00:34:12,560 --> 00:34:14,079
+interesting UI issues about how you
+
+910
+00:34:14,079 --> 00:34:15,280
+organize the results from different
+
+911
+00:34:15,280 --> 00:34:17,760
+corpora. Should you interle them? Uh
+
+912
+00:34:17,760 --> 00:34:19,200
+should you have separate sections for
+
+913
+00:34:19,200 --> 00:34:20,879
+different kinds of things? Um and
+
+914
+00:34:20,879 --> 00:34:22,320
+actually turns out for different kinds
+
+915
+00:34:22,320 --> 00:34:27,720
+of documents, the answer is uh we do
+
+916
+00:34:27,720 --> 00:34:30,040
+both depending on the kind of
+
+917
+00:34:30,040 --> 00:34:32,960
+document. Okay. So, I'm going to switch
+
+918
+00:34:32,960 --> 00:34:34,800
+gears a bit and talk about how kind of
+
+919
+00:34:34,800 --> 00:34:37,800
+our underlying system infrastructure has
+
+920
+00:34:37,800 --> 00:34:40,280
+evolved.
+
+921
+00:34:40,280 --> 00:34:44,320
+Um, you know, this is fairly modern in
+
+922
+00:34:44,320 --> 00:34:46,560
+incarnation of our of our rack design.
+
+923
+00:34:46,560 --> 00:34:48,720
+We we're back to not having cases on our
+
+924
+00:34:48,720 --> 00:34:51,440
+machines. Uh, you get better air flow as
+
+925
+00:34:51,440 --> 00:34:53,040
+it turns out, but they look better than
+
+926
+00:34:53,040 --> 00:34:56,000
+the corkboard, don't they? Um, so
+
+927
+00:34:56,000 --> 00:34:57,920
+essentially these are still commodity
+
+928
+00:34:57,920 --> 00:35:00,119
+class machines.
+
+929
+00:35:00,119 --> 00:35:03,520
+uh they have kind of a rack level switch
+
+930
+00:35:03,520 --> 00:35:05,920
+that connects to a bunch of other uh
+
+931
+00:35:05,920 --> 00:35:08,800
+connects to a central switch. Um they're
+
+932
+00:35:08,800 --> 00:35:11,520
+all running uh Linux plus a bunch of
+
+933
+00:35:11,520 --> 00:35:13,720
+in-house software that I'll
+
+934
+00:35:13,720 --> 00:35:17,520
+describe. Um
+
+935
+00:35:17,880 --> 00:35:20,800
+now this is kind of a list of of things
+
+936
+00:35:20,800 --> 00:35:23,040
+that happen that go wrong that I
+
+937
+00:35:23,040 --> 00:35:24,560
+collected from one of our operations
+
+938
+00:35:24,560 --> 00:35:28,079
+people. uh things get a little bit
+
+939
+00:35:28,079 --> 00:35:29,599
+better after the first year of a cluster
+
+940
+00:35:29,599 --> 00:35:30,800
+because it's kind of broken in a little
+
+941
+00:35:30,800 --> 00:35:32,720
+bit. But um you know these are the kinds
+
+942
+00:35:32,720 --> 00:35:34,240
+of things that you have to deal with
+
+943
+00:35:34,240 --> 00:35:36,320
+when you're building software on top of
+
+944
+00:35:36,320 --> 00:35:38,640
+this kind of computing platform. Um you
+
+945
+00:35:38,640 --> 00:35:41,119
+know obviously things like individual
+
+946
+00:35:41,119 --> 00:35:42,720
+machine failures or disc drive failures
+
+947
+00:35:42,720 --> 00:35:44,640
+you would kind of expect. Uh but there's
+
+948
+00:35:44,640 --> 00:35:46,079
+a lot of kinds of things that affect
+
+949
+00:35:46,079 --> 00:35:48,640
+multiple machines at the same time like
+
+950
+00:35:48,640 --> 00:35:51,680
+a whole switch uh dying. that's actually
+
+951
+00:35:51,680 --> 00:35:53,680
+not so bad because those machines just
+
+952
+00:35:53,680 --> 00:35:56,720
+kind of drop off the face of the map. Uh
+
+953
+00:35:56,720 --> 00:36:00,480
+but if it gets slightly flaky and starts
+
+954
+00:36:00,480 --> 00:36:02,720
+dropping some packets but not all, you
+
+955
+00:36:02,720 --> 00:36:03,920
+can still kind of talk to the machines
+
+956
+00:36:03,920 --> 00:36:06,160
+but it's just very slow, then that's
+
+957
+00:36:06,160 --> 00:36:07,520
+actually kind of worse from a software
+
+958
+00:36:07,520 --> 00:36:09,119
+standpoint because the machines kind of
+
+959
+00:36:09,119 --> 00:36:12,079
+look alive but are kind of half there.
+
+960
+00:36:12,079 --> 00:36:14,800
+Uh that's actually quite painful. uh in
+
+961
+00:36:14,800 --> 00:36:16,400
+terms of long-distance links that
+
+962
+00:36:16,400 --> 00:36:18,400
+connect our data centers. These are all
+
+963
+00:36:18,400 --> 00:36:20,640
+actual reasons that have caused our
+
+964
+00:36:20,640 --> 00:36:23,160
+long-distance light links links to
+
+965
+00:36:23,160 --> 00:36:25,520
+die. Things you would not expect.
+
+966
+00:36:25,520 --> 00:36:27,280
+They're not taught in software and
+
+967
+00:36:27,280 --> 00:36:30,040
+hardware reliability courses.
+
+968
+00:36:30,040 --> 00:36:32,240
+Um what should I tell you about? Dead
+
+969
+00:36:32,240 --> 00:36:34,240
+horses. Yes. Turns out horse graves are
+
+970
+00:36:34,240 --> 00:36:37,359
+very deep uh and will actually sever
+
+971
+00:36:37,359 --> 00:36:39,920
+fiber that you've buried. Uh drunken
+
+972
+00:36:39,920 --> 00:36:42,960
+hunters. This was in Oregon apparently.
+
+973
+00:36:42,960 --> 00:36:44,640
+uh there weren't there wasn't much
+
+974
+00:36:44,640 --> 00:36:47,440
+actual thing things to hunt and so they
+
+975
+00:36:47,440 --> 00:36:49,520
+some hunters saw some nice things
+
+976
+00:36:49,520 --> 00:36:51,280
+mounted on poles across the valley and
+
+977
+00:36:51,280 --> 00:36:53,359
+decided they would be interesting to try
+
+978
+00:36:53,359 --> 00:36:55,680
+to shoot
+
+979
+00:36:56,359 --> 00:36:59,920
+them. Um so in this kind of environment
+
+980
+00:36:59,920 --> 00:37:02,240
+you really have to have the reliability
+
+981
+00:37:02,240 --> 00:37:04,000
+and availability come from the software
+
+982
+00:37:04,000 --> 00:37:06,079
+not from the hardware. And even if you
+
+983
+00:37:06,079 --> 00:37:09,119
+were to spend more money and buy more
+
+984
+00:37:09,119 --> 00:37:10,800
+reliable hardware, at the scale that
+
+985
+00:37:10,800 --> 00:37:12,400
+we're operating, that hardware is still
+
+986
+00:37:12,400 --> 00:37:14,800
+going to fail. So you still need that
+
+987
+00:37:14,800 --> 00:37:16,720
+reliability and availability to come
+
+988
+00:37:16,720 --> 00:37:18,480
+from the software. And so I'd actually
+
+989
+00:37:18,480 --> 00:37:21,119
+much rather spend uh have three times as
+
+990
+00:37:21,119 --> 00:37:23,400
+many machines that are less reliable
+
+991
+00:37:23,400 --> 00:37:27,200
+because the um you you get a lot more
+
+992
+00:37:27,200 --> 00:37:30,880
+computing oomph per dollar that
+
+993
+00:37:31,160 --> 00:37:34,400
+way. Okay. Um but assuming you have a
+
+994
+00:37:34,400 --> 00:37:36,160
+lot of machines uh you'd like to and
+
+995
+00:37:36,160 --> 00:37:37,760
+you're running in this environment there
+
+996
+00:37:37,760 --> 00:37:38,880
+are a few things you'd like to be able
+
+997
+00:37:38,880 --> 00:37:40,240
+to do. One is you'd like to be able to
+
+998
+00:37:40,240 --> 00:37:43,359
+store data persistently um with high
+
+999
+00:37:43,359 --> 00:37:45,359
+availability. So that means not on a
+
+1000
+00:37:45,359 --> 00:37:47,599
+single machine obviously or maybe not
+
+1001
+00:37:47,599 --> 00:37:49,359
+even on a single rack given the problems
+
+1002
+00:37:49,359 --> 00:37:52,079
+we saw u previously and you'd like high
+
+1003
+00:37:52,079 --> 00:37:54,000
+read and write bandwidth to the data
+
+1004
+00:37:54,000 --> 00:37:56,960
+you've stored. Um, you'd also like to
+
+1005
+00:37:56,960 --> 00:37:58,560
+have the ability to run large scale
+
+1006
+00:37:58,560 --> 00:38:00,880
+computations reliably and without having
+
+1007
+00:38:00,880 --> 00:38:04,119
+to sort of deal with individual machine
+
+1008
+00:38:04,119 --> 00:38:07,200
+failures. Um, so let me briefly talk
+
+1009
+00:38:07,200 --> 00:38:10,000
+about uh the Google file system uh that
+
+1010
+00:38:10,000 --> 00:38:12,119
+was developed at Google in
+
+1011
+00:38:12,119 --> 00:38:15,359
+2003. Essentially um it was a file
+
+1012
+00:38:15,359 --> 00:38:16,880
+system optimized for the kinds of
+
+1013
+00:38:16,880 --> 00:38:20,320
+workloads we had which were uh very
+
+1014
+00:38:20,320 --> 00:38:22,800
+large files. So typically a whole record
+
+1015
+00:38:22,800 --> 00:38:24,880
+of files of things that we documents
+
+1016
+00:38:24,880 --> 00:38:27,520
+we'd crawled. So the files were you know
+
+1017
+00:38:27,520 --> 00:38:29,440
+hundreds of megabytes gigabytes in size
+
+1018
+00:38:29,440 --> 00:38:34,000
+not you know tiny 5k files. Um and the
+
+1019
+00:38:34,000 --> 00:38:35,760
+design that we came up with was the
+
+1020
+00:38:35,760 --> 00:38:37,040
+master was going to manage the file
+
+1021
+00:38:37,040 --> 00:38:39,760
+system metadata. So file names and
+
+1022
+00:38:39,760 --> 00:38:42,320
+information about where wi which
+
+1023
+00:38:42,320 --> 00:38:44,240
+different servers were storing different
+
+1024
+00:38:44,240 --> 00:38:48,160
+pieces of that file. But the data would
+
+1025
+00:38:48,160 --> 00:38:49,520
+actually be spread across lots of
+
+1026
+00:38:49,520 --> 00:38:52,400
+machines in the the data center uh
+
+1027
+00:38:52,400 --> 00:38:53,839
+running a process we call the chunk
+
+1028
+00:38:53,839 --> 00:38:55,680
+server. And clients when they actually
+
+1029
+00:38:55,680 --> 00:38:57,040
+wanted to read the data in the file
+
+1030
+00:38:57,040 --> 00:38:58,400
+would talk directly to the appropriate
+
+1031
+00:38:58,400 --> 00:39:01,280
+chunk server. So clients talk to the
+
+1032
+00:39:01,280 --> 00:39:02,640
+master to figure out where the data is,
+
+1033
+00:39:02,640 --> 00:39:03,839
+but then they read directly from the
+
+1034
+00:39:03,839 --> 00:39:06,240
+chunk server. Um and the files are
+
+1035
+00:39:06,240 --> 00:39:09,280
+broken into chunks of roughly 64
+
+1036
+00:39:09,280 --> 00:39:12,480
+megabytes in size. And because we want
+
+1037
+00:39:12,480 --> 00:39:14,079
+to tolerate machine failures, we're
+
+1038
+00:39:14,079 --> 00:39:16,079
+going to replicate chunks across
+
+1039
+00:39:16,079 --> 00:39:17,359
+multiple machines. So we're going to
+
+1040
+00:39:17,359 --> 00:39:19,119
+make multiple replica identical replicas
+
+1041
+00:39:19,119 --> 00:39:22,000
+of the same chunk, typically three. So
+
+1042
+00:39:22,000 --> 00:39:24,000
+in this example, I've shown C0 is
+
+1043
+00:39:24,000 --> 00:39:26,160
+replicated on both chunk server one and
+
+1044
+00:39:26,160 --> 00:39:28,800
+chunk server N. Uh C5 is actually
+
+1045
+00:39:28,800 --> 00:39:30,960
+replicated on three of the ones
+
+1046
+00:39:30,960 --> 00:39:33,119
+illustrated here, and so on. So a client
+
+1047
+00:39:33,119 --> 00:39:34,720
+actually has three possible locations
+
+1048
+00:39:34,720 --> 00:39:39,320
+they can pick from to read the data.
+
+1049
+00:39:41,079 --> 00:39:43,320
+Um
+
+1050
+00:39:43,320 --> 00:39:46,000
+so a cluster in our environment is
+
+1051
+00:39:46,000 --> 00:39:47,680
+actually you know somewhere between five
+
+1052
+00:39:47,680 --> 00:39:50,800
+and 20,000 machines. Uh typically one or
+
+1053
+00:39:50,800 --> 00:39:53,520
+a handful of hardware configurations. So
+
+1054
+00:39:53,520 --> 00:39:55,839
+um the different configurations might be
+
+1055
+00:39:55,839 --> 00:39:57,599
+some machines with one disc and some
+
+1056
+00:39:57,599 --> 00:39:59,920
+machines with 12 discs but other than
+
+1057
+00:39:59,920 --> 00:40:01,200
+that they're they're pretty much
+
+1058
+00:40:01,200 --> 00:40:03,520
+identical. um different clusters built
+
+1059
+00:40:03,520 --> 00:40:04,880
+at different times will have slightly
+
+1060
+00:40:04,880 --> 00:40:07,520
+different uh evolutions of our of our
+
+1061
+00:40:07,520 --> 00:40:09,599
+hardware. So, you know, this one built
+
+1062
+00:40:09,599 --> 00:40:10,720
+two years ago might have older
+
+1063
+00:40:10,720 --> 00:40:12,000
+processors that are a little bit slower
+
+1064
+00:40:12,000 --> 00:40:13,839
+than one built today, but within a
+
+1065
+00:40:13,839 --> 00:40:16,040
+cluster is typically pretty
+
+1066
+00:40:16,040 --> 00:40:18,960
+homogeneous. Um, as I said, they're all
+
+1067
+00:40:18,960 --> 00:40:20,400
+running on this commodity hardware.
+
+1068
+00:40:20,400 --> 00:40:22,839
+They're all running Linux.
+
+1069
+00:40:22,839 --> 00:40:25,280
+Uh they're all running chunk server
+
+1070
+00:40:25,280 --> 00:40:26,960
+processes. And within the data set,
+
+1071
+00:40:26,960 --> 00:40:28,240
+within the cluster somewhere, there's a
+
+1072
+00:40:28,240 --> 00:40:31,680
+GFS master. Um we actually have a
+
+1073
+00:40:31,680 --> 00:40:33,760
+scheduling system so that you can run uh
+
+1074
+00:40:33,760 --> 00:40:35,920
+jobs and tasks. So each machine runs a
+
+1075
+00:40:35,920 --> 00:40:37,359
+scheduling demon that the scheduling
+
+1076
+00:40:37,359 --> 00:40:40,079
+master uh talks to to kind of coordinate
+
+1077
+00:40:40,079 --> 00:40:42,079
+tasks start up and find out when
+
+1078
+00:40:42,079 --> 00:40:45,200
+machines uh have failed or have come
+
+1079
+00:40:45,200 --> 00:40:48,320
+back up and so on. Uh we also run
+
+1080
+00:40:48,320 --> 00:40:49,839
+something I'm not really going to talk
+
+1081
+00:40:49,839 --> 00:40:51,920
+about much. It's a distributed lock
+
+1082
+00:40:51,920 --> 00:40:54,240
+service so that uh different processes
+
+1083
+00:40:54,240 --> 00:40:56,079
+running on these machines can talk to
+
+1084
+00:40:56,079 --> 00:40:58,640
+this lock service and grab distributed
+
+1085
+00:40:58,640 --> 00:41:01,359
+locks or uh share small amounts of
+
+1086
+00:41:01,359 --> 00:41:04,119
+configuration information uh amongst
+
+1087
+00:41:04,119 --> 00:41:06,240
+themselves. And then on top of that we
+
+1088
+00:41:06,240 --> 00:41:07,440
+just run a whole bunch of different
+
+1089
+00:41:07,440 --> 00:41:11,599
+kinds of uh user level jobs. Uh so there
+
+1090
+00:41:11,599 --> 00:41:13,359
+might be one job that is index servers
+
+1091
+00:41:13,359 --> 00:41:15,280
+in our web search system. Another one
+
+1092
+00:41:15,280 --> 00:41:18,640
+might be a big batch production job to
+
+1093
+00:41:18,640 --> 00:41:21,760
+rebuild the index.
+
+1094
+00:41:23,760 --> 00:41:26,200
+Okay. So,
+
+1095
+00:41:26,200 --> 00:41:29,599
+um, so one of the problems that you have
+
+1096
+00:41:29,599 --> 00:41:31,440
+when you have lots of data is that it
+
+1097
+00:41:31,440 --> 00:41:34,240
+takes a long time to do anything with
+
+1098
+00:41:34,240 --> 00:41:36,720
+it. Uh, and for example, you know, if
+
+1099
+00:41:36,720 --> 00:41:38,640
+you have 20 billion web pages and that's
+
+1100
+00:41:38,640 --> 00:41:41,119
+going to be 400 terabytes of data, uh,
+
+1101
+00:41:41,119 --> 00:41:42,640
+if you tried to do this all on one
+
+1102
+00:41:42,640 --> 00:41:44,640
+computer, you basically take a month,
+
+1103
+00:41:44,640 --> 00:41:48,280
+several months to do anything with it.
+
+1104
+00:41:48,280 --> 00:41:51,920
+um and that's obviously not going to be
+
+1105
+00:41:51,920 --> 00:41:53,520
+very reasonable. So you have to
+
+1106
+00:41:53,520 --> 00:41:55,160
+parallelize computations
+
+1107
+00:41:55,160 --> 00:41:57,920
+somehow. Um the good news is that if you
+
+1108
+00:41:57,920 --> 00:41:59,200
+paralyze them, you can actually get
+
+1109
+00:41:59,200 --> 00:42:01,599
+pretty decent response times for fairly
+
+1110
+00:42:01,599 --> 00:42:03,440
+data inensive tasks. Like I want to do
+
+1111
+00:42:03,440 --> 00:42:05,200
+something with all the web pages. If I'm
+
+1112
+00:42:05,200 --> 00:42:06,720
+able to paralyze that across a thousand
+
+1113
+00:42:06,720 --> 00:42:08,880
+machines, then I can do it in, you know,
+
+1114
+00:42:08,880 --> 00:42:12,240
+three hours instead of uh three months.
+
+1115
+00:42:12,240 --> 00:42:14,800
+Um the bad news is there's a lot of
+
+1116
+00:42:14,800 --> 00:42:17,040
+issues that make this difficult.
+
+1117
+00:42:17,040 --> 00:42:19,119
+Um, you have to communicate between the
+
+1118
+00:42:19,119 --> 00:42:20,880
+different uh pieces of your paralyzed
+
+1119
+00:42:20,880 --> 00:42:22,640
+job. Uh, you have to coordinate, figure
+
+1120
+00:42:22,640 --> 00:42:24,480
+out who's going to do what, recover from
+
+1121
+00:42:24,480 --> 00:42:27,119
+machine failure somehow. Uh, status
+
+1122
+00:42:27,119 --> 00:42:28,960
+reporting is pretty important because
+
+1123
+00:42:28,960 --> 00:42:30,400
+I'm sitting there impatiently waiting
+
+1124
+00:42:30,400 --> 00:42:33,680
+for my three-hour job to finish. Um, and
+
+1125
+00:42:33,680 --> 00:42:36,160
+so on. And the bad news part two is that
+
+1126
+00:42:36,160 --> 00:42:37,839
+you're going to repeat a lot of this for
+
+1127
+00:42:37,839 --> 00:42:39,200
+every different problem that you're
+
+1128
+00:42:39,200 --> 00:42:40,319
+going to solve in slightly different
+
+1129
+00:42:40,319 --> 00:42:41,839
+ways.
+
+1130
+00:42:41,839 --> 00:42:45,200
+Uh so in 2003
+
+1131
+00:42:45,200 --> 00:42:47,440
+uh my colleague and Sanjay Gamlad and I
+
+1132
+00:42:47,440 --> 00:42:49,040
+were working on rewriting our indexing
+
+1133
+00:42:49,040 --> 00:42:52,000
+system uh to try to make it easier to
+
+1134
+00:42:52,000 --> 00:42:53,440
+incorporate new kinds of information
+
+1135
+00:42:53,440 --> 00:42:55,040
+into it. One of the things about an
+
+1136
+00:42:55,040 --> 00:42:57,440
+indexing system is it starts with raw
+
+1137
+00:42:57,440 --> 00:42:59,680
+page contents on disk and then it goes
+
+1138
+00:42:59,680 --> 00:43:00,880
+through a whole bunch of phases to kind
+
+1139
+00:43:00,880 --> 00:43:02,800
+of compute intermediate data structures
+
+1140
+00:43:02,800 --> 00:43:04,160
+that you're eventually going to bake
+
+1141
+00:43:04,160 --> 00:43:05,760
+into either the index serving system or
+
+1142
+00:43:05,760 --> 00:43:09,800
+the doc serving system. And
+
+1143
+00:43:09,800 --> 00:43:12,240
+uh over time you kind of accrete more
+
+1144
+00:43:12,240 --> 00:43:14,000
+and more of these phases to compute
+
+1145
+00:43:14,000 --> 00:43:15,760
+other kinds of derived information that
+
+1146
+00:43:15,760 --> 00:43:17,839
+you've either know is useful in your
+
+1147
+00:43:17,839 --> 00:43:19,119
+ranking algorithm or if you're
+
+1148
+00:43:19,119 --> 00:43:21,040
+experimenting you think it might be cool
+
+1149
+00:43:21,040 --> 00:43:23,480
+to have this this information available.
+
+1150
+00:43:23,480 --> 00:43:26,960
+Um and so prior to this period each
+
+1151
+00:43:26,960 --> 00:43:28,640
+phase was essentially this handwritten
+
+1152
+00:43:28,640 --> 00:43:30,079
+parallel computation where we hand
+
+1153
+00:43:30,079 --> 00:43:31,440
+parallelized it across a bunch of
+
+1154
+00:43:31,440 --> 00:43:34,079
+different uh chunks of input. uh we
+
+1155
+00:43:34,079 --> 00:43:35,440
+would have handwritten checkpointing
+
+1156
+00:43:35,440 --> 00:43:38,000
+code to uh basically deal with fault
+
+1157
+00:43:38,000 --> 00:43:39,760
+tolerance. So if a m machine crashed,
+
+1158
+00:43:39,760 --> 00:43:41,680
+you would revert to the last checkpoint
+
+1159
+00:43:41,680 --> 00:43:44,560
+that that machine had saved um and
+
+1160
+00:43:44,560 --> 00:43:46,160
+restart the computation from there and
+
+1161
+00:43:46,160 --> 00:43:49,000
+roll forward.
+
+1162
+00:43:49,000 --> 00:43:52,319
+Um, so eventually we squinted at all
+
+1163
+00:43:52,319 --> 00:43:53,760
+these different phases in our indexing
+
+1164
+00:43:53,760 --> 00:43:55,440
+system and said, you know, a lot of
+
+1165
+00:43:55,440 --> 00:43:57,839
+these uh look pretty similar and that
+
+1166
+00:43:57,839 --> 00:44:00,240
+they're extracting something from some
+
+1167
+00:44:00,240 --> 00:44:02,560
+input and transforming it in some way
+
+1168
+00:44:02,560 --> 00:44:06,720
+and then producing some output. Uh so we
+
+1169
+00:44:06,720 --> 00:44:08,240
+kind of squinted at this and came up
+
+1170
+00:44:08,240 --> 00:44:09,599
+with this programming model called map
+
+1171
+00:44:09,599 --> 00:44:11,240
+produce that allows you to
+
+1172
+00:44:11,240 --> 00:44:15,280
+express relatively uh simply in a couple
+
+1173
+00:44:15,280 --> 00:44:16,640
+of functions what it is you're trying to
+
+1174
+00:44:16,640 --> 00:44:18,160
+do to the input data and how you want to
+
+1175
+00:44:18,160 --> 00:44:20,240
+transform it and then produce the output
+
+1176
+00:44:20,240 --> 00:44:22,640
+data. And the nice thing about that is
+
+1177
+00:44:22,640 --> 00:44:24,960
+if you take computations expressed in
+
+1178
+00:44:24,960 --> 00:44:26,960
+this way, you can hide a lot of the
+
+1179
+00:44:26,960 --> 00:44:28,640
+messy details that were previously kind
+
+1180
+00:44:28,640 --> 00:44:30,720
+of intermingled with the actual simple
+
+1181
+00:44:30,720 --> 00:44:32,960
+computation you're trying to do. Um and
+
+1182
+00:44:32,960 --> 00:44:36,880
+put all that gunk in a library and let
+
+1183
+00:44:36,880 --> 00:44:38,319
+the library deal with a lot of these
+
+1184
+00:44:38,319 --> 00:44:40,880
+issues and use that library for all
+
+1185
+00:44:40,880 --> 00:44:44,240
+kinds of different computations. So,
+
+1186
+00:44:44,240 --> 00:44:46,319
+um the typical problem you're trying to
+
+1187
+00:44:46,319 --> 00:44:48,640
+solve in map produce is you want to read
+
+1188
+00:44:48,640 --> 00:44:50,160
+a lot of data, extract something you
+
+1189
+00:44:50,160 --> 00:44:53,040
+care about with a map function. Uh the
+
+1190
+00:44:53,040 --> 00:44:54,800
+library internally will shuffle and sort
+
+1191
+00:44:54,800 --> 00:44:56,800
+it and then you want to apply a reduce
+
+1192
+00:44:56,800 --> 00:44:58,000
+function that says how you want to
+
+1193
+00:44:58,000 --> 00:45:00,160
+combine data that you generated in the
+
+1194
+00:45:00,160 --> 00:45:01,680
+map phase.
+
+1195
+00:45:01,680 --> 00:45:03,680
+uh and so this outline is basically the
+
+1196
+00:45:03,680 --> 00:45:05,599
+map produce programming model and that
+
+1197
+00:45:05,599 --> 00:45:07,280
+outline stays the same and you write the
+
+1198
+00:45:07,280 --> 00:45:09,720
+map and reduce functions to fit the
+
+1199
+00:45:09,720 --> 00:45:11,960
+problem. I'm going to walk through an
+
+1200
+00:45:11,960 --> 00:45:14,240
+example that's maybe a little more
+
+1201
+00:45:14,240 --> 00:45:16,480
+interesting than the typical examples
+
+1202
+00:45:16,480 --> 00:45:19,280
+done for map produce uh like an
+
+1203
+00:45:19,280 --> 00:45:21,520
+introduction to map produce. Um so this
+
+1204
+00:45:21,520 --> 00:45:23,599
+is actually a real example from our
+
+1205
+00:45:23,599 --> 00:45:26,720
+production uh maps system. So our input
+
+1206
+00:45:26,720 --> 00:45:28,319
+in this case is we have a whole bunch of
+
+1207
+00:45:28,319 --> 00:45:32,319
+list of uh geographic features roads in
+
+1208
+00:45:32,319 --> 00:45:34,800
+the world and we want to end up uh
+
+1209
+00:45:34,800 --> 00:45:36,400
+generating map tiles where we've
+
+1210
+00:45:36,400 --> 00:45:38,240
+actually rendered all those roads at
+
+1211
+00:45:38,240 --> 00:45:40,000
+some resolution. I'm ignoring multiple
+
+1212
+00:45:40,000 --> 00:45:41,440
+resolutions here. Let's say we just have
+
+1213
+00:45:41,440 --> 00:45:44,319
+one resolution we care about. Um and so
+
+1214
+00:45:44,319 --> 00:45:46,560
+we need to somehow collect together all
+
+1215
+00:45:46,560 --> 00:45:50,000
+the data we need for rendering each tile
+
+1216
+00:45:50,000 --> 00:45:53,119
+in the world. Uh starting with this
+
+1217
+00:45:53,119 --> 00:45:55,520
+input data. Um, so we can actually
+
+1218
+00:45:55,520 --> 00:45:58,319
+assign a numeric key to each tile in the
+
+1219
+00:45:58,319 --> 00:46:00,640
+world. Uh, in this case, I'm showing two
+
+1220
+00:46:00,640 --> 00:46:03,359
+tiles. Tile Z, tile one. Uh, this is
+
+1221
+00:46:03,359 --> 00:46:05,160
+actually Seattle if you're familiar with
+
+1222
+00:46:05,160 --> 00:46:09,040
+Seattle. Um, and so there are four roads
+
+1223
+00:46:09,040 --> 00:46:10,560
+shown here. I5, which actually
+
+1224
+00:46:10,560 --> 00:46:13,040
+intersects both these tiles. So my map
+
+1225
+00:46:13,040 --> 00:46:15,440
+function is basically going to take a
+
+1226
+00:46:15,440 --> 00:46:17,359
+feature. So the map function gets called
+
+1227
+00:46:17,359 --> 00:46:19,680
+on each of these geographic features and
+
+1228
+00:46:19,680 --> 00:46:21,280
+it's going to figure out which tiles
+
+1229
+00:46:21,280 --> 00:46:23,680
+that that particular feature intersects
+
+1230
+00:46:23,680 --> 00:46:27,119
+with and emit u information about that
+
+1231
+00:46:27,119 --> 00:46:28,960
+feature to each tile that it intersects
+
+1232
+00:46:28,960 --> 00:46:31,200
+with. So in this case when it's called
+
+1233
+00:46:31,200 --> 00:46:32,800
+an I5, it's going to determine that it
+
+1234
+00:46:32,800 --> 00:46:35,119
+intersects both tile zero and tile one.
+
+1235
+00:46:35,119 --> 00:46:36,480
+It's going to emit all the data it needs
+
+1236
+00:46:36,480 --> 00:46:37,319
+for
+
+1237
+00:46:37,319 --> 00:46:42,480
+I5 and generate uh that set of key value
+
+1238
+00:46:42,480 --> 00:46:43,920
+pairs.
+
+1239
+00:46:43,920 --> 00:46:45,440
+Same thing with Lake Washington that
+
+1240
+00:46:45,440 --> 00:46:47,119
+actually runs north south and intersects
+
+1241
+00:46:47,119 --> 00:46:48,480
+both tiles. So we're going to do the
+
+1242
+00:46:48,480 --> 00:46:50,960
+same thing there. Uh the 520 bridge
+
+1243
+00:46:50,960 --> 00:46:54,079
+actually only goes in the top uh tile.
+
+1244
+00:46:54,079 --> 00:46:55,839
+So we're going to emit just one copy of
+
+1245
+00:46:55,839 --> 00:46:59,839
+that uh to tile zero. Similarly with I90
+
+1246
+00:46:59,839 --> 00:47:02,640
+which intersects only tile one. Uh then
+
+1247
+00:47:02,640 --> 00:47:04,319
+there's this big shuffle phase where we
+
+1248
+00:47:04,319 --> 00:47:07,359
+take all the keys that the map function
+
+1249
+00:47:07,359 --> 00:47:08,200
+has
+
+1250
+00:47:08,200 --> 00:47:12,319
+uh output and we combine things by key.
+
+1251
+00:47:12,319 --> 00:47:14,240
+So we generate we cluster everything
+
+1252
+00:47:14,240 --> 00:47:17,040
+together that has key zero and we have
+
+1253
+00:47:17,040 --> 00:47:19,400
+all the data we need to render tile
+
+1254
+00:47:19,400 --> 00:47:22,000
+zero. Uh and then we cluster everything
+
+1255
+00:47:22,000 --> 00:47:26,079
+that has tile one or key one and then we
+
+1256
+00:47:26,079 --> 00:47:27,359
+have everything we need. And then we
+
+1257
+00:47:27,359 --> 00:47:29,280
+invoke the user's reduce function which
+
+1258
+00:47:29,280 --> 00:47:31,280
+for every tile is then going to get a
+
+1259
+00:47:31,280 --> 00:47:33,440
+list of all the geog ge geographic
+
+1260
+00:47:33,440 --> 00:47:36,160
+features that intersect that tile. uh
+
+1261
+00:47:36,160 --> 00:47:37,760
+and the actual produce function in this
+
+1262
+00:47:37,760 --> 00:47:39,520
+case is actually going to render things
+
+1263
+00:47:39,520 --> 00:47:41,760
+in a JPEG image and generate the JPEG
+
+1264
+00:47:41,760 --> 00:47:45,119
+image as the output. So pretty simple
+
+1265
+00:47:45,119 --> 00:47:46,560
+computation when you express it in map
+
+1266
+00:47:46,560 --> 00:47:48,800
+produce and it the underlying
+
+1267
+00:47:48,800 --> 00:47:50,240
+implementation will take care of a lot
+
+1268
+00:47:50,240 --> 00:47:51,800
+of the
+
+1269
+00:47:51,800 --> 00:47:55,359
+details in in particular um there's
+
+1270
+00:47:55,359 --> 00:47:56,560
+going to be a master that's going to
+
+1271
+00:47:56,560 --> 00:47:59,599
+coordinate uh the process of splitting
+
+1272
+00:47:59,599 --> 00:48:00,960
+the input into a bunch of different
+
+1273
+00:48:00,960 --> 00:48:02,480
+chunks so that it can get parallelized
+
+1274
+00:48:02,480 --> 00:48:03,640
+across a whole bunch of different
+
+1275
+00:48:03,640 --> 00:48:05,960
+machines.
+
+1276
+00:48:05,960 --> 00:48:08,720
+Um I didn't mention that the user can
+
+1277
+00:48:08,720 --> 00:48:10,720
+specify a partitioning function for the
+
+1278
+00:48:10,720 --> 00:48:14,079
+reduce phase to group different reduce
+
+1279
+00:48:14,079 --> 00:48:16,960
+different intermediate keys to uh
+
+1280
+00:48:16,960 --> 00:48:18,880
+different partitions so they can control
+
+1281
+00:48:18,880 --> 00:48:20,319
+the level of parallelism you get on the
+
+1282
+00:48:20,319 --> 00:48:22,640
+reduce side. Um and essentially the
+
+1283
+00:48:22,640 --> 00:48:24,079
+master is going to find out who the free
+
+1284
+00:48:24,079 --> 00:48:25,680
+workers are. It's going to assign them
+
+1285
+00:48:25,680 --> 00:48:28,000
+map tasks and the worker is going to
+
+1286
+00:48:28,000 --> 00:48:30,160
+read all the records in that particular
+
+1287
+00:48:30,160 --> 00:48:32,800
+map task and invoke the user's map
+
+1288
+00:48:32,800 --> 00:48:35,680
+function and generate the intermediate
+
+1289
+00:48:35,680 --> 00:48:39,200
+data uh into files. And the master is
+
+1290
+00:48:39,200 --> 00:48:41,079
+then going to assign reduce task to free
+
+1291
+00:48:41,079 --> 00:48:44,160
+workers and those workers will then read
+
+1292
+00:48:44,160 --> 00:48:45,760
+intermediate data that's been generated
+
+1293
+00:48:45,760 --> 00:48:49,359
+by the workers who perform tasks and
+
+1294
+00:48:49,359 --> 00:48:50,800
+then it's going to sort and then apply
+
+1295
+00:48:50,800 --> 00:48:53,599
+the users reduce function. So the way
+
+1296
+00:48:53,599 --> 00:48:55,920
+this looks in graphical form is
+
+1297
+00:48:55,920 --> 00:48:57,920
+essentially like this. You have a whole
+
+1298
+00:48:57,920 --> 00:48:59,200
+bunch of input data sitting on a
+
+1299
+00:48:59,200 --> 00:49:01,599
+distributed file system. The master
+
+1300
+00:49:01,599 --> 00:49:03,440
+breaks it into chunks. We'll tell
+
+1301
+00:49:03,440 --> 00:49:04,960
+different machines to process different
+
+1302
+00:49:04,960 --> 00:49:08,000
+chunks. The map task generate output
+
+1303
+00:49:08,000 --> 00:49:10,240
+onto their local disk or in memory if
+
+1304
+00:49:10,240 --> 00:49:11,720
+there's not very much
+
+1305
+00:49:11,720 --> 00:49:14,000
+output and then it'll get shuffled by
+
+1306
+00:49:14,000 --> 00:49:16,240
+the framework and then the user reduce
+
+1307
+00:49:16,240 --> 00:49:18,000
+function will be invoked and will
+
+1308
+00:49:18,000 --> 00:49:19,680
+produce output.
+
+1309
+00:49:19,680 --> 00:49:21,839
+Um, one thing to note is that for really
+
+1310
+00:49:21,839 --> 00:49:24,400
+large computations, it's really more
+
+1311
+00:49:24,400 --> 00:49:26,079
+about network bandwidth and making
+
+1312
+00:49:26,079 --> 00:49:28,079
+efficient use of your disks and and
+
+1313
+00:49:28,079 --> 00:49:29,520
+network transfers that you're able to do
+
+1314
+00:49:29,520 --> 00:49:31,920
+in your network uh rather than CPU and
+
+1315
+00:49:31,920 --> 00:49:34,559
+DRAM for small computations or C CPU
+
+1316
+00:49:34,559 --> 00:49:35,839
+intensive ones. That's not necessarily
+
+1317
+00:49:35,839 --> 00:49:39,480
+the case, but uh it a lot of
+
+1318
+00:49:39,480 --> 00:49:43,839
+the a lot of the um performance in large
+
+1319
+00:49:43,839 --> 00:49:45,599
+map produces is get guided by the
+
+1320
+00:49:45,599 --> 00:49:47,359
+shuffle and the framework kind of takes
+
+1321
+00:49:47,359 --> 00:49:49,440
+care of that for you.
+
+1322
+00:49:49,440 --> 00:49:51,440
+Um, another thing that's worth pointing
+
+1323
+00:49:51,440 --> 00:49:53,040
+out is that you have pretty fine
+
+1324
+00:49:53,040 --> 00:49:54,720
+granularity tasks. We don't want it to
+
+1325
+00:49:54,720 --> 00:49:57,040
+be the case that in the course of a
+
+1326
+00:49:57,040 --> 00:49:59,280
+single map produce computation, each
+
+1327
+00:49:59,280 --> 00:50:02,079
+worker does just one map task. We'd
+
+1328
+00:50:02,079 --> 00:50:05,280
+rather have them do 10 or 20. Uh, so
+
+1329
+00:50:05,280 --> 00:50:07,440
+that um when a machine fails, you can
+
+1330
+00:50:07,440 --> 00:50:09,200
+actually recover from that very fast by
+
+1331
+00:50:09,200 --> 00:50:12,319
+giving the 20 tasks this guy has done to
+
+1332
+00:50:12,319 --> 00:50:13,920
+one one of them to each of 20 other
+
+1333
+00:50:13,920 --> 00:50:16,000
+machines. And recovery is very fast that
+
+1334
+00:50:16,000 --> 00:50:18,240
+way. It also allows you to pipeline the
+
+1335
+00:50:18,240 --> 00:50:20,640
+the network transfer. So here's a
+
+1336
+00:50:20,640 --> 00:50:23,240
+picture with three map tasks, two reduce
+
+1337
+00:50:23,240 --> 00:50:26,240
+tasks, and uh the first two workers are
+
+1338
+00:50:26,240 --> 00:50:28,640
+assigned to do the map tasks. This guy
+
+1339
+00:50:28,640 --> 00:50:30,800
+is first assigned map task one. Then he
+
+1340
+00:50:30,800 --> 00:50:32,160
+finishes that because it was pretty fast
+
+1341
+00:50:32,160 --> 00:50:34,880
+and does map task three. And then this
+
+1342
+00:50:34,880 --> 00:50:36,160
+guy's going to work on map task two,
+
+1343
+00:50:36,160 --> 00:50:39,359
+which takes a little longer. Um and so
+
+1344
+00:50:39,359 --> 00:50:42,079
+as soon as map task one finishes, these
+
+1345
+00:50:42,079 --> 00:50:44,720
+two guys which have been assigned uh to
+
+1346
+00:50:44,720 --> 00:50:46,880
+do the reduce work, they can actually
+
+1347
+00:50:46,880 --> 00:50:49,680
+start reading the output of map task one
+
+1348
+00:50:49,680 --> 00:50:51,680
+from across the network. So you're
+
+1349
+00:50:51,680 --> 00:50:53,520
+actually shuffling in parallel with
+
+1350
+00:50:53,520 --> 00:50:56,559
+running other map task computations. Um
+
+1351
+00:50:56,559 --> 00:50:57,839
+and so you end up with a lot of
+
+1352
+00:50:57,839 --> 00:50:59,760
+pipelining in this system and you get
+
+1353
+00:50:59,760 --> 00:51:01,359
+better dynamic load balancing by having
+
+1354
+00:51:01,359 --> 00:51:04,040
+finer granularity
+
+1355
+00:51:04,040 --> 00:51:07,040
+tasks. Um it's actually pretty fault
+
+1356
+00:51:07,040 --> 00:51:09,520
+tolerant. So you can actually handle a
+
+1357
+00:51:09,520 --> 00:51:11,920
+lot of the issues when a machine fails
+
+1358
+00:51:11,920 --> 00:51:13,599
+by just re-executing the work it was
+
+1359
+00:51:13,599 --> 00:51:14,880
+supposed to have done and done do a
+
+1360
+00:51:14,880 --> 00:51:16,880
+little bookkeeping to keep track of who
+
+1361
+00:51:16,880 --> 00:51:20,400
+actually now has the um you know the
+
+1362
+00:51:20,400 --> 00:51:23,319
+current result output for map task 7 or
+
+1363
+00:51:23,319 --> 00:51:25,839
+whatever. Uh it's actually pretty
+
+1364
+00:51:25,839 --> 00:51:28,000
+robust. So actually we were running
+
+1365
+00:51:28,000 --> 00:51:30,319
+experimental map produces early in the
+
+1366
+00:51:30,319 --> 00:51:31,680
+map produce development and we kind of
+
+1367
+00:51:31,680 --> 00:51:32,880
+got our signals crossed for their
+
+1368
+00:51:32,880 --> 00:51:35,040
+operations people and turns out they
+
+1369
+00:51:35,040 --> 00:51:37,040
+were rewiring the network in the data
+
+1370
+00:51:37,040 --> 00:51:38,720
+center we were running our large map
+
+1371
+00:51:38,720 --> 00:51:40,960
+produce on and uh so they kept
+
+1372
+00:51:40,960 --> 00:51:42,880
+unplugging rack after rack of machines
+
+1373
+00:51:42,880 --> 00:51:44,800
+rewiring it you know we'd lose 80
+
+1374
+00:51:44,800 --> 00:51:46,480
+machines and like oh well I wonder
+
+1375
+00:51:46,480 --> 00:51:48,559
+what's going on and the map produce
+
+1376
+00:51:48,559 --> 00:51:50,400
+framework would recover and then they'd
+
+1377
+00:51:50,400 --> 00:51:52,079
+unplug the next rack and we lose another
+
+1378
+00:51:52,079 --> 00:51:56,319
+80 machines it's quite painful uh But we
+
+1379
+00:51:56,319 --> 00:51:57,440
+didn't really know what was going on at
+
+1380
+00:51:57,440 --> 00:51:59,440
+the time and it took a little longer
+
+1381
+00:51:59,440 --> 00:52:01,359
+than we thought, but we actually handled
+
+1382
+00:52:01,359 --> 00:52:02,880
+this and only discovered this after the
+
+1383
+00:52:02,880 --> 00:52:06,119
+fact, which is kind of
+
+1384
+00:52:06,119 --> 00:52:09,680
+cool. Um, another refinement you can
+
+1385
+00:52:09,680 --> 00:52:11,040
+make in this environment that's all
+
+1386
+00:52:11,040 --> 00:52:12,559
+handled automatically by the framework
+
+1387
+00:52:12,559 --> 00:52:16,160
+is backup tasks. So if you have slow
+
+1388
+00:52:16,160 --> 00:52:18,480
+workers that are slow for reasons
+
+1389
+00:52:18,480 --> 00:52:20,559
+independent of the actual input data,
+
+1390
+00:52:20,559 --> 00:52:21,920
+you know, maybe they're just running a
+
+1391
+00:52:21,920 --> 00:52:24,319
+lot of other jobs at the same time or
+
+1392
+00:52:24,319 --> 00:52:28,160
+their network is congested, then uh you
+
+1393
+00:52:28,160 --> 00:52:30,319
+can actually uh they can lengthen the
+
+1394
+00:52:30,319 --> 00:52:31,760
+completion time a lot not because the
+
+1395
+00:52:31,760 --> 00:52:34,000
+input data is slow but because of other
+
+1396
+00:52:34,000 --> 00:52:35,920
+issues. So one of the things we do is
+
+1397
+00:52:35,920 --> 00:52:37,520
+near the end of either the map or reduce
+
+1398
+00:52:37,520 --> 00:52:39,839
+foot phase, we spawn backup copies of
+
+1399
+00:52:39,839 --> 00:52:41,920
+these tasks. And so we actually run
+
+1400
+00:52:41,920 --> 00:52:44,160
+multiple copies of map task seven and
+
+1401
+00:52:44,160 --> 00:52:45,760
+whichever one finishes first wins. And
+
+1402
+00:52:45,760 --> 00:52:47,720
+this brings in the job completion time
+
+1403
+00:52:47,720 --> 00:52:51,400
+tremendously for uh map
+
+1404
+00:52:51,400 --> 00:52:54,400
+produces. Um another important thing in
+
+1405
+00:52:54,400 --> 00:52:57,280
+our case is a locality optimization. So
+
+1406
+00:52:57,280 --> 00:53:01,200
+the uh scheduling policy is such that
+
+1407
+00:53:01,200 --> 00:53:02,800
+uh we're going to ask GFS for locations
+
+1408
+00:53:02,800 --> 00:53:05,200
+of replicas of input file blocks and
+
+1409
+00:53:05,200 --> 00:53:06,800
+we're going to try to schedule map tasks
+
+1410
+00:53:06,800 --> 00:53:09,640
+so that they're local to that particular
+
+1411
+00:53:09,640 --> 00:53:12,559
+um uh
+
+1412
+00:53:12,559 --> 00:53:14,920
+uh machine or at least on the same
+
+1413
+00:53:14,920 --> 00:53:18,640
+rack in the interest of oh so uh here's
+
+1414
+00:53:18,640 --> 00:53:20,400
+some stats about how map produce has
+
+1415
+00:53:20,400 --> 00:53:23,000
+been used over time within Google. Um
+
+1416
+00:53:23,000 --> 00:53:26,319
+it's, you know, I won't really read it
+
+1417
+00:53:26,319 --> 00:53:28,880
+all. We're roughly processing an exabyte
+
+1418
+00:53:28,880 --> 00:53:33,040
+a month. Uh now,
+
+1419
+00:53:33,040 --> 00:53:36,839
+um running 4 million jobs a
+
+1420
+00:53:36,839 --> 00:53:40,760
+month. Kind of interesting. I don't
+
+1421
+00:53:40,760 --> 00:53:44,559
+know. Uh
+
+1422
+00:53:44,559 --> 00:53:47,599
+that's a pabyte.
+
+1423
+00:53:47,599 --> 00:53:51,599
+Uh 946,000 terabytes. Yeah, that's a
+
+1424
+00:53:51,599 --> 00:53:55,200
+pabyte. No,
+
+1425
+00:53:55,200 --> 00:53:58,480
+nearly an XY. Exobite. Yes.
+
+1426
+00:53:58,480 --> 00:54:00,920
+Yes. August 04 was three
+
+1427
+00:54:00,920 --> 00:54:02,440
+terabytes.
+
+1428
+00:54:02,440 --> 00:54:04,559
+Um, so I'm not going to touch on this
+
+1429
+00:54:04,559 --> 00:54:06,800
+too much. Uh, I'll just briefly mention
+
+1430
+00:54:06,800 --> 00:54:09,200
+a current system I'm working on with um,
+
+1431
+00:54:09,200 --> 00:54:10,960
+seven or eight other people. Um,
+
+1432
+00:54:10,960 --> 00:54:12,640
+basically it's a system called Spanner
+
+1433
+00:54:12,640 --> 00:54:14,640
+that is designed to be a piece of
+
+1434
+00:54:14,640 --> 00:54:16,319
+infrastructure that runs in a single
+
+1435
+00:54:16,319 --> 00:54:18,160
+instance across multiple data centers.
+
+1436
+00:54:18,160 --> 00:54:19,920
+So a lot of the systems we developed at
+
+1437
+00:54:19,920 --> 00:54:22,960
+Google run uh one instance in one data
+
+1438
+00:54:22,960 --> 00:54:24,319
+center and then another instance in
+
+1439
+00:54:24,319 --> 00:54:27,440
+another data center. Um and this is kind
+
+1440
+00:54:27,440 --> 00:54:28,720
+of the first system we've really tried
+
+1441
+00:54:28,720 --> 00:54:30,960
+to build that spans many data centers at
+
+1442
+00:54:30,960 --> 00:54:33,760
+a large scale. Uh so it has a single
+
+1443
+00:54:33,760 --> 00:54:35,839
+global namespace for data so that if you
+
+1444
+00:54:35,839 --> 00:54:38,319
+decide to move uh or change the
+
+1445
+00:54:38,319 --> 00:54:40,720
+replication of some data or move a copy
+
+1446
+00:54:40,720 --> 00:54:42,559
+of some data, the name of that data
+
+1447
+00:54:42,559 --> 00:54:44,240
+doesn't change which is a pretty
+
+1448
+00:54:44,240 --> 00:54:46,800
+important operational property within
+
+1449
+00:54:46,800 --> 00:54:50,000
+Google because right now if the calendar
+
+1450
+00:54:50,000 --> 00:54:52,000
+group has some state stored in this data
+
+1451
+00:54:52,000 --> 00:54:54,640
+center and they decide to move it um
+
+1452
+00:54:54,640 --> 00:54:56,880
+that's that actually changes the name
+
+1453
+00:54:56,880 --> 00:54:58,400
+when they store it in a different GFS
+
+1454
+00:54:58,400 --> 00:55:00,400
+cell which is kind of a pain because
+
+1455
+00:55:00,400 --> 00:55:02,400
+that means sharing across different
+
+1456
+00:55:02,400 --> 00:55:04,240
+groups is difficult. You always have to
+
+1457
+00:55:04,240 --> 00:55:05,520
+go ask the calendar people, okay,
+
+1458
+00:55:05,520 --> 00:55:09,599
+where's your curric data now. Uh uh and
+
+1459
+00:55:09,599 --> 00:55:12,240
+we're working on supporting a a mix of
+
+1460
+00:55:12,240 --> 00:55:14,000
+strong and weakly consistent operations
+
+1461
+00:55:14,000 --> 00:55:17,200
+across different across data centers. Um
+
+1462
+00:55:17,200 --> 00:55:19,680
+and the hope is that the system is much
+
+1463
+00:55:19,680 --> 00:55:21,680
+more automated especially when it's
+
+1464
+00:55:21,680 --> 00:55:23,119
+moving data across different data
+
+1465
+00:55:23,119 --> 00:55:25,040
+centers uh than right now which is kind
+
+1466
+00:55:25,040 --> 00:55:27,280
+of a fairly manual labor intensive
+
+1467
+00:55:27,280 --> 00:55:29,200
+process.
+
+1468
+00:55:29,200 --> 00:55:33,119
+Um, so this is kind of a very broad high
+
+1469
+00:55:33,119 --> 00:55:35,839
+level view of of the zone design of
+
+1470
+00:55:35,839 --> 00:55:37,200
+Spanner. So you have going to have a
+
+1471
+00:55:37,200 --> 00:55:38,559
+whole bunch of zones around the world in
+
+1472
+00:55:38,559 --> 00:55:41,760
+different data centers. Um, and these
+
+1473
+00:55:41,760 --> 00:55:45,280
+zones are going to store uh copies of
+
+1474
+00:55:45,280 --> 00:55:47,760
+data and might also have replicas of
+
+1475
+00:55:47,760 --> 00:55:50,640
+that data in different other zones. Um,
+
+1476
+00:55:50,640 --> 00:55:51,920
+and we'd like the zones to be
+
+1477
+00:55:51,920 --> 00:55:53,359
+semi-autonomous, so they can still
+
+1478
+00:55:53,359 --> 00:55:54,799
+continue functioning and doing load
+
+1479
+00:55:54,799 --> 00:55:57,040
+balancing within the zone uh on their
+
+1480
+00:55:57,040 --> 00:55:58,880
+own, even if they're partitioned away
+
+1481
+00:55:58,880 --> 00:56:01,160
+from the rest of the of the of the
+
+1482
+00:56:01,160 --> 00:56:03,680
+system. Uh, and we also want them to be
+
+1483
+00:56:03,680 --> 00:56:06,240
+consistent after the like let's say
+
+1484
+00:56:06,240 --> 00:56:08,240
+those two network links are severed and
+
+1485
+00:56:08,240 --> 00:56:09,680
+then they come back up. We'd like to
+
+1486
+00:56:09,680 --> 00:56:12,799
+recover a consistent view of the data.
+
+1487
+00:56:12,799 --> 00:56:15,520
+And users are going to spec specify kind
+
+1488
+00:56:15,520 --> 00:56:17,680
+of high level desires rather than very
+
+1489
+00:56:17,680 --> 00:56:19,720
+specific things. We'd rather they
+
+1490
+00:56:19,720 --> 00:56:22,640
+say I want three copies of the data, two
+
+1491
+00:56:22,640 --> 00:56:24,799
+in Europe and one in the US rather than
+
+1492
+00:56:24,799 --> 00:56:26,640
+saying I want it in exactly these three
+
+1493
+00:56:26,640 --> 00:56:28,839
+data
+
+1494
+00:56:28,839 --> 00:56:30,599
+centers.
+
+1495
+00:56:30,599 --> 00:56:32,960
+Okay. All right. The final portion of
+
+1496
+00:56:32,960 --> 00:56:37,839
+the talk is uh a set of uh kind of
+
+1497
+00:56:37,839 --> 00:56:40,319
+design experiences and patterns that I
+
+1498
+00:56:40,319 --> 00:56:42,799
+think you'll see um derived from some of
+
+1499
+00:56:42,799 --> 00:56:45,200
+these systems I've described. uh they're
+
+1500
+00:56:45,200 --> 00:56:46,799
+not obviously all-encompassing, but
+
+1501
+00:56:46,799 --> 00:56:48,079
+they're kind of good rules of thumb that
+
+1502
+00:56:48,079 --> 00:56:50,640
+we've found uh crop up across multiple
+
+1503
+00:56:50,640 --> 00:56:52,359
+systems.
+
+1504
+00:56:52,359 --> 00:56:56,559
+So, one of the first things that uh is
+
+1505
+00:56:56,559 --> 00:56:58,720
+pretty important when you're developing
+
+1506
+00:56:58,720 --> 00:57:00,640
+large complicated software systems is to
+
+1507
+00:57:00,640 --> 00:57:02,559
+be able to break them down into separate
+
+1508
+00:57:02,559 --> 00:57:04,640
+subsystems. And especially at Google
+
+1509
+00:57:04,640 --> 00:57:06,319
+because everything is going to be
+
+1510
+00:57:06,319 --> 00:57:09,200
+distributed across many machines. Those
+
+1511
+00:57:09,200 --> 00:57:11,440
+separate distributed services provide
+
+1512
+00:57:11,440 --> 00:57:13,760
+good natural interface points where you
+
+1513
+00:57:13,760 --> 00:57:16,000
+can you know fairly easily specify the
+
+1514
+00:57:16,000 --> 00:57:17,359
+interface to the spelling correction
+
+1515
+00:57:17,359 --> 00:57:20,799
+system. And then this uh group of people
+
+1516
+00:57:20,799 --> 00:57:22,799
+can work on the spelling correction
+
+1517
+00:57:22,799 --> 00:57:25,119
+system fairly independently of you know
+
+1518
+00:57:25,119 --> 00:57:26,559
+the people working on the ad system or
+
+1519
+00:57:26,559 --> 00:57:29,119
+the the clients of the spelling system
+
+1520
+00:57:29,119 --> 00:57:31,839
+and they can roll out new versions uh at
+
+1521
+00:57:31,839 --> 00:57:33,760
+whatever pace makes sense for them and
+
+1522
+00:57:33,760 --> 00:57:36,160
+are largely decoupled from the other
+
+1523
+00:57:36,160 --> 00:57:38,079
+people working on other distributed
+
+1524
+00:57:38,079 --> 00:57:40,720
+services. Um so this is pretty pretty
+
+1525
+00:57:40,720 --> 00:57:43,119
+important. small teams can work
+
+1526
+00:57:43,119 --> 00:57:45,359
+independently of other ones by carefully
+
+1527
+00:57:45,359 --> 00:57:47,680
+defining these interfaces and services.
+
+1528
+00:57:47,680 --> 00:57:49,680
+Uh and that also makes it easier for us
+
+1529
+00:57:49,680 --> 00:57:51,200
+to have a lot of engineering offices
+
+1530
+00:57:51,200 --> 00:57:52,400
+around the world. You know, we went
+
+1531
+00:57:52,400 --> 00:57:54,400
+through a big expansion about three or
+
+1532
+00:57:54,400 --> 00:57:56,160
+four years ago where we went from, you
+
+1533
+00:57:56,160 --> 00:57:57,839
+know, two or three engineering offices
+
+1534
+00:57:57,839 --> 00:58:01,280
+to 30 uh around the world. And uh part
+
+1535
+00:58:01,280 --> 00:58:02,799
+of the reason we're able to do this is
+
+1536
+00:58:02,799 --> 00:58:04,240
+because we were able to break things
+
+1537
+00:58:04,240 --> 00:58:05,839
+down into these separate services and
+
+1538
+00:58:05,839 --> 00:58:08,000
+and give ownership of that of those
+
+1539
+00:58:08,000 --> 00:58:11,599
+services to different uh offices. Um, so
+
+1540
+00:58:11,599 --> 00:58:13,680
+as an example, every search you do on
+
+1541
+00:58:13,680 --> 00:58:17,599
+Google.com touches 200 separate
+
+1542
+00:58:17,640 --> 00:58:20,240
+services. Probably more than 200. Who
+
+1543
+00:58:20,240 --> 00:58:22,040
+can keep
+
+1544
+00:58:22,040 --> 00:58:23,799
+track?
+
+1545
+00:58:23,799 --> 00:58:28,880
+Um, so another pretty important uh thing
+
+1546
+00:58:28,880 --> 00:58:31,119
+when you're trying to build a design a
+
+1547
+00:58:31,119 --> 00:58:33,680
+system is given some basic problem
+
+1548
+00:58:33,680 --> 00:58:35,920
+definition, how can you choose what the
+
+1549
+00:58:35,920 --> 00:58:39,119
+best solution is? Um, and the best, you
+
+1550
+00:58:39,119 --> 00:58:41,760
+know, has a lot of kind of qualitative
+
+1551
+00:58:41,760 --> 00:58:44,079
+aspects to it. Is it easy to understand?
+
+1552
+00:58:44,079 --> 00:58:45,440
+Is the interface clean? But it also has
+
+1553
+00:58:45,440 --> 00:58:47,359
+some quantitative aspects like how is it
+
+1554
+00:58:47,359 --> 00:58:50,480
+going to perform? Um, and so on. And so
+
+1555
+00:58:50,480 --> 00:58:52,079
+a really important skill when you're
+
+1556
+00:58:52,079 --> 00:58:53,440
+designing systems is being able to
+
+1557
+00:58:53,440 --> 00:58:55,680
+estimate uh with a back of the envelope
+
+1558
+00:58:55,680 --> 00:58:57,440
+kind of calculation what the performance
+
+1559
+00:58:57,440 --> 00:58:59,760
+of a system or al several alternative
+
+1560
+00:58:59,760 --> 00:59:01,760
+designs is going to be without actually
+
+1561
+00:59:01,760 --> 00:59:03,680
+having to build it. you know, if you
+
+1562
+00:59:03,680 --> 00:59:05,280
+have to build four versions and measure
+
+1563
+00:59:05,280 --> 00:59:07,200
+them in order to figure out that, wow,
+
+1564
+00:59:07,200 --> 00:59:10,079
+those three were really bad ideas, then
+
+1565
+00:59:10,079 --> 00:59:12,640
+um that's that's not going to be very
+
+1566
+00:59:12,640 --> 00:59:15,319
+good. So, a while
+
+1567
+00:59:15,319 --> 00:59:17,680
+ago, someone asked me to give a talk and
+
+1568
+00:59:17,680 --> 00:59:19,680
+I put together this list of numbers I
+
+1569
+00:59:19,680 --> 00:59:21,599
+think everyone should know. Maybe not
+
+1570
+00:59:21,599 --> 00:59:23,200
+everyone, but everyone designing
+
+1571
+00:59:23,200 --> 00:59:24,359
+software
+
+1572
+00:59:24,359 --> 00:59:28,319
+systems. Um, and you know, they're a
+
+1573
+00:59:28,319 --> 00:59:29,920
+pretty broad spectrum in terms of
+
+1574
+00:59:29,920 --> 00:59:31,520
+magnitude.
+
+1575
+00:59:31,520 --> 00:59:34,119
+uh you know one of the things you
+
+1576
+00:59:34,119 --> 00:59:36,400
+notice about data centers is that
+
+1577
+00:59:36,400 --> 00:59:38,480
+they're far apart and so it takes you a
+
+1578
+00:59:38,480 --> 00:59:41,680
+long time to go between them. Uh the
+
+1579
+00:59:41,680 --> 00:59:43,359
+other thing is that memor is really fast
+
+1580
+00:59:43,359 --> 00:59:46,880
+and discs are pretty slow. Uh the middle
+
+1581
+00:59:46,880 --> 00:59:49,040
+one there compress a kilobyte with cheap
+
+1582
+00:59:49,040 --> 00:59:50,319
+compression algorithm. That's actually
+
+1583
+00:59:50,319 --> 00:59:51,520
+pretty interesting because often you can
+
+1584
+00:59:51,520 --> 00:59:53,599
+get a factor of two compression with a
+
+1585
+00:59:53,599 --> 00:59:55,040
+re very lightweight compression
+
+1586
+00:59:55,040 --> 00:59:56,960
+algorithm and save yourself actually
+
+1587
+00:59:56,960 --> 00:59:59,760
+quite a bit of network bandwidth. Um,
+
+1588
+00:59:59,760 --> 01:00:02,359
+and try to avoid disseeks if it ever
+
+1589
+01:00:02,359 --> 01:00:05,040
+possible. You know, motherhood and apple
+
+1590
+01:00:05,040 --> 01:00:06,400
+pie, I guess. But that's pretty
+
+1591
+01:00:06,400 --> 01:00:08,160
+impressive about Netherlands because
+
+1592
+01:00:08,160 --> 01:00:10,319
+that's I mean that would be 30,000 miles
+
+1593
+01:00:10,319 --> 01:00:11,920
+if you were going at the speed of light,
+
+1594
+01:00:11,920 --> 01:00:13,680
+but you're obviously not, but it's a
+
+1595
+01:00:13,680 --> 01:00:14,960
+significant fraction of the speed of
+
+1596
+01:00:14,960 --> 01:00:16,520
+light.
+
+1597
+01:00:16,520 --> 01:00:18,960
+Yes. Well, I mean it is basically
+
+1598
+01:00:18,960 --> 01:00:24,200
+sending over fiber optic cables. So
+
+1599
+01:00:24,799 --> 01:00:27,200
+um so for example of how you could do
+
+1600
+01:00:27,200 --> 01:00:29,200
+this. So, how long is it going to take
+
+1601
+01:00:29,200 --> 01:00:31,200
+you to generate an image results page?
+
+1602
+01:00:31,200 --> 01:00:33,280
+And let's say I'm tasked with this this
+
+1603
+01:00:33,280 --> 01:00:35,040
+thing, I have to generate 30 thumbnails
+
+1604
+01:00:35,040 --> 01:00:37,280
+for an image search. And I have one
+
+1605
+01:00:37,280 --> 01:00:38,880
+design where I'm gonna basically for
+
+1606
+01:00:38,880 --> 01:00:41,040
+each of the 30 images, I'm going to um
+
+1607
+01:00:41,040 --> 01:00:43,200
+do a disc seek and then I'm going to
+
+1608
+01:00:43,200 --> 01:00:46,960
+read the uh quarter megabyte image and
+
+1609
+01:00:46,960 --> 01:00:48,839
+then I'm going to go on to the next
+
+1610
+01:00:48,839 --> 01:00:51,760
+image. Um so that's one design. It would
+
+1611
+01:00:51,760 --> 01:00:53,119
+take me, you know, roughly half a
+
+1612
+01:00:53,119 --> 01:00:57,799
+second. Uh obviously design two not
+
+1613
+01:00:57,799 --> 01:00:59,760
+obviously too difficult to figure out
+
+1614
+01:00:59,760 --> 01:01:01,839
+that if you issue the reads in parallel
+
+1615
+01:01:01,839 --> 01:01:04,799
+and you have enough discs then uh it'll
+
+1616
+01:01:04,799 --> 01:01:06,799
+actually go quite a bit faster. Uh back
+
+1617
+01:01:06,799 --> 01:01:08,079
+of the envelope tells you you know it
+
+1618
+01:01:08,079 --> 01:01:10,079
+should be 20 milliseconds or something
+
+1619
+01:01:10,079 --> 01:01:11,599
+actually probably because of variance
+
+1620
+01:01:11,599 --> 01:01:12,960
+when you're sending talking to lots of
+
+1621
+01:01:12,960 --> 01:01:14,079
+discs some of them are going to be a
+
+1622
+01:01:14,079 --> 01:01:16,079
+little bit slower than others but it'll
+
+1623
+01:01:16,079 --> 01:01:18,359
+be significantly better than the first
+
+1624
+01:01:18,359 --> 01:01:19,960
+design.
+
+1625
+01:01:19,960 --> 01:01:22,000
+Um, and the back of the envelope
+
+1626
+01:01:22,000 --> 01:01:23,680
+calculations allow you to work out lots
+
+1627
+01:01:23,680 --> 01:01:25,680
+of different variations. You know, if
+
+1628
+01:01:25,680 --> 01:01:27,280
+you're going to cache in this system,
+
+1629
+01:01:27,280 --> 01:01:28,799
+does it make sense to cache the
+
+1630
+01:01:28,799 --> 01:01:30,559
+thumbnails of single images? Should you
+
+1631
+01:01:30,559 --> 01:01:33,200
+cache a whole set of thumbnails in one
+
+1632
+01:01:33,200 --> 01:01:35,440
+uh cache entry? Uh, does it make sense
+
+1633
+01:01:35,440 --> 01:01:37,839
+to premputee thumbnails? And these kinds
+
+1634
+01:01:37,839 --> 01:01:39,359
+of calculations are the kinds of things
+
+1635
+01:01:39,359 --> 01:01:41,119
+you should be doing over and over in
+
+1636
+01:01:41,119 --> 01:01:42,480
+your head when you're designing a
+
+1637
+01:01:42,480 --> 01:01:44,160
+system.
+
+1638
+01:01:44,160 --> 01:01:45,559
+The other thing that's pretty important
+
+1639
+01:01:45,559 --> 01:01:48,319
+is to know kind of the back of the
+
+1640
+01:01:48,319 --> 01:01:49,760
+envelope numbers for things you're
+
+1641
+01:01:49,760 --> 01:01:52,160
+building on top of. If you don't know,
+
+1642
+01:01:52,160 --> 01:01:54,319
+you know, roughly how long it takes to
+
+1643
+01:01:54,319 --> 01:01:57,359
+do a write into your cache system, uh,
+
+1644
+01:01:57,359 --> 01:01:59,839
+then by cache, I mean like a disk based
+
+1645
+01:01:59,839 --> 01:02:01,920
+cache, higher level software system,
+
+1646
+01:02:01,920 --> 01:02:03,680
+then you really can't tell if it's a
+
+1647
+01:02:03,680 --> 01:02:07,359
+good idea to cache things or not.
+
+1648
+01:02:08,359 --> 01:02:12,079
+Um, so another thing that I found when
+
+1649
+01:02:12,079 --> 01:02:13,200
+you're designing software
+
+1650
+01:02:13,200 --> 01:02:14,799
+infrastructures that can be used by a
+
+1651
+01:02:14,799 --> 01:02:18,920
+bunch of different uh groups or or um
+
+1652
+01:02:18,920 --> 01:02:22,480
+people is that if you ask them what they
+
+1653
+01:02:22,480 --> 01:02:23,799
+want, they'll tell you many different
+
+1654
+01:02:23,799 --> 01:02:26,079
+things. And it's really important to
+
+1655
+01:02:26,079 --> 01:02:28,640
+listen to the commonalities and figure
+
+1656
+01:02:28,640 --> 01:02:30,720
+out what it is they all really want,
+
+1657
+01:02:30,720 --> 01:02:34,160
+which is a good thing. Um, but to, you
+
+1658
+01:02:34,160 --> 01:02:35,359
+know, if they tell you they want eight
+
+1659
+01:02:35,359 --> 01:02:37,359
+different things, usually six of them
+
+1660
+01:02:37,359 --> 01:02:39,040
+might be in common and you should pick
+
+1661
+01:02:39,040 --> 01:02:40,799
+those six and you should do them because
+
+1662
+01:02:40,799 --> 01:02:42,079
+that's clearly going to help a lot of
+
+1663
+01:02:42,079 --> 01:02:44,400
+people. Um, if you really stretch
+
+1664
+01:02:44,400 --> 01:02:46,799
+yourself, you can usually handle an
+
+1665
+01:02:46,799 --> 01:02:48,160
+extra one that would help a lot of
+
+1666
+01:02:48,160 --> 01:02:50,880
+people, too. Uh, but if you try to do
+
+1667
+01:02:50,880 --> 01:02:52,400
+all eight, it's really going to probably
+
+1668
+01:02:52,400 --> 01:02:54,000
+work result in a worse system for
+
+1669
+01:02:54,000 --> 01:02:55,920
+everyone because the system will get
+
+1670
+01:02:55,920 --> 01:02:57,359
+much more complicated because that
+
+1671
+01:02:57,359 --> 01:02:59,520
+eighth feature just drove you over the
+
+1672
+01:02:59,520 --> 01:03:02,640
+edge of complexity in some way. Um, and
+
+1673
+01:03:02,640 --> 01:03:04,160
+so that really is going to compromise
+
+1674
+01:03:04,160 --> 01:03:05,839
+all the other clients or possibly even
+
+1675
+01:03:05,839 --> 01:03:07,920
+the clients you're trying to help uh
+
+1676
+01:03:07,920 --> 01:03:09,920
+while trying to do this. What about what
+
+1677
+01:03:09,920 --> 01:03:12,480
+they need instead of what they want?
+
+1678
+01:03:12,480 --> 01:03:14,559
+Yeah. Well, it's a subtle distinction,
+
+1679
+01:03:14,559 --> 01:03:16,400
+but it is also important to listen to
+
+1680
+01:03:16,400 --> 01:03:19,200
+what they're saying and then sometimes
+
+1681
+01:03:19,200 --> 01:03:22,160
+translate that into if I did this
+
+1682
+01:03:22,160 --> 01:03:23,599
+feature then you wouldn't need this
+
+1683
+01:03:23,599 --> 01:03:25,119
+other thing you're asking for. And
+
+1684
+01:03:25,119 --> 01:03:26,960
+they're like, uh, sometimes they say, oh
+
+1685
+01:03:26,960 --> 01:03:28,760
+yeah, that's that's true.
+
+1686
+01:03:28,760 --> 01:03:31,280
+Um, another thing I found is that you
+
+1687
+01:03:31,280 --> 01:03:33,680
+don't want to build infrastructure just
+
+1688
+01:03:33,680 --> 01:03:35,440
+because it's fun to build
+
+1689
+01:03:35,440 --> 01:03:36,640
+infrastructure. You want to build it to
+
+1690
+01:03:36,640 --> 01:03:40,720
+address real needs. Um, and another trap
+
+1691
+01:03:40,720 --> 01:03:42,799
+is kind of to when you're designing
+
+1692
+01:03:42,799 --> 01:03:45,760
+something to imagine these hypothetical
+
+1693
+01:03:45,760 --> 01:03:47,520
+uses like what if we had a client who
+
+1694
+01:03:47,520 --> 01:03:49,920
+wanted to do this and you design a lot
+
+1695
+01:03:49,920 --> 01:03:51,760
+of complexity and because you imagine
+
+1696
+01:03:51,760 --> 01:03:53,440
+that would be useful but no one is
+
+1697
+01:03:53,440 --> 01:03:55,680
+actually asking for it today. Uh so you
+
+1698
+01:03:55,680 --> 01:03:57,920
+need to kind of try to imagine what are
+
+1699
+01:03:57,920 --> 01:04:00,240
+likely potential uses versus unlikely
+
+1700
+01:04:00,240 --> 01:04:02,079
+ones that you think would be just
+
+1701
+01:04:02,079 --> 01:04:03,319
+challenging to
+
+1702
+01:04:03,319 --> 01:04:07,119
+handle. Uh and the best approach ideally
+
+1703
+01:04:07,119 --> 01:04:09,200
+is to use your own infrastructure at the
+
+1704
+01:04:09,200 --> 01:04:10,240
+same time you're trying to build
+
+1705
+01:04:10,240 --> 01:04:11,839
+something that sits on top of it because
+
+1706
+01:04:11,839 --> 01:04:13,520
+you get very very fast iteration with
+
+1707
+01:04:13,520 --> 01:04:16,000
+this uh approach. You know, you can roll
+
+1708
+01:04:16,000 --> 01:04:18,079
+out a new feature. You can put a feature
+
+1709
+01:04:18,079 --> 01:04:19,680
+in the infrastructure that makes sense
+
+1710
+01:04:19,680 --> 01:04:21,680
+or put it in your application if it
+
+1711
+01:04:21,680 --> 01:04:22,720
+doesn't make sense to put it in the
+
+1712
+01:04:22,720 --> 01:04:24,640
+infrastructure and get quick feedback on
+
+1713
+01:04:24,640 --> 01:04:26,640
+how the the interfaces are evolving and
+
+1714
+01:04:26,640 --> 01:04:29,119
+how hard they are to use. Um, if you
+
+1715
+01:04:29,119 --> 01:04:30,640
+can't do that, then you should at least
+
+1716
+01:04:30,640 --> 01:04:32,480
+sit very close to the people trying to
+
+1717
+01:04:32,480 --> 01:04:34,480
+use your infrastructure and get very
+
+1718
+01:04:34,480 --> 01:04:36,119
+rapid feedback from
+
+1719
+01:04:36,119 --> 01:04:37,640
+them.
+
+1720
+01:04:37,640 --> 01:04:40,960
+Um, another thing is design for growth.
+
+1721
+01:04:40,960 --> 01:04:42,640
+So, you try to anticipate which
+
+1722
+01:04:42,640 --> 01:04:44,559
+parameters of your system are actually
+
+1723
+01:04:44,559 --> 01:04:47,119
+going to grow and how much over time.
+
+1724
+01:04:47,119 --> 01:04:48,720
+Obviously, you can't do this perfectly.
+
+1725
+01:04:48,720 --> 01:04:50,160
+If you could, you'd predict the future
+
+1726
+01:04:50,160 --> 01:04:55,359
+and uh you'd all be better off. Um but
+
+1727
+01:04:55,359 --> 01:04:57,680
+I've often found that it's not really
+
+1728
+01:04:57,680 --> 01:04:59,680
+useful to design a system so that it can
+
+1729
+01:04:59,680 --> 01:05:02,240
+scale infinitely. If you think about the
+
+1730
+01:05:02,240 --> 01:05:04,319
+in-memory example, um you know, our
+
+1731
+01:05:04,319 --> 01:05:06,720
+original disc based index, uh we made
+
+1732
+01:05:06,720 --> 01:05:10,640
+that evolve pretty well. Uh but once the
+
+1733
+01:05:10,640 --> 01:05:12,000
+number of queries we were handling per
+
+1734
+01:05:12,000 --> 01:05:14,559
+day crossed a threshold that was like
+
+1735
+01:05:14,559 --> 01:05:16,079
+you know 100x what it was handling
+
+1736
+01:05:16,079 --> 01:05:18,160
+originally then a very different design
+
+1737
+01:05:18,160 --> 01:05:20,640
+made sense. You know not having any of
+
+1738
+01:05:20,640 --> 01:05:22,160
+the index data on disk having it in
+
+1739
+01:05:22,160 --> 01:05:25,599
+completely in memory. Um and so when you
+
+1740
+01:05:25,599 --> 01:05:27,599
+have parameters that change by two
+
+1741
+01:05:27,599 --> 01:05:29,440
+orders of magnitude that probably means
+
+1742
+01:05:29,440 --> 01:05:30,880
+the original design is not going to be
+
+1743
+01:05:30,880 --> 01:05:35,160
+the right one at that much larger scale.
+
+1744
+01:05:36,160 --> 01:05:38,160
+Another common pattern that crops up is
+
+1745
+01:05:38,160 --> 01:05:39,359
+when you're building a distributed
+
+1746
+01:05:39,359 --> 01:05:42,400
+system, there's a temptation to build
+
+1747
+01:05:42,400 --> 01:05:44,720
+completely distributed state as opposed
+
+1748
+01:05:44,720 --> 01:05:47,359
+to having a centralized component. Um,
+
+1749
+01:05:47,359 --> 01:05:49,119
+turns out you can actually go quite far
+
+1750
+01:05:49,119 --> 01:05:52,079
+in a lot of distributed systems with a
+
+1751
+01:05:52,079 --> 01:05:53,680
+centralized component that has some
+
+1752
+01:05:53,680 --> 01:05:54,960
+amount of state that makes a lot of
+
+1753
+01:05:54,960 --> 01:05:57,920
+things easier. Um so good examples of
+
+1754
+01:05:57,920 --> 01:06:00,400
+this are GFS uh where we had the
+
+1755
+01:06:00,400 --> 01:06:02,240
+centralized metadata master big table
+
+1756
+01:06:02,240 --> 01:06:04,079
+which I didn't talk about but has a
+
+1757
+01:06:04,079 --> 01:06:06,160
+centralized master that coordinates uh
+
+1758
+01:06:06,160 --> 01:06:07,440
+load balancing across a bunch of
+
+1759
+01:06:07,440 --> 01:06:09,680
+machines. Map produce has the master for
+
+1760
+01:06:09,680 --> 01:06:12,640
+coordinating handing out of map tasks um
+
+1761
+01:06:12,640 --> 01:06:15,440
+and various other examples. Um it's
+
+1762
+01:06:15,440 --> 01:06:18,240
+important to keep the master from being
+
+1763
+01:06:18,240 --> 01:06:20,480
+a scalability bottleneck. So you don't
+
+1764
+01:06:20,480 --> 01:06:22,240
+want it to be involved in a very
+
+1765
+01:06:22,240 --> 01:06:24,559
+frequent kind of operation. But in terms
+
+1766
+01:06:24,559 --> 01:06:27,200
+of oversight of a much larger system,
+
+1767
+01:06:27,200 --> 01:06:29,520
+that system works pretty well and will
+
+1768
+01:06:29,520 --> 01:06:31,599
+actually scale to, you know, thousands
+
+1769
+01:06:31,599 --> 01:06:34,720
+or 10,000 workers, probably not 100,000
+
+1770
+01:06:34,720 --> 01:06:38,079
+machines, but uh and you have to have
+
+1771
+01:06:38,079 --> 01:06:40,400
+careful design in order to keep that
+
+1772
+01:06:40,400 --> 01:06:41,920
+master out of the common case kind of
+
+1773
+01:06:41,920 --> 01:06:44,960
+operations. uh but as a benefit of
+
+1774
+01:06:44,960 --> 01:06:47,760
+having a centralized system you get it's
+
+1775
+01:06:47,760 --> 01:06:49,280
+much simpler to reason about the state
+
+1776
+01:06:49,280 --> 01:06:51,760
+of the system and you also get a nice
+
+1777
+01:06:51,760 --> 01:06:53,680
+centralized place where you can hook on
+
+1778
+01:06:53,680 --> 01:06:55,920
+status information or you know a place
+
+1779
+01:06:55,920 --> 01:06:58,000
+where you can go find out what is the
+
+1780
+01:06:58,000 --> 01:07:00,400
+state of the system uh in a more
+
+1781
+01:07:00,400 --> 01:07:03,039
+centralized manner um you often want to
+
+1782
+01:07:03,039 --> 01:07:04,720
+have a hot standby of the master because
+
+1783
+01:07:04,720 --> 01:07:07,680
+if that single machine fails then you uh
+
+1784
+01:07:07,680 --> 01:07:10,640
+want to be able to recover quickly um
+
+1785
+01:07:10,640 --> 01:07:12,880
+anyway
+
+1786
+01:07:13,880 --> 01:07:16,160
+Uh I'll go quickly through this.
+
+1787
+01:07:16,160 --> 01:07:17,680
+Obviously, when you're sending a request
+
+1788
+01:07:17,680 --> 01:07:21,839
+to lots of machines, you don't want the
+
+1789
+01:07:21,839 --> 01:07:23,839
+network interface or the CPU on the
+
+1790
+01:07:23,839 --> 01:07:26,000
+route uh of the guy who's sending the
+
+1791
+01:07:26,000 --> 01:07:28,079
+requests out to be a bottleneck. uh this
+
+1792
+01:07:28,079 --> 01:07:31,119
+wide fan in tends to cause uh drops in
+
+1793
+01:07:31,119 --> 01:07:34,079
+TCP uh TCP packet drops and then
+
+1794
+01:07:34,079 --> 01:07:35,520
+retransmits which adds significant
+
+1795
+01:07:35,520 --> 01:07:38,400
+latency and the CPU for either sending
+
+1796
+01:07:38,400 --> 01:07:40,000
+out the requests or processing responses
+
+1797
+01:07:40,000 --> 01:07:42,960
+on the route can be a big bottleneck. Um
+
+1798
+01:07:42,960 --> 01:07:44,960
+so obviously introducing a tree is a
+
+1799
+01:07:44,960 --> 01:07:47,520
+good idea and then the parent here is
+
+1800
+01:07:47,520 --> 01:07:49,200
+responsible for sending the request to a
+
+1801
+01:07:49,200 --> 01:07:50,880
+subset of the of the leaves in the
+
+1802
+01:07:50,880 --> 01:07:54,960
+system. Um the other benefit is that the
+
+1803
+01:07:54,960 --> 01:07:58,160
+CPU cost of processing responses uh gets
+
+1804
+01:07:58,160 --> 01:08:00,559
+spread across a whole bunch of parents
+
+1805
+01:08:00,559 --> 01:08:03,280
+and the network uh congestion is much
+
+1806
+01:08:03,280 --> 01:08:05,359
+lower especially if the parent is able
+
+1807
+01:08:05,359 --> 01:08:06,720
+to take some of the data that was sent
+
+1808
+01:08:06,720 --> 01:08:09,119
+by the leaves and filter it in some way.
+
+1809
+01:08:09,119 --> 01:08:10,559
+In our search systems, for example, the
+
+1810
+01:08:10,559 --> 01:08:13,599
+leaves generate, you know, their best 10
+
+1811
+01:08:13,599 --> 01:08:16,159
+or 15 responses and then the parent
+
+1812
+01:08:16,159 --> 01:08:21,279
+sends back the best 20 or 30 out of the
+
+1813
+01:08:21,279 --> 01:08:23,279
+30 leaves it's responsible for. So
+
+1814
+01:08:23,279 --> 01:08:24,560
+that's actually quite a bit of reduction
+
+1815
+01:08:24,560 --> 01:08:25,920
+in the amount amount of data that gets
+
+1816
+01:08:25,920 --> 01:08:27,679
+sent up to the root compared to if the
+
+1817
+01:08:27,679 --> 01:08:29,480
+root talked directly to the
+
+1818
+01:08:29,480 --> 01:08:32,080
+leaves. Uh and it also gives you an
+
+1819
+01:08:32,080 --> 01:08:34,400
+opportunity to colllocate responsibility
+
+1820
+01:08:34,400 --> 01:08:36,480
+so that a parent on a given rack is
+
+1821
+01:08:36,480 --> 01:08:37,600
+responsible for talking to all the
+
+1822
+01:08:37,600 --> 01:08:40,000
+leaves on that rack and that can help if
+
+1823
+01:08:40,000 --> 01:08:42,319
+your network has interesting properties
+
+1824
+01:08:42,319 --> 01:08:43,679
+where you don't have full bisection
+
+1825
+01:08:43,679 --> 01:08:45,520
+bandwidth but have more bandwidth within
+
+1826
+01:08:45,520 --> 01:08:47,719
+a rack of machines than
+
+1827
+01:08:47,719 --> 01:08:50,319
+across. Another pattern that crops up is
+
+1828
+01:08:50,319 --> 01:08:52,719
+backup requests to minimize latency. I
+
+1829
+01:08:52,719 --> 01:08:54,319
+described this briefly in map produce
+
+1830
+01:08:54,319 --> 01:08:56,799
+where we spawn the backup map tasks uh
+
+1831
+01:08:56,799 --> 01:08:58,480
+near the end of the computation in order
+
+1832
+01:08:58,480 --> 01:09:01,839
+to uh uh take the first one that that
+
+1833
+01:09:01,839 --> 01:09:04,560
+that finishes. It's actually useful also
+
+1834
+01:09:04,560 --> 01:09:08,480
+in uh uh fairly fine grain things like
+
+1835
+01:09:08,480 --> 01:09:09,759
+query serving systems. And so if you
+
+1836
+01:09:09,759 --> 01:09:11,839
+have multiple replicas towards the end
+
+1837
+01:09:11,839 --> 01:09:13,520
+of sending it out to all thousand
+
+1838
+01:09:13,520 --> 01:09:16,239
+leaves, if you've heard back from 995
+
+1839
+01:09:16,239 --> 01:09:17,839
+and you have replicas for the other
+
+1840
+01:09:17,839 --> 01:09:20,799
+five, why not send, you know, five extra
+
+1841
+01:09:20,799 --> 01:09:23,359
+requests to the replicas and see which
+
+1842
+01:09:23,359 --> 01:09:25,480
+ones respond
+
+1843
+01:09:25,480 --> 01:09:28,319
+first? Um, so the granularity of that is
+
+1844
+01:09:28,319 --> 01:09:29,920
+milliseconds as opposed to map tasks
+
+1845
+01:09:29,920 --> 01:09:32,600
+where the granularity is, you know, many
+
+1846
+01:09:32,600 --> 01:09:35,279
+seconds. Another good thing is multiple
+
+1847
+01:09:35,279 --> 01:09:38,000
+smaller units of work per machine.
+
+1848
+01:09:38,000 --> 01:09:39,679
+um you want to minimize recovery time
+
+1849
+01:09:39,679 --> 01:09:41,920
+when machines crash. So if you have a
+
+1850
+01:09:41,920 --> 01:09:43,600
+single monolithic thing a machine is
+
+1851
+01:09:43,600 --> 01:09:44,960
+responsible for, that's bad because
+
+1852
+01:09:44,960 --> 01:09:46,319
+you're going to have another machine
+
+1853
+01:09:46,319 --> 01:09:48,239
+who's going to have to then load up
+
+1854
+01:09:48,239 --> 01:09:49,600
+state proportional to that single
+
+1855
+01:09:49,600 --> 01:09:52,880
+monolithic thing. Um and it also makes
+
+1856
+01:09:52,880 --> 01:09:54,640
+it fairly inflexible for load balancing
+
+1857
+01:09:54,640 --> 01:09:57,280
+purposes. So that uh if this machine is
+
+1858
+01:09:57,280 --> 01:09:58,719
+overloaded because this particular work
+
+1859
+01:09:58,719 --> 01:10:00,719
+chunk is you know slightly more
+
+1860
+01:10:00,719 --> 01:10:03,600
+expensive than some other work chunk um
+
+1861
+01:10:03,600 --> 01:10:05,120
+you really don't have any flexibility
+
+1862
+01:10:05,120 --> 01:10:07,120
+here because well it's going to be slow
+
+1863
+01:10:07,120 --> 01:10:10,000
+on some other machine too. So if instead
+
+1864
+01:10:10,000 --> 01:10:12,640
+you give you know 10 20 100 pieces of
+
+1865
+01:10:12,640 --> 01:10:15,840
+work to a given machine um that gives
+
+1866
+01:10:15,840 --> 01:10:17,920
+you both fast recovery because if this
+
+1867
+01:10:17,920 --> 01:10:20,080
+machine dies nine other machines can
+
+1868
+01:10:20,080 --> 01:10:21,440
+each pick up one of these chunks and
+
+1869
+01:10:21,440 --> 01:10:24,640
+recover uh in one ninth the time the
+
+1870
+01:10:24,640 --> 01:10:26,320
+monolithic one could and it also gives
+
+1871
+01:10:26,320 --> 01:10:28,480
+you load balancing. So I can remove one
+
+1872
+01:10:28,480 --> 01:10:32,159
+of these chunks and now it's you know
+
+1873
+01:10:32,159 --> 01:10:33,560
+98s as
+
+1874
+01:10:33,560 --> 01:10:36,560
+fast. Um this this is present in a lot
+
+1875
+01:10:36,560 --> 01:10:39,199
+of our systems.
+
+1876
+01:10:39,199 --> 01:10:42,679
+And a final pattern that you want to
+
+1877
+01:10:42,679 --> 01:10:46,000
+uh think about is elastic systems. So if
+
+1878
+01:10:46,000 --> 01:10:47,679
+you can't quite figure out what your
+
+1879
+01:10:47,679 --> 01:10:49,920
+peak load in your system is going to be,
+
+1880
+01:10:49,920 --> 01:10:51,679
+uh it's often difficult to figure that
+
+1881
+01:10:51,679 --> 01:10:53,679
+out. Uh it changes over time throughout
+
+1882
+01:10:53,679 --> 01:10:55,280
+the day. You can get things like denial
+
+1883
+01:10:55,280 --> 01:10:56,960
+of service attacks where someone
+
+1884
+01:10:56,960 --> 01:10:58,320
+suddenly floods you with queries you
+
+1885
+01:10:58,320 --> 01:11:00,560
+didn't expect. Um and so you want to
+
+1886
+01:11:00,560 --> 01:11:02,800
+design the system to adapt. Ideally, it
+
+1887
+01:11:02,800 --> 01:11:04,560
+should automatically shrink the capacity
+
+1888
+01:11:04,560 --> 01:11:06,320
+at night when traffic is low and then
+
+1889
+01:11:06,320 --> 01:11:08,560
+grow it back uh during the day when it's
+
+1890
+01:11:08,560 --> 01:11:11,280
+high, but that takes a little bit of
+
+1891
+01:11:11,280 --> 01:11:12,800
+time. And so, you also want to make the
+
+1892
+01:11:12,800 --> 01:11:14,560
+system resilient when you do get
+
+1893
+01:11:14,560 --> 01:11:17,760
+overload unexpectedly. So, you kind of
+
+1894
+01:11:17,760 --> 01:11:19,600
+want to do something reasonable even
+
+1895
+01:11:19,600 --> 01:11:21,440
+when you get twice as much load as you
+
+1896
+01:11:21,440 --> 01:11:23,440
+you were expecting. And there's lots of
+
+1897
+01:11:23,440 --> 01:11:25,440
+ways you can do this in different
+
+1898
+01:11:25,440 --> 01:11:28,159
+systems. So for example in in web search
+
+1899
+01:11:28,159 --> 01:11:31,120
+you can you know stop stop stop
+
+1900
+01:11:31,120 --> 01:11:33,280
+searching the full index just search you
+
+1901
+01:11:33,280 --> 01:11:35,280
+know the first so many billion documents
+
+1902
+01:11:35,280 --> 01:11:37,120
+and chop off a little bit of the tail.
+
+1903
+01:11:37,120 --> 01:11:38,719
+Um your quality will suffer a little bit
+
+1904
+01:11:38,719 --> 01:11:40,640
+but you're overloaded and it's better to
+
+1905
+01:11:40,640 --> 01:11:43,280
+return responses than not. Um you can
+
+1906
+01:11:43,280 --> 01:11:45,360
+drop the spelling correction tips if the
+
+1907
+01:11:45,360 --> 01:11:46,719
+spelling correction system suddenly
+
+1908
+01:11:46,719 --> 01:11:51,040
+starts being being slow. Um and another
+
+1909
+01:11:51,040 --> 01:11:53,760
+thing that helps in overload is to start
+
+1910
+01:11:53,760 --> 01:11:55,760
+employing more aggressive load balancing
+
+1911
+01:11:55,760 --> 01:11:57,679
+when the imbalance becomes more severe.
+
+1912
+01:11:57,679 --> 01:12:01,520
+So when things are roughly balanced, you
+
+1913
+01:12:01,520 --> 01:12:05,920
+want to that uh think I'm going to skip
+
+1914
+01:12:05,920 --> 01:12:08,800
+this slide in the interest of time and
+
+1915
+01:12:08,800 --> 01:12:11,120
+go ahead to final thoughts. So, you
+
+1916
+01:12:11,120 --> 01:12:13,199
+know, I think one of the really exciting
+
+1917
+01:12:13,199 --> 01:12:14,640
+things about the period that we're in
+
+1918
+01:12:14,640 --> 01:12:17,679
+now is that we have really large
+
+1919
+01:12:17,679 --> 01:12:20,159
+collections of computational power in
+
+1920
+01:12:20,159 --> 01:12:21,920
+single locations and have very
+
+1921
+01:12:21,920 --> 01:12:24,239
+interesting data sets available. Um, you
+
+1922
+01:12:24,239 --> 01:12:26,239
+know, large fractions of the world's
+
+1923
+01:12:26,239 --> 01:12:28,719
+knowledge are now online. uh there's all
+
+1924
+01:12:28,719 --> 01:12:30,800
+kinds of interesting new data sets
+
+1925
+01:12:30,800 --> 01:12:32,960
+available and there's a proliferation of
+
+1926
+01:12:32,960 --> 01:12:35,520
+more powerful client devices uh that I
+
+1927
+01:12:35,520 --> 01:12:37,520
+think can interact with these uh data
+
+1928
+01:12:37,520 --> 01:12:39,440
+centerbased services in interesting
+
+1929
+01:12:39,440 --> 01:12:42,480
+ways. Um so that that brings about lots
+
+1930
+01:12:42,480 --> 01:12:44,640
+of interesting opportunities for new
+
+1931
+01:12:44,640 --> 01:12:48,320
+kinds of research. Uh thank you. I put
+
+1932
+01:12:48,320 --> 01:12:49,520
+together a list of papers that cover
+
+1933
+01:12:49,520 --> 01:12:51,040
+some of the material there, but if you
+
+1934
+01:12:51,040 --> 01:12:53,440
+go to labs.gold.com papers, there's a
+
+1935
+01:12:53,440 --> 01:12:55,520
+bunch of other ones there too and I'll
+
+1936
+01:12:55,520 --> 01:12:57,650
+take questions.
+
+1937
+01:12:57,650 --> 01:13:00,729
+[Applause]
+
+1938
+01:13:06,480 --> 01:13:10,320
+here. So when applications are deployed
+
+1939
+01:13:10,320 --> 01:13:12,960
+to data centers, do they express their
+
+1940
+01:13:12,960 --> 01:13:16,400
+demands as demands for a small number of
+
+1941
+01:13:16,400 --> 01:13:18,960
+funible resources like i.e. so many
+
+1942
+01:13:18,960 --> 01:13:20,960
+CPUs, so many discs or is it more
+
+1943
+01:13:20,960 --> 01:13:23,520
+complicated than that? Uh so the
+
+1944
+01:13:23,520 --> 01:13:25,840
+question is how are application resource
+
+1945
+01:13:25,840 --> 01:13:27,760
+requirements actually specified in our
+
+1946
+01:13:27,760 --> 01:13:31,120
+scheduling system? Uh you actually ask
+
+1947
+01:13:31,120 --> 01:13:32,960
+for a certain number of tasks and each
+
+1948
+01:13:32,960 --> 01:13:36,640
+task has uh set of properties like I
+
+1949
+01:13:36,640 --> 01:13:39,520
+need two CPU cores, I need this many
+
+1950
+01:13:39,520 --> 01:13:41,920
+megabytes gigabytes of memory. Uh and
+
+1951
+01:13:41,920 --> 01:13:43,760
+the scheduling system then tries to fit
+
+1952
+01:13:43,760 --> 01:13:46,080
+all these different uh uh basically it's
+
+1953
+01:13:46,080 --> 01:13:49,199
+a big bin bin pecking problem. Um so
+
+1954
+01:13:49,199 --> 01:13:50,880
+that's kind of the level at which people
+
+1955
+01:13:50,880 --> 01:13:53,440
+schedule things. Um and then on top of
+
+1956
+01:13:53,440 --> 01:13:54,719
+that people build higher level things
+
+1957
+01:13:54,719 --> 01:13:56,080
+where you don't have to specify quite as
+
+1958
+01:13:56,080 --> 01:13:57,679
+much. It's it's a multi-dimensional big
+
+1959
+01:13:57,679 --> 01:13:59,360
+thing. It is. Yes. How many dimensions
+
+1960
+01:13:59,360 --> 01:14:02,480
+are there? Is it a handful or is it uh
+
+1961
+01:14:02,480 --> 01:14:04,800
+it's it is just a handful. So it's
+
+1962
+01:14:04,800 --> 01:14:08,239
+basically memory, CPU, network and disk
+
+1963
+01:14:08,239 --> 01:14:11,760
+are the main ones.
+
+1964
+01:14:11,760 --> 01:14:13,760
+Yeah. Seems very nerdentric. How well
+
+1965
+01:14:13,760 --> 01:14:15,920
+coordinated are you with network
+
+1966
+01:14:15,920 --> 01:14:18,640
+management? Very nerdentric. Is that
+
+1967
+01:14:18,640 --> 01:14:21,679
+node? Nodeentric. Sorry. I was hoping it
+
+1968
+01:14:21,679 --> 01:14:23,840
+was nerd centric. Yeah, well that too
+
+1969
+01:14:23,840 --> 01:14:26,960
+but um nodeentric nodecentric. Uh yeah,
+
+1970
+01:14:26,960 --> 01:14:28,800
+I mean I didn't talk a lot about the
+
+1971
+01:14:28,800 --> 01:14:30,560
+networking because I tend to work on
+
+1972
+01:14:30,560 --> 01:14:33,120
+sort of system level software. But uh
+
+1973
+01:14:33,120 --> 01:14:34,320
+yeah, there's lots of interesting
+
+1974
+01:14:34,320 --> 01:14:36,640
+networking issues and over time the
+
+1975
+01:14:36,640 --> 01:14:38,080
+networks we've been building in our data
+
+1976
+01:14:38,080 --> 01:14:39,760
+centers have grown in sort of
+
+1977
+01:14:39,760 --> 01:14:42,719
+capabilities and bandwidth uh and
+
+1978
+01:14:42,719 --> 01:14:45,040
+reduced latency. Right. Does that co do
+
+1979
+01:14:45,040 --> 01:14:46,800
+you try to coordinate with networks or
+
+1980
+01:14:46,800 --> 01:14:48,880
+does that sort of go on in parallel? uh
+
+1981
+01:14:48,880 --> 01:14:50,560
+it goes on in parallel but we kind of
+
+1982
+01:14:50,560 --> 01:14:52,320
+keep each other informed of what you
+
+1983
+01:14:52,320 --> 01:14:54,640
+know we want to see and what we expect
+
+1984
+01:14:54,640 --> 01:14:56,400
+to see in the network in the year from
+
+1985
+01:14:56,400 --> 01:14:58,080
+now and how can we take advantage of
+
+1986
+01:14:58,080 --> 01:15:02,159
+that. Yeah. What what are the sort of
+
+1987
+01:15:02,159 --> 01:15:04,239
+top things that keep you awake at night
+
+1988
+01:15:04,239 --> 01:15:05,960
+of sort of the future for
+
+1989
+01:15:05,960 --> 01:15:07,520
+infrastructure? What are the big
+
+1990
+01:15:07,520 --> 01:15:10,640
+problems? Um so the question is what are
+
+1991
+01:15:10,640 --> 01:15:12,960
+the big infrastructure problems? uh I
+
+1992
+01:15:12,960 --> 01:15:16,080
+think you know one of them which is uh
+
+1993
+01:15:16,080 --> 01:15:18,480
+Spanner is partly a response to is that
+
+1994
+01:15:18,480 --> 01:15:20,800
+it's very hard when you're operating a
+
+1995
+01:15:20,800 --> 01:15:22,400
+service that needs to run in multiple
+
+1996
+01:15:22,400 --> 01:15:24,080
+data centers because a lot of the
+
+1997
+01:15:24,080 --> 01:15:25,920
+infrastructure we've built to this point
+
+1998
+01:15:25,920 --> 01:15:28,400
+has been very data center ccentric and
+
+1999
+01:15:28,400 --> 01:15:29,760
+so we've kind of cobbled together a
+
+2000
+01:15:29,760 --> 01:15:32,719
+bunch of tools on the side that allow
+
+2001
+01:15:32,719 --> 01:15:35,840
+that solve some aspects of the cross
+
+2002
+01:15:35,840 --> 01:15:38,320
+data center uh service deployment like
+
+2003
+01:15:38,320 --> 01:15:40,000
+there's one tool you can use that helps
+
+2004
+01:15:40,000 --> 01:15:41,520
+you monitor your jobs in multiple data
+
+2005
+01:15:41,520 --> 01:15:42,800
+centers there's another one that helps
+
+2006
+01:15:42,800 --> 01:15:45,280
+you transfer files around. Um, and I
+
+2007
+01:15:45,280 --> 01:15:47,600
+think that's caused a fair amount of
+
+2008
+01:15:47,600 --> 01:15:49,280
+complexity because there's lots of
+
+2009
+01:15:49,280 --> 01:15:51,000
+different tools that each solve one
+
+2010
+01:15:51,000 --> 01:15:55,520
+aspect of the larger problem and it
+
+2011
+01:15:55,520 --> 01:15:57,120
+means uh more complexity for people
+
+2012
+01:15:57,120 --> 01:15:58,400
+trying to do those deployments. So I
+
+2013
+01:15:58,400 --> 01:16:01,760
+think simplification uh of complexity in
+
+2014
+01:16:01,760 --> 01:16:05,280
+this area is a big one.
+
+2015
+01:16:05,280 --> 01:16:07,840
+Yeah, in the back. So the uh volume of
+
+2016
+01:16:07,840 --> 01:16:10,320
+data on the web is growing and the
+
+2017
+01:16:10,320 --> 01:16:12,560
+amount of information you can store on
+
+2018
+01:16:12,560 --> 01:16:16,000
+in solid state in on your in an office
+
+2019
+01:16:16,000 --> 01:16:17,320
+is also
+
+2020
+01:16:17,320 --> 01:16:19,600
+growing. How do those trends compare? I
+
+2021
+01:16:19,600 --> 01:16:20,880
+mean are we reaching a point where you
+
+2022
+01:16:20,880 --> 01:16:23,679
+can put the whole web in a room or is it
+
+2023
+01:16:23,679 --> 01:16:26,000
+burging to where it'll be impossible to
+
+2024
+01:16:26,000 --> 01:16:28,960
+buy enough machines to keep up? Um so
+
+2025
+01:16:28,960 --> 01:16:30,400
+the question is how's the growth of the
+
+2026
+01:16:30,400 --> 01:16:32,560
+web keeping up with our our friends in
+
+2027
+01:16:32,560 --> 01:16:34,719
+the hardware uh disc drive and flash
+
+2028
+01:16:34,719 --> 01:16:37,360
+industries? Um I think it defi depends
+
+2029
+01:16:37,360 --> 01:16:39,360
+how you define the web. I think the
+
+2030
+01:16:39,360 --> 01:16:42,640
+textual web is actually uh not growing
+
+2031
+01:16:42,640 --> 01:16:45,679
+as fast as the device capabilities are.
+
+2032
+01:16:45,679 --> 01:16:47,520
+So you can actually you know use few
+
+2033
+01:16:47,520 --> 01:16:49,199
+hundred disc drives now and keep a large
+
+2034
+01:16:49,199 --> 01:16:51,679
+fraction of the web uh in you know one
+
+2035
+01:16:51,679 --> 01:16:54,000
+cabinet or something. uh I think if you
+
+2036
+01:16:54,000 --> 01:16:57,360
+include video though then uh there's a
+
+2037
+01:16:57,360 --> 01:17:00,000
+proliferation of of highquality video
+
+2038
+01:17:00,000 --> 01:17:02,000
+devices which have a tremendous
+
+2039
+01:17:02,000 --> 01:17:03,520
+propensity to generate very high
+
+2040
+01:17:03,520 --> 01:17:05,840
+bandwidth uh requirements and very large
+
+2041
+01:17:05,840 --> 01:17:07,920
+amounts of data. So I think that'll
+
+2042
+01:17:07,920 --> 01:17:10,239
+continue to be a big issue for
+
+2043
+01:17:10,239 --> 01:17:12,640
+foreseeable future because that I think
+
+2044
+01:17:12,640 --> 01:17:15,199
+will generate a lot more data than than
+
+2045
+01:17:15,199 --> 01:17:17,520
+the devices are really ready to deal
+
+2046
+01:17:17,520 --> 01:17:19,360
+with large amounts of. You will not have
+
+2047
+01:17:19,360 --> 01:17:20,880
+all the world's video in your pocket
+
+2048
+01:17:20,880 --> 01:17:23,520
+anytime soon. Let me put it that way.
+
+2049
+01:17:23,520 --> 01:17:25,280
+Yeah. Right there. How will you pay the
+
+2050
+01:17:25,280 --> 01:17:27,840
+electricity bills in 20 years? How will
+
+2051
+01:17:27,840 --> 01:17:29,600
+we pay the electricity bills in 20
+
+2052
+01:17:29,600 --> 01:17:32,480
+years? Um
+
+2053
+01:17:32,480 --> 01:17:37,159
+uh probably through ads, but
+
+2054
+01:17:37,199 --> 01:17:39,520
+um you know, I I think power usage
+
+2055
+01:17:39,520 --> 01:17:41,679
+within the data centers is a big issue
+
+2056
+01:17:41,679 --> 01:17:43,760
+and there's a lot of both software and
+
+2057
+01:17:43,760 --> 01:17:46,239
+hardware work that can go on there. uh
+
+2058
+01:17:46,239 --> 01:17:48,320
+you know trying to generate idleness,
+
+2059
+01:17:48,320 --> 01:17:50,640
+trying to make systems more uh energy
+
+2060
+01:17:50,640 --> 01:17:52,480
+proportional so that if you're using
+
+2061
+01:17:52,480 --> 01:17:55,760
+half of a machine's uh CPU it uses half
+
+2062
+01:17:55,760 --> 01:17:57,440
+the power. Right now it's more like 70
+
+2063
+01:17:57,440 --> 01:18:00,719
+or 80%. Um so I think a bunch of factors
+
+2064
+01:18:00,719 --> 01:18:04,000
+like that can help. Um looking at lower
+
+2065
+01:18:04,000 --> 01:18:07,120
+power CPUs um is another interesting
+
+2066
+01:18:07,120 --> 01:18:09,920
+area. uh you know all these things I
+
+2067
+01:18:09,920 --> 01:18:12,640
+think together we'll make it so that we
+
+2068
+01:18:12,640 --> 01:18:14,320
+will be able to pay electricity bills
+
+2069
+01:18:14,320 --> 01:18:17,920
+but it's not an easy thing. Yeah. What
+
+2070
+01:18:17,920 --> 01:18:19,440
+kinds of special things do you do when
+
+2071
+01:18:19,440 --> 01:18:21,280
+computing page rank with map produce?
+
+2072
+01:18:21,280 --> 01:18:22,880
+There are a lot of optimizations but for
+
+2073
+01:18:22,880 --> 01:18:24,640
+page rank but a lot of them aren't on
+
+2074
+01:18:24,640 --> 01:18:26,960
+map produce and I haven't seen much from
+
+2075
+01:18:26,960 --> 01:18:28,880
+Google in particular about what you guys
+
+2076
+01:18:28,880 --> 01:18:31,400
+actually do.
+
+2077
+01:18:31,400 --> 01:18:34,000
+Um yeah, I mean there's there's a lot of
+
+2078
+01:18:34,000 --> 01:18:36,560
+things we don't uh necessarily publish
+
+2079
+01:18:36,560 --> 01:18:39,520
+very detailed papers on. Um you know it
+
+2080
+01:18:39,520 --> 01:18:41,760
+is possible to compute uh page rank with
+
+2081
+01:18:41,760 --> 01:18:43,040
+map produce. It's just an iterative
+
+2082
+01:18:43,040 --> 01:18:44,640
+process. So in each iteration you
+
+2083
+01:18:44,640 --> 01:18:46,159
+essentially you know read through the
+
+2084
+01:18:46,159 --> 01:18:49,040
+link graph um flow the weights for that
+
+2085
+01:18:49,040 --> 01:18:51,719
+iteration and then generate the outputs.
+
+2086
+01:18:51,719 --> 01:18:54,560
+Um it's not necessarily the best tool to
+
+2087
+01:18:54,560 --> 01:18:57,440
+use for that particular task. Um so you
+
+2088
+01:18:57,440 --> 01:18:59,679
+can build a more specialized system and
+
+2089
+01:18:59,679 --> 01:19:01,600
+if computing page rank very fast is very
+
+2090
+01:19:01,600 --> 01:19:02,800
+important to you that you then you might
+
+2091
+01:19:02,800 --> 01:19:05,360
+not use map produce. Uh I think map
+
+2092
+01:19:05,360 --> 01:19:07,520
+produce is pretty effective where the
+
+2093
+01:19:07,520 --> 01:19:09,600
+model fits really well or you're trying
+
+2094
+01:19:09,600 --> 01:19:11,840
+to get something quick and dirty running
+
+2095
+01:19:11,840 --> 01:19:13,280
+and you don't want to worry about
+
+2096
+01:19:13,280 --> 01:19:15,920
+optimizing the heck out of it. Uh so
+
+2097
+01:19:15,920 --> 01:19:17,600
+once you have a system that you know for
+
+2098
+01:19:17,600 --> 01:19:19,199
+page rank you need a thousand nodes or
+
+2099
+01:19:19,199 --> 01:19:21,440
+something to compute then it makes sense
+
+2100
+01:19:21,440 --> 01:19:22,800
+to focus a little more optimization
+
+2101
+01:19:22,800 --> 01:19:24,440
+effort and maybe build something more
+
+2102
+01:19:24,440 --> 01:19:28,080
+customized. Um
+
+2103
+01:19:28,080 --> 01:19:30,560
+yeah. Do you have any patterns uh that
+
+2104
+01:19:30,560 --> 01:19:35,679
+follow a map reduce chain kind of thing?
+
+2105
+01:19:35,679 --> 01:19:37,880
+Um so the question is do we have map
+
+2106
+01:19:37,880 --> 01:19:40,960
+reduce chains? Uh yeah we would tend to
+
+2107
+01:19:40,960 --> 01:19:42,719
+implement that as a sequence of map
+
+2108
+01:19:42,719 --> 01:19:44,960
+reduces and where the map task
+
+2109
+01:19:44,960 --> 01:19:47,040
+essentially just out the subsequent map
+
+2110
+01:19:47,040 --> 01:19:48,880
+task just generate output for the reduce
+
+2111
+01:19:48,880 --> 01:19:52,000
+tasks. Um but a pretty common pattern is
+
+2112
+01:19:52,000 --> 01:19:54,040
+to have a whole change sequence of map
+
+2113
+01:19:54,040 --> 01:19:56,880
+produces that each do some part of a
+
+2114
+01:19:56,880 --> 01:20:00,480
+larger algorithm in a sequence of steps.
+
+2115
+01:20:00,480 --> 01:20:02,719
+What you do write out and then read as a
+
+2116
+01:20:02,719 --> 01:20:04,400
+separate
+
+2117
+01:20:04,400 --> 01:20:06,000
+sometimes you might write out to a
+
+2118
+01:20:06,000 --> 01:20:08,560
+cheaper uh storage system for example if
+
+2119
+01:20:08,560 --> 01:20:10,080
+it's intermediate data and we know we
+
+2120
+01:20:10,080 --> 01:20:11,520
+could restart the whole computation from
+
+2121
+01:20:11,520 --> 01:20:13,840
+scratch if we want.
+
+2122
+01:20:13,840 --> 01:20:15,520
+Yeah. Can you say something about Google
+
+2123
+01:20:15,520 --> 01:20:17,120
+instant and what the impact of
+
+2124
+01:20:17,120 --> 01:20:20,480
+infrastructure is? Sure. Uh so Google
+
+2125
+01:20:20,480 --> 01:20:23,120
+instant uh is basically a system that is
+
+2126
+01:20:23,120 --> 01:20:26,640
+in the background uh predicting what uh
+
+2127
+01:20:26,640 --> 01:20:28,159
+query you're actually trying to issue
+
+2128
+01:20:28,159 --> 01:20:30,159
+when you type a few characters of it and
+
+2129
+01:20:30,159 --> 01:20:31,760
+then we'll actually prefetch the results
+
+2130
+01:20:31,760 --> 01:20:35,520
+for that. Um so from a you know web
+
+2131
+01:20:35,520 --> 01:20:38,000
+search standpoint it's essentially just
+
+2132
+01:20:38,000 --> 01:20:39,520
+getting certain kinds of requests. One
+
+2133
+01:20:39,520 --> 01:20:42,800
+of the things we do is uh when I
+
+2134
+01:20:42,800 --> 01:20:44,239
+mentioned making your system resilient
+
+2135
+01:20:44,239 --> 01:20:46,800
+to overload, those requests come tagged
+
+2136
+01:20:46,800 --> 01:20:48,320
+with a bit that says they're a
+
+2137
+01:20:48,320 --> 01:20:50,239
+predictive prefetch, not something the
+
+2138
+01:20:50,239 --> 01:20:52,480
+user actually pressed uh enter on. And
+
+2139
+01:20:52,480 --> 01:20:54,239
+so if we get overloaded, we can drop
+
+2140
+01:20:54,239 --> 01:20:56,480
+those requests. And other than that,
+
+2141
+01:20:56,480 --> 01:20:58,640
+it's basically just capacity. You know,
+
+2142
+01:20:58,640 --> 01:21:00,159
+you just need more machines to do it
+
+2143
+01:21:00,159 --> 01:21:01,760
+because you're you're doing that. Turns
+
+2144
+01:21:01,760 --> 01:21:05,360
+out the predictive stuff uh does cache
+
+2145
+01:21:05,360 --> 01:21:07,600
+reasonably well uh because you're
+
+2146
+01:21:07,600 --> 01:21:09,280
+essentially predicting queries that
+
+2147
+01:21:09,280 --> 01:21:12,640
+users have issued in the past. But um
+
+2148
+01:21:12,640 --> 01:21:14,960
+you know it's mostly just a resource
+
+2149
+01:21:14,960 --> 01:21:17,120
+issue, not fundamental changes in the
+
+2150
+01:21:17,120 --> 01:21:20,520
+underlying infrastructure.
+
+2151
+01:21:22,000 --> 01:21:24,719
+Okay, one last one. Yeah, one. Okay, one
+
+2152
+01:21:24,719 --> 01:21:26,880
+last question. what is your experience
+
+2153
+01:21:26,880 --> 01:21:29,040
+on using distributed transactions within
+
+2154
+01:21:29,040 --> 01:21:33,760
+the within a single data center. Um so
+
+2155
+01:21:33,760 --> 01:21:35,440
+the question is what is our experience
+
+2156
+01:21:35,440 --> 01:21:38,960
+with using distributed transactions? Um
+
+2157
+01:21:38,960 --> 01:21:40,560
+so we don't have a huge amount of
+
+2158
+01:21:40,560 --> 01:21:42,080
+experience with that. A lot of the
+
+2159
+01:21:42,080 --> 01:21:44,480
+infrastructure we've built in the past
+
+2160
+01:21:44,480 --> 01:21:46,159
+has kind of avoided implementing
+
+2161
+01:21:46,159 --> 01:21:48,560
+distributed transactions. Uh for
+
+2162
+01:21:48,560 --> 01:21:50,719
+example, Bigtable has single row
+
+2163
+01:21:50,719 --> 01:21:52,199
+transactions but not distributed
+
+2164
+01:21:52,199 --> 01:21:55,199
+transactions. Um, in retrospect, I think
+
+2165
+01:21:55,199 --> 01:21:57,360
+that was a mistake. Uh, we probably
+
+2166
+01:21:57,360 --> 01:21:58,960
+should have added them in because what
+
+2167
+01:21:58,960 --> 01:22:00,320
+ended up happening is a lot of people
+
+2168
+01:22:00,320 --> 01:22:02,480
+did want distributed transactions and so
+
+2169
+01:22:02,480 --> 01:22:05,440
+they handrolled their own protocols. Uh,
+
+2170
+01:22:05,440 --> 01:22:07,080
+sometimes
+
+2171
+01:22:07,080 --> 01:22:08,960
+incorrectly and it would have been
+
+2172
+01:22:08,960 --> 01:22:10,000
+better to build it into the
+
+2173
+01:22:10,000 --> 01:22:11,760
+infrastructure. Uh, so in Spanner for
+
+2174
+01:22:11,760 --> 01:22:13,040
+example, we do have distributed
+
+2175
+01:22:13,040 --> 01:22:14,960
+transactions. Uh, we don't have a lot of
+
+2176
+01:22:14,960 --> 01:22:18,600
+experience with it yet.
+
+2177
+01:22:18,960 --> 01:22:20,239
+There are actually places in the big
+
+2178
+01:22:20,239 --> 01:22:21,679
+table implementation where it would have
+
+2179
+01:22:21,679 --> 01:22:23,199
+been useful because we also hand rolled
+
+2180
+01:22:23,199 --> 01:22:25,679
+our own protocols for a couple of the
+
+2181
+01:22:25,679 --> 01:22:27,520
+the subtle features in there and it
+
+2182
+01:22:27,520 --> 01:22:29,280
+would have been better just to have that
+
+2183
+01:22:29,280 --> 01:22:35,400
+available to everyone. Okay, thank you.
+
+2184
+01:22:36,510 --> 01:22:39,989
+[Applause]
+
+2185
+01:22:40,480 --> 01:22:42,320
+For more, please visit us at
+
+2186
+01:22:42,320 --> 01:22:45,320
+stanford.edu.

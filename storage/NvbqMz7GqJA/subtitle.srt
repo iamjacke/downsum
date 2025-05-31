@@ -1,0 +1,1775 @@
+1
+00:00:01,560 --> 00:00:04,319
+oh thank you for joining this session my
+
+2
+00:00:04,319 --> 00:00:06,779
+name is rohini gankar and I'm a senior
+
+3
+00:00:06,779 --> 00:00:09,960
+developer Advocate at AWS today we are
+
+4
+00:00:09,960 --> 00:00:12,240
+talking about Carpenter an open source
+
+5
+00:00:12,240 --> 00:00:14,759
+kubernetes cluster Auto scalar if you
+
+6
+00:00:14,759 --> 00:00:16,740
+have more questions feel free to reach
+
+7
+00:00:16,740 --> 00:00:18,900
+out to me via LinkedIn on the given
+
+8
+00:00:18,900 --> 00:00:21,119
+website so let's quickly look at
+
+9
+00:00:21,119 --> 00:00:22,980
+different ways we can do kubernetes
+
+10
+00:00:22,980 --> 00:00:26,640
+scaling remember the goal here is to
+
+11
+00:00:26,640 --> 00:00:29,279
+efficiently use the infrastructure have
+
+12
+00:00:29,279 --> 00:00:33,059
+less V stage and save cost and ensure a
+
+13
+00:00:33,059 --> 00:00:35,579
+more highly available application so
+
+14
+00:00:35,579 --> 00:00:37,559
+there are three main concerts and let's
+
+15
+00:00:37,559 --> 00:00:39,480
+look at each of them
+
+16
+00:00:39,480 --> 00:00:42,540
+in the horizontal pod order scaling or
+
+17
+00:00:42,540 --> 00:00:45,899
+HPA you scale or add more number of PODS
+
+18
+00:00:45,899 --> 00:00:49,020
+based on the resource metrics so it is
+
+19
+00:00:49,020 --> 00:00:51,780
+forward level scaling you simply start
+
+20
+00:00:51,780 --> 00:00:54,360
+adding more and more number of Parts as
+
+21
+00:00:54,360 --> 00:00:56,640
+your demand increases and if your demand
+
+22
+00:00:56,640 --> 00:00:59,520
+decreases you simply automatically stop
+
+23
+00:00:59,520 --> 00:01:02,219
+the pods to free the resources so you
+
+24
+00:01:02,219 --> 00:01:05,339
+scale out and scale in as your as per
+
+25
+00:01:05,339 --> 00:01:06,720
+your need
+
+26
+00:01:06,720 --> 00:01:09,479
+with vertical scaling as it suggests
+
+27
+00:01:09,479 --> 00:01:12,720
+adding capacity to the same resource so
+
+28
+00:01:12,720 --> 00:01:15,299
+the kubernetes vpa automatically adjusts
+
+29
+00:01:15,299 --> 00:01:18,299
+the CPU and memory reservation for your
+
+30
+00:01:18,299 --> 00:01:20,159
+pods to help right size your
+
+31
+00:01:20,159 --> 00:01:21,299
+applications
+
+32
+00:01:21,299 --> 00:01:24,180
+and finally the kubernetes cluster order
+
+33
+00:01:24,180 --> 00:01:26,400
+scaler which is a popular cluster order
+
+34
+00:01:26,400 --> 00:01:28,500
+scaling solution maintained by Sig Auto
+
+35
+00:01:28,500 --> 00:01:29,700
+scaling
+
+36
+00:01:29,700 --> 00:01:32,159
+it automatically adjusts the number of
+
+37
+00:01:32,159 --> 00:01:34,979
+nodes in your cluster so when your pods
+
+38
+00:01:34,979 --> 00:01:38,939
+fail or are rescheduled onto other nodes
+
+39
+00:01:38,939 --> 00:01:41,460
+it is responsible for ensuring that your
+
+40
+00:01:41,460 --> 00:01:43,740
+cluster has enough nodes to schedule
+
+41
+00:01:43,740 --> 00:01:46,860
+your pods without wasting resources
+
+42
+00:01:46,860 --> 00:01:49,560
+so it watches for pods that I failed to
+
+43
+00:01:49,560 --> 00:01:51,840
+schedule and for nodes that are
+
+44
+00:01:51,840 --> 00:01:54,659
+underutilized and it then simulates the
+
+45
+00:01:54,659 --> 00:01:57,119
+addition or removal of nodes before
+
+46
+00:01:57,119 --> 00:01:59,820
+applying the change to your cluster
+
+47
+00:01:59,820 --> 00:02:02,280
+now the AWS cloud provider
+
+48
+00:02:02,280 --> 00:02:04,320
+implementation within the cluster order
+
+49
+00:02:04,320 --> 00:02:07,500
+scalar controls the desired replicas
+
+50
+00:02:07,500 --> 00:02:10,860
+field of the ec2 order scaling group
+
+51
+00:02:10,860 --> 00:02:13,020
+easy to order scaling group is a feature
+
+52
+00:02:13,020 --> 00:02:15,420
+of AWS that's used by cluster Auto
+
+53
+00:02:15,420 --> 00:02:17,959
+scaling
+
+54
+00:02:18,780 --> 00:02:22,500
+order scalar works with HPA so the
+
+55
+00:02:22,500 --> 00:02:25,020
+horizontal pod or the scalar changes the
+
+56
+00:02:25,020 --> 00:02:27,120
+deployments or the applications number
+
+57
+00:02:27,120 --> 00:02:29,940
+of replica based on the current let's
+
+58
+00:02:29,940 --> 00:02:31,800
+say CPU workload
+
+59
+00:02:31,800 --> 00:02:35,280
+if the CPU load increases HPA will
+
+60
+00:02:35,280 --> 00:02:38,580
+create new replicas for which there may
+
+61
+00:02:38,580 --> 00:02:40,800
+or may not have enough space in your
+
+62
+00:02:40,800 --> 00:02:41,760
+cluster
+
+63
+00:02:41,760 --> 00:02:44,160
+so if there are not enough resources
+
+64
+00:02:44,160 --> 00:02:46,800
+cluster Auto scalar will bring up some
+
+65
+00:02:46,800 --> 00:02:48,720
+of these nodes
+
+66
+00:02:48,720 --> 00:02:51,540
+so that the HPA created pulse will have
+
+67
+00:02:51,540 --> 00:02:53,819
+a place to run
+
+68
+00:02:53,819 --> 00:02:57,060
+now if the load decreases HPA will stop
+
+69
+00:02:57,060 --> 00:03:00,239
+these some of these replicas which will
+
+70
+00:03:00,239 --> 00:03:01,739
+result in some nodes may be
+
+71
+00:03:01,739 --> 00:03:04,440
+underutilized or even empty and that's
+
+72
+00:03:04,440 --> 00:03:06,239
+when cluster Auto scalar will actually
+
+73
+00:03:06,239 --> 00:03:09,239
+terminate these unneeded nodes
+
+74
+00:03:09,239 --> 00:03:12,659
+so as I just saw cluster order scalar
+
+75
+00:03:12,659 --> 00:03:15,480
+relies on the concept of node groups and
+
+76
+00:03:15,480 --> 00:03:18,180
+ec2 auto scaling groups to manage the
+
+77
+00:03:18,180 --> 00:03:19,860
+cluster capacity
+
+78
+00:03:19,860 --> 00:03:22,500
+now cluster Auto scaler here assumes
+
+79
+00:03:22,500 --> 00:03:24,540
+that the instance types are all
+
+80
+00:03:24,540 --> 00:03:27,300
+identical in a given group so if you
+
+81
+00:03:27,300 --> 00:03:29,459
+want to use a node group with let's say
+
+82
+00:03:29,459 --> 00:03:32,340
+mixed instance types you need to make
+
+83
+00:03:32,340 --> 00:03:35,640
+sure that each type has roughly the same
+
+84
+00:03:35,640 --> 00:03:37,980
+amount of CPU and memory resources
+
+85
+00:03:37,980 --> 00:03:41,220
+otherwise resources might be wasted or
+
+86
+00:03:41,220 --> 00:03:44,459
+insufficient during a scale up
+
+87
+00:03:44,459 --> 00:03:46,920
+to support different instance types you
+
+88
+00:03:46,920 --> 00:03:49,980
+need multiple node curves also as I
+
+89
+00:03:49,980 --> 00:03:52,319
+mentioned it's recommended that each
+
+90
+00:03:52,319 --> 00:03:54,720
+node group span only one availability
+
+91
+00:03:54,720 --> 00:03:57,599
+zone so to make sure that if you want
+
+92
+00:03:57,599 --> 00:03:59,400
+your workload to span across multiple
+
+93
+00:03:59,400 --> 00:04:01,019
+availability zones for high availability
+
+94
+00:04:01,019 --> 00:04:04,440
+you need a node group for instance type
+
+95
+00:04:04,440 --> 00:04:06,959
+for availability Zone
+
+96
+00:04:06,959 --> 00:04:09,180
+well cluster Auto scale was not
+
+97
+00:04:09,180 --> 00:04:11,159
+originally built with the flexibility to
+
+98
+00:04:11,159 --> 00:04:13,860
+handle hundreds of instance types across
+
+99
+00:04:13,860 --> 00:04:16,799
+multiple availability zones it loads the
+
+100
+00:04:16,799 --> 00:04:19,320
+entire cluster State into memory the
+
+101
+00:04:19,320 --> 00:04:21,479
+nodes then paths and the node groups
+
+102
+00:04:21,479 --> 00:04:24,120
+identifies unscheduled paths in the
+
+103
+00:04:24,120 --> 00:04:26,520
+cluster and simulates the scheduling for
+
+104
+00:04:26,520 --> 00:04:27,840
+each node group
+
+105
+00:04:27,840 --> 00:04:29,880
+so when you have lots of node groups
+
+106
+00:04:29,880 --> 00:04:32,699
+this gets very complicated
+
+107
+00:04:32,699 --> 00:04:35,160
+and when Granite scale it often takes up
+
+108
+00:04:35,160 --> 00:04:37,320
+to five minutes to actually scale Your
+
+109
+00:04:37,320 --> 00:04:39,120
+Capacity in your cluster
+
+110
+00:04:39,120 --> 00:04:42,120
+this can have significant impact in use
+
+111
+00:04:42,120 --> 00:04:44,280
+cases where the speed of capacity
+
+112
+00:04:44,280 --> 00:04:46,860
+scaling is very critical
+
+113
+00:04:46,860 --> 00:04:49,259
+it could also have a real customer
+
+114
+00:04:49,259 --> 00:04:52,199
+impact as customers are not able to meet
+
+115
+00:04:52,199 --> 00:04:55,860
+the commitments of their end users
+
+116
+00:04:55,860 --> 00:04:58,620
+so it's hard to get the high cluster
+
+117
+00:04:58,620 --> 00:05:01,919
+utilization and efficiency of operations
+
+118
+00:05:01,919 --> 00:05:05,340
+customers of AWS I have over provisioned
+
+119
+00:05:05,340 --> 00:05:08,400
+resources to ensure that a consistent
+
+120
+00:05:08,400 --> 00:05:11,460
+end user experience I've seen our
+
+121
+00:05:11,460 --> 00:05:13,199
+customers over provisioned their
+
+122
+00:05:13,199 --> 00:05:15,660
+infrastructure by 20 to 25 percent in
+
+123
+00:05:15,660 --> 00:05:16,860
+some cases
+
+124
+00:05:16,860 --> 00:05:19,440
+and then there are some use cases like
+
+125
+00:05:19,440 --> 00:05:22,380
+machine learning or batch workloads but
+
+126
+00:05:22,380 --> 00:05:24,600
+I need to quickly experiment something
+
+127
+00:05:24,600 --> 00:05:27,539
+so instead of having sorry so instead of
+
+128
+00:05:27,539 --> 00:05:30,539
+having to get a node group configured
+
+129
+00:05:30,539 --> 00:05:33,720
+then get other resources which actually
+
+130
+00:05:33,720 --> 00:05:36,419
+slows down the pace of innovation
+
+131
+00:05:36,419 --> 00:05:39,360
+and that's where we need Carpenter
+
+132
+00:05:39,360 --> 00:05:41,820
+Carpenter is an open source flexible
+
+133
+00:05:41,820 --> 00:05:44,820
+high performance kubernetes cluster Auto
+
+134
+00:05:44,820 --> 00:05:46,979
+scaler that helps improve your
+
+135
+00:05:46,979 --> 00:05:48,900
+application's ability and cluster
+
+136
+00:05:48,900 --> 00:05:50,039
+efficiency
+
+137
+00:05:50,039 --> 00:05:52,380
+it launches the right sized computer
+
+138
+00:05:52,380 --> 00:05:54,840
+sources for example in our case Amazon
+
+139
+00:05:54,840 --> 00:05:58,139
+ec2 instances in response to changing
+
+140
+00:05:58,139 --> 00:06:01,919
+application load in under a minute
+
+141
+00:06:01,919 --> 00:06:05,220
+through integrating kubernetes with AWS
+
+142
+00:06:05,220 --> 00:06:07,680
+copy token provision just in time
+
+143
+00:06:07,680 --> 00:06:10,560
+computer sources that precisely meet
+
+144
+00:06:10,560 --> 00:06:13,620
+your the requirements of your workload
+
+145
+00:06:13,620 --> 00:06:17,220
+what's that asterisks well AWS is the
+
+146
+00:06:17,220 --> 00:06:18,900
+first cloud provider supported by
+
+147
+00:06:18,900 --> 00:06:21,600
+Carpenter although it is designed to be
+
+148
+00:06:21,600 --> 00:06:23,660
+vendor neutral
+
+149
+00:06:23,660 --> 00:06:26,280
+Carpenter Works in tandem with
+
+150
+00:06:26,280 --> 00:06:28,979
+kubernetes scheduler by observing the
+
+151
+00:06:28,979 --> 00:06:31,259
+incoming pods over the lifetime of your
+
+152
+00:06:31,259 --> 00:06:32,220
+cluster
+
+153
+00:06:32,220 --> 00:06:34,860
+so it will launch or terminate your
+
+154
+00:06:34,860 --> 00:06:37,020
+notes to maximize your application
+
+155
+00:06:37,020 --> 00:06:40,080
+availability and cluster utilization
+
+156
+00:06:40,080 --> 00:06:42,000
+when there is enough capacity in the
+
+157
+00:06:42,000 --> 00:06:44,580
+cluster the kubernetes scheduler will
+
+158
+00:06:44,580 --> 00:06:47,460
+place the incoming Parts as usual
+
+159
+00:06:47,460 --> 00:06:49,860
+when ports are launched and they cannot
+
+160
+00:06:49,860 --> 00:06:52,259
+be scheduled using the existing capacity
+
+161
+00:06:52,259 --> 00:06:55,199
+of yours cluster Carpenter will actually
+
+162
+00:06:55,199 --> 00:06:57,840
+bypass the kubernetes scheduler and work
+
+163
+00:06:57,840 --> 00:06:59,880
+directly with your provider's compute
+
+164
+00:06:59,880 --> 00:07:02,940
+service for example Amazon ec2 instead
+
+165
+00:07:02,940 --> 00:07:05,639
+of Auto scaling groups in cluster Auto
+
+166
+00:07:05,639 --> 00:07:09,180
+scalar so to launch the minimal compute
+
+167
+00:07:09,180 --> 00:07:11,819
+resources that are needed to fit those
+
+168
+00:07:11,819 --> 00:07:14,940
+pending pods and binds those ports to
+
+169
+00:07:14,940 --> 00:07:17,699
+the nodes that it provisioned so as the
+
+170
+00:07:17,699 --> 00:07:20,099
+pods are removed or rescheduled to other
+
+171
+00:07:20,099 --> 00:07:22,319
+nodes Carpenter looks for opportunities
+
+172
+00:07:22,319 --> 00:07:24,900
+to terminate the underutilized nodes as
+
+173
+00:07:24,900 --> 00:07:25,800
+well
+
+174
+00:07:25,800 --> 00:07:29,280
+running fewer larger nodes in your
+
+175
+00:07:29,280 --> 00:07:32,160
+cluster reduces the overhead for demon
+
+176
+00:07:32,160 --> 00:07:35,400
+sets and component is system components
+
+177
+00:07:35,400 --> 00:07:37,680
+and provides more opportunities for
+
+178
+00:07:37,680 --> 00:07:39,720
+efficient wind packing
+
+179
+00:07:39,720 --> 00:07:42,900
+the central Concept in Carpenter is
+
+180
+00:07:42,900 --> 00:07:46,380
+provisional so we do this using the
+
+181
+00:07:46,380 --> 00:07:49,080
+kubernetes custom resources this is a
+
+182
+00:07:49,080 --> 00:07:52,139
+kind of modern way or standard way to
+
+183
+00:07:52,139 --> 00:07:53,639
+write controllers
+
+184
+00:07:53,639 --> 00:07:56,280
+so a provisioner is how you define how
+
+185
+00:07:56,280 --> 00:07:58,919
+Carpenter will manage the unshadable
+
+186
+00:07:58,919 --> 00:08:01,979
+parts and the expired notes
+
+187
+00:08:01,979 --> 00:08:04,020
+the provisioner comes with some smart
+
+188
+00:08:04,020 --> 00:08:06,060
+defaults but these are fully
+
+189
+00:08:06,060 --> 00:08:08,699
+configurable and these default include
+
+190
+00:08:08,699 --> 00:08:10,979
+the configuration of the instance type
+
+191
+00:08:10,979 --> 00:08:13,319
+selection the launch template generation
+
+192
+00:08:13,319 --> 00:08:15,720
+the subnet security groups
+
+193
+00:08:15,720 --> 00:08:17,280
+etc etc
+
+194
+00:08:17,280 --> 00:08:19,560
+so you could think of two Persona okay
+
+195
+00:08:19,560 --> 00:08:21,419
+there's an administrator and there's an
+
+196
+00:08:21,419 --> 00:08:23,940
+application developer it is expected
+
+197
+00:08:23,940 --> 00:08:25,919
+that a cluster administrator would
+
+198
+00:08:25,919 --> 00:08:28,979
+install and update Carpenter Define the
+
+199
+00:08:28,979 --> 00:08:30,840
+provisioners to segment the
+
+200
+00:08:30,840 --> 00:08:33,120
+infrastructure space as needed so they
+
+201
+00:08:33,120 --> 00:08:34,620
+can Define the provisionals based on
+
+202
+00:08:34,620 --> 00:08:36,899
+purchase options the capacity type the
+
+203
+00:08:36,899 --> 00:08:39,300
+instance type the availability zones Etc
+
+204
+00:08:39,300 --> 00:08:42,300
+and the application developer who is
+
+205
+00:08:42,300 --> 00:08:45,680
+actually deploying these pods my
+
+206
+00:08:45,680 --> 00:08:48,920
+which might be evaluated by Carpenter
+
+207
+00:08:48,920 --> 00:08:53,339
+they write the Pod manifest so as long
+
+208
+00:08:53,339 --> 00:08:55,980
+as the requests are not outside of the
+
+209
+00:08:55,980 --> 00:08:58,500
+provisioner's constraints Carpenter will
+
+210
+00:08:58,500 --> 00:09:01,399
+look for the best match the request
+
+211
+00:09:01,399 --> 00:09:04,080
+comparing the same well-known labels of
+
+212
+00:09:04,080 --> 00:09:06,959
+kubernetes defined by the Pod scheduling
+
+213
+00:09:06,959 --> 00:09:08,160
+constraints
+
+214
+00:09:08,160 --> 00:09:11,399
+note if the constraints are such that a
+
+215
+00:09:11,399 --> 00:09:14,220
+match is not possible the Pod will
+
+216
+00:09:14,220 --> 00:09:15,660
+remain unscheduled
+
+217
+00:09:15,660 --> 00:09:18,120
+kubernetes features that Carpenter
+
+218
+00:09:18,120 --> 00:09:20,220
+supports for scheduling Parts include
+
+219
+00:09:20,220 --> 00:09:23,100
+the node Affinity the node selector it
+
+220
+00:09:23,100 --> 00:09:25,080
+also supports for disruption budgets
+
+221
+00:09:25,080 --> 00:09:27,839
+topology spread constraints interpod
+
+222
+00:09:27,839 --> 00:09:30,959
+affinity and anti-affinity as well
+
+223
+00:09:30,959 --> 00:09:35,399
+so let's quickly look at our demo and
+
+224
+00:09:35,399 --> 00:09:37,140
+this demo I have already set up a
+
+225
+00:09:37,140 --> 00:09:39,720
+kubernetes cluster uh it also has
+
+226
+00:09:39,720 --> 00:09:41,640
+Carpenter installed you can find all the
+
+227
+00:09:41,640 --> 00:09:43,680
+steps in the carpenter documentation
+
+228
+00:09:43,680 --> 00:09:46,140
+I'll provide the link towards the end of
+
+229
+00:09:46,140 --> 00:09:48,420
+this presentation okay I've already set
+
+230
+00:09:48,420 --> 00:09:51,480
+that up uh I've also defined a default
+
+231
+00:09:51,480 --> 00:09:53,360
+provisioner so this is something your
+
+232
+00:09:53,360 --> 00:09:55,200
+administrator could do so they have
+
+233
+00:09:55,200 --> 00:09:57,420
+defined a default provisioner and in
+
+234
+00:09:57,420 --> 00:09:59,220
+there I've mentioned that any capacity
+
+235
+00:09:59,220 --> 00:10:02,279
+that you launch should be a spot uh
+
+236
+00:10:02,279 --> 00:10:04,860
+should be of this instance type family
+
+237
+00:10:04,860 --> 00:10:07,260
+and it could be of a certain instance
+
+238
+00:10:07,260 --> 00:10:10,560
+size right now it's uh I have just
+
+239
+00:10:10,560 --> 00:10:13,019
+commented it out but you can have it of
+
+240
+00:10:13,019 --> 00:10:16,140
+a certain instance of size and I've also
+
+241
+00:10:16,140 --> 00:10:18,120
+mentioned that it should be um uh sorry
+
+242
+00:10:18,120 --> 00:10:21,660
+it should be AMD based uh instances as
+
+243
+00:10:21,660 --> 00:10:23,820
+well you can also mention what is the
+
+244
+00:10:23,820 --> 00:10:25,920
+limit of number of CPUs that we would
+
+245
+00:10:25,920 --> 00:10:29,160
+want uh how can uh Carpenter understand
+
+246
+00:10:29,160 --> 00:10:31,620
+where to launch these exoto instances
+
+247
+00:10:31,620 --> 00:10:33,779
+well I've also mentioned the where the
+
+248
+00:10:33,779 --> 00:10:35,940
+subnets are and security groups are I've
+
+249
+00:10:35,940 --> 00:10:37,860
+already detect them so it will go ahead
+
+250
+00:10:37,860 --> 00:10:39,540
+and discover that hey these are the
+
+251
+00:10:39,540 --> 00:10:41,220
+subnets that you want to go ahead and
+
+252
+00:10:41,220 --> 00:10:43,620
+launch your ec2 instances or the nodes
+
+253
+00:10:43,620 --> 00:10:45,360
+that you would need and there's an
+
+254
+00:10:45,360 --> 00:10:48,420
+important uh Point here that I have
+
+255
+00:10:48,420 --> 00:10:51,120
+mentioned that TTL seconds after MTS 10.
+
+256
+00:10:51,120 --> 00:10:54,000
+what does this mean is that once a node
+
+257
+00:10:54,000 --> 00:10:56,339
+is empty there are no pods running on it
+
+258
+00:10:56,339 --> 00:10:59,040
+it will wait for 10 seconds Carpenter
+
+259
+00:10:59,040 --> 00:11:00,660
+will wait for 10 seconds before
+
+260
+00:11:00,660 --> 00:11:03,120
+terminating that node or that ec2
+
+261
+00:11:03,120 --> 00:11:05,220
+instance uh I've kept it low because
+
+262
+00:11:05,220 --> 00:11:07,019
+it's a demo I want to show it quickly
+
+263
+00:11:07,019 --> 00:11:09,300
+but you can keep it higher if you are
+
+264
+00:11:09,300 --> 00:11:11,339
+running a production workload so I've
+
+265
+00:11:11,339 --> 00:11:13,140
+already applied the default provisioner
+
+266
+00:11:13,140 --> 00:11:16,079
+all could what I'm going to do next is
+
+267
+00:11:16,079 --> 00:11:17,459
+going to see
+
+268
+00:11:17,459 --> 00:11:20,040
+that will create more
+
+269
+00:11:20,040 --> 00:11:22,320
+um you know replicas in this case so
+
+270
+00:11:22,320 --> 00:11:24,060
+before we do that you can see that there
+
+271
+00:11:24,060 --> 00:11:27,720
+are no pods running right now uh you can
+
+272
+00:11:27,720 --> 00:11:29,820
+see that there is only one node running
+
+273
+00:11:29,820 --> 00:11:32,940
+right now and uh these are the carpenter
+
+274
+00:11:32,940 --> 00:11:35,399
+logs so generally I start with one and
+
+275
+00:11:35,399 --> 00:11:37,380
+you know escalate it further but now to
+
+276
+00:11:37,380 --> 00:11:39,839
+save time what I'm going to do is I am
+
+277
+00:11:39,839 --> 00:11:42,839
+going to just ask for maybe
+
+278
+00:11:42,839 --> 00:11:47,459
+uh four uh four uh pots that I wanted to
+
+279
+00:11:47,459 --> 00:11:49,800
+create the moment I say yes what it is
+
+280
+00:11:49,800 --> 00:11:51,839
+going to do is it is going to have four
+
+281
+00:11:51,839 --> 00:11:54,180
+parts that are in pending State and you
+
+282
+00:11:54,180 --> 00:11:56,579
+can see in the locks let's go up a
+
+283
+00:11:56,579 --> 00:12:00,120
+little bit it says that hey uh
+
+284
+00:12:00,120 --> 00:12:02,820
+create a node with four parts requesting
+
+285
+00:12:02,820 --> 00:12:06,300
+certain capacity okay that yes it is now
+
+286
+00:12:06,300 --> 00:12:08,760
+waiting for this ec2 instance so it has
+
+287
+00:12:08,760 --> 00:12:10,800
+already created that ec2 instance and
+
+288
+00:12:10,800 --> 00:12:12,000
+you can find that it has already
+
+289
+00:12:12,000 --> 00:12:14,279
+launched an ec2 instance 23 seconds ago
+
+290
+00:12:14,279 --> 00:12:17,459
+what is this ec2 instance size the size
+
+291
+00:12:17,459 --> 00:12:20,279
+is obviously anything that would fit all
+
+292
+00:12:20,279 --> 00:12:24,000
+these four parts on but it is of C5 it
+
+293
+00:12:24,000 --> 00:12:26,700
+is AMD 64 and if you move a little bit
+
+294
+00:12:26,700 --> 00:12:28,680
+here you could see that it is or D Spot
+
+295
+00:12:28,680 --> 00:12:30,720
+and The instance is already running so
+
+296
+00:12:30,720 --> 00:12:32,459
+it's 39 seconds but you can see the
+
+297
+00:12:32,459 --> 00:12:34,440
+status has changed from pending to
+
+298
+00:12:34,440 --> 00:12:36,899
+container creating so as we talked about
+
+299
+00:12:36,899 --> 00:12:39,420
+this in the presentation uh when
+
+300
+00:12:39,420 --> 00:12:41,820
+kubernetes is creating those ec2
+
+301
+00:12:41,820 --> 00:12:44,220
+instances it's not only uh considering
+
+302
+00:12:44,220 --> 00:12:47,399
+that hey I need to schedule these uh
+
+303
+00:12:47,399 --> 00:12:49,320
+it's not only creating that ec2
+
+304
+00:12:49,320 --> 00:12:51,360
+instances but also taking a scheduling
+
+305
+00:12:51,360 --> 00:12:53,700
+decision so when it is creating these
+
+306
+00:12:53,700 --> 00:12:55,980
+reset instances it is bypassing the cube
+
+307
+00:12:55,980 --> 00:12:58,320
+scheduler and it's by directly binding
+
+308
+00:12:58,320 --> 00:13:01,380
+these parts to these uh there are two of
+
+309
+00:13:01,380 --> 00:13:03,600
+these notes as well so you can see
+
+310
+00:13:03,600 --> 00:13:05,880
+within few seconds like I think it was
+
+311
+00:13:05,880 --> 00:13:08,820
+58 or 60 seconds you can see that all
+
+312
+00:13:08,820 --> 00:13:11,040
+these spots are actually running on
+
+313
+00:13:11,040 --> 00:13:13,440
+these easy turn splences let's escalate
+
+314
+00:13:13,440 --> 00:13:15,300
+it a little bit let's make it instead of
+
+315
+00:13:15,300 --> 00:13:18,180
+four let's say I want 100
+
+316
+00:13:18,180 --> 00:13:20,880
+um Perth and we'll see how quickly
+
+317
+00:13:20,880 --> 00:13:24,120
+Carpenter is able to compute that how
+
+318
+00:13:24,120 --> 00:13:26,100
+many nodes it needs for all these
+
+319
+00:13:26,100 --> 00:13:28,079
+hundred parts and is going to quickly
+
+320
+00:13:28,079 --> 00:13:30,600
+launch all these ec2 instances
+
+321
+00:13:30,600 --> 00:13:33,480
+you can see that within seconds uh that
+
+322
+00:13:33,480 --> 00:13:35,700
+uh the ec2 instance is that it has
+
+323
+00:13:35,700 --> 00:13:39,240
+calculated so let's go up and see okay
+
+324
+00:13:39,240 --> 00:13:42,420
+so create a node with 85 parts so it
+
+325
+00:13:42,420 --> 00:13:44,700
+could fit few pods on the other ec2
+
+326
+00:13:44,700 --> 00:13:46,260
+instance so it has gone ahead and
+
+327
+00:13:46,260 --> 00:13:48,120
+deployed that that is something that
+
+328
+00:13:48,120 --> 00:13:50,579
+Cube shuttler will do quickly so if you
+
+329
+00:13:50,579 --> 00:13:53,339
+want we can also check
+
+330
+00:13:53,339 --> 00:13:55,139
+um right away
+
+331
+00:13:55,139 --> 00:13:58,019
+of how many boards are actually in the
+
+332
+00:13:58,019 --> 00:14:01,320
+running state right now
+
+333
+00:14:01,320 --> 00:14:04,200
+so right now 15 are actually running on
+
+334
+00:14:04,200 --> 00:14:06,420
+the ec2 instance that was ready or the
+
+335
+00:14:06,420 --> 00:14:08,399
+node that was already ready the one that
+
+336
+00:14:08,399 --> 00:14:11,279
+is not ready that's where the other 85
+
+337
+00:14:11,279 --> 00:14:14,160
+spots are going to be placed okay and
+
+338
+00:14:14,160 --> 00:14:16,260
+you can see that it's already 75 seconds
+
+339
+00:14:16,260 --> 00:14:17,820
+and
+
+340
+00:14:17,820 --> 00:14:20,279
+um this A2 instance will get ready in
+
+341
+00:14:20,279 --> 00:14:23,700
+couple of few more seconds or a couple
+
+342
+00:14:23,700 --> 00:14:26,040
+of minutes more uh before it can
+
+343
+00:14:26,040 --> 00:14:29,100
+actually have all these pods going and
+
+344
+00:14:29,100 --> 00:14:32,459
+placed on a running state so
+
+345
+00:14:32,459 --> 00:14:35,579
+and by bypassing Auto scaling groups and
+
+346
+00:14:35,579 --> 00:14:38,160
+directly talking to ec2 instances we are
+
+347
+00:14:38,160 --> 00:14:42,300
+able to save 30 to 35 seconds actually
+
+348
+00:14:42,300 --> 00:14:44,880
+when you are trying to schedule a lot of
+
+349
+00:14:44,880 --> 00:14:46,980
+pots and if you have been if you've seen
+
+350
+00:14:46,980 --> 00:14:50,160
+this that in 108 seconds our ec2
+
+351
+00:14:50,160 --> 00:14:51,779
+instance was up and running let's see
+
+352
+00:14:51,779 --> 00:14:53,519
+how many parts are up and running right
+
+353
+00:14:53,519 --> 00:14:55,860
+now you can see that yes 20 plots are up
+
+354
+00:14:55,860 --> 00:14:57,660
+and running there are some in container
+
+355
+00:14:57,660 --> 00:14:59,160
+creating mode so they are downloading
+
+356
+00:14:59,160 --> 00:15:02,399
+that image and getting ready and if you
+
+357
+00:15:02,399 --> 00:15:04,440
+want you can also keep checking that how
+
+358
+00:15:04,440 --> 00:15:06,000
+many of these are
+
+359
+00:15:06,000 --> 00:15:08,040
+at all getting created so you can now
+
+360
+00:15:08,040 --> 00:15:10,019
+see that that number has quickly uh
+
+361
+00:15:10,019 --> 00:15:12,839
+started escalating and you can within
+
+362
+00:15:12,839 --> 00:15:15,779
+what it's been two minutes uh since that
+
+363
+00:15:15,779 --> 00:15:17,579
+ec2 instance has been launched and you
+
+364
+00:15:17,579 --> 00:15:19,560
+can see already uh most of the parts
+
+365
+00:15:19,560 --> 00:15:22,260
+have been deployed so that's how quickly
+
+366
+00:15:22,260 --> 00:15:24,600
+Carpenter can actually get the Institute
+
+367
+00:15:24,600 --> 00:15:27,060
+instances up and running great so all
+
+368
+00:15:27,060 --> 00:15:28,680
+the hundred parts are up and running so
+
+369
+00:15:28,680 --> 00:15:31,380
+what we'll do next is actually just go
+
+370
+00:15:31,380 --> 00:15:34,260
+ahead and remove all these spots okay so
+
+371
+00:15:34,260 --> 00:15:36,060
+I'm just going to say hey just go ahead
+
+372
+00:15:36,060 --> 00:15:38,040
+and have zero and you can see how
+
+373
+00:15:38,040 --> 00:15:40,380
+quickly it is going to scale down so the
+
+374
+00:15:40,380 --> 00:15:43,260
+parts will go off instantly but for the
+
+375
+00:15:43,260 --> 00:15:45,120
+ec2 instances you can see that it has
+
+376
+00:15:45,120 --> 00:15:48,360
+added TTL if you see the logs that I've
+
+377
+00:15:48,360 --> 00:15:50,399
+highlighted it says that added detail to
+
+378
+00:15:50,399 --> 00:15:52,560
+the empty node and because it was just
+
+379
+00:15:52,560 --> 00:15:54,120
+10 seconds it's saying that it's
+
+380
+00:15:54,120 --> 00:15:55,980
+triggered the terminations are within 10
+
+381
+00:15:55,980 --> 00:15:59,040
+seconds all my ec2 instances uh have
+
+382
+00:15:59,040 --> 00:16:01,440
+been deleted if I want to make it more
+
+383
+00:16:01,440 --> 00:16:03,120
+interesting I can also go ahead and
+
+384
+00:16:03,120 --> 00:16:05,699
+let's say patch the deployment and say
+
+385
+00:16:05,699 --> 00:16:09,300
+hey instead of AMD I want Arm based ec2
+
+386
+00:16:09,300 --> 00:16:11,820
+instances and once that is done I'm
+
+387
+00:16:11,820 --> 00:16:13,920
+going to ask for let's say two ports
+
+388
+00:16:13,920 --> 00:16:16,740
+that need a node that is Arm based now
+
+389
+00:16:16,740 --> 00:16:19,680
+in this case uh let's scroll down
+
+390
+00:16:19,680 --> 00:16:22,920
+we also got our base ec2 instances but
+
+391
+00:16:22,920 --> 00:16:24,899
+we will be like when didn't you mention
+
+392
+00:16:24,899 --> 00:16:28,500
+AMD uh already but yes I have also
+
+393
+00:16:28,500 --> 00:16:32,040
+mentioned applied another uh so you'll
+
+394
+00:16:32,040 --> 00:16:34,440
+you'll be able to see that here one
+
+395
+00:16:34,440 --> 00:16:36,720
+second okay so you can see that it
+
+396
+00:16:36,720 --> 00:16:39,000
+already found a provisioner for arm 64
+
+397
+00:16:39,000 --> 00:16:42,660
+and the request that I just had matched
+
+398
+00:16:42,660 --> 00:16:44,339
+that on 64
+
+399
+00:16:44,339 --> 00:16:47,279
+um a requirement it was there in one of
+
+400
+00:16:47,279 --> 00:16:49,440
+the provisioners and so it went ahead
+
+401
+00:16:49,440 --> 00:16:52,740
+and deployed that ec2 instance with um
+
+402
+00:16:52,740 --> 00:16:54,480
+64. so you can have multiple
+
+403
+00:16:54,480 --> 00:16:56,519
+provisioners in this case these
+
+404
+00:16:56,519 --> 00:16:58,680
+provisioners could have different uh
+
+405
+00:16:58,680 --> 00:17:01,019
+constraints different requirements and
+
+406
+00:17:01,019 --> 00:17:02,759
+Carpenter will automatically pick up
+
+407
+00:17:02,759 --> 00:17:04,679
+that hey there is already a provisioner
+
+408
+00:17:04,679 --> 00:17:06,660
+if there was not there was no
+
+409
+00:17:06,660 --> 00:17:08,699
+provisioner for arm 64 it wouldn't have
+
+410
+00:17:08,699 --> 00:17:10,860
+allowed the user to actually go ahead
+
+411
+00:17:10,860 --> 00:17:13,559
+and deploy uh this particular
+
+412
+00:17:13,559 --> 00:17:15,600
+application so that's it that's the
+
+413
+00:17:15,600 --> 00:17:17,819
+simple demo uh let's go back to our
+
+414
+00:17:17,819 --> 00:17:20,640
+presentation and wrap up the section the
+
+415
+00:17:20,640 --> 00:17:22,319
+key takeaway so you use the default
+
+416
+00:17:22,319 --> 00:17:24,660
+provisioner for diverse instant types
+
+417
+00:17:24,660 --> 00:17:26,760
+and availability zones you can add up
+
+418
+00:17:26,760 --> 00:17:28,919
+additional provisioners as you need you
+
+419
+00:17:28,919 --> 00:17:31,620
+can also control your scheduling based
+
+420
+00:17:31,620 --> 00:17:33,919
+on their topology spreads
+
+421
+00:17:33,919 --> 00:17:36,720
+attains and tolerations and provisioners
+
+422
+00:17:36,720 --> 00:17:40,679
+Etc use HPA with Carpenter to scale in
+
+423
+00:17:40,679 --> 00:17:43,620
+and out and you can schedule these pods
+
+424
+00:17:43,620 --> 00:17:46,559
+with spot if you need to to save cost
+
+425
+00:17:46,559 --> 00:17:49,080
+right if you want to install Carpenter
+
+426
+00:17:49,080 --> 00:17:50,460
+you want to play with it you want to
+
+427
+00:17:50,460 --> 00:17:53,580
+contribute to Carpenter do check out the
+
+428
+00:17:53,580 --> 00:17:56,820
+documentation and the GitHub link I have
+
+429
+00:17:56,820 --> 00:17:58,080
+mentioned here there are some best
+
+430
+00:17:58,080 --> 00:18:00,660
+practices that we discussed about how to
+
+431
+00:18:00,660 --> 00:18:02,820
+use this with eks there are also certain
+
+432
+00:18:02,820 --> 00:18:04,380
+workshops if you want to do more
+
+433
+00:18:04,380 --> 00:18:07,260
+Hands-On with respect to Carpenter and
+
+434
+00:18:07,260 --> 00:18:09,299
+you can find all that detail on these
+
+435
+00:18:09,299 --> 00:18:12,000
+resources so that's it that's me thank
+
+436
+00:18:12,000 --> 00:18:14,400
+you for joining me for this quick demo
+
+437
+00:18:14,400 --> 00:18:17,520
+uh and discussion about Carpenter I hope
+
+438
+00:18:17,520 --> 00:18:20,220
+this was insightful and this was useful
+
+439
+00:18:20,220 --> 00:18:23,520
+and I hope we all experiment and
+
+440
+00:18:23,520 --> 00:18:25,679
+continue innovating in the way our
+
+441
+00:18:25,679 --> 00:18:28,020
+kubernetes clusters are clean today so
+
+442
+00:18:28,020 --> 00:18:31,620
+thank you again see you again next time
+
+443
+00:18:31,620 --> 00:18:34,020
+thank you rohini yeah that was great
+
+444
+00:18:34,020 --> 00:18:37,280
+tool when you're working with Cube class

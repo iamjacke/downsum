@@ -1,0 +1,7687 @@
+1
+00:00:03,439 --> 00:00:03,919
+now
+
+2
+00:00:03,919 --> 00:00:05,440
+i know what a lot of you might be
+
+3
+00:00:05,440 --> 00:00:07,600
+thinking who
+
+4
+00:00:07,600 --> 00:00:10,719
+would be oh let me be able to move my
+
+5
+00:00:10,719 --> 00:00:11,360
+slides
+
+6
+00:00:11,360 --> 00:00:14,719
+okay who would want to program and see
+
+7
+00:00:14,719 --> 00:00:17,359
+in this day and age you know isn't see
+
+8
+00:00:17,359 --> 00:00:19,920
+that weird language that your seniors
+
+9
+00:00:19,920 --> 00:00:21,199
+tell you not to use that
+
+10
+00:00:21,199 --> 00:00:23,680
+weird subset of c plus plus that's super
+
+11
+00:00:23,680 --> 00:00:24,720
+unsafe
+
+12
+00:00:24,720 --> 00:00:28,320
+uh why would we be interested in c
+
+13
+00:00:28,320 --> 00:00:31,439
+nowadays what value is there to it
+
+14
+00:00:31,439 --> 00:00:34,480
+well what if i told you that
+
+15
+00:00:34,480 --> 00:00:38,079
+a lot of your ideas about c
+
+16
+00:00:38,079 --> 00:00:40,320
+are actually false what if i told you
+
+17
+00:00:40,320 --> 00:00:42,320
+that there is more to see than meets the
+
+18
+00:00:42,320 --> 00:00:44,000
+eye what if i told you
+
+19
+00:00:44,000 --> 00:00:45,280
+that if you challenge your
+
+20
+00:00:45,280 --> 00:00:47,520
+preconceptions about this language
+
+21
+00:00:47,520 --> 00:00:49,600
+and you explored it a bit more you could
+
+22
+00:00:49,600 --> 00:00:51,120
+uncover quite a lot of
+
+23
+00:00:51,120 --> 00:00:54,640
+valuable ideas i've been on a journey
+
+24
+00:00:54,640 --> 00:00:57,680
+over the past two years i've been coding
+
+25
+00:00:57,680 --> 00:00:59,440
+extensively in c
+
+26
+00:00:59,440 --> 00:01:02,160
+not for work for my own personal
+
+27
+00:01:02,160 --> 00:01:03,280
+enlightenment
+
+28
+00:01:03,280 --> 00:01:07,040
+and in this journey i've uncovered some
+
+29
+00:01:07,040 --> 00:01:08,880
+incredible things which i would love to
+
+30
+00:01:08,880 --> 00:01:11,760
+share with you today
+
+31
+00:01:11,760 --> 00:01:14,240
+and in this talk what i want to do is i
+
+32
+00:01:14,240 --> 00:01:15,119
+want to present
+
+33
+00:01:15,119 --> 00:01:17,920
+a modern way in which c can be used and
+
+34
+00:01:17,920 --> 00:01:19,680
+address a lot of the misconceptions that
+
+35
+00:01:19,680 --> 00:01:20,960
+people still have
+
+36
+00:01:20,960 --> 00:01:23,600
+about how you're supposed to use c and
+
+37
+00:01:23,600 --> 00:01:24,080
+uh
+
+38
+00:01:24,080 --> 00:01:27,439
+what is actually c code
+
+39
+00:01:27,439 --> 00:01:30,240
+and uh i want to explore how these ideas
+
+40
+00:01:30,240 --> 00:01:31,759
+inspired from c
+
+41
+00:01:31,759 --> 00:01:33,920
+can improve our c plus plus code and
+
+42
+00:01:33,920 --> 00:01:34,799
+also
+
+43
+00:01:34,799 --> 00:01:37,280
+how these ideas manifest in a lot of
+
+44
+00:01:37,280 --> 00:01:40,079
+other languages nowadays
+
+45
+00:01:40,079 --> 00:01:42,399
+and i hope that all of this will be very
+
+46
+00:01:42,399 --> 00:01:43,759
+interesting to you
+
+47
+00:01:43,759 --> 00:01:47,119
+and my name is uh sas luca i am a core
+
+48
+00:01:47,119 --> 00:01:49,360
+systems engineer at creative assembly if
+
+49
+00:01:49,360 --> 00:01:50,079
+you heard of us
+
+50
+00:01:50,079 --> 00:01:52,720
+we're a game studio and i'm mostly
+
+51
+00:01:52,720 --> 00:01:54,079
+entering game development
+
+52
+00:01:54,079 --> 00:01:55,759
+low level systems and programming
+
+53
+00:01:55,759 --> 00:01:57,759
+languages as you'll probably learn from
+
+54
+00:01:57,759 --> 00:01:59,119
+this talk
+
+55
+00:01:59,119 --> 00:02:01,680
+now let's start with the refresh on c
+
+56
+00:02:01,680 --> 00:02:02,240
+because
+
+57
+00:02:02,240 --> 00:02:04,640
+you're probably depending on your
+
+58
+00:02:04,640 --> 00:02:06,079
+experience not up to date with
+
+59
+00:02:06,079 --> 00:02:07,680
+everything that's been going on
+
+60
+00:02:07,680 --> 00:02:10,720
+c is kind of a known language it's been
+
+61
+00:02:10,720 --> 00:02:13,520
+developed in 1972 so it's almost 50
+
+62
+00:02:13,520 --> 00:02:14,319
+years old
+
+63
+00:02:14,319 --> 00:02:17,360
+now 50 years is a lot is a long time
+
+64
+00:02:17,360 --> 00:02:19,440
+you know if you started for example with
+
+65
+00:02:19,440 --> 00:02:20,480
+this book the
+
+66
+00:02:20,480 --> 00:02:22,480
+c programming language by brian
+
+67
+00:02:22,480 --> 00:02:24,640
+kernighan and dennis ritchie the famous
+
+68
+00:02:24,640 --> 00:02:24,879
+c
+
+69
+00:02:24,879 --> 00:02:27,360
+book well you might have quite a lot of
+
+70
+00:02:27,360 --> 00:02:28,720
+misconceptions
+
+71
+00:02:28,720 --> 00:02:31,599
+for example is this what you think of
+
+72
+00:02:31,599 --> 00:02:32,879
+when you think of a function
+
+73
+00:02:32,879 --> 00:02:36,160
+in c because this well what i'm showing
+
+74
+00:02:36,160 --> 00:02:38,560
+right now is the original syntax for
+
+75
+00:02:38,560 --> 00:02:41,200
+functions in c you can see that um
+
+76
+00:02:41,200 --> 00:02:43,040
+there's no return type it's sort of
+
+77
+00:02:43,040 --> 00:02:43,920
+implicitly
+
+78
+00:02:43,920 --> 00:02:47,360
+in uh also the variables in the function
+
+79
+00:02:47,360 --> 00:02:49,120
+declaration we're just mentioning the
+
+80
+00:02:49,120 --> 00:02:50,959
+names and the types come after
+
+81
+00:02:50,959 --> 00:02:53,840
+which is a bit weird also you had to
+
+82
+00:02:53,840 --> 00:02:55,599
+declare all your variables at the
+
+83
+00:02:55,599 --> 00:02:56,879
+beginning of the function
+
+84
+00:02:56,879 --> 00:02:59,680
+and you couldn't even declare your end i
+
+85
+00:02:59,680 --> 00:03:01,840
+inside of the for loop it was very weird
+
+86
+00:03:01,840 --> 00:03:03,440
+you i think you also needed to put a
+
+87
+00:03:03,440 --> 00:03:05,440
+parenthesis around the return type i'm
+
+88
+00:03:05,440 --> 00:03:07,519
+not even sure about that but
+
+89
+00:03:07,519 --> 00:03:11,360
+um yeah luckily c was standardized first
+
+90
+00:03:11,360 --> 00:03:13,120
+by ansi and then by iso
+
+91
+00:03:13,120 --> 00:03:15,440
+it's kind of like c plus plus so maybe
+
+92
+00:03:15,440 --> 00:03:17,440
+you've heard of a lot of c versions like
+
+93
+00:03:17,440 --> 00:03:18,000
+ansi
+
+94
+00:03:18,000 --> 00:03:22,800
+c c 89 c 99 c 11.
+
+95
+00:03:22,800 --> 00:03:25,599
+now c does still have an active iso
+
+96
+00:03:25,599 --> 00:03:27,280
+committee much like c plus plus it's
+
+97
+00:03:27,280 --> 00:03:28,879
+called wg-14
+
+98
+00:03:28,879 --> 00:03:32,159
+and there are people who are to this day
+
+99
+00:03:32,159 --> 00:03:34,400
+writing papers for c and they are trying
+
+100
+00:03:34,400 --> 00:03:36,239
+to add features to this language
+
+101
+00:03:36,239 --> 00:03:38,799
+so c is not a dead language and you know
+
+102
+00:03:38,799 --> 00:03:40,159
+it's widely used
+
+103
+00:03:40,159 --> 00:03:42,400
+not just in legacy systems uh you know
+
+104
+00:03:42,400 --> 00:03:45,200
+there's the linux kernel which obviously
+
+105
+00:03:45,200 --> 00:03:47,840
+many of you are probably using but uh
+
+106
+00:03:47,840 --> 00:03:49,680
+also a lot of embedded software
+
+107
+00:03:49,680 --> 00:03:52,080
+and of course the dreaded legacy code
+
+108
+00:03:52,080 --> 00:03:54,400
+that we're all dealing with
+
+109
+00:03:54,400 --> 00:03:57,519
+now what have we missed in the past 50
+
+110
+00:03:57,519 --> 00:03:58,000
+years
+
+111
+00:03:58,000 --> 00:04:00,159
+and how is c different from c plus plus
+
+112
+00:04:00,159 --> 00:04:01,840
+this is what i want to start off with
+
+113
+00:04:01,840 --> 00:04:03,120
+and we're going to start with something
+
+114
+00:04:03,120 --> 00:04:03,920
+very simple
+
+115
+00:04:03,920 --> 00:04:07,200
+comments now in the original c
+
+116
+00:04:07,200 --> 00:04:09,360
+you only had the multi-line comments
+
+117
+00:04:09,360 --> 00:04:10,319
+with the of
+
+118
+00:04:10,319 --> 00:04:13,360
+the slash and star the celes slash
+
+119
+00:04:13,360 --> 00:04:15,360
+comments that were most commonly used to
+
+120
+00:04:15,360 --> 00:04:15,920
+today
+
+121
+00:04:15,920 --> 00:04:19,199
+those were only added later uh also
+
+122
+00:04:19,199 --> 00:04:21,600
+variables and structs used to be quite
+
+123
+00:04:21,600 --> 00:04:23,600
+weird so as i mentioned you had to
+
+124
+00:04:23,600 --> 00:04:25,440
+declare your variables at the beginning
+
+125
+00:04:25,440 --> 00:04:26,880
+of the functions
+
+126
+00:04:26,880 --> 00:04:30,720
+and in c uh for structs
+
+127
+00:04:30,720 --> 00:04:32,720
+enamels and unions you actually have to
+
+128
+00:04:32,720 --> 00:04:35,040
+decorate the type name with the keyword
+
+129
+00:04:35,040 --> 00:04:36,720
+struct in amore union
+
+130
+00:04:36,720 --> 00:04:39,199
+which is quite verbose there are uh
+
+131
+00:04:39,199 --> 00:04:40,800
+there are people who still do this to
+
+132
+00:04:40,800 --> 00:04:42,720
+this day for example in the linux kernel
+
+133
+00:04:42,720 --> 00:04:43,919
+i think they do this
+
+134
+00:04:43,919 --> 00:04:46,160
+and it's just like a stylistic choice
+
+135
+00:04:46,160 --> 00:04:48,400
+but um nowadays you can actually
+
+136
+00:04:48,400 --> 00:04:51,199
+type def the struct so then you don't
+
+137
+00:04:51,199 --> 00:04:53,919
+have to put struct or in a more union
+
+138
+00:04:53,919 --> 00:04:55,600
+every single time you want to refer to
+
+139
+00:04:55,600 --> 00:04:57,360
+it you can also declare your variables
+
+140
+00:04:57,360 --> 00:04:58,880
+anywhere in the function
+
+141
+00:04:58,880 --> 00:05:02,240
+so uh that is way nicer uh there's also
+
+142
+00:05:02,240 --> 00:05:03,680
+the primitive types that you're probably
+
+143
+00:05:03,680 --> 00:05:04,639
+familiar with
+
+144
+00:05:04,639 --> 00:05:08,800
+unsigned char in short long float double
+
+145
+00:05:08,800 --> 00:05:10,880
+and uh these were the sort of the first
+
+146
+00:05:10,880 --> 00:05:12,880
+attempt at portability
+
+147
+00:05:12,880 --> 00:05:15,840
+with c uh being able to uh use these
+
+148
+00:05:15,840 --> 00:05:17,600
+types sort of for their purpose and then
+
+149
+00:05:17,600 --> 00:05:19,440
+they compile to different size types
+
+150
+00:05:19,440 --> 00:05:21,199
+depending on your platform
+
+151
+00:05:21,199 --> 00:05:23,440
+but uh lately they've actually added in
+
+152
+00:05:23,440 --> 00:05:24,880
+c99 i think
+
+153
+00:05:24,880 --> 00:05:28,000
+uh this header called stood integer.h
+
+154
+00:05:28,000 --> 00:05:30,800
+and this header actually defines types
+
+155
+00:05:30,800 --> 00:05:33,199
+of specific sizes so now you no longer
+
+156
+00:05:33,199 --> 00:05:34,880
+have to guess how many
+
+157
+00:05:34,880 --> 00:05:37,039
+long or short or whatnot specifiers you
+
+158
+00:05:37,039 --> 00:05:39,440
+need to use to get a specific size
+
+159
+00:05:39,440 --> 00:05:42,400
+and more interestingly there are also
+
+160
+00:05:42,400 --> 00:05:42,720
+these
+
+161
+00:05:42,720 --> 00:05:44,720
+lesser known types called the minimum
+
+162
+00:05:44,720 --> 00:05:46,720
+width in types and the fastest
+
+163
+00:05:46,720 --> 00:05:49,039
+minimum width in the types now you're
+
+164
+00:05:49,039 --> 00:05:50,720
+probably not going to use this unless
+
+165
+00:05:50,720 --> 00:05:53,039
+you work on embedded or more esoteric
+
+166
+00:05:53,039 --> 00:05:53,680
+platforms
+
+167
+00:05:53,680 --> 00:05:56,160
+but on those platforms their design with
+
+168
+00:05:56,160 --> 00:05:57,440
+these ones is that they give the
+
+169
+00:05:57,440 --> 00:05:59,360
+compiler a bit more information
+
+170
+00:05:59,360 --> 00:06:02,160
+for example with the minimum the fastest
+
+171
+00:06:02,160 --> 00:06:03,360
+minimum width in
+
+172
+00:06:03,360 --> 00:06:05,840
+types what they do is that the compiler
+
+173
+00:06:05,840 --> 00:06:06,800
+can um
+
+174
+00:06:06,800 --> 00:06:08,720
+optimize the bit more if you're using it
+
+175
+00:06:08,720 --> 00:06:11,120
+for counters for example or for indices
+
+176
+00:06:11,120 --> 00:06:12,000
+in an array
+
+177
+00:06:12,000 --> 00:06:14,240
+it can for example decide that we can
+
+178
+00:06:14,240 --> 00:06:16,880
+use some form of register in order to
+
+179
+00:06:16,880 --> 00:06:20,080
+make this a bit a bit faster now
+
+180
+00:06:20,080 --> 00:06:23,120
+uh functions uh we covered this a
+
+181
+00:06:23,120 --> 00:06:25,360
+couple of slides ago as well as you know
+
+182
+00:06:25,360 --> 00:06:26,720
+the old syntax
+
+183
+00:06:26,720 --> 00:06:30,639
+is uh now um was quite strange as you
+
+184
+00:06:30,639 --> 00:06:31,520
+had to put the
+
+185
+00:06:31,520 --> 00:06:34,160
+types after you write the name of the
+
+186
+00:06:34,160 --> 00:06:34,960
+function
+
+187
+00:06:34,960 --> 00:06:37,680
+nowadays nobody writes this code as far
+
+188
+00:06:37,680 --> 00:06:38,800
+as i am aware
+
+189
+00:06:38,800 --> 00:06:40,880
+because uh all modern compilers support
+
+190
+00:06:40,880 --> 00:06:42,080
+the syntax that were
+
+191
+00:06:42,080 --> 00:06:45,280
+mostly used from c plus plus
+
+192
+00:06:45,280 --> 00:06:47,919
+now another important difference however
+
+193
+00:06:47,919 --> 00:06:49,360
+is the following
+
+194
+00:06:49,360 --> 00:06:52,240
+look at these two functions they we have
+
+195
+00:06:52,240 --> 00:06:53,680
+a function called foo
+
+196
+00:06:53,680 --> 00:06:55,919
+that takes no arguments and another one
+
+197
+00:06:55,919 --> 00:06:57,440
+that takes void now in c
+
+198
+00:06:57,440 --> 00:06:59,360
+plus plus these are equivalent they both
+
+199
+00:06:59,360 --> 00:07:01,199
+just don't take parameters
+
+200
+00:07:01,199 --> 00:07:03,680
+in c however the first version means a
+
+201
+00:07:03,680 --> 00:07:05,440
+function that can take an arbitrary
+
+202
+00:07:05,440 --> 00:07:06,880
+number of parameters
+
+203
+00:07:06,880 --> 00:07:10,319
+so it actually is relevant in c to use
+
+204
+00:07:10,319 --> 00:07:12,400
+void when you have no parameters in your
+
+205
+00:07:12,400 --> 00:07:13,759
+function declaration
+
+206
+00:07:13,759 --> 00:07:15,680
+and this sort of brings us to an
+
+207
+00:07:15,680 --> 00:07:17,199
+important point which is that
+
+208
+00:07:17,199 --> 00:07:19,520
+c plus plus is not c you might already
+
+209
+00:07:19,520 --> 00:07:21,120
+be aware of this there are quite a lot
+
+210
+00:07:21,120 --> 00:07:22,560
+of incompatibilities
+
+211
+00:07:22,560 --> 00:07:25,680
+between c plus plus and c it's the
+
+212
+00:07:25,680 --> 00:07:27,360
+main idea is that they're mostly
+
+213
+00:07:27,360 --> 00:07:28,960
+compatible specifically for
+
+214
+00:07:28,960 --> 00:07:31,440
+headers because then i can easily
+
+215
+00:07:31,440 --> 00:07:33,039
+include a c header in my c
+
+216
+00:07:33,039 --> 00:07:35,759
+plus plus code and i can just use the c
+
+217
+00:07:35,759 --> 00:07:36,560
+library
+
+218
+00:07:36,560 --> 00:07:40,479
+and that's very nice now c plus plus did
+
+219
+00:07:40,479 --> 00:07:42,400
+also inherit a lot of baggage from this
+
+220
+00:07:42,400 --> 00:07:44,240
+attempted portability with c which
+
+221
+00:07:44,240 --> 00:07:45,840
+if you're at the c plus plus conference
+
+222
+00:07:45,840 --> 00:07:47,360
+you'll probably be hearing a lot of
+
+223
+00:07:47,360 --> 00:07:49,120
+people complain about that
+
+224
+00:07:49,120 --> 00:07:51,199
+but what else is different between cnc
+
+225
+00:07:51,199 --> 00:07:52,240
+plus plus now
+
+226
+00:07:52,240 --> 00:07:54,240
+i'm not gonna go over all the boring
+
+227
+00:07:54,240 --> 00:07:55,919
+details you might be aware of a couple
+
+228
+00:07:55,919 --> 00:07:56,800
+of them
+
+229
+00:07:56,800 --> 00:07:59,280
+i would want instead to talk about what
+
+230
+00:07:59,280 --> 00:08:00,080
+i think
+
+231
+00:08:00,080 --> 00:08:02,319
+is one of the biggest difference a
+
+232
+00:08:02,319 --> 00:08:03,440
+killer feature
+
+233
+00:08:03,440 --> 00:08:06,479
+in c that completely changed the way
+
+234
+00:08:06,479 --> 00:08:07,919
+that i see this language and the way
+
+235
+00:08:07,919 --> 00:08:09,840
+that other people see this language
+
+236
+00:08:09,840 --> 00:08:11,840
+and that c plus plus doesn't seem to
+
+237
+00:08:11,840 --> 00:08:12,960
+have
+
+238
+00:08:12,960 --> 00:08:15,280
+and that one is struct initialization i
+
+239
+00:08:15,280 --> 00:08:16,080
+might be saying well
+
+240
+00:08:16,080 --> 00:08:17,280
+c plus plus does have struct
+
+241
+00:08:17,280 --> 00:08:19,199
+initialization and
+
+242
+00:08:19,199 --> 00:08:22,479
+um you know in the c plus plus you know
+
+243
+00:08:22,479 --> 00:08:23,840
+unlike in c plus plus
+
+244
+00:08:23,840 --> 00:08:27,039
+c uh just as destructions here are just
+
+245
+00:08:27,039 --> 00:08:29,599
+plain old bags of data it's what we
+
+246
+00:08:29,599 --> 00:08:31,440
+would call pause in c plus plus but we
+
+247
+00:08:31,440 --> 00:08:32,320
+can have those in c
+
+248
+00:08:32,320 --> 00:08:36,080
+plus plus but c 99 introduced this very
+
+249
+00:08:36,080 --> 00:08:37,760
+new and powerful form of structure
+
+250
+00:08:37,760 --> 00:08:39,839
+initialization which is not present in c
+
+251
+00:08:39,839 --> 00:08:41,039
+plus plus
+
+252
+00:08:41,039 --> 00:08:43,360
+if we take a simple example here i have
+
+253
+00:08:43,360 --> 00:08:45,519
+a vector 2 type which is a
+
+254
+00:08:45,519 --> 00:08:48,640
+pair of floats an x and a y
+
+255
+00:08:48,640 --> 00:08:51,279
+and i initialize i initialize it on the
+
+256
+00:08:51,279 --> 00:08:52,959
+declaration like this and
+
+257
+00:08:52,959 --> 00:08:55,200
+i just set the both variables to be one
+
+258
+00:08:55,200 --> 00:08:56,720
+and this is fine i can do this in c plus
+
+259
+00:08:56,720 --> 00:08:57,920
+plus as well
+
+260
+00:08:57,920 --> 00:09:00,320
+well let's see what we can do in c plus
+
+261
+00:09:00,320 --> 00:09:01,519
+plus here
+
+262
+00:09:01,519 --> 00:09:04,959
+i actually specifically named the
+
+263
+00:09:04,959 --> 00:09:06,399
+members of the struct that i'm
+
+264
+00:09:06,399 --> 00:09:08,720
+initializing this you cannot do in c
+
+265
+00:09:08,720 --> 00:09:09,440
+plus plus
+
+266
+00:09:09,440 --> 00:09:11,360
+there are some extensions in gcc your
+
+267
+00:09:11,360 --> 00:09:13,040
+code might compile like this but that's
+
+268
+00:09:13,040 --> 00:09:15,040
+because you don't have the flags
+
+269
+00:09:15,040 --> 00:09:17,040
+in order to tell gcc to disable its
+
+270
+00:09:17,040 --> 00:09:18,320
+extensions
+
+271
+00:09:18,320 --> 00:09:21,920
+um and this is very powerful as you will
+
+272
+00:09:21,920 --> 00:09:23,040
+come to see
+
+273
+00:09:23,040 --> 00:09:26,080
+also um for once you can actually
+
+274
+00:09:26,080 --> 00:09:28,080
+initialize this numbers in any order
+
+275
+00:09:28,080 --> 00:09:29,920
+that you want i could initialize y
+
+276
+00:09:29,920 --> 00:09:32,560
+first and then x also if you don't
+
+277
+00:09:32,560 --> 00:09:34,160
+initialize a member but you use this
+
+278
+00:09:34,160 --> 00:09:35,200
+initializer
+
+279
+00:09:35,200 --> 00:09:37,760
+everything else is implicitly set to
+
+280
+00:09:37,760 --> 00:09:38,320
+zero
+
+281
+00:09:38,320 --> 00:09:40,160
+which is again a very powerful thing as
+
+282
+00:09:40,160 --> 00:09:42,000
+we'll come to see
+
+283
+00:09:42,000 --> 00:09:44,880
+um if you want however to set the
+
+284
+00:09:44,880 --> 00:09:47,120
+variable after you already declared it
+
+285
+00:09:47,120 --> 00:09:49,120
+with a struct initializer you won't be
+
+286
+00:09:49,120 --> 00:09:50,720
+able to do it like this as you would
+
+287
+00:09:50,720 --> 00:09:51,279
+expect
+
+288
+00:09:51,279 --> 00:09:54,080
+sadly instead what you have to do is you
+
+289
+00:09:54,080 --> 00:09:56,160
+have to decorate it with a type name in
+
+290
+00:09:56,160 --> 00:09:57,040
+parenthesis
+
+291
+00:09:57,040 --> 00:09:59,839
+and then it all works now this is a bit
+
+292
+00:09:59,839 --> 00:10:01,680
+of an incompatibility with
+
+293
+00:10:01,680 --> 00:10:04,720
+with c plus plus unfortunately usually
+
+294
+00:10:04,720 --> 00:10:05,279
+in c you
+
+295
+00:10:05,279 --> 00:10:07,839
+declare constants using macros you have
+
+296
+00:10:07,839 --> 00:10:10,240
+some macro that's some constant
+
+297
+00:10:10,240 --> 00:10:12,959
+which expands to your initializer but uh
+
+298
+00:10:12,959 --> 00:10:15,040
+if you put the type name parenthesis in
+
+299
+00:10:15,040 --> 00:10:17,200
+order to satisfy c that will not satisfy
+
+300
+00:10:17,200 --> 00:10:18,720
+c plus plus
+
+301
+00:10:18,720 --> 00:10:20,720
+luckily though there is a simple macro
+
+302
+00:10:20,720 --> 00:10:22,800
+that you can do in order to work around
+
+303
+00:10:22,800 --> 00:10:24,000
+this limitation
+
+304
+00:10:24,000 --> 00:10:26,160
+in c plus plus you have this literal
+
+305
+00:10:26,160 --> 00:10:28,000
+macro that expands to the time name in
+
+306
+00:10:28,000 --> 00:10:29,279
+parenthesis for c
+
+307
+00:10:29,279 --> 00:10:32,000
+or to just the type name in c plus plus
+
+308
+00:10:32,000 --> 00:10:32,880
+um
+
+309
+00:10:32,880 --> 00:10:35,279
+but yeah let's go to a more advanced
+
+310
+00:10:35,279 --> 00:10:37,040
+example let's consider
+
+311
+00:10:37,040 --> 00:10:40,800
+another struct which has a struct member
+
+312
+00:10:40,800 --> 00:10:42,800
+what we're doing here is that we are
+
+313
+00:10:42,800 --> 00:10:45,360
+initializing a member
+
+314
+00:10:45,360 --> 00:10:49,120
+of the struck that is a member of bar
+
+315
+00:10:49,120 --> 00:10:52,399
+and uh here and everything else if who
+
+316
+00:10:52,399 --> 00:10:54,399
+has other members for example or if bar
+
+317
+00:10:54,399 --> 00:10:55,760
+had other members and this is
+
+318
+00:10:55,760 --> 00:10:57,519
+everything that we did it would all be
+
+319
+00:10:57,519 --> 00:11:00,320
+initialized to zero by default we can
+
+320
+00:11:00,320 --> 00:11:02,640
+also have nested initializers
+
+321
+00:11:02,640 --> 00:11:06,000
+so uh here uh we're initializing um
+
+322
+00:11:06,000 --> 00:11:08,880
+f using the same initializer syntax as
+
+323
+00:11:08,880 --> 00:11:10,480
+in b
+
+324
+00:11:10,480 --> 00:11:12,800
+if f was an array we could also
+
+325
+00:11:12,800 --> 00:11:14,959
+specifically initialize
+
+326
+00:11:14,959 --> 00:11:17,200
+individual members of that array so for
+
+327
+00:11:17,200 --> 00:11:18,640
+example at index 0
+
+328
+00:11:18,640 --> 00:11:21,360
+or index 1 we could initialize just
+
+329
+00:11:21,360 --> 00:11:21,839
+index
+
+330
+00:11:21,839 --> 00:11:24,240
+0 and the specific member we could
+
+331
+00:11:24,240 --> 00:11:25,279
+initialize
+
+332
+00:11:25,279 --> 00:11:29,279
+f of index 1 with an initializer
+
+333
+00:11:29,279 --> 00:11:32,160
+and also this is a fun one we can
+
+334
+00:11:32,160 --> 00:11:34,640
+initialize the whole array and specify
+
+335
+00:11:34,640 --> 00:11:36,320
+which element we want to initialize by
+
+336
+00:11:36,320 --> 00:11:37,120
+putting
+
+337
+00:11:37,120 --> 00:11:39,760
+the index in square brackets and this
+
+338
+00:11:39,760 --> 00:11:40,480
+can lead to
+
+339
+00:11:40,480 --> 00:11:42,959
+very very interesting api designs
+
+340
+00:11:42,959 --> 00:11:44,959
+because we can easily initialize very
+
+341
+00:11:44,959 --> 00:11:46,800
+complex data structure we nested
+
+342
+00:11:46,800 --> 00:11:48,640
+initializers this way
+
+343
+00:11:48,640 --> 00:11:50,720
+and uh everything we don't explicitly
+
+344
+00:11:50,720 --> 00:11:52,480
+initialize gets set to zero which proves
+
+345
+00:11:52,480 --> 00:11:56,079
+to be incredibly useful
+
+346
+00:11:56,079 --> 00:11:58,399
+and uh this is one of the feature that i
+
+347
+00:11:58,399 --> 00:12:00,639
+think leads to modern c
+
+348
+00:12:00,639 --> 00:12:03,040
+it is an awesome feature in c plus plus
+
+349
+00:12:03,040 --> 00:12:05,440
+20 they also added the
+
+350
+00:12:05,440 --> 00:12:07,600
+form of it but it's not complete so in
+
+351
+00:12:07,600 --> 00:12:09,519
+c99 you're still getting
+
+352
+00:12:09,519 --> 00:12:12,079
+a better experience even though c c plus
+
+353
+00:12:12,079 --> 00:12:14,720
+plus is 20 years later the party
+
+354
+00:12:14,720 --> 00:12:18,160
+so here i have an example uh it might
+
+355
+00:12:18,160 --> 00:12:19,920
+look intimidating but don't worry about
+
+356
+00:12:19,920 --> 00:12:21,440
+that this is an
+
+357
+00:12:21,440 --> 00:12:25,360
+example of a pipeline that describes uh
+
+358
+00:12:25,360 --> 00:12:27,200
+this is a graphics pipeline like you
+
+359
+00:12:27,200 --> 00:12:29,040
+would have in a graphics api
+
+360
+00:12:29,040 --> 00:12:30,959
+and this is from a real library that's
+
+361
+00:12:30,959 --> 00:12:33,279
+called so-called gfx
+
+362
+00:12:33,279 --> 00:12:35,279
+and uh what's happening here is that
+
+363
+00:12:35,279 --> 00:12:36,639
+historically
+
+364
+00:12:36,639 --> 00:12:39,839
+in c plus plus
+
+365
+00:12:39,839 --> 00:12:41,839
+historically in graphics api you would
+
+366
+00:12:41,839 --> 00:12:44,320
+have opengl and opengl is like a big
+
+367
+00:12:44,320 --> 00:12:45,360
+state machine
+
+368
+00:12:45,360 --> 00:12:47,200
+and you have to remember to initialize
+
+369
+00:12:47,200 --> 00:12:49,519
+all its state then do your render pass
+
+370
+00:12:49,519 --> 00:12:50,160
+and then
+
+371
+00:12:50,160 --> 00:12:52,160
+you reset the state reinitialize it
+
+372
+00:12:52,160 --> 00:12:53,279
+again and all that
+
+373
+00:12:53,279 --> 00:12:55,279
+and if you ever make a mistake you know
+
+374
+00:12:55,279 --> 00:12:57,040
+that state machine
+
+375
+00:12:57,040 --> 00:12:59,600
+then it's very annoying to debug but
+
+376
+00:12:59,600 --> 00:13:00,079
+here
+
+377
+00:13:00,079 --> 00:13:02,399
+what destruct initializers allows us to
+
+378
+00:13:02,399 --> 00:13:03,519
+do
+
+379
+00:13:03,519 --> 00:13:07,279
+is that we can describe our pipeline
+
+380
+00:13:07,279 --> 00:13:10,800
+uh in uh using this truck and uh
+
+381
+00:13:10,800 --> 00:13:13,040
+we can declare it anywhere we want and
+
+382
+00:13:13,040 --> 00:13:14,639
+then in our program at some point we
+
+383
+00:13:14,639 --> 00:13:16,320
+just say hey i want to execute this
+
+384
+00:13:16,320 --> 00:13:17,120
+pipeline
+
+385
+00:13:17,120 --> 00:13:19,440
+and this is a very powerful declarative
+
+386
+00:13:19,440 --> 00:13:20,160
+form
+
+387
+00:13:20,160 --> 00:13:23,360
+of api that is quite unexpected in c
+
+388
+00:13:23,360 --> 00:13:25,279
+if you come from certain backgrounds you
+
+389
+00:13:25,279 --> 00:13:26,959
+might not expect that you can do
+
+390
+00:13:26,959 --> 00:13:28,560
+something like this is c you would
+
+391
+00:13:28,560 --> 00:13:30,160
+expect it to be more in a
+
+392
+00:13:30,160 --> 00:13:33,279
+higher level language and
+
+393
+00:13:33,279 --> 00:13:35,760
+also the way this pipeline works is that
+
+394
+00:13:35,760 --> 00:13:37,279
+you're not initializing all of its
+
+395
+00:13:37,279 --> 00:13:37,920
+members
+
+396
+00:13:37,920 --> 00:13:40,079
+you're initializing certain members and
+
+397
+00:13:40,079 --> 00:13:42,240
+those that are initialized to zero
+
+398
+00:13:42,240 --> 00:13:44,160
+can essentially be checked by the
+
+399
+00:13:44,160 --> 00:13:46,399
+library and be like okay so for this you
+
+400
+00:13:46,399 --> 00:13:46,720
+want
+
+401
+00:13:46,720 --> 00:13:48,720
+some form of default and that is where
+
+402
+00:13:48,720 --> 00:13:50,639
+the initialization to zero
+
+403
+00:13:50,639 --> 00:13:53,839
+becomes very powerful and
+
+404
+00:13:53,839 --> 00:13:57,120
+this is what i believe modern c is about
+
+405
+00:13:57,120 --> 00:13:59,199
+is about challenging the ways in which
+
+406
+00:13:59,199 --> 00:14:01,440
+apis have historically been structured
+
+407
+00:14:01,440 --> 00:14:02,399
+in c
+
+408
+00:14:02,399 --> 00:14:05,440
+so using newer features
+
+409
+00:14:05,440 --> 00:14:07,760
+of c in order to improve days of use and
+
+410
+00:14:07,760 --> 00:14:09,680
+safety of these apis
+
+411
+00:14:09,680 --> 00:14:12,720
+is what modern c is all about
+
+412
+00:14:12,720 --> 00:14:16,160
+and also in modern c we are decoupling
+
+413
+00:14:16,160 --> 00:14:19,040
+data manipulations from hosted services
+
+414
+00:14:19,040 --> 00:14:20,079
+so for example
+
+415
+00:14:20,079 --> 00:14:22,160
+instead of using a global malloc and a
+
+416
+00:14:22,160 --> 00:14:23,920
+global f open
+
+417
+00:14:23,920 --> 00:14:26,079
+we would be asking the user explicitly
+
+418
+00:14:26,079 --> 00:14:28,240
+for allocators and i o callbacks
+
+419
+00:14:28,240 --> 00:14:30,399
+we were those uh another characteristic
+
+420
+00:14:30,399 --> 00:14:32,480
+is the centralization of research
+
+421
+00:14:32,480 --> 00:14:33,440
+management
+
+422
+00:14:33,440 --> 00:14:35,519
+so this might lead to for example
+
+423
+00:14:35,519 --> 00:14:37,519
+allocate or aware design which has been
+
+424
+00:14:37,519 --> 00:14:39,680
+some talks at this conference as well
+
+425
+00:14:39,680 --> 00:14:42,720
+and also system-wide resource management
+
+426
+00:14:42,720 --> 00:14:44,160
+which are now actually increasingly
+
+427
+00:14:44,160 --> 00:14:46,160
+becoming popular in certain
+
+428
+00:14:46,160 --> 00:14:49,199
+domains so let's explore some other
+
+429
+00:14:49,199 --> 00:14:49,839
+features and
+
+430
+00:14:49,839 --> 00:14:52,959
+more some more examples of c now
+
+431
+00:14:52,959 --> 00:14:56,320
+c 11 which is uh one of the latest
+
+432
+00:14:56,320 --> 00:14:57,279
+standards
+
+433
+00:14:57,279 --> 00:15:00,720
+of c from 2011. there are newer ones
+
+434
+00:15:00,720 --> 00:15:02,880
+though c11 was a pretty big one it added
+
+435
+00:15:02,880 --> 00:15:04,320
+quite a lot of features
+
+436
+00:15:04,320 --> 00:15:07,199
+the latest or major version in terms of
+
+437
+00:15:07,199 --> 00:15:08,320
+features
+
+438
+00:15:08,320 --> 00:15:10,560
+and as of recent is also it's also
+
+439
+00:15:10,560 --> 00:15:12,480
+supported by all the major compilers it
+
+440
+00:15:12,480 --> 00:15:14,639
+used to be that msvc did not offer
+
+441
+00:15:14,639 --> 00:15:16,320
+support for a c
+
+442
+00:15:16,320 --> 00:15:19,839
+11 but now it does and uh let's look at
+
+443
+00:15:19,839 --> 00:15:21,519
+some of the nice features that it added
+
+444
+00:15:21,519 --> 00:15:22,959
+it added static assert
+
+445
+00:15:22,959 --> 00:15:26,000
+much like in c plus now you have to
+
+446
+00:15:26,000 --> 00:15:28,399
+include a header if you want to actually
+
+447
+00:15:28,399 --> 00:15:30,480
+get the static assert
+
+448
+00:15:30,480 --> 00:15:32,720
+function name otherwise the built-in
+
+449
+00:15:32,720 --> 00:15:34,639
+keyword in the language is underscore
+
+450
+00:15:34,639 --> 00:15:36,079
+static assert
+
+451
+00:15:36,079 --> 00:15:38,399
+which looks a bit weird but that's how
+
+452
+00:15:38,399 --> 00:15:41,279
+they normally do it in c
+
+453
+00:15:41,279 --> 00:15:44,720
+another addition is underscore generic
+
+454
+00:15:44,720 --> 00:15:47,279
+which is a facility that allows for
+
+455
+00:15:47,279 --> 00:15:48,079
+overloading
+
+456
+00:15:48,079 --> 00:15:51,360
+in c so here i have a min f and a min
+
+457
+00:15:51,360 --> 00:15:53,920
+i which are main functions for floats
+
+458
+00:15:53,920 --> 00:15:55,120
+and for integers
+
+459
+00:15:55,120 --> 00:15:56,880
+and then if you want to do overloading
+
+460
+00:15:56,880 --> 00:15:58,160
+on them you have to sort of
+
+461
+00:15:58,160 --> 00:16:00,240
+explicitly say that you want overloading
+
+462
+00:16:00,240 --> 00:16:01,920
+by defining a macro
+
+463
+00:16:01,920 --> 00:16:03,519
+which takes the arguments and then
+
+464
+00:16:03,519 --> 00:16:05,839
+expands into
+
+465
+00:16:05,839 --> 00:16:08,079
+this underscore generic call and what
+
+466
+00:16:08,079 --> 00:16:09,920
+underscore generics allows us to do
+
+467
+00:16:09,920 --> 00:16:12,720
+is it acts like a switch statement on
+
+468
+00:16:12,720 --> 00:16:13,839
+the type
+
+469
+00:16:13,839 --> 00:16:15,759
+of uh one of the arguments so in this
+
+470
+00:16:15,759 --> 00:16:16,959
+case i take a
+
+471
+00:16:16,959 --> 00:16:19,759
+and if it's a float then i call min f
+
+472
+00:16:19,759 --> 00:16:22,000
+and if it's an integer then i call min
+
+473
+00:16:22,000 --> 00:16:24,320
+i and this is a way by which you can
+
+474
+00:16:24,320 --> 00:16:25,120
+achieve
+
+475
+00:16:25,120 --> 00:16:28,320
+uh function overloading in a c
+
+476
+00:16:28,320 --> 00:16:30,240
+other additions that are very nice are
+
+477
+00:16:30,240 --> 00:16:32,639
+atomics directly in the
+
+478
+00:16:32,639 --> 00:16:34,720
+c language though in older version you
+
+479
+00:16:34,720 --> 00:16:37,120
+can use libraries like c89 atomics which
+
+480
+00:16:37,120 --> 00:16:38,639
+essentially
+
+481
+00:16:38,639 --> 00:16:42,160
+wrap the compiler specific way of doing
+
+482
+00:16:42,160 --> 00:16:43,040
+atomics
+
+483
+00:16:43,040 --> 00:16:45,440
+and also tread local which if you are
+
+484
+00:16:45,440 --> 00:16:47,680
+using say c99 instead of c11
+
+485
+00:16:47,680 --> 00:16:50,160
+is also available uh in all major
+
+486
+00:16:50,160 --> 00:16:52,320
+compilers via extensions and that is a
+
+487
+00:16:52,320 --> 00:16:54,480
+common pattern that sometimes people do
+
+488
+00:16:54,480 --> 00:16:56,639
+when there is a extension that all major
+
+489
+00:16:56,639 --> 00:16:57,839
+compiler support
+
+490
+00:16:57,839 --> 00:17:00,480
+you can usually as a library vendor it's
+
+491
+00:17:00,480 --> 00:17:01,680
+quite safe to just
+
+492
+00:17:01,680 --> 00:17:05,039
+wrap it up in a macro so that you have
+
+493
+00:17:05,039 --> 00:17:06,480
+that feature
+
+494
+00:17:06,480 --> 00:17:08,799
+now talking about macros let's talk
+
+495
+00:17:08,799 --> 00:17:10,559
+about some awesome ways in which you can
+
+496
+00:17:10,559 --> 00:17:12,160
+use macros in c
+
+497
+00:17:12,160 --> 00:17:16,319
+now a caveat macros can be evil
+
+498
+00:17:16,319 --> 00:17:19,039
+uh we probably all heard horror stories
+
+499
+00:17:19,039 --> 00:17:19,520
+about
+
+500
+00:17:19,520 --> 00:17:21,520
+macros that become unreadable and
+
+501
+00:17:21,520 --> 00:17:23,439
+generate undebugable code and all of
+
+502
+00:17:23,439 --> 00:17:24,000
+that
+
+503
+00:17:24,000 --> 00:17:26,480
+so we do need to be careful and use them
+
+504
+00:17:26,480 --> 00:17:27,600
+in moderation
+
+505
+00:17:27,600 --> 00:17:29,679
+but i do think there are some cases in
+
+506
+00:17:29,679 --> 00:17:30,960
+which they can really make
+
+507
+00:17:30,960 --> 00:17:33,840
+our life much nicer one awesome case
+
+508
+00:17:33,840 --> 00:17:34,960
+that i really like
+
+509
+00:17:34,960 --> 00:17:37,280
+is when i have an api that follows this
+
+510
+00:17:37,280 --> 00:17:39,039
+pattern of having a begin
+
+511
+00:17:39,039 --> 00:17:42,400
+and an end now the problem with this is
+
+512
+00:17:42,400 --> 00:17:42,880
+that
+
+513
+00:17:42,880 --> 00:17:45,280
+especially if you have a very long
+
+514
+00:17:45,280 --> 00:17:46,240
+function
+
+515
+00:17:46,240 --> 00:17:49,919
+or you have nested begin end pairs
+
+516
+00:17:49,919 --> 00:17:52,240
+inside of your functions it can get
+
+517
+00:17:52,240 --> 00:17:54,160
+quite hard to keep track of all of this
+
+518
+00:17:54,160 --> 00:17:55,600
+and you can get kind of lost in all of
+
+519
+00:17:55,600 --> 00:17:58,880
+it so but by writing a macro
+
+520
+00:17:58,880 --> 00:18:00,480
+uh and i know it looks a bit
+
+521
+00:18:00,480 --> 00:18:02,240
+intimidating but don't worry
+
+522
+00:18:02,240 --> 00:18:04,320
+you can see in the lower left corner
+
+523
+00:18:04,320 --> 00:18:05,919
+what we're doing is that
+
+524
+00:18:05,919 --> 00:18:08,160
+we are declaring on the same line hey in
+
+525
+00:18:08,160 --> 00:18:09,039
+this scope
+
+526
+00:18:09,039 --> 00:18:11,200
+i want to run begin at the beginning and
+
+527
+00:18:11,200 --> 00:18:12,720
+end at the end of the scope
+
+528
+00:18:12,720 --> 00:18:15,120
+and what this macro does essentially is
+
+529
+00:18:15,120 --> 00:18:15,840
+that it
+
+530
+00:18:15,840 --> 00:18:19,440
+wrap it uses a for loop and inside of
+
+531
+00:18:19,440 --> 00:18:20,400
+that for loop
+
+532
+00:18:20,400 --> 00:18:23,520
+it uses the comma operator to
+
+533
+00:18:23,520 --> 00:18:25,360
+call the start and the end functions
+
+534
+00:18:25,360 --> 00:18:26,640
+that you specified
+
+535
+00:18:26,640 --> 00:18:30,240
+and it also declares a variable which um
+
+536
+00:18:30,240 --> 00:18:32,720
+we are essentially appending the line
+
+537
+00:18:32,720 --> 00:18:33,440
+number
+
+538
+00:18:33,440 --> 00:18:36,640
+to it so that we can um obfuscate its
+
+539
+00:18:36,640 --> 00:18:37,360
+name
+
+540
+00:18:37,360 --> 00:18:39,919
+and then it essentially just runs a for
+
+541
+00:18:39,919 --> 00:18:40,640
+loop just
+
+542
+00:18:40,640 --> 00:18:43,039
+once and in that for loop at the
+
+543
+00:18:43,039 --> 00:18:44,320
+beginning you have the
+
+544
+00:18:44,320 --> 00:18:46,080
+start function that you specify being
+
+545
+00:18:46,080 --> 00:18:47,679
+called and at the end you have the end
+
+546
+00:18:47,679 --> 00:18:49,919
+function that you specify being called
+
+547
+00:18:49,919 --> 00:18:52,480
+and this can be very useful for example
+
+548
+00:18:52,480 --> 00:18:53,200
+if you want to
+
+549
+00:18:53,200 --> 00:18:55,679
+profile some code you often have to say
+
+550
+00:18:55,679 --> 00:18:56,559
+profile
+
+551
+00:18:56,559 --> 00:19:00,080
+the profiler needs to start uh
+
+552
+00:19:00,080 --> 00:19:02,720
+counting the time here and then end here
+
+553
+00:19:02,720 --> 00:19:04,559
+so this it can be very useful for this
+
+554
+00:19:04,559 --> 00:19:06,960
+another example is in immediate mode
+
+555
+00:19:06,960 --> 00:19:08,080
+guis
+
+556
+00:19:08,080 --> 00:19:12,000
+this is a a style of doing guise
+
+557
+00:19:12,000 --> 00:19:15,360
+in which you do have begin and end pairs
+
+558
+00:19:15,360 --> 00:19:18,320
+or another example of how such a macro
+
+559
+00:19:18,320 --> 00:19:19,600
+could be used
+
+560
+00:19:19,600 --> 00:19:22,000
+is uh to actually specify that i want
+
+561
+00:19:22,000 --> 00:19:23,440
+something to
+
+562
+00:19:23,440 --> 00:19:25,840
+happen at the end of a scope so in this
+
+563
+00:19:25,840 --> 00:19:27,360
+case what i'm doing here is that i'm
+
+564
+00:19:27,360 --> 00:19:28,480
+opening a file
+
+565
+00:19:28,480 --> 00:19:30,320
+and i'm specifying that hey at the end
+
+566
+00:19:30,320 --> 00:19:32,720
+of this scope i want to actually
+
+567
+00:19:32,720 --> 00:19:35,760
+close this file and this is actually a
+
+568
+00:19:35,760 --> 00:19:37,520
+feature that exists in multiple
+
+569
+00:19:37,520 --> 00:19:40,160
+other languages in the go language for
+
+570
+00:19:40,160 --> 00:19:42,480
+example they use this quite often in
+
+571
+00:19:42,480 --> 00:19:44,559
+order to close file you would say
+
+572
+00:19:44,559 --> 00:19:46,720
+you load your you would open your file
+
+573
+00:19:46,720 --> 00:19:48,080
+and then you would write immediately
+
+574
+00:19:48,080 --> 00:19:48,720
+after
+
+575
+00:19:48,720 --> 00:19:52,000
+defer close the file also uh some other
+
+576
+00:19:52,000 --> 00:19:53,760
+languages that maybe you have not heard
+
+577
+00:19:53,760 --> 00:19:56,080
+of the zig programming language and the
+
+578
+00:19:56,080 --> 00:19:57,679
+odin programming language
+
+579
+00:19:57,679 --> 00:20:00,559
+these are some very new so they came out
+
+580
+00:20:00,559 --> 00:20:02,240
+in the past five years
+
+581
+00:20:02,240 --> 00:20:04,240
+uh low-level systems programming
+
+582
+00:20:04,240 --> 00:20:05,760
+languages which have quite a lot of
+
+583
+00:20:05,760 --> 00:20:07,120
+interesting ideas
+
+584
+00:20:07,120 --> 00:20:10,320
+and are also heavily inspired from c
+
+585
+00:20:10,320 --> 00:20:12,480
+all of these languages in fact go zig
+
+586
+00:20:12,480 --> 00:20:13,679
+and odin
+
+587
+00:20:13,679 --> 00:20:15,280
+if you listen to their creators they
+
+588
+00:20:15,280 --> 00:20:16,960
+will talk to you about how they were
+
+589
+00:20:16,960 --> 00:20:18,559
+heavily inspired
+
+590
+00:20:18,559 --> 00:20:22,159
+by uh modern c code
+
+591
+00:20:22,159 --> 00:20:25,280
+now let's talk about api design in
+
+592
+00:20:25,280 --> 00:20:27,600
+modern c and i want to start with
+
+593
+00:20:27,600 --> 00:20:28,880
+something simple
+
+594
+00:20:28,880 --> 00:20:31,280
+math we all love math as programmers i'm
+
+595
+00:20:31,280 --> 00:20:32,080
+sure of it
+
+596
+00:20:32,080 --> 00:20:33,760
+now what i'm showing you right now is
+
+597
+00:20:33,760 --> 00:20:35,120
+not how you would do things in
+
+598
+00:20:35,120 --> 00:20:37,280
+a modern c api this is sort of an
+
+599
+00:20:37,280 --> 00:20:38,799
+old-school method so
+
+600
+00:20:38,799 --> 00:20:41,679
+here we have our vector2 again and we
+
+601
+00:20:41,679 --> 00:20:43,440
+have a function that is supposed to add
+
+602
+00:20:43,440 --> 00:20:44,240
+two of them
+
+603
+00:20:44,240 --> 00:20:46,159
+and what this function is doing is that
+
+604
+00:20:46,159 --> 00:20:48,320
+it's taking a bunch of pointers
+
+605
+00:20:48,320 --> 00:20:50,240
+uh two of them are cons because they're
+
+606
+00:20:50,240 --> 00:20:51,919
+to the data that we're going to read
+
+607
+00:20:51,919 --> 00:20:53,679
+the two vectors that we're going to add
+
+608
+00:20:53,679 --> 00:20:54,960
+and then an out
+
+609
+00:20:54,960 --> 00:20:57,120
+a pointer so that we can actually write
+
+610
+00:20:57,120 --> 00:20:58,559
+the result
+
+611
+00:20:58,559 --> 00:21:01,280
+now this has a bunch of problems output
+
+612
+00:21:01,280 --> 00:21:03,520
+amps are harder to spot at the call side
+
+613
+00:21:03,520 --> 00:21:04,880
+they're not as nice
+
+614
+00:21:04,880 --> 00:21:07,440
+it's quite ugly to use out parameters
+
+615
+00:21:07,440 --> 00:21:08,080
+and also
+
+616
+00:21:08,080 --> 00:21:10,640
+um there can be the indirection and
+
+617
+00:21:10,640 --> 00:21:12,159
+aliasing issues because
+
+618
+00:21:12,159 --> 00:21:14,960
+we're using a bunch of pointers and that
+
+619
+00:21:14,960 --> 00:21:16,720
+can actually harm performance
+
+620
+00:21:16,720 --> 00:21:19,200
+so how would we do this in modern c well
+
+621
+00:21:19,200 --> 00:21:20,400
+in modern c
+
+622
+00:21:20,400 --> 00:21:23,679
+we can just pass the vectors by value
+
+623
+00:21:23,679 --> 00:21:25,679
+and then we can just return the result
+
+624
+00:21:25,679 --> 00:21:26,880
+by value
+
+625
+00:21:26,880 --> 00:21:30,720
+and this sort of value-oriented design
+
+626
+00:21:30,720 --> 00:21:33,360
+is a very important thing in modern c it
+
+627
+00:21:33,360 --> 00:21:35,840
+turns out compilers nowadays are very
+
+628
+00:21:35,840 --> 00:21:36,640
+very good at
+
+629
+00:21:36,640 --> 00:21:39,840
+optimizing uh pass by val passing
+
+630
+00:21:39,840 --> 00:21:41,840
+structs by value and returning them by
+
+631
+00:21:41,840 --> 00:21:42,400
+value
+
+632
+00:21:42,400 --> 00:21:44,960
+especially since in c because of all of
+
+633
+00:21:44,960 --> 00:21:45,840
+our structure
+
+634
+00:21:45,840 --> 00:21:48,559
+plain old bags of data we don't have to
+
+635
+00:21:48,559 --> 00:21:50,320
+worry about copy constructors for
+
+636
+00:21:50,320 --> 00:21:51,200
+example
+
+637
+00:21:51,200 --> 00:21:54,320
+so this design with this trivial object
+
+638
+00:21:54,320 --> 00:21:58,400
+allows us to be have a much nicer api
+
+639
+00:21:58,400 --> 00:22:00,480
+and also here for example i can use
+
+640
+00:22:00,480 --> 00:22:02,880
+literals when i call uh my vector
+
+641
+00:22:02,880 --> 00:22:05,280
+function and it's overall just much
+
+642
+00:22:05,280 --> 00:22:06,880
+nicer i can initialize
+
+643
+00:22:06,880 --> 00:22:10,720
+my result vector on the declaration
+
+644
+00:22:10,720 --> 00:22:13,120
+so and performance can actually be
+
+645
+00:22:13,120 --> 00:22:13,919
+better
+
+646
+00:22:13,919 --> 00:22:17,039
+with this approach and um there are
+
+647
+00:22:17,039 --> 00:22:19,840
+modern math libraries in c like this is
+
+648
+00:22:19,840 --> 00:22:22,159
+an example from uh handmade math
+
+649
+00:22:22,159 --> 00:22:24,559
+which is an open source modern c math
+
+650
+00:22:24,559 --> 00:22:25,440
+library
+
+651
+00:22:25,440 --> 00:22:28,000
+and they follow this whole approach to
+
+652
+00:22:28,000 --> 00:22:30,000
+with all of their types up to even like
+
+653
+00:22:30,000 --> 00:22:31,120
+matrices with
+
+654
+00:22:31,120 --> 00:22:33,120
+multiple elements they just pass them by
+
+655
+00:22:33,120 --> 00:22:35,200
+value and return them by value
+
+656
+00:22:35,200 --> 00:22:36,880
+and here is another interesting thing
+
+657
+00:22:36,880 --> 00:22:38,320
+that you will notice
+
+658
+00:22:38,320 --> 00:22:40,880
+is that this vector 2 here in this
+
+659
+00:22:40,880 --> 00:22:42,720
+library is defined as a union
+
+660
+00:22:42,720 --> 00:22:44,960
+with a bunch of nameless structs inside
+
+661
+00:22:44,960 --> 00:22:45,760
+of it
+
+662
+00:22:45,760 --> 00:22:48,080
+and what's happening here is that this
+
+663
+00:22:48,080 --> 00:22:49,919
+allows you to refer to the same
+
+664
+00:22:49,919 --> 00:22:51,120
+variables that say
+
+665
+00:22:51,120 --> 00:22:53,440
+those same two floats in multiple ways
+
+666
+00:22:53,440 --> 00:22:54,720
+with different names
+
+667
+00:22:54,720 --> 00:22:57,679
+but underlying it it's just the same two
+
+668
+00:22:57,679 --> 00:22:58,400
+floats
+
+669
+00:22:58,400 --> 00:23:00,559
+so you can refer to them as x and y
+
+670
+00:23:00,559 --> 00:23:01,520
+whereas u and v
+
+671
+00:23:01,520 --> 00:23:03,280
+or as left and right or as width and
+
+672
+00:23:03,280 --> 00:23:05,360
+height and this can be very useful
+
+673
+00:23:05,360 --> 00:23:07,200
+because now you can use this type
+
+674
+00:23:07,200 --> 00:23:09,919
+in multiple places in your code base but
+
+675
+00:23:09,919 --> 00:23:11,280
+the names can actually
+
+676
+00:23:11,280 --> 00:23:13,200
+visually fit what you're actually doing
+
+677
+00:23:13,200 --> 00:23:16,240
+with the type depending on the context
+
+678
+00:23:16,240 --> 00:23:18,799
+now for the next one let's talk about
+
+679
+00:23:18,799 --> 00:23:20,240
+error handling
+
+680
+00:23:20,240 --> 00:23:22,159
+when we think about error handling in c
+
+681
+00:23:22,159 --> 00:23:23,679
+you're probably thinking of something
+
+682
+00:23:23,679 --> 00:23:24,559
+like this
+
+683
+00:23:24,559 --> 00:23:26,320
+you have a function that takes some
+
+684
+00:23:26,320 --> 00:23:28,159
+arguments and an out parameter
+
+685
+00:23:28,159 --> 00:23:31,039
+and returns an error code now how you're
+
+686
+00:23:31,039 --> 00:23:33,039
+supposed to use this is that you declare
+
+687
+00:23:33,039 --> 00:23:34,480
+some error code variable
+
+688
+00:23:34,480 --> 00:23:37,360
+and then every time you do a task you
+
+689
+00:23:37,360 --> 00:23:38,640
+get the error by
+
+690
+00:23:38,640 --> 00:23:40,720
+from the return slot and then you check
+
+691
+00:23:40,720 --> 00:23:42,480
+for it and then you do this again
+
+692
+00:23:42,480 --> 00:23:44,960
+and again and now some people thought
+
+693
+00:23:44,960 --> 00:23:46,480
+well this is quite repetitive i don't
+
+694
+00:23:46,480 --> 00:23:48,320
+want to repeat myself so
+
+695
+00:23:48,320 --> 00:23:50,880
+they decided to use go to and uh they
+
+696
+00:23:50,880 --> 00:23:52,400
+just have a label at the end of the
+
+697
+00:23:52,400 --> 00:23:53,039
+function
+
+698
+00:23:53,039 --> 00:23:55,200
+and you know this approach can sometimes
+
+699
+00:23:55,200 --> 00:23:56,640
+work but um
+
+700
+00:23:56,640 --> 00:23:58,240
+if you know anything about goto you
+
+701
+00:23:58,240 --> 00:24:00,000
+might know that there it's kind of
+
+702
+00:24:00,000 --> 00:24:02,080
+problematic there are some issues that
+
+703
+00:24:02,080 --> 00:24:03,279
+can appear with it
+
+704
+00:24:03,279 --> 00:24:06,080
+some security issues maybe in some very
+
+705
+00:24:06,080 --> 00:24:07,840
+popular software that is used by
+
+706
+00:24:07,840 --> 00:24:10,000
+millions of people around the world
+
+707
+00:24:10,000 --> 00:24:13,120
+so what could we do here to do better
+
+708
+00:24:13,120 --> 00:24:15,679
+what can we do in modern sea
+
+709
+00:24:15,679 --> 00:24:18,400
+well i have here an example where i have
+
+710
+00:24:18,400 --> 00:24:19,440
+a function
+
+711
+00:24:19,440 --> 00:24:21,520
+that reads some file and returns the
+
+712
+00:24:21,520 --> 00:24:22,720
+contents of its uh
+
+713
+00:24:22,720 --> 00:24:24,960
+of the file and the struct that it
+
+714
+00:24:24,960 --> 00:24:25,840
+returns
+
+715
+00:24:25,840 --> 00:24:28,240
+has a pointer to the data that we read
+
+716
+00:24:28,240 --> 00:24:29,440
+from the file
+
+717
+00:24:29,440 --> 00:24:31,760
+the size which is the length of the data
+
+718
+00:24:31,760 --> 00:24:33,840
+that we read from the file in bytes
+
+719
+00:24:33,840 --> 00:24:36,640
+and then uh this valid member which for
+
+720
+00:24:36,640 --> 00:24:38,000
+all intents or purposes it's
+
+721
+00:24:38,000 --> 00:24:40,720
+like a boolean and what we're doing here
+
+722
+00:24:40,720 --> 00:24:42,400
+is that once we read the file
+
+723
+00:24:42,400 --> 00:24:45,279
+all we do is that we check if it's valid
+
+724
+00:24:45,279 --> 00:24:47,200
+and when it comes to the actual error
+
+725
+00:24:47,200 --> 00:24:47,760
+say
+
+726
+00:24:47,760 --> 00:24:51,840
+the file was not found or the file was
+
+727
+00:24:51,840 --> 00:24:53,760
+whatever happened the cosmic ray hit
+
+728
+00:24:53,760 --> 00:24:54,960
+your hard drive
+
+729
+00:24:54,960 --> 00:24:57,520
+and something really bad happened those
+
+730
+00:24:57,520 --> 00:24:59,840
+are usually handled in a centralized
+
+731
+00:24:59,840 --> 00:25:01,679
+manner so you would have something like
+
+732
+00:25:01,679 --> 00:25:02,799
+a logging
+
+733
+00:25:02,799 --> 00:25:04,559
+system for errors that would report
+
+734
+00:25:04,559 --> 00:25:06,640
+these errors up but in our
+
+735
+00:25:06,640 --> 00:25:09,760
+context at the call side all we know is
+
+736
+00:25:09,760 --> 00:25:12,159
+was i successful or was i not successful
+
+737
+00:25:12,159 --> 00:25:14,799
+is the data that i got back valid or not
+
+738
+00:25:14,799 --> 00:25:17,520
+and this is the case because often this
+
+739
+00:25:17,520 --> 00:25:18,000
+is
+
+740
+00:25:18,000 --> 00:25:20,960
+what actually happens in real code we
+
+741
+00:25:20,960 --> 00:25:22,960
+don't have enough informations at every
+
+742
+00:25:22,960 --> 00:25:25,919
+single call site in order to handle uh
+
+743
+00:25:25,919 --> 00:25:29,279
+an entire enamel of errors and not just
+
+744
+00:25:29,279 --> 00:25:30,640
+this but this
+
+745
+00:25:30,640 --> 00:25:33,679
+pattern with valid here can compose very
+
+746
+00:25:33,679 --> 00:25:34,640
+nicely
+
+747
+00:25:34,640 --> 00:25:36,159
+so let's look at the more complex
+
+748
+00:25:36,159 --> 00:25:39,200
+example here i am loading a file
+
+749
+00:25:39,200 --> 00:25:41,520
+then i am loading an image from that
+
+750
+00:25:41,520 --> 00:25:42,640
+file so
+
+751
+00:25:42,640 --> 00:25:45,360
+sort of decompressing that image into an
+
+752
+00:25:45,360 --> 00:25:46,000
+array of
+
+753
+00:25:46,000 --> 00:25:48,240
+bytes and then i am loading that as a
+
+754
+00:25:48,240 --> 00:25:50,240
+texture i'm uploading that as a texture
+
+755
+00:25:50,240 --> 00:25:51,440
+on the gpu
+
+756
+00:25:51,440 --> 00:25:53,760
+and at the end i only check if texture
+
+757
+00:25:53,760 --> 00:25:54,880
+is valid
+
+758
+00:25:54,880 --> 00:25:56,720
+and the way this works is that if there
+
+759
+00:25:56,720 --> 00:25:58,799
+was a failure at any point in this
+
+760
+00:25:58,799 --> 00:26:01,279
+code so say the file contents were not
+
+761
+00:26:01,279 --> 00:26:03,360
+loaded or the image was not decompressed
+
+762
+00:26:03,360 --> 00:26:04,400
+correctly
+
+763
+00:26:04,400 --> 00:26:08,159
+then that certain struct will be invalid
+
+764
+00:26:08,159 --> 00:26:09,840
+and then when i pass it to the next
+
+765
+00:26:09,840 --> 00:26:11,279
+function it will check
+
+766
+00:26:11,279 --> 00:26:12,880
+whether the data that it's working with
+
+767
+00:26:12,880 --> 00:26:14,880
+is valid or not and if it's not
+
+768
+00:26:14,880 --> 00:26:17,919
+then it will simply return it and
+
+769
+00:26:17,919 --> 00:26:21,520
+this is quite similar to stood optional
+
+770
+00:26:21,520 --> 00:26:21,919
+from c
+
+771
+00:26:21,919 --> 00:26:24,320
+plus plus and uh there are actually
+
+772
+00:26:24,320 --> 00:26:26,480
+proposals for c plus plus
+
+773
+00:26:26,480 --> 00:26:28,240
+that we're trying to achieve a very
+
+774
+00:26:28,240 --> 00:26:29,760
+similar thing so
+
+775
+00:26:29,760 --> 00:26:32,400
+in this proposal from simon brand about
+
+776
+00:26:32,400 --> 00:26:35,360
+the monadic interfaces for studoptional
+
+777
+00:26:35,360 --> 00:26:38,159
+the idea is that you can get an image
+
+778
+00:26:38,159 --> 00:26:39,679
+and then you can do a bunch of
+
+779
+00:26:39,679 --> 00:26:40,559
+operations
+
+780
+00:26:40,559 --> 00:26:43,440
+as long as whatever the return type is
+
+781
+00:26:43,440 --> 00:26:44,320
+is still
+
+782
+00:26:44,320 --> 00:26:46,799
+valid it's still there the optional is
+
+783
+00:26:46,799 --> 00:26:48,480
+true and at the end you just return it
+
+784
+00:26:48,480 --> 00:26:50,559
+and if at any point it fails then
+
+785
+00:26:50,559 --> 00:26:54,559
+the optional will just be false and
+
+786
+00:26:54,559 --> 00:26:56,559
+you can and this is essentially what
+
+787
+00:26:56,559 --> 00:26:58,960
+we're doing here in modern c as well
+
+788
+00:26:58,960 --> 00:27:01,120
+the the big difference would be that we
+
+789
+00:27:01,120 --> 00:27:02,400
+are packing this
+
+790
+00:27:02,400 --> 00:27:04,400
+into the design of our data structure
+
+791
+00:27:04,400 --> 00:27:05,760
+instead of having it be
+
+792
+00:27:05,760 --> 00:27:08,480
+generic like stood optional but at the
+
+793
+00:27:08,480 --> 00:27:10,400
+same time we don't have to do that meta
+
+794
+00:27:10,400 --> 00:27:12,559
+chaining we can just
+
+795
+00:27:12,559 --> 00:27:14,559
+call our functions as normal and it
+
+796
+00:27:14,559 --> 00:27:16,720
+works very nice in the debugger which is
+
+797
+00:27:16,720 --> 00:27:20,080
+very nice and as you'll notice here
+
+798
+00:27:20,080 --> 00:27:22,399
+we're working just with values we are
+
+799
+00:27:22,399 --> 00:27:24,480
+not uh any we're not working with a lot
+
+800
+00:27:24,480 --> 00:27:25,600
+of pointers
+
+801
+00:27:25,600 --> 00:27:28,159
+which is really a good sign in modern c
+
+802
+00:27:28,159 --> 00:27:29,919
+and at the very end we just
+
+803
+00:27:29,919 --> 00:27:32,080
+whenever we need to see the final result
+
+804
+00:27:32,080 --> 00:27:33,200
+and do something with it
+
+805
+00:27:33,200 --> 00:27:36,240
+we can just check if it's valid
+
+806
+00:27:36,240 --> 00:27:38,880
+now it is also valid if you want to go
+
+807
+00:27:38,880 --> 00:27:40,159
+with the route where you have
+
+808
+00:27:40,159 --> 00:27:42,000
+an error code inside of your struct
+
+809
+00:27:42,000 --> 00:27:43,440
+instead of the valid
+
+810
+00:27:43,440 --> 00:27:47,039
+um boolean that is a perfectly good
+
+811
+00:27:47,039 --> 00:27:49,840
+approach and in fact it has parallels in
+
+812
+00:27:49,840 --> 00:27:52,880
+other languages and in c plus uh in c
+
+813
+00:27:52,880 --> 00:27:54,640
+plus plus for example maybe you have
+
+814
+00:27:54,640 --> 00:27:56,559
+heard of this proposal called stood
+
+815
+00:27:56,559 --> 00:27:57,760
+expected which
+
+816
+00:27:57,760 --> 00:28:00,000
+is quite old it was first introduced by
+
+817
+00:28:00,000 --> 00:28:02,000
+andre alexandresca all the way back in
+
+818
+00:28:02,000 --> 00:28:05,200
+2012. and the idea here is that it's
+
+819
+00:28:05,200 --> 00:28:06,880
+kind of like stood optional but instead
+
+820
+00:28:06,880 --> 00:28:08,159
+of a boolean flag
+
+821
+00:28:08,159 --> 00:28:10,320
+true or false is the variable there or
+
+822
+00:28:10,320 --> 00:28:12,159
+not we have an error code
+
+823
+00:28:12,159 --> 00:28:14,559
+so we can actually handle more specific
+
+824
+00:28:14,559 --> 00:28:16,480
+errors that have occurred
+
+825
+00:28:16,480 --> 00:28:18,960
+and new programming languages such as
+
+826
+00:28:18,960 --> 00:28:19,679
+rust
+
+827
+00:28:19,679 --> 00:28:22,399
+actually have this as the built-in error
+
+828
+00:28:22,399 --> 00:28:24,320
+handling module in rus for example you
+
+829
+00:28:24,320 --> 00:28:25,840
+do not have exceptions
+
+830
+00:28:25,840 --> 00:28:28,799
+instead you have stu the equivalent of
+
+831
+00:28:28,799 --> 00:28:30,159
+student expected which is called
+
+832
+00:28:30,159 --> 00:28:31,360
+resulting rust
+
+833
+00:28:31,360 --> 00:28:32,880
+and you can see in this code what
+
+834
+00:28:32,880 --> 00:28:35,039
+happens here is that we are opening a
+
+835
+00:28:35,039 --> 00:28:35,760
+file
+
+836
+00:28:35,760 --> 00:28:37,600
+and then we are essentially using
+
+837
+00:28:37,600 --> 00:28:38,880
+pattern matching to check
+
+838
+00:28:38,880 --> 00:28:40,480
+hey did i have an error where in that
+
+839
+00:28:40,480 --> 00:28:42,159
+case propagate the error
+
+840
+00:28:42,159 --> 00:28:44,480
+and otherwise then great i have a file
+
+841
+00:28:44,480 --> 00:28:46,080
+let me do stuff with it like
+
+842
+00:28:46,080 --> 00:28:49,279
+read from it and um another language
+
+843
+00:28:49,279 --> 00:28:50,080
+called zig
+
+844
+00:28:50,080 --> 00:28:53,279
+takes this even a bit further in zig
+
+845
+00:28:53,279 --> 00:28:55,440
+this mechanism is actually built into
+
+846
+00:28:55,440 --> 00:28:57,440
+the language instead of being a library
+
+847
+00:28:57,440 --> 00:28:58,240
+feature
+
+848
+00:28:58,240 --> 00:29:00,799
+so you'll notice in the first function
+
+849
+00:29:00,799 --> 00:29:01,279
+uh
+
+850
+00:29:01,279 --> 00:29:05,200
+the um there's the exclamation mark
+
+851
+00:29:05,200 --> 00:29:06,960
+right next to void and what that
+
+852
+00:29:06,960 --> 00:29:08,559
+represents is that hey this function can
+
+853
+00:29:08,559 --> 00:29:09,919
+return an error
+
+854
+00:29:09,919 --> 00:29:12,880
+and then on our we are parsing uh
+
+855
+00:29:12,880 --> 00:29:14,799
+unsigned 64 integer
+
+856
+00:29:14,799 --> 00:29:16,480
+and then we're catching an error and
+
+857
+00:29:16,480 --> 00:29:18,799
+handling it directly in the language
+
+858
+00:29:18,799 --> 00:29:20,640
+and on this other function what we're
+
+859
+00:29:20,640 --> 00:29:22,320
+doing this other variant
+
+860
+00:29:22,320 --> 00:29:24,399
+of our do a thing function what we're
+
+861
+00:29:24,399 --> 00:29:26,000
+doing is that we're using the try
+
+862
+00:29:26,000 --> 00:29:28,240
+keyword which in zig basically means
+
+863
+00:29:28,240 --> 00:29:29,200
+catch the error
+
+864
+00:29:29,200 --> 00:29:32,000
+and if there was an error then return
+
+865
+00:29:32,000 --> 00:29:34,000
+the error propagated
+
+866
+00:29:34,000 --> 00:29:36,320
+and this is a very interesting mechanism
+
+867
+00:29:36,320 --> 00:29:37,600
+what essentially what this
+
+868
+00:29:37,600 --> 00:29:39,600
+essentially achieves is something very
+
+869
+00:29:39,600 --> 00:29:41,440
+similar to exceptions
+
+870
+00:29:41,440 --> 00:29:44,080
+except the flow of how the exceptions
+
+871
+00:29:44,080 --> 00:29:45,840
+propagate is explicit
+
+872
+00:29:45,840 --> 00:29:47,440
+and the second important factor is that
+
+873
+00:29:47,440 --> 00:29:49,279
+there are no heap allocations
+
+874
+00:29:49,279 --> 00:29:52,799
+exceptions in c plus do heap allocations
+
+875
+00:29:52,799 --> 00:29:55,600
+but here the exceptions are the errors
+
+876
+00:29:55,600 --> 00:29:56,640
+are simply returned
+
+877
+00:29:56,640 --> 00:30:00,240
+as values what's interesting is at accu
+
+878
+00:30:00,240 --> 00:30:01,200
+in 2019
+
+879
+00:30:01,200 --> 00:30:03,679
+herb satter gave a very interesting talk
+
+880
+00:30:03,679 --> 00:30:04,240
+where he
+
+881
+00:30:04,240 --> 00:30:07,760
+essentially presented a similar kind of
+
+882
+00:30:07,760 --> 00:30:08,960
+mechanism
+
+883
+00:30:08,960 --> 00:30:11,360
+very very similar to ziggs but for c
+
+884
+00:30:11,360 --> 00:30:12,320
+plus plus
+
+885
+00:30:12,320 --> 00:30:14,640
+and i think this sort of shows that
+
+886
+00:30:14,640 --> 00:30:17,120
+there is a lot of um
+
+887
+00:30:17,120 --> 00:30:19,120
+thought put in this there's a lot of
+
+888
+00:30:19,120 --> 00:30:20,240
+developments
+
+889
+00:30:20,240 --> 00:30:22,240
+in the space of systems programming
+
+890
+00:30:22,240 --> 00:30:23,679
+languages and
+
+891
+00:30:23,679 --> 00:30:26,399
+c plus plus is now evolving alongside
+
+892
+00:30:26,399 --> 00:30:27,840
+many other languages
+
+893
+00:30:27,840 --> 00:30:30,240
+it is not the soul systems programming
+
+894
+00:30:30,240 --> 00:30:31,760
+language where the whole discussion
+
+895
+00:30:31,760 --> 00:30:33,919
+happens
+
+896
+00:30:33,919 --> 00:30:36,720
+now let's talk about generic apis in c
+
+897
+00:30:36,720 --> 00:30:38,080
+because as we noticed with error
+
+898
+00:30:38,080 --> 00:30:38,640
+handling
+
+899
+00:30:38,640 --> 00:30:41,039
+one of the problems was we have to sort
+
+900
+00:30:41,039 --> 00:30:43,120
+of bake our error handling in the design
+
+901
+00:30:43,120 --> 00:30:44,480
+of our data structures
+
+902
+00:30:44,480 --> 00:30:47,279
+whereas in other more modern languages
+
+903
+00:30:47,279 --> 00:30:49,279
+we have templates so we don't have to do
+
+904
+00:30:49,279 --> 00:30:51,600
+this we can just make a type like result
+
+905
+00:30:51,600 --> 00:30:53,520
+or expected or optional
+
+906
+00:30:53,520 --> 00:30:56,559
+and that can handle all of it for us now
+
+907
+00:30:56,559 --> 00:30:59,360
+c does lag generic programming i'm sadly
+
+908
+00:30:59,360 --> 00:31:00,880
+not going to shock you here i'm not
+
+909
+00:31:00,880 --> 00:31:02,159
+going to unveil
+
+910
+00:31:02,159 --> 00:31:06,640
+the latest c23 template proposal here
+
+911
+00:31:06,640 --> 00:31:09,919
+but because it doesn't
+
+912
+00:31:09,919 --> 00:31:13,200
+have templates it can force the it can
+
+913
+00:31:13,200 --> 00:31:14,640
+kind of push us
+
+914
+00:31:14,640 --> 00:31:16,799
+to think more outside the box and not
+
+915
+00:31:16,799 --> 00:31:18,960
+rely excessively on templates i'm pretty
+
+916
+00:31:18,960 --> 00:31:20,320
+sure a lot of you
+
+917
+00:31:20,320 --> 00:31:23,600
+um know about the kind of abuse of
+
+918
+00:31:23,600 --> 00:31:25,519
+templates that sometimes can happen in c
+
+919
+00:31:25,519 --> 00:31:28,159
+plus plus so then let's think a bit
+
+920
+00:31:28,159 --> 00:31:30,399
+creatively what can we do with what c
+
+921
+00:31:30,399 --> 00:31:34,080
+gives us and there actually do
+
+922
+00:31:34,080 --> 00:31:35,919
+exist some solutions for some very
+
+923
+00:31:35,919 --> 00:31:37,679
+common use cases
+
+924
+00:31:37,679 --> 00:31:40,000
+so first let's consider dynamic arrays
+
+925
+00:31:40,000 --> 00:31:40,720
+now in c
+
+926
+00:31:40,720 --> 00:31:43,039
+plus plus this is probably the first
+
+927
+00:31:43,039 --> 00:31:44,480
+exposure that many of you have to
+
+928
+00:31:44,480 --> 00:31:46,000
+templates which is
+
+929
+00:31:46,000 --> 00:31:48,080
+making a stud vector which is a dynamic
+
+930
+00:31:48,080 --> 00:31:50,159
+array that we can push elements into and
+
+931
+00:31:50,159 --> 00:31:50,799
+we can
+
+932
+00:31:50,799 --> 00:31:52,880
+have it be any time it can be int it can
+
+933
+00:31:52,880 --> 00:31:55,519
+be string it can be whatever we want
+
+934
+00:31:55,519 --> 00:31:58,880
+now here's how we can do this in c
+
+935
+00:31:58,880 --> 00:32:01,600
+we can just have our dynamic array be a
+
+936
+00:32:01,600 --> 00:32:03,360
+pointer to that data
+
+937
+00:32:03,360 --> 00:32:06,799
+well now okay but a pointer is not
+
+938
+00:32:06,799 --> 00:32:09,039
+enough surely we also need the size the
+
+939
+00:32:09,039 --> 00:32:09,919
+capacity
+
+940
+00:32:09,919 --> 00:32:11,919
+that's after all what the struct is uh
+
+941
+00:32:11,919 --> 00:32:13,760
+that what the templated struct is doing
+
+942
+00:32:13,760 --> 00:32:15,519
+in c plus plus
+
+943
+00:32:15,519 --> 00:32:18,399
+well we can have all that info the size
+
+944
+00:32:18,399 --> 00:32:19,679
+the capacity and the l
+
+945
+00:32:19,679 --> 00:32:21,600
+the size of the elements since we're
+
+946
+00:32:21,600 --> 00:32:23,039
+probably going to lose that type
+
+947
+00:32:23,039 --> 00:32:24,240
+information
+
+948
+00:32:24,240 --> 00:32:26,960
+and what we can do here is that we can
+
+949
+00:32:26,960 --> 00:32:27,760
+actually
+
+950
+00:32:27,760 --> 00:32:30,559
+allocate a block of memory for our array
+
+951
+00:32:30,559 --> 00:32:33,440
+and we can place this information
+
+952
+00:32:33,440 --> 00:32:37,039
+right before that as a sort of
+
+953
+00:32:37,039 --> 00:32:40,480
+magic header that exists uh to the left
+
+954
+00:32:40,480 --> 00:32:41,760
+of the pointer
+
+955
+00:32:41,760 --> 00:32:44,159
+so what we would be doing here
+
+956
+00:32:44,159 --> 00:32:45,120
+essentially
+
+957
+00:32:45,120 --> 00:32:47,440
+is when you are initializing it let's
+
+958
+00:32:47,440 --> 00:32:48,720
+say you are initializing
+
+959
+00:32:48,720 --> 00:32:51,039
+a dynamic array with 10 elements
+
+960
+00:32:51,039 --> 00:32:52,080
+initially
+
+961
+00:32:52,080 --> 00:32:54,159
+would create a we would allocate a block
+
+962
+00:32:54,159 --> 00:32:56,159
+of memory that is uh
+
+963
+00:32:56,159 --> 00:32:59,279
+10 times the size of the integer plus
+
+964
+00:32:59,279 --> 00:33:01,519
+the size of that header and then the
+
+965
+00:33:01,519 --> 00:33:03,360
+pointer that we're returning
+
+966
+00:33:03,360 --> 00:33:05,519
+is actually the pointer we allocated
+
+967
+00:33:05,519 --> 00:33:07,120
+plus the size of the header
+
+968
+00:33:07,120 --> 00:33:08,799
+so we're going past the size of the
+
+969
+00:33:08,799 --> 00:33:11,279
+header and directly to the elements
+
+970
+00:33:11,279 --> 00:33:14,559
+of the array and this is a bit hacky
+
+971
+00:33:14,559 --> 00:33:16,320
+i will admit especially if you're coming
+
+972
+00:33:16,320 --> 00:33:18,240
+from c plus plus it's definitely not as
+
+973
+00:33:18,240 --> 00:33:18,960
+nice but
+
+974
+00:33:18,960 --> 00:33:21,679
+it does actually get the job done we can
+
+975
+00:33:21,679 --> 00:33:23,039
+then have a macro
+
+976
+00:33:23,039 --> 00:33:25,919
+that we can use in order to add elements
+
+977
+00:33:25,919 --> 00:33:27,760
+to our array all we need to do is
+
+978
+00:33:27,760 --> 00:33:31,039
+ensure the capacity and then we get the
+
+979
+00:33:31,039 --> 00:33:33,519
+size of the array and we de-reference it
+
+980
+00:33:33,519 --> 00:33:36,640
+increment the size and apply
+
+981
+00:33:36,640 --> 00:33:38,799
+whatever value you passed in there as a
+
+982
+00:33:38,799 --> 00:33:39,919
+macro
+
+983
+00:33:39,919 --> 00:33:42,240
+and uh this is quite cool we now have
+
+984
+00:33:42,240 --> 00:33:43,679
+dynamic arrays in c
+
+985
+00:33:43,679 --> 00:33:45,840
+and there are actually libraries that do
+
+986
+00:33:45,840 --> 00:33:47,919
+this one very popular one
+
+987
+00:33:47,919 --> 00:33:51,200
+by sean barrett is called stbds
+
+988
+00:33:51,200 --> 00:33:53,600
+and his stb collection of libraries is
+
+989
+00:33:53,600 --> 00:33:55,120
+very awesome and i suggest that you look
+
+990
+00:33:55,120 --> 00:33:55,840
+it up
+
+991
+00:33:55,840 --> 00:33:58,000
+and not just that but with maps you can
+
+992
+00:33:58,000 --> 00:33:59,360
+actually do a very
+
+993
+00:33:59,360 --> 00:34:02,720
+similar kind of design in order to
+
+994
+00:34:02,720 --> 00:34:04,880
+create a map you just define a struct
+
+995
+00:34:04,880 --> 00:34:07,679
+that has two members named key and value
+
+996
+00:34:07,679 --> 00:34:10,079
+which are your key and value and then
+
+997
+00:34:10,079 --> 00:34:10,800
+you can
+
+998
+00:34:10,800 --> 00:34:13,359
+using a similar pattern we can implement
+
+999
+00:34:13,359 --> 00:34:14,480
+hash maps
+
+1000
+00:34:14,480 --> 00:34:17,599
+in c99 and if you check his library
+
+1001
+00:34:17,599 --> 00:34:19,520
+it has an implementation of a dynamic
+
+1002
+00:34:19,520 --> 00:34:21,679
+array and of a hash map
+
+1003
+00:34:21,679 --> 00:34:23,440
+using this method then it's quite
+
+1004
+00:34:23,440 --> 00:34:24,720
+awesome
+
+1005
+00:34:24,720 --> 00:34:27,200
+and now we're talking about libraries in
+
+1006
+00:34:27,200 --> 00:34:27,760
+c
+
+1007
+00:34:27,760 --> 00:34:30,399
+i think it is worth mentioning that they
+
+1008
+00:34:30,399 --> 00:34:31,679
+were historically
+
+1009
+00:34:31,679 --> 00:34:33,839
+quite messy due to the multitude of
+
+1010
+00:34:33,839 --> 00:34:35,200
+build system and
+
+1011
+00:34:35,200 --> 00:34:37,280
+lack of a standardized way in c plus
+
+1012
+00:34:37,280 --> 00:34:38,240
+plus it's
+
+1013
+00:34:38,240 --> 00:34:41,520
+a bit of a bad situations as a situation
+
+1014
+00:34:41,520 --> 00:34:42,399
+as well
+
+1015
+00:34:42,399 --> 00:34:44,960
+and the library i mentioned beforehand
+
+1016
+00:34:44,960 --> 00:34:45,760
+called
+
+1017
+00:34:45,760 --> 00:34:49,040
+stbds it's actually what's called a
+
+1018
+00:34:49,040 --> 00:34:50,800
+single header library
+
+1019
+00:34:50,800 --> 00:34:52,879
+which is sort of a very convenient and
+
+1020
+00:34:52,879 --> 00:34:53,839
+simple
+
+1021
+00:34:53,839 --> 00:34:57,119
+idea that people came up with in order
+
+1022
+00:34:57,119 --> 00:34:58,800
+to solve the problem with
+
+1023
+00:34:58,800 --> 00:35:01,599
+build systems which is your whole
+
+1024
+00:35:01,599 --> 00:35:04,000
+library is in a single header
+
+1025
+00:35:04,000 --> 00:35:07,040
+and the code the the implementation code
+
+1026
+00:35:07,040 --> 00:35:08,320
+is in that same header
+
+1027
+00:35:08,320 --> 00:35:11,839
+but it is guarded by uh uh by an
+
+1028
+00:35:11,839 --> 00:35:14,480
+if not by an if dev so in order to
+
+1029
+00:35:14,480 --> 00:35:15,359
+actually
+
+1030
+00:35:15,359 --> 00:35:17,839
+include the implementation in one file
+
+1031
+00:35:17,839 --> 00:35:19,680
+you're supposed to include the file
+
+1032
+00:35:19,680 --> 00:35:21,920
+and before you include it define some
+
+1033
+00:35:21,920 --> 00:35:23,280
+sort of macro
+
+1034
+00:35:23,280 --> 00:35:24,720
+to tell it hey i also want the
+
+1035
+00:35:24,720 --> 00:35:26,880
+implementation in this one translation
+
+1036
+00:35:26,880 --> 00:35:27,680
+unit
+
+1037
+00:35:27,680 --> 00:35:30,800
+and that is how a lot of libraries uh
+
+1038
+00:35:30,800 --> 00:35:33,359
+in c in the past years have actually
+
+1039
+00:35:33,359 --> 00:35:34,800
+been um
+
+1040
+00:35:34,800 --> 00:35:36,960
+uh shared just because it has been way
+
+1041
+00:35:36,960 --> 00:35:38,960
+more convenient for developers
+
+1042
+00:35:38,960 --> 00:35:42,000
+though i will say here um
+
+1043
+00:35:42,000 --> 00:35:45,200
+cmake is actually quite a nice
+
+1044
+00:35:45,200 --> 00:35:47,440
+choice if you restrict yourself to a
+
+1045
+00:35:47,440 --> 00:35:49,119
+same subset of it
+
+1046
+00:35:49,119 --> 00:35:51,520
+and single header libraries can actually
+
+1047
+00:35:51,520 --> 00:35:52,800
+be generated
+
+1048
+00:35:52,800 --> 00:35:55,680
+from like a regular library that has
+
+1049
+00:35:55,680 --> 00:35:57,040
+multiple files
+
+1050
+00:35:57,040 --> 00:35:59,280
+so you can have the best of both worlds
+
+1051
+00:35:59,280 --> 00:36:00,960
+and if you are interested in learning
+
+1052
+00:36:00,960 --> 00:36:01,760
+more about
+
+1053
+00:36:01,760 --> 00:36:03,920
+cmake i would recommend this talk by
+
+1054
+00:36:03,920 --> 00:36:05,040
+matthew robert
+
+1055
+00:36:05,040 --> 00:36:08,880
+from cppcon 2017 about modern cmake
+
+1056
+00:36:08,880 --> 00:36:11,520
+and if you actually learn how to use it
+
+1057
+00:36:11,520 --> 00:36:12,400
+properly
+
+1058
+00:36:12,400 --> 00:36:15,119
+doesn't have to be the nightmare that a
+
+1059
+00:36:15,119 --> 00:36:16,640
+lot of us probably dealt with in the
+
+1060
+00:36:16,640 --> 00:36:18,320
+past with it
+
+1061
+00:36:18,320 --> 00:36:21,200
+and in your languages uh library the
+
+1062
+00:36:21,200 --> 00:36:22,560
+library situation has improved
+
+1063
+00:36:22,560 --> 00:36:23,520
+drastically
+
+1064
+00:36:23,520 --> 00:36:26,000
+rust for example is well known for its
+
+1065
+00:36:26,000 --> 00:36:28,320
+very nice build system all the libraries
+
+1066
+00:36:28,320 --> 00:36:29,599
+are centralized
+
+1067
+00:36:29,599 --> 00:36:32,000
+in a database that's uh handled by the
+
+1068
+00:36:32,000 --> 00:36:33,839
+developers of the language it's all
+
+1069
+00:36:33,839 --> 00:36:36,000
+very very nice you just in one line you
+
+1070
+00:36:36,000 --> 00:36:37,359
+can get a library
+
+1071
+00:36:37,359 --> 00:36:40,560
+um also zig takes quite a unique
+
+1072
+00:36:40,560 --> 00:36:42,160
+approach to
+
+1073
+00:36:42,160 --> 00:36:44,720
+having a build system because in zig the
+
+1074
+00:36:44,720 --> 00:36:46,640
+build system is actually part of the
+
+1075
+00:36:46,640 --> 00:36:47,440
+language
+
+1076
+00:36:47,440 --> 00:36:49,599
+so in zig in order to build your code
+
+1077
+00:36:49,599 --> 00:36:50,720
+you would actually
+
+1078
+00:36:50,720 --> 00:36:54,000
+have an api in the language and you
+
+1079
+00:36:54,000 --> 00:36:56,800
+write your build code in zig and then
+
+1080
+00:36:56,800 --> 00:36:57,760
+the compiler
+
+1081
+00:36:57,760 --> 00:37:00,560
+executes it at compile time kind of like
+
+1082
+00:37:00,560 --> 00:37:02,160
+const expert functions in c
+
+1083
+00:37:02,160 --> 00:37:04,160
+plus plus but in this case they can do
+
+1084
+00:37:04,160 --> 00:37:06,880
+literally build your code
+
+1085
+00:37:06,880 --> 00:37:08,960
+now when writing libraries in c i would
+
+1086
+00:37:08,960 --> 00:37:10,720
+like to give some advice
+
+1087
+00:37:10,720 --> 00:37:13,440
+i would avoid allocations if possible or
+
+1088
+00:37:13,440 --> 00:37:14,079
+request
+
+1089
+00:37:14,079 --> 00:37:16,240
+allocators or buffers from the users i
+
+1090
+00:37:16,240 --> 00:37:17,920
+think this is very important
+
+1091
+00:37:17,920 --> 00:37:19,680
+especially when people are very
+
+1092
+00:37:19,680 --> 00:37:21,119
+concerned about performance when it
+
+1093
+00:37:21,119 --> 00:37:22,320
+comes to c
+
+1094
+00:37:22,320 --> 00:37:24,880
+also consider to try and make your
+
+1095
+00:37:24,880 --> 00:37:26,240
+libraries free hosted
+
+1096
+00:37:26,240 --> 00:37:28,320
+what free hosted means is that you are
+
+1097
+00:37:28,320 --> 00:37:30,240
+not calling any functions from the
+
+1098
+00:37:30,240 --> 00:37:32,240
+operating system so think like
+
+1099
+00:37:32,240 --> 00:37:34,960
+malloc or f open and if you ever need
+
+1100
+00:37:34,960 --> 00:37:35,760
+those
+
+1101
+00:37:35,760 --> 00:37:37,520
+then you can just request them from the
+
+1102
+00:37:37,520 --> 00:37:40,320
+user so here for example i have a
+
+1103
+00:37:40,320 --> 00:37:43,599
+sim very simple example of a struct uh
+
+1104
+00:37:43,599 --> 00:37:45,920
+struct which encapsulates a callback to
+
+1105
+00:37:45,920 --> 00:37:48,560
+an allocator that the user can
+
+1106
+00:37:48,560 --> 00:37:51,280
+fill out truck and provide it to you and
+
+1107
+00:37:51,280 --> 00:37:53,119
+all it does is that it has a pointer to
+
+1108
+00:37:53,119 --> 00:37:54,160
+some
+
+1109
+00:37:54,160 --> 00:37:56,960
+user defined data and this is important
+
+1110
+00:37:56,960 --> 00:37:58,880
+because certain allocators
+
+1111
+00:37:58,880 --> 00:38:01,359
+might not be global so they need access
+
+1112
+00:38:01,359 --> 00:38:03,200
+to some extra information
+
+1113
+00:38:03,200 --> 00:38:06,800
+and then there is a function pointer
+
+1114
+00:38:06,800 --> 00:38:09,200
+to this allocator function and this
+
+1115
+00:38:09,200 --> 00:38:11,440
+might remind you of how in c plus plus
+
+1116
+00:38:11,440 --> 00:38:14,320
+17 we got polymorphic allocators in c
+
+1117
+00:38:14,320 --> 00:38:15,280
+plus plus
+
+1118
+00:38:15,280 --> 00:38:17,680
+which essentially allow us to which is a
+
+1119
+00:38:17,680 --> 00:38:19,680
+similar thing like this concept
+
+1120
+00:38:19,680 --> 00:38:21,440
+essentially have this virtual
+
+1121
+00:38:21,440 --> 00:38:23,040
+polymorphic interface
+
+1122
+00:38:23,040 --> 00:38:25,040
+where you can define an allocator and
+
+1123
+00:38:25,040 --> 00:38:26,320
+actually specify
+
+1124
+00:38:26,320 --> 00:38:29,280
+dynamically at run time for a specific
+
+1125
+00:38:29,280 --> 00:38:31,520
+object
+
+1126
+00:38:31,520 --> 00:38:33,920
+now when it comes to memory management
+
+1127
+00:38:33,920 --> 00:38:34,800
+in c
+
+1128
+00:38:34,800 --> 00:38:36,800
+that is where a lot of people have quite
+
+1129
+00:38:36,800 --> 00:38:38,160
+a lot of problems
+
+1130
+00:38:38,160 --> 00:38:40,800
+but the reality is it it doesn't have to
+
+1131
+00:38:40,800 --> 00:38:42,880
+be as complicated as you think
+
+1132
+00:38:42,880 --> 00:38:45,440
+now what i would say is that in c you
+
+1133
+00:38:45,440 --> 00:38:47,280
+have to change your approach a little
+
+1134
+00:38:47,280 --> 00:38:47,680
+bit
+
+1135
+00:38:47,680 --> 00:38:50,079
+if you're going to malloc elements and
+
+1136
+00:38:50,079 --> 00:38:52,079
+free them at different places it's going
+
+1137
+00:38:52,079 --> 00:38:53,440
+to be a bit messy
+
+1138
+00:38:53,440 --> 00:38:55,839
+so consider instead to centralize your
+
+1139
+00:38:55,839 --> 00:38:56,960
+allocation
+
+1140
+00:38:56,960 --> 00:38:59,200
+and what this means is that you sort of
+
+1141
+00:38:59,200 --> 00:39:00,079
+differentiate
+
+1142
+00:39:00,079 --> 00:39:01,680
+between your temporary and your
+
+1143
+00:39:01,680 --> 00:39:03,119
+long-lived allocations
+
+1144
+00:39:03,119 --> 00:39:05,680
+depending on your system and then you
+
+1145
+00:39:05,680 --> 00:39:07,520
+handle those in different ways which
+
+1146
+00:39:07,520 --> 00:39:09,119
+might mean for example you have
+
+1147
+00:39:09,119 --> 00:39:09,599
+different
+
+1148
+00:39:09,599 --> 00:39:12,320
+allocators for them and those allocators
+
+1149
+00:39:12,320 --> 00:39:12,800
+are
+
+1150
+00:39:12,800 --> 00:39:15,839
+actually responsible for handling
+
+1151
+00:39:15,839 --> 00:39:18,720
+the lifetimes of those objects uh
+
+1152
+00:39:18,720 --> 00:39:20,400
+another way that you can do this
+
+1153
+00:39:20,400 --> 00:39:22,960
+is by using buffers with maximum sizes
+
+1154
+00:39:22,960 --> 00:39:24,079
+where possible
+
+1155
+00:39:24,079 --> 00:39:25,760
+now depending on what you're doing this
+
+1156
+00:39:25,760 --> 00:39:27,200
+might not be possible but
+
+1157
+00:39:27,200 --> 00:39:28,960
+you would be surprised there are quite a
+
+1158
+00:39:28,960 --> 00:39:30,240
+lot of cases where
+
+1159
+00:39:30,240 --> 00:39:32,400
+this is actually a valid thing that you
+
+1160
+00:39:32,400 --> 00:39:33,359
+can do
+
+1161
+00:39:33,359 --> 00:39:37,920
+and also recently there's been a lot of
+
+1162
+00:39:37,920 --> 00:39:41,599
+development in a certain area in certain
+
+1163
+00:39:41,599 --> 00:39:42,320
+domains
+
+1164
+00:39:42,320 --> 00:39:44,320
+where we have systems such as entity
+
+1165
+00:39:44,320 --> 00:39:46,480
+component systems in video games
+
+1166
+00:39:46,480 --> 00:39:49,040
+and the way they work is that you only
+
+1167
+00:39:49,040 --> 00:39:50,000
+ever work with
+
+1168
+00:39:50,000 --> 00:39:52,079
+handles you never actually touch point
+
+1169
+00:39:52,079 --> 00:39:54,240
+we don't touch pointers to the data
+
+1170
+00:39:54,240 --> 00:39:57,839
+you have handles we and the the system
+
+1171
+00:39:57,839 --> 00:39:59,839
+is centralizing all the allocation and
+
+1172
+00:39:59,839 --> 00:40:01,760
+is free to arrange them in whatever ways
+
+1173
+00:40:01,760 --> 00:40:02,720
+it sees fit
+
+1174
+00:40:02,720 --> 00:40:06,240
+in order to optimize them and then you
+
+1175
+00:40:06,240 --> 00:40:08,319
+at specific points can request hey i
+
+1176
+00:40:08,319 --> 00:40:10,000
+need access to this data
+
+1177
+00:40:10,000 --> 00:40:11,760
+give it to me from wherever you have it
+
+1178
+00:40:11,760 --> 00:40:14,560
+so that i can do my work with them
+
+1179
+00:40:14,560 --> 00:40:17,680
+and um when it comes to allocators
+
+1180
+00:40:17,680 --> 00:40:19,920
+here is a very nice example of what you
+
+1181
+00:40:19,920 --> 00:40:21,839
+can do with them and how they can really
+
+1182
+00:40:21,839 --> 00:40:23,280
+simplify your code
+
+1183
+00:40:23,280 --> 00:40:25,599
+and this is an example that is sometimes
+
+1184
+00:40:25,599 --> 00:40:27,040
+common in game development
+
+1185
+00:40:27,040 --> 00:40:28,720
+to have what's called a temporary
+
+1186
+00:40:28,720 --> 00:40:30,560
+allocator and what this temporary
+
+1187
+00:40:30,560 --> 00:40:31,520
+allocator does
+
+1188
+00:40:31,520 --> 00:40:33,359
+is that it has some large buffer of
+
+1189
+00:40:33,359 --> 00:40:35,760
+memory sometimes called an arena
+
+1190
+00:40:35,760 --> 00:40:38,880
+and as your game is running uh
+
+1191
+00:40:38,880 --> 00:40:41,440
+during the frame of your game you can
+
+1192
+00:40:41,440 --> 00:40:43,280
+make whatever random allocations you
+
+1193
+00:40:43,280 --> 00:40:44,079
+want
+
+1194
+00:40:44,079 --> 00:40:46,640
+and then at the end of the frame it will
+
+1195
+00:40:46,640 --> 00:40:48,560
+essentially garbage collect
+
+1196
+00:40:48,560 --> 00:40:50,160
+everything that accumulated during the
+
+1197
+00:40:50,160 --> 00:40:53,520
+frame so it's basically a very basic but
+
+1198
+00:40:53,520 --> 00:40:54,319
+very fast
+
+1199
+00:40:54,319 --> 00:40:56,079
+garbage collector and it's often
+
+1200
+00:40:56,079 --> 00:40:57,680
+implemented like a stack
+
+1201
+00:40:57,680 --> 00:40:59,760
+so in when you make an allocation all it
+
+1202
+00:40:59,760 --> 00:41:02,079
+does is you know move a pointer
+
+1203
+00:41:02,079 --> 00:41:04,000
+and that's it and you have your memory
+
+1204
+00:41:04,000 --> 00:41:06,160
+and this can be very useful
+
+1205
+00:41:06,160 --> 00:41:08,000
+because it leads to better performance
+
+1206
+00:41:08,000 --> 00:41:10,079
+because your allocations are much faster
+
+1207
+00:41:10,079 --> 00:41:13,520
+and also uh you're essentially uh
+
+1208
+00:41:13,520 --> 00:41:16,000
+have all the lifetimes managed for you
+
+1209
+00:41:16,000 --> 00:41:16,720
+you know it's
+
+1210
+00:41:16,720 --> 00:41:18,800
+the lifetime is the scope of the frame
+
+1211
+00:41:18,800 --> 00:41:21,599
+that you're working in
+
+1212
+00:41:21,599 --> 00:41:24,880
+now as we've seen already api design in
+
+1213
+00:41:24,880 --> 00:41:26,160
+modern c
+
+1214
+00:41:26,160 --> 00:41:28,720
+is more declarative and functional and
+
+1215
+00:41:28,720 --> 00:41:30,160
+less stateful
+
+1216
+00:41:30,160 --> 00:41:32,720
+it is more value-oriented there are less
+
+1217
+00:41:32,720 --> 00:41:34,640
+pointers it is quite different from what
+
+1218
+00:41:34,640 --> 00:41:37,200
+we usually use when we're thinking of c
+
+1219
+00:41:37,200 --> 00:41:39,920
+uh zero initialization is used very
+
+1220
+00:41:39,920 --> 00:41:41,680
+heavily there is even a term for it
+
+1221
+00:41:41,680 --> 00:41:42,079
+called
+
+1222
+00:41:42,079 --> 00:41:45,920
+zii kind of like raii it stands for zero
+
+1223
+00:41:45,920 --> 00:41:47,599
+is initialization
+
+1224
+00:41:47,599 --> 00:41:50,319
+um and what we do is that we use a lot
+
+1225
+00:41:50,319 --> 00:41:53,040
+of these new features from c99 and c11
+
+1226
+00:41:53,040 --> 00:41:53,680
+in order to
+
+1227
+00:41:53,680 --> 00:41:56,240
+modernize our code and you know we
+
+1228
+00:41:56,240 --> 00:41:58,560
+centralize our resources and we write
+
+1229
+00:41:58,560 --> 00:42:00,480
+our code in an allocator way fashion and
+
+1230
+00:42:00,480 --> 00:42:01,839
+suddenly it feels like we're in a
+
+1231
+00:42:01,839 --> 00:42:03,440
+completely different language
+
+1232
+00:42:03,440 --> 00:42:05,920
+it's very different from the kind of
+
+1233
+00:42:05,920 --> 00:42:06,880
+messy c
+
+1234
+00:42:06,880 --> 00:42:10,000
+code where you're trying to emulate
+
+1235
+00:42:10,000 --> 00:42:12,000
+other languages when it doesn't really
+
+1236
+00:42:12,000 --> 00:42:13,760
+fit
+
+1237
+00:42:13,760 --> 00:42:17,040
+now let's talk about one of the biggest
+
+1238
+00:42:17,040 --> 00:42:18,400
+problems that people have had
+
+1239
+00:42:18,400 --> 00:42:20,079
+historically would see which is string
+
+1240
+00:42:20,079 --> 00:42:22,560
+handling string handling for some reason
+
+1241
+00:42:22,560 --> 00:42:24,560
+people really struggled with string
+
+1242
+00:42:24,560 --> 00:42:26,560
+handling apis in c
+
+1243
+00:42:26,560 --> 00:42:28,720
+and historically it has been just a
+
+1244
+00:42:28,720 --> 00:42:30,079
+complete and utter disaster
+
+1245
+00:42:30,079 --> 00:42:32,079
+i mean we all know the horror stories
+
+1246
+00:42:32,079 --> 00:42:34,480
+about how no terminated strings have
+
+1247
+00:42:34,480 --> 00:42:37,119
+caused unmitigated security problems and
+
+1248
+00:42:37,119 --> 00:42:38,240
+whatnot
+
+1249
+00:42:38,240 --> 00:42:40,800
+and this is in part because of the stan
+
+1250
+00:42:40,800 --> 00:42:42,480
+terrible standard apis
+
+1251
+00:42:42,480 --> 00:42:44,720
+which probably made sense in their day
+
+1252
+00:42:44,720 --> 00:42:46,560
+and age like the 70s
+
+1253
+00:42:46,560 --> 00:42:48,720
+you know functions like sterester or
+
+1254
+00:42:48,720 --> 00:42:49,760
+stir talk or
+
+1255
+00:42:49,760 --> 00:42:53,359
+sturpy burke um
+
+1256
+00:42:53,359 --> 00:42:55,359
+but yeah public service announcement
+
+1257
+00:42:55,359 --> 00:42:57,760
+just avoid the standard c library the
+
+1258
+00:42:57,760 --> 00:42:59,200
+standard c library
+
+1259
+00:42:59,200 --> 00:43:02,240
+has quite a lot of traps it's very old
+
+1260
+00:43:02,240 --> 00:43:04,800
+very slow in some regards and it just
+
+1261
+00:43:04,800 --> 00:43:05,920
+has kind of meh
+
+1262
+00:43:05,920 --> 00:43:08,400
+and a terrible api design there are
+
+1263
+00:43:08,400 --> 00:43:10,319
+obviously some useful parts you know
+
+1264
+00:43:10,319 --> 00:43:12,400
+the stood in that age that we mentioned
+
+1265
+00:43:12,400 --> 00:43:15,839
+before mem move mem copy mem set
+
+1266
+00:43:15,839 --> 00:43:18,880
+math.h which often just wraps the math
+
+1267
+00:43:18,880 --> 00:43:20,640
+instructions of your processor
+
+1268
+00:43:20,640 --> 00:43:23,200
+these are quite useful to have but a lot
+
+1269
+00:43:23,200 --> 00:43:24,480
+of the other stuff like the string
+
+1270
+00:43:24,480 --> 00:43:25,520
+functions
+
+1271
+00:43:25,520 --> 00:43:29,119
+those those quite a disaster and um
+
+1272
+00:43:29,119 --> 00:43:31,920
+if you actually start thinking about
+
+1273
+00:43:31,920 --> 00:43:34,319
+replacing parts of leap c for your
+
+1274
+00:43:34,319 --> 00:43:35,040
+purposes
+
+1275
+00:43:35,040 --> 00:43:37,680
+you can end up with with apis that are
+
+1276
+00:43:37,680 --> 00:43:38,079
+so
+
+1277
+00:43:38,079 --> 00:43:42,400
+much nicer for example here i have um
+
+1278
+00:43:42,400 --> 00:43:44,800
+here i have some code where i have my
+
+1279
+00:43:44,800 --> 00:43:46,800
+this custom struct and a function that
+
+1280
+00:43:46,800 --> 00:43:47,200
+can
+
+1281
+00:43:47,200 --> 00:43:49,839
+pretty print it and what i'm doing is
+
+1282
+00:43:49,839 --> 00:43:50,560
+that i
+
+1283
+00:43:50,560 --> 00:43:53,839
+have my own custom logger and thus i can
+
+1284
+00:43:53,839 --> 00:43:54,800
+register
+
+1285
+00:43:54,800 --> 00:43:57,760
+that hey when i have the cat string
+
+1286
+00:43:57,760 --> 00:43:59,200
+inside of my
+
+1287
+00:43:59,200 --> 00:44:02,800
+um inside of my string my format string
+
+1288
+00:44:02,800 --> 00:44:04,400
+then i want you to call this function
+
+1289
+00:44:04,400 --> 00:44:07,200
+called print cat and then i can just
+
+1290
+00:44:07,200 --> 00:44:09,520
+print my cat and it's so much nicer it
+
+1291
+00:44:09,520 --> 00:44:11,040
+almost looked like
+
+1292
+00:44:11,040 --> 00:44:13,599
+uh the new stud format api from c plus
+
+1293
+00:44:13,599 --> 00:44:15,359
+plus since it was plus 20.
+
+1294
+00:44:15,359 --> 00:44:17,760
+and this is just because i've realized
+
+1295
+00:44:17,760 --> 00:44:19,280
+you know lip c
+
+1296
+00:44:19,280 --> 00:44:21,520
+it's it's useful sometimes if you want
+
+1297
+00:44:21,520 --> 00:44:23,119
+to write something very quick you know
+
+1298
+00:44:23,119 --> 00:44:24,880
+malloc f open printf
+
+1299
+00:44:24,880 --> 00:44:27,280
+they're useful because they're there but
+
+1300
+00:44:27,280 --> 00:44:29,359
+if you want to write something serious
+
+1301
+00:44:29,359 --> 00:44:31,359
+i heavily recommend that you consider
+
+1302
+00:44:31,359 --> 00:44:33,599
+replacing those because you can have so
+
+1303
+00:44:33,599 --> 00:44:35,359
+much nicer apis
+
+1304
+00:44:35,359 --> 00:44:37,200
+it's it feels like a completely
+
+1305
+00:44:37,200 --> 00:44:38,800
+different language once you actually do
+
+1306
+00:44:38,800 --> 00:44:40,240
+it
+
+1307
+00:44:40,240 --> 00:44:43,119
+and oh yeah as we mentioned null
+
+1308
+00:44:43,119 --> 00:44:44,240
+terminated string
+
+1309
+00:44:44,240 --> 00:44:46,960
+they're like devil and they're quite
+
+1310
+00:44:46,960 --> 00:44:48,400
+literally
+
+1311
+00:44:48,400 --> 00:44:50,800
+awful like even recently a couple weeks
+
+1312
+00:44:50,800 --> 00:44:52,880
+ago i'm not sure if you heard of this
+
+1313
+00:44:52,880 --> 00:44:56,079
+but um uh modder actually managed to
+
+1314
+00:44:56,079 --> 00:44:57,839
+reduce the loading times
+
+1315
+00:44:57,839 --> 00:45:02,000
+of gta online by roughly 70
+
+1316
+00:45:02,000 --> 00:45:05,280
+and the problem was they found in the
+
+1317
+00:45:05,280 --> 00:45:07,760
+code that gta had is that they were
+
+1318
+00:45:07,760 --> 00:45:09,599
+parsing json files and they weren't
+
+1319
+00:45:09,599 --> 00:45:11,119
+parsing that much data it's like 10
+
+1320
+00:45:11,119 --> 00:45:12,160
+megabytes you know
+
+1321
+00:45:12,160 --> 00:45:14,319
+game developers they did with gigabytes
+
+1322
+00:45:14,319 --> 00:45:15,200
+of data
+
+1323
+00:45:15,200 --> 00:45:18,319
+so what's this all about well sadly the
+
+1324
+00:45:18,319 --> 00:45:20,319
+developer who wrote that code
+
+1325
+00:45:20,319 --> 00:45:22,720
+decided that it was a good idea to use
+
+1326
+00:45:22,720 --> 00:45:23,520
+those
+
+1327
+00:45:23,520 --> 00:45:25,839
+string functions from leap c so they
+
+1328
+00:45:25,839 --> 00:45:27,440
+used scanf
+
+1329
+00:45:27,440 --> 00:45:30,720
+and specifically sterling which caused a
+
+1330
+00:45:30,720 --> 00:45:32,480
+lot of issues because with sterling in
+
+1331
+00:45:32,480 --> 00:45:34,560
+order to just get the size of the string
+
+1332
+00:45:34,560 --> 00:45:36,160
+you have to traverse it which
+
+1333
+00:45:36,160 --> 00:45:38,400
+essentially trashes your cache which is
+
+1334
+00:45:38,400 --> 00:45:40,160
+a very important aspect in modern
+
+1335
+00:45:40,160 --> 00:45:41,599
+programming and
+
+1336
+00:45:41,599 --> 00:45:43,599
+simply by removing all of this and
+
+1337
+00:45:43,599 --> 00:45:44,720
+adding some very
+
+1338
+00:45:44,720 --> 00:45:47,680
+basic code that caches the string length
+
+1339
+00:45:47,680 --> 00:45:49,200
+values and whatnot
+
+1340
+00:45:49,200 --> 00:45:52,000
+it ended up in a 50 performance
+
+1341
+00:45:52,000 --> 00:45:53,680
+improvement and this was done
+
+1342
+00:45:53,680 --> 00:45:56,880
+by a mother either not by some official
+
+1343
+00:45:56,880 --> 00:45:58,079
+rockstar employee
+
+1344
+00:45:58,079 --> 00:46:00,880
+so not to trash rockstar developers it
+
+1345
+00:46:00,880 --> 00:46:03,920
+is understandable that developers
+
+1346
+00:46:03,920 --> 00:46:06,160
+sort of gravitate towards the standard
+
+1347
+00:46:06,160 --> 00:46:07,040
+library
+
+1348
+00:46:07,040 --> 00:46:10,079
+but in c we sort of have to make this
+
+1349
+00:46:10,079 --> 00:46:11,119
+realization that
+
+1350
+00:46:11,119 --> 00:46:13,280
+libsy is just not that good and we
+
+1351
+00:46:13,280 --> 00:46:14,319
+should look
+
+1352
+00:46:14,319 --> 00:46:17,119
+for replacements of this and those can
+
+1353
+00:46:17,119 --> 00:46:18,400
+enable us to write
+
+1354
+00:46:18,400 --> 00:46:20,960
+much much better code and sadly it's not
+
+1355
+00:46:20,960 --> 00:46:23,520
+just no terminated strings
+
+1356
+00:46:23,520 --> 00:46:25,839
+some bad there are a lot of bad patterns
+
+1357
+00:46:25,839 --> 00:46:28,400
+related to string handling sadly in
+
+1358
+00:46:28,400 --> 00:46:29,920
+systems languages
+
+1359
+00:46:29,920 --> 00:46:32,880
+as a case study let's take stood string
+
+1360
+00:46:32,880 --> 00:46:34,400
+from z plus plus
+
+1361
+00:46:34,400 --> 00:46:36,880
+now consider this function i want to
+
+1362
+00:46:36,880 --> 00:46:38,560
+read a string and so i take
+
+1363
+00:46:38,560 --> 00:46:42,400
+a stood string reference const reference
+
+1364
+00:46:42,400 --> 00:46:44,720
+and my intent here is hey i i have this
+
+1365
+00:46:44,720 --> 00:46:46,079
+string that i just want to read
+
+1366
+00:46:46,079 --> 00:46:47,680
+okay i don't want to do anything with it
+
+1367
+00:46:47,680 --> 00:46:49,200
+i don't want to type i just want to read
+
+1368
+00:46:49,200 --> 00:46:50,319
+it okay
+
+1369
+00:46:50,319 --> 00:46:52,640
+and what do you think happens if i call
+
+1370
+00:46:52,640 --> 00:46:53,359
+it like this
+
+1371
+00:46:53,359 --> 00:46:55,359
+so i have a stream literal this exists
+
+1372
+00:46:55,359 --> 00:46:57,839
+in the data segment of my executable
+
+1373
+00:46:57,839 --> 00:47:00,240
+or my library what happens when i call
+
+1374
+00:47:00,240 --> 00:47:01,920
+this function
+
+1375
+00:47:01,920 --> 00:47:04,400
+it allocates well why does it allocate
+
+1376
+00:47:04,400 --> 00:47:06,640
+well it allocates because stood string
+
+1377
+00:47:06,640 --> 00:47:09,440
+isn't really just a string it's more of
+
+1378
+00:47:09,440 --> 00:47:10,880
+a string builder it
+
+1379
+00:47:10,880 --> 00:47:14,240
+has to keep a pointer to its data on the
+
+1380
+00:47:14,240 --> 00:47:17,920
+hip now i will i will have a caveat here
+
+1381
+00:47:17,920 --> 00:47:20,240
+with this very tiny string because we
+
+1382
+00:47:20,240 --> 00:47:22,240
+have some clever optimizations nowadays
+
+1383
+00:47:22,240 --> 00:47:22,800
+like
+
+1384
+00:47:22,800 --> 00:47:24,800
+small string optimization this wouldn't
+
+1385
+00:47:24,800 --> 00:47:26,640
+actually do an allocation but if i had a
+
+1386
+00:47:26,640 --> 00:47:28,160
+couple more letters there
+
+1387
+00:47:28,160 --> 00:47:30,720
+it would actually cause an allocation
+
+1388
+00:47:30,720 --> 00:47:32,000
+and you might say well what's the
+
+1389
+00:47:32,000 --> 00:47:33,119
+problem with a couple
+
+1390
+00:47:33,119 --> 00:47:35,119
+temporary string allocations here there
+
+1391
+00:47:35,119 --> 00:47:36,640
+surely is not a big deal
+
+1392
+00:47:36,640 --> 00:47:39,599
+well i would disagree because i use this
+
+1393
+00:47:39,599 --> 00:47:40,240
+browser
+
+1394
+00:47:40,240 --> 00:47:42,800
+and it's called chrome and in chrome
+
+1395
+00:47:42,800 --> 00:47:44,559
+half of all the allocations are stood
+
+1396
+00:47:44,559 --> 00:47:45,119
+string
+
+1397
+00:47:45,119 --> 00:47:47,200
+well you might say i mean these are
+
+1398
+00:47:47,200 --> 00:47:49,040
+google engineers they're very very good
+
+1399
+00:47:49,040 --> 00:47:50,559
+at what they're doing and chrome is an
+
+1400
+00:47:50,559 --> 00:47:52,400
+incredible piece of software
+
+1401
+00:47:52,400 --> 00:47:54,160
+so you know they're probably justified a
+
+1402
+00:47:54,160 --> 00:47:56,800
+lot of them well
+
+1403
+00:47:56,800 --> 00:48:00,720
+for example in the past they had this um
+
+1404
+00:48:00,720 --> 00:48:02,880
+discovery that apparently when you type
+
+1405
+00:48:02,880 --> 00:48:03,760
+one character
+
+1406
+00:48:03,760 --> 00:48:06,640
+in the omnibox that is the top bar in
+
+1407
+00:48:06,640 --> 00:48:08,160
+chrome the search bar
+
+1408
+00:48:08,160 --> 00:48:12,400
+that results in over 25 000 allocations
+
+1409
+00:48:12,400 --> 00:48:15,359
+now i i am not an expert in how chrome
+
+1410
+00:48:15,359 --> 00:48:16,079
+works
+
+1411
+00:48:16,079 --> 00:48:18,480
+but given by their response at the time
+
+1412
+00:48:18,480 --> 00:48:19,839
+as well i don't think that was
+
+1413
+00:48:19,839 --> 00:48:22,000
+intentional i don't think those 25 000
+
+1414
+00:48:22,000 --> 00:48:22,800
+allocations
+
+1415
+00:48:22,800 --> 00:48:26,079
+were intended and uh
+
+1416
+00:48:26,079 --> 00:48:29,520
+you can see right here bam
+
+1417
+00:48:29,520 --> 00:48:32,160
+25 000 allocation just there you know
+
+1418
+00:48:32,160 --> 00:48:34,000
+magnificent computers are quite fast
+
+1419
+00:48:34,000 --> 00:48:36,079
+you know it's quite impressive but yeah
+
+1420
+00:48:36,079 --> 00:48:38,160
+the reason why this was happening
+
+1421
+00:48:38,160 --> 00:48:41,040
+was because they had a lot of implicit
+
+1422
+00:48:41,040 --> 00:48:43,599
+conversions between cause char star
+
+1423
+00:48:43,599 --> 00:48:45,680
+and stood string so they would have a
+
+1424
+00:48:45,680 --> 00:48:47,440
+fun they would have a function which a
+
+1425
+00:48:47,440 --> 00:48:47,760
+char
+
+1426
+00:48:47,760 --> 00:48:49,680
+star that they then used to call a
+
+1427
+00:48:49,680 --> 00:48:51,280
+function with a stood string
+
+1428
+00:48:51,280 --> 00:48:52,960
+which they then used to call a function
+
+1429
+00:48:52,960 --> 00:48:54,800
+with the char star and it converts
+
+1430
+00:48:54,800 --> 00:48:55,839
+implicitly
+
+1431
+00:48:55,839 --> 00:48:57,760
+and then they then they call another
+
+1432
+00:48:57,760 --> 00:49:00,800
+function that takes a string and so on
+
+1433
+00:49:00,800 --> 00:49:03,040
+and so on and this massive chain
+
+1434
+00:49:03,040 --> 00:49:07,040
+resulted in in thousands of allocations
+
+1435
+00:49:07,040 --> 00:49:07,760
+here
+
+1436
+00:49:07,760 --> 00:49:11,359
+and now in c
+
+1437
+00:49:11,359 --> 00:49:13,040
+we don't have implicit conversions and
+
+1438
+00:49:13,040 --> 00:49:14,720
+constructors so
+
+1439
+00:49:14,720 --> 00:49:16,800
+that is a bit of a good step in the
+
+1440
+00:49:16,800 --> 00:49:18,319
+right direction at least when it comes
+
+1441
+00:49:18,319 --> 00:49:19,680
+to string handling
+
+1442
+00:49:19,680 --> 00:49:22,720
+because when i worked in c this actually
+
+1443
+00:49:22,720 --> 00:49:24,559
+motivated me to make a stronger
+
+1444
+00:49:24,559 --> 00:49:26,240
+distinction between owning and
+
+1445
+00:49:26,240 --> 00:49:30,000
+non-owning strings so when i develop my
+
+1446
+00:49:30,000 --> 00:49:33,280
+modern c string api i declare these two
+
+1447
+00:49:33,280 --> 00:49:34,160
+structs
+
+1448
+00:49:34,160 --> 00:49:36,480
+one is called stir which is a simple
+
+1449
+00:49:36,480 --> 00:49:37,599
+pointer and size
+
+1450
+00:49:37,599 --> 00:49:40,079
+pair and the other one is called stir
+
+1451
+00:49:40,079 --> 00:49:42,800
+buff and this is actually like a proper
+
+1452
+00:49:42,800 --> 00:49:45,440
+string builder it has an allocator and a
+
+1453
+00:49:45,440 --> 00:49:46,559
+capacity
+
+1454
+00:49:46,559 --> 00:49:50,240
+and you can append it sorry about that
+
+1455
+00:49:50,240 --> 00:49:51,680
+you can append to it and you can do
+
+1456
+00:49:51,680 --> 00:49:53,280
+other operations
+
+1457
+00:49:53,280 --> 00:49:54,800
+so if you look at like the operations
+
+1458
+00:49:54,800 --> 00:49:56,400
+that you can do on a stir buff
+
+1459
+00:49:56,400 --> 00:49:58,800
+you can append to it uh you can create
+
+1460
+00:49:58,800 --> 00:50:00,480
+one with an initial size and an
+
+1461
+00:50:00,480 --> 00:50:01,280
+allocator
+
+1462
+00:50:01,280 --> 00:50:03,599
+you can append strings to it you can
+
+1463
+00:50:03,599 --> 00:50:05,359
+insert strings into it you can remove
+
+1464
+00:50:05,359 --> 00:50:06,559
+strings into it
+
+1465
+00:50:06,559 --> 00:50:08,480
+you can convert it to a stir if you just
+
+1466
+00:50:08,480 --> 00:50:10,400
+want like a view of the
+
+1467
+00:50:10,400 --> 00:50:14,800
+buffer and um you will notice here
+
+1468
+00:50:14,800 --> 00:50:17,839
+that this api is quite nice i'm not sure
+
+1469
+00:50:17,839 --> 00:50:18,240
+how
+
+1470
+00:50:18,240 --> 00:50:20,319
+a lot of you are feeling if you haven't
+
+1471
+00:50:20,319 --> 00:50:21,839
+worked a lot with modern c
+
+1472
+00:50:21,839 --> 00:50:24,800
+code but when i initially coded in c i
+
+1473
+00:50:24,800 --> 00:50:26,319
+would see pointers everywhere
+
+1474
+00:50:26,319 --> 00:50:28,240
+and error codes returned and out
+
+1475
+00:50:28,240 --> 00:50:30,559
+parameters and this is just so much
+
+1476
+00:50:30,559 --> 00:50:33,359
+nicer it feels almost like a true modern
+
+1477
+00:50:33,359 --> 00:50:34,400
+language
+
+1478
+00:50:34,400 --> 00:50:37,200
+and when we look at the stir functions
+
+1479
+00:50:37,200 --> 00:50:39,119
+we can see this even more clearly there
+
+1480
+00:50:39,119 --> 00:50:40,160
+are no pointers
+
+1481
+00:50:40,160 --> 00:50:41,920
+there are no pointers where are the
+
+1482
+00:50:41,920 --> 00:50:43,760
+pointers there are no pointers
+
+1483
+00:50:43,760 --> 00:50:46,559
+every single function takes values and
+
+1484
+00:50:46,559 --> 00:50:48,960
+returns values and this value-oriented
+
+1485
+00:50:48,960 --> 00:50:51,359
+design makes it so much easier
+
+1486
+00:50:51,359 --> 00:50:55,359
+to work with c and i want to talk about
+
+1487
+00:50:55,359 --> 00:50:57,760
+one function which was so cool when i
+
+1488
+00:50:57,760 --> 00:50:58,480
+made it
+
+1489
+00:50:58,480 --> 00:51:02,160
+and it's called stir pop first split
+
+1490
+00:51:02,160 --> 00:51:04,319
+and what this function does is that it
+
+1491
+00:51:04,319 --> 00:51:06,319
+takes a pointer to the source
+
+1492
+00:51:06,319 --> 00:51:08,160
+and then it takes another string like a
+
+1493
+00:51:08,160 --> 00:51:10,319
+delimiter that you can split by
+
+1494
+00:51:10,319 --> 00:51:12,960
+and it returns to you the first result
+
+1495
+00:51:12,960 --> 00:51:13,440
+of this
+
+1496
+00:51:13,440 --> 00:51:16,480
+that splitting operation and here i have
+
+1497
+00:51:16,480 --> 00:51:17,359
+an example
+
+1498
+00:51:17,359 --> 00:51:19,599
+so i'm making here from a string letter
+
+1499
+00:51:19,599 --> 00:51:20,960
+i'm making a string
+
+1500
+00:51:20,960 --> 00:51:24,000
+that's the date and then i'm essentially
+
+1501
+00:51:24,000 --> 00:51:27,119
+popping by splitting with the forward
+
+1502
+00:51:27,119 --> 00:51:27,680
+slash
+
+1503
+00:51:27,680 --> 00:51:30,000
+so i first get the year then i get the
+
+1504
+00:51:30,000 --> 00:51:31,680
+month and then i get the day and what's
+
+1505
+00:51:31,680 --> 00:51:32,960
+nice about it
+
+1506
+00:51:32,960 --> 00:51:34,960
+is that all of these are just string
+
+1507
+00:51:34,960 --> 00:51:37,520
+views there are no allocations happening
+
+1508
+00:51:37,520 --> 00:51:37,920
+here
+
+1509
+00:51:37,920 --> 00:51:40,400
+anywhere all i'm doing is that i am
+
+1510
+00:51:40,400 --> 00:51:43,359
+modifying my original date
+
+1511
+00:51:43,359 --> 00:51:45,280
+date string and then with this other
+
+1512
+00:51:45,280 --> 00:51:47,520
+ones i'm just getting a new pointer and
+
+1513
+00:51:47,520 --> 00:51:49,200
+size pair
+
+1514
+00:51:49,200 --> 00:51:51,520
+now consider how you would do this in
+
+1515
+00:51:51,520 --> 00:51:52,559
+old c
+
+1516
+00:51:52,559 --> 00:51:54,319
+if you were to just google how to do
+
+1517
+00:51:54,319 --> 00:51:56,000
+this in c you might probably stumble
+
+1518
+00:51:56,000 --> 00:51:58,000
+over a stack overflow post describing
+
+1519
+00:51:58,000 --> 00:51:59,920
+something that looks kind of like this
+
+1520
+00:51:59,920 --> 00:52:01,920
+so this we also have a date and we have
+
+1521
+00:52:01,920 --> 00:52:03,680
+our year or month and day
+
+1522
+00:52:03,680 --> 00:52:05,839
+and we're using the stir doc function
+
+1523
+00:52:05,839 --> 00:52:07,280
+and you know you might still look at
+
+1524
+00:52:07,280 --> 00:52:09,440
+this and say well it's not that bad
+
+1525
+00:52:09,440 --> 00:52:12,319
+but it is actually once you start
+
+1526
+00:52:12,319 --> 00:52:14,960
+looking into the gory details of this
+
+1527
+00:52:14,960 --> 00:52:18,079
+so first off notice how this
+
+1528
+00:52:18,079 --> 00:52:20,800
+stir talk function returns a char star
+
+1529
+00:52:20,800 --> 00:52:22,400
+but at the same time we can print it
+
+1530
+00:52:22,400 --> 00:52:23,680
+with printf
+
+1531
+00:52:23,680 --> 00:52:26,880
+with printf expects a
+
+1532
+00:52:26,880 --> 00:52:29,599
+null terminated string where's the null
+
+1533
+00:52:29,599 --> 00:52:30,960
+terminator
+
+1534
+00:52:30,960 --> 00:52:32,640
+and what i realized when i was writing
+
+1535
+00:52:32,640 --> 00:52:34,640
+this code because i never used stir talk
+
+1536
+00:52:34,640 --> 00:52:36,400
+so i had to look it up online
+
+1537
+00:52:36,400 --> 00:52:39,359
+is there's actually a bug in this code
+
+1538
+00:52:39,359 --> 00:52:40,559
+that date
+
+1539
+00:52:40,559 --> 00:52:43,440
+should actually be an array on the stack
+
+1540
+00:52:43,440 --> 00:52:45,359
+because what stir talk actually does
+
+1541
+00:52:45,359 --> 00:52:46,480
+behind the scenes
+
+1542
+00:52:46,480 --> 00:52:48,880
+is that it keeps the pointer to your
+
+1543
+00:52:48,880 --> 00:52:49,920
+original string
+
+1544
+00:52:49,920 --> 00:52:51,680
+so as you can see i initially passed
+
+1545
+00:52:51,680 --> 00:52:53,599
+date but then i passed no
+
+1546
+00:52:53,599 --> 00:52:56,880
+and after that what it does is that
+
+1547
+00:52:56,880 --> 00:53:00,079
+it inserts null terminators into this
+
+1548
+00:53:00,079 --> 00:53:02,480
+stream that i'm giving it
+
+1549
+00:53:02,480 --> 00:53:06,000
+and that is just a legendary level
+
+1550
+00:53:06,000 --> 00:53:09,760
+of unintuitiveness and just
+
+1551
+00:53:09,760 --> 00:53:12,800
+sort of insanity i would say
+
+1552
+00:53:12,800 --> 00:53:15,520
+uh not just that but if you were to do
+
+1553
+00:53:15,520 --> 00:53:16,240
+this
+
+1554
+00:53:16,240 --> 00:53:18,000
+for example with the not with a string
+
+1555
+00:53:18,000 --> 00:53:19,599
+that you have from somewhere else
+
+1556
+00:53:19,599 --> 00:53:21,280
+well you would have to make a copy of it
+
+1557
+00:53:21,280 --> 00:53:22,880
+so already you have to start doing
+
+1558
+00:53:22,880 --> 00:53:24,880
+useless allocation just because
+
+1559
+00:53:24,880 --> 00:53:27,200
+they are really really trying to push an
+
+1560
+00:53:27,200 --> 00:53:29,119
+all-terminator design and again
+
+1561
+00:53:29,119 --> 00:53:31,359
+in historical context this probably made
+
+1562
+00:53:31,359 --> 00:53:33,200
+sense it was probably kind of sensible
+
+1563
+00:53:33,200 --> 00:53:34,880
+at the time you know it was
+
+1564
+00:53:34,880 --> 00:53:37,599
+fun and all but nowadays this is just
+
+1565
+00:53:37,599 --> 00:53:38,800
+horrendous this is just
+
+1566
+00:53:38,800 --> 00:53:40,880
+evil you wouldn't even dream of such an
+
+1567
+00:53:40,880 --> 00:53:43,119
+api but if we look at the
+
+1568
+00:53:43,119 --> 00:53:46,319
+modern c version it's quite nice
+
+1569
+00:53:46,319 --> 00:53:48,480
+there i don't i wouldn't have a problem
+
+1570
+00:53:48,480 --> 00:53:49,920
+writing this
+
+1571
+00:53:49,920 --> 00:53:52,800
+daily at work it's very sensible and we
+
+1572
+00:53:52,800 --> 00:53:54,319
+can even make it better
+
+1573
+00:53:54,319 --> 00:53:57,359
+we can for example add overloading such
+
+1574
+00:53:57,359 --> 00:53:57,760
+that
+
+1575
+00:53:57,760 --> 00:54:00,160
+we don't have to wrap our string
+
+1576
+00:54:00,160 --> 00:54:02,160
+literals with that
+
+1577
+00:54:02,160 --> 00:54:04,000
+sister function in order to convert it
+
+1578
+00:54:04,000 --> 00:54:05,440
+to a stir object
+
+1579
+00:54:05,440 --> 00:54:06,640
+because we can just check if the
+
+1580
+00:54:06,640 --> 00:54:08,559
+parameter is a constant or star and in
+
+1581
+00:54:08,559 --> 00:54:09,680
+that case
+
+1582
+00:54:09,680 --> 00:54:12,960
+the our overload does that conversion so
+
+1583
+00:54:12,960 --> 00:54:14,800
+there we go now now the api is even
+
+1584
+00:54:14,800 --> 00:54:16,160
+nicer and this is
+
+1585
+00:54:16,160 --> 00:54:19,200
+readable it is it does no allocation it
+
+1586
+00:54:19,200 --> 00:54:19,839
+is much
+
+1587
+00:54:19,839 --> 00:54:22,559
+safer than the insanity that was stir
+
+1588
+00:54:22,559 --> 00:54:24,000
+talk with the global state
+
+1589
+00:54:24,000 --> 00:54:27,200
+and all of that yuck this is so much
+
+1590
+00:54:27,200 --> 00:54:28,160
+nicer
+
+1591
+00:54:28,160 --> 00:54:31,760
+this is what modern c is all about
+
+1592
+00:54:31,760 --> 00:54:34,400
+and if i am to show you yet another
+
+1593
+00:54:34,400 --> 00:54:36,720
+crazy awesome macro
+
+1594
+00:54:36,720 --> 00:54:38,640
+this macro again looks a bit
+
+1595
+00:54:38,640 --> 00:54:40,880
+intimidating but what it does
+
+1596
+00:54:40,880 --> 00:54:43,040
+is that it essentially wraps that
+
+1597
+00:54:43,040 --> 00:54:44,640
+behavior where we called
+
+1598
+00:54:44,640 --> 00:54:48,160
+pop first split into a for loop
+
+1599
+00:54:48,160 --> 00:54:50,240
+and if you look at the usage code that's
+
+1600
+00:54:50,240 --> 00:54:51,440
+uh down
+
+1601
+00:54:51,440 --> 00:54:53,359
+uh you can see that what i'm doing is
+
+1602
+00:54:53,359 --> 00:54:55,440
+i'm specifying the name that i want for
+
+1603
+00:54:55,440 --> 00:54:57,200
+my iterator so to speak
+
+1604
+00:54:57,200 --> 00:54:58,480
+and i give it the string and the
+
+1605
+00:54:58,480 --> 00:55:00,960
+delimiter and behind the scenes the
+
+1606
+00:55:00,960 --> 00:55:02,240
+gener
+
+1607
+00:55:02,240 --> 00:55:04,079
+it generates this for loop that
+
+1608
+00:55:04,079 --> 00:55:05,680
+essentially goes through all the string
+
+1609
+00:55:05,680 --> 00:55:06,480
+and here
+
+1610
+00:55:06,480 --> 00:55:10,079
+i am now lazily going through all of
+
+1611
+00:55:10,079 --> 00:55:11,680
+these um
+
+1612
+00:55:11,680 --> 00:55:13,599
+to all of the splits of the string
+
+1613
+00:55:13,599 --> 00:55:16,079
+instead of having to for example
+
+1614
+00:55:16,079 --> 00:55:18,480
+split it and store all the results up
+
+1615
+00:55:18,480 --> 00:55:20,000
+front in an array which is an
+
+1616
+00:55:20,000 --> 00:55:22,079
+extra allocation that i do not want to
+
+1617
+00:55:22,079 --> 00:55:24,240
+do allocations can be expensive
+
+1618
+00:55:24,240 --> 00:55:25,200
+especially
+
+1619
+00:55:25,200 --> 00:55:27,839
+if you're not using like super custom
+
+1620
+00:55:27,839 --> 00:55:29,680
+allocators everywhere so that you can
+
+1621
+00:55:29,680 --> 00:55:31,920
+hyper optimize your temporary memory
+
+1622
+00:55:31,920 --> 00:55:33,040
+allocations
+
+1623
+00:55:33,040 --> 00:55:35,599
+it is much nicer to evaluate things
+
+1624
+00:55:35,599 --> 00:55:36,400
+lazily
+
+1625
+00:55:36,400 --> 00:55:38,079
+and not have to deal with the
+
+1626
+00:55:38,079 --> 00:55:40,000
+allocations at all
+
+1627
+00:55:40,000 --> 00:55:42,319
+and this is actually interesting because
+
+1628
+00:55:42,319 --> 00:55:44,319
+the first ever optimizations when i
+
+1629
+00:55:44,319 --> 00:55:46,000
+when optimization i did when i joined
+
+1630
+00:55:46,000 --> 00:55:48,400
+creative assembly was kind of related to
+
+1631
+00:55:48,400 --> 00:55:49,200
+this
+
+1632
+00:55:49,200 --> 00:55:50,960
+what was happening is that there was
+
+1633
+00:55:50,960 --> 00:55:53,040
+this seemingly cheap function
+
+1634
+00:55:53,040 --> 00:55:55,839
+that was splitting some strings and it
+
+1635
+00:55:55,839 --> 00:55:57,920
+turned out that that function
+
+1636
+00:55:57,920 --> 00:56:00,640
+uh took quite a lot of time but it
+
+1637
+00:56:00,640 --> 00:56:02,319
+wasn't very obvious
+
+1638
+00:56:02,319 --> 00:56:04,240
+if you were to just look at it you would
+
+1639
+00:56:04,240 --> 00:56:06,559
+think it's just a blip on the radar
+
+1640
+00:56:06,559 --> 00:56:08,960
+but luckily our profiler that we use
+
+1641
+00:56:08,960 --> 00:56:10,720
+called telemetry is quite good and has
+
+1642
+00:56:10,720 --> 00:56:12,400
+this interesting feature called
+
+1643
+00:56:12,400 --> 00:56:15,760
+an accumulation zone and an accumulation
+
+1644
+00:56:15,760 --> 00:56:17,040
+zone basically
+
+1645
+00:56:17,040 --> 00:56:19,440
+allow tells us what's the cumulative
+
+1646
+00:56:19,440 --> 00:56:20,240
+cost
+
+1647
+00:56:20,240 --> 00:56:23,599
+of this um uh code over time
+
+1648
+00:56:23,599 --> 00:56:25,440
+so there i could see oh wow it's taking
+
+1649
+00:56:25,440 --> 00:56:26,720
+quite a lot of time
+
+1650
+00:56:26,720 --> 00:56:29,599
+and i looked into it what i did is that
+
+1651
+00:56:29,599 --> 00:56:30,000
+i
+
+1652
+00:56:30,000 --> 00:56:32,640
+replaced it i replaced the solution
+
+1653
+00:56:32,640 --> 00:56:33,280
+which they
+
+1654
+00:56:33,280 --> 00:56:35,599
+uh what the code was initially doing was
+
+1655
+00:56:35,599 --> 00:56:37,040
+splitting a string
+
+1656
+00:56:37,040 --> 00:56:40,000
+into multiple strings inside of an array
+
+1657
+00:56:40,000 --> 00:56:41,760
+and i replaced that with a solution that
+
+1658
+00:56:41,760 --> 00:56:43,520
+was non-allocating with just
+
+1659
+00:56:43,520 --> 00:56:46,960
+lazily evaluate um
+
+1660
+00:56:46,960 --> 00:56:49,520
+lazily split this string into string
+
+1661
+00:56:49,520 --> 00:56:50,160
+views
+
+1662
+00:56:50,160 --> 00:56:52,559
+from c plus plus 17 and that way i
+
+1663
+00:56:52,559 --> 00:56:54,400
+removed all the allocation there and it
+
+1664
+00:56:54,400 --> 00:56:56,000
+was quite a significant improvement it
+
+1665
+00:56:56,000 --> 00:56:57,520
+was like a couple of seconds from what i
+
+1666
+00:56:57,520 --> 00:56:58,400
+remember
+
+1667
+00:56:58,400 --> 00:57:02,079
+and uh this was
+
+1668
+00:57:02,079 --> 00:57:04,640
+so and this is sort of these are sort of
+
+1669
+00:57:04,640 --> 00:57:06,000
+good examples
+
+1670
+00:57:06,000 --> 00:57:07,920
+about the pitfalls that can happen with
+
+1671
+00:57:07,920 --> 00:57:10,839
+the way that we're dealing with strings
+
+1672
+00:57:10,839 --> 00:57:14,240
+so uh in other languages now
+
+1673
+00:57:14,240 --> 00:57:16,640
+they have also been noticing this in
+
+1674
+00:57:16,640 --> 00:57:18,880
+rust for example this third type that
+
+1675
+00:57:18,880 --> 00:57:20,160
+i've been using here
+
+1676
+00:57:20,160 --> 00:57:22,319
+russ just have it by it's built into the
+
+1677
+00:57:22,319 --> 00:57:24,559
+language it's not even a library feature
+
+1678
+00:57:24,559 --> 00:57:27,200
+in ziganodine for example they have
+
+1679
+00:57:27,200 --> 00:57:27,760
+built-in
+
+1680
+00:57:27,760 --> 00:57:30,480
+array view types which are also like
+
+1681
+00:57:30,480 --> 00:57:32,559
+string manipulation functions
+
+1682
+00:57:32,559 --> 00:57:34,720
+uh java and c-sharp also follow a
+
+1683
+00:57:34,720 --> 00:57:35,680
+similar model
+
+1684
+00:57:35,680 --> 00:57:37,280
+if you're using the string object in
+
+1685
+00:57:37,280 --> 00:57:39,520
+java or c-sharp those are immutable if
+
+1686
+00:57:39,520 --> 00:57:41,440
+you want to do a lot of operations where
+
+1687
+00:57:41,440 --> 00:57:43,359
+you're modifying the string or whatnot
+
+1688
+00:57:43,359 --> 00:57:44,960
+you're supposed to actually be using the
+
+1689
+00:57:44,960 --> 00:57:46,559
+string builder
+
+1690
+00:57:46,559 --> 00:57:49,440
+um luckily in c plus plus we did get
+
+1691
+00:57:49,440 --> 00:57:51,280
+some improvements regarding this
+
+1692
+00:57:51,280 --> 00:57:53,599
+granted 17 years late but still better
+
+1693
+00:57:53,599 --> 00:57:54,480
+than ever
+
+1694
+00:57:54,480 --> 00:57:56,880
+so we got stood string view which you
+
+1695
+00:57:56,880 --> 00:57:58,400
+should absolutely
+
+1696
+00:57:58,400 --> 00:58:00,799
+consider using as a replacement for
+
+1697
+00:58:00,799 --> 00:58:02,799
+constitute string graph
+
+1698
+00:58:02,799 --> 00:58:06,640
+and also in c plus plus 20 we got stood
+
+1699
+00:58:06,640 --> 00:58:07,280
+span
+
+1700
+00:58:07,280 --> 00:58:10,880
+which can work as a array view for an
+
+1701
+00:58:10,880 --> 00:58:13,200
+arbitrary type and this can replace for
+
+1702
+00:58:13,200 --> 00:58:13,760
+example
+
+1703
+00:58:13,760 --> 00:58:16,799
+using cons stood vector of whatever
+
+1704
+00:58:16,799 --> 00:58:19,760
+ref everywhere so that can avoid more
+
+1705
+00:58:19,760 --> 00:58:20,880
+allocations
+
+1706
+00:58:20,880 --> 00:58:25,359
+and also ranges ranges is um
+
+1707
+00:58:25,359 --> 00:58:28,319
+this new api in c plus 20 which allows
+
+1708
+00:58:28,319 --> 00:58:29,520
+us to build these
+
+1709
+00:58:29,520 --> 00:58:31,799
+very complex lazily evaluated
+
+1710
+00:58:31,799 --> 00:58:33,920
+non-allocating algorithms
+
+1711
+00:58:33,920 --> 00:58:36,400
+and they can again be very useful in
+
+1712
+00:58:36,400 --> 00:58:38,160
+solving these problems that we can
+
+1713
+00:58:38,160 --> 00:58:40,000
+encounter
+
+1714
+00:58:40,000 --> 00:58:42,559
+so in conclusion what i would hope is
+
+1715
+00:58:42,559 --> 00:58:44,640
+that you gain a better appreciation for
+
+1716
+00:58:44,640 --> 00:58:46,480
+what you can do even in a limited
+
+1717
+00:58:46,480 --> 00:58:47,520
+language like
+
+1718
+00:58:47,520 --> 00:58:50,559
+c uh i would encourage you to check out
+
+1719
+00:58:50,559 --> 00:58:51,839
+the latest development
+
+1720
+00:58:51,839 --> 00:58:54,400
+in c plus plus but also in other systems
+
+1721
+00:58:54,400 --> 00:58:55,599
+languages in
+
+1722
+00:58:55,599 --> 00:58:59,520
+zig in odin in rust and
+
+1723
+00:58:59,520 --> 00:59:02,000
+i would also encourage you to re-examine
+
+1724
+00:59:02,000 --> 00:59:03,920
+some of the patterns and preconceptions
+
+1725
+00:59:03,920 --> 00:59:05,040
+that you may hold
+
+1726
+00:59:05,040 --> 00:59:07,200
+because once we actually start
+
+1727
+00:59:07,200 --> 00:59:08,480
+challenging those
+
+1728
+00:59:08,480 --> 00:59:10,960
+then we can actually start improving if
+
+1729
+00:59:10,960 --> 00:59:12,079
+we just take things
+
+1730
+00:59:12,079 --> 00:59:13,839
+from things from granted if we're just
+
+1731
+00:59:13,839 --> 00:59:15,119
+going to use leap c
+
+1732
+00:59:15,119 --> 00:59:18,240
+because it's there we're going to end up
+
+1733
+00:59:18,240 --> 00:59:21,680
+having incredible load times like gta 5
+
+1734
+00:59:21,680 --> 00:59:23,839
+and we don't really want that we want to
+
+1735
+00:59:23,839 --> 00:59:26,079
+have very short load times
+
+1736
+00:59:26,079 --> 00:59:27,839
+so by challenging our current
+
+1737
+00:59:27,839 --> 00:59:29,599
+understanding and not taking things from
+
+1738
+00:59:29,599 --> 00:59:31,520
+granted we can discover new and better
+
+1739
+00:59:31,520 --> 00:59:32,960
+ways of doing things
+
+1740
+00:59:32,960 --> 00:59:35,040
+and i would also like at the end to give
+
+1741
+00:59:35,040 --> 00:59:36,240
+some shout outs
+
+1742
+00:59:36,240 --> 00:59:38,319
+because this talk was inspired by an
+
+1743
+00:59:38,319 --> 00:59:40,400
+article by andre vice vlog called
+
+1744
+00:59:40,400 --> 00:59:42,799
+modern c for c plus plus peeps which
+
+1745
+00:59:42,799 --> 00:59:44,480
+also covers a lot of the
+
+1746
+00:59:44,480 --> 00:59:46,559
+things that i've covered in this talk
+
+1747
+00:59:46,559 --> 00:59:48,400
+there i also encourage you to look into
+
+1748
+00:59:48,400 --> 00:59:49,359
+the odin
+
+1749
+00:59:49,359 --> 00:59:51,520
+zig and rust programming languages i
+
+1750
+00:59:51,520 --> 00:59:52,559
+think we're going to hear
+
+1751
+00:59:52,559 --> 00:59:54,240
+a lot more about them in the following
+
+1752
+00:59:54,240 --> 00:59:56,799
+decade and also some other languages
+
+1753
+00:59:56,799 --> 00:59:58,400
+that i would throw out there
+
+1754
+00:59:58,400 --> 01:00:00,799
+d and nim those are also very
+
+1755
+01:00:00,799 --> 01:00:01,920
+interesting
+
+1756
+01:00:01,920 --> 01:00:04,079
+and i would also give if you are
+
+1757
+01:00:04,079 --> 01:00:05,839
+interested in learning more about
+
+1758
+01:00:05,839 --> 01:00:08,400
+c and finding other people who are
+
+1759
+01:00:08,400 --> 01:00:09,440
+working with c
+
+1760
+01:00:09,440 --> 01:00:11,680
+and love it uh i would encourage you to
+
+1761
+01:00:11,680 --> 01:00:13,520
+look at handmade hero which is a great
+
+1762
+01:00:13,520 --> 01:00:14,000
+online
+
+1763
+01:00:14,000 --> 01:00:17,599
+series that where they code an entire
+
+1764
+01:00:17,599 --> 01:00:18,960
+game from scratch
+
+1765
+01:00:18,960 --> 01:00:21,680
+in c and also the handmade network which
+
+1766
+01:00:21,680 --> 01:00:23,760
+is a community of people that are really
+
+1767
+01:00:23,760 --> 01:00:25,599
+interested in low-level systems
+
+1768
+01:00:25,599 --> 01:00:26,960
+programming languages
+
+1769
+01:00:26,960 --> 01:00:28,640
+and how to improve things how to
+
+1770
+01:00:28,640 --> 01:00:30,400
+challenge our preconceptions
+
+1771
+01:00:30,400 --> 01:00:33,440
+and how to make things better yeah thank
+
+1772
+01:00:33,440 --> 01:00:33,760
+you
+
+1773
+01:00:33,760 --> 01:00:36,319
+and uh if you have any questions i will
+
+1774
+01:00:36,319 --> 01:00:38,559
+answer them now
+
+1775
+01:00:38,559 --> 01:00:42,000
+let's see i got here a comment that uh
+
+1776
+01:00:42,000 --> 01:00:44,240
+there are aggregate initialization in c
+
+1777
+01:00:44,240 --> 01:00:45,680
+plus plus 20
+
+1778
+01:00:45,680 --> 01:00:47,520
+i would say though i should have made a
+
+1779
+01:00:47,520 --> 01:00:49,760
+slide about this there are some caveats
+
+1780
+01:00:49,760 --> 01:00:51,280
+as far as i'm aware there are certain
+
+1781
+01:00:51,280 --> 01:00:53,119
+things which you cannot do
+
+1782
+01:00:53,119 --> 01:00:56,720
+in uh which you cannot do in c plus plus
+
+1783
+01:00:56,720 --> 01:00:58,720
+that you can do in c99 with their
+
+1784
+01:00:58,720 --> 01:01:00,720
+initializer so there are a couple of
+
+1785
+01:01:00,720 --> 01:01:02,480
+differences
+
+1786
+01:01:02,480 --> 01:01:04,079
+one thing from c that you would like to
+
+1787
+01:01:04,079 --> 01:01:06,799
+see in c plus plus and the reverse
+
+1788
+01:01:06,799 --> 01:01:10,079
+if i wanted a thing from c plus plus
+
+1789
+01:01:10,079 --> 01:01:12,000
+in c it would definitely have to be
+
+1790
+01:01:12,000 --> 01:01:13,920
+templates just because
+
+1791
+01:01:13,920 --> 01:01:16,400
+you know they literally make life easier
+
+1792
+01:01:16,400 --> 01:01:18,079
+we are able right now you know to do
+
+1793
+01:01:18,079 --> 01:01:20,400
+dynamic arrays and hash maps but
+
+1794
+01:01:20,400 --> 01:01:22,400
+it would be nice as long as it's not
+
+1795
+01:01:22,400 --> 01:01:23,440
+abused
+
+1796
+01:01:23,440 --> 01:01:26,400
+um also interestingly from c plus plus
+
+1797
+01:01:26,400 --> 01:01:27,599
+what i discovered
+
+1798
+01:01:27,599 --> 01:01:30,799
+is um methods
+
+1799
+01:01:30,799 --> 01:01:32,640
+so where you have the object that method
+
+1800
+01:01:32,640 --> 01:01:34,240
+notation one of the
+
+1801
+01:01:34,240 --> 01:01:37,280
+unknown advantages of that is that
+
+1802
+01:01:37,280 --> 01:01:40,000
+you don't have to sort of name space
+
+1803
+01:01:40,000 --> 01:01:40,720
+your names
+
+1804
+01:01:40,720 --> 01:01:44,000
+as much in c i often name space my
+
+1805
+01:01:44,000 --> 01:01:45,599
+function names quite a lot
+
+1806
+01:01:45,599 --> 01:01:46,880
+just because i don't want to have to
+
+1807
+01:01:46,880 --> 01:01:48,880
+deal with collisions so i would have
+
+1808
+01:01:48,880 --> 01:01:49,359
+like
+
+1809
+01:01:49,359 --> 01:01:52,160
+stir underscore buff underscore make or
+
+1810
+01:01:52,160 --> 01:01:54,640
+underscore append or underscore whatever
+
+1811
+01:01:54,640 --> 01:01:57,119
+but in a language like c plus plus you
+
+1812
+01:01:57,119 --> 01:01:59,200
+can just say meister buff that append
+
+1813
+01:01:59,200 --> 01:02:00,799
+and it's a bit nicer you know
+
+1814
+01:02:00,799 --> 01:02:04,000
+not as verbose but yeah one thing from c
+
+1815
+01:02:04,000 --> 01:02:06,640
+that i would like to see in c plus plus
+
+1816
+01:02:06,640 --> 01:02:08,160
+in terms of features
+
+1817
+01:02:08,160 --> 01:02:10,960
+well designated uh the initializers were
+
+1818
+01:02:10,960 --> 01:02:11,839
+like a big one
+
+1819
+01:02:11,839 --> 01:02:13,920
+and we sort of got that so i'm quite
+
+1820
+01:02:13,920 --> 01:02:15,039
+happy to see it
+
+1821
+01:02:15,039 --> 01:02:17,599
+though it is a bit incomplete i need to
+
+1822
+01:02:17,599 --> 01:02:19,839
+look up all the details again again
+
+1823
+01:02:19,839 --> 01:02:21,680
+sorry i should have made a
+
+1824
+01:02:21,680 --> 01:02:24,079
+slide about the differences there is a
+
+1825
+01:02:24,079 --> 01:02:25,839
+slight new ones there
+
+1826
+01:02:25,839 --> 01:02:28,960
+and um yeah what else
+
+1827
+01:02:28,960 --> 01:02:30,559
+when working in pc do you feel
+
+1828
+01:02:30,559 --> 01:02:32,880
+references and auto values are allowed
+
+1829
+01:02:32,880 --> 01:02:36,240
+or should it be kept pure uh so if you
+
+1830
+01:02:36,240 --> 01:02:36,720
+can
+
+1831
+01:02:36,720 --> 01:02:39,359
+uh clarify heal uh here a bit when you
+
+1832
+01:02:39,359 --> 01:02:40,079
+mean about
+
+1833
+01:02:40,079 --> 01:02:43,119
+references and auto values in c because
+
+1834
+01:02:43,119 --> 01:02:45,680
+you see we don't have references we only
+
+1835
+01:02:45,680 --> 01:02:47,520
+have pointers and values
+
+1836
+01:02:47,520 --> 01:02:50,559
+and auto doesn't exist in c there is an
+
+1837
+01:02:50,559 --> 01:02:52,720
+auto keyword which meant the thing a
+
+1838
+01:02:52,720 --> 01:02:54,319
+long time ago but now this
+
+1839
+01:02:54,319 --> 01:02:56,079
+isn't very useful so if you could
+
+1840
+01:02:56,079 --> 01:02:58,000
+clarify a little bit there
+
+1841
+01:02:58,000 --> 01:03:01,119
+um i would appreciate but in general in
+
+1842
+01:03:01,119 --> 01:03:01,520
+c
+
+1843
+01:03:01,520 --> 01:03:03,760
+i just pass a lot of things by values
+
+1844
+01:03:03,760 --> 01:03:05,440
+and sometimes i have to pass things by
+
+1845
+01:03:05,440 --> 01:03:06,160
+pointer and
+
+1846
+01:03:06,160 --> 01:03:08,720
+it's great it works pretty awesome and
+
+1847
+01:03:08,720 --> 01:03:10,480
+uh i've talked to a lot of people who've
+
+1848
+01:03:10,480 --> 01:03:11,680
+also been trying c
+
+1849
+01:03:11,680 --> 01:03:14,720
+and it's quite interesting how
+
+1850
+01:03:14,720 --> 01:03:17,039
+it acts like a palette cleanser this is
+
+1851
+01:03:17,039 --> 01:03:18,480
+what i would talk about see
+
+1852
+01:03:18,480 --> 01:03:20,319
+if you want to try seeing like your free
+
+1853
+01:03:20,319 --> 01:03:21,920
+time uh it will
+
+1854
+01:03:21,920 --> 01:03:23,920
+act as a palette cleanser if you're
+
+1855
+01:03:23,920 --> 01:03:26,240
+coming from the c plus plus world where
+
+1856
+01:03:26,240 --> 01:03:29,119
+we have all our crazy features and tons
+
+1857
+01:03:29,119 --> 01:03:30,160
+of
+
+1858
+01:03:30,160 --> 01:03:33,119
+new compiler improvements and yes i mean
+
+1859
+01:03:33,119 --> 01:03:34,640
+when working with the c plus plus
+
+1860
+01:03:34,640 --> 01:03:35,440
+compiler
+
+1861
+01:03:35,440 --> 01:03:37,280
+to compile sequel this is okay to borrow
+
+1862
+01:03:37,280 --> 01:03:38,880
+those c plus plus features in a c
+
+1863
+01:03:38,880 --> 01:03:39,599
+environment
+
+1864
+01:03:39,599 --> 01:03:41,200
+so there are people who do that there
+
+1865
+01:03:41,200 --> 01:03:42,839
+are people who use
+
+1866
+01:03:42,839 --> 01:03:46,000
+restricted set of c plus plus
+
+1867
+01:03:46,000 --> 01:03:48,240
+there are articles such as orthodox c
+
+1868
+01:03:48,240 --> 01:03:49,440
+plus plus which
+
+1869
+01:03:49,440 --> 01:03:52,319
+talks about essentially a minimal subset
+
+1870
+01:03:52,319 --> 01:03:54,640
+of c plus plus that they deem to not be
+
+1871
+01:03:54,640 --> 01:03:56,160
+overly complex
+
+1872
+01:03:56,160 --> 01:03:58,799
+uh in handmade hero i did say they are
+
+1873
+01:03:58,799 --> 01:03:59,599
+using seed
+
+1874
+01:03:59,599 --> 01:04:01,119
+it's technically not true they're using
+
+1875
+01:04:01,119 --> 01:04:02,640
+c plus plus but
+
+1876
+01:04:02,640 --> 01:04:04,480
+they're using very few features from c
+
+1877
+01:04:04,480 --> 01:04:08,400
+plus plus they are using um
+
+1878
+01:04:08,400 --> 01:04:11,440
+uh they're using for example overloading
+
+1879
+01:04:11,440 --> 01:04:14,880
+because they weren't c11 didn't um c11
+
+1880
+01:04:14,880 --> 01:04:17,039
+didn't have support in msvc at the time
+
+1881
+01:04:17,039 --> 01:04:18,400
+when they started so
+
+1882
+01:04:18,400 --> 01:04:20,079
+because they wanted overloading they
+
+1883
+01:04:20,079 --> 01:04:21,599
+decided to use c
+
+1884
+01:04:21,599 --> 01:04:23,359
+plus plus and you know there are a
+
+1885
+01:04:23,359 --> 01:04:25,119
+couple other niceties you don't have to
+
+1886
+01:04:25,119 --> 01:04:27,280
+type if your structs for example
+
+1887
+01:04:27,280 --> 01:04:30,079
+oh the restrict keyword thanks demetrius
+
+1888
+01:04:30,079 --> 01:04:31,039
+for reminding me
+
+1889
+01:04:31,039 --> 01:04:33,039
+the restrict keyword is another very
+
+1890
+01:04:33,039 --> 01:04:34,480
+cool thing from c
+
+1891
+01:04:34,480 --> 01:04:36,640
+though if you work with a lot of values
+
+1892
+01:04:36,640 --> 01:04:38,160
+you actually don't need to
+
+1893
+01:04:38,160 --> 01:04:40,160
+use it that much in c maybe on some very
+
+1894
+01:04:40,160 --> 01:04:41,839
+low level functions sometimes
+
+1895
+01:04:41,839 --> 01:04:44,720
+it can improve your performance but uh
+
+1896
+01:04:44,720 --> 01:04:45,119
+in c
+
+1897
+01:04:45,119 --> 01:04:46,960
+plus plus it would be it'd probably be
+
+1898
+01:04:46,960 --> 01:04:48,720
+very nice if they added it
+
+1899
+01:04:48,720 --> 01:04:51,200
+but uh i imagine um i know there's quite
+
+1900
+01:04:51,200 --> 01:04:52,799
+a lot of debate about that
+
+1901
+01:04:52,799 --> 01:04:56,000
+in c plus plus but you know even in c
+
+1902
+01:04:56,000 --> 01:04:57,280
+you don't have to use it that much if
+
+1903
+01:04:57,280 --> 01:04:59,200
+you just pass things by values
+
+1904
+01:04:59,200 --> 01:05:02,240
+especially in math uh code like
+
+1905
+01:05:02,240 --> 01:05:04,319
+in the past you probably using restrict
+
+1906
+01:05:04,319 --> 01:05:05,680
+there because you're passing everything
+
+1907
+01:05:05,680 --> 01:05:07,200
+as pointers was helpful
+
+1908
+01:05:07,200 --> 01:05:08,880
+but nowadays you just pass everything by
+
+1909
+01:05:08,880 --> 01:05:10,480
+value and it's fine you don't have to
+
+1910
+01:05:10,480 --> 01:05:13,119
+care about that
+
+1911
+01:05:14,799 --> 01:05:17,440
+yep any other questions or are we
+
+1912
+01:05:17,440 --> 01:05:18,559
+running out of time
+
+1913
+01:05:18,559 --> 01:05:22,000
+or i'm not exactly sure how i'm supposed
+
+1914
+01:05:22,000 --> 01:05:23,760
+to and when i'm supposed to end
+
+1915
+01:05:23,760 --> 01:05:25,280
+everything here but
+
+1916
+01:05:25,280 --> 01:05:27,760
+yeah if if no one else has any questions
+
+1917
+01:05:27,760 --> 01:05:29,359
+i would like to thank you all for coming
+
+1918
+01:05:29,359 --> 01:05:30,160
+to my
+
+1919
+01:05:30,160 --> 01:05:32,559
+talk i hope you enjoyed it and uh i hope
+
+1920
+01:05:32,559 --> 01:05:34,559
+you have a great day and
+
+1921
+01:05:34,559 --> 01:05:51,839
+i guess we can end here thanks
+
+1922
+01:05:57,920 --> 01:06:00,000
+you
