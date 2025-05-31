@@ -1,0 +1,1511 @@
+1
+00:00:00,240 --> 00:00:02,720
+what's going on guys my name is hussein
+
+2
+00:00:02,720 --> 00:00:03,040
+and
+
+3
+00:00:03,040 --> 00:00:05,839
+in this video i want to discuss uh the
+
+4
+00:00:05,839 --> 00:00:07,440
+idea of working with a
+
+5
+00:00:07,440 --> 00:00:10,400
+billion row tables in general and this
+
+6
+00:00:10,400 --> 00:00:11,200
+is a
+
+7
+00:00:11,200 --> 00:00:14,000
+very very interesting point because as
+
+8
+00:00:14,000 --> 00:00:15,040
+you design
+
+9
+00:00:15,040 --> 00:00:18,080
+a system it will force you
+
+10
+00:00:18,080 --> 00:00:21,279
+to ask a question your table design your
+
+11
+00:00:21,279 --> 00:00:22,880
+document design whatever
+
+12
+00:00:22,880 --> 00:00:27,439
+flavor of a database you use how
+
+13
+00:00:27,439 --> 00:00:30,800
+do you anticipate this table to grow in
+
+14
+00:00:30,800 --> 00:00:31,760
+the future
+
+15
+00:00:31,760 --> 00:00:34,320
+after one three four years do you
+
+16
+00:00:34,320 --> 00:00:35,360
+anticipate these
+
+17
+00:00:35,360 --> 00:00:37,280
+tables to grow so large they're gonna
+
+18
+00:00:37,280 --> 00:00:38,719
+reach the billion
+
+19
+00:00:38,719 --> 00:00:41,040
+uh level so in this video i wanna kind
+
+20
+00:00:41,040 --> 00:00:41,760
+of discuss
+
+21
+00:00:41,760 --> 00:00:44,879
+how do we work with such
+
+22
+00:00:44,879 --> 00:00:48,239
+huge volume of data right because
+
+23
+00:00:48,239 --> 00:00:50,239
+there are many ways of tackling this
+
+24
+00:00:50,239 --> 00:00:51,600
+problem and i want to just
+
+25
+00:00:51,600 --> 00:00:53,840
+discuss some of them i have three
+
+26
+00:00:53,840 --> 00:00:55,760
+concepts here to discuss
+
+27
+00:00:55,760 --> 00:00:57,760
+obviously guys if i missed anything let
+
+28
+00:00:57,760 --> 00:00:59,280
+me know in the comment section
+
+29
+00:00:59,280 --> 00:01:02,399
+below before we jump into the video guys
+
+30
+00:01:02,399 --> 00:01:05,600
+this video was basically inspired
+
+31
+00:01:05,600 --> 00:01:08,400
+from my comment section specifically
+
+32
+00:01:08,400 --> 00:01:08,799
+with
+
+33
+00:01:08,799 --> 00:01:11,840
+vinnie he's a great database engineer
+
+34
+00:01:11,840 --> 00:01:13,439
+and he always finds
+
+35
+00:01:13,439 --> 00:01:16,320
+mistakes and things that i say wrong and
+
+36
+00:01:16,320 --> 00:01:16,560
+then
+
+37
+00:01:16,560 --> 00:01:19,200
+obviously has a great feedback in
+
+38
+00:01:19,200 --> 00:01:19,680
+general
+
+39
+00:01:19,680 --> 00:01:22,000
+on my videos so i like this is just a
+
+40
+00:01:22,000 --> 00:01:23,520
+shout out for him
+
+41
+00:01:23,520 --> 00:01:26,560
+so it was spawn as a discussion on my
+
+42
+00:01:26,560 --> 00:01:28,880
+twitter system design video when i came
+
+43
+00:01:28,880 --> 00:01:31,680
+up with with this arbitrary design
+
+44
+00:01:31,680 --> 00:01:33,040
+for the fellow feature which i'm going
+
+45
+00:01:33,040 --> 00:01:34,560
+to reference the video right here go
+
+46
+00:01:34,560 --> 00:01:36,479
+check it out
+
+47
+00:01:36,479 --> 00:01:39,840
+and so as a result
+
+48
+00:01:39,840 --> 00:01:43,280
+that design um
+
+49
+00:01:43,280 --> 00:01:47,840
+generated a table which is
+
+50
+00:01:47,920 --> 00:01:50,880
+very very huge right so what i basically
+
+51
+00:01:50,880 --> 00:01:51,759
+did is
+
+52
+00:01:51,759 --> 00:01:54,079
+i have this following feature right so i
+
+53
+00:01:54,079 --> 00:01:55,200
+have this person
+
+54
+00:01:55,200 --> 00:01:58,479
+following this person so i put the whole
+
+55
+00:01:58,479 --> 00:01:59,680
+thing in one table
+
+56
+00:01:59,680 --> 00:02:02,880
+and had added two rows with their ids so
+
+57
+00:02:02,880 --> 00:02:04,479
+this person following this table and and
+
+58
+00:02:04,479 --> 00:02:06,000
+i said in the video this
+
+59
+00:02:06,000 --> 00:02:08,479
+is going to be a huge table so what do
+
+60
+00:02:08,479 --> 00:02:09,520
+we do i'm
+
+61
+00:02:09,520 --> 00:02:12,480
+we had a discussion back and forth of uh
+
+62
+00:02:12,480 --> 00:02:14,000
+what do we do with these
+
+63
+00:02:14,000 --> 00:02:16,080
+kind of situation which inspired me to
+
+64
+00:02:16,080 --> 00:02:18,400
+actually make a video to discuss
+
+65
+00:02:18,400 --> 00:02:21,120
+what do we do what do people do today if
+
+66
+00:02:21,120 --> 00:02:23,040
+you have a large table
+
+67
+00:02:23,040 --> 00:02:26,560
+how about we discuss it so i have three
+
+68
+00:02:26,560 --> 00:02:29,120
+basically concepts the first one is
+
+69
+00:02:29,120 --> 00:02:30,879
+brute forcing your way
+
+70
+00:02:30,879 --> 00:02:34,640
+to to process the table or work with the
+
+71
+00:02:34,640 --> 00:02:35,519
+table so
+
+72
+00:02:35,519 --> 00:02:39,280
+if you're trying to find a row
+
+73
+00:02:39,280 --> 00:02:42,959
+inside this table right what you can do
+
+74
+00:02:42,959 --> 00:02:44,879
+without the concept of indexing without
+
+75
+00:02:44,879 --> 00:02:46,800
+exposure of anything
+
+76
+00:02:46,800 --> 00:02:50,000
+brute force your way which is do
+
+77
+00:02:50,000 --> 00:02:52,319
+multi-threading do multi-processing and
+
+78
+00:02:52,319 --> 00:02:54,480
+chunk the table into multiple
+
+79
+00:02:54,480 --> 00:02:57,519
+uh segments and search
+
+80
+00:02:57,519 --> 00:03:02,239
+in parallel right that's how basically
+
+81
+00:03:02,239 --> 00:03:05,040
+big data essentially and canon hadoop
+
+82
+00:03:05,040 --> 00:03:06,560
+works right so it's like
+
+83
+00:03:06,560 --> 00:03:09,920
+map and reduce the subset of the table
+
+84
+00:03:09,920 --> 00:03:12,000
+into smaller concepts so you can
+
+85
+00:03:12,000 --> 00:03:14,319
+run in parallel and brute force your way
+
+86
+00:03:14,319 --> 00:03:15,760
+and and find
+
+87
+00:03:15,760 --> 00:03:18,159
+what you're looking for what and try to
+
+88
+00:03:18,159 --> 00:03:20,239
+do the process yourself right so that's
+
+89
+00:03:20,239 --> 00:03:20,959
+the idea
+
+90
+00:03:20,959 --> 00:03:24,000
+can i break this table in two minutes
+
+91
+00:03:24,000 --> 00:03:26,000
+hundreds of pieces and search these
+
+92
+00:03:26,000 --> 00:03:27,440
+spaces in parallel
+
+93
+00:03:27,440 --> 00:03:30,959
+concurrently throwing this problem on on
+
+94
+00:03:30,959 --> 00:03:35,200
+100 machine cluster that will work
+
+95
+00:03:35,200 --> 00:03:37,040
+sometimes that's why i want to discuss
+
+96
+00:03:37,040 --> 00:03:39,360
+the second point which is
+
+97
+00:03:39,360 --> 00:03:43,519
+can i avoid
+
+98
+00:03:43,519 --> 00:03:46,560
+processing the entire table can i avoid
+
+99
+00:03:46,560 --> 00:03:48,640
+processing the entire table
+
+100
+00:03:48,640 --> 00:03:52,000
+and instead process subset of this table
+
+101
+00:03:52,000 --> 00:03:55,439
+only how do i do that the
+
+102
+00:03:55,439 --> 00:03:58,879
+best best approach is use indexing right
+
+103
+00:03:58,879 --> 00:04:01,760
+because that's what we do if we index a
+
+104
+00:04:01,760 --> 00:04:02,720
+column
+
+105
+00:04:02,720 --> 00:04:06,319
+on a table then you essentially create a
+
+106
+00:04:06,319 --> 00:04:07,519
+structure
+
+107
+00:04:07,519 --> 00:04:10,879
+on the disk that will
+
+108
+00:04:10,879 --> 00:04:14,239
+basically it's a b3 or lsm3 that will
+
+109
+00:04:14,239 --> 00:04:15,519
+help you
+
+110
+00:04:15,519 --> 00:04:17,680
+reduce the subset on what you're
+
+111
+00:04:17,680 --> 00:04:18,959
+searching so
+
+112
+00:04:18,959 --> 00:04:21,440
+instead of searching the entire table
+
+113
+00:04:21,440 --> 00:04:22,560
+for what you want
+
+114
+00:04:22,560 --> 00:04:26,479
+right you search only a small subset
+
+115
+00:04:26,479 --> 00:04:28,720
+which is the index and that
+
+116
+00:04:28,720 --> 00:04:31,919
+even it's its own it's a scan
+
+117
+00:04:31,919 --> 00:04:35,199
+to find what you want and then you by
+
+118
+00:04:35,199 --> 00:04:38,080
+finding that you you kind of narrow what
+
+119
+00:04:38,080 --> 00:04:38,639
+you
+
+120
+00:04:38,639 --> 00:04:41,280
+were looking for it's like a binder and
+
+121
+00:04:41,280 --> 00:04:43,199
+then in the secretary's office right
+
+122
+00:04:43,199 --> 00:04:44,160
+where you have
+
+123
+00:04:44,160 --> 00:04:46,320
+okay there is the book and there is the
+
+124
+00:04:46,320 --> 00:04:47,199
+letter a
+
+125
+00:04:47,199 --> 00:04:49,440
+and any contract that starts with a is
+
+126
+00:04:49,440 --> 00:04:51,360
+is this any kind of that start with b
+
+127
+00:04:51,360 --> 00:04:52,720
+is this and then connect that start with
+
+128
+00:04:52,720 --> 00:04:54,720
+c is this so you see it in color coded
+
+129
+00:04:54,720 --> 00:04:55,680
+right so if you
+
+130
+00:04:55,680 --> 00:04:58,560
+if your contract is i don't know uh
+
+131
+00:04:58,560 --> 00:05:00,560
+companies called zebra so you only
+
+132
+00:05:00,560 --> 00:05:02,240
+immediately go to the z
+
+133
+00:05:02,240 --> 00:05:03,919
+color and then you start searching right
+
+134
+00:05:03,919 --> 00:05:06,000
+so you minimize
+
+135
+00:05:06,000 --> 00:05:09,280
+what you're searching for however that's
+
+136
+00:05:09,280 --> 00:05:12,800
+indexing so let's search with a smaller
+
+137
+00:05:12,800 --> 00:05:13,360
+set
+
+138
+00:05:13,360 --> 00:05:15,120
+right so instead of having the whole
+
+139
+00:05:15,120 --> 00:05:17,280
+table let's reduce the set
+
+140
+00:05:17,280 --> 00:05:18,880
+right so instead of working with a
+
+141
+00:05:18,880 --> 00:05:20,800
+billion rows maybe we're working with
+
+142
+00:05:20,800 --> 00:05:22,960
+few millions in this case right
+
+143
+00:05:22,960 --> 00:05:26,720
+can i even go and reduce that set
+
+144
+00:05:26,720 --> 00:05:30,880
+even more that's where database people
+
+145
+00:05:30,880 --> 00:05:34,000
+do tricks like partitioning so
+
+146
+00:05:34,000 --> 00:05:35,120
+partitioning is
+
+147
+00:05:35,120 --> 00:05:38,160
+on disk by this huge table
+
+148
+00:05:38,160 --> 00:05:41,600
+is now broken into
+
+149
+00:05:41,600 --> 00:05:43,360
+and i'm talking about here uh
+
+150
+00:05:43,360 --> 00:05:45,360
+essentially horizontal partitioning not
+
+151
+00:05:45,360 --> 00:05:46,720
+vertical partitioning right
+
+152
+00:05:46,720 --> 00:05:48,560
+so horizontal partitioning means like
+
+153
+00:05:48,560 --> 00:05:50,639
+slice the table in half
+
+154
+00:05:50,639 --> 00:05:53,600
+almost like in the middle and then you
+
+155
+00:05:53,600 --> 00:05:54,400
+say okay
+
+156
+00:05:54,400 --> 00:05:58,479
+rose from this to this is is
+
+157
+00:05:58,479 --> 00:06:01,039
+on this location on disk right and then
+
+158
+00:06:01,039 --> 00:06:02,000
+rows from
+
+159
+00:06:02,000 --> 00:06:04,080
+this range to this range and then this
+
+160
+00:06:04,080 --> 00:06:06,080
+location is different than indexing so
+
+161
+00:06:06,080 --> 00:06:07,120
+the whole thing is
+
+162
+00:06:07,120 --> 00:06:10,160
+still indexed but we're literally
+
+163
+00:06:10,160 --> 00:06:13,360
+partitioning in the table into multiple
+
+164
+00:06:13,360 --> 00:06:14,000
+parts
+
+165
+00:06:14,000 --> 00:06:16,720
+so now
+
+166
+00:06:17,280 --> 00:06:19,680
+how do i know which partition to search
+
+167
+00:06:19,680 --> 00:06:20,319
+for
+
+168
+00:06:20,319 --> 00:06:23,840
+you need another concept
+
+169
+00:06:23,840 --> 00:06:26,160
+that tells you which partition to hit
+
+170
+00:06:26,160 --> 00:06:28,000
+and if you're lucky you might search one
+
+171
+00:06:28,000 --> 00:06:29,199
+partition only
+
+172
+00:06:29,199 --> 00:06:31,360
+or couple and this is called the
+
+173
+00:06:31,360 --> 00:06:33,680
+partition key so you always partition on
+
+174
+00:06:33,680 --> 00:06:34,319
+a key
+
+175
+00:06:34,319 --> 00:06:36,800
+very similar to indexing except the
+
+176
+00:06:36,800 --> 00:06:38,479
+indexing work on the whole table
+
+177
+00:06:38,479 --> 00:06:41,919
+partitioning works also on the whole
+
+178
+00:06:41,919 --> 00:06:42,639
+table but
+
+179
+00:06:42,639 --> 00:06:45,600
+but it will partitioning will break down
+
+180
+00:06:45,600 --> 00:06:46,560
+the table into
+
+181
+00:06:46,560 --> 00:06:49,680
+smaller smaller pieces and now you can
+
+182
+00:06:49,680 --> 00:06:50,240
+you can
+
+183
+00:06:50,240 --> 00:06:52,720
+you will have different indexes per
+
+184
+00:06:52,720 --> 00:06:53,759
+partition
+
+185
+00:06:53,759 --> 00:06:56,319
+right and usually the database take care
+
+186
+00:06:56,319 --> 00:06:56,880
+of
+
+187
+00:06:56,880 --> 00:06:59,759
+my god what the was that usually
+
+188
+00:06:59,759 --> 00:07:01,199
+the database take care of
+
+189
+00:07:01,199 --> 00:07:03,599
+all that stuff for you so it's almost
+
+190
+00:07:03,599 --> 00:07:05,440
+transparent working with indexes
+
+191
+00:07:05,440 --> 00:07:07,599
+was working with what partition is
+
+192
+00:07:07,599 --> 00:07:08,560
+transparent
+
+193
+00:07:08,560 --> 00:07:11,280
+from you as a client who queries this
+
+194
+00:07:11,280 --> 00:07:11,759
+table
+
+195
+00:07:11,759 --> 00:07:14,880
+so it's incredibly fast right so if you
+
+196
+00:07:14,880 --> 00:07:16,000
+know where to search
+
+197
+00:07:16,000 --> 00:07:19,120
+for you can hit the right
+
+198
+00:07:19,120 --> 00:07:22,240
+partition and only hoping that you the
+
+199
+00:07:22,240 --> 00:07:23,280
+partition that you're
+
+200
+00:07:23,280 --> 00:07:26,000
+searching for is in that and indexing
+
+201
+00:07:26,000 --> 00:07:27,039
+also make that
+
+202
+00:07:27,039 --> 00:07:30,240
+even smaller set so that's pretty cool
+
+203
+00:07:30,240 --> 00:07:30,560
+right
+
+204
+00:07:30,560 --> 00:07:32,479
+and that's still we're so we have one
+
+205
+00:07:32,479 --> 00:07:33,759
+database still
+
+206
+00:07:33,759 --> 00:07:37,360
+we have uh one machine and we
+
+207
+00:07:37,360 --> 00:07:40,080
+broken this into multiple partitions and
+
+208
+00:07:40,080 --> 00:07:42,560
+now i can search exactly what i want to
+
+209
+00:07:42,560 --> 00:07:46,240
+now you can distribute that even
+
+210
+00:07:46,240 --> 00:07:49,840
+further across multiple hosts by doing
+
+211
+00:07:49,840 --> 00:07:50,479
+sharding
+
+212
+00:07:50,479 --> 00:07:53,680
+right so so similarly to the concept of
+
+213
+00:07:53,680 --> 00:07:54,800
+partition
+
+214
+00:07:54,800 --> 00:07:57,520
+you can still have partitioning and also
+
+215
+00:07:57,520 --> 00:07:59,919
+add the idea of sharding on top of that
+
+216
+00:07:59,919 --> 00:08:02,560
+which adds a little bit of complexity to
+
+217
+00:08:02,560 --> 00:08:03,919
+your system
+
+218
+00:08:03,919 --> 00:08:07,599
+but now you put the first
+
+219
+00:08:07,599 --> 00:08:09,360
+hundred thousand customers in one
+
+220
+00:08:09,360 --> 00:08:11,360
+database and you put the second hundred
+
+221
+00:08:11,360 --> 00:08:12,800
+thousand in one database
+
+222
+00:08:12,800 --> 00:08:14,720
+and they don't talk to each other and
+
+223
+00:08:14,720 --> 00:08:16,879
+here's now the problem of transactions
+
+224
+00:08:16,879 --> 00:08:17,440
+right because
+
+225
+00:08:17,440 --> 00:08:21,120
+they are two different databases
+
+226
+00:08:21,680 --> 00:08:24,080
+you just reduce the size of the table
+
+227
+00:08:24,080 --> 00:08:25,039
+obviously but
+
+228
+00:08:25,039 --> 00:08:27,840
+now you complicated the client because
+
+229
+00:08:27,840 --> 00:08:28,960
+the client is now
+
+230
+00:08:28,960 --> 00:08:31,360
+should be aware of the shards like okay
+
+231
+00:08:31,360 --> 00:08:33,919
+i am searching for customer number 500
+
+232
+00:08:33,919 --> 00:08:35,599
+which chart should i hit oh you hit shot
+
+233
+00:08:35,599 --> 00:08:37,039
+one because that's where it is
+
+234
+00:08:37,039 --> 00:08:40,240
+right and now going down deep into that
+
+235
+00:08:40,240 --> 00:08:40,880
+shard
+
+236
+00:08:40,880 --> 00:08:43,839
+there are partitions of that table and
+
+237
+00:08:43,839 --> 00:08:45,920
+going down into each partition
+
+238
+00:08:45,920 --> 00:08:49,279
+there are indexes right or index and now
+
+239
+00:08:49,279 --> 00:08:52,880
+you just you basically narrowed the
+
+240
+00:08:52,880 --> 00:08:54,640
+billion row into
+
+241
+00:08:54,640 --> 00:08:56,959
+maybe a few thousand or few hundred
+
+242
+00:08:56,959 --> 00:08:57,680
+thousand
+
+243
+00:08:57,680 --> 00:08:59,680
+rows which is pretty good so that's the
+
+244
+00:08:59,680 --> 00:09:01,120
+idea of what we do
+
+245
+00:09:01,120 --> 00:09:04,320
+right shard partition and then
+
+246
+00:09:04,320 --> 00:09:06,240
+index and then find the row exactly what
+
+247
+00:09:06,240 --> 00:09:08,000
+we're looking for so that's the idea
+
+248
+00:09:08,000 --> 00:09:10,959
+of of limiting what we want to work with
+
+249
+00:09:10,959 --> 00:09:12,399
+and the final
+
+250
+00:09:12,399 --> 00:09:15,920
+thing is and and as i
+
+251
+00:09:15,920 --> 00:09:18,560
+started thinking about it's like okay
+
+252
+00:09:18,560 --> 00:09:20,000
+maybe we can avoid
+
+253
+00:09:20,000 --> 00:09:23,120
+all this together why do you
+
+254
+00:09:23,120 --> 00:09:26,320
+have a billion raw table to begin with
+
+255
+00:09:26,320 --> 00:09:28,320
+so that's on the database designer which
+
+256
+00:09:28,320 --> 00:09:30,560
+was me in that case right so
+
+257
+00:09:30,560 --> 00:09:32,800
+okay maybe it's not a good idea to have
+
+258
+00:09:32,800 --> 00:09:34,080
+a table
+
+259
+00:09:34,080 --> 00:09:37,120
+so large can we solve this
+
+260
+00:09:37,120 --> 00:09:40,560
+problem so that i don't need
+
+261
+00:09:40,560 --> 00:09:44,080
+to have a billion row table and in case
+
+262
+00:09:44,080 --> 00:09:44,480
+of the
+
+263
+00:09:44,480 --> 00:09:47,440
+of the of the twitter following example
+
+264
+00:09:47,440 --> 00:09:49,279
+we might actually be able to
+
+265
+00:09:49,279 --> 00:09:51,839
+i still didn't complete the thought yet
+
+266
+00:09:51,839 --> 00:09:54,399
+but if you have like a profile table
+
+267
+00:09:54,399 --> 00:09:56,399
+okay okay this is my id this is my name
+
+268
+00:09:56,399 --> 00:09:58,240
+this is my picture
+
+269
+00:09:58,240 --> 00:10:01,440
+we can add a field called
+
+270
+00:10:01,440 --> 00:10:05,920
+followers count it's an integer
+
+271
+00:10:05,920 --> 00:10:08,320
+we'll come to that now there is another
+
+272
+00:10:08,320 --> 00:10:09,680
+field
+
+273
+00:10:09,680 --> 00:10:11,680
+now most relational databases support
+
+274
+00:10:11,680 --> 00:10:14,640
+json you can put a json there
+
+275
+00:10:14,640 --> 00:10:18,000
+or a list field and add your
+
+276
+00:10:18,000 --> 00:10:21,360
+followers in your profile so now we
+
+277
+00:10:21,360 --> 00:10:22,240
+don't have
+
+278
+00:10:22,240 --> 00:10:24,399
+a relational table that tells you oh
+
+279
+00:10:24,399 --> 00:10:26,079
+this guy is following this guy this guy
+
+280
+00:10:26,079 --> 00:10:26,560
+that's
+
+281
+00:10:26,560 --> 00:10:29,040
+following this gal now we have one
+
+282
+00:10:29,040 --> 00:10:30,240
+profile
+
+283
+00:10:30,240 --> 00:10:32,560
+and if you want to get your followers
+
+284
+00:10:32,560 --> 00:10:34,560
+then you go to your profile and
+
+285
+00:10:34,560 --> 00:10:37,279
+fetch the row and and pull that
+
+286
+00:10:37,279 --> 00:10:38,720
+information and that's you have all the
+
+287
+00:10:38,720 --> 00:10:39,440
+profile and
+
+288
+00:10:39,440 --> 00:10:41,760
+and every time someone follows you or
+
+289
+00:10:41,760 --> 00:10:43,920
+some you follow someone
+
+290
+00:10:43,920 --> 00:10:47,680
+now the hit is on the right
+
+291
+00:10:47,680 --> 00:10:50,079
+level if i want to write hey someone
+
+292
+00:10:50,079 --> 00:10:52,160
+just followed me
+
+293
+00:10:52,160 --> 00:10:54,320
+i need to update those two columns i
+
+294
+00:10:54,320 --> 00:10:55,519
+need to update the countdown
+
+295
+00:10:55,519 --> 00:10:57,680
+to that i didn't have this problem in
+
+296
+00:10:57,680 --> 00:10:58,720
+the first design
+
+297
+00:10:58,720 --> 00:11:01,519
+but the first design wouldn't scale as
+
+298
+00:11:01,519 --> 00:11:02,959
+better as this
+
+299
+00:11:02,959 --> 00:11:06,320
+in my opinion right you can now
+
+300
+00:11:06,320 --> 00:11:08,800
+we we start worrying about the right
+
+301
+00:11:08,800 --> 00:11:10,320
+throughput but i don't want to go
+
+302
+00:11:10,320 --> 00:11:11,760
+through that stuff like we can do
+
+303
+00:11:11,760 --> 00:11:13,440
+message queues where we can okay let's
+
+304
+00:11:13,440 --> 00:11:14,079
+write it
+
+305
+00:11:14,079 --> 00:11:16,959
+asynchronously update that yeah there
+
+306
+00:11:16,959 --> 00:11:18,160
+will be a little bit delay
+
+307
+00:11:18,160 --> 00:11:20,640
+who cares it's a follower count anyway
+
+308
+00:11:20,640 --> 00:11:21,519
+we're gonna
+
+309
+00:11:21,519 --> 00:11:24,000
+pick the queue and then slowly just
+
+310
+00:11:24,000 --> 00:11:25,680
+update these things so
+
+311
+00:11:25,680 --> 00:11:27,839
+we have many ways to solve a problem so
+
+312
+00:11:27,839 --> 00:11:28,720
+instead of
+
+313
+00:11:28,720 --> 00:11:31,040
+is to summarize the whole video instead
+
+314
+00:11:31,040 --> 00:11:32,959
+of working with the whole
+
+315
+00:11:32,959 --> 00:11:36,079
+billion table row
+
+316
+00:11:36,079 --> 00:11:38,320
+try first concurrently process it
+
+317
+00:11:38,320 --> 00:11:39,519
+processing it
+
+318
+00:11:39,519 --> 00:11:41,279
+maybe i'll flip that a little bit maybe
+
+319
+00:11:41,279 --> 00:11:43,680
+try to avoid having a billion row
+
+320
+00:11:43,680 --> 00:11:46,399
+that's the first thing i i kind of said
+
+321
+00:11:46,399 --> 00:11:47,040
+it last
+
+322
+00:11:47,040 --> 00:11:49,040
+right the second one if you can't avoid
+
+323
+00:11:49,040 --> 00:11:51,200
+it then can you index it of your
+
+324
+00:11:51,200 --> 00:11:53,440
+obviously what field to index them can
+
+325
+00:11:53,440 --> 00:11:54,560
+you partition it
+
+326
+00:11:54,560 --> 00:11:57,360
+right on the same table on the same disk
+
+327
+00:11:57,360 --> 00:11:58,000
+right
+
+328
+00:11:58,000 --> 00:11:59,839
+can you partition your table so that
+
+329
+00:11:59,839 --> 00:12:02,160
+they are smaller sizes
+
+330
+00:12:02,160 --> 00:12:04,720
+and if if you can partition and you can
+
+331
+00:12:04,720 --> 00:12:06,079
+end this can you even if
+
+332
+00:12:06,079 --> 00:12:08,560
+do you really need to shard it so that
+
+333
+00:12:08,560 --> 00:12:09,519
+if it's even
+
+334
+00:12:09,519 --> 00:12:11,200
+smaller and smaller smaller pieces on
+
+335
+00:12:11,200 --> 00:12:12,560
+multiple hosts right
+
+336
+00:12:12,560 --> 00:12:15,120
+because if that host dies then that's a
+
+337
+00:12:15,120 --> 00:12:16,320
+problem right so you
+
+338
+00:12:16,320 --> 00:12:19,519
+even partition it on on
+
+339
+00:12:19,519 --> 00:12:22,720
+horizontally essentially on multiple
+
+340
+00:12:22,720 --> 00:12:25,440
+databases right shards that will it
+
+341
+00:12:25,440 --> 00:12:26,720
+create complexity which i
+
+342
+00:12:26,720 --> 00:12:28,880
+try to avoid i talked about that a
+
+343
+00:12:28,880 --> 00:12:31,200
+little bit and then finally if you can't
+
+344
+00:12:31,200 --> 00:12:34,320
+do any of that stuff just do do
+
+345
+00:12:34,320 --> 00:12:36,399
+mapreduce to just
+
+346
+00:12:36,399 --> 00:12:38,880
+run parallel processing and try to
+
+347
+00:12:38,880 --> 00:12:39,680
+process
+
+348
+00:12:39,680 --> 00:12:42,480
+run your work so that you process the
+
+349
+00:12:42,480 --> 00:12:43,760
+billion row
+
+350
+00:12:43,760 --> 00:12:47,279
+concurrently with a massive army of
+
+351
+00:12:47,279 --> 00:12:48,000
+machines
+
+352
+00:12:48,000 --> 00:12:49,920
+if possible if you're there with
+
+353
+00:12:49,920 --> 00:12:51,279
+transactional
+
+354
+00:12:51,279 --> 00:12:53,600
+then that's kind of pointless because
+
+355
+00:12:53,600 --> 00:12:55,200
+the moment you start
+
+356
+00:12:55,200 --> 00:12:58,959
+the army searching or working with your
+
+357
+00:12:58,959 --> 00:13:00,320
+huge table
+
+358
+00:13:00,320 --> 00:13:04,079
+partitioned right spliced
+
+359
+00:13:04,079 --> 00:13:07,279
+then it will go out of date the moment
+
+360
+00:13:07,279 --> 00:13:08,720
+you start because people are start
+
+361
+00:13:08,720 --> 00:13:09,600
+editing right
+
+362
+00:13:09,600 --> 00:13:11,519
+people changing all the time all right
+
+363
+00:13:11,519 --> 00:13:12,800
+guys i'm not going to make the video
+
+364
+00:13:12,800 --> 00:13:14,160
+more than that but i just wanted to
+
+365
+00:13:14,160 --> 00:13:15,360
+discuss this point
+
+366
+00:13:15,360 --> 00:13:17,760
+it is very interesting what did i miss
+
+367
+00:13:17,760 --> 00:13:20,079
+guys what do you think what other ideas
+
+368
+00:13:20,079 --> 00:13:21,120
+do you have
+
+369
+00:13:21,120 --> 00:13:23,519
+i'm gonna i love to hear them obviously
+
+370
+00:13:23,519 --> 00:13:25,200
+guys everything i say here can be
+
+371
+00:13:25,200 --> 00:13:26,720
+debated can be discussed
+
+372
+00:13:26,720 --> 00:13:29,040
+that's what is the beauty of of this
+
+373
+00:13:29,040 --> 00:13:31,040
+channel we discuss we learn from each
+
+374
+00:13:31,040 --> 00:13:32,560
+other all the time
+
+375
+00:13:32,560 --> 00:13:36,000
+and then we crawl this way thank you so
+
+376
+00:13:36,000 --> 00:13:36,320
+much
+
+377
+00:13:36,320 --> 00:13:38,399
+love you gonna see you in the next one
+
+378
+00:13:38,399 --> 00:13:41,920
+you guys stay awesome goodbye

@@ -1,0 +1,6399 @@
+1
+00:00:06,670 --> 00:00:09,070
+but I'm also going to talk about how we
+
+2
+00:00:09,070 --> 00:00:10,600
+design the algorithm which is perhaps
+
+3
+00:00:10,600 --> 00:00:12,370
+more
+
+4
+00:00:12,370 --> 00:00:14,469
+self and I should say this has work done
+
+5
+00:00:14,469 --> 00:00:16,180
+jointly with Jago Ungaro in fact this
+
+6
+00:00:16,180 --> 00:00:17,980
+formed the basis for his PhD
+
+7
+00:00:17,980 --> 00:00:19,360
+dissertation so a lot of what I'm
+
+8
+00:00:19,360 --> 00:00:20,650
+telling you about is actually work that
+
+9
+00:00:20,650 --> 00:00:22,890
+Diego has done
+
+10
+00:00:22,890 --> 00:00:25,960
+so to start off when you design a new
+
+11
+00:00:25,960 --> 00:00:27,939
+algorithm because the question is how
+
+12
+00:00:27,939 --> 00:00:29,860
+are you going to evaluate what you did
+
+13
+00:00:29,860 --> 00:00:30,970
+in that algorithm and there's some
+
+14
+00:00:30,970 --> 00:00:32,710
+obvious answers to that you know you're
+
+15
+00:00:32,710 --> 00:00:33,730
+probably going to evaluate your
+
+16
+00:00:33,730 --> 00:00:34,870
+algorithm based on whether it actually
+
+17
+00:00:34,870 --> 00:00:36,610
+does what you want it to do is it
+
+18
+00:00:36,610 --> 00:00:38,680
+correct is it efficient maybe you'll
+
+19
+00:00:38,680 --> 00:00:40,899
+evaluate it based on how concise and
+
+20
+00:00:40,899 --> 00:00:44,140
+clean the specification is but I'm going
+
+21
+00:00:44,140 --> 00:00:45,789
+to argue today that you should also
+
+22
+00:00:45,789 --> 00:00:48,219
+evaluate algorithms based on how
+
+23
+00:00:48,219 --> 00:00:50,589
+understandable they are how simple and
+
+24
+00:00:50,589 --> 00:00:52,449
+easy it is for somebody to grasp the
+
+25
+00:00:52,449 --> 00:00:54,160
+algorithm and I have to say I don't
+
+26
+00:00:54,160 --> 00:00:56,410
+think this is commonly done in academia
+
+27
+00:00:56,410 --> 00:00:58,749
+today in fact probably the opposite that
+
+28
+00:00:58,749 --> 00:01:00,010
+we think the more confusing our
+
+29
+00:01:00,010 --> 00:01:01,690
+algorithm is the more clever we must be
+
+30
+00:01:01,690 --> 00:01:03,309
+in order to create this thing if we can
+
+31
+00:01:03,309 --> 00:01:04,690
+actually make it work it it's super
+
+32
+00:01:04,690 --> 00:01:06,930
+confusing we must be really really smart
+
+33
+00:01:06,930 --> 00:01:09,700
+but algorithms need to be understandable
+
+34
+00:01:09,700 --> 00:01:11,500
+because typically it's hard to get
+
+35
+00:01:11,500 --> 00:01:13,180
+benefit from an algorithm unless it's
+
+36
+00:01:13,180 --> 00:01:15,700
+actually implemented and the process of
+
+37
+00:01:15,700 --> 00:01:17,800
+implementing an algorithm always changes
+
+38
+00:01:17,800 --> 00:01:19,690
+it it always has to get extended or
+
+39
+00:01:19,690 --> 00:01:22,540
+adapted or modified in some way to fit
+
+40
+00:01:22,540 --> 00:01:24,580
+its environment and if the people that
+
+41
+00:01:24,580 --> 00:01:25,960
+are implementing the algorithm can't
+
+42
+00:01:25,960 --> 00:01:27,940
+understand it don't have good intuitions
+
+43
+00:01:27,940 --> 00:01:29,470
+about it they're not going to be able to
+
+44
+00:01:29,470 --> 00:01:30,970
+implement it properly and won't be able
+
+45
+00:01:30,970 --> 00:01:33,040
+to achieve the benefits of the algorithm
+
+46
+00:01:33,040 --> 00:01:35,580
+and this is particularly true in
+
+47
+00:01:35,580 --> 00:01:38,350
+distributed systems where the algorithms
+
+48
+00:01:38,350 --> 00:01:40,120
+are pretty darn complicated to begin
+
+49
+00:01:40,120 --> 00:01:42,850
+with so today I'm going to talk about
+
+50
+00:01:42,850 --> 00:01:45,940
+this issue in the context of consensus
+
+51
+00:01:45,940 --> 00:01:48,250
+algorithms a consensus algorithms I
+
+52
+00:01:48,250 --> 00:01:50,470
+think are probably the most fundamental
+
+53
+00:01:50,470 --> 00:01:52,180
+important algorithms in all of
+
+54
+00:01:52,180 --> 00:01:54,610
+distributed systems they allow a
+
+55
+00:01:54,610 --> 00:01:56,890
+collection of machines to somehow
+
+56
+00:01:56,890 --> 00:01:58,810
+operate in a reasonable lockstep where
+
+57
+00:01:58,810 --> 00:02:00,910
+they all a group actually operates as if
+
+58
+00:02:00,910 --> 00:02:02,410
+it's a single machine so that we can
+
+59
+00:02:02,410 --> 00:02:04,240
+take a collection of relatively
+
+60
+00:02:04,240 --> 00:02:06,280
+unreliable machines and make them behave
+
+61
+00:02:06,280 --> 00:02:08,619
+like one super reliable machine so it
+
+62
+00:02:08,619 --> 00:02:10,209
+can continue to offer service even as
+
+63
+00:02:10,209 --> 00:02:12,040
+some of the these unreliable components
+
+64
+00:02:12,040 --> 00:02:14,590
+fail and when it comes to consensus
+
+65
+00:02:14,590 --> 00:02:16,120
+there's been one algorithm has really
+
+66
+00:02:16,120 --> 00:02:18,940
+been the gold standard for the last 25
+
+67
+00:02:18,940 --> 00:02:21,780
+or 30 years it's Paxos was developed by
+
+68
+00:02:21,780 --> 00:02:23,910
+by Leslie Lamport in the late 1980s and
+
+69
+00:02:23,910 --> 00:02:25,830
+pretty much all implementations of
+
+70
+00:02:25,830 --> 00:02:27,360
+consensus since then have been based on
+
+71
+00:02:27,360 --> 00:02:29,520
+Paxos and people learn paxos in school
+
+72
+00:02:29,520 --> 00:02:32,430
+and so on the problem with paxos is it's
+
+73
+00:02:32,430 --> 00:02:35,010
+really really hard to understand a wrap
+
+74
+00:02:35,010 --> 00:02:37,620
+your mind around then furthermore the
+
+75
+00:02:37,620 --> 00:02:39,180
+basic version of pack says that
+
+76
+00:02:39,180 --> 00:02:40,590
+everybody starts with this really only
+
+77
+00:02:40,590 --> 00:02:42,750
+solves a tiny part of the problem you
+
+78
+00:02:42,750 --> 00:02:44,100
+really need to solve if you're going to
+
+79
+00:02:44,100 --> 00:02:46,709
+use consensus algorithms and so it's
+
+80
+00:02:46,709 --> 00:02:48,540
+proven really difficult to build systems
+
+81
+00:02:48,540 --> 00:02:50,490
+based on Paxos over the last 25 years
+
+82
+00:02:50,490 --> 00:02:51,990
+many people have tried and it's been
+
+83
+00:02:51,990 --> 00:02:54,390
+very very difficult so today I'm going
+
+84
+00:02:54,390 --> 00:02:56,040
+to talk about a new consensus algorithm
+
+85
+00:02:56,040 --> 00:02:58,200
+that Diego and I designed called raft
+
+86
+00:02:58,200 --> 00:03:00,989
+and it had the unusual design goal that
+
+87
+00:03:00,989 --> 00:03:02,370
+our number one goal was
+
+88
+00:03:02,370 --> 00:03:04,260
+understandability we wanted to make an
+
+89
+00:03:04,260 --> 00:03:06,209
+algorithm that was easier to understand
+
+90
+00:03:06,209 --> 00:03:08,070
+so you could develop intuitions about it
+
+91
+00:03:08,070 --> 00:03:10,860
+easy to explain and so on and then in
+
+92
+00:03:10,860 --> 00:03:12,150
+addition we also wanted something
+
+93
+00:03:12,150 --> 00:03:13,470
+complete enough that you could really
+
+94
+00:03:13,470 --> 00:03:15,930
+use it to build real systems it covered
+
+95
+00:03:15,930 --> 00:03:17,940
+enough of the problems that it's really
+
+96
+00:03:17,940 --> 00:03:20,700
+simplified building real systems and as
+
+97
+00:03:20,700 --> 00:03:22,080
+you're going to see this resulted in a
+
+98
+00:03:22,080 --> 00:03:23,430
+very different problem decomposition
+
+99
+00:03:23,430 --> 00:03:27,030
+from what Paxos has so today what I'm
+
+100
+00:03:27,030 --> 00:03:29,130
+going to do is talk about raft but I'm
+
+101
+00:03:29,130 --> 00:03:30,840
+also going to talk about how we designed
+
+102
+00:03:30,840 --> 00:03:32,190
+for understandability what does that
+
+103
+00:03:32,190 --> 00:03:33,900
+mean and how do you actually do that and
+
+104
+00:03:33,900 --> 00:03:35,670
+how did that influence the design of the
+
+105
+00:03:35,670 --> 00:03:37,950
+of the raft algorithm and I'll talk a
+
+106
+00:03:37,950 --> 00:03:39,810
+little bit at the end about a user study
+
+107
+00:03:39,810 --> 00:03:42,000
+we did that shows that we think that
+
+108
+00:03:42,000 --> 00:03:43,739
+shows pretty compelling evidence that in
+
+109
+00:03:43,739 --> 00:03:45,420
+fact raft is more understandable in
+
+110
+00:03:45,420 --> 00:03:47,430
+Paxos and I'll also talk a little bit
+
+111
+00:03:47,430 --> 00:03:49,459
+about the adoption of raft
+
+112
+00:03:49,459 --> 00:03:52,230
+so but first some background so
+
+113
+00:03:52,230 --> 00:03:54,420
+consensus algorithms are typically used
+
+114
+00:03:54,420 --> 00:03:56,370
+in the context of what's called
+
+115
+00:03:56,370 --> 00:03:58,739
+replicated state machines now before I
+
+116
+00:03:58,739 --> 00:04:00,209
+talk about replicated state machines let
+
+117
+00:04:00,209 --> 00:04:01,650
+me step back even further and talk about
+
+118
+00:04:01,650 --> 00:04:04,110
+a state machine so when I say state
+
+119
+00:04:04,110 --> 00:04:06,019
+machine what I really mean is something
+
+120
+00:04:06,019 --> 00:04:09,810
+typically a program that responds to
+
+121
+00:04:09,810 --> 00:04:11,489
+some sort of external stimuli such as
+
+122
+00:04:11,489 --> 00:04:13,980
+commands coming from clients and it
+
+123
+00:04:13,980 --> 00:04:16,109
+manages some internal state about that
+
+124
+00:04:16,109 --> 00:04:18,359
+so this is a pretty general model of
+
+125
+00:04:18,359 --> 00:04:20,910
+computation that includes a lot of the
+
+126
+00:04:20,910 --> 00:04:22,350
+services that we use in today's
+
+127
+00:04:22,350 --> 00:04:24,270
+large-scale data center applications so
+
+128
+00:04:24,270 --> 00:04:26,370
+storage systems like memcache D or the
+
+129
+00:04:26,370 --> 00:04:27,960
+RAM cloud project I've been working on
+
+130
+00:04:27,960 --> 00:04:29,820
+these are examples of state machines the
+
+131
+00:04:29,820 --> 00:04:32,220
+name node for each DFS most of the
+
+132
+00:04:32,220 --> 00:04:34,110
+things we think of as services today you
+
+133
+00:04:34,110 --> 00:04:36,560
+can think of as a statement now the
+
+134
+00:04:36,560 --> 00:04:38,150
+question is how do we build really
+
+135
+00:04:38,150 --> 00:04:41,120
+really reliable state machines and the
+
+136
+00:04:41,120 --> 00:04:43,370
+model that seems to be most popular for
+
+137
+00:04:43,370 --> 00:04:46,280
+this is a replicated state machine the
+
+138
+00:04:46,280 --> 00:04:48,110
+idea is you take the state machine and
+
+139
+00:04:48,110 --> 00:04:49,840
+you run the same state machine on
+
+140
+00:04:49,840 --> 00:04:52,419
+several different machines and
+
+141
+00:04:52,419 --> 00:04:55,550
+the goal is that these all kind of run
+
+142
+00:04:55,550 --> 00:04:58,039
+in lockstep which means that each of the
+
+143
+00:04:58,039 --> 00:05:00,020
+three of these state machines execute
+
+144
+00:05:00,020 --> 00:05:02,090
+exactly the same set of commands that is
+
+145
+00:05:02,090 --> 00:05:04,789
+it gets the same stimuli in exactly the
+
+146
+00:05:04,789 --> 00:05:07,610
+same order and if what happens then they
+
+147
+00:05:07,610 --> 00:05:08,840
+all ought to produce exactly the same
+
+148
+00:05:08,840 --> 00:05:10,520
+results state machines I forgot to
+
+149
+00:05:10,520 --> 00:05:12,650
+mention they need to be deterministic so
+
+150
+00:05:12,650 --> 00:05:14,120
+if you have that they'll all produce the
+
+151
+00:05:14,120 --> 00:05:16,400
+same result and what we want to do is I
+
+152
+00:05:16,400 --> 00:05:18,050
+make this so reliable that it can
+
+153
+00:05:18,050 --> 00:05:19,490
+survive the failure of any of these
+
+154
+00:05:19,490 --> 00:05:22,099
+machines so the way that happens in
+
+155
+00:05:22,099 --> 00:05:24,820
+practice is to use a replicated log and
+
+156
+00:05:24,820 --> 00:05:27,470
+all of the commands for the state
+
+157
+00:05:27,470 --> 00:05:29,599
+machine get added to this replicated log
+
+158
+00:05:29,599 --> 00:05:31,460
+before they are executed by the state
+
+159
+00:05:31,460 --> 00:05:34,160
+machines so as long as we keep the logs
+
+160
+00:05:34,160 --> 00:05:36,560
+identical those state machines will
+
+161
+00:05:36,560 --> 00:05:38,240
+execute the same commands produce the
+
+162
+00:05:38,240 --> 00:05:40,370
+same results so when a new command is
+
+163
+00:05:40,370 --> 00:05:42,080
+submitted to the system so for example
+
+164
+00:05:42,080 --> 00:05:44,870
+this command sets Z the to the value
+
+165
+00:05:44,870 --> 00:05:47,510
+variable x before that machine can
+
+166
+00:05:47,510 --> 00:05:50,060
+execute it it first has to replicate it
+
+167
+00:05:50,060 --> 00:05:52,940
+into all of the logs and so it passes
+
+168
+00:05:52,940 --> 00:05:54,650
+the command off to the other machines in
+
+169
+00:05:54,650 --> 00:05:55,659
+the cluster
+
+170
+00:05:55,659 --> 00:05:58,400
+everyone adds that command to the end of
+
+171
+00:05:58,400 --> 00:06:00,139
+their logs so the command has to appear
+
+172
+00:06:00,139 --> 00:06:02,210
+at exactly the same position in all of
+
+173
+00:06:02,210 --> 00:06:05,419
+the logs and then once the command has
+
+174
+00:06:05,419 --> 00:06:07,509
+been properly replicated in the logs
+
+175
+00:06:07,509 --> 00:06:09,889
+then it can get executed by the state
+
+176
+00:06:09,889 --> 00:06:12,139
+machines and the original state machine
+
+177
+00:06:12,139 --> 00:06:13,580
+returns the answer back to the client
+
+178
+00:06:13,580 --> 00:06:16,099
+and the idea behind this if we do this
+
+179
+00:06:16,099 --> 00:06:19,310
+right then this cluster can continue
+
+180
+00:06:19,310 --> 00:06:21,590
+functioning as long as any majority of
+
+181
+00:06:21,590 --> 00:06:23,570
+the machines are up so with a two node
+
+182
+00:06:23,570 --> 00:06:24,919
+cluster as long as two out of three
+
+183
+00:06:24,919 --> 00:06:26,659
+nodes are up it can keep running and
+
+184
+00:06:26,659 --> 00:06:27,940
+provide full service
+
+185
+00:06:27,940 --> 00:06:31,550
+so consensus the consensus module is the
+
+186
+00:06:31,550 --> 00:06:34,070
+thing that's responsible for replicating
+
+187
+00:06:34,070 --> 00:06:36,740
+these commands into the replicated log
+
+188
+00:06:36,740 --> 00:06:38,360
+so that we end up with the logs
+
+189
+00:06:38,360 --> 00:06:40,580
+identical across all of the machines and
+
+190
+00:06:40,580 --> 00:06:41,570
+that's what I'm going to talk about
+
+191
+00:06:41,570 --> 00:06:42,940
+today now is how do we actually
+
+192
+00:06:42,940 --> 00:06:46,430
+implement that replicated log and if we
+
+193
+00:06:46,430 --> 00:06:48,320
+do this right again it will work fine as
+
+194
+00:06:48,320 --> 00:06:50,370
+long as we have the machines up and it
+
+195
+00:06:50,370 --> 00:06:52,470
+will survive the common failure models
+
+196
+00:06:52,470 --> 00:06:54,080
+that we see in systems today such as
+
+197
+00:06:54,080 --> 00:06:56,069
+messages that are loss of communication
+
+198
+00:06:56,069 --> 00:06:59,250
+errors machine crashes as long as the
+
+199
+00:06:59,250 --> 00:07:01,139
+machines don't turn evil the Machine
+
+200
+00:07:01,139 --> 00:07:02,789
+simply stops and crashes this will work
+
+201
+00:07:02,789 --> 00:07:05,039
+fine and it can handle machines that are
+
+202
+00:07:05,039 --> 00:07:07,349
+down and by the way I'm happy to take
+
+203
+00:07:07,349 --> 00:07:09,000
+questions along the way in the talk no
+
+204
+00:07:09,000 --> 00:07:10,349
+need to wait till the end if we start
+
+205
+00:07:10,349 --> 00:07:12,810
+running late on time I'll I'll cut
+
+206
+00:07:12,810 --> 00:07:14,099
+questions off at the end of feel free to
+
+207
+00:07:14,099 --> 00:07:17,340
+jump in with questions so before I go on
+
+208
+00:07:17,340 --> 00:07:18,810
+any questions so far about the basic
+
+209
+00:07:18,810 --> 00:07:21,560
+thing that we're trying to implement
+
+210
+00:07:21,560 --> 00:07:24,210
+all right so how do we do that well as I
+
+211
+00:07:24,210 --> 00:07:26,520
+said the the way that's been done
+
+212
+00:07:26,520 --> 00:07:29,099
+historically is to use Paxos for this
+
+213
+00:07:29,099 --> 00:07:31,889
+and Paxos as this Paxos comes in several
+
+214
+00:07:31,889 --> 00:07:34,199
+different flavors but the the most
+
+215
+00:07:34,199 --> 00:07:36,180
+commonly studied flavor is called single
+
+216
+00:07:36,180 --> 00:07:38,190
+Decree Paxos and this is a mechanism by
+
+217
+00:07:38,190 --> 00:07:41,009
+which a collection of machines can agree
+
+218
+00:07:41,009 --> 00:07:43,229
+on a single value one value over the
+
+219
+00:07:43,229 --> 00:07:44,759
+entire life of the system once and for
+
+220
+00:07:44,759 --> 00:07:47,219
+all agree on one value so there's a
+
+221
+00:07:47,219 --> 00:07:49,590
+collection of one or more machines that
+
+222
+00:07:49,590 --> 00:07:51,300
+propose values and then we have a
+
+223
+00:07:51,300 --> 00:07:52,979
+collection of other machines that will
+
+224
+00:07:52,979 --> 00:07:54,870
+determine which value is accepted and
+
+225
+00:07:54,870 --> 00:07:57,180
+the idea is we need to accept exactly
+
+226
+00:07:57,180 --> 00:08:00,270
+one of the proposed values and it works
+
+227
+00:08:00,270 --> 00:08:02,340
+in a two-phase process seems like
+
+228
+00:08:02,340 --> 00:08:04,110
+anything involving a distributive system
+
+229
+00:08:04,110 --> 00:08:07,259
+always has two phases two proposed phase
+
+230
+00:08:07,259 --> 00:08:11,099
+an accept phase so the proposers I'm not
+
+231
+00:08:11,099 --> 00:08:12,060
+going to go over the algorithm great
+
+232
+00:08:12,060 --> 00:08:13,139
+detail because I would take my whole
+
+233
+00:08:13,139 --> 00:08:15,419
+hour but the basic ideas proposes pick
+
+234
+00:08:15,419 --> 00:08:17,159
+some proposal number bigger than
+
+235
+00:08:17,159 --> 00:08:18,569
+anything they've ever seen before and
+
+236
+00:08:18,569 --> 00:08:21,060
+then they send that out to all of the
+
+237
+00:08:21,060 --> 00:08:23,610
+acceptors in the proposed phase and each
+
+238
+00:08:23,610 --> 00:08:26,400
+acceptor checks to see if if has it ever
+
+239
+00:08:26,400 --> 00:08:28,440
+seen a proposal number that's greater
+
+240
+00:08:28,440 --> 00:08:29,909
+than that before and if this is the
+
+241
+00:08:29,909 --> 00:08:31,529
+biggest value it's ever seen then it
+
+242
+00:08:31,529 --> 00:08:33,719
+responds otherwise in Paxos the acceptor
+
+243
+00:08:33,719 --> 00:08:36,690
+assembly doesn't respond if the proposer
+
+244
+00:08:36,690 --> 00:08:39,120
+gets back responses from a majority of
+
+245
+00:08:39,120 --> 00:08:41,640
+the acceptors then it goes the second
+
+246
+00:08:41,640 --> 00:08:44,070
+phase where it sends out that proposal
+
+247
+00:08:44,070 --> 00:08:46,649
+number plus value to all of the
+
+248
+00:08:46,649 --> 00:08:48,300
+acceptors that ask them to formally
+
+249
+00:08:48,300 --> 00:08:51,750
+accept that value and the value that it
+
+250
+00:08:51,750 --> 00:08:55,579
+sends out is one of two things first
+
+251
+00:08:55,579 --> 00:08:58,170
+during the accept phase if any of those
+
+252
+00:08:58,170 --> 00:09:00,329
+acceptors had already accepted a value
+
+253
+00:09:00,329 --> 00:09:03,460
+previously it returns that and
+
+254
+00:09:03,460 --> 00:09:06,740
+the proposer will pick the accepted
+
+255
+00:09:06,740 --> 00:09:08,240
+value with the highest proposal number
+
+256
+00:09:08,240 --> 00:09:09,740
+which everyone's highest it has to use
+
+257
+00:09:09,740 --> 00:09:12,050
+that one in the second phase if none of
+
+258
+00:09:12,050 --> 00:09:13,910
+the acceptors had ever seen any accepted
+
+259
+00:09:13,910 --> 00:09:15,530
+of value before then the proposer gets
+
+260
+00:09:15,530 --> 00:09:17,810
+to use its own value it sends that out
+
+261
+00:09:17,810 --> 00:09:20,270
+to the acceptors again they check the
+
+262
+00:09:20,270 --> 00:09:21,650
+proposal number to see if that's as big
+
+263
+00:09:21,650 --> 00:09:23,660
+as anything they've ever seen and if if
+
+264
+00:09:23,660 --> 00:09:25,220
+this proposal number is at least as
+
+265
+00:09:25,220 --> 00:09:27,050
+large as anything else then they accept
+
+266
+00:09:27,050 --> 00:09:30,140
+and finally if the proposer gets back a
+
+267
+00:09:30,140 --> 00:09:31,610
+majority there then that value has been
+
+268
+00:09:31,610 --> 00:09:34,070
+chosen so that's the basic Paxos
+
+269
+00:09:34,070 --> 00:09:35,900
+algorithm it's actually seems pretty
+
+270
+00:09:35,900 --> 00:09:38,210
+simple it's certainly very concise not a
+
+271
+00:09:38,210 --> 00:09:40,400
+lot to it it's been proven correct you
+
+272
+00:09:40,400 --> 00:09:42,230
+know what could possibly be wrong with
+
+273
+00:09:42,230 --> 00:09:43,600
+this
+
+274
+00:09:43,600 --> 00:09:47,030
+so what's wrong with this is that this
+
+275
+00:09:47,030 --> 00:09:48,710
+algorithm is really hard to actually
+
+276
+00:09:48,710 --> 00:09:51,650
+wrap your mind around and understand you
+
+277
+00:09:51,650 --> 00:09:54,550
+know why does this work and for example
+
+278
+00:09:54,550 --> 00:09:58,400
+if we go back up what's to keep it looks
+
+279
+00:09:58,400 --> 00:10:01,670
+like an acceptor can accept one value
+
+280
+00:10:01,670 --> 00:10:03,080
+and then later on accept a different
+
+281
+00:10:03,080 --> 00:10:05,120
+value how do we know this ever converges
+
+282
+00:10:05,120 --> 00:10:07,040
+and that we really only reach consensus
+
+283
+00:10:07,040 --> 00:10:09,380
+on a single value and why is this a
+
+284
+00:10:09,380 --> 00:10:11,000
+greater than or equal to but that's a
+
+285
+00:10:11,000 --> 00:10:12,950
+greater than if you start trying to dig
+
+286
+00:10:12,950 --> 00:10:15,830
+in and understand this it gets pretty
+
+287
+00:10:15,830 --> 00:10:17,510
+hard to actually figure out what's going
+
+288
+00:10:17,510 --> 00:10:20,210
+on and furthermore that's only the
+
+289
+00:10:20,210 --> 00:10:22,100
+beginnings of a replicated log this only
+
+290
+00:10:22,100 --> 00:10:24,050
+agrees on one value for the entire life
+
+291
+00:10:24,050 --> 00:10:26,660
+of the universe so to make a replicated
+
+292
+00:10:26,660 --> 00:10:28,400
+log you somehow have to have a bunch of
+
+293
+00:10:28,400 --> 00:10:30,080
+agreements on different values and
+
+294
+00:10:30,080 --> 00:10:32,330
+stitch them all together into a log and
+
+295
+00:10:32,330 --> 00:10:34,430
+by the way that algorithm for the
+
+296
+00:10:34,430 --> 00:10:35,540
+priests page doesn't address aliveness
+
+297
+00:10:35,540 --> 00:10:37,280
+at any point along the way somebody can
+
+298
+00:10:37,280 --> 00:10:38,750
+just stop responding so it doesn't
+
+299
+00:10:38,750 --> 00:10:40,790
+actually guarantee that we converge on a
+
+300
+00:10:40,790 --> 00:10:42,530
+value it just make sure that we if we
+
+301
+00:10:42,530 --> 00:10:45,140
+converge there's only one value and by
+
+302
+00:10:45,140 --> 00:10:46,580
+the way how do we choose the proposal
+
+303
+00:10:46,580 --> 00:10:47,900
+numbers and what about membership
+
+304
+00:10:47,900 --> 00:10:50,360
+management and so if you think that the
+
+305
+00:10:50,360 --> 00:10:52,250
+basic paxos is hard it gets really
+
+306
+00:10:52,250 --> 00:10:54,770
+complicated by the time you add all the
+
+307
+00:10:54,770 --> 00:10:56,800
+other machinery to do a replicated log
+
+308
+00:10:56,800 --> 00:10:59,900
+so let me just try a quick survey here
+
+309
+00:10:59,900 --> 00:11:02,840
+how many of you have tried to understand
+
+310
+00:11:02,840 --> 00:11:05,450
+Paxos at some point in your professional
+
+311
+00:11:05,450 --> 00:11:06,760
+career
+
+312
+00:11:06,760 --> 00:11:09,080
+okay and now those of you the tribe if
+
+313
+00:11:09,080 --> 00:11:10,520
+you found it difficult to understand
+
+314
+00:11:10,520 --> 00:11:12,190
+keep your hand up
+
+315
+00:11:12,190 --> 00:11:15,180
+okay now those of you that at the end
+
+316
+00:11:15,180 --> 00:11:16,740
+you got kung fu you figure it out you're
+
+317
+00:11:16,740 --> 00:11:18,240
+comfortable you feel like you could
+
+318
+00:11:18,240 --> 00:11:19,740
+explain it to somebody else now or
+
+319
+00:11:19,740 --> 00:11:21,780
+implement it relatively reliably if
+
+320
+00:11:21,780 --> 00:11:24,240
+that's you keep your hand up now I might
+
+321
+00:11:24,240 --> 00:11:26,540
+keep your hand up if that's you
+
+322
+00:11:26,540 --> 00:11:30,300
+yeah nobody's hands are up still it's
+
+323
+00:11:30,300 --> 00:11:34,020
+really hard so by the way there are
+
+324
+00:11:34,020 --> 00:11:35,760
+solutions to all these other problems
+
+325
+00:11:35,760 --> 00:11:37,590
+and there's also a problem with taxes
+
+326
+00:11:37,590 --> 00:11:39,720
+that the base form is more expensive
+
+327
+00:11:39,720 --> 00:11:40,710
+than it needs to be and there's a
+
+328
+00:11:40,710 --> 00:11:42,930
+solution to that also but there's no
+
+329
+00:11:42,930 --> 00:11:44,670
+agreement on any of these solutions you
+
+330
+00:11:44,670 --> 00:11:45,810
+know there's papers have been written on
+
+331
+00:11:45,810 --> 00:11:47,670
+Paxos made simple and tax laws made
+
+332
+00:11:47,670 --> 00:11:49,170
+complete and Paxos made complicated
+
+333
+00:11:49,170 --> 00:11:51,720
+taxes made practical there's no
+
+334
+00:11:51,720 --> 00:11:54,000
+agreement any of this stuff so if you
+
+335
+00:11:54,000 --> 00:11:56,910
+want to build a system with paxos the
+
+336
+00:11:56,910 --> 00:11:58,350
+ironic thing is you have to take the
+
+337
+00:11:58,350 --> 00:12:00,570
+simple algorithm and then add all this
+
+338
+00:12:00,570 --> 00:12:01,920
+additional stuff in which there's no
+
+339
+00:12:01,920 --> 00:12:03,840
+agreement and change the fundamental
+
+340
+00:12:03,840 --> 00:12:05,250
+architecture to make it more efficient
+
+341
+00:12:05,250 --> 00:12:07,170
+and at the same time you can't
+
+342
+00:12:07,170 --> 00:12:09,480
+understand how it works so what are the
+
+343
+00:12:09,480 --> 00:12:10,890
+odds anybody's actually going to be able
+
+344
+00:12:10,890 --> 00:12:12,120
+to do that successfully
+
+345
+00:12:12,120 --> 00:12:14,190
+and the answer is not very many people
+
+346
+00:12:14,190 --> 00:12:16,350
+have been able to do it successfully in
+
+347
+00:12:16,350 --> 00:12:19,860
+fact personally Paxos just drove me
+
+348
+00:12:19,860 --> 00:12:23,010
+crazy so in RAM cloud at one point we
+
+349
+00:12:23,010 --> 00:12:25,320
+decided we wanted to use consensus to
+
+350
+00:12:25,320 --> 00:12:27,120
+manage our top-level configuration
+
+351
+00:12:27,120 --> 00:12:30,500
+information for a ram quad cluster
+
+352
+00:12:30,500 --> 00:12:33,750
+then diego Ungaro sort of looking into
+
+353
+00:12:33,750 --> 00:12:34,950
+this and said what we should use Paxos
+
+354
+00:12:34,950 --> 00:12:36,210
+that's what everybody is using it's got
+
+355
+00:12:36,210 --> 00:12:39,600
+to be the best thing so I said fine but
+
+356
+00:12:39,600 --> 00:12:41,070
+you have to explain to me how Paxos
+
+357
+00:12:41,070 --> 00:12:42,330
+works because I don't yet understand how
+
+358
+00:12:42,330 --> 00:12:45,120
+Paxos works so Diego came into my office
+
+359
+00:12:45,120 --> 00:12:47,340
+and gave it his best shot one day and
+
+360
+00:12:47,340 --> 00:12:49,380
+explained it to me and I couldn't
+
+361
+00:12:49,380 --> 00:12:50,310
+understand I had a whole bunch of
+
+362
+00:12:50,310 --> 00:12:51,240
+questions he couldn't answer my
+
+363
+00:12:51,240 --> 00:12:53,460
+questions so I said okay let's try again
+
+364
+00:12:53,460 --> 00:12:56,730
+next week and so next week get back we
+
+365
+00:12:56,730 --> 00:12:58,500
+try it again still couldn't understand
+
+366
+00:12:58,500 --> 00:13:00,990
+it so then I had him write the algorithm
+
+367
+00:13:00,990 --> 00:13:02,730
+on my board and my whiteboard every day
+
+368
+00:13:02,730 --> 00:13:03,690
+I would come into my office and I would
+
+369
+00:13:03,690 --> 00:13:05,100
+look at that and stare at that and see
+
+370
+00:13:05,100 --> 00:13:07,530
+if I could make any sense of this it's
+
+371
+00:13:07,530 --> 00:13:09,030
+basically only six or eight lines of
+
+372
+00:13:09,030 --> 00:13:11,580
+code how can you not understand that and
+
+373
+00:13:11,580 --> 00:13:13,920
+I still couldn't get it I read the
+
+374
+00:13:13,920 --> 00:13:16,680
+papers I read the proof of correctness
+
+375
+00:13:16,680 --> 00:13:20,070
+of Paxos in Paxos made simple and I
+
+376
+00:13:20,070 --> 00:13:22,980
+could understand the proof enough to
+
+377
+00:13:22,980 --> 00:13:24,630
+convince myself that the algorithm
+
+378
+00:13:24,630 --> 00:13:26,130
+worked I mean I believe that it worked
+
+379
+00:13:26,130 --> 00:13:28,030
+and yet I couldn't
+
+380
+00:13:28,030 --> 00:13:30,400
+at how I still the code still made no
+
+381
+00:13:30,400 --> 00:13:32,080
+sense to me in fact I didn't actually
+
+382
+00:13:32,080 --> 00:13:35,770
+really understand paxos fully until
+
+383
+00:13:35,770 --> 00:13:38,050
+after we developed raft was finally they
+
+384
+00:13:38,050 --> 00:13:40,150
+had to basically build a new consensus
+
+385
+00:13:40,150 --> 00:13:42,450
+algorithm to figure out how paxos worked
+
+386
+00:13:42,450 --> 00:13:46,600
+so I started thinking well I think I
+
+387
+00:13:46,600 --> 00:13:49,270
+must be of at least average intelligence
+
+388
+00:13:49,270 --> 00:13:51,310
+among the computer science community and
+
+389
+00:13:51,310 --> 00:13:53,020
+so that must mean there's got to be a
+
+390
+00:13:53,020 --> 00:13:54,430
+bunch of other people this half of the
+
+391
+00:13:54,430 --> 00:13:55,510
+other computer scientists in the world
+
+392
+00:13:55,510 --> 00:13:57,280
+are probably about as confused as I am
+
+393
+00:13:57,280 --> 00:13:59,860
+about taxes is there something we can do
+
+394
+00:13:59,860 --> 00:14:01,300
+to make this better is this really the
+
+395
+00:14:01,300 --> 00:14:04,480
+best we can do so finally I decided I'm
+
+396
+00:14:04,480 --> 00:14:06,940
+just going to try and write a new
+
+397
+00:14:06,940 --> 00:14:08,620
+consensus algorithm from scratch and
+
+398
+00:14:08,620 --> 00:14:10,210
+maybe that way I'll understand it maybe
+
+399
+00:14:10,210 --> 00:14:12,190
+you know maybe Paxos is inevitably the
+
+400
+00:14:12,190 --> 00:14:13,840
+only way to do consensus and I do this
+
+401
+00:14:13,840 --> 00:14:14,860
+I'm going to find the only way I can
+
+402
+00:14:14,860 --> 00:14:16,360
+make things work is eventually to
+
+403
+00:14:16,360 --> 00:14:19,300
+recreate paxos so I started working on
+
+404
+00:14:19,300 --> 00:14:21,340
+that and came up with some ideas for
+
+405
+00:14:21,340 --> 00:14:23,170
+what's what seem much simpler and I
+
+406
+00:14:23,170 --> 00:14:24,580
+showed it to the RAM cloud students
+
+407
+00:14:24,580 --> 00:14:26,320
+turned out what I'd done at the time was
+
+408
+00:14:26,320 --> 00:14:28,180
+actually hopelessly wrong was broken in
+
+409
+00:14:28,180 --> 00:14:29,560
+a whole bunch of different ways but we
+
+410
+00:14:29,560 --> 00:14:31,360
+had the delusion at least at first that
+
+411
+00:14:31,360 --> 00:14:33,520
+we could do something simpler in Paxos
+
+412
+00:14:33,520 --> 00:14:35,260
+and that got diego interested in the
+
+413
+00:14:35,260 --> 00:14:37,900
+project and so then we spent the next
+
+414
+00:14:37,900 --> 00:14:39,660
+six months really working together
+
+415
+00:14:39,660 --> 00:14:43,120
+designing a consensus algorithm and our
+
+416
+00:14:43,120 --> 00:14:44,740
+fundamental goal was we wanted to see
+
+417
+00:14:44,740 --> 00:14:47,290
+what's the simplest most understandable
+
+418
+00:14:47,290 --> 00:14:50,340
+algorithm we can possibly develop and
+
+419
+00:14:50,340 --> 00:14:52,480
+then we had to feel what does that mean
+
+420
+00:14:52,480 --> 00:14:55,060
+to be more understandable and how do we
+
+421
+00:14:55,060 --> 00:14:56,920
+judge whether one algorithm is more
+
+422
+00:14:56,920 --> 00:14:58,420
+understandable than another and then
+
+423
+00:14:58,420 --> 00:15:01,000
+what techniques would you use to do that
+
+424
+00:15:01,000 --> 00:15:03,280
+and this is all stuff we just kind of
+
+425
+00:15:03,280 --> 00:15:05,140
+tried different things along the way and
+
+426
+00:15:05,140 --> 00:15:08,320
+figure this out as we went but the main
+
+427
+00:15:08,320 --> 00:15:11,110
+criterion we use is when choosing
+
+428
+00:15:11,110 --> 00:15:12,820
+between our two algorithms we would try
+
+429
+00:15:12,820 --> 00:15:14,230
+explaining them and we'd pick the one
+
+430
+00:15:14,230 --> 00:15:16,720
+that was simplest to explain and we
+
+431
+00:15:16,720 --> 00:15:18,160
+tried if something was hard to explain
+
+432
+00:15:18,160 --> 00:15:19,930
+then we throw that one out throw it away
+
+433
+00:15:19,930 --> 00:15:20,890
+see if we could find some other
+
+434
+00:15:20,890 --> 00:15:23,370
+algorithm that was simpler to explain
+
+435
+00:15:23,370 --> 00:15:26,110
+and then over time we started realizing
+
+436
+00:15:26,110 --> 00:15:28,240
+there were certain techniques we were
+
+437
+00:15:28,240 --> 00:15:30,400
+using that tended to make things more
+
+438
+00:15:30,400 --> 00:15:33,250
+understandable whom the first one is so
+
+439
+00:15:33,250 --> 00:15:34,450
+this is the most important thing in all
+
+440
+00:15:34,450 --> 00:15:35,650
+of computer science problem
+
+441
+00:15:35,650 --> 00:15:37,990
+decomposition we try and subdivide the
+
+442
+00:15:37,990 --> 00:15:39,970
+problem into pieces that you can
+
+443
+00:15:39,970 --> 00:15:43,029
+understand relatively don't interact too
+
+444
+00:15:43,029 --> 00:15:45,579
+much with each other and then the second
+
+445
+00:15:45,579 --> 00:15:47,589
+one was minimizing the state space you
+
+446
+00:15:47,589 --> 00:15:50,050
+can think of that as getting rid of as
+
+447
+00:15:50,050 --> 00:15:51,550
+many if statements as possible in the
+
+448
+00:15:51,550 --> 00:15:54,100
+code one way to think about it so for
+
+449
+00:15:54,100 --> 00:15:56,199
+example try and develop a single
+
+450
+00:15:56,199 --> 00:15:58,239
+mechanism that will solve multiple
+
+451
+00:15:58,239 --> 00:16:00,519
+problems so you don't have separate
+
+452
+00:16:00,519 --> 00:16:02,879
+mechanisms to learn and understand
+
+453
+00:16:02,879 --> 00:16:05,049
+eliminating special cases make
+
+454
+00:16:05,049 --> 00:16:06,610
+everything fall out of the common case
+
+455
+00:16:06,610 --> 00:16:08,230
+make the common case just do the right
+
+456
+00:16:08,230 --> 00:16:09,939
+thing so you don't have any special
+
+457
+00:16:09,939 --> 00:16:13,059
+cases or an instrument system so
+
+458
+00:16:13,059 --> 00:16:14,980
+maximizing your consistency and
+
+459
+00:16:14,980 --> 00:16:17,139
+minimizing the non determinism in the
+
+460
+00:16:17,139 --> 00:16:18,399
+system you can't completely eliminate
+
+461
+00:16:18,399 --> 00:16:21,129
+them but you can't make it perfectly
+
+462
+00:16:21,129 --> 00:16:22,569
+coherent and completely eliminate non
+
+463
+00:16:22,569 --> 00:16:24,610
+determinism but get rid of those at all
+
+464
+00:16:24,610 --> 00:16:26,799
+the stages so what I'm going to do now
+
+465
+00:16:26,799 --> 00:16:28,540
+is I'm going to describe raft for you
+
+466
+00:16:28,540 --> 00:16:30,459
+then we try and interject at various
+
+467
+00:16:30,459 --> 00:16:32,470
+points where we make decisions based on
+
+468
+00:16:32,470 --> 00:16:34,299
+understandability and how that factored
+
+469
+00:16:34,299 --> 00:16:36,819
+into the decision process and I should
+
+470
+00:16:36,819 --> 00:16:38,199
+warn you I don't want to set your
+
+471
+00:16:38,199 --> 00:16:41,110
+expectations too high you know raft is
+
+472
+00:16:41,110 --> 00:16:42,790
+still not trivial it's not like we've
+
+473
+00:16:42,790 --> 00:16:44,739
+suddenly made consensus falling over
+
+474
+00:16:44,739 --> 00:16:47,559
+simple consensus is a hard problem but
+
+475
+00:16:47,559 --> 00:16:49,209
+we believe we've actually made something
+
+476
+00:16:49,209 --> 00:16:51,220
+considerably simpler than what was there
+
+477
+00:16:51,220 --> 00:16:53,230
+before so again it's not going to be
+
+478
+00:16:53,230 --> 00:16:55,600
+can't make it totally simple but I'm
+
+479
+00:16:55,600 --> 00:16:57,069
+hoping that by the end of this talk
+
+480
+00:16:57,069 --> 00:16:58,449
+you'll understand most of the basic
+
+481
+00:16:58,449 --> 00:17:00,490
+ideas about how to be a consensus and
+
+482
+00:17:00,490 --> 00:17:03,600
+and replicated logs
+
+483
+00:17:03,600 --> 00:17:07,000
+so the first thing I said the technique
+
+484
+00:17:07,000 --> 00:17:08,139
+we use for making things simple is
+
+485
+00:17:08,139 --> 00:17:11,049
+decomposition so with Raph we decompose
+
+486
+00:17:11,049 --> 00:17:13,000
+the problem in a very different way with
+
+487
+00:17:13,000 --> 00:17:15,779
+Paxos they first did this teeny tiny
+
+488
+00:17:15,779 --> 00:17:18,189
+complete consensus that's the single
+
+489
+00:17:18,189 --> 00:17:19,990
+decree Paxos and then try to accumulate
+
+490
+00:17:19,990 --> 00:17:22,659
+a bunch of those into a log in raft we
+
+491
+00:17:22,659 --> 00:17:23,980
+took a different approach a much more
+
+492
+00:17:23,980 --> 00:17:26,559
+asymmetric approach where we first pick
+
+493
+00:17:26,559 --> 00:17:28,630
+a leader pick one of those machines at
+
+494
+00:17:28,630 --> 00:17:30,850
+any given time is in complete utter
+
+495
+00:17:30,850 --> 00:17:33,880
+dictatorial charge and then if that
+
+496
+00:17:33,880 --> 00:17:35,679
+leader crashes that we pick a new one so
+
+497
+00:17:35,679 --> 00:17:38,740
+first problem is leader election and the
+
+498
+00:17:38,740 --> 00:17:40,299
+second problem is how does the leader
+
+499
+00:17:40,299 --> 00:17:42,159
+operate during the normal behavior of
+
+500
+00:17:42,159 --> 00:17:43,840
+the system so it receives entries from
+
+501
+00:17:43,840 --> 00:17:46,210
+commands from clients app ends them to
+
+502
+00:17:46,210 --> 00:17:47,980
+its log and then pushes those entries
+
+503
+00:17:47,980 --> 00:17:50,559
+out to all the other logs so I'll talk a
+
+504
+00:17:50,559 --> 00:17:53,320
+little bit about how that works and then
+
+505
+00:17:53,320 --> 00:17:55,420
+the third problem is safety which is
+
+506
+00:17:55,420 --> 00:17:57,550
+what happens when leaders crash because
+
+507
+00:17:57,550 --> 00:17:58,480
+they could be halfway through
+
+508
+00:17:58,480 --> 00:18:00,670
+replicating an entry and then they crash
+
+509
+00:18:00,670 --> 00:18:02,440
+and so some servers have it and that
+
+510
+00:18:02,440 --> 00:18:03,790
+entry and some servers don't have that
+
+511
+00:18:03,790 --> 00:18:06,820
+and so I'll show first one simple
+
+512
+00:18:06,820 --> 00:18:08,500
+addition we made that keeps the logs
+
+513
+00:18:08,500 --> 00:18:10,540
+consistent so they if they get out of
+
+514
+00:18:10,540 --> 00:18:12,280
+whack they will get back in whack very
+
+515
+00:18:12,280 --> 00:18:14,980
+quickly and then second a little
+
+516
+00:18:14,980 --> 00:18:16,990
+modification to the election process so
+
+517
+00:18:16,990 --> 00:18:19,090
+that we only elect certain machines as
+
+518
+00:18:19,090 --> 00:18:20,830
+servers you can only be server if you
+
+519
+00:18:20,830 --> 00:18:23,260
+have a reasonably up-to-date log so I'll
+
+520
+00:18:23,260 --> 00:18:25,770
+talk about each of these
+
+521
+00:18:25,770 --> 00:18:28,300
+separately but first I want to give you
+
+522
+00:18:28,300 --> 00:18:31,750
+just a quick demo to show you how the
+
+523
+00:18:31,750 --> 00:18:34,300
+system works so this is a visualization
+
+524
+00:18:34,300 --> 00:18:36,760
+tool called raft scope that Diego built
+
+525
+00:18:36,760 --> 00:18:38,020
+it's available on the internet by the
+
+526
+00:18:38,020 --> 00:18:39,430
+way you can google it or go to the raft
+
+527
+00:18:39,430 --> 00:18:41,590
+homepage on github and see this if it's
+
+528
+00:18:41,590 --> 00:18:42,520
+great if you want to play around with
+
+529
+00:18:42,520 --> 00:18:44,890
+raft and see how it works here we have a
+
+530
+00:18:44,890 --> 00:18:47,920
+cluster with five servers and the five
+
+531
+00:18:47,920 --> 00:18:49,240
+blobs here and then we have there are
+
+532
+00:18:49,240 --> 00:18:52,320
+five logs here which start off empty
+
+533
+00:18:52,320 --> 00:18:55,630
+so the way raft works is that the
+
+534
+00:18:55,630 --> 00:18:57,460
+servers expect there to be a leader and
+
+535
+00:18:57,460 --> 00:19:00,130
+so when it first starts up everybody is
+
+536
+00:19:00,130 --> 00:19:01,510
+waiting around to hear instructions from
+
+537
+00:19:01,510 --> 00:19:03,670
+a leader there is no leader but they all
+
+538
+00:19:03,670 --> 00:19:05,170
+have timeouts and then those are those
+
+539
+00:19:05,170 --> 00:19:06,670
+little rings that are shrinking around
+
+540
+00:19:06,670 --> 00:19:09,520
+the outside and eventually one of the
+
+541
+00:19:09,520 --> 00:19:11,860
+servers will timeout and then it tries
+
+542
+00:19:11,860 --> 00:19:14,110
+to become leader and so will send out
+
+543
+00:19:14,110 --> 00:19:16,300
+requests to all of the other servers in
+
+544
+00:19:16,300 --> 00:19:17,740
+the cluster asking them if it can become
+
+545
+00:19:17,740 --> 00:19:19,930
+leader and if it gets back a response to
+
+546
+00:19:19,930 --> 00:19:22,210
+those in fact we actually had two
+
+547
+00:19:22,210 --> 00:19:23,650
+servers that timed out about almost the
+
+548
+00:19:23,650 --> 00:19:25,390
+same time one of them won the election
+
+549
+00:19:25,390 --> 00:19:27,730
+and became leader and now that's that's
+
+550
+00:19:27,730 --> 00:19:29,890
+server five and every once in a while it
+
+551
+00:19:29,890 --> 00:19:31,360
+sends out heartbeat messages to
+
+552
+00:19:31,360 --> 00:19:32,650
+everybody else so they know there's a
+
+553
+00:19:32,650 --> 00:19:34,450
+leader there and you can see when they
+
+554
+00:19:34,450 --> 00:19:36,190
+get a heartbeat message they reset all
+
+555
+00:19:36,190 --> 00:19:38,290
+of their little timeout rings again so
+
+556
+00:19:38,290 --> 00:19:40,240
+now this leader is in control of the
+
+557
+00:19:40,240 --> 00:19:42,970
+cluster now suppose a client comes in
+
+558
+00:19:42,970 --> 00:19:44,680
+and issues a command center that I'll
+
+559
+00:19:44,680 --> 00:19:46,920
+pop up a little window and
+
+560
+00:19:46,920 --> 00:19:49,990
+send a request so if this server five
+
+561
+00:19:49,990 --> 00:19:52,450
+has received a request and it's added
+
+562
+00:19:52,450 --> 00:19:54,100
+that to its log and the dotted line
+
+563
+00:19:54,100 --> 00:19:56,260
+means around this means this entry has
+
+564
+00:19:56,260 --> 00:19:58,540
+not been replicated safely enough for us
+
+565
+00:19:58,540 --> 00:20:00,490
+to actually execute it yet hasn't been
+
+566
+00:20:00,490 --> 00:20:04,000
+replicated if I resume the cluster this
+
+567
+00:20:04,000 --> 00:20:05,440
+server will send out messages to
+
+568
+00:20:05,440 --> 00:20:07,780
+replicate that entry and now you can see
+
+569
+00:20:07,780 --> 00:20:09,880
+it's on all the other clusters machines
+
+570
+00:20:09,880 --> 00:20:11,770
+on the cluster and then the lines turn
+
+571
+00:20:11,770 --> 00:20:13,630
+solid indicating the now this has been
+
+572
+00:20:13,630 --> 00:20:15,520
+replicated enough that it's safe to
+
+573
+00:20:15,520 --> 00:20:17,740
+execute in the state machine so now the
+
+574
+00:20:17,740 --> 00:20:19,750
+server can the server's can all execute
+
+575
+00:20:19,750 --> 00:20:22,180
+the command in their state machines if I
+
+576
+00:20:22,180 --> 00:20:24,280
+just another example I'll just issue a
+
+577
+00:20:24,280 --> 00:20:26,290
+bunch more requests we'll put say three
+
+578
+00:20:26,290 --> 00:20:28,080
+requests in
+
+579
+00:20:28,080 --> 00:20:31,180
+server and start and again you'll see
+
+580
+00:20:31,180 --> 00:20:33,760
+all of those requests get replicated
+
+581
+00:20:33,760 --> 00:20:34,990
+across all the machines and then
+
+582
+00:20:34,990 --> 00:20:37,180
+eventually they can be executed by the
+
+583
+00:20:37,180 --> 00:20:40,570
+state machines and then finally if we
+
+584
+00:20:40,570 --> 00:20:43,150
+crash this server so I'm just going to
+
+585
+00:20:43,150 --> 00:20:46,230
+stop this server
+
+586
+00:20:46,320 --> 00:20:48,970
+for some reason it stops responding then
+
+587
+00:20:48,970 --> 00:20:50,230
+those other servers have their little
+
+588
+00:20:50,230 --> 00:20:51,490
+timers that are going to fire and
+
+589
+00:20:51,490 --> 00:20:53,050
+eventually it looks like server two is
+
+590
+00:20:53,050 --> 00:20:55,240
+going to timeout first and when it does
+
+591
+00:20:55,240 --> 00:20:57,310
+that then it will try and become leader
+
+592
+00:20:57,310 --> 00:20:59,320
+it'll send out a request and come back
+
+593
+00:20:59,320 --> 00:21:01,030
+and then it becomes later and takes over
+
+594
+00:21:01,030 --> 00:21:03,280
+the cluster okay that's once over very
+
+595
+00:21:03,280 --> 00:21:04,660
+lightly just to give you the basic
+
+596
+00:21:04,660 --> 00:21:07,180
+flavor of what happens now I'm going to
+
+597
+00:21:07,180 --> 00:21:09,040
+go back in and talk about in more detail
+
+598
+00:21:09,040 --> 00:21:12,030
+how all this stuff works
+
+599
+00:21:16,110 --> 00:21:17,980
+okay so the first thing you need to know
+
+600
+00:21:17,980 --> 00:21:20,470
+is about server states a server can be
+
+601
+00:21:20,470 --> 00:21:22,300
+in any one of three states at any given
+
+602
+00:21:22,300 --> 00:21:23,160
+time
+
+603
+00:21:23,160 --> 00:21:25,450
+normally at any given time there will be
+
+604
+00:21:25,450 --> 00:21:28,090
+one server that's leader and everybody
+
+605
+00:21:28,090 --> 00:21:29,410
+else will be in what's called follower
+
+606
+00:21:29,410 --> 00:21:32,500
+state followers are completely passive
+
+607
+00:21:32,500 --> 00:21:34,660
+they do nothing they take no actions on
+
+608
+00:21:34,660 --> 00:21:36,880
+their own the only thing they do is that
+
+609
+00:21:36,880 --> 00:21:38,590
+they expect to hear from a leader
+
+610
+00:21:38,590 --> 00:21:41,380
+occasionally if they don't get any
+
+611
+00:21:41,380 --> 00:21:43,660
+message at all from a leader then they
+
+612
+00:21:43,660 --> 00:21:46,180
+get anxious and they become a candidate
+
+613
+00:21:46,180 --> 00:21:47,680
+that's the set in the middle state at
+
+614
+00:21:47,680 --> 00:21:49,360
+which point they try and win a lecture
+
+615
+00:21:49,360 --> 00:21:51,100
+to become the leader and if they do an
+
+616
+00:21:51,100 --> 00:21:52,510
+election then they become the leader and
+
+617
+00:21:52,510 --> 00:21:54,760
+they stay leader until various things
+
+618
+00:21:54,760 --> 00:21:56,710
+that can happen that makes them step
+
+619
+00:21:56,710 --> 00:21:58,270
+down and go back to being followers
+
+620
+00:21:58,270 --> 00:22:00,810
+again so those are the three states
+
+621
+00:22:00,810 --> 00:22:04,750
+there are only two messages to requests
+
+622
+00:22:04,750 --> 00:22:06,010
+that are used in the system we use a
+
+623
+00:22:06,010 --> 00:22:07,870
+remote procedure call mechanism so
+
+624
+00:22:07,870 --> 00:22:10,420
+request response exchanges and there's
+
+625
+00:22:10,420 --> 00:22:12,930
+only two are PCs in the raft system
+
+626
+00:22:12,930 --> 00:22:14,980
+again part of I want to minimize
+
+627
+00:22:14,980 --> 00:22:16,360
+complexity minimize the number of
+
+628
+00:22:16,360 --> 00:22:18,670
+different things there's one that's used
+
+629
+00:22:18,670 --> 00:22:20,470
+by candidates in which they ask for
+
+630
+00:22:20,470 --> 00:22:22,830
+votes to try and become leader
+
+631
+00:22:22,830 --> 00:22:25,860
+and then one used by the leader to take
+
+632
+00:22:25,860 --> 00:22:27,809
+entries from their log and replicate
+
+633
+00:22:27,809 --> 00:22:29,640
+those entries out to other machines in
+
+634
+00:22:29,640 --> 00:22:32,490
+the cluster and actually the the append
+
+635
+00:22:32,490 --> 00:22:34,529
+entries RPC is also used as a heartbeat
+
+636
+00:22:34,529 --> 00:22:35,820
+mechanism you can send it out without
+
+637
+00:22:35,820 --> 00:22:37,890
+any actual log entries in it except
+
+638
+00:22:37,890 --> 00:22:38,940
+everything but the entries and that's
+
+639
+00:22:38,940 --> 00:22:41,159
+used to serve as a heartbeat in the
+
+640
+00:22:41,159 --> 00:22:41,990
+cluster
+
+641
+00:22:41,990 --> 00:22:44,519
+so this is a server States on the the
+
+642
+00:22:44,519 --> 00:22:46,130
+two art pcs that you'll see in the
+
+643
+00:22:46,130 --> 00:22:48,230
+protocol that follows
+
+644
+00:22:48,230 --> 00:22:50,490
+now there's one other piece of
+
+645
+00:22:50,490 --> 00:22:51,899
+information I need to tell you about
+
+646
+00:22:51,899 --> 00:22:54,899
+before I start going into the the
+
+647
+00:22:54,899 --> 00:22:58,220
+specific algorithm and that's terms
+
+648
+00:22:58,220 --> 00:23:01,919
+in order to do consensus you have to
+
+649
+00:23:01,919 --> 00:23:04,230
+have a mechanism for detecting obsolete
+
+650
+00:23:04,230 --> 00:23:07,830
+information things things can become
+
+651
+00:23:07,830 --> 00:23:09,960
+obsolete that you need to ignore the
+
+652
+00:23:09,960 --> 00:23:12,240
+best example is a some one was leader
+
+653
+00:23:12,240 --> 00:23:14,010
+and for some reason they didn't respond
+
+654
+00:23:14,010 --> 00:23:15,659
+and so we elected a new leader and
+
+655
+00:23:15,659 --> 00:23:17,519
+they're no longer leader so we need to
+
+656
+00:23:17,519 --> 00:23:19,019
+detect that that's an obsolete leader
+
+657
+00:23:19,019 --> 00:23:20,880
+don't take instructions from that leader
+
+658
+00:23:20,880 --> 00:23:23,669
+anymore the mechanism for that in Raths
+
+659
+00:23:23,669 --> 00:23:26,010
+is something called a term so you could
+
+660
+00:23:26,010 --> 00:23:28,080
+think of time as being divided up into
+
+661
+00:23:28,080 --> 00:23:30,480
+these periods of time call terms they
+
+662
+00:23:30,480 --> 00:23:32,730
+have numbers that increase over time and
+
+663
+00:23:32,730 --> 00:23:36,990
+each term starts with an election for a
+
+664
+00:23:36,990 --> 00:23:38,730
+leader and then if the election was
+
+665
+00:23:38,730 --> 00:23:41,100
+successful then that leader rules for
+
+666
+00:23:41,100 --> 00:23:42,630
+that's the green period for some period
+
+667
+00:23:42,630 --> 00:23:45,000
+of time until that leader crashes or
+
+668
+00:23:45,000 --> 00:23:46,470
+something bad happens and then we start
+
+669
+00:23:46,470 --> 00:23:49,260
+the next term so most terms will have an
+
+670
+00:23:49,260 --> 00:23:51,090
+election and then a reign of the leader
+
+671
+00:23:51,090 --> 00:23:53,250
+occasionally there may be a term where
+
+672
+00:23:53,250 --> 00:23:55,139
+that we tried to elect the leader in the
+
+673
+00:23:55,139 --> 00:23:57,450
+election fail because of a split vote in
+
+674
+00:23:57,450 --> 00:23:59,700
+which case that term will end with no
+
+675
+00:23:59,700 --> 00:24:01,260
+leader and we'll go to the next term and
+
+676
+00:24:01,260 --> 00:24:03,919
+try again to get a leader
+
+677
+00:24:03,919 --> 00:24:07,049
+so I've drawn the terms in this very
+
+678
+00:24:07,049 --> 00:24:09,720
+nice clean fashion but in fact there is
+
+679
+00:24:09,720 --> 00:24:13,710
+no global view of terms every server is
+
+680
+00:24:13,710 --> 00:24:15,029
+actually going to be observing these
+
+681
+00:24:15,029 --> 00:24:17,460
+term changes at slightly different times
+
+682
+00:24:17,460 --> 00:24:20,909
+and each server keeps for itself its
+
+683
+00:24:20,909 --> 00:24:22,440
+idea of what it thinks the current term
+
+684
+00:24:22,440 --> 00:24:25,230
+is so the there may be different servers
+
+685
+00:24:25,230 --> 00:24:26,549
+at at the same time think that the
+
+686
+00:24:26,549 --> 00:24:27,750
+current term is different values they
+
+687
+00:24:27,750 --> 00:24:30,539
+haven't they're out of date in order to
+
+688
+00:24:30,539 --> 00:24:32,789
+keep this information up to date the
+
+689
+00:24:32,789 --> 00:24:34,590
+servers are constantly exchanging this
+
+690
+00:24:34,590 --> 00:24:36,870
+information whenever one server makes to
+
+691
+00:24:36,870 --> 00:24:39,059
+another it includes its term in the
+
+692
+00:24:39,059 --> 00:24:41,700
+request and the response includes the
+
+693
+00:24:41,700 --> 00:24:44,220
+term of the other machine and so if
+
+694
+00:24:44,220 --> 00:24:46,559
+either machine sees that the other
+
+695
+00:24:46,559 --> 00:24:48,720
+machine has a later term if you ever see
+
+696
+00:24:48,720 --> 00:24:50,370
+that my term is not the latest of the
+
+697
+00:24:50,370 --> 00:24:53,520
+whole system then that machine instantly
+
+698
+00:24:53,520 --> 00:24:55,830
+has an identity crisis base it updates
+
+699
+00:24:55,830 --> 00:24:57,390
+its term to the latest one and it
+
+700
+00:24:57,390 --> 00:24:58,710
+immediately becomes a follower because
+
+701
+00:24:58,710 --> 00:25:01,049
+I'm stupid I know nothing there are
+
+702
+00:25:01,049 --> 00:25:02,580
+others that know more than me I will
+
+703
+00:25:02,580 --> 00:25:04,830
+become a drone follower now please give
+
+704
+00:25:04,830 --> 00:25:07,340
+me instructions Oh Lord
+
+705
+00:25:07,340 --> 00:25:09,750
+so they immediately stepped out and then
+
+706
+00:25:09,750 --> 00:25:11,820
+by the way if server receives an RPC
+
+707
+00:25:11,820 --> 00:25:13,320
+with an old term it doesn't do what the
+
+708
+00:25:13,320 --> 00:25:15,780
+RPC says never never execute an RPC it
+
+709
+00:25:15,780 --> 00:25:18,120
+simply responds with error saying dude I
+
+710
+00:25:18,120 --> 00:25:19,919
+think you got the wrong to get the wrong
+
+711
+00:25:19,919 --> 00:25:22,590
+term time to become a follower again so
+
+712
+00:25:22,590 --> 00:25:24,240
+again the key thing about terms is that
+
+713
+00:25:24,240 --> 00:25:26,640
+they allow us to find out when things
+
+714
+00:25:26,640 --> 00:25:28,830
+are obsolete to find out the best most
+
+715
+00:25:28,830 --> 00:25:31,260
+important latest information and that
+
+716
+00:25:31,260 --> 00:25:33,059
+over time they converge as the machines
+
+717
+00:25:33,059 --> 00:25:35,100
+talk to each other if nobody's failed
+
+718
+00:25:35,100 --> 00:25:37,440
+with no crashes eventually all the terms
+
+719
+00:25:37,440 --> 00:25:39,480
+will converge on the latest value
+
+720
+00:25:39,480 --> 00:25:41,000
+everybody will agree
+
+721
+00:25:41,000 --> 00:25:43,250
+any questions so far
+
+722
+00:25:43,250 --> 00:25:46,250
+yeah
+
+723
+00:26:03,909 --> 00:26:07,389
+good question
+
+724
+00:26:08,230 --> 00:26:11,059
+to what degree is time factors so there
+
+725
+00:26:11,059 --> 00:26:13,700
+is no real notion of well the only
+
+726
+00:26:13,700 --> 00:26:15,499
+notion of time is first of all these
+
+727
+00:26:15,499 --> 00:26:17,539
+terms so there's no shared clock among
+
+728
+00:26:17,539 --> 00:26:19,580
+all these machines they do have a notion
+
+729
+00:26:19,580 --> 00:26:21,860
+of time advancing in the way the terms
+
+730
+00:26:21,860 --> 00:26:23,929
+change and machines have to be able to
+
+731
+00:26:23,929 --> 00:26:26,419
+measure time enough to timeouts so I
+
+732
+00:26:26,419 --> 00:26:28,100
+have to do I feel to tell if a
+
+733
+00:26:28,100 --> 00:26:29,990
+particular roughly a particular amount
+
+734
+00:26:29,990 --> 00:26:31,820
+of elapsed time has occurred but there
+
+735
+00:26:31,820 --> 00:26:34,399
+is no shared central clock definitely
+
+736
+00:26:34,399 --> 00:26:35,749
+that wouldn't that would cause problems
+
+737
+00:26:35,749 --> 00:26:38,559
+if we depended on that
+
+738
+00:26:46,929 --> 00:26:49,759
+so I would say so you don't typically
+
+739
+00:26:49,759 --> 00:26:51,379
+you don't assume that machines clocks
+
+740
+00:26:51,379 --> 00:26:53,869
+are synchronized but typically you can
+
+741
+00:26:53,869 --> 00:26:55,429
+assume that they all have clocks that
+
+742
+00:26:55,429 --> 00:26:57,399
+are advancing within some rough
+
+743
+00:26:57,399 --> 00:26:59,929
+equivalent rate they won't advance at
+
+744
+00:26:59,929 --> 00:27:02,499
+exactly the same rate but that you know
+
+745
+00:27:02,499 --> 00:27:04,639
+what appears to be a half a second on
+
+746
+00:27:04,639 --> 00:27:05,990
+one machine is probably not going to
+
+747
+00:27:05,990 --> 00:27:07,549
+appear to be ten seconds on another
+
+748
+00:27:07,549 --> 00:27:09,639
+machine
+
+749
+00:27:10,059 --> 00:27:13,490
+so Paxos does not assume even that but
+
+750
+00:27:13,490 --> 00:27:15,679
+then Paxos is not live that is pact so
+
+751
+00:27:15,679 --> 00:27:17,149
+does not guarantee to make progress and
+
+752
+00:27:17,149 --> 00:27:19,159
+so actually one of the fundamental rules
+
+753
+00:27:19,159 --> 00:27:21,559
+if you've studied for example the FLP
+
+754
+00:27:21,559 --> 00:27:24,320
+theorem what the F felt to me FOP
+
+755
+00:27:24,320 --> 00:27:25,249
+theorem says different things of
+
+756
+00:27:25,249 --> 00:27:26,389
+different people what it says to me is
+
+757
+00:27:26,389 --> 00:27:29,059
+you have to use time in distributed
+
+758
+00:27:29,059 --> 00:27:30,289
+systems if you want to coordinate them
+
+759
+00:27:30,289 --> 00:27:32,210
+you can't if you can't use time you
+
+760
+00:27:32,210 --> 00:27:33,590
+can't coordinate distributed systems
+
+761
+00:27:33,590 --> 00:27:35,869
+gift of some notion of the passage of
+
+762
+00:27:35,869 --> 00:27:40,990
+time and elapsed time yep
+
+763
+00:27:45,970 --> 00:27:48,230
+right all outside of directions have to
+
+764
+00:27:48,230 --> 00:27:49,340
+go to the leader if you talk to a
+
+765
+00:27:49,340 --> 00:27:50,930
+follower by mistake the followers say
+
+766
+00:27:50,930 --> 00:27:52,550
+dude I don't know nothing I'm just a
+
+767
+00:27:52,550 --> 00:27:53,780
+follower talk to the leader and
+
+768
+00:27:53,780 --> 00:27:55,540
+everything
+
+769
+00:27:55,540 --> 00:27:58,130
+it'll it will redirect it to the leader
+
+770
+00:27:58,130 --> 00:28:00,640
+yeah
+
+771
+00:28:05,170 --> 00:28:07,130
+it's not going to become a performance
+
+772
+00:28:07,130 --> 00:28:09,080
+bottleneck yes that's sort of a
+
+773
+00:28:09,080 --> 00:28:11,060
+fundamental thing about consensus though
+
+774
+00:28:11,060 --> 00:28:13,190
+my definition we're going to have to do
+
+775
+00:28:13,190 --> 00:28:14,810
+things on a majority of the clusters
+
+776
+00:28:14,810 --> 00:28:18,560
+machines anyway and so you are you are
+
+777
+00:28:18,560 --> 00:28:20,360
+sort of limited by the capability of a
+
+778
+00:28:20,360 --> 00:28:22,550
+single machine if you're the only way to
+
+779
+00:28:22,550 --> 00:28:25,070
+make consensus algorithms scalable is to
+
+780
+00:28:25,070 --> 00:28:26,750
+partition the system into separate
+
+781
+00:28:26,750 --> 00:28:30,580
+consensus clusters within a cluster
+
+782
+00:28:30,580 --> 00:28:32,600
+unfortunately there is really it's it is
+
+783
+00:28:32,600 --> 00:28:34,540
+fundamentally not scalable
+
+784
+00:28:34,540 --> 00:28:37,540
+yep
+
+785
+00:28:40,700 --> 00:28:42,830
+can the operation be pipeline yeah they
+
+786
+00:28:42,830 --> 00:28:44,450
+can be heavily pipeline where server can
+
+787
+00:28:44,450 --> 00:28:45,830
+be receiving a batch from one set of
+
+788
+00:28:45,830 --> 00:28:47,480
+clients and replicating others yeah
+
+789
+00:28:47,480 --> 00:28:48,950
+you'll see more about that as I go
+
+790
+00:28:48,950 --> 00:28:50,860
+through the details
+
+791
+00:28:50,860 --> 00:28:52,940
+okay so now I think we can talk about
+
+792
+00:28:52,940 --> 00:28:55,040
+leader election it's really very simple
+
+793
+00:28:55,040 --> 00:28:57,770
+I mentioned that each each follower has
+
+794
+00:28:57,770 --> 00:29:00,470
+a timeout when the timeout expires then
+
+795
+00:29:00,470 --> 00:29:01,820
+it becomes a candidate and when it
+
+796
+00:29:01,820 --> 00:29:03,050
+becomes a candidate it immediately
+
+797
+00:29:03,050 --> 00:29:05,020
+increments its current term
+
+798
+00:29:05,020 --> 00:29:08,750
+casts a vote for itself and then it
+
+799
+00:29:08,750 --> 00:29:10,670
+sends out these requests vote remote
+
+800
+00:29:10,670 --> 00:29:12,050
+procedure calls to all of the other
+
+801
+00:29:12,050 --> 00:29:13,610
+servers on the clusters but broadcasts
+
+802
+00:29:13,610 --> 00:29:15,020
+are requests like please give me your
+
+803
+00:29:15,020 --> 00:29:16,420
+vote
+
+804
+00:29:16,420 --> 00:29:18,980
+when that after that then one of three
+
+805
+00:29:18,980 --> 00:29:21,260
+things will happen first the most common
+
+806
+00:29:21,260 --> 00:29:23,300
+thing is it will get back votes from
+
+807
+00:29:23,300 --> 00:29:24,830
+other servers and once it gets back
+
+808
+00:29:24,830 --> 00:29:26,870
+enough votes to constitute a majority of
+
+809
+00:29:26,870 --> 00:29:28,730
+the cluster then it becomes the leader
+
+810
+00:29:28,730 --> 00:29:30,680
+takes over start sending heartbeats
+
+811
+00:29:30,680 --> 00:29:32,960
+itself two heartbeats keep the cluster
+
+812
+00:29:32,960 --> 00:29:34,370
+under control so nobody else becomes
+
+813
+00:29:34,370 --> 00:29:37,190
+leader and we're off and running that's
+
+814
+00:29:37,190 --> 00:29:38,900
+the first possibility the second
+
+815
+00:29:38,900 --> 00:29:40,160
+possibility is that somebody else
+
+816
+00:29:40,160 --> 00:29:42,170
+actually timed out and went around and
+
+817
+00:29:42,170 --> 00:29:43,700
+gathered votes and in fact before we can
+
+818
+00:29:43,700 --> 00:29:45,890
+get any votes they come and we get a you
+
+819
+00:29:45,890 --> 00:29:47,510
+know heartbeat from them saying I'm
+
+820
+00:29:47,510 --> 00:29:49,580
+leader then when that happens you
+
+821
+00:29:49,580 --> 00:29:51,920
+instantly believe them sir you step down
+
+822
+00:29:51,920 --> 00:29:54,260
+go back to being a follower and listen
+
+823
+00:29:54,260 --> 00:29:56,870
+to orders from that leader and then the
+
+824
+00:29:56,870 --> 00:29:59,300
+third ability is you don't get enough
+
+825
+00:29:59,300 --> 00:30:00,890
+votes I'll talk about that more on the
+
+826
+00:30:00,890 --> 00:30:02,809
+next slide but if a whole bunch of
+
+827
+00:30:02,809 --> 00:30:04,730
+servers try and become candidates at the
+
+828
+00:30:04,730 --> 00:30:06,260
+same time they might split the vote and
+
+829
+00:30:06,260 --> 00:30:08,930
+so nobody can get a majority then what
+
+830
+00:30:08,930 --> 00:30:10,550
+happens if a certain amount of time goes
+
+831
+00:30:10,550 --> 00:30:13,580
+by and nobody has gotten the majority
+
+832
+00:30:13,580 --> 00:30:16,400
+then the various machines will timeout
+
+833
+00:30:16,400 --> 00:30:18,740
+which basically go back start a new
+
+834
+00:30:18,740 --> 00:30:20,390
+election bump the term to the next term
+
+835
+00:30:20,390 --> 00:30:22,250
+and repeat the whole process until
+
+836
+00:30:22,250 --> 00:30:24,220
+eventually somebody gets elected
+
+837
+00:30:24,220 --> 00:30:27,220
+yes
+
+838
+00:30:34,870 --> 00:30:38,090
+when will the other nodes vote fully
+
+839
+00:30:38,090 --> 00:30:39,020
+they'll vote as soon as they get a
+
+840
+00:30:39,020 --> 00:30:40,610
+request so they don't have to wait for a
+
+841
+00:30:40,610 --> 00:30:42,350
+time out if somebody asks you for your
+
+842
+00:30:42,350 --> 00:30:43,700
+vote you'll see on the next slide and
+
+843
+00:30:43,700 --> 00:30:45,020
+you haven't yet given out a vote for
+
+844
+00:30:45,020 --> 00:30:46,490
+that term you immediately give them your
+
+845
+00:30:46,490 --> 00:30:48,610
+vote
+
+846
+00:30:55,120 --> 00:30:58,040
+how do you notice switch well if there's
+
+847
+00:30:58,040 --> 00:31:00,530
+a current leader presumably it had the
+
+848
+00:31:00,530 --> 00:31:03,050
+old same values our old term and so when
+
+849
+00:31:03,050 --> 00:31:05,630
+we bump our term to a higher term number
+
+850
+00:31:05,630 --> 00:31:08,840
+so for example it was term 10 now for
+
+851
+00:31:08,840 --> 00:31:09,980
+some reason we didn't hear from the
+
+852
+00:31:09,980 --> 00:31:11,720
+leaders so we bumped our term to term 11
+
+853
+00:31:11,720 --> 00:31:14,270
+will going to ask for a vote will ask
+
+854
+00:31:14,270 --> 00:31:16,280
+for a vote from the old leader that old
+
+855
+00:31:16,280 --> 00:31:18,350
+leader will see that we're asking on
+
+856
+00:31:18,350 --> 00:31:20,270
+term 11 and its term is 10 so it
+
+857
+00:31:20,270 --> 00:31:21,470
+immediately goes back to being a
+
+858
+00:31:21,470 --> 00:31:23,630
+follower and then it said Oh somebody
+
+859
+00:31:23,630 --> 00:31:25,100
+wants my vote sure you could have my
+
+860
+00:31:25,100 --> 00:31:27,650
+vote for term 11 and the leadership will
+
+861
+00:31:27,650 --> 00:31:30,440
+change them the new term the key thing
+
+862
+00:31:30,440 --> 00:31:33,140
+there is that new term allows us to
+
+863
+00:31:33,140 --> 00:31:35,420
+replace the old view of the world with a
+
+864
+00:31:35,420 --> 00:31:37,300
+new view of the world
+
+865
+00:31:37,300 --> 00:31:40,300
+yes
+
+866
+00:31:43,610 --> 00:31:46,140
+which condition will a candidate become
+
+867
+00:31:46,140 --> 00:31:48,680
+follower its if
+
+868
+00:31:48,680 --> 00:31:51,420
+we start it's possible that two machines
+
+869
+00:31:51,420 --> 00:31:53,250
+both become candidate exactly the same
+
+870
+00:31:53,250 --> 00:31:56,070
+time and one of them collects votes
+
+871
+00:31:56,070 --> 00:31:59,010
+really quickly becomes leader so the
+
+872
+00:31:59,010 --> 00:32:01,770
+other one is trying to collect votes but
+
+873
+00:32:01,770 --> 00:32:03,120
+doesn't get them it'll eventually
+
+874
+00:32:03,120 --> 00:32:06,030
+receive a request from the new leader
+
+875
+00:32:06,030 --> 00:32:08,250
+saying I'm leader when it sees that it
+
+876
+00:32:08,250 --> 00:32:10,710
+goes ah somebody else has already won
+
+877
+00:32:10,710 --> 00:32:12,780
+the election I'm not going to be leader
+
+878
+00:32:12,780 --> 00:32:14,940
+and so it will go back to being follower
+
+879
+00:32:14,940 --> 00:32:17,270
+again
+
+880
+00:32:19,100 --> 00:32:21,020
+how do you guarantee
+
+881
+00:32:21,020 --> 00:32:23,160
+progress yes let me go on and talk about
+
+882
+00:32:23,160 --> 00:32:26,180
+the correctness of this
+
+883
+00:32:26,510 --> 00:32:29,180
+so there
+
+884
+00:32:29,180 --> 00:32:32,180
+sure
+
+885
+00:32:35,570 --> 00:32:37,440
+yeah I don't have time to talk about
+
+886
+00:32:37,440 --> 00:32:38,700
+cluster membership today unfortunately
+
+887
+00:32:38,700 --> 00:32:40,950
+but at any given time all of the servers
+
+888
+00:32:40,950 --> 00:32:42,300
+know the entire membership of the
+
+889
+00:32:42,300 --> 00:32:44,430
+cluster as an additional mechanism for
+
+890
+00:32:44,430 --> 00:32:45,930
+how do you manage that how you add nodes
+
+891
+00:32:45,930 --> 00:32:48,090
+and take nodes out for that you'll have
+
+892
+00:32:48,090 --> 00:32:49,530
+to look at the paper but I won't have
+
+893
+00:32:49,530 --> 00:32:50,880
+time to talk about that so assume for
+
+894
+00:32:50,880 --> 00:32:53,160
+now all of the nodes know all of the
+
+895
+00:32:53,160 --> 00:32:55,050
+servers in the cluster know who all the
+
+896
+00:32:55,050 --> 00:32:57,500
+other servers are
+
+897
+00:32:57,500 --> 00:33:00,500
+right
+
+898
+00:33:01,340 --> 00:33:03,330
+they did not all need to be alive only
+
+899
+00:33:03,330 --> 00:33:05,100
+majority of them need to be alive as
+
+900
+00:33:05,100 --> 00:33:06,260
+you'll see
+
+901
+00:33:06,260 --> 00:33:09,540
+so election correctness means two things
+
+902
+00:33:09,540 --> 00:33:11,600
+it has to be safe and has to be live
+
+903
+00:33:11,600 --> 00:33:14,570
+safety means nothing bad happens and
+
+904
+00:33:14,570 --> 00:33:18,150
+liveness means something good happens so
+
+905
+00:33:18,150 --> 00:33:20,670
+the safety property for this is that we
+
+906
+00:33:20,670 --> 00:33:22,650
+don't want more than one machine to be
+
+907
+00:33:22,650 --> 00:33:24,060
+able to get elected leader at any given
+
+908
+00:33:24,060 --> 00:33:26,550
+term so this is pretty easy to do
+
+909
+00:33:26,550 --> 00:33:28,470
+because each server will only give one
+
+910
+00:33:28,470 --> 00:33:30,900
+vote for a given term and it saves that
+
+911
+00:33:30,900 --> 00:33:32,880
+information on disk SB persistence so if
+
+912
+00:33:32,880 --> 00:33:34,710
+that machine crashes and restarts it
+
+913
+00:33:34,710 --> 00:33:37,410
+won't accidentally give out same vote to
+
+914
+00:33:37,410 --> 00:33:38,880
+different votes for the same term and
+
+915
+00:33:38,880 --> 00:33:40,800
+then if we have to have a majority to
+
+916
+00:33:40,800 --> 00:33:42,960
+win election so given that if we have
+
+917
+00:33:42,960 --> 00:33:44,610
+five servers and one of the candidates
+
+918
+00:33:44,610 --> 00:33:46,710
+has gotten three of those clearly no
+
+919
+00:33:46,710 --> 00:33:48,690
+other candidate can get three and so
+
+920
+00:33:48,690 --> 00:33:51,390
+we're guaranteed safety with the these
+
+921
+00:33:51,390 --> 00:33:53,640
+simple properties however we're not
+
+922
+00:33:53,640 --> 00:33:55,320
+guaranteed liveness with these
+
+923
+00:33:55,320 --> 00:33:57,300
+properties that is as possible though
+
+924
+00:33:57,300 --> 00:33:59,910
+that say three servers could become
+
+925
+00:33:59,910 --> 00:34:01,290
+candidates and they split all the votes
+
+926
+00:34:01,290 --> 00:34:03,240
+and nobody has a majority and then it's
+
+927
+00:34:03,240 --> 00:34:04,860
+possible they could all timeout they all
+
+928
+00:34:04,860 --> 00:34:06,750
+start up again repeat this and what
+
+929
+00:34:06,750 --> 00:34:08,160
+keeps this process from repeating
+
+930
+00:34:08,160 --> 00:34:10,110
+forever and never actually electing a
+
+931
+00:34:10,110 --> 00:34:13,380
+leader and the answer is random numbers
+
+932
+00:34:13,380 --> 00:34:15,120
+are your friend actually one of the
+
+933
+00:34:15,120 --> 00:34:16,440
+lessons from distributed systems
+
+934
+00:34:16,440 --> 00:34:18,090
+distributed systems need to use
+
+935
+00:34:18,090 --> 00:34:19,380
+randomization if you want to build
+
+936
+00:34:19,380 --> 00:34:21,960
+large-scale systems so the way we do it
+
+937
+00:34:21,960 --> 00:34:23,970
+is we pick the election time out from
+
+938
+00:34:23,970 --> 00:34:25,950
+random from a random number chosen in an
+
+939
+00:34:25,950 --> 00:34:28,679
+interval say the interval from 150 to
+
+940
+00:34:28,679 --> 00:34:31,380
+300 milliseconds so you may have noticed
+
+941
+00:34:31,380 --> 00:34:33,480
+on the visualization that all of those
+
+942
+00:34:33,480 --> 00:34:35,669
+timeout rings were different sizes on
+
+943
+00:34:35,669 --> 00:34:37,500
+the different machines it's because they
+
+944
+00:34:37,500 --> 00:34:39,450
+all pick their timeouts differently and
+
+945
+00:34:39,450 --> 00:34:41,940
+so the idea of this is that with
+
+946
+00:34:41,940 --> 00:34:43,919
+randomization one server will timeout
+
+947
+00:34:43,919 --> 00:34:46,530
+first and before anybody else times out
+
+948
+00:34:46,530 --> 00:34:48,260
+that first server will have made its
+
+949
+00:34:48,260 --> 00:34:49,849
+request for votes in one election and
+
+950
+00:34:49,849 --> 00:34:53,270
+everything will be settled so this works
+
+951
+00:34:53,270 --> 00:34:56,330
+really well as long as the time range
+
+952
+00:34:56,330 --> 00:34:58,910
+for your time out is a lot larger than
+
+953
+00:34:58,910 --> 00:35:00,470
+time it takes to do a broadcast between
+
+954
+00:35:00,470 --> 00:35:02,900
+machines so that's actually works very
+
+955
+00:35:02,900 --> 00:35:05,359
+reliably in practice you rarely it
+
+956
+00:35:05,359 --> 00:35:07,520
+really takes more than one cycle to get
+
+957
+00:35:07,520 --> 00:35:09,290
+a leader elected and you can do this
+
+958
+00:35:09,290 --> 00:35:10,670
+left with pretty short time so two
+
+959
+00:35:10,670 --> 00:35:12,020
+timeouts down on the range of a few
+
+960
+00:35:12,020 --> 00:35:13,750
+milliseconds works fine
+
+961
+00:35:13,750 --> 00:35:16,730
+now this was an area where it turned out
+
+962
+00:35:16,730 --> 00:35:19,040
+that we spent a lot of time trying to
+
+963
+00:35:19,040 --> 00:35:20,510
+find an understandable way of doing this
+
+964
+00:35:20,510 --> 00:35:22,760
+and the randomized approach ended up
+
+965
+00:35:22,760 --> 00:35:25,369
+being way way simpler to understand than
+
+966
+00:35:25,369 --> 00:35:27,080
+the alternative we thought about was
+
+967
+00:35:27,080 --> 00:35:28,880
+initially we used ranking approaches
+
+968
+00:35:28,880 --> 00:35:31,339
+kind of like Paxos where Paxos has these
+
+969
+00:35:31,339 --> 00:35:32,900
+proposal numbers and the biggest
+
+970
+00:35:32,900 --> 00:35:35,089
+proposal number wins we tried to somehow
+
+971
+00:35:35,089 --> 00:35:37,400
+rank our servers so the one with the
+
+972
+00:35:37,400 --> 00:35:38,900
+high if there's competition the one with
+
+973
+00:35:38,900 --> 00:35:41,990
+the highest number wins and then people
+
+974
+00:35:41,990 --> 00:35:44,119
+would vote for whoever was highest but
+
+975
+00:35:44,119 --> 00:35:46,849
+this got really complicated it was very
+
+976
+00:35:46,849 --> 00:35:48,410
+hard to make it live to make it actually
+
+977
+00:35:48,410 --> 00:35:51,320
+work if machines crashed and we kept
+
+978
+00:35:51,320 --> 00:35:53,450
+adding special case after special case
+
+979
+00:35:53,450 --> 00:35:55,609
+and there were more problems and finally
+
+980
+00:35:55,609 --> 00:35:57,410
+we hit on this idea of doing
+
+981
+00:35:57,410 --> 00:35:59,510
+randomization and suddenly everything
+
+982
+00:35:59,510 --> 00:36:01,369
+got really simple just using the random
+
+983
+00:36:01,369 --> 00:36:02,990
+number approach all of a sudden just
+
+984
+00:36:02,990 --> 00:36:05,810
+pick a time out and in fact a nice thing
+
+985
+00:36:05,810 --> 00:36:08,240
+about this is the same approach works
+
+986
+00:36:08,240 --> 00:36:09,560
+the time out approach for doing the
+
+987
+00:36:09,560 --> 00:36:11,510
+initial time out and that also works if
+
+988
+00:36:11,510 --> 00:36:13,130
+we get a split vote we have to try an
+
+989
+00:36:13,130 --> 00:36:15,859
+election again the same mechanism solves
+
+990
+00:36:15,859 --> 00:36:18,640
+both of those problems
+
+991
+00:36:36,710 --> 00:36:39,860
+[Music]
+
+992
+00:36:43,959 --> 00:36:46,869
+the question is what happens if somehow
+
+993
+00:36:46,869 --> 00:36:49,670
+your machines might get heavily loaded
+
+994
+00:36:49,670 --> 00:36:51,109
+so server can't respond within the
+
+995
+00:36:51,109 --> 00:36:53,180
+timeout value so what will happen now
+
+996
+00:36:53,180 --> 00:36:55,609
+which will get a server election you
+
+997
+00:36:55,609 --> 00:36:57,769
+probably if you want these servers to
+
+998
+00:36:57,769 --> 00:36:59,509
+provide good service then you probably
+
+999
+00:36:59,509 --> 00:37:00,709
+don't want them running on machines
+
+1000
+00:37:00,709 --> 00:37:01,579
+where they're not gonna be able to run
+
+1001
+00:37:01,579 --> 00:37:03,199
+for long periods of time anyhow right
+
+1002
+00:37:03,199 --> 00:37:06,190
+because if a server stops fundamentally
+
+1003
+00:37:06,190 --> 00:37:08,329
+the cluster may not be able to provide
+
+1004
+00:37:08,329 --> 00:37:10,940
+service so my answer to that question I
+
+1005
+00:37:10,940 --> 00:37:12,469
+would say my answer is don't do that
+
+1006
+00:37:12,469 --> 00:37:14,029
+sort of like when you call the doctors
+
+1007
+00:37:14,029 --> 00:37:15,319
+say I keep hitting myself on the head
+
+1008
+00:37:15,319 --> 00:37:16,519
+with a hammer and might get a headache
+
+1009
+00:37:16,519 --> 00:37:18,999
+what should I do
+
+1010
+00:37:18,999 --> 00:37:21,799
+if your machines can't reliably respond
+
+1011
+00:37:21,799 --> 00:37:23,299
+in some period of time then you're going
+
+1012
+00:37:23,299 --> 00:37:24,739
+to have to increase your timeouts beyond
+
+1013
+00:37:24,739 --> 00:37:27,729
+that there's really no choice
+
+1014
+00:37:38,079 --> 00:37:39,619
+randomization is probably the biggest
+
+1015
+00:37:39,619 --> 00:37:41,539
+difference yes right and we didn't
+
+1016
+00:37:41,539 --> 00:37:43,759
+actually agree on a value here this is
+
+1017
+00:37:43,759 --> 00:37:45,769
+really only the first step of paxos
+
+1018
+00:37:45,769 --> 00:37:47,539
+actually if you want to compare this
+
+1019
+00:37:47,539 --> 00:37:49,249
+leader election is kind of like the
+
+1020
+00:37:49,249 --> 00:37:52,069
+first phase of Paxos and the replication
+
+1021
+00:37:52,069 --> 00:37:53,809
+is kind of like the second phase of
+
+1022
+00:37:53,809 --> 00:37:56,289
+taxes
+
+1023
+00:38:06,830 --> 00:38:09,480
+yes the follower just votes forever asks
+
+1024
+00:38:09,480 --> 00:38:11,810
+it first
+
+1025
+00:38:13,010 --> 00:38:16,530
+yep first-come first-served yeah let me
+
+1026
+00:38:16,530 --> 00:38:17,760
+I think I'd better move on and keep
+
+1027
+00:38:17,760 --> 00:38:18,810
+rolling and we're going to run out of
+
+1028
+00:38:18,810 --> 00:38:20,460
+time and I don't want to have time for
+
+1029
+00:38:20,460 --> 00:38:23,040
+questions on the later slides also so
+
+1030
+00:38:23,040 --> 00:38:24,960
+now let's move on to normal operators
+
+1031
+00:38:24,960 --> 00:38:27,090
+that's the first phase leader election
+
+1032
+00:38:27,090 --> 00:38:28,580
+the second thing is normal operation
+
+1033
+00:38:28,580 --> 00:38:31,290
+this you mostly saw in the visualization
+
+1034
+00:38:31,290 --> 00:38:33,060
+so I can probably go over this pretty
+
+1035
+00:38:33,060 --> 00:38:35,220
+quickly but once we have a leader if a
+
+1036
+00:38:35,220 --> 00:38:36,570
+client wants the state machine to
+
+1037
+00:38:36,570 --> 00:38:38,130
+execute command it sends that to the
+
+1038
+00:38:38,130 --> 00:38:41,040
+leader the leader adds that command to
+
+1039
+00:38:41,040 --> 00:38:43,740
+its own log and then it sends out remote
+
+1040
+00:38:43,740 --> 00:38:45,240
+procedure calls to all of the other
+
+1041
+00:38:45,240 --> 00:38:47,250
+followers asking them to append that
+
+1042
+00:38:47,250 --> 00:38:49,580
+command to their log
+
+1043
+00:38:49,580 --> 00:38:51,900
+assuming this all works and the leader
+
+1044
+00:38:51,900 --> 00:38:54,240
+gets enough responses back from clients
+
+1045
+00:38:54,240 --> 00:38:56,430
+at some point it will decide that that
+
+1046
+00:38:56,430 --> 00:38:58,560
+entry is committed and I'll talk more
+
+1047
+00:38:58,560 --> 00:38:59,850
+about that in the next slide but
+
+1048
+00:38:59,850 --> 00:39:01,980
+committed if it entry is committed that
+
+1049
+00:39:01,980 --> 00:39:03,720
+means it's replicated enough in enough
+
+1050
+00:39:03,720 --> 00:39:06,180
+logs that it should be safe for the
+
+1051
+00:39:06,180 --> 00:39:07,910
+state machines to execute the command
+
+1052
+00:39:07,910 --> 00:39:10,230
+when that happens then the leader
+
+1053
+00:39:10,230 --> 00:39:12,090
+immediately executes the command in its
+
+1054
+00:39:12,090 --> 00:39:13,320
+own state machine and then it can
+
+1055
+00:39:13,320 --> 00:39:15,080
+respond to the client and
+
+1056
+00:39:15,080 --> 00:39:18,630
+then over time the leader tells all the
+
+1057
+00:39:18,630 --> 00:39:20,640
+followers about that - each time it
+
+1058
+00:39:20,640 --> 00:39:22,860
+sends an append entries RPC it tells the
+
+1059
+00:39:22,860 --> 00:39:24,930
+followers all entries up through this
+
+1060
+00:39:24,930 --> 00:39:27,150
+one in the log or committed and then
+
+1061
+00:39:27,150 --> 00:39:28,890
+once the followers find that out then
+
+1062
+00:39:28,890 --> 00:39:30,870
+they can execute the commands in their
+
+1063
+00:39:30,870 --> 00:39:32,660
+state machines as well
+
+1064
+00:39:32,660 --> 00:39:35,610
+so what happens if a filer crashes or
+
+1065
+00:39:35,610 --> 00:39:38,100
+run slowly the answer is the leader just
+
+1066
+00:39:38,100 --> 00:39:40,470
+keeps retrying over and over and over
+
+1067
+00:39:40,470 --> 00:39:42,270
+again until eventually presumably that
+
+1068
+00:39:42,270 --> 00:39:43,830
+client comes back up and works well
+
+1069
+00:39:43,830 --> 00:39:45,540
+enough that the that this can eventually
+
+1070
+00:39:45,540 --> 00:39:48,450
+succeed so the whole cluster as you're
+
+1071
+00:39:48,450 --> 00:39:49,590
+going to see can continue to make
+
+1072
+00:39:49,590 --> 00:39:51,090
+progress as long as we have a majority
+
+1073
+00:39:51,090 --> 00:39:52,800
+of the nodes up any number less than a
+
+1074
+00:39:52,800 --> 00:39:55,230
+majority can be down and by the way this
+
+1075
+00:39:55,230 --> 00:39:57,240
+performance is optimal in the common
+
+1076
+00:39:57,240 --> 00:40:00,030
+case the least you can possibly do is to
+
+1077
+00:40:00,030 --> 00:40:01,950
+have one successful remote procedure
+
+1078
+00:40:01,950 --> 00:40:03,930
+call to each of a majority of the
+
+1079
+00:40:03,930 --> 00:40:05,370
+servers so we know we've got the data
+
+1080
+00:40:05,370 --> 00:40:07,440
+replicated across a majority of the
+
+1081
+00:40:07,440 --> 00:40:09,770
+cluster
+
+1082
+00:40:11,970 --> 00:40:15,950
+now let me just oh yeah question
+
+1083
+00:40:21,619 --> 00:40:23,930
+how can we send the result back here all
+
+1084
+00:40:23,930 --> 00:40:26,690
+we need is for the command to have been
+
+1085
+00:40:26,690 --> 00:40:29,089
+stored on the followers we don't need
+
+1086
+00:40:29,089 --> 00:40:31,009
+for the followers to have executed it in
+
+1087
+00:40:31,009 --> 00:40:33,259
+their state machines yet they can do
+
+1088
+00:40:33,259 --> 00:40:37,009
+that any time later on and if you'll see
+
+1089
+00:40:37,009 --> 00:40:39,049
+if the leader crashes the followers will
+
+1090
+00:40:39,049 --> 00:40:41,180
+eventually find out from from the new
+
+1091
+00:40:41,180 --> 00:40:43,369
+leader that this command has been
+
+1092
+00:40:43,369 --> 00:40:45,319
+committed so all we need is for the
+
+1093
+00:40:45,319 --> 00:40:48,859
+command to be stored in the logs of a
+
+1094
+00:40:48,859 --> 00:40:50,180
+majority of the clients and that makes
+
+1095
+00:40:50,180 --> 00:40:53,980
+the command durable and safe to execute
+
+1096
+00:40:55,690 --> 00:40:57,920
+now let me talk a little bit about what
+
+1097
+00:40:57,920 --> 00:41:00,640
+the logs look like
+
+1098
+00:41:00,640 --> 00:41:03,769
+so I've shown here just a sample cluster
+
+1099
+00:41:03,769 --> 00:41:06,019
+with five servers each one with its own
+
+1100
+00:41:06,019 --> 00:41:08,359
+log and each log entry store is a
+
+1101
+00:41:08,359 --> 00:41:10,430
+command I've just used mnemonics like J
+
+1102
+00:41:10,430 --> 00:41:12,559
+gets the value 2 or X gets the value of
+
+1103
+00:41:12,559 --> 00:41:14,240
+Q just to show you these are commands of
+
+1104
+00:41:14,240 --> 00:41:15,829
+some sort for the state machines that
+
+1105
+00:41:15,829 --> 00:41:18,380
+are in the logs there are a couple of
+
+1106
+00:41:18,380 --> 00:41:21,019
+interesting things about the log the
+
+1107
+00:41:21,019 --> 00:41:23,420
+first one is that every log entry stores
+
+1108
+00:41:23,420 --> 00:41:26,869
+a term so for example this entry store
+
+1109
+00:41:26,869 --> 00:41:29,210
+is the term one the central store is a
+
+1110
+00:41:29,210 --> 00:41:32,630
+term to the term is that that is the
+
+1111
+00:41:32,630 --> 00:41:34,670
+number of the term when the leader
+
+1112
+00:41:34,670 --> 00:41:37,539
+received that entry from the client and
+
+1113
+00:41:37,539 --> 00:41:40,910
+I've color-coded the logs just for
+
+1114
+00:41:40,910 --> 00:41:42,410
+simplicity so you can see so all of the
+
+1115
+00:41:42,410 --> 00:41:44,450
+Green entries are entries from term one
+
+1116
+00:41:44,450 --> 00:41:46,400
+all the yellow entries from term two the
+
+1117
+00:41:46,400 --> 00:41:49,099
+blue from term three so these are the
+
+1118
+00:41:49,099 --> 00:41:51,619
+this is the term number of the leader
+
+1119
+00:41:51,619 --> 00:41:53,480
+had at its point when it received the
+
+1120
+00:41:53,480 --> 00:41:56,710
+entry and it put the entry in its log
+
+1121
+00:41:56,710 --> 00:41:58,849
+second thing to know about this is the
+
+1122
+00:41:58,849 --> 00:42:02,089
+notion of commitment so what makes an
+
+1123
+00:42:02,089 --> 00:42:04,160
+entry committed and remember the the
+
+1124
+00:42:04,160 --> 00:42:05,690
+definition of committed is once it's
+
+1125
+00:42:05,690 --> 00:42:07,849
+committed it's safe for a state machine
+
+1126
+00:42:07,849 --> 00:42:09,829
+to execute that entry which means that
+
+1127
+00:42:09,829 --> 00:42:11,599
+we know we can be guaranteed that no
+
+1128
+00:42:11,599 --> 00:42:13,489
+other state machine will ever execute a
+
+1129
+00:42:13,489 --> 00:42:15,619
+different entry at the same log point
+
+1130
+00:42:15,619 --> 00:42:16,849
+we're guarantee that everybody will do
+
+1131
+00:42:16,849 --> 00:42:19,640
+the same thing for that entry and the
+
+1132
+00:42:19,640 --> 00:42:23,029
+answer is it's safe to do that if the
+
+1133
+00:42:23,029 --> 00:42:24,950
+entry has been stored on a majority of
+
+1134
+00:42:24,950 --> 00:42:26,140
+the servers
+
+1135
+00:42:26,140 --> 00:42:30,259
+by the leader of its term so for example
+
+1136
+00:42:30,259 --> 00:42:32,509
+in this case all of the entries up
+
+1137
+00:42:32,509 --> 00:42:35,240
+through slot eight are
+
+1138
+00:42:35,240 --> 00:42:38,430
+because these entries this LED tree is
+
+1139
+00:42:38,430 --> 00:42:40,380
+stored on three servers and you can see
+
+1140
+00:42:40,380 --> 00:42:42,180
+it happened during term three we have no
+
+1141
+00:42:42,180 --> 00:42:44,609
+no leader for term four so we know the
+
+1142
+00:42:44,609 --> 00:42:46,170
+leader for terms restored all of us at
+
+1143
+00:42:46,170 --> 00:42:49,369
+that point it's safe to execute
+
+1144
+00:42:49,369 --> 00:42:51,510
+I'm not going to tell you now why I'll
+
+1145
+00:42:51,510 --> 00:42:52,740
+come back you I think you hopefully
+
+1146
+00:42:52,740 --> 00:42:54,089
+you'll see by the end of the talk why
+
+1147
+00:42:54,089 --> 00:42:56,069
+that's safe to execute but as long as
+
+1148
+00:42:56,069 --> 00:42:57,810
+it's on a majority of the servers and as
+
+1149
+00:42:57,810 --> 00:42:59,730
+long as the leader knows now the leader
+
+1150
+00:42:59,730 --> 00:43:01,950
+for term three can execute that so we
+
+1151
+00:43:01,950 --> 00:43:03,660
+can't execute entries nine and ten yet
+
+1152
+00:43:03,660 --> 00:43:06,089
+because they're not safely stored and
+
+1153
+00:43:06,089 --> 00:43:07,380
+notice we have a server that's really a
+
+1154
+00:43:07,380 --> 00:43:10,200
+laggard here server the fourth server
+
+1155
+00:43:10,200 --> 00:43:12,390
+here is way behind that doesn't stop the
+
+1156
+00:43:12,390 --> 00:43:15,680
+cluster from moving forward
+
+1157
+00:43:18,349 --> 00:43:22,640
+right so now let me talk about safety
+
+1158
+00:43:23,630 --> 00:43:26,310
+so everything is great as long as
+
+1159
+00:43:26,310 --> 00:43:28,230
+machines don't crash but if machines
+
+1160
+00:43:28,230 --> 00:43:31,079
+crash fundamentally the logs can become
+
+1161
+00:43:31,079 --> 00:43:33,510
+inconsistent they won't all necessarily
+
+1162
+00:43:33,510 --> 00:43:35,250
+store exactly the same information at
+
+1163
+00:43:35,250 --> 00:43:37,740
+the same points and this is an example
+
+1164
+00:43:37,740 --> 00:43:40,440
+of a cluster for example suppose we just
+
+1165
+00:43:40,440 --> 00:43:42,180
+elected server one to be leader for term
+
+1166
+00:43:42,180 --> 00:43:44,599
+for the cluster might look like this and
+
+1167
+00:43:44,599 --> 00:43:46,920
+there's many ways this could have
+
+1168
+00:43:46,920 --> 00:43:48,510
+happened but but one way this could have
+
+1169
+00:43:48,510 --> 00:43:50,460
+happened is server for just crashed way
+
+1170
+00:43:50,460 --> 00:43:52,740
+back during term one and it's been out
+
+1171
+00:43:52,740 --> 00:43:54,540
+of action ever since so it's missing a
+
+1172
+00:43:54,540 --> 00:43:58,140
+whole bunch of entries and then server -
+
+1173
+00:43:58,140 --> 00:44:00,540
+sorry server 5 got elected as leader for
+
+1174
+00:44:00,540 --> 00:44:03,390
+term - and it's successfully replicated
+
+1175
+00:44:03,390 --> 00:44:05,630
+some entries as much as it could and
+
+1176
+00:44:05,630 --> 00:44:08,640
+then it received a bunch more on its log
+
+1177
+00:44:08,640 --> 00:44:10,680
+but it crashed before it replicated
+
+1178
+00:44:10,680 --> 00:44:13,079
+those so those have not been replicated
+
+1179
+00:44:13,079 --> 00:44:14,880
+they're not committed in fact that we
+
+1180
+00:44:14,880 --> 00:44:16,410
+don't guarantee to keep those entries in
+
+1181
+00:44:16,410 --> 00:44:17,880
+fact those entries now those are all
+
+1182
+00:44:17,880 --> 00:44:20,849
+stale they're obsolete they never got
+
+1183
+00:44:20,849 --> 00:44:23,609
+successfully replicated then it looks
+
+1184
+00:44:23,609 --> 00:44:25,859
+like server 3 became leader for term 3
+
+1185
+00:44:25,859 --> 00:44:28,260
+it replicated some entries and had a few
+
+1186
+00:44:28,260 --> 00:44:29,609
+more that it was in the process of
+
+1187
+00:44:29,609 --> 00:44:31,650
+replicating when it crashed so you can
+
+1188
+00:44:31,650 --> 00:44:33,030
+see you could end up with servers that
+
+1189
+00:44:33,030 --> 00:44:35,400
+are missing entries or have extraneous
+
+1190
+00:44:35,400 --> 00:44:38,089
+entries this can result in tremendous
+
+1191
+00:44:38,089 --> 00:44:40,470
+amounts of potential inconsistency in
+
+1192
+00:44:40,470 --> 00:44:42,569
+the logs if you're not careful and so in
+
+1193
+00:44:42,569 --> 00:44:44,579
+Raph we try to really simplify this how
+
+1194
+00:44:44,579 --> 00:44:45,720
+can we make this really really simple
+
+1195
+00:44:45,720 --> 00:44:48,400
+and the answer is we decided the lead
+
+1196
+00:44:48,400 --> 00:44:50,529
+log is always going to be correct we're
+
+1197
+00:44:50,529 --> 00:44:51,970
+going to declare that the leaders log is
+
+1198
+00:44:51,970 --> 00:44:55,000
+perfect it is perfection never never
+
+1199
+00:44:55,000 --> 00:44:57,599
+anything wrong with the leaders log and
+
+1200
+00:44:57,599 --> 00:45:00,549
+in the normal mode of operation all
+
+1201
+00:45:00,549 --> 00:45:02,920
+inconsistencies will get repaired no
+
+1202
+00:45:02,920 --> 00:45:04,690
+special steps needed well I'll give you
+
+1203
+00:45:04,690 --> 00:45:06,309
+one if statement that will basically
+
+1204
+00:45:06,309 --> 00:45:08,980
+repair all of the inconsistencies so
+
+1205
+00:45:08,980 --> 00:45:10,779
+we're trying again to simplify as much
+
+1206
+00:45:10,779 --> 00:45:14,230
+as we possibly can the number the degree
+
+1207
+00:45:14,230 --> 00:45:17,559
+of non-determinism and special cases so
+
+1208
+00:45:17,559 --> 00:45:19,750
+how do we do this the answers it took
+
+1209
+00:45:19,750 --> 00:45:21,539
+two things to do it
+
+1210
+00:45:21,539 --> 00:45:23,529
+the first is how do we maintain
+
+1211
+00:45:23,529 --> 00:45:26,079
+consistency so we want in our goal in
+
+1212
+00:45:26,079 --> 00:45:27,940
+draft is to have the highest level of
+
+1213
+00:45:27,940 --> 00:45:29,529
+consistency in the logs keep them as
+
+1214
+00:45:29,529 --> 00:45:31,329
+close as possible to absolutely
+
+1215
+00:45:31,329 --> 00:45:33,819
+identical we can't do it perfect but for
+
+1216
+00:45:33,819 --> 00:45:36,099
+example we do not allow any holes in the
+
+1217
+00:45:36,099 --> 00:45:38,349
+log can never be a missing entry
+
+1218
+00:45:38,349 --> 00:45:39,970
+followed by entries that are present and
+
+1219
+00:45:39,970 --> 00:45:42,400
+the logs are always sorted in order of
+
+1220
+00:45:42,400 --> 00:45:44,740
+term nice neat never a higher numbered
+
+1221
+00:45:44,740 --> 00:45:46,450
+term before a lower number term in the
+
+1222
+00:45:46,450 --> 00:45:47,940
+log not allowed
+
+1223
+00:45:47,940 --> 00:45:51,220
+in fact we guarantee what we call the
+
+1224
+00:45:51,220 --> 00:45:54,180
+log matching property in raft
+
+1225
+00:45:54,180 --> 00:45:57,369
+this says that if there are two entries
+
+1226
+00:45:57,369 --> 00:46:00,609
+at the same position a log like for
+
+1227
+00:46:00,609 --> 00:46:03,990
+example entry six
+
+1228
+00:46:03,990 --> 00:46:06,789
+two entries that have the same term
+
+1229
+00:46:06,789 --> 00:46:07,950
+number in them
+
+1230
+00:46:07,950 --> 00:46:10,299
+then you can be guaranteed that they
+
+1231
+00:46:10,299 --> 00:46:12,880
+also have the same command and that the
+
+1232
+00:46:12,880 --> 00:46:14,650
+logs are completely identical up to this
+
+1233
+00:46:14,650 --> 00:46:19,240
+point guaranteed so this this reduces
+
+1234
+00:46:19,240 --> 00:46:21,460
+this by maintaining this property we
+
+1235
+00:46:21,460 --> 00:46:23,500
+eliminate a whole bunch of problems we
+
+1236
+00:46:23,500 --> 00:46:24,670
+might have to address in trying to
+
+1237
+00:46:24,670 --> 00:46:27,190
+reconcile inconsistent logs so that
+
+1238
+00:46:27,190 --> 00:46:29,529
+holds for entry 6 notice that doesn't
+
+1239
+00:46:29,529 --> 00:46:31,960
+hold for entry 8 yet two entries have
+
+1240
+00:46:31,960 --> 00:46:34,000
+different term numbers in them and so
+
+1241
+00:46:34,000 --> 00:46:35,349
+there's no guarantee that they hold the
+
+1242
+00:46:35,349 --> 00:46:37,990
+same command or that the logs are the
+
+1243
+00:46:37,990 --> 00:46:40,690
+same up to that point and by the way
+
+1244
+00:46:40,690 --> 00:46:43,450
+this also says that we can't copy entry
+
+1245
+00:46:43,450 --> 00:46:46,029
+9 from this log to that log that would
+
+1246
+00:46:46,029 --> 00:46:48,069
+violate the rule because if these
+
+1247
+00:46:48,069 --> 00:46:49,900
+entries were the same the logs would
+
+1248
+00:46:49,900 --> 00:46:51,940
+have to be the same up until then and
+
+1249
+00:46:51,940 --> 00:46:54,579
+they're on so we can't move that entry
+
+1250
+00:46:54,579 --> 00:46:55,869
+we have if we want to copy this entry
+
+1251
+00:46:55,869 --> 00:46:57,520
+down here we have to clean up everything
+
+1252
+00:46:57,520 --> 00:47:00,180
+beforehand
+
+1253
+00:47:00,660 --> 00:47:02,490
+so one of the side effects of this by
+
+1254
+00:47:02,490 --> 00:47:03,570
+the way is that if one entry is
+
+1255
+00:47:03,570 --> 00:47:05,400
+committed all the preceding entries are
+
+1256
+00:47:05,400 --> 00:47:06,510
+committed as well because we know that
+
+1257
+00:47:06,510 --> 00:47:08,280
+if it entries on a majority if these
+
+1258
+00:47:08,280 --> 00:47:10,740
+machines is on a majority of all the
+
+1259
+00:47:10,740 --> 00:47:11,960
+other machines as well
+
+1260
+00:47:11,960 --> 00:47:15,330
+all the other early interest as well so
+
+1261
+00:47:15,330 --> 00:47:17,400
+how do we maintain that property it's
+
+1262
+00:47:17,400 --> 00:47:19,220
+done with a really really simple
+
+1263
+00:47:19,220 --> 00:47:22,580
+modification to the append entries RPC
+
+1264
+00:47:22,580 --> 00:47:26,340
+whenever the leader sends out a log
+
+1265
+00:47:26,340 --> 00:47:28,110
+entry to another machine so suppose the
+
+1266
+00:47:28,110 --> 00:47:30,240
+leader wants to send the entry for slot
+
+1267
+00:47:30,240 --> 00:47:32,220
+4 down to this other follower over here
+
+1268
+00:47:32,220 --> 00:47:34,680
+in addition to that entry it includes
+
+1269
+00:47:34,680 --> 00:47:37,800
+the index the log index and the term
+
+1270
+00:47:37,800 --> 00:47:41,130
+number from the preceding entry and it's
+
+1271
+00:47:41,130 --> 00:47:42,600
+so it sends all of the information in
+
+1272
+00:47:42,600 --> 00:47:44,820
+the red box down to the follower and the
+
+1273
+00:47:44,820 --> 00:47:47,100
+follower compares the term number of the
+
+1274
+00:47:47,100 --> 00:47:49,260
+preceding entry with its own entry it
+
+1275
+00:47:49,260 --> 00:47:51,180
+has to have an entry there and the term
+
+1276
+00:47:51,180 --> 00:47:54,270
+has to match and if that term doesn't
+
+1277
+00:47:54,270 --> 00:47:57,030
+match the follower rejects this RPC says
+
+1278
+00:47:57,030 --> 00:48:00,360
+sorry I can't accept this right now now
+
+1279
+00:48:00,360 --> 00:48:02,100
+in this particular case it does match
+
+1280
+00:48:02,100 --> 00:48:04,560
+and so the follower will add this entry
+
+1281
+00:48:04,560 --> 00:48:06,360
+to its log and then after the operation
+
+1282
+00:48:06,360 --> 00:48:09,470
+the log would look like that
+
+1283
+00:48:09,470 --> 00:48:11,030
+however
+
+1284
+00:48:11,030 --> 00:48:13,650
+imagine this case where the follower
+
+1285
+00:48:13,650 --> 00:48:16,620
+seems to have some extra junk left over
+
+1286
+00:48:16,620 --> 00:48:18,840
+from term one so we send this entry down
+
+1287
+00:48:18,840 --> 00:48:21,570
+to the follower it compares term 2 with
+
+1288
+00:48:21,570 --> 00:48:24,000
+term 1 plus don't match so the follower
+
+1289
+00:48:24,000 --> 00:48:27,570
+refuses to accept this RPC it leaves its
+
+1290
+00:48:27,570 --> 00:48:30,570
+log as it is and now what the leader
+
+1291
+00:48:30,570 --> 00:48:33,180
+does is the leader sees Isle we have an
+
+1292
+00:48:33,180 --> 00:48:35,820
+inconsistency it simply backs up one and
+
+1293
+00:48:35,820 --> 00:48:39,890
+tries again with a bigger chunk of data
+
+1294
+00:48:39,890 --> 00:48:42,810
+so this next time around it will go back
+
+1295
+00:48:42,810 --> 00:48:45,600
+and send two entries it'll send these
+
+1296
+00:48:45,600 --> 00:48:47,790
+entries through entries 3 & 4 and that
+
+1297
+00:48:47,790 --> 00:48:50,670
+will send the term number 4 slot 2 now
+
+1298
+00:48:50,670 --> 00:48:54,000
+those term numbers match and so the
+
+1299
+00:48:54,000 --> 00:48:55,470
+follower will accept these new entries
+
+1300
+00:48:55,470 --> 00:48:57,810
+put them in its log and by the way when
+
+1301
+00:48:57,810 --> 00:48:59,630
+it over race entries like visit clears
+
+1302
+00:48:59,630 --> 00:49:02,550
+everything after that in the log so now
+
+1303
+00:49:02,550 --> 00:49:06,030
+the followers log looks like that which
+
+1304
+00:49:06,030 --> 00:49:09,720
+matches the leaders log so this simple
+
+1305
+00:49:09,720 --> 00:49:12,349
+rule it's basically an induction step
+
+1306
+00:49:12,349 --> 00:49:14,690
+it says once the logs get in sync this
+
+1307
+00:49:14,690 --> 00:49:16,519
+rule guarantees you can't add on to the
+
+1308
+00:49:16,519 --> 00:49:18,410
+log without maintaining that at
+
+1309
+00:49:18,410 --> 00:49:21,319
+synchronization and so just the normal
+
+1310
+00:49:21,319 --> 00:49:23,359
+mode of operation as the leader works
+
+1311
+00:49:23,359 --> 00:49:25,400
+it's going to force every followers log
+
+1312
+00:49:25,400 --> 00:49:29,140
+to perfectly match its own log
+
+1313
+00:49:34,059 --> 00:49:36,380
+right the problem with Paxos is really
+
+1314
+00:49:36,380 --> 00:49:37,640
+hard to stitch together all these
+
+1315
+00:49:37,640 --> 00:49:39,380
+different commitments it's much easier
+
+1316
+00:49:39,380 --> 00:49:40,940
+to think about a log that we do nice
+
+1317
+00:49:40,940 --> 00:49:42,499
+clean up ends where we could have
+
+1318
+00:49:42,499 --> 00:49:44,989
+relatively deterministic consistent log
+
+1319
+00:49:44,989 --> 00:49:47,619
+yes
+
+1320
+00:49:47,619 --> 00:49:50,569
+right it's it's it so here's the idea
+
+1321
+00:49:50,569 --> 00:49:52,700
+was to make the algorithm simple enough
+
+1322
+00:49:52,700 --> 00:49:54,619
+you could just see that it worked you
+
+1323
+00:49:54,619 --> 00:49:56,089
+know that's sort of that you your
+
+1324
+00:49:56,089 --> 00:49:57,829
+intuition that it works is natural and
+
+1325
+00:49:57,829 --> 00:49:59,660
+correct and you can kind of verify
+
+1326
+00:49:59,660 --> 00:50:02,289
+correctness that way
+
+1327
+00:50:04,119 --> 00:50:08,900
+each node needs a unique number the only
+
+1328
+00:50:08,900 --> 00:50:10,039
+unique numbers you need of these term
+
+1329
+00:50:10,039 --> 00:50:14,920
+numbers which it pardon
+
+1330
+00:50:18,460 --> 00:50:21,140
+there cannot be two so there cannot be
+
+1331
+00:50:21,140 --> 00:50:23,630
+two leaders for the same term because
+
+1332
+00:50:23,630 --> 00:50:25,519
+that's our leader election prevents that
+
+1333
+00:50:25,519 --> 00:50:28,119
+from happening so
+
+1334
+00:50:31,390 --> 00:50:34,039
+the nodes correspond to the logs right
+
+1335
+00:50:34,039 --> 00:50:35,420
+so here we have one no that's the leader
+
+1336
+00:50:35,420 --> 00:50:37,479
+in one no this is the follower
+
+1337
+00:50:37,479 --> 00:50:41,589
+each log entry
+
+1338
+00:50:42,549 --> 00:50:45,529
+has to have a unique index here yes
+
+1339
+00:50:45,529 --> 00:50:47,450
+that's true the log has indexes that
+
+1340
+00:50:47,450 --> 00:50:51,039
+increment naturally yeah
+
+1341
+00:51:00,230 --> 00:51:02,060
+very good question how do we know this
+
+1342
+00:51:02,060 --> 00:51:03,470
+log hasn't been executed by the state
+
+1343
+00:51:03,470 --> 00:51:06,130
+machine hold back for one more slide
+
+1344
+00:51:06,130 --> 00:51:08,000
+so because we've been assuming the
+
+1345
+00:51:08,000 --> 00:51:09,890
+leaders log is correct so as long as the
+
+1346
+00:51:09,890 --> 00:51:12,740
+leaders log is correct right then then
+
+1347
+00:51:12,740 --> 00:51:14,780
+if you follower differs from it the
+
+1348
+00:51:14,780 --> 00:51:18,260
+follower must be wrong okay so now your
+
+1349
+00:51:18,260 --> 00:51:19,370
+question is well how do we know the
+
+1350
+00:51:19,370 --> 00:51:22,100
+leaders log is correct and so that's the
+
+1351
+00:51:22,100 --> 00:51:23,930
+last piece of safety which we call the
+
+1352
+00:51:23,930 --> 00:51:26,120
+leader completeness property so what we
+
+1353
+00:51:26,120 --> 00:51:28,190
+want to guarantee is that once the log
+
+1354
+00:51:28,190 --> 00:51:30,500
+entry has been committed whenever a
+
+1355
+00:51:30,500 --> 00:51:32,120
+machine is elected leader it will hold
+
+1356
+00:51:32,120 --> 00:51:34,490
+that log entry so as long as the leader
+
+1357
+00:51:34,490 --> 00:51:36,290
+always holds all the committed entries
+
+1358
+00:51:36,290 --> 00:51:39,200
+and then it copies it's logged all of
+
+1359
+00:51:39,200 --> 00:51:41,480
+the followers we know that we're never
+
+1360
+00:51:41,480 --> 00:51:43,430
+going to lose a committed entry we'll
+
+1361
+00:51:43,430 --> 00:51:46,010
+never overwrite a committed entry so
+
+1362
+00:51:46,010 --> 00:51:47,360
+then the question is how do we guarantee
+
+1363
+00:51:47,360 --> 00:51:50,180
+that leaders hold all entries and the
+
+1364
+00:51:50,180 --> 00:51:52,220
+answer is we add a little bit extra to
+
+1365
+00:51:52,220 --> 00:51:54,350
+the election rules to do that let me
+
+1366
+00:51:54,350 --> 00:51:56,480
+show you an example so in this slide we
+
+1367
+00:51:56,480 --> 00:51:59,230
+have an example of
+
+1368
+00:51:59,950 --> 00:52:02,300
+five nodes I've left out of the command
+
+1369
+00:52:02,300 --> 00:52:03,770
+so I'm just showing the term numbers in
+
+1370
+00:52:03,770 --> 00:52:04,640
+here because that's all it really
+
+1371
+00:52:04,640 --> 00:52:07,220
+matters in the log entries and we're
+
+1372
+00:52:07,220 --> 00:52:09,290
+about to elect us a leader for term four
+
+1373
+00:52:09,290 --> 00:52:11,420
+so you can see entries up through eight
+
+1374
+00:52:11,420 --> 00:52:14,600
+have been committed you can also see we
+
+1375
+00:52:14,600 --> 00:52:16,550
+don't want to elect server two doesn't
+
+1376
+00:52:16,550 --> 00:52:18,920
+hold that entry we definitely don't want
+
+1377
+00:52:18,920 --> 00:52:20,570
+to elect server five because it holds
+
+1378
+00:52:20,570 --> 00:52:22,040
+all of these bogus entries that would
+
+1379
+00:52:22,040 --> 00:52:24,340
+conflict with what we think is the truth
+
+1380
+00:52:24,340 --> 00:52:26,270
+so how do we keep that from happening
+
+1381
+00:52:26,270 --> 00:52:29,390
+and the answer is that when a candidate
+
+1382
+00:52:29,390 --> 00:52:32,360
+requests votes it sends out information
+
+1383
+00:52:32,360 --> 00:52:35,870
+about its last log entry so for example
+
+1384
+00:52:35,870 --> 00:52:37,850
+the server one asks for votes in every
+
+1385
+00:52:37,850 --> 00:52:39,470
+request it'll say by the way in my last
+
+1386
+00:52:39,470 --> 00:52:41,480
+log entries in slot 8 it has term three
+
+1387
+00:52:41,480 --> 00:52:42,280
+and
+
+1388
+00:52:42,280 --> 00:52:45,470
+then the the voting machines will
+
+1389
+00:52:45,470 --> 00:52:46,910
+compare that with the length of their
+
+1390
+00:52:46,910 --> 00:52:49,280
+own log and they will deny the vote if
+
+1391
+00:52:49,280 --> 00:52:52,550
+their log is more complete than than the
+
+1392
+00:52:52,550 --> 00:52:54,680
+candidates log and how do we decide
+
+1393
+00:52:54,680 --> 00:52:56,780
+completeness that's based on the
+
+1394
+00:52:56,780 --> 00:53:00,020
+combination of the term and the index so
+
+1395
+00:53:00,020 --> 00:53:02,420
+for example if my log ends in a higher
+
+1396
+00:53:02,420 --> 00:53:04,820
+term than your log my logs more complete
+
+1397
+00:53:04,820 --> 00:53:08,900
+if our logs and in the same term and my
+
+1398
+00:53:08,900 --> 00:53:10,760
+log is longer than yours then mine is
+
+1399
+00:53:10,760 --> 00:53:14,070
+more complete so for example if server
+
+1400
+00:53:14,070 --> 00:53:16,109
+five tries to get a vote it can't get a
+
+1401
+00:53:16,109 --> 00:53:17,460
+single vote from the cluster because
+
+1402
+00:53:17,460 --> 00:53:19,200
+everybody is going to compare and see oh
+
+1403
+00:53:19,200 --> 00:53:21,180
+my login is in term three and yours is
+
+1404
+00:53:21,180 --> 00:53:24,240
+term two my logs more complete server
+
+1405
+00:53:24,240 --> 00:53:26,730
+two can get a vote from server five
+
+1406
+00:53:26,730 --> 00:53:28,859
+because it has a higher term but it
+
+1407
+00:53:28,859 --> 00:53:30,150
+can't get a vote from anybody else
+
+1408
+00:53:30,150 --> 00:53:32,730
+because this log is shorter everybody
+
+1409
+00:53:32,730 --> 00:53:35,460
+else's so the results is this really
+
+1410
+00:53:35,460 --> 00:53:38,010
+simple rule keeps anybody from getting
+
+1411
+00:53:38,010 --> 00:53:39,839
+elected leader and unless they have all
+
+1412
+00:53:39,839 --> 00:53:41,970
+the committed entries and so that's just
+
+1413
+00:53:41,970 --> 00:53:43,530
+now validates we basically made an
+
+1414
+00:53:43,530 --> 00:53:45,390
+assumption that leaders have to have a
+
+1415
+00:53:45,390 --> 00:53:47,730
+lose log has to be perfect and then we
+
+1416
+00:53:47,730 --> 00:53:49,609
+made sure that leaders log is in fact
+
+1417
+00:53:49,609 --> 00:53:52,609
+complete
+
+1418
+00:53:57,770 --> 00:54:01,200
+if you have a network partition as the
+
+1419
+00:54:01,200 --> 00:54:03,270
+thing about a network partition is you
+
+1420
+00:54:03,270 --> 00:54:04,349
+still have to have a majority of the
+
+1421
+00:54:04,349 --> 00:54:06,570
+servers to run so there can only be one
+
+1422
+00:54:06,570 --> 00:54:07,920
+leader left in the cluster after a
+
+1423
+00:54:07,920 --> 00:54:09,720
+partition you can't have two separate
+
+1424
+00:54:09,720 --> 00:54:11,990
+leaders
+
+1425
+00:54:13,670 --> 00:54:16,230
+if your partition absolutely one
+
+1426
+00:54:16,230 --> 00:54:19,890
+partition can not compute yep yeah and I
+
+1427
+00:54:19,890 --> 00:54:21,210
+realized I'm running really late on time
+
+1428
+00:54:21,210 --> 00:54:22,710
+so I think I'd better let me skip
+
+1429
+00:54:22,710 --> 00:54:24,329
+through my last couple of slide this is
+
+1430
+00:54:24,329 --> 00:54:25,560
+the main part of the wrath I just want
+
+1431
+00:54:25,560 --> 00:54:26,880
+to talk about a couple evaluation stuff
+
+1432
+00:54:26,880 --> 00:54:28,319
+and then I'll wrap up and I'm happy to
+
+1433
+00:54:28,319 --> 00:54:30,030
+come back and revisit any of the stuff
+
+1434
+00:54:30,030 --> 00:54:31,310
+in questions
+
+1435
+00:54:31,310 --> 00:54:33,720
+so in terms of so that's the complete
+
+1436
+00:54:33,720 --> 00:54:36,329
+raft algorithm in terms of how to
+
+1437
+00:54:36,329 --> 00:54:38,130
+evaluate it it's been evaluate a ton of
+
+1438
+00:54:38,130 --> 00:54:39,900
+different ways as formal proofs Diego
+
+1439
+00:54:39,900 --> 00:54:41,819
+did a part for his dissertation a team
+
+1440
+00:54:41,819 --> 00:54:43,950
+at Washington has written 50,000 lines
+
+1441
+00:54:43,950 --> 00:54:45,810
+of code to mechanically check the whole
+
+1442
+00:54:45,810 --> 00:54:48,300
+thing Diego has a C++ implementation
+
+1443
+00:54:48,300 --> 00:54:50,730
+there's others as well he's looked at
+
+1444
+00:54:50,730 --> 00:54:52,109
+the leader election pretty thoroughly
+
+1445
+00:54:52,109 --> 00:54:54,450
+what I want to very briefly about as we
+
+1446
+00:54:54,450 --> 00:54:56,970
+did a user study to try and validate the
+
+1447
+00:54:56,970 --> 00:54:59,220
+understandability so the question is how
+
+1448
+00:54:59,220 --> 00:55:00,750
+do we know it really is easier to
+
+1449
+00:55:00,750 --> 00:55:02,760
+understand than Paxos and the answer is
+
+1450
+00:55:02,760 --> 00:55:04,349
+we got students in a couple of operating
+
+1451
+00:55:04,349 --> 00:55:06,450
+system classes to participate we divide
+
+1452
+00:55:06,450 --> 00:55:07,890
+them up into two groups
+
+1453
+00:55:07,890 --> 00:55:09,900
+each group would learn one system by
+
+1454
+00:55:09,900 --> 00:55:12,150
+studying a video take a test then see a
+
+1455
+00:55:12,150 --> 00:55:13,230
+video on the other system and take a
+
+1456
+00:55:13,230 --> 00:55:16,200
+test and then we compared the results of
+
+1457
+00:55:16,200 --> 00:55:17,910
+that I don't have time to talk about how
+
+1458
+00:55:17,910 --> 00:55:20,250
+we how we set this up trying to do this
+
+1459
+00:55:20,250 --> 00:55:21,900
+fairly was really hard trying to make
+
+1460
+00:55:21,900 --> 00:55:23,790
+the video so they really were fair and
+
+1461
+00:55:23,790 --> 00:55:25,650
+equivalent for the system and the
+
+1462
+00:55:25,650 --> 00:55:27,480
+quizzes were equally hard free system
+
+1463
+00:55:27,480 --> 00:55:29,220
+you know we didn't stack the deck and
+
+1464
+00:55:29,220 --> 00:55:30,870
+have the world's toughest paxos quiz
+
+1465
+00:55:30,870 --> 00:55:33,120
+with a bunch of softball raft questions
+
+1466
+00:55:33,120 --> 00:55:36,800
+to compare against that was
+
+1467
+00:55:39,170 --> 00:55:41,670
+so actually initially we want to use
+
+1468
+00:55:41,670 --> 00:55:42,810
+different instructors have somebody
+
+1469
+00:55:42,810 --> 00:55:44,190
+really loved pack supposed to get the
+
+1470
+00:55:44,190 --> 00:55:45,360
+packs those lectures and somebody who
+
+1471
+00:55:45,360 --> 00:55:47,190
+really loves RAF to give the raft
+
+1472
+00:55:47,190 --> 00:55:49,800
+lecture the problem was the person who
+
+1473
+00:55:49,800 --> 00:55:51,330
+was supposed to the Paxos lecture kind
+
+1474
+00:55:51,330 --> 00:55:53,880
+of flaked out on us and so then actually
+
+1475
+00:55:53,880 --> 00:55:56,610
+I gave it my best shot the videos were
+
+1476
+00:55:56,610 --> 00:55:57,810
+online you can actually look and see I
+
+1477
+00:55:57,810 --> 00:55:59,730
+think I did actually a reasonable job at
+
+1478
+00:55:59,730 --> 00:56:03,170
+at giving a paxos lecture
+
+1479
+00:56:04,070 --> 00:56:06,180
+and by the way I should say a lot of the
+
+1480
+00:56:06,180 --> 00:56:07,470
+students already had prior Paxos
+
+1481
+00:56:07,470 --> 00:56:08,910
+experience so paxos was a little bit
+
+1482
+00:56:08,910 --> 00:56:11,070
+favorite of the experiments so the
+
+1483
+00:56:11,070 --> 00:56:13,980
+results are this shows this their scores
+
+1484
+00:56:13,980 --> 00:56:16,380
+on the two tests of the Paxos score on
+
+1485
+00:56:16,380 --> 00:56:17,970
+the x-axis and the raft score on the
+
+1486
+00:56:17,970 --> 00:56:20,100
+y-axis I'm not going to go over all the
+
+1487
+00:56:20,100 --> 00:56:21,480
+statistical details you can look at the
+
+1488
+00:56:21,480 --> 00:56:23,280
+paper for that but you can just see
+
+1489
+00:56:23,280 --> 00:56:25,440
+visually there's a lot more data points
+
+1490
+00:56:25,440 --> 00:56:27,210
+above the diagonal than below that means
+
+1491
+00:56:27,210 --> 00:56:29,100
+students generally did better on Paxos
+
+1492
+00:56:29,100 --> 00:56:31,290
+on average they did about 25% better so
+
+1493
+00:56:31,290 --> 00:56:33,450
+I did better on draft then about 25%
+
+1494
+00:56:33,450 --> 00:56:35,190
+better on raft if you do a linear
+
+1495
+00:56:35,190 --> 00:56:37,020
+regression where you factor out prior
+
+1496
+00:56:37,020 --> 00:56:39,570
+Paxos experience the expectation is
+
+1497
+00:56:39,570 --> 00:56:41,070
+students we do about twice as well on
+
+1498
+00:56:41,070 --> 00:56:44,760
+the raft test as the paxos test and my
+
+1499
+00:56:44,760 --> 00:56:48,030
+favorite little bit of statistics all of
+
+1500
+00:56:48,030 --> 00:56:51,170
+these blue X's down here near the origin
+
+1501
+00:56:51,170 --> 00:56:53,730
+what happened is that if a student
+
+1502
+00:56:53,730 --> 00:56:57,600
+learned paxos first they did worse on
+
+1503
+00:56:57,600 --> 00:57:01,050
+both tests than if they learn Paxos
+
+1504
+00:57:01,050 --> 00:57:03,030
+second and that is statistically
+
+1505
+00:57:03,030 --> 00:57:06,360
+significant we don't know why that is
+
+1506
+00:57:06,360 --> 00:57:09,210
+but it's almost as if learning Paxos
+
+1507
+00:57:09,210 --> 00:57:10,860
+trying to learn Paxos gets you so
+
+1508
+00:57:10,860 --> 00:57:12,510
+confused you can't understand any
+
+1509
+00:57:12,510 --> 00:57:16,110
+consensus algorithm and then finally we
+
+1510
+00:57:16,110 --> 00:57:17,400
+surveyed them afterwards it's just
+
+1511
+00:57:17,400 --> 00:57:18,540
+opinions which you thought would be
+
+1512
+00:57:18,540 --> 00:57:20,130
+easier to implement or explain and you
+
+1513
+00:57:20,130 --> 00:57:22,830
+can see that again RAF was pretty
+
+1514
+00:57:22,830 --> 00:57:25,400
+strongly favored
+
+1515
+00:57:25,640 --> 00:57:28,650
+so in terms of impact I will say this
+
+1516
+00:57:28,650 --> 00:57:31,830
+was really hard to get published I think
+
+1517
+00:57:31,830 --> 00:57:34,020
+the idea of understandability as a
+
+1518
+00:57:34,020 --> 00:57:35,610
+metric was hard for program committees
+
+1519
+00:57:35,610 --> 00:57:37,270
+to get comfortable with and
+
+1520
+00:57:37,270 --> 00:57:39,280
+honestly I think complexity impresses
+
+1521
+00:57:39,280 --> 00:57:40,510
+program committees making something
+
+1522
+00:57:40,510 --> 00:57:42,550
+simpler people somehow think there's no
+
+1523
+00:57:42,550 --> 00:57:44,500
+art or difficulty there when in fact
+
+1524
+00:57:44,500 --> 00:57:46,390
+it's it actually is pretty hard to make
+
+1525
+00:57:46,390 --> 00:57:48,910
+things simple but ironically on the
+
+1526
+00:57:48,910 --> 00:57:50,680
+adoption scheme draft has been amazingly
+
+1527
+00:57:50,680 --> 00:57:52,780
+successful there were more than 25
+
+1528
+00:57:52,780 --> 00:57:54,190
+implementations before the paper was
+
+1529
+00:57:54,190 --> 00:57:55,570
+finally published because we released
+
+1530
+00:57:55,570 --> 00:57:56,980
+early versions of our paper and people
+
+1531
+00:57:56,980 --> 00:57:58,480
+just started implementing it there's
+
+1532
+00:57:58,480 --> 00:58:00,220
+almost a hundred implementations now on
+
+1533
+00:58:00,220 --> 00:58:02,320
+the raft homepage is out of date a lot
+
+1534
+00:58:02,320 --> 00:58:04,420
+of them in production and furthermore
+
+1535
+00:58:04,420 --> 00:58:05,590
+it's starting to get taught in graduate
+
+1536
+00:58:05,590 --> 00:58:08,050
+operating system classes and I find it
+
+1537
+00:58:08,050 --> 00:58:10,810
+ironic what does it mean when they won't
+
+1538
+00:58:10,810 --> 00:58:12,430
+accept a paper at a conference but they
+
+1539
+00:58:12,430 --> 00:58:15,540
+want to teach their students that paper
+
+1540
+00:58:15,540 --> 00:58:17,310
+go figure
+
+1541
+00:58:17,310 --> 00:58:21,010
+by now personally I'm much more happy
+
+1542
+00:58:21,010 --> 00:58:22,420
+with the adoption stuff I'm willing to
+
+1543
+00:58:22,420 --> 00:58:24,010
+tolerate the you know the rejection on
+
+1544
+00:58:24,010 --> 00:58:25,480
+the left side in order to get the
+
+1545
+00:58:25,480 --> 00:58:26,920
+adoption on the right that's personally
+
+1546
+00:58:26,920 --> 00:58:28,150
+what I should live for is a computer
+
+1547
+00:58:28,150 --> 00:58:29,260
+science is to have something that's
+
+1548
+00:58:29,260 --> 00:58:31,410
+really impacting people
+
+1549
+00:58:31,410 --> 00:58:33,160
+so there's a bunch of other information
+
+1550
+00:58:33,160 --> 00:58:35,380
+available on this there's several parts
+
+1551
+00:58:35,380 --> 00:58:36,910
+of raft having talked about you can go
+
+1552
+00:58:36,910 --> 00:58:38,920
+to the paper or to Diego's dissertation
+
+1553
+00:58:38,920 --> 00:58:40,870
+actually one humorous note is Diego's
+
+1554
+00:58:40,870 --> 00:58:42,370
+dissertation must be motive one of the
+
+1555
+00:58:42,370 --> 00:58:44,080
+most widely read dissertations at all of
+
+1556
+00:58:44,080 --> 00:58:46,270
+computer science there's a raft mailing
+
+1557
+00:58:46,270 --> 00:58:47,710
+list and people write in to the mailing
+
+1558
+00:58:47,710 --> 00:58:49,420
+list with questions about and people say
+
+1559
+00:58:49,420 --> 00:58:51,730
+oh well just look in section 5.3 of
+
+1560
+00:58:51,730 --> 00:58:53,770
+Diego's dissertation for that and so
+
+1561
+00:58:53,770 --> 00:58:55,720
+it's as widely cited and quoted as
+
+1562
+00:58:55,720 --> 00:58:58,360
+people discuss the raft algorithm there
+
+1563
+00:58:58,360 --> 00:58:59,830
+are other algorithms besides raft and
+
+1564
+00:58:59,830 --> 00:59:02,110
+Paxos you stamp replication zookeeper
+
+1565
+00:59:02,110 --> 00:59:04,600
+the two examples I'll let you hunt those
+
+1566
+00:59:04,600 --> 00:59:07,470
+for more details so just to conclude I
+
+1567
+00:59:07,470 --> 00:59:09,790
+really think that understandability is
+
+1568
+00:59:09,790 --> 00:59:12,100
+undervalued in algorithm system design
+
+1569
+00:59:12,100 --> 00:59:13,720
+today and I would love to see the world
+
+1570
+00:59:13,720 --> 00:59:15,160
+spending more time on that I think it
+
+1571
+00:59:15,160 --> 00:59:16,750
+would make our systems much better if we
+
+1572
+00:59:16,750 --> 00:59:18,460
+design them explicitly thinking about
+
+1573
+00:59:18,460 --> 00:59:20,260
+understandability and two things to
+
+1574
+00:59:20,260 --> 00:59:22,150
+think about decomposition and minimizing
+
+1575
+00:59:22,150 --> 00:59:24,970
+state space trying to this second making
+
+1576
+00:59:24,970 --> 00:59:27,280
+a system simpler it could have quite
+
+1577
+00:59:27,280 --> 00:59:29,140
+high impact people there's a hunger for
+
+1578
+00:59:29,140 --> 00:59:31,060
+that you know I think raft has made it
+
+1579
+00:59:31,060 --> 00:59:32,680
+easier for people to build consensus
+
+1580
+00:59:32,680 --> 00:59:34,390
+systems and so a lot more people are
+
+1581
+00:59:34,390 --> 00:59:35,860
+building consensus systems now that
+
+1582
+00:59:35,860 --> 00:59:38,530
+wouldn't have even tried with Paxos and
+
+1583
+00:59:38,530 --> 00:59:41,320
+the third Paxos is not going away it's
+
+1584
+00:59:41,320 --> 00:59:44,380
+it's still it is the tiniest smallest
+
+1585
+00:59:44,380 --> 00:59:48,370
+most concise description of consensus so
+
+1586
+00:59:48,370 --> 00:59:50,589
+in that sense it's interesting but I
+
+1587
+00:59:50,589 --> 00:59:51,940
+think from the standpoint of both
+
+1588
+00:59:51,940 --> 00:59:53,859
+implementation and teaching I think raft
+
+1589
+00:59:53,859 --> 00:59:55,599
+is better it's it's easier to understand
+
+1590
+00:59:55,599 --> 00:59:59,170
+and a lot more complete than Texas's so
+
+1591
+00:59:59,170 --> 01:00:01,960
+finally in case you're wondering why did
+
+1592
+01:00:01,960 --> 01:00:05,369
+we pick the name raft plus three reasons
+
+1593
+01:00:05,369 --> 01:00:09,069
+first is that raft stands for replicated
+
+1594
+01:00:09,069 --> 01:00:11,160
+and fault tolerant
+
+1595
+01:00:11,160 --> 01:00:13,019
+second a
+
+1596
+01:00:13,019 --> 01:00:15,640
+raft is something you can build out of a
+
+1597
+01:00:15,640 --> 01:00:19,200
+collection of logs and
+
+1598
+01:00:19,200 --> 01:00:22,900
+third a raft is something you can use to
+
+1599
+01:00:22,900 --> 01:00:25,349
+get away from the island of paxos
+
+1600
+01:00:25,349 --> 01:00:28,469
+thank you

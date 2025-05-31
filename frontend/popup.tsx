@@ -1,3 +1,4 @@
+import { popupUi } from "@/styles/uiClasses";
 import {
   CalendarDays,
   Clipboard,
@@ -32,6 +33,7 @@ import {
   TooltipContent,
 } from "@/components/ui/tooltip";
 import { SubtitleWindow } from "./components/SubtitleWindow";
+import clsx from "clsx";
 
 
 const MAX_RETRIES = 1;
@@ -67,6 +69,11 @@ export const Popup = () => {
   const nodeRef = useRef(null);
   const [error, setError] = useState<string | null>(null);
   const isFetching = (isRetrying || isLoading) && subtitles.length === 0;
+  const [copied, setCopied] = useState(false);
+  const handleCopy = useCallback(() => {
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1200);
+  }, []);
 
   // Validate YouTube URL
   const isValidYoutubeURL = (value: string) =>
@@ -345,16 +352,17 @@ export const Popup = () => {
 
   console.log("rendered", this);
   return (
-    <div className="flex w-screen h-screen">
+    <div className={clsx(popupUi.container)}>
       <div
-        className={cn(
-          "relative bg-background text-foreground border border-muted rounded-md overflow-hidden w-[380px] flex-shrink-0",
+        style={{ maxWidth: 380, width: "100%" }}
+        className={clsx(
+          popupUi.inner,
           isChromeExtension() ? "h-[480px]" : "h-screen"
         )}
       >
-        <div className="absolute inset-0 overflow-y-auto">
-          <div className="flex items-center justify-between px-4 mt-3">
-            <div className="flex items-center space-x-2">
+        <div className={clsx(popupUi.scroll)}>
+          <div className={clsx(popupUi.header)}>
+            <div className={clsx(popupUi.headerTitleRow)}>
               <h1 className="text-lg font-medium">YouTube Subtitles</h1>
               {isChromeExtension() && (
                 <a
@@ -372,7 +380,7 @@ export const Popup = () => {
               )}
             </div>
             <button
-              className="px-2 py-1 text-xs text-lg font-medium border rounded"
+              className={popupUi.apiButton}
               onClick={toggleHost}
             >
               API: {apiHost === LOCAL_URL ? "Local" : "Production"}
@@ -382,14 +390,14 @@ export const Popup = () => {
 
           {!isFetching ? (
             <>
-              <div className="sticky top-0 z-20 px-4 pt-4 pb-3 space-y-2 bg-background">
-                <div className="relative flex items-center gap-2">
+              <div className={clsx(popupUi.stickySearch)}>
+                <div className={clsx(popupUi.searchRow)}>
                   <Input
                     ref={inputRef}
                     placeholder="Paste a link or search"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
-                    className="flex-1 pr-20 border-border"
+                    className={popupUi.searchInput}
                     onKeyDown={(e) => {
                       if (
                         e.key === "Enter" &&
@@ -407,7 +415,7 @@ export const Popup = () => {
                   {search.length > 0 ? (
                     <button
                       onClick={() => setSearch("")}
-                      className="absolute -translate-y-1/2 right-3 top-1/2 text-muted-foreground hover:text-foreground"
+                      className={popupUi.searchClear}
                     >
                       <X className="w-4 h-4" />
                     </button>
@@ -418,7 +426,7 @@ export const Popup = () => {
                           variant="ghost"
                           size="icon"
                           onClick={handlePaste}
-                          className="absolute right-0 -translate-y-1/2 top-1/2"
+                          className={popupUi.searchPaste}
                         >
                           <Clipboard className="w-4 h-4" />
                         </Button>
@@ -435,10 +443,10 @@ export const Popup = () => {
                     <Button
                       onClick={handleSubmit}
                       disabled={isLoading}
-                      className="w-full"
+                      className={popupUi.downloadButton}
                     >
                       {isLoading ? (
-                        <Loader2 className="w-4 h-4 animate-spin" />
+                        <Loader2 className={popupUi.loaderIcon} />
                       ) : (
                         "Download"
                       )}
@@ -446,8 +454,8 @@ export const Popup = () => {
                   )}
               </div>
 
-              <div className="px-4 pb-4 space-y-3">
-                <div className="flex items-center justify-between text-sm text-muted-foreground">
+              <div className={clsx(popupUi.listSection)}>
+                <div className={clsx(popupUi.headerInfoRow)}>
                   {!errorMessage && sorted.length > 0 && (
                     <span>Found: {sorted.length}</span>
                   )}
@@ -540,7 +548,7 @@ export const Popup = () => {
                   Array.from({ length: 3 }).map((_, i) => (
                     <div
                       key={i}
-                      className="w-full h-20 p-4 mb-2 border rounded border-border animate-pulse bg-muted/30"
+                      className={popupUi.skeletonCard}
                     />
                   ))}
                 {sorted.map((video) => (
@@ -568,7 +576,6 @@ export const Popup = () => {
               content={modalSubContent || ""}
               format={modalFormat}
               video={currentVideo}
-              onOpenLocation={handleOpenLocation}
             />
             <SubtitleModal
               open={!!modalSumContent}
@@ -576,7 +583,6 @@ export const Popup = () => {
               content={modalSumContent || ""}
               format={"sum"}
               video={currentVideo}
-              onOpenLocation={handleOpenLocation}
             />
           </>
         )}
@@ -590,6 +596,8 @@ export const Popup = () => {
           format={modalSumContent ? "sum" : modalFormat}
           video={currentVideo}
           onOpenLocation={handleOpenLocation}
+          copied={copied}
+          onCopy={handleCopy}
         />
       )}
     </div>

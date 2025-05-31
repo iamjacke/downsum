@@ -1,0 +1,1004 @@
+foreign
+[Music]
+hi my name's Liz rice I'm the chief open
+source officer at isovalent I'm also an
+ambassador and board member for open UK
+and until recently I was chair of the
+technical oversight committee at the
+cloud native Computing Foundation
+I joined i7 just over a year ago because
+that team has so much expertise in ebpf
+which is the technology that I'm talking
+about today
+I've been excited about ebtf for a few
+years now from my cncf work I've seen
+some of the really incredible range of
+things that ebpf can enable
+and today I want to share some of the
+reasons why I'm so excited about it and
+specifically talk about the ways that
+evpf can help us build more resilient
+deployments
+but before we get to that let's talk
+about what evpf is
+the acronym stands for extended Berkeley
+packet filter
+I don't think that's terribly helpful
+what you really need to know is that
+ebpf allows you to run custom code in
+the kernel it makes the kernel
+programmable
+let's just pause for a moment and make
+sure we're all on the same page about
+what the kernel is so kernel is a core
+part of your operating system which is
+divided into user space and the kernel
+we typically write applications that run
+in user space
+but whenever those applications want to
+interface with Hardware in any way
+whether they want to read or write to a
+file
+um send or receive Network packets
+accessing memory all these things
+require privileged access that only the
+kernel has
+so user space
+applications have to make requests of
+the kernel whenever they want to do any
+of those things
+the candle's also looking after things
+like scheduling those different
+applications making sure that uh
+multiple processes can run at once
+so normally normally we're writing
+applications that run in user space
+ebpf is allowing us to write kernels
+that run within the kernel
+and we load the eppf program into the
+kernel and we attach it to an event
+so whenever that event happens it's
+going to trigger the ebpf program to run
+events can be all sorts of different
+things it could be the arrival of a
+network packet it could be a function
+call being made in the kernel or in user
+space it could be a trace point it could
+be
+um a perf event there are lots of
+different places where we can attach
+ebpf programs
+so to make this a bit more concrete I'm
+going to show an example here so this is
+going to be the hello world of ebpf
+and let's just bring the right screen
+across so here is my
+um
+here's my ebpf program the actual evpf
+program are these few lines here they've
+written in C
+the rest of my program is uh in Python
+so my python code
+here is going to actually compile my C
+program into BPF format
+so
+all my ebpf program is going to do is
+write out some tracing here it's going
+to say hello qcon
+and I'm going to attach that to the
+event of uh the exec ve system call
+being made now exact fee is used to run
+a new executable whenever a new
+executable runs exactly is what causes
+it to run
+so
+every time a new executable started on
+my virtual machine that's going to cause
+my tracing to be printed out
+so if I run this program
+first of all we should see we're not
+allowed to load BPF unless we are
+um well unless we have a privilege
+called cat BPF which is typically only
+it's reserved for route
+so we need to see the user privileges to
+run so let's try that with sudo
+and we start seeing a lot of these Trace
+events being written out
+now I'm using a cloud VM I'm using vs
+code remote to access it and that it
+turns out is running quite a lot of
+um executables
+in a different Shell let's run something
+let's run PS
+and we can see the process ID
+1063059 and here is the trace line that
+was triggered by me running that PS
+executable
+foreign
+output we don't just get the text we're
+also getting some contextual information
+about the event that triggered that
+program to run
+and I think that's an important part of
+what bbpf is giving us we get this
+contextual information that could be
+used to generate observability data
+about the events that we're attached to
+when we load an ebps program into the
+kernel it is crucial that it's safe to
+run
+if it crashes that would bring down the
+whole machine
+and in order to make sure that it is
+safe
+there's a process called verification as
+we load the program into the kernel the
+ebpf verifier
+checks that the program
+will run to completion that it
+um never dereferences a null pointer
+that all the memory accessing that it
+will do is safe and correct
+so that ensures that the ebpf programs
+were running won't bring down our
+machine and that they're um
+that they're accessing memory correctly
+and because of this verification process
+sometimes ebpf is described as being a
+Sandbox but I do want to be clear that
+this is a different kind of sandboxing
+from containerization for example
+it is run
+custom programs inside the kernel and by
+doing so we're changing the way that the
+kernel behaves
+now this is a real game changer in the
+past if you wanted to change the Linux
+kernel well it takes a long time it it
+requires expertise in kernel programming
+the kernel if you make a change to the
+kernel it then typically takes several
+years to get from the kernel into the
+different Linux distributions that we
+all use in production
+so it can be quite often five years
+between a new feature in the kernel
+arriving in your production deployments
+now this is why ebtf has suddenly become
+such a a kind of prevalent technology
+as of you know the last year or so
+almost all production environments are
+running Linux kernels that are new
+enough to have
+ebpf capabilities in them
+so that means pretty much everyone can
+now take advantage of ebpf and that's
+why you've suddenly seen so many more
+tools using it
+and of course with ebpf we don't have to
+wait for the Linux kernel to be rolled
+out if we can create a new kernel
+capability in an ebpf program
+we can just load it into the machine we
+don't have to reboot the machine we can
+just dynamically change the way that
+that machine behaves we don't even have
+to stop and restart the applications
+that are running the changes affect the
+kernel
+immediately
+and we can use this for a number of
+different purposes one of which is for
+dynamically patching uh vulnerabilities
+so we can use ebpf to make ourselves
+more resilient to exploits
+one example that I like of this kind of
+dynamic vulnerability patching is being
+resilient to packets of death
+so a packet of death is a
+well it's a packet that takes advantage
+of a kernel vulnerability there have
+been a few of these over time where the
+kernel
+doesn't handle a packet correctly for
+example maybe there's a if if you put a
+length field into that Network packet
+that's incorrect maybe the panel doesn't
+handle it correctly and
+um perhaps it crashes or bad things
+happen
+now this is pretty easy to mitigate with
+with bbpf because we can attach an ebpf
+program to the event that is the arrival
+of a network packet we can look at the
+packet see if it is formed in the way
+that would
+um exploit this vulnerability the packet
+of debt is it a packet of death and if
+it is we can just discard that packet
+so as an example of of how easy this is
+I'm just going to show a another example
+of a program that will drop
+pbpf sorry double drop Network packets
+of a particular form
+in this example I'm going to look for
+Ping packets that's the protocol icmp
+and I can drop them
+so let's find my window for that here's
+my program don't worry too much about
+the details here I'm uh
+essentially just looking at the
+structure of the network packet
+and here is a
+looking I'm identifying that I've found
+a ping packet
+and for now I'm just going to allow them
+to carry on XDP pass means just carry on
+doing whatever you would have done with
+this packet
+I'm going to trace out uh whatever's
+loaded into that actually let me stop
+that other program that's still running
+okay
+so that has been merely tracing out
+hello qcon for the last five minutes
+okay so that should emit whatever
+tracing you get
+and I'm going to start pinging
+uh the this is actually a container
+called ping box so I'm gonna just start
+sending pings to that address
+and they're being responded to we can
+see the sequence number here ticking up
+nicely
+at the moment my ebtf program is not
+loaded
+and I'm gonna run a make file that will
+compile my program
+um clean up any previous uh programs
+attached to this network interface and
+then load my program
+so there's make running the compile and
+then attaching to the network interface
+F0 here
+and you see immediately it started
+tracing out
+got icmp packet
+okay so that hasn't affected the
+behavior and my sequence numbers are
+still just ticking up as before
+let's change this to say drop
+and we'll just make that
+and what we should see is
+the tracing here is still
+being generated so it's continuing to
+receive
+those ping packets
+but those packets have been dropped so
+they never get responded to
+and on this side here the sequence
+numbers have stopped going up because
+we're not getting the response back
+so let's just change it back to pass
+make it again
+and we should see yeah oops
+there's my secrets numbers that you know
+there were 40 or so packets that were
+missed out but now it's working again
+so what I hope that illustrates is well
+first of all how we can attach to a
+network interface and do things with
+network packets but also that we can
+dynamically change that behavior we
+didn't have to stop and start paying we
+didn't have to stop and start anything
+uh all we were doing was changing the
+behavior of the kernel live
+so I was illustrating that as
+um a kind of an illustration of how
+handling packet of death scenarios
+um would work
+we can be resilient to a number of other
+different exploits using BPF Linux
+security modules
+so you may have come across Linux
+security modules uh such as app armor or
+SC Linux
+and there's a Linux security module API
+in the kernel
+which gives us a number of different
+events that
+something like app armor can look at and
+decide whether or not that event is in
+or out of policy and either allow or
+disallow that particular Behavior to to
+go ahead so for example allowing or
+disallowing file access
+we can write BPF programs that attach to
+that same LSM API and that gives us a
+lot more flexibility a lot more Dynamic
+security policies
+um and as an example of that there's a
+an application called Tracy that's
+written by my former colleagues at Aqua
+which will attach to LSM events and
+decide whether they are in or out of
+policy
+bbpf to help us be resilient to exploits
+what other kinds of resiliency can we
+enable with ebpf
+well one other example is load balancing
+and load balancing can be used to scale
+requests across a number of different
+um
+back-end instances
+but we often do it not just for scaling
+but also to allow for resilience to
+failure High availability we might have
+multiple instances so that if one of
+those instances fails in some way we
+still have enough other instances to
+carry on handling that traffic
+so
+in that previous example I showed you
+ebpf program attached to a network
+interface
+or rather it's attached to something
+called the express data path
+of a network interface
+and express data path is is very cool in
+my opinion and you may or may not have a
+network card that allows you to actually
+run the XDP program so run the ebpf
+program on the hardware
+of your network interface card
+and
+XDP is as close as possible it's run as
+close as possible to that physical uh
+arrival of a network packet so if your
+network interface card supports it it
+can run directly on the network
+interface card in that case the kernels
+Network stack would never even see that
+packet blazingly fast handling
+if the network card doesn't have uh
+support for it the kernel can run your
+evpf program again as early as possible
+on receipts of that Network packet
+um still super fast because
+um there's no need for the the package
+to Traverse the network stack certainly
+never gets anywhere near being copied
+into user space memory we can process
+our packet very quickly using XDP
+and we can make decisions like should we
+redirect that packet
+and we can do layer three layer four
+load balancing in the kernel incredibly
+quickly possibly not even in the kernel
+possibly on a network card to decide
+whether or not we should uh pass this
+packet on up to the network stack and
+through to user space on this machine or
+perhaps we should be load balancing it
+off to a different physical machine
+altogether
+so we can redirect packets
+um we can do that very fast
+we can use that for load balancing
+let's just briefly turn our thoughts to
+kubernetes I will be talking more about
+kubernetes shortly
+in kubernetes we have a load balancer
+called the cube proxy
+and the key proxy
+balances or allows load balancing it
+tells pod traffic how to reach other
+pods how can a message from one pod get
+to another pod
+so it acts as a a proxy service and what
+is a proxy
+if not essentially a load balancer
+with ebpf we have the option not just to
+attach to the XDP interface close to the
+um the physical interface as possible we
+also have the opportunity to attach to
+the socket interface so as close to the
+application as possible applications
+talk to networks through the socket
+interface
+so we can attach to a message arriving
+from a pod and perhaps bypass the
+network stack because we know we want to
+send it to a different to a pod on a
+different machine
+or we can by class the network stack and
+loop straight back to uh
+an application running on the same
+physical machine or the same virtual
+machine
+so we by intersecting packets kind of as
+early as possible we can make these load
+balancing decisions we can avoid having
+to go through the whole kernels Network
+stack and it gives us some incredible
+performance improvements
+so Cube proxy replacement performance
+um compared to an IP tables based key
+proxy can be dramatically quicker
+and I want to now have died a little bit
+more into why evpf can enable this
+really efficient networking particularly
+in kubernetes
+so in that previous diagram I just
+showed the kernel Network stack
+as one box
+networking stack is pretty complicated
+typically a packet going through the
+kernels Network stack goes through a
+whole bunch of different steps and
+stages
+as the colonel decides what to do with
+it
+in kubernetes we have not just the
+networking stack on the host
+but we typically run a network namespace
+for every pod and each pod
+by having its own network
+namespace has to run its own networking
+stack
+so imagine a packet that arrives on the
+physical f-zero interface
+and it traverses the whole kernels
+networking stack to reach the virtual
+ethernet connection to the Pod where
+it's destined to go
+then it goes through the pods networking
+stack to reach the application via a
+socket
+now if we use ebpf we can
+particularly if we know about kubernetes
+identities and addresses
+we can bypass that stack on the on the
+host
+when we receive a packet on that F0
+interface
+if we already know what pod well that IP
+address is associated with a particular
+pod we can essentially do a lookup and
+just pass that packet straight to the
+Pod where it then goes through the pods
+networking stack but doesn't have to go
+through all the complication of
+everything happening on the hosts
+networking stack
+and using an ebpf enabled networking
+interface for kubernetes like psyllium
+we can enable this kind of network stack
+shortcutting because we're aware of
+kubernetes identity so we know what IP
+addresses are associated with which pods
+but also which pods are associated with
+with which services with namespaces so
+on and so forth
+and with that knowledge
+we can build up these service maps
+showing how traffic is Flowing between
+uh different components within our
+cluster
+and ebpf is giving us visibility into
+the packet so we can see things like
+uh what not just the um destination IP
+address and Port but we can also see we
+can uh
+read through a proxy to find out what
+HTTP type of request it is
+and we can associate that flow data with
+kubernetes identities
+in a kubernetes network
+IP addresses change all the time pods
+come and go and
+the an IP address one minute May mean
+one thing and two minutes later it means
+something completely different IP
+addresses are not terribly helpful for
+understanding the flows within a
+kubernetes cluster
+but
+psyllium can map those IP addresses to
+the correct pod the correct service at
+any given point in time and give you
+much more readable information
+and it is measurably faster
+whether you're using psyllium or other
+implementations of ebpf networking
+that ability to bypass the
+kernels the get the networking stack on
+the host
+gives us measurable performance
+improvements we can see here that the uh
+well the blue line on the left is uh the
+request response rate for number of
+requests per second that we can achieve
+without any containers at all just
+directly sending and receiving traffic
+between nodes
+and we can get performance that's nearly
+as fast
+using ebpf
+those yellow and green lower bars in the
+middle show us what happens if we don't
+use ebpf and we use the kind of Legacy
+host routing approach through the host
+Network stack it's measurably slower
+and we can also take advantage of having
+that knowledge of kubernetes identities
+and the ability to drop packets to build
+very efficient Network policy
+implementations so you saw how easy it
+was to drop packets rather than just
+inspecting the packet and deciding that
+it was a pain packet can compare the
+packet to policy rules
+and decide whether or not they should be
+forwarded or not
+and uh this is quite a nice tool that we
+have uh you can find this at Network
+policy.io
+um
+to visualize kubernetes Network policies
+so we talked about load balancing and
+how we can use load balancing within a
+kubernetes cluster um in the form of Q
+proxy
+and after all
+kubernetes gives us
+a huge amount of resiliency if a
+application pod crashes it can be
+recreated dynamically without any
+operator intervention we can scale
+automatically without operator
+intervention
+but what about the resiliency of the
+cluster as a whole if your cluster is
+running in a particular Data Center and
+you lose connectivity to that data
+center
+typically we we can use multiple
+clusters and I want to show how ebtf can
+make
+the um connectivity between multiple
+clusters really very straightforward and
+uh in cilium we do this using a feature
+called cluster mesh
+so with cluster mesh if we have two
+kubernetes clusters
+the psyllium agent running in each
+cluster will read a certain amount of
+information about the state of other
+clusters in that cluster mesh
+each cluster has its own database of
+configuration and state stored in etcd
+and we run some actually the proxy
+components that allow us to just find
+out about the multi-cluster specific
+inter information that we need so that
+uh the psyllium agents on all the
+Clusters can share that kind of multi
+multi-cluster State what do I mean by
+multi-cluster state well typically this
+is going to be about creating highly
+available services
+so we might run multiple instances of a
+service on multiple clusters to make
+them highly available
+with cluster mesh we simply Mark a
+Services global
+and that connects them together such
+that uh pod accessing that global
+Service can access it on its own cluster
+or on a different cluster should that be
+necessary
+so I think this is a really nice feature
+of psyllium and remarkably easy to set
+up
+so
+if the
+back end pod on one cluster
+is destroyed for some reason or indeed
+if the whole cluster goes down we still
+have the ability to root requests from
+other pods on that cluster to back end
+pods on a different cluster they can be
+treated as a global Service
+so I think I have an example of this uh
+I have two classes Let's uh so I think I
+have let's just
+my first cluster
+is up we can see cm1 standard for
+cluster mesh one and
+um
+and a second cluster that's cm2
+okay
+and they are both running some pods uh
+we quite often in psyllium do uh some
+demos with a Star Wars theme and in this
+case we have some X-Wing Fighters that
+want to be able to communicate with the
+rebel base
+we also have some uh
+similar x-wings and rebel bases on the
+second cluster
+and let's just take a look at the
+services
+in fact let's describe that uh
+rebel base
+service
+base
+and you can see it's annotated by
+psyllium as a global Service
+and or it's allocate it's been annotated
+by by me who's as part of the
+configuration to say I want this to be a
+global Service
+and the same is true if I look on the uh
+the second cluster there they're both
+described as global
+and what that means is I can issue
+requests from an X-Wing
+on either cluster and it will receive
+responses from a kind of load balanced
+across those two different clusters
+across back ends on those two different
+clusters
+so let's try that let's
+um let's run
+run it in a loop let's hope I get this
+right so let's
+SEC into an X-Wing it doesn't really
+matter which X-Wing
+and we want to send a message to the
+rebel base
+and
+hopefully what we should see is we're
+getting responses from sometimes it's
+cluster one sometimes it's cluster two
+at random
+so what if something bad were to happen
+to the rebel based pods on one of those
+clusters so uh let's
+see which nodes of the cake let's delete
+the pods on
+cluster 2.
+so I'm going to delete in fact I'll
+delete the whole deployment
+of rebel base on on the second cluster
+thank you
+and what we should see is that all the
+requests are now handled by cluster one
+and indeed you can see it's been cluster
+one now for quite some time
+that kind of resiliency where we
+literally just have to mark our services
+AS Global
+um it's an incredibly powerful way of
+enabling that kind of multi-cluster
+High availability
+now lest I give you the impression that
+ebpf is just about
+networking and advantages in networking
+let me also talk a bit about how we can
+use ebpf for observability which is
+after all incredibly important if
+something does go wrong we need
+observability so that we can understand
+what's happened
+in a kubernetes cluster
+we have a number of hosts and each host
+has only one kernel
+however many user space applications
+we're running however many containers
+were running they're all sharing that
+one kernel per host
+if they're in pods there's still only
+one kernel however many pods there are
+and whenever those applications in pods
+want to do anything interesting like
+read or write your file or send or
+receive Network traffic whenever
+kubernetes wants to create a container
+anything complicated involves the kernel
+so the kernel has visibility and
+awareness of everything interesting
+that's happening across the entire host
+and that means if we use ebpf programs
+to instrument the kernel we can be aware
+of everything happening on that whole
+host
+and because we can instrument
+pretty much anything that's happening in
+the kernel we can use it for a wide
+variety of different
+metrics and observability tools
+different kinds of tracing they can all
+be built using ebpf
+as an example this is a tool called
+pixie which is a cncf Sandbox project
+and it's giving us with this flame graph
+um information about what's running
+across the entire cluster so it's
+aggregating information from ebps
+programs running on every node in the
+cluster to produce this overview of how
+CPU time is being used across the whole
+cluster with detail into you know
+specific functions that those
+applications are calling
+foreign
+thing about this is that you didn't have
+to make any changes to your application
+you don't have to change the
+configuration even to get this
+instrumentation
+because as we saw when you make a change
+in the kernel it
+immediately affects whatever happens to
+me running on that kernel we don't have
+to restart those processes or anything
+and this also has an interesting
+um implication for what we call the
+psychar model
+um
+in a lot of ways ebpf gives us a lot
+more Simplicity compared to the sidecar
+model and Nathan Leclair did this really
+nice cartoon that um I've I've borrowed
+um it's I I really like this cartoon
+we have to inject
+Tina into
+pod that we want to instrument it has to
+be inside the pods because
+that's how one user space application
+can get visibility over other things
+that are happening in that pod it has to
+share namespaces with that pod
+so we have to inject that sidecar into
+every pod and to do that that requires
+some yaml be introduced into some into
+the the definition of that pot
+you probably don't write that yaml by
+hand to inject a sidecar it's probably
+done perhaps in admission control or as
+part of a cicd process something will
+likely automate the process of injecting
+that sidecar but nevertheless it has to
+be injected
+so if something goes wrong with that
+process
+or perhaps you didn't mark a particular
+pod as being something you want to
+instrument
+if it doesn't happen then your
+instrumentation has no visibility into
+that pod
+on the other hand if we use
+ebpf we're running our instrumentation
+within the kernel then we don't need to
+change the Pod definition we're
+automatically getting that visibility
+from the Kernel's perspective because
+the kernel can see everything that's
+happening on that host and so long as we
+add evpf programs onto every host we
+will get that comprehensive visibility
+that also means that we can be resilient
+to attacks
+if
+somehow are
+host gets compromised if someone manages
+to escape a container and get onto the
+host
+or even if they run a separate pod
+somehow your attacker is probably not
+going to bother instrumenting their
+processes and their pods with your
+observability tools
+but if your observability tools are
+running in the kernel
+they will be seen regardless you can't
+hide from tooling that's running in the
+kernel
+so
+this ability to run instrumentation
+without
+sidecars is creating some really
+powerful observability tools
+but it also takes us to the idea of a
+sidecarless service mesh service mesh is
+there to be resilient and observable and
+secure and
+now with evpf we can Implement service
+mesh without the use of sidecars
+I showed before that
+that Network diagram of um or the
+diagram showing how we can bypass the
+networking stack on the host using evpf
+we can take that another step further
+for service mesh and
+in the traditional sidecar model we run
+a proxy perhaps it's envoy inside every
+pod that we want to be part of the
+service mesh and every instance of that
+proxy has routing information and every
+packet has to pass
+through that proxy
+so you can see on the left hand side of
+this diagram the path for Network
+packets is pretty torturous it's going
+through essentially five instances of
+the networking stack
+we can dramatically shortcut that with
+evpf we can't always avoid a proxy we if
+we're doing something at layer 7 we need
+that proxy but we can avoid having a
+proxy instance inside every pod so we
+can be much more scalable by having far
+fewer copies of of routing information
+and configuration information
+and we can bypass
+so many of those networking steps
+through evpf connections either at the
+networking layer or well the XDP layer
+within the networking stack or at the
+socket layer
+so
+ebpf will give us service mesh that's
+far less resource hungry that's much
+more efficient
+I hope that's given a flavor of some of
+the things that I think ebpf is enabling
+around networking observability and
+security that's going to give us far
+more resilient and scalable deployments
+one last thing to note I've pretty much
+been talking about Linux so far but it
+is also coming to Windows Microsoft have
+been working on ebpf on Windows
+um
+they've been part alongside I
+surveillance and a number of other
+massively scalable uh or companies that
+are interested in massively scalable
+networks we've come together to form the
+ebpf foundation which is a foundation
+under the Linux Foundation
+ready to take care of ebpf Technology
+across different operating systems
+that gives a sense of why ebpf is so
+important and it's so revolutionary for
+resilient
+deployments of software particularly in
+the cloud native space but not
+necessarily limited to regardless of
+whether you're running Linux or Windows
+there are ebpf tools to help you
+optimize those deployments and make them
+more resilient
+you can find more information about ebpf
+at the evpf.io site and psyllium is at
+psyllium.io there's also a slack channel
+that you'll find from both of those
+sites where you'll find experts in
+psyllium and in ebpf
+of course if you want to find out more
+about what we do at I surveillance
+please visit I surveillance.com or just
+have a chat with me I am everywhere on
+the internet as Liz rice
+thank you very much for your attention
+and I really hope there will be lots of
+questions because I love q a
+so um I don't know if we have
+um let's see some questions from the
+audience I have I have one which I maybe
+sort of kick off with and uh please if
+anyone uh has some questions please do
+pop them in so that we can get uh we can
+get this to answer them
+um
+so I guess one of my questions is
+um around sort of psyllium and stuff
+um which which companies are using it in
+production at the moment that that
+you're kind of seeing and and sort of
+know about
+so we've actually got a list in the
+psyllium GitHub repo of users who have
+added themselves to the list of adopters
+there are certainly dozens of them I
+haven't actually looked at list for a
+few weeks and I know there have been uh
+quite a few more adding themselves into
+it there's companies using it at
+significant scale
+um
+Bell Canada for example using it in
+Telco Adobe uh data dog these are just a
+few examples of companies that I that I
+know I can speak about publicly
+um yeah it's it's pretty widely adopted
+yeah that's that's great because um I
+think as we were saying in the chat it's
+it's certainly one of the Technologies
+to to sort of on the up and coming Road
+and I think the fact that there are
+already some big players in the market
+that are already kind of using this is
+is Testament I think to where it's uh
+where it's going
+I guess the other two to mention all the
+other two Integrations to really mention
+would be that gke
+you well the data plane V2 in gke is
+actually based on cilia and Amazon chose
+psyllium as the networking cni for their
+eks anywhere distribution so I feel like
+that's a very strong rate of confidence
+in psyllium as a project and the evpf as
+a as a technology
+um so another another question
+um and we can maybe um take some more
+questions in the in the follow-up
+um uh
+a session where we go to after this
+um but another thing one of the um one
+of the areas we're looking at on the on
+the track is around sort of chaos
+engineering and and that sort of side of
+things how do you see um sort of ebpf
+potentially kind of helping out or or
+sort of uh providing
+um ways to do different things from a
+sort of chaos engineering perspective
+yeah I think this is something that we
+just touched on briefly in qcon London
+discussions about how you know with ebpf
+inserting or having ebpf programs
+running in the kernel and potentially
+changing
+you know events that could be a really
+great way of triggering chaos tests so
+for example if you wanted to drop some
+percentage of packets and see how your
+system behaved or
+um insert errors or you know all all
+manner of disruptive things that you
+might want to do in chaos testing I
+think evpf could be a really interesting
+technology for building that on
+fantastic
+um I just seeing I think we are uh we're
+going to be the room will be closing
+probably in about three minutes or so
+um so I do I do highly recommend please
+please do join us uh in the hangout room
+um so if you go to the schedule uh page
+where uh where all where Liz's talk is
+is listed you can click on the hangout
+room and you can join there and it'd be
+great to hear yeah some of your other
+questions
+um and you can ask Liz in person as well
+um that would be awesome so um rather
+than start new questions now I think
+maybe we'll head over there and uh see
+what people have to have to ask but
+thank you so much Liz um fantastic talk
+and uh thank you for joining us from
+Spain as well
+thanks for having me it's a pleasure all
+right we'll hopefully hang out shortly
+indeed hopefully see you all there
+thanks very much
+[Music]

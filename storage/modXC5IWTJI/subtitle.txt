@@ -1,0 +1,2186 @@
+[Music]
+Stanford
+University.
+Okay. Can you hear me? Okay. Okay. Um,
+welcome to I guess this is E380, but
+it's also been sort of overridden with
+our distinguished lecture series. Um,
+today's speaker is Jeff Dean of Google.
+And um, you know, Jeff, you know, I
+don't want to use up all his time
+describing all his accomplishments, but
+I'll say he did get his degree at
+University of Washington, but since his
+adviser was a graduate of here, we can
+claim him as a grandchild of our
+institution, and we we certainly do
+that. Um he he initially landed after
+his degree at Deck um research lab
+worked there for a while and then made
+the smart move to jump over to Google in
+the early days where he was an
+instrumental in building a lot of the
+systems that Google uses to make money
+basically their search and language
+translation all all these things and
+along the way he was involved with some
+very influential in um pieces of
+infrastructure including big table map
+reduce and protocol buffers and so um
+that introduction, I'll let let Jeff
+describe them to you. Thank you, Malle.
+Um, so welcome. Uh, thank you for having
+me.
+Uh, I will try to speak louder. Um, so
+the plan for today is, uh, I'm going to
+connect my
+microphone. Um, I'm going to talk about
+the evolution of various different kinds
+of systems at Google. One is how our
+computing hardware has evolved over
+about the last decade or so. And another
+thing is about how our core web search
+and uh retrieval systems have evolved.
+Uh what we've done in order to scale
+those systems as traffic and index sizes
+have grown and so on. I'll talk a little
+bit about some of the infrastructure
+software we've built that also underlies
+a bunch of Google products. uh and then
+uh the sec the last little bit of the
+talk I'm going to talk about uh some of
+the techniques that we've developed to
+de to build high performance and
+reliable systems that have kind of
+cropped up in the process of building
+some of these systems and sort of
+general patterns that seem useful uh
+across a wide variety of kinds of
+systems. Uh this is joint work with a
+huge number of people at Google. Um I've
+worked on all the systems I'm describing
+but there were many many people involved
+and I always appreciate my my
+colleagues. Um
+so when I started working on web search
+in 1999 at Google uh these are some
+metrics that uh I think you can use to
+uh evaluate different dimensions of a
+retrieval system. One is how many
+documents you're indexing and that scale
+has increased by about a factor of a
+thousand from 1999 to today. Uh the
+second thing that is another important
+dimension is how many queries you have
+to handle on a given day and that's also
+grown by a factor of a thousand. I have
+a quick experiment. How many of you use
+Google regularly in 1999?
+Yeah, this may be a biased audience
+but how about 2002?
+How about
+now? Okay. Yeah. Well, so our traffic
+has grown but I don't see a thousand
+more hands than I did earlier.
+Um, another important thing that is
+uh pretty vital for improving your
+ranking quality is often you want to
+keep additional information about around
+about each document in your index and
+use that to uh you drive more
+sophisticated ranking algorithms. And
+the amount of information we keep in our
+index today is about three times as much
+as it was uh then per document. Um, one
+of the things when I was making this
+slide that was kind of surprising is
+that the the metric that's grown the
+most or improved the most is actually
+our update latency. In 1999, we were
+basically updating our index uh once a
+month if we were lucky and once every
+couple months if something horrible went
+wrong. And now we have uh portions of
+our index we can update within a matter
+of seconds uh from crawling the page.
+And so that's a pretty substantial
+improvement. Uh the other important
+factor for users is how quickly do you
+get your responses? uh this is measured
+at the server side not doesn't include
+client side network latency but um
+basically you know we've had about a 5x
+improvement in there. Um so the
+difficulty in kind of engineering a
+retrieval system is in some sense the
+product of all these things because
+you're dealing with larger indices.
+You're trying to handle more queries uh
+with more information per document and
+you're trying to update it more often
+and you're trying to do it faster. Um,
+now one thing that's really helped us a
+lot is that we've uh been able to use
+more machines and faster machines uh
+since 1999. We've uh upgraded our
+hardware a bit. Um, and that's given us
+about a thousandx improvement in sort of
+computational oomph.
+Um, the other kind of cool thing about
+working on search is that uh a lot of
+the stuff kind of happens behind the
+scenes and we don't necessarily change
+the user interface every time we change
+kind of how the guts of our search
+system work. And so over the last 11
+years, we've rolled out about seven very
+significant revisions to how our search
+system
+works. And often these have been rolled
+out without users really realizing we've
+made major fundamental changes
+underneath the covers. Other than
+perhaps, you know, seeing a larger index
+or responses uh faster, things like
+that, the UI kind of looks the
+same. Uh okay, so I will start at the
+beginning.
+Uh so as you obviously know Larry and
+Sergey were grad students here and were
+doing research on how to build sort of
+uh search engines for web uh pages and
+using the link structure of the web in
+order to do interesting ranking
+experiments. Uh, apparently their
+advisers were very mean and would not
+buy them enough computers. And so they
+apparently survived by um going down to
+the loading dock and uh volunteering to
+set up other other research groups
+machines and then living off the float
+for a while while they would actually
+use the machines for a little while. Uh,
+one problem with this approach is um you
+end up with kind of a heterogeneous mix
+of suns and IBMs and all kinds of crazy
+things um rather than a nice homogeneous
+cluster which you might prefer from a
+software standpoint. Um but the research
+project essentially uh looked like this.
+You have a system that takes in a query
+uh received by a front-end web server.
+Uh the index is actually divided into a
+bunch of partitions by document. So some
+of each of these partitions has some of
+the documents across the whole system.
+Uh you send a request to the index
+serving system to each partition. It
+computes the best results for its subset
+of the documents and sends results back.
+And the doc servers are used to uh
+generate the actual title and snippets
+you're going to show once you've decided
+which of the documents that you uh
+actually want to put on a results page.
+Um so the basic principles of a system
+designed like this uh given a query each
+index server can return you a doc ID
+which is just a numeric identifier for a
+document and score for that document and
+gives you a bunch of those pairs. Um and
+the cost of the index serving portion of
+the system is essentially order number
+of queries times the number of documents
+in the index that you're searching. Uh
+on the doc server side the the goal is
+given a doc ID and a query you want to
+generate a title and a snippet. One of
+the early things Google did that was
+different from search engines at the
+time other search engines at the time is
+that the snippet was query dependent. So
+given the search results, it would
+actually use the words in the query to
+decide what the summary of the document
+uh that they would show as opposed to
+just showing the first 30 words of the
+document or something. That actually is
+a really important innovation. Um but it
+does mean that uh the snippet is query
+dependent. So you can't sort of premp
+compute what are the snippets you want
+to show for every document. You have to
+do it for every doc ID document
+crossquery pair.
+Um, and the cost of the doc servers is
+really just order number of queries
+because for every query you're just
+going to show up to 10 results or 20
+results or something. And so from a
+performance standpoint in a search
+engine, the cost is dominated by the
+index serving portion. The doc serving
+portion really doesn't matter at all,
+which is why you won't hear me talk
+about it too
+much. Okay, so now that Google was a
+real company, we decided we should build
+our own hardware. and we were going to
+live off the commodity hardware curve uh
+that was driving you know a lot of the
+um you know uh plummeting prices for
+desktop computers. So we actually
+decided that we would build our own
+hardware from these commodity
+components. Uh the the commodity
+components were great because they were
+really low price uh for what you got.
+They didn't have a lot of fancy sort of
+server level features that you might see
+in higherend machines, but they were
+pretty cheap. Uh so we actually bought
+components, assembled them ourselves and
+this was our first attempt uh before we
+hired mechanical engineers. Uh
+um they're affectionately known as
+corkboards because uh we actually have
+trays here. Uh there are several lessons
+from this particular design. One is each
+tray had four computers on it and they
+all shared a power supply uh to save
+some little bit of money. Uh but it kind
+of induces additional failure modes that
+you really don't like when the power
+supply fails. Um it had four reset
+switches for the so you can an operator
+could reset the each individual
+computer. Um and it had a thin layer of
+cork to insulate the motherboards from
+the metal tray that uh they were sitting
+on. So the system in 1999 looked pretty
+similar to the original research project
+except it had grown a bit. Uh actually
+the first thing I worked on when I
+showed up at Google is they said we need
+an ad system. So I said okay let's write
+an ad system. So uh I'm not going to
+talk much about it in the in the rest of
+the talk but there's all kinds of
+interesting features in the ad system.
+You can view the advertising system as
+really another form of information
+retrieval with some additional kinds of
+constraints like uh budgets for
+advertisers and um cost perclick metrics
+and so on. But I'm not going to really
+dwell on it in this
+talk. Uh, and in order to add more
+search capacity in a system, you
+essentially take the index data and you
+replicate it so that you have a whole
+bunch of machines that can deal with
+index shard zero and a whole bunch of
+machines that can deal with index shard
+one and you send the request. You pick
+one replica.
+Um,
+you got the light. Did I?
+Thank you.
+Um, so, uh, you pick one of the replicas
+for each shard and you send the request
+there. Uh, the other thing we added, uh,
+obviously was cache servers. This is a
+sort of a no-braining no-brainer thing
+to do. Um, so caching in in web search
+is, uh, a very useful thing to do. Uh we
+actually cache both the results of index
+results and doc requests. Um hit rates
+you typically see are maybe 30 to 60%
+depending a lot on a lot of different
+factors. One is how often you flush the
+cache or update the index and have to
+invalidate the cache. Um the other is
+kind of the mix of query traffic. You
+know if it's a data center in Europe,
+it'll see a wider variety of languages.
+And so that will mean you'll typically
+get fewer cache hits than a data center
+in the US where you see mo more English
+queries and fewer other language
+queries.
+Um how much you personalize the search
+results and how that affects what you
+can cache.
+Um so the main benefits of the caching
+system are obviously performance because
+a few machines dedicated to caching uh
+maintaining a cache on disk do the work
+that hundreds or thousands of machines
+in your backend systems are actually
+trying to do. So a few machines do 50%
+of your work and then the other thousand
+do the other 50%. Um you also get much
+lower query latency. So if you get cache
+hits, you just basically have to do one
+disc seek to read the data in the cache
+and you return to the users. You don't
+have to do any of this distributed uh um
+u distribution of RPCs to to shard and
+so on. Uh and also the queries that hit
+in the cache tend to be both popular
+because obviously they hit in the cache,
+someone else has already issued this
+query and expensive. you know, they tend
+to be shorter queries, single word
+queries that tend to have a lot of
+results and you end up having uh lots of
+documents that get retrieved for these
+queries and lots of documents to score.
+Um, one of the things to be aware of is
+that there's a big latency spike and a
+big capacity drop when you flush the
+cache or you update the index. So we
+also had to carefully stage when we uh
+would roll out a new index uh when we
+did it once a month um to make sure we
+didn't do it at peak traffic times and
+so on.
+So uh I'm not going to talk too much
+about our indexing system uh except uh
+maybe in a little bit in the later
+versions of it but in
+1988 98 and 99 it was basically a simple
+batch indexing system. It didn't the
+initial versions didn't really even have
+checkpointing. So you just kind of try
+to take a whole bunch of raw documents
+on disk uh take all the words from them
+sort them and invert them and um you
+would essentially then end up with data
+structures that you could use to serve
+the index shards. Uh we didn't actually
+have check summing of the raw data and
+the machines we bought at that time
+consumer class machines typically didn't
+have not only didn't they have ECC they
+didn't even have par in their memory.
+Um, so a rather frustrating thing when
+you're sorting a terabyte of data
+without any parody is that it ends up
+mostly
+sorted. Uh, and if you try it again, it
+ends up mostly sorted a slightly
+different way. Um, so it's especially
+bad for merge sorts because you you flip
+a bit and then all of a sudden you
+ignore like all the data downstream of
+that particular um, input file you're
+merging.
+Uh so a colleague of mine likened to the
+this to programming with adversarial
+memory and uh so we developed one of the
+early kind of modules we developed was a
+file abstraction for design for small
+records that actually appended little
+check sums and could recynchronize with
+recynchronization patterns um when it
+detected corruption. Uh this is still in
+use today for a variety of things and
+it's pretty useful. Um, so as we got uh
+more mature, we kind of got more
+comfortable with our uh computer design,
+we ended up uh building computers with
+cases and all the connections on the
+front, which was a good idea. Um, so
+basically this is kind of a design uh
+where we still had pretty dense uh
+computational power per rack. So we
+actually were much denser than any other
+sort of data center user at that time.
+uh we had a single uh power cord and a
+single network connection per machine.
+That's all you had to plug in. Um and at
+the time we were not running our own
+data centers. We were in hosting centers
+that uh charged us by the square foot
+and not any other factors. So um which
+was kind of a curious business model,
+but what do we know? Uh so our our
+incentives were to pack as many machines
+as we possibly could into these square
+feet. And uh we often had to help them a
+little bit with some
+cooling. Um as a consequence, we
+actually got pretty good at moving out
+of bankrupt uh service providers and
+into other ones. Uh you know, you can
+get pretty efficient at it. You can have
+the racks all ready to go. You just
+wheel them in and then you just uh kind
+of cable together the top of rack
+switches and away you go.
+Um
+so one of
+the important things in this period of
+99 kind of to 2001 is we were really
+growing two of those dimensions at the
+same time. Uh the index grew by a factor
+of 20 or so over that period. At the
+same time we were getting kind of 20 15
+20% uh traffic increases per month and
+signing uh big deals. So we signed a
+deal with Yahoo to provide their search
+service in July 2000 and basically our
+traffic doubled overnight as a result of
+that deal. So you know July 5th or
+whatever it was we turn on the spigot
+and now we have to handle twice as much
+traffic. Um so we did a lot of work on
+performance of of the index serving
+system. We were deploying more machines
+kind of as fast as we could but it uh
+was still pretty challenging and you
+couldn't really deploy we couldn't
+operationally deploy them as fast as we
+could. So we basically needed to come up
+with lots of software improvements over
+that period um as we kind of so we would
+kind of roll out a new index then we
+work on software improvements for a
+while uh roll out the new index with
+some new s server software that was
+hopefully uh higher performance so on um
+so over this period this is kind of the
+way things went. We we wanted to
+increase our index size because we
+believed that index size was a very
+important way of increasing search
+quality. Basically, you want to be the
+place where if you do a search and
+there's a page on the web, you find that
+page. And in order to do that, you have
+to have a very large index. So, we're
+constantly um increasing the size of the
+index. When you increase the size of the
+index, you have to keep partitioning it
+more finely in order to keep response
+times within a reasonable rate. If you
+tried to have like one or two index
+partitions, your latency would be too
+high. So, essentially, as you're
+increasing the index size, you're adding
+more and more index partitions. And as
+traffic is growing, you're adding more
+and more
+replicas. So there goes more shards,
+bunch more shards, more
+replicas, more
+shards. Now, a rather large problem with
+sharding the index this way is that you
+end up um basically on every index shard
+doing a seek for every term in the
+query. And so discs are not the most uh
+highly performant operations one can do.
+um and so you end up basically being
+very disseek limited and not really
+utilizing all the disk bandwidth you you
+have there. Now there are a lot of
+tricks you can do. You can build uh
+other kinds of auxiliary data structures
+on disk that allow you to kind of get
+more information per seek by
+pre-intersecting terms that are commonly
+appearing in queries. um you can try to
+uh um compress the index data so you
+have to read less data from disk which
+will help you because then uh in the
+time you're not seeking you have to read
+less stuff. Um but essentially it
+becomes more and more
+problematic. Um now one issue is uh as
+you try to work on index compression and
+you add more and more machines you
+eventually realize that hm you know if I
+look at all these machines we're using
+to serve this index I could actually
+hold one copy of the index in memory
+across all these machines. Uh so in 2001
+that's actually what we did is we had a
+completely in-memory index system and
+we've had that pretty much ever since uh
+for all of our uh index servers. Um so
+this was basically the design we came up
+with and there's another layer of
+distribution in there what we call
+balancers that we're sending the
+front-end web server talks to each
+balancer in a shard. The balancer then
+talks to each machine in the shard
+because there's now only one replica of
+any given uh piece of index data. And so
+it has to talk to all these machines
+within the shard um and gets results.
+The balancer kind of combines them and
+sends them back up to the web
+server. Uh we still have cache servers
+and doc servers. Those work pretty much
+the same way. Now there are a lot of
+really good things about this. First you
+get a really big increase in throughput
+because you're no longer doing discs.
+you're just reading from inmemory data
+structures and you also get a very big
+decrease in query latency because uh
+you're not waiting for mechanical discs
+and especially at the tail. So um really
+expensive queries in a disk based
+indexing system. Uh this was our kind of
+canonical example that caused us all
+kinds of headaches. We were looking
+through query logs and trying to find
+what queries were really expensive. And
+this one uh was just orders of magnitude
+more than the rest of the queries in the
+sample of queries we were looking at.
+Circle of life as a phrase. So uh the
+problem with this query is all three of
+these words are actually relatively
+common. Of is extremely common and they
+hardly ever occur as a phrase on the
+web. And that's just the worst thing you
+can possibly have in a retrieval system
+because you're essentially streaming
+through uh all this data for circle and
+for of and for life looking for one rare
+document that that has them next to each
+other in a phrase. Um I think we did
+like 30 gigabytes of IO for this
+query.
+Um and in the member system it's it's
+very fast because the seks don't really
+cost you much. you just kind of move to
+a different position of the posting list
+in memory and away you go. Um, now when
+you have the index system in memory,
+there are two main issues that really
+kind of bite you as you're first
+starting to deploy such a system. One is
+variance. So the query is now going to
+touch thousands of machines, not just
+dozens. Um, and so things like
+randomized crown jobs can cause you
+trouble. And the reason uh our
+operations folks had decided that we're
+going to have crown jobs that run every
+five minutes on the machine to do
+various kinds of housekeeping things.
+And it would be good to randomize those
+across different machines so that not
+all the machines were actually running
+those crown jobs at five minute
+intervals but were kind of uh spaced out
+a bit. Uh and it turns out for an
+in-memory index this is the entirely
+opposite thing of what you actually
+want. uh because at any given point if
+you've randomized things at least one
+machine is doing this conj job of
+activity and so has less CPU or is like
+busy churning its disc or something like
+that um sending stuff over its network
+whereas if you were to just fix it at
+five minute intervals so that everyone
+had a little hiccup every five minutes
+that would actually be better because
+most of the time all the machines would
+be running uh at full throttle and
+they'd be a slight hiccup that would
+affect a relatively small number of
+queries but not every query um
+throughout the five minute period. Uh
+the other big problem you have is
+availability. So you used to have many
+replicas in the disk based index system,
+but now you only have one replica. Um
+and so one thing that happens is
+machines do fail periodically. And so
+you'd like it to be the case that you
+don't suddenly have CNN.com drop off the
+face of the world when that happens. So
+for very important documents uh you can
+just pick like the top page rank
+documents and you can just replicate
+them across multiple different machines
+so that you don't completely lose those
+important documents. The other thing
+that happens is you can have things
+called queries of death where when you
+receive the request and you start doing
+some processing for it there's just some
+bug in your software that all of a
+sudden causes the process to abort. you
+know, at SEG vaults or uh you didn't
+allocate enough space in some buffer for
+uh a really long query and you never
+encountered this before. Um obviously
+your system gets more and more robust
+the more of these you you see, but it's
+never going to be completely
+prevented. Um and so if you're going to
+send the same request to a thousand
+machines and it's a query of death,
+really really bad things will happen. in
+particular, they'll all crash and your
+whole data center kind of goes belly up
+for many minutes at a time as it
+recovers. Um, so the solution is you
+basically can send what we call a canary
+request first to one machine and if you
+get a response, excellent. Yes. Then
+you're free to send it to all of them.
+Uh, if it fails, well, depending on how
+how uh ambitious you're feeling, you
+could say, well, okay, I give up. or you
+can try another machine because it could
+have just been a coincidence that the
+RPC uh was sent to a machine and that
+machine crashed but not because of that
+query. If it crashes a second time,
+you're you're pretty sure this is not
+going to be a good thing to send to all
+your backends. And so you can then just
+reject reject that request. Uh and the
+nice thing is you then crash only a few
+servers uh not thousands of
+them. And you can also it's also a good
+idea to log what the query was there so
+that you can then investigate further.
+Where was your blacklist?
+Oh, we didn't really have one. I mean,
+we had a kind of a dynamic one in memory
+that we would keep in the balancers so
+that you would only crash a few backends
+and then if the user hit reload, you
+like then you'd say, "Okay, I'm going to
+reject it beforehand." Were people
+trying to screw you or this is just No,
+not usually. It's just um you know, some
+bug and some new release you've rolled
+out. You're also remember rolling out
+new releases really fast and you've
+replayed, you know, all of last month's
+logs or a large fraction of last month's
+logs to make sure it doesn't crash, but
+you're always getting new kinds of
+queries and things like that. So, um,
+so we kind of kind of caught our breath
+a bit and then redesigned things of a
+fair amount in,
+uh, 2004.
+This is kind of the first time we were
+able to rethink things from
+scratch, right? Uh and essentially we
+unified the index servers and doc
+servers. So we now have uh a multi-level
+tree for query distributions kind of
+generalized from what we had before
+where we had a fixed number of levels.
+Uh we have the leaf servers that are
+able to handle both inmemory uh both
+index and doc requests.
+Um, we have a thing called a repository
+manager sitting on the side that deals
+with um, this index is made up of whole
+bunch of shards, thousands of shards.
+And as a new shard becomes available,
+we'll just switch that one shard. So an
+index switch is not kind of this big
+monolithic event. It's now kind of a
+very gradual process that's happening
+all the time. And the cache servers
+cache partial results and then you issue
+requests for the p pieces of the index
+that are new since you last had that
+cache request.
+Um
+yeah, so we kind of were able to at that
+point clean up a lot of the abstractions
+that had kind of evolved over time. Um
+one of the things we wanted in this
+system was the ability to do easy
+experiments. So when you have a new
+ranking idea or a new um ranking
+algorithm you want to try. Often you
+need need to access some new kind of
+information that you want to premputee
+uh for every document in the index. And
+the old way of doing that was you had to
+kind of build a test index with the new
+information baked in. Um, which was a
+very painful process to build a whole
+new index just to try out your ranking
+idea. So we wanted it to be easy to
+experiment so that you could attach new
+data to an ex existing index, roll out a
+new ranking algorithm, try that for a
+fraction of the traffic. Uh, if things
+look good, then roll it out to a larger
+fraction. Um, we also uh wanted it to be
+higher performance because we were
+getting more queries all the time. Um,
+and we'd actually gone a little too far
+in terms of our index compression
+schemes and we're using very dense
+densely encoded bit level encodings
+because the original scheme was designed
+for uh things to be on disk. Ironically,
+the fact that it was so small was what
+made it actually end up fitting in
+memory for the first time. But once you
+uh have a system where you now care a
+lot about throughput, you actually want
+to relax how compressed you put things
+to make it a little faster to decode
+because now um you're not streaming it
+off disk where you don't really care
+about CPU usage because the CPUs are so
+much faster than disk but you actually
+care about CPU usage.
+Um yeah, so this is basically just
+saying we came up with a new format. So
+I'm going to skip ahead. Uh the new
+format we actually have a single flat
+position space unlike the old format
+which had a two-level document
+identifier followed by word position uh
+within that doc uh document pair. Um and
+this new format needs to be compact. We
+can't really afford to have a 32-bit
+value for every word occurrence in the
+index. We'd like it to be more compact
+than that. We want it to be very fast to
+decode. One of the great things about uh
+retrieval systems is you get to work on
+all kinds of uh fun encoding formats. Um
+so I will take a brief
+diversion. Uh so given that we wanted to
+be fast, we know we're not going to be
+using bit level encoding formats but
+something bite aligned. Um so a very
+simple thing you can do when you have
+want to have variable length integers
+encoded is to use seven bits out of
+every bite to encode uh seven bits of
+the value and then a continuation bit to
+say are there more bit are there is
+there another bite that follows this
+that has another seven bits of data. So
+numbers between 0 and 127 you can encode
+with one bite. Uh those uh that need
+seven more bits take two bytes and so
+on. uh and then that continuation bit
+tells you delimmits whether it's part of
+the previous bytes number encoding or uh
+as a new number. Um now one problem with
+this is there's a lot of shifting and
+masking and looking at continuation bits
+in order to actually decode the number.
+So one thing you could do is you can say
+well maybe I'll just encode a number
+between zero and three that tells me how
+many bytes uh the number it the full
+encoding of the number is and then use
+the other 30 bits of the number to
+actually encode the value. So I can
+limit myself to 30- bit numbers instead
+of 32 bits steal two bits and then zero
+means it's a one bite number one means
+it's a two- bite number and so on. Um
+and this is actually faster. you have
+fewer branches and less shifting and
+masking to uh decode things um if you're
+willing to limit yourself to 30- bit
+numbers. Um what we actually have in our
+index is obviously a whole stream of
+numbers that we want to encode. And so
+we can actually afford to do things
+where
+uh we can say we want to encode a group
+of four numbers. That's the task we're
+going to uh give to ourselves. And what
+we're essentially going to do is take
+that two-bit encoding from the second
+thing on the previous slide and we're
+going to pull those out into a one bite
+prefix for this group of four numbers.
+Um, and so now we have it all packed
+together as a single bite that has the
+length information for each of the four
+numbers in this group. And then the rest
+of the data will be in
+uh 1 to 16 uh in the remaining um bytes
+of the of the group. And so the whole
+group will be between five and 17 bytes.
+Then you just kind of encode the numbers
+that way.
+Um so one nice thing about this is
+decoding is pretty fast. You basically
+load this prefix bite. You can then use
+that value to look up in a 256 entry
+table and it tells you exactly where the
+offsets are in uh the rest of the group
+about for the numbers and what the masks
+are that you should use to decode them.
+Uh and furthermore, you get a lot of
+instruction level parallelism. Once
+you've done this lookup, you can
+essentially decode all four of those
+numbers in parallel and you don't take
+any branch mispredicts or or anything
+really. U it's actually, you know, a
+factor of two roughly faster than most
+of these alternatives. So, you know,
+there's lots of different encoding
+formats. It's all fun. Uh what's the raw
+number? the raw number you didn't
+Oh, it's probably quite a bit faster,
+but it's kind of a memory trade-off,
+right? So, if you just we're streaming
+through memory, you could do it at
+gigabytes per second, but it would cost
+you, you know, 3 to 4x in memory
+probably.
+Um, so then the system obviously has
+continued to evolve. One of the major
+changes we made in 2007 was this notion
+of universal search. So, previously we
+would just search web documents when you
+went to google.com and you'd have to go
+to these other properties that we
+developed over time like uh
+books.google.com and news.goole.com to
+search these other kinds of corpora. And
+a problem with that is the user doesn't
+really know necessarily that these other
+corpora even exist in some cases or
+they're certainly not going to take the
+time to go to each one of these and
+search
+um perform their search on all the
+different properties. So, we'd like to
+actually search all the information we
+have when they go to
+google.com. Uh, and in order to do that,
+uh, we essentially took all these
+different properties and said, okay,
+we're going to search them at full web
+traffic
+levels. And we have actually an indexing
+service that sits underneath it that is
+able to roll out new index updates to
+these different corpora and
+uh, switch things over. Um so the main
+issues here are performance. Obviously
+most of the corpora since they were just
+their own isolated property were used to
+traffic levels that were you know 10 to
+100 times lower than what they were
+going to get if we were um searching
+them with all all web traffic. Uh so a
+lot of them you know had ranking
+functions that weren't necessarily
+designed as efficiently as they could
+be. So we had to do a lot of work there.
+Um there's a bunch of issues in
+information retrieval uh kind of area
+about how do you decide which corpora
+are relevant to a given query. Uh one
+thing we found was that it's very hard
+to predict just from the query which uh
+corpora are going to give you good
+results. Um and so actually what we
+found easier is to issue the query to
+all the corpora get the scores back and
+then use that information to try to
+decide which corpora are most relevant.
+um it's it's a much harder problem to do
+it just from the couple of words in the
+query. And then there's lots of
+interesting UI issues about how you
+organize the results from different
+corpora. Should you interle them? Uh
+should you have separate sections for
+different kinds of things? Um and
+actually turns out for different kinds
+of documents, the answer is uh we do
+both depending on the kind of
+document. Okay. So, I'm going to switch
+gears a bit and talk about how kind of
+our underlying system infrastructure has
+evolved.
+Um, you know, this is fairly modern in
+incarnation of our of our rack design.
+We we're back to not having cases on our
+machines. Uh, you get better air flow as
+it turns out, but they look better than
+the corkboard, don't they? Um, so
+essentially these are still commodity
+class machines.
+uh they have kind of a rack level switch
+that connects to a bunch of other uh
+connects to a central switch. Um they're
+all running uh Linux plus a bunch of
+in-house software that I'll
+describe. Um
+now this is kind of a list of of things
+that happen that go wrong that I
+collected from one of our operations
+people. uh things get a little bit
+better after the first year of a cluster
+because it's kind of broken in a little
+bit. But um you know these are the kinds
+of things that you have to deal with
+when you're building software on top of
+this kind of computing platform. Um you
+know obviously things like individual
+machine failures or disc drive failures
+you would kind of expect. Uh but there's
+a lot of kinds of things that affect
+multiple machines at the same time like
+a whole switch uh dying. that's actually
+not so bad because those machines just
+kind of drop off the face of the map. Uh
+but if it gets slightly flaky and starts
+dropping some packets but not all, you
+can still kind of talk to the machines
+but it's just very slow, then that's
+actually kind of worse from a software
+standpoint because the machines kind of
+look alive but are kind of half there.
+Uh that's actually quite painful. uh in
+terms of long-distance links that
+connect our data centers. These are all
+actual reasons that have caused our
+long-distance light links links to
+die. Things you would not expect.
+They're not taught in software and
+hardware reliability courses.
+Um what should I tell you about? Dead
+horses. Yes. Turns out horse graves are
+very deep uh and will actually sever
+fiber that you've buried. Uh drunken
+hunters. This was in Oregon apparently.
+uh there weren't there wasn't much
+actual thing things to hunt and so they
+some hunters saw some nice things
+mounted on poles across the valley and
+decided they would be interesting to try
+to shoot
+them. Um so in this kind of environment
+you really have to have the reliability
+and availability come from the software
+not from the hardware. And even if you
+were to spend more money and buy more
+reliable hardware, at the scale that
+we're operating, that hardware is still
+going to fail. So you still need that
+reliability and availability to come
+from the software. And so I'd actually
+much rather spend uh have three times as
+many machines that are less reliable
+because the um you you get a lot more
+computing oomph per dollar that
+way. Okay. Um but assuming you have a
+lot of machines uh you'd like to and
+you're running in this environment there
+are a few things you'd like to be able
+to do. One is you'd like to be able to
+store data persistently um with high
+availability. So that means not on a
+single machine obviously or maybe not
+even on a single rack given the problems
+we saw u previously and you'd like high
+read and write bandwidth to the data
+you've stored. Um, you'd also like to
+have the ability to run large scale
+computations reliably and without having
+to sort of deal with individual machine
+failures. Um, so let me briefly talk
+about uh the Google file system uh that
+was developed at Google in
+2003. Essentially um it was a file
+system optimized for the kinds of
+workloads we had which were uh very
+large files. So typically a whole record
+of files of things that we documents
+we'd crawled. So the files were you know
+hundreds of megabytes gigabytes in size
+not you know tiny 5k files. Um and the
+design that we came up with was the
+master was going to manage the file
+system metadata. So file names and
+information about where wi which
+different servers were storing different
+pieces of that file. But the data would
+actually be spread across lots of
+machines in the the data center uh
+running a process we call the chunk
+server. And clients when they actually
+wanted to read the data in the file
+would talk directly to the appropriate
+chunk server. So clients talk to the
+master to figure out where the data is,
+but then they read directly from the
+chunk server. Um and the files are
+broken into chunks of roughly 64
+megabytes in size. And because we want
+to tolerate machine failures, we're
+going to replicate chunks across
+multiple machines. So we're going to
+make multiple replica identical replicas
+of the same chunk, typically three. So
+in this example, I've shown C0 is
+replicated on both chunk server one and
+chunk server N. Uh C5 is actually
+replicated on three of the ones
+illustrated here, and so on. So a client
+actually has three possible locations
+they can pick from to read the data.
+Um
+so a cluster in our environment is
+actually you know somewhere between five
+and 20,000 machines. Uh typically one or
+a handful of hardware configurations. So
+um the different configurations might be
+some machines with one disc and some
+machines with 12 discs but other than
+that they're they're pretty much
+identical. um different clusters built
+at different times will have slightly
+different uh evolutions of our of our
+hardware. So, you know, this one built
+two years ago might have older
+processors that are a little bit slower
+than one built today, but within a
+cluster is typically pretty
+homogeneous. Um, as I said, they're all
+running on this commodity hardware.
+They're all running Linux.
+Uh they're all running chunk server
+processes. And within the data set,
+within the cluster somewhere, there's a
+GFS master. Um we actually have a
+scheduling system so that you can run uh
+jobs and tasks. So each machine runs a
+scheduling demon that the scheduling
+master uh talks to to kind of coordinate
+tasks start up and find out when
+machines uh have failed or have come
+back up and so on. Uh we also run
+something I'm not really going to talk
+about much. It's a distributed lock
+service so that uh different processes
+running on these machines can talk to
+this lock service and grab distributed
+locks or uh share small amounts of
+configuration information uh amongst
+themselves. And then on top of that we
+just run a whole bunch of different
+kinds of uh user level jobs. Uh so there
+might be one job that is index servers
+in our web search system. Another one
+might be a big batch production job to
+rebuild the index.
+Okay. So,
+um, so one of the problems that you have
+when you have lots of data is that it
+takes a long time to do anything with
+it. Uh, and for example, you know, if
+you have 20 billion web pages and that's
+going to be 400 terabytes of data, uh,
+if you tried to do this all on one
+computer, you basically take a month,
+several months to do anything with it.
+um and that's obviously not going to be
+very reasonable. So you have to
+parallelize computations
+somehow. Um the good news is that if you
+paralyze them, you can actually get
+pretty decent response times for fairly
+data inensive tasks. Like I want to do
+something with all the web pages. If I'm
+able to paralyze that across a thousand
+machines, then I can do it in, you know,
+three hours instead of uh three months.
+Um the bad news is there's a lot of
+issues that make this difficult.
+Um, you have to communicate between the
+different uh pieces of your paralyzed
+job. Uh, you have to coordinate, figure
+out who's going to do what, recover from
+machine failure somehow. Uh, status
+reporting is pretty important because
+I'm sitting there impatiently waiting
+for my three-hour job to finish. Um, and
+so on. And the bad news part two is that
+you're going to repeat a lot of this for
+every different problem that you're
+going to solve in slightly different
+ways.
+Uh so in 2003
+uh my colleague and Sanjay Gamlad and I
+were working on rewriting our indexing
+system uh to try to make it easier to
+incorporate new kinds of information
+into it. One of the things about an
+indexing system is it starts with raw
+page contents on disk and then it goes
+through a whole bunch of phases to kind
+of compute intermediate data structures
+that you're eventually going to bake
+into either the index serving system or
+the doc serving system. And
+uh over time you kind of accrete more
+and more of these phases to compute
+other kinds of derived information that
+you've either know is useful in your
+ranking algorithm or if you're
+experimenting you think it might be cool
+to have this this information available.
+Um and so prior to this period each
+phase was essentially this handwritten
+parallel computation where we hand
+parallelized it across a bunch of
+different uh chunks of input. uh we
+would have handwritten checkpointing
+code to uh basically deal with fault
+tolerance. So if a m machine crashed,
+you would revert to the last checkpoint
+that that machine had saved um and
+restart the computation from there and
+roll forward.
+Um, so eventually we squinted at all
+these different phases in our indexing
+system and said, you know, a lot of
+these uh look pretty similar and that
+they're extracting something from some
+input and transforming it in some way
+and then producing some output. Uh so we
+kind of squinted at this and came up
+with this programming model called map
+produce that allows you to
+express relatively uh simply in a couple
+of functions what it is you're trying to
+do to the input data and how you want to
+transform it and then produce the output
+data. And the nice thing about that is
+if you take computations expressed in
+this way, you can hide a lot of the
+messy details that were previously kind
+of intermingled with the actual simple
+computation you're trying to do. Um and
+put all that gunk in a library and let
+the library deal with a lot of these
+issues and use that library for all
+kinds of different computations. So,
+um the typical problem you're trying to
+solve in map produce is you want to read
+a lot of data, extract something you
+care about with a map function. Uh the
+library internally will shuffle and sort
+it and then you want to apply a reduce
+function that says how you want to
+combine data that you generated in the
+map phase.
+uh and so this outline is basically the
+map produce programming model and that
+outline stays the same and you write the
+map and reduce functions to fit the
+problem. I'm going to walk through an
+example that's maybe a little more
+interesting than the typical examples
+done for map produce uh like an
+introduction to map produce. Um so this
+is actually a real example from our
+production uh maps system. So our input
+in this case is we have a whole bunch of
+list of uh geographic features roads in
+the world and we want to end up uh
+generating map tiles where we've
+actually rendered all those roads at
+some resolution. I'm ignoring multiple
+resolutions here. Let's say we just have
+one resolution we care about. Um and so
+we need to somehow collect together all
+the data we need for rendering each tile
+in the world. Uh starting with this
+input data. Um, so we can actually
+assign a numeric key to each tile in the
+world. Uh, in this case, I'm showing two
+tiles. Tile Z, tile one. Uh, this is
+actually Seattle if you're familiar with
+Seattle. Um, and so there are four roads
+shown here. I5, which actually
+intersects both these tiles. So my map
+function is basically going to take a
+feature. So the map function gets called
+on each of these geographic features and
+it's going to figure out which tiles
+that that particular feature intersects
+with and emit u information about that
+feature to each tile that it intersects
+with. So in this case when it's called
+an I5, it's going to determine that it
+intersects both tile zero and tile one.
+It's going to emit all the data it needs
+for
+I5 and generate uh that set of key value
+pairs.
+Same thing with Lake Washington that
+actually runs north south and intersects
+both tiles. So we're going to do the
+same thing there. Uh the 520 bridge
+actually only goes in the top uh tile.
+So we're going to emit just one copy of
+that uh to tile zero. Similarly with I90
+which intersects only tile one. Uh then
+there's this big shuffle phase where we
+take all the keys that the map function
+has
+uh output and we combine things by key.
+So we generate we cluster everything
+together that has key zero and we have
+all the data we need to render tile
+zero. Uh and then we cluster everything
+that has tile one or key one and then we
+have everything we need. And then we
+invoke the user's reduce function which
+for every tile is then going to get a
+list of all the geog ge geographic
+features that intersect that tile. uh
+and the actual produce function in this
+case is actually going to render things
+in a JPEG image and generate the JPEG
+image as the output. So pretty simple
+computation when you express it in map
+produce and it the underlying
+implementation will take care of a lot
+of the
+details in in particular um there's
+going to be a master that's going to
+coordinate uh the process of splitting
+the input into a bunch of different
+chunks so that it can get parallelized
+across a whole bunch of different
+machines.
+Um I didn't mention that the user can
+specify a partitioning function for the
+reduce phase to group different reduce
+different intermediate keys to uh
+different partitions so they can control
+the level of parallelism you get on the
+reduce side. Um and essentially the
+master is going to find out who the free
+workers are. It's going to assign them
+map tasks and the worker is going to
+read all the records in that particular
+map task and invoke the user's map
+function and generate the intermediate
+data uh into files. And the master is
+then going to assign reduce task to free
+workers and those workers will then read
+intermediate data that's been generated
+by the workers who perform tasks and
+then it's going to sort and then apply
+the users reduce function. So the way
+this looks in graphical form is
+essentially like this. You have a whole
+bunch of input data sitting on a
+distributed file system. The master
+breaks it into chunks. We'll tell
+different machines to process different
+chunks. The map task generate output
+onto their local disk or in memory if
+there's not very much
+output and then it'll get shuffled by
+the framework and then the user reduce
+function will be invoked and will
+produce output.
+Um, one thing to note is that for really
+large computations, it's really more
+about network bandwidth and making
+efficient use of your disks and and
+network transfers that you're able to do
+in your network uh rather than CPU and
+DRAM for small computations or C CPU
+intensive ones. That's not necessarily
+the case, but uh it a lot of
+the a lot of the um performance in large
+map produces is get guided by the
+shuffle and the framework kind of takes
+care of that for you.
+Um, another thing that's worth pointing
+out is that you have pretty fine
+granularity tasks. We don't want it to
+be the case that in the course of a
+single map produce computation, each
+worker does just one map task. We'd
+rather have them do 10 or 20. Uh, so
+that um when a machine fails, you can
+actually recover from that very fast by
+giving the 20 tasks this guy has done to
+one one of them to each of 20 other
+machines. And recovery is very fast that
+way. It also allows you to pipeline the
+the network transfer. So here's a
+picture with three map tasks, two reduce
+tasks, and uh the first two workers are
+assigned to do the map tasks. This guy
+is first assigned map task one. Then he
+finishes that because it was pretty fast
+and does map task three. And then this
+guy's going to work on map task two,
+which takes a little longer. Um and so
+as soon as map task one finishes, these
+two guys which have been assigned uh to
+do the reduce work, they can actually
+start reading the output of map task one
+from across the network. So you're
+actually shuffling in parallel with
+running other map task computations. Um
+and so you end up with a lot of
+pipelining in this system and you get
+better dynamic load balancing by having
+finer granularity
+tasks. Um it's actually pretty fault
+tolerant. So you can actually handle a
+lot of the issues when a machine fails
+by just re-executing the work it was
+supposed to have done and done do a
+little bookkeeping to keep track of who
+actually now has the um you know the
+current result output for map task 7 or
+whatever. Uh it's actually pretty
+robust. So actually we were running
+experimental map produces early in the
+map produce development and we kind of
+got our signals crossed for their
+operations people and turns out they
+were rewiring the network in the data
+center we were running our large map
+produce on and uh so they kept
+unplugging rack after rack of machines
+rewiring it you know we'd lose 80
+machines and like oh well I wonder
+what's going on and the map produce
+framework would recover and then they'd
+unplug the next rack and we lose another
+80 machines it's quite painful uh But we
+didn't really know what was going on at
+the time and it took a little longer
+than we thought, but we actually handled
+this and only discovered this after the
+fact, which is kind of
+cool. Um, another refinement you can
+make in this environment that's all
+handled automatically by the framework
+is backup tasks. So if you have slow
+workers that are slow for reasons
+independent of the actual input data,
+you know, maybe they're just running a
+lot of other jobs at the same time or
+their network is congested, then uh you
+can actually uh they can lengthen the
+completion time a lot not because the
+input data is slow but because of other
+issues. So one of the things we do is
+near the end of either the map or reduce
+foot phase, we spawn backup copies of
+these tasks. And so we actually run
+multiple copies of map task seven and
+whichever one finishes first wins. And
+this brings in the job completion time
+tremendously for uh map
+produces. Um another important thing in
+our case is a locality optimization. So
+the uh scheduling policy is such that
+uh we're going to ask GFS for locations
+of replicas of input file blocks and
+we're going to try to schedule map tasks
+so that they're local to that particular
+um uh
+uh machine or at least on the same
+rack in the interest of oh so uh here's
+some stats about how map produce has
+been used over time within Google. Um
+it's, you know, I won't really read it
+all. We're roughly processing an exabyte
+a month. Uh now,
+um running 4 million jobs a
+month. Kind of interesting. I don't
+know. Uh
+that's a pabyte.
+Uh 946,000 terabytes. Yeah, that's a
+pabyte. No,
+nearly an XY. Exobite. Yes.
+Yes. August 04 was three
+terabytes.
+Um, so I'm not going to touch on this
+too much. Uh, I'll just briefly mention
+a current system I'm working on with um,
+seven or eight other people. Um,
+basically it's a system called Spanner
+that is designed to be a piece of
+infrastructure that runs in a single
+instance across multiple data centers.
+So a lot of the systems we developed at
+Google run uh one instance in one data
+center and then another instance in
+another data center. Um and this is kind
+of the first system we've really tried
+to build that spans many data centers at
+a large scale. Uh so it has a single
+global namespace for data so that if you
+decide to move uh or change the
+replication of some data or move a copy
+of some data, the name of that data
+doesn't change which is a pretty
+important operational property within
+Google because right now if the calendar
+group has some state stored in this data
+center and they decide to move it um
+that's that actually changes the name
+when they store it in a different GFS
+cell which is kind of a pain because
+that means sharing across different
+groups is difficult. You always have to
+go ask the calendar people, okay,
+where's your curric data now. Uh uh and
+we're working on supporting a a mix of
+strong and weakly consistent operations
+across different across data centers. Um
+and the hope is that the system is much
+more automated especially when it's
+moving data across different data
+centers uh than right now which is kind
+of a fairly manual labor intensive
+process.
+Um, so this is kind of a very broad high
+level view of of the zone design of
+Spanner. So you have going to have a
+whole bunch of zones around the world in
+different data centers. Um, and these
+zones are going to store uh copies of
+data and might also have replicas of
+that data in different other zones. Um,
+and we'd like the zones to be
+semi-autonomous, so they can still
+continue functioning and doing load
+balancing within the zone uh on their
+own, even if they're partitioned away
+from the rest of the of the of the
+system. Uh, and we also want them to be
+consistent after the like let's say
+those two network links are severed and
+then they come back up. We'd like to
+recover a consistent view of the data.
+And users are going to spec specify kind
+of high level desires rather than very
+specific things. We'd rather they
+say I want three copies of the data, two
+in Europe and one in the US rather than
+saying I want it in exactly these three
+data
+centers.
+Okay. All right. The final portion of
+the talk is uh a set of uh kind of
+design experiences and patterns that I
+think you'll see um derived from some of
+these systems I've described. uh they're
+not obviously all-encompassing, but
+they're kind of good rules of thumb that
+we've found uh crop up across multiple
+systems.
+So, one of the first things that uh is
+pretty important when you're developing
+large complicated software systems is to
+be able to break them down into separate
+subsystems. And especially at Google
+because everything is going to be
+distributed across many machines. Those
+separate distributed services provide
+good natural interface points where you
+can you know fairly easily specify the
+interface to the spelling correction
+system. And then this uh group of people
+can work on the spelling correction
+system fairly independently of you know
+the people working on the ad system or
+the the clients of the spelling system
+and they can roll out new versions uh at
+whatever pace makes sense for them and
+are largely decoupled from the other
+people working on other distributed
+services. Um so this is pretty pretty
+important. small teams can work
+independently of other ones by carefully
+defining these interfaces and services.
+Uh and that also makes it easier for us
+to have a lot of engineering offices
+around the world. You know, we went
+through a big expansion about three or
+four years ago where we went from, you
+know, two or three engineering offices
+to 30 uh around the world. And uh part
+of the reason we're able to do this is
+because we were able to break things
+down into these separate services and
+and give ownership of that of those
+services to different uh offices. Um, so
+as an example, every search you do on
+Google.com touches 200 separate
+services. Probably more than 200. Who
+can keep
+track?
+Um, so another pretty important uh thing
+when you're trying to build a design a
+system is given some basic problem
+definition, how can you choose what the
+best solution is? Um, and the best, you
+know, has a lot of kind of qualitative
+aspects to it. Is it easy to understand?
+Is the interface clean? But it also has
+some quantitative aspects like how is it
+going to perform? Um, and so on. And so
+a really important skill when you're
+designing systems is being able to
+estimate uh with a back of the envelope
+kind of calculation what the performance
+of a system or al several alternative
+designs is going to be without actually
+having to build it. you know, if you
+have to build four versions and measure
+them in order to figure out that, wow,
+those three were really bad ideas, then
+um that's that's not going to be very
+good. So, a while
+ago, someone asked me to give a talk and
+I put together this list of numbers I
+think everyone should know. Maybe not
+everyone, but everyone designing
+software
+systems. Um, and you know, they're a
+pretty broad spectrum in terms of
+magnitude.
+uh you know one of the things you
+notice about data centers is that
+they're far apart and so it takes you a
+long time to go between them. Uh the
+other thing is that memor is really fast
+and discs are pretty slow. Uh the middle
+one there compress a kilobyte with cheap
+compression algorithm. That's actually
+pretty interesting because often you can
+get a factor of two compression with a
+re very lightweight compression
+algorithm and save yourself actually
+quite a bit of network bandwidth. Um,
+and try to avoid disseeks if it ever
+possible. You know, motherhood and apple
+pie, I guess. But that's pretty
+impressive about Netherlands because
+that's I mean that would be 30,000 miles
+if you were going at the speed of light,
+but you're obviously not, but it's a
+significant fraction of the speed of
+light.
+Yes. Well, I mean it is basically
+sending over fiber optic cables. So
+um so for example of how you could do
+this. So, how long is it going to take
+you to generate an image results page?
+And let's say I'm tasked with this this
+thing, I have to generate 30 thumbnails
+for an image search. And I have one
+design where I'm gonna basically for
+each of the 30 images, I'm going to um
+do a disc seek and then I'm going to
+read the uh quarter megabyte image and
+then I'm going to go on to the next
+image. Um so that's one design. It would
+take me, you know, roughly half a
+second. Uh obviously design two not
+obviously too difficult to figure out
+that if you issue the reads in parallel
+and you have enough discs then uh it'll
+actually go quite a bit faster. Uh back
+of the envelope tells you you know it
+should be 20 milliseconds or something
+actually probably because of variance
+when you're sending talking to lots of
+discs some of them are going to be a
+little bit slower than others but it'll
+be significantly better than the first
+design.
+Um, and the back of the envelope
+calculations allow you to work out lots
+of different variations. You know, if
+you're going to cache in this system,
+does it make sense to cache the
+thumbnails of single images? Should you
+cache a whole set of thumbnails in one
+uh cache entry? Uh, does it make sense
+to premputee thumbnails? And these kinds
+of calculations are the kinds of things
+you should be doing over and over in
+your head when you're designing a
+system.
+The other thing that's pretty important
+is to know kind of the back of the
+envelope numbers for things you're
+building on top of. If you don't know,
+you know, roughly how long it takes to
+do a write into your cache system, uh,
+then by cache, I mean like a disk based
+cache, higher level software system,
+then you really can't tell if it's a
+good idea to cache things or not.
+Um, so another thing that I found when
+you're designing software
+infrastructures that can be used by a
+bunch of different uh groups or or um
+people is that if you ask them what they
+want, they'll tell you many different
+things. And it's really important to
+listen to the commonalities and figure
+out what it is they all really want,
+which is a good thing. Um, but to, you
+know, if they tell you they want eight
+different things, usually six of them
+might be in common and you should pick
+those six and you should do them because
+that's clearly going to help a lot of
+people. Um, if you really stretch
+yourself, you can usually handle an
+extra one that would help a lot of
+people, too. Uh, but if you try to do
+all eight, it's really going to probably
+work result in a worse system for
+everyone because the system will get
+much more complicated because that
+eighth feature just drove you over the
+edge of complexity in some way. Um, and
+so that really is going to compromise
+all the other clients or possibly even
+the clients you're trying to help uh
+while trying to do this. What about what
+they need instead of what they want?
+Yeah. Well, it's a subtle distinction,
+but it is also important to listen to
+what they're saying and then sometimes
+translate that into if I did this
+feature then you wouldn't need this
+other thing you're asking for. And
+they're like, uh, sometimes they say, oh
+yeah, that's that's true.
+Um, another thing I found is that you
+don't want to build infrastructure just
+because it's fun to build
+infrastructure. You want to build it to
+address real needs. Um, and another trap
+is kind of to when you're designing
+something to imagine these hypothetical
+uses like what if we had a client who
+wanted to do this and you design a lot
+of complexity and because you imagine
+that would be useful but no one is
+actually asking for it today. Uh so you
+need to kind of try to imagine what are
+likely potential uses versus unlikely
+ones that you think would be just
+challenging to
+handle. Uh and the best approach ideally
+is to use your own infrastructure at the
+same time you're trying to build
+something that sits on top of it because
+you get very very fast iteration with
+this uh approach. You know, you can roll
+out a new feature. You can put a feature
+in the infrastructure that makes sense
+or put it in your application if it
+doesn't make sense to put it in the
+infrastructure and get quick feedback on
+how the the interfaces are evolving and
+how hard they are to use. Um, if you
+can't do that, then you should at least
+sit very close to the people trying to
+use your infrastructure and get very
+rapid feedback from
+them.
+Um, another thing is design for growth.
+So, you try to anticipate which
+parameters of your system are actually
+going to grow and how much over time.
+Obviously, you can't do this perfectly.
+If you could, you'd predict the future
+and uh you'd all be better off. Um but
+I've often found that it's not really
+useful to design a system so that it can
+scale infinitely. If you think about the
+in-memory example, um you know, our
+original disc based index, uh we made
+that evolve pretty well. Uh but once the
+number of queries we were handling per
+day crossed a threshold that was like
+you know 100x what it was handling
+originally then a very different design
+made sense. You know not having any of
+the index data on disk having it in
+completely in memory. Um and so when you
+have parameters that change by two
+orders of magnitude that probably means
+the original design is not going to be
+the right one at that much larger scale.
+Another common pattern that crops up is
+when you're building a distributed
+system, there's a temptation to build
+completely distributed state as opposed
+to having a centralized component. Um,
+turns out you can actually go quite far
+in a lot of distributed systems with a
+centralized component that has some
+amount of state that makes a lot of
+things easier. Um so good examples of
+this are GFS uh where we had the
+centralized metadata master big table
+which I didn't talk about but has a
+centralized master that coordinates uh
+load balancing across a bunch of
+machines. Map produce has the master for
+coordinating handing out of map tasks um
+and various other examples. Um it's
+important to keep the master from being
+a scalability bottleneck. So you don't
+want it to be involved in a very
+frequent kind of operation. But in terms
+of oversight of a much larger system,
+that system works pretty well and will
+actually scale to, you know, thousands
+or 10,000 workers, probably not 100,000
+machines, but uh and you have to have
+careful design in order to keep that
+master out of the common case kind of
+operations. uh but as a benefit of
+having a centralized system you get it's
+much simpler to reason about the state
+of the system and you also get a nice
+centralized place where you can hook on
+status information or you know a place
+where you can go find out what is the
+state of the system uh in a more
+centralized manner um you often want to
+have a hot standby of the master because
+if that single machine fails then you uh
+want to be able to recover quickly um
+anyway
+Uh I'll go quickly through this.
+Obviously, when you're sending a request
+to lots of machines, you don't want the
+network interface or the CPU on the
+route uh of the guy who's sending the
+requests out to be a bottleneck. uh this
+wide fan in tends to cause uh drops in
+TCP uh TCP packet drops and then
+retransmits which adds significant
+latency and the CPU for either sending
+out the requests or processing responses
+on the route can be a big bottleneck. Um
+so obviously introducing a tree is a
+good idea and then the parent here is
+responsible for sending the request to a
+subset of the of the leaves in the
+system. Um the other benefit is that the
+CPU cost of processing responses uh gets
+spread across a whole bunch of parents
+and the network uh congestion is much
+lower especially if the parent is able
+to take some of the data that was sent
+by the leaves and filter it in some way.
+In our search systems, for example, the
+leaves generate, you know, their best 10
+or 15 responses and then the parent
+sends back the best 20 or 30 out of the
+30 leaves it's responsible for. So
+that's actually quite a bit of reduction
+in the amount amount of data that gets
+sent up to the root compared to if the
+root talked directly to the
+leaves. Uh and it also gives you an
+opportunity to colllocate responsibility
+so that a parent on a given rack is
+responsible for talking to all the
+leaves on that rack and that can help if
+your network has interesting properties
+where you don't have full bisection
+bandwidth but have more bandwidth within
+a rack of machines than
+across. Another pattern that crops up is
+backup requests to minimize latency. I
+described this briefly in map produce
+where we spawn the backup map tasks uh
+near the end of the computation in order
+to uh uh take the first one that that
+that finishes. It's actually useful also
+in uh uh fairly fine grain things like
+query serving systems. And so if you
+have multiple replicas towards the end
+of sending it out to all thousand
+leaves, if you've heard back from 995
+and you have replicas for the other
+five, why not send, you know, five extra
+requests to the replicas and see which
+ones respond
+first? Um, so the granularity of that is
+milliseconds as opposed to map tasks
+where the granularity is, you know, many
+seconds. Another good thing is multiple
+smaller units of work per machine.
+um you want to minimize recovery time
+when machines crash. So if you have a
+single monolithic thing a machine is
+responsible for, that's bad because
+you're going to have another machine
+who's going to have to then load up
+state proportional to that single
+monolithic thing. Um and it also makes
+it fairly inflexible for load balancing
+purposes. So that uh if this machine is
+overloaded because this particular work
+chunk is you know slightly more
+expensive than some other work chunk um
+you really don't have any flexibility
+here because well it's going to be slow
+on some other machine too. So if instead
+you give you know 10 20 100 pieces of
+work to a given machine um that gives
+you both fast recovery because if this
+machine dies nine other machines can
+each pick up one of these chunks and
+recover uh in one ninth the time the
+monolithic one could and it also gives
+you load balancing. So I can remove one
+of these chunks and now it's you know
+98s as
+fast. Um this this is present in a lot
+of our systems.
+And a final pattern that you want to
+uh think about is elastic systems. So if
+you can't quite figure out what your
+peak load in your system is going to be,
+uh it's often difficult to figure that
+out. Uh it changes over time throughout
+the day. You can get things like denial
+of service attacks where someone
+suddenly floods you with queries you
+didn't expect. Um and so you want to
+design the system to adapt. Ideally, it
+should automatically shrink the capacity
+at night when traffic is low and then
+grow it back uh during the day when it's
+high, but that takes a little bit of
+time. And so, you also want to make the
+system resilient when you do get
+overload unexpectedly. So, you kind of
+want to do something reasonable even
+when you get twice as much load as you
+you were expecting. And there's lots of
+ways you can do this in different
+systems. So for example in in web search
+you can you know stop stop stop
+searching the full index just search you
+know the first so many billion documents
+and chop off a little bit of the tail.
+Um your quality will suffer a little bit
+but you're overloaded and it's better to
+return responses than not. Um you can
+drop the spelling correction tips if the
+spelling correction system suddenly
+starts being being slow. Um and another
+thing that helps in overload is to start
+employing more aggressive load balancing
+when the imbalance becomes more severe.
+So when things are roughly balanced, you
+want to that uh think I'm going to skip
+this slide in the interest of time and
+go ahead to final thoughts. So, you
+know, I think one of the really exciting
+things about the period that we're in
+now is that we have really large
+collections of computational power in
+single locations and have very
+interesting data sets available. Um, you
+know, large fractions of the world's
+knowledge are now online. uh there's all
+kinds of interesting new data sets
+available and there's a proliferation of
+more powerful client devices uh that I
+think can interact with these uh data
+centerbased services in interesting
+ways. Um so that that brings about lots
+of interesting opportunities for new
+kinds of research. Uh thank you. I put
+together a list of papers that cover
+some of the material there, but if you
+go to labs.gold.com papers, there's a
+bunch of other ones there too and I'll
+take questions.
+[Applause]
+here. So when applications are deployed
+to data centers, do they express their
+demands as demands for a small number of
+funible resources like i.e. so many
+CPUs, so many discs or is it more
+complicated than that? Uh so the
+question is how are application resource
+requirements actually specified in our
+scheduling system? Uh you actually ask
+for a certain number of tasks and each
+task has uh set of properties like I
+need two CPU cores, I need this many
+megabytes gigabytes of memory. Uh and
+the scheduling system then tries to fit
+all these different uh uh basically it's
+a big bin bin pecking problem. Um so
+that's kind of the level at which people
+schedule things. Um and then on top of
+that people build higher level things
+where you don't have to specify quite as
+much. It's it's a multi-dimensional big
+thing. It is. Yes. How many dimensions
+are there? Is it a handful or is it uh
+it's it is just a handful. So it's
+basically memory, CPU, network and disk
+are the main ones.
+Yeah. Seems very nerdentric. How well
+coordinated are you with network
+management? Very nerdentric. Is that
+node? Nodeentric. Sorry. I was hoping it
+was nerd centric. Yeah, well that too
+but um nodeentric nodecentric. Uh yeah,
+I mean I didn't talk a lot about the
+networking because I tend to work on
+sort of system level software. But uh
+yeah, there's lots of interesting
+networking issues and over time the
+networks we've been building in our data
+centers have grown in sort of
+capabilities and bandwidth uh and
+reduced latency. Right. Does that co do
+you try to coordinate with networks or
+does that sort of go on in parallel? uh
+it goes on in parallel but we kind of
+keep each other informed of what you
+know we want to see and what we expect
+to see in the network in the year from
+now and how can we take advantage of
+that. Yeah. What what are the sort of
+top things that keep you awake at night
+of sort of the future for
+infrastructure? What are the big
+problems? Um so the question is what are
+the big infrastructure problems? uh I
+think you know one of them which is uh
+Spanner is partly a response to is that
+it's very hard when you're operating a
+service that needs to run in multiple
+data centers because a lot of the
+infrastructure we've built to this point
+has been very data center ccentric and
+so we've kind of cobbled together a
+bunch of tools on the side that allow
+that solve some aspects of the cross
+data center uh service deployment like
+there's one tool you can use that helps
+you monitor your jobs in multiple data
+centers there's another one that helps
+you transfer files around. Um, and I
+think that's caused a fair amount of
+complexity because there's lots of
+different tools that each solve one
+aspect of the larger problem and it
+means uh more complexity for people
+trying to do those deployments. So I
+think simplification uh of complexity in
+this area is a big one.
+Yeah, in the back. So the uh volume of
+data on the web is growing and the
+amount of information you can store on
+in solid state in on your in an office
+is also
+growing. How do those trends compare? I
+mean are we reaching a point where you
+can put the whole web in a room or is it
+burging to where it'll be impossible to
+buy enough machines to keep up? Um so
+the question is how's the growth of the
+web keeping up with our our friends in
+the hardware uh disc drive and flash
+industries? Um I think it defi depends
+how you define the web. I think the
+textual web is actually uh not growing
+as fast as the device capabilities are.
+So you can actually you know use few
+hundred disc drives now and keep a large
+fraction of the web uh in you know one
+cabinet or something. uh I think if you
+include video though then uh there's a
+proliferation of of highquality video
+devices which have a tremendous
+propensity to generate very high
+bandwidth uh requirements and very large
+amounts of data. So I think that'll
+continue to be a big issue for
+foreseeable future because that I think
+will generate a lot more data than than
+the devices are really ready to deal
+with large amounts of. You will not have
+all the world's video in your pocket
+anytime soon. Let me put it that way.
+Yeah. Right there. How will you pay the
+electricity bills in 20 years? How will
+we pay the electricity bills in 20
+years? Um
+uh probably through ads, but
+um you know, I I think power usage
+within the data centers is a big issue
+and there's a lot of both software and
+hardware work that can go on there. uh
+you know trying to generate idleness,
+trying to make systems more uh energy
+proportional so that if you're using
+half of a machine's uh CPU it uses half
+the power. Right now it's more like 70
+or 80%. Um so I think a bunch of factors
+like that can help. Um looking at lower
+power CPUs um is another interesting
+area. uh you know all these things I
+think together we'll make it so that we
+will be able to pay electricity bills
+but it's not an easy thing. Yeah. What
+kinds of special things do you do when
+computing page rank with map produce?
+There are a lot of optimizations but for
+page rank but a lot of them aren't on
+map produce and I haven't seen much from
+Google in particular about what you guys
+actually do.
+Um yeah, I mean there's there's a lot of
+things we don't uh necessarily publish
+very detailed papers on. Um you know it
+is possible to compute uh page rank with
+map produce. It's just an iterative
+process. So in each iteration you
+essentially you know read through the
+link graph um flow the weights for that
+iteration and then generate the outputs.
+Um it's not necessarily the best tool to
+use for that particular task. Um so you
+can build a more specialized system and
+if computing page rank very fast is very
+important to you that you then you might
+not use map produce. Uh I think map
+produce is pretty effective where the
+model fits really well or you're trying
+to get something quick and dirty running
+and you don't want to worry about
+optimizing the heck out of it. Uh so
+once you have a system that you know for
+page rank you need a thousand nodes or
+something to compute then it makes sense
+to focus a little more optimization
+effort and maybe build something more
+customized. Um
+yeah. Do you have any patterns uh that
+follow a map reduce chain kind of thing?
+Um so the question is do we have map
+reduce chains? Uh yeah we would tend to
+implement that as a sequence of map
+reduces and where the map task
+essentially just out the subsequent map
+task just generate output for the reduce
+tasks. Um but a pretty common pattern is
+to have a whole change sequence of map
+produces that each do some part of a
+larger algorithm in a sequence of steps.
+What you do write out and then read as a
+separate
+sometimes you might write out to a
+cheaper uh storage system for example if
+it's intermediate data and we know we
+could restart the whole computation from
+scratch if we want.
+Yeah. Can you say something about Google
+instant and what the impact of
+infrastructure is? Sure. Uh so Google
+instant uh is basically a system that is
+in the background uh predicting what uh
+query you're actually trying to issue
+when you type a few characters of it and
+then we'll actually prefetch the results
+for that. Um so from a you know web
+search standpoint it's essentially just
+getting certain kinds of requests. One
+of the things we do is uh when I
+mentioned making your system resilient
+to overload, those requests come tagged
+with a bit that says they're a
+predictive prefetch, not something the
+user actually pressed uh enter on. And
+so if we get overloaded, we can drop
+those requests. And other than that,
+it's basically just capacity. You know,
+you just need more machines to do it
+because you're you're doing that. Turns
+out the predictive stuff uh does cache
+reasonably well uh because you're
+essentially predicting queries that
+users have issued in the past. But um
+you know it's mostly just a resource
+issue, not fundamental changes in the
+underlying infrastructure.
+Okay, one last one. Yeah, one. Okay, one
+last question. what is your experience
+on using distributed transactions within
+the within a single data center. Um so
+the question is what is our experience
+with using distributed transactions? Um
+so we don't have a huge amount of
+experience with that. A lot of the
+infrastructure we've built in the past
+has kind of avoided implementing
+distributed transactions. Uh for
+example, Bigtable has single row
+transactions but not distributed
+transactions. Um, in retrospect, I think
+that was a mistake. Uh, we probably
+should have added them in because what
+ended up happening is a lot of people
+did want distributed transactions and so
+they handrolled their own protocols. Uh,
+sometimes
+incorrectly and it would have been
+better to build it into the
+infrastructure. Uh, so in Spanner for
+example, we do have distributed
+transactions. Uh, we don't have a lot of
+experience with it yet.
+There are actually places in the big
+table implementation where it would have
+been useful because we also hand rolled
+our own protocols for a couple of the
+the subtle features in there and it
+would have been better just to have that
+available to everyone. Okay, thank you.
+[Applause]
+For more, please visit us at
+stanford.edu.

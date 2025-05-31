@@ -1,0 +1,837 @@
+[Music]
+you can see
+hello everyone
+my name is candicey dodds and i'm so
+excited to talk with you all yeah
+thank you
+i'm so excited to talk with you all
+about the stacks of the future
+and um
+i am the director of developer
+experience at remix um i
+joined up with remix back in november
+i also created epicreact.dev and testing
+javascript.com
+and i get super nervous in front of uh
+hundreds of people i don't know about
+you but uh one of the things that helps
+me is by making you all do something
+that will
+make your day awesome and that is to
+exercise if you're physically able i'd
+love for you to please stand
+yep yep we're doing this this thing is
+happening okay put your arms out in
+front of you like this and squat down
+and come back up this is called an air
+squat and that was your bonus because
+we're going to do 12 of these together
+and i want you to count out loud with me
+ready
+one two no you gotta count out loud it
+doesn't work if you don't let's start
+over one no just kidding four
+five
+six we're not very synchronized seven
+eight
+nine
+ten we're getting close eleven and
+twelve and before you sit down stretch
+up over your head as high as you can
+and switch over to one side
+and over to the other i know most of you
+weren't at yoga so this is this year ago
+okay before you sit down turn to the
+person next to you and thank them for
+coming to the conference
+now
+ben
+is getting wired up right now and he
+also does their squats so i don't know
+if he's still planning on it but uh yeah
+look forward to that maybe
+okay
+i like to start out with expectations
+because my talk
+my talks are not typically the sort of
+thing that you can both be on twitter
+and pay attention at the same time
+and so i just want you to decide right
+now whether you're going to do one or
+the other because you can't do both
+so
+what we're going to be talking about is
+i want to try and inspire you to build
+your weekend ideas
+and i want to give you a bit of an
+introduction to remix
+i'm hopefully not going to make this
+boring so hopefully
+i'm just trying to like lure you away
+from twitter
+and we're not going to be talking about
+framework wars i prefer to just talk
+about why i love remix so much so i know
+a lot of you are starting to wonder how
+is this different from another framework
+that i really like i'm not going to
+really talk about that
+so
+let's get started
+what is remix remix is a web framework
+uh full stack for developing
+a high performance
+really excellent user experiences on the
+web
+and one of the things that i i say about
+remix one of the things i love about
+remix is that it enables me to build an
+excellent user experience and not be
+ashamed of the code that it took to get
+there
+i i am floored so that i i joined up
+with remix
+because i rewrote my website in remix
+and i was just so blown away that i
+didn't want to teach anything else i was
+like i i have my testing javascript i
+got my epic react and
+at some point i need to get those things
+updated but
+all i want to do is teach remix like i
+don't want to spend time teaching these
+other things like these other things are
+still really interesting to me but i
+just want to teach remix and so that's
+why i joined up with the company
+um and so yes i realized that i um have
+i i could have ulterior motives and
+telling you how great it is because now
+i'm part of the company but if you're
+worried about that you can go watch
+talks that i gave before i joined the
+company before i even was thinking about
+it and i was just as enthusiastic then
+so
+there are two priorities i want to talk
+about for frameworks
+one of them
+is the getting started experience you
+want it to be as amazing as possible
+and the other
+is the ability to adapt to changing
+requirements and i would argue that the
+second one is probably actually more
+important because we do that a lot more
+when when you sit down at your desk
+unless you're like a
+proof of concept churner where you just
+like that's all you do all day
+you're probably working on existing code
+and that's the thing that remix just
+totally nailed and that's why i decided
+to join up is because i can
+change
+my existing code without having to open
+like every file on my project
+i don't want to throw any state
+management libraries under the bus but
+there was one state management library
+that i
+used where i like i need to just change
+one little thing and i had to open every
+single file to follow the flow of the
+code and it was just not fun
+remix it does not feel like that at all
+in fact in remix it doesn't feel like
+there's state management application
+state management at all you're not
+thinking about application state
+management it's amazing it's so cool
+so remix stacks you know i i forgot to
+ask a question at the start of the talk
+how many of you have um
+here raise your hand if you've heard of
+remix before
+okay that's good um no keep your hand up
+and keep it up if you have used remix
+yeah that's more what i was expecting
+all right how many people have shipped
+remix
+all right you're you're my people
+hopefully next year we have more hands
+up it is pretty new like it was just
+open source in november um so it is
+relatively new but it's growing fast and
+it's amazing okay so on march 17th we
+released a new feature for that first
+priority of a web framework and that is
+to get started really quickly so i'm
+going to talk about a couple things with
+stacks
+one is it how it enables you to build
+quickly
+it allows you to build solidly and i'll
+explain what that means
+because it's using remix it adapts to
+change really well
+and they are also customizable so these
+are the things we're going to talk about
+so first on the build quickly piece
+i'm
+we're actually just going to watch this
+video that i recorded because it's like
+way easier is that okay like are you
+feeling gypped on two minutes of your
+life i hope not um it's not gonna let me
+go full screen though which i worried
+about and so i prepared
+uh this
+so
+we're going to get the remix indie stack
+deployed in less than two minutes so
+first we're going to copy the create
+remix script and set our onewheel stores
+the folder this is going to run the
+setup to get everything installed and
+set up we'll just speed this up a little
+bit because running the end-to-end test
+as part of the setup is kind of nice but
+a little slow let's open our editor
+we're going to log in with fly you'll
+want to create a fly account and then
+we'll log in with hello at remix.run and
+next we're going to create
+the apps both the production and staging
+apps and then we need to create a github
+repo and put our fly access token in it
+so let's create that fly access token
+and then go and create our github repo
+for the onewheel store
+it's my onewheel store we'll create this
+repository go to the settings and
+actions secrets we'll create a new
+repository secret put in our token and
+grab the fly api token name
+which is all set up for our workflows
+now we gotta set the session secrets so
+we'll say fly secrets set session secret
+now we'll create the volumes for our sql
+lite database for both production and
+staging we'll initialize our git
+repository commit everything with init
+and push that up to our one wheel store
+github repo so we'll copy this to add
+that remote
+get that pushed up and now
+all of our code is in that repo and the
+action should be running the action
+takes a little bit of time especially
+the first time before you have a cache
+so we're going to go ahead and speed
+this up just uh a lot yeah we'll speed
+it up a lot
+so after just a couple of minutes when
+you can just grab a snack
+you are totally done you grab the app id
+dot fly dot dev and your remix app is
+deployed to production
+[Music]
+so um that setup experience is uh
+deployed2fly.io
+which is where i deploy my website but
+remix can deploy on any anywhere you can
+run javascript you can deploy remix so
+vercell netwillify the
+in fact i think now if i announce
+something just like yesterday i wasn't
+paying attention but they were going to
+and it's going to be really cool so if
+they did or if they didn't then i hope
+they don't get mad at me for mentioning
+that they're going to
+um but yeah dino
+cloudflare workers
+you can deploy anywhere and this
+particular stack shows you instructions
+on how to get it deployed to fly and
+this app
+is like a full app like take a look at
+this thing we go to
+the deployed version of this we have
+authentication so if i go
+to incognito it's going to take me we
+like have the full username or email
+password authentication
+built in you have
+your
+a model for notes create read update
+delete all of that is supported
+it has an orm like database all that all
+the things so that you can get started
+really quickly uh this is your blog
+build a blog in 15 minutes moment um
+with stacks it's really really awesome
+um and
+so getting started quickly that's one
+piece of it but like what do you get
+started with
+and that is the build solidly thing
+so what do you get when you
+build something with remix with the
+stack
+so it spits out it's basically a code
+generator that's that's pretty much what
+it is
+uh it has a couple of really cool
+features that we'll talk about in a
+little bit uh but that's what we're
+talking about um and what it spits out
+at you
+is a remix app so it adapts to change
+really well we'll talk about that but a
+bunch of other things as well so the app
+itself um gets a 100 performance score
+on lighthouse as you would expect
+it uh
+doing a real so lighthouse is great but
+it's running on like your machine and
+all that like it's pretty limited on
+what it actually can tell you about the
+performance of your website webpagetest
+how many of you have heard of
+webpagetest okay this thing is amazing
+there's a really really awesome tool
+that allows you to choose like some
+particular is my laser work you can't
+see that at all it allows you to choose
+some particular
+uh configuration of desktop or mobile
+what version of browser it's using
+its internet connection and where it is
+in the world and it will
+run a test against your website you can
+even set um cookie headers and stuff
+like that um which is what i did here so
+you can see what what's it like for an
+authenticated user in
+x part of the world to access my thing
+on x device and so on a reasonably fast
+device oh and by the way
+fly can deploy to many regions all over
+the world
+i deployed this particular app just to
+dallas texas and so
+coming from virginia to dallas on a
+desktop with a cable connection um the
+application is is really fast that you
+have your first paint um in like 0.2
+well here it said 0.2 seconds it's about
+the same here
+and then on mobile it's also still
+really fast and this is all server
+rendered it's um
+accessing actual user data from a
+database nothing is cached at all
+and it still gets
+on a really low end moto g like that's a
+very low end device on a 3g connection
+in hong kong going all the way to dallas
+it still gets the site up in like two
+seconds uh lesson it looks like 1.6 is
+where you get your first
+full render
+which is pretty sweet and because remix
+embraces progressive enhancement we
+actually don't have to wait for the
+javascript to load before the
+application works
+so the
+everything although all the html loads
+onto the page
+the entire application is usable forms
+work so mutations your links are going
+to work everything so it's great to
+reduce the amount of javascript that
+you're shipping but when you don't need
+the javascript for the app to work you
+just need it to be an enhanced
+experience that's what we call
+progressive enhancement it's amazing
+it's really really cool and they're
+we've kind of thrown away progressive
+enhancement
+as an industry and i'd like to see that
+come back
+so
+yeah super fast
+regardless of the device or anything and
+actually this is another thing that just
+occurred to me was um when
+by doing server rendering you can have
+your like fast server do all the
+processing and all that stuff and send
+the finished html to the browser and so
+even if it's on a low end device if it
+can handle html then it's
+it's able to
+still be fast uh rather than having to
+download all the react and do all the
+compiling and um you know and rendering
+all that stuff out um
+it if you want to hydrate then you do
+have to do that eventually but you don't
+have to wait for that to happen before
+the application is interactive so it's
+super fast this is what i mean by
+building solidly
+um and then it's built on top the the
+stack comes pre-configured with all of
+these tools some of them you may
+recognize others you may not um but i
+mentioned prisma it's using sql lite by
+the way like
+sql lite is legit like you think oh
+that's just the thing you play around
+with every now and then because it's a
+file right no this thing is nuts so
+sqlite is awesome we also have another
+stack that's similar to the indie stack
+that deploys with postgres so if you're
+really like oh i want a real database
+yeah you totally can um
+but uh but yeah i'm really impressed by
+sqlite but we have all the testing tools
+there's testing library how many of you
+using testing library
+that's so gratifying yeah i i made that
+by the way
+yes
+yeah um and oh by the way something that
+people don't know about testing library
+is there's actually a testing library
+for cypress and for puppeteer and for
+playwright and for angular and for vue
+and all of the things anywhere you can
+find a dom you can get a testing library
+implementation there so if you didn't
+know that now you know and you can enjoy
+those queries everywhere it's awesome
+okay so also github actions typescript
+you actually have the option to remove
+the typescript if you don't want to do
+that some people still are feel that way
+and i still love you so much um and then
+tailwind because it's amazing i i love
+tailwind so and then of course remix
+which
+allows you to adapt to change
+so a couple of the things that remix
+enable so like once once you've
+generated the project that that code is
+yours the stack is done
+and now uh what you're left with is the
+need to be able to adapt to the changing
+requirements of your application we
+generated a notes app but you're
+probably not trying to build a notes app
+and so how well does this adapter change
+so here are a couple of the reasons why
+remix adapts to change really well
+first of all it's built on a web
+foundation so i've got a little project
+here
+and i just want to show you a couple of
+the things that i really love about
+remix as far as like building on a web
+foundation
+so for one um our authentication
+is
+is based on its server side the so it's
+based on like the authentication that we
+used to have in the good old php days
+and no there's no jotson local storage
+that people can get with third-party
+scripts or whatever it's all
+https
+or http only cookies
+you are the one responsible for getting
+the cookie out of the request and this
+request object if we dive into the type
+here let me bump that up i i forgot to
+double check that size i apologize but
+if we dive into the request object then
+we're going to see that this type comes
+from um from lib or what is it it's
+typescript lib
+and so this is the fetch api request so
+everything that you're doing in remix is
+using
+uh
+what what a lot of frameworks do and
+what i have done in my abstractions is i
+will take a web platform api and i will
+wrap it with what i think is a nicer api
+remix decided to go the other way and
+instead
+expose that api to you so remix's job is
+to
+take whatever request is coming in and
+turn it into something that is web
+platform and just hand that off to you
+this comes with a lot of really great
+benefits one of them is abstraction like
+you can build your own abstractions
+around that
+but the other is
+as you learn remix the better that you
+get at remix the better you get at the
+web platform you become a better web
+developer just by using remix this is
+actually what i like about react as well
+when i i was using angularjs and i
+switched over to another company that
+was using react and i was really sad
+that all of the knowledge that i'd
+accumulated around angularjs was going
+away it was
+really disappointing
+and when i started using react i was
+really excited that i needed to spend a
+couple hours learning jsx syntax and
+then everything else is javascript i was
+using maps and and
+filters and you know all of this
+javascript syntax that i'd never used
+before in fact it's funny that how i got
+my job at paypal was because i tweeted
+that about object spread syntax um and i
+tweeted something about jsx and
+spreading props right i was like it's a
+shame that i won't be able to use this
+much because i use angularjs and um
+my future co-worker at paypal replied
+and said come work at paypal and then
+you can so yeah i literally
+like got my job at paypal because i
+complained about
+being able to to use javascript features
+so yes the more you learn
+remix the better you get at the web
+platform and this is actually one of the
+reasons why we say remix is not just
+another web framework it's a web
+framework that exposes the web to you
+and you get really good at the web when
+you're using it so it's not just
+requests like and and this is all server
+side too so we polyfill all the fetch
+apis and
+web platform apis for you
+and that is pretty cool there's
+something else i want to mention but i
+just remembered i mention it later so
+i'll save that
+okay the the abstractions that you have
+are simple and pretty minimal
+so again here in the session
+we don't have an authentication
+abstraction there are like other people
+have made
+authentication abstractions but we don't
+ship one what we ship is ways to
+interact with
+session storage so you can you can have
+session storage and postgres or you can
+put it wherever you want i'm using
+cookie session storage here
+um but
+we we provide minimal abstraction so
+that you find yourself spending more
+time in the mdn docs than you do like
+the mozilla developer network like the
+web
+stuff than you do on the remix docs and
+a lot of people have expressed that's
+been the case for them which i i think
+is really key so the abstraction we
+provide are simple and minimal
+um and then we give you the uh static
+site generation benefits without the
+compromises static site generation so
+what do i mean by that well for one
+thing remix is 100
+server side rendering there is no static
+site generation with remix and this is
+very intentional
+because
+ssr is more powerful 100 of the time
+than ssg that's that's just a fact like
+you can't get around that it's more
+powerful
+but the reason we do ssg is because like
+there are a lot of benefits with being
+able to just generate some static files
+and send them to a cdn right and some of
+those benefits are well we have
+reliability because now we don't have a
+server we need to worry about managing
+and stuff it's maybe easier to deploy
+well a lot of really cool companies have
+made it quite easy to deploy a server
+like an actual running server whether it
+be serverless or otherwise
+and then
+if you use cache headers properly here i
+am made an about page
+where i just specify some headers for
+this page and i say hey i'm going to set
+a cache control with the max age of an
+hour an s max page that's a shared for a
+shared cache
+max age of one year and then stale while
+revalidate uh for a week so i'm willing
+to give people
+a stale page for a week while we're
+revalidating that's actually pretty high
+probably like 60 seconds to be enough
+but um but just uh
+what all that you do is you ship your
+server running
+whether it's serverless or otherwise and
+then you stick a cdn in front of it
+and
+and then the cdn will say okay i'll just
+cache this thing for a year and then you
+deploy an update or something and you go
+tell the cdn hey i want you to purge
+that and the next user who requests the
+page is going to rebuild it so your your
+server is effectively a build server
+that just runs forever
+and
+and of course you can be the first user
+so you uh you say hey cdn
+this page is now stale and you say oh by
+the way can you give me that page and so
+you're the first user to experience um
+however long it takes to build that page
+and because you you have stale while
+revalidate um
+your end user should never actually
+experience a slow page so
+the really nice thing about this um
+is that when you build with ssr which is
+the more powerful option
+then
+when you later decide that like somebody
+comes and says hey you know this about
+page it's pretty cool and all it would
+be way cooler if we had like the user's
+favorite animal on the page i don't know
+like
+wouldn't that be cooler wouldn't you
+like your favorite animal no that'd
+probably be really creepy but like if
+you selected it
+so we wanted some dynamic stuff so if
+you if you went with ssg at the
+beginning now you have to re-architect
+the whole solution you're like oh man
+now we need well actually what normally
+happens is we say wow it's too hard to
+to redo this as ssr so i'll just put a
+loading state in
+and and and now we have something oh
+should i call them out nevermind i'm not
+going to call anybody out but there are
+some banks one bank in particular that
+shows you
+infinity loading spinners and i'm like
+how are we okay with this
+is this okay no it's not okay and so but
+that's what happens is we start with
+something that's like this is totally
+static it's no big deal and then product
+comes and says hey actually we want to
+have some dynamic stuff that's like user
+specific and you're like well i can
+either do a loading spinner and finish
+this today or i can like rewrite the
+thing so that it can be server rendered
+and i mean you don't rewrite everything
+of course like it's still react
+components and stuff but like you're you
+have the mental model for static site
+generation and ssr is very different so
+if you start with ssr and you just use
+caching headers you can get all the
+benefits of ssg without the compromises
+inversion of a control is another
+key cool thing that i really like about
+remix
+and so that is like i mentioned before
+like remix will just expose things to
+you
+in remix you're responsible for sending
+for calling render to string or render
+to pipeable or whatever the cool new
+things in fact when react 18 came out
+all of remix worked as is you can use
+react 18 with old versions of remix with
+the the new streaming apis and
+everything
+and uh and we've got some like blow your
+mind stuff coming with the new streaming
+like react 18 is
+so so cool like this is gonna like ah
+it's gonna be amazing uh i wish i could
+demo it for you but um we try not to to
+talk too much about things that haven't
+shipped yet um because we've seen what
+happens there five years later um so
+so
+i'm pretty sure this will be like in a
+month or so
+um but uh but we invert control so we
+say hey we we called all your loaders
+for you so we've got all the data and
+everything uh this is for the server
+render um we do have client transitions
+and stuff but um for the server renderer
+this is what gets called and so now we
+want you to
+to return a response you can return
+anything you like in here but typically
+you're going to return a response that
+is html
+with the markup and stuff so i really
+like that we also give you control over
+your hydration so if you need to wrap
+this in a provider or anything like that
+there's no like a special fancy file or
+anything like this i suppose this is
+technically a special fancy file but
+it's in every single project and so it's
+convention based um
+and very obvious what to do
+and then you're responsible for
+everything that gets rendered between
+the open html and the closing html so i
+on my website i actually have uh my
+class name is controlled by state
+which i think is like kind of cool
+because normally you do a use effect for
+updating a class name on the html
+element
+uh and so yeah you're you're in control
+of all that we have uh nice little
+abstractions for adding meta this this
+can apply to any route that you're on
+so you can change the title like if we
+go to login then we have a meta right
+here to say here's what i want the title
+to be on this page it's really quite
+simple
+and all that you have to do is render
+this meta component and then remix will
+take care of putting the right meta
+things in there as well uh the links as
+well um so
+here this like this is how i'm getting
+tailwind on on the page you can also
+add pre-fetching links and stuff and the
+really cool thing about this is if we go
+to
+oh
+that's in a different demo rats
+but
+if
+you can have style sheets that are on
+specific routes that are only active on
+that route and so you can put it
+whatever garbage css you want in there
+and you know it only affects that route
+which i think like that makes style
+sheets like actually
+kind of nice when i was at paypal we
+shipped 90
+unused css
+raise your hand if you know how that
+feels yeah i know isn't that the worst
+and so that's why we're like yeah let's
+jump on the css and js train i built a
+css and js library i know
+and tailwind is the answer but
+if you want to use stylesheets with
+remix you can it's really really great i
+just noticed my time is up so that's my
+dad sorry about that i really i don't
+like going over so sorry just got so
+excited talking with you um so yeah we
+also deploy everywhere i mentioned that
+already and nested routing
+is holy smokes amazing um you've got a
+team that's responsible for the shell of
+the application teams who are
+responsible for individual pages and
+they don't have to pass props or do any
+of that stuff between each other so
+all the problems that lead you to want
+microfront ends they are not as big of
+problems when you're using remix
+really awesome for teams
+so yes it allows you to adapt to change
+it's also customizable this is stacks
+again
+so you can make your own stacks we've
+already got a bunch that people have
+been making in the community
+really awesome we have three that are
+built in one for aws and
+one for with postgres and fly and
+another with indy that's the indie stack
+with sqlite and flying but you can make
+your own and with that you can specify a
+custom template and point to your github
+url or to a tarball or whatever uh you
+have a remix init script that runs on
+initialization so you can even like
+provision a database or whatever like on
+your own infrastructure and stuff you
+can ask questions like what region do
+you want to be in or do you want to be
+regionless or whatever
+we have an option to automatically
+remove ts so if you have a ts config
+we'll ask them if they want to remove
+the ts
+and we'll keep your dependencies up to
+date we're not going to make all your
+code still work but we will update the
+package.json when we generate the
+project so
+um
+yeah if if you say like star or whatever
+we'll we'll update it to the latest step
+so
+um that is remix stacks
+last thing i want to mention uh oh yeah
+this is sort of the last thing the key
+takeaway here is you can build your
+ideas uh in a weekend and keep the code
+if you really nail it so i want you to
+take that opportunity to build cool
+stuff and feel really good about it and
+um and just make the world better so i
+want to just really quickly mention
+remix conf may 25th and it's going to be
+amazing and i'd love to see you folks
+out there it's going to be in salt lake
+city
+so check that out the last thing that i
+want to say
+is you're a beautiful person
+thank you
+[Applause]
+you

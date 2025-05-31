@@ -1,0 +1,2001 @@
+1
+00:00:14,240 --> 00:00:19,040
+All right, this is Advanced Postgres Schema 
+Design For Scalable Application Development.  
+
+2
+00:00:19,760 --> 00:00:23,760
+My name is Sehrope Sarkunni. 
+I'm founder of JackDB.  
+
+3
+00:00:25,600 --> 00:00:32,320
+We do security product that allows access to a 
+lot of databases not just Postgres. Allows you  
+
+4
+00:00:33,280 --> 00:00:42,240
+to access your database. I'm also the 
+maintainer of pg JDBC, one of the Java driver. 
+
+5
+00:00:49,760 --> 00:00:54,800
+This talk is about schemas particularly like 
+advanced features you can use in Postgres to  
+
+6
+00:00:54,800 --> 00:00:58,720
+make smarter and better schemas. 
+These are two of my favorite quotes.  
+
+7
+00:01:02,080 --> 00:01:07,120
+At its hearts schemas are the design of how 
+you're structuring data within your database.  
+
+8
+00:01:07,760 --> 00:01:13,920
+I'm not going to read the quotes but this is what 
+I think are really, really smart quotes on just  
+
+9
+00:01:13,920 --> 00:01:18,800
+the importance of data structure vs code itself.
+The gist is when the data structures are  
+
+10
+00:01:21,040 --> 00:01:25,520
+sound and applied directly to the things 
+you're trying to do the code itself becomes  
+
+11
+00:01:25,520 --> 00:01:30,720
+very straight forward. Kind of summarizing 
+things of this other smart guy I know. Dumb  
+
+12
+00:01:30,720 --> 00:01:36,560
+schemas require smart code. Smart schemas 
+stop dumb code. By dumb code I mean  
+
+13
+00:01:37,920 --> 00:01:40,720
+things people didn't know they were 
+doing but end up happening anyway. 
+
+14
+00:01:42,400 --> 00:01:50,160
+So, when you look at database, what's unique about 
+database vs other pieces of software is there's  
+
+15
+00:01:50,160 --> 00:01:57,120
+lots of application. It is not just the one app 
+talking to it. A database is concurrent system.  
+
+16
+00:02:03,680 --> 00:02:08,640
+You could have a new version of that old system 
+that maybe is supposed to work the same way but  
+
+17
+00:02:08,640 --> 00:02:12,720
+you don't know for sure because it is running 
+different code. At the end of the day the  
+
+18
+00:02:12,720 --> 00:02:16,960
+schema for that database is like the API for 
+that database. It dictates all the things you  
+
+19
+00:02:16,960 --> 00:02:26,160
+can do and also all the things you can't do.
+The distinction between these two things is a  
+
+20
+00:02:26,160 --> 00:02:32,080
+schema empowers you to say here are the things you 
+can access. These are the things you can write.  
+
+21
+00:02:32,080 --> 00:02:36,800
+This is how you may write them. You have the 
+permissions. You have procedures and functions  
+
+22
+00:02:36,800 --> 00:02:41,280
+you might be able to execute. All these things 
+are things it enables you to do. All the tables,  
+
+23
+00:02:41,280 --> 00:02:45,040
+all the views in schema, if you have 
+the proper functions you can use them. 
+
+24
+00:02:49,920 --> 00:02:57,280
+Even that doesn't mean it is necessarily feasible 
+in the real world. For example I have a table  
+
+25
+00:02:57,280 --> 00:03:04,000
+with like a billion rows inside of it. In theory I 
+have an application that can do anything with that  
+
+26
+00:03:04,000 --> 00:03:15,280
+data but in practice reading everything inside 
+of that table is useless. So the performance  
+
+27
+00:03:15,280 --> 00:03:20,160
+ends up being not just something, it is not just 
+a user experience thing. The performance actually  
+
+28
+00:03:21,680 --> 00:03:26,880
+changes things from being possible to completely 
+impossible. It's just not reasonable to expect  
+
+29
+00:03:26,880 --> 00:03:30,720
+someone to wait 6 hours for results. It is 
+not just can you do something technically.  
+
+30
+00:03:30,720 --> 00:03:34,720
+Can you do something within the confines of 
+getting it done in a reasonable advertisement 
+
+31
+00:03:36,240 --> 00:03:40,880
+On the other side there are things you can't 
+do. By that I mean things you shouldn't do.  
+
+32
+00:03:42,880 --> 00:03:48,720
+Data you are not supposed to put in a particular 
+table or having balance being negative or the  
+
+33
+00:03:48,720 --> 00:03:55,840
+relationship between things that exist. I'm 
+sure all foreign keys and things like that. 
+
+34
+00:03:57,300 --> 00:04:04,720
+It prevents you from things you don't want to 
+happen. You want invariance about your data  
+
+35
+00:04:04,720 --> 00:04:11,440
+itself that you want to maintain regardless of 
+who is accessing your data. When you are changing  
+
+36
+00:04:11,440 --> 00:04:22,400
+that date, I don't care if it is program A or 
+B or a program I haven't written yet. I want to  
+
+37
+00:04:22,400 --> 00:04:27,360
+be able to rely on these things to be true. Your 
+balance should never be negative. Whenever I have  
+
+38
+00:04:27,360 --> 00:04:30,960
+a product there should always be a sale associated 
+with it. Whatever these relationships are. 
+
+39
+00:04:33,680 --> 00:04:40,960
+When it comes to defining schema you have 
+different priorities. The priority of  
+
+40
+00:04:40,960 --> 00:04:44,880
+how fast it is going to be used. How 
+simple it is, what pieces involved.  
+
+41
+00:04:46,160 --> 00:04:50,160
+The number one thing is consistency. The number 
+one thing when you're talking about data you don't  
+
+42
+00:04:50,160 --> 00:04:59,040
+want to lose your data. Also the data you're 
+storing makes sense. The number one thing is  
+
+43
+00:04:59,040 --> 00:05:03,680
+always consistency. What goes into your database 
+that your schema should remain consistent. 
+
+44
+00:05:04,320 --> 00:05:08,960
+After that efficiency. Whatever is inside I 
+want to access it efficiently as possible.  
+
+45
+00:05:12,720 --> 00:05:23,760
+Like my billion row example of query for 
+something it ends up being not useable. 
+
+46
+00:05:23,760 --> 00:05:29,040
+Last one, simplicity, the reason is 
+when things are complex they break.  
+
+47
+00:05:30,720 --> 00:05:38,160
+People working on them becomes complicated. So 
+you want things to be simple but it's not the most  
+
+48
+00:05:38,160 --> 00:05:41,600
+important thing. The most important thing is what, 
+you want to prevent bad things from happening.  
+
+49
+00:05:43,760 --> 00:05:46,560
+And that's more important than empowering 
+the good things that you want to do. 
+
+50
+00:05:47,360 --> 00:05:50,640
+Making sure that the data itself is correct is 
+much more important than making sure it is fast.  
+
+51
+00:05:51,440 --> 00:05:54,080
+Making sure it is fast is much more 
+important than making sure it is simple.  
+
+52
+00:05:54,960 --> 00:06:02,640
+This is the pecking order of designing anything.
+Now, when you are designing a schema the  
+
+53
+00:06:03,760 --> 00:06:10,720
+core parts of a database schema at the bottom you 
+have columns. Those columns are listed together  
+
+54
+00:06:10,720 --> 00:06:15,200
+in tables and views. Table and view as much 
+as columns. Those tables themselves will have  
+
+55
+00:06:15,200 --> 00:06:21,360
+relationships. You have foreign keys within them. 
+And then permissions to outline who can access  
+
+56
+00:06:21,360 --> 00:06:28,640
+what. A mish mash of who can access these things.
+You can go lower and that's the data types  
+
+57
+00:06:29,840 --> 00:06:36,880
+and the columns itself. That's where 
+the real design of the data is. 
+
+58
+00:06:40,640 --> 00:06:45,600
+Postgres is actually one of the greatest data 
+types available because it has many data types  
+
+59
+00:06:45,600 --> 00:06:53,840
+available, you can make your own data types. If 
+I have an integer I can say how big it will be.  
+
+60
+00:06:57,120 --> 00:07:06,800
+You have date types, time stamptz we 
+have specific types for UUID. My favorite  
+
+61
+00:07:11,760 --> 00:07:19,200
+type is boolean. You never know for sure if they 
+are going to have a 1, 0, a T/F it is ambiguous  
+
+62
+00:07:19,840 --> 00:07:22,960
+whereas with Postgres it is a designed 
+type for it, it is really clean.  
+
+63
+00:07:27,680 --> 00:07:31,040
+You can always see where is 
+active, it reads it more legibly. 
+
+64
+00:07:32,320 --> 00:07:38,720
+There are different ranges and stuff and you 
+can combine it together and make it your own. 
+
+65
+00:07:40,320 --> 00:07:46,800
+Any time you're working with data types the first 
+thing you have to think about is the size of the  
+
+66
+00:07:46,800 --> 00:07:52,240
+data type. If you look at these two fish here. 
+Which one would you think is the happier fish.  
+
+67
+00:07:53,120 --> 00:07:59,920
+Clearly the little fish in the big bowl more room 
+to swim around. But as someone designing schema  
+
+68
+00:07:59,920 --> 00:08:03,120
+you have to look at that fishbowl and think oh, 
+I could fit so many more fish on the other side. 
+
+69
+00:08:04,960 --> 00:08:09,200
+The same with data type. The 
+smaller and more compact the  
+
+70
+00:08:09,200 --> 00:08:13,760
+representation is the more you are 
+able to fix the memory, the disk. 
+
+71
+00:08:16,080 --> 00:08:24,000
+One of the best and worst examples of this 
+depending how you look at it is UUID. Coming from  
+
+72
+00:08:24,000 --> 00:08:30,800
+a lot of other systems like other let's say not so 
+great database systems people tend to use text for  
+
+73
+00:08:30,800 --> 00:08:38,880
+UUID. That could vary like the bytes in themselves 
+or the full thing with dashes which is the most  
+
+74
+00:08:38,880 --> 00:08:46,960
+common one. You can do that in Postgres as well.
+If you do that though, that's the top example  
+
+75
+00:08:46,960 --> 00:08:52,160
+here where it defines the text whereas the 
+bottom I'm using the data type for UUID.  
+
+76
+00:08:52,960 --> 00:09:06,080
+It is significantly bigger. The reason is UUID 
+has 35 characters whereas the raw is 16 bytes. 
+
+77
+00:09:06,720 --> 00:09:11,360
+So, you're looking at 32 characters plus 
+1 for the length just because of the way  
+
+78
+00:09:11,360 --> 00:09:17,920
+Postgres stores varying length data vs just 16 
+bytes and this cascades to everywhere you're  
+
+79
+00:09:17,920 --> 00:09:24,960
+using it. Every integer, every field, every 
+leaf level, branch level will be bigger too. 
+
+80
+00:09:25,840 --> 00:09:31,120
+Having this be the actual type makes it 
+significantly smaller. It is faster but  
+
+81
+00:09:31,120 --> 00:09:34,480
+there's actually something else that's really 
+important than being smaller and faster. 
+
+82
+00:09:34,480 --> 00:09:42,800
+And that's correct. Your text type, you 
+can insert anything into that text type.  
+
+83
+00:09:43,600 --> 00:09:52,960
+If it is a UUID Postgres knows it is a 
+UUID. There are different types of UUID.  
+
+84
+00:09:56,160 --> 00:10:01,120
+You can put anything 16 bytes in there 
+and you can assume that it has that type. 
+
+85
+00:10:06,000 --> 00:10:10,240
+There's one representation of it which is the raw 
+byte, there's no concept of upper case characters,  
+
+86
+00:10:10,240 --> 00:10:17,360
+lower case characters, things like that. If you 
+store it as lower case I have to query as lower  
+
+87
+00:10:18,160 --> 00:10:26,000
+case. It stops you from doing dumb things like 
+storing the wrong thing into your ID field. 
+
+88
+00:10:28,960 --> 00:10:35,600
+Now, when it comes to actually laying 
+out your columns inside of a table the  
+
+89
+00:10:35,600 --> 00:10:42,320
+order that you put them actually makes ape 
+difference. If anyone has experience with C  
+
+90
+00:10:42,320 --> 00:10:49,280
+programming. When you play out the fields inside 
+each field has to be inside of that field.  
+
+91
+00:10:50,880 --> 00:11:00,560
+Like 4 byte integer it has to be 
+inside that memory. It makes sure  
+
+92
+00:11:00,560 --> 00:11:11,200
+to allocate only a 4 byte the modular 4 
+byte integer. 2 byte has to be 2 byte. 
+
+93
+00:11:12,080 --> 00:11:19,200
+Internally within Postgres it is the same thing 
+because the disk format in Postgres you can  
+
+94
+00:11:19,200 --> 00:11:24,320
+just read things from the pages so if there's an 
+integer somewhere you can read that as an integer.  
+
+95
+00:11:24,960 --> 00:11:31,840
+The data alignment what ends up happening is 
+the field has to be aligned based on that field. 
+
+96
+00:11:31,840 --> 00:11:40,800
+For example on the left here boolean 
+which Postgres represents it as 1 byte.  
+
+97
+00:11:40,800 --> 00:11:54,080
+The 64 integer cannot fit right next to 
+the 1 byte. I do that and then I will have  
+
+98
+00:11:55,840 --> 00:12:00,080
+another boolean. What ends up happening it 
+is pushing the thing out further and further. 
+
+99
+00:12:01,120 --> 00:12:05,840
+So, this ends up being that you have significantly 
+more size for this row even though it is the exact  
+
+100
+00:12:05,840 --> 00:12:10,640
+same data because when it comes to the table 
+the order of the field itself doesn't matter.  
+
+101
+00:12:13,040 --> 00:12:17,760
+I can query these in any order, A, B, whatever 
+it is and how it is stored is just like a bag of  
+
+102
+00:12:17,760 --> 00:12:22,240
+stuff I'm pulling the field out of that row.
+So, what's actually happening is  
+
+103
+00:12:23,200 --> 00:12:28,480
+the first one, that bad example you're seeing 
+here. The first byte over here is that boolean.  
+
+104
+00:12:28,480 --> 00:12:33,520
+And then 7 bytes were completely empty because 
+it can't be used for anything. And then the next  
+
+105
+00:12:33,520 --> 00:12:40,640
+double star. Those next D's afterwards. And then 
+another boolean and another 7 bytes are empty. 
+
+106
+00:12:44,240 --> 00:12:49,680
+What's interesting by this is 1, sorting this 
+from biggest to smaller. Bigger, medium and  
+
+107
+00:12:49,680 --> 00:12:59,520
+then smaller. You can get there a couple of 
+ways if you know the specific sizes. If it  
+
+108
+00:12:59,520 --> 00:13:10,320
+is a 2 Boolean I can put a 2 next to it and it 
+will align it correctly. It just naturally sorts. 
+
+109
+00:13:11,840 --> 00:13:16,800
+What's also interesting is if you look at that 
+second example where I have the double, double,  
+
+110
+00:13:16,800 --> 00:13:21,680
+double and then Boolean, boolean, boolean 
+I can add 5 more to that without increasing  
+
+111
+00:13:21,680 --> 00:13:32,960
+the size of the row. Since I have a double 
+inside of there the doubles themselves for  
+
+112
+00:13:32,960 --> 00:13:36,480
+the next row if it's going toe sit next to 
+it has to be a line with an 8 byte boundary. 
+
+113
+00:13:38,400 --> 00:13:42,960
+What ends up happening is you have this 
+extra space there you can put something in. 
+
+114
+00:13:44,320 --> 00:13:49,280
+It wouldn't add extra space if that column 
+is small enough to fit in that piece in the  
+
+115
+00:13:49,280 --> 00:13:56,160
+end. Rule if you go from biggest to smallest 
+everything will be as small for your structure. 
+
+116
+00:13:59,600 --> 00:14:01,360
+We kind of saw the example for this already.  
+
+117
+00:14:04,720 --> 00:14:08,320
+If it has not text but another representation 
+you should do something else for it because  
+
+118
+00:14:08,320 --> 00:14:13,360
+text is for text. Postgres is fantastic 
+for text types. It automatically handles  
+
+119
+00:14:14,720 --> 00:14:23,760
+regression for toasting. Anything I think 8 
+gigabyte. It handles all kinds of encodings but  
+
+120
+00:14:23,760 --> 00:14:27,280
+you really shouldn't use it for anything 
+besides text because that's what text is for. 
+
+121
+00:14:29,120 --> 00:14:36,880
+For UUID clearly you should use UUID types.
+A lot of these other ones by having a number  
+
+122
+00:14:36,880 --> 00:14:39,200
+you ensure that the data inside 
+of there is actually a number. 
+
+123
+00:14:40,320 --> 00:14:47,520
+For dates and time again.
+If I want to store my  
+
+124
+00:14:47,520 --> 00:15:00,320
+binary data text it will be twice as big. So 
+everything you are just paying for this extra  
+
+125
+00:15:00,320 --> 00:15:05,520
+size for no reason and you're losing the type 
+checking along the way. So just don't use it. 
+
+126
+00:15:07,760 --> 00:15:14,880
+So, check constraints. Check constraints are 
+kind of like the building block of validation  
+
+127
+00:15:14,880 --> 00:15:20,560
+within your schema of defining these invariance 
+at the column level that you want your data to  
+
+128
+00:15:20,560 --> 00:15:25,840
+hold. In this example we have a person table and 
+we have these two check constraints on there.  
+
+129
+00:15:25,840 --> 00:15:32,800
+One on the username and one on the name itself.
+Postgres, I mean it has a lot of great features,  
+
+130
+00:15:32,800 --> 00:15:38,400
+one of them being regular expression conditions 
+over here. Here I'm saying that the username  
+
+131
+00:15:39,200 --> 00:15:45,120
+has a wild card regular expression. 
+It should not be wild card. 
+
+132
+00:15:46,640 --> 00:15:53,840
+Matching this regx over here. And they'll 
+be a check for every value inserted.  
+
+133
+00:15:55,520 --> 00:15:59,280
+What this means is I never have to worry about 
+reading some username from this table that won't  
+
+134
+00:15:59,280 --> 00:16:04,800
+match these reg X if I insert something 
+to this table it will not let me do it. 
+
+135
+00:16:08,160 --> 00:16:12,880
+Similarly for the name field, there's 
+check constraint of link on the name. I  
+
+136
+00:16:12,880 --> 00:16:17,360
+don't want it to be more than 55 characters. 
+These are things you can change afterwards  
+
+137
+00:16:17,360 --> 00:16:21,760
+too. You are not set in stone for the check 
+constraints. Modifying them, I mean there  
+
+138
+00:16:21,760 --> 00:16:29,040
+are blocks installed for verifying the data but 
+nothing like changing the data type would be. 
+
+139
+00:16:30,480 --> 00:16:33,840
+It allows you to find those invariance 
+and you can stick with those afterwards.  
+
+140
+00:16:35,280 --> 00:16:41,040
+By finding these with what I like to call 
+descriptive names for the constraints itself,  
+
+141
+00:16:41,680 --> 00:16:46,720
+it opens it up so on the application side 
+you end up knowing what exactly went wrong. 
+
+142
+00:16:46,720 --> 00:16:53,920
+If I try to insert something and I see validate 
+check username pattern, it is immediately obvious  
+
+143
+00:16:53,920 --> 00:17:07,920
+what is wrong here. My username is wrong.
+I have seen a lot of like foreign keys,  
+
+144
+00:17:08,560 --> 00:17:13,360
+stuff like that FK and then a whole 
+bunch of numbers afterwards, CK and  
+
+145
+00:17:14,000 --> 00:17:17,840
+some UUID or something defining it, because 
+they just want to define it some unique value.  
+
+146
+00:17:18,640 --> 00:17:29,520
+It loses its focus on it because you 
+just see CK 12, 3, 4, 5, 6, fail.  
+
+147
+00:17:29,520 --> 00:17:33,200
+You have no idea what it is. If you 
+code your cache will look really weird. 
+
+148
+00:17:34,880 --> 00:17:38,000
+If you go out of your way to define 
+these things correctly it pays dividends. 
+
+149
+00:17:51,200 --> 00:17:54,240
+So, if you have multiple columns you 
+can start to find your relationships  
+
+150
+00:17:54,960 --> 00:18:00,640
+between these columns but on the same row 
+that must hold. Again, you can find invariance  
+
+151
+00:18:01,200 --> 00:18:05,760
+like in this example I want to ensure there's 
+only one manager associated with the widget. That  
+
+152
+00:18:05,760 --> 00:18:12,080
+person could be a person or grove but only one. 
+The way you do that is finding check constraints.  
+
+153
+00:18:14,880 --> 00:18:17,760
+If one of these fields is null it shouldn't 
+be the same as the other fields being null. 
+
+154
+00:18:19,760 --> 00:18:27,120
+There are a lot of ways of writing these kind of 
+things if you study boolean algebra. It is just  
+
+155
+00:18:27,120 --> 00:18:32,480
+picking whichever one makes sense 
+for you reading it back again. Again,  
+
+156
+00:18:33,440 --> 00:18:40,080
+finding constraint and restrictive name for the 
+invariance you want to hold. Postgres will make  
+
+157
+00:18:40,080 --> 00:18:45,840
+sure this happens and you never have to have the 
+system be in any state where this is not true. 
+
+158
+00:18:48,240 --> 00:18:54,400
+So, Postgres has a concept of arrays and it 
+has arrays of really any data type. Whatever  
+
+159
+00:18:54,400 --> 00:18:58,080
+data type you have inside of Postgres 
+there's also an array associated with it. 
+
+160
+00:18:59,040 --> 00:19:04,320
+Arrays are really interesting as a data type 
+because you can do really cool things with them.  
+
+161
+00:19:08,000 --> 00:19:12,320
+Your default should not be hey, I could put this 
+inside of an array because you probably want  
+
+162
+00:19:12,320 --> 00:19:17,840
+individual rows for what you're doing. You have to 
+think why you're storing an array for something.  
+
+163
+00:19:18,560 --> 00:19:26,160
+But there are times where they're incredibly 
+useful. You want one set tied to specific array.  
+
+164
+00:19:26,160 --> 00:19:34,480
+You want to update it as one thing together.
+I actually don't use arrays that much when  
+
+165
+00:19:34,480 --> 00:19:40,480
+designing schemas, but I use them a lot in 
+queries. It is a great way if you want to  
+
+166
+00:19:40,480 --> 00:19:47,440
+pass multiple values into something. Rather 
+than having a 10 parameter for something like  
+
+167
+00:19:47,440 --> 00:19:52,800
+inexpression I can say equals any and it will 
+say any of the values inside of the array. 
+
+168
+00:19:53,920 --> 00:20:00,480
+So, arrays has a lot of gotchas. If you are just 
+storing data, that's just a one off in the query.  
+
+169
+00:20:01,520 --> 00:20:07,600
+Some of the biggest ones, arrays in Postgres 
+have no concept of restricting dimensions.  
+
+170
+00:20:10,320 --> 00:20:17,120
+It could have any level of depth of the 
+array. The example you're seeing here  
+
+171
+00:20:17,840 --> 00:20:21,920
+this is like a text array but under the 
+cover it is actually two dimensional. 
+
+172
+00:20:21,920 --> 00:20:27,680
+The first dimension itself is an array with two 
+fields. Second level underneath is you have Foo  
+
+173
+00:20:27,680 --> 00:20:36,800
+bar as an array and Baz Bam as another array. 
+Really any array type, if you don't go out of  
+
+174
+00:20:36,800 --> 00:20:42,960
+your way to restrict it further with what you're 
+doing with it in theory you can insert any level  
+
+175
+00:20:44,800 --> 00:20:52,400
+of dimensions is acceptable data for that just how 
+arrays work in text advertisement there's one type  
+
+176
+00:20:52,400 --> 00:20:58,000
+and up to you to know what you're doing with it.
+There are other issues with duplicates and order,  
+
+177
+00:20:58,000 --> 00:21:03,280
+by definition arrays don't have either of those.
+Now, if you are going to use arrays for something  
+
+178
+00:21:03,280 --> 00:21:08,160
+like this it is good to know exactly what you're 
+putting in there. If you have an array for stuff  
+
+179
+00:21:08,960 --> 00:21:17,280
+more than likely your array has fixed dimensions.
+Here's an example of kind of adding some more  
+
+180
+00:21:17,280 --> 00:21:23,520
+checks we can put on top of arrays to tighten 
+what is allowed to go in there. We're defining  
+
+181
+00:21:23,520 --> 00:21:34,720
+a function called array sort. Postgres has 
+a function, you can say any array type, it  
+
+182
+00:21:34,720 --> 00:21:38,480
+could be an array of any type and it will kind of 
+infer with running time what it will do with this  
+
+183
+00:21:41,680 --> 00:21:46,320
+function of array type. It will result any 
+array sorted. You can see nest array sorted. 
+
+184
+00:21:54,240 --> 00:22:02,560
+What's called about this function it is 
+amiable function. It is not dependent on any  
+
+185
+00:22:02,560 --> 00:22:06,560
+third party state, state of the database, 
+anything like that, which means I could  
+
+186
+00:22:06,560 --> 00:22:13,760
+move it inside of things like constraints.
+I have two constraints here on my table Foo.  
+
+187
+00:22:18,960 --> 00:22:22,640
+That means I can't have an array with two 
+dimensions, three dimensions or four dimensions.  
+
+188
+00:22:22,640 --> 00:22:28,560
+My example over here with my two dimensional 
+text array will not be acceptable here. 
+
+189
+00:22:29,440 --> 00:22:35,040
+Another thing I'm saying the array has 
+to equal the sorted version of itself.  
+
+190
+00:22:36,480 --> 00:22:42,720
+And what Postgres does there means every time I'm 
+inserting or updating this field it will make sure  
+
+191
+00:22:42,720 --> 00:22:47,440
+that these invariance hold so someone reading this 
+could rely on the fact that the array itself is  
+
+192
+00:22:48,320 --> 00:22:52,560
+sorted and it is one dimensional.
+Again, if you have multiple systems  
+
+193
+00:22:52,560 --> 00:22:55,440
+interacting with the database you 
+can't guarantee something will screw  
+
+194
+00:22:55,440 --> 00:23:03,040
+up and do something it is not supposed to.
+If you want to create duplicates for example  
+
+195
+00:23:03,040 --> 00:23:05,680
+you can have another function array unique 
+like array act of distinct. It will return  
+
+196
+00:23:05,680 --> 00:23:17,840
+back distinct array. You can say array 
+= the same array unique. That guarantees  
+
+197
+00:23:18,880 --> 00:23:23,440
+single dimension, in order and unique. Which 
+is probably a good thing dealing with data. 
+
+198
+00:23:30,000 --> 00:23:38,880
+So, outside of like let's say normal data types 
+that describe columns of schema you have things  
+
+199
+00:23:38,880 --> 00:23:45,120
+called flex fields. Anyone who has worked on 
+older systems like big faceless corporations  
+
+200
+00:23:45,120 --> 00:23:50,400
+that don't like changing anything probably 
+have flex fields. Flex fields happen when  
+
+201
+00:23:50,400 --> 00:23:57,280
+people don't want to change their database. Like 
+an account table, widget table, whatever it is.  
+
+202
+00:23:57,920 --> 00:24:00,960
+They just don't want to change the database 
+afterwards. But they don't know what they're  
+
+203
+00:24:00,960 --> 00:24:09,280
+going to be doing next year, next month.
+These guys came up with a genius idea,  
+
+204
+00:24:09,280 --> 00:24:22,000
+we'll just add flex field 1, flex 2, flex 
+field 2. We can just pick the next flex field.  
+
+205
+00:24:23,040 --> 00:24:27,440
+Again, the number one reason for this is just 
+people don't want to do database migrations  
+
+206
+00:24:27,440 --> 00:24:33,440
+or they work in some kind of organization where 
+it includes an enormous level of bureaucracy. 
+
+207
+00:24:34,880 --> 00:24:37,840
+This is kind of an older problem 
+because people have kind of walked  
+
+208
+00:24:37,840 --> 00:24:43,760
+away from this but you really do see it and 
+you really don't need it because rather than  
+
+209
+00:24:47,840 --> 00:24:52,480
+avoiding migration you have to kind of embrace it.
+There are three kinds of databases. The ones that  
+
+210
+00:24:52,480 --> 00:24:57,840
+change, the ones that are never going to change 
+again, some static system that you exported and  
+
+211
+00:24:57,840 --> 00:25:01,120
+the ones that don't exist anymore. The 
+last one if you dropped the database  
+
+212
+00:25:01,120 --> 00:25:09,360
+you don't care about migration. If it is read 
+only you don't care about migration. You have  
+
+213
+00:25:09,360 --> 00:25:14,240
+some archival system you're going to be able 
+to query. Everything else is evolving schemas. 
+
+214
+00:25:16,240 --> 00:25:22,640
+At some point you will require changing 
+something, changing the index, something changes.  
+
+215
+00:25:24,160 --> 00:25:30,160
+Good schema design is not just having a bunch of 
+flex fields, it is embracing that change through  
+
+216
+00:25:30,160 --> 00:25:36,480
+migrations. There's lots and lots of tools for 
+schema migrations. Everything from having a bunch  
+
+217
+00:25:36,480 --> 00:25:45,920
+of schema files, there's stitch, every concept. 
+It doesn't really matter which you use. You have  
+
+218
+00:25:45,920 --> 00:25:50,560
+to pick something obviously, whatever works in 
+your environment, works with your tooling is the  
+
+219
+00:25:50,560 --> 00:25:59,040
+best choice. I personally love individual 
+SQL files so you're not tied to one thing. 
+
+220
+00:26:00,560 --> 00:26:08,000
+Postgres just by nature of transactional DDL makes 
+it really easy to have individual SQL files. You  
+
+221
+00:26:08,000 --> 00:26:14,800
+have these individual chunks do this, do 
+this, do this in one transactional chunk  
+
+222
+00:26:14,800 --> 00:26:17,920
+and you can guarantee consistency along 
+the way of the things you're working on. 
+
+223
+00:26:19,360 --> 00:26:23,840
+So, when it comes to schemas migrations 
+if you're coming from a source code  
+
+224
+00:26:24,400 --> 00:26:34,080
+world like GIT for example. You 
+can do like what's called a reset  
+
+225
+00:26:35,280 --> 00:26:39,600
+like harbor a tag of a different branch and 
+it will reset your current work to that point  
+
+226
+00:26:40,240 --> 00:26:46,400
+or you can do a revert that will create a new 
+commit that backs out whatever you try to revert. 
+
+227
+00:26:47,200 --> 00:26:51,920
+When it comes to databases by their nature 
+they only work in one direction, only forward.  
+
+228
+00:26:51,920 --> 00:26:56,640
+There's no concept of really reverting 
+databases. You can back up to where it was.  
+
+229
+00:26:58,560 --> 00:27:02,400
+But you'll lose everything else that happened 
+along the way. If you have a bad migration,  
+
+230
+00:27:02,400 --> 00:27:05,840
+something didn't make sense, we shouldn't 
+have added this index or something  
+
+231
+00:27:07,760 --> 00:27:11,920
+you're not really going back to before you had 
+it. You're really going forward to a new state  
+
+232
+00:27:12,480 --> 00:27:16,256
+where it doesn't exist anymore. Where 
+you're dropping that object. You're  
+
+233
+00:27:17,520 --> 00:27:22,987
+backing out the changes by an explicit state 
+forward. That picture is a dyad by the way. Uni  
+
+234
+00:27:24,080 --> 00:27:32,000
+directional flow of electricity.
+It is tied one to one to your  
+
+235
+00:27:32,000 --> 00:27:39,600
+application code in that your app code is tied to 
+the specific database. Both flow in one direction. 
+
+236
+00:27:39,600 --> 00:27:49,440
+You won't go back to your app code or DB code 
+and mish mash them. It is always forward. 
+
+237
+00:27:51,280 --> 00:27:56,640
+One other cool thing you can do with Postgres. 
+This works with small databases locally which  
+
+238
+00:27:56,640 --> 00:28:05,680
+is what the intention for using this is. Postgres 
+lets you clone entire databases. You give it any  
+
+239
+00:28:05,680 --> 00:28:15,280
+database template. By default it uses 
+template 1. But you can give it anything else. 
+
+240
+00:28:16,960 --> 00:28:25,120
+You can say create database app back up template 
+and Postgres will copy all the files for that  
+
+241
+00:28:25,120 --> 00:28:32,880
+database and it is actually pretty fast. Even with 
+couple Megs or whatever. It is a very, very fast. 
+
+242
+00:28:40,640 --> 00:28:45,840
+My usual flow for doing any kind of testing for 
+database migration during active development is  
+
+243
+00:28:46,560 --> 00:28:52,240
+actually this. I'll create back up, migration 
+for it, repeatedly run the migration, run it,  
+
+244
+00:28:53,680 --> 00:28:58,720
+over and over again because you get back to the 
+starting point over and over again. It is very  
+
+245
+00:28:58,720 --> 00:29:03,600
+fast. You can't do this if you have a terabyte 
+database obviously you're not going to do this. 
+
+246
+00:29:04,480 --> 00:29:11,840
+If it is presumably not the entire 
+data set it works really well. 
+
+247
+00:29:13,360 --> 00:29:19,120
+If you are doing changes to your database you 
+want to minimize down time as much as possible.  
+
+248
+00:29:23,440 --> 00:29:32,960
+Like migrating schema on a live. This shows 
+you don't want to stop this car. You have  
+
+249
+00:29:32,960 --> 00:29:38,080
+this crazy idea where you drive on two wheels 
+and hopefully change the tires without dying. 
+
+250
+00:29:43,360 --> 00:29:47,280
+The general advice for things the smaller 
+things are the easier it will be and less  
+
+251
+00:29:47,280 --> 00:29:52,240
+likely to break something and less likely 
+to have issues with things slowing down. 
+
+252
+00:29:54,240 --> 00:30:01,280
+When you're doing any kind of migration is down 
+time from locks. You will have different amounts  
+
+253
+00:30:01,280 --> 00:30:08,000
+of down time and that down time can go anywhere 
+from nothing, to little bit of time to do a short  
+
+254
+00:30:08,000 --> 00:30:13,120
+operation and long time for the entire operation. 
+The three options here with zero in quotes  
+
+255
+00:30:13,920 --> 00:30:24,480
+is because there really is no zero. There's always 
+a minute thing like updating catalog or something.  
+
+256
+00:30:27,280 --> 00:30:30,720
+That covers a lot of stuff.
+Basically anything new you do inside of Postgres  
+
+257
+00:30:30,720 --> 00:30:38,160
+won't have lock in existing things. You can add 
+data to them. You might have some performance  
+
+258
+00:30:38,880 --> 00:30:42,320
+degradation just from the system itself 
+being active but it won't slow anything down  
+
+259
+00:30:44,640 --> 00:30:47,680
+completely from locks.
+Now, there's something  
+
+260
+00:30:47,680 --> 00:30:53,280
+which we call short locks. This is creating 
+index concurrently. This allows you to create  
+
+261
+00:30:53,280 --> 00:30:57,360
+index on a live system without stopping 
+the system and Postgres does a whole bunch  
+
+262
+00:30:57,360 --> 00:31:05,600
+of bookkeeping to make sure it stays in 
+sync. All these things are instantaneous. 
+
+263
+00:31:05,600 --> 00:31:10,960
+You have a lock but the lock is a momentary lock 
+in the system. When planning schema migration you  
+
+264
+00:31:10,960 --> 00:31:17,840
+have to make sure if you don't have your schema 
+you try to keep them in the realm of these things. 
+
+265
+00:31:19,840 --> 00:31:27,760
+Long locks is anything like traditional create 
+index, modifying a few and adding constraint  
+
+266
+00:31:27,760 --> 00:31:32,240
+or adding column that has a value that has to 
+be written to disk. Each of these operations,  
+
+267
+00:31:32,240 --> 00:31:36,800
+the view is special because you have to lock 
+the view. Depends how long the access is  
+
+268
+00:31:36,800 --> 00:31:43,520
+going on. No modification can happen until 
+all the data in the table has been read or  
+
+269
+00:31:44,800 --> 00:31:49,440
+rewritten. That's what you want to avoid. The 
+way you avoid it is breaking things in smaller  
+
+270
+00:31:49,440 --> 00:31:53,680
+pieces and incrementally getting to where you 
+need to be for the end state of your migration. 
+
+271
+00:31:55,760 --> 00:32:01,200
+Traditional application you have three kinds of 
+data access patterns. It is usually something call  
+
+272
+00:32:01,200 --> 00:32:13,760
+and constant. Then you can have something that's 
+known but small. So like GitHub for example I'm  
+
+273
+00:32:13,760 --> 00:32:21,760
+looking at a set of recent PR's. I know what's 
+involved in doing this. It is more data than a  
+
+274
+00:32:21,760 --> 00:32:31,440
+single look up but a known small amount.
+Known and big, I want to scan all my big,  
+
+275
+00:32:33,760 --> 00:32:43,600
+it might have a define access pattern. That last 
+category of unknown, when you have a bunch of  
+
+276
+00:32:44,480 --> 00:32:48,400
+people writing reports or what they claim to be 
+reports against your database you have no clue  
+
+277
+00:32:48,400 --> 00:32:56,640
+what they're doing or no way of stopping of them 
+doing something stupid. At best you can silo that  
+
+278
+00:32:56,640 --> 00:33:08,240
+category and let people try to break that.
+You're not going to be able to cover  
+
+279
+00:33:08,240 --> 00:33:12,800
+every use case anyway.
+So, indexes are kind of  
+
+280
+00:33:12,800 --> 00:33:16,960
+how you make things fast. Your example in the 
+beginning when we said we had a billion rows.  
+
+281
+00:33:19,600 --> 00:33:23,840
+Yes, in theory they can query everything and 
+in practice they won't look at every row. 
+
+282
+00:33:24,640 --> 00:33:32,000
+Index have redundant data. Everything has 
+a cost because nothing is free in life. 
+
+283
+00:33:32,720 --> 00:33:42,720
+The important thing is Postgres does it 
+for you. That's the important thing about  
+
+284
+00:33:42,720 --> 00:33:50,720
+indexes. You're not manually putting it in. 
+Postgres does the magic to keep it consist.  
+
+285
+00:33:51,760 --> 00:33:59,168
+Consistency is always priority number 1.
+Normally if you say create index it creates  
+
+286
+00:33:59,168 --> 00:34:05,840
+something called B Tree index. This is a 
+fat tree with lots of nodes on each level.  
+
+287
+00:34:06,960 --> 00:34:10,720
+These kind of indexes support things like 
+equal, greater than, and support locking.  
+
+288
+00:34:11,840 --> 00:34:19,680
+They also support uniqueness. And you say create 
+unique index and it says create unique index. 
+
+289
+00:34:19,680 --> 00:34:28,080
+Again, Postgres won't 
+guarantee two of these things. 
+
+290
+00:34:30,240 --> 00:34:34,720
+Postgres also lets you define what's called 
+partial indexes. These indexes are on a subset  
+
+291
+00:34:34,720 --> 00:34:43,680
+of the data. I might have a billion rows but only 
+a thousand of them are active. I want an index  
+
+292
+00:34:43,680 --> 00:34:50,240
+only on the active set to quickly look up things 
+and only have that set. Since index is now much  
+
+293
+00:34:50,240 --> 00:34:59,600
+smaller it will be faster. Depending on the size 
+and how much of the data I'm actually indexing. 
+
+294
+00:35:01,120 --> 00:35:07,600
+There's also a kind of reverse concept where 
+you can tell Postgres instead of including these  
+
+295
+00:35:07,600 --> 00:35:13,280
+specific fields in it I can include extra data 
+in the index. When you have a B Tree only the  
+
+296
+00:35:13,280 --> 00:35:19,680
+field in the index are available to be read in 
+the index scan. What an include statement does  
+
+297
+00:35:21,040 --> 00:35:25,200
+when creating index is it tells Postgres I also 
+want to put this other field in there so when I  
+
+298
+00:35:25,200 --> 00:35:36,720
+look up this value I also want to see B and C.
+Now, there's another kind of index, which is my  
+
+299
+00:35:36,720 --> 00:35:40,720
+favorite kind which is expression indexes. We saw 
+one of these before when I saw the example with  
+
+300
+00:35:40,720 --> 00:35:49,840
+the lower. This is any expression based upon 
+some row inside of the table. This example I'm  
+
+301
+00:35:49,840 --> 00:35:54,960
+creating an index on the lower of the name.
+Again, Postgres, will do this for me. It  
+
+302
+00:35:54,960 --> 00:36:01,440
+will physically put it there. I can have 
+it on the lower of whatever my input is,  
+
+303
+00:36:03,360 --> 00:36:06,880
+which is very convenient that way you can 
+have one representation of the data itself  
+
+304
+00:36:09,120 --> 00:36:14,880
+but then have other ways of querying it. 
+Postgres will just maintain this index for me. 
+
+305
+00:36:18,560 --> 00:36:22,480
+Where this starts getting really interesting is 
+you combine all of these things together. You can  
+
+306
+00:36:22,480 --> 00:36:28,040
+have an index unique. It is on the expression. 
+On the lower of that name. I'm saying the lower  
+
+307
+00:36:28,040 --> 00:36:34,720
+of that name has to be unique. This is where you 
+start getting higher invariance of your schema. 
+
+308
+00:36:43,280 --> 00:36:47,520
+You can see even describing something like this, 
+which normally if you don't have access to each of  
+
+309
+00:36:47,520 --> 00:36:51,520
+these individual features combined together it 
+is not just difficult to do but you don't have  
+
+310
+00:36:51,520 --> 00:36:56,400
+much choice but to do it in the application. 
+I'm maintaining separate things over here,  
+
+311
+00:36:57,440 --> 00:37:02,427
+like this status vs this uniqueness, 
+vs this data and with Postgres it  
+
+312
+00:37:02,427 --> 00:37:06,160
+is very easy combining them together by 
+literally slapping the clauses together. 
+
+313
+00:37:11,440 --> 00:37:15,840
+The one thing with include compared to the 
+other ones is you kind of have to know what  
+
+314
+00:37:15,840 --> 00:37:21,440
+you're doing with your data to add those include 
+clauses because you need to know what the access  
+
+315
+00:37:21,440 --> 00:37:29,360
+patterns are vs something you're searching for.
+So, views are pretty common thing people define  
+
+316
+00:37:29,360 --> 00:37:33,520
+inside their schemas. I personally don't 
+use them in application code but they are  
+
+317
+00:37:34,080 --> 00:37:41,440
+pleasant when you're doing ad hoc wearing. 
+I'm sure people are aware of them in here. 
+
+318
+00:37:44,080 --> 00:37:49,840
+You can also do some complicated things like 
+adding in using select return functions to  
+
+319
+00:37:51,200 --> 00:37:57,360
+make up data, make up virtual data. In this case 
+I have generating a series of data of 30 days  
+
+320
+00:37:57,360 --> 00:38:01,920
+and getting most recent 30 days of sales and 
+it hides away the details of how that's done.  
+
+321
+00:38:02,480 --> 00:38:05,680
+It is all hidden away of view.
+Postgres has something else,  
+
+322
+00:38:12,240 --> 00:38:19,440
+anyone interacting with this view it has to be one 
+of the fields that's actually there. Those are the  
+
+323
+00:38:19,440 --> 00:38:24,000
+only things that can interact with on this view.
+Select returning function doesn't have that  
+
+324
+00:38:24,000 --> 00:38:32,640
+limitation. In this case I have person ID here 
+as a parameter called accessible product. What  
+
+325
+00:38:32,640 --> 00:38:38,320
+this does is this is giving me back the set of 
+products that this person is allowed to access. 
+
+326
+00:38:38,320 --> 00:38:41,680
+The way I determine access is is 
+that person the owner of the product  
+
+327
+00:38:41,680 --> 00:38:47,520
+or does there exist a product of the group or a 
+person that intersects with the product group. 
+
+328
+00:38:50,080 --> 00:38:56,160
+What's special about this is the parameter here 
+when you query here you say product of whatever  
+
+329
+00:38:56,160 --> 00:39:06,720
+the ID will be. The person ID. It allows Postgres 
+to have that inside of the query without the  
+
+330
+00:39:06,720 --> 00:39:17,040
+person outside of the query knowing what it was.
+They would say select star from accessible product  
+
+331
+00:39:17,040 --> 00:39:20,400
+and to them it just works. Postgres 
+will figure out how to optimize it.  
+
+332
+00:39:21,040 --> 00:39:23,840
+Even better, by default the way this works is  
+
+333
+00:39:24,400 --> 00:39:30,320
+it will take what you're doing with this since 
+it is a SQL function and embed it in the command  
+
+334
+00:39:30,320 --> 00:39:35,040
+that the person is running and allow other 
+filters that are happening optimized together. 
+
+335
+00:39:35,040 --> 00:39:42,560
+If I further optimize this product 
+by some other field the Postgres  
+
+336
+00:39:42,560 --> 00:39:46,080
+optimizer will combine it altogether to 
+see how to actually optimize this field. 
+
+337
+00:39:48,080 --> 00:39:53,120
+I like to see set returning functions as a strict 
+set of views because you can view anything. 
+
+338
+00:39:58,400 --> 00:40:01,760
+This last thing I want to get into is 
+probably one of my favorite examples  
+
+339
+00:40:01,760 --> 00:40:08,560
+of things normally difficult until you have the 
+right tools and then it becomes amazingly easy. 
+
+340
+00:40:08,560 --> 00:40:12,720
+So, this is called the hotel room 
+problem. Normally the hotel room,  
+
+341
+00:40:12,720 --> 00:40:18,320
+if you go to one hotel they only let one guest 
+remain in the room at a time. Normally you don't  
+
+342
+00:40:18,320 --> 00:40:33,680
+want the hotel to rebook the room at one time.
+If you're trying to design a system that's going  
+
+343
+00:40:33,680 --> 00:40:39,440
+to handle this you would have a start and end 
+date for your reservation let's say. We put a  
+
+344
+00:40:39,440 --> 00:40:43,360
+check in place to say the start has to always 
+be less than the end, otherwise it won't make  
+
+345
+00:40:43,360 --> 00:40:52,880
+sense. And the start date and room should always 
+be unique but that doesn't guarantee everything. 
+
+346
+00:40:53,440 --> 00:40:59,520
+I could have start today, one room goes for the 
+next 5 days. Someone else can have a row for the  
+
+347
+00:40:59,520 --> 00:41:06,320
+next day. Doesn't quite work. Then you can say 
+maybe I can serialize and I won't let people  
+
+348
+00:41:06,320 --> 00:41:12,640
+insert anything in. Do one at a time and check to 
+make sure this doesn't overlap, things like that.  
+
+349
+00:41:16,240 --> 00:41:20,480
+If I'm doing any kind of check like that 
+I want to make sure I do it everywhere. If  
+
+350
+00:41:20,480 --> 00:41:24,080
+I have an old version of the code, new 
+app I can't guarantee this will happen. 
+
+351
+00:41:24,800 --> 00:41:32,080
+I can't guarantee unless no one else is going 
+to interact with it. No one is touching it.  
+
+352
+00:41:33,040 --> 00:41:44,880
+But you don't know if your code is correct.
+What if it has a bug and it actually does let  
+
+353
+00:41:44,880 --> 00:41:52,400
+you double book the room and does a weird series 
+of things. With Postgres it avoids this problem  
+
+354
+00:41:52,400 --> 00:41:59,440
+and really, really easy. Postgres has range types 
+which are range types combined with a normal time  
+
+355
+00:41:59,440 --> 00:42:10,400
+like integer, date or time stamp. It combines them 
+together like 1 to 5 or January 1, 2021 to January  
+
+356
+00:42:10,400 --> 00:42:20,640
+31, 2021. If you're familiar with intervals 
+there's an open and end with the bounds included. 
+
+357
+00:42:23,440 --> 00:42:30,480
+We have the room ID and then the booking date 
+defined as the date range. The first constraint  
+
+358
+00:42:30,480 --> 00:42:37,920
+you're seeing there, the unique key on room 
+ID and booking dates and say just exclude any  
+
+359
+00:42:37,920 --> 00:42:45,360
+rooms where the room ID matches and the booking 
+dates overlap. That ampersand is the overlap. 
+
+360
+00:42:53,280 --> 00:42:58,880
+So, here I'm telling Postgres make sure to exclude 
+any rows with book ID and booking dates overlap.  
+
+361
+00:42:59,600 --> 00:43:03,600
+And that's literally all you have to 
+do to avoid that happening in Postgres. 
+
+362
+00:43:09,200 --> 00:43:12,560
+You can also have open close ranges, you 
+want to tighten it more in the ranges to  
+
+363
+00:43:12,560 --> 00:43:15,520
+make sure the ranges are open in 
+the front and closed in the back. 
+
+364
+00:43:24,960 --> 00:43:33,760
+It works marvelously. Again, the whole point of 
+all this stuff is it's not that you can't do this  
+
+365
+00:43:33,760 --> 00:43:37,600
+other ways. It is that by doing this directly 
+in the database itself, in the schema design  
+
+366
+00:43:37,600 --> 00:43:42,880
+you're doing it no matter who is interacting with 
+the schema. At the end of the day consistency  
+
+367
+00:43:42,880 --> 00:43:51,520
+is most important in any kind of system.
+So, kind of summing things up. If you have,  
+
+368
+00:43:51,520 --> 00:43:56,320
+you know, if you're designing a schema well 
+and it actually does the things you want to do  
+
+369
+00:43:56,320 --> 00:44:00,160
+it helps you build things really fast. The 
+reason it helps you build fast is because you  
+
+370
+00:44:00,160 --> 00:44:06,640
+stop thinking about breaking things in weird ways.
+Like the hotel room example, it helps you define  
+
+371
+00:44:06,640 --> 00:44:11,720
+in the definition the invariance itself that 
+you cannot do this thing. It is not like I  
+
+372
+00:44:11,720 --> 00:44:20,240
+will let people do it from theUI but I don't 
+have to worry about these things happening. 
+
+373
+00:44:22,320 --> 00:44:25,600
+And on the other side of it by using 
+these specific features for limiting  
+
+374
+00:44:25,600 --> 00:44:28,960
+the size of data, limiting what goes in 
+there, limiting the size of my indexes. 
+
+375
+00:44:35,760 --> 00:44:41,120
+So, Postgres, I mean hands down is my 
+most favorite tool for design schemas.  
+
+376
+00:44:42,640 --> 00:44:49,840
+That's my talk. Anyone have any questions?  
+
+377
+00:44:51,280 --> 00:44:54,120
+Going once. Going twice.
+>>  
+
+378
+00:45:00,960 --> 00:45:03,600
+What's missing?
+>> SEHROPE: The question is what's missing to make  
+
+379
+00:45:04,640 --> 00:45:11,600
+schemas more powerful? That's a really good 
+question. There's always things you wish you  
+
+380
+00:45:11,600 --> 00:45:17,360
+could do. If I had to take one it would be 
+you have a set of tables with foreign keys  
+
+381
+00:45:17,360 --> 00:45:20,720
+between them and you have a parent and 
+two different child tables let's say. 
+
+382
+00:45:21,840 --> 00:45:27,680
+Some parent table and Foo and Bar, both children 
+of a vet parent. Being able to ensure that  
+
+383
+00:45:28,880 --> 00:45:36,320
+the children are also if they're going to be 
+related through a third relationship to ensure  
+
+384
+00:45:36,320 --> 00:45:41,360
+that they actually share the same parent.
+If I did this on paper this would be a lot  
+
+385
+00:45:41,360 --> 00:45:46,160
+easier to explain. Basically if you go down 
+and these two people are children of the same  
+
+386
+00:45:46,160 --> 00:45:50,640
+relationship. Being able to have a foreign key 
+that it is something else also means the same  
+
+387
+00:45:50,640 --> 00:45:56,480
+place without duplicating the key. You won't 
+want to duplicate the parent all the way down  
+
+388
+00:45:58,400 --> 00:46:01,840
+because it is redundant.
+That's something I  
+
+389
+00:46:02,640 --> 00:46:13,840
+would love for Postgres to support. I have no clue 
+if they would ever come in though. Anything else? 
+
+390
+00:46:24,400 --> 00:46:29,520
+The question is do you recommend keeping 
+business logic in the database or in the  
+
+391
+00:46:29,520 --> 00:46:35,280
+application level and where's the middle ground 
+between the two? At the lowest level I think all  
+
+392
+00:46:35,840 --> 00:46:39,680
+invariance for the system itself like the 
+check constraints, the relationship have  
+
+393
+00:46:39,680 --> 00:46:44,800
+to be defined at the database level. It is not 
+that I don't trust other people to write code.  
+
+394
+00:46:44,800 --> 00:46:49,360
+I don't trust myself to write code that can do 
+things that can break. That's the lowest level. 
+
+395
+00:46:49,360 --> 00:46:54,160
+As far as interacting with that, it depends 
+what it is. A lot of times it is easier to do  
+
+396
+00:46:54,160 --> 00:47:02,320
+things on the application level just because 
+of the order you want to do. The ordering is  
+
+397
+00:47:02,320 --> 00:47:06,800
+sometimes easier on insertion on the application 
+side but the reverse is true on deletion.  
+
+398
+00:47:07,440 --> 00:47:14,960
+Cascading things, deletes, stuff like that.
+So, there's not one answer on the modification  
+
+399
+00:47:14,960 --> 00:47:18,880
+part of it but as far as enforcing the 
+constraints that always has to be on the database  
+
+400
+00:47:18,880 --> 00:47:24,240
+because that's the only place, the last place 
+to stop it before it becomes permanent record. 
+
+401
+00:47:27,520 --> 00:47:36,414
+Anything else? Thank you.
+(Applause).

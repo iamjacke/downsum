@@ -1,0 +1,9703 @@
+1
+00:00:00,040 --> 00:00:01,599
+hey everyone today we're diving into the
+
+2
+00:00:01,599 --> 00:00:04,279
+book AI engineering by chip win 800
+
+3
+00:00:04,279 --> 00:00:06,200
+pages of really great content about this
+
+4
+00:00:06,200 --> 00:00:08,040
+in demand field that's offering salaries
+
+5
+00:00:08,040 --> 00:00:10,559
+of $300,000 or more in this video I'm
+
+6
+00:00:10,559 --> 00:00:12,320
+summarizing everything from the book to
+
+7
+00:00:12,320 --> 00:00:13,839
+help you get a highle overview of the
+
+8
+00:00:13,839 --> 00:00:16,000
+field we'll talk about Foundation models
+
+9
+00:00:16,000 --> 00:00:18,359
+prompt engineering rag fine tuning
+
+10
+00:00:18,359 --> 00:00:20,359
+agents how to build a system improving
+
+11
+00:00:20,359 --> 00:00:21,960
+inference and more I also want to
+
+12
+00:00:21,960 --> 00:00:23,680
+mention this is a super highlevel
+
+13
+00:00:23,680 --> 00:00:25,720
+overview of a very detailed technical
+
+14
+00:00:25,720 --> 00:00:27,439
+book don't expect to learn all the
+
+15
+00:00:27,439 --> 00:00:29,160
+details just from watching this video I
+
+16
+00:00:29,160 --> 00:00:30,679
+really recommend using this is a way to
+
+17
+00:00:30,679 --> 00:00:32,320
+get an overview of what the field looks
+
+18
+00:00:32,320 --> 00:00:33,960
+like and use it as a jumping off point
+
+19
+00:00:33,960 --> 00:00:36,280
+for your own research and exploration so
+
+20
+00:00:36,280 --> 00:00:38,320
+what exactly is AI engineering and how
+
+21
+00:00:38,320 --> 00:00:39,680
+is it different from traditional machine
+
+22
+00:00:39,680 --> 00:00:41,559
+learning let's break it down AI
+
+23
+00:00:41,559 --> 00:00:43,320
+engineering has exploded recently for
+
+24
+00:00:43,320 --> 00:00:45,760
+two simple reasons AI models have gotten
+
+25
+00:00:45,760 --> 00:00:47,480
+dramatically better at solving real
+
+26
+00:00:47,480 --> 00:00:49,199
+problems while the barrier to building
+
+27
+00:00:49,199 --> 00:00:51,320
+with them has gotten much lower this
+
+28
+00:00:51,320 --> 00:00:52,920
+perfect storm has created one of the
+
+29
+00:00:52,920 --> 00:00:54,520
+fastest growing engineering disciplines
+
+30
+00:00:54,520 --> 00:00:56,559
+today at its core AI engineering is
+
+31
+00:00:56,559 --> 00:00:58,399
+about building applications on top of
+
+32
+00:00:58,399 --> 00:01:00,600
+foundation models those massive AI
+
+33
+00:01:00,600 --> 00:01:02,199
+systems trained by companies like open
+
+34
+00:01:02,199 --> 00:01:04,600
+AI or Google unlike traditional machine
+
+35
+00:01:04,600 --> 00:01:06,080
+learning Engineers who build models from
+
+36
+00:01:06,080 --> 00:01:08,280
+scratch AI Engineers leverage existing
+
+37
+00:01:08,280 --> 00:01:10,520
+ones focusing Less on training and more
+
+38
+00:01:10,520 --> 00:01:12,600
+on adaptation these Foundation models
+
+39
+00:01:12,600 --> 00:01:14,040
+work through a process called
+
+40
+00:01:14,040 --> 00:01:15,960
+self-supervision instead of requiring
+
+41
+00:01:15,960 --> 00:01:18,000
+humans to painstakingly label data these
+
+42
+00:01:18,000 --> 00:01:19,600
+models can learn by predicting parts of
+
+43
+00:01:19,600 --> 00:01:21,439
+their input data this breakthrough
+
+44
+00:01:21,439 --> 00:01:23,079
+solved the data labeling bottleneck that
+
+45
+00:01:23,079 --> 00:01:25,240
+held back AI for years as these models
+
+46
+00:01:25,240 --> 00:01:27,000
+scaled up with more data and computing
+
+47
+00:01:27,000 --> 00:01:28,840
+power they evolved from simple language
+
+48
+00:01:28,840 --> 00:01:30,280
+models to what we now call large
+
+49
+00:01:30,280 --> 00:01:32,360
+language models or llms and they didn't
+
+50
+00:01:32,360 --> 00:01:34,119
+stop there they've expanded to handle
+
+51
+00:01:34,119 --> 00:01:35,960
+multiple types of data including images
+
+52
+00:01:35,960 --> 00:01:37,479
+and video often becoming large
+
+53
+00:01:37,479 --> 00:01:39,479
+multimodal models nowadays we're seeing
+
+54
+00:01:39,479 --> 00:01:41,119
+Foundation models power everything from
+
+55
+00:01:41,119 --> 00:01:43,000
+coding assistance like GitHub co-pilot
+
+56
+00:01:43,000 --> 00:01:45,479
+to image generation tools writing AIDS
+
+57
+00:01:45,479 --> 00:01:47,719
+customer support Bots and sophisticated
+
+58
+00:01:47,719 --> 00:01:49,560
+data analysis systems now that we've
+
+59
+00:01:49,560 --> 00:01:51,640
+covered what AI engineering is let's dig
+
+60
+00:01:51,640 --> 00:01:53,880
+deeper into Foundation models themselves
+
+61
+00:01:53,880 --> 00:01:55,320
+how they're trained how they work and
+
+62
+00:01:55,320 --> 00:01:56,719
+why understanding their architecture
+
+63
+00:01:56,719 --> 00:01:58,560
+matters for AI Engineers Foundation
+
+64
+00:01:58,560 --> 00:02:00,280
+models at their core can only know what
+
+65
+00:02:00,280 --> 00:02:02,000
+they've been trained on this might seem
+
+66
+00:02:02,000 --> 00:02:04,439
+obvious but it has profound implications
+
+67
+00:02:04,439 --> 00:02:06,159
+if a model hasn't seen examples of a
+
+68
+00:02:06,159 --> 00:02:07,600
+specific language or concept during
+
+69
+00:02:07,600 --> 00:02:09,000
+training it simply won't have that
+
+70
+00:02:09,000 --> 00:02:10,920
+knowledge most large Foundation models
+
+71
+00:02:10,920 --> 00:02:12,520
+are trained on web crawled data which
+
+72
+00:02:12,520 --> 00:02:14,560
+brings some inherent problems this data
+
+73
+00:02:14,560 --> 00:02:16,840
+often contains clickbait misinformation
+
+74
+00:02:16,840 --> 00:02:19,280
+toxic content and fake news to combat
+
+75
+00:02:19,280 --> 00:02:20,879
+this teams use various filtering
+
+76
+00:02:20,879 --> 00:02:23,040
+techniques for instance open AI only
+
+77
+00:02:23,040 --> 00:02:24,879
+used Reddit links with at least three
+
+78
+00:02:24,879 --> 00:02:27,360
+upvotes when training gpt2 the language
+
+79
+00:02:27,360 --> 00:02:29,040
+distribution in training data is also
+
+80
+00:02:29,040 --> 00:02:31,239
+heavily skewed about half of all crawled
+
+81
+00:02:31,239 --> 00:02:33,080
+data is in English which means languages
+
+82
+00:02:33,080 --> 00:02:34,640
+with millions of speakers are often
+
+83
+00:02:34,640 --> 00:02:36,599
+underrepresented this is why specialized
+
+84
+00:02:36,599 --> 00:02:38,239
+models for specific languages and
+
+85
+00:02:38,239 --> 00:02:39,720
+domains are becoming increasingly
+
+86
+00:02:39,720 --> 00:02:41,360
+important also the distribution of
+
+87
+00:02:41,360 --> 00:02:43,200
+domains in one of the main training data
+
+88
+00:02:43,200 --> 00:02:45,239
+sets leans heavily towards business Tech
+
+89
+00:02:45,239 --> 00:02:46,920
+news and art in terms of model
+
+90
+00:02:46,920 --> 00:02:48,840
+architecture most Foundation models use
+
+91
+00:02:48,840 --> 00:02:50,480
+Transformer architectures based on the
+
+92
+00:02:50,480 --> 00:02:52,400
+attention mechanism but to understand
+
+93
+00:02:52,400 --> 00:02:53,480
+why Transformers were such a
+
+94
+00:02:53,480 --> 00:02:54,760
+breakthrough we need to look at what
+
+95
+00:02:54,760 --> 00:02:56,720
+came before Transformers were invented
+
+96
+00:02:56,720 --> 00:02:58,200
+to solve the problems of sequence to
+
+97
+00:02:58,200 --> 00:03:00,040
+sequence models which used current
+
+98
+00:03:00,040 --> 00:03:01,440
+neural networks for tasks like
+
+99
+00:03:01,440 --> 00:03:03,239
+translation these had two main
+
+100
+00:03:03,239 --> 00:03:05,519
+components an encoder that processes
+
+101
+00:03:05,519 --> 00:03:07,480
+inputs and a decoder that generates
+
+102
+00:03:07,480 --> 00:03:10,000
+outputs both worked sequentially token
+
+103
+00:03:10,000 --> 00:03:12,400
+by token the problem is that the decoder
+
+104
+00:03:12,400 --> 00:03:14,080
+only has access to a compressed
+
+105
+00:03:14,080 --> 00:03:16,360
+representation of the entire input
+
+106
+00:03:16,360 --> 00:03:17,879
+imagine trying to answer detailed
+
+107
+00:03:17,879 --> 00:03:19,440
+questions about a book when all you have
+
+108
+00:03:19,440 --> 00:03:21,920
+is a brief summary also input processing
+
+109
+00:03:21,920 --> 00:03:23,239
+and output generation are done
+
+110
+00:03:23,239 --> 00:03:24,959
+sequentially so it's slow for long
+
+111
+00:03:24,959 --> 00:03:27,080
+sequences Transformers solved this with
+
+112
+00:03:27,080 --> 00:03:29,040
+the attention mechanism which allows the
+
+113
+00:03:29,040 --> 00:03:30,560
+model to waigh the importance of
+
+114
+00:03:30,560 --> 00:03:32,360
+different input tokens when generating
+
+115
+00:03:32,360 --> 00:03:34,319
+each output token it's like being able
+
+116
+00:03:34,319 --> 00:03:36,120
+to reference any page in the book while
+
+117
+00:03:36,120 --> 00:03:38,239
+answering questions plus Transformers
+
+118
+00:03:38,239 --> 00:03:40,000
+can process input tokens in parallel
+
+119
+00:03:40,000 --> 00:03:41,920
+making them much faster during inference
+
+120
+00:03:41,920 --> 00:03:44,159
+Transformers work in two steps first
+
+121
+00:03:44,159 --> 00:03:46,680
+pre-fill process all the input tokens in
+
+122
+00:03:46,680 --> 00:03:48,280
+parallel to create the intermediate
+
+123
+00:03:48,280 --> 00:03:51,159
+State and second decode generate one
+
+124
+00:03:51,159 --> 00:03:52,959
+output token at a time the attention
+
+125
+00:03:52,959 --> 00:03:55,239
+mechanism uses three types of vectors
+
+126
+00:03:55,239 --> 00:03:58,159
+first query vectors these represent what
+
+127
+00:03:58,159 --> 00:04:00,640
+information the model is looking for
+
+128
+00:04:00,640 --> 00:04:02,599
+next key vectors like indices of
+
+129
+00:04:02,599 --> 00:04:04,760
+previous tokens and finally value
+
+130
+00:04:04,760 --> 00:04:06,560
+vectors the actual content of the
+
+131
+00:04:06,560 --> 00:04:08,720
+previous tokens the model computes how
+
+132
+00:04:08,720 --> 00:04:10,760
+much attention to give each input token
+
+133
+00:04:10,760 --> 00:04:13,879
+by comparing the Q and K vectors A high
+
+134
+00:04:13,879 --> 00:04:15,560
+similarity score means that the tokens
+
+135
+00:04:15,560 --> 00:04:17,799
+content V will heavily influence the
+
+136
+00:04:17,799 --> 00:04:20,040
+output this is why longer context
+
+137
+00:04:20,040 --> 00:04:22,079
+windows are computationally expensive
+
+138
+00:04:22,079 --> 00:04:24,520
+more tokens mean more K and V vectors to
+
+139
+00:04:24,520 --> 00:04:26,479
+compute and store attention is almost
+
+140
+00:04:26,479 --> 00:04:28,400
+always multi-headed allowing the model
+
+141
+00:04:28,400 --> 00:04:30,160
+to focus on different groups of tokens
+
+142
+00:04:30,160 --> 00:04:33,199
+simultaneously in llama 27b there are 32
+
+143
+00:04:33,199 --> 00:04:34,960
+attention heads for example a complete
+
+144
+00:04:34,960 --> 00:04:36,639
+Transformer consists of multiple
+
+145
+00:04:36,639 --> 00:04:38,440
+Transformer blocks each containing an
+
+146
+00:04:38,440 --> 00:04:40,080
+attention module and a neural network
+
+147
+00:04:40,080 --> 00:04:42,160
+module the number of blocks is often
+
+148
+00:04:42,160 --> 00:04:44,039
+called the number of layers before and
+
+149
+00:04:44,039 --> 00:04:45,479
+after each block there's an embedding
+
+150
+00:04:45,479 --> 00:04:47,199
+module that converts tokens and their
+
+151
+00:04:47,199 --> 00:04:49,360
+positions into vectors and finally an
+
+152
+00:04:49,360 --> 00:04:51,160
+unembedded layer that Maps output
+
+153
+00:04:51,160 --> 00:04:53,240
+vectors to token probabilities so that's
+
+154
+00:04:53,240 --> 00:04:55,400
+a super high look at this I would really
+
+155
+00:04:55,400 --> 00:04:57,039
+recommend either reading the book or
+
+156
+00:04:57,039 --> 00:04:58,560
+check out stat quest for an awesome
+
+157
+00:04:58,560 --> 00:04:59,919
+overview of Transformers and the
+
+158
+00:04:59,919 --> 00:05:01,320
+attention mechanism I'll link that in
+
+159
+00:05:01,320 --> 00:05:02,479
+the description that's really how I
+
+160
+00:05:02,479 --> 00:05:03,919
+learned while Transformers dominate
+
+161
+00:05:03,919 --> 00:05:05,880
+they're not the only architecture models
+
+162
+00:05:05,880 --> 00:05:08,280
+like RW KV which combines RNN based
+
+163
+00:05:08,280 --> 00:05:09,680
+approaches with parallelization
+
+164
+00:05:09,680 --> 00:05:11,199
+capabilities are gaining traction for
+
+165
+00:05:11,199 --> 00:05:13,120
+certain applications in general larger
+
+166
+00:05:13,120 --> 00:05:14,960
+models with more parameters have greater
+
+167
+00:05:14,960 --> 00:05:16,639
+capacity to learn and perform better the
+
+168
+00:05:16,639 --> 00:05:18,199
+number of parameters helps us estimate
+
+169
+00:05:18,199 --> 00:05:19,520
+the compute resources needed for
+
+170
+00:05:19,520 --> 00:05:21,520
+training and inference as well however
+
+171
+00:05:21,520 --> 00:05:22,800
+note the parameter count can be
+
+172
+00:05:22,800 --> 00:05:24,520
+misleading with sparse models so those
+
+173
+00:05:24,520 --> 00:05:26,680
+with many zeros which can be more
+
+174
+00:05:26,680 --> 00:05:28,560
+efficient a large sparse model might
+
+175
+00:05:28,560 --> 00:05:30,120
+require less compute than a smaller
+
+176
+00:05:30,120 --> 00:05:32,360
+dense one when designing models compute
+
+177
+00:05:32,360 --> 00:05:34,039
+is often the limiting factor the
+
+178
+00:05:34,039 --> 00:05:35,960
+chinchilla scaling law helps calculate
+
+179
+00:05:35,960 --> 00:05:38,000
+the optimal model size and data size for
+
+180
+00:05:38,000 --> 00:05:40,039
+a given compute budget it suggests that
+
+181
+00:05:40,039 --> 00:05:41,639
+the number of training tokens should be
+
+182
+00:05:41,639 --> 00:05:43,960
+about 20 times the model size so a 3
+
+183
+00:05:43,960 --> 00:05:45,759
+billion parameter model needs about 60
+
+184
+00:05:45,759 --> 00:05:47,560
+billion training tokens while the cost
+
+185
+00:05:47,560 --> 00:05:49,080
+for achieving the same model performance
+
+186
+00:05:49,080 --> 00:05:51,160
+is decreasing over time the cost for
+
+187
+00:05:51,160 --> 00:05:53,360
+improvements remains High going from a
+
+188
+00:05:53,360 --> 00:05:55,919
+3% to a 2% error rate might require an
+
+189
+00:05:55,919 --> 00:05:58,039
+order of magnitude more data compute or
+
+190
+00:05:58,039 --> 00:06:00,039
+energy but even small performance
+
+191
+00:06:00,039 --> 00:06:01,560
+improvements can make a huge difference
+
+192
+00:06:01,560 --> 00:06:03,440
+for Downstream applications as we keep
+
+193
+00:06:03,440 --> 00:06:05,120
+scaling models we're approaching two
+
+194
+00:06:05,120 --> 00:06:07,759
+significant bottlenecks first training
+
+195
+00:06:07,759 --> 00:06:09,840
+data their's concern will run out of
+
+196
+00:06:09,840 --> 00:06:11,319
+highquality internet data in the next
+
+197
+00:06:11,319 --> 00:06:13,759
+few years forcing models to train on AI
+
+198
+00:06:13,759 --> 00:06:15,840
+generated content potentially causing
+
+199
+00:06:15,840 --> 00:06:17,880
+performance degradation or requiring
+
+200
+00:06:17,880 --> 00:06:19,319
+access to proprietary data like
+
+201
+00:06:19,319 --> 00:06:21,240
+copyrighted books and medical records
+
+202
+00:06:21,240 --> 00:06:23,599
+second electricity data centers already
+
+203
+00:06:23,599 --> 00:06:25,800
+consume 1 to 2% of global electricity
+
+204
+00:06:25,800 --> 00:06:27,400
+limiting how much larger they can grow
+
+205
+00:06:27,400 --> 00:06:29,560
+without significant energy breakthroughs
+
+206
+00:06:29,560 --> 00:06:31,240
+pre-trained Foundation models face two
+
+207
+00:06:31,240 --> 00:06:33,400
+main issues they're optimized for text
+
+208
+00:06:33,400 --> 00:06:35,639
+completion not conversation and their
+
+209
+00:06:35,639 --> 00:06:37,400
+outputs can be factually incorrect or
+
+210
+00:06:37,400 --> 00:06:39,560
+ethically problematic posttraining aims
+
+211
+00:06:39,560 --> 00:06:41,199
+to address these issues through two main
+
+212
+00:06:41,199 --> 00:06:43,800
+steps first supervised fine tuning
+
+213
+00:06:43,800 --> 00:06:45,560
+supervised fine tuning optimizes the
+
+214
+00:06:45,560 --> 00:06:47,400
+model for conversations instead of
+
+215
+00:06:47,400 --> 00:06:49,680
+completion this requires high quality
+
+216
+00:06:49,680 --> 00:06:51,360
+instruction data showing the kinds of
+
+217
+00:06:51,360 --> 00:06:52,880
+requests the model should handle and how
+
+218
+00:06:52,880 --> 00:06:54,759
+it should respond it's essentially
+
+219
+00:06:54,759 --> 00:06:56,240
+teaching the model what good responses
+
+220
+00:06:56,240 --> 00:06:58,919
+look like second preference fine tuning
+
+221
+00:06:58,919 --> 00:07:00,520
+preference fine tuning aligns the model
+
+222
+00:07:00,520 --> 00:07:02,360
+with human values using reinforcement
+
+223
+00:07:02,360 --> 00:07:03,800
+learning often called reinforcement
+
+224
+00:07:03,800 --> 00:07:05,440
+learning from Human feedback this
+
+225
+00:07:05,440 --> 00:07:07,199
+involves training a reward model that
+
+226
+00:07:07,199 --> 00:07:08,840
+scores outputs based on human
+
+227
+00:07:08,840 --> 00:07:10,680
+preferences and optimizing the
+
+228
+00:07:10,680 --> 00:07:12,520
+foundation model to generate responses
+
+229
+00:07:12,520 --> 00:07:14,360
+that maximize these scores while
+
+230
+00:07:14,360 --> 00:07:15,680
+reinforcement learning from Human
+
+231
+00:07:15,680 --> 00:07:17,440
+feedback has been the standard approach
+
+232
+00:07:17,440 --> 00:07:19,160
+newer methods like direct preference
+
+233
+00:07:19,160 --> 00:07:22,360
+optimization DPO are gaining traction
+
+234
+00:07:22,360 --> 00:07:23,479
+some companies even skip the
+
+235
+00:07:23,479 --> 00:07:25,479
+reinforcement learning step entirely
+
+236
+00:07:25,479 --> 00:07:27,280
+instead generating multiple outputs and
+
+237
+00:07:27,280 --> 00:07:28,919
+selecting those with high reward model
+
+238
+00:07:28,919 --> 00:07:30,840
+scores this is a strategy called best of
+
+239
+00:07:30,840 --> 00:07:32,840
+end Foundation models don't just produce
+
+240
+00:07:32,840 --> 00:07:35,280
+a single definitive answer they generate
+
+241
+00:07:35,280 --> 00:07:37,639
+probabilities for possible outputs how
+
+242
+00:07:37,639 --> 00:07:39,080
+we sample from these probabilities
+
+243
+00:07:39,080 --> 00:07:40,520
+dramatically affects the model's
+
+244
+00:07:40,520 --> 00:07:42,479
+responses the simplest approach is
+
+245
+00:07:42,479 --> 00:07:44,199
+greedy sampling always picking the
+
+246
+00:07:44,199 --> 00:07:46,240
+highest probability token but this leads
+
+247
+00:07:46,240 --> 00:07:48,319
+to repetitive predictable text to
+
+248
+00:07:48,319 --> 00:07:50,240
+introduce creativity we use sampling
+
+249
+00:07:50,240 --> 00:07:52,120
+techniques temperature controls how
+
+250
+00:07:52,120 --> 00:07:53,479
+confident the model is in its
+
+251
+00:07:53,479 --> 00:07:55,560
+predictions higher temperature values
+
+252
+00:07:55,560 --> 00:07:58,840
+like 0.7 to 1 make outputs more creative
+
+253
+00:07:58,840 --> 00:08:00,639
+but potentially less accurate while
+
+254
+00:08:00,639 --> 00:08:02,639
+lower temperatures close to zero make
+
+255
+00:08:02,639 --> 00:08:04,680
+outputs more deterministic and focused
+
+256
+00:08:04,680 --> 00:08:06,440
+top K sampling restricts the model to
+
+257
+00:08:06,440 --> 00:08:08,440
+choosing from only the K most likely
+
+258
+00:08:08,440 --> 00:08:11,759
+next tokens typically between 50 and 500
+
+259
+00:08:11,759 --> 00:08:13,120
+depending on how diverse you want the
+
+260
+00:08:13,120 --> 00:08:15,720
+responses to be top P sampling selects
+
+261
+00:08:15,720 --> 00:08:17,319
+the smallest set of tokens whose
+
+262
+00:08:17,319 --> 00:08:19,000
+cumulative probability exceeds a
+
+263
+00:08:19,000 --> 00:08:22,080
+threshold p a value of 0.9 means the
+
+264
+00:08:22,080 --> 00:08:23,879
+model will only consider tokens that
+
+265
+00:08:23,879 --> 00:08:26,280
+together make up 90% of the probability
+
+266
+00:08:26,280 --> 00:08:28,360
+Mass this probalistic nature explains
+
+267
+00:08:28,360 --> 00:08:30,159
+many of the behaviors we in Foundation
+
+268
+00:08:30,159 --> 00:08:32,320
+models like inconsistency with minor
+
+269
+00:08:32,320 --> 00:08:34,200
+input changes and hallucinations where
+
+270
+00:08:34,200 --> 00:08:36,000
+models confidently State incorrect
+
+271
+00:08:36,000 --> 00:08:37,719
+information now that we understand
+
+272
+00:08:37,719 --> 00:08:39,320
+Foundation models a little more let's
+
+273
+00:08:39,320 --> 00:08:40,959
+talk about one of the most crucial yet
+
+274
+00:08:40,959 --> 00:08:42,680
+underappreciated aspects of AI
+
+275
+00:08:42,680 --> 00:08:44,800
+engineering evaluation for some
+
+276
+00:08:44,800 --> 00:08:46,959
+applications figuring out evaluation can
+
+277
+00:08:46,959 --> 00:08:48,519
+consume the majority of your development
+
+278
+00:08:48,519 --> 00:08:50,440
+effort it's how you mitigate risks
+
+279
+00:08:50,440 --> 00:08:52,040
+uncover opportunities and gain
+
+280
+00:08:52,040 --> 00:08:53,480
+visibility into where your system is
+
+281
+00:08:53,480 --> 00:08:55,480
+failing evaluating AI systems is
+
+282
+00:08:55,480 --> 00:08:57,399
+significantly harder than traditional ml
+
+283
+00:08:57,399 --> 00:08:59,680
+models for several reasons first the
+
+284
+00:08:59,680 --> 00:09:01,360
+problems these models solve are often
+
+285
+00:09:01,360 --> 00:09:03,440
+inherently complex evaluating a
+
+286
+00:09:03,440 --> 00:09:05,120
+mathematical proof or the quality of a
+
+287
+00:09:05,120 --> 00:09:07,399
+summary requires deep expertise you
+
+288
+00:09:07,399 --> 00:09:09,240
+might need to read an entire book just
+
+289
+00:09:09,240 --> 00:09:11,000
+to judge if a summary captures the key
+
+290
+00:09:11,000 --> 00:09:13,079
+points correctly second tasks are
+
+291
+00:09:13,079 --> 00:09:15,000
+typically open-ended with many possible
+
+292
+00:09:15,000 --> 00:09:17,399
+correct responses unlike classification
+
+293
+00:09:17,399 --> 00:09:18,959
+where there's one right answer a
+
+294
+00:09:18,959 --> 00:09:20,920
+question like write me a poem about
+
+295
+00:09:20,920 --> 00:09:23,680
+resilience has countless valid responses
+
+296
+00:09:23,680 --> 00:09:25,920
+third Foundation models are black boxes
+
+297
+00:09:25,920 --> 00:09:27,440
+you can only evaluate them by observing
+
+298
+00:09:27,440 --> 00:09:29,079
+their outputs not by understanding their
+
+299
+00:09:29,079 --> 00:09:31,279
+internal workings fourth publicly
+
+300
+00:09:31,279 --> 00:09:33,279
+available evaluation benchmarks quickly
+
+301
+00:09:33,279 --> 00:09:35,560
+become saturated which is when the model
+
+302
+00:09:35,560 --> 00:09:38,160
+achieves perfect scores what was a
+
+303
+00:09:38,160 --> 00:09:40,120
+challenging test yesterday becomes an
+
+304
+00:09:40,120 --> 00:09:42,399
+easy exercise today and finally for
+
+305
+00:09:42,399 --> 00:09:44,079
+general purpose models you need to
+
+306
+00:09:44,079 --> 00:09:46,320
+evaluate not just known tasks but
+
+307
+00:09:46,320 --> 00:09:47,760
+discover new capabilities that might
+
+308
+00:09:47,760 --> 00:09:49,720
+extend beyond human abilities all of
+
+309
+00:09:49,720 --> 00:09:50,880
+this is made worse by a general
+
+310
+00:09:50,880 --> 00:09:52,640
+underinvestment in evaluation compared
+
+311
+00:09:52,640 --> 00:09:54,279
+to model development so let's start with
+
+312
+00:09:54,279 --> 00:09:55,720
+some fundamental metrics used to
+
+313
+00:09:55,720 --> 00:09:57,720
+evaluate language models during training
+
+314
+00:09:57,720 --> 00:09:59,360
+most autor regressive language models
+
+315
+00:09:59,360 --> 00:10:01,120
+are trained using cross entropy or its
+
+316
+00:10:01,120 --> 00:10:02,959
+relative perplexity these metrics
+
+317
+00:10:02,959 --> 00:10:04,360
+essentially measure how well the model
+
+318
+00:10:04,360 --> 00:10:06,360
+predicts the next token in a sequence
+
+319
+00:10:06,360 --> 00:10:08,360
+entropy measures how much information on
+
+320
+00:10:08,360 --> 00:10:10,480
+average a token carries the higher the
+
+321
+00:10:10,480 --> 00:10:12,240
+entropy the more information dense each
+
+322
+00:10:12,240 --> 00:10:14,279
+token is and the more unpredictable the
+
+323
+00:10:14,279 --> 00:10:15,959
+language if you can perfectly predict
+
+324
+00:10:15,959 --> 00:10:17,959
+what I'll say next what I say carries no
+
+325
+00:10:17,959 --> 00:10:19,880
+new information language models learn
+
+326
+00:10:19,880 --> 00:10:21,839
+the distribution of their training data
+
+327
+00:10:21,839 --> 00:10:23,160
+the better a model learns this
+
+328
+00:10:23,160 --> 00:10:24,959
+distribution the better it becomes at
+
+329
+00:10:24,959 --> 00:10:26,880
+predicting what comes next resulting in
+
+330
+00:10:26,880 --> 00:10:28,920
+lower cross entropy a perfectly trained
+
+331
+00:10:28,920 --> 00:10:30,399
+model would would achieve cross entropy
+
+332
+00:10:30,399 --> 00:10:31,760
+equal to the entropy of the training
+
+333
+00:10:31,760 --> 00:10:34,040
+data itself and the KL Divergence
+
+334
+00:10:34,040 --> 00:10:36,120
+between the two will be zero perplexity
+
+335
+00:10:36,120 --> 00:10:37,800
+is simply the exponential of cross
+
+336
+00:10:37,800 --> 00:10:39,839
+entropy it measures the amount of
+
+337
+00:10:39,839 --> 00:10:41,760
+uncertainty a model has when predicting
+
+338
+00:10:41,760 --> 00:10:44,040
+the next token higher perplexity means
+
+339
+00:10:44,040 --> 00:10:45,680
+that there are more possible options the
+
+340
+00:10:45,680 --> 00:10:47,760
+model is considering what counts as good
+
+341
+00:10:47,760 --> 00:10:50,279
+perplexity depends entirely on the data
+
+342
+00:10:50,279 --> 00:10:52,320
+more structured data has lower expected
+
+343
+00:10:52,320 --> 00:10:54,480
+perplexity because it's more predictable
+
+344
+00:10:54,480 --> 00:10:56,320
+the larger the vocabulary the higher the
+
+345
+00:10:56,320 --> 00:10:57,600
+perplexity because there are more
+
+346
+00:10:57,600 --> 00:10:59,639
+possible options and the long longer the
+
+347
+00:10:59,639 --> 00:11:01,519
+context length the lower the perplexity
+
+348
+00:11:01,519 --> 00:11:03,399
+tends to be while perplexity is useful
+
+349
+00:11:03,399 --> 00:11:05,040
+for guiding training and serves as a
+
+350
+00:11:05,040 --> 00:11:07,399
+proxy for a model's General capabilities
+
+351
+00:11:07,399 --> 00:11:09,160
+it becomes less reliable for models that
+
+352
+00:11:09,160 --> 00:11:10,760
+have undergone significant posttraining
+
+353
+00:11:10,760 --> 00:11:14,079
+with sft or rhf as models get better at
+
+354
+00:11:14,079 --> 00:11:16,079
+completing tasks they might actually get
+
+355
+00:11:16,079 --> 00:11:17,839
+worse at predicting the next token in a
+
+356
+00:11:17,839 --> 00:11:19,800
+statistical sense perplexity can also be
+
+357
+00:11:19,800 --> 00:11:21,320
+used to detect if a text was in a
+
+358
+00:11:21,320 --> 00:11:22,760
+model's training data because it would
+
+359
+00:11:22,760 --> 00:11:24,399
+be unusually good at predicting those
+
+360
+00:11:24,399 --> 00:11:26,880
+tokens and to identify nonsensical text
+
+361
+00:11:26,880 --> 00:11:28,200
+which would have abnormally High
+
+362
+00:11:28,200 --> 00:11:30,560
+perplexity for some tasks we can perform
+
+363
+00:11:30,560 --> 00:11:32,600
+exact evaluation where there's no
+
+364
+00:11:32,600 --> 00:11:34,480
+ambiguity about the correct answer like
+
+365
+00:11:34,480 --> 00:11:36,480
+multiple choice questions this is in
+
+366
+00:11:36,480 --> 00:11:38,440
+contrast to subjective evaluation like
+
+367
+00:11:38,440 --> 00:11:40,440
+grading an essay the gold standard here
+
+368
+00:11:40,440 --> 00:11:42,600
+is functional correctness evaluating
+
+369
+00:11:42,600 --> 00:11:44,279
+whether the system performs its intended
+
+370
+00:11:44,279 --> 00:11:46,320
+functionality for example if I ask a
+
+371
+00:11:46,320 --> 00:11:48,000
+model to book a restaurant reservation
+
+372
+00:11:48,000 --> 00:11:49,959
+did it make the correct reservation this
+
+373
+00:11:49,959 --> 00:11:51,320
+is the ultimate metric for any
+
+374
+00:11:51,320 --> 00:11:52,920
+application though it's not always clear
+
+375
+00:11:52,920 --> 00:11:54,880
+how to measure it in coding tasks
+
+376
+00:11:54,880 --> 00:11:56,519
+functional correctness translates to
+
+377
+00:11:56,519 --> 00:11:58,880
+execution accuracy does the code run and
+
+378
+00:11:58,880 --> 00:12:01,120
+produce the expected output for gaming
+
+379
+00:12:01,120 --> 00:12:02,519
+Bots we can measure objective
+
+380
+00:12:02,519 --> 00:12:04,399
+performance metrics like win rates when
+
+381
+00:12:04,399 --> 00:12:05,880
+reference data is available we can
+
+382
+00:12:05,880 --> 00:12:07,360
+evaluate outputs by comparing their
+
+383
+00:12:07,360 --> 00:12:09,079
+similarity to this ground truth this
+
+384
+00:12:09,079 --> 00:12:10,800
+approach is bottlenecked by how much and
+
+385
+00:12:10,800 --> 00:12:12,880
+how fast reference data can be generated
+
+386
+00:12:12,880 --> 00:12:15,320
+either by humans or AI there are three
+
+387
+00:12:15,320 --> 00:12:16,839
+main ways to compare outputs to
+
+388
+00:12:16,839 --> 00:12:19,440
+references first exact match a binary
+
+389
+00:12:19,440 --> 00:12:21,000
+measure that works for simple questions
+
+390
+00:12:21,000 --> 00:12:23,000
+with definitive answers like who was the
+
+391
+00:12:23,000 --> 00:12:24,959
+first woman to win the Nobel Prize
+
+392
+00:12:24,959 --> 00:12:27,440
+second lexical similarity a continuous
+
+393
+00:12:27,440 --> 00:12:29,160
+measure of how much the tokens over
+
+394
+00:12:29,160 --> 00:12:31,360
+overlap between the output and reference
+
+395
+00:12:31,360 --> 00:12:32,800
+this can use techniques like edit
+
+396
+00:12:32,800 --> 00:12:34,519
+distance how many changes are needed to
+
+397
+00:12:34,519 --> 00:12:36,760
+transform one text into another or
+
+398
+00:12:36,760 --> 00:12:38,760
+engram overlap metrics like blue and
+
+399
+00:12:38,760 --> 00:12:40,800
+Rouge the drawback is that you need a
+
+400
+00:12:40,800 --> 00:12:43,279
+comprehensive set of reference responses
+
+401
+00:12:43,279 --> 00:12:45,199
+and the references themselves can be
+
+402
+00:12:45,199 --> 00:12:47,480
+wrong plus higher lexical similarity
+
+403
+00:12:47,480 --> 00:12:48,839
+doesn't necessarily mean a better
+
+404
+00:12:48,839 --> 00:12:50,639
+response there are many ways to express
+
+405
+00:12:50,639 --> 00:12:53,040
+the same idea third semantic similarity
+
+406
+00:12:53,040 --> 00:12:54,839
+this is a continuous measure of whether
+
+407
+00:12:54,839 --> 00:12:56,839
+two texts have the same meaning
+
+408
+00:12:56,839 --> 00:12:59,199
+regardless of the specific words used
+
+409
+00:12:59,199 --> 00:13:00,519
+this is typically implemented by
+
+410
+00:13:00,519 --> 00:13:02,279
+comparing text embeddings using metrics
+
+411
+00:13:02,279 --> 00:13:04,399
+like cosine similarity the advantage is
+
+412
+00:13:04,399 --> 00:13:06,079
+that it doesn't require references but
+
+413
+00:13:06,079 --> 00:13:07,680
+it does depend on the quality of the
+
+414
+00:13:07,680 --> 00:13:09,560
+underlying embedding algorithm one of
+
+415
+00:13:09,560 --> 00:13:11,320
+the most powerful and common methods for
+
+416
+00:13:11,320 --> 00:13:13,160
+evaluating AI models in production is
+
+417
+00:13:13,160 --> 00:13:15,920
+using another AI model as a judge these
+
+418
+00:13:15,920 --> 00:13:18,120
+AI judges are fast easy to use and
+
+419
+00:13:18,120 --> 00:13:19,639
+relatively cheap compared to human
+
+420
+00:13:19,639 --> 00:13:21,360
+evaluators they can work without
+
+421
+00:13:21,360 --> 00:13:23,000
+reference data and can judge attributes
+
+422
+00:13:23,000 --> 00:13:25,160
+like correctness toxicity hallucinations
+
+423
+00:13:25,160 --> 00:13:26,800
+and more Studies have shown that AI
+
+424
+00:13:26,800 --> 00:13:28,560
+judges can correlate strongly with human
+
+425
+00:13:28,560 --> 00:13:30,519
+evaluators sometimes showing higher
+
+426
+00:13:30,519 --> 00:13:32,160
+agreement than between different human
+
+427
+00:13:32,160 --> 00:13:34,160
+judges they can also explain their
+
+428
+00:13:34,160 --> 00:13:36,440
+decisions which helps with transparency
+
+429
+00:13:36,440 --> 00:13:38,600
+you can use AI judges to score outputs
+
+430
+00:13:38,600 --> 00:13:40,560
+compare outputs to references or pick
+
+431
+00:13:40,560 --> 00:13:42,639
+the best of two responses since language
+
+432
+00:13:42,639 --> 00:13:44,120
+models are generally better with text
+
+433
+00:13:44,120 --> 00:13:46,079
+than numbers AI judges tend to perform
+
+434
+00:13:46,079 --> 00:13:47,839
+better with classification tasks than
+
+435
+00:13:47,839 --> 00:13:49,639
+numerical scoring when creating prompts
+
+436
+00:13:49,639 --> 00:13:51,320
+for AI judges you need to include the
+
+437
+00:13:51,320 --> 00:13:53,800
+evaluation task criteria and scoring
+
+438
+00:13:53,800 --> 00:13:56,560
+system few shot examples generally work
+
+439
+00:13:56,560 --> 00:13:58,079
+better than zero shot which we'll talk
+
+440
+00:13:58,079 --> 00:13:59,480
+about later in the prompt engering
+
+441
+00:13:59,480 --> 00:14:01,600
+section though longer prompts do
+
+442
+00:14:01,600 --> 00:14:03,639
+increase costs interestingly you don't
+
+443
+00:14:03,639 --> 00:14:05,199
+always need your strongest model as the
+
+444
+00:14:05,199 --> 00:14:07,320
+judge specialized smaller models can
+
+445
+00:14:07,320 --> 00:14:08,959
+often perform evaluation tasks
+
+446
+00:14:08,959 --> 00:14:10,839
+effectively which helps reduce costs and
+
+447
+00:14:10,839 --> 00:14:13,399
+latency however of course AI judges have
+
+448
+00:14:13,399 --> 00:14:15,759
+limitations like all AI applications
+
+449
+00:14:15,759 --> 00:14:17,720
+they're probalistic the same judge given
+
+450
+00:14:17,720 --> 00:14:19,440
+the same input can produce different
+
+451
+00:14:19,440 --> 00:14:21,360
+scores if prompted differently or simply
+
+452
+00:14:21,360 --> 00:14:23,600
+run twice this makes evaluation results
+
+453
+00:14:23,600 --> 00:14:25,360
+harder to reproduce or trust
+
+454
+00:14:25,360 --> 00:14:27,160
+additionally metrics aren't standardized
+
+455
+00:14:27,160 --> 00:14:29,120
+across different systems one system
+
+456
+00:14:29,120 --> 00:14:30,959
+system's definition of faithfulness
+
+457
+00:14:30,959 --> 00:14:33,279
+might differ from anothers Models also
+
+458
+00:14:33,279 --> 00:14:35,160
+exhibit biases they might prefer
+
+459
+00:14:35,160 --> 00:14:36,680
+responses from the same model this is
+
+460
+00:14:36,680 --> 00:14:39,120
+called Self Bias favor the first answer
+
+461
+00:14:39,120 --> 00:14:41,800
+in a comparison this is position bias or
+
+462
+00:14:41,800 --> 00:14:44,600
+prefer lengthier answers verbosity bias
+
+463
+00:14:44,600 --> 00:14:46,079
+you can mitigate these biases through
+
+464
+00:14:46,079 --> 00:14:47,680
+techniques like randomizing the order of
+
+465
+00:14:47,680 --> 00:14:50,279
+responses but this also increases costs
+
+466
+00:14:50,279 --> 00:14:52,120
+now that we understand evaluation let's
+
+467
+00:14:52,120 --> 00:14:53,920
+tackle one of the most crucial decisions
+
+468
+00:14:53,920 --> 00:14:56,440
+in AI engineering model selection with
+
+469
+00:14:56,440 --> 00:14:57,959
+the increasing number of readily
+
+470
+00:14:57,959 --> 00:14:59,519
+available Foundation models models the
+
+471
+00:14:59,519 --> 00:15:01,240
+challenge isn't developing models but
+
+472
+00:15:01,240 --> 00:15:02,560
+selecting the right one for your
+
+473
+00:15:02,560 --> 00:15:04,000
+application during application
+
+474
+00:15:04,000 --> 00:15:05,399
+development you'll go through model
+
+475
+00:15:05,399 --> 00:15:07,399
+selection multiple times as you progress
+
+476
+00:15:07,399 --> 00:15:09,279
+through different adaptation techniques
+
+477
+00:15:09,279 --> 00:15:10,480
+for instance when doing prompt
+
+478
+00:15:10,480 --> 00:15:12,040
+engineering you might start with the
+
+479
+00:15:12,040 --> 00:15:13,920
+strongest model to evaluate feasibility
+
+480
+00:15:13,920 --> 00:15:15,399
+then work backwards to see if smaller
+
+481
+00:15:15,399 --> 00:15:17,519
+models would suffice if you decide to
+
+482
+00:15:17,519 --> 00:15:19,160
+fine-tune you might start with a small
+
+483
+00:15:19,160 --> 00:15:20,800
+model to test your code before moving to
+
+484
+00:15:20,800 --> 00:15:22,440
+a larger one the selection process
+
+485
+00:15:22,440 --> 00:15:24,720
+typically involves two key steps first
+
+486
+00:15:24,720 --> 00:15:26,720
+finding the best achievable performance
+
+487
+00:15:26,720 --> 00:15:29,040
+on the task and then second mapping
+
+488
+00:15:29,040 --> 00:15:31,360
+models along a cost performance axis and
+
+489
+00:15:31,360 --> 00:15:32,920
+choosing the model that gives the best
+
+490
+00:15:32,920 --> 00:15:34,600
+performance for your budget your
+
+491
+00:15:34,600 --> 00:15:36,319
+criteria for evaluating a model can be
+
+492
+00:15:36,319 --> 00:15:38,920
+organized into four buckets first domain
+
+493
+00:15:38,920 --> 00:15:40,880
+specific capabilities how well does the
+
+494
+00:15:40,880 --> 00:15:42,959
+model understand your specific domain
+
+495
+00:15:42,959 --> 00:15:44,519
+for example if you're summarizing legal
+
+496
+00:15:44,519 --> 00:15:46,319
+documents how well does it understand
+
+497
+00:15:46,319 --> 00:15:48,560
+legal terminology second General
+
+498
+00:15:48,560 --> 00:15:51,079
+capabilities how coherent faithful or
+
+499
+00:15:51,079 --> 00:15:52,959
+factually consistent are the outputs
+
+500
+00:15:52,959 --> 00:15:55,040
+third instruction following capabilities
+
+501
+00:15:55,040 --> 00:15:56,519
+does the model follow the format and
+
+502
+00:15:56,519 --> 00:15:58,440
+structure you requested and fourth cost
+
+503
+00:15:58,440 --> 00:15:59,519
+and latency
+
+504
+00:15:59,519 --> 00:16:01,319
+how expensive is the model to run and
+
+505
+00:16:01,319 --> 00:16:03,120
+how quickly does it respond sometimes
+
+506
+00:16:03,120 --> 00:16:05,120
+rather than evaluating absolute quality
+
+507
+00:16:05,120 --> 00:16:06,600
+you just need to determine which model
+
+508
+00:16:06,600 --> 00:16:08,360
+is best for your use case this can be
+
+509
+00:16:08,360 --> 00:16:09,800
+done through point-wise evaluation so
+
+510
+00:16:09,800 --> 00:16:12,000
+you score each model independently or
+
+511
+00:16:12,000 --> 00:16:13,480
+comparative evaluation where you
+
+512
+00:16:13,480 --> 00:16:15,600
+directly compare outputs when evaluating
+
+513
+00:16:15,600 --> 00:16:17,160
+models you also need to differentiate
+
+514
+00:16:17,160 --> 00:16:18,560
+between hard attributes and soft
+
+515
+00:16:18,560 --> 00:16:20,160
+attributes hard attributes are
+
+516
+00:16:20,160 --> 00:16:22,240
+impossible or impractical to change
+
+517
+00:16:22,240 --> 00:16:24,519
+these include license restrictions
+
+518
+00:16:24,519 --> 00:16:27,040
+training data composition model size
+
+519
+00:16:27,040 --> 00:16:29,000
+privacy requirements and the level of
+
+520
+00:16:29,000 --> 00:16:30,319
+control you need these are often
+
+521
+00:16:30,319 --> 00:16:31,880
+determined by the model providers or
+
+522
+00:16:31,880 --> 00:16:33,680
+your own internal policies and they can
+
+523
+00:16:33,680 --> 00:16:35,639
+significantly limit your pool of options
+
+524
+00:16:35,639 --> 00:16:37,399
+soft attributes on the otherand can be
+
+525
+00:16:37,399 --> 00:16:38,920
+improved through adaptation techniques
+
+526
+00:16:38,920 --> 00:16:40,759
+like prompt engineering or fine-tuning
+
+527
+00:16:40,759 --> 00:16:42,240
+these include things like accuracy
+
+528
+00:16:42,240 --> 00:16:44,440
+toxicity and factual consistency a high
+
+529
+00:16:44,440 --> 00:16:46,240
+level workflow for model selection looks
+
+530
+00:16:46,240 --> 00:16:48,240
+like this filter out models whose hard
+
+531
+00:16:48,240 --> 00:16:50,199
+attributes don't work for you then use
+
+532
+00:16:50,199 --> 00:16:51,759
+publicly available information like
+
+533
+00:16:51,759 --> 00:16:53,440
+Benchmark performance to narrow down to
+
+534
+00:16:53,440 --> 00:16:55,480
+the most promising candidates third run
+
+535
+00:16:55,480 --> 00:16:56,959
+your own experiments to find the best
+
+536
+00:16:56,959 --> 00:16:58,600
+model given all of your objectives
+
+537
+00:16:58,600 --> 00:17:00,600
+fourth continually monitor your chosen
+
+538
+00:17:00,600 --> 00:17:02,279
+model in production to detect failures
+
+539
+00:17:02,279 --> 00:17:03,880
+and collect feedback most companies
+
+540
+00:17:03,880 --> 00:17:05,199
+won't build Foundation models from
+
+541
+00:17:05,199 --> 00:17:06,880
+scratch so another question is whether
+
+542
+00:17:06,880 --> 00:17:09,000
+to use commercial model apis or host an
+
+543
+00:17:09,000 --> 00:17:10,839
+open source model yourself let's clarify
+
+544
+00:17:10,839 --> 00:17:13,120
+some terminology first originally open
+
+545
+00:17:13,120 --> 00:17:14,520
+source meant any model you could
+
+546
+00:17:14,520 --> 00:17:16,720
+download and use but some argue that a
+
+547
+00:17:16,720 --> 00:17:18,319
+model should only be considered truly
+
+548
+00:17:18,319 --> 00:17:20,199
+open source if its training data is also
+
+549
+00:17:20,199 --> 00:17:21,959
+publicly available this allows for more
+
+550
+00:17:21,959 --> 00:17:23,559
+flexible usage like retraining from
+
+551
+00:17:23,559 --> 00:17:25,520
+scratch with modifications models with
+
+552
+00:17:25,520 --> 00:17:27,120
+open weights but closed training data
+
+553
+00:17:27,120 --> 00:17:29,160
+are sometimes called open weight models
+
+554
+00:17:29,160 --> 00:17:30,720
+while those with both open weights and
+
+555
+00:17:30,720 --> 00:17:33,080
+open data are open models so most
+
+556
+00:17:33,080 --> 00:17:34,640
+so-called open source models are
+
+557
+00:17:34,640 --> 00:17:36,440
+actually just open weight these models
+
+558
+00:17:36,440 --> 00:17:37,880
+also come with different licenses that
+
+559
+00:17:37,880 --> 00:17:39,679
+may restrict commercial use or limit how
+
+560
+00:17:39,679 --> 00:17:40,960
+you can use the model's outputs for
+
+561
+00:17:40,960 --> 00:17:43,160
+training other models for a model to be
+
+562
+00:17:43,160 --> 00:17:45,080
+accessible to users a machine needs to
+
+563
+00:17:45,080 --> 00:17:46,760
+host and run it the service that hosts
+
+564
+00:17:46,760 --> 00:17:48,280
+the model and handles queries is often
+
+565
+00:17:48,280 --> 00:17:49,919
+called the inference service while the
+
+566
+00:17:49,919 --> 00:17:51,640
+interface the users interact with is the
+
+567
+00:17:51,640 --> 00:17:53,720
+model API after creating a model
+
+568
+00:17:53,720 --> 00:17:55,640
+developers can choose to open source it
+
+569
+00:17:55,640 --> 00:17:58,080
+make it accessible via an API or both
+
+570
+00:17:58,080 --> 00:17:59,799
+typically model providers open source
+
+571
+00:17:59,799 --> 00:18:01,360
+their weaker models and keep their best
+
+572
+00:18:01,360 --> 00:18:03,280
+ones behind pay walls whether to host a
+
+573
+00:18:03,280 --> 00:18:05,039
+model yourself or use a model API
+
+574
+00:18:05,039 --> 00:18:07,120
+depends on several factors First Data
+
+575
+00:18:07,120 --> 00:18:09,400
+privacy if your company has strict data
+
+576
+00:18:09,400 --> 00:18:11,120
+privacy policies that prevent sending
+
+577
+00:18:11,120 --> 00:18:13,280
+data outside the organization externally
+
+578
+00:18:13,280 --> 00:18:15,360
+hosted model apis are not an option
+
+579
+00:18:15,360 --> 00:18:17,280
+there's also the risk that API providers
+
+580
+00:18:17,280 --> 00:18:18,480
+might use your data to train their
+
+581
+00:18:18,480 --> 00:18:21,360
+models next data lineage and copyright
+
+582
+00:18:21,360 --> 00:18:23,000
+most models aren't transparent about
+
+583
+00:18:23,000 --> 00:18:24,679
+their training data and intellectual
+
+584
+00:18:24,679 --> 00:18:26,159
+property laws around AI are still
+
+585
+00:18:26,159 --> 00:18:28,280
+evolving it's unclear whether using a
+
+586
+00:18:28,280 --> 00:18:30,159
+model train on copyrighted data could
+
+587
+00:18:30,159 --> 00:18:32,320
+create legal issues for your product
+
+588
+00:18:32,320 --> 00:18:34,679
+next performance the gap between open
+
+589
+00:18:34,679 --> 00:18:36,200
+sourced and proprietary models is
+
+590
+00:18:36,200 --> 00:18:38,039
+closing but the strongest models will
+
+591
+00:18:38,039 --> 00:18:39,880
+likely remain proprietary commercial
+
+592
+00:18:39,880 --> 00:18:41,400
+apis often provide additional
+
+593
+00:18:41,400 --> 00:18:43,559
+capabilities out of the box like
+
+594
+00:18:43,559 --> 00:18:45,840
+scalability function calling so
+
+595
+00:18:45,840 --> 00:18:48,039
+accessing external tools for example
+
+596
+00:18:48,039 --> 00:18:49,919
+structured outputs and output guard
+
+597
+00:18:49,919 --> 00:18:51,440
+rails these can be challenging to
+
+598
+00:18:51,440 --> 00:18:53,120
+implement yourself so many companies
+
+599
+00:18:53,120 --> 00:18:55,440
+turn to API providers however this means
+
+600
+00:18:55,440 --> 00:18:56,559
+you'll be restricted to their
+
+601
+00:18:56,559 --> 00:18:58,120
+functionality you might not be able to
+
+602
+00:18:58,120 --> 00:19:00,280
+fine-tune or access log probabilities
+
+603
+00:19:00,280 --> 00:19:02,520
+for example typically proprietary models
+
+604
+00:19:02,520 --> 00:19:04,520
+are easy to start with and scale but
+
+605
+00:19:04,520 --> 00:19:06,080
+they can become expensive with heavy
+
+606
+00:19:06,080 --> 00:19:08,280
+usage and offer less flexibility it's
+
+607
+00:19:08,280 --> 00:19:10,039
+wise to design your application with a
+
+608
+00:19:10,039 --> 00:19:12,440
+standard internal API so you can easily
+
+609
+00:19:12,440 --> 00:19:14,919
+swap between models if needed control is
+
+610
+00:19:14,919 --> 00:19:16,520
+another consideration what happens if
+
+611
+00:19:16,520 --> 00:19:18,280
+your API provider goes out of business
+
+612
+00:19:18,280 --> 00:19:20,000
+changes their terms of service or is
+
+613
+00:19:20,000 --> 00:19:22,000
+banned in certain regions and if you
+
+614
+00:19:22,000 --> 00:19:24,039
+want to run a model on device thirdparty
+
+615
+00:19:24,039 --> 00:19:26,640
+apis aren't an option there are numerous
+
+616
+00:19:26,640 --> 00:19:28,480
+benchmarks for different use cases and a
+
+617
+00:19:28,480 --> 00:19:29,760
+tool tool that helps you evaluate a
+
+618
+00:19:29,760 --> 00:19:31,440
+model on multiple benchmarks is called
+
+619
+00:19:31,440 --> 00:19:33,880
+an evaluation harness for example open
+
+620
+00:19:33,880 --> 00:19:36,720
+AI evals lets you run any of around 500
+
+621
+00:19:36,720 --> 00:19:38,400
+existing benchmarks to evaluate their
+
+622
+00:19:38,400 --> 00:19:40,200
+models when using public leaderboards
+
+623
+00:19:40,200 --> 00:19:42,200
+you need to consider which benchmarks to
+
+624
+00:19:42,200 --> 00:19:43,960
+include in your aggregated ranking how
+
+625
+00:19:43,960 --> 00:19:45,720
+to weigh different benchmarks and how to
+
+626
+00:19:45,720 --> 00:19:47,120
+handle benchmarks that use different
+
+627
+00:19:47,120 --> 00:19:50,240
+metrics like accuracy F1 blue Etc keep
+
+628
+00:19:50,240 --> 00:19:51,679
+in mind that the goal is to select a
+
+629
+00:19:51,679 --> 00:19:53,799
+small subset of models for more rigorous
+
+630
+00:19:53,799 --> 00:19:55,440
+testing with your own benchmarks and
+
+631
+00:19:55,440 --> 00:19:57,360
+metrics public benchmarks rarely
+
+632
+00:19:57,360 --> 00:19:58,880
+represent your applications need
+
+633
+00:19:58,880 --> 00:20:00,799
+perfectly and they may suffer from data
+
+634
+00:20:00,799 --> 00:20:02,520
+contamination which is when the models
+
+635
+00:20:02,520 --> 00:20:03,960
+were trained on the same data they're
+
+636
+00:20:03,960 --> 00:20:05,559
+being evaluated on to deal with
+
+637
+00:20:05,559 --> 00:20:07,360
+contamination you first need to detect
+
+638
+00:20:07,360 --> 00:20:09,200
+it using her istics like engram
+
+639
+00:20:09,200 --> 00:20:11,440
+overlapping and perplexity if perplexity
+
+640
+00:20:11,440 --> 00:20:14,039
+on the evaluation data is unusually low
+
+641
+00:20:14,039 --> 00:20:15,360
+it's possible the model has seen this
+
+642
+00:20:15,360 --> 00:20:16,960
+during training once you've narrowed
+
+643
+00:20:16,960 --> 00:20:18,480
+down your model candidates you need a
+
+644
+00:20:18,480 --> 00:20:20,720
+robust evaluation pipeline evaluate both
+
+645
+00:20:20,720 --> 00:20:23,080
+the endtoend output and each component
+
+646
+00:20:23,080 --> 00:20:25,200
+intermediate outputs independently you
+
+647
+00:20:25,200 --> 00:20:26,559
+can use something called turn-based
+
+648
+00:20:26,559 --> 00:20:28,400
+evaluation where you assess the quality
+
+649
+00:20:28,400 --> 00:20:31,480
+of each output and task-based evaluation
+
+650
+00:20:31,480 --> 00:20:32,799
+where you measure whether the system
+
+651
+00:20:32,799 --> 00:20:34,679
+completes a task and how many turns it
+
+652
+00:20:34,679 --> 00:20:36,960
+takes first think about what makes a
+
+653
+00:20:36,960 --> 00:20:39,080
+good response factors like relevance
+
+654
+00:20:39,080 --> 00:20:41,600
+factual consistency and safety then
+
+655
+00:20:41,600 --> 00:20:43,159
+create test queries and generate
+
+656
+00:20:43,159 --> 00:20:44,960
+multiple responses to see how models
+
+657
+00:20:44,960 --> 00:20:47,120
+perform develop detailed rubrics with
+
+658
+00:20:47,120 --> 00:20:49,320
+examples for your scoring system whether
+
+659
+00:20:49,320 --> 00:20:51,679
+you use binary scores continuous scales
+
+660
+00:20:51,679 --> 00:20:53,240
+or something else depends on your data
+
+661
+00:20:53,240 --> 00:20:55,320
+and your needs the key is to make your
+
+662
+00:20:55,320 --> 00:20:57,080
+rubric unambiguous so that human
+
+663
+00:20:57,080 --> 00:20:59,400
+evaluators can follow it consistently ly
+
+664
+00:20:59,400 --> 00:21:01,159
+most importantly tie your evaluation
+
+665
+00:21:01,159 --> 00:21:03,080
+metrics to business metrics if your
+
+666
+00:21:03,080 --> 00:21:04,840
+customer support chatbots factual
+
+667
+00:21:04,840 --> 00:21:07,159
+consistency is 80% what does that mean
+
+668
+00:21:07,159 --> 00:21:08,720
+for the business perhaps you can
+
+669
+00:21:08,720 --> 00:21:10,600
+automate 30% of customer support
+
+670
+00:21:10,600 --> 00:21:12,760
+requests at that level but at 90%
+
+671
+00:21:12,760 --> 00:21:15,080
+consistency you could automate 50% this
+
+672
+00:21:15,080 --> 00:21:16,720
+lets you quantify the business impact of
+
+673
+00:21:16,720 --> 00:21:18,440
+model improvements you'll also need to
+
+674
+00:21:18,440 --> 00:21:20,520
+establish a usefulness threshold for
+
+675
+00:21:20,520 --> 00:21:23,080
+instance your chat bot must be 90%
+
+676
+00:21:23,080 --> 00:21:24,960
+factually consistent to be viable in
+
+677
+00:21:24,960 --> 00:21:26,919
+production different criteria might
+
+678
+00:21:26,919 --> 00:21:29,159
+require different evaluation methods
+
+679
+00:21:29,159 --> 00:21:31,039
+you might use a specialized toxicity
+
+680
+00:21:31,039 --> 00:21:33,240
+classifier semantic similarity metrics
+
+681
+00:21:33,240 --> 00:21:35,760
+to measure relevance and an AI judge to
+
+682
+00:21:35,760 --> 00:21:38,080
+assess factual consistency you can even
+
+683
+00:21:38,080 --> 00:21:39,840
+mix and match evaluation methods for the
+
+684
+00:21:39,840 --> 00:21:42,080
+same criteria for example maybe use a
+
+685
+00:21:42,080 --> 00:21:44,559
+cheap classifier on all your data and an
+
+686
+00:21:44,559 --> 00:21:47,080
+expensive AI judge on just 1% for high
+
+687
+00:21:47,080 --> 00:21:49,120
+quality signals while automated metrics
+
+688
+00:21:49,120 --> 00:21:51,520
+are preferable for scale don't hesitate
+
+689
+00:21:51,520 --> 00:21:53,480
+to include human evaluation even in
+
+690
+00:21:53,480 --> 00:21:55,360
+production just do it on a subset of
+
+691
+00:21:55,360 --> 00:21:57,559
+data to keep costs manageable it's also
+
+692
+00:21:57,559 --> 00:21:59,440
+crucial to evaluate application on
+
+693
+00:21:59,440 --> 00:22:01,679
+different slices of data or users to
+
+694
+00:22:01,679 --> 00:22:03,600
+ensure it performs well across segments
+
+695
+00:22:03,600 --> 00:22:06,159
+and avoid biases this helps you identify
+
+696
+00:22:06,159 --> 00:22:07,840
+areas for improvement and prevent
+
+697
+00:22:07,840 --> 00:22:10,039
+Simpsons Paradox where a model performs
+
+698
+00:22:10,039 --> 00:22:12,080
+better on aggregate but worse on each
+
+699
+00:22:12,080 --> 00:22:14,600
+individual subset how much evaluation
+
+700
+00:22:14,600 --> 00:22:15,760
+data you need depends on your
+
+701
+00:22:15,760 --> 00:22:18,039
+application and methods generally you
+
+702
+00:22:18,039 --> 00:22:20,200
+want enough to be reliable but not so
+
+703
+00:22:20,200 --> 00:22:22,200
+much that costs become prohibitive a
+
+704
+00:22:22,200 --> 00:22:23,640
+good way to test reliability is to
+
+705
+00:22:23,640 --> 00:22:25,559
+create multiple bootstrap samples of
+
+706
+00:22:25,559 --> 00:22:27,120
+your evaluation set and see if they
+
+707
+00:22:27,120 --> 00:22:29,400
+yield similar results if you get 90% on
+
+708
+00:22:29,400 --> 00:22:31,600
+one bootstrap but 70% on another your
+
+709
+00:22:31,600 --> 00:22:33,360
+evaluation pipeline isn't trustworthy
+
+710
+00:22:33,360 --> 00:22:35,120
+finally evaluate the reliability of your
+
+711
+00:22:35,120 --> 00:22:36,799
+pipeline itself first is it getting
+
+712
+00:22:36,799 --> 00:22:38,960
+signals right do better responses indeed
+
+713
+00:22:38,960 --> 00:22:41,120
+get higher scores next do better
+
+714
+00:22:41,120 --> 00:22:42,679
+evaluation metrics lead to Better
+
+715
+00:22:42,679 --> 00:22:44,919
+Business outcomes third how reliable is
+
+716
+00:22:44,919 --> 00:22:46,559
+the pipeline if you run it twice do you
+
+717
+00:22:46,559 --> 00:22:48,440
+get the same results fourth how
+
+718
+00:22:48,440 --> 00:22:50,120
+correlated are your metrics you don't
+
+719
+00:22:50,120 --> 00:22:51,559
+need two metrics if they're perfectly
+
+720
+00:22:51,559 --> 00:22:53,440
+correlated but completely uncorrelated
+
+721
+00:22:53,440 --> 00:22:55,400
+metrics might indicate problems and
+
+722
+00:22:55,400 --> 00:22:57,320
+finally what cost and latency does your
+
+723
+00:22:57,320 --> 00:22:58,640
+evaluation pipeline add your your
+
+724
+00:22:58,640 --> 00:23:00,679
+application model selection remains one
+
+725
+00:23:00,679 --> 00:23:02,559
+of the hardest but most important topics
+
+726
+00:23:02,559 --> 00:23:04,640
+in AI engineering with the rapidly
+
+727
+00:23:04,640 --> 00:23:06,080
+growing number of foundation models
+
+728
+00:23:06,080 --> 00:23:07,559
+available your challenge isn't
+
+729
+00:23:07,559 --> 00:23:09,159
+developing models but selecting the
+
+730
+00:23:09,159 --> 00:23:11,120
+right one for your specific needs
+
+731
+00:23:11,120 --> 00:23:13,360
+balancing performance cost privacy and
+
+732
+00:23:13,360 --> 00:23:15,279
+control now let's dive into what might
+
+733
+00:23:15,279 --> 00:23:17,360
+be the most accessible yet surprisingly
+
+734
+00:23:17,360 --> 00:23:19,760
+nuanced aspect of AI engineering prompt
+
+735
+00:23:19,760 --> 00:23:22,120
+engineering if you've ever used chat GPT
+
+736
+00:23:22,120 --> 00:23:23,960
+you've already done some form of prompt
+
+737
+00:23:23,960 --> 00:23:25,840
+engineering but there's much more to it
+
+738
+00:23:25,840 --> 00:23:27,360
+than just typing questions prompt
+
+739
+00:23:27,360 --> 00:23:28,919
+engineering refers to the process of
+
+740
+00:23:28,919 --> 00:23:30,600
+crafting instructions that guide a model
+
+741
+00:23:30,600 --> 00:23:32,720
+to generate your desired outcome it's
+
+742
+00:23:32,720 --> 00:23:34,520
+the easiest and most common model
+
+743
+00:23:34,520 --> 00:23:36,400
+adaptation technique because unlike fine
+
+744
+00:23:36,400 --> 00:23:38,360
+tuning it doesn't change the model's
+
+745
+00:23:38,360 --> 00:23:39,919
+weights you're just telling the model
+
+746
+00:23:39,919 --> 00:23:41,480
+what you want it to do while it's the
+
+747
+00:23:41,480 --> 00:23:43,080
+most accessible entry point to AI
+
+748
+00:23:43,080 --> 00:23:44,720
+engineering don't be fooled into
+
+749
+00:23:44,720 --> 00:23:46,679
+thinking that it's simplistic effective
+
+750
+00:23:46,679 --> 00:23:48,440
+prompt engineering requires the same
+
+751
+00:23:48,440 --> 00:23:50,039
+experimental rigor as any machine
+
+752
+00:23:50,039 --> 00:23:52,279
+learning task you should extract maximum
+
+753
+00:23:52,279 --> 00:23:54,000
+value from prompting before moving to
+
+754
+00:23:54,000 --> 00:23:55,480
+more resource intensive techniques like
+
+755
+00:23:55,480 --> 00:23:57,320
+fine-tuning that said understanding
+
+756
+00:23:57,320 --> 00:23:58,919
+prompt engineering alone isn't enough
+
+757
+00:23:58,919 --> 00:24:00,720
+for production ready systems you'll
+
+758
+00:24:00,720 --> 00:24:02,240
+still need knowledge of Statistics
+
+759
+00:24:02,240 --> 00:24:03,919
+engineering and classical ml for
+
+760
+00:24:03,919 --> 00:24:05,799
+experiment tracking evaluation and data
+
+761
+00:24:05,799 --> 00:24:07,880
+set curation prompts typically consist
+
+762
+00:24:07,880 --> 00:24:10,440
+of one or more of these components first
+
+763
+00:24:10,440 --> 00:24:12,640
+the task description this includes the
+
+764
+00:24:12,640 --> 00:24:15,080
+model's role and expected output format
+
+765
+00:24:15,080 --> 00:24:17,039
+for example you are a helpful medical
+
+766
+00:24:17,039 --> 00:24:18,880
+assistant analyze the following symptoms
+
+767
+00:24:18,880 --> 00:24:20,720
+and suggest possible conditions listing
+
+768
+00:24:20,720 --> 00:24:22,840
+them in order of likelihood next
+
+769
+00:24:22,840 --> 00:24:24,960
+examples these show the model how to
+
+770
+00:24:24,960 --> 00:24:26,720
+perform the task for instance if you
+
+771
+00:24:26,720 --> 00:24:28,760
+want a model to classify text as toxic
+
+772
+00:24:28,760 --> 00:24:30,600
+or non-toxic you might include examples
+
+773
+00:24:30,600 --> 00:24:33,120
+of each third the concrete task this is
+
+774
+00:24:33,120 --> 00:24:34,720
+the specific job you want the model to
+
+775
+00:24:34,720 --> 00:24:36,120
+do like answering a question or
+
+776
+00:24:36,120 --> 00:24:37,679
+summarizing a book how much prompt
+
+777
+00:24:37,679 --> 00:24:38,960
+engineering you need depends on the
+
+778
+00:24:38,960 --> 00:24:40,440
+model's robustness to prompt
+
+779
+00:24:40,440 --> 00:24:42,399
+perturbation a robust model shouldn't
+
+780
+00:24:42,399 --> 00:24:43,960
+produce dramatically different outputs
+
+781
+00:24:43,960 --> 00:24:45,919
+if you write the number five versus
+
+782
+00:24:45,919 --> 00:24:48,640
+write it out FIV this robustness is
+
+783
+00:24:48,640 --> 00:24:50,000
+strongly correlated with a model's
+
+784
+00:24:50,000 --> 00:24:51,679
+overall capability it's also worth
+
+785
+00:24:51,679 --> 00:24:52,880
+noting that different models have
+
+786
+00:24:52,880 --> 00:24:54,559
+different preferred prompt structures
+
+787
+00:24:54,559 --> 00:24:56,640
+for example GPT 4 typically performs
+
+788
+00:24:56,640 --> 00:24:58,039
+better when the task description is at
+
+789
+00:24:58,039 --> 00:24:59,840
+the beginning of the prompt while llama
+
+790
+00:24:59,840 --> 00:25:01,480
+3 does better when the task appears at
+
+791
+00:25:01,480 --> 00:25:03,480
+the end teaching models what to do via
+
+792
+00:25:03,480 --> 00:25:05,880
+prompts is known as in context learning
+
+793
+00:25:05,880 --> 00:25:07,679
+each example in your prompt is called a
+
+794
+00:25:07,679 --> 00:25:10,039
+shot so we get the terms few shot zero
+
+795
+00:25:10,039 --> 00:25:12,039
+shot and one shot learning how many
+
+796
+00:25:12,039 --> 00:25:13,559
+examples you need depends on both the
+
+797
+00:25:13,559 --> 00:25:15,159
+model and your application so
+
+798
+00:25:15,159 --> 00:25:17,120
+experimentation is necessary the number
+
+799
+00:25:17,120 --> 00:25:18,880
+of examples you can include is limited
+
+800
+00:25:18,880 --> 00:25:20,960
+by the model's context length and for
+
+801
+00:25:20,960 --> 00:25:23,679
+API models your cost constraints many
+
+802
+00:25:23,679 --> 00:25:25,640
+modern models distinguish between system
+
+803
+00:25:25,640 --> 00:25:27,600
+and user prompts the system prompt
+
+804
+00:25:27,600 --> 00:25:29,279
+contains the Tas task description
+
+805
+00:25:29,279 --> 00:25:30,960
+telling the model what role to play its
+
+806
+00:25:30,960 --> 00:25:33,000
+goals and constraints the user prompt
+
+807
+00:25:33,000 --> 00:25:35,200
+contains the specific task or query
+
+808
+00:25:35,200 --> 00:25:37,240
+almost all applications like trpt have
+
+809
+00:25:37,240 --> 00:25:38,919
+system prompts usually created by the
+
+810
+00:25:38,919 --> 00:25:40,600
+application developers rather than end
+
+811
+00:25:40,600 --> 00:25:42,600
+users these system and user prompts are
+
+812
+00:25:42,600 --> 00:25:44,279
+combined using a template that can vary
+
+813
+00:25:44,279 --> 00:25:46,200
+between models and versions if you use
+
+814
+00:25:46,200 --> 00:25:47,919
+the wrong template you might experience
+
+815
+00:25:47,919 --> 00:25:50,120
+unexpected performance issues even small
+
+816
+00:25:50,120 --> 00:25:51,679
+mistakes like an extra new line can
+
+817
+00:25:51,679 --> 00:25:53,799
+cause problems when constructing inputs
+
+818
+00:25:53,799 --> 00:25:55,240
+make sure to follow the model's chat
+
+819
+00:25:55,240 --> 00:25:57,440
+template exactly this is especially
+
+820
+00:25:57,440 --> 00:25:58,720
+important if you're using using third
+
+821
+00:25:58,720 --> 00:26:00,840
+party tools to construct prompts as
+
+822
+00:26:00,840 --> 00:26:03,039
+template mismatches often lead to silent
+
+823
+00:26:03,039 --> 00:26:05,240
+failures models typically understand
+
+824
+00:26:05,240 --> 00:26:06,640
+instructions better when they appear at
+
+825
+00:26:06,640 --> 00:26:08,320
+the beginning or end of The Prompt
+
+826
+00:26:08,320 --> 00:26:09,880
+rather than buried in the middle let's
+
+827
+00:26:09,880 --> 00:26:11,240
+go through some key strategies for
+
+828
+00:26:11,240 --> 00:26:13,520
+Effective prompt engineering first write
+
+829
+00:26:13,520 --> 00:26:15,840
+clear and explicit instructions if you
+
+830
+00:26:15,840 --> 00:26:17,600
+want a model to score an essay explain
+
+831
+00:26:17,600 --> 00:26:19,559
+the scoring system you want it to use
+
+832
+00:26:19,559 --> 00:26:21,360
+should it allow fractional scores what
+
+833
+00:26:21,360 --> 00:26:22,720
+should it do if it can't determine an
+
+834
+00:26:22,720 --> 00:26:25,440
+answer be specific to reduce ambiguity
+
+835
+00:26:25,440 --> 00:26:27,679
+second ask the model to adopt a Persona
+
+836
+00:26:27,679 --> 00:26:29,120
+asking a model to respond as a
+
+837
+00:26:29,120 --> 00:26:30,720
+particular character or expert can
+
+838
+00:26:30,720 --> 00:26:32,360
+significantly change its output style
+
+839
+00:26:32,360 --> 00:26:35,080
+and focus for example respond as an
+
+840
+00:26:35,080 --> 00:26:37,520
+experienced pediatrician or answer as if
+
+841
+00:26:37,520 --> 00:26:39,159
+you were explaining it to a 10-year-old
+
+842
+00:26:39,159 --> 00:26:41,600
+third provide examples examples can
+
+843
+00:26:41,600 --> 00:26:43,399
+dramatically shift a model's response
+
+844
+00:26:43,399 --> 00:26:45,760
+style for instance asking will Santa
+
+845
+00:26:45,760 --> 00:26:48,000
+bring me presents without examples might
+
+846
+00:26:48,000 --> 00:26:50,080
+get a straight no Santa is fictional
+
+847
+00:26:50,080 --> 00:26:52,039
+response but if you provide an example
+
+848
+00:26:52,039 --> 00:26:53,840
+of a Whimsical answer about the Tooth
+
+849
+00:26:53,840 --> 00:26:55,480
+Fairy the model is more likely to play
+
+850
+00:26:55,480 --> 00:26:58,600
+along four specify the output format
+
+851
+00:26:58,600 --> 00:27:00,600
+tell the model exactly how you want the
+
+852
+00:27:00,600 --> 00:27:02,559
+response structured this might mean
+
+853
+00:27:02,559 --> 00:27:04,919
+requesting things like no preambles so
+
+854
+00:27:04,919 --> 00:27:06,480
+none of this based on the content of
+
+855
+00:27:06,480 --> 00:27:08,360
+this essay I'd give it a score of dot
+
+856
+00:27:08,360 --> 00:27:10,320
+dot dot you can also ask for specific
+
+857
+00:27:10,320 --> 00:27:12,679
+formats like Json or markdown and
+
+858
+00:27:12,679 --> 00:27:15,120
+particular sections or headings five
+
+859
+00:27:15,120 --> 00:27:17,279
+break complex tasks into simpler
+
+860
+00:27:17,279 --> 00:27:19,159
+subtasks this not only improves
+
+861
+00:27:19,159 --> 00:27:20,760
+performance but also makes monitoring
+
+862
+00:27:20,760 --> 00:27:23,000
+debugging and parallelization easier
+
+863
+00:27:23,000 --> 00:27:24,399
+however it can increase the latency
+
+864
+00:27:24,399 --> 00:27:26,120
+perceived by users if they don't see the
+
+865
+00:27:26,120 --> 00:27:28,159
+intermediate outputs you can also use
+
+866
+00:27:28,159 --> 00:27:29,640
+cheaper models for simpler steps to
+
+867
+00:27:29,640 --> 00:27:32,279
+reduce cost six give the model time to
+
+868
+00:27:32,279 --> 00:27:34,240
+think several techniques can improve
+
+869
+00:27:34,240 --> 00:27:35,799
+model reasoning Chain of Thought
+
+870
+00:27:35,799 --> 00:27:37,960
+prompting so think this through step by
+
+871
+00:27:37,960 --> 00:27:40,159
+step process instructions so something
+
+872
+00:27:40,159 --> 00:27:42,880
+like first analyze the key themes second
+
+873
+00:27:42,880 --> 00:27:45,120
+identify the author's perspective and so
+
+874
+00:27:45,120 --> 00:27:47,760
+on next self-critique ask the model to
+
+875
+00:27:47,760 --> 00:27:49,320
+check its own work these approaches
+
+876
+00:27:49,320 --> 00:27:50,919
+generally improve quality but increase
+
+877
+00:27:50,919 --> 00:27:53,600
+latency and token usage seven iterate
+
+878
+00:27:53,600 --> 00:27:56,080
+systematically this is so important
+
+879
+00:27:56,080 --> 00:27:57,559
+different techniques work better for
+
+880
+00:27:57,559 --> 00:27:59,679
+different models so experimentation is
+
+881
+00:27:59,679 --> 00:28:01,760
+crucial always version your prompts and
+
+882
+00:28:01,760 --> 00:28:03,360
+use an experiment tracking tool with
+
+883
+00:28:03,360 --> 00:28:05,840
+standardized evaluation metrics and data
+
+884
+00:28:05,840 --> 00:28:08,440
+also separate prompts from code store
+
+885
+00:28:08,440 --> 00:28:10,240
+them in configuration files rather than
+
+886
+00:28:10,240 --> 00:28:11,840
+hardcoding them this will make it way
+
+887
+00:28:11,840 --> 00:28:13,720
+easier to update various tools aim to
+
+888
+00:28:13,720 --> 00:28:15,399
+automate The Prompt engineering workflow
+
+889
+00:28:15,399 --> 00:28:17,919
+including open prompt and dspi these
+
+890
+00:28:17,919 --> 00:28:19,799
+tools let you specify input and output
+
+891
+00:28:19,799 --> 00:28:21,480
+formats evaluation metrics and
+
+892
+00:28:21,480 --> 00:28:23,679
+evaluation data then essentially they
+
+893
+00:28:23,679 --> 00:28:25,559
+perform automl to find the optimal
+
+894
+00:28:25,559 --> 00:28:27,480
+prompts however these tools can be
+
+895
+00:28:27,480 --> 00:28:29,600
+expensive if if they make many API calls
+
+896
+00:28:29,600 --> 00:28:31,159
+under the hood they also might produce
+
+897
+00:28:31,159 --> 00:28:32,880
+prompts with typos or other issues and
+
+898
+00:28:32,880 --> 00:28:34,440
+they may not keep up with changing model
+
+899
+00:28:34,440 --> 00:28:36,480
+requirements for these reasons it's best
+
+900
+00:28:36,480 --> 00:28:38,000
+to start with manual prompt engineering
+
+901
+00:28:38,000 --> 00:28:39,760
+before moving to automated tools you can
+
+902
+00:28:39,760 --> 00:28:41,480
+also use AI models themselves to write
+
+903
+00:28:41,480 --> 00:28:43,480
+and refine prompts once your application
+
+904
+00:28:43,480 --> 00:28:45,279
+is available to users it may face
+
+905
+00:28:45,279 --> 00:28:46,840
+attacks from malicious actors trying to
+
+906
+00:28:46,840 --> 00:28:48,640
+exploit it three main types of prompt
+
+907
+00:28:48,640 --> 00:28:50,559
+attacks include prompt extraction
+
+908
+00:28:50,559 --> 00:28:52,360
+attacks where attackers might try to
+
+909
+00:28:52,360 --> 00:28:53,880
+extract your system prompt to either
+
+910
+00:28:53,880 --> 00:28:56,039
+replicate or exploit your application
+
+911
+00:28:56,039 --> 00:28:58,200
+jailbreaking and prompt injection the
+
+912
+00:28:58,200 --> 00:28:59,760
+attacks attempt to subvert the model's
+
+913
+00:28:59,760 --> 00:29:01,559
+safety features or get it to perform
+
+914
+00:29:01,559 --> 00:29:03,640
+unauthorized actions like providing
+
+915
+00:29:03,640 --> 00:29:05,360
+instructions for harmful activities or
+
+916
+00:29:05,360 --> 00:29:07,240
+executing dangerous code and third
+
+917
+00:29:07,240 --> 00:29:09,080
+information extraction these attacks try
+
+918
+00:29:09,080 --> 00:29:10,679
+to get the model to reveal sensitive
+
+919
+00:29:10,679 --> 00:29:12,360
+information from its training data or
+
+920
+00:29:12,360 --> 00:29:14,480
+context to defend against these attacks
+
+921
+00:29:14,480 --> 00:29:16,480
+consider the following strategies use
+
+922
+00:29:16,480 --> 00:29:18,240
+benchmarks to evaluate safety against
+
+923
+00:29:18,240 --> 00:29:20,600
+adversarial attacks conduct security red
+
+924
+00:29:20,600 --> 00:29:22,799
+teaming to proactively find weaknesses
+
+925
+00:29:22,799 --> 00:29:24,399
+be explicit in your prompts about what
+
+926
+00:29:24,399 --> 00:29:26,240
+information the model should not return
+
+927
+00:29:26,240 --> 00:29:28,120
+repeat the system prompt before and
+
+928
+00:29:28,120 --> 00:29:29,960
+after user inputs to remind the model of
+
+929
+00:29:29,960 --> 00:29:31,880
+its constraints Design Systems with
+
+930
+00:29:31,880 --> 00:29:33,679
+safety boundaries like running generated
+
+931
+00:29:33,679 --> 00:29:36,080
+code only in isolated environments
+
+932
+00:29:36,080 --> 00:29:37,840
+require human approval for potentially
+
+933
+00:29:37,840 --> 00:29:40,000
+impactful actions define out of scope
+
+934
+00:29:40,000 --> 00:29:42,120
+topics for your application use anomaly
+
+935
+00:29:42,120 --> 00:29:44,159
+detection to identify unusual prompts
+
+936
+00:29:44,159 --> 00:29:46,320
+and Implement guardrails on both inputs
+
+937
+00:29:46,320 --> 00:29:48,440
+and outputs when evaluating your system
+
+938
+00:29:48,440 --> 00:29:50,760
+security track both the violation rate
+
+939
+00:29:50,760 --> 00:29:53,039
+so how often attack succeed and the
+
+940
+00:29:53,039 --> 00:29:55,120
+false refusal rate how often the model
+
+941
+00:29:55,120 --> 00:29:57,519
+incorrectly refuses legitimate requests
+
+942
+00:29:57,519 --> 00:29:59,360
+you need to balance these metrics
+
+943
+00:29:59,360 --> 00:30:00,960
+perfect security with too many false
+
+944
+00:30:00,960 --> 00:30:02,559
+refusals creates a really frustrating
+
+945
+00:30:02,559 --> 00:30:04,720
+user experience by approaching prompt
+
+946
+00:30:04,720 --> 00:30:06,240
+engineering with this combination of
+
+947
+00:30:06,240 --> 00:30:08,440
+creativity and riger you can extract
+
+948
+00:30:08,440 --> 00:30:10,000
+remarkable performance from Foundation
+
+949
+00:30:10,000 --> 00:30:11,600
+models without the complexity and
+
+950
+00:30:11,600 --> 00:30:13,559
+expense of fine-tuning remember that
+
+951
+00:30:13,559 --> 00:30:15,240
+small changes in your prompts can lead
+
+952
+00:30:15,240 --> 00:30:17,000
+to significant improvements in output
+
+953
+00:30:17,000 --> 00:30:19,320
+quality so experiment widely and measure
+
+954
+00:30:19,320 --> 00:30:21,200
+carefully now that we've covered prompt
+
+955
+00:30:21,200 --> 00:30:22,679
+engineering let's explore how to give
+
+956
+00:30:22,679 --> 00:30:24,559
+Foundation models access to information
+
+957
+00:30:24,559 --> 00:30:26,000
+beyond what they were trained on to
+
+958
+00:30:26,000 --> 00:30:28,039
+solve a task effectively a model needs
+
+959
+00:30:28,039 --> 00:30:30,000
+two things instructions on how to
+
+960
+00:30:30,000 --> 00:30:31,799
+perform the task and the necessary
+
+961
+00:30:31,799 --> 00:30:33,799
+information to complete it two dominant
+
+962
+00:30:33,799 --> 00:30:35,200
+patterns have emerged for providing
+
+963
+00:30:35,200 --> 00:30:36,720
+models with the information they need
+
+964
+00:30:36,720 --> 00:30:38,919
+retrieval augmented generation or rag
+
+965
+00:30:38,919 --> 00:30:40,760
+and the agentic pattern rag allows
+
+966
+00:30:40,760 --> 00:30:42,679
+models to retrieve relevant information
+
+967
+00:30:42,679 --> 00:30:44,600
+from external data sources while the
+
+968
+00:30:44,600 --> 00:30:46,480
+agentic pattern enables models to use
+
+969
+00:30:46,480 --> 00:30:48,880
+tools like web search and apis to gather
+
+970
+00:30:48,880 --> 00:30:50,799
+information actively while rag is
+
+971
+00:30:50,799 --> 00:30:53,000
+primarily used for context construction
+
+972
+00:30:53,000 --> 00:30:54,840
+the agentic pattern can do much more
+
+973
+00:30:54,840 --> 00:30:56,919
+let's start with rag first so what is
+
+974
+00:30:56,919 --> 00:30:59,279
+rag retrieval augmented generation is a
+
+975
+00:30:59,279 --> 00:31:00,840
+technique that enhances a model's
+
+976
+00:31:00,840 --> 00:31:02,840
+generation capabilities by retrieving
+
+977
+00:31:02,840 --> 00:31:04,559
+relevant information from external
+
+978
+00:31:04,559 --> 00:31:06,679
+memory sources these sources could be an
+
+979
+00:31:06,679 --> 00:31:09,039
+internal database a user's previous chat
+
+980
+00:31:09,039 --> 00:31:10,679
+sessions or even the internet you can
+
+981
+00:31:10,679 --> 00:31:12,519
+think of rag as a technique to construct
+
+982
+00:31:12,519 --> 00:31:14,320
+context specific to each query
+
+983
+00:31:14,320 --> 00:31:15,919
+connecting the model with information it
+
+984
+00:31:15,919 --> 00:31:17,159
+wasn't trained on or might have
+
+985
+00:31:17,159 --> 00:31:19,279
+forgotten a rag system consists of two
+
+986
+00:31:19,279 --> 00:31:21,360
+main components a retriever that fetches
+
+987
+00:31:21,360 --> 00:31:23,039
+the information from the external memory
+
+988
+00:31:23,039 --> 00:31:25,120
+source and a generator the foundation
+
+989
+00:31:25,120 --> 00:31:27,039
+model that produces a response based on
+
+990
+00:31:27,039 --> 00:31:29,080
+the retrieved information in today's rag
+
+991
+00:31:29,080 --> 00:31:30,559
+systems these components are often
+
+992
+00:31:30,559 --> 00:31:32,559
+trained separately with many teams using
+
+993
+00:31:32,559 --> 00:31:34,720
+off-the-shelf Retriever and models
+
+994
+00:31:34,720 --> 00:31:36,279
+however fine tuning the entire rag
+
+995
+00:31:36,279 --> 00:31:38,159
+system from end to end can significantly
+
+996
+00:31:38,159 --> 00:31:40,279
+improve performance the success of a rag
+
+997
+00:31:40,279 --> 00:31:42,320
+system heavily depends on its retriever
+
+998
+00:31:42,320 --> 00:31:44,279
+a retriever performs two main functions
+
+999
+00:31:44,279 --> 00:31:46,639
+indexing and querying indexing involves
+
+1000
+00:31:46,639 --> 00:31:48,200
+processing data so that it can quickly
+
+1001
+00:31:48,200 --> 00:31:50,000
+be retrieved later this is the
+
+1002
+00:31:50,000 --> 00:31:51,480
+preparatory step where you organize your
+
+1003
+00:31:51,480 --> 00:31:53,399
+knowledge base querying is the process
+
+1004
+00:31:53,399 --> 00:31:55,000
+of sending a search query to retrieve
+
+1005
+00:31:55,000 --> 00:31:57,120
+data relevant to it how you index your
+
+1006
+00:31:57,120 --> 00:31:58,679
+data determines how you retrieve it
+
+1007
+00:31:58,679 --> 00:32:00,120
+later let's walk through a simple
+
+1008
+00:32:00,120 --> 00:32:01,960
+example imagine your external memory as
+
+1009
+00:32:01,960 --> 00:32:03,679
+a database of documents like contracts
+
+1010
+00:32:03,679 --> 00:32:05,440
+or meeting notes these documents can
+
+1011
+00:32:05,440 --> 00:32:07,320
+range from 10 tokens to a million tokens
+
+1012
+00:32:07,320 --> 00:32:09,240
+in length naively retrieving whole
+
+1013
+00:32:09,240 --> 00:32:10,639
+documents would make your context
+
+1014
+00:32:10,639 --> 00:32:12,480
+arbitrarily long potentially exceeding
+
+1015
+00:32:12,480 --> 00:32:14,720
+the model's context window to avoid this
+
+1016
+00:32:14,720 --> 00:32:16,760
+you typically split each document into
+
+1017
+00:32:16,760 --> 00:32:18,799
+smaller chunks which we'll discuss later
+
+1018
+00:32:18,799 --> 00:32:20,840
+for each user query your goal is to
+
+1019
+00:32:20,840 --> 00:32:22,679
+retrieve the data chunks most relevant
+
+1020
+00:32:22,679 --> 00:32:24,120
+to that query then with some
+
+1021
+00:32:24,120 --> 00:32:25,799
+postprocessing to join the retrieved
+
+1022
+00:32:25,799 --> 00:32:28,200
+chunks with the user's prompt you the
+
+1023
+00:32:28,200 --> 00:32:30,240
+final prompt that goes to the model many
+
+1024
+00:32:30,240 --> 00:32:31,720
+existing retrieval algorithms can be
+
+1025
+00:32:31,720 --> 00:32:34,039
+used for rag retrieval works by ranking
+
+1026
+00:32:34,039 --> 00:32:35,600
+documents based on their relevance to a
+
+1027
+00:32:35,600 --> 00:32:37,559
+given query and algorithms differ in how
+
+1028
+00:32:37,559 --> 00:32:39,600
+they compute these relevant scores first
+
+1029
+00:32:39,600 --> 00:32:41,519
+term-based retrieval this is also called
+
+1030
+00:32:41,519 --> 00:32:43,519
+lexical retrieval and this approach
+
+1031
+00:32:43,519 --> 00:32:45,320
+finds relevant documents based on
+
+1032
+00:32:45,320 --> 00:32:47,519
+keywords while this is straightforward
+
+1033
+00:32:47,519 --> 00:32:49,639
+it has several limitations so many
+
+1034
+00:32:49,639 --> 00:32:51,200
+documents might contain a term without
+
+1035
+00:32:51,200 --> 00:32:53,440
+truly being about it and queries can be
+
+1036
+00:32:53,440 --> 00:32:55,360
+long with many terms that aren't equally
+
+1037
+00:32:55,360 --> 00:32:57,919
+important so tfidf can help address this
+
+1038
+00:32:57,919 --> 00:33:00,320
+this also simple tokenization can miss
+
+1039
+00:33:00,320 --> 00:33:02,240
+semantic relationships term-based
+
+1040
+00:33:02,240 --> 00:33:03,919
+retrieval is generally faster than
+
+1041
+00:33:03,919 --> 00:33:05,519
+embedding based approaches during both
+
+1042
+00:33:05,519 --> 00:33:08,159
+indexing and querying it also works well
+
+1043
+00:33:08,159 --> 00:33:09,880
+out of the box with existing systems
+
+1044
+00:33:09,880 --> 00:33:11,679
+like elastic search embedding based
+
+1045
+00:33:11,679 --> 00:33:13,840
+retrieval is another option this
+
+1046
+00:33:13,840 --> 00:33:15,360
+approach computes relevance at the
+
+1047
+00:33:15,360 --> 00:33:17,760
+semantic level rather than a lexical one
+
+1048
+00:33:17,760 --> 00:33:19,639
+ranking documents based on how closely
+
+1049
+00:33:19,639 --> 00:33:21,480
+their meaning aligns with the query the
+
+1050
+00:33:21,480 --> 00:33:23,360
+process works like this convert your
+
+1051
+00:33:23,360 --> 00:33:24,880
+original data to embeddings using an
+
+1052
+00:33:24,880 --> 00:33:26,559
+embedding model store these embeddings
+
+1053
+00:33:26,559 --> 00:33:28,440
+in a vector database when a query comes
+
+1054
+00:33:28,440 --> 00:33:30,039
+in convert it to an embedding using the
+
+1055
+00:33:30,039 --> 00:33:32,440
+same model fetch the K data chunks whose
+
+1056
+00:33:32,440 --> 00:33:33,880
+embeddings are closest to the query
+
+1057
+00:33:33,880 --> 00:33:35,919
+embedding and return them Vector search
+
+1058
+00:33:35,919 --> 00:33:37,320
+is typically framed as a k nearest
+
+1059
+00:33:37,320 --> 00:33:38,880
+neighbor search problem this can be
+
+1060
+00:33:38,880 --> 00:33:40,600
+computationally expensive for large data
+
+1061
+00:33:40,600 --> 00:33:42,080
+sets so approximate nearest neighbors
+
+1062
+00:33:42,080 --> 00:33:43,960
+algorithms are often used instead in
+
+1063
+00:33:43,960 --> 00:33:45,639
+practice most developers won't Implement
+
+1064
+00:33:45,639 --> 00:33:47,279
+Vector search themselves but will use
+
+1065
+00:33:47,279 --> 00:33:48,960
+existing Vector databases these
+
+1066
+00:33:48,960 --> 00:33:50,919
+databases organize vectors into buckets
+
+1067
+00:33:50,919 --> 00:33:53,159
+trees or graphs using various fistic to
+
+1068
+00:33:53,159 --> 00:33:54,480
+increase the likelihood that similar
+
+1069
+00:33:54,480 --> 00:33:56,240
+vectors are stored close to each other
+
+1070
+00:33:56,240 --> 00:33:57,760
+embedding based retrieval can sign
+
+1071
+00:33:57,760 --> 00:33:59,240
+significantly outperform term-based
+
+1072
+00:33:59,240 --> 00:34:01,120
+retrieval over time especially if you
+
+1073
+00:34:01,120 --> 00:34:02,639
+fine-tune your embedding model and
+
+1074
+00:34:02,639 --> 00:34:05,240
+retriever but it has its downsides it
+
+1075
+00:34:05,240 --> 00:34:06,519
+can make it harder to search for
+
+1076
+00:34:06,519 --> 00:34:08,720
+specific names or error codes and
+
+1077
+00:34:08,720 --> 00:34:10,359
+generating embeddings can be expensive
+
+1078
+00:34:10,359 --> 00:34:12,200
+and introduce latency a production
+
+1079
+00:34:12,200 --> 00:34:13,879
+retrieval system typically combines
+
+1080
+00:34:13,879 --> 00:34:16,320
+several approaches for example a cheaper
+
+1081
+00:34:16,320 --> 00:34:17,960
+less precise retriever like turn-based
+
+1082
+00:34:17,960 --> 00:34:20,159
+search might first fetch candidates and
+
+1083
+00:34:20,159 --> 00:34:21,760
+then a more precise but expensive
+
+1084
+00:34:21,760 --> 00:34:23,639
+mechanism like KNN finds the best
+
+1085
+00:34:23,639 --> 00:34:25,720
+options among those candidates depending
+
+1086
+00:34:25,720 --> 00:34:27,280
+on your task certain tactics can
+
+1087
+00:34:27,280 --> 00:34:28,639
+increase the chance of retrieving
+
+1088
+00:34:28,639 --> 00:34:30,399
+relevant documents the simplest approach
+
+1089
+00:34:30,399 --> 00:34:32,159
+is to divide documents into chunks of
+
+1090
+00:34:32,159 --> 00:34:34,040
+equal length based on characters words
+
+1091
+00:34:34,040 --> 00:34:35,919
+sentences or paragraphs overlapping
+
+1092
+00:34:35,919 --> 00:34:37,240
+chunks can ensure that important
+
+1093
+00:34:37,240 --> 00:34:39,000
+boundary information is included in at
+
+1094
+00:34:39,000 --> 00:34:41,000
+least one chunk smaller chunk sizes
+
+1095
+00:34:41,000 --> 00:34:42,919
+allow for more diverse information since
+
+1096
+00:34:42,919 --> 00:34:44,560
+you can fit more chunks into the model's
+
+1097
+00:34:44,560 --> 00:34:46,359
+context but this can also result in the
+
+1098
+00:34:46,359 --> 00:34:48,320
+loss of important context smaller chunks
+
+1099
+00:34:48,320 --> 00:34:50,240
+also increase computational overhead
+
+1100
+00:34:50,240 --> 00:34:52,440
+especially for embedding based retrieval
+
+1101
+00:34:52,440 --> 00:34:54,520
+there's no Universal best chunk size or
+
+1102
+00:34:54,520 --> 00:34:56,240
+overlap percentage you just need to
+
+1103
+00:34:56,240 --> 00:34:57,920
+experiment based on your specific data
+
+1104
+00:34:57,920 --> 00:34:59,960
+and task the initial document rankings
+
+1105
+00:34:59,960 --> 00:35:01,359
+generated by the retriever can be
+
+1106
+00:35:01,359 --> 00:35:03,440
+further refined to be more accurate this
+
+1107
+00:35:03,440 --> 00:35:04,800
+is especially useful when you need to
+
+1108
+00:35:04,800 --> 00:35:06,280
+reduce the number of retrieve documents
+
+1109
+00:35:06,280 --> 00:35:08,240
+due to context window limitations
+
+1110
+00:35:08,240 --> 00:35:10,000
+documents could be reranked based on
+
+1111
+00:35:10,000 --> 00:35:12,000
+various factors such as recency so maybe
+
+1112
+00:35:12,000 --> 00:35:14,079
+you give more weight to newer data or
+
+1113
+00:35:14,079 --> 00:35:16,720
+additional relevant signals next let's
+
+1114
+00:35:16,720 --> 00:35:19,640
+talk about query rewriting also known as
+
+1115
+00:35:19,640 --> 00:35:22,160
+query reformulation normalization or
+
+1116
+00:35:22,160 --> 00:35:24,160
+expansion this technique involves
+
+1117
+00:35:24,160 --> 00:35:26,320
+rewriting queries to include necessary
+
+1118
+00:35:26,320 --> 00:35:28,960
+context for example if a user asks
+
+1119
+00:35:28,960 --> 00:35:31,440
+what's its population after previously
+
+1120
+00:35:31,440 --> 00:35:33,400
+asking about Paris the query might be
+
+1121
+00:35:33,400 --> 00:35:35,440
+expanded to what's the population of
+
+1122
+00:35:35,440 --> 00:35:38,119
+Paris each chunk can be augmented with
+
+1123
+00:35:38,119 --> 00:35:40,040
+relevant context to make it easier to
+
+1124
+00:35:40,040 --> 00:35:41,960
+retrieve this might include metadata
+
+1125
+00:35:41,960 --> 00:35:44,400
+like tags and keywords or for e-commerce
+
+1126
+00:35:44,400 --> 00:35:45,880
+products it could be information like
+
+1127
+00:35:45,880 --> 00:35:48,079
+descriptions and reviews you can also
+
+1128
+00:35:48,079 --> 00:35:49,599
+augment chunks with context from the
+
+1129
+00:35:49,599 --> 00:35:51,240
+full document to help them retain more
+
+1130
+00:35:51,240 --> 00:35:53,079
+of the original meaning for example
+
+1131
+00:35:53,079 --> 00:35:54,960
+maybe a summary of the entire document
+
+1132
+00:35:54,960 --> 00:35:56,880
+when choosing a retrieval solution
+
+1133
+00:35:56,880 --> 00:35:58,839
+consider first first what retrieval
+
+1134
+00:35:58,839 --> 00:36:00,599
+mechanisms it supports term-based
+
+1135
+00:36:00,599 --> 00:36:03,359
+embedding based and or hybrid for Vector
+
+1136
+00:36:03,359 --> 00:36:05,359
+databases what embedding models and
+
+1137
+00:36:05,359 --> 00:36:07,520
+Vector search algorithms are supported
+
+1138
+00:36:07,520 --> 00:36:09,640
+also consider scalability both for data
+
+1139
+00:36:09,640 --> 00:36:11,760
+storage and query traffic you'll need to
+
+1140
+00:36:11,760 --> 00:36:13,640
+think about indexing speed and batch
+
+1141
+00:36:13,640 --> 00:36:16,119
+processing capabilities query latency
+
+1142
+00:36:16,119 --> 00:36:17,760
+pricing structure and compliance
+
+1143
+00:36:17,760 --> 00:36:19,400
+requirements as well it's also important
+
+1144
+00:36:19,400 --> 00:36:21,160
+to note that rag isn't limited to just
+
+1145
+00:36:21,160 --> 00:36:23,480
+text it can also be used with multimodal
+
+1146
+00:36:23,480 --> 00:36:25,920
+and tabular data for instance if a user
+
+1147
+00:36:25,920 --> 00:36:27,599
+asks what's the color of the house in
+
+1148
+00:36:27,599 --> 00:36:29,800
+the Pixar movie up a multimodal rag
+
+1149
+00:36:29,800 --> 00:36:31,400
+system might first retrieve an image of
+
+1150
+00:36:31,400 --> 00:36:32,920
+the house to help the model answer
+
+1151
+00:36:32,920 --> 00:36:34,839
+similarly rag can work with tabular data
+
+1152
+00:36:34,839 --> 00:36:37,079
+using text to SQL conversations the
+
+1153
+00:36:37,079 --> 00:36:38,960
+system can execute a query on a database
+
+1154
+00:36:38,960 --> 00:36:40,480
+and then generate a response based on
+
+1155
+00:36:40,480 --> 00:36:42,760
+the results for complex database schemas
+
+1156
+00:36:42,760 --> 00:36:44,240
+you might need an intermediate step to
+
+1157
+00:36:44,240 --> 00:36:45,680
+predict which table to use for each
+
+1158
+00:36:45,680 --> 00:36:47,240
+query especially if there are too many
+
+1159
+00:36:47,240 --> 00:36:48,640
+tables to fit all the schemas in the
+
+1160
+00:36:48,640 --> 00:36:50,560
+context window in the next part we'll
+
+1161
+00:36:50,560 --> 00:36:52,480
+explore the agentic pattern which goes
+
+1162
+00:36:52,480 --> 00:36:54,240
+beyond passive retrieval to actively
+
+1163
+00:36:54,240 --> 00:36:56,200
+interact with external tools and apis
+
+1164
+00:36:56,200 --> 00:36:57,960
+the agentic pattern is a more active
+
+1165
+00:36:57,960 --> 00:37:00,240
+approach to extending AI capabilities
+
+1166
+00:37:00,240 --> 00:37:02,079
+this is a rapidly evolving field so
+
+1167
+00:37:02,079 --> 00:37:03,800
+consider this section more experimental
+
+1168
+00:37:03,800 --> 00:37:05,319
+than the others we've covered at its
+
+1169
+00:37:05,319 --> 00:37:07,520
+broadest definition an agent is anything
+
+1170
+00:37:07,520 --> 00:37:09,040
+that can perceive its environment and
+
+1171
+00:37:09,040 --> 00:37:11,119
+act upon it for AI systems this means
+
+1172
+00:37:11,119 --> 00:37:13,440
+that a model can observe its environment
+
+1173
+00:37:13,440 --> 00:37:14,720
+make decisions based on those
+
+1174
+00:37:14,720 --> 00:37:16,800
+observations take actions that affect
+
+1175
+00:37:16,800 --> 00:37:18,240
+the environment and learn from the
+
+1176
+00:37:18,240 --> 00:37:19,880
+outcomes of those actions the
+
+1177
+00:37:19,880 --> 00:37:22,200
+environment is defined by the use case
+
+1178
+00:37:22,200 --> 00:37:24,079
+for a game playing Agent the game is the
+
+1179
+00:37:24,079 --> 00:37:25,960
+environment for a web scraping agent the
+
+1180
+00:37:25,960 --> 00:37:27,680
+internet is the environment what makes
+
+1181
+00:37:27,680 --> 00:37:29,440
+agents powerful is the set of tools they
+
+1182
+00:37:29,440 --> 00:37:31,720
+have access to for example chat GPT is
+
+1183
+00:37:31,720 --> 00:37:33,520
+an agent that can search the web execute
+
+1184
+00:37:33,520 --> 00:37:35,880
+python code and generate images among
+
+1185
+00:37:35,880 --> 00:37:37,839
+other capabilities remember our rag
+
+1186
+00:37:37,839 --> 00:37:39,839
+example with tabular data that was
+
+1187
+00:37:39,839 --> 00:37:41,280
+actually a simple agent with three
+
+1188
+00:37:41,280 --> 00:37:43,760
+actions generating SQL queries executing
+
+1189
+00:37:43,760 --> 00:37:45,760
+those queries and producing a response
+
+1190
+00:37:45,760 --> 00:37:47,480
+let's see how this works in practice if
+
+1191
+00:37:47,480 --> 00:37:49,839
+a user asks project the sales revenue
+
+1192
+00:37:49,839 --> 00:37:52,520
+over the next 3 months the agent might
+
+1193
+00:37:52,520 --> 00:37:54,800
+first reason about how to accomplish the
+
+1194
+00:37:54,800 --> 00:37:57,000
+task then generate a SQL query to fetch
+
+1195
+00:37:57,000 --> 00:37:58,880
+historical sales data next it would
+
+1196
+00:37:58,880 --> 00:38:00,920
+execute that query against the database
+
+1197
+00:38:00,920 --> 00:38:02,640
+analyze if the retrieved information is
+
+1198
+00:38:02,640 --> 00:38:04,640
+sufficient possibly generate and execute
+
+1199
+00:38:04,640 --> 00:38:06,280
+additional queries and then create a
+
+1200
+00:38:06,280 --> 00:38:08,200
+projection based on the gathered data
+
+1201
+00:38:08,200 --> 00:38:09,720
+finally it would conclude that the task
+
+1202
+00:38:09,720 --> 00:38:11,440
+has been successfully completed compared
+
+1203
+00:38:11,440 --> 00:38:13,319
+to simpler AI applications agents
+
+1204
+00:38:13,319 --> 00:38:15,200
+require more powerful models because
+
+1205
+00:38:15,200 --> 00:38:16,680
+they often need to perform multiple
+
+1206
+00:38:16,680 --> 00:38:18,599
+steps to complete a task the overall
+
+1207
+00:38:18,599 --> 00:38:20,319
+success rate decreases with each step
+
+1208
+00:38:20,319 --> 00:38:22,200
+because of compounding errors and the
+
+1209
+00:38:22,200 --> 00:38:23,760
+stakes are higher since agents have
+
+1210
+00:38:23,760 --> 00:38:25,800
+access to potentially powerful tools
+
+1211
+00:38:25,800 --> 00:38:27,599
+speaking of tools agents can be equipped
+
+1212
+00:38:27,599 --> 00:38:29,200
+with various tools which fall into
+
+1213
+00:38:29,200 --> 00:38:31,200
+several categories first knowledge
+
+1214
+00:38:31,200 --> 00:38:33,440
+augmentation tools these could be things
+
+1215
+00:38:33,440 --> 00:38:35,920
+like text or image retrievers as in rag
+
+1216
+00:38:35,920 --> 00:38:38,400
+SQL executors for database access web
+
+1217
+00:38:38,400 --> 00:38:40,760
+search capabilities apis for accessing
+
+1218
+00:38:40,760 --> 00:38:43,359
+inventory systems email readers Etc and
+
+1219
+00:38:43,359 --> 00:38:44,960
+web browsers for navigating online
+
+1220
+00:38:44,960 --> 00:38:47,079
+content whether public or private next
+
+1221
+00:38:47,079 --> 00:38:49,040
+we have capability extension tools like
+
+1222
+00:38:49,040 --> 00:38:50,960
+calculators since AI models often
+
+1223
+00:38:50,960 --> 00:38:53,000
+struggle with complex math time zone or
+
+1224
+00:38:53,000 --> 00:38:55,640
+unit converters translation services and
+
+1225
+00:38:55,640 --> 00:38:57,720
+code interpreters we also have WR action
+
+1226
+00:38:57,720 --> 00:38:59,960
+tools so tools that enable the agent not
+
+1227
+00:38:59,960 --> 00:39:02,040
+just to read but also write to systems
+
+1228
+00:39:02,040 --> 00:39:04,079
+these can automate workflows but require
+
+1229
+00:39:04,079 --> 00:39:06,560
+strong security protocols complex tasks
+
+1230
+00:39:06,560 --> 00:39:08,240
+require planning and there are many
+
+1231
+00:39:08,240 --> 00:39:10,400
+possible ways to decompose a task not
+
+1232
+00:39:10,400 --> 00:39:12,160
+all approaches will be successful and
+
+1233
+00:39:12,160 --> 00:39:13,920
+not all will be efficient to help with
+
+1234
+00:39:13,920 --> 00:39:15,480
+debugging and to prevent cases where a
+
+1235
+00:39:15,480 --> 00:39:18,160
+model executes unnecessary API calls
+
+1236
+00:39:18,160 --> 00:39:19,720
+planning should be decoupled from
+
+1237
+00:39:19,720 --> 00:39:21,800
+execution the process typically works
+
+1238
+00:39:21,800 --> 00:39:23,960
+like this first ask the agent to
+
+1239
+00:39:23,960 --> 00:39:26,079
+generate a plan then validate the plan
+
+1240
+00:39:26,079 --> 00:39:28,560
+before execution and then only execute
+
+1241
+00:39:28,560 --> 00:39:30,680
+once validated plans can be validated
+
+1242
+00:39:30,680 --> 00:39:32,839
+using heris STS like removing plans with
+
+1243
+00:39:32,839 --> 00:39:35,200
+invalid actions or too many steps or by
+
+1244
+00:39:35,200 --> 00:39:37,720
+using another AI model as a judge you
+
+1245
+00:39:37,720 --> 00:39:39,280
+can even generate several plans in
+
+1246
+00:39:39,280 --> 00:39:41,079
+parallel and then ask an evaluator to
+
+1247
+00:39:41,079 --> 00:39:42,720
+pick the most promising one for
+
+1248
+00:39:42,720 --> 00:39:44,400
+particularly important or sensitive
+
+1249
+00:39:44,400 --> 00:39:46,079
+tasks you might want a human in the loop
+
+1250
+00:39:46,079 --> 00:39:48,160
+to review plans before execution while
+
+1251
+00:39:48,160 --> 00:39:50,000
+Foundation model agents use the model
+
+1252
+00:39:50,000 --> 00:39:51,800
+itself as the planner reinforcement
+
+1253
+00:39:51,800 --> 00:39:53,040
+learning agents are trained using
+
+1254
+00:39:53,040 --> 00:39:54,880
+reinforcement learning algorithms this
+
+1255
+00:39:54,880 --> 00:39:56,400
+approach uses more resources than
+
+1256
+00:39:56,400 --> 00:39:57,839
+Foundation models but could offer
+
+1257
+00:39:57,839 --> 00:39:59,599
+performance improvements in the future
+
+1258
+00:39:59,599 --> 00:40:01,160
+the simplest way to turn a model into a
+
+1259
+00:40:01,160 --> 00:40:02,599
+plan generator is through prompt
+
+1260
+00:40:02,599 --> 00:40:04,160
+engineering you tell the model what
+
+1261
+00:40:04,160 --> 00:40:05,839
+functionality it has available and the
+
+1262
+00:40:05,839 --> 00:40:07,520
+expected inputs and outputs for each
+
+1263
+00:40:07,520 --> 00:40:09,240
+tool you can improve your prompts by
+
+1264
+00:40:09,240 --> 00:40:10,960
+writing better system prompts with more
+
+1265
+00:40:10,960 --> 00:40:13,000
+examples providing clearer descriptions
+
+1266
+00:40:13,000 --> 00:40:14,640
+of tools and their parameters
+
+1267
+00:40:14,640 --> 00:40:16,079
+simplifying functions as much as
+
+1268
+00:40:16,079 --> 00:40:17,920
+possible using a stronger model or
+
+1269
+00:40:17,920 --> 00:40:19,480
+fine-tuning a model specifically for
+
+1270
+00:40:19,480 --> 00:40:21,839
+Plan Generation as a practical tip
+
+1271
+00:40:21,839 --> 00:40:23,720
+always ask the system to report what
+
+1272
+00:40:23,720 --> 00:40:25,319
+parameter values it uses for each
+
+1273
+00:40:25,319 --> 00:40:27,119
+function call this provides a sanity
+
+1274
+00:40:27,119 --> 00:40:28,720
+check check that can catch many issues
+
+1275
+00:40:28,720 --> 00:40:30,880
+before execution another useful approach
+
+1276
+00:40:30,880 --> 00:40:32,839
+is to generate plans in natural language
+
+1277
+00:40:32,839 --> 00:40:34,880
+first then translate them to the exact
+
+1278
+00:40:34,880 --> 00:40:36,760
+function calls in a second step this
+
+1279
+00:40:36,760 --> 00:40:38,839
+helps if function names change over time
+
+1280
+00:40:38,839 --> 00:40:40,839
+or if you find a model specifically for
+
+1281
+00:40:40,839 --> 00:40:42,839
+plan creation the translation can often
+
+1282
+00:40:42,839 --> 00:40:44,800
+be done by a smaller cheaper model
+
+1283
+00:40:44,800 --> 00:40:47,119
+agents can fail in various ways so it's
+
+1284
+00:40:47,119 --> 00:40:48,800
+important to have robust evaluation
+
+1285
+00:40:48,800 --> 00:40:50,280
+methods there are lots of different
+
+1286
+00:40:50,280 --> 00:40:51,640
+things that can go wrong so we could
+
+1287
+00:40:51,640 --> 00:40:53,720
+have planning failures like using
+
+1288
+00:40:53,720 --> 00:40:56,000
+invalid tools using valid tools but with
+
+1289
+00:40:56,000 --> 00:40:58,200
+invalid parameters using valid tools
+
+1290
+00:40:58,200 --> 00:41:00,040
+with incorrect parameter values or
+
+1291
+00:41:00,040 --> 00:41:01,760
+failing to achieve the goal or satisfy
+
+1292
+00:41:01,760 --> 00:41:03,520
+constraints to evaluate planning
+
+1293
+00:41:03,520 --> 00:41:05,480
+capability create a data set where each
+
+1294
+00:41:05,480 --> 00:41:07,520
+example is a tuple of task available
+
+1295
+00:41:07,520 --> 00:41:09,839
+tools and constraints for each task use
+
+1296
+00:41:09,839 --> 00:41:11,880
+the agent to generate multiple plans and
+
+1297
+00:41:11,880 --> 00:41:13,839
+compute metrics like the percentage of
+
+1298
+00:41:13,839 --> 00:41:15,720
+generated plans that are valid how many
+
+1299
+00:41:15,720 --> 00:41:17,640
+attempts it takes to get a valid plan
+
+1300
+00:41:17,640 --> 00:41:19,119
+percentage of tools called that are
+
+1301
+00:41:19,119 --> 00:41:21,160
+valid and how often invalid tools are
+
+1302
+00:41:21,160 --> 00:41:22,920
+called you could also have tool failures
+
+1303
+00:41:22,920 --> 00:41:24,480
+so that could include things like bad
+
+1304
+00:41:24,480 --> 00:41:26,359
+translation from high level plans to
+
+1305
+00:41:26,359 --> 00:41:27,760
+specific function name
+
+1306
+00:41:27,760 --> 00:41:30,079
+no access to the required tools or tools
+
+1307
+00:41:30,079 --> 00:41:31,960
+giving incorrect outputs like poorly
+
+1308
+00:41:31,960 --> 00:41:33,839
+generated SQL queries for this your
+
+1309
+00:41:33,839 --> 00:41:35,839
+efficiency metrics might be how many
+
+1310
+00:41:35,839 --> 00:41:37,599
+steps does the agent need on average to
+
+1311
+00:41:37,599 --> 00:41:39,319
+complete a task what's the cost to
+
+1312
+00:41:39,319 --> 00:41:41,160
+complete a task how long does each
+
+1313
+00:41:41,160 --> 00:41:42,720
+action typically take are there
+
+1314
+00:41:42,720 --> 00:41:44,920
+particularly slow or expensive actions
+
+1315
+00:41:44,920 --> 00:41:46,160
+and how does the agent compare to
+
+1316
+00:41:46,160 --> 00:41:47,960
+baselines which might be another agent
+
+1317
+00:41:47,960 --> 00:41:50,119
+or a human one of the key challenges for
+
+1318
+00:41:50,119 --> 00:41:51,839
+agents is remembering information over
+
+1319
+00:41:51,839 --> 00:41:53,880
+time a memory system allows a model to
+
+1320
+00:41:53,880 --> 00:41:56,040
+retain and utilize information across
+
+1321
+00:41:56,040 --> 00:41:58,359
+interactions a a models typically have
+
+1322
+00:41:58,359 --> 00:42:00,440
+three main memory mechanisms there's the
+
+1323
+00:42:00,440 --> 00:42:02,119
+internal knowledge embedded in the model
+
+1324
+00:42:02,119 --> 00:42:03,520
+itself through training there's the
+
+1325
+00:42:03,520 --> 00:42:04,880
+context window which is kind of your
+
+1326
+00:42:04,880 --> 00:42:07,160
+shortterm memory for immediate session
+
+1327
+00:42:07,160 --> 00:42:09,079
+specific information and finally
+
+1328
+00:42:09,079 --> 00:42:10,960
+external data sources like rag systems
+
+1329
+00:42:10,960 --> 00:42:12,079
+this is kind of like your long-term
+
+1330
+00:42:12,079 --> 00:42:14,079
+memory information that is essential to
+
+1331
+00:42:14,079 --> 00:42:16,079
+all tasks should be incorporated via
+
+1332
+00:42:16,079 --> 00:42:17,960
+training rarely needed information
+
+1333
+00:42:17,960 --> 00:42:19,839
+should reside in long-term memory while
+
+1334
+00:42:19,839 --> 00:42:21,559
+short-term memory is for immediate
+
+1335
+00:42:21,559 --> 00:42:23,800
+context specific information benefits of
+
+1336
+00:42:23,800 --> 00:42:25,680
+a well-designed memory management system
+
+1337
+00:42:25,680 --> 00:42:27,559
+include storing information longer than
+
+1338
+00:42:27,559 --> 00:42:29,680
+the context window allows persisting
+
+1339
+00:42:29,680 --> 00:42:31,480
+information between sessions making a
+
+1340
+00:42:31,480 --> 00:42:33,160
+model more consistent in its responses
+
+1341
+00:42:33,160 --> 00:42:35,200
+and actions by combining rag for
+
+1342
+00:42:35,200 --> 00:42:37,440
+information access tools for capability
+
+1343
+00:42:37,440 --> 00:42:40,240
+extension planning for complex tasks and
+
+1344
+00:42:40,240 --> 00:42:42,960
+memory systems for continuity agents can
+
+1345
+00:42:42,960 --> 00:42:44,760
+tackle increasingly sophisticated
+
+1346
+00:42:44,760 --> 00:42:46,559
+problems while this field is still
+
+1347
+00:42:46,559 --> 00:42:48,200
+evolving rapidly it represents one of
+
+1348
+00:42:48,200 --> 00:42:49,920
+the most promising Frontiers in AI
+
+1349
+00:42:49,920 --> 00:42:51,760
+engineering as with all powerful
+
+1350
+00:42:51,760 --> 00:42:53,480
+Technologies agent systems require
+
+1351
+00:42:53,480 --> 00:42:55,640
+careful consideration of safety security
+
+1352
+00:42:55,640 --> 00:42:57,520
+and ethical use the more capable able an
+
+1353
+00:42:57,520 --> 00:42:59,240
+agent becomes the more critical it is to
+
+1354
+00:42:59,240 --> 00:43:00,720
+ensure it operates within appropriate
+
+1355
+00:43:00,720 --> 00:43:02,640
+boundaries and with proper oversight now
+
+1356
+00:43:02,640 --> 00:43:04,599
+let's explore fine tuning the process of
+
+1357
+00:43:04,599 --> 00:43:06,680
+adapting a model to a specific task by
+
+1358
+00:43:06,680 --> 00:43:08,240
+further training it and adjusting its
+
+1359
+00:43:08,240 --> 00:43:10,040
+weights while prompt engineering and rag
+
+1360
+00:43:10,040 --> 00:43:11,960
+are relatively lightweight techniques
+
+1361
+00:43:11,960 --> 00:43:14,240
+fine-tuning offers deeper customization
+
+1362
+00:43:14,240 --> 00:43:15,920
+but requires more resources and
+
+1363
+00:43:15,920 --> 00:43:18,319
+expertise so when to fine-tune fine
+
+1364
+00:43:18,319 --> 00:43:20,000
+tuning can improve a model's performance
+
+1365
+00:43:20,000 --> 00:43:22,520
+in two ways first by enhancing domain
+
+1366
+00:43:22,520 --> 00:43:24,440
+specific capabilities like coding or
+
+1367
+00:43:24,440 --> 00:43:26,640
+answering medical questions and second
+
+1368
+00:43:26,640 --> 00:43:28,079
+improving instruction following
+
+1369
+00:43:28,079 --> 00:43:29,599
+abilities like adhering to specific
+
+1370
+00:43:29,599 --> 00:43:31,680
+output formats however fine tuning
+
+1371
+00:43:31,680 --> 00:43:33,640
+requires significant upfront investment
+
+1372
+00:43:33,640 --> 00:43:35,000
+it often needs more memory than what's
+
+1373
+00:43:35,000 --> 00:43:36,920
+available on a single GPU making it
+
+1374
+00:43:36,920 --> 00:43:38,800
+expensive this is why reducing memory
+
+1375
+00:43:38,800 --> 00:43:40,280
+requirements has become a primary
+
+1376
+00:43:40,280 --> 00:43:41,880
+motivation for many fine-tuning
+
+1377
+00:43:41,880 --> 00:43:43,599
+techniques that we'll discuss later so
+
+1378
+00:43:43,599 --> 00:43:45,200
+you should consider fine-tuning when
+
+1379
+00:43:45,200 --> 00:43:46,920
+you've already exhausted what you can
+
+1380
+00:43:46,920 --> 00:43:48,960
+achieve with prompt-based methods you
+
+1381
+00:43:48,960 --> 00:43:50,800
+need to produce consistent structured
+
+1382
+00:43:50,800 --> 00:43:52,839
+outputs and you're working with smaller
+
+1383
+00:43:52,839 --> 00:43:54,440
+models that need to perform better on
+
+1384
+00:43:54,440 --> 00:43:56,240
+specific tasks a common approach is
+
+1385
+00:43:56,240 --> 00:43:58,280
+model distillation fine-tuning a small
+
+1386
+00:43:58,280 --> 00:43:59,839
+model to imitate a larger model's
+
+1387
+00:43:59,839 --> 00:44:01,920
+Behavior using data generated by the
+
+1388
+00:44:01,920 --> 00:44:04,280
+large model on specific tasks a small
+
+1389
+00:44:04,280 --> 00:44:06,280
+fine-tune model May outperform a larger
+
+1390
+00:44:06,280 --> 00:44:08,280
+general purpose model on the other hand
+
+1391
+00:44:08,280 --> 00:44:10,599
+you should avoid fine-tuning if you need
+
+1392
+00:44:10,599 --> 00:44:12,920
+a general purpose model fine-tuning can
+
+1393
+00:44:12,920 --> 00:44:14,920
+improve performance on specific tasks
+
+1394
+00:44:14,920 --> 00:44:17,240
+but degrade performance on others or if
+
+1395
+00:44:17,240 --> 00:44:18,559
+you're just starting to experiment with
+
+1396
+00:44:18,559 --> 00:44:20,800
+a project many teams jump straight to
+
+1397
+00:44:20,800 --> 00:44:22,559
+find tuning before thoroughly exploring
+
+1398
+00:44:22,559 --> 00:44:24,480
+simpler approaches so what about
+
+1399
+00:44:24,480 --> 00:44:26,520
+fine-tuning versus rag after you've
+
+1400
+00:44:26,520 --> 00:44:28,000
+maximized performance gains from
+
+1401
+00:44:28,000 --> 00:44:29,680
+prompting choosing between Rag and
+
+1402
+00:44:29,680 --> 00:44:31,040
+fine-tuning depends on whether your
+
+1403
+00:44:31,040 --> 00:44:32,839
+model's failures are information based
+
+1404
+00:44:32,839 --> 00:44:34,880
+or behavior-based if the model fails
+
+1405
+00:44:34,880 --> 00:44:36,480
+because it lacks information like
+
+1406
+00:44:36,480 --> 00:44:38,640
+private company data or recent events
+
+1407
+00:44:38,640 --> 00:44:40,400
+rag gives the model better access to
+
+1408
+00:44:40,400 --> 00:44:41,880
+that information if the model has
+
+1409
+00:44:41,880 --> 00:44:43,319
+behavioral issues which I think is very
+
+1410
+00:44:43,319 --> 00:44:45,319
+funny to say like outputs that are
+
+1411
+00:44:45,319 --> 00:44:47,119
+factually correct but irrelevant or
+
+1412
+00:44:47,119 --> 00:44:48,880
+they're in the wrong format fine tuning
+
+1413
+00:44:48,880 --> 00:44:50,559
+might help more if your model has both
+
+1414
+00:44:50,559 --> 00:44:52,200
+issues start with rag because it's
+
+1415
+00:44:52,200 --> 00:44:54,079
+easier begin with a simple term-based
+
+1416
+00:44:54,079 --> 00:44:56,079
+solution and evolve from there in many
+
+1417
+00:44:56,079 --> 00:44:58,200
+cases combining rag and fine tuning will
+
+1418
+00:44:58,200 --> 00:44:59,839
+give you the biggest performance boost
+
+1419
+00:44:59,839 --> 00:45:01,720
+so the workflow to adapt a model to a
+
+1420
+00:45:01,720 --> 00:45:04,240
+task might be first design evaluation
+
+1421
+00:45:04,240 --> 00:45:06,520
+criteria and an evaluation pipeline then
+
+1422
+00:45:06,520 --> 00:45:08,119
+try to get the model to perform the task
+
+1423
+00:45:08,119 --> 00:45:09,880
+with prompting alone add more examples
+
+1424
+00:45:09,880 --> 00:45:11,640
+to the prompt from there at that point
+
+1425
+00:45:11,640 --> 00:45:12,839
+if the model continues to have
+
+1426
+00:45:12,839 --> 00:45:14,599
+information based failures try more
+
+1427
+00:45:14,599 --> 00:45:16,079
+advanced rag like embedding based
+
+1428
+00:45:16,079 --> 00:45:17,480
+retrieval if it continues to have
+
+1429
+00:45:17,480 --> 00:45:19,440
+behavioral issues opt for fine-tuning
+
+1430
+00:45:19,440 --> 00:45:21,440
+finally combine Rag and fine-tuning for
+
+1431
+00:45:21,440 --> 00:45:23,160
+a bigger performance boost because of
+
+1432
+00:45:23,160 --> 00:45:25,240
+the scale of foundation models memory is
+
+1433
+00:45:25,240 --> 00:45:27,000
+a major bottleneck for both inference
+
+1434
+00:45:27,000 --> 00:45:28,760
+and fine tuning the memory requirements
+
+1435
+00:45:28,760 --> 00:45:30,240
+for fine-tuning are typically much
+
+1436
+00:45:30,240 --> 00:45:31,520
+higher than for inference due to how
+
+1437
+00:45:31,520 --> 00:45:33,000
+neural networks are trained neural
+
+1438
+00:45:33,000 --> 00:45:34,319
+networks are typically trained using
+
+1439
+00:45:34,319 --> 00:45:36,520
+back propagation each training step
+
+1440
+00:45:36,520 --> 00:45:38,119
+consists of a forward pass where we
+
+1441
+00:45:38,119 --> 00:45:40,040
+compute the output from the input and a
+
+1442
+00:45:40,040 --> 00:45:41,599
+backwards pass where we update the
+
+1443
+00:45:41,599 --> 00:45:43,079
+model's weights using signals from the
+
+1444
+00:45:43,079 --> 00:45:45,240
+forward pass during inference only the
+
+1445
+00:45:45,240 --> 00:45:47,800
+forward pass is executed during training
+
+1446
+00:45:47,800 --> 00:45:49,520
+both passes are needed the key
+
+1447
+00:45:49,520 --> 00:45:51,000
+contributors to a model's memory
+
+1448
+00:45:51,000 --> 00:45:52,640
+footprint during fine tuning are the
+
+1449
+00:45:52,640 --> 00:45:54,400
+total number of parameters the number of
+
+1450
+00:45:54,400 --> 00:45:56,400
+trainable parameters and the numerical
+
+1451
+00:45:56,400 --> 00:45:58,280
+representation of these parameters a
+
+1452
+00:45:58,280 --> 00:45:59,920
+trainable parameter is one that can be
+
+1453
+00:45:59,920 --> 00:46:01,760
+updated during fine tuning so during
+
+1454
+00:46:01,760 --> 00:46:03,599
+pre-training all model parameters are
+
+1455
+00:46:03,599 --> 00:46:05,760
+updated during inference no parameters
+
+1456
+00:46:05,760 --> 00:46:08,480
+are updated and during fine-tuning some
+
+1457
+00:46:08,480 --> 00:46:10,640
+or all of the parameters may be updated
+
+1458
+00:46:10,640 --> 00:46:12,400
+parameters that remain unchanged are
+
+1459
+00:46:12,400 --> 00:46:14,480
+called Frozen parameters one way to
+
+1460
+00:46:14,480 --> 00:46:15,760
+reduce training memory is through
+
+1461
+00:46:15,760 --> 00:46:17,359
+gradient checkpointing also called
+
+1462
+00:46:17,359 --> 00:46:19,040
+activation recomputation where
+
+1463
+00:46:19,040 --> 00:46:21,119
+activations aren't stored but recomputed
+
+1464
+00:46:21,119 --> 00:46:23,000
+as needed this increases training time
+
+1465
+00:46:23,000 --> 00:46:24,960
+but reduces memory requirements the key
+
+1466
+00:46:24,960 --> 00:46:26,400
+Insight here is that the more trainable
+
+1467
+00:46:26,400 --> 00:46:28,240
+parameters we have the higher the memory
+
+1468
+00:46:28,240 --> 00:46:29,680
+footprint reducing the number of
+
+1469
+00:46:29,680 --> 00:46:31,480
+trainable parameters reduces memory
+
+1470
+00:46:31,480 --> 00:46:33,040
+requirements this is the motivation
+
+1471
+00:46:33,040 --> 00:46:34,880
+behind parameter efficient fine-tuning
+
+1472
+00:46:34,880 --> 00:46:36,319
+which we'll talk about in a bit another
+
+1473
+00:46:36,319 --> 00:46:37,880
+way to reduce the memory footprint is
+
+1474
+00:46:37,880 --> 00:46:39,760
+through quantization converting a model
+
+1475
+00:46:39,760 --> 00:46:41,280
+from a format with more bits to one with
+
+1476
+00:46:41,280 --> 00:46:43,640
+fewer bits for a 13 billion parameter
+
+1477
+00:46:43,640 --> 00:46:45,960
+model using 32-bit floating Point each
+
+1478
+00:46:45,960 --> 00:46:48,559
+parameter requires 4 bytes resulting in
+
+1479
+00:46:48,559 --> 00:46:51,319
+52 GB total so if you reduce each value
+
+1480
+00:46:51,319 --> 00:46:54,480
+to 16 bits the memory needed drops to 26
+
+1481
+00:46:54,480 --> 00:46:57,000
+GB inference is typically done using as
+
+1482
+00:46:57,000 --> 00:46:59,440
+few bits as possible 16 eight or even
+
+1483
+00:46:59,440 --> 00:47:01,640
+four bits training is more sensitive to
+
+1484
+00:47:01,640 --> 00:47:03,280
+numerical Precision so it's usually done
+
+1485
+00:47:03,280 --> 00:47:05,640
+in mixed Precision with some operations
+
+1486
+00:47:05,640 --> 00:47:07,920
+in higher Precision like 32bit and
+
+1487
+00:47:07,920 --> 00:47:09,880
+others in lower Precision like 16 or
+
+1488
+00:47:09,880 --> 00:47:12,200
+8bit different numerical formats balance
+
+1489
+00:47:12,200 --> 00:47:14,040
+range so the span of values that can be
+
+1490
+00:47:14,040 --> 00:47:16,160
+represented and precision how exactly a
+
+1491
+00:47:16,160 --> 00:47:17,640
+number can be represented there are a
+
+1492
+00:47:17,640 --> 00:47:19,559
+few different formats reducing Precision
+
+1493
+00:47:19,559 --> 00:47:21,440
+can cause values to change or result in
+
+1494
+00:47:21,440 --> 00:47:23,319
+errors so it's important to load models
+
+1495
+00:47:23,319 --> 00:47:25,119
+in their intended format for example
+
+1496
+00:47:25,119 --> 00:47:27,040
+when llama 2 is released its weights
+
+1497
+00:47:27,040 --> 00:47:29,559
+optimized for bf16 causing significantly
+
+1498
+00:47:29,559 --> 00:47:32,160
+worse quality when loaded with fp16 now
+
+1499
+00:47:32,160 --> 00:47:34,319
+let's talk about PFT in the early days
+
+1500
+00:47:34,319 --> 00:47:36,559
+of smaller models full fine-tuning so
+
+1501
+00:47:36,559 --> 00:47:38,400
+updating all the model parameters was
+
+1502
+00:47:38,400 --> 00:47:40,000
+common this required a lot of
+
+1503
+00:47:40,000 --> 00:47:41,720
+highquality annotated data and
+
+1504
+00:47:41,720 --> 00:47:44,040
+substantial computational resources as
+
+1505
+00:47:44,040 --> 00:47:46,079
+models grew people started using partial
+
+1506
+00:47:46,079 --> 00:47:48,240
+fine tuning focusing on specific layers
+
+1507
+00:47:48,240 --> 00:47:50,200
+like only the last layer this reduces
+
+1508
+00:47:50,200 --> 00:47:51,920
+memory acquirements but it isn't very
+
+1509
+00:47:51,920 --> 00:47:53,760
+parameter efficient parameter efficient
+
+1510
+00:47:53,760 --> 00:47:55,640
+fine-tuning techniques insert additional
+
+1511
+00:47:55,640 --> 00:47:57,680
+parameters into strategic IC locations
+
+1512
+00:47:57,680 --> 00:47:59,520
+in the model to achieve strong
+
+1513
+00:47:59,520 --> 00:48:01,200
+fine-tuning performance with a small
+
+1514
+00:48:01,200 --> 00:48:03,040
+number of trainable parameters while
+
+1515
+00:48:03,040 --> 00:48:04,800
+this can increase inference latency
+
+1516
+00:48:04,800 --> 00:48:07,200
+slightly as adapters add computational
+
+1517
+00:48:07,200 --> 00:48:09,760
+steps PFT methods are generally not only
+
+1518
+00:48:09,760 --> 00:48:11,400
+parameter efficient but also sample
+
+1519
+00:48:11,400 --> 00:48:13,280
+efficient they can work with just a few
+
+1520
+00:48:13,280 --> 00:48:14,640
+thousand examples compared to the
+
+1521
+00:48:14,640 --> 00:48:16,200
+millions potentially needed for full
+
+1522
+00:48:16,200 --> 00:48:18,599
+fine-tuning PFT methods fall into two
+
+1523
+00:48:18,599 --> 00:48:20,200
+categories so we have adapter-based
+
+1524
+00:48:20,200 --> 00:48:22,160
+methods this is also called additive
+
+1525
+00:48:22,160 --> 00:48:24,559
+methods that add new model weights and
+
+1526
+00:48:24,559 --> 00:48:26,440
+then we have soft prompt based methods
+
+1527
+00:48:26,440 --> 00:48:28,760
+that introduce special trainable tokens
+
+1528
+00:48:28,760 --> 00:48:31,079
+the most popular adapter-based method is
+
+1529
+00:48:31,079 --> 00:48:33,559
+Laura low rank adaptation unlike
+
+1530
+00:48:33,559 --> 00:48:35,520
+traditional adapters Laura incorporates
+
+1531
+00:48:35,520 --> 00:48:37,200
+additional parameters without increasing
+
+1532
+00:48:37,200 --> 00:48:39,240
+inference latency instead of adding new
+
+1533
+00:48:39,240 --> 00:48:41,240
+layers Laura uses modules that can be
+
+1534
+00:48:41,240 --> 00:48:43,400
+merged back into the original layers
+
+1535
+00:48:43,400 --> 00:48:45,079
+Laura works by decomposing weight
+
+1536
+00:48:45,079 --> 00:48:46,640
+matrices into products of smaller
+
+1537
+00:48:46,640 --> 00:48:48,680
+matrices then updating only these
+
+1538
+00:48:48,680 --> 00:48:50,599
+smaller matrices for a weight Matrix
+
+1539
+00:48:50,599 --> 00:48:52,960
+with Dimensions n by m Laura first
+
+1540
+00:48:52,960 --> 00:48:55,319
+chooses a smaller Dimension R the rank
+
+1541
+00:48:55,319 --> 00:48:57,760
+then creates two matrices a which is n
+
+1542
+00:48:57,760 --> 00:49:00,040
+by R and B which is R by m during
+
+1543
+00:49:00,040 --> 00:49:02,359
+fine-tuning only A and B are updated
+
+1544
+00:49:02,359 --> 00:49:04,119
+while the original weights remain Frozen
+
+1545
+00:49:04,119 --> 00:49:06,440
+for inference A and B can be multiplied
+
+1546
+00:49:06,440 --> 00:49:07,760
+together and added to the original
+
+1547
+00:49:07,760 --> 00:49:09,640
+weights the efficiency of Laura depends
+
+1548
+00:49:09,640 --> 00:49:10,960
+both on the chosen Rank and which
+
+1549
+00:49:10,960 --> 00:49:13,000
+matrices it's applied to it's primarily
+
+1550
+00:49:13,000 --> 00:49:14,440
+used for Transformer modules in the
+
+1551
+00:49:14,440 --> 00:49:15,960
+attention modules if you want to
+
+1552
+00:49:15,960 --> 00:49:18,000
+fine-tune a model for multiple tasks you
+
+1553
+00:49:18,000 --> 00:49:20,280
+have several options first simultaneous
+
+1554
+00:49:20,280 --> 00:49:22,280
+fine-tuning training on a data set with
+
+1555
+00:49:22,280 --> 00:49:24,440
+examples from all tasks at once this is
+
+1556
+00:49:24,440 --> 00:49:26,160
+harder and requires more data or you
+
+1557
+00:49:26,160 --> 00:49:27,799
+could do sequen fine tuning where you
+
+1558
+00:49:27,799 --> 00:49:30,319
+first train on task a and then on task B
+
+1559
+00:49:30,319 --> 00:49:31,799
+but this can cause catastrophic
+
+1560
+00:49:31,799 --> 00:49:33,559
+forgetting where the model loses its
+
+1561
+00:49:33,559 --> 00:49:35,880
+ability on earlier tasks or you can try
+
+1562
+00:49:35,880 --> 00:49:38,000
+model merging so there you fine-tune
+
+1563
+00:49:38,000 --> 00:49:39,799
+different tasks separately then combine
+
+1564
+00:49:39,799 --> 00:49:41,760
+the resulting models model merging
+
+1565
+00:49:41,760 --> 00:49:43,280
+offers greater flexibility than fine
+
+1566
+00:49:43,280 --> 00:49:45,200
+tuning alone if you have two models that
+
+1567
+00:49:45,200 --> 00:49:46,920
+excel at different aspects of the same
+
+1568
+00:49:46,920 --> 00:49:48,839
+task you can merge them into a single
+
+1569
+00:49:48,839 --> 00:49:50,680
+model that outperforms both this
+
+1570
+00:49:50,680 --> 00:49:52,640
+approach can be done without gpus it can
+
+1571
+00:49:52,640 --> 00:49:54,040
+improve performance while reducing the
+
+1572
+00:49:54,040 --> 00:49:55,920
+memory footprint it's an excellent
+
+1573
+00:49:55,920 --> 00:49:58,040
+option for on deployment and it can
+
+1574
+00:49:58,040 --> 00:49:59,559
+facilitate Federated learning where
+
+1575
+00:49:59,559 --> 00:50:01,280
+multiple devices train using separate
+
+1576
+00:50:01,280 --> 00:50:03,480
+data unlike ensembling which combines
+
+1577
+00:50:03,480 --> 00:50:05,599
+the outputs of multiple models merging
+
+1578
+00:50:05,599 --> 00:50:07,480
+combines the models themselves this
+
+1579
+00:50:07,480 --> 00:50:09,000
+improves performance without the higher
+
+1580
+00:50:09,000 --> 00:50:10,520
+inference cost of running multiple
+
+1581
+00:50:10,520 --> 00:50:12,760
+models several merging approaches exist
+
+1582
+00:50:12,760 --> 00:50:14,400
+so we have summing where we just add the
+
+1583
+00:50:14,400 --> 00:50:16,040
+weight values of the constituent models
+
+1584
+00:50:16,040 --> 00:50:17,440
+together this is the most common we
+
+1585
+00:50:17,440 --> 00:50:19,079
+could have layer stacking so we take
+
+1586
+00:50:19,079 --> 00:50:20,359
+different layers from different models
+
+1587
+00:50:20,359 --> 00:50:22,040
+and stack them this is also called
+
+1588
+00:50:22,040 --> 00:50:24,359
+Franken merging or concatenation where
+
+1589
+00:50:24,359 --> 00:50:26,040
+we just combine the parameters this is
+
+1590
+00:50:26,040 --> 00:50:27,359
+less recommended because it doesn't
+
+1591
+00:50:27,359 --> 00:50:28,640
+reduce memory compared to separate
+
+1592
+00:50:28,640 --> 00:50:30,599
+models so here's a practical fine-tuning
+
+1593
+00:50:30,599 --> 00:50:32,280
+approach and what a typical development
+
+1594
+00:50:32,280 --> 00:50:34,280
+path might look like first test your
+
+1595
+00:50:34,280 --> 00:50:36,200
+fine-tuning code using the cheapest
+
+1596
+00:50:36,200 --> 00:50:37,839
+fastest model you have and ensure it
+
+1597
+00:50:37,839 --> 00:50:39,920
+works then test your data by fine-tuning
+
+1598
+00:50:39,920 --> 00:50:41,960
+a midsize model if training loss doesn't
+
+1599
+00:50:41,960 --> 00:50:43,599
+decrease with more data something might
+
+1600
+00:50:43,599 --> 00:50:45,520
+be wrong after that run experiments with
+
+1601
+00:50:45,520 --> 00:50:47,160
+your Target Model to see how far you can
+
+1602
+00:50:47,160 --> 00:50:49,319
+push performance and then map the price
+
+1603
+00:50:49,319 --> 00:50:50,960
+performance Frontier and select the
+
+1604
+00:50:50,960 --> 00:50:52,440
+model that makes the most sense for your
+
+1605
+00:50:52,440 --> 00:50:54,920
+use case alternatively a distillation
+
+1606
+00:50:54,920 --> 00:50:56,920
+path looks like this start with a small
+
+1607
+00:50:56,920 --> 00:50:58,640
+data set and the strongest model you can
+
+1608
+00:50:58,640 --> 00:51:00,520
+afford then train the best possible
+
+1609
+00:51:00,520 --> 00:51:02,599
+model with this small data set use this
+
+1610
+00:51:02,599 --> 00:51:04,160
+fine-tune model to generate more
+
+1611
+00:51:04,160 --> 00:51:06,319
+training data use the expanded data set
+
+1612
+00:51:06,319 --> 00:51:08,119
+to train a cheaper model when choosing
+
+1613
+00:51:08,119 --> 00:51:09,799
+fine-tuning methods here are some things
+
+1614
+00:51:09,799 --> 00:51:11,799
+to consider so for beginners start with
+
+1615
+00:51:11,799 --> 00:51:13,640
+adapter techniques like Laura before
+
+1616
+00:51:13,640 --> 00:51:15,480
+attempting full fine tuning understand
+
+1617
+00:51:15,480 --> 00:51:17,280
+that data volume matters full fine
+
+1618
+00:51:17,280 --> 00:51:19,119
+tuning typically requires thousands to
+
+1619
+00:51:19,119 --> 00:51:21,280
+millions of examples while PFT can work
+
+1620
+00:51:21,280 --> 00:51:22,960
+with hundreds also you'll need to know
+
+1621
+00:51:22,960 --> 00:51:24,839
+how many fine tune models you need
+
+1622
+00:51:24,839 --> 00:51:26,280
+adapter methods let you serve multiple
+
+1623
+00:51:26,280 --> 00:51:27,799
+variants that share a base model there
+
+1624
+00:51:27,799 --> 00:51:29,319
+are also some key hyper parameters that
+
+1625
+00:51:29,319 --> 00:51:31,079
+you should know these ones in particular
+
+1626
+00:51:31,079 --> 00:51:33,040
+significantly impact fine-tuning results
+
+1627
+00:51:33,040 --> 00:51:34,240
+so we have the learning rate just like
+
+1628
+00:51:34,240 --> 00:51:35,960
+in machine learning if the loss curve
+
+1629
+00:51:35,960 --> 00:51:37,440
+fluctuates the learning rate is likely
+
+1630
+00:51:37,440 --> 00:51:39,480
+too high if it's stable but decreases
+
+1631
+00:51:39,480 --> 00:51:41,640
+very slowly the rate's probably too low
+
+1632
+00:51:41,640 --> 00:51:43,640
+generally start larger and decrease over
+
+1633
+00:51:43,640 --> 00:51:45,640
+time we also have batch size larger
+
+1634
+00:51:45,640 --> 00:51:47,839
+batches process training examples faster
+
+1635
+00:51:47,839 --> 00:51:49,440
+but require more memory small batches
+
+1636
+00:51:49,440 --> 00:51:51,200
+lead to more unstable training so to
+
+1637
+00:51:51,200 --> 00:51:52,799
+address instability you can accumulate
+
+1638
+00:51:52,799 --> 00:51:54,760
+gradiance across several batches we also
+
+1639
+00:51:54,760 --> 00:51:56,720
+need to think about the number of epoch
+
+1640
+00:51:56,720 --> 00:51:58,520
+smaller data sets typically need more
+
+1641
+00:51:58,520 --> 00:52:00,880
+epochs than larger ones for millions of
+
+1642
+00:52:00,880 --> 00:52:03,240
+examples one to two Epoch might suffice
+
+1643
+00:52:03,240 --> 00:52:05,440
+for thousands of examples 4 to 10 may be
+
+1644
+00:52:05,440 --> 00:52:07,160
+needed reduce Epoch if you see
+
+1645
+00:52:07,160 --> 00:52:09,119
+overfitting we also have prompt loss
+
+1646
+00:52:09,119 --> 00:52:11,040
+weight for instruction fine-tuning this
+
+1647
+00:52:11,040 --> 00:52:12,680
+determines how much prompts should
+
+1648
+00:52:12,680 --> 00:52:14,040
+contribute to the loss compared to the
+
+1649
+00:52:14,040 --> 00:52:16,520
+responses if it's set to 100% prompts
+
+1650
+00:52:16,520 --> 00:52:18,559
+and responses contribute equally if it's
+
+1651
+00:52:18,559 --> 00:52:21,240
+0% the model learns only from responses
+
+1652
+00:52:21,240 --> 00:52:23,160
+the default is typically 10% while the
+
+1653
+00:52:23,160 --> 00:52:24,559
+technical process of fine-tuning has
+
+1654
+00:52:24,559 --> 00:52:25,839
+been simplified by Frameworks that
+
+1655
+00:52:25,839 --> 00:52:27,520
+handle the training process and suggest
+
+1656
+00:52:27,520 --> 00:52:29,599
+sensible defaults the Strategic
+
+1657
+00:52:29,599 --> 00:52:31,240
+decisions around fine-tuning remain
+
+1658
+00:52:31,240 --> 00:52:33,240
+complex the key is knowing when to
+
+1659
+00:52:33,240 --> 00:52:35,160
+fine-tune which technique to use and how
+
+1660
+00:52:35,160 --> 00:52:36,520
+to balance the trade-offs between
+
+1661
+00:52:36,520 --> 00:52:38,119
+performance resources and data
+
+1662
+00:52:38,119 --> 00:52:40,000
+requirements While most companies can't
+
+1663
+00:52:40,000 --> 00:52:41,559
+afford to train Foundation models from
+
+1664
+00:52:41,559 --> 00:52:43,760
+scratch nearly all can differentiate
+
+1665
+00:52:43,760 --> 00:52:45,119
+themselves through high quality data
+
+1666
+00:52:45,119 --> 00:52:47,119
+sets for adaptation as the say goes
+
+1667
+00:52:47,119 --> 00:52:48,880
+garbage in garbage out and nowhere is
+
+1668
+00:52:48,880 --> 00:52:50,079
+this more true than in data set
+
+1669
+00:52:50,079 --> 00:52:51,960
+engineering we're witnessing a shift
+
+1670
+00:52:51,960 --> 00:52:53,559
+from model Centric to data Centric
+
+1671
+00:52:53,559 --> 00:52:55,319
+approaches in AI development model
+
+1672
+00:52:55,319 --> 00:52:57,160
+Centric AI tries to improve performance
+
+1673
+00:52:57,160 --> 00:52:58,880
+by enhancing the models themselves so
+
+1674
+00:52:58,880 --> 00:53:00,520
+designing new architectures increasing
+
+1675
+00:53:00,520 --> 00:53:02,160
+model sizes or developing new training
+
+1676
+00:53:02,160 --> 00:53:04,200
+techniques data Centric AI on the other
+
+1677
+00:53:04,200 --> 00:53:06,000
+hand focuses on improving performance by
+
+1678
+00:53:06,000 --> 00:53:07,559
+enhancing the data developing better
+
+1679
+00:53:07,559 --> 00:53:09,280
+data processing techniques and creating
+
+1680
+00:53:09,280 --> 00:53:10,760
+high quality data sets that allow
+
+1681
+00:53:10,760 --> 00:53:12,520
+Superior models to be trained with fewer
+
+1682
+00:53:12,520 --> 00:53:14,480
+resources for companies adapting
+
+1683
+00:53:14,480 --> 00:53:15,880
+Foundation models rather than building
+
+1684
+00:53:15,880 --> 00:53:17,480
+them from scratch the data Centric
+
+1685
+00:53:17,480 --> 00:53:19,119
+approach offers the greatest competitive
+
+1686
+00:53:19,119 --> 00:53:21,040
+Advantage the type of data you need
+
+1687
+00:53:21,040 --> 00:53:22,760
+depends on your adaptation task for
+
+1688
+00:53:22,760 --> 00:53:24,599
+self-supervised fine-tuning you need
+
+1689
+00:53:24,599 --> 00:53:26,640
+sequences of relevant domain data for
+
+1690
+00:53:26,640 --> 00:53:28,520
+instruction fine tuning you need data in
+
+1691
+00:53:28,520 --> 00:53:30,280
+instruction response format for
+
+1692
+00:53:30,280 --> 00:53:31,559
+preference fine tuning you need
+
+1693
+00:53:31,559 --> 00:53:33,359
+instruction winning response losing
+
+1694
+00:53:33,359 --> 00:53:35,400
+response format for reward modeling you
+
+1695
+00:53:35,400 --> 00:53:37,079
+need either preference data or examples
+
+1696
+00:53:37,079 --> 00:53:38,839
+with explicit scores your training data
+
+1697
+00:53:38,839 --> 00:53:40,240
+should exhibit the behaviors you want
+
+1698
+00:53:40,240 --> 00:53:41,720
+your model to learn this can be
+
+1699
+00:53:41,720 --> 00:53:43,280
+particularly challenging for complex
+
+1700
+00:53:43,280 --> 00:53:44,240
+behaviors like Chain of Thought
+
+1701
+00:53:44,240 --> 00:53:46,559
+reasoning or tool use in agent workflows
+
+1702
+00:53:46,559 --> 00:53:47,839
+When developing conversational
+
+1703
+00:53:47,839 --> 00:53:49,319
+applications you need to consider
+
+1704
+00:53:49,319 --> 00:53:50,960
+whether you require single turn data
+
+1705
+00:53:50,960 --> 00:53:53,079
+multi-turn data or both single turn data
+
+1706
+00:53:53,079 --> 00:53:54,480
+helps train a model to respond to
+
+1707
+00:53:54,480 --> 00:53:56,240
+individual instructions while multi-turn
+
+1708
+00:53:56,240 --> 00:53:57,760
+data data teaches the model how to solve
+
+1709
+00:53:57,760 --> 00:53:59,839
+tasks through dialogue like clarifying
+
+1710
+00:53:59,839 --> 00:54:01,480
+user intent before addressing the task
+
+1711
+00:54:01,480 --> 00:54:03,440
+or incorporating Corrections a small
+
+1712
+00:54:03,440 --> 00:54:04,839
+amount of high quality data can
+
+1713
+00:54:04,839 --> 00:54:06,680
+outperform a large amount of noisy data
+
+1714
+00:54:06,680 --> 00:54:08,280
+a principle confirmed by teams working
+
+1715
+00:54:08,280 --> 00:54:10,079
+on models like llama 3 they found that
+
+1716
+00:54:10,079 --> 00:54:11,880
+human generated data is often prone to
+
+1717
+00:54:11,880 --> 00:54:13,880
+errors in inconsistencies particularly
+
+1718
+00:54:13,880 --> 00:54:16,079
+for nuanced policies leading them to
+
+1719
+00:54:16,079 --> 00:54:18,040
+develop AI assisted annotation tools to
+
+1720
+00:54:18,040 --> 00:54:19,440
+ensure high quality which is interesting
+
+1721
+00:54:19,440 --> 00:54:21,440
+to me but what makes data high quality
+
+1722
+00:54:21,440 --> 00:54:23,200
+there are several factors to consider
+
+1723
+00:54:23,200 --> 00:54:25,240
+first relevance the examples should be
+
+1724
+00:54:25,240 --> 00:54:27,440
+relevant to your target task legal text
+
+1725
+00:54:27,440 --> 00:54:28,920
+from the 19th century might not be
+
+1726
+00:54:28,920 --> 00:54:30,359
+relevant for answering contemporary
+
+1727
+00:54:30,359 --> 00:54:31,839
+legal questions you'll also need
+
+1728
+00:54:31,839 --> 00:54:33,839
+alignment with task requirements if your
+
+1729
+00:54:33,839 --> 00:54:36,160
+task focuses on factual consistency
+
+1730
+00:54:36,160 --> 00:54:38,160
+annotations need to be factually correct
+
+1731
+00:54:38,160 --> 00:54:40,040
+if it demands creativity annotations
+
+1732
+00:54:40,040 --> 00:54:41,640
+should be creative we also need to think
+
+1733
+00:54:41,640 --> 00:54:43,720
+about consistency annotations should be
+
+1734
+00:54:43,720 --> 00:54:45,240
+consistent across examples and
+
+1735
+00:54:45,240 --> 00:54:46,799
+annotators they need to be correctly
+
+1736
+00:54:46,799 --> 00:54:48,880
+formatted so data should adhere to the
+
+1737
+00:54:48,880 --> 00:54:50,359
+expected structure they need to be
+
+1738
+00:54:50,359 --> 00:54:52,079
+sufficiently unique you want minimal
+
+1739
+00:54:52,079 --> 00:54:53,839
+duplicates in your data set they need to
+
+1740
+00:54:53,839 --> 00:54:55,559
+be compliant and follow internal and
+
+1741
+00:54:55,559 --> 00:54:57,880
+external policies and you need coverage
+
+1742
+00:54:57,880 --> 00:54:59,359
+your training data needs to cover the
+
+1743
+00:54:59,359 --> 00:55:01,000
+range of possible problems you want to
+
+1744
+00:55:01,000 --> 00:55:03,079
+solve requiring sufficient diversity
+
+1745
+00:55:03,079 --> 00:55:04,680
+missing coverage in important areas will
+
+1746
+00:55:04,680 --> 00:55:06,079
+result in poor performance for those
+
+1747
+00:55:06,079 --> 00:55:07,640
+cases no matter how much data you have
+
+1748
+00:55:07,640 --> 00:55:09,559
+overall but how much data do you need
+
+1749
+00:55:09,559 --> 00:55:11,200
+asking how much data you need is kind of
+
+1750
+00:55:11,200 --> 00:55:13,040
+like asking how much money you need the
+
+1751
+00:55:13,040 --> 00:55:14,440
+answer varies widely depending on your
+
+1752
+00:55:14,440 --> 00:55:16,559
+situation several factors influence data
+
+1753
+00:55:16,559 --> 00:55:18,799
+requirements so if you're fine-tuning
+
+1754
+00:55:18,799 --> 00:55:20,520
+then the fine-tuning technique matters
+
+1755
+00:55:20,520 --> 00:55:22,160
+full fine tuning typically requires
+
+1756
+00:55:22,160 --> 00:55:23,839
+orders of magnitude more data than
+
+1757
+00:55:23,839 --> 00:55:25,640
+parameter efficient methods like Laura
+
+1758
+00:55:25,640 --> 00:55:27,640
+with tens of thousands to millions of
+
+1759
+00:55:27,640 --> 00:55:29,480
+examples full fine tuning might be
+
+1760
+00:55:29,480 --> 00:55:31,799
+appropriate with just hundreds to a few
+
+1761
+00:55:31,799 --> 00:55:33,880
+thousand examples PFT methods will
+
+1762
+00:55:33,880 --> 00:55:35,520
+likely work better it also depends on
+
+1763
+00:55:35,520 --> 00:55:37,720
+your task complexity a simple sentiment
+
+1764
+00:55:37,720 --> 00:55:39,559
+classification task requires much less
+
+1765
+00:55:39,559 --> 00:55:41,440
+data than complex question answering
+
+1766
+00:55:41,440 --> 00:55:43,359
+about financial filings for example the
+
+1767
+00:55:43,359 --> 00:55:44,839
+base model performance also makes a
+
+1768
+00:55:44,839 --> 00:55:46,480
+difference so the closer the base model
+
+1769
+00:55:46,480 --> 00:55:48,119
+is to your desired performance the fewer
+
+1770
+00:55:48,119 --> 00:55:50,079
+examples you'll need larger more capable
+
+1771
+00:55:50,079 --> 00:55:51,760
+base models generally require fewer
+
+1772
+00:55:51,760 --> 00:55:53,599
+examples to fine-tune effectively open
+
+1773
+00:55:53,599 --> 00:55:55,359
+ai's fine-tuning guide demonstrates that
+
+1774
+00:55:55,359 --> 00:55:57,799
+with fewer examples around 100 more
+
+1775
+00:55:57,799 --> 00:55:59,720
+advanced models give better fine-tuning
+
+1776
+00:55:59,720 --> 00:56:02,079
+results however after fine-tuning on a
+
+1777
+00:56:02,079 --> 00:56:05,680
+large data set around 550,000 examples
+
+1778
+00:56:05,680 --> 00:56:07,720
+all models perform similarly regardless
+
+1779
+00:56:07,720 --> 00:56:09,400
+of their initial capabilities so in
+
+1780
+00:56:09,400 --> 00:56:12,039
+short with limited data use PFT methods
+
+1781
+00:56:12,039 --> 00:56:14,200
+on more advanced models with abundant
+
+1782
+00:56:14,200 --> 00:56:16,039
+data full fine tuning on smaller models
+
+1783
+00:56:16,039 --> 00:56:17,920
+becomes viable before investing in a
+
+1784
+00:56:17,920 --> 00:56:19,799
+large data set start with a small
+
+1785
+00:56:19,799 --> 00:56:22,119
+well-crafted set of around 50 examples
+
+1786
+00:56:22,119 --> 00:56:23,480
+to see if fine tuning improves your
+
+1787
+00:56:23,480 --> 00:56:25,200
+model if you see clear improvements more
+
+1788
+00:56:25,200 --> 00:56:26,799
+data will likely help further if you see
+
+1789
+00:56:26,799 --> 00:56:28,520
+no improvement with a small data set a
+
+1790
+00:56:28,520 --> 00:56:30,440
+larger one rarely solves the problem
+
+1791
+00:56:30,440 --> 00:56:31,799
+though be careful to rule out other
+
+1792
+00:56:31,799 --> 00:56:33,680
+issues like poor hyperparameters or data
+
+1793
+00:56:33,680 --> 00:56:35,920
+quality first in most cases you should
+
+1794
+00:56:35,920 --> 00:56:37,799
+see improvements after fine-tuning with
+
+1795
+00:56:37,799 --> 00:56:40,079
+just 50 to 100 examples you can also
+
+1796
+00:56:40,079 --> 00:56:41,680
+reduce the amount of high quality data
+
+1797
+00:56:41,680 --> 00:56:43,400
+you need by first fine-tuning on more
+
+1798
+00:56:43,400 --> 00:56:45,200
+accessible data so One path might be
+
+1799
+00:56:45,200 --> 00:56:47,240
+self-supervised to supervised first
+
+1800
+00:56:47,240 --> 00:56:49,319
+fine-tune on domain specific documents
+
+1801
+00:56:49,319 --> 00:56:51,359
+then on targeted question answer pairs
+
+1802
+00:56:51,359 --> 00:56:53,799
+or less relevant to more relevant data
+
+1803
+00:56:53,799 --> 00:56:55,599
+first fine tune on adjacent domains with
+
+1804
+00:56:55,599 --> 00:56:57,359
+abundant data then on your specific
+
+1805
+00:56:57,359 --> 00:56:59,880
+domain or synthetic to real data first
+
+1806
+00:56:59,880 --> 00:57:02,000
+find- tune on AI generated examples then
+
+1807
+00:57:02,000 --> 00:57:04,319
+on limited real examples experimenting
+
+1808
+00:57:04,319 --> 00:57:06,079
+with subsets of your current data set so
+
+1809
+00:57:06,079 --> 00:57:09,000
+maybe 25 50 and 100% can help estimate
+
+1810
+00:57:09,000 --> 00:57:11,079
+how much more data you'll need a steep
+
+1811
+00:57:11,079 --> 00:57:12,839
+performance gain with increasing data
+
+1812
+00:57:12,839 --> 00:57:14,240
+set size suggests significant
+
+1813
+00:57:14,240 --> 00:57:16,000
+improvement from doubling your data a
+
+1814
+00:57:16,000 --> 00:57:18,319
+plateau indicates diminishing returns so
+
+1815
+00:57:18,319 --> 00:57:19,920
+let's say you need more data how can you
+
+1816
+00:57:19,920 --> 00:57:21,079
+get it if you don't have enough for your
+
+1817
+00:57:21,079 --> 00:57:22,839
+use case if possible you'll want to
+
+1818
+00:57:22,839 --> 00:57:24,680
+create a data flywheel that leverages
+
+1819
+00:57:24,680 --> 00:57:26,440
+user interactions to continue ually
+
+1820
+00:57:26,440 --> 00:57:28,160
+improve your product this offers a
+
+1821
+00:57:28,160 --> 00:57:30,480
+significant competitive advantage or you
+
+1822
+00:57:30,480 --> 00:57:31,920
+could also just check available data
+
+1823
+00:57:31,920 --> 00:57:33,599
+sets you can often mix and match
+
+1824
+00:57:33,599 --> 00:57:35,400
+different sources though all data must
+
+1825
+00:57:35,400 --> 00:57:37,119
+be thoroughly verified for quality and
+
+1826
+00:57:37,119 --> 00:57:38,960
+appropriate licensing when annotating
+
+1827
+00:57:38,960 --> 00:57:40,920
+your own data the challenge isn't just
+
+1828
+00:57:40,920 --> 00:57:42,599
+The annotation process but creating
+
+1829
+00:57:42,599 --> 00:57:44,799
+clear guidelines you need to explicitly
+
+1830
+00:57:44,799 --> 00:57:46,680
+Define what makes a good response can a
+
+1831
+00:57:46,680 --> 00:57:48,680
+response be correct but unhelpful what
+
+1832
+00:57:48,680 --> 00:57:51,200
+distinguishes a score of three versus 4
+
+1833
+00:57:51,200 --> 00:57:52,839
+these guidelines are crucial both for
+
+1834
+00:57:52,839 --> 00:57:55,400
+human and AI powered annotations trust
+
+1835
+00:57:55,400 --> 00:57:56,880
+me one of the hard machine learning
+
+1836
+00:57:56,880 --> 00:57:58,599
+problems I've ever had to solve was an
+
+1837
+00:57:58,599 --> 00:58:00,280
+issue with human labelers data
+
+1838
+00:58:00,280 --> 00:58:02,160
+augmentation creates new examples from
+
+1839
+00:58:02,160 --> 00:58:04,039
+existing data which is another option so
+
+1840
+00:58:04,039 --> 00:58:05,319
+you could do things like flipping an
+
+1841
+00:58:05,319 --> 00:58:06,960
+image to create a new variant or you
+
+1842
+00:58:06,960 --> 00:58:09,280
+could use data synthesis this generates
+
+1843
+00:58:09,280 --> 00:58:11,200
+artificial data that mimics real data
+
+1844
+00:58:11,200 --> 00:58:12,920
+properties like simulating Mouse
+
+1845
+00:58:12,920 --> 00:58:14,680
+movements on a web page the key
+
+1846
+00:58:14,680 --> 00:58:16,280
+difference between augmented data and
+
+1847
+00:58:16,280 --> 00:58:18,520
+synthetic data is that augmented data is
+
+1848
+00:58:18,520 --> 00:58:20,400
+derived from real data while synthetic
+
+1849
+00:58:20,400 --> 00:58:22,240
+data is Created from scratch data
+
+1850
+00:58:22,240 --> 00:58:23,920
+synthesis therefore is particularly
+
+1851
+00:58:23,920 --> 00:58:25,680
+valuable for addressing privacy concerns
+
+1852
+00:58:25,680 --> 00:58:27,680
+when working with sensitive information
+
+1853
+00:58:27,680 --> 00:58:29,160
+together some combination of these
+
+1854
+00:58:29,160 --> 00:58:30,640
+techniques should allow you to produce
+
+1855
+00:58:30,640 --> 00:58:32,640
+data at scale increase coverage across
+
+1856
+00:58:32,640 --> 00:58:34,799
+your problem space and possibly improve
+
+1857
+00:58:34,799 --> 00:58:36,680
+quality with AI generated data since
+
+1858
+00:58:36,680 --> 00:58:38,200
+humans aren't always great at creating
+
+1859
+00:58:38,200 --> 00:58:39,880
+consistent data but of course make sure
+
+1860
+00:58:39,880 --> 00:58:41,200
+to measure the quality of your AI
+
+1861
+00:58:41,200 --> 00:58:42,640
+generated data just like you would for
+
+1862
+00:58:42,640 --> 00:58:44,480
+human generated data once you have your
+
+1863
+00:58:44,480 --> 00:58:46,359
+data you need to process it data
+
+1864
+00:58:46,359 --> 00:58:48,119
+processing can be timec consuming but it
+
+1865
+00:58:48,119 --> 00:58:50,200
+is critical for Quality here are some
+
+1866
+00:58:50,200 --> 00:58:52,280
+best practices start with filtering
+
+1867
+00:58:52,280 --> 00:58:54,839
+tasks and test scripts before big runs
+
+1868
+00:58:54,839 --> 00:58:56,599
+avoid changing data in place so you want
+
+1869
+00:58:56,599 --> 00:58:58,160
+to make sure to keep the originals
+
+1870
+00:58:58,160 --> 00:59:00,119
+perform exploratory data analysis on
+
+1871
+00:59:00,119 --> 00:59:02,280
+distributions and outliers examine
+
+1872
+00:59:02,280 --> 00:59:04,280
+interannotator disagreement and resolve
+
+1873
+00:59:04,280 --> 00:59:06,280
+conflicts fact check and manually
+
+1874
+00:59:06,280 --> 00:59:08,720
+inspect examples D duplicate data to
+
+1875
+00:59:08,720 --> 00:59:10,640
+prevent over representation clean
+
+1876
+00:59:10,640 --> 00:59:13,119
+formatting tokens like HTML and markdown
+
+1877
+00:59:13,119 --> 00:59:14,760
+which can improve performance and reduce
+
+1878
+00:59:14,760 --> 00:59:17,079
+input size remove non-compliant data so
+
+1879
+00:59:17,079 --> 00:59:19,280
+anything like pii toxic material or
+
+1880
+00:59:19,280 --> 00:59:20,799
+copyrighted content filter out
+
+1881
+00:59:20,799 --> 00:59:22,480
+lowquality data identified during
+
+1882
+00:59:22,480 --> 00:59:24,480
+verification if you have more data than
+
+1883
+00:59:24,480 --> 00:59:26,319
+your compute budget allows use active
+
+1884
+00:59:26,319 --> 00:59:27,760
+learning to select the most helpful
+
+1885
+00:59:27,760 --> 00:59:29,760
+examples and ensure data is in the right
+
+1886
+00:59:29,760 --> 00:59:31,319
+format for your model using the
+
+1887
+00:59:31,319 --> 00:59:33,359
+appropriate tokenizer and chat template
+
+1888
+00:59:33,359 --> 00:59:35,160
+while all these steps require a lot of
+
+1889
+00:59:35,160 --> 00:59:36,760
+effort they're essential for creating
+
+1890
+00:59:36,760 --> 00:59:38,200
+data sets that will help your model to
+
+1891
+00:59:38,200 --> 00:59:40,240
+shine in the competitive landscape of AI
+
+1892
+00:59:40,240 --> 00:59:42,319
+applications well-engineered data sets
+
+1893
+00:59:42,319 --> 00:59:43,440
+often make the difference between
+
+1894
+00:59:43,440 --> 00:59:45,599
+mediocre and exceptional performance now
+
+1895
+00:59:45,599 --> 00:59:46,880
+let's dive into one of the most
+
+1896
+00:59:46,880 --> 00:59:48,880
+practical aspects of AI engineering
+
+1897
+00:59:48,880 --> 00:59:50,920
+inference optimization after all a
+
+1898
+00:59:50,920 --> 00:59:52,960
+model's real world usefulness boils down
+
+1899
+00:59:52,960 --> 00:59:55,160
+to two crucial factors how much it costs
+
+1900
+00:59:55,160 --> 00:59:57,200
+to run and how quick quickly it responds
+
+1901
+00:59:57,200 --> 00:59:59,200
+these characteristics inference cost and
+
+1902
+00:59:59,200 --> 01:00:01,079
+latency ultimately determine which
+
+1903
+01:00:01,079 --> 01:00:02,920
+applications can practically use Ai and
+
+1904
+01:00:02,920 --> 01:00:04,359
+at what scale let's start by
+
+1905
+01:00:04,359 --> 01:00:05,680
+understanding what we mean by inference
+
+1906
+01:00:05,680 --> 01:00:07,760
+in the AI life cycle there are two
+
+1907
+01:00:07,760 --> 01:00:10,039
+distinct phases in an AI model's Journey
+
+1908
+01:00:10,039 --> 01:00:11,920
+training and inference training builds
+
+1909
+01:00:11,920 --> 01:00:13,720
+the model while inference uses the model
+
+1910
+01:00:13,720 --> 01:00:15,960
+to compute outputs for given inputs in a
+
+1911
+01:00:15,960 --> 01:00:17,520
+production environment the component
+
+1912
+01:00:17,520 --> 01:00:18,880
+responsible for running the model
+
+1913
+01:00:18,880 --> 01:00:20,640
+inference is called an inference server
+
+1914
+01:00:20,640 --> 01:00:22,280
+This Server hosts available models
+
+1915
+01:00:22,280 --> 01:00:24,280
+allocates Hardware resources to execute
+
+1916
+01:00:24,280 --> 01:00:27,000
+them and returns responses to users the
+
+1917
+01:00:27,000 --> 01:00:28,599
+inference server is part of a broader
+
+1918
+01:00:28,599 --> 01:00:30,480
+inference service that also handles
+
+1919
+01:00:30,480 --> 01:00:32,359
+receiving routing and pre-processing
+
+1920
+01:00:32,359 --> 01:00:34,599
+requests so what does this mean for you
+
+1921
+01:00:34,599 --> 01:00:36,280
+well if you're using a model API like
+
+1922
+01:00:36,280 --> 01:00:37,960
+those from open aai or Google you're
+
+1923
+01:00:37,960 --> 01:00:39,640
+essentially Outsourcing this inference
+
+1924
+01:00:39,640 --> 01:00:41,559
+service but if you decide to host models
+
+1925
+01:00:41,559 --> 01:00:43,559
+yourself you'll need to build optimize
+
+1926
+01:00:43,559 --> 01:00:45,039
+and maintain your own inference
+
+1927
+01:00:45,039 --> 01:00:47,240
+infrastructure to optimize inference we
+
+1928
+01:00:47,240 --> 01:00:48,680
+first need to understand what's slowing
+
+1929
+01:00:48,680 --> 01:00:51,000
+things down generally speaking AI
+
+1930
+01:00:51,000 --> 01:00:53,359
+workloads face two types of bottlenecks
+
+1931
+01:00:53,359 --> 01:00:55,119
+compute bound bottlenecks occur when the
+
+1932
+01:00:55,119 --> 01:00:56,920
+limiting factor is the computational
+
+1933
+01:00:56,920 --> 01:00:59,119
+power available tasks requiring
+
+1934
+01:00:59,119 --> 01:01:00,880
+intensive calculations like image
+
+1935
+01:01:00,880 --> 01:01:02,880
+generation are typically compute bound
+
+1936
+01:01:02,880 --> 01:01:04,680
+memory bandwidth bound bottlenecks occur
+
+1937
+01:01:04,680 --> 01:01:06,359
+when the limiting factor is how quickly
+
+1938
+01:01:06,359 --> 01:01:07,760
+data can move between memory and
+
+1939
+01:01:07,760 --> 01:01:09,520
+processors autor regressive language
+
+1940
+01:01:09,520 --> 01:01:11,079
+model inference is typically memory
+
+1941
+01:01:11,079 --> 01:01:13,039
+bandwidth bound profiling tools like
+
+1942
+01:01:13,039 --> 01:01:14,839
+Nvidia Insight can help determine which
+
+1943
+01:01:14,839 --> 01:01:16,319
+bottleneck affects your workload through
+
+1944
+01:01:16,319 --> 01:01:18,000
+something called a roofline chart what's
+
+1945
+01:01:18,000 --> 01:01:19,160
+important to understand is that
+
+1946
+01:01:19,160 --> 01:01:20,599
+different optimization Techniques
+
+1947
+01:01:20,599 --> 01:01:22,720
+address different bottlenecks a compute
+
+1948
+01:01:22,720 --> 01:01:24,280
+bound workload might benefit from more
+
+1949
+01:01:24,280 --> 01:01:26,000
+powerful chips or Distributing work
+
+1950
+01:01:26,000 --> 01:01:27,880
+across multiple chips meanwhile a memory
+
+1951
+01:01:27,880 --> 01:01:29,319
+bandwidth bound workload might see
+
+1952
+01:01:29,319 --> 01:01:30,720
+better results from chips with higher
+
+1953
+01:01:30,720 --> 01:01:32,200
+memory bandwidth now that we understand
+
+1954
+01:01:32,200 --> 01:01:33,960
+bottlenecks let's look at how inference
+
+1955
+01:01:33,960 --> 01:01:36,160
+is actually served many providers often
+
+1956
+01:01:36,160 --> 01:01:38,039
+two distinct types of inference apis
+
+1957
+01:01:38,039 --> 01:01:40,000
+each optimized for different use cases
+
+1958
+01:01:40,000 --> 01:01:42,400
+online apis optimize for Laten see
+
+1959
+01:01:42,400 --> 01:01:43,960
+processing requests as soon as they
+
+1960
+01:01:43,960 --> 01:01:46,039
+arrive chatbots typically use online
+
+1961
+01:01:46,039 --> 01:01:48,480
+apis since users expect quick responses
+
+1962
+01:01:48,480 --> 01:01:50,319
+batch apis on the other hand optimize
+
+1963
+01:01:50,319 --> 01:01:52,319
+for cost processing multiple requests
+
+1964
+01:01:52,319 --> 01:01:53,559
+together more efficiently but with
+
+1965
+01:01:53,559 --> 01:01:55,319
+higher latency applications without
+
+1966
+01:01:55,319 --> 01:01:56,880
+strict resp response time requirements
+
+1967
+01:01:56,880 --> 01:01:58,920
+like periodic report generation or
+
+1968
+01:01:58,920 --> 01:02:00,839
+synthetic data creation can benefit from
+
+1969
+01:02:00,839 --> 01:02:02,520
+batch processing the key is matching
+
+1970
+01:02:02,520 --> 01:02:04,039
+your inference type to your applications
+
+1971
+01:02:04,039 --> 01:02:06,039
+needs so now how do we measure if our
+
+1972
+01:02:06,039 --> 01:02:07,960
+inference is performing well that brings
+
+1973
+01:02:07,960 --> 01:02:10,240
+us to our next section here are some key
+
+1974
+01:02:10,240 --> 01:02:12,000
+inference performance metrics to
+
+1975
+01:02:12,000 --> 01:02:13,520
+optimize effectively we need to know
+
+1976
+01:02:13,520 --> 01:02:15,079
+what we're measuring several metrics
+
+1977
+01:02:15,079 --> 01:02:17,319
+help us evaluate inference performance
+
+1978
+01:02:17,319 --> 01:02:18,760
+the first and perhaps most notable
+
+1979
+01:02:18,760 --> 01:02:20,599
+metric is latency the time from when
+
+1980
+01:02:20,599 --> 01:02:22,319
+users send a query until they receive a
+
+1981
+01:02:22,319 --> 01:02:24,160
+complete response for autor regressive
+
+1982
+01:02:24,160 --> 01:02:26,480
+models like llms latency break down into
+
+1983
+01:02:26,480 --> 01:02:28,839
+two components so we have the time to
+
+1984
+01:02:28,839 --> 01:02:31,599
+First token ttft which is how quickly
+
+1985
+01:02:31,599 --> 01:02:33,440
+the first token is generated after
+
+1986
+01:02:33,440 --> 01:02:35,160
+receiving a query and then we have time
+
+1987
+01:02:35,160 --> 01:02:38,720
+per output token tpot toot how long it
+
+1988
+01:02:38,720 --> 01:02:41,160
+takes to generate each subsequent token
+
+1989
+01:02:41,160 --> 01:02:44,160
+the total latency then equals ttft plus
+
+1990
+01:02:44,160 --> 01:02:46,480
+toot time the number of output tokens
+
+1991
+01:02:46,480 --> 01:02:48,599
+some teams also measure time to publish
+
+1992
+01:02:48,599 --> 01:02:51,160
+TTP because the first generated token
+
+1993
+01:02:51,160 --> 01:02:53,000
+isn't always immediately shown to users
+
+1994
+01:02:53,000 --> 01:02:54,119
+especially when the model first
+
+1995
+01:02:54,119 --> 01:02:55,640
+generates a plan or uses Chain of
+
+1996
+01:02:55,640 --> 01:02:57,279
+Thought reasoning one important note
+
+1997
+01:02:57,279 --> 01:02:59,319
+about latency since it varies across
+
+1998
+01:02:59,319 --> 01:03:01,359
+requests looking at percentiles gives
+
+1999
+01:03:01,359 --> 01:03:02,880
+you much more meaningful information
+
+2000
+01:03:02,880 --> 01:03:05,119
+than simple averages Beyond latency we
+
+2001
+01:03:05,119 --> 01:03:07,039
+also care about throughput which is the
+
+2002
+01:03:07,039 --> 01:03:08,960
+number of output tokens per second an
+
+2003
+01:03:08,960 --> 01:03:10,559
+inference service can generate across
+
+2004
+01:03:10,559 --> 01:03:12,520
+all requests higher throughput typically
+
+2005
+01:03:12,520 --> 01:03:14,400
+means lower cost which is why optimizing
+
+2006
+01:03:14,400 --> 01:03:16,200
+for it matters for production systems
+
+2007
+01:03:16,200 --> 01:03:17,559
+it's worth mentioning that most AI
+
+2008
+01:03:17,559 --> 01:03:19,319
+applications face a fundamental latency
+
+2009
+01:03:19,319 --> 01:03:20,799
+throughput tradeoff techniques like
+
+2010
+01:03:20,799 --> 01:03:22,359
+batching can improve through put but may
+
+2011
+01:03:22,359 --> 01:03:24,160
+increase latency for individual requests
+
+2012
+01:03:24,160 --> 01:03:25,839
+your optimization strategy needs to
+
+2013
+01:03:25,839 --> 01:03:27,440
+balance these competing priorities based
+
+2014
+01:03:27,440 --> 01:03:29,319
+on your specific application needs
+
+2015
+01:03:29,319 --> 01:03:31,319
+finally utilization metrics tell us how
+
+2016
+01:03:31,319 --> 01:03:33,160
+efficiently we're using our resources we
+
+2017
+01:03:33,160 --> 01:03:35,119
+have model flops per second utilization
+
+2018
+01:03:35,119 --> 01:03:36,520
+which is the ratio of observed
+
+2019
+01:03:36,520 --> 01:03:38,279
+throughput relative to the theoretical
+
+2020
+01:03:38,279 --> 01:03:40,400
+maximum at Peak computing power model
+
+2021
+01:03:40,400 --> 01:03:42,319
+bandwidth utilization which measures the
+
+2022
+01:03:42,319 --> 01:03:44,039
+percentage of available memory bandwidth
+
+2023
+01:03:44,039 --> 01:03:45,400
+being used now that we know what to
+
+2024
+01:03:45,400 --> 01:03:46,799
+measure let's look at the hardware that
+
+2025
+01:03:46,799 --> 01:03:48,559
+powers inference at the heart of
+
+2026
+01:03:48,559 --> 01:03:50,119
+inference performance is specialized
+
+2027
+01:03:50,119 --> 01:03:52,079
+Hardware an accelerator is a chip
+
+2028
+01:03:52,079 --> 01:03:53,880
+designed to speed up specific types of
+
+2029
+01:03:53,880 --> 01:03:55,920
+computation for AI workloads the
+
+2030
+01:03:55,920 --> 01:03:58,000
+dominant accelerators are gpus those
+
+2031
+01:03:58,000 --> 01:03:59,599
+specialized AI chips are growing in
+
+2032
+01:03:59,599 --> 01:04:01,160
+popularity you might be wondering about
+
+2033
+01:04:01,160 --> 01:04:03,480
+the difference between CPUs and gpus it
+
+2034
+01:04:03,480 --> 01:04:05,440
+comes down to their architecture CPUs
+
+2035
+01:04:05,440 --> 01:04:07,359
+have a few powerful cores typically up
+
+2036
+01:04:07,359 --> 01:04:09,480
+to 64 for high-end machines which are
+
+2037
+01:04:09,480 --> 01:04:11,400
+optimized for general purpose Computing
+
+2038
+01:04:11,400 --> 01:04:13,559
+gpus on the other hand have thousands of
+
+2039
+01:04:13,559 --> 01:04:15,599
+smaller cores optimized for parallel
+
+2040
+01:04:15,599 --> 01:04:17,319
+processing this makes them ideal for
+
+2041
+01:04:17,319 --> 01:04:19,160
+matrix multiplication operations that
+
+2042
+01:04:19,160 --> 01:04:21,359
+dominate ml workloads interestingly
+
+2043
+01:04:21,359 --> 01:04:22,760
+training and inference have different
+
+2044
+01:04:22,760 --> 01:04:24,720
+Hardware requirements training demands
+
+2045
+01:04:24,720 --> 01:04:26,480
+more memory due to back prop and is
+
+2046
+01:04:26,480 --> 01:04:28,079
+generally more difficult to perform and
+
+2047
+01:04:28,079 --> 01:04:29,960
+lower Precision inference often
+
+2048
+01:04:29,960 --> 01:04:31,680
+emphasizes latency over throughput since
+
+2049
+01:04:31,680 --> 01:04:32,880
+users are typically waiting for
+
+2050
+01:04:32,880 --> 01:04:34,880
+responses when evaluating hardware for
+
+2051
+01:04:34,880 --> 01:04:37,240
+inference consider three key questions
+
+2052
+01:04:37,240 --> 01:04:38,880
+can it run your workloads how long does
+
+2053
+01:04:38,880 --> 01:04:40,480
+it take to do so and how much does it
+
+2054
+01:04:40,480 --> 01:04:42,039
+cost the specific Hardware
+
+2055
+01:04:42,039 --> 01:04:44,279
+specifications to focus on include flops
+
+2056
+01:04:44,279 --> 01:04:46,400
+computing power memory size and memory
+
+2057
+01:04:46,400 --> 01:04:48,480
+bandwidth for compute bound workloads
+
+2058
+01:04:48,480 --> 01:04:50,520
+prioritize chips with more flops for
+
+2059
+01:04:50,520 --> 01:04:52,200
+memory bound workloads focus on higher
+
+2060
+01:04:52,200 --> 01:04:53,760
+bandwidth and more memory with the
+
+2061
+01:04:53,760 --> 01:04:55,279
+hardware foundations covered let's move
+
+2062
+01:04:55,279 --> 01:04:56,839
+on to techniques for optimizing at the
+
+2063
+01:04:56,839 --> 01:04:58,440
+model level now we're getting into the
+
+2064
+01:04:58,440 --> 01:05:00,279
+real tactics for speeding up inference
+
+2065
+01:05:00,279 --> 01:05:01,480
+let's start with model level
+
+2066
+01:05:01,480 --> 01:05:03,200
+optimizations techniques that make the
+
+2067
+01:05:03,200 --> 01:05:05,200
+models themselves more efficient model
+
+2068
+01:05:05,200 --> 01:05:07,240
+compression reduces a model's size
+
+2069
+01:05:07,240 --> 01:05:09,039
+potentially making it faster there are
+
+2070
+01:05:09,039 --> 01:05:11,000
+several approaches here quantization
+
+2071
+01:05:11,000 --> 01:05:12,799
+which we already discussed reduces
+
+2072
+01:05:12,799 --> 01:05:15,119
+numerical Precision pruning removes less
+
+2073
+01:05:15,119 --> 01:05:16,760
+important parameters or sets them to
+
+2074
+01:05:16,760 --> 01:05:18,720
+zero and distillation which we also
+
+2075
+01:05:18,720 --> 01:05:20,480
+already discussed trains a smaller model
+
+2076
+01:05:20,480 --> 01:05:22,119
+to mimic a larger one among these
+
+2077
+01:05:22,119 --> 01:05:24,000
+options weight only quantization is by
+
+2078
+01:05:24,000 --> 01:05:25,200
+far the most popular because it's
+
+2079
+01:05:25,200 --> 01:05:27,039
+relatively easy to implement works well
+
+2080
+01:05:27,039 --> 01:05:28,920
+for many models out of the box and
+
+2081
+01:05:28,920 --> 01:05:30,599
+delivers significant benefits without
+
+2082
+01:05:30,599 --> 01:05:31,960
+that much effort another challenge
+
+2083
+01:05:31,960 --> 01:05:33,240
+specific to language models is their
+
+2084
+01:05:33,240 --> 01:05:34,920
+autor regressive nature they generate
+
+2085
+01:05:34,920 --> 01:05:37,039
+text one token at a time which creates a
+
+2086
+01:05:37,039 --> 01:05:38,880
+sequential bottleneck several Techniques
+
+2087
+01:05:38,880 --> 01:05:40,680
+address this limitation speculative
+
+2088
+01:05:40,680 --> 01:05:42,880
+decoding uses a faster but less powerful
+
+2089
+01:05:42,880 --> 01:05:45,000
+model to generate candidate tokens which
+
+2090
+01:05:45,000 --> 01:05:47,160
+are then verified by the Target Model
+
+2091
+01:05:47,160 --> 01:05:48,599
+it's like having an assistant draft
+
+2092
+01:05:48,599 --> 01:05:50,240
+responses and a manager quickly review
+
+2093
+01:05:50,240 --> 01:05:52,079
+and approve inference with reference
+
+2094
+01:05:52,079 --> 01:05:53,599
+copies tokens from the input when
+
+2095
+01:05:53,599 --> 01:05:55,200
+appropriate for example when answering
+
+2096
+01:05:55,200 --> 01:05:56,839
+questions about about a document rather
+
+2097
+01:05:56,839 --> 01:05:58,680
+than generating them from scratch this
+
+2098
+01:05:58,680 --> 01:06:00,520
+can significantly speed up responses for
+
+2099
+01:06:00,520 --> 01:06:02,640
+document-based queries parallel decoding
+
+2100
+01:06:02,640 --> 01:06:04,359
+aims to generate multiple tokens
+
+2101
+01:06:04,359 --> 01:06:06,359
+simultaneously breaking the sequential
+
+2102
+01:06:06,359 --> 01:06:08,240
+constraint additionally attention
+
+2103
+01:06:08,240 --> 01:06:09,960
+mechanism optimization improves the
+
+2104
+01:06:09,960 --> 01:06:11,279
+efficiency of Transformer models
+
+2105
+01:06:11,279 --> 01:06:13,160
+attention calculations which can be
+
+2106
+01:06:13,160 --> 01:06:15,240
+particularly memory intensive at an even
+
+2107
+01:06:15,240 --> 01:06:17,400
+lower level kernels and compilers
+
+2108
+01:06:17,400 --> 01:06:19,200
+optimize how models run on specific
+
+2109
+01:06:19,200 --> 01:06:21,319
+Hardware kernels are specialized code
+
+2110
+01:06:21,319 --> 01:06:23,440
+optimized for Hardware accelerators
+
+2111
+01:06:23,440 --> 01:06:25,119
+common optimization techniques include
+
+2112
+01:06:25,119 --> 01:06:27,400
+vectorization a parallelization loop
+
+2113
+01:06:27,400 --> 01:06:29,839
+tiling and operator Fusion compilers
+
+2114
+01:06:29,839 --> 01:06:31,160
+Bridge machine learning models and
+
+2115
+01:06:31,160 --> 01:06:33,000
+Hardware converting model operations
+
+2116
+01:06:33,000 --> 01:06:34,720
+into optimized code for specific
+
+2117
+01:06:34,720 --> 01:06:36,559
+accelerators but optimization doesn't
+
+2118
+01:06:36,559 --> 01:06:38,319
+stop at the model level let's look at
+
+2119
+01:06:38,319 --> 01:06:40,160
+how we can optimize the entire inference
+
+2120
+01:06:40,160 --> 01:06:42,000
+service we can achieve significant
+
+2121
+01:06:42,000 --> 01:06:43,480
+performance gains by efficiently
+
+2122
+01:06:43,480 --> 01:06:45,319
+managing resources across an entire
+
+2123
+01:06:45,319 --> 01:06:46,799
+inference service one of the most
+
+2124
+01:06:46,799 --> 01:06:48,359
+powerful techniques is batching which
+
+2125
+01:06:48,359 --> 01:06:50,400
+combines multiple requests process
+
+2126
+01:06:50,400 --> 01:06:52,119
+together batching can be implemented in
+
+2127
+01:06:52,119 --> 01:06:53,680
+different ways so we have static
+
+2128
+01:06:53,680 --> 01:06:55,839
+batching which groups a fixed number of
+
+2129
+01:06:55,839 --> 01:06:58,160
+inputs but all requests must wait until
+
+2130
+01:06:58,160 --> 01:06:59,880
+the batch is full this is simple but can
+
+2131
+01:06:59,880 --> 01:07:01,839
+lead to inconsistent latency Dynamic
+
+2132
+01:07:01,839 --> 01:07:03,880
+batching sets a maximum time window
+
+2133
+01:07:03,880 --> 01:07:05,400
+processing the batch when either it's
+
+2134
+01:07:05,400 --> 01:07:07,640
+full or the time limit has been reached
+
+2135
+01:07:07,640 --> 01:07:09,359
+this provides more consistent latency
+
+2136
+01:07:09,359 --> 01:07:11,480
+guarantees finally we have continuous
+
+2137
+01:07:11,480 --> 01:07:13,400
+batching which allows responses to be
+
+2138
+01:07:13,400 --> 01:07:14,839
+returned as soon as they're completed
+
+2139
+01:07:14,839 --> 01:07:16,559
+with new requests added to maintain
+
+2140
+01:07:16,559 --> 01:07:18,640
+batch size this provides the best user
+
+2141
+01:07:18,640 --> 01:07:20,079
+experience but is more complex to
+
+2142
+01:07:20,079 --> 01:07:22,119
+implement another powerful technique is
+
+2143
+01:07:22,119 --> 01:07:24,200
+decoupled prefill and decode which
+
+2144
+01:07:24,200 --> 01:07:25,960
+separates these two phases of of llm
+
+2145
+01:07:25,960 --> 01:07:27,720
+inference since they have different
+
+2146
+01:07:27,720 --> 01:07:29,119
+computational needs handling them
+
+2147
+01:07:29,119 --> 01:07:30,839
+separately prevents resource competition
+
+2148
+01:07:30,839 --> 01:07:32,520
+and improves overall efficiency for
+
+2149
+01:07:32,520 --> 01:07:34,119
+applications with repetitive patterns
+
+2150
+01:07:34,119 --> 01:07:36,319
+prompt caching stores overlapping text
+
+2151
+01:07:36,319 --> 01:07:38,119
+segments like system prompts or
+
+2152
+01:07:38,119 --> 01:07:39,880
+reference documents to avoid
+
+2153
+01:07:39,880 --> 01:07:41,799
+reprocessing them with each query this
+
+2154
+01:07:41,799 --> 01:07:43,119
+is particularly valuable for
+
+2155
+01:07:43,119 --> 01:07:44,920
+applications with long conversations or
+
+2156
+01:07:44,920 --> 01:07:46,880
+multiple queries about the same document
+
+2157
+01:07:46,880 --> 01:07:48,799
+as models grow larger a single machine
+
+2158
+01:07:48,799 --> 01:07:50,599
+may not be sufficient this is where
+
+2159
+01:07:50,599 --> 01:07:52,559
+parallelism comes in distributing work
+
+2160
+01:07:52,559 --> 01:07:54,400
+across multiple machines replica
+
+2161
+01:07:54,400 --> 01:07:56,079
+parallelism creates m multiple copies of
+
+2162
+01:07:56,079 --> 01:07:57,440
+the model each handling different
+
+2163
+01:07:57,440 --> 01:07:59,319
+requests this is the simplest approach
+
+2164
+01:07:59,319 --> 01:08:00,520
+and works well for high throughput
+
+2165
+01:08:00,520 --> 01:08:02,640
+scenarios model parallelism splits a
+
+2166
+01:08:02,640 --> 01:08:04,279
+single model across machines either
+
+2167
+01:08:04,279 --> 01:08:06,319
+through tensor parallelism which is
+
+2168
+01:08:06,319 --> 01:08:08,440
+breaking operations into smaller pieces
+
+2169
+01:08:08,440 --> 01:08:10,400
+pipeline parallelism dividing the model
+
+2170
+01:08:10,400 --> 01:08:12,279
+into sequential stages context
+
+2171
+01:08:12,279 --> 01:08:14,480
+parallelism splitting input sequences
+
+2172
+01:08:14,480 --> 01:08:17,000
+across devices or sequence parallelism
+
+2173
+01:08:17,000 --> 01:08:18,600
+splitting different operations across
+
+2174
+01:08:18,600 --> 01:08:20,560
+machines so what technique should you
+
+2175
+01:08:20,560 --> 01:08:22,279
+implement we just talked about a lot the
+
+2176
+01:08:22,279 --> 01:08:23,799
+optimal combination depends on your
+
+2177
+01:08:23,799 --> 01:08:25,120
+specific workloads and performance
+
+2178
+01:08:25,120 --> 01:08:26,679
+requir ments for applications
+
+2179
+01:08:26,679 --> 01:08:28,679
+prioritizing low latency replica
+
+2180
+01:08:28,679 --> 01:08:30,679
+parallelism may be best despite higher
+
+2181
+01:08:30,679 --> 01:08:32,920
+costs for most use cases the most
+
+2182
+01:08:32,920 --> 01:08:34,239
+impactful techniques are typically
+
+2183
+01:08:34,239 --> 01:08:36,799
+quantization tensor parallelism replica
+
+2184
+01:08:36,799 --> 01:08:38,679
+parallelism and attention mechanism
+
+2185
+01:08:38,679 --> 01:08:40,719
+optimization by thoughtfully applying
+
+2186
+01:08:40,719 --> 01:08:42,159
+these techniques you can dramatically
+
+2187
+01:08:42,159 --> 01:08:43,600
+improve both the speed and cost
+
+2188
+01:08:43,600 --> 01:08:45,319
+effectiveness of your AI applications
+
+2189
+01:08:45,319 --> 01:08:46,880
+making them more responsive to users
+
+2190
+01:08:46,880 --> 01:08:48,279
+while keeping your infrastructure cost
+
+2191
+01:08:48,279 --> 01:08:50,279
+manageable in our next and final section
+
+2192
+01:08:50,279 --> 01:08:52,080
+we'll see how all these components come
+
+2193
+01:08:52,080 --> 01:08:53,880
+together in a complete AI application
+
+2194
+01:08:53,880 --> 01:08:55,880
+architecture and how user your feedback
+
+2195
+01:08:55,880 --> 01:08:57,719
+creates a virtuous cycle of continuous
+
+2196
+01:08:57,719 --> 01:08:59,359
+Improvement now that we've explored all
+
+2197
+01:08:59,359 --> 01:09:00,880
+the individual components of AI
+
+2198
+01:09:00,880 --> 01:09:02,600
+engineering it's time to pull everything
+
+2199
+01:09:02,600 --> 01:09:04,279
+together let's see how these pieces fit
+
+2200
+01:09:04,279 --> 01:09:05,960
+into a complete architecture and how
+
+2201
+01:09:05,960 --> 01:09:07,600
+user feedback creates a powerful Loop
+
+2202
+01:09:07,600 --> 01:09:09,000
+that helps these systems improve over
+
+2203
+01:09:09,000 --> 01:09:10,719
+time the simplest AI application
+
+2204
+01:09:10,719 --> 01:09:12,279
+architecture looks like this your
+
+2205
+01:09:12,279 --> 01:09:14,040
+application receives a query sends it to
+
+2206
+01:09:14,040 --> 01:09:15,960
+a model either through a third party API
+
+2207
+01:09:15,960 --> 01:09:18,000
+or self-hosted model and Returns the
+
+2208
+01:09:18,000 --> 01:09:19,839
+response to the user no Bells no
+
+2209
+01:09:19,839 --> 01:09:21,960
+whistles just direct input and output
+
+2210
+01:09:21,960 --> 01:09:23,839
+but real world applications rarely stay
+
+2211
+01:09:23,839 --> 01:09:25,719
+this simple let's walk through how these
+
+2212
+01:09:25,719 --> 01:09:27,400
+architectures typically evolve as your
+
+2213
+01:09:27,400 --> 01:09:29,400
+needs grow more sophisticated the first
+
+2214
+01:09:29,400 --> 01:09:31,239
+enhancement most applications need is
+
+2215
+01:09:31,239 --> 01:09:33,199
+better context construction giving the
+
+2216
+01:09:33,199 --> 01:09:35,080
+model access to information required to
+
+2217
+01:09:35,080 --> 01:09:37,040
+process useful outputs this is
+
+2218
+01:09:37,040 --> 01:09:38,440
+essentially feature engineering for
+
+2219
+01:09:38,440 --> 01:09:41,080
+foundation models so you might add rag
+
+2220
+01:09:41,080 --> 01:09:42,520
+systems to search and retrieve
+
+2221
+01:09:42,520 --> 01:09:44,080
+information from your knowledge base
+
+2222
+01:09:44,080 --> 01:09:45,960
+agent capabilities to gather information
+
+2223
+01:09:45,960 --> 01:09:48,080
+from external tools document uploading
+
+2224
+01:09:48,080 --> 01:09:49,679
+functionality to analyze specific
+
+2225
+01:09:49,679 --> 01:09:51,839
+content or more these additions ensure
+
+2226
+01:09:51,839 --> 01:09:53,480
+the model has the necessary context to
+
+2227
+01:09:53,480 --> 01:09:55,880
+provide accurate relevant responses step
+
+2228
+01:09:55,880 --> 01:09:58,280
+two add guard rails for protection as
+
+2229
+01:09:58,280 --> 01:09:59,880
+your application grows in capability
+
+2230
+01:09:59,880 --> 01:10:01,320
+you'll need guard rails to protect both
+
+2231
+01:10:01,320 --> 01:10:03,199
+your system and your users input guard
+
+2232
+01:10:03,199 --> 01:10:04,800
+rails protect against leaking private
+
+2233
+01:10:04,800 --> 01:10:07,080
+information to external apis and
+
+2234
+01:10:07,080 --> 01:10:08,640
+malicious prompts that could compromise
+
+2235
+01:10:08,640 --> 01:10:10,560
+your system output guard rails catch
+
+2236
+01:10:10,560 --> 01:10:12,199
+different types of failures quality
+
+2237
+01:10:12,199 --> 01:10:14,360
+failures like empty responses incorrect
+
+2238
+01:10:14,360 --> 01:10:16,000
+formatting or factually incorrect
+
+2239
+01:10:16,000 --> 01:10:18,320
+content or security failures like toxic
+
+2240
+01:10:18,320 --> 01:10:20,560
+content pii exposure or unauthorized
+
+2241
+01:10:20,560 --> 01:10:22,760
+actions the key again is balancing
+
+2242
+01:10:22,760 --> 01:10:24,719
+protection with user experience overly
+
+2243
+01:10:24,719 --> 01:10:25,960
+restrictive guardrails create
+
+2244
+01:10:25,960 --> 01:10:27,880
+frustrating experiences while inadequate
+
+2245
+01:10:27,880 --> 01:10:29,800
+ones could leave you vulnerable stage
+
+2246
+01:10:29,800 --> 01:10:31,640
+three Implement model routing and
+
+2247
+01:10:31,640 --> 01:10:33,880
+gateways as your application matures you
+
+2248
+01:10:33,880 --> 01:10:35,560
+may discover that one model doesn't fit
+
+2249
+01:10:35,560 --> 01:10:37,719
+all your needs different queries require
+
+2250
+01:10:37,719 --> 01:10:39,120
+different approaches and this is where
+
+2251
+01:10:39,120 --> 01:10:41,000
+model routing comes into play a model
+
+2252
+01:10:41,000 --> 01:10:42,640
+router typically includes an intent
+
+2253
+01:10:42,640 --> 01:10:44,280
+classifier that predicts what the user
+
+2254
+01:10:44,280 --> 01:10:46,239
+is trying to do and then directs the
+
+2255
+01:10:46,239 --> 01:10:47,640
+query to the appropriate model or
+
+2256
+01:10:47,640 --> 01:10:49,679
+pipeline these routers should be fast
+
+2257
+01:10:49,679 --> 01:10:51,320
+and inexpensive so you can use multiple
+
+2258
+01:10:51,320 --> 01:10:52,640
+of them without adding significant
+
+2259
+01:10:52,640 --> 01:10:54,920
+latency or cost along with routing
+
+2260
+01:10:54,920 --> 01:10:57,239
+you'll need a model Gateway this is an
+
+2261
+01:10:57,239 --> 01:10:59,159
+intermediate layer that provides a
+
+2262
+01:10:59,159 --> 01:11:01,120
+unified interface to different models
+
+2263
+01:11:01,120 --> 01:11:03,080
+both self-hosted and Commercial access
+
+2264
+01:11:03,080 --> 01:11:05,199
+control and cost management fallback
+
+2265
+01:11:05,199 --> 01:11:07,080
+policies to handle rate limits or API
+
+2266
+01:11:07,080 --> 01:11:09,600
+failures and load balancing logging and
+
+2267
+01:11:09,600 --> 01:11:11,560
+analytics the Gateway approach makes
+
+2268
+01:11:11,560 --> 01:11:13,600
+your codebase much more maintainable if
+
+2269
+01:11:13,600 --> 01:11:15,480
+a model API changes you only need to
+
+2270
+01:11:15,480 --> 01:11:17,719
+update the Gateway not every application
+
+2271
+01:11:17,719 --> 01:11:19,760
+that uses it it's a classic example of
+
+2272
+01:11:19,760 --> 01:11:21,199
+separations of concerns in software
+
+2273
+01:11:21,199 --> 01:11:23,440
+engineering next stage four optimize
+
+2274
+01:11:23,440 --> 01:11:25,600
+with caching as your user based grow
+
+2275
+01:11:25,600 --> 01:11:27,520
+performance and cost optimization become
+
+2276
+01:11:27,520 --> 01:11:29,080
+increasingly important this is where
+
+2277
+01:11:29,080 --> 01:11:30,840
+caching enters the picture inference
+
+2278
+01:11:30,840 --> 01:11:32,600
+caching includes techniques like KV
+
+2279
+01:11:32,600 --> 01:11:34,040
+caching to optimize the attention
+
+2280
+01:11:34,040 --> 01:11:36,239
+mechanism and prompt caching to avoid
+
+2281
+01:11:36,239 --> 01:11:38,400
+reprocessing identical prompt components
+
+2282
+01:11:38,400 --> 01:11:40,040
+caching is particularly valuable for
+
+2283
+01:11:40,040 --> 01:11:41,600
+multi-step processes like Chain of
+
+2284
+01:11:41,600 --> 01:11:43,159
+Thought reasoning or queries requiring
+
+2285
+01:11:43,159 --> 01:11:44,800
+timec consuming actions like retrieval
+
+2286
+01:11:44,800 --> 01:11:46,960
+or web searches for implementation your
+
+2287
+01:11:46,960 --> 01:11:48,920
+options range from in-memory storage
+
+2288
+01:11:48,920 --> 01:11:50,960
+which is fast but has limited capacity
+
+2289
+01:11:50,960 --> 01:11:52,800
+to databases like postgress SQL and
+
+2290
+01:11:52,800 --> 01:11:54,560
+reddis you'll also need an eviction
+
+2291
+01:11:54,560 --> 01:11:57,239
+policy like least recently used or least
+
+2292
+01:11:57,239 --> 01:11:59,440
+frequently used to manage cache sizes as
+
+2293
+01:11:59,440 --> 01:12:01,960
+you scale stage five add complex logic
+
+2294
+01:12:01,960 --> 01:12:03,880
+and write actions this is the most
+
+2295
+01:12:03,880 --> 01:12:06,040
+sophisticated AI applications go beyond
+
+2296
+01:12:06,040 --> 01:12:08,199
+simple question answering to incorporate
+
+2297
+01:12:08,199 --> 01:12:10,360
+complex multi-step reasoning flows
+
+2298
+01:12:10,360 --> 01:12:11,960
+agentic patterns with loops and
+
+2299
+01:12:11,960 --> 01:12:13,920
+decision-making and write actions that
+
+2300
+01:12:13,920 --> 01:12:15,679
+make changes to the environment write
+
+2301
+01:12:15,679 --> 01:12:17,480
+actions like sending emails placing
+
+2302
+01:12:17,480 --> 01:12:19,400
+orders or initiating transfers
+
+2303
+01:12:19,400 --> 01:12:21,080
+dramatically increase your system's
+
+2304
+01:12:21,080 --> 01:12:22,840
+capabilities but also introduce
+
+2305
+01:12:22,840 --> 01:12:24,400
+significant risks these should be
+
+2306
+01:12:24,400 --> 01:12:25,920
+implemented with icient caution and
+
+2307
+01:12:25,920 --> 01:12:27,360
+appropriate safeguards as your
+
+2308
+01:12:27,360 --> 01:12:29,280
+architecture grows in complexity keeping
+
+2309
+01:12:29,280 --> 01:12:30,840
+track of everything becomes increasingly
+
+2310
+01:12:30,840 --> 01:12:32,679
+challenging this is where monitoring and
+
+2311
+01:12:32,679 --> 01:12:34,520
+observability become critical while
+
+2312
+01:12:34,520 --> 01:12:36,120
+related they serve slightly different
+
+2313
+01:12:36,120 --> 01:12:38,239
+purposes monitoring tracks external
+
+2314
+01:12:38,239 --> 01:12:39,800
+outputs to detect when something goes
+
+2315
+01:12:39,800 --> 01:12:41,600
+wrong but doesn't necessarily help
+
+2316
+01:12:41,600 --> 01:12:43,400
+identify the cause it's like knowing
+
+2317
+01:12:43,400 --> 01:12:45,159
+your car broke down but not why
+
+2318
+01:12:45,159 --> 01:12:46,960
+observability on the other hand ensures
+
+2319
+01:12:46,960 --> 01:12:48,440
+that sufficient information about your
+
+2320
+01:12:48,440 --> 01:12:50,400
+system's internal state is collected so
+
+2321
+01:12:50,400 --> 01:12:51,760
+that when something goes wrong you can
+
+2322
+01:12:51,760 --> 01:12:53,360
+diagnose the issue without deploying new
+
+2323
+01:12:53,360 --> 01:12:54,840
+code it's like having sensors throughout
+
+2324
+01:12:54,840 --> 01:12:56,400
+your car that can pinpoint exactly what
+
+2325
+01:12:56,400 --> 01:12:58,159
+failed there are three key metrics that
+
+2326
+01:12:58,159 --> 01:13:00,320
+can help you evaluate your observability
+
+2327
+01:13:00,320 --> 01:13:03,480
+mttd or mean time to detection how long
+
+2328
+01:13:03,480 --> 01:13:06,000
+it takes to detect an issue mttr
+
+2329
+01:13:06,000 --> 01:13:08,840
+meantime to response and CFR change
+
+2330
+01:13:08,840 --> 01:13:10,520
+failure rate which is the percentage of
+
+2331
+01:13:10,520 --> 01:13:12,480
+deployments that result in failures each
+
+2332
+01:13:12,480 --> 01:13:13,719
+component in your pipeline should have
+
+2333
+01:13:13,719 --> 01:13:15,199
+its own metrics and you should
+
+2334
+01:13:15,199 --> 01:13:16,400
+understand how these metrics correlate
+
+2335
+01:13:16,400 --> 01:13:18,360
+to your business's Northstar metrics
+
+2336
+01:13:18,360 --> 01:13:19,560
+remember the golden rule of
+
+2337
+01:13:19,560 --> 01:13:21,639
+observability just log everything when
+
+2338
+01:13:21,639 --> 01:13:23,760
+metrics indicate a problem detailed logs
+
+2339
+01:13:23,760 --> 01:13:25,360
+help you identify exactly what went
+
+2340
+01:13:25,360 --> 01:13:27,120
+wrong as your application evolves to
+
+2341
+01:13:27,120 --> 01:13:29,040
+include multiple models data sources and
+
+2342
+01:13:29,040 --> 01:13:31,040
+tools managing these interactions can
+
+2343
+01:13:31,040 --> 01:13:32,840
+become increasingly complex this is
+
+2344
+01:13:32,840 --> 01:13:34,639
+where an orchestrator becomes valuable
+
+2345
+01:13:34,639 --> 01:13:36,280
+helping you specify how these components
+
+2346
+01:13:36,280 --> 01:13:38,320
+work together AI orchestrator tools like
+
+2347
+01:13:38,320 --> 01:13:40,679
+Lang chain llama index flow wise Lang
+
+2348
+01:13:40,679 --> 01:13:42,520
+flow and hay stock help manage these
+
+2349
+01:13:42,520 --> 01:13:45,199
+complex pipelines however it's often
+
+2350
+01:13:45,199 --> 01:13:46,920
+wise to start building your application
+
+2351
+01:13:46,920 --> 01:13:49,080
+without an orchestrator first to
+
+2352
+01:13:49,080 --> 01:13:50,360
+understand the core mechanics before
+
+2353
+01:13:50,360 --> 01:13:52,400
+adding another layer of abstraction now
+
+2354
+01:13:52,400 --> 01:13:53,800
+let's talk about what might be the most
+
+2355
+01:13:53,800 --> 01:13:56,159
+valuable asset in AI engineering user
+
+2356
+01:13:56,159 --> 01:13:57,800
+feedback this feedback provides
+
+2357
+01:13:57,800 --> 01:13:59,280
+proprietary data that can give you a
+
+2358
+01:13:59,280 --> 01:14:01,280
+genuine competitive advantage while
+
+2359
+01:14:01,280 --> 01:14:02,800
+everyone can access the same Foundation
+
+2360
+01:14:02,800 --> 01:14:04,840
+models only you have access to how your
+
+2361
+01:14:04,840 --> 01:14:06,760
+specific users interact with your system
+
+2362
+01:14:06,760 --> 01:14:09,159
+user feedback comes in two main forms
+
+2363
+01:14:09,159 --> 01:14:11,120
+explicit feedback is directly provided
+
+2364
+01:14:11,120 --> 01:14:13,040
+by users this is things like Thumbs Up
+
+2365
+01:14:13,040 --> 01:14:15,040
+and Down ratings star ratings or written
+
+2366
+01:14:15,040 --> 01:14:17,280
+comments implicit feedback is inferred
+
+2367
+01:14:17,280 --> 01:14:18,960
+from user Behavior this could be things
+
+2368
+01:14:18,960 --> 01:14:21,360
+like early termination error Corrections
+
+2369
+01:14:21,360 --> 01:14:23,480
+or question clarifications complaint
+
+2370
+01:14:23,480 --> 01:14:25,800
+messages sentiment frequency of
+
+2371
+01:14:25,800 --> 01:14:27,800
+regenerating responses and conversation
+
+2372
+01:14:27,800 --> 01:14:29,400
+length when designing your feedback
+
+2373
+01:14:29,400 --> 01:14:31,159
+systems consider carefully when to
+
+2374
+01:14:31,159 --> 01:14:33,040
+request input you could ask for feedback
+
+2375
+01:14:33,040 --> 01:14:34,639
+at the beginning of the experience like
+
+2376
+01:14:34,639 --> 01:14:35,960
+like asking for skill level in a
+
+2377
+01:14:35,960 --> 01:14:37,520
+language learning app or when something
+
+2378
+01:14:37,520 --> 01:14:39,320
+unexpected happens like slow response
+
+2379
+01:14:39,320 --> 01:14:41,480
+time or at natural decision points like
+
+2380
+01:14:41,480 --> 01:14:42,960
+offering between two alternative
+
+2381
+01:14:42,960 --> 01:14:45,120
+responses the goal is to gather valuable
+
+2382
+01:14:45,120 --> 01:14:46,840
+insights without disrupting the user
+
+2383
+01:14:46,840 --> 01:14:48,719
+experience remember that every request
+
+2384
+01:14:48,719 --> 01:14:50,480
+for feedback creates friction so use
+
+2385
+01:14:50,480 --> 01:14:52,320
+these opportunities wisely while we've
+
+2386
+01:14:52,320 --> 01:14:53,960
+covered each component separately a
+
+2387
+01:14:53,960 --> 01:14:56,120
+mature AI application integrates all
+
+2388
+01:14:56,120 --> 01:14:58,199
+these elements into a cohesive system
+
+2389
+01:14:58,199 --> 01:15:00,120
+the architecture you choose should align
+
+2390
+01:15:00,120 --> 01:15:01,840
+with your specific use case technical
+
+2391
+01:15:01,840 --> 01:15:03,600
+constraints and business objectives one
+
+2392
+01:15:03,600 --> 01:15:04,800
+important thing to remember is that
+
+2393
+01:15:04,800 --> 01:15:06,800
+complexity should serve a purpose only
+
+2394
+01:15:06,800 --> 01:15:08,480
+add components that solve real problems
+
+2395
+01:15:08,480 --> 01:15:10,560
+for your application sometimes a simpler
+
+2396
+01:15:10,560 --> 01:15:12,400
+architecture with fewer moving Parts is
+
+2397
+01:15:12,400 --> 01:15:14,199
+more reliable and easier to maintain
+
+2398
+01:15:14,199 --> 01:15:15,840
+than a complex one with every Bell and
+
+2399
+01:15:15,840 --> 01:15:17,760
+whistle the field of AI engineering is
+
+2400
+01:15:17,760 --> 01:15:19,280
+still rapidly evolving with new
+
+2401
+01:15:19,280 --> 01:15:21,400
+techniques and best practices emerging
+
+2402
+01:15:21,400 --> 01:15:23,800
+daily the most successful AI Engineers
+
+2403
+01:15:23,800 --> 01:15:25,000
+maintain flexibility in their
+
+2404
+01:15:25,000 --> 01:15:26,520
+architecture allowing them to
+
+2405
+01:15:26,520 --> 01:15:28,360
+incorporate new advances while providing
+
+2406
+01:15:28,360 --> 01:15:30,199
+stable reliable experiences to their
+
+2407
+01:15:30,199 --> 01:15:31,800
+users and that wraps up our journey
+
+2408
+01:15:31,800 --> 01:15:33,679
+through AI engineering we've covered an
+
+2409
+01:15:33,679 --> 01:15:35,320
+incredible amount of ground from
+
+2410
+01:15:35,320 --> 01:15:36,600
+understanding Foundation models and
+
+2411
+01:15:36,600 --> 01:15:38,199
+evaluation to mastering prompt
+
+2412
+01:15:38,199 --> 01:15:40,639
+engineering rag agents fine-tuning data
+
+2413
+01:15:40,639 --> 01:15:42,239
+set engineering and optimization
+
+2414
+01:15:42,239 --> 01:15:44,480
+techniques of course this was a super
+
+2415
+01:15:44,480 --> 01:15:46,520
+high Lev overview of a very detailed
+
+2416
+01:15:46,520 --> 01:15:48,480
+book so I really recommend using this as
+
+2417
+01:15:48,480 --> 01:15:49,800
+a starting point to check out the book
+
+2418
+01:15:49,800 --> 01:15:51,320
+on your own I had a great time putting
+
+2419
+01:15:51,320 --> 01:15:52,719
+this together and I plan to do more
+
+2420
+01:15:52,719 --> 01:15:54,280
+videos covering technical content like
+
+2421
+01:15:54,280 --> 01:15:56,000
+this in the future so let me know in the
+
+2422
+01:15:56,000 --> 01:15:57,040
+comments which book you want me to
+
+2423
+01:15:57,040 --> 01:15:58,600
+summarize next and don't forget to
+
+2424
+01:15:58,600 --> 01:15:59,840
+subscribe so you don't miss it when the
+
+2425
+01:15:59,840 --> 01:16:01,320
+next one comes out thanks so much for
+
+2426
+01:16:01,320 --> 01:16:04,719
+watching and I'll see you next time

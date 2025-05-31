@@ -1,0 +1,342 @@
+1
+00:00:00,795 --> 00:00:10,500
+How does live streaming 
+work on YouTube and Twitch?
+
+2
+00:00:10,500 --> 00:00:14,880
+How do these popular live streaming 
+platforms deliver video content from the  
+
+3
+00:00:14,880 --> 00:00:19,740
+streamer’s computer to the viewer’s device, 
+or the so-called “glass-to-glass” latency,  
+
+4
+00:00:19,740 --> 00:00:22,980
+that is measured in low tens of seconds or faster?
+
+5
+00:00:22,980 --> 00:00:24,360
+Let’s take a look.
+
+6
+00:00:25,320 --> 00:00:28,500
+Live streaming is challenging 
+because the video content is  
+
+7
+00:00:28,500 --> 00:00:30,480
+sent over the internet in near real-time.
+
+8
+00:00:30,480 --> 00:00:33,540
+Video processing is compute-intensive.
+
+9
+00:00:33,540 --> 00:00:37,740
+Sending a large volume of video 
+contents over the internet takes time.
+
+10
+00:00:37,740 --> 00:00:40,920
+These factors make live streaming challenging.
+
+11
+00:00:41,640 --> 00:00:45,540
+Let’s take a look at how a video stream 
+goes from the streamer to the viewers.
+
+12
+00:00:45,540 --> 00:00:48,360
+First, the streamer starts their stream.
+
+13
+00:00:48,360 --> 00:00:53,100
+The source could be any video and 
+audio source wired up to an encoder,  
+
+14
+00:00:53,100 --> 00:00:56,880
+something like the popular 
+open-source OBS software.
+
+15
+00:00:56,880 --> 00:01:01,740
+Some popular platforms like YouTube 
+provide easy-to-use software to  
+
+16
+00:01:01,740 --> 00:01:06,240
+stream from a browser with a webcam, 
+or directly from a mobile phone camera.
+
+17
+00:01:07,080 --> 00:01:11,340
+The job of the encoder is to package 
+the video stream and send it in a  
+
+18
+00:01:11,340 --> 00:01:16,380
+transport protocol that the live streaming 
+platform can receive for further processing.
+
+19
+00:01:16,380 --> 00:01:22,260
+The most popular transport protocol is 
+called RTMP, or Real-time Messaging Protocol.
+
+20
+00:01:23,040 --> 00:01:25,620
+RTMP is a TCP-based protocol.
+
+21
+00:01:25,620 --> 00:01:30,780
+It started out a long time ago as the 
+video streaming protocol for Adobe Flash.
+
+22
+00:01:31,500 --> 00:01:37,200
+The encoders can all speak RTMP, 
+or its secure variant called RTMPS.
+
+23
+00:01:38,640 --> 00:01:40,800
+There is a new protocol called SRT,  
+
+24
+00:01:40,800 --> 00:01:45,420
+or Secure Reliable Transport, 
+that could start to replace RTMP.
+
+25
+00:01:46,080 --> 00:01:53,040
+SRT is UDP-based and it promises lower latency 
+and better resilience to poor network conditions.
+
+26
+00:01:53,040 --> 00:01:58,080
+However, most of the popular streaming 
+platforms do not yet support SRT.
+
+27
+00:01:59,640 --> 00:02:02,580
+To provide the best upload 
+condition for the streamer,  
+
+28
+00:02:02,580 --> 00:02:06,900
+most live streaming platforms provide 
+point-of-presence servers worldwide.
+
+29
+00:02:06,900 --> 00:02:10,920
+The streamer connects to a 
+point-of-presence server closest to them.
+
+30
+00:02:10,920 --> 00:02:17,820
+This usually happens automatically with either 
+DNS latency based routing or an anycast network.
+
+31
+00:02:18,540 --> 00:02:23,700
+Once the stream reaches the point-of-presence 
+server, it is transmitted over a fast and  
+
+32
+00:02:23,700 --> 00:02:27,420
+reliable backbone network to the 
+platform for further processing.
+
+33
+00:02:28,500 --> 00:02:33,000
+At the platform, the main goal of this 
+additional processing is to offer the  
+
+34
+00:02:33,000 --> 00:02:35,760
+video stream in different qualities and bit-rates.
+
+35
+00:02:35,760 --> 00:02:41,220
+Modem video players automatically choose 
+the best video resolution and bit rate  
+
+36
+00:02:41,220 --> 00:02:45,480
+based on the quality of the viewer’s 
+internet connection and can adjust  
+
+37
+00:02:45,480 --> 00:02:50,160
+on the fly by requesting different bit 
+rates as the network condition changes.
+
+38
+00:02:50,160 --> 00:02:53,220
+This is called adaptive bitrate streaming.
+
+39
+00:02:53,820 --> 00:02:58,860
+The exact processing steps vary by 
+platform and the output streaming formats.
+
+40
+00:02:58,860 --> 00:03:02,040
+In general, they fall into 
+the following categories.
+
+41
+00:03:03,000 --> 00:03:06,960
+First, the incoming video stream is 
+transcoded to different resolutions  
+
+42
+00:03:06,960 --> 00:03:10,800
+and bit-rates - basically different 
+quality levels for the video.
+
+43
+00:03:11,880 --> 00:03:17,040
+The transcoded stream is divided into smaller 
+video segments a few seconds in length.
+
+44
+00:03:17,040 --> 00:03:19,320
+This process is called segmentation.
+
+45
+00:03:19,980 --> 00:03:22,080
+Transcoding is compute-intensive.
+
+46
+00:03:22,080 --> 00:03:26,220
+The input stream is usually transcoded 
+to different formats in parallel,  
+
+47
+00:03:26,220 --> 00:03:28,440
+requiring massive compute power.
+
+48
+00:03:29,700 --> 00:03:34,680
+Next, the collections of video segments 
+from the transcoding process are packaged  
+
+49
+00:03:34,680 --> 00:03:38,040
+into different live streaming formats 
+that video players can understand.
+
+50
+00:03:38,040 --> 00:03:43,860
+The most common live-streaming format 
+is HLS, or HTTP Live Streaming.
+
+51
+00:03:44,460 --> 00:03:50,580
+HLS was invented by Apple in 2009. It is 
+the most popular streaming format to date.
+
+52
+00:03:51,120 --> 00:03:56,160
+An HLS stream consists of a manifest 
+file, and a series of video chunks,  
+
+53
+00:03:56,160 --> 00:04:00,000
+with each chunk containing a video 
+segment as short as a few seconds.
+
+54
+00:04:00,000 --> 00:04:05,880
+The manifest file is a directory to tell the 
+video player what all the output formats are,  
+
+55
+00:04:05,880 --> 00:04:09,120
+and where to load the video chunks over HTTP.
+
+56
+00:04:09,720 --> 00:04:15,900
+The resulting HLS manifest and video chunks 
+from the packaging step are cached by the CDN.
+
+57
+00:04:15,900 --> 00:04:19,740
+This reduces the so-called 
+last-mile latency to the viewers.
+
+58
+00:04:20,340 --> 00:04:26,400
+DASH, or Dynamic Adaptive Streaming over 
+HTTP, is another popular streaming format.
+
+59
+00:04:26,400 --> 00:04:29,940
+Apple devices natively do not support DASH.
+
+60
+00:04:30,960 --> 00:04:34,620
+Finally, the video starts to arrive 
+at the viewer’s video player.
+
+61
+00:04:34,620 --> 00:04:38,280
+The “glass-to-glass” latency 
+of around 20 seconds is normal.
+
+62
+00:04:38,280 --> 00:04:42,480
+There are several factors a streamer 
+or the live streaming platform could  
+
+63
+00:04:42,480 --> 00:04:48,420
+tune to improve this latency by sacrificing 
+various aspects of the overall video quality.
+
+64
+00:04:49,080 --> 00:04:53,040
+Some platforms simplify this 
+tuning process by providing a  
+
+65
+00:04:53,040 --> 00:04:57,840
+coarse knob for the streamer to choose 
+the level of interactivity they desire.
+
+66
+00:04:57,840 --> 00:05:02,100
+The platforms then adjust the quality 
+of the stream based on that input.
+
+67
+00:05:02,100 --> 00:05:05,640
+This is largely a blackbox from 
+the streamer’s perspective.
+
+68
+00:05:05,640 --> 00:05:09,900
+The best thing the streamer could 
+do is optimize their local setup  
+
+69
+00:05:09,900 --> 00:05:13,380
+for the lowest latency from the 
+camera to the streaming platform.
+
+70
+00:05:14,520 --> 00:05:19,140
+If you would like to learn more about system 
+design, check out our books and weekly newsletter.
+
+71
+00:05:19,140 --> 00:05:21,360
+Please subscribe if you learned something new.
+
+72
+00:05:21,360 --> 00:05:23,700
+Thank you so much, and we’ll see you next time.

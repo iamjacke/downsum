@@ -1,0 +1,2031 @@
+1
+00:00:02,240 --> 00:00:03,679
+your boss comes up to you
+
+2
+00:00:03,679 --> 00:00:05,680
+and says you did a great job on that
+
+3
+00:00:05,680 --> 00:00:06,799
+last piece of work
+
+4
+00:00:06,799 --> 00:00:08,559
+how do you feel about leading the team
+
+5
+00:00:08,559 --> 00:00:10,160
+from now on
+
+6
+00:00:10,160 --> 00:00:11,759
+depending on your personality your
+
+7
+00:00:11,759 --> 00:00:13,840
+reaction is probably one of
+
+8
+00:00:13,840 --> 00:00:16,720
+nervousness maybe some excitement or
+
+9
+00:00:16,720 --> 00:00:18,800
+perhaps a feeling of vindication that at
+
+10
+00:00:18,800 --> 00:00:20,560
+last your technical genius has been
+
+11
+00:00:20,560 --> 00:00:21,760
+recognized
+
+12
+00:00:21,760 --> 00:00:23,600
+so passing over the last one rather
+
+13
+00:00:23,600 --> 00:00:26,480
+quickly whether you're a new team lead
+
+14
+00:00:26,480 --> 00:00:29,279
+aspire to team leadership or just want
+
+15
+00:00:29,279 --> 00:00:31,039
+some ideas to tell your current team
+
+16
+00:00:31,039 --> 00:00:32,640
+lead how to do a better job
+
+17
+00:00:32,640 --> 00:00:34,800
+here is some of my advice on being
+
+18
+00:00:34,800 --> 00:00:45,280
+effective in leading technical teams
+
+19
+00:00:45,280 --> 00:00:46,960
+hi i'm dave farley of continuous
+
+20
+00:00:46,960 --> 00:00:49,360
+delivery welcome to my channel if you
+
+21
+00:00:49,360 --> 00:00:51,120
+haven't been here before
+
+22
+00:00:51,120 --> 00:00:53,440
+please do hit subscribe and if you enjoy
+
+23
+00:00:53,440 --> 00:00:54,960
+the content hit like
+
+24
+00:00:54,960 --> 00:00:57,760
+as well i'd like to begin by thanking
+
+25
+00:00:57,760 --> 00:00:59,120
+our sponsors
+
+26
+00:00:59,120 --> 00:01:02,399
+harness equal experts octopus
+
+27
+00:01:02,399 --> 00:01:04,879
+and spec flow they're all helping us to
+
+28
+00:01:04,879 --> 00:01:06,080
+build this channel
+
+29
+00:01:06,080 --> 00:01:08,000
+and so please do help them in turn by
+
+30
+00:01:08,000 --> 00:01:09,200
+checking out their links in the
+
+31
+00:01:09,200 --> 00:01:11,439
+description below
+
+32
+00:01:11,439 --> 00:01:13,520
+my latest book continuous delivery
+
+33
+00:01:13,520 --> 00:01:15,920
+pipelines has just been released in hard
+
+34
+00:01:15,920 --> 00:01:18,159
+copy form on amazon
+
+35
+00:01:18,159 --> 00:01:20,240
+it's a practical guide that describes
+
+36
+00:01:20,240 --> 00:01:21,840
+how to create and improve your
+
+37
+00:01:21,840 --> 00:01:23,200
+deployment pipelines
+
+38
+00:01:23,200 --> 00:01:25,119
+so check that out in the links below as
+
+39
+00:01:25,119 --> 00:01:27,600
+well
+
+40
+00:01:27,600 --> 00:01:29,840
+i'd like to begin this video with some
+
+41
+00:01:29,840 --> 00:01:31,119
+caveats
+
+42
+00:01:31,119 --> 00:01:34,079
+i've spent the majority of my career in
+
+43
+00:01:34,079 --> 00:01:34,880
+hands-on
+
+44
+00:01:34,880 --> 00:01:37,200
+usually close to the code technical
+
+45
+00:01:37,200 --> 00:01:39,840
+leadership roles in one form or another
+
+46
+00:01:39,840 --> 00:01:40,720
+so this is a
+
+47
+00:01:40,720 --> 00:01:43,759
+fairly personal take on technical
+
+48
+00:01:43,759 --> 00:01:44,640
+leadership
+
+49
+00:01:44,640 --> 00:01:46,640
+rather than a deeply thought out or
+
+50
+00:01:46,640 --> 00:01:48,399
+considered strategy
+
+51
+00:01:48,399 --> 00:01:50,479
+more a collection of practical advice
+
+52
+00:01:50,479 --> 00:01:51,439
+and tips
+
+53
+00:01:51,439 --> 00:01:53,520
+based on my own personal experience and
+
+54
+00:01:53,520 --> 00:01:55,680
+approach
+
+55
+00:01:55,680 --> 00:01:58,560
+most of us who get asked to lead a team
+
+56
+00:01:58,560 --> 00:02:00,560
+do so because we did a good job of the
+
+57
+00:02:00,560 --> 00:02:02,000
+work itself
+
+58
+00:02:02,000 --> 00:02:04,000
+in our case presumably a good job of
+
+59
+00:02:04,000 --> 00:02:05,920
+software development
+
+60
+00:02:05,920 --> 00:02:08,160
+that doesn't necessarily mean though
+
+61
+00:02:08,160 --> 00:02:10,239
+that we're going to be good at leading a
+
+62
+00:02:10,239 --> 00:02:11,520
+team
+
+63
+00:02:11,520 --> 00:02:14,560
+it's a very different thing this entry
+
+64
+00:02:14,560 --> 00:02:16,720
+into the job of leadership presents
+
+65
+00:02:16,720 --> 00:02:18,640
+probably the first and one of the more
+
+66
+00:02:18,640 --> 00:02:20,560
+challenging difficulties
+
+67
+00:02:20,560 --> 00:02:22,720
+because we're asked presumably because
+
+68
+00:02:22,720 --> 00:02:25,040
+of being good at doing something else
+
+69
+00:02:25,040 --> 00:02:27,840
+it's natural to assume that doing more
+
+70
+00:02:27,840 --> 00:02:28,480
+of that
+
+71
+00:02:28,480 --> 00:02:32,000
+only better is the new job but being a
+
+72
+00:02:32,000 --> 00:02:32,959
+team lead
+
+73
+00:02:32,959 --> 00:02:35,680
+does not mean that you should make all
+
+74
+00:02:35,680 --> 00:02:38,239
+of the technical decisions from now on
+
+75
+00:02:38,239 --> 00:02:41,040
+it also doesn't mean that you are now
+
+76
+00:02:41,040 --> 00:02:41,680
+either
+
+77
+00:02:41,680 --> 00:02:44,000
+the best technical person or
+
+78
+00:02:44,000 --> 00:02:45,200
+alternatively
+
+79
+00:02:45,200 --> 00:02:47,599
+post technical in some way there's a
+
+80
+00:02:47,599 --> 00:02:50,400
+balance to be struck here
+
+81
+00:02:50,400 --> 00:02:52,560
+if we think about the role of team
+
+82
+00:02:52,560 --> 00:02:54,480
+leadership from an organizational
+
+83
+00:02:54,480 --> 00:02:56,160
+perspective rather than from our own
+
+84
+00:02:56,160 --> 00:02:57,760
+personal perspective
+
+85
+00:02:57,760 --> 00:03:00,560
+then the job is really to make the team
+
+86
+00:03:00,560 --> 00:03:02,159
+effective
+
+87
+00:03:02,159 --> 00:03:04,400
+i think of this rather like the captain
+
+88
+00:03:04,400 --> 00:03:06,239
+of a sports team
+
+89
+00:03:06,239 --> 00:03:08,959
+the job of the captain isn't to do all
+
+90
+00:03:08,959 --> 00:03:10,319
+of the work
+
+91
+00:03:10,319 --> 00:03:12,800
+the best captain isn't necessarily the
+
+92
+00:03:12,800 --> 00:03:14,159
+best player
+
+93
+00:03:14,159 --> 00:03:16,400
+it isn't the job of the captain to tell
+
+94
+00:03:16,400 --> 00:03:18,080
+everyone else exactly where
+
+95
+00:03:18,080 --> 00:03:20,560
+to run or when and where to kick the
+
+96
+00:03:20,560 --> 00:03:21,680
+ball
+
+97
+00:03:21,680 --> 00:03:24,319
+each player knows that stuff or at least
+
+98
+00:03:24,319 --> 00:03:26,400
+their own version of it
+
+99
+00:03:26,400 --> 00:03:29,040
+the captain's job is to make the
+
+100
+00:03:29,040 --> 00:03:30,959
+decisions when the answer isn't too
+
+101
+00:03:30,959 --> 00:03:31,680
+clear
+
+102
+00:03:31,680 --> 00:03:33,920
+to amplify the performance of the team
+
+103
+00:03:33,920 --> 00:03:35,840
+to coordinate the performance of the
+
+104
+00:03:35,840 --> 00:03:37,200
+team
+
+105
+00:03:37,200 --> 00:03:39,280
+maybe by being a good role model maybe
+
+106
+00:03:39,280 --> 00:03:40,720
+by offering advice
+
+107
+00:03:40,720 --> 00:03:44,080
+maybe setting broad goals or direction
+
+108
+00:03:44,080 --> 00:03:46,159
+certainly coaching and guiding the team
+
+109
+00:03:46,159 --> 00:03:49,280
+in improving specific skills
+
+110
+00:03:49,280 --> 00:03:52,480
+one of the most difficult challenges
+
+111
+00:03:52,480 --> 00:03:55,599
+and changes in focus for new leaders
+
+112
+00:03:55,599 --> 00:03:57,360
+certainly that i experience and that
+
+113
+00:03:57,360 --> 00:03:59,599
+i've seen in others
+
+114
+00:03:59,599 --> 00:04:02,480
+is the difficulty of allowing other
+
+115
+00:04:02,480 --> 00:04:03,040
+people
+
+116
+00:04:03,040 --> 00:04:06,480
+to do work in ways that you wouldn't
+
+117
+00:04:06,480 --> 00:04:08,799
+maybe even doing work that is worse than
+
+118
+00:04:08,799 --> 00:04:10,480
+the work that you would do if you were
+
+119
+00:04:10,480 --> 00:04:12,640
+doing it yourself
+
+120
+00:04:12,640 --> 00:04:15,120
+however your goal as a team leader is to
+
+121
+00:04:15,120 --> 00:04:17,040
+amplify the performance of the whole
+
+122
+00:04:17,040 --> 00:04:17,840
+team
+
+123
+00:04:17,840 --> 00:04:20,320
+if you try and micromanage what everyone
+
+124
+00:04:20,320 --> 00:04:21,600
+else does
+
+125
+00:04:21,600 --> 00:04:23,759
+you will become the constraint and slow
+
+126
+00:04:23,759 --> 00:04:24,800
+the team down
+
+127
+00:04:24,800 --> 00:04:28,960
+overall micromanagement is a big
+
+128
+00:04:28,960 --> 00:04:31,199
+problem particularly for inexperienced
+
+129
+00:04:31,199 --> 00:04:32,960
+leaders and managers
+
+130
+00:04:32,960 --> 00:04:36,560
+i am a recreational sailor i once got a
+
+131
+00:04:36,560 --> 00:04:37,199
+chance
+
+132
+00:04:37,199 --> 00:04:39,600
+to sail across an ocean as part of a
+
+133
+00:04:39,600 --> 00:04:41,759
+more experienced crew
+
+134
+00:04:41,759 --> 00:04:44,479
+despite being junior inexperienced i am
+
+135
+00:04:44,479 --> 00:04:46,880
+a basic skipper and so know my way
+
+136
+00:04:46,880 --> 00:04:49,919
+around a boat nevertheless one of the
+
+137
+00:04:49,919 --> 00:04:52,560
+much more experienced crew members
+
+138
+00:04:52,560 --> 00:04:54,639
+let's call him joe started to
+
+139
+00:04:54,639 --> 00:04:56,479
+micromanage me
+
+140
+00:04:56,479 --> 00:04:58,800
+joe would tell me all the detail of even
+
+141
+00:04:58,800 --> 00:05:01,199
+the most menial tasks tasks that i
+
+142
+00:05:01,199 --> 00:05:02,720
+understood well
+
+143
+00:05:02,720 --> 00:05:04,720
+he would take over if i did anything
+
+144
+00:05:04,720 --> 00:05:07,280
+even slightly more than menial
+
+145
+00:05:07,280 --> 00:05:10,320
+after a few days at sea one day i found
+
+146
+00:05:10,320 --> 00:05:10,800
+myself
+
+147
+00:05:10,800 --> 00:05:14,080
+looking at an untidy rope i found myself
+
+148
+00:05:14,080 --> 00:05:15,039
+thinking
+
+149
+00:05:15,039 --> 00:05:17,680
+somebody should tidy that rope up but
+
+150
+00:05:17,680 --> 00:05:19,039
+i'm not going to do it because joe
+
+151
+00:05:19,039 --> 00:05:21,039
+didn't tell me to
+
+152
+00:05:21,039 --> 00:05:23,840
+now that is not me that's not the kind
+
+153
+00:05:23,840 --> 00:05:24,960
+of person that i
+
+154
+00:05:24,960 --> 00:05:28,160
+am that's not how i usually behave
+
+155
+00:05:28,160 --> 00:05:30,880
+so i realized what i was doing and i
+
+156
+00:05:30,880 --> 00:05:33,840
+went over and i tidied the rope
+
+157
+00:05:33,840 --> 00:05:36,560
+later i noticed that joe went and tidied
+
+158
+00:05:36,560 --> 00:05:37,280
+it again
+
+159
+00:05:37,280 --> 00:05:39,440
+only this time to his preferred way of
+
+160
+00:05:39,440 --> 00:05:41,280
+doing things
+
+161
+00:05:41,280 --> 00:05:44,320
+my point is that this was bad on several
+
+162
+00:05:44,320 --> 00:05:45,600
+fronts
+
+163
+00:05:45,600 --> 00:05:48,400
+my role had become marginalized and joe
+
+164
+00:05:48,400 --> 00:05:50,479
+had become the bottleneck for nearly
+
+165
+00:05:50,479 --> 00:05:52,479
+everything that i did
+
+166
+00:05:52,479 --> 00:05:56,160
+not great for either one of us
+
+167
+00:05:56,160 --> 00:05:58,720
+better to focus on the outcomes was the
+
+168
+00:05:58,720 --> 00:06:00,319
+rope tidy
+
+169
+00:06:00,319 --> 00:06:02,319
+rather than the the mechanism had the
+
+170
+00:06:02,319 --> 00:06:04,720
+rope been tidied in exactly joe's one
+
+171
+00:06:04,720 --> 00:06:06,880
+true way
+
+172
+00:06:06,880 --> 00:06:09,600
+the job of a leader is not to have all
+
+173
+00:06:09,600 --> 00:06:10,639
+of the answers
+
+174
+00:06:10,639 --> 00:06:13,600
+or if they're a good leader to enforce
+
+175
+00:06:13,600 --> 00:06:15,680
+one way of doing things
+
+176
+00:06:15,680 --> 00:06:17,840
+the job of a leader is to maximize the
+
+177
+00:06:17,840 --> 00:06:19,440
+performance of the team and i know i've
+
+178
+00:06:19,440 --> 00:06:21,360
+said that before
+
+179
+00:06:21,360 --> 00:06:24,800
+there's a concept called servant leader
+
+180
+00:06:24,800 --> 00:06:27,120
+the idea is that leadership is about
+
+181
+00:06:27,120 --> 00:06:28,880
+serving the team
+
+182
+00:06:28,880 --> 00:06:31,199
+i like this idea our job as leaders is
+
+183
+00:06:31,199 --> 00:06:33,440
+to remove barriers that prevent the team
+
+184
+00:06:33,440 --> 00:06:34,080
+from making
+
+185
+00:06:34,080 --> 00:06:36,479
+good progress whatever those barriers
+
+186
+00:06:36,479 --> 00:06:38,000
+might be
+
+187
+00:06:38,000 --> 00:06:40,560
+i once thought read a post that i liked
+
+188
+00:06:40,560 --> 00:06:41,600
+better
+
+189
+00:06:41,600 --> 00:06:44,240
+being a leader is more like hosting a
+
+190
+00:06:44,240 --> 00:06:45,199
+party
+
+191
+00:06:45,199 --> 00:06:47,600
+your job is to invite people make sure
+
+192
+00:06:47,600 --> 00:06:49,360
+that there are enough drinks and snacks
+
+193
+00:06:49,360 --> 00:06:50,240
+for everyone
+
+194
+00:06:50,240 --> 00:06:52,000
+make introductions that you think will
+
+195
+00:06:52,000 --> 00:06:54,160
+be helpful and occasionally throw out
+
+196
+00:06:54,160 --> 00:06:55,520
+the drunks
+
+197
+00:06:55,520 --> 00:06:57,520
+i can't find the link to that great blog
+
+198
+00:06:57,520 --> 00:06:59,039
+post to reference it
+
+199
+00:06:59,039 --> 00:07:01,280
+so if you know it please do let me know
+
+200
+00:07:01,280 --> 00:07:03,039
+in the comments so that i can
+
+201
+00:07:03,039 --> 00:07:06,319
+provide proper attribution to the author
+
+202
+00:07:06,319 --> 00:07:08,639
+the introduction part is definitely an
+
+203
+00:07:08,639 --> 00:07:10,720
+important aspect of leadership
+
+204
+00:07:10,720 --> 00:07:13,520
+i was once the tech lead for a large
+
+205
+00:07:13,520 --> 00:07:15,440
+development hundreds of people split
+
+206
+00:07:15,440 --> 00:07:16,000
+into many
+
+207
+00:07:16,000 --> 00:07:19,039
+smaller teams i confess that i felt that
+
+208
+00:07:19,039 --> 00:07:20,960
+most of my job was to act as a
+
+209
+00:07:20,960 --> 00:07:22,560
+communications hub
+
+210
+00:07:22,560 --> 00:07:24,960
+i found myself saying things like ah
+
+211
+00:07:24,960 --> 00:07:26,800
+that team over there had that problem
+
+212
+00:07:26,800 --> 00:07:27,199
+too
+
+213
+00:07:27,199 --> 00:07:29,520
+you should go and talk to them or ah
+
+214
+00:07:29,520 --> 00:07:31,199
+this team's tests are a bit flaky can
+
+215
+00:07:31,199 --> 00:07:32,800
+you help them out please
+
+216
+00:07:32,800 --> 00:07:35,599
+my job was to hold the kind of 30 000
+
+217
+00:07:35,599 --> 00:07:37,680
+foot perspective of the project so that
+
+218
+00:07:37,680 --> 00:07:38,479
+i could spot
+
+219
+00:07:38,479 --> 00:07:40,560
+things that people closer to the detail
+
+220
+00:07:40,560 --> 00:07:41,680
+may miss
+
+221
+00:07:41,680 --> 00:07:43,919
+and so foster collaboration where i
+
+222
+00:07:43,919 --> 00:07:45,120
+could
+
+223
+00:07:45,120 --> 00:07:46,639
+one of the other things that i did for
+
+224
+00:07:46,639 --> 00:07:48,400
+this larger group was to improve the
+
+225
+00:07:48,400 --> 00:07:50,400
+community communications in another way
+
+226
+00:07:50,400 --> 00:07:51,039
+too
+
+227
+00:07:51,039 --> 00:07:53,120
+i started a weekly newsletter on our
+
+228
+00:07:53,120 --> 00:07:54,080
+project wiki
+
+229
+00:07:54,080 --> 00:07:56,160
+and badgered team leads from the smaller
+
+230
+00:07:56,160 --> 00:07:58,720
+teams to provide helpful suggestions
+
+231
+00:07:58,720 --> 00:08:01,199
+important changes funny observations or
+
+232
+00:08:01,199 --> 00:08:03,120
+just interesting thoughts
+
+233
+00:08:03,120 --> 00:08:05,840
+it helps the wider team to begin to feel
+
+234
+00:08:05,840 --> 00:08:07,599
+more like a team
+
+235
+00:08:07,599 --> 00:08:09,599
+and improve the sense of ownership for
+
+236
+00:08:09,599 --> 00:08:12,160
+people working on the project i've
+
+237
+00:08:12,160 --> 00:08:13,440
+spoken a fair bit
+
+238
+00:08:13,440 --> 00:08:17,199
+so far about mostly the human aspects of
+
+239
+00:08:17,199 --> 00:08:17,919
+leadership
+
+240
+00:08:17,919 --> 00:08:20,160
+and they are very important they are
+
+241
+00:08:20,160 --> 00:08:22,319
+primarily what the job is about
+
+242
+00:08:22,319 --> 00:08:24,840
+but as a technical lead what about the
+
+243
+00:08:24,840 --> 00:08:26,000
+tech
+
+244
+00:08:26,000 --> 00:08:29,120
+first the communist anti-pattern which i
+
+245
+00:08:29,120 --> 00:08:30,479
+guess is just another
+
+246
+00:08:30,479 --> 00:08:33,680
+version of micromanagement that is
+
+247
+00:08:33,680 --> 00:08:36,880
+programming by remote control i
+
+248
+00:08:36,880 --> 00:08:39,519
+see this all of the time it takes the
+
+249
+00:08:39,519 --> 00:08:41,839
+form of formerly technical product
+
+250
+00:08:41,839 --> 00:08:43,599
+owners telling development teams through
+
+251
+00:08:43,599 --> 00:08:45,600
+the requirements process how to solve a
+
+252
+00:08:45,600 --> 00:08:46,959
+particular problem
+
+253
+00:08:46,959 --> 00:08:48,720
+rather than describing what the problem
+
+254
+00:08:48,720 --> 00:08:50,399
+is that they're trying to solve
+
+255
+00:08:50,399 --> 00:08:52,959
+i see it in architects who don't write
+
+256
+00:08:52,959 --> 00:08:55,200
+code anymore but want to make sure that
+
+257
+00:08:55,200 --> 00:08:57,200
+everyone else writes code in some ivory
+
+258
+00:08:57,200 --> 00:08:59,040
+tower version of perfection
+
+259
+00:08:59,040 --> 00:09:01,360
+and i see it in tech leads who try to
+
+260
+00:09:01,360 --> 00:09:02,240
+dictate
+
+261
+00:09:02,240 --> 00:09:04,880
+the specific details of design either
+
+262
+00:09:04,880 --> 00:09:06,800
+before the work is done or afterwards
+
+263
+00:09:06,800 --> 00:09:08,800
+through code review
+
+264
+00:09:08,800 --> 00:09:11,600
+as i said earlier i think that to lead
+
+265
+00:09:11,600 --> 00:09:12,880
+effectively
+
+266
+00:09:12,880 --> 00:09:15,279
+you need to allow others to work in
+
+267
+00:09:15,279 --> 00:09:17,040
+their way
+
+268
+00:09:17,040 --> 00:09:19,200
+while at the same time helping them and
+
+269
+00:09:19,200 --> 00:09:21,120
+supporting them in growing their skills
+
+270
+00:09:21,120 --> 00:09:23,200
+and capabilities
+
+271
+00:09:23,200 --> 00:09:25,839
+don't get me wrong this isn't easy we
+
+272
+00:09:25,839 --> 00:09:27,519
+all have an ego
+
+273
+00:09:27,519 --> 00:09:29,519
+and allowing people to do what you think
+
+274
+00:09:29,519 --> 00:09:31,920
+is a worse job than you would do on some
+
+275
+00:09:31,920 --> 00:09:34,399
+task is extremely difficult
+
+276
+00:09:34,399 --> 00:09:35,920
+but i think it's often the right thing
+
+277
+00:09:35,920 --> 00:09:37,519
+to do
+
+278
+00:09:37,519 --> 00:09:40,320
+of course there are constraints you have
+
+279
+00:09:40,320 --> 00:09:41,200
+to establish
+
+280
+00:09:41,200 --> 00:09:43,040
+good minimum standards for work to
+
+281
+00:09:43,040 --> 00:09:45,279
+protect against disasters or at least
+
+282
+00:09:45,279 --> 00:09:47,040
+expensive failures
+
+283
+00:09:47,040 --> 00:09:49,120
+but where the work is good enough but
+
+284
+00:09:49,120 --> 00:09:50,240
+not perfect
+
+285
+00:09:50,240 --> 00:09:52,880
+then it's probably better to let that go
+
+286
+00:09:52,880 --> 00:09:53,519
+at least
+
+287
+00:09:53,519 --> 00:09:56,959
+temporarily my point here
+
+288
+00:09:56,959 --> 00:09:59,040
+is not that i think that quality is
+
+289
+00:09:59,040 --> 00:10:00,080
+unimportant
+
+290
+00:10:00,080 --> 00:10:03,519
+quite the reverse rather that you may be
+
+291
+00:10:03,519 --> 00:10:04,720
+more effective
+
+292
+00:10:04,720 --> 00:10:07,760
+in doing a high quality job long term
+
+293
+00:10:07,760 --> 00:10:11,120
+by deferring the conversation people
+
+294
+00:10:11,120 --> 00:10:11,680
+start
+
+295
+00:10:11,680 --> 00:10:14,160
+from different places and learn at
+
+296
+00:10:14,160 --> 00:10:15,680
+different rates
+
+297
+00:10:15,680 --> 00:10:18,320
+if you try to force an advanced subtle
+
+298
+00:10:18,320 --> 00:10:19,680
+design on someone
+
+299
+00:10:19,680 --> 00:10:22,079
+who's just starting out they will at
+
+300
+00:10:22,079 --> 00:10:23,920
+best miss the nuance
+
+301
+00:10:23,920 --> 00:10:26,160
+at worst they'll become demoralized and
+
+302
+00:10:26,160 --> 00:10:27,040
+wait for joe
+
+303
+00:10:27,040 --> 00:10:29,040
+or you to tell them when to tidy the
+
+304
+00:10:29,040 --> 00:10:31,360
+ropes and precisely how to do it
+
+305
+00:10:31,360 --> 00:10:33,279
+they will lose confidence in their own
+
+306
+00:10:33,279 --> 00:10:35,760
+ability to make decisions
+
+307
+00:10:35,760 --> 00:10:38,000
+or at least abdicate that responsibility
+
+308
+00:10:38,000 --> 00:10:39,920
+to you
+
+309
+00:10:39,920 --> 00:10:42,720
+this is a really common failure that i
+
+310
+00:10:42,720 --> 00:10:43,600
+see in teams
+
+311
+00:10:43,600 --> 00:10:46,240
+all of the time people learn most
+
+312
+00:10:46,240 --> 00:10:47,040
+strongly
+
+313
+00:10:47,040 --> 00:10:49,920
+from making their own mistakes one way
+
+314
+00:10:49,920 --> 00:10:51,519
+of helping people to learn
+
+315
+00:10:51,519 --> 00:10:53,839
+is to allow them room to make some of
+
+316
+00:10:53,839 --> 00:10:55,360
+those mistakes
+
+317
+00:10:55,360 --> 00:10:57,839
+this is rather like teaching a child to
+
+318
+00:10:57,839 --> 00:10:59,040
+ride a bike
+
+319
+00:10:59,040 --> 00:11:01,279
+they simply won't learn if you hold on
+
+320
+00:11:01,279 --> 00:11:03,120
+to the saddle all of the time
+
+321
+00:11:03,120 --> 00:11:06,160
+at some point you have to let them go at
+
+322
+00:11:06,160 --> 00:11:07,040
+some point
+
+323
+00:11:07,040 --> 00:11:09,760
+they will fall over but that is what it
+
+324
+00:11:09,760 --> 00:11:11,600
+takes to learn to balance and to ride a
+
+325
+00:11:11,600 --> 00:11:12,880
+bike
+
+326
+00:11:12,880 --> 00:11:15,680
+try to allow people to make mistakes but
+
+327
+00:11:15,680 --> 00:11:17,680
+as safely as you can
+
+328
+00:11:17,680 --> 00:11:20,399
+this is yet another reason why i value
+
+329
+00:11:20,399 --> 00:11:21,200
+things like
+
+330
+00:11:21,200 --> 00:11:22,720
+test driven development and pair
+
+331
+00:11:22,720 --> 00:11:24,640
+programming quite so highly
+
+332
+00:11:24,640 --> 00:11:27,680
+they both provide some support to help
+
+333
+00:11:27,680 --> 00:11:28,000
+people
+
+334
+00:11:28,000 --> 00:11:31,200
+to grow their understanding and in the
+
+335
+00:11:31,200 --> 00:11:33,120
+case of pair programming to learn from
+
+336
+00:11:33,120 --> 00:11:35,440
+one another
+
+337
+00:11:35,440 --> 00:11:37,839
+i led a team who built a very high
+
+338
+00:11:37,839 --> 00:11:40,079
+performance financial exchange we
+
+339
+00:11:40,079 --> 00:11:42,880
+consciously hired young bright but
+
+340
+00:11:42,880 --> 00:11:44,880
+inexperienced developers
+
+341
+00:11:44,880 --> 00:11:48,079
+as well as experienced experts we
+
+342
+00:11:48,079 --> 00:11:49,360
+consciously decided
+
+343
+00:11:49,360 --> 00:11:52,560
+not to do much hiring of medium level
+
+344
+00:11:52,560 --> 00:11:53,279
+experienced
+
+345
+00:11:53,279 --> 00:11:56,959
+people in part the idea was that if we
+
+346
+00:11:56,959 --> 00:12:00,639
+hired people that we knew and trusted
+
+347
+00:12:00,639 --> 00:12:03,120
+and would then hire very smart junior
+
+348
+00:12:03,120 --> 00:12:03,760
+people
+
+349
+00:12:03,760 --> 00:12:06,160
+who we could train maybe brainwash to
+
+350
+00:12:06,160 --> 00:12:08,480
+approach development our way
+
+351
+00:12:08,480 --> 00:12:11,600
+we'd get a better outcome we did
+
+352
+00:12:11,600 --> 00:12:14,320
+pair programming initially more junior
+
+353
+00:12:14,320 --> 00:12:15,600
+members of the team
+
+354
+00:12:15,600 --> 00:12:17,839
+were always paired with more experienced
+
+355
+00:12:17,839 --> 00:12:18,959
+people
+
+356
+00:12:18,959 --> 00:12:21,600
+once they had the basis of how we worked
+
+357
+00:12:21,600 --> 00:12:22,560
+though
+
+358
+00:12:22,560 --> 00:12:24,880
+and knew their way around some of some
+
+359
+00:12:24,880 --> 00:12:25,760
+of the code
+
+360
+00:12:25,760 --> 00:12:27,839
+we'd encourage them to pair with other
+
+361
+00:12:27,839 --> 00:12:29,200
+juniors
+
+362
+00:12:29,200 --> 00:12:31,040
+more experienced members would keep an
+
+363
+00:12:31,040 --> 00:12:33,440
+eye out on their commits
+
+364
+00:12:33,440 --> 00:12:36,480
+often usually the team lead
+
+365
+00:12:36,480 --> 00:12:38,959
+would do that and they'd be there to
+
+366
+00:12:38,959 --> 00:12:41,519
+help if juniors got stuck
+
+367
+00:12:41,519 --> 00:12:44,000
+but largely we left them to explore a
+
+368
+00:12:44,000 --> 00:12:44,720
+bit
+
+369
+00:12:44,720 --> 00:12:47,760
+to make their own mistakes this helped
+
+370
+00:12:47,760 --> 00:12:50,560
+them to grow as developers very quickly
+
+371
+00:12:50,560 --> 00:12:52,959
+and i'm very proud of the fact that in
+
+372
+00:12:52,959 --> 00:12:54,320
+that organization
+
+373
+00:12:54,320 --> 00:12:56,320
+we helped several really excellent
+
+374
+00:12:56,320 --> 00:12:59,680
+developers begin their career this way
+
+375
+00:12:59,680 --> 00:13:02,079
+as i've already said it's not a team
+
+376
+00:13:02,079 --> 00:13:04,560
+leads job to have all of the answers
+
+377
+00:13:04,560 --> 00:13:07,519
+in my opinion the best team leads teach
+
+378
+00:13:07,519 --> 00:13:09,519
+team members how to find their own
+
+379
+00:13:09,519 --> 00:13:10,560
+answers
+
+380
+00:13:10,560 --> 00:13:12,480
+but i don't mean to diminish the value
+
+381
+00:13:12,480 --> 00:13:14,079
+of experience
+
+382
+00:13:14,079 --> 00:13:17,120
+the very difficult task for a team
+
+383
+00:13:17,120 --> 00:13:19,360
+leader is to allow themselves the
+
+384
+00:13:19,360 --> 00:13:22,000
+freedom to apply their experience while
+
+385
+00:13:22,000 --> 00:13:23,440
+at the same time
+
+386
+00:13:23,440 --> 00:13:26,079
+allowing team members room to make their
+
+387
+00:13:26,079 --> 00:13:27,600
+own decisions
+
+388
+00:13:27,600 --> 00:13:29,839
+this is very difficult and very
+
+389
+00:13:29,839 --> 00:13:31,040
+subjective
+
+390
+00:13:31,040 --> 00:13:34,320
+and a narrow line to tread
+
+391
+00:13:34,320 --> 00:13:37,200
+i am a very opinionated person as those
+
+392
+00:13:37,200 --> 00:13:39,360
+who have worked with me will attest
+
+393
+00:13:39,360 --> 00:13:42,240
+but i hope i aim to have strong opinions
+
+394
+00:13:42,240 --> 00:13:43,920
+but hold them lightly
+
+395
+00:13:43,920 --> 00:13:46,560
+i don't assume that i'm always correct
+
+396
+00:13:46,560 --> 00:13:47,279
+one of the
+
+397
+00:13:47,279 --> 00:13:50,160
+techniques that i use consciously is to
+
+398
+00:13:50,160 --> 00:13:50,480
+make
+
+399
+00:13:50,480 --> 00:13:52,639
+consensus-based decisions when working
+
+400
+00:13:52,639 --> 00:13:54,160
+as part of a team
+
+401
+00:13:54,160 --> 00:13:56,800
+i will adopt the consensus and try very
+
+402
+00:13:56,800 --> 00:13:58,079
+hard to make it work
+
+403
+00:13:58,079 --> 00:14:00,839
+even if i as the lead disagree with the
+
+404
+00:14:00,839 --> 00:14:02,880
+choice however
+
+405
+00:14:02,880 --> 00:14:05,199
+if there's no consensus or the decision
+
+406
+00:14:05,199 --> 00:14:06,480
+is tied
+
+407
+00:14:06,480 --> 00:14:08,320
+then my vote as team lead is the
+
+408
+00:14:08,320 --> 00:14:09,920
+tiebreaker
+
+409
+00:14:09,920 --> 00:14:13,279
+this does a few things first it means
+
+410
+00:14:13,279 --> 00:14:14,079
+that we can make
+
+411
+00:14:14,079 --> 00:14:16,639
+progress quickly we don't have to wait
+
+412
+00:14:16,639 --> 00:14:18,800
+for everyone to agree
+
+413
+00:14:18,800 --> 00:14:21,199
+second it gives me the freedom as an
+
+414
+00:14:21,199 --> 00:14:23,040
+experienced member of the team
+
+415
+00:14:23,040 --> 00:14:25,519
+to make my argument about why my idea is
+
+416
+00:14:25,519 --> 00:14:26,480
+the best
+
+417
+00:14:26,480 --> 00:14:30,000
+without forcing it on other people
+
+418
+00:14:30,000 --> 00:14:32,320
+third it demonstrates something subtle
+
+419
+00:14:32,320 --> 00:14:33,839
+and important
+
+420
+00:14:33,839 --> 00:14:35,920
+we are a team and we make decisions
+
+421
+00:14:35,920 --> 00:14:37,360
+together
+
+422
+00:14:37,360 --> 00:14:39,440
+it's okay to challenge other people's
+
+423
+00:14:39,440 --> 00:14:41,760
+thinking whatever their role
+
+424
+00:14:41,760 --> 00:14:44,160
+this is about getting to the best ideas
+
+425
+00:14:44,160 --> 00:14:46,240
+not about hierarchy or status
+
+426
+00:14:46,240 --> 00:14:49,600
+and yes in my career as a tech lead
+
+427
+00:14:49,600 --> 00:14:51,760
+we have often done things that i thought
+
+428
+00:14:51,760 --> 00:14:53,519
+were bad ideas
+
+429
+00:14:53,519 --> 00:14:56,839
+sometimes i was right but sometimes i
+
+430
+00:14:56,839 --> 00:14:58,000
+wasn't
+
+431
+00:14:58,000 --> 00:15:00,399
+my last point is about the sometimes
+
+432
+00:15:00,399 --> 00:15:03,120
+difficult conversations that
+
+433
+00:15:03,120 --> 00:15:04,800
+the dealing with the drunks part of
+
+434
+00:15:04,800 --> 00:15:07,040
+hosting the party
+
+435
+00:15:07,040 --> 00:15:09,760
+as a leader it's your responsibility to
+
+436
+00:15:09,760 --> 00:15:11,600
+sometimes have difficult conversations
+
+437
+00:15:11,600 --> 00:15:12,959
+with people
+
+438
+00:15:12,959 --> 00:15:16,000
+in general my rule of thumb is to praise
+
+439
+00:15:16,000 --> 00:15:16,480
+people
+
+440
+00:15:16,480 --> 00:15:18,399
+in public and to critique them in
+
+441
+00:15:18,399 --> 00:15:19,680
+private
+
+442
+00:15:19,680 --> 00:15:22,480
+my own style is to try and be open and
+
+443
+00:15:22,480 --> 00:15:24,399
+honest in both
+
+444
+00:15:24,399 --> 00:15:26,240
+i'm english and so it's nearly as
+
+445
+00:15:26,240 --> 00:15:27,760
+difficult for me to tell somebody that
+
+446
+00:15:27,760 --> 00:15:28,560
+they're doing a good
+
+447
+00:15:28,560 --> 00:15:30,399
+job as telling them that they're doing a
+
+448
+00:15:30,399 --> 00:15:33,199
+bad job so i have to work a bit on both
+
+449
+00:15:33,199 --> 00:15:34,480
+of these things
+
+450
+00:15:34,480 --> 00:15:36,639
+but i do think it's important that you
+
+451
+00:15:36,639 --> 00:15:38,320
+do both
+
+452
+00:15:38,320 --> 00:15:40,160
+if someone is surprised in their
+
+453
+00:15:40,160 --> 00:15:41,519
+performance review
+
+454
+00:15:41,519 --> 00:15:44,240
+by bad news or good i feel i've done
+
+455
+00:15:44,240 --> 00:15:46,000
+them a disservice
+
+456
+00:15:46,000 --> 00:15:48,320
+i don't want to wait for some fixed
+
+457
+00:15:48,320 --> 00:15:51,199
+review cycle to give them that feedback
+
+458
+00:15:51,199 --> 00:15:53,759
+if it's my job to help them to do their
+
+459
+00:15:53,759 --> 00:15:55,199
+best for the team
+
+460
+00:15:55,199 --> 00:15:57,279
+then i need to help them to guide their
+
+461
+00:15:57,279 --> 00:15:59,279
+performance all of the time
+
+462
+00:15:59,279 --> 00:16:02,079
+not just during performance reviews this
+
+463
+00:16:02,079 --> 00:16:02,639
+is the most
+
+464
+00:16:02,639 --> 00:16:04,560
+important idea for me i've already
+
+465
+00:16:04,560 --> 00:16:06,639
+touched on it but the job of a leader is
+
+466
+00:16:06,639 --> 00:16:08,399
+not to tell people what to do
+
+467
+00:16:08,399 --> 00:16:11,120
+but to help them to do what they can do
+
+468
+00:16:11,120 --> 00:16:12,800
+in the service of the team to the best
+
+469
+00:16:12,800 --> 00:16:14,639
+of their ability
+
+470
+00:16:14,639 --> 00:16:17,120
+i have one more thing to say on giving
+
+471
+00:16:17,120 --> 00:16:18,880
+bad news
+
+472
+00:16:18,880 --> 00:16:22,160
+sometimes as a leader it may be your job
+
+473
+00:16:22,160 --> 00:16:23,040
+to tell people
+
+474
+00:16:23,040 --> 00:16:25,600
+really bad news their performance isn't
+
+475
+00:16:25,600 --> 00:16:27,519
+good enough or maybe even that they've
+
+476
+00:16:27,519 --> 00:16:28,959
+lost their job
+
+477
+00:16:28,959 --> 00:16:32,639
+this is horrible for everybody concerned
+
+478
+00:16:32,639 --> 00:16:34,399
+but it's more horrible for them than it
+
+479
+00:16:34,399 --> 00:16:36,320
+is for you
+
+480
+00:16:36,320 --> 00:16:38,480
+i have too often seen managers and
+
+481
+00:16:38,480 --> 00:16:40,240
+leaders in this position
+
+482
+00:16:40,240 --> 00:16:43,040
+focus primarily on how bad they feel
+
+483
+00:16:43,040 --> 00:16:45,040
+having to impart this news
+
+484
+00:16:45,040 --> 00:16:46,800
+how tough it was for them to make the
+
+485
+00:16:46,800 --> 00:16:50,480
+decision or to give the bad news it's my
+
+486
+00:16:50,480 --> 00:16:52,399
+view that if you find yourself in this
+
+487
+00:16:52,399 --> 00:16:54,880
+position don't do that
+
+488
+00:16:54,880 --> 00:16:57,680
+this is about them not about you however
+
+489
+00:16:57,680 --> 00:16:59,920
+bad you feel about it
+
+490
+00:16:59,920 --> 00:17:02,639
+focus on the practicalities give people
+
+491
+00:17:02,639 --> 00:17:04,799
+time to process bad news
+
+492
+00:17:04,799 --> 00:17:07,600
+be respectful be supportive offer
+
+493
+00:17:07,600 --> 00:17:08,480
+whatever help
+
+494
+00:17:08,480 --> 00:17:10,959
+you can and that is appropriate given
+
+495
+00:17:10,959 --> 00:17:12,240
+the circumstances
+
+496
+00:17:12,240 --> 00:17:14,400
+but don't spend time telling them how
+
+497
+00:17:14,400 --> 00:17:16,160
+bad you feel
+
+498
+00:17:16,160 --> 00:17:18,079
+if you really felt that bad you wouldn't
+
+499
+00:17:18,079 --> 00:17:20,799
+give them the news in the first place
+
+500
+00:17:20,799 --> 00:17:23,760
+so those are a few thoughts about being
+
+501
+00:17:23,760 --> 00:17:26,160
+a team leader in a technical team
+
+502
+00:17:26,160 --> 00:17:27,679
+i hope that you found some of them
+
+503
+00:17:27,679 --> 00:17:30,720
+interesting let us know your suggestions
+
+504
+00:17:30,720 --> 00:17:31,039
+for
+
+505
+00:17:31,039 --> 00:17:33,360
+advice to team leaders in the comments
+
+506
+00:17:33,360 --> 00:17:34,480
+below
+
+507
+00:17:34,480 --> 00:17:47,840
+thank you very much for watching
+
+508
+00:17:48,400 --> 00:17:50,480
+you

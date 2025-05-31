@@ -1,0 +1,1255 @@
+welcome to a deep dive into
+PostgreSQL indexing and joined by
+ibrahim ed senior Software Architect at
+percona we will discuss how to use PG
+stat statement to find opportunities for
+adding indexes to your database when to
+add an index when not to add an index
+and strategy around Postgres indexing my
+name is Lindsay Hooper and I'm one of
+the Postgres conference organizers and
+I'll be your moderator for this webinar
+let me tell you a little about our
+speaker before we get started prior to
+coming to open source development
+Ibrahim best experience and software
+design and development with a focus on
+the system level embedded development
+after joining Enterprise DB in 2006 he
+started his current open-source
+development specifically in Postgres
+since then he's contributed to the
+Postgres community as well as other open
+source communities in the database field
+he has experienced and well-known
+databases such as my sequel Oracle and
+no SQL ebro's experience is not limited
+to core databases but rather with the
+tools related to databases such as hive
+HBase and spark he's also worked on
+integrating these tools with postgrads
+one last thing is that Ibrahim or than
+15 Postgres talks in the last year alone
+and has also authored multiple books on
+Postgres so welcome keeper are taken
+away
+hello everybody my name is libera remet
+and I am working as a senior database
+architect at Pro kkona and I have 16
+years of positive experience so today we
+will study and discuss
+about the indexes specifically post
+castle indexes so we will start learning
+about the indexes what are the index is
+how to use them and we will discuss how
+we can create indexes in PostgreSQL and
+how we can use that indexes
+let's get started and
+so
+so before going to the indexes we have
+to study what is index and what is he
+because these are two terms we will use
+in the rest of this webinar and
+these terms are also used in PostgreSQL
+so when you can see it is this is a book
+so when we are thinking about a boat
+then we are calling it a heap of table
+so if you think that this book is a
+table so our heel and you are studying
+them both so when somebody asks you to
+search some word from this book so what
+will you do you will start reading the
+book from first page to last page and
+note it down where you find a specific
+word or specific topic in the book so
+this is called a table or E and
+you know at the end of each book you can
+see there is a in an index
+which contains a word and the page
+number
+at the end there is an index a
+word and the page number of that word so
+if somebody asks you to search based
+word in the book so if you are going to
+search in the heat you will start
+reading the book from first page to last
+page but if you have an index at the end
+of the book you will go at the end of
+the index you will search for that word
+and then you know the page number of
+that word in the book and you go to that
+page and you can find it that's an easy
+thing so that's called index in index
+you are storing
+the actual your search query and the
+pointer to the key or the table and what
+is the heap which is a paper which is
+the actual book so you have two parts
+one is a book of heal and one is the
+index which is end of the book so just
+keep in your mind book contain the whole
+contains index can contains the
+information you need and the pointer of
+that information you have in which which
+is pointing into the poor
+so just keep in mind these two things I
+will explain you how you will relate
+that with the PostgreSQL
+okay so first the heat the book the
+table we will discuss keep in mind
+always keep in mind when I'm talking
+about the bow or Tabor ahi it's similar
+the kind of a thing so you have to
+imagine the same concept rose couples
+normally in database fields who we are
+calling them rose but in Postgres and in
+some database we call him in a tuples
+store in the table which is a rose or
+store and table and in Postgres field
+specifically maybe some other database
+also have that architecture but here we
+are studying the PostgreSQL when we're
+creating a table in a post-christian
+PostgreSQL create a separate file for
+each
+table so when you are creating a table
+in a post recipe post let's create a
+separate file for that
+what is the file PostgreSQL
+stores all the data user data into that
+file
+so how we will see what is the file
+underneath the table we have just
+created so let's create a table here I
+have a create plaited a table just
+called a foo which contains the two
+columns ID and the name
+so create table foo ID the integer type
+the name the text data type say if you
+create a table first rule so after that
+we'll run some catalog Curie's
+on catalog paper PG class
+PG class is a catalog table of catalog
+table or some bodies called that a
+system table which contains our table
+information so we are curing that table
+to get the actual file name of that
+table food so tourists slack welfare
+note that means I'll find note me the
+name of that file
+from TD class where he'll name like true
+so we are selecting the
+file name
+from the system paper where table name
+is equal to four so it will give you the
+name of the file so the verification you
+can be if I easily you can verify easily
+that the physical file on the disk can
+be seen in the PostgreSQL PG data
+directory so
+just go to the PD cat electric I'm not
+going be deterred at the unjust
+ls-
+alati just select
+during our
+directory where we can see the file l s-
+l r d PT data directory actually PT data
+directory is a
+folder where all the PostgreSQL cluster
+is same so you can see the file exists
+there and you can see the size of that
+file is 0 if you can see the size of the
+file is 0 why because we just created
+that file we just created that table so
+it doesn't have any rows in that so file
+size is 0 so that mean when you have
+created a table for squares will create
+a file for you as 0 by 5 version and
+then you insert something in that you
+can see the data and one more thing you
+have to keep in mind that tuples store
+in a taper does not have any order what
+does that mean when you're inserting
+some rows into table don't expect that
+these
+rows will be selected in any order
+unless you specify the order by if you
+have not specified order by sometime you
+will get different rows order sometime
+you will get different stores so why
+because these tuples are not stored in a
+table in order view I
+will explain that later that why it
+happens just wanna tip here that when
+you are deleting rows and inserting
+another rows then that space occupy is
+free used by the next insert it's a
+random values you were getting so don't
+expect any other when you are inserting
+into the table
+okay so some more about the heap so I
+have explained whenever I told you the
+table the heat you have to imagine the
+book in your mind you have to imagine
+book in you my so when
+somebody asked you to say
+the information from the book from the
+table what did you do I told you that
+you will read whole book to find some
+information from that book because you
+don't have any way to randomly select
+anything from the book so similarly you
+don't have any way in a table to
+randomly select from the table so what
+you will do you will select whole table
+and
+you will do a sequential scan right you
+will read first row second row third row
+fourth row fifth row and until the last
+row to find this some specific
+information
+for example
+slept here I'm selecting some data from
+table so explain select name from bar
+okay
+you can see if you see
+sequential scan actually make sure I
+believe most of you know that what is
+explained explained yes sure you did
+spend URI the food plan information so
+here I'm just explaining a curious lack
+name from bar that means I am Telling
+that read whole bar paper
+the whole bar table
+which contains the name the name select
+the name from all bar table so that
+100% made sense that it will use a
+sequential scan because I am saying read
+whole book so I'm saying read whole book
+in that case we have only reading the
+whole book that makes sense
+but in a second query if you see it
+plain name from bar where ID is equal to
+5 4 3 2 now I'm
+disk URI is asking the selecting name
+from the bar table where IP is 5 4 3 2
+so it's not asking to read the whole
+book
+it is not asking to select it everything
+from
+birthday but it's asking just really the
+name from bar tableware ID is equal to
+five four three two so this Curie is
+asking some specific information
+so if you see again we have a sequential
+scan here just for that about the panel
+there's a new feature you
+learn about the parallel scan so you
+have to wait for some other webinars
+where I to explain the parallel queries
+and everything but here it is a
+sequential scan
+but why
+in previous story I asked the Curie is
+letting the name all the names from the
+bar it makes sense to sequential scan
+the whole bar table but in second Curie
+where ID is equal to five four three
+eight it doesn't make sense to fully
+scan the table
+because we need a specific information
+there is no need to read the whole table
+so
+some more graphically presentation of
+first I'm saying with an example so
+maybe it will be more clear for you
+understand what is the problem
+here I have created a table foo with an
+ID and name column I have inserted two
+rows with an ID Alex ID one and named
+Alex ID to n named Bob and I'm selecting
+city ID comma study from foo one pointer
+here CTI t is a hidden column in
+PostgreSQL which contained the exact one
+top of each row location and it has two
+parts the first part
+which is here is rego is a block number
+and one is an offset
+block number and offset zero me block
+number comma one name one offset zero
+main block number comma to offset that
+mean alex is
+0 comma 1 bar 0 comma 2 and I did we
+have the information how to select a
+data from the he need to scan each and
+every page and look for the topper in
+the in the page so when we are reading
+so in the right side you can see there
+is there are pages posters stores data
+into the file we have already discussed
+there is a 5
+and in that field file there is the 8k
+of pages which is configurable at
+compile time so we are not discussing
+that but 8k of pages and in each page
+contains containing sort of bugs so on
+the right side you can see page number 0
+page number 1 page number 2 and page
+number n so in each page you can see to
+put one to tuple and so it doesn't
+matter how many tuples can a page
+contains it depends on the size of t
+tuples it can be 1 it can be 10 and any
+so how to select the data from here so
+we need to scan the pages
+we have to go to each pages that the
+value like like a Curie if I select the
+Curie that where ID is greater than 2
+so we have to scan each and every page
+like first row first of all the second
+tuple third tuple that we have to read
+where ID is greater than 2 you have to
+look at that where ID is greater than 2
+or
+ID is greater than less one
+so we have to scan them like if you see
+the first Alex I think you can see the
+color maybe
+it's very small but you can see the zero
+one Alex is to prove on
+and
+zero to walk is a tuple to
+and
+what is the problem here when you are
+selecting all the data from the cost
+because you are paying the cost to
+sequential scan the pages to look for
+the specific value of the pages because
+it is stored in an unordered way it's
+not orderly its unordered way the values
+are stored so how you are unable to not
+unable sorry it's it's called its cause
+its most costly to select the values
+like that
+so what's the solution this is the
+solution
+so when data is stored in a he in a book
+in a table then when you are selecting
+some specifically data expected of
+within that table he then it's
+costly to select because you have to
+sequentially second type ooh
+table he
+but the solution is the indexes you have
+to create index
+- why'd that extra cost of sequential
+scan let's see how we can do that
+why index index
+entry point for the table and
+that's used to the case the tuple in the
+table so if you remember in the first
+slide I have shown you the book and I
+have also discussed that each book has
+an index at the end of the book where
+that
+word is written and after the word there
+is a page number so the word is the
+actual value actual information you need
+and next the page number is the pointer
+the
+page number is pointed to the book so
+here the same
+index used to locate
+exact
+tuple in the page in the table so it's
+an entry point the sole reason I have
+also discussed that previously in
+previous slides that's the cost is the
+major factor while selecting from the
+heat flow index is used for the
+performance in this and performers
+select performance mostly the problem
+with the indexes in depth
+similarly when you have created a table
+it will create a file for you and make
+sure the when you are creating a index
+it would also create a file for that
+similarly when you have created table if
+you create it created a file underneath
+similarly when you create an index it
+will also create a file on the disk
+so that mean more storage avoid
+so if you inserting data into the table
+and you have an index on that so you
+grind more space
+so if you have a lot of indexes on a
+table so you
+even though your table is the same
+so here I have created an index so it is
+simple explaining explains sweat name
+from bar where ID is equal to 540 to
+remember the previous slide a similar
+sequential scan had passed that's mean
+we are reading the whole bar table and
+collecting the names and
+checking that that name contains the ID
+5 4 3 2 or not and rejecting it topples
+one by one one by one one by one would
+eat first of all and check if already is
+542 if not drop that upper next opal
+next open a stoker so when whenever you
+we hit ID is equal to 5 3 2 we will put
+that into the queue and the next opal so
+we will scan the whole bar table until
+there is no rows left and after that we
+project that all the rows where ID is
+equal to 5 4 3 2 so here in this purity
+3 8 2 1 6 rows has been selected and
+sequential scan you can see clearly
+sequential scan happen and you see the
+cost of that cutie
+in the red cost of the cube now I'm
+creating an index on ID
+create an index by ideas but create
+index innocent X bar and IDs is the name
+of that index on
+table bar column ID so now I'm creating
+a index created in that bar underscore
+ID 8
+own bar ID where bar is a table ID is a
+column bar underscore IDs is an index
+name
+so now run the same giri again it's
+plain select name from bar with ID is
+equal to 5 4 3 2 now you can see
+bitmap scan has been used if you see the
+bitmap scan has been used
+and the bar iidx is used own bar
+underscore ideas forgot about what is
+bitmap index can just see in depth we
+have created it's used
+previously there was more in depth now
+we have an index
+and now you can see the past six four
+three one three previously what was the
+past one five nine two three five now
+six five three one three so almost 40%
+improvement just I created a single
+statement gives you 40 percent
+performers
+so previously what was we're doing we
+were selecting each and every row and
+fritter out every row which is ID is
+equal to not 5 4 3 2 now we have created
+an in they're storing the IDS
+separately from the table and now
+selecting that value the index is used
+and we are getting the 40% of
+performance
+so
+now we're back to the normal that we
+have proved that index is a performance
+gamer when you are creating an index you
+will get a performance a minor when a
+problem is that it it require more space
+because it's storing some information so
+what is the standard way or to create an
+index this spoted 8w PostgreSQL dot or
+GE dogs through an SQL create index dot
+HTML so where you will get to each and
+every cent text
+of
+creating a index here we will discuss
+some base 80 and some tips and tricks
+how to manipulate the index so
+here I have created an index ID xB tree
+on bar ID
+and
+selecting
+the real five note maybe you remember or
+not that when we have created a table
+with ran the same URI on the far table
+now we are creating an index and we have
+running the same query on the catalog
+table
+catalog table PT clause with light is
+ith B tree and there is a physical file
+exists that's proved and then you are
+creating a table it creates a physical
+file for you and you can select from B G
+cross and then you are creating an index
+it will also create the 500s and you can
+select that using the same to me it's
+more difference in table and index and
+you're looking at the file created by
+the
+system
+so for the proof you can go to the PT
+data directory and look at that files 1
+6 4 2 5 and you can see the file exists
+and I have some data on that and Exce so
+you can see the size of that file to
+file has some size
+one Minard nick is here just for your
+quiz
+not for the quiz it's not a glossary so
+it's just for your information that it's
+not one file for one table or one five
+one in depth at when you're creating and
+table it is one file for one table till
+it hits a 1 GB limit
+that means when you creating a table it
+will create a one file for you and then
+you'll start inserting data and when it
+hits the 1 GB limit it will create
+another file with dot one like if you
+have a file named 1 6 4 2 5 and when
+this fire hits 1 DB the next data will
+go through 1 6 4 2 5.1
+and that means it's 1 DB 2 DB 3 TV for
+to be so it's 1 GB of files so just
+pointer for you that don't confuse that
+we create only one file
+so click
+some more index creation so I have
+created an index here
+Mario dots on bar IT and you can see I
+have created
+in depth on single column
+so previously I just created a
+depth and you I have shown you there how
+it has been used now we are going for
+some complex
+indexes this one is simplest one where
+you you you are using a single column
+by creating our index
+so bar is a row table and I T is a
+column and you have creating a bar
+underscore ID H index on table bar
+column ID
+so you can see bar and roast or RDX is
+used
+now most people have some question
+but when they are creating an index
+different kind of an index it blocks the
+table and you cannot insert an update
+the table that's a major problem because
+if you have
+some hundred GBS of table the table size
+is hundred gb 200 gb and you want to
+create the index on that it may be may
+be if you have it depends on the system
+that it will create it will take one
+ounce or two R's to create maybe 4 or to
+create an index on that table
+so that's mean your system will be down
+for that long because that table you in
+on that table you cannot interpret
+because that paper is law
+till it will create
+index of that so it's really worrisome
+problem for the most of the paper so
+they don't want to lock their table so
+post case has come with a new idea to
+create
+in depth concurrently that mean that you
+have created an index
+your table will not be long so you can
+update and insert in that table
+while in other session there below you
+are creating an index on that so here is
+the QE I have created a create index on
+bar forget about the using between so it
+creative create index time is 1 2 3 0 3
+millisecond
+12 second
+and
+second Curie I have created a create
+index concurrently ID x1 bar so on bar
+using b-tree forget about that created
+next the one problem is here not problem
+that it will not concurrently will not
+law your table but it will take more
+time to create a
+in depth
+so
+that's me if you want don't want to lock
+your table praise you concurrently
+but make sure that it will it will take
+more time to create index
+if you don't use concurrently it will
+block your table but it will do quickly
+to create angles so it's up to you you
+have both options
+in this case the time is almost about
+more than double
+so previously I have discussed that
+how to create index on column
+single column and concurrently
+separately you can also create with two
+columns three column so let's put some
+complex type of indexes like expression
+in Texas so in softer some purist you
+have analyzed you check with the PD stat
+statements and in your own code that you
+are running some Curie's
+where you are not your contents using
+the same expression
+like here you are always using select
+study from bar where your name is equal
+to something some next forget about
+given what is the text
+so that's mean whenever you are
+selecting your where to us always
+contain a lower
+name lower mean
+so why you have to create a in Dirk's
+own name
+because whenever you create an index on
+me or name it has to
+apply the lower each and every time
+so the best solution is you can add an
+index porn bar like create index ID X
+underscore X exp own bar lower name that
+means the whole expression so it will
+once
+everywhere the lower expression on the
+name has soared that information into
+the index
+but it happens it will reduce the cost
+so
+always think about me when you are using
+the expression in your where clause on
+somewhere where you're selecting data
+make sure you are using the same kind of
+expression choose that expression in
+your index you will get the more benefit
+of time
+yes it's not for the lower upper
+type of expression let's discuss there
+was some more complex type of expression
+like explain select study from bar where
+DT is a daytime plus interval 2 days
+less than now
+it's just expression you are using that
+whenever you're selecting and you have a
+ver class where you are you have at a
+time column and you are adding two days
+interval on that and you're continously
+doing that so why you are creating a and
+that's one only D D just a yearly Oh
+expression index on a
+bar table name and the whole expression
+in there so this is a bit complex
+expression so any valid expression can
+be used in your index very Oh stress and
+expression can be used here
+buskers does not pull our waste at their
+word that expression filtering out the
+information it will evaluate that
+expression once I stored that into the
+index so it's fast
+so another kind of problem
+sometimes it happens
+dust let's go to the neck to the point
+one where we have discussed that
+index is used for the performance but it
+has one drawback that it required some
+space
+it requires some space sometimes it
+doesn't matter because the space is less
+cheaper than the performance but but it
+hits when you have a multi GB of multi
+terabytes of
+tables and you have creating an index on
+that and your index is on multiple key
+bees and so some time here it hurts so
+you for example you have a big
+table very big table and after burning
+PG stat statement if you evaluate that
+most of your Furies or your hundred
+percent of your Furies hitting the first
+1000 of your IDs like I have a table
+here IDF's full-on bar so a bar table
+which contains an ID and names so most
+of the curing you're thinking that which
+is hitting less than 1000 their ID is
+less than 1000
+and you required a performance here you
+want to create an index on that let's
+create an index from that that's the
+solution I have discussed before that
+whenever you need a
+performer's you have to create it in
+text what is the solution create index
+just read the left side of create index
+ideas for own bar ID
+and actually it will give you the bitmap
+index and the performance really good
+but let's get the size of this index
+which is 2 1 4 & B
+214 MB
+in PG stat statement you have analyzed
+that you are not curing anything which
+is greater than 1000 you are always
+storing less than 1000
+so posters have a solution for that the
+air cannon directs like a partial index
+create index IV ax bar own bar ID where
+I T is less than
+you can add a ver class where I need is
+less than Marcos it
+no run the same unit the performance is
+same no problem at all we will get the
+same performance but when you are
+checking the size of this index you can
+see it just 240 K
+more performance difference but size is
+240 cable so now here you are
+getting the same performance with almost
+many times less disk space so one the
+city size problem this is the question
+what happen when would 2d where ID is
+greater than tenth of
+this index would not be used but this
+index is just for less than 1000 not for
+T greater than 1000 text it will not use
+heap will be used for some other index
+will be used based index will not be
+used when ID is created no problem do
+you have seen your 99.9 percent pure is
+on a or 99 percent curious are
+using less than 1000 so just for one
+cutie you are wasting lot of space just
+let them run or let let that to run for
+a longer time no problem at all
+but just your choice the solution answer
+is
+so I think we have discussed some and
+that say expression index is some kind
+of an indexes so the first index type is
+B 3
+so it's called a p- tree what is the B -
+straight in taxes
+let's go to the Wikipedia and you can
+see what is B 3 dresses
+activate structure I think most of the
+people know what is the PTA and how it
+works and everything I will discuss it
+here with respect to PostgreSQL but some
+bit of internal details but for the
+actual details you can go to the
+Wikipedia and you can learn how which we
+internal new works so which every
+whenever we talk about the indexes we
+have to learn which kind of operator
+expose
+so Beatrice pours
+less than operator
+less than equal to equal to greater than
+equal to and greater them to almost all
+the operator export not all are most
+so the sundeck says create and EPS idf's
+b-tree own food that's enough for TB
+tree
+because the default is Petri
+so you create in depth be a ID xb3 own
+food that's enough it will create a
+patron index but
+using v3 name
+is
+optional and
+it's for other type of indexes but but
+before between in-depth Oh if you skip
+that using then
+it's the same thing but not for the
+others so now we end explaining static
+from who we're name is equal to text
+array and that - sorry -
+percentage then starting from text so
+index can you can see index can ID h VT
+is you it's super I have created an in
+depth using a beach way and just during
+our table foo your name is some tabs
+it's using the idea tree tree it's a
+simple we have already discussed that
+it's just when we but previously we
+created an index it's the same thing now
+we explicitly saying that it's be tree
+previously it was B tree also
+so here the same example if you go back
+to the e
+so when the same information create a
+powerful integer named X
+0 for 1 and LX ba I have inserted almost
+the same information and you see I have
+created a many column like in LX has one
+dot dot dot dot dot dot Bob help like
+it's type of hundreds of columns so you
+have a table here which contains the
+informations like CTI t is study from
+phu SI t ID ID name and other columns
+and help information
+so when i created our index so you see
+Alex you can see where is the Alex the
+topple 2 is the bar you can see the Bob
+on the right side
+similarly
+so this is the hip and b-tree index the
+beat leaders store the information like
+here I have created
+in depth
+on the table foo on the column name so
+here the index key is the name and the
+CTI T is our to store so in the B tree
+we are storing
+the
+indexed column which is right here is
+the name we are storing Alex and BA and
+the position of that index n to the heel
+zero one so you remember that when we
+have created a table just above their
+here it contains a CT ID and all the
+columns of the table right mean all the
+columns and B information but in index
+only the index column and the pointer
+and this information is stored like a
+palace tree
+which is very easy to traverse
+we don't need to play worse sequentially
+we are travelling using the chemistry
+with some heads we will reach to the
+desired value but in the upper where the
+values are entered socially stored it's
+really hard to detect that but this
+money like it's similar like you have an
+information that this value is store
+some books or you have someone page
+second page third page 4 page shift
+where you are just scrolling across the
+pages but like if I said that you have
+some information that's open the book
+from the center and you will know that
+the value is on the right quicksort in
+quicksort and the value is in the second
+half of the book so you open that and
+you immediately go to the venue
+similarly here
+the elects box and the CT ID this
+information is stored in the be balanced
+tree
+it will move anywhere easily
+so the second index the hash index
+the hash index only used for the
+equality operators the hash endures the
+b-tree index were used for the almost
+all the operators but the hash index are
+only suited for the equality operators
+so here create index ID hash on bar
+using hash and the name so here you can
+see the difference is using hash not be
+tree so it should be whenever you have
+an equality operator is using hash for
+the order operator use the Petri the
+third index is brain brain is a broad
+range index sometimes you have that
+information that which is are your
+information aligned with the physical
+storage of the table like you have
+information sorted like that inserted
+like that generally for every March
+April May June I had asked about Obama
+but the sambar so it never happened that
+you've inserted the information about
+the January and then further e and then
+again to be if you have continuous
+information that it never ever
+go back
+then you have a one more option to
+create an in advance like a page number
+you book have a one two three four page
+and it never happened that next page
+will be the fourth page know which seven
+to be if two is nine page never happen
+to be a seven again so it's so
+physically aligned with the physicals
+it's aligned with the physical storage
+like a minimum value of the column so so
+it means no not minimum cutting the page
+number I discussed like date like
+sequential number
+serial number like that which is
+derivative it can be the sequence never
+happen to the go back so in that case
+you need to store the three values on
+the table in the be tree what we have
+store the index column and the position
+of that column
+what have we stored in the hash the hash
+value of the column but in the brain
+will restore the page number minimum
+value and a maximum curve so what's a
+benefit of that the benefit is format
+and the storage so here I will give you
+the example of that here the sequential
+scan
+you can see we have a sequential scan
+here and
+speed is seven three nine seven and we
+have a brain index which gives you a
+four point two three three millisecond
+it's not half it smokes it's many times
+less than that why because the data is
+as we have stored a sequential date x
+value as a sequential like nine months
+10 months 11 months of some date and it
+creates and prints so it most which page
+contains the actual information so it
+directly hit that page okay it knows the
+page number nor the starting position of
+the page it's nor the starting ending
+date of that page so the value is very
+precise so you can directly go through
+incorrect information from there but if
+you are deleting information and
+inserting new rows in that no forget
+about that the brave index you are
+destroying that it will not be used
+so what other benefit of that you can
+see create index I have created a
+billion deaths hash index and bring
+index from date it's very clear the size
+you can see it just B 3 is
+21 + b + 48 + b because is the 40 in the
+KB and
+brain is just 48 Kaylie the size is very
+low it is storing very less information
+so the next one
+Gemini's inverted index it's a
+specialized kind of an index in a post
+or SQL
+it is used when we have to index some
+composite value
+multiple values composite values because
+if we create a normal index and it will
+scan the document each and every time
+it's not good we have to scan the
+document of friend to create anything
+that on the composite value of that
+document then the Gini index will be
+used like here is an example maybe maybe
+I'm not very clear but I'm saying
+through example we give you the actual
+value so here I've created a table bar
+id integer name address and e-type DTR
+table so here I'm selecting a name DT
+from bar where limit is equal to 5 so
+you can see the name is a document just
+some video where named Alex foo and
+everything is there so what index can I
+use here
+the index 1 name of theta no I want to
+index the
+actual value in the Jason B document not
+the holder so like if I want to index
+the whole Jason B document which is
+which is main
+this will make sense for me I want to
+index the value inside the composite
+values inside key Jason B document
+here and getting that so what happened I
+have creating a chain index chain index
+name
+using diamond X name and when I wrote
+the Curie explained allies select static
+from bar their name
+didn't read that the name is equal to
+Alex the Curie plan you have seen the
+sequential scan on BA
+and
+0.107 millisecond is the planning time
+and once the goose time online is the
+millisecond is the execution time but on
+the right side you can see the index is
+used and
+the execution time is less and you have
+specifically seen that normally whenever
+we use a b-tree of hash which ended that
+mean
+we are using name is equal to or name is
+equal to 2 Alex and something like that
+but here we are curing inside the Jason
+B document where name is equal to Alex
+sorry about that this is also name and
+the column names also name just
+confusing on the next slide that will
+change that this column names also name
+and everything the document name is also
+name it should not be the mean so other
+name is better for that but we are
+curing inside the Jason B document which
+is Jason B is a composite value and we
+created up compose index from the
+composite values and we are selecting
+some values which is inside the Jason to
+document but we are getting the benefit
+of the integers because of the this jim
+index
+gist just relies search tree it is tree
+structured access method and where it's
+used it's used normally with complexity
+it's actually a framework you have to do
+this some complex data type like use to
+find the point within the box you so the
+full text self in today
+you can use for this kind of things so
+we will I will discuss that that we're
+just is use where Jenny is used with
+discussing looks like wearing what BT
+you space in depth for most of the
+curious and different data types most of
+the curious ISM normally try to use the
+b-tree
+use for the Equality of raters only you
+cannot do a lot of than the Equality of
+critters and your value is very low I do
+not recommend to very small like the
+string is very small or trying to use
+the s use the beatty index it will
+perform better the bring in depth there
+is no way to use bream index if your
+value is masculine line of witty data
+set like your data is not physically
+aligned with the physical story so
+forget about the brain so like
+sequential line up data side like the
+day it's good shelf did civil numbers
+page number you can use for to use for
+the documents and arrays and the chaste
+use for tea and such
+so one more and that which is called the
+index only scan and that's store
+separately I have discussed that index
+is also stored in separate II like the
+book we have discussed that the book
+index are stored at the end of the book
+book which contain 10 20 50 pages
+sometimes you know I give you the curie
+that counting number of
+where number where policy is written in
+the book
+you go to the index and you will check
+that index may word Postgres is on page
+10 page 11 page 13 page 14 page 16 and
+it's a 510 so you will give the qd5 the
+dog reading the book
+just go to the index and you can count
+that how many time in the book is
+Postgres here they move from the index
+and you will set 5 time this is column
+next to the scale it's me if your Curie
+100%
+fit within the index it will not worry
+the heap it will directly give you the
+data from the index it is called index
+from this time
+it is the example so here our dfv tree
+indefinitely stand on bar IT and name
+you have in-depth on ID and name and the
+first theory ID name DT us another
+column from bar where ID is greater than
+10,000 and less than further of this
+could be what is the GUI I'm not
+concerned about the tree it use index
+can why because you are asking
+Postgres that give me two column from
+him depth and one coming from him so it
+will give you all three columns wrong
+key it will give the it will get the
+pointer from the index scan of this rose
+and give you all the information I
+renamed eg from the e but in this next
+Curie explained static from IIT name
+from bar where I D you can see ID name
+ID ID all columns are fifth in the index
+so it will use the index on this kind it
+will read ID name from in depth and give
+it to you it will not go to the
+field and extract the information
+because it already had that information
+in the previous story it doesn't have
+any DT
+so it will not give you the
+value from the index so this time it
+directly gives you the value from the
+index so
+just let's go in depth on this can so
+whenever you plan try to see that your
+to these a hit in B
+you can create an index phony scale
+because it faster than the index can
+try to use index only scan but it's
+matter of your own so some curious I
+think we have running out of time here
+but I wrote some basic URIs for you that
+how to detect duplicate indexes like you
+have created and that's on a table and
+on some column same index is not the
+same column why you have to column
+because you are wasting your space so
+here are some of the QE you can see that
+when you run this purity you will get
+the contrary to the urine that it will
+say that this relation is this index key
+is b3 column your second column of bar
+table has to be tree
+more than one be three indexes just
+remove one
+so it's just
+two sugar on your database it will give
+you all the information on the database
+drop multiple indexes
+so
+this this is the Curie simple queue
+where you can see which kind of index
+can be used which kind of
+operands like
+operator like
+you read the story about the gendered
+chin and which array operation and D s
+vector of JSON output
+it will give you the or deformation so
+just change it didn't just I have just
+one this Q agent just because if you run
+this will be trees Oh long list of them
+so uh
+preferably it's
+so if you run that you can get the
+information above the
+B tree brain
+so there is a some other
+[Music]
+ways to detect your index stats but PT
+start user index and PT starts treatment
+so here are some theories on using depth
+sometimes you run your kill you have to
+run your curation of the database
+sometimes like
+quarterly monthly you run some cues and
+you have seen that you have not used
+some index anytime last three months or
+four months here I'll give you the never
+use ideas food date never use because it
+will never scan the second eye dxb tree
+never used IDs Petrie writing averaged
+ideas patron name six times is okay for
+so if your you have seen that the
+previous practice - - from disparate
+estates we have not use this why this is
+because it it increased the planning
+time and eat everything so you have to
+not in a plan time you have to think
+about that so while these are clear so
+I'm just thinking that
+I think I mean it's time for some
+question because we already spend one
+hour but I can answer some questions and
+if you have some more question you can
+send me the email so I will answer the
+questions in detail but I can entertain
+some of the questions
+fantastic it off for you
+yeah your bread is gone for the
+questions but we understand if you need
+to hop off so we have about five
+questions in however
+the first is what's the meaning of the
+first figure of a cost when it says nine
+three nine point nine three when's does
+this come and I believe this is from the
+Y index slide
+this one what five nine two three five
+and nine
+39.9 three dot dot dot
+okay I understand I don't know the exact
+where it is nine nine
+I'll explain what is this course
+actually so it will give living and give
+him the answer this is the arbitrary
+values it is not millisecond it's not
+second it's just arbitrary values bigger
+values mean more time less value is
+less time so it's not millisecond it's
+not second it's just an arbitrary values
+used by Postgres explain where the
+higher values is more time and less
+value is less than that's it it's just
+simple answer
+fantastic
+next question
+why would you use a chin index instead
+of a bitmap index on name
+so I I told that when you directly
+created a Petri index own name then you
+cannot extract a value like name column
+I extracting that value I just told that
+there I will just confuse that there is
+a name and the name two names actually
+have confused somewhere that the column
+name is name I created our jade index on
+column name name which is adjacent be
+composite value document and here I'm
+securing that this document contained
+information which name is equal to Alex
+and extracting the information from the
+JSON document normally when we are using
+the b3 we are directing matching our
+information V
+column our information like in which we
+are want to expect from the table
+comparing with the column but here we
+are comparing
+along with the value extracted from the
+JSONP document
+but that would not directly comparing
+over name with the whole jason the
+document here you see in this column we
+are name will not comparing me with the
+whole name elapsed phone 2 3 3 3 2 1 1
+we are not comparing that we are come we
+are getting the values from within the
+Jason B document that's why we are using
+the gene not the tree just for your
+exercise just try to create this table
+insert some values try to use v3 try to
+use Jim so you will see it in
+performance
+that's it
+thank you and I'm getting notes that
+you've answered some of the questions
+already in speaking so the last question
+I have here is I've seen you you IDs
+being used for primary keys in some
+tables which index type would you
+recommend for that
+money I think the UUID is
+indexes betray index is better for that
+I think because it's a normal
+some I heard that somewhere sometime but
+I'm not 100% sure which kind of an Aug
+ID is used it is
+sequentially appended appending but I'm
+not sure because sometimes it's used
+sometime and other things or to generate
+that but I think b3 is better for
+okay fantastic
+so with that Libra I want to thank you
+for taking the time to speak with us
+this morning afternoon evening depending
+on where you are I want to thank
+everyone for hopping on and spending a
+little bit of their day with us and I
+hope to see you all on the next Postgres
+conference webinar towards the end of
+the month so cheers and have a great day
+thank you everybody

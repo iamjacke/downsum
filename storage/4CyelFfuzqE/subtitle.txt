@@ -1,0 +1,542 @@
+[Music]
+hello welcome and a very good evening to
+my new programming series called let's
+code x86 assembly
+and i already did quite a few episodes
+on let's code ms-dos and there was one
+episode where we did a hello world in
+x86 assembly and i think that episode
+was actually particularly
+popular because people want to know
+about all the mysterious things that
+happen in
+assembly language so i thought well
+let's give that its own series and
+this series will be based off of this
+book called programming bootstrap games
+by oscar toledo
+he's also better known as nanochess on
+twitter and the internet at large
+he is a very good coder i think he did
+some work on
+um
+writing very small programs in assembly
+language he also did
+when the
+c
+obfuscated coding contest quite a couple
+of times
+so i think this guy is uh really
+knows what he's talking about
+and his book is not only about
+boot sector size games and what that
+means we will learn in a short while but
+it's actually a very good and decent
+introduction into
+all things assembly language for the pc
+so
+we'll take this book
+look at the examples and i will walk you
+through them if you want to follow along
+at home
+make sure to check out the book i will
+put a link
+in the video description
+you can also check out
+oscar's website
+at nanochess.org
+and certainly
+um yeah make sure to buy the book if you
+want to follow this course
+i bought this book myself so there's no
+sponsorship involved or anything like
+that but i thoroughly recommend the book
+and it's i got the nice hardcover
+edition i think you might be able to get
+a paperback this is this is like a book
+on demand thing
+where whenever you
+order one copy i think they produce one
+so yeah it's uh
+not
+like
+you can pick it just up on on amazon or
+something but then again
+um
+yeah it's definitely a nice book i think
+i paid around 27 or something for that
+roughly the same in euros
+um but yeah that's it
+i would say we get started by setting up
+the environment for programming and then
+have a look at the very first program
+so the first order of business will be
+to set up the development environment
+and for that we'll need an assembler
+and we're gonna use the net white
+assembler short nasm that is also used
+by oscar as a book
+you can just go to
+nasam.us and click on
+download and then the latest version and
+you will be offered different versions
+for linux macos and windows
+if you prefer you can also use the guru
+utility on mac os and linux and just
+write brew install nasm
+which is a nice and easy way to always
+get the latest release
+and
+this is
+the version that i'm using
+and then you can simply type nasm to
+run the assembler of course it wants
+some input
+but we will get to that
+in a short while
+furthermore you will need dosbox and
+i already have this installed on my mac
+but you can simply go to dosbox.com
+and download the latest version as well
+they have builds for all kinds of
+platforms
+you can also use a different emulator
+you can use virtualbox with ms-dos
+installed but dosbox is probably the
+easiest to use
+because it's basically just a matter of
+downloading the package and running it
+no need to set up a machine
+the only thing that i'm also doing here
+is to run a specific autoexec
+configuration
+where i mount
+my programs under
+the letter d
+with the command mount the
+home directory slash programs and i also
+have the uh
+x86 assembly stuff here so i can
+run it directly from the dos box
+so
+details for that you can look up on the
+dosbox
+website but the simplest thing is just
+to use the mount command then the drive
+letter that you want to mount it under
+and
+where your source code is actually
+located on your machine
+and that's more or less it
+i think we can get started now
+when you open up an editor of your
+choice it could be notepad or in my case
+emacs or whatever you actually like best
+in assembly files you use the semicolon
+for comments so i already wrote here the
+name of our episode
+and the first thing you have to do if
+you want to code for ms-dos you need to
+define
+the start address of the code
+and that is always the hexadecimal 100
+because the first 255 bytes
+in a dos com program will be taken up by
+the program control block of ms-dos
+so you can't use that and your code
+needs to skip those first 255 bytes so
+we start at byte 256 or
+100 hexadecimal
+we will also
+define a label called start where our
+code is going to start obviously
+and the next thing that we need to do is
+to load the address of the stream that
+we want to write and
+where do we get the address well we
+define a label called string you could
+also call it hello or something
+but in the book oscar uses the
+name string which is just fine and then
+we can declare some data bytes which you
+do by using the directive db and then
+you can type in
+any kind of
+ascii characters
+something like hello world
+but you can also put in
+just data bytes and i'm gonna put a
+hexadecimal one or just a one it doesn't
+matter
+which is the in and i'm resource it's
+the ascii character one which is a
+smiley face
+and you have to
+germinate the string with a zero byte
+so that's fine then we can load the
+address
+and loading an address into a cpu
+register is done by using the morph or
+move
+command
+and you have to give it the target where
+do we want to move it to and we will
+move it to the register bx
+and what do we want to move there the
+address that is
+the name string
+so first of all we need to clarify a bit
+what is bx vx is one of the registers
+that you have in the cpu
+and
+the other registers that you can use are
+come on
+ax
+bx
+cx and dx which are the general purpose
+registers furthermore you have
+the segment register cs
+ds yes
+you also have a stack segment register
+a
+instruction pointer
+and there's also the flags register
+which you can test for certain
+conditions and flags
+those are the most important ones the
+later editions also have different
+registers all these registers are 16 bit
+wide because the 8086 is a 16-bit
+machine
+and all the general purpose registers
+also have sub-registers called high and
+low so ax is actually
+comprised of the registers a h and al
+bx on the other hand is
+also accessible through bh and br so h
+is the high byte and l is the low byte
+c x is
+chcl
+and of course
+dx is the h and dl
+so all these registers can be used but
+there are sometimes
+restrictions on which register can be
+used with which instruction so we will
+always show registers here that can
+definitely be used in this context but
+sometimes
+even instruction specifies a register it
+always has to be this register namely
+often the cx register is has to be used
+in certain
+instructions for example
+or some
+in some functions
+you need to use the x register or
+something
+all right so these are the main
+registers and we will
+see them again of course later
+but
+by now we have loaded the bx register
+with the address of the string
+and i'll just leave that here
+next we need to print out
+the characters and this will be done in
+a loop so we will have a loop called
+repeat
+and at the end of the loop we will jump
+back to the beginning of the loop
+and we will also have a
+end of the program
+in which we will terminate the program
+so the jump instruction does an
+unconditional jump it will always run
+through here and go to the repeat so at
+some point we will need to jump to the
+end
+and the end of the program is done with
+this interrupt function
+and the pc
+infrastructure or the 8086
+gives you the option to execute
+so-called interrupts which are more or
+less operating system api
+where you can call on functions
+in the operating system namely nsdos
+and we have here our
+interrupt services table so we can look
+up interrupt 20.
+and 20 does only one thing
+it germinates the program
+and that is exactly what we want to do
+when we end the problem so we simply
+call in 20 hexadecimal
+pretty simple
+but the question is what does the repeat
+loop do well we need to move through the
+characters of our string
+so first of all we need to
+load the character we will load it into
+the
+low byte of the x register so mod file
+and then we will take
+the address that is in bx
+and
+actually look at the byte that is there
+and
+to not look at the address but at the
+thing that the address points to
+we write square brackets around that so
+bx would be just the address that is
+represented by string
+and taking the bracket here will load
+the very first byte namely the letter h
+into the al register
+okay so first good
+we now have the letter h in our register
+now we need to
+test if we reach the end of the string
+we could do a comparison using the
+cmp
+command but this takes quite a few bytes
+so oscar says we should use the test
+instruction
+test all
+what does that do well we can look up
+every instruction on for example this
+website here
+they have all the instructions here the
+test instruction is actually identical
+to the end instruction which is which is
+a logical and
+it does not affect operands
+that means if we run test alia
+it will
+bit-wise and all the
+data in al
+and will set the zero flag in the flex
+register that i already mentioned
+which means
+the zero flag will be set if a l
+is zero and that means our string is at
+the end so
+if
+al
+equals zero
+the zero flag will be set which is an
+important thing
+and we can test for that actually
+um
+for example
+there should be an instruction
+called
+jz
+which is a conditional jump that
+follows a test
+it jumps to the specified location if
+the zero flag is set so
+actually we can write jump 0
+to end
+so
+oscar actually writes je in this code
+in the book
+but both commands actually the same and
+they will evaluate to the exact same op
+code so because test
+actually sets the zero flag and we want
+to check for the zero flag here i would
+rather use the jz instruction because
+it's a little bit more
+clear
+what we're doing here
+the je instruction in my head means jump
+if equal
+and i would use that if i'm actually
+testing for equality but here i'm
+testing explicitly for the zero flag
+which in the end is the same thing
+but i mean something different in this
+case
+okay so we already can stop our
+loop but we still have to increment our
+counter variable or
+our pointer variable and print out all
+the stuff so first of all we need to
+save whatever we have in vx because we
+will need to overwrite that value for
+printing out the character
+you can save values by pushing them onto
+the stack with the push
+instruction so we push the contents of
+bx
+and whenever we are done we can restore
+it
+by calling pop which will take the
+element back from the stack
+so we do a push to save bx and then pop
+to return it to its former state
+and then we will increment the x bx as
+you remember is the pointer
+so right um
+point to the next
+character
+in the string
+this will happen as long as we are not
+seeing a zero in bx actually when the
+address that bx points to
+okay how do we print something
+let's have a look again at the interrupt
+table
+printing something is done by using
+the interrupt 10
+which is everything related to graphics
+in text mode and there's a sub function
+e
+or hexadecimal e that you put into the
+ah register
+which means write text intelligent mode
+so you can basically write single
+letters to the screen
+and in ah you put
+the letter
+e as i said and in al you put the ascii
+character
+so basically
+what we want to do is
+come on
+we want to move
+0x
+e
+to a h
+and
+a l already contains
+the ascii character because we loaded it
+up here
+and we also have to load bx with certain
+values and that is where we overwrite
+whatever was in bx
+so we need to put in the page number and
+the screen on amazon has multiple pages
+but we only want to put it into the
+first page so we put a zero in the age
+and we can also set the foreground color
+but that is only honored in graphics
+mode so we're in text mode so we can put
+in whatever you like so we could write
+morph bh comma zero x zero zero for the
+page number and
+bl comma whatever let's say 0x0f which
+is white
+but this will take quite a few bytes and
+we can
+shorten this to just writing bx
+0 f
+which is the same thing because we can
+write both register parts at the same
+time
+okay then we need to call the
+interrupt
+and this should actually print on the
+values so how do we assemble this
+program into a com file well we call the
+network assembler with the format bin
+because installs expect a
+expects a pure binary file without any
+headers then we give it the source file
+asm.asm1.asm
+and dasho for output asm1.com
+it produces something without any
+warnings we can have a look and there is
+asm1.com which is 39 bytes in size
+pretty small
+and you can even do something like a hex
+dump
+on this
+to have a look and here you see both the
+string variable actually and all the op
+codes
+then we can go to the dos box and
+run the program and there you go it
+prints hello world with this smiley face
+and to show you that
+it actually also honors the text color
+in graphics mode i'm
+just gonna try to
+put a 2 in here
+and again assemble the program and run
+it it still is white but we can actually
+switch to a graphics mode
+we can do this by
+loading
+ax with
+0 0 for set screen mode and zero d
+no theory yes there would be a thing
+for the 16 color graphics mode
+and we can call the graphics interrupt
+and this should actually switch to
+a graphics mode
+which it does and
+the color 2 is green
+and you see a nice blocky 13
+320 by 200
+size 16 color
+graphic screen
+isn't that nice
+um
+but we don't want that so
+i'm gonna switch back to
+the text mode which is three hexadecimal
+and we can run the program again and we
+have a nice text notepack but
+there you have it
+so the structure is pretty simple you
+always have a start of the program
+and for comp files you always run from
+starters 100 hexadecimal we learned how
+to load a
+address of a variable
+how to declare the variable using a
+label and some data bytes
+and
+we also learned how to call the
+interrupts for
+printing setting screen mode and also
+how to quit the program and how to do a
+simple loop and how to test if a
+variable is zero which is useful to quit
+the loop
+i think this is already quite a bit um
+you can download the program i will put
+a link to
+github in the video description
+and next time we will move on to the
+next example programs
+which will deal with input and other
+stuff
+and yeah i hope you like this um please
+share and subscribe or leave a comment
+and make sure to check out oscar's book
+which is pretty useful to get a start in
+the assembly world even though
+it's specifically for
+programming boot sector sized games so
+stuff that is smaller than 512 bytes
+it's
+actually very useful to learn all the
+tricks that you can do on the 8086
+and
+using different bios routines and pc
+hardware that is
+like the timer and other stuff
+so
+yeah make sure to check it out i will
+base the next examples on the book for
+sure
+and other than that i think
+that's it
+have a nice evening and i hope to see
+you next time
+[Music]
+you

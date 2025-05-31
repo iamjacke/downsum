@@ -1,0 +1,4499 @@
+1
+00:00:00,080 --> 00:00:02,080
+when we write programs in rust we tend
+
+2
+00:00:02,080 --> 00:00:03,919
+to focus more on how the memory layout
+
+3
+00:00:03,919 --> 00:00:06,399
+of our program will be
+
+4
+00:00:06,399 --> 00:00:07,919
+if you don't do some upfront design of
+
+5
+00:00:07,919 --> 00:00:10,000
+your data structures the rust compiler
+
+6
+00:00:10,000 --> 00:00:11,519
+will likely make things difficult
+
+7
+00:00:11,519 --> 00:00:12,960
+because of its ownership models and
+
+8
+00:00:12,960 --> 00:00:14,960
+lifetimes
+
+9
+00:00:14,960 --> 00:00:16,560
+is important to understand the memory
+
+10
+00:00:16,560 --> 00:00:18,240
+layout of individual data types for
+
+11
+00:00:18,240 --> 00:00:19,600
+better intuition when writing the
+
+12
+00:00:19,600 --> 00:00:21,199
+programs and dealing with compiler
+
+13
+00:00:21,199 --> 00:00:22,880
+errors
+
+14
+00:00:22,880 --> 00:00:24,720
+in this video we will be discussing what
+
+15
+00:00:24,720 --> 00:00:26,160
+happens when an operating system
+
+16
+00:00:26,160 --> 00:00:28,320
+executes your binary the memory layout
+
+17
+00:00:28,320 --> 00:00:30,400
+of common data types like integer types
+
+18
+00:00:30,400 --> 00:00:32,960
+tuple slices vectors strings structs
+
+19
+00:00:32,960 --> 00:00:35,520
+enums smart pointers trade objects and
+
+20
+00:00:35,520 --> 00:00:38,320
+the various fn traits
+
+21
+00:00:38,320 --> 00:00:40,239
+you write a rust program you usually
+
+22
+00:00:40,239 --> 00:00:42,239
+either invoke the rust compiler directly
+
+23
+00:00:42,239 --> 00:00:43,760
+or through cargo to generate an
+
+24
+00:00:43,760 --> 00:00:46,719
+executable file
+
+25
+00:00:46,719 --> 00:00:48,640
+you can then execute it using a terminal
+
+26
+00:00:48,640 --> 00:00:50,000
+or by double clicking it on some
+
+27
+00:00:50,000 --> 00:00:52,879
+operating systems that support it
+
+28
+00:00:52,879 --> 00:00:55,120
+such an executable binary stores data
+
+29
+00:00:55,120 --> 00:00:58,160
+inside it in specific formats
+
+30
+00:00:58,160 --> 00:01:00,399
+linux systems the most common format is
+
+31
+00:01:00,399 --> 00:01:02,879
+elf 64.
+
+32
+00:01:02,879 --> 00:01:05,119
+each operating system like linux mac and
+
+33
+00:01:05,119 --> 00:01:06,880
+windows uses a different executable
+
+34
+00:01:06,880 --> 00:01:08,640
+format
+
+35
+00:01:08,640 --> 00:01:10,240
+even though the binary format is
+
+36
+00:01:10,240 --> 00:01:12,240
+different how it gets executed remains
+
+37
+00:01:12,240 --> 00:01:13,680
+almost the same across all these
+
+38
+00:01:13,680 --> 00:01:16,080
+operating systems
+
+39
+00:01:16,080 --> 00:01:17,920
+executable format basically says the
+
+40
+00:01:17,920 --> 00:01:19,680
+first x bytes will be some header the
+
+41
+00:01:19,680 --> 00:01:21,600
+next y bytes mean something else and so
+
+42
+00:01:21,600 --> 00:01:23,439
+on
+
+43
+00:01:23,439 --> 00:01:25,759
+when you execute the binary the kernel
+
+44
+00:01:25,759 --> 00:01:27,759
+provides a continuous range of memory
+
+45
+00:01:27,759 --> 00:01:30,960
+addresses for the program to use
+
+46
+00:01:30,960 --> 00:01:33,119
+this is not the actual memory address in
+
+47
+00:01:33,119 --> 00:01:35,439
+ram the kernel and the hardware will map
+
+48
+00:01:35,439 --> 00:01:37,600
+them to actual physical memory addresses
+
+49
+00:01:37,600 --> 00:01:40,560
+when the program starts to use them
+
+50
+00:01:40,560 --> 00:01:42,560
+this is called the virtual address space
+
+51
+00:01:42,560 --> 00:01:44,640
+of the program
+
+52
+00:01:44,640 --> 00:01:48,079
+a running program is called a process
+
+53
+00:01:48,079 --> 00:01:50,399
+from a process's point of view it sees a
+
+54
+00:01:50,399 --> 00:01:52,640
+continuous range of memory from zero to
+
+55
+00:01:52,640 --> 00:01:54,799
+the highest value
+
+56
+00:01:54,799 --> 00:01:57,680
+the executable format like elf 64
+
+57
+00:01:57,680 --> 00:01:59,520
+specifies a set of segments that the
+
+58
+00:01:59,520 --> 00:02:01,360
+kernel will map into the memory when you
+
+59
+00:02:01,360 --> 00:02:03,680
+execute the binary
+
+60
+00:02:03,680 --> 00:02:05,439
+the number of such segments varies
+
+61
+00:02:05,439 --> 00:02:07,360
+depending on the compiler i'm only
+
+62
+00:02:07,360 --> 00:02:09,200
+showing the most important ones for our
+
+63
+00:02:09,200 --> 00:02:11,120
+purpose
+
+64
+00:02:11,120 --> 00:02:13,120
+compiler takes the code that we write in
+
+65
+00:02:13,120 --> 00:02:14,879
+a high-level language like rust and
+
+66
+00:02:14,879 --> 00:02:16,720
+converts it into machine instructions
+
+67
+00:02:16,720 --> 00:02:19,840
+that a cpu can execute
+
+68
+00:02:19,840 --> 00:02:22,080
+text segment contains these executable
+
+69
+00:02:22,080 --> 00:02:24,239
+instructions
+
+70
+00:02:24,239 --> 00:02:26,400
+text segment is also known as the code
+
+71
+00:02:26,400 --> 00:02:28,239
+segment
+
+72
+00:02:28,239 --> 00:02:30,319
+these instructions vary depending on the
+
+73
+00:02:30,319 --> 00:02:33,040
+cpu architecture
+
+74
+00:02:33,040 --> 00:02:36,879
+for example the binary compiled 4x 8664
+
+75
+00:02:36,879 --> 00:02:41,440
+cpu won't work on an arm 64 cpu
+
+76
+00:02:41,440 --> 00:02:45,120
+text segment is a read-only part
+
+77
+00:02:45,120 --> 00:02:48,480
+running program cannot change it
+
+78
+00:02:48,480 --> 00:02:50,640
+data segment contains initialized static
+
+79
+00:02:50,640 --> 00:02:53,040
+variables that is global variables and
+
+80
+00:02:53,040 --> 00:02:54,640
+local static variables which have a
+
+81
+00:02:54,640 --> 00:02:58,239
+defined value and can be modified
+
+82
+00:02:58,239 --> 00:03:00,720
+bss stands for blocks started by symbol
+
+83
+00:03:00,720 --> 00:03:02,560
+and this segment contains uninitialized
+
+84
+00:03:02,560 --> 00:03:05,360
+global variables
+
+85
+00:03:05,360 --> 00:03:07,040
+kernel maps some additional data like
+
+86
+00:03:07,040 --> 00:03:08,959
+the environment variables the arguments
+
+87
+00:03:08,959 --> 00:03:10,800
+passed to the program when executing it
+
+88
+00:03:10,800 --> 00:03:14,000
+and the count of the arguments
+
+89
+00:03:14,000 --> 00:03:16,159
+stack segment is allocated after this at
+
+90
+00:03:16,159 --> 00:03:19,120
+the high end of the memory address
+
+91
+00:03:19,120 --> 00:03:20,560
+mention that the running program is
+
+92
+00:03:20,560 --> 00:03:22,959
+called a process
+
+93
+00:03:22,959 --> 00:03:24,560
+this is an abstraction used by the
+
+94
+00:03:24,560 --> 00:03:26,000
+operating system to store all the
+
+95
+00:03:26,000 --> 00:03:28,560
+details like the process name process id
+
+96
+00:03:28,560 --> 00:03:29,920
+etc
+
+97
+00:03:29,920 --> 00:03:31,599
+a process will have at least one thread
+
+98
+00:03:31,599 --> 00:03:33,760
+of execution
+
+99
+00:03:33,760 --> 00:03:37,200
+each such thread will have its own stack
+
+100
+00:03:37,200 --> 00:03:39,760
+on 64-bit linux systems rust programs
+
+101
+00:03:39,760 --> 00:03:41,519
+use an eight megabyte stack for the main
+
+102
+00:03:41,519 --> 00:03:43,680
+thread
+
+103
+00:03:43,680 --> 00:03:45,760
+for any thread your program might create
+
+104
+00:03:45,760 --> 00:03:47,360
+rust standard library supports
+
+105
+00:03:47,360 --> 00:03:50,560
+specifying the stack size
+
+106
+00:03:50,560 --> 00:03:54,239
+default value is 2 megabytes
+
+107
+00:03:54,239 --> 00:03:55,920
+even though 8 megabytes is the stack
+
+108
+00:03:55,920 --> 00:03:58,080
+size of the main thread the 8 megabytes
+
+109
+00:03:58,080 --> 00:04:01,360
+is not immediately allocated
+
+110
+00:04:01,360 --> 00:04:03,040
+it's only allocated by the kernel when
+
+111
+00:04:03,040 --> 00:04:05,920
+your program uses it
+
+112
+00:04:05,920 --> 00:04:07,760
+stack grows downwards that is towards
+
+113
+00:04:07,760 --> 00:04:10,319
+the low memory
+
+114
+00:04:10,319 --> 00:04:12,239
+can only grow up to the total stack size
+
+115
+00:04:12,239 --> 00:04:14,080
+of that thread that is in the case of
+
+116
+00:04:14,080 --> 00:04:17,680
+the main thread up to eight megabytes
+
+117
+00:04:17,680 --> 00:04:19,440
+if your program's thread uses more than
+
+118
+00:04:19,440 --> 00:04:21,440
+the stack memory it will be terminated
+
+119
+00:04:21,440 --> 00:04:23,280
+by the kernel and you will see a stack
+
+120
+00:04:23,280 --> 00:04:26,080
+overflow error
+
+121
+00:04:26,080 --> 00:04:27,840
+stack memory is used for executing
+
+122
+00:04:27,840 --> 00:04:29,520
+functions we will investigate more of
+
+123
+00:04:29,520 --> 00:04:31,840
+that in a minute
+
+124
+00:04:31,840 --> 00:04:33,360
+last segment we are interested in is
+
+125
+00:04:33,360 --> 00:04:35,919
+heap memory
+
+126
+00:04:35,919 --> 00:04:39,120
+like stack this is not per thread
+
+127
+00:04:39,120 --> 00:04:40,880
+all threads of the same process share a
+
+128
+00:04:40,880 --> 00:04:44,080
+common heat memory area
+
+129
+00:04:44,080 --> 00:04:47,360
+heat memory grows upwards
+
+130
+00:04:47,360 --> 00:04:49,199
+the operating systems usually provide
+
+131
+00:04:49,199 --> 00:04:50,800
+some ways to inspect these memory
+
+132
+00:04:50,800 --> 00:04:54,000
+mappings of a running program
+
+133
+00:04:54,000 --> 00:04:56,000
+linux this can be seen in the maps file
+
+134
+00:04:56,000 --> 00:04:58,000
+specific to a process under the slash
+
+135
+00:04:58,000 --> 00:05:00,720
+proc directory
+
+136
+00:05:00,720 --> 00:05:02,639
+for example the one shown here is part
+
+137
+00:05:02,639 --> 00:05:04,240
+of the memory mapping of a running ls
+
+138
+00:05:04,240 --> 00:05:06,639
+command
+
+139
+00:05:06,960 --> 00:05:08,160
+might have wondered if the heap and
+
+140
+00:05:08,160 --> 00:05:10,160
+stack memory areas will overwrite since
+
+141
+00:05:10,160 --> 00:05:13,360
+both grow towards each other
+
+142
+00:05:13,360 --> 00:05:14,720
+if you check the difference between the
+
+143
+00:05:14,720 --> 00:05:16,479
+highest address of the heat memory and
+
+144
+00:05:16,479 --> 00:05:18,400
+the lowest address of the stack memory
+
+145
+00:05:18,400 --> 00:05:22,479
+the difference is around 47 terabytes
+
+146
+00:05:22,560 --> 00:05:24,479
+so it's highly unlikely that either one
+
+147
+00:05:24,479 --> 00:05:27,759
+of them will overwrite the other
+
+148
+00:05:27,759 --> 00:05:29,520
+colonel provides guards to abort the
+
+149
+00:05:29,520 --> 00:05:33,039
+program if such a situation arises
+
+150
+00:05:33,039 --> 00:05:36,000
+note that these are virtual addresses
+
+151
+00:05:36,000 --> 00:05:37,759
+the colonel can use such large address
+
+152
+00:05:37,759 --> 00:05:40,000
+ranges even if your computer only has 16
+
+153
+00:05:40,000 --> 00:05:42,160
+gigabytes ram
+
+154
+00:05:42,160 --> 00:05:43,919
+the virtual memory is only mapped to the
+
+155
+00:05:43,919 --> 00:05:45,759
+physical memory when your program uses
+
+156
+00:05:45,759 --> 00:05:47,280
+them
+
+157
+00:05:47,280 --> 00:05:49,120
+the memory address range is determined
+
+158
+00:05:49,120 --> 00:05:52,000
+by the word size of the cpu
+
+159
+00:05:52,000 --> 00:05:54,240
+the word size of a cpu basically means
+
+160
+00:05:54,240 --> 00:05:56,240
+the amount of data the cpu can process
+
+161
+00:05:56,240 --> 00:05:57,840
+at a time
+
+162
+00:05:57,840 --> 00:06:01,280
+the word size of a 64 bit cpu is 64 bits
+
+163
+00:06:01,280 --> 00:06:03,440
+or 8 bytes
+
+164
+00:06:03,440 --> 00:06:05,520
+most or all the cpu's registers will
+
+165
+00:06:05,520 --> 00:06:08,080
+also have the same size
+
+166
+00:06:08,080 --> 00:06:11,120
+a 64-bit cpu can address from 0 to 2 to
+
+167
+00:06:11,120 --> 00:06:13,759
+the power 64-1 which is basically the
+
+168
+00:06:13,759 --> 00:06:16,720
+value by setting all its bits to 1.
+
+169
+00:06:16,720 --> 00:06:19,039
+this is a huge value
+
+170
+00:06:19,039 --> 00:06:20,639
+this was the limitation with the older
+
+171
+00:06:20,639 --> 00:06:23,440
+32-bit cpus
+
+172
+00:06:23,440 --> 00:06:25,039
+it can only address up to two to the
+
+173
+00:06:25,039 --> 00:06:27,600
+power 32 memory addresses which is only
+
+174
+00:06:27,600 --> 00:06:30,000
+around four gigabytes
+
+175
+00:06:30,000 --> 00:06:33,039
+currently on 64-bit cpus we only use the
+
+176
+00:06:33,039 --> 00:06:36,400
+48 bits for memory addressing purposes
+
+177
+00:06:36,400 --> 00:06:38,800
+with 48 bits itself we can address up to
+
+178
+00:06:38,800 --> 00:06:42,560
+around 282 terabytes of memory
+
+179
+00:06:42,560 --> 00:06:44,960
+out of this only the first 47 bits is
+
+180
+00:06:44,960 --> 00:06:47,680
+used for the user space memory
+
+181
+00:06:47,680 --> 00:06:50,560
+that means around 141 terabytes of
+
+182
+00:06:50,560 --> 00:06:52,240
+virtual memory is allocated for the
+
+183
+00:06:52,240 --> 00:06:55,039
+program the higher 141 terabytes is
+
+184
+00:06:55,039 --> 00:06:57,599
+reserved for the kernel's use
+
+185
+00:06:57,599 --> 00:06:59,919
+with 47 bits the highest address you can
+
+186
+00:06:59,919 --> 00:07:02,080
+use is this value
+
+187
+00:07:02,080 --> 00:07:03,840
+so if you check the memory mapping of
+
+188
+00:07:03,840 --> 00:07:05,440
+your program you are like to see the
+
+189
+00:07:05,440 --> 00:07:07,919
+stack at around this value
+
+190
+00:07:07,919 --> 00:07:09,759
+next let's dive into the purpose of the
+
+191
+00:07:09,759 --> 00:07:12,319
+stack memory region
+
+192
+00:07:12,319 --> 00:07:14,160
+in this example there is a main function
+
+193
+00:07:14,160 --> 00:07:16,720
+which calls the add1 function
+
+194
+00:07:16,720 --> 00:07:18,639
+we are not spawning any threads so there
+
+195
+00:07:18,639 --> 00:07:21,520
+is only one thread of execution here
+
+196
+00:07:21,520 --> 00:07:23,360
+we saw that the total allowed stack size
+
+197
+00:07:23,360 --> 00:07:26,319
+for the main thread is eight megabytes
+
+198
+00:07:26,319 --> 00:07:28,240
+let this white box represent this total
+
+199
+00:07:28,240 --> 00:07:30,720
+eight megabytes region
+
+200
+00:07:30,720 --> 00:07:32,400
+the memory is only allocated when the
+
+201
+00:07:32,400 --> 00:07:34,479
+program uses them
+
+202
+00:07:34,479 --> 00:07:36,319
+the main purpose of the stack memory is
+
+203
+00:07:36,319 --> 00:07:38,319
+to store data of the currently executing
+
+204
+00:07:38,319 --> 00:07:40,000
+function
+
+205
+00:07:40,000 --> 00:07:41,919
+this includes the functions parameters
+
+206
+00:07:41,919 --> 00:07:43,840
+its local variables and its return
+
+207
+00:07:43,840 --> 00:07:45,360
+address
+
+208
+00:07:45,360 --> 00:07:47,199
+the total memory allocated on the stack
+
+209
+00:07:47,199 --> 00:07:48,960
+for the execution of one function is
+
+210
+00:07:48,960 --> 00:07:51,759
+called its stack frame
+
+211
+00:07:51,759 --> 00:07:53,360
+here the main function is the entry
+
+212
+00:07:53,360 --> 00:07:54,960
+point
+
+213
+00:07:54,960 --> 00:07:56,479
+first a stack frame for the main
+
+214
+00:07:56,479 --> 00:07:58,639
+function is created
+
+215
+00:07:58,639 --> 00:08:00,639
+main has a local variable a with a value
+
+216
+00:08:00,639 --> 00:08:02,720
+of 22.
+
+217
+00:08:02,720 --> 00:08:04,879
+main also has another local variable b
+
+218
+00:08:04,879 --> 00:08:08,080
+which is also on a 32 data type
+
+219
+00:08:08,080 --> 00:08:10,720
+the i32 data type requires four bytes
+
+220
+00:08:10,720 --> 00:08:12,160
+the stack frame of the main will also
+
+221
+00:08:12,160 --> 00:08:14,639
+contain enough space to store it
+
+222
+00:08:14,639 --> 00:08:16,479
+the top of the currently used stack is
+
+223
+00:08:16,479 --> 00:08:19,039
+tracked using a stack pointer
+
+224
+00:08:19,039 --> 00:08:22,240
+the main calls the add 1 function
+
+225
+00:08:22,240 --> 00:08:24,000
+so a new stack frame is created with
+
+226
+00:08:24,000 --> 00:08:26,879
+enough memory to store its data
+
+227
+00:08:26,879 --> 00:08:28,400
+the stack pointer is changed to the
+
+228
+00:08:28,400 --> 00:08:30,639
+current top of the stack
+
+229
+00:08:30,639 --> 00:08:32,399
+the add one function accepts an input
+
+230
+00:08:32,399 --> 00:08:36,159
+parameter i which is an i32 data type
+
+231
+00:08:36,159 --> 00:08:38,080
+so four bytes will be reserved for it on
+
+232
+00:08:38,080 --> 00:08:40,880
+its stack frame the add1 function
+
+233
+00:08:40,880 --> 00:08:43,599
+doesn't have any local variables
+
+234
+00:08:43,599 --> 00:08:46,720
+it also stores a return address
+
+235
+00:08:46,720 --> 00:08:48,320
+this is the next instruction in the main
+
+236
+00:08:48,320 --> 00:08:49,760
+function to which execution should
+
+237
+00:08:49,760 --> 00:08:51,279
+return when they add one function
+
+238
+00:08:51,279 --> 00:08:53,200
+completes
+
+239
+00:08:53,200 --> 00:08:55,200
+once they add one function returns the
+
+240
+00:08:55,200 --> 00:08:57,680
+return value 23 is stored in its local
+
+241
+00:08:57,680 --> 00:08:59,680
+variable b
+
+242
+00:08:59,680 --> 00:09:02,800
+also the stack pointer is changed
+
+243
+00:09:02,800 --> 00:09:04,560
+note that the stack frame on add1 isn't
+
+244
+00:09:04,560 --> 00:09:06,640
+deallocated it will just be overwritten
+
+245
+00:09:06,640 --> 00:09:08,000
+when your program calls the next
+
+246
+00:09:08,000 --> 00:09:09,680
+function
+
+247
+00:09:09,680 --> 00:09:11,360
+focus on what it took to allocate on the
+
+248
+00:09:11,360 --> 00:09:12,959
+stack
+
+249
+00:09:12,959 --> 00:09:14,800
+the allocation and deallocation only
+
+250
+00:09:14,800 --> 00:09:16,480
+required incrementing and decrementing
+
+251
+00:09:16,480 --> 00:09:18,480
+the stack pointer
+
+252
+00:09:18,480 --> 00:09:20,399
+allocating on the stack is fast because
+
+253
+00:09:20,399 --> 00:09:21,760
+it doesn't require you to make any
+
+254
+00:09:21,760 --> 00:09:23,920
+system calls
+
+255
+00:09:23,920 --> 00:09:26,720
+there are also some limitations
+
+256
+00:09:26,720 --> 00:09:28,399
+only variables that have a fixed size
+
+257
+00:09:28,399 --> 00:09:30,080
+known at compile time can be stored on
+
+258
+00:09:30,080 --> 00:09:31,760
+the stack
+
+259
+00:09:31,760 --> 00:09:33,839
+also you cannot return a reference to a
+
+260
+00:09:33,839 --> 00:09:35,440
+local variable defined in another
+
+261
+00:09:35,440 --> 00:09:37,279
+function
+
+262
+00:09:37,279 --> 00:09:38,800
+this is obvious from the working of the
+
+263
+00:09:38,800 --> 00:09:41,360
+stack that we just saw
+
+264
+00:09:41,360 --> 00:09:42,720
+let's say you tried to return a
+
+265
+00:09:42,720 --> 00:09:44,480
+reference to the local variable defined
+
+266
+00:09:44,480 --> 00:09:46,720
+in add one function
+
+267
+00:09:46,720 --> 00:09:48,399
+but when add one returns it's
+
+268
+00:09:48,399 --> 00:09:50,000
+essentially like de-allocating its
+
+269
+00:09:50,000 --> 00:09:51,519
+memory
+
+270
+00:09:51,519 --> 00:09:53,200
+when the next function is called its
+
+271
+00:09:53,200 --> 00:09:56,320
+stack frame will overwrite this memory
+
+272
+00:09:56,320 --> 00:09:58,160
+in a language with a garbage collector
+
+273
+00:09:58,160 --> 00:10:00,000
+the compiler will automatically detect
+
+274
+00:10:00,000 --> 00:10:01,600
+this and allocate the variable on the
+
+275
+00:10:01,600 --> 00:10:03,680
+heat memory and return a reference to it
+
+276
+00:10:03,680 --> 00:10:05,040
+but there is some extra cost to
+
+277
+00:10:05,040 --> 00:10:07,200
+allocating on the heap
+
+278
+00:10:07,200 --> 00:10:08,880
+we will get into the details of heat
+
+279
+00:10:08,880 --> 00:10:11,040
+memory in a minute
+
+280
+00:10:11,040 --> 00:10:12,480
+since russ doesn't have a garbage
+
+281
+00:10:12,480 --> 00:10:14,000
+collector and forces you to make such
+
+282
+00:10:14,000 --> 00:10:16,079
+heap allocation explicit the compiler
+
+283
+00:10:16,079 --> 00:10:18,880
+will not even compile this code
+
+284
+00:10:18,880 --> 00:10:20,800
+if you read the error message by now it
+
+285
+00:10:20,800 --> 00:10:22,160
+should be obvious to you why the
+
+286
+00:10:22,160 --> 00:10:25,040
+compiler raises such an error
+
+287
+00:10:25,040 --> 00:10:26,800
+next let's see the purpose of the heap
+
+288
+00:10:26,800 --> 00:10:28,399
+memory
+
+289
+00:10:28,399 --> 00:10:30,000
+here our main function is calling the
+
+290
+00:10:30,000 --> 00:10:31,839
+heap function
+
+291
+00:10:31,839 --> 00:10:33,680
+just like we saw it creates a stack
+
+292
+00:10:33,680 --> 00:10:35,680
+frame for this function
+
+293
+00:10:35,680 --> 00:10:37,839
+then we are allocating the value 23 on
+
+294
+00:10:37,839 --> 00:10:39,440
+the heap memory using the box and
+
+295
+00:10:39,440 --> 00:10:42,480
+storing it in the local variable b
+
+296
+00:10:42,480 --> 00:10:44,160
+so the stack frame of the heap function
+
+297
+00:10:44,160 --> 00:10:47,200
+will have enough size to store this box
+
+298
+00:10:47,200 --> 00:10:49,040
+since the box is nothing but a pointer
+
+299
+00:10:49,040 --> 00:10:50,880
+the value stored in b is the address of
+
+300
+00:10:50,880 --> 00:10:53,279
+value 23 in the heap
+
+301
+00:10:53,279 --> 00:10:55,920
+on 64-bit systems the memory allocated
+
+302
+00:10:55,920 --> 00:10:58,399
+for pointers is 8 bytes so the size of b
+
+303
+00:10:58,399 --> 00:11:00,720
+on the stack is 8 bytes
+
+304
+00:11:00,720 --> 00:11:03,040
+the value pointed by it is 23 which is
+
+305
+00:11:03,040 --> 00:11:05,279
+an i32 type
+
+306
+00:11:05,279 --> 00:11:08,000
+so that needs a 4 bytes on the heap
+
+307
+00:11:08,000 --> 00:11:11,680
+the heap function returns a box by 32
+
+308
+00:11:11,680 --> 00:11:13,519
+the return value is stored in the local
+
+309
+00:11:13,519 --> 00:11:16,480
+variable result of the main function
+
+310
+00:11:16,480 --> 00:11:18,560
+whenever you assign one value to another
+
+311
+00:11:18,560 --> 00:11:21,360
+its stack allocation is copied
+
+312
+00:11:21,360 --> 00:11:23,040
+in this case the eight bytes used to
+
+313
+00:11:23,040 --> 00:11:24,560
+store the address are copied from the
+
+314
+00:11:24,560 --> 00:11:26,320
+heap function stack frame to the result
+
+315
+00:11:26,320 --> 00:11:28,000
+variable
+
+316
+00:11:28,000 --> 00:11:29,600
+now even though the stack frame of the
+
+317
+00:11:29,600 --> 00:11:31,839
+heap function is deallocated the result
+
+318
+00:11:31,839 --> 00:11:33,440
+variable contains the address of the
+
+319
+00:11:33,440 --> 00:11:35,600
+data in the heap
+
+320
+00:11:35,600 --> 00:11:38,000
+heap allows you to share data
+
+321
+00:11:38,000 --> 00:11:39,680
+we also mentioned that each thread has
+
+322
+00:11:39,680 --> 00:11:41,519
+its own stack but they all share the
+
+323
+00:11:41,519 --> 00:11:44,160
+common heat memory region
+
+324
+00:11:44,160 --> 00:11:45,920
+let's suppose your program allocated
+
+325
+00:11:45,920 --> 00:11:47,839
+more and more data on the heat and the
+
+326
+00:11:47,839 --> 00:11:49,680
+currently allocated memory is almost
+
+327
+00:11:49,680 --> 00:11:51,360
+full
+
+328
+00:11:51,360 --> 00:11:53,040
+programs usually will have a memory
+
+329
+00:11:53,040 --> 00:11:54,800
+manager which will request the operating
+
+330
+00:11:54,800 --> 00:11:56,800
+system for more heat memory using system
+
+331
+00:11:56,800 --> 00:11:58,320
+calls
+
+332
+00:11:58,320 --> 00:12:00,399
+in the case of a linux operating system
+
+333
+00:12:00,399 --> 00:12:03,200
+this is done using brk or sbrk system
+
+334
+00:12:03,200 --> 00:12:04,720
+calls
+
+335
+00:12:04,720 --> 00:12:06,800
+this increases your program's heap size
+
+336
+00:12:06,800 --> 00:12:08,399
+and thus the total memory used by your
+
+337
+00:12:08,399 --> 00:12:10,160
+program
+
+338
+00:12:10,160 --> 00:12:11,760
+in rust the heap allocators are
+
+339
+00:12:11,760 --> 00:12:14,480
+described by the global alec trait
+
+340
+00:12:14,480 --> 00:12:16,079
+the global alec trait defines the
+
+341
+00:12:16,079 --> 00:12:17,680
+functions that a heap allocator must
+
+342
+00:12:17,680 --> 00:12:19,360
+provide
+
+343
+00:12:19,360 --> 00:12:21,200
+as a programmer you rarely use it
+
+344
+00:12:21,200 --> 00:12:22,800
+directly
+
+345
+00:12:22,800 --> 00:12:24,800
+instead the compiler will automatically
+
+346
+00:12:24,800 --> 00:12:26,320
+insert the appropriate calls to the
+
+347
+00:12:26,320 --> 00:12:28,560
+trait methods when needed
+
+348
+00:12:28,560 --> 00:12:30,079
+you might be familiar with the malloc
+
+349
+00:12:30,079 --> 00:12:32,959
+function in the c standard library
+
+350
+00:12:32,959 --> 00:12:34,959
+this is not a system call the malloc
+
+351
+00:12:34,959 --> 00:12:37,680
+will call the brk or sbrk system calls
+
+352
+00:12:37,680 --> 00:12:39,279
+when more memory needs to be requested
+
+353
+00:12:39,279 --> 00:12:41,040
+from the kernel
+
+354
+00:12:41,040 --> 00:12:43,200
+rust's memory allocator uses this malloc
+
+355
+00:12:43,200 --> 00:12:46,240
+function provided by the c library
+
+356
+00:12:46,240 --> 00:12:48,399
+when you use a tool like ldd to inspect
+
+357
+00:12:48,399 --> 00:12:50,480
+the dynamic dependencies of your binary
+
+358
+00:12:50,480 --> 00:12:53,440
+you will see one of them is lib c
+
+359
+00:12:53,440 --> 00:12:55,440
+this means that this rust binary expects
+
+360
+00:12:55,440 --> 00:12:57,519
+the c standard library or lib c as a
+
+361
+00:12:57,519 --> 00:12:59,600
+shared object or compiled library in the
+
+362
+00:12:59,600 --> 00:13:02,320
+operating system at that location
+
+363
+00:13:02,320 --> 00:13:04,240
+this is a safe assumption because libc
+
+364
+00:13:04,240 --> 00:13:05,600
+is more like part of the operating
+
+365
+00:13:05,600 --> 00:13:07,760
+system and such dynamic linking allows
+
+366
+00:13:07,760 --> 00:13:10,639
+rust to have smaller binary sizes
+
+367
+00:13:10,639 --> 00:13:12,720
+also the memory allocator doesn't always
+
+368
+00:13:12,720 --> 00:13:14,800
+use system calls to allocate more memory
+
+369
+00:13:14,800 --> 00:13:16,399
+on the heap every time your program
+
+370
+00:13:16,399 --> 00:13:18,000
+allocates something on the heap using
+
+371
+00:13:18,000 --> 00:13:20,399
+box or something similar
+
+372
+00:13:20,399 --> 00:13:22,240
+programs memory allocator requests
+
+373
+00:13:22,240 --> 00:13:23,839
+memory and chunks to reduce the number
+
+374
+00:13:23,839 --> 00:13:25,920
+of system calls
+
+375
+00:13:25,920 --> 00:13:28,399
+also unlike stack memory is not always
+
+376
+00:13:28,399 --> 00:13:30,959
+freed from one end of the heap
+
+377
+00:13:30,959 --> 00:13:32,480
+and when some regions of memory are
+
+378
+00:13:32,480 --> 00:13:34,480
+freed it's not immediately returned to
+
+379
+00:13:34,480 --> 00:13:36,800
+the operating system
+
+380
+00:13:36,800 --> 00:13:38,560
+the memory allocator keeps track of the
+
+381
+00:13:38,560 --> 00:13:40,320
+memory pages which are used and which
+
+382
+00:13:40,320 --> 00:13:42,000
+are free so that when more data needs to
+
+383
+00:13:42,000 --> 00:13:43,920
+be allocated on the heap it can do it
+
+384
+00:13:43,920 --> 00:13:45,600
+without waiting for the operating system
+
+385
+00:13:45,600 --> 00:13:47,360
+or kernel
+
+386
+00:13:47,360 --> 00:13:49,040
+i assume you've got some idea why the
+
+387
+00:13:49,040 --> 00:13:50,639
+heap allocation comes with a bit of
+
+388
+00:13:50,639 --> 00:13:52,079
+performance overhead compared to the
+
+389
+00:13:52,079 --> 00:13:53,839
+stack
+
+390
+00:13:53,839 --> 00:13:55,440
+it may involve system calls and the
+
+391
+00:13:55,440 --> 00:13:57,040
+memory allocator will have to find a
+
+392
+00:13:57,040 --> 00:13:58,480
+free slot on the heap for every
+
+393
+00:13:58,480 --> 00:14:00,480
+allocation
+
+394
+00:14:00,480 --> 00:14:02,079
+now let's start looking at how rust's
+
+395
+00:14:02,079 --> 00:14:04,959
+data types are laid out in memory
+
+396
+00:14:04,959 --> 00:14:06,720
+both signed in and signed integers data
+
+397
+00:14:06,720 --> 00:14:08,480
+type itself shows the number of bits
+
+398
+00:14:08,480 --> 00:14:10,720
+each one can take
+
+399
+00:14:10,720 --> 00:14:13,760
+for example both i-16 and u16 take two
+
+400
+00:14:13,760 --> 00:14:15,839
+bytes in memory
+
+401
+00:14:15,839 --> 00:14:17,360
+they are allocated completely on the
+
+402
+00:14:17,360 --> 00:14:19,519
+function stack frame
+
+403
+00:14:19,519 --> 00:14:21,440
+the i size and you size data types are
+
+404
+00:14:21,440 --> 00:14:23,920
+machine word size dependent on 32 bit
+
+405
+00:14:23,920 --> 00:14:26,399
+systems they use 32 bits or 4 bytes and
+
+406
+00:14:26,399 --> 00:14:30,320
+on 64-bit systems they use 8 bytes the
+
+407
+00:14:30,320 --> 00:14:34,000
+char data type stores unicode characters
+
+408
+00:14:34,000 --> 00:14:36,959
+some example values are shown here
+
+409
+00:14:36,959 --> 00:14:39,680
+they take 4 bytes in memory
+
+410
+00:14:39,680 --> 00:14:42,800
+they are also allocated on the stack
+
+411
+00:14:42,800 --> 00:14:44,560
+a tuple is a collection of values of
+
+412
+00:14:44,560 --> 00:14:46,880
+different data types
+
+413
+00:14:46,880 --> 00:14:48,959
+here variable a is a tuple consisting of
+
+414
+00:14:48,959 --> 00:14:52,639
+char u8 and a 32 data types
+
+415
+00:14:52,639 --> 00:14:54,560
+its memory layout is just placing its
+
+416
+00:14:54,560 --> 00:14:56,800
+members next to each other
+
+417
+00:14:56,800 --> 00:14:59,199
+in this case the chart takes 4 bytes u8
+
+418
+00:14:59,199 --> 00:15:02,959
+takes 1 byte and a 32 takes 4 bytes
+
+419
+00:15:02,959 --> 00:15:04,560
+since all these members are stack only
+
+420
+00:15:04,560 --> 00:15:06,800
+data types the tuple is also allocated
+
+421
+00:15:06,800 --> 00:15:09,120
+completely on the stack
+
+422
+00:15:09,120 --> 00:15:10,480
+note that even though it looks like this
+
+423
+00:15:10,480 --> 00:15:12,399
+tuple will only use nine bytes in memory
+
+424
+00:15:12,399 --> 00:15:14,560
+that's not the case
+
+425
+00:15:14,560 --> 00:15:16,240
+you can use the size of function in the
+
+426
+00:15:16,240 --> 00:15:18,079
+standard library to inspect the actual
+
+427
+00:15:18,079 --> 00:15:20,399
+size of a data type
+
+428
+00:15:20,399 --> 00:15:22,240
+every data type also has an alignment
+
+429
+00:15:22,240 --> 00:15:24,240
+value and the total bytes allocated for
+
+430
+00:15:24,240 --> 00:15:25,680
+the data type should be a multiple of
+
+431
+00:15:25,680 --> 00:15:27,839
+this alignment value
+
+432
+00:15:27,839 --> 00:15:29,920
+this is not particular to rust every
+
+433
+00:15:29,920 --> 00:15:32,320
+compiler does this
+
+434
+00:15:32,320 --> 00:15:34,560
+this is done so that cpus can read data
+
+435
+00:15:34,560 --> 00:15:36,720
+more efficiently
+
+436
+00:15:36,720 --> 00:15:38,560
+the line of function shows the alignment
+
+437
+00:15:38,560 --> 00:15:40,800
+value of a data type
+
+438
+00:15:40,800 --> 00:15:43,199
+for this tuple the alignment value is 4
+
+439
+00:15:43,199 --> 00:15:45,120
+rust will use 12 bytes to represent this
+
+440
+00:15:45,120 --> 00:15:48,000
+tuple even though it needs 9 bytes
+
+441
+00:15:48,000 --> 00:15:51,120
+extra 3 bytes will be added as padding
+
+442
+00:15:51,120 --> 00:15:53,759
+next is the reference data type
+
+443
+00:15:53,759 --> 00:15:56,079
+in our code the variable a is an i32
+
+444
+00:15:56,079 --> 00:16:00,079
+data type and we store 25 in it
+
+445
+00:16:00,399 --> 00:16:03,440
+variable b is a reference to a
+
+446
+00:16:03,440 --> 00:16:05,040
+from now on i won't be showing the
+
+447
+00:16:05,040 --> 00:16:07,199
+actual number of bytes a data type takes
+
+448
+00:16:07,199 --> 00:16:08,959
+we will be focusing more on the overall
+
+449
+00:16:08,959 --> 00:16:10,639
+structure and whether they are stored on
+
+450
+00:16:10,639 --> 00:16:12,639
+stack or heap
+
+451
+00:16:12,639 --> 00:16:14,880
+here a is stored on stack and it takes 4
+
+452
+00:16:14,880 --> 00:16:16,320
+bytes
+
+453
+00:16:16,320 --> 00:16:17,920
+the reference b is also stored on the
+
+454
+00:16:17,920 --> 00:16:19,839
+stack and it will contain the address of
+
+455
+00:16:19,839 --> 00:16:22,800
+the variable a storing addresses
+
+456
+00:16:22,800 --> 00:16:25,279
+requires a machine word so on 64-bit
+
+457
+00:16:25,279 --> 00:16:28,639
+systems variable b takes eight bytes
+
+458
+00:16:28,639 --> 00:16:30,320
+if we store a reference to be in another
+
+459
+00:16:30,320 --> 00:16:32,800
+variable c the data type of c will be a
+
+460
+00:16:32,800 --> 00:16:35,759
+reference to reference to i-32
+
+461
+00:16:35,759 --> 00:16:37,920
+the variable c will also take 8 bytes
+
+462
+00:16:37,920 --> 00:16:40,639
+and will contain the address of b
+
+463
+00:16:40,639 --> 00:16:42,079
+note that the reference can also be
+
+464
+00:16:42,079 --> 00:16:44,639
+pointers to data on the heap
+
+465
+00:16:44,639 --> 00:16:46,399
+the mutable references also have the
+
+466
+00:16:46,399 --> 00:16:48,800
+same layout in memory
+
+467
+00:16:48,800 --> 00:16:50,079
+the difference between shared and
+
+468
+00:16:50,079 --> 00:16:51,920
+mutable references is in how they can be
+
+469
+00:16:51,920 --> 00:16:53,759
+used and the additional restrictions
+
+470
+00:16:53,759 --> 00:16:57,360
+compiler enforces on mutable references
+
+471
+00:16:57,360 --> 00:17:00,000
+next is the array data type
+
+472
+00:17:00,000 --> 00:17:02,240
+an array is fixed in size and that size
+
+473
+00:17:02,240 --> 00:17:04,559
+is part of its data type
+
+474
+00:17:04,559 --> 00:17:06,720
+here each i32 element of the array will
+
+475
+00:17:06,720 --> 00:17:08,160
+be placed next to each other on the
+
+476
+00:17:08,160 --> 00:17:09,600
+stack
+
+477
+00:17:09,600 --> 00:17:11,600
+however it's not possible to change the
+
+478
+00:17:11,600 --> 00:17:14,400
+size of the array after it's created
+
+479
+00:17:14,400 --> 00:17:16,640
+remember only data types whose size is
+
+480
+00:17:16,640 --> 00:17:18,559
+fixed and known at compile time can only
+
+481
+00:17:18,559 --> 00:17:20,880
+be placed on the stack
+
+482
+00:17:20,880 --> 00:17:22,959
+the resizable or growable alternative to
+
+483
+00:17:22,959 --> 00:17:25,679
+an array is a vector data type
+
+484
+00:17:25,679 --> 00:17:27,679
+here the vector v also contains the same
+
+485
+00:17:27,679 --> 00:17:30,480
+elements as that of our array
+
+486
+00:17:30,480 --> 00:17:32,320
+however the data is allocated on the
+
+487
+00:17:32,320 --> 00:17:34,160
+heap and the function stack frame where
+
+488
+00:17:34,160 --> 00:17:36,320
+v is declared will contain three machine
+
+489
+00:17:36,320 --> 00:17:38,000
+words
+
+490
+00:17:38,000 --> 00:17:39,919
+the first word contains the address of
+
+491
+00:17:39,919 --> 00:17:42,080
+the heap allocated data the rest of them
+
+492
+00:17:42,080 --> 00:17:43,919
+are used to store the capacity and the
+
+493
+00:17:43,919 --> 00:17:46,160
+length of the vector
+
+494
+00:17:46,160 --> 00:17:48,240
+the capacity field indicates how much
+
+495
+00:17:48,240 --> 00:17:51,280
+memory is reserved for the heap data
+
+496
+00:17:51,280 --> 00:17:53,360
+when we add more data to the vector if
+
+497
+00:17:53,360 --> 00:17:54,880
+we haven't reached its currently
+
+498
+00:17:54,880 --> 00:17:57,280
+allocated capacity russ doesn't have to
+
+499
+00:17:57,280 --> 00:18:00,480
+allocate more space for the heap data
+
+500
+00:18:00,480 --> 00:18:02,320
+when the length and capacity become the
+
+501
+00:18:02,320 --> 00:18:04,080
+same and more elements need to be added
+
+502
+00:18:04,080 --> 00:18:06,240
+to the vector rust will have to allocate
+
+503
+00:18:06,240 --> 00:18:08,480
+a larger size array in the heap copy the
+
+504
+00:18:08,480 --> 00:18:10,080
+elements from the current location to
+
+505
+00:18:10,080 --> 00:18:11,840
+the new array and update the pointer to
+
+506
+00:18:11,840 --> 00:18:14,559
+the new memory location
+
+507
+00:18:14,559 --> 00:18:16,720
+notice that the stack side of the vector
+
+508
+00:18:16,720 --> 00:18:19,600
+always remains fixed size
+
+509
+00:18:19,600 --> 00:18:21,919
+another related data type is a slice of
+
+510
+00:18:21,919 --> 00:18:23,440
+t
+
+511
+00:18:23,440 --> 00:18:25,520
+notice how similar the data type is to a
+
+512
+00:18:25,520 --> 00:18:27,840
+fixed size array except we don't need to
+
+513
+00:18:27,840 --> 00:18:30,880
+specify the size in the data type
+
+514
+00:18:30,880 --> 00:18:32,799
+a slice is like a view of some elements
+
+515
+00:18:32,799 --> 00:18:35,360
+of an underlying array
+
+516
+00:18:35,360 --> 00:18:37,440
+here s1 represents the first two
+
+517
+00:18:37,440 --> 00:18:40,160
+elements of our array and s2 represents
+
+518
+00:18:40,160 --> 00:18:41,919
+the first two elements of the vector in
+
+519
+00:18:41,919 --> 00:18:43,520
+the heap
+
+520
+00:18:43,520 --> 00:18:45,200
+the problem with a slice is that it
+
+521
+00:18:45,200 --> 00:18:47,039
+doesn't specify the number of elements
+
+522
+00:18:47,039 --> 00:18:49,360
+which means at compile time russ doesn't
+
+523
+00:18:49,360 --> 00:18:50,799
+know how many bytes are needed to
+
+524
+00:18:50,799 --> 00:18:53,039
+represent a slice
+
+525
+00:18:53,039 --> 00:18:54,960
+this also means that you cannot store it
+
+526
+00:18:54,960 --> 00:18:56,559
+in variables since it doesn't have a
+
+527
+00:18:56,559 --> 00:18:58,880
+known size and thus cannot be allocated
+
+528
+00:18:58,880 --> 00:19:01,679
+on the stack frame of a function
+
+529
+00:19:01,679 --> 00:19:03,919
+such types are called dynamically sized
+
+530
+00:19:03,919 --> 00:19:05,679
+types
+
+531
+00:19:05,679 --> 00:19:07,760
+there are other dynamically sized types
+
+532
+00:19:07,760 --> 00:19:11,120
+like string slices and trade objects
+
+533
+00:19:11,120 --> 00:19:14,240
+we will discuss them in a few minutes
+
+534
+00:19:14,240 --> 00:19:16,400
+almost always we use a reference to a
+
+535
+00:19:16,400 --> 00:19:18,320
+slice
+
+536
+00:19:18,320 --> 00:19:20,240
+we already saw that a reference is just
+
+537
+00:19:20,240 --> 00:19:22,400
+a pointer and takes one machine word to
+
+538
+00:19:22,400 --> 00:19:23,760
+store the address to which it is
+
+539
+00:19:23,760 --> 00:19:25,440
+pointing
+
+540
+00:19:25,440 --> 00:19:26,799
+when you use a reference to a
+
+541
+00:19:26,799 --> 00:19:29,840
+dynamically sized type like a slice rust
+
+542
+00:19:29,840 --> 00:19:31,760
+uses an additional machine word to store
+
+543
+00:19:31,760 --> 00:19:34,000
+the length of the data
+
+544
+00:19:34,000 --> 00:19:35,919
+this kind of reference is also known as
+
+545
+00:19:35,919 --> 00:19:37,679
+a fat pointer since we are storing
+
+546
+00:19:37,679 --> 00:19:39,360
+additional information along with an
+
+547
+00:19:39,360 --> 00:19:41,600
+actual pointer
+
+548
+00:19:41,600 --> 00:19:43,280
+since the reference to slice can be
+
+549
+00:19:43,280 --> 00:19:45,679
+represented using two machine words it
+
+550
+00:19:45,679 --> 00:19:49,039
+can be stored on a function stack frame
+
+551
+00:19:49,039 --> 00:19:51,120
+remember that the actual data pointed by
+
+552
+00:19:51,120 --> 00:19:52,960
+the reference can either be on the stack
+
+553
+00:19:52,960 --> 00:19:54,880
+or the heap
+
+554
+00:19:54,880 --> 00:19:56,960
+next we will discuss the string data
+
+555
+00:19:56,960 --> 00:19:58,559
+type
+
+556
+00:19:58,559 --> 00:20:00,720
+the string data type has the same memory
+
+557
+00:20:00,720 --> 00:20:03,360
+layout as that of a vector
+
+558
+00:20:03,360 --> 00:20:05,120
+the only difference is that strings are
+
+559
+00:20:05,120 --> 00:20:08,480
+guaranteed to be utf-8 encoded
+
+560
+00:20:08,480 --> 00:20:10,400
+if you store a string literal directly
+
+561
+00:20:10,400 --> 00:20:12,400
+in a variable the data type of that
+
+562
+00:20:12,400 --> 00:20:14,000
+variable will be a reference to the
+
+563
+00:20:14,000 --> 00:20:16,080
+string slice
+
+564
+00:20:16,080 --> 00:20:18,320
+this string data is not allocated on the
+
+565
+00:20:18,320 --> 00:20:20,480
+heap memory
+
+566
+00:20:20,480 --> 00:20:22,400
+instead it is stored directly in the
+
+567
+00:20:22,400 --> 00:20:24,880
+compiled binary
+
+568
+00:20:24,880 --> 00:20:27,360
+as far as i know russ doesn't specify in
+
+569
+00:20:27,360 --> 00:20:29,280
+which segment the string will be stored
+
+570
+00:20:29,280 --> 00:20:30,799
+but it's likely to be in the code
+
+571
+00:20:30,799 --> 00:20:32,720
+segment itself
+
+572
+00:20:32,720 --> 00:20:34,480
+these kinds of strings also have a
+
+573
+00:20:34,480 --> 00:20:36,640
+static lifetime meaning they are never
+
+574
+00:20:36,640 --> 00:20:38,720
+deallocated and are available throughout
+
+575
+00:20:38,720 --> 00:20:41,280
+the life of your program
+
+576
+00:20:41,280 --> 00:20:43,280
+just like a reference to a slice a
+
+577
+00:20:43,280 --> 00:20:45,360
+reference to a string slice is also a
+
+578
+00:20:45,360 --> 00:20:47,360
+fat pointer
+
+579
+00:20:47,360 --> 00:20:49,360
+it is represented using two machine
+
+580
+00:20:49,360 --> 00:20:51,280
+words one for storing the starting
+
+581
+00:20:51,280 --> 00:20:53,360
+memory address of its data and another
+
+582
+00:20:53,360 --> 00:20:55,600
+for storing the length
+
+583
+00:20:55,600 --> 00:20:57,280
+it's possible to get a portion of a
+
+584
+00:20:57,280 --> 00:21:00,400
+string using range operations
+
+585
+00:21:00,400 --> 00:21:03,440
+but this returns a string slice
+
+586
+00:21:03,440 --> 00:21:05,440
+however since a string slice doesn't
+
+587
+00:21:05,440 --> 00:21:07,600
+have a known size at compile time it
+
+588
+00:21:07,600 --> 00:21:09,440
+cannot be stored in the stack frame of a
+
+589
+00:21:09,440 --> 00:21:11,360
+function and thus rust doesn't allow you
+
+590
+00:21:11,360 --> 00:21:14,080
+to assign it to a variable
+
+591
+00:21:14,080 --> 00:21:17,520
+so you should use a reference here also
+
+592
+00:21:17,520 --> 00:21:20,559
+next is the struct data type
+
+593
+00:21:20,559 --> 00:21:23,919
+rust has three kinds of struct types
+
+594
+00:21:23,919 --> 00:21:25,600
+the struct shown here is the one with
+
+595
+00:21:25,600 --> 00:21:27,679
+named fields
+
+596
+00:21:27,679 --> 00:21:29,679
+there is also a tuple like struct and a
+
+597
+00:21:29,679 --> 00:21:32,080
+unit like struct
+
+598
+00:21:32,080 --> 00:21:33,600
+the unit like struct doesn't have any
+
+599
+00:21:33,600 --> 00:21:35,760
+data so the rust compiler will not even
+
+600
+00:21:35,760 --> 00:21:38,240
+allocate any memory for it
+
+601
+00:21:38,240 --> 00:21:39,520
+the other two have a similar
+
+602
+00:21:39,520 --> 00:21:41,360
+representation based on their members
+
+603
+00:21:41,360 --> 00:21:43,120
+and it is very similar to the tuple data
+
+604
+00:21:43,120 --> 00:21:45,760
+type that we saw previously
+
+605
+00:21:45,760 --> 00:21:47,200
+let's look at how a value the first
+
+606
+00:21:47,200 --> 00:21:48,799
+struct with named fields will look like
+
+607
+00:21:48,799 --> 00:21:50,480
+in memory
+
+608
+00:21:50,480 --> 00:21:53,919
+it has two fields a vector and a tuple
+
+609
+00:21:53,919 --> 00:21:55,679
+the stack representation of the struct
+
+610
+00:21:55,679 --> 00:21:57,360
+will be equivalent to placing the member
+
+611
+00:21:57,360 --> 00:21:59,760
+elements side by side
+
+612
+00:21:59,760 --> 00:22:01,360
+here the vector member will take three
+
+613
+00:22:01,360 --> 00:22:02,960
+machine words and the tuple will take
+
+614
+00:22:02,960 --> 00:22:04,880
+another two
+
+615
+00:22:04,880 --> 00:22:06,159
+remember that we are ignoring the
+
+616
+00:22:06,159 --> 00:22:08,960
+alignment and padding here also
+
+617
+00:22:08,960 --> 00:22:10,720
+if the nums member has elements those
+
+618
+00:22:10,720 --> 00:22:13,840
+values will be allocated on the heap
+
+619
+00:22:13,840 --> 00:22:16,640
+the next data type is enum
+
+620
+00:22:16,640 --> 00:22:18,559
+just like structs rust supports a few
+
+621
+00:22:18,559 --> 00:22:21,360
+different syntaxes for enums also
+
+622
+00:22:21,360 --> 00:22:24,480
+the one shown here is a c style enum
+
+623
+00:22:24,480 --> 00:22:26,240
+in memory they are stored as integers
+
+624
+00:22:26,240 --> 00:22:28,240
+starting from zero
+
+625
+00:22:28,240 --> 00:22:30,000
+rust compiler will choose the shortest
+
+626
+00:22:30,000 --> 00:22:31,600
+integer type that can store the highest
+
+627
+00:22:31,600 --> 00:22:34,080
+variant of that enum type
+
+628
+00:22:34,080 --> 00:22:36,000
+here the highest value is one and it can
+
+629
+00:22:36,000 --> 00:22:38,480
+be stored using one byte
+
+630
+00:22:38,480 --> 00:22:40,559
+you can also specify integer values for
+
+631
+00:22:40,559 --> 00:22:42,240
+variants
+
+632
+00:22:42,240 --> 00:22:45,280
+here the largest value is 404 two bytes
+
+633
+00:22:45,280 --> 00:22:47,280
+are required to store it in memory so
+
+634
+00:22:47,280 --> 00:22:49,200
+each value of this enum will require two
+
+635
+00:22:49,200 --> 00:22:50,720
+bytes
+
+636
+00:22:50,720 --> 00:22:52,720
+in the next example our enum has three
+
+637
+00:22:52,720 --> 00:22:54,400
+variants
+
+638
+00:22:54,400 --> 00:22:56,240
+that empty variant doesn't store any
+
+639
+00:22:56,240 --> 00:22:57,919
+other values
+
+640
+00:22:57,919 --> 00:23:00,960
+the number variant has an i-32
+
+641
+00:23:00,960 --> 00:23:04,559
+the array variant has a vector of i-32
+
+642
+00:23:04,559 --> 00:23:06,400
+first let's look at the memory layout of
+
+643
+00:23:06,400 --> 00:23:08,480
+the array variant
+
+644
+00:23:08,480 --> 00:23:10,400
+there will be an integer tag here it is
+
+645
+00:23:10,400 --> 00:23:12,000
+two
+
+646
+00:23:12,000 --> 00:23:13,520
+then there will be three machine words
+
+647
+00:23:13,520 --> 00:23:15,679
+for storing the vector
+
+648
+00:23:15,679 --> 00:23:17,360
+the compiler will also add some padding
+
+649
+00:23:17,360 --> 00:23:19,919
+to make the proper alignment
+
+650
+00:23:19,919 --> 00:23:22,320
+in total this variant takes 32 bytes on
+
+651
+00:23:22,320 --> 00:23:24,960
+my 64-bit computer
+
+652
+00:23:24,960 --> 00:23:26,320
+now let's take a look at the number
+
+653
+00:23:26,320 --> 00:23:28,000
+variant
+
+654
+00:23:28,000 --> 00:23:30,400
+it stores a single i-32 which takes 4
+
+655
+00:23:30,400 --> 00:23:32,080
+bytes
+
+656
+00:23:32,080 --> 00:23:34,320
+it also has an integer tag value of 1
+
+657
+00:23:34,320 --> 00:23:36,960
+which will only take one byte
+
+658
+00:23:36,960 --> 00:23:38,559
+since all variants should have the same
+
+659
+00:23:38,559 --> 00:23:40,720
+size the compiler will add padding bytes
+
+660
+00:23:40,720 --> 00:23:43,039
+to make it 32 bytes
+
+661
+00:23:43,039 --> 00:23:45,039
+in the case of the empty variant it only
+
+662
+00:23:45,039 --> 00:23:46,559
+requires one byte for storing the
+
+663
+00:23:46,559 --> 00:23:48,480
+integer tag
+
+664
+00:23:48,480 --> 00:23:50,720
+however padding of 31 bytes must be
+
+665
+00:23:50,720 --> 00:23:53,600
+added for every use of this value
+
+666
+00:23:53,600 --> 00:23:55,360
+the memory required for values of an
+
+667
+00:23:55,360 --> 00:23:57,120
+enum is determined by its largest
+
+668
+00:23:57,120 --> 00:23:58,720
+variant
+
+669
+00:23:58,720 --> 00:24:00,960
+the obvious trick to reduce memory usage
+
+670
+00:24:00,960 --> 00:24:02,480
+is to limit the size of the largest
+
+671
+00:24:02,480 --> 00:24:04,240
+variant
+
+672
+00:24:04,240 --> 00:24:06,159
+in this example instead of storing the
+
+673
+00:24:06,159 --> 00:24:08,320
+vector directly inside the array variant
+
+674
+00:24:08,320 --> 00:24:09,919
+if we chose to store a pointer to a
+
+675
+00:24:09,919 --> 00:24:11,679
+vector the memory required for this
+
+676
+00:24:11,679 --> 00:24:14,400
+variant is reduced in half
+
+677
+00:24:14,400 --> 00:24:16,080
+a box is a pointer to some memory
+
+678
+00:24:16,080 --> 00:24:19,039
+allocated on the heap so the stack part
+
+679
+00:24:19,039 --> 00:24:21,120
+of a box only requires one machine word
+
+680
+00:24:21,120 --> 00:24:22,720
+to store the memory address of the heap
+
+681
+00:24:22,720 --> 00:24:25,440
+allocation which is 8 bytes on a 64-bit
+
+682
+00:24:25,440 --> 00:24:27,039
+system
+
+683
+00:24:27,039 --> 00:24:28,880
+the memory layout of a boxed vector will
+
+684
+00:24:28,880 --> 00:24:30,400
+be like this
+
+685
+00:24:30,400 --> 00:24:32,559
+on the function stack frame one machine
+
+686
+00:24:32,559 --> 00:24:34,000
+word will be allocated to store the
+
+687
+00:24:34,000 --> 00:24:36,880
+memory address to which it points
+
+688
+00:24:36,880 --> 00:24:38,720
+in the heap the three machine words will
+
+689
+00:24:38,720 --> 00:24:40,480
+be stored which is required to represent
+
+690
+00:24:40,480 --> 00:24:42,080
+a vector
+
+691
+00:24:42,080 --> 00:24:44,000
+remember that if the vector has values
+
+692
+00:24:44,000 --> 00:24:45,840
+those values also will be in the heap
+
+693
+00:24:45,840 --> 00:24:47,760
+itself and a pointer to that allocation
+
+694
+00:24:47,760 --> 00:24:49,200
+will be stored in the pointer field of
+
+695
+00:24:49,200 --> 00:24:50,960
+the vector
+
+696
+00:24:50,960 --> 00:24:54,000
+one of the most used enum is the option
+
+697
+00:24:54,000 --> 00:24:55,679
+it is used to represent values that can
+
+698
+00:24:55,679 --> 00:24:57,760
+be null or empty
+
+699
+00:24:57,760 --> 00:24:59,360
+for example suppose you want to
+
+700
+00:24:59,360 --> 00:25:01,440
+represent a pointer to when i 32 value
+
+701
+00:25:01,440 --> 00:25:03,520
+allocated on the heap
+
+702
+00:25:03,520 --> 00:25:05,200
+you also want to represent its zero
+
+703
+00:25:05,200 --> 00:25:07,279
+value that is the case when you haven't
+
+704
+00:25:07,279 --> 00:25:09,679
+even allocated the value
+
+705
+00:25:09,679 --> 00:25:11,360
+in other programming languages with
+
+706
+00:25:11,360 --> 00:25:13,520
+pointers it is usually represented using
+
+707
+00:25:13,520 --> 00:25:15,840
+a null or nil pointer
+
+708
+00:25:15,840 --> 00:25:17,919
+in rust it is represented as an option
+
+709
+00:25:17,919 --> 00:25:20,240
+of box of i32
+
+710
+00:25:20,240 --> 00:25:22,159
+this allows the rust compiler to ensure
+
+711
+00:25:22,159 --> 00:25:23,840
+that your code doesn't make any mistakes
+
+712
+00:25:23,840 --> 00:25:25,279
+with the pointer like to referencing a
+
+713
+00:25:25,279 --> 00:25:27,120
+null pointer
+
+714
+00:25:27,120 --> 00:25:29,840
+the option has two variants
+
+715
+00:25:29,840 --> 00:25:31,440
+the none variant doesn't store any
+
+716
+00:25:31,440 --> 00:25:34,960
+values it only stores the integer tag
+
+717
+00:25:34,960 --> 00:25:36,880
+the sum variance stores actual data
+
+718
+00:25:36,880 --> 00:25:39,440
+along with its integer tag
+
+719
+00:25:39,440 --> 00:25:41,600
+in this example since the t is a box
+
+720
+00:25:41,600 --> 00:25:43,600
+pointer one machine word is required to
+
+721
+00:25:43,600 --> 00:25:45,200
+store it
+
+722
+00:25:45,200 --> 00:25:46,640
+if you think about it there is some
+
+723
+00:25:46,640 --> 00:25:48,960
+memory wastage here
+
+724
+00:25:48,960 --> 00:25:50,400
+other programming languages can
+
+725
+00:25:50,400 --> 00:25:52,080
+represent a pointer with one machine
+
+726
+00:25:52,080 --> 00:25:54,080
+word but rust requires another byte for
+
+727
+00:25:54,080 --> 00:25:55,679
+integer tag and then some padding
+
+728
+00:25:55,679 --> 00:25:58,159
+because of this extra byte
+
+729
+00:25:58,159 --> 00:25:59,600
+the rust compiler can make some
+
+730
+00:25:59,600 --> 00:26:01,440
+optimization if the value stored in an
+
+731
+00:26:01,440 --> 00:26:03,279
+option is a box or other similar smart
+
+732
+00:26:03,279 --> 00:26:05,440
+pointer types
+
+733
+00:26:05,440 --> 00:26:06,880
+since none of the smart pointers are
+
+734
+00:26:06,880 --> 00:26:09,039
+allowed to be zero rust can represent an
+
+735
+00:26:09,039 --> 00:26:11,120
+option of box of i-32 using a single
+
+736
+00:26:11,120 --> 00:26:13,200
+machine word
+
+737
+00:26:13,200 --> 00:26:15,919
+it doesn't need the integer tag
+
+738
+00:26:15,919 --> 00:26:17,919
+a value of zero can be used to represent
+
+739
+00:26:17,919 --> 00:26:20,000
+the non-variant and if the value is not
+
+740
+00:26:20,000 --> 00:26:22,799
+zero then it's the sum variant
+
+741
+00:26:22,799 --> 00:26:24,480
+this makes rust's wrapping of smart
+
+742
+00:26:24,480 --> 00:26:26,320
+pointers inside option equivalent to the
+
+743
+00:26:26,320 --> 00:26:29,520
+pointers in other programming languages
+
+744
+00:26:29,520 --> 00:26:30,799
+the difference is that rust can
+
+745
+00:26:30,799 --> 00:26:33,679
+eliminate null pointer to references
+
+746
+00:26:33,679 --> 00:26:35,600
+before going any further let's quickly
+
+747
+00:26:35,600 --> 00:26:37,200
+see the difference between copying and
+
+748
+00:26:37,200 --> 00:26:39,120
+moving in rust
+
+749
+00:26:39,120 --> 00:26:41,200
+for primitive data types like integers
+
+750
+00:26:41,200 --> 00:26:43,200
+if you assign a variable to another the
+
+751
+00:26:43,200 --> 00:26:44,960
+new variable gets a copy of the data
+
+752
+00:26:44,960 --> 00:26:48,000
+stored in the right-hand side variable
+
+753
+00:26:48,000 --> 00:26:50,159
+rust is a bit-by-bit copy of the value
+
+754
+00:26:50,159 --> 00:26:51,760
+here
+
+755
+00:26:51,760 --> 00:26:53,520
+this is possible because these values
+
+756
+00:26:53,520 --> 00:26:55,360
+can be represented only using bytes on
+
+757
+00:26:55,360 --> 00:26:57,200
+the stack
+
+758
+00:26:57,200 --> 00:26:59,200
+rust allows you to use both variables in
+
+759
+00:26:59,200 --> 00:27:01,600
+later parts of your code
+
+760
+00:27:01,600 --> 00:27:03,279
+the stack frames are automatically
+
+761
+00:27:03,279 --> 00:27:06,159
+cleaned up when a function returns
+
+762
+00:27:06,159 --> 00:27:08,000
+now let's look at values that require
+
+763
+00:27:08,000 --> 00:27:10,559
+some data on the heat too
+
+764
+00:27:10,559 --> 00:27:12,480
+here we have a vector of heap allocated
+
+765
+00:27:12,480 --> 00:27:14,240
+strings
+
+766
+00:27:14,240 --> 00:27:16,080
+each string is represented using three
+
+767
+00:27:16,080 --> 00:27:17,760
+machine words for storing a pointer to
+
+768
+00:27:17,760 --> 00:27:21,440
+the actual data its capacity and length
+
+769
+00:27:21,440 --> 00:27:22,960
+within the memory allocated for the
+
+770
+00:27:22,960 --> 00:27:24,880
+vector in the heap these machine words
+
+771
+00:27:24,880 --> 00:27:26,320
+used for storing the string header will
+
+772
+00:27:26,320 --> 00:27:28,960
+be placed side by side
+
+773
+00:27:28,960 --> 00:27:30,799
+the actual bytes used to store the value
+
+774
+00:27:30,799 --> 00:27:32,159
+of the strings will be allocated
+
+775
+00:27:32,159 --> 00:27:33,840
+somewhere else in the heap and pointers
+
+776
+00:27:33,840 --> 00:27:35,279
+to that memory will be saved in the
+
+777
+00:27:35,279 --> 00:27:37,120
+string headers
+
+778
+00:27:37,120 --> 00:27:38,880
+within the stack frame of the function
+
+779
+00:27:38,880 --> 00:27:40,640
+three machine words will be allocated
+
+780
+00:27:40,640 --> 00:27:42,399
+for variable v to store the header of a
+
+781
+00:27:42,399 --> 00:27:44,000
+vector and it will have a pointer to the
+
+782
+00:27:44,000 --> 00:27:46,080
+heap allocation
+
+783
+00:27:46,080 --> 00:27:47,679
+in terms of ownership we say the
+
+784
+00:27:47,679 --> 00:27:49,279
+variable v owns the whole heap
+
+785
+00:27:49,279 --> 00:27:51,200
+allocation
+
+786
+00:27:51,200 --> 00:27:52,640
+since russ doesn't have a garbage
+
+787
+00:27:52,640 --> 00:27:54,720
+collector this variable is responsible
+
+788
+00:27:54,720 --> 00:27:56,399
+for cleaning up the heap allocation when
+
+789
+00:27:56,399 --> 00:27:58,720
+it goes out of scope
+
+790
+00:27:58,720 --> 00:28:00,880
+next we assign variable v to a new
+
+791
+00:28:00,880 --> 00:28:03,120
+variable v2
+
+792
+00:28:03,120 --> 00:28:05,039
+assume we did a bit by bit copy of the
+
+793
+00:28:05,039 --> 00:28:07,520
+stack side of the variable
+
+794
+00:28:07,520 --> 00:28:09,360
+at this point v2 will also have a
+
+795
+00:28:09,360 --> 00:28:12,000
+pointer to the same heap value
+
+796
+00:28:12,000 --> 00:28:13,600
+this is what happens in a language with
+
+797
+00:28:13,600 --> 00:28:15,679
+a garbage collector
+
+798
+00:28:15,679 --> 00:28:17,440
+this is cheap in terms of memory since
+
+799
+00:28:17,440 --> 00:28:19,120
+we only have to copy a few bytes no
+
+800
+00:28:19,120 --> 00:28:20,559
+matter what the size of the memory in
+
+801
+00:28:20,559 --> 00:28:22,159
+the heap
+
+802
+00:28:22,159 --> 00:28:23,919
+the garbage collector can keep track of
+
+803
+00:28:23,919 --> 00:28:25,279
+the number of references to the heap
+
+804
+00:28:25,279 --> 00:28:27,200
+allocation and when all of them goes out
+
+805
+00:28:27,200 --> 00:28:28,880
+of scope the garbage collector will
+
+806
+00:28:28,880 --> 00:28:31,360
+de-allocate this memory
+
+807
+00:28:31,360 --> 00:28:32,799
+but rust doesn't have a garbage
+
+808
+00:28:32,799 --> 00:28:34,720
+collector instead it has ownership
+
+809
+00:28:34,720 --> 00:28:36,240
+models
+
+810
+00:28:36,240 --> 00:28:38,000
+at this point it's not clear who is
+
+811
+00:28:38,000 --> 00:28:39,600
+responsible for cleaning up the heat
+
+812
+00:28:39,600 --> 00:28:41,360
+memory
+
+813
+00:28:41,360 --> 00:28:43,120
+another option is to create a copy of
+
+814
+00:28:43,120 --> 00:28:44,880
+the entire heap value when assigning it
+
+815
+00:28:44,880 --> 00:28:47,120
+to a new variable
+
+816
+00:28:47,120 --> 00:28:49,120
+however this can cause increased memory
+
+817
+00:28:49,120 --> 00:28:50,960
+usage and lower performance due to all
+
+818
+00:28:50,960 --> 00:28:52,960
+those copies
+
+819
+00:28:52,960 --> 00:28:54,880
+rust's policy is to make such choices
+
+820
+00:28:54,880 --> 00:28:56,720
+explicit
+
+821
+00:28:56,720 --> 00:28:58,159
+if you want to create a variable with
+
+822
+00:28:58,159 --> 00:28:59,760
+its own copy of the entire data
+
+823
+00:28:59,760 --> 00:29:01,679
+allocated on the heap for that value you
+
+824
+00:29:01,679 --> 00:29:04,880
+should explicitly use the clone method
+
+825
+00:29:04,880 --> 00:29:06,880
+if you don't ask it to clone this value
+
+826
+00:29:06,880 --> 00:29:08,640
+the rust compiler doesn't allow you to
+
+827
+00:29:08,640 --> 00:29:10,399
+use the variable v in the later part of
+
+828
+00:29:10,399 --> 00:29:14,799
+your code the value is said to be moved
+
+829
+00:29:14,799 --> 00:29:16,720
+now variable v2 is the owner of the
+
+830
+00:29:16,720 --> 00:29:18,960
+value and it will be deallocated when v2
+
+831
+00:29:18,960 --> 00:29:20,960
+goes out of scope
+
+832
+00:29:20,960 --> 00:29:22,640
+sometimes you want multiple owners of
+
+833
+00:29:22,640 --> 00:29:24,640
+the same value
+
+834
+00:29:24,640 --> 00:29:26,480
+in many cases you can use normal
+
+835
+00:29:26,480 --> 00:29:28,240
+references to share value but the
+
+836
+00:29:28,240 --> 00:29:29,840
+problem with that approach is that when
+
+837
+00:29:29,840 --> 00:29:31,600
+the owner goes out of scope you can't
+
+838
+00:29:31,600 --> 00:29:34,240
+use those references anymore
+
+839
+00:29:34,240 --> 00:29:36,320
+instead what we want is a situation with
+
+840
+00:29:36,320 --> 00:29:38,159
+shared ownership where every variable is
+
+841
+00:29:38,159 --> 00:29:40,080
+an owner of the value and the value will
+
+842
+00:29:40,080 --> 00:29:41,679
+only be deallocated when all of them
+
+843
+00:29:41,679 --> 00:29:43,840
+goes out of scope
+
+844
+00:29:43,840 --> 00:29:45,600
+this is the purpose of the rc smart
+
+845
+00:29:45,600 --> 00:29:47,200
+pointer
+
+846
+00:29:47,200 --> 00:29:49,440
+when you wrap a vector inside an rc the
+
+847
+00:29:49,440 --> 00:29:51,200
+three machine words which constitute the
+
+848
+00:29:51,200 --> 00:29:52,799
+vector header is allocated on the heap
+
+849
+00:29:52,799 --> 00:29:54,320
+along with some additional memory to
+
+850
+00:29:54,320 --> 00:29:55,760
+store the number of references to the
+
+851
+00:29:55,760 --> 00:29:57,440
+value
+
+852
+00:29:57,440 --> 00:29:59,520
+on the function stack frame the variable
+
+853
+00:29:59,520 --> 00:30:01,600
+v will consist of a single machine word
+
+854
+00:30:01,600 --> 00:30:03,120
+which will contain the address of heap
+
+855
+00:30:03,120 --> 00:30:05,600
+allocation for rc
+
+856
+00:30:05,600 --> 00:30:07,520
+you can then create a second variable by
+
+857
+00:30:07,520 --> 00:30:10,720
+cloning the first rc variable v
+
+858
+00:30:10,720 --> 00:30:12,399
+this clone doesn't clone anything in the
+
+859
+00:30:12,399 --> 00:30:14,720
+heat memory instead it creates a copy of
+
+860
+00:30:14,720 --> 00:30:16,559
+the stack side of the pointer and simply
+
+861
+00:30:16,559 --> 00:30:19,360
+increments the reference count value
+
+862
+00:30:19,360 --> 00:30:21,679
+now both v and v2 are owners of the same
+
+863
+00:30:21,679 --> 00:30:23,360
+data
+
+864
+00:30:23,360 --> 00:30:24,880
+this is why it is called a reference
+
+865
+00:30:24,880 --> 00:30:26,720
+counted pointer
+
+866
+00:30:26,720 --> 00:30:28,720
+but rc has a limitation that the value
+
+867
+00:30:28,720 --> 00:30:31,200
+pointed to it is immutable
+
+868
+00:30:31,200 --> 00:30:32,799
+there are ways to get around this using
+
+869
+00:30:32,799 --> 00:30:34,559
+interior mutability but we won't be
+
+870
+00:30:34,559 --> 00:30:37,039
+discussing it in this video
+
+871
+00:30:37,039 --> 00:30:38,559
+when each of the shared owners goes out
+
+872
+00:30:38,559 --> 00:30:40,000
+of scope the reference count is
+
+873
+00:30:40,000 --> 00:30:42,080
+decrement and when it becomes zero the
+
+874
+00:30:42,080 --> 00:30:45,279
+entire heat value will be deallocated
+
+875
+00:30:45,279 --> 00:30:47,120
+rust has some special marker traits like
+
+876
+00:30:47,120 --> 00:30:49,039
+send and sync
+
+877
+00:30:49,039 --> 00:30:51,120
+basically if a type is send it means a
+
+878
+00:30:51,120 --> 00:30:52,960
+value of that type can be moved from one
+
+879
+00:30:52,960 --> 00:30:55,120
+thread to another
+
+880
+00:30:55,120 --> 00:30:57,120
+if a value is sync it means multiple
+
+881
+00:30:57,120 --> 00:30:58,960
+threads can share the value of that type
+
+882
+00:30:58,960 --> 00:31:01,200
+using shared references
+
+883
+00:31:01,200 --> 00:31:03,360
+the rc smart pointer is neither send nor
+
+884
+00:31:03,360 --> 00:31:05,120
+sync
+
+885
+00:31:05,120 --> 00:31:06,960
+assume that two threads had rc pointer
+
+886
+00:31:06,960 --> 00:31:09,120
+to the same data
+
+887
+00:31:09,120 --> 00:31:10,960
+at some point if your code in both
+
+888
+00:31:10,960 --> 00:31:13,200
+threads clones the rc pointer both will
+
+889
+00:31:13,200 --> 00:31:14,799
+try to update the common reference count
+
+890
+00:31:14,799 --> 00:31:16,320
+value
+
+891
+00:31:16,320 --> 00:31:18,720
+this is a data race
+
+892
+00:31:18,720 --> 00:31:20,480
+one of the main advantages of rust is
+
+893
+00:31:20,480 --> 00:31:22,159
+that it eliminates all such memory
+
+894
+00:31:22,159 --> 00:31:24,159
+related bugs
+
+895
+00:31:24,159 --> 00:31:25,919
+if you really want shared data across
+
+896
+00:31:25,919 --> 00:31:27,919
+threads like this use the atomically
+
+897
+00:31:27,919 --> 00:31:30,559
+reference counted pointer arc
+
+898
+00:31:30,559 --> 00:31:32,480
+the working of arc is almost the same as
+
+899
+00:31:32,480 --> 00:31:34,399
+rc except that the reference count is
+
+900
+00:31:34,399 --> 00:31:36,480
+updated by atomic operations which is
+
+901
+00:31:36,480 --> 00:31:39,200
+safe to do from multiple threads
+
+902
+00:31:39,200 --> 00:31:40,720
+however there is a small extra
+
+903
+00:31:40,720 --> 00:31:42,799
+performance cost for atomic operations
+
+904
+00:31:42,799 --> 00:31:44,480
+that's why you have rc and arc as
+
+905
+00:31:44,480 --> 00:31:46,320
+separate types
+
+906
+00:31:46,320 --> 00:31:47,760
+if you don't need it you don't have to
+
+907
+00:31:47,760 --> 00:31:50,159
+pay the extra cost
+
+908
+00:31:50,159 --> 00:31:52,480
+note that by default arc is immutable so
+
+909
+00:31:52,480 --> 00:31:53,840
+even though multiple threads have a
+
+910
+00:31:53,840 --> 00:31:55,600
+pointer to the same data they are not
+
+911
+00:31:55,600 --> 00:31:58,320
+allowed to mutate the data
+
+912
+00:31:58,320 --> 00:32:00,000
+if you need mutable access to shared
+
+913
+00:32:00,000 --> 00:32:02,000
+data from multiple threads you can wrap
+
+914
+00:32:02,000 --> 00:32:04,880
+a mutex inside an arc pointer
+
+915
+00:32:04,880 --> 00:32:06,880
+now even if two threads try to access
+
+916
+00:32:06,880 --> 00:32:08,720
+the data at the same time they need to
+
+917
+00:32:08,720 --> 00:32:11,279
+acquire the lock first
+
+918
+00:32:11,279 --> 00:32:13,120
+only one thread can have the lock at any
+
+919
+00:32:13,120 --> 00:32:14,720
+time and thus there can only be one
+
+920
+00:32:14,720 --> 00:32:16,640
+writer at a time
+
+921
+00:32:16,640 --> 00:32:19,519
+the mutex guards the data
+
+922
+00:32:19,519 --> 00:32:22,159
+next is the trade object
+
+923
+00:32:22,159 --> 00:32:24,000
+a reference to a trait type is called a
+
+924
+00:32:24,000 --> 00:32:25,919
+trade object
+
+925
+00:32:25,919 --> 00:32:27,440
+there are multiple ways to convert a
+
+926
+00:32:27,440 --> 00:32:30,399
+concrete type to a trade object
+
+927
+00:32:30,399 --> 00:32:32,159
+in the first example the conversion
+
+928
+00:32:32,159 --> 00:32:34,399
+happens when assigning to variable w and
+
+929
+00:32:34,399 --> 00:32:36,159
+in the second example the conversion
+
+930
+00:32:36,159 --> 00:32:37,919
+happens when you pass the concrete type
+
+931
+00:32:37,919 --> 00:32:39,279
+to a function that accepts a trade
+
+932
+00:32:39,279 --> 00:32:40,960
+object
+
+933
+00:32:40,960 --> 00:32:42,960
+in both cases a vector of u8 is
+
+934
+00:32:42,960 --> 00:32:44,559
+converted into a trait object that
+
+935
+00:32:44,559 --> 00:32:46,399
+implements write
+
+936
+00:32:46,399 --> 00:32:48,480
+in memory a trait object is a fat
+
+937
+00:32:48,480 --> 00:32:51,120
+pointer consisting of two pointers
+
+938
+00:32:51,120 --> 00:32:53,440
+each trait object therefore takes up two
+
+939
+00:32:53,440 --> 00:32:55,279
+machine words
+
+940
+00:32:55,279 --> 00:32:57,120
+the first one is a pointer to the value
+
+941
+00:32:57,120 --> 00:33:00,080
+in this case the value is the vector
+
+942
+00:33:00,080 --> 00:33:01,600
+the second part is a pointer to the
+
+943
+00:33:01,600 --> 00:33:04,559
+table representing that values type
+
+944
+00:33:04,559 --> 00:33:06,559
+this table is called a virtual table or
+
+945
+00:33:06,559 --> 00:33:08,240
+v table
+
+946
+00:33:08,240 --> 00:33:10,320
+the v table is generated once at compile
+
+947
+00:33:10,320 --> 00:33:12,159
+time and shared by all objects of the
+
+948
+00:33:12,159 --> 00:33:14,080
+same type
+
+949
+00:33:14,080 --> 00:33:15,679
+the v table contains pointers to the
+
+950
+00:33:15,679 --> 00:33:17,279
+machine code of the functions that must
+
+951
+00:33:17,279 --> 00:33:20,240
+be present for a type to be a writer
+
+952
+00:33:20,240 --> 00:33:22,240
+rust automatically uses the v table when
+
+953
+00:33:22,240 --> 00:33:25,360
+you call a method of a trade object
+
+954
+00:33:25,360 --> 00:33:27,039
+notice that the dine right is also a
+
+955
+00:33:27,039 --> 00:33:30,399
+dynamically sized type like slices
+
+956
+00:33:30,399 --> 00:33:32,320
+that's why we always use a reference to
+
+957
+00:33:32,320 --> 00:33:33,519
+it
+
+958
+00:33:33,519 --> 00:33:35,679
+also in these examples we converted a
+
+959
+00:33:35,679 --> 00:33:38,960
+vector of u8 to a writer trade object
+
+960
+00:33:38,960 --> 00:33:40,720
+this is possible because of the standard
+
+961
+00:33:40,720 --> 00:33:42,480
+library implements the writer trait for
+
+962
+00:33:42,480 --> 00:33:45,120
+a vector of u8 type
+
+963
+00:33:45,120 --> 00:33:46,720
+we just saw that rust can convert
+
+964
+00:33:46,720 --> 00:33:49,919
+ordinary references to trait objects
+
+965
+00:33:49,919 --> 00:33:51,600
+rust can do the same for smart pointers
+
+966
+00:33:51,600 --> 00:33:54,320
+like box and rc also
+
+967
+00:33:54,320 --> 00:33:56,320
+in those cases they will also become fat
+
+968
+00:33:56,320 --> 00:33:58,080
+pointers
+
+969
+00:33:58,080 --> 00:34:00,080
+a box of dine right means a value that
+
+970
+00:34:00,080 --> 00:34:02,559
+owns a writer in the heap
+
+971
+00:34:02,559 --> 00:34:04,559
+in all cases whether it is an ordinary
+
+972
+00:34:04,559 --> 00:34:06,640
+reference or a smart pointer
+
+973
+00:34:06,640 --> 00:34:08,000
+at the point where this conversion
+
+974
+00:34:08,000 --> 00:34:09,919
+happens russ knows the reference true
+
+975
+00:34:09,919 --> 00:34:10,960
+type
+
+976
+00:34:10,960 --> 00:34:14,079
+in this case a vector of u8
+
+977
+00:34:14,079 --> 00:34:15,599
+so it just adds the address of the
+
+978
+00:34:15,599 --> 00:34:17,760
+appropriate v table turning the regular
+
+979
+00:34:17,760 --> 00:34:20,240
+pointer to a fat pointer
+
+980
+00:34:20,240 --> 00:34:22,879
+next is the function pointer
+
+981
+00:34:22,879 --> 00:34:24,480
+a function pointer just takes one
+
+982
+00:34:24,480 --> 00:34:26,159
+machine word to store the address of the
+
+983
+00:34:26,159 --> 00:34:29,040
+actual machine code for the function
+
+984
+00:34:29,040 --> 00:34:30,960
+here test underscore func is a function
+
+985
+00:34:30,960 --> 00:34:33,119
+that returns a boolean
+
+986
+00:34:33,119 --> 00:34:34,720
+we are storing it in a variable in the
+
+987
+00:34:34,720 --> 00:34:36,639
+main function
+
+988
+00:34:36,639 --> 00:34:39,599
+finally let's look at closures
+
+989
+00:34:39,599 --> 00:34:41,359
+russ doesn't have a concrete type for
+
+990
+00:34:41,359 --> 00:34:43,119
+closures
+
+991
+00:34:43,119 --> 00:34:45,040
+instead the language specifies three
+
+992
+00:34:45,040 --> 00:34:48,960
+traits fn fn mute and fn ones
+
+993
+00:34:48,960 --> 00:34:50,639
+first we will take a look at a f and
+
+994
+00:34:50,639 --> 00:34:52,639
+once closure
+
+995
+00:34:52,639 --> 00:34:54,480
+here we declared the create underscore
+
+996
+00:34:54,480 --> 00:34:56,000
+closure function returns something that
+
+997
+00:34:56,000 --> 00:34:58,720
+implements the fn once trait
+
+998
+00:34:58,720 --> 00:35:00,400
+within the body of the function we are
+
+999
+00:35:00,400 --> 00:35:02,800
+creating an own string
+
+1000
+00:35:02,800 --> 00:35:04,880
+as we already saw a string is three
+
+1001
+00:35:04,880 --> 00:35:07,280
+machine words on the stack
+
+1002
+00:35:07,280 --> 00:35:09,599
+then we create a closure
+
+1003
+00:35:09,599 --> 00:35:11,440
+a closure can use data that belongs to
+
+1004
+00:35:11,440 --> 00:35:13,760
+an enclosing function
+
+1005
+00:35:13,760 --> 00:35:15,440
+within the body of that closure we
+
+1006
+00:35:15,440 --> 00:35:17,359
+simply deallocate or drop the string
+
+1007
+00:35:17,359 --> 00:35:19,599
+value we created
+
+1008
+00:35:19,599 --> 00:35:21,599
+remember that fn once is a trait which
+
+1009
+00:35:21,599 --> 00:35:23,599
+means it only defines the behavior or
+
+1010
+00:35:23,599 --> 00:35:26,400
+what methods an object has
+
+1011
+00:35:26,400 --> 00:35:28,000
+rust internally uses structs to
+
+1012
+00:35:28,000 --> 00:35:30,160
+represent closures
+
+1013
+00:35:30,160 --> 00:35:31,839
+rust will create an appropriate struct
+
+1014
+00:35:31,839 --> 00:35:33,440
+depending on the variables the closure
+
+1015
+00:35:33,440 --> 00:35:35,119
+uses and implements the most appropriate
+
+1016
+00:35:35,119 --> 00:35:37,280
+traits on that struct
+
+1017
+00:35:37,280 --> 00:35:38,800
+the actual signature of the closure
+
+1018
+00:35:38,800 --> 00:35:40,880
+traits is a bit complex what i'm showing
+
+1019
+00:35:40,880 --> 00:35:43,440
+here is the simplest version of it
+
+1020
+00:35:43,440 --> 00:35:45,040
+in this case our closure will be
+
+1021
+00:35:45,040 --> 00:35:48,240
+represented using a struct like this
+
+1022
+00:35:48,240 --> 00:35:50,240
+it only has one number the own string it
+
+1023
+00:35:50,240 --> 00:35:52,960
+captures from its enclosing function
+
+1024
+00:35:52,960 --> 00:35:54,560
+the call once is the function that must
+
+1025
+00:35:54,560 --> 00:35:58,160
+be implemented on the object for fn once
+
+1026
+00:35:58,160 --> 00:35:59,760
+since the struct used to represent the
+
+1027
+00:35:59,760 --> 00:36:01,839
+closure only has the string field its
+
+1028
+00:36:01,839 --> 00:36:03,359
+memory layout will be the same as a
+
+1029
+00:36:03,359 --> 00:36:05,040
+string
+
+1030
+00:36:05,040 --> 00:36:06,720
+notice the syntax of the call once
+
+1031
+00:36:06,720 --> 00:36:08,400
+method
+
+1032
+00:36:08,400 --> 00:36:10,720
+it consumes self
+
+1033
+00:36:10,720 --> 00:36:13,839
+this means it can only be called once
+
+1034
+00:36:13,839 --> 00:36:15,599
+this is obvious in this case if we had
+
+1035
+00:36:15,599 --> 00:36:17,440
+called the closure a second time it
+
+1036
+00:36:17,440 --> 00:36:18,960
+would try to drop the string that was
+
+1037
+00:36:18,960 --> 00:36:21,359
+already deallocated
+
+1038
+00:36:21,359 --> 00:36:23,599
+in the next example we create a fn mute
+
+1039
+00:36:23,599 --> 00:36:25,119
+closure
+
+1040
+00:36:25,119 --> 00:36:26,880
+this is fn mute because we are mutating
+
+1041
+00:36:26,880 --> 00:36:28,800
+the variable i that was defined in the
+
+1042
+00:36:28,800 --> 00:36:30,960
+enclosing function
+
+1043
+00:36:30,960 --> 00:36:32,560
+in this case the struct used to
+
+1044
+00:36:32,560 --> 00:36:33,920
+represent the closure will have a
+
+1045
+00:36:33,920 --> 00:36:35,359
+mutable reference to the original
+
+1046
+00:36:35,359 --> 00:36:37,440
+variable i
+
+1047
+00:36:37,440 --> 00:36:39,440
+also the call mute method required by
+
+1048
+00:36:39,440 --> 00:36:41,440
+the fnmu trait takes immutable reference
+
+1049
+00:36:41,440 --> 00:36:43,119
+to self which means we can call the
+
+1050
+00:36:43,119 --> 00:36:45,920
+closure any number of times
+
+1051
+00:36:45,920 --> 00:36:47,680
+notice that in the first code snippet
+
+1052
+00:36:47,680 --> 00:36:49,599
+i'm declaring the variable f in which
+
+1053
+00:36:49,599 --> 00:36:52,079
+closure is stored as mutable
+
+1054
+00:36:52,079 --> 00:36:53,760
+this must be mutable because the call
+
+1055
+00:36:53,760 --> 00:36:55,520
+mute method takes immutable reference to
+
+1056
+00:36:55,520 --> 00:36:57,520
+self when called
+
+1057
+00:36:57,520 --> 00:37:00,240
+try making f not mutable
+
+1058
+00:37:00,240 --> 00:37:02,000
+the compiler will show an error message
+
+1059
+00:37:02,000 --> 00:37:03,440
+which makes sense when we understand the
+
+1060
+00:37:03,440 --> 00:37:05,680
+details we just saw
+
+1061
+00:37:05,680 --> 00:37:07,359
+the error essentially says calling the
+
+1062
+00:37:07,359 --> 00:37:10,480
+closure requires borrowing it is mutable
+
+1063
+00:37:10,480 --> 00:37:12,400
+the last among the closure traits is the
+
+1064
+00:37:12,400 --> 00:37:14,240
+fn trait
+
+1065
+00:37:14,240 --> 00:37:16,160
+in this example within the body of the
+
+1066
+00:37:16,160 --> 00:37:18,079
+closure we simply print the value of the
+
+1067
+00:37:18,079 --> 00:37:20,000
+message variable
+
+1068
+00:37:20,000 --> 00:37:21,760
+the print macro takes arguments by
+
+1069
+00:37:21,760 --> 00:37:23,520
+reference
+
+1070
+00:37:23,520 --> 00:37:26,800
+so rust will implement the fn trait here
+
+1071
+00:37:26,800 --> 00:37:28,480
+the struct will only have a reference to
+
+1072
+00:37:28,480 --> 00:37:30,640
+the actual string
+
+1073
+00:37:30,640 --> 00:37:32,320
+also notice that the call method
+
+1074
+00:37:32,320 --> 00:37:34,079
+required by the fn trait takes a
+
+1075
+00:37:34,079 --> 00:37:36,079
+reference to self
+
+1076
+00:37:36,079 --> 00:37:37,839
+so you can call the closure any number
+
+1077
+00:37:37,839 --> 00:37:39,599
+of times and the variable in which
+
+1078
+00:37:39,599 --> 00:37:41,040
+closure is stored doesn't have to be
+
+1079
+00:37:41,040 --> 00:37:42,560
+mutable
+
+1080
+00:37:42,560 --> 00:37:44,240
+in the next example we are using the
+
+1081
+00:37:44,240 --> 00:37:45,920
+same closure that we just saw but
+
+1082
+00:37:45,920 --> 00:37:47,520
+instead of storing it in a variable in
+
+1083
+00:37:47,520 --> 00:37:50,400
+the same function we are returning it
+
+1084
+00:37:50,400 --> 00:37:52,240
+but in this case the compiler will show
+
+1085
+00:37:52,240 --> 00:37:54,880
+an error message like this
+
+1086
+00:37:54,880 --> 00:37:56,640
+it says that the borrowed string message
+
+1087
+00:37:56,640 --> 00:37:59,280
+may outlive the current function
+
+1088
+00:37:59,280 --> 00:38:00,800
+if you think about the memory layout of
+
+1089
+00:38:00,800 --> 00:38:02,480
+the struct created for representing the
+
+1090
+00:38:02,480 --> 00:38:04,560
+closure the closure has only a reference
+
+1091
+00:38:04,560 --> 00:38:06,480
+to the string
+
+1092
+00:38:06,480 --> 00:38:08,000
+we already saw at the beginning of this
+
+1093
+00:38:08,000 --> 00:38:09,920
+video that when a function returns its
+
+1094
+00:38:09,920 --> 00:38:12,720
+stack frame is deallocated
+
+1095
+00:38:12,720 --> 00:38:14,480
+so our closure cannot have a reference
+
+1096
+00:38:14,480 --> 00:38:16,160
+to a memory location in that function
+
+1097
+00:38:16,160 --> 00:38:18,079
+stack frame
+
+1098
+00:38:18,079 --> 00:38:19,760
+rust is asking us to use the move
+
+1099
+00:38:19,760 --> 00:38:21,520
+keyword to explicitly say that we want
+
+1100
+00:38:21,520 --> 00:38:23,040
+our closure to take ownership of the
+
+1101
+00:38:23,040 --> 00:38:25,520
+thing we use inside the closure
+
+1102
+00:38:25,520 --> 00:38:27,280
+when we use the move keyword the struct
+
+1103
+00:38:27,280 --> 00:38:29,200
+representing our closure no longer has a
+
+1104
+00:38:29,200 --> 00:38:33,359
+reference but the actual string itself
+
+1105
+00:38:33,359 --> 00:38:35,359
+till now we only saw closures that have
+
+1106
+00:38:35,359 --> 00:38:37,440
+only one number
+
+1107
+00:38:37,440 --> 00:38:39,280
+this example shows a closure that takes
+
+1108
+00:38:39,280 --> 00:38:42,560
+two objects a string and a vector
+
+1109
+00:38:42,560 --> 00:38:45,280
+there isn't anything special here
+
+1110
+00:38:45,280 --> 00:38:46,960
+the memory layout of the struct used to
+
+1111
+00:38:46,960 --> 00:38:48,320
+represent this closure will be
+
+1112
+00:38:48,320 --> 00:38:49,920
+equivalent to placing the stack side
+
+1113
+00:38:49,920 --> 00:38:51,920
+representation of both string and vector
+
+1114
+00:38:51,920 --> 00:38:53,839
+side by side
+
+1115
+00:38:53,839 --> 00:38:55,680
+this pattern follows in other places
+
+1116
+00:38:55,680 --> 00:38:57,280
+also
+
+1117
+00:38:57,280 --> 00:38:59,760
+for example the async ecosystem heavily
+
+1118
+00:38:59,760 --> 00:39:02,079
+uses the future trait
+
+1119
+00:39:02,079 --> 00:39:04,240
+in memory the compiler uses an enum to
+
+1120
+00:39:04,240 --> 00:39:05,839
+represent the actual object and
+
+1121
+00:39:05,839 --> 00:39:08,400
+implements the future trade on it
+
+1122
+00:39:08,400 --> 00:39:10,320
+i'm not going into the details of it i
+
+1123
+00:39:10,320 --> 00:39:12,000
+will provide a link in the description
+
+1124
+00:39:12,000 --> 00:39:13,520
+which explains the implementation
+
+1125
+00:39:13,520 --> 00:39:17,480
+details of async functions

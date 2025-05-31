@@ -1,0 +1,1846 @@
+[Music]
+the carnegie mellon vaccination database
+talks are made possible by autotune
+learn how to automatically optimize your
+my sequel and postgres configurations at
+autotune.com
+and by the stephen moye foundation for
+keeping it real find out how best to
+keep it real at stevenmoyefoundation.org
+we're excited today to have andreas
+point uh he's a core committer on the
+prestos team uh based out of microsoft
+um andreas is here to talk about
+postgres obviously but he's very very
+explicit in saying in his bio that he is
+not a dba so he's not here to answer dva
+questions it's more about post with
+internal questions so if you have any
+questions for andrea says you've given
+the talk please don't meet yourself so
+you are and feel free to do this any
+time wouldn't this be a conversation um
+and with that andres the floor is yours
+go point
+cool
+uh today i want to talk about uh how io
+and puskas works uh
+why it works like that uh what the
+problems are and
+why we want to change it and what made
+us change it
+right now rather than having done so in
+the past i started working on postgres
+about 15 years ago first
+and then increased it over time to do
+more and more of my time
+um
+to get started with uh postgres has a
+fairly
+simple design in the end and the basics
+are have been the same for
+at least
+15 to 20 years
+there's a buffer pool uh in shared
+memory that buffer pool uh
+all the re like
+data accesses go through the buffer pool
+uh and the buffer pool is filled by
+buffered i o uh using p read p write or
+whatever the system calls are for the
+platform and when i say buffer io the
+relevant thing for that for those of you
+that don't know is that
+uh
+we
+the application in this case postgresql
+to a system call but then it will not
+directly do io to the drive it will go
+first go to the kernel page cache the
+page cache in the kernel might already
+have the data but if not then the page
+cache will
+go and ask a drive say give me the data
+then the drive will return the data
+often via dma and dma just means that
+the copying of the data doesn't have to
+be done by the cpu
+and then at the end
+the io the current gets notified that
+the io has been completed and
+the
+data for is copied from the kernel
+uh page cache into the application and
+then this is called completes as a
+contrast to that there's also direct air
+and
+here the kernel pitch cache is not
+included
+so
+the application will do a system call
+and that will go to it will be converted
+into a io
+by the kernel
+and then the drive
+or whatever hardware can do directly
+memory do memory access into the buffer
+provided by the application and do that
+again via dma
+so there's no manual copying of data
+that's required
+for
+durability postgres uses a fairly
+standard write a headlock approach
+so
+whenever data from the buffer pool has
+to be written out it has to first lock
+the
+uh synchronize the log to disk before
+writing it out the data if it has been
+modified
+uh long enough ago
+or
+loosely enough that
+the
+corresponding right headlock is not yet
+written out
+since uh
+we've over time
+proved the design here like we have
+group commit we have uh the wall in
+memory is
+can be written to it concurrently by
+multiple processes because that was
+often a
+significant bottleneck
+and similar other improvements
+checkpoints aren't
+done synchronously by user applications
+or
+anything like that they happen in the
+background and there's a dedicated
+process doing so
+and
+that
+works reasonably well like typically
+there's continuously ongoing checkpoints
+there's also there's more further help
+or processes one is the wall writer
+which right
+unsurprisingly writes out the wall
+while
+when applications don't need to do so
+there's a background writer and uh do
+you have a dislike for this
+uh that will write out uh data buffers
+uh before backends have to be when they
+do due to buffer replacement and the
+buffer replacements uses a very
+simplistic buffer replacement algorithm
+it's a
+it's not kind of not really clock but
+it's based was originally based on the
+clock paper
+which basically
+has a
+the primary goal is that it's very
+concurrent one doesn't need to
+maintain expensive
+linked lists or something of
+all buffers instead each buffer just has
+a number of times it has been used since
+the last time the state was the usage
+count was reset and each backend goes
+through
+the clock of all buffers and checks
+whether a usage counts as zero and uses
+that buffer for
+advan decrease the usage account that
+goes on
+the background writer
+basically integrates into that and tries
+to write out buffers before
+uh backends have two because obviously
+when queries or something have to write
+out data that's time they spend that we
+normally don't want
+to spend in user oriented
+like in user queries
+have you maintained because it's clock
+you you can get you know switch scan
+flooding how does those guys ensure that
+like you know spokesperson doesn't blow
+out the whole cache
+uh there's a pretty
+mediocre
+defense against that which is that
+postgres has
+uh ring buffers with the calls
+that are used for uh
+operations that do bulk io like
+sequential scans vacuum
+and so on and those ring buffers uh are
+of a fixed size and whenever uh pages uh
+new pages to be read and it's not
+already in shared buffers
+then we use a page like from that ring
+buffer
+and
+write the old contents or discard the
+old contents from the ring buffer
+which then means that uh sequential
+scans for example i think uh by default
+have 128 kilobyte size ring buffers so
+they will not read in more new data than
+fits into that ring buffer
+most of you might have
+seen the problem with that approach
+which is that if you start with a cold
+cache
+sequential scans will not
+fill
+share buffers very quickly because
+they will use that ring buffer
+now that's a bit
+not quite as bad as it sounds because it
+only happens for the whole ring buffer
+design for sequential scans is only used
+for relations above a quarter of shared
+buffers which is like a
+we pretty crude heuristic
+but
+uh it definitely is a problem that in
+production workloads sometimes
+you can
+like in more analytically oriented cases
+you can end up with the data are never
+being loaded into shape buffers
+effectively even though the whole
+workload actually fits into shared
+buffers for example if there's one large
+relation one can do that manually using
+like an extension to read in the data or
+something like that but it's definitely
+a practical problem
+is that right buffer that's controlled
+by work memory on a per worker basis
+no that's just a compile time constant a
+set of compiled constants and like copy
+uses a larger one uh vacuum user
+p like something of that of
+in the dozens of kilobytes or something
+rage copy uses a very comparatively
+large one like up to 16 megabytes i
+think
+uh yeah
+all right
+okay um
+yeah the checkpointer also does a few
+other tasks um
+like uh right syncing files uh with as
+part of the checkpoint all the data
+files need to be synced
+and uh
+it does like things more auxiliary data
+does some other uh related tasks uh but
+it's not particularly interesting
+um one thing that we had to do uh
+to make
+the buffered i o not
+completely terrible
+was that
+to
+add control over dirty data in the
+kernel um
+when for example a checkpoint writes out
+a lot the checkpoint on a large database
+will write out a lot of dirty data and
+so the the kernel pitch cache can fill
+up with lots of dirty data and when the
+kernel then suddenly decides all that
+dirty data needs to be written out
+uh latency can completely create her
+like on i think around 2014 there were a
+lot of cases where
+the kernel would start to write out data
+so aggressively that every other i o was
+delayed by hundreds of seconds we saw
+delays where not a single i o was
+happening for 300 seconds
+obviously there were some issues in
+linux but it's also just a huge problem
+if
+postgres writes out 100 gigabytes of
+dirty data into the kernel page cache on
+a large system and the kernel has not an
+act a real throttle on how much data can
+be uh dirtied
+then
+and the eventual fsync or just when the
+kernel decides in the background to
+write it out obviously that can take a
+long time if your storage is not very
+very fast so these days we use
+so use sync file range and msync and
+other similar approaches to control to
+limit how much dirty data the kernel is
+allowed to have and that can be set on a
+per back like for different tasks like
+checkpointer has its own limit
+uh backends have their own limit a
+background writer has their own
+limitations on that
+and that
+has improved latency especially worst
+case latency drastically
+so given how simplistic this approach is
+why
+didn't postgres basically fail
+and i think that's
+a good answer because like we've been
+told that
+using buffer dio will basically not work
+at all and it will it's terrible
+terrible terrible and
+there's definitely some truth to it but
+it also turns out that for our use case
+where postgres is most used it's
+actually not always terrible
+for one like linux does a decent job
+doing
+read ahead internally
+um it had the page cache is pretty
+decent for compared to some other
+operating systems
+uh
+because i've mentioned earlier that our
+buffer replacement algorithm isn't great
+and the kernel actually
+saves the day often there because if
+postgas buffer replacement algorithm
+fails the corals might still
+save the like have the data
+obviously uh
+using our own buffer pool and the kernel
+buffer pool has significant issues as
+well like the double buffering that can
+happen between both us uh can waste a
+lot of money memory
+you see the linux
+like page guys reflective photo
+is the best like seems to be the best
+which one is the worst for all the
+different platforms
+windows windows by far
+okay
+oh we know there's some uh
+i don't know
+uh
+like it's i think part of it is that uh
+there's a lot of meta data slownesses uh
+that happen even when accessing the page
+cache
+uh then the control over what is like
+it is not very aggressive about keeping
+stuff cached especially in older
+versions
+uh
+but to be honest i've my windows
+experience is limited and very very
+dated
+despite my employer so
+i haven't
+i don't i wouldn't bring it up but they
+are paid they are paying you but okay i
+thought you could pay like hbo like
+throw someone like no i know us nobody
+cares about under the bus
+yeah
+keep going
+uh and another reason that it was
+actually kind of okay was that
+the most of the systems that postgres
+ran on especially back in the day but
+also still now
+uh like the storage isn't that fast and
+uh not that concurrent so
+limiting the limited uh
+or the simplicity of the aerostack often
+didn't uh
+turn out to be a huge problem
+and that uh we do
+use prefetching we have parallelism and
+that hides a lot of the
+slow like uh some of the cost of that
+the simplistic approach
+uh
+as a related question uh you might ask
+why uh are we still where are we doing
+this and like the main reason for that
+is that postgres is a very very small
+team compared to other database vendors
+um if you look at the big commercial
+databases there's teams of hundreds of
+thousands of people
+that are working on the core engine uh
+postgres
+uh when i started where had maybe had i
+think one full-time
+person working on it or like close to
+full-time and a bunch of people doing it
+part time and
+it has increased obviously now like
+we're
+definitely more than 10 people working
+on it full time but still like it's
+nothing compared to
+a lot of the other database engines and
+even some postgres forks have more
+people working on them than the corpus
+case uh team
+not all of them but yeah
+another reason is that it's actually not
+easy to change uh there's a lot of
+patches and proposals like let's just
+use dark arrow or let's just use
+whatever and
+it's not actually
+likely to be beneficial
+and part of that is that when postgres
+uses a process um model and like this
+has been known to be a weakness since
+like the early like basically before
+postgres was postgres ql
+and it was oh we have it's a short-term
+hack to
+work around the
+portability limitations in 1990 and
+unfortunately
+as it happens uh
+such design decisions like
+creep into more and more places over
+time and
+aren't easy to change
+uh there's plenty other reasons
+for why it's hard to change
+another thing is that it's not actually
+very
+like just using directio is not a
+solution
+uh
+remember what i said earlier that when
+using direct io
+the kernel doesn't do any caching so if
+the client application is very
+simplistic um
+it that basically means that one i o
+will happen at a time so
+uh
+we'll post will submit an i o or if post
+cause we're using direct l um
+first will submit an io the kernel will
+ask the disk then we'll copy
+the data will return to postgres and so
+on and which means that if postgres does
+five ios it will take five times the
+maximum latency and
+that's not really uh
+acceptable
+direct io where the kernel doesn't do
+any caching and not do it doesn't do any
+read ahead and so on it's only viable if
+uh when using asynchronous io at the
+same time because then postgres can say
+we won't submit
+the errors one by one wait for the next
+one
+instead we can submit a bunch of ios at
+once
+the disk can process them at the same
+time and we can
+get the results in parallel
+obviously
+that only helps if this storage has the
+capacity to process multiple ios at the
+same time
+but
+that's been the case for quite a while
+on enterprise storage and for a decent
+amount of time
+for even for normal consumer
+hardware another big problem is that
+the
+ao
+apis are very very platform dependent
+there's basically no api that
+works on more than one platform based
+posix ao
+which is was supposed to be portable but
+it's
+so incredibly bad
+that it's
+practically uh unused
+on
+uh
+in
+my experience and like for example the
+linux implementation is not actually
+using proper ao it is implemented using
+a thread pool and it's full of data
+uh
+loss style bugs so it's basically
+just something implemented somebody
+hacked together to get some postx uh
+compatibility
+uh
+thing
+so and
+it's even just using the simplistic ao
+api is not gonna definitely need to do a
+lot of work to make it better
+another reason is that just the way
+postgres is used it turns out to often
+be okay to use buffer dial and one of
+the main reasons for that is that
+when post when
+running on shared hardware or when
+running on a system that isn't
+maintained by a dba that has or like a
+team of developers that has a lot of
+knowledge about how their data accesses
+look like
+uh
+they won't tune postgas to have a large
+enough shared buffer state the machine
+will often not be dedicated so you can't
+even set a shape buffers large enough
+because there's other
+tasks running on the same instance
+and in those cases the kernel managing
+and
+deciding which application at the moment
+can have uh its data cached is very
+beneficial
+and uh
+so buffer dial is
+something that is basically required
+for those use cases not in general and
+uh
+traditionally uh one cannot use direct
+arrow with without uh
+uh can not use aio without uh direct
+arrow and uh that's still the case for
+nearly all platforms i'll get back to
+that
+in a second another thing is that
+at least some people the best community
+have fallen
+to is that sometimes when we
+make pragmatic decisions not to
+implement something they become over
+time like this
+hallowed
+truth that it's
+every all that stuff that the big
+vendors do is just wasted effort or
+something and like i think
+bufferdio is one of the cases where we
+have like elevated uh
+our our pragmatism to
+the truth
+now if it's actually kind of working
+okay why would you want to change that
+and the main reason that is that the
+hardware landscape
+has changed and
+there's also other things like postgres
+has just gone bigger and there's the
+adoption has grown so we have more
+resources to do but the main thing is
+that hardware has changed and i'll just
+limit my the
+things that we'll talk about uh
+here just for time reasons but uh
+one big trend is that we now have uh
+storage that is just behaves very
+different than traditional storage and
+i'm talking about nvme
+which is a start protocol a
+specification for how storage can be
+accessed and it's typically used for
+ssds initially only for the very
+high-end server ones but now it's like
+if you buy a laptop it will have an nvme
+ssd and nvme here is the really legit
+placeholder for kind of modern storage
+technology this
+storage that doesn't use nvme to access
+it but it's by far the widely most
+widely used
+this dave
+and
+nbe access is typically storage via pcie
+but there's also
+abstractions where it can be used for
+network over fiber channel and many
+other things and one of the things that
+is very different than to do a lot of
+traditional storage protocols that it
+allows multiple cues it uh one can put
+multiple ios into those queues and can
+submit them at the same time with just a
+single
+uh
+uncached right like single hardware mmio
+access
+and
+that compares a very is a very large
+difference to some of the traditional
+protocols where every single io requires
+multiple uncached
+accesses and non-cache access memory
+accesses like on the orders of
+thousands of a few thousand cycles so
+it's really not cheap if i need to do
+that for every i o a couple times then
+that's really a problem
+particularly or it didn't used to be a
+big problem because storage is so slow
+but these days searches slip fast enough
+that that's a real
+problem
+and
+with nvme the dispatch overhead is so
+small that uh
+the even the indirection to the kernel
+page cache
+uh is a significant issue if i do have a
+single process
+doing ao it's often faster to do direct
+ao or like
+uh do it directly then use the kernel
+page cache
+as insane as it might sound
+because the kernel page cache overhead
+it creates more latency than the storage
+itself
+for that one needs to have a high-end
+storage
+but it's
+the overhead is very significant
+the
+intra pro like switching between if many
+designs for using a doing the io and
+databases use worker threads to do all
+the i o or similar things and with
+button storage that actually is a
+problem
+uh the dispatch like having to switch to
+a different thread to then submit an i o
+that alone will often be like a fifth or
+something of a very high end drive of
+the latency a single io has on a high
+end right so that's really expensive and
+that has gotten a lot worse with
+the changes that had been made in
+response to the specters and
+other
+type of
+related hardware
+processor attacks
+the improvements uh
+for
+dispatch and for
+latency in general have been orders of
+magnitude over all hardware whereas like
+the memory latency and so on has
+actually
+improved very little uh
+over the last 20 years it's not been
+it's been basically now like 1.5 2x
+faster the bandwidth is much better
+but the latency hasn't improved a lot
+there should have been a separate
+at some point this was the the bottom
+here where it was two paragraphs i don't
+know what i missed edited there um
+the latency for every single io on uh
+nvme can go down to uh four mills
+microseconds and
+that's for high-end uh storage like
+intel like obtain with uh tuned kernel
+and
+whatever but that's
+not a lot of time and so
+the
+every like
+adding other
+sources of latency is a significant
+problem
+another thing is that
+compared to older storage particles the
+bandwidth has just increased drastically
+if
+uh
+like
+using sata or
+like the one of sas
+of the same time like bandwidth per
+drive was limited to at the top and four
+to 500 megabytes a second these days
+where a lot of
+ssds are limited solely by the pcie
+bandwidth they can use so
+and they use pcie 4x so if a attached to
+a system with pca3 that's three about
+three gigabytes a second on pc84 it's
+about seven gigabits a second
+uh
+so if using the kernel page cache the
+bandwidth for copying that data from the
+kernel page cache back into the
+application memory is a significant
+problem
+on servers hardware it's a bigger
+problem than on laptop hardware as it
+turns out
+often
+the memory bandwidth one can do get
+with a single process is on the order of
+eight to nine gigabytes second so a
+single process cannot
+copy that data
+uh like or can just about copy all the
+data from
+the kernel and cannot do anything else
+it's also that at those speeds the
+kernel like at least linux and or
+actually basically all operating systems
+that i've looked at the page cache just
+doesn't scale to those speeds if uh
+one has more than a bit of memory the
+amount of memory allocations all that is
+just required it's just so high
+nvme also
+can do a lot of io concurrently or
+modern storage can do a lot of io but it
+was hard to expose before nvme
+um
+as these have basically are basically
+very extremely parallel typically they
+have a lot of different uh
+flash chips that can be used
+independently
+and uh so they can all process ao at the
+same time
+and that can be exposed via nvme and
+that couldn't really be exposed uh
+before
+but now there's uh each env drive can
+expose multiple queues uh operating
+system that then can be filled parallel
+in parallel by a different
+without a lot of contention and
+that's
+just a very
+this orders of magnitude of diff
+performance different characteristic
+differences to previous technologies are
+very substantial
+the other trend is
+even though it's not quite real hardware
+is that cloud network storage uh behaves
+very different and a lot of traditional
+storage
+it has actually reasonably high latency
+compared to local storage
+on the
+better types of
+storage that are typically much more
+expensive
+have somewhere in the order of 0.3
+milliseconds for
+latency uh there's some that
+that are a bit better and that number
+like 0.3 is like from
+sometime mid last year i think
+uh
+the cheaper but not the cheapest uh
+storage has typically somewhere between
+one to four milliseconds latency and the
+difference between cloud vendors and
+generations of storage inside those
+cloud vendors
+but with diff and like four milliseconds
+is still better than like a spinning
+disk but it's
+like a spinning disc had like enough
+uh
+10 to 16 milliseconds and consumer
+hardware down to four on
+enterprise hardware uh
+so
+it's on the same
+it's close enough but the big difference
+is that uh typically
+they have a lot of concurrency and
+that's something that old storage didn't
+have
+um
+even though the like
+the better ones you can submit
+or if you if you have the necessary uh
+size to get in like to be allowed to
+submit that much i o one can do dozens
+to hundreds of ios in
+at the same time and that's definitely
+not that wasn't the case for um
+storage before
+and like when everything was based on
+disk with a few memory caches in front
+and one needs to have a lot of i o in
+flight at the same time to even be able
+to hit uh like the
+band like to get decent band uh
+throughput because otherwise the latency
+will just mean that one cannot
+utilize the storage at all
+and currently the wall right latency in
+postgres on cloud search is often a
+major issue because uh
+the way we do io it ends up with uh
+needing to hit like have occurring the
+overhead of uh storage latency
+multiple times and we have only one
+often like a group commit but we have
+only one flush to the wall uh going on
+at the same time
+and like these
+changes like are large enough that we
+have to change something
+uh in postgres so
+i've been working on moving postgres or
+make prototyping and then working
+further on
+using ao in postgres starting in 2019
+sometime and partially that was
+motivated that because
+at that time
+linux
+got a new uh
+ao interface
+uh iouring
+and
+for one it has some nice efficiency
+properties in general but the main
+reason why it was suddenly becoming more
+interesting for me in the context of
+postgres is that a urine is the first
+interface
+that supports doing buffered io uh
+asynchronously
+and as i mentioned earlier for a lot of
+use cases of postgas there will not be
+somebody that can tune postgas well
+enough to have a
+properly sized chair buffers and
+memory requirements that incurs are just
+not
+suitable for some
+even if you made it automatically tuned
+since i started working on like if two
+colleagues have joined uh working on it
+uh
+tom thomas monroe helped me a lot with
+adding a lot of portability and melanie
+did a bunch of general work and then
+helped a lot with prefetch
+like improving the prefetching but more
+on that later
+there's a few uh design constraints
+around postgres using ao and postgres
+one is the process model
+a lot of the ao apis don't aren't easily
+usable with multiple processes without
+incurring some problems
+um
+and we could obviously work towards
+using threads and postgres and
+i personally and i'm not alone in this i
+think that's something we should do at
+some point but it's a huge project on
+its own
+um one other big
+and somewhat related issue is that
+if in a naive design it's quite possible
+to have
+deadlocks because one process starts in
+asynchronous io and then ends up being
+blocked on a lock and the holder of that
+lock
+also uh is waiting for that i o start by
+the first process to complete
+and
+at that point nothing can continue so
+for that it needs to be possible that uh
+that
+the
+process other than the issuer of io can
+complete ao because then they can avoid
+the deadlock by just saying okay i'm
+waiting i'm processing the completion of
+the ao
+we also want to have a design that
+doesn't not require inter-process
+contact switches
+for io
+that's not possible on all platforms
+because they just don't have the
+necessary api for it
+but on
+the design should be so that we didn't
+incur those
+um
+intra process switches are even more
+expensive than inter thread
+context switches because um
+the memory mapping
+changes between the different processes
+so that the
+tlb and so on uh needs to be uh
+changed or at least uh
+there's contention about uh
+tlb contents
+i didn't do any we didn't do any
+threading because that's just such a
+huge project on its own
+another thing is that we need to
+deal with the portability issues of uh
+um because
+still to this day all the platf apis
+that are usable are basically platform
+dependent
+uh and we if there's going to be dozens
+of users of ao inside postgres so we
+can't have a operating specific
+operating system specific things creep
+into all those places
+so we need to have an abstraction for
+that
+and
+we don't want
+all the complexity of ales creeping into
+all the different places in postgres 2ao
+we don't want to have a lot of knowledge
+of how exactly to schedule a uh i o in
+vacuum in sequential scans in bitmap
+index scans and all that stuff because
+then it'll just become unmaintainable
+for a team of rsis
+uh out of that basically follows like
+some the
+minimal design that uh
+i can't go into detail in like in this
+time but
+uh
+the basics are that io completions can
+be processed in any uh process
+and that avoids the deadlock issue that
+i mentioned earlier
+and
+air itself doesn't uh the ao module
+itself doesn't know anything about
+shared buffers
+or something because there's different
+types of error there we might need to do
+i o for wall with the which doesn't go
+through share buffers there's data that
+is not inter buffers that we still might
+want to use ao and so on
+the aerial layer can do
+some optimization of i o before it's
+submitted to the hardware or to the
+operating system
+and for example if multiple ios for
+different share buffers are submitted we
+do can combine them into one io using
+scatter gather io
+and
+some other similar
+improvements and obviously that will
+depend on the specific hardware
+capabilities
+we had to do a lot of
+improvements just to the general
+postcard code some of them have already
+been committed some of them are still
+basically queued up as large part of the
+ao patch set
+and the basic way that most code
+interacts with
+ao is that there is a streaming read
+interface where
+the users of io provide a callback that
+says
+give me the next
+io that needs to be done for example
+read this block at this offset
+and um
+then like this the ao infrastructure no
+can call that whenever it knows that you
+need more ios needs to be need to be
+submitted depending on the speed of the
+hardware of the size of share buffers
+whatever
+and that turns out to work pretty well
+for
+converting most ao
+reads because then share buffers
+sequential scans can
+just read the different buffers that are
+not in shared buffers
+and a bit index scan can just read the
+buffers that are necessary even though
+they're completely randomly distributed
+across a file and so on
+right now we have four different
+backends
+for ao in postgres or in the patch set
+of postgres one is are you uring and
+that's what i started with that was
+uh what motivated me to look again at uh
+adding io to postgres and one of the
+nice things is that uh submitting io
+does not or could even
+think like getting completions uh for er
+for ios doesn't require any interrupt
+process contact switches and
+with
+in some use case one can even just
+optimize even the cisco's away because
+the kernel can pull
+the
+uh queue of to be submitted ios and do
+it
+submit like
+to submit them without needing a system
+call
+that's probably
+not going to be a major use case for
+postgres
+um
+because the cpu requirements for it are
+fairly high typically that means that
+there has to be a kernel thread that is
+running at like 100 cpu usage
+and that's probably too costly
+uh for most uses of postgres but who
+knows and the other
+nice thing about iung is that it
+supports io with uh when using buffer
+dio for buffered reads these days it
+doesn't uh
+have a
+it doesn't need a kernel thread for
+writes it currently still uses a kernel
+thread to do the l asynchronously but
+that's
+because we're on gang work to also
+not uh use uh like a dedicated thread or
+something to do io
+uh one very the other very important uh
+way of doing ao is
+not actually doing ao it's using worker
+processes that
+do io and the reason those are so that's
+so crucial is that without that we
+couldn't uh
+require use of ao
+in all the code of postgres because not
+all platforms will have a decent aio
+support
+and even if they do have it we might not
+actually have the code for some
+platforms and put traditionally
+portability has been something
+valued very highly in postgres
+there's also posix ao and that's mostly
+there because of mac os and freebsd
+but there's the api has real problems so
+it's
+there's a lot of ugly code associated
+with it it's by i think at the moment
+the biggest back end
+uh we also have a work in progress iocp
+backend for windows
+uh there's some more work to be done
+mostly because
+none of us are expert windows developers
+so a lot of it has been developed by
+remotely via ci
+and
+that has some development cycle latency
+we've converted quite a few subsystems
+uh to use uh ao at this point uh we've
+the most important one actually was
+committed to postgres
+itself recently and it just uses uh
+posix f advisor and so on
+um
+when uh
+in the as committed and then with a
+patch uh with the ao patch that will
+actually use ao and the reason why a
+readerhead during wall replay is so
+important is that
+uh before that i often had the like the
+generation of wall was so fast due to
+using synchronous ao that
+that recovery would
+read the wall and then read all the
+buffers referenced by the wall
+and because it was using direct air
+would be extremely slow i've had a lot
+of cases where i within five minutes
+generated so much wall that
+replaying it with direct literally took
+hours and that makes
+the development cycle is very painful
+because
+as one might imagine um
+it's pretty common to have crashes
+when developing a completely
+new
+code
+the checkpointer
+does a lot of uh does use ao and that's
+a very easy conversion to background
+writer similarly
+one of the harder conversions was that
+wall rights are now done using io and
+there can be multiple
+i os in flight for different parts of
+the wall and we can now use with decent
+performance odsync which is basically a
+mode where the kernel
+can submit the ao and at once is
+completed we can be sure it's already
+been durable re-flush to disk there's no
+f-sync or f-data or something needed at
+the end
+and with uh modern storage that can be
+more efficient because
+uh writes with odsync can be implemented
+by like adding a bit to each io saying
+right through the cache
+uh whereas like something like fdatasync
+or fsync is implemented by just saying
+write out all the dirty data in the
+drive cache and obviously that can be a
+lot more expensive
+we have vacuum we have sequential scans
+bitmap index scans
+and
+other similar
+things converted
+so
+how what have the results been so far
+the my first conversion was
+checkpointing and uh it was also i think
+the most fun because before we could do
+maybe
+1.5 gigabytes of check uh checkpoint
+could write 1.5 gigabytes a second or
+something uh now it's i can was able to
+reach hardware limits of four drives in
+my workstation and because i only have
+pca3 that's somewhere in the order of 12
+gigabytes a second
+and it's very unlikely that we'll need a
+higher
+bandwidth for
+checkpointing ever because
+that's
+just so much data over like it's hard to
+generate that much dirty data
+we can do sequential scans a lot faster
+now uh it's
+because we don't need to do the memory
+copying from
+the kernel page cache and said can use
+dma directly from the drive into shared
+buffers that frees up a lot of cpu
+cycles
+to process the i o and i'm seeing up to
+2.5 x faster
+sequential scans who put per core when
+there's cache misses obviously
+and one
+important part of that is that it also
+scales much better to a larger number of
+to larger degree of parallelism for
+sequential scans
+obviously that only matters if the
+sequential scan
+is can be processed somewhat fast
+because the conditions are
+uh cheap enough to value it if one has
+like a complicated choice adjacent
+predicate or something uh then the
+evaluation overhead will be so high that
+the
+overhead of the ao itself does not
+matter
+we have concurrent copy we have uh
+and that
+like data loading in parallel is much
+faster and one thing that i didn't fully
+expect beforehand we also have gotten a
+lot better uh
+right heavy otp performance and that's
+mostly because we can write multiple
+parts of the wall and concurrently we
+can have multiple flushes of the wall
+happening and concurrently unfortunately
+that requires that
+the buffers that need to be flushed are
+not the same because
+we can we only can write out whole pages
+of wall out at the same time
+which of have has the odd performance
+characteristics that initially
+the
+throughput just is increases like it
+used to be pretty slowly because
+every time data is written out
+like the interval pages
+are
+only partially filled
+and uh only when the write volume
+concurrent right volume gets high enough
+we have uh independent pages that are
+uh inevitably
+full or that can be flushed i've
+implemented that we can pad such
+partially filled wall records
+uh but that turns out to and that's what
+other databases do but the wall volume
+increase with that at the moment is just
+tremendous in some bad case i've seen
+like that use up three to four x
+uh the wall volume which is like a
+problem
+we probably can improve some of that
+just by using better default supposed by
+default
+each of page is eight kilobyte and we
+can easily reduce that for four kilobyte
+um
+but
+that we might need some trickery to
+improve that further by for example
+doing some
+using the not padding it with zeros but
+using like filling it with like data
+from background tasks or something
+uh
+so that we can use the rate quote
+unquote basis space for something useful
+instead
+explain that a little bit more do you
+think thing
+i've got some pages i'm running right
+ahead log
+but i have an extra space i'm gonna
+piggyback
+random stuff
+yeah
+for example we could uh
+have vacuum uh paste based like do be
+more aggressive when there's a padding
+space available and then not immediately
+uh
+write that data into the wall but fill
+it only when
+there's a
+padding space available
+and there's some other like postcards
+uses full page rights to write void
+issues around torrent pages
+and we could do
+some eager
+writing out of uh pages in those
+situations
+the headlock with the team stuff that
+doesn't necessarily
+like that aren't ready to write headlong
+records
+yeah we could generate them basically
+whenever we have to flush uh partially
+padded data
+uh okay
+it i wish i had a better approach but
+so far that's
+it
+okay
+really fast efficient compression
+i guess they make the worse
+yeah but yeah
+actually like i had the weird cases
+where compression for compressing the
+wall by the throughput works because of
+then it leads to that issue
+all right question from senders
+understand
+yeah i was thinking about this issue
+the
+writer could not wait for some
+determined amount of time before
+flushing the entire record
+to fill the record
+yeah uh i think we probably need some
+heuristics like that like a certain
+delay or
+we only pad
+world records if the concurrency is high
+enough
+for example but yeah
+i think i have not quite implemented
+that yet but i think that's probably
+some the minimum we have to do
+thank you
+so
+what's not working with postgres right
+now why haven't we merged this there's a
+lot of
+odd performance
+cases in like not necessarily in the
+most common use cases but
+that are common enough to be problematic
+it's actually for example hard to extend
+files in a way that
+doesn't cause problems
+postgres uses
+a design where each file where each
+table has its own file or sets of files
+rather than having one huge
+file that then is like internally
+subdivided for
+different relations and that has uh
+definite simplicity advantages there's
+some
+advantages around like how quickly space
+can be released back to the operating
+system or the file system
+but it also means that when we have to
+extend those files we have to decide by
+how much to extend it that's not a
+problem
+when using buffer dio because
+most file systems these days have
+something called delayed extension where
+it only determines the actual file size
+that's written out to disk when writing
+out data and before that it doesn't it
+just uses it buffers it in memory but
+with direct arrow we have to allocate
+the size when we extend or
+when extend files
+and it's not always easy to know how
+large a relation will be we need it
+if there's a new table and we just
+start data bulk loading it we don't know
+yet whether it will be just a few
+kilobytes in which case
+uh
+bulk extending it with with 128
+megabytes will be a problem or whether
+we it will be a
+huge file in which case by extending it
+108 megabytes every time it's not a
+problem and it turns out that uh
+fragmentation
+even
+in like
+128 kilobyte chunks still isn't
+measurably performance wise mostly
+because it increases the
+size of the metadata on in the file
+systems so
+which increases then access overheads
+and uh memory
+uh the cached ratios
+there's a lot of paths that aren't
+optimized for direct o
+that's
+not that's just
+work it's not there's nothing super hard
+about converting more places that aren't
+optimized for director but it's
+definitely work
+there's a lot of implementation
+weaknesses particularly around
+when doing asynchronous right back and
+back and deciding when to do
+asynchronous write back how aggressively
+but that's also something that can be
+addressed
+reasonably easily i think
+there's
+some weird slowdowns and that is one of
+those cases where one just needs a lot
+of operating system specific and
+potentially operating system word and
+specific tuning for example with are
+your viewing when using buffered io it's
+uh sometimes
+are you using a slower when using
+bufferedo than just using a read
+because uh iouring
+always ends up doing
+the ao
+in the reads
+as part of
+the process context uh whereas like when
+doing read ahead in the kernel that
+it's the work is
+split across a bunch of kernel demons
+and
+if
+there is
+that one process has 100 cpu usage and
+that's not actually that hard to reach
+then uh the current multiple kernel
+threads win so initially iouing is
+faster except that when we hit a lot of
+except when there's a lot of uh
+throughput then suddenly are you during
+uh has like this slight performance
+regression and that's all solvable
+uh but it
+does show like how there's like a lot of
+weird operating systems and operating
+system version specific tuning
+uh also the weaknesses of our buffer
+replacement algorithm including the
+ring buffers really show when using
+director
+another kind of related issue is that
+there's a lot of cases where
+some other weaknesses in postgres
+prevent
+fully benefiting from my error for
+example with when vacuuming a relation
+now uh
+io is not the bottleneck anymore like
+the data for the data files or for the
+wall but we access
+need to determine like the transaction
+commit status fairly regularly when
+vacuuming
+and that the buffering for that is so
+simplistic that if there's enough data
+you can end up being bottlenecked by
+copying
+the
+relevant data from the kernel all the
+time and spending 90 of the time just
+caching and discarding the cache for
+commit statuses
+and there's lots of other similar things
+uh so what
+are the next steps uh there's a lot of
+polishing needed uh
+as typically in a prototype it starts
+out pretty ugly and
+this just needs to be get cleaner and a
+more better document and so on uh and
+that's one of the big differences
+between i guess working on like academia
+prototypes and stuff that we want to
+ship to use this but uh
+yeah
+there's uh
+we can also just start merging some
+prerequisites there's enough of that
+that we can do
+uh big
+bigger questions are stuff like what uh
+do we need to do on like an algorithmic
+basis we currently have a very
+simplistic algorithm for how
+aggressively to prefetch but because the
+harder characteristics are so
+like different so much we really need
+like some something adaptive and be
+working with a simulator to
+evaluate prefetching algorithms uh
+in like a lot shorter time than using
+real hardware to improve that and
+i really hope that that you can get some
+to something
+mostly adaptive uh without needing lots
+of tuning
+there's lots of planner and executor
+that improvements that we need to be
+able to do al because right now for a
+normal index sense for example we don't
+know which other
+pages we could read ahead because the
+way the executor and the plan is
+structured and then that might also
+require some planner improvements
+we do need to switch to different better
+buffer replacement algorithms fairly
+obviously why
+yeah
+we currently only do accurate
+prefetching that is we know that the
+data will be needed soon
+it might be worth doing some heuristic
+prefetching i've been doing some
+experimental results by just prefetching
+neighboring
+pages
+when doing for example index scans like
+fetching the heap data or table data
+that seems to work reasonably well but
+obviously that was
+just experimental and i'm sure there's
+lots of downsides
+those are the biggest
+issues with that i think i'm done
+um
+so open up to the audience uh
+fire away
+i mean yourself you want to go for it
+okay
+and i will ask questions um
+so
+there's a lot here okay so the
+the basic proposal is that
+now there will be a a
+separate worker that just handles io
+an io scheduler right
+i mean that will only be used as a
+fallback normally you want will we use
+io urine or
+iocp or whatever the ao ap apis the
+process through the io themselves
+got it okay okay
+um
+so the fallback would be like if you're
+running on
+uh solaris right that doesn't happen
+then like it it basically acts as a
+broker and if it was
+you know
+yeah okay okay
+um or if the kernel is too old to have
+iou ring or something like that yeah
+okay okay um
+and then the
+and then so it's still
+to like the
+you know when i think of the technical
+data postgrass
+uh my students that i were talking about
+this it's the
+os page cache the process model and then
+the append only nvcc
+um
+so the only thing really you have to
+change here with this new approach is is
+just
+getting rid of the os page cache again
+in the cases where you can right all the
+other
+the other parts of the process stay the
+same
+um
+yeah there's some other like minor
+there's some architecture work that was
+needed but like it's it doesn't address
+any of those big ticket items that you
+mentioned and i think that was one of
+the design goals was to be able to do
+work on just
+quote unquote just one
+because there's already multiple years
+of work
+and if you just want to fix all of them
+at once we'll never get anywhere
+um
+and then what to when you talk about
+replacing the buffer replacement
+algorithm like
+so would this be keeping the ring buffer
+and
+and then or like using arc i don't know
+if the ibm patent is gone yet like like
+something that can handle sequential
+scan flooding
+all within a single unified uh sort of
+space of memory
+i don't think we would necessarily need
+the ring but first for redio we probably
+would want them still for right io to
+limit the amount of
+uh
+dirtying that one process is allowed to
+do
+uh just for
+latency and impact like reduction
+purposes um
+i do think we would want to switch to
+another uh
+algorithm i don't think arc
+there's some issues in arc with uh how
+to
+allow for sufficient concurrency if i
+remember this correctly it's it's
+like
+it's surprisingly hard to have a
+like a lot of the
+theoretical literature and cache
+algorithms or buffer replacement
+algorithms
+uh skips over a lot of the uh real-world
+concurrency issues associated with them
+and there is a solution to that
+in the form of car which is at the
+successor
+yeah but there's also some issues in car
+though uh i
+it's been a while when i looked at it
+but
+yeah i definitely think we need
+the car is probably closer to what we
+want than uh
+just arc
+car being the
+clock variant if you will of
+the original arc
+but this yeah it is
+there's some other paper that i can't
+remember the name of
+but yeah
+are you talking about the one that they
+use in odb
+um
+i
+don't know right now they'll have to
+look at that
+i'm not good with remembering acronyms
+unfortunately
+yeah i think it begins with i
+um i actually had a kind of a question
+but it's
+uh
+it's going to be one of it's kind of
+it's kind of vague and high level so you
+know bear with me
+uh why is it that um
+so so you said something about
+heuristics and um
+heuristic prefetching meaning
+prefetching based on speculative
+criteria
+i think that's kind of what you meant
+i wonder
+how does one think about that
+um there must be some kind of general
+sense of a break-even point
+um
+i thought about doing more of that stuff
+for for my own work on on indexing
+um
+you know you sort of have more bandwidth
+than you know what to do with
+potentially
+um is there some kind of um
+high level cost model that can inform
+intuitions i mean
+or is it sort of just try and say
+i think for now i think it's fine to not
+have any here sick prefetching from what
+i've seen i think
+we can get better results but i would
+not touch it for the initial
+merged version of
+uh
+i
+i have no good feeling good intuition
+about how to
+what kind of heuristics to use and what
+how to limit the worst cases and so on
+i'm sure that there's
+we can probably get some
+information from
+what the current latency is and
+and how much ios we are allowed to in f
+and flight and do more aggressive
+prefetching based on the number of ios
+in flight or something like that but
+i don't know
+he has a question
+can i have my question now
+yes
+okay thank you so have you
+looked at using intel optane in the bike
+mode
+so basically the trade-off over here is
+that you get
+more of it but it's slightly slower
+i've looked at it i don't think
+it is hugely interesting for now
+just because
+it is such a different
+model
+from
+how most of the storage is accessed and
+the gains aren't all that huge and it's
+not widely available
+so
+designing
+for it
+is probably not quite the
+right trade-off
+um
+it would be fairly
+easy to have
+like a different uh
+back end or uh something
+like
+backhand that redirects everything to
+or that benefits from
+uh like personal memory and
+by avoiding all the
+that overhead
+uh but the normal i o overhead but i'm
+not entirely sure there's also some
+like we can't just you use
+persistent memory or something
+to back uh
+like
+or share buffers directly because of
+like ordering requirements uh and so on
+yeah in the end it's i think just too
+niche to
+be care too much about at this point
+just
+yeah
+all right
+my last question would be
+this is basically another way to also
+think about this too is like
+now that you have this
+you know
+just check when the system boots up what
+you know
+what you have to support aio do i
+support iu ring uh if not then they have
+a follow-up mechanism but now because
+you have this api that would allow
+in the fallback mechanism case the
+postgres regular worker to communicate
+with the i o worker or the i o scheduler
+in theory now do you think this will be
+easier for people to you know for
+everyone who's always you know for
+postgres and making your databases
+now that they could just replace that
+back-end storage part that's where the
+the fallback option
+and replace that sort of process with
+whatever
+you know whether it's obtained or
+whatever device that you know s3
+whatever they wanted out too
+and still get all the benefit of
+postgres up above that stays the same
+they just replace that one prop that
+that schedule worker
+then now they can support new i o
+without having to rewrite everything or
+even use a foreign data wrapper is that
+a fair way to think about this
+i suspect there's quite a few
+limitations around what information you
+have available
+to make this work uh to just do huge
+pragmatic paradigm changes as part of
+just
+that layer because at the i o layer you
+might not have enough information to
+decide about uh
+things um
+i suspect a lot of cases you can you it
+would be more useful to
+change things on
+um
+like create a new table access method or
+uh
+switch things out in the there's a
+storage manager
+api which is currently not very often
+replaced but
+you can
+change
+where like how things are mapped to
+files there and that might actually be
+the better
+place uh
+to change things change things for this
+purpose i didn't realize it was a
+storage manager api so yeah i mean
+run time extensible so it's just
+completely sensible so it and there's
+some limitations aren't that true so
+yeah but
+it might
+make sense for this
+so i'm just thought you have one quick
+question
+i i just had one question about this uh
+um
+statement that you said you could
+generate 12 gigabytes per second
+checkpointing traffic i was curious how
+were you able to do that were you having
+a tool of your own or was it a real
+workload from for some database
+uh
+i think i was uh
+using like bulk loading data and i
+disabled the
+logic that or no i used about loaded
+data in a way that the ring buffers
+don't
+take effect that limit the amount of
+dirty data and then i just shut down the
+database and saw what mary edward io
+bandwidth i was reaching i see and so
+you didn't have wall logging enabled oh
+that was worth vlogging i mean but like
+for the check fighting itself of course
+doesn't do a lot of again it writes a
+tiny bit of wall but like it's not
+typically
+limited by uh
+checkpoint air like by wall performance
+uh the data loading like generating the
+dirty data takes a lot longer than uh
+like definitely that part definitely
+doesn't happen with 12 gigabytes a
+second so i think the point is mainly
+that after when using ao in a good way
+and as part of checkpointing then the
+checkpoint is not a bottleneck anymore
+because you can't generate dirty data
+quick enough most of the time right okay
+thank you
+okay i thought you made you made lots of
+other improvements that actually improve
+the other side too
+that's great thank you

@@ -1,4 +1,5 @@
 // Stateless UI component. All logic and handlers are provided via props.
+// Tailwind UI classes moved to uiClasses.ts
 import * as Dialog from "@radix-ui/react-dialog";
 import { X, ClipboardCheck } from "lucide-react";
 import { Button } from "./ui/button";
@@ -6,6 +7,7 @@ import { SubtitleData, ContentFormat } from "@/types";
 import { isExtensionPopup, cn } from "@/lib/utils";
 import ReactMarkdown from "react-markdown";
 import React, { useEffect, useRef, useCallback, useState } from "react";
+import { subtitleWindowUi } from "../styles/uiClasses";
 
 export interface SubtitleWindowProps {
   open: boolean;
@@ -130,7 +132,7 @@ export const SubtitleWindow = (props: SubtitleWindowProps) => {
   // Plain text (TXT) rendering
   function renderTXT(txt: string) {
     return (
-      <pre className="text-sm whitespace-pre-wrap bg-muted/40 max-h-[60vh] overflow-y-auto mb-2 rounded border border-input p-2 font-mono">{txt}</pre>
+      <pre className={subtitleWindowUi.txtContent}>{txt}</pre>
     );
   }
 
@@ -144,7 +146,7 @@ export const SubtitleWindow = (props: SubtitleWindowProps) => {
     // videoId is required for unique SRT ids
     if (!video?.videoId) return null;
     return (
-      <div className="overflow-y-auto max-h-[60vh] mb-2 space-y-4 px-1">
+      <div className={subtitleWindowUi.srtContent}>
         {entries.map((entry, i) => {
           const id = `sub-${video.videoId}-srt-${entry.index}`;
           const isActive = activeHash === `#${id}`;
@@ -156,17 +158,17 @@ export const SubtitleWindow = (props: SubtitleWindowProps) => {
                 entryRefs.current[id] = el;
               }}
               className={cn(
-                "p-2 mb-1 border rounded shadow-sm border-border bg-muted/40",
-                isActive && "bg-yellow-100 dark:bg-yellow-900 border-yellow-400"
+                subtitleWindowUi.srtEntryBase,
+                isActive && subtitleWindowUi.srtEntryActive
               )}
             >
               <div className="flex items-center gap-2 mb-1">
-                <span className="font-mono text-xs text-muted-foreground">{entry.index}</span>
+                <span className={subtitleWindowUi.srtIndex}>{entry.index}</span>
                 <a
                   href={`#${id}`}
                   className={cn(
-                    "text-xs font-mono px-2 py-0.5 rounded bg-zinc-200 dark:bg-zinc-800 text-blue-700 dark:text-blue-200 transition-colors hover:bg-blue-200 dark:hover:bg-blue-700",
-                    isActive && "ring-2 ring-blue-400"
+                    subtitleWindowUi.srtTime,
+                    isActive && subtitleWindowUi.srtTimeActive
                   )}
                   onClick={handleTimeClick(id)}
                 >
@@ -181,13 +183,13 @@ export const SubtitleWindow = (props: SubtitleWindowProps) => {
                   const before = entry.text.match(keywordRegex)?.[j - 1] || "";
                   const style =
                     keywordStyles[
-                      Object.keys(keywordStyles).find(
-                        k => k.toLowerCase() === before.toLowerCase()
-                      ) || ""
+                    Object.keys(keywordStyles).find(
+                      k => k.toLowerCase() === before.toLowerCase()
+                    ) || ""
                     ] || "bg-gray-200 text-gray-800";
                   return (
                     <React.Fragment key={j}>
-                      <span className={cn("inline-block px-2 py-0.5 mr-1 rounded font-semibold text-xs align-middle", style)}>
+                      <span className={cn(subtitleWindowUi.keywordSpan, style)}>
                         {before}
                       </span>
                       {part}
@@ -202,54 +204,81 @@ export const SubtitleWindow = (props: SubtitleWindowProps) => {
     );
   }
 
+  const isMobile = typeof window !== "undefined" && window.innerWidth <= 600; // или см. либу useMediaQuery
+
+  const headerClass = isMobile
+    ? subtitleWindowUi.headerMobileFixed
+    : subtitleWindowUi.header;
+
   // Main renderContent function (no hooks inside)
   const renderContent = () => (
     <>
-      <div className="flex items-center justify-between pb-2 mb-4 border-b">
-        <span className="text-lg font-semibold tracking-tight text-foreground dark:text-white">
-          {video?.title || video?.videoId}
-          {format && (
-            <span className="ml-2 text-xs font-medium text-muted-foreground uppercase bg-accent px-2 py-0.5 rounded">
-              {format}
-            </span>
-          )}
-        </span>
-        <button
-          className="transition-colors text-muted-foreground hover:text-foreground"
-          onClick={onClose}
-          aria-label="Close"
-          tabIndex={0}
-        >
-          <X className="w-5 h-5" />
-        </button>
-      </div>
-      {/* Copy/Copy-and-Close button above content, with extra spacing */}
-      <div className="mb-4">
-        <Button onClick={onCopy} className="w-full" variant="secondary">
-          {copied ? (
-            <>
-              <ClipboardCheck className="w-4 h-4 mr-2" /> Copied!
-            </>
-          ) : (
-            <>
-              <ClipboardCheck className="w-4 h-4 mr-2" /> Copy and Close
-            </>
-          )}
-        </Button>
-      </div>
-      {/* Content area */}
-      {format === "sum" ? (
-        <div className="prose dark:prose-invert w-full max-w-none max-h-[60vh] overflow-y-auto text-sm">
-          <ReactMarkdown>{content}</ReactMarkdown>
+      {isMobile && (
+        <div className={headerClass}>
+          <span className={subtitleWindowUi.title}>
+            {video?.title || video?.videoId}
+            {format && (
+              <span className={subtitleWindowUi.formatBadge}>
+                {format}
+              </span>
+            )}
+          </span>
+          <button
+            className={subtitleWindowUi.closeButton}
+            onClick={onClose}
+            aria-label="Close"
+            tabIndex={0}
+          >
+            <X className="w-5 h-5" />
+          </button>
         </div>
-      ) : format === "srt" ? (
-        renderSRT(srtEntries, srtEntryRefs, activeHash, handleSrtTimeClick)
-      ) : format === "txt" ? (
-        renderTXT(content)
-      ) : (
-        // fallback for other formats, show as plain pre
-        <pre className="text-sm whitespace-pre-wrap max-h-[60vh] overflow-y-auto mb-2 w-full bg-white dark:bg-zinc-900 border border-input rounded p-2 font-mono">{content}</pre>
       )}
+      <div className={isMobile ? subtitleWindowUi.mobileContentScroll : ""}>
+        {!isMobile && (
+          <div className={headerClass}>
+            <span className={subtitleWindowUi.title}>
+              {video?.title || video?.videoId}
+              {format && (
+                <span className={subtitleWindowUi.formatBadge}>
+                  {format}
+                </span>
+              )}
+            </span>
+            <button
+              className={subtitleWindowUi.closeButton}
+              onClick={onClose}
+              aria-label="Close"
+              tabIndex={0}
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+        )}
+        <div className="mb-4">
+          <Button onClick={onCopy} className={subtitleWindowUi.copyButton} variant="secondary">
+            {copied ? (
+              <>
+                <ClipboardCheck className="w-4 h-4 mr-2" /> Copied!
+              </>
+            ) : (
+              <>
+                <ClipboardCheck className="w-4 h-4 mr-2" /> Copy and Close
+              </>
+            )}
+          </Button>
+        </div>
+        {format === "sum" ? (
+          <div className={subtitleWindowUi.sumContent}>
+            <ReactMarkdown>{content}</ReactMarkdown>
+          </div>
+        ) : format === "srt" ? (
+          renderSRT(srtEntries, srtEntryRefs, activeHash, handleSrtTimeClick)
+        ) : format === "txt" ? (
+          renderTXT(content)
+        ) : (
+          <pre className={subtitleWindowUi.fallbackPre}>{content}</pre>
+        )}
+      </div>
     </>
   );
 
@@ -257,17 +286,16 @@ export const SubtitleWindow = (props: SubtitleWindowProps) => {
 
   if (isExtensionPopup()) {
     // Show as modal dialog (current behavior)
-    const modalSizeClass = "w-[95vw] max-w-[480px] max-h-[85vh]";
     return (
       <Dialog.Root open={open} onOpenChange={(open) => !open && onClose()}>
         <Dialog.Portal>
-          <Dialog.Overlay className="fixed inset-0 z-40 bg-black/50" />
+          <Dialog.Overlay className={subtitleWindowUi.modalOverlay} />
           <Dialog.Content
             className={cn(
-              "fixed z-50 top-1/2 left-1/2 overflow-y-auto -translate-x-1/2 -translate-y-1/2 bg-white dark:bg-zinc-900 rounded-lg shadow-lg p-4 border border-border",
-              modalSizeClass
+              subtitleWindowUi.modalContent,
+              subtitleWindowUi.modalSize
             )}
-            // focus/autoFocus logic should be handled outside via props
+          // focus/autoFocus logic should be handled outside via props
           >
             {renderContent()}
           </Dialog.Content>
@@ -276,12 +304,17 @@ export const SubtitleWindow = (props: SubtitleWindowProps) => {
     );
   }
 
+
   // Web browser: Drawer sidebar from right (no overlay, not fixed, just aside at right)
   return (
     <aside
       className={cn(
-        "flex-1 min-w-0 h-screen bg-white dark:bg-zinc-900 shadow-2xl flex flex-col p-4 border-l border-border"
+        subtitleWindowUi.drawerAside,
+        isMobile
+          ? "w-full max-w-full left-0 top-0 h-full rounded-none shadow-none fixed z-50"
+          : "fixed right-0 top-0 h-full [width:calc(100vw)] max-w-[calc(100vw)] min-w-[200px] z-40"
       )}
+
       role="dialog"
       aria-modal="true"
       tabIndex={-1}

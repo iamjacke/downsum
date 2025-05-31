@@ -1,0 +1,4019 @@
+1
+00:00:00,120 --> 00:00:05,339
+good afternoon okay so this is going to
+
+2
+00:00:05,339 --> 00:00:07,350
+be a talk about indexes a little bit
+
+3
+00:00:07,350 --> 00:00:10,469
+obvious but yes and it's introductory
+
+4
+00:00:10,469 --> 00:00:12,450
+turn other words we're looking at the
+
+5
+00:00:12,450 --> 00:00:14,070
+basics of it we're not going to go into
+
+6
+00:00:14,070 --> 00:00:15,809
+the the nitty-gritty details of exactly
+
+7
+00:00:15,809 --> 00:00:18,840
+Harper's grace stores indexes on a
+
+8
+00:00:18,840 --> 00:00:20,789
+physical layer we're looking at it at
+
+9
+00:00:20,789 --> 00:00:22,650
+how the general concepts are going to
+
+10
+00:00:22,650 --> 00:00:26,760
+look at the the different types of
+
+11
+00:00:26,760 --> 00:00:28,710
+indexes wind-based to use each one look
+
+12
+00:00:28,710 --> 00:00:30,990
+at a couple of examples of how to create
+
+13
+00:00:30,990 --> 00:00:33,960
+indexes how to best use them to take
+
+14
+00:00:33,960 --> 00:00:35,520
+advantage of the indexing within post
+
+15
+00:00:35,520 --> 00:00:39,719
+grace so first thing a bit about myself
+
+16
+00:00:39,719 --> 00:00:42,649
+I'm a director toupees systems it's a
+
+17
+00:00:42,649 --> 00:00:45,379
+company that does medical aid switching
+
+18
+00:00:45,379 --> 00:00:47,760
+it's about four and a bit years old now
+
+19
+00:00:47,760 --> 00:00:51,120
+and we use Linux and Postgres the
+
+20
+00:00:51,120 --> 00:00:54,090
+database that backs our system is post
+
+21
+00:00:54,090 --> 00:00:56,280
+grace we do a bit of a bit of an
+
+22
+00:00:56,280 --> 00:00:57,329
+interesting thing there with multi
+
+23
+00:00:57,329 --> 00:00:59,489
+master replication I spoke about a bit
+
+24
+00:00:59,489 --> 00:01:01,140
+about it last year and we'll probably
+
+25
+00:01:01,140 --> 00:01:03,000
+revisit that early in the year or twos
+
+26
+00:01:03,000 --> 00:01:06,330
+time our systems architect a DBA SS
+
+27
+00:01:06,330 --> 00:01:08,520
+admin and a tinkerer kind of do just
+
+28
+00:01:08,520 --> 00:01:12,750
+about anything that I have to do okay so
+
+29
+00:01:12,750 --> 00:01:16,110
+first off what is an index it basically
+
+30
+00:01:16,110 --> 00:01:18,540
+in simple terms helps the database find
+
+31
+00:01:18,540 --> 00:01:20,820
+data within a table because without an
+
+32
+00:01:20,820 --> 00:01:22,350
+index you'd have to scan the table from
+
+33
+00:01:22,350 --> 00:01:24,000
+beginning to end to look for the values
+
+34
+00:01:24,000 --> 00:01:25,979
+you're looking for an index just makes
+
+35
+00:01:25,979 --> 00:01:28,320
+it faster it an index is by definition
+
+36
+00:01:28,320 --> 00:01:30,720
+something that's very fast to search
+
+37
+00:01:30,720 --> 00:01:32,460
+through to get you to look for a value
+
+38
+00:01:32,460 --> 00:01:34,799
+which then points to the places in that
+
+39
+00:01:34,799 --> 00:01:38,159
+in the tape in the table store where you
+
+40
+00:01:38,159 --> 00:01:40,680
+can find a set of points and say look in
+
+41
+00:01:40,680 --> 00:01:44,700
+this block of this file and that way
+
+42
+00:01:44,700 --> 00:01:46,110
+you'll find the records so then it's
+
+43
+00:01:46,110 --> 00:01:48,090
+very easy to actually go and obtain that
+
+44
+00:01:48,090 --> 00:01:51,329
+data an index can also be used to aid
+
+45
+00:01:51,329 --> 00:01:53,159
+with the sorting of data it isn't only
+
+46
+00:01:53,159 --> 00:01:56,250
+used to look data up but an index or
+
+47
+00:01:56,250 --> 00:01:58,170
+certain types of indexes are implicitly
+
+48
+00:01:58,170 --> 00:02:00,659
+sorted in order to speed the searching
+
+49
+00:02:00,659 --> 00:02:03,090
+up that with that you can actually if
+
+50
+00:02:03,090 --> 00:02:04,860
+you query the index you already get the
+
+51
+00:02:04,860 --> 00:02:07,259
+data in a pre sorted manner so you can
+
+52
+00:02:07,259 --> 00:02:08,580
+actually help with the sorting of the
+
+53
+00:02:08,580 --> 00:02:12,510
+data and it can be stored in an easily
+
+54
+00:02:12,510 --> 00:02:13,050
+search
+
+55
+00:02:13,050 --> 00:02:16,260
+Chabal in an easy searchable way I
+
+56
+00:02:16,260 --> 00:02:18,840
+already mentioned that one but all
+
+57
+00:02:18,840 --> 00:02:20,580
+indexes take up a certain amount of
+
+58
+00:02:20,580 --> 00:02:22,350
+additional space now in general terms
+
+59
+00:02:22,350 --> 00:02:24,840
+that's very negligible they don't take
+
+60
+00:02:24,840 --> 00:02:26,490
+up a lot but you just have to be aware
+
+61
+00:02:26,490 --> 00:02:27,960
+that you can't just create an index for
+
+62
+00:02:27,960 --> 00:02:30,900
+free there is some amount of additional
+
+63
+00:02:30,900 --> 00:02:32,370
+overhead both in the creation
+
+64
+00:02:32,370 --> 00:02:36,180
+maintenance and in storage for it but
+
+65
+00:02:36,180 --> 00:02:39,750
+databases will not use an index if the
+
+66
+00:02:39,750 --> 00:02:41,640
+table is small enough because in order
+
+67
+00:02:41,640 --> 00:02:43,350
+to get a value out of a table through an
+
+68
+00:02:43,350 --> 00:02:44,910
+index you've got first to read on the
+
+69
+00:02:44,910 --> 00:02:47,640
+index then a read from a table so if the
+
+70
+00:02:47,640 --> 00:02:49,050
+tables too short you're actually going
+
+71
+00:02:49,050 --> 00:02:50,880
+to increase your amount of time to
+
+72
+00:02:50,880 --> 00:02:52,320
+obtain the data by first going through
+
+73
+00:02:52,320 --> 00:02:54,540
+the index to get tooth to get to the
+
+74
+00:02:54,540 --> 00:02:56,280
+table the tables one enough you just
+
+75
+00:02:56,280 --> 00:02:58,560
+read the table but the query optimizer
+
+76
+00:02:58,560 --> 00:03:00,720
+in Postgres will make that decision as
+
+77
+00:03:00,720 --> 00:03:03,090
+to which to use so sometimes when you
+
+78
+00:03:03,090 --> 00:03:04,410
+have an indexed you'll look at the
+
+79
+00:03:04,410 --> 00:03:06,120
+database and it'll say using a
+
+80
+00:03:06,120 --> 00:03:07,740
+sequential scan you'll get wise not
+
+81
+00:03:07,740 --> 00:03:09,360
+using the index because it would
+
+82
+00:03:09,360 --> 00:03:11,790
+actually be more or less efficient more
+
+83
+00:03:11,790 --> 00:03:14,250
+inefficient to use the index as opposed
+
+84
+00:03:14,250 --> 00:03:15,350
+to just reading the whole table
+
+85
+00:03:15,350 --> 00:03:17,160
+especially if you've got something like
+
+86
+00:03:17,160 --> 00:03:19,980
+SSDs back in your back in your heart
+
+87
+00:03:19,980 --> 00:03:23,190
+your databases it's that that point at
+
+88
+00:03:23,190 --> 00:03:25,110
+where top server from doing a screen
+
+89
+00:03:25,110 --> 00:03:27,270
+show scan to using the index is often a
+
+90
+00:03:27,270 --> 00:03:33,150
+lot higher okay so just to rehash on
+
+91
+00:03:33,150 --> 00:03:35,790
+that one why do we need indexes to allow
+
+92
+00:03:35,790 --> 00:03:37,800
+our database to read less data from the
+
+93
+00:03:37,800 --> 00:03:39,660
+disk so instead of reading everything we
+
+94
+00:03:39,660 --> 00:03:41,130
+can read just a little bit in order to
+
+95
+00:03:41,130 --> 00:03:44,520
+find it in certain cases that allows you
+
+96
+00:03:44,520 --> 00:03:46,980
+to read blocks of nearby data from the
+
+97
+00:03:46,980 --> 00:03:48,420
+hop on the disk which makes it even more
+
+98
+00:03:48,420 --> 00:03:50,250
+efficient so if you know that your data
+
+99
+00:03:50,250 --> 00:03:52,020
+is in a certain range you can request
+
+100
+00:03:52,020 --> 00:03:54,720
+stuff from the database in a certain
+
+101
+00:03:54,720 --> 00:03:57,060
+block of data and then when it issues
+
+102
+00:03:57,060 --> 00:03:58,920
+the read command to the to the drive it
+
+103
+00:03:58,920 --> 00:04:01,260
+says read this range of data and it
+
+104
+00:04:01,260 --> 00:04:05,370
+reads it back just fine okay it can read
+
+105
+00:04:05,370 --> 00:04:06,900
+data that's pre-sorted we've really
+
+106
+00:04:06,900 --> 00:04:09,360
+spoken about that one okay so the types
+
+107
+00:04:09,360 --> 00:04:11,610
+of indexes in Postgres we've got a
+
+108
+00:04:11,610 --> 00:04:14,400
+b-tree that's the default that's the
+
+109
+00:04:14,400 --> 00:04:16,590
+most common it's the most used it's
+
+110
+00:04:16,590 --> 00:04:18,600
+basically the normal type of index you
+
+111
+00:04:18,600 --> 00:04:21,600
+have we've got a drin index the just
+
+112
+00:04:21,600 --> 00:04:26,230
+index especially partitioned just index
+
+113
+00:04:26,230 --> 00:04:27,880
+brennon index which is a block range
+
+114
+00:04:27,880 --> 00:04:30,970
+index and then the hash index but of
+
+115
+00:04:30,970 --> 00:04:33,310
+note on the hash index it's not safe to
+
+116
+00:04:33,310 --> 00:04:36,550
+use before Postgres team so up to a
+
+117
+00:04:36,550 --> 00:04:38,950
+post-race nine the hashes when hash
+
+118
+00:04:38,950 --> 00:04:41,260
+indexes were not committed to the to the
+
+119
+00:04:41,260 --> 00:04:43,720
+well to the right ahead log and that
+
+120
+00:04:43,720 --> 00:04:45,220
+means that if you had streaming
+
+121
+00:04:45,220 --> 00:04:47,590
+replication for master to slave that the
+
+122
+00:04:47,590 --> 00:04:50,110
+hash index would not persist through to
+
+123
+00:04:50,110 --> 00:04:52,060
+the slave properly and then if you did a
+
+124
+00:04:52,060 --> 00:04:53,680
+failover to it the index would be in an
+
+125
+00:04:53,680 --> 00:04:55,810
+invalid state the database would attempt
+
+126
+00:04:55,810 --> 00:04:57,660
+to use it and wouldn't fail on it and
+
+127
+00:04:57,660 --> 00:05:00,610
+also if you had to do a restore from a
+
+128
+00:05:00,610 --> 00:05:02,740
+right ahead log then your hash index
+
+129
+00:05:02,740 --> 00:05:07,720
+would be inoperative okay so let's look
+
+130
+00:05:07,720 --> 00:05:10,000
+at the first type of index a balance to
+
+131
+00:05:10,000 --> 00:05:13,720
+tree that's a balance tree all right
+
+132
+00:05:13,720 --> 00:05:15,190
+essentially you have us you have a
+
+133
+00:05:15,190 --> 00:05:17,410
+starting node from there you either go
+
+134
+00:05:17,410 --> 00:05:18,970
+left or right
+
+135
+00:05:18,970 --> 00:05:22,570
+and essentially the okay this example is
+
+136
+00:05:22,570 --> 00:05:26,800
+probably not so great because the they
+
+137
+00:05:26,800 --> 00:05:29,320
+fall on the same level but a b-tree
+
+138
+00:05:29,320 --> 00:05:30,700
+within the database will not be more
+
+139
+00:05:30,700 --> 00:05:33,430
+than one distance across the entire into
+
+140
+00:05:33,430 --> 00:05:35,020
+the entire I think Postgres will keep
+
+141
+00:05:35,020 --> 00:05:37,630
+the tree balanced as it goes through so
+
+142
+00:05:37,630 --> 00:05:39,550
+that just means that it's fast it's it's
+
+143
+00:05:39,550 --> 00:05:41,080
+equally fast to search for anything
+
+144
+00:05:41,080 --> 00:05:45,280
+anyway in it okay so all leaves are the
+
+145
+00:05:45,280 --> 00:05:47,530
+same distance from the root but my
+
+146
+00:05:47,530 --> 00:05:49,750
+example only had two per node but they
+
+147
+00:05:49,750 --> 00:05:52,180
+can be multiple children per node and
+
+148
+00:05:52,180 --> 00:05:55,060
+that's how it helps keep it balanced the
+
+149
+00:05:55,060 --> 00:05:57,190
+B tree is the most common type of index
+
+150
+00:05:57,190 --> 00:05:58,840
+and the default so if you don't specify
+
+151
+00:05:58,840 --> 00:06:01,960
+using this index type then post grace
+
+152
+00:06:01,960 --> 00:06:07,140
+will default to using B tree so the
+
+153
+00:06:07,140 --> 00:06:09,520
+operators that that you can use in a way
+
+154
+00:06:09,520 --> 00:06:11,740
+close that will trigger the use of a B
+
+155
+00:06:11,740 --> 00:06:13,990
+tree is less than less than equal to
+
+156
+00:06:13,990 --> 00:06:16,060
+equal to greater than equal to and
+
+157
+00:06:16,060 --> 00:06:18,820
+greater then so the normal equality and
+
+158
+00:06:18,820 --> 00:06:21,660
+less than greater than tarpor operators
+
+159
+00:06:21,660 --> 00:06:24,160
+and yes they are more we're going to get
+
+160
+00:06:24,160 --> 00:06:28,270
+to other tops the luck and the the tilde
+
+161
+00:06:28,270 --> 00:06:30,490
+in post grace is to use a regular
+
+162
+00:06:30,490 --> 00:06:32,740
+expression who does not know what a
+
+163
+00:06:32,740 --> 00:06:36,550
+regular expression is okay that's good
+
+164
+00:06:36,550 --> 00:06:38,050
+so if you want to use a regular
+
+165
+00:06:38,050 --> 00:06:39,879
+expression as your match you can use too
+
+166
+00:06:39,879 --> 00:06:42,909
+otherwise you can use luck to use the
+
+167
+00:06:42,909 --> 00:06:46,050
+sequel style but it will only use the
+
+168
+00:06:46,050 --> 00:06:48,939
+index where a lacking for a tilde
+
+169
+00:06:48,939 --> 00:06:51,610
+if the pattern on so another it's column
+
+170
+00:06:51,610 --> 00:06:53,800
+luck and whatever's on the right of it
+
+171
+00:06:53,800 --> 00:06:55,749
+is a constant in other words it's a
+
+172
+00:06:55,749 --> 00:06:58,929
+fixed fixed string or it's anchored at
+
+173
+00:06:58,929 --> 00:07:01,330
+the beginning with text so for example
+
+174
+00:07:01,330 --> 00:07:04,629
+column name luck few percent will use
+
+175
+00:07:04,629 --> 00:07:07,449
+the index but column name like percent
+
+176
+00:07:07,449 --> 00:07:10,869
+foo will not use it okay and the reason
+
+177
+00:07:10,869 --> 00:07:13,089
+for that is if you take the first
+
+178
+00:07:13,089 --> 00:07:14,919
+example the three percent it will go
+
+179
+00:07:14,919 --> 00:07:16,779
+down the index look for if go down to
+
+180
+00:07:16,779 --> 00:07:18,669
+look for O go down look for a and then
+
+181
+00:07:18,669 --> 00:07:20,050
+grab everything under there
+
+182
+00:07:20,050 --> 00:07:22,899
+as a result in that but with the first
+
+183
+00:07:22,899 --> 00:07:24,879
+one you say it's going to end in food so
+
+184
+00:07:24,879 --> 00:07:26,139
+where do you start in the tree
+
+185
+00:07:26,139 --> 00:07:28,089
+you'd have to traverse the entire tree
+
+186
+00:07:28,089 --> 00:07:30,429
+to look for every node that ends in foo
+
+187
+00:07:30,429 --> 00:07:33,009
+so that's why you can't use a b-tree for
+
+188
+00:07:33,009 --> 00:07:35,080
+that there is another type of index you
+
+189
+00:07:35,080 --> 00:07:36,729
+can use with an extension that makes
+
+190
+00:07:36,729 --> 00:07:40,779
+that problem go away the case
+
+191
+00:07:40,779 --> 00:07:43,930
+insensitive variant the our Lac and the
+
+192
+00:07:43,930 --> 00:07:47,259
+tilde star well you can use the index
+
+193
+00:07:47,259 --> 00:07:50,619
+but only if the first character of the
+
+194
+00:07:50,619 --> 00:07:54,099
+pattern is a non alphabetic character in
+
+195
+00:07:54,099 --> 00:07:56,439
+other words a number or a punctuation of
+
+196
+00:07:56,439 --> 00:07:59,319
+sorts if it uses a normal character that
+
+197
+00:07:59,319 --> 00:08:01,599
+can that has an upper or lower case then
+
+198
+00:08:01,599 --> 00:08:06,579
+it will not use the index so the b-trees
+
+199
+00:08:06,579 --> 00:08:08,579
+can also use the between and the in
+
+200
+00:08:08,579 --> 00:08:10,899
+operators and that's just because with
+
+201
+00:08:10,899 --> 00:08:12,519
+the between it's essentially the same as
+
+202
+00:08:12,519 --> 00:08:13,719
+a greater than equal to and a less than
+
+203
+00:08:13,719 --> 00:08:16,329
+equal to so it's able to extrapolate
+
+204
+00:08:16,329 --> 00:08:18,369
+from an index and the same thing with an
+
+205
+00:08:18,369 --> 00:08:21,059
+in it's just a whole bunch of equals
+
+206
+00:08:21,059 --> 00:08:24,069
+it's able to use the is null as well as
+
+207
+00:08:24,069 --> 00:08:27,059
+is not null
+
+208
+00:08:27,269 --> 00:08:30,129
+operation operators and with with
+
+209
+00:08:30,129 --> 00:08:33,009
+indexes you can also specify whether you
+
+210
+00:08:33,009 --> 00:08:34,509
+want the nulls at the beginning or at
+
+211
+00:08:34,509 --> 00:08:36,639
+the end of the index so if you know that
+
+212
+00:08:36,639 --> 00:08:38,439
+you're doing a lot of is null checks
+
+213
+00:08:38,439 --> 00:08:40,599
+then you can actually specify at nulls
+
+214
+00:08:40,599 --> 00:08:42,759
+first and then it's it sort of groups
+
+215
+00:08:42,759 --> 00:08:46,000
+them a little bit better and it's the
+
+216
+00:08:46,000 --> 00:08:48,220
+good general purpose index if you need
+
+217
+00:08:48,220 --> 00:08:52,500
+an index it's probably a b-tree
+
+218
+00:08:52,650 --> 00:08:54,910
+the next type of index we're looking at
+
+219
+00:08:54,910 --> 00:08:56,740
+is the gen index and that stands for
+
+220
+00:08:56,740 --> 00:08:59,320
+generalized inverted index don't ask why
+
+221
+00:08:59,320 --> 00:09:02,590
+just accept that the underlying
+
+222
+00:09:02,590 --> 00:09:04,570
+structure of eternia index is somewhat
+
+223
+00:09:04,570 --> 00:09:07,690
+similar to a b-tree and it's good for
+
+224
+00:09:07,690 --> 00:09:10,180
+data that contains multiple values so
+
+225
+00:09:10,180 --> 00:09:12,880
+and so an array it's got multiple values
+
+226
+00:09:12,880 --> 00:09:14,770
+the journey is able to index each
+
+227
+00:09:14,770 --> 00:09:18,700
+individual one the Jason B taps where
+
+228
+00:09:18,700 --> 00:09:20,860
+you've got key value pairs the drink
+
+229
+00:09:20,860 --> 00:09:23,260
+index indexes those keys and values very
+
+230
+00:09:23,260 --> 00:09:25,810
+well because it's able to handle and
+
+231
+00:09:25,810 --> 00:09:28,029
+understand the multiple data types H
+
+232
+00:09:28,029 --> 00:09:30,700
+store which is sort of an antique
+
+233
+00:09:30,700 --> 00:09:33,040
+version of the structure that eventually
+
+234
+00:09:33,040 --> 00:09:36,070
+became Jason B also can do that could
+
+235
+00:09:36,070 --> 00:09:38,920
+has also multiple tabs ts vector is for
+
+236
+00:09:38,920 --> 00:09:41,410
+full-text searching again and then range
+
+237
+00:09:41,410 --> 00:09:42,880
+tabs are not going to go into that one
+
+238
+00:09:42,880 --> 00:09:44,920
+in too much detail but it can also
+
+239
+00:09:44,920 --> 00:09:47,080
+handle multiple values certain index is
+
+240
+00:09:47,080 --> 00:09:50,320
+perfect for that and each in each index
+
+241
+00:09:50,320 --> 00:09:53,440
+within the or each yeah there's an index
+
+242
+00:09:53,440 --> 00:09:55,720
+entry in within the index for each and
+
+243
+00:09:55,720 --> 00:09:57,550
+every possible value that's there so
+
+244
+00:09:57,550 --> 00:09:59,440
+it's essentially taking a b-tree and
+
+245
+00:09:59,440 --> 00:10:03,310
+just making it a lot bigger so it's able
+
+246
+00:10:03,310 --> 00:10:04,930
+to test for the presence of a specific
+
+247
+00:10:04,930 --> 00:10:07,510
+value within within the structure that
+
+248
+00:10:07,510 --> 00:10:09,730
+you're doing Jenny indexes are the ones
+
+249
+00:10:09,730 --> 00:10:12,390
+that are preferred for text searches and
+
+250
+00:10:12,390 --> 00:10:15,160
+one of the more common uses for it is
+
+251
+00:10:15,160 --> 00:10:18,370
+the trigram extension and we use a
+
+252
+00:10:18,370 --> 00:10:20,680
+trigram with a drin then you're able to
+
+253
+00:10:20,680 --> 00:10:24,640
+do text searches within within it within
+
+254
+00:10:24,640 --> 00:10:28,900
+your database so if you have a so if you
+
+255
+00:10:28,900 --> 00:10:30,100
+have a field that means there's a bunch
+
+256
+00:10:30,100 --> 00:10:32,170
+of just descriptions on something you
+
+257
+00:10:32,170 --> 00:10:35,500
+can use the trigram extension and Jenny
+
+258
+00:10:35,500 --> 00:10:38,440
+indexes to build up that the all the
+
+259
+00:10:38,440 --> 00:10:40,690
+possible values within there so using
+
+260
+00:10:40,690 --> 00:10:42,850
+the example the words the trigram
+
+261
+00:10:42,850 --> 00:10:45,730
+extension breaks it up into parts that
+
+262
+00:10:45,730 --> 00:10:47,380
+are no more than three characters long
+
+263
+00:10:47,380 --> 00:10:50,500
+and it paths each word with two spaces
+
+264
+00:10:50,500 --> 00:10:52,480
+at the beginning and one at the end so
+
+265
+00:10:52,480 --> 00:10:54,339
+the first value at index is his space
+
+266
+00:10:54,339 --> 00:10:58,120
+space t in space th then th e then H E
+
+267
+00:10:58,120 --> 00:10:59,920
+space now it's handled the first word
+
+268
+00:10:59,920 --> 00:11:02,440
+so the second word it has it as space
+
+269
+00:11:02,440 --> 00:11:05,260
+based W space W o and so on all the way
+
+270
+00:11:05,260 --> 00:11:05,980
+to
+
+271
+00:11:05,980 --> 00:11:09,940
+so if you search for something that lack
+
+272
+00:11:09,940 --> 00:11:14,080
+percent word percent when it when it
+
+273
+00:11:14,080 --> 00:11:15,760
+runs through the trigram index it breaks
+
+274
+00:11:15,760 --> 00:11:17,830
+that one up again and then comes and
+
+275
+00:11:17,830 --> 00:11:20,800
+matches using the dryn index and it will
+
+276
+00:11:20,800 --> 00:11:22,960
+match the the presence of the words
+
+277
+00:11:22,960 --> 00:11:28,390
+contains word so trinny indexes though
+
+278
+00:11:28,390 --> 00:11:30,040
+because of this are generally a little
+
+279
+00:11:30,040 --> 00:11:31,990
+bit slower to build because their
+
+280
+00:11:31,990 --> 00:11:34,210
+indexing a bit more but they are very
+
+281
+00:11:34,210 --> 00:11:36,790
+fast to use we use indexes with a
+
+282
+00:11:36,790 --> 00:11:39,520
+trigram to match descriptions of medical
+
+283
+00:11:39,520 --> 00:11:41,800
+products and we can search through
+
+284
+00:11:41,800 --> 00:11:43,450
+almost anything and it happens in about
+
+285
+00:11:43,450 --> 00:11:47,440
+20 to 30 milliseconds and that's most of
+
+286
+00:11:47,440 --> 00:11:52,720
+the setec region so Zambian South of
+
+287
+00:11:52,720 --> 00:11:55,300
+that so even all of that it matches it
+
+288
+00:11:55,300 --> 00:11:58,300
+incredibly quickly but because it's
+
+289
+00:11:58,300 --> 00:12:01,090
+indexing more it often takes up a little
+
+290
+00:12:01,090 --> 00:12:02,860
+bit more space on the disk obviously if
+
+291
+00:12:02,860 --> 00:12:04,480
+you're storing each individual possible
+
+292
+00:12:04,480 --> 00:12:06,760
+value within within an array within a
+
+293
+00:12:06,760 --> 00:12:09,430
+Jason B or using trigram where it breaks
+
+294
+00:12:09,430 --> 00:12:11,140
+everything up it does take a little bit
+
+295
+00:12:11,140 --> 00:12:14,410
+more Gini index has support a whole
+
+296
+00:12:14,410 --> 00:12:17,650
+bunch of other operators the first one
+
+297
+00:12:17,650 --> 00:12:20,590
+the list then at is means is contained
+
+298
+00:12:20,590 --> 00:12:23,620
+by the next one means contains then
+
+299
+00:12:23,620 --> 00:12:26,320
+equals is obvious the end and means
+
+300
+00:12:26,320 --> 00:12:28,720
+overlaps and you're not going to go into
+
+301
+00:12:28,720 --> 00:12:29,860
+the rest of them they just are getting
+
+302
+00:12:29,860 --> 00:12:33,580
+complicated but obviously if you have a
+
+303
+00:12:33,580 --> 00:12:35,530
+data type that uses it you will have a
+
+304
+00:12:35,530 --> 00:12:36,880
+specific need to use one of those
+
+305
+00:12:36,880 --> 00:12:40,600
+operators certain contrib modules those
+
+306
+00:12:40,600 --> 00:12:42,670
+are extensions like trigram can add
+
+307
+00:12:42,670 --> 00:12:45,940
+operators certain data types also have
+
+308
+00:12:45,940 --> 00:12:47,830
+varying operators so if you have a text
+
+309
+00:12:47,830 --> 00:12:50,200
+one you might not have the question mark
+
+310
+00:12:50,200 --> 00:12:52,480
+question mark and percent and so on tops
+
+311
+00:12:52,480 --> 00:12:56,680
+and the trigram one adds a couple of
+
+312
+00:12:56,680 --> 00:12:59,410
+extra operators the percent less than
+
+313
+00:12:59,410 --> 00:13:02,050
+percent the if you were at the post just
+
+314
+00:13:02,050 --> 00:13:03,430
+talked you would actually have seen the
+
+315
+00:13:03,430 --> 00:13:07,660
+one that the the brace less then minus
+
+316
+00:13:07,660 --> 00:13:09,970
+writer then it's sometimes called the
+
+317
+00:13:09,970 --> 00:13:11,890
+taffeta operator and there's a good
+
+318
+00:13:11,890 --> 00:13:14,370
+reason for that
+
+319
+00:13:14,400 --> 00:13:17,710
+the next index top the just index that's
+
+320
+00:13:17,710 --> 00:13:19,320
+a generalized search
+
+321
+00:13:19,320 --> 00:13:22,020
+it's not a single type of index where
+
+322
+00:13:22,020 --> 00:13:24,640
+b-tree and gin were basically b-tree
+
+323
+00:13:24,640 --> 00:13:26,860
+indexes under the hood the Geist index
+
+324
+00:13:26,860 --> 00:13:30,580
+is any different type of combination or
+
+325
+00:13:30,580 --> 00:13:33,430
+different strategies for for indexing
+
+326
+00:13:33,430 --> 00:13:36,430
+can be utilized by adjust it's dependent
+
+327
+00:13:36,430 --> 00:13:38,650
+on what tight data type you're indexing
+
+328
+00:13:38,650 --> 00:13:41,770
+and what module and operator class do
+
+329
+00:13:41,770 --> 00:13:46,029
+you spare so far for it and just indexes
+
+330
+00:13:46,029 --> 00:13:48,520
+are the based for values that that
+
+331
+00:13:48,520 --> 00:13:50,710
+overlap in other words where you've got
+
+332
+00:13:50,710 --> 00:13:53,110
+a lot of values that are very similar or
+
+333
+00:13:53,110 --> 00:13:56,830
+the same they can overlap or we'll get
+
+334
+00:13:56,830 --> 00:13:59,380
+to a little bit later for GIS data we
+
+335
+00:13:59,380 --> 00:14:01,270
+you've got rained or areas that overlap
+
+336
+00:14:01,270 --> 00:14:04,930
+each other it can also be used for take
+
+337
+00:14:04,930 --> 00:14:07,150
+searches like with gin and it has a
+
+338
+00:14:07,150 --> 00:14:09,430
+slightly smaller disk size but it has a
+
+339
+00:14:09,430 --> 00:14:11,770
+slower performance and the reason is
+
+340
+00:14:11,770 --> 00:14:15,880
+that just indexes they return more
+
+341
+00:14:15,880 --> 00:14:18,100
+values and then we have to filter them
+
+342
+00:14:18,100 --> 00:14:21,010
+so with gin and with b-tree when you ask
+
+343
+00:14:21,010 --> 00:14:23,110
+an index for a value you get the exact
+
+344
+00:14:23,110 --> 00:14:25,930
+answer back with just you will get back
+
+345
+00:14:25,930 --> 00:14:28,930
+all your results plus a few extra rows
+
+346
+00:14:28,930 --> 00:14:32,170
+and then the query planner has to add an
+
+347
+00:14:32,170 --> 00:14:34,180
+extra layer in there to filter out those
+
+348
+00:14:34,180 --> 00:14:36,880
+extra rows so you don't notice it from
+
+349
+00:14:36,880 --> 00:14:38,410
+you from the perspective of the results
+
+350
+00:14:38,410 --> 00:14:40,300
+you always get the correct results back
+
+351
+00:14:40,300 --> 00:14:42,850
+the difference is that internally
+
+352
+00:14:42,850 --> 00:14:45,760
+because the just index returns more
+
+353
+00:14:45,760 --> 00:14:47,170
+because it's actually searching a little
+
+354
+00:14:47,170 --> 00:14:49,660
+bit it's searches over a smaller space
+
+355
+00:14:49,660 --> 00:14:51,640
+it has a lot of false positives that
+
+356
+00:14:51,640 --> 00:14:54,490
+have to be removed but it is based for
+
+357
+00:14:54,490 --> 00:14:58,350
+the full geometry or for GIS data
+
+358
+00:14:58,350 --> 00:15:01,990
+mention that one and again we've got
+
+359
+00:15:01,990 --> 00:15:03,880
+even more operators to choose from
+
+360
+00:15:03,880 --> 00:15:06,330
+not even gonna mention half of them and
+
+361
+00:15:06,330 --> 00:15:09,010
+again they vary based on the operator
+
+362
+00:15:09,010 --> 00:15:12,220
+class of the index the data type as well
+
+363
+00:15:12,220 --> 00:15:14,410
+as contrib modules depending what you
+
+364
+00:15:14,410 --> 00:15:17,500
+indexing hiding which module you using
+
+365
+00:15:17,500 --> 00:15:19,900
+for for accessing the data those
+
+366
+00:15:19,900 --> 00:15:23,190
+operators all change
+
+367
+00:15:25,450 --> 00:15:29,020
+the next type of index is the space
+
+368
+00:15:29,020 --> 00:15:31,930
+partition just index and that's the
+
+369
+00:15:31,930 --> 00:15:33,580
+right from research from Purdue
+
+370
+00:15:33,580 --> 00:15:36,790
+University and essentially what it is is
+
+371
+00:15:36,790 --> 00:15:39,820
+a textual entire data set and petitions
+
+372
+00:15:39,820 --> 00:15:44,650
+it into chunks and then essentially
+
+373
+00:15:44,650 --> 00:15:47,950
+indexes it below that it's not an equal
+
+374
+00:15:47,950 --> 00:15:49,630
+balance tree like a bee tree or journal
+
+375
+00:15:49,630 --> 00:15:52,480
+index it's quadtrees KD trees radix
+
+376
+00:15:52,480 --> 00:15:54,460
+trees whatever is appropriate for that
+
+377
+00:15:54,460 --> 00:15:58,420
+certain incredibly unbalanced index and
+
+378
+00:15:58,420 --> 00:16:00,880
+it's specifically good for large data
+
+379
+00:16:00,880 --> 00:16:03,330
+sets that have a natural clustering so
+
+380
+00:16:03,330 --> 00:16:05,830
+telephone numbers for instance we have a
+
+381
+00:16:05,830 --> 00:16:07,390
+lot of telephone numbers that are all oh
+
+382
+00:16:07,390 --> 00:16:11,050
+one one or oh one two or 2 1 or 0 8 2
+
+383
+00:16:11,050 --> 00:16:13,600
+yet we don't have a lot of them that are
+
+384
+00:16:13,600 --> 00:16:16,540
+in the Oh 1 8 or 1 9 I mean we even have
+
+385
+00:16:16,540 --> 00:16:19,840
+those so we have this this means
+
+386
+00:16:19,840 --> 00:16:22,030
+clustering at one point and then if you
+
+387
+00:16:22,030 --> 00:16:23,470
+have a look at say oh one to number
+
+388
+00:16:23,470 --> 00:16:25,810
+you'll have a clustering again at 3:42
+
+389
+00:16:25,810 --> 00:16:28,600
+you'll have a clustering at 664 that
+
+390
+00:16:28,600 --> 00:16:31,600
+sort of thing we each regional area has
+
+391
+00:16:31,600 --> 00:16:33,730
+had a lot of clustering of and certain
+
+392
+00:16:33,730 --> 00:16:36,550
+ranges and RP addresses on another one
+
+393
+00:16:36,550 --> 00:16:39,130
+we end up clustering around each octet
+
+394
+00:16:39,130 --> 00:16:42,130
+where certain updates like the 192.168
+
+395
+00:16:42,130 --> 00:16:44,740
+that occurs a lot or in south africa a
+
+396
+00:16:44,740 --> 00:16:46,600
+lot of our RP start with either one or
+
+397
+00:16:46,600 --> 00:16:47,890
+five or worth forty one
+
+398
+00:16:47,890 --> 00:16:50,620
+so especially partitioned a space
+
+399
+00:16:50,620 --> 00:16:52,870
+petitioned just index is based for that
+
+400
+00:16:52,870 --> 00:16:54,760
+sort of data that has clustering and
+
+401
+00:16:54,760 --> 00:16:57,190
+that's why it's not a balanced tree so
+
+402
+00:16:57,190 --> 00:16:59,500
+you start off with let's take an IP
+
+403
+00:16:59,500 --> 00:17:01,780
+address for t1 and then it will
+
+404
+00:17:01,780 --> 00:17:03,850
+essentially go to that node and then dot
+
+405
+00:17:03,850 --> 00:17:09,460
+one seven 8.15 to dot and so on and even
+
+406
+00:17:09,460 --> 00:17:12,310
+more weird looking operators every time
+
+407
+00:17:12,310 --> 00:17:13,660
+we seem to hit another one it seems to
+
+408
+00:17:13,660 --> 00:17:15,760
+be even more operators again I'm not
+
+409
+00:17:15,760 --> 00:17:17,680
+even going to attempt to explain half of
+
+410
+00:17:17,680 --> 00:17:19,420
+them I didn't even know when we start
+
+411
+00:17:19,420 --> 00:17:20,710
+hitting the till the ones I didn't even
+
+412
+00:17:20,710 --> 00:17:22,450
+know what they're for because some of
+
+413
+00:17:22,450 --> 00:17:24,430
+them offers very specific data types and
+
+414
+00:17:24,430 --> 00:17:26,770
+that but again if you're using a space
+
+415
+00:17:26,770 --> 00:17:29,650
+partition index you go look it up on the
+
+416
+00:17:29,650 --> 00:17:31,210
+reference material it'll tell you
+
+417
+00:17:31,210 --> 00:17:33,370
+exactly when to use which ones for what
+
+418
+00:17:33,370 --> 00:17:35,350
+for what data tar for everything but
+
+419
+00:17:35,350 --> 00:17:37,780
+those are all applicable to space
+
+420
+00:17:37,780 --> 00:17:40,410
+partition index
+
+421
+00:17:41,180 --> 00:17:44,190
+all right so the brain index is a block
+
+422
+00:17:44,190 --> 00:17:45,540
+range index and this is actually very
+
+423
+00:17:45,540 --> 00:17:50,010
+nice index if your data is ordered and
+
+424
+00:17:50,010 --> 00:17:53,010
+the reason is what it basically does is
+
+425
+00:17:53,010 --> 00:17:55,950
+it takes blocks of data works out in
+
+426
+00:17:55,950 --> 00:17:58,230
+simplistic terms what the min and max
+
+427
+00:17:58,230 --> 00:18:01,410
+range is within that within that block
+
+428
+00:18:01,410 --> 00:18:05,790
+of pages and only cares about what that
+
+429
+00:18:05,790 --> 00:18:08,100
+min and max is so instead of storing the
+
+430
+00:18:08,100 --> 00:18:11,130
+value for a million rows you must all
+
+431
+00:18:11,130 --> 00:18:14,580
+the men in max 14,000 so if I'm looking
+
+432
+00:18:14,580 --> 00:18:18,890
+for a let's just simplistically say
+
+433
+00:18:18,890 --> 00:18:21,000
+indexed a whole bunch of integers and
+
+434
+00:18:21,000 --> 00:18:23,130
+I'm looking for anything that's 50,000
+
+435
+00:18:23,130 --> 00:18:25,560
+it wouldn't have to search everything to
+
+436
+00:18:25,560 --> 00:18:28,170
+find it it would say okay well it's all
+
+437
+00:18:28,170 --> 00:18:30,810
+the values that are possibly 50,000 are
+
+438
+00:18:30,810 --> 00:18:33,570
+in these blocks and then the database
+
+439
+00:18:33,570 --> 00:18:35,130
+will going to fetch that range of blocks
+
+440
+00:18:35,130 --> 00:18:39,690
+and then filter it out from there it
+
+441
+00:18:39,690 --> 00:18:42,540
+only works for data that's like large
+
+442
+00:18:42,540 --> 00:18:44,940
+data sets that are ordered so if your
+
+443
+00:18:44,940 --> 00:18:48,090
+data is not ordered it will not work so
+
+444
+00:18:48,090 --> 00:18:49,740
+for instance a sales table where your
+
+445
+00:18:49,740 --> 00:18:51,240
+job your sales come in and they're
+
+446
+00:18:51,240 --> 00:18:56,160
+coming in date order or okay that's
+
+447
+00:18:56,160 --> 00:18:58,410
+probably the best example right now so
+
+448
+00:18:58,410 --> 00:19:00,480
+anything that's in perfect order so you
+
+449
+00:19:00,480 --> 00:19:03,240
+always know that the order if you had to
+
+450
+00:19:03,240 --> 00:19:06,090
+sort the table and the native storage of
+
+451
+00:19:06,090 --> 00:19:07,620
+that data would be in the correct order
+
+452
+00:19:07,620 --> 00:19:11,430
+then you're fine you can use it I've
+
+453
+00:19:11,430 --> 00:19:14,130
+been to the min max if your data is not
+
+454
+00:19:14,130 --> 00:19:17,160
+ordered though then essentially every
+
+455
+00:19:17,160 --> 00:19:19,890
+single one of these blocks these ranges
+
+456
+00:19:19,890 --> 00:19:22,770
+of rows will have a min and max like
+
+457
+00:19:22,770 --> 00:19:24,420
+that so then as you've seen cheap you
+
+458
+00:19:24,420 --> 00:19:26,280
+search for 50,000 is going to say it's
+
+459
+00:19:26,280 --> 00:19:30,780
+everywhere because it wouldn't know new
+
+460
+00:19:30,780 --> 00:19:33,660
+table pages are not always up don't
+
+461
+00:19:33,660 --> 00:19:35,790
+always update the range info so you
+
+462
+00:19:35,790 --> 00:19:37,740
+either need to if you're doing a lot of
+
+463
+00:19:37,740 --> 00:19:40,320
+inserts either need to call the Brin
+
+464
+00:19:40,320 --> 00:19:42,780
+samaras range function then runs through
+
+465
+00:19:42,780 --> 00:19:44,790
+and updates the index or you can wait
+
+466
+00:19:44,790 --> 00:19:46,620
+for a vacuum or an auto vacuum to kick
+
+467
+00:19:46,620 --> 00:19:48,630
+off and then it will run it or you can
+
+468
+00:19:48,630 --> 00:19:50,370
+set the auto summarize parameter there's
+
+469
+00:19:50,370 --> 00:19:51,870
+a slight performance implication to
+
+470
+00:19:51,870 --> 00:19:52,380
+running
+
+471
+00:19:52,380 --> 00:19:55,050
+murres ation everytime but it does help
+
+472
+00:19:55,050 --> 00:19:58,890
+with the brain index then we back to
+
+473
+00:19:58,890 --> 00:20:00,960
+simple operators just the normal ones
+
+474
+00:20:00,960 --> 00:20:02,430
+because in this case if you're looking
+
+475
+00:20:02,430 --> 00:20:04,410
+for a range the database is storing a
+
+476
+00:20:04,410 --> 00:20:06,810
+range if for the index if you're looking
+
+477
+00:20:06,810 --> 00:20:09,990
+for a range it's possible and then
+
+478
+00:20:09,990 --> 00:20:11,310
+there's a couple of other data types
+
+479
+00:20:11,310 --> 00:20:12,900
+that add a few more like there are net
+
+480
+00:20:12,900 --> 00:20:15,150
+for the RP addresses it as a couple more
+
+481
+00:20:15,150 --> 00:20:17,960
+and again I'm going to reiterate this
+
+482
+00:20:17,960 --> 00:20:20,310
+absolutely terrible performance if the
+
+483
+00:20:20,310 --> 00:20:22,050
+data is not ordered in fact you probably
+
+484
+00:20:22,050 --> 00:20:24,000
+found that the query optimizer will just
+
+485
+00:20:24,000 --> 00:20:26,250
+simply ignore the indexes existence if
+
+486
+00:20:26,250 --> 00:20:27,870
+it thinks that it's indexing stuff
+
+487
+00:20:27,870 --> 00:20:32,970
+across a to broader range then the hash
+
+488
+00:20:32,970 --> 00:20:34,530
+index and this is the one that I said be
+
+489
+00:20:34,530 --> 00:20:35,910
+careful with for anything before
+
+490
+00:20:35,910 --> 00:20:38,400
+Postgres ten instead of storing the
+
+491
+00:20:38,400 --> 00:20:40,770
+value itself within the index it stores
+
+492
+00:20:40,770 --> 00:20:43,410
+a hash of the index so it's very similar
+
+493
+00:20:43,410 --> 00:20:47,100
+to a b-tree but it can sometimes be
+
+494
+00:20:47,100 --> 00:20:48,750
+faster than a b-tree especially on
+
+495
+00:20:48,750 --> 00:20:50,520
+slightly larger data sets because it's
+
+496
+00:20:50,520 --> 00:20:52,860
+optimized just to a hash instead of
+
+497
+00:20:52,860 --> 00:20:56,400
+storing different data types but because
+
+498
+00:20:56,400 --> 00:20:58,650
+of that it can only handle inequality
+
+499
+00:20:58,650 --> 00:21:00,540
+operator so you cannot use less than
+
+500
+00:21:00,540 --> 00:21:02,640
+greater than or anything else the only
+
+501
+00:21:02,640 --> 00:21:05,390
+option you've got is the equals operator
+
+502
+00:21:05,390 --> 00:21:10,200
+and that's important do not use it
+
+503
+00:21:10,200 --> 00:21:11,940
+before Postgres 10 if you're using
+
+504
+00:21:11,940 --> 00:21:16,950
+Postgres 10 or using Postgres 11 release
+
+505
+00:21:16,950 --> 00:21:19,320
+candidate or whatever and soon to
+
+506
+00:21:19,320 --> 00:21:21,840
+upgrade feel free to use it but compare
+
+507
+00:21:21,840 --> 00:21:25,500
+compare b3 and hash you often find that
+
+508
+00:21:25,500 --> 00:21:27,300
+you don't get a major performance boost
+
+509
+00:21:27,300 --> 00:21:29,460
+out of the hash whereas b-tree will just
+
+510
+00:21:29,460 --> 00:21:32,520
+work fine okay so this makes the
+
+511
+00:21:32,520 --> 00:21:34,590
+question which of these indexes do we
+
+512
+00:21:34,590 --> 00:21:36,360
+use I mean we've had a whole lot of them
+
+513
+00:21:36,360 --> 00:21:38,820
+and you think I can well b-tree it was a
+
+514
+00:21:38,820 --> 00:21:42,420
+drin or what we use it for so bee tree
+
+515
+00:21:42,420 --> 00:21:44,540
+works for most situations and in fact
+
+516
+00:21:44,540 --> 00:21:48,150
+probably 99% EP indexes will be an issue
+
+517
+00:21:48,150 --> 00:21:52,560
+in doing GIS data 99% EP indexes will be
+
+518
+00:21:52,560 --> 00:21:55,560
+b-tree if you're wanting to index arrays
+
+519
+00:21:55,560 --> 00:21:58,590
+or Jason B or use the PG trigram
+
+520
+00:21:58,590 --> 00:22:01,320
+extension consider using the the gen
+
+521
+00:22:01,320 --> 00:22:04,980
+index it works the best for those if
+
+522
+00:22:04,980 --> 00:22:06,330
+you're using GIS or job
+
+523
+00:22:06,330 --> 00:22:09,149
+three data then use the just index tap
+
+524
+00:22:09,149 --> 00:22:11,490
+you can also use trigram there the
+
+525
+00:22:11,490 --> 00:22:12,990
+general preference is towards the
+
+526
+00:22:12,990 --> 00:22:16,529
+journal index but large datasets have
+
+527
+00:22:16,529 --> 00:22:19,440
+ordered and clustered data then spaced
+
+528
+00:22:19,440 --> 00:22:22,380
+petitions just works best in that
+
+529
+00:22:22,380 --> 00:22:26,399
+scenario burn index for large ordered
+
+530
+00:22:26,399 --> 00:22:29,490
+datasets where the data is in perfect
+
+531
+00:22:29,490 --> 00:22:31,890
+order within the database or reasonably
+
+532
+00:22:31,890 --> 00:22:34,019
+perfect order and the database is able
+
+533
+00:22:34,019 --> 00:22:35,669
+to define min and Max ranges for each
+
+534
+00:22:35,669 --> 00:22:38,970
+block just a trick on that one if you
+
+535
+00:22:38,970 --> 00:22:41,370
+want to get your data ordered you can
+
+536
+00:22:41,370 --> 00:22:44,250
+create a b-tree index on it and then
+
+537
+00:22:44,250 --> 00:22:47,220
+plaster use the cluster command it won't
+
+538
+00:22:47,220 --> 00:22:49,260
+lock the entire table but it's
+
+539
+00:22:49,260 --> 00:22:50,610
+essentially the same as doing a full
+
+540
+00:22:50,610 --> 00:22:53,580
+vacuum but in this in the same time it's
+
+541
+00:22:53,580 --> 00:22:55,080
+going to make sure that the data is in
+
+542
+00:22:55,080 --> 00:22:56,809
+perfect order when it's written to disk
+
+543
+00:22:56,809 --> 00:22:59,850
+it won't keep the order obviously
+
+544
+00:22:59,850 --> 00:23:02,789
+because when you update a row some value
+
+545
+00:23:02,789 --> 00:23:04,620
+somewhere gets marked as available for
+
+546
+00:23:04,620 --> 00:23:06,929
+reuse so if you want to keep your data
+
+547
+00:23:06,929 --> 00:23:09,120
+in order you either never update or
+
+548
+00:23:09,120 --> 00:23:11,100
+delete or you just cluster and you
+
+549
+00:23:11,100 --> 00:23:14,190
+handle the lock and then the hash index
+
+550
+00:23:14,190 --> 00:23:15,750
+when you only care about an equality
+
+551
+00:23:15,750 --> 00:23:17,250
+operator if you only care about an
+
+552
+00:23:17,250 --> 00:23:19,590
+equals in your way close and you're not
+
+553
+00:23:19,590 --> 00:23:21,330
+worried about ranges then a hash works
+
+554
+00:23:21,330 --> 00:23:25,590
+fun okay so let's have a look at how we
+
+555
+00:23:25,590 --> 00:23:28,289
+utilize indexes and winds when certain
+
+556
+00:23:28,289 --> 00:23:30,269
+indexes will get used to the won't get
+
+557
+00:23:30,269 --> 00:23:32,880
+used and so on so simplistic case a
+
+558
+00:23:32,880 --> 00:23:35,580
+single column index we say create index
+
+559
+00:23:35,580 --> 00:23:38,700
+it's name on table column one that's
+
+560
+00:23:38,700 --> 00:23:41,549
+equivalent to the next one create index
+
+561
+00:23:41,549 --> 00:23:44,279
+name on table using b-tree so if you
+
+562
+00:23:44,279 --> 00:23:46,130
+don't say using b3 the database will
+
+563
+00:23:46,130 --> 00:23:49,529
+handle that as a default the alternative
+
+564
+00:23:49,529 --> 00:23:51,419
+for instances you could say using hash
+
+565
+00:23:51,419 --> 00:23:55,590
+or using gin or using just and to use
+
+566
+00:23:55,590 --> 00:23:57,809
+that index select star from table where
+
+567
+00:23:57,809 --> 00:24:00,000
+Col 1 equals a that's an easy one that's
+
+568
+00:24:00,000 --> 00:24:03,779
+sort of databases 101 but that's fun a
+
+569
+00:24:03,779 --> 00:24:06,299
+multi column index or a compound index
+
+570
+00:24:06,299 --> 00:24:08,549
+or composite index or whichever term you
+
+571
+00:24:08,549 --> 00:24:11,940
+want to use for it you say create index
+
+572
+00:24:11,940 --> 00:24:15,059
+name on table call one chemical two and
+
+573
+00:24:15,059 --> 00:24:17,340
+internally the database simplistically
+
+574
+00:24:17,340 --> 00:24:20,010
+concatenates the values together so
+
+575
+00:24:20,010 --> 00:24:21,990
+internally it's only indexing one value
+
+576
+00:24:21,990 --> 00:24:24,230
+that sourced from multiple columns and
+
+577
+00:24:24,230 --> 00:24:26,910
+to use that you can say select star from
+
+578
+00:24:26,910 --> 00:24:29,160
+table where column one equals a and
+
+579
+00:24:29,160 --> 00:24:31,679
+column two equals B then it will again
+
+580
+00:24:31,679 --> 00:24:33,660
+simplistically say I'm gonna go look in
+
+581
+00:24:33,660 --> 00:24:35,970
+the index for a B it's got a little bit
+
+582
+00:24:35,970 --> 00:24:37,380
+more intelligence this that it doesn't
+
+583
+00:24:37,380 --> 00:24:39,000
+look for column one with a B and column
+
+584
+00:24:39,000 --> 00:24:43,220
+two empty but simplistically speaking
+
+585
+00:24:43,220 --> 00:24:46,020
+the thing with a multi column index is
+
+586
+00:24:46,020 --> 00:24:47,820
+you can still use it even if you're not
+
+587
+00:24:47,820 --> 00:24:50,340
+using all of the values that you indexed
+
+588
+00:24:50,340 --> 00:24:53,640
+so you can say select from table where
+
+589
+00:24:53,640 --> 00:24:55,080
+column one equals a and it will still
+
+590
+00:24:55,080 --> 00:24:57,809
+use this index because because the
+
+591
+00:24:57,809 --> 00:25:00,360
+values are concatenated it's able to
+
+592
+00:25:00,360 --> 00:25:02,010
+search through so it's similar to doing
+
+593
+00:25:02,010 --> 00:25:05,640
+a lakh a percent it's somewhat
+
+594
+00:25:05,640 --> 00:25:07,230
+equivalent to that again I'm
+
+595
+00:25:07,230 --> 00:25:11,460
+oversimplifying here but if you have a
+
+596
+00:25:11,460 --> 00:25:14,100
+multi column index you always have to
+
+597
+00:25:14,100 --> 00:25:17,280
+specify them in order so in this case
+
+598
+00:25:17,280 --> 00:25:19,799
+the weight Clause is only using column
+
+599
+00:25:19,799 --> 00:25:21,990
+two it's not using the first one that we
+
+600
+00:25:21,990 --> 00:25:23,580
+specified when we created the index of
+
+601
+00:25:23,580 --> 00:25:26,070
+column one so in this case it will not
+
+602
+00:25:26,070 --> 00:25:28,740
+use the index you can have 20 columns
+
+603
+00:25:28,740 --> 00:25:32,610
+they okay if you specify the first 15 it
+
+604
+00:25:32,610 --> 00:25:34,860
+will use the index specify the first one
+
+605
+00:25:34,860 --> 00:25:37,290
+it'll still use the index and if you
+
+606
+00:25:37,290 --> 00:25:39,299
+specify the first one and the 20th one
+
+607
+00:25:39,299 --> 00:25:42,809
+it will ignore the 20th one when it uses
+
+608
+00:25:42,809 --> 00:25:44,370
+the index will only use the first one
+
+609
+00:25:44,370 --> 00:25:46,980
+so with the multi column index always
+
+610
+00:25:46,980 --> 00:25:49,410
+make sure you specified or you specify
+
+611
+00:25:49,410 --> 00:25:51,390
+the first column in your way clause that
+
+612
+00:25:51,390 --> 00:25:54,200
+was specified when you created the index
+
+613
+00:25:54,200 --> 00:25:56,730
+multi-column indexes are only supported
+
+614
+00:25:56,730 --> 00:25:59,549
+by b-tree June just and bring in big
+
+615
+00:25:59,549 --> 00:26:01,980
+stuffs you can't use it for hash or
+
+616
+00:26:01,980 --> 00:26:04,320
+space partitions an index that just
+
+617
+00:26:04,320 --> 00:26:08,340
+indexes and you can have up to 32 fields
+
+618
+00:26:08,340 --> 00:26:10,290
+in a multi column index or the that
+
+619
+00:26:10,290 --> 00:26:12,000
+point it starts getting a bit large to
+
+620
+00:26:12,000 --> 00:26:16,200
+actually run the index so the next thing
+
+621
+00:26:16,200 --> 00:26:17,910
+we can look at is a partial index and
+
+622
+00:26:17,910 --> 00:26:19,770
+that's where when we create the index we
+
+623
+00:26:19,770 --> 00:26:21,929
+give it away clause so in this case it
+
+624
+00:26:21,929 --> 00:26:24,600
+will create an index of column ones
+
+625
+00:26:24,600 --> 00:26:28,559
+values but only in the case where the
+
+626
+00:26:28,559 --> 00:26:30,960
+rows column two value is greater than
+
+627
+00:26:30,960 --> 00:26:33,750
+100 okay and we there comes in very
+
+628
+00:26:33,750 --> 00:26:36,180
+handy is when you use a query like that
+
+629
+00:26:36,180 --> 00:26:37,710
+where you say select from table where
+
+630
+00:26:37,710 --> 00:26:40,290
+column 2 is greater than 100 so then the
+
+631
+00:26:40,290 --> 00:26:41,910
+awkward optimizer says but these way
+
+632
+00:26:41,910 --> 00:26:43,950
+clauses match I can use that index
+
+633
+00:26:43,950 --> 00:26:45,840
+straight out of the box and because I'm
+
+634
+00:26:45,840 --> 00:26:47,880
+saying select star it returns that
+
+635
+00:26:47,880 --> 00:26:52,290
+entire index and utilizes it you can use
+
+636
+00:26:52,290 --> 00:26:54,270
+expressions in your when you create the
+
+637
+00:26:54,270 --> 00:26:55,980
+thing so instead of just saying create
+
+638
+00:26:55,980 --> 00:26:58,830
+index on table column 1 you can say
+
+639
+00:26:58,830 --> 00:27:02,160
+create index on table lower column 1 so
+
+640
+00:27:02,160 --> 00:27:03,840
+the lower case value for all of them and
+
+641
+00:27:03,840 --> 00:27:06,090
+then if you use the same thing in the
+
+642
+00:27:06,090 --> 00:27:08,520
+way Clause it will match that so if you
+
+643
+00:27:08,520 --> 00:27:10,170
+just say column 1 equals value on the
+
+644
+00:27:10,170 --> 00:27:12,210
+normal index it will use it in this case
+
+645
+00:27:12,210 --> 00:27:15,060
+the lower column 1 it will utilize that
+
+646
+00:27:15,060 --> 00:27:17,760
+index and you can even do it with string
+
+647
+00:27:17,760 --> 00:27:20,820
+concatenation so first name concatenate
+
+648
+00:27:20,820 --> 00:27:23,040
+space concatenate last name and use that
+
+649
+00:27:23,040 --> 00:27:25,410
+as your your index and your where clause
+
+650
+00:27:25,410 --> 00:27:27,630
+it won't actually match that and utilize
+
+651
+00:27:27,630 --> 00:27:32,490
+that index so if you do that you can use
+
+652
+00:27:32,490 --> 00:27:35,250
+any built-in or user-defined function
+
+653
+00:27:35,250 --> 00:27:38,340
+you can do arithmetic expressions string
+
+654
+00:27:38,340 --> 00:27:40,380
+concatenation but the important thing to
+
+655
+00:27:40,380 --> 00:27:42,660
+note if you use functions they must be
+
+656
+00:27:42,660 --> 00:27:45,960
+immutable now functions can be stable
+
+657
+00:27:45,960 --> 00:27:48,360
+immutable and volatile so something that
+
+658
+00:27:48,360 --> 00:27:50,580
+is volatile means that every single time
+
+659
+00:27:50,580 --> 00:27:51,990
+you run it it'll give you a different
+
+660
+00:27:51,990 --> 00:27:54,930
+answer okay so obviously you can't use
+
+661
+00:27:54,930 --> 00:27:57,510
+that for an index because if I run it
+
+662
+00:27:57,510 --> 00:27:59,460
+twice within the same query I'm gonna
+
+663
+00:27:59,460 --> 00:28:01,200
+get a different answer something that's
+
+664
+00:28:01,200 --> 00:28:03,780
+stable I've got to remember this one
+
+665
+00:28:03,780 --> 00:28:05,850
+carefully something that stable will
+
+666
+00:28:05,850 --> 00:28:08,040
+return the same result within the same
+
+667
+00:28:08,040 --> 00:28:09,900
+query or same transaction I think and
+
+668
+00:28:09,900 --> 00:28:12,510
+then immutable will always return the
+
+669
+00:28:12,510 --> 00:28:14,550
+exact same answer no matter what so if
+
+670
+00:28:14,550 --> 00:28:16,950
+you have an add function that takes two
+
+671
+00:28:16,950 --> 00:28:19,320
+values one and two you know that the
+
+672
+00:28:19,320 --> 00:28:20,730
+answers always going to be three that's
+
+673
+00:28:20,730 --> 00:28:22,860
+immutable and something like the
+
+674
+00:28:22,860 --> 00:28:24,720
+timestamp or now function is stable
+
+675
+00:28:24,720 --> 00:28:26,400
+because it doesn't change within the
+
+676
+00:28:26,400 --> 00:28:27,810
+same run you can use it multiple times
+
+677
+00:28:27,810 --> 00:28:30,480
+in one query and it returns that same
+
+678
+00:28:30,480 --> 00:28:32,700
+value every time but on the next query
+
+679
+00:28:32,700 --> 00:28:34,530
+it will give you a different answer so
+
+680
+00:28:34,530 --> 00:28:36,240
+for an index it has to be immutable
+
+681
+00:28:36,240 --> 00:28:37,740
+because when you build the index and
+
+682
+00:28:37,740 --> 00:28:39,840
+when you use it it has to know that the
+
+683
+00:28:39,840 --> 00:28:41,250
+values would be same so in other words
+
+684
+00:28:41,250 --> 00:28:44,870
+it's effectively a constant
+
+685
+00:28:45,050 --> 00:28:47,390
+okay so if we take just go back to the
+
+686
+00:28:47,390 --> 00:28:50,060
+the simple index we can order it applies
+
+687
+00:28:50,060 --> 00:28:51,830
+to multi column you can do a unique
+
+688
+00:28:51,830 --> 00:28:54,170
+index so you can say create unique index
+
+689
+00:28:54,170 --> 00:28:56,630
+and not only will that build an index it
+
+690
+00:28:56,630 --> 00:28:59,480
+will also enforce uniqueness so if you
+
+691
+00:28:59,480 --> 00:29:01,820
+try and insert another row another row
+
+692
+00:29:01,820 --> 00:29:04,160
+in the table with a column one value
+
+693
+00:29:04,160 --> 00:29:06,080
+that already exists in the index this
+
+694
+00:29:06,080 --> 00:29:07,940
+index will kick it out it will say
+
+695
+00:29:07,940 --> 00:29:09,530
+you're violating the unique constraint
+
+696
+00:29:09,530 --> 00:29:12,590
+you can't do it and only b-trees can be
+
+697
+00:29:12,590 --> 00:29:16,400
+declared as unique indexes can be built
+
+698
+00:29:16,400 --> 00:29:19,040
+concurrently when you build a normal
+
+699
+00:29:19,040 --> 00:29:21,650
+index it will lock the table for the
+
+700
+00:29:21,650 --> 00:29:24,110
+duration of the index build but you can
+
+701
+00:29:24,110 --> 00:29:26,270
+build it concurrently and in that case
+
+702
+00:29:26,270 --> 00:29:28,100
+it doesn't take out a rat lock against
+
+703
+00:29:28,100 --> 00:29:31,460
+the table it creates an index marks it
+
+704
+00:29:31,460 --> 00:29:33,530
+is invalid and then starts building the
+
+705
+00:29:33,530 --> 00:29:35,690
+index in the background when it's done
+
+706
+00:29:35,690 --> 00:29:38,240
+it will go back and handle any changes
+
+707
+00:29:38,240 --> 00:29:39,830
+that have occurred since it started that
+
+708
+00:29:39,830 --> 00:29:42,620
+index once it's done then it flips the
+
+709
+00:29:42,620 --> 00:29:44,570
+index to mark it as valid and then the
+
+710
+00:29:44,570 --> 00:29:47,930
+query optimizer will will be able to use
+
+711
+00:29:47,930 --> 00:29:49,820
+it it query optimizer query planner
+
+712
+00:29:49,820 --> 00:29:53,480
+won't use a invalid index it often takes
+
+713
+00:29:53,480 --> 00:29:54,620
+a little bit longer because it's got to
+
+714
+00:29:54,620 --> 00:29:55,910
+run through the data and they've got to
+
+715
+00:29:55,910 --> 00:29:56,960
+run through it again and there's
+
+716
+00:29:56,960 --> 00:29:58,880
+contention there's other locks that are
+
+717
+00:29:58,880 --> 00:30:01,040
+happening versus when you just build an
+
+718
+00:30:01,040 --> 00:30:02,840
+index normally it's got an exclusive
+
+719
+00:30:02,840 --> 00:30:04,100
+lock on the whole table and can just
+
+720
+00:30:04,100 --> 00:30:07,430
+read everything just be aware that if
+
+721
+00:30:07,430 --> 00:30:09,740
+you're using versions of post grace less
+
+722
+00:30:09,740 --> 00:30:10,550
+than that
+
+723
+00:30:10,550 --> 00:30:12,950
+I'm not going to list them all if you're
+
+724
+00:30:12,950 --> 00:30:14,600
+using anything in that major block and
+
+725
+00:30:14,600 --> 00:30:16,850
+you're using that just be aware that
+
+726
+00:30:16,850 --> 00:30:19,810
+there is a possible build corruption on
+
+727
+00:30:19,810 --> 00:30:23,030
+when you're using concurrent indexes the
+
+728
+00:30:23,030 --> 00:30:25,490
+last I checked there wasn't any known
+
+729
+00:30:25,490 --> 00:30:27,590
+instances of it but it doesn't mean that
+
+730
+00:30:27,590 --> 00:30:31,910
+it won't happen all right so if we have
+
+731
+00:30:31,910 --> 00:30:33,830
+a look at constraints that become
+
+732
+00:30:33,830 --> 00:30:35,450
+indexes the most obvious one is a
+
+733
+00:30:35,450 --> 00:30:37,400
+primary key if you declare a primary key
+
+734
+00:30:37,400 --> 00:30:39,980
+on a table it will implicitly create an
+
+735
+00:30:39,980 --> 00:30:42,320
+index in the background for you all
+
+736
+00:30:42,320 --> 00:30:43,640
+right so if you do a look-up on the
+
+737
+00:30:43,640 --> 00:30:46,180
+primary key there's an index de packet
+
+738
+00:30:46,180 --> 00:30:48,290
+exclusion constraints that's a
+
+739
+00:30:48,290 --> 00:30:50,780
+discussion for another entire talk
+
+740
+00:30:50,780 --> 00:30:53,000
+actually there was a talk on constraints
+
+741
+00:30:53,000 --> 00:30:56,600
+yep and that was actually handled a so
+
+742
+00:30:56,600 --> 00:30:58,190
+if you do alter table add constraint
+
+743
+00:30:58,190 --> 00:30:58,880
+exclude
+
+744
+00:30:58,880 --> 00:31:00,830
+using it will also build an index in
+
+745
+00:31:00,830 --> 00:31:03,170
+that case you actually specify the top
+
+746
+00:31:03,170 --> 00:31:04,100
+sometimes you actually want to use
+
+747
+00:31:04,100 --> 00:31:05,930
+adjust or adjourn as building that
+
+748
+00:31:05,930 --> 00:31:07,910
+constraint because using ranges most
+
+749
+00:31:07,910 --> 00:31:10,250
+often in that case and then unique
+
+750
+00:31:10,250 --> 00:31:12,740
+constraints that also builds in your
+
+751
+00:31:12,740 --> 00:31:14,750
+clustered index so that begs the
+
+752
+00:31:14,750 --> 00:31:17,360
+question why have unique constraints and
+
+753
+00:31:17,360 --> 00:31:21,460
+unique indexes if the unique constraints
+
+754
+00:31:21,460 --> 00:31:23,720
+create a unique index for you in the
+
+755
+00:31:23,720 --> 00:31:25,910
+background first off there are
+
+756
+00:31:25,910 --> 00:31:27,680
+functionally symbolizing with if you
+
+757
+00:31:27,680 --> 00:31:29,600
+build one or the other they will act the
+
+758
+00:31:29,600 --> 00:31:33,230
+same and again a unique constraint will
+
+759
+00:31:33,230 --> 00:31:35,180
+create a unique index in the background
+
+760
+00:31:35,180 --> 00:31:38,690
+and the reason we have both is because a
+
+761
+00:31:38,690 --> 00:31:40,990
+unique index can have a where clause
+
+762
+00:31:40,990 --> 00:31:44,480
+where unique constraint cannot so if you
+
+763
+00:31:44,480 --> 00:31:45,710
+have a unique constraint it's on an
+
+764
+00:31:45,710 --> 00:31:48,200
+entire table the entire column as a
+
+765
+00:31:48,200 --> 00:31:50,290
+whole whereas if you want to have a
+
+766
+00:31:50,290 --> 00:31:52,850
+conditional way unique constraint so you
+
+767
+00:31:52,850 --> 00:31:55,010
+want something unique where some other
+
+768
+00:31:55,010 --> 00:31:58,310
+column value is a certain value then you
+
+769
+00:31:58,310 --> 00:32:01,580
+can utilize a unique index but for most
+
+770
+00:32:01,580 --> 00:32:03,500
+cases I would recommend that you use a
+
+771
+00:32:03,500 --> 00:32:07,100
+unique constraint okay unless you need
+
+772
+00:32:07,100 --> 00:32:08,660
+to do a partial index with the where
+
+773
+00:32:08,660 --> 00:32:10,580
+clause in the index then use a unique
+
+774
+00:32:10,580 --> 00:32:13,670
+index don't create both it's a waste of
+
+775
+00:32:13,670 --> 00:32:14,960
+space and time
+
+776
+00:32:14,960 --> 00:32:16,730
+I say space because you know I've got
+
+777
+00:32:16,730 --> 00:32:18,950
+two indexes I say time because there's
+
+778
+00:32:18,950 --> 00:32:21,080
+now two unique constraints to check two
+
+779
+00:32:21,080 --> 00:32:23,540
+indexes to maintain two indexes to run
+
+780
+00:32:23,540 --> 00:32:28,310
+through the whole time if you have so
+
+781
+00:32:28,310 --> 00:32:29,630
+let's say you've got an existing table
+
+782
+00:32:29,630 --> 00:32:31,880
+but you want to add a unique constraint
+
+783
+00:32:31,880 --> 00:32:35,300
+to it and a unique constraint will lock
+
+784
+00:32:35,300 --> 00:32:37,640
+the table so how do we edit unique
+
+785
+00:32:37,640 --> 00:32:39,580
+constraint to a table without locking it
+
+786
+00:32:39,580 --> 00:32:41,840
+this is the simple way to do it
+
+787
+00:32:41,840 --> 00:32:44,120
+you create a unique index concurrently
+
+788
+00:32:44,120 --> 00:32:47,570
+let that finish building then you alter
+
+789
+00:32:47,570 --> 00:32:50,030
+table add unique constraint using that
+
+790
+00:32:50,030 --> 00:32:52,640
+index it then won't build its own index
+
+791
+00:32:52,640 --> 00:32:53,870
+it will just use the one that you
+
+792
+00:32:53,870 --> 00:32:56,150
+already created so there's a nice neat
+
+793
+00:32:56,150 --> 00:32:57,770
+little trick to add a unique constraint
+
+794
+00:32:57,770 --> 00:33:00,560
+to a table later down the road when
+
+795
+00:33:00,560 --> 00:33:01,820
+you've actually got too many rows then
+
+796
+00:33:01,820 --> 00:33:05,570
+you can't afford the lock foreign key
+
+797
+00:33:05,570 --> 00:33:07,730
+constraints do not create an automatic
+
+798
+00:33:07,730 --> 00:33:09,380
+index so this is the one constraint
+
+799
+00:33:09,380 --> 00:33:12,070
+taught that does not and the reason is
+
+800
+00:33:12,070 --> 00:33:13,539
+because there lot of index types to
+
+801
+00:33:13,539 --> 00:33:15,070
+choose from if you're talking unique
+
+802
+00:33:15,070 --> 00:33:17,470
+doesn't matter b-trees the only one that
+
+803
+00:33:17,470 --> 00:33:19,989
+supports unique so that's fine if you're
+
+804
+00:33:19,989 --> 00:33:22,809
+doing exclude using you telling it the
+
+805
+00:33:22,809 --> 00:33:25,720
+exact type of index you want to use it
+
+806
+00:33:25,720 --> 00:33:27,970
+knows what to build with a firing key
+
+807
+00:33:27,970 --> 00:33:30,369
+constraint do you build a b-tree do
+
+808
+00:33:30,369 --> 00:33:32,559
+bullet gin do you build adjust some key
+
+809
+00:33:32,559 --> 00:33:34,059
+terms you can use more than one
+
+810
+00:33:34,059 --> 00:33:36,340
+sometimes that geometry it's obvious but
+
+811
+00:33:36,340 --> 00:33:38,559
+with other types you don't know although
+
+812
+00:33:38,559 --> 00:33:39,879
+you shouldn't be doing foreign key with
+
+813
+00:33:39,879 --> 00:33:44,440
+geometry but I will suggest you consider
+
+814
+00:33:44,440 --> 00:33:47,109
+adding one okay and the reason for that
+
+815
+00:33:47,109 --> 00:33:49,869
+is it improves the speed of delete and
+
+816
+00:33:49,869 --> 00:33:52,389
+update operation on the reference table
+
+817
+00:33:52,389 --> 00:33:55,179
+so if you have table one with a foreign
+
+818
+00:33:55,179 --> 00:33:57,159
+key to table two and you go and delete a
+
+819
+00:33:57,159 --> 00:34:00,129
+row from Table two with a foreign key it
+
+820
+00:34:00,129 --> 00:34:02,200
+goes back to Table one and make sure
+
+821
+00:34:02,200 --> 00:34:04,389
+that that row is not referenced in table
+
+822
+00:34:04,389 --> 00:34:06,340
+one if you don't have an index on table
+
+823
+00:34:06,340 --> 00:34:08,169
+one for that column it's going to
+
+824
+00:34:08,169 --> 00:34:10,690
+sequentially scan an entire table to
+
+825
+00:34:10,690 --> 00:34:12,790
+make sure that you're not violating the
+
+826
+00:34:12,790 --> 00:34:14,859
+foreign key but deleting a row in table
+
+827
+00:34:14,859 --> 00:34:16,659
+2 so if you create a foreign key
+
+828
+00:34:16,659 --> 00:34:19,450
+constraint create an index that's just
+
+829
+00:34:19,450 --> 00:34:20,919
+the one reason the other reason is when
+
+830
+00:34:20,919 --> 00:34:23,619
+it starts merged running or hashed
+
+831
+00:34:23,619 --> 00:34:26,619
+running between the two tables it's
+
+832
+00:34:26,619 --> 00:34:28,149
+better to do it when you put an index on
+
+833
+00:34:28,149 --> 00:34:29,859
+both sides it's the query planner with
+
+834
+00:34:29,859 --> 00:34:37,450
+more choice and okay an index only scan
+
+835
+00:34:37,450 --> 00:34:40,599
+so we spoken about how an index can you
+
+836
+00:34:40,599 --> 00:34:42,220
+look up a value in index and there it
+
+837
+00:34:42,220 --> 00:34:44,500
+goes and finds it in the table but if
+
+838
+00:34:44,500 --> 00:34:47,799
+you are if you for instance create index
+
+839
+00:34:47,799 --> 00:34:50,799
+name on table column one and you say
+
+840
+00:34:50,799 --> 00:34:53,440
+select column one from table the
+
+841
+00:34:53,440 --> 00:34:56,079
+database will scan that caught that
+
+842
+00:34:56,079 --> 00:34:58,480
+index and return it as is without ever
+
+843
+00:34:58,480 --> 00:35:00,849
+touching the data in the table itself
+
+844
+00:35:00,849 --> 00:35:03,369
+it's got no reason to I've asked for the
+
+845
+00:35:03,369 --> 00:35:05,589
+exact thing that's stored in the index
+
+846
+00:35:05,589 --> 00:35:08,020
+and the index is very fast so it queries
+
+847
+00:35:08,020 --> 00:35:10,089
+it and returns that value so if you if
+
+848
+00:35:10,089 --> 00:35:11,829
+you ever do and explain on a query and
+
+849
+00:35:11,829 --> 00:35:14,079
+you see index early scan that's what's
+
+850
+00:35:14,079 --> 00:35:17,290
+happened you can order by index I
+
+851
+00:35:17,290 --> 00:35:19,000
+mentioned that indexes are sorted and
+
+852
+00:35:19,000 --> 00:35:21,880
+that they give you an ordering so if you
+
+853
+00:35:21,880 --> 00:35:24,130
+say select star from table order bar
+
+854
+00:35:24,130 --> 00:35:25,869
+column one ascending
+
+855
+00:35:25,869 --> 00:35:27,910
+then it really gets the data as it scans
+
+856
+00:35:27,910 --> 00:35:30,249
+the index it's getting it in the in the
+
+857
+00:35:30,249 --> 00:35:32,440
+sorted order already so then as its
+
+858
+00:35:32,440 --> 00:35:33,819
+querying the data from the table that's
+
+859
+00:35:33,819 --> 00:35:35,650
+already got it in in a plot or an
+
+860
+00:35:35,650 --> 00:35:38,349
+implicit sorted order only works with a
+
+861
+00:35:38,349 --> 00:35:41,710
+b-tree index you can also do it with
+
+862
+00:35:41,710 --> 00:35:43,720
+with multi column or compound or
+
+863
+00:35:43,720 --> 00:35:45,240
+composite whatever term you want to use
+
+864
+00:35:45,240 --> 00:35:47,920
+and you can specify different orderings
+
+865
+00:35:47,920 --> 00:35:49,420
+so you can say column one ascending
+
+866
+00:35:49,420 --> 00:35:51,160
+column two descending and then have it
+
+867
+00:35:51,160 --> 00:35:53,109
+in the order by and it will again use
+
+868
+00:35:53,109 --> 00:35:58,660
+the index just a note check where you
+
+869
+00:35:58,660 --> 00:36:01,240
+where you specify your column name in a
+
+870
+00:36:01,240 --> 00:36:03,160
+way clause so for instance if you say
+
+871
+00:36:03,160 --> 00:36:05,650
+select star from sales where now is
+
+872
+00:36:05,650 --> 00:36:07,630
+greater than the sale date plus 30 days
+
+873
+00:36:07,630 --> 00:36:11,170
+it will not use the index the second one
+
+874
+00:36:11,170 --> 00:36:12,880
+where you say select star from sales
+
+875
+00:36:12,880 --> 00:36:15,609
+where the date is greater than now - 30
+
+876
+00:36:15,609 --> 00:36:18,519
+days functionally identical will return
+
+877
+00:36:18,519 --> 00:36:20,440
+the same results but only the second one
+
+878
+00:36:20,440 --> 00:36:22,930
+will use the index and the reason is and
+
+879
+00:36:22,930 --> 00:36:25,749
+the second one the value on the one side
+
+880
+00:36:25,749 --> 00:36:28,059
+or other in the your case on the right
+
+881
+00:36:28,059 --> 00:36:31,599
+side of the greater than is a constant
+
+882
+00:36:31,599 --> 00:36:33,700
+because now is stable it returns that it
+
+883
+00:36:33,700 --> 00:36:35,680
+works out an exact time step becomes a
+
+884
+00:36:35,680 --> 00:36:38,380
+constant and then it's able to utilize
+
+885
+00:36:38,380 --> 00:36:40,749
+it where's the first one we are saying
+
+886
+00:36:40,749 --> 00:36:43,239
+take whatever the column value is add 30
+
+887
+00:36:43,239 --> 00:36:45,279
+days and compare it to NASA for every
+
+888
+00:36:45,279 --> 00:36:47,559
+single row it has to go and fetch that
+
+889
+00:36:47,559 --> 00:36:51,849
+US and then do the comparison do not
+
+890
+00:36:51,849 --> 00:36:54,339
+over index having too many indexes will
+
+891
+00:36:54,339 --> 00:36:56,109
+slow down your insert update and delete
+
+892
+00:36:56,109 --> 00:36:58,359
+operations because every time it has to
+
+893
+00:36:58,359 --> 00:37:01,079
+go into every index and update them
+
+894
+00:37:01,079 --> 00:37:03,609
+check wheel where indexes are not being
+
+895
+00:37:03,609 --> 00:37:06,609
+used so select star from PG stat user
+
+896
+00:37:06,609 --> 00:37:09,519
+indexes have a look at the index scan
+
+897
+00:37:09,519 --> 00:37:12,279
+tuple read and people fetch if they are
+
+898
+00:37:12,279 --> 00:37:14,890
+0 that index is probably not being used
+
+899
+00:37:14,890 --> 00:37:18,009
+and try to combine your indexes where
+
+900
+00:37:18,009 --> 00:37:19,660
+possible so if your indexing on column
+
+901
+00:37:19,660 --> 00:37:21,460
+one and you could another one indexing
+
+902
+00:37:21,460 --> 00:37:23,410
+on column one and column two the first
+
+903
+00:37:23,410 --> 00:37:28,359
+ones are necessary just a note on the
+
+904
+00:37:28,359 --> 00:37:30,880
+building of indexes in your post Chris
+
+905
+00:37:30,880 --> 00:37:32,920
+torque on file the maintenance work main
+
+906
+00:37:32,920 --> 00:37:36,099
+value is utilized for a couple of things
+
+907
+00:37:36,099 --> 00:37:38,170
+within the database but one of them is
+
+908
+00:37:38,170 --> 00:37:39,670
+for the building of indexes
+
+909
+00:37:39,670 --> 00:37:42,880
+so if that value is too small then it's
+
+910
+00:37:42,880 --> 00:37:45,070
+going to end up writing the entire value
+
+911
+00:37:45,070 --> 00:37:47,680
+or the entire index to disk as a speci
+
+912
+00:37:47,680 --> 00:37:53,230
+processing if you if you increase that
+
+913
+00:37:53,230 --> 00:37:55,750
+value then it's able to store the entire
+
+914
+00:37:55,750 --> 00:37:58,090
+index in memory as it's busy building it
+
+915
+00:37:58,090 --> 00:38:00,280
+as opposed to constantly writing at the
+
+916
+00:38:00,280 --> 00:38:02,530
+dusk but don't make maintenance work
+
+917
+00:38:02,530 --> 00:38:04,180
+more than the amount of memory that
+
+918
+00:38:04,180 --> 00:38:06,370
+would actually be available or your
+
+919
+00:38:06,370 --> 00:38:08,320
+operators operating system is going to
+
+920
+00:38:08,320 --> 00:38:09,850
+start swapping to disk and then it's
+
+921
+00:38:09,850 --> 00:38:11,320
+effectively the same as having a low
+
+922
+00:38:11,320 --> 00:38:15,880
+maintenance work me just a quick note on
+
+923
+00:38:15,880 --> 00:38:18,790
+partitions tables and indexes before
+
+924
+00:38:18,790 --> 00:38:21,130
+post Christine indexes had to be created
+
+925
+00:38:21,130 --> 00:38:24,910
+on each of the child tables or tin and
+
+926
+00:38:24,910 --> 00:38:27,910
+lower from 11 onwards the parent table
+
+927
+00:38:27,910 --> 00:38:29,230
+will propagate that through to the
+
+928
+00:38:29,230 --> 00:38:30,730
+children which is actually very nice if
+
+929
+00:38:30,730 --> 00:38:33,190
+you have if you have partitioned tables
+
+930
+00:38:33,190 --> 00:38:35,740
+you created once on the main definition
+
+931
+00:38:35,740 --> 00:38:36,880
+and then every time of partitions
+
+932
+00:38:36,880 --> 00:38:38,980
+created it creates the indexes with it
+
+933
+00:38:38,980 --> 00:38:40,540
+so that's a nice thing that they've
+
+934
+00:38:40,540 --> 00:38:44,920
+added now with 11 it was Laplace to
+
+935
+00:38:44,920 --> 00:38:50,190
+unique indexes any questions
+
+936
+00:38:56,290 --> 00:39:00,280
+dropping sorry
+
+937
+00:39:00,280 --> 00:39:02,830
+you mentioned the fact that let me get
+
+938
+00:39:02,830 --> 00:39:06,160
+my story straight that the indexes will
+
+939
+00:39:06,160 --> 00:39:09,400
+be stored in my little class
+
+940
+00:39:09,400 --> 00:39:10,960
+sorry the next will be stored in an
+
+941
+00:39:10,960 --> 00:39:13,600
+ordered manner certain tops are certain
+
+942
+00:39:13,600 --> 00:39:15,430
+types those ups what the term is it or
+
+943
+00:39:15,430 --> 00:39:17,410
+is it in terms of the file structure
+
+944
+00:39:17,410 --> 00:39:20,020
+that persky's uses that's going into a
+
+945
+00:39:20,020 --> 00:39:23,800
+very deep level now I'm asking because
+
+946
+00:39:23,800 --> 00:39:25,660
+you get a difference in spinning disk an
+
+947
+00:39:25,660 --> 00:39:29,200
+SSD the thing is most indexes in any
+
+948
+00:39:29,200 --> 00:39:32,080
+case are usually reading to memory okay
+
+949
+00:39:32,080 --> 00:39:34,120
+and then they rate the energy plate that
+
+950
+00:39:34,120 --> 00:39:35,860
+balance tree they take a b-tree they
+
+951
+00:39:35,860 --> 00:39:37,660
+imbalance a b-tree structure within
+
+952
+00:39:37,660 --> 00:39:40,360
+memory so first crystal always attempt
+
+953
+00:39:40,360 --> 00:39:42,490
+to get the the indexes ofter scan into
+
+954
+00:39:42,490 --> 00:39:44,410
+memory okay then we don't really care
+
+955
+00:39:44,410 --> 00:39:46,330
+about how they are on dusk but indexes
+
+956
+00:39:46,330 --> 00:39:48,760
+are written in a similar manner to how
+
+957
+00:39:48,760 --> 00:39:50,980
+tables are stored there's just a little
+
+958
+00:39:50,980 --> 00:39:52,930
+bit more metadata in to allow it to
+
+959
+00:39:52,930 --> 00:39:55,000
+actually build the tree from that yes
+
+960
+00:39:55,000 --> 00:39:56,530
+but if you've got a very large table or
+
+961
+00:39:56,530 --> 00:39:58,360
+large data volumes and it's actually
+
+962
+00:39:58,360 --> 00:40:01,120
+doing an index seek then obviously the
+
+963
+00:40:01,120 --> 00:40:02,650
+way it's ordered on the disk itself is
+
+964
+00:40:02,650 --> 00:40:05,650
+going to matter it yes but that's where
+
+965
+00:40:05,650 --> 00:40:08,350
+the metadata comes in so the index so it
+
+966
+00:40:08,350 --> 00:40:09,880
+I mean if that's really going into a
+
+967
+00:40:09,880 --> 00:40:11,740
+deep level and you can have a lot of
+
+968
+00:40:11,740 --> 00:40:15,700
+time but the I mean if we if we row if
+
+969
+00:40:15,700 --> 00:40:16,840
+we just look at the table structure
+
+970
+00:40:16,840 --> 00:40:18,580
+every row of data has a bunch of
+
+971
+00:40:18,580 --> 00:40:20,530
+metadata that describes it as well an
+
+972
+00:40:20,530 --> 00:40:23,230
+index has a little bit more to it and
+
+973
+00:40:23,230 --> 00:40:25,300
+that's what would help post grace you
+
+974
+00:40:25,300 --> 00:40:27,040
+saying she couldn't reconstruct the bee
+
+975
+00:40:27,040 --> 00:40:28,990
+tree from this stuff no matter where it
+
+976
+00:40:28,990 --> 00:40:30,940
+is on the disk because it would still
+
+977
+00:40:30,940 --> 00:40:33,160
+that the disk storage doesn't stay
+
+978
+00:40:33,160 --> 00:40:35,170
+ordered it's the structure that stays
+
+979
+00:40:35,170 --> 00:40:37,450
+ordered if that sort of makes sense okay
+
+980
+00:40:37,450 --> 00:40:39,850
+it's yeah it's a little bit too in-depth
+
+981
+00:40:39,850 --> 00:40:41,590
+right now but I can talk to you but just
+
+982
+00:40:41,590 --> 00:40:44,770
+now okay there's another question of the
+
+983
+00:40:44,770 --> 00:40:51,250
+day okay so that's a challenging
+
+984
+00:40:51,250 --> 00:40:52,270
+question because that's coming from
+
+985
+00:40:52,270 --> 00:40:57,010
+David okay
+
+986
+00:40:57,010 --> 00:41:00,470
+for the for the Brynn index talked about
+
+987
+00:41:00,470 --> 00:41:02,450
+the importance of keeping of having
+
+988
+00:41:02,450 --> 00:41:06,560
+ordered data but when you do updates in
+
+989
+00:41:06,560 --> 00:41:09,920
+Postgres it will take your row somewhere
+
+990
+00:41:09,920 --> 00:41:12,830
+else so that's what I said yeah if you
+
+991
+00:41:12,830 --> 00:41:16,160
+have so even if it's not the Brynn index
+
+992
+00:41:16,160 --> 00:41:18,050
+column that's updated if it's an update
+
+993
+00:41:18,050 --> 00:41:20,660
+intensive or even moderately update
+
+994
+00:41:20,660 --> 00:41:23,300
+intensive where a table is it best to
+
+995
+00:41:23,300 --> 00:41:25,130
+avoid Brynn is this would be because
+
+996
+00:41:25,130 --> 00:41:27,260
+then your data your physical storage
+
+997
+00:41:27,260 --> 00:41:30,200
+on disk becomes out of order right if
+
+998
+00:41:30,200 --> 00:41:31,730
+you're only ever inserting and never
+
+999
+00:41:31,730 --> 00:41:33,680
+updating or deleting Brynn is perfect
+
+1000
+00:41:33,680 --> 00:41:36,200
+but if you updating then you creating
+
+1001
+00:41:36,200 --> 00:41:37,850
+these little gaps and in your range of
+
+1002
+00:41:37,850 --> 00:41:39,830
+start getting broader and broader and
+
+1003
+00:41:39,830 --> 00:41:42,710
+the index over time becomes useless okay
+
+1004
+00:41:42,710 --> 00:41:46,390
+thanks okay thank you very much
+
+1005
+00:41:46,970 --> 00:41:52,460
+[Applause]

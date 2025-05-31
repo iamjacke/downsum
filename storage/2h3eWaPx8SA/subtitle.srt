@@ -1,0 +1,1047 @@
+1
+00:00:00,000 --> 00:00:02,970
+In this lecture, we will
+study about process scheduling.
+
+2
+00:00:02,970 --> 00:00:06,480
+So, in the previous lecture when we
+studied about process control block,
+
+3
+00:00:06,480 --> 00:00:09,060
+we came across a topic
+called process scheduling
+
+4
+00:00:09,060 --> 00:00:10,000
+and I told you that
+
+5
+00:00:10,000 --> 00:00:13,060
+this topic is very important as far as
+operating system is concerned.
+
+6
+00:00:13,060 --> 00:00:15,770
+So, before we move ahead
+in this lecture series,
+
+7
+00:00:15,770 --> 00:00:19,020
+I want you to have a brief idea
+of what process scheduling is.
+
+8
+00:00:19,020 --> 00:00:20,930
+So, that whenever we use this term,
+
+9
+00:00:20,930 --> 00:00:23,730
+you may not be blank but you will
+know what it actually means.
+
+10
+00:00:23,730 --> 00:00:26,080
+So, this is not the whole topic by itself.
+
+11
+00:00:26,080 --> 00:00:29,370
+But this is just to give you a brief idea
+of what is process scheduling.
+
+12
+00:00:29,370 --> 00:00:31,370
+Alright! so, let's see what is this.
+
+13
+00:00:31,370 --> 00:00:32,480
+So, here it says
+
+14
+00:00:32,480 --> 00:00:37,330
+The objective of multiprogramming is
+to have some process running at all times,
+
+15
+00:00:37,330 --> 00:00:39,860
+to maximize CPU utilization.
+
+16
+00:00:39,860 --> 00:00:42,570
+So, we have already talked
+about multiprogramming
+
+17
+00:00:42,570 --> 00:00:44,570
+in the beginning of the lecture series.
+
+18
+00:00:44,620 --> 00:00:48,080
+And, the objective of multiprogramming
+is to have
+
+19
+00:00:48,080 --> 00:00:52,620
+some process running at all time
+to maximize CPU utilization.
+
+20
+00:00:52,620 --> 00:00:54,220
+So, what is this mean?
+
+21
+00:00:54,220 --> 00:00:56,710
+So, let's say that we have this CPU,
+
+22
+00:00:56,710 --> 00:01:00,480
+and let's say that we are using only
+some percentage of the CPU.
+
+23
+00:01:00,480 --> 00:01:04,750
+Let's say that we are using only 20
+percent or 30 percent of the CPU.
+
+24
+00:01:04,750 --> 00:01:06,260
+So, if we are doing that,
+
+25
+00:01:06,260 --> 00:01:09,680
+we are not making complete
+utilization of the CPU.
+
+26
+00:01:09,680 --> 00:01:11,420
+And, hence we can say that
+
+27
+00:01:11,420 --> 00:01:13,820
+we are wasting our resources.
+
+28
+00:01:13,820 --> 00:01:16,970
+So, the objective of multiprogramming is
+
+29
+00:01:16,970 --> 00:01:20,480
+to have some process
+running at all times.
+
+30
+00:01:20,480 --> 00:01:24,040
+We want to have at least some
+process running at all times
+
+31
+00:01:24,040 --> 00:01:27,460
+so as to maximize the
+utilization of our CPU.
+
+32
+00:01:27,460 --> 00:01:29,240
+And, hence we can say that
+
+33
+00:01:29,240 --> 00:01:32,620
+we are efficiently using the
+resources that we are having.
+
+34
+00:01:32,620 --> 00:01:35,820
+So, that is the objective
+of multiprogramming.
+
+35
+00:01:35,820 --> 00:01:38,970
+Now, you may ask how this is
+related to process scheduling?
+
+36
+00:01:38,970 --> 00:01:40,570
+Don't worry, We
+will come to that
+
+37
+00:01:40,570 --> 00:01:43,240
+and you will understand how it
+is related as we move ahead.
+
+38
+00:01:43,240 --> 00:01:46,350
+Now, the next thing that we will
+be talking about is time sharing.
+
+39
+00:01:46,350 --> 00:01:51,150
+The objective of time sharing is to
+switch the CPU among processes
+
+40
+00:01:51,150 --> 00:01:52,620
+so frequently that
+
+41
+00:01:52,620 --> 00:01:56,260
+user can interact with each
+program while it is running.
+
+42
+00:01:56,260 --> 00:01:58,040
+So, time sharing is also something
+
+43
+00:01:58,040 --> 00:02:01,460
+we have already talked about in
+the beginning of the lecture series.
+
+44
+00:02:01,460 --> 00:02:03,910
+And, the objective of time sharing is to
+
+45
+00:02:03,910 --> 00:02:06,880
+switch the CPU among processes
+so frequently that
+
+46
+00:02:06,880 --> 00:02:10,440
+users can interact with each
+program while it is running.
+
+47
+00:02:10,440 --> 00:02:12,440
+So, let me explain this
+with a example
+
+48
+00:02:12,440 --> 00:02:18,440
+So, let's say that in your computer, you are
+typing a document using a Microsoft Word.
+
+49
+00:02:18,440 --> 00:02:23,060
+And, at the same time, you are listening
+to music using the music player,
+
+50
+00:02:23,060 --> 00:02:24,880
+let's say, Windows media player,
+
+51
+00:02:24,880 --> 00:02:29,370
+and at the same time you are downloading
+some files using your chrome browser.
+
+52
+00:02:29,370 --> 00:02:33,460
+So, we see that you are able to do
+all these three tasks at the same time.
+
+53
+00:02:33,460 --> 00:02:38,530
+You are able to type the document, at the
+same time you listening to music, and
+
+54
+00:02:38,530 --> 00:02:41,370
+file has been downloaded in your browser.
+
+55
+00:02:41,370 --> 00:02:44,530
+So, we feel like we are doing these
+three things at the same time.
+
+56
+00:02:44,530 --> 00:02:47,680
+But if you go deep into it
+and really look at it,
+
+57
+00:02:47,680 --> 00:02:52,800
+you'll find that these three things are not
+actually happening at the same time.
+
+58
+00:02:52,800 --> 00:02:54,800
+But, what is happening is
+
+59
+00:02:54,800 --> 00:03:00,930
+the CPU is switched among these three
+processes so frequently and so quickly
+
+60
+00:03:00,930 --> 00:03:05,510
+that you are able to actually interact
+each program while it is running.
+
+61
+00:03:05,550 --> 00:03:08,000
+So, according to the human
+speed if we look at it
+
+62
+00:03:08,000 --> 00:03:12,310
+we feel like these three things are happening
+at the same time but actually it is not.
+
+63
+00:03:12,310 --> 00:03:17,730
+But, the CPU among these processes
+are switched so frequently
+
+64
+00:03:17,730 --> 00:03:21,280
+and so quickly that we
+don't actually realized that.
+
+65
+00:03:21,280 --> 00:03:24,310
+And, as a result, you are
+able to interact with
+
+66
+00:03:24,310 --> 00:03:27,770
+each of these programs
+while it is running.
+
+67
+00:03:27,770 --> 00:03:28,310
+Alright!
+
+68
+00:03:28,310 --> 00:03:33,200
+So, those are the objectives of
+multiprogramming and time-sharing.
+
+69
+00:03:33,200 --> 00:03:35,950
+Now, in order to accomplish
+these objectives
+
+70
+00:03:35,950 --> 00:03:36,970
+what shall we do?
+
+71
+00:03:36,970 --> 00:03:40,000
+How are these two
+objectives accomplished?
+
+72
+00:03:40,000 --> 00:03:42,480
+So, to meet these objectives,
+
+73
+00:03:42,480 --> 00:03:46,000
+the process scheduler selects
+an available process
+
+74
+00:03:46,000 --> 00:03:49,600
+(possibly from a set of
+several available processes)
+
+75
+00:03:49,600 --> 00:03:52,260
+for program execution on the CPU.
+
+76
+00:03:52,260 --> 00:03:55,020
+So, in order to accomplish these objectives
+
+77
+00:03:55,060 --> 00:03:58,000
+we have something known
+as the process scheduler.
+
+78
+00:03:58,000 --> 00:03:59,150
+And what does it do?
+
+79
+00:03:59,150 --> 00:04:04,260
+It selects an available process from the
+set of available processes that we have
+
+80
+00:04:04,260 --> 00:04:06,260
+for program execution on the CPU.
+
+81
+00:04:06,260 --> 00:04:11,060
+So, we have several set of available
+processes that are ready to be executed.
+
+82
+00:04:11,060 --> 00:04:14,710
+And, the process scheduler will
+select an available process
+
+83
+00:04:14,710 --> 00:04:20,040
+and it will assign the CPU to that process
+so that it can begin its execution.
+
+84
+00:04:20,040 --> 00:04:23,550
+And what will happen when
+a process is being executed?
+
+85
+00:04:23,550 --> 00:04:28,130
+Will it be allowed or will it be given the
+complete time to complete its execution?
+
+86
+00:04:28,130 --> 00:04:31,460
+Or if an another process comes
+with higher priority,
+
+87
+00:04:31,460 --> 00:04:36,130
+will that process be given the chance to
+be execute and the other one has to wait?
+
+88
+00:04:36,130 --> 00:04:40,400
+All these things will be decided
+by the process scheduler.
+
+89
+00:04:40,400 --> 00:04:43,370
+So, that is where process
+scheduling is important and
+
+90
+00:04:43,370 --> 00:04:45,110
+where it comes into play.
+
+91
+00:04:45,110 --> 00:04:47,420
+So, for a single-processor system,
+
+92
+00:04:47,420 --> 00:04:50,530
+there will be never be more
+than one running process.
+
+93
+00:04:50,530 --> 00:04:52,170
+If there are more processes,
+
+94
+00:04:52,170 --> 00:04:53,860
+the rest will have to wait
+
+95
+00:04:53,860 --> 00:04:56,880
+until the CPU is free and can be rescheduled.
+
+96
+00:04:56,880 --> 00:04:57,910
+So, as I told you,
+
+97
+00:04:57,910 --> 00:04:59,460
+in a single-processor system
+
+98
+00:04:59,460 --> 00:05:01,860
+there will never be more than
+one running process.
+
+99
+00:05:01,860 --> 00:05:06,440
+There will be only one single process
+is running at a particular time.
+
+100
+00:05:06,440 --> 00:05:10,080
+Though it may look like there are many
+processes running at the same time,
+
+101
+00:05:10,080 --> 00:05:12,080
+but in a single-processor system,
+
+102
+00:05:12,080 --> 00:05:15,600
+only one process will be running
+at a particular time.
+
+103
+00:05:15,600 --> 00:05:20,220
+But, what happen is the CPU is switched
+so frequently among the processes
+
+104
+00:05:20,220 --> 00:05:22,480
+that we don't even realized that.
+
+105
+00:05:22,480 --> 00:05:25,020
+And as I told you if there are
+more than one processes,
+
+106
+00:05:25,020 --> 00:05:28,260
+then the rest will have to
+wait until the CPU is free
+
+107
+00:05:28,260 --> 00:05:29,460
+and can be rescheduled.
+
+108
+00:05:29,460 --> 00:05:30,800
+And, who will take care of these?
+
+109
+00:05:30,800 --> 00:05:32,970
+The process scheduler
+will take care of these.
+
+110
+00:05:32,970 --> 00:05:36,220
+As of who will be executing? Or
+which process will be executing?
+
+111
+00:05:36,220 --> 00:05:38,000
+And which of them will have to wait?
+
+112
+00:05:38,000 --> 00:05:40,440
+And if higher priority process will come,
+
+113
+00:05:40,440 --> 00:05:42,440
+then which will be executing.
+
+114
+00:05:42,440 --> 00:05:44,930
+So, in order to help with
+this process scheduling,
+
+115
+00:05:44,930 --> 00:05:47,680
+we have something known
+as the Scheduling Queues.
+
+116
+00:05:47,680 --> 00:05:49,680
+So, basically there are
+two kinds of queues -
+
+117
+00:05:49,680 --> 00:05:52,040
+which are the job queue
+and the ready queue.
+
+118
+00:05:52,040 --> 00:05:54,040
+So, first we have the 'job queue'.
+
+119
+00:05:54,040 --> 00:05:55,370
+So, what is this 'job queue'?
+
+120
+00:05:55,370 --> 00:05:57,550
+As a process enters the system,
+
+121
+00:05:57,550 --> 00:05:59,860
+they are put into a job queue,
+
+122
+00:05:59,860 --> 00:06:02,750
+which consists of all
+processes in the system.
+
+123
+00:06:02,750 --> 00:06:05,110
+So, when the processes enter the system,
+
+124
+00:06:05,110 --> 00:06:07,860
+they are put into a queue,
+known as the job queue.
+
+125
+00:06:07,860 --> 00:06:11,280
+So, job queue consists all the
+processes in the system.
+
+126
+00:06:11,280 --> 00:06:13,460
+So, they may not be
+executing at this time,
+
+127
+00:06:13,460 --> 00:06:19,640
+but these are the lists or the sets of all
+processes that we have in the system.
+
+128
+00:06:19,640 --> 00:06:22,880
+So, all these processes they are put into this set
+
+129
+00:06:22,930 --> 00:06:25,730
+for this queue known as the job queue,
+
+130
+00:06:25,730 --> 00:06:29,330
+where they will be waiting in
+order to go to the ready state.
+
+131
+00:06:29,330 --> 00:06:32,350
+The next queue that we have
+is known as the 'ready queue'.
+
+132
+00:06:32,350 --> 00:06:35,460
+The processes that are
+residing in the main memory,
+
+133
+00:06:35,460 --> 00:06:40,660
+and are ready and waiting to execute are
+kept on a list called the ready queue.
+
+134
+00:06:40,660 --> 00:06:44,660
+So, in ready queue we have
+those processes, which are
+
+135
+00:06:44,660 --> 00:06:47,460
+ready and waiting to be executed.
+
+136
+00:06:47,460 --> 00:06:50,930
+So, these are the processes that are
+residing in the main memory
+
+137
+00:06:50,930 --> 00:06:52,930
+and they are ready to be executed.
+
+138
+00:06:52,930 --> 00:06:54,930
+They are just waiting
+to get the CPU,
+
+139
+00:06:54,930 --> 00:06:57,280
+so that they can start executing.
+
+140
+00:06:57,280 --> 00:07:01,330
+So, job queue is the list of
+all the processes that we have.
+
+141
+00:07:01,330 --> 00:07:06,570
+And ready queue is the list of processes
+that are ready and waiting to be executed.
+
+142
+00:07:06,570 --> 00:07:09,420
+So, they are just waiting for the CPU.
+
+143
+00:07:09,420 --> 00:07:11,420
+And once they get the CPU,
+
+144
+00:07:11,420 --> 00:07:13,420
+they can start their executions.
+
+145
+00:07:13,420 --> 00:07:16,350
+now, once the processes
+are in the ready queue,
+
+146
+00:07:16,350 --> 00:07:19,860
+and once they receive and get
+they CPU for its execution,
+
+147
+00:07:19,860 --> 00:07:22,400
+let us see what are the
+things that can happen?
+
+148
+00:07:22,400 --> 00:07:24,130
+So, this diagram here shows,
+
+149
+00:07:24,130 --> 00:07:25,460
+what happens to a process
+
+150
+00:07:25,460 --> 00:07:27,060
+when it goes from the ready queue
+
+151
+00:07:27,060 --> 00:07:29,950
+into the running state, that
+means when it gets the CPU,
+
+152
+00:07:29,950 --> 00:07:31,600
+and what are the things that can happen?
+
+153
+00:07:31,600 --> 00:07:33,600
+So, here let's say that
+
+154
+00:07:33,600 --> 00:07:36,970
+from the job queue the processes
+come to the ready queue.
+
+155
+00:07:36,970 --> 00:07:39,680
+So, let's say that a particular
+process is in the ready queue,
+
+156
+00:07:39,680 --> 00:07:43,420
+and it is just waiting to get
+the CPU for its execution.
+
+157
+00:07:43,420 --> 00:07:45,020
+So, once it gets the CPU,
+
+158
+00:07:45,020 --> 00:07:46,480
+and it begins its execution,
+
+159
+00:07:46,480 --> 00:07:49,730
+there are several things or
+several cases that can occur.
+
+160
+00:07:49,730 --> 00:07:51,550
+So, the first thing that can happen is
+
+161
+00:07:51,550 --> 00:07:55,110
+it received the CPU and it
+completed its execution
+
+162
+00:07:55,110 --> 00:07:57,110
+and the process just ends.
+
+163
+00:07:57,110 --> 00:07:59,110
+That means it goes to
+the terminated state.
+
+164
+00:07:59,110 --> 00:08:03,060
+So, there is one thing that can happen,
+from the ready queue it got the CPU
+
+165
+00:08:03,060 --> 00:08:05,820
+it completed its executions,
+and it has ended.
+
+166
+00:08:05,820 --> 00:08:07,640
+Now, an another thing that can happen is
+
+167
+00:08:07,640 --> 00:08:10,800
+it comes from the ready queue,
+it is assigned the CPU
+
+168
+00:08:10,840 --> 00:08:13,860
+and it is holding the
+CPU for its execution.
+
+169
+00:08:13,860 --> 00:08:17,420
+But at the same time let's say that there
+is an another process that comes
+
+170
+00:08:17,420 --> 00:08:18,880
+with higher priority,
+
+171
+00:08:18,880 --> 00:08:20,880
+that means, this process that comes now
+
+172
+00:08:20,880 --> 00:08:24,800
+is having higher priority and it
+has to be executed before this.
+
+173
+00:08:24,800 --> 00:08:25,910
+So, what happens,
+
+174
+00:08:25,910 --> 00:08:28,620
+the process that was previously executing,
+
+175
+00:08:28,620 --> 00:08:30,480
+it will get swapped-out.
+
+176
+00:08:30,480 --> 00:08:35,280
+And it goes to a list called the partially
+executed swapped-out processes.
+
+177
+00:08:35,280 --> 00:08:36,570
+So, it comes here,
+
+178
+00:08:36,570 --> 00:08:38,570
+where it is swapped-out because
+
+179
+00:08:38,570 --> 00:08:42,930
+another process of higher priority came
+and it has to be executed before that.
+
+180
+00:08:42,930 --> 00:08:45,730
+So, it is swapped out
+and it comes over here,
+
+181
+00:08:45,730 --> 00:08:47,110
+and after that,
+
+182
+00:08:47,110 --> 00:08:49,910
+it gets swapped into
+the ready queue again.
+
+183
+00:08:49,910 --> 00:08:52,480
+So, the execution has
+not completed fully,
+
+184
+00:08:52,480 --> 00:08:54,480
+it is just partially executed.
+
+185
+00:08:54,480 --> 00:08:57,420
+So, it still need a CPU to
+complete its executions.
+
+186
+00:08:57,420 --> 00:09:02,040
+So, it comes back to the ready queue
+again waiting to receive the CPU.
+
+187
+00:09:02,040 --> 00:09:04,040
+So, it waits for its turn and
+
+188
+00:09:04,080 --> 00:09:05,770
+according to the process scheduler
+
+189
+00:09:05,770 --> 00:09:09,060
+when it is assigned to CPU
+again, it will come
+
+190
+00:09:09,060 --> 00:09:10,480
+and it will get executed.
+
+191
+00:09:10,480 --> 00:09:13,280
+and when it is completed, it will
+go to the terminated state.
+
+192
+00:09:13,280 --> 00:09:15,280
+Now, an another thing
+that can happen again is
+
+193
+00:09:15,280 --> 00:09:17,770
+from the ready queue
+it is assigned to the CPU,
+
+194
+00:09:17,770 --> 00:09:21,060
+and it begins its execution and
+at some point of time
+
+195
+00:09:21,060 --> 00:09:23,860
+it needs some input/output devices.
+
+196
+00:09:23,860 --> 00:09:26,220
+So, we have discussed
+about input/output devices.
+
+197
+00:09:26,220 --> 00:09:28,000
+So, at some point
+
+198
+00:09:28,000 --> 00:09:32,660
+the process may need to use
+some of the input/output devices.
+
+199
+00:09:32,660 --> 00:09:33,860
+So, what it will do?
+
+200
+00:09:33,860 --> 00:09:37,280
+It will go to the input/output waiting queue,
+
+201
+00:09:37,280 --> 00:09:42,000
+where it will wait for the input/output
+operation to occur
+
+202
+00:09:42,040 --> 00:09:44,840
+which is required by
+the particular process.
+
+203
+00:09:44,840 --> 00:09:48,130
+So, if the input/output devices
+are available at that time
+
+204
+00:09:48,130 --> 00:09:52,080
+that operation can immediately occur
+and it can continue its execution.
+
+205
+00:09:52,080 --> 00:09:56,400
+But if the input/output devices are
+being held by some other process,
+
+206
+00:09:56,400 --> 00:09:57,860
+and it has to wait,
+
+207
+00:09:57,860 --> 00:10:01,240
+then this process will come to the
+input/output waiting queue
+
+208
+00:10:01,240 --> 00:10:04,930
+and wait for the availability of
+the input/output devices.
+
+209
+00:10:04,930 --> 00:10:09,020
+And once the input/output devices
+are assigned to the process,
+
+210
+00:10:09,020 --> 00:10:11,680
+it will execute the input/output operation.
+
+211
+00:10:11,680 --> 00:10:16,530
+So, once the input/output
+operations are executed,
+
+212
+00:10:16,530 --> 00:10:20,000
+it will go back to the ready
+queue again because
+
+213
+00:10:20,000 --> 00:10:23,600
+it needs the CPU again
+to resume its execution.
+
+214
+00:10:23,600 --> 00:10:26,970
+So, here it waits for the
+input/output devices
+
+215
+00:10:26,970 --> 00:10:30,000
+and once it gets it and
+the operation is done
+
+216
+00:10:30,000 --> 00:10:34,660
+it goes back to the ready queue and
+waits for the CPU to resume its execution.
+
+217
+00:10:34,660 --> 00:10:38,310
+And once it receive the CPU,
+it resumes its executions
+
+218
+00:10:38,310 --> 00:10:40,530
+and it can end.
+
+219
+00:10:40,530 --> 00:10:43,950
+So, that is how a process comes
+from the ready queue,
+
+220
+00:10:43,950 --> 00:10:45,950
+and once it receives the CPU,
+
+221
+00:10:45,950 --> 00:10:47,950
+those are the cases that can happen
+
+222
+00:10:47,950 --> 00:10:50,080
+during the course of its execution.
+
+223
+00:10:50,080 --> 00:10:54,710
+And then which process will come and which
+process will assign the CPU at what time,
+
+224
+00:10:54,710 --> 00:10:58,530
+all those things will be decided
+by the process scheduler.
+
+225
+00:10:58,530 --> 00:11:04,130
+So, this is just a brief idea that I want to
+give you about process scheduling.
+
+226
+00:11:04,130 --> 00:11:05,640
+And I hope that was clear to you.
+
+227
+00:11:05,640 --> 00:11:08,170
+Thank you for watching and
+see you in the next one.

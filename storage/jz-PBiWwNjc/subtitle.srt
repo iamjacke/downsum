@@ -1,0 +1,4927 @@
+1
+00:00:00,320 --> 00:00:02,240
+so what is pdq sort of pattern feeding
+
+2
+00:00:02,240 --> 00:00:03,280
+quicksort
+
+3
+00:00:03,280 --> 00:00:05,200
+it's a general purpose unstable
+
+4
+00:00:05,200 --> 00:00:06,640
+comparison sort
+
+5
+00:00:06,640 --> 00:00:08,559
+so it does not preserve the order of
+
+6
+00:00:08,559 --> 00:00:10,080
+equal elements
+
+7
+00:00:10,080 --> 00:00:12,000
+like some other sorts do
+
+8
+00:00:12,000 --> 00:00:13,599
+and it only uses comparisons to
+
+9
+00:00:13,599 --> 00:00:15,360
+determine the order
+
+10
+00:00:15,360 --> 00:00:16,640
+er
+
+11
+00:00:16,640 --> 00:00:19,279
+it's an introspective algorithm so it is
+
+12
+00:00:19,279 --> 00:00:21,279
+not only quick sort it switches between
+
+13
+00:00:21,279 --> 00:00:23,279
+different algorithms based on various
+
+14
+00:00:23,279 --> 00:00:24,960
+heuristics
+
+15
+00:00:24,960 --> 00:00:26,480
+it has various
+
+16
+00:00:26,480 --> 00:00:28,800
+novel and known tricks to handle certain
+
+17
+00:00:28,800 --> 00:00:31,760
+patterns uh in the data that we'll talk
+
+18
+00:00:31,760 --> 00:00:33,760
+about and it uh
+
+19
+00:00:33,760 --> 00:00:35,360
+i have an open source
+
+20
+00:00:35,360 --> 00:00:36,800
+simple plus implementation in the
+
+21
+00:00:36,800 --> 00:00:39,840
+aforementioned github repository
+
+22
+00:00:39,840 --> 00:00:40,559
+so
+
+23
+00:00:40,559 --> 00:00:42,079
+just uh
+
+24
+00:00:42,079 --> 00:00:43,680
+to clarify so everyone is on the same
+
+25
+00:00:43,680 --> 00:00:44,879
+page
+
+26
+00:00:44,879 --> 00:00:46,879
+very briefly what is quicksort
+
+27
+00:00:46,879 --> 00:00:49,360
+you choose a pivot displayed in red here
+
+28
+00:00:49,360 --> 00:00:51,920
+you partition the array so that the
+
+29
+00:00:51,920 --> 00:00:54,480
+pivot uh is somewhere hopefully in the
+
+30
+00:00:54,480 --> 00:00:56,480
+middle everything that's less than it is
+
+31
+00:00:56,480 --> 00:00:57,920
+on the left everything that's bigger
+
+32
+00:00:57,920 --> 00:00:59,600
+than it is on the right and then we
+
+33
+00:00:59,600 --> 00:01:00,719
+recurse
+
+34
+00:01:00,719 --> 00:01:02,239
+uh
+
+35
+00:01:02,239 --> 00:01:04,800
+and repeat
+
+36
+00:01:05,119 --> 00:01:06,880
+so uh
+
+37
+00:01:06,880 --> 00:01:08,640
+we're gonna that's the basic idea of
+
+38
+00:01:08,640 --> 00:01:10,240
+quick sort and we're now gonna look at
+
+39
+00:01:10,240 --> 00:01:12,080
+how pattern feeding quick sort improves
+
+40
+00:01:12,080 --> 00:01:13,280
+on this
+
+41
+00:01:13,280 --> 00:01:15,840
+uh first i have to introduce my
+
+42
+00:01:15,840 --> 00:01:18,479
+performance assumptions for this talk
+
+43
+00:01:18,479 --> 00:01:20,960
+so what what i consider in scope at
+
+44
+00:01:20,960 --> 00:01:23,040
+least when i designed pattern of in
+
+45
+00:01:23,040 --> 00:01:25,439
+quick sort i'm assuming that our data is
+
+46
+00:01:25,439 --> 00:01:26,479
+in memory
+
+47
+00:01:26,479 --> 00:01:29,920
+that we have random access to it
+
+48
+00:01:29,920 --> 00:01:31,040
+uh
+
+49
+00:01:31,040 --> 00:01:32,000
+but
+
+50
+00:01:32,000 --> 00:01:33,759
+randomly even if
+
+51
+00:01:33,759 --> 00:01:35,360
+almost all memory accesses are
+
+52
+00:01:35,360 --> 00:01:37,360
+sequential so it's not like we're
+
+53
+00:01:37,360 --> 00:01:39,840
+jumping all over the place i'm expecting
+
+54
+00:01:39,840 --> 00:01:42,159
+our comparison operator to be cheap so
+
+55
+00:01:42,159 --> 00:01:44,799
+if your comparison operator involves
+
+56
+00:01:44,799 --> 00:01:46,799
+calling back to a human you probably
+
+57
+00:01:46,799 --> 00:01:49,439
+want a different sorting algorithm
+
+58
+00:01:49,439 --> 00:01:51,119
+and i'm also expecting our types to be
+
+59
+00:01:51,119 --> 00:01:52,960
+cheap to move so if you're sorting i
+
+60
+00:01:52,960 --> 00:01:54,799
+don't know a thousand byte arrays or
+
+61
+00:01:54,799 --> 00:01:56,640
+whatever probably
+
+62
+00:01:56,640 --> 00:01:59,200
+not uh not in scope
+
+63
+00:01:59,200 --> 00:02:01,920
+so essentially a traditional system sort
+
+64
+00:02:01,920 --> 00:02:03,840
+like you would get if you call
+
+65
+00:02:03,840 --> 00:02:06,320
+a cd sort
+
+66
+00:02:06,320 --> 00:02:07,439
+so i'm going to talking about the
+
+67
+00:02:07,439 --> 00:02:11,760
+following optimizations in uh pdq sort
+
+68
+00:02:11,760 --> 00:02:12,879
+i'm going to talk about the pivot
+
+69
+00:02:12,879 --> 00:02:15,680
+selection the branchless partitioning
+
+70
+00:02:15,680 --> 00:02:17,360
+the insertion base case well you can
+
+71
+00:02:17,360 --> 00:02:19,120
+read it yourself on the slides there's a
+
+72
+00:02:19,120 --> 00:02:21,599
+lot of optimizations some are more
+
+73
+00:02:21,599 --> 00:02:23,680
+important than others but that's why i
+
+74
+00:02:23,680 --> 00:02:25,520
+call it the bag of tricks there's not
+
+75
+00:02:25,520 --> 00:02:27,280
+one thing that you can point out that's
+
+76
+00:02:27,280 --> 00:02:29,599
+pdq sort it's it's a whole collection of
+
+77
+00:02:29,599 --> 00:02:32,879
+different optimizations
+
+78
+00:02:33,040 --> 00:02:35,519
+finally my experimental setup
+
+79
+00:02:35,519 --> 00:02:37,200
+uh i did all the
+
+80
+00:02:37,200 --> 00:02:39,840
+benchmarks shown in the slides on my new
+
+81
+00:02:39,840 --> 00:02:40,959
+macbook
+
+82
+00:02:40,959 --> 00:02:41,850
+using clang
+
+83
+00:02:41,850 --> 00:02:44,239
+[Music]
+
+84
+00:02:44,239 --> 00:02:46,080
+latest install
+
+85
+00:02:46,080 --> 00:02:49,440
+i also show brutally like the the cpu in
+
+86
+00:02:49,440 --> 00:02:51,920
+an apple macbook it is a bit weird it
+
+87
+00:02:51,920 --> 00:02:54,800
+doesn't have an l3 cache it has an okay
+
+88
+00:02:54,800 --> 00:02:57,760
+l1 cache and quite a large l2 cache that
+
+89
+00:02:57,760 --> 00:02:59,760
+actually matters a lot for the
+
+90
+00:02:59,760 --> 00:03:02,000
+benchmarks like where do you
+
+91
+00:03:02,000 --> 00:03:04,879
+pass the cache threshold
+
+92
+00:03:04,879 --> 00:03:06,959
+and all of my figures are medians over
+
+93
+00:03:06,959 --> 00:03:09,120
+repeated experiments that are single
+
+94
+00:03:09,120 --> 00:03:11,120
+threaded
+
+95
+00:03:11,120 --> 00:03:14,959
+so my my main takeaway of this talk
+
+96
+00:03:14,959 --> 00:03:17,200
+is that comparisons do not tell the full
+
+97
+00:03:17,200 --> 00:03:18,879
+story of sorting
+
+98
+00:03:18,879 --> 00:03:21,680
+they aren't even the protagonist
+
+99
+00:03:21,680 --> 00:03:24,000
+of the story essentially
+
+100
+00:03:24,000 --> 00:03:25,360
+so i have
+
+101
+00:03:25,360 --> 00:03:28,720
+uh three numbers on the screen here
+
+102
+00:03:28,720 --> 00:03:30,560
+one uh for heap sort
+
+103
+00:03:30,560 --> 00:03:32,879
+one for pdq sort a
+
+104
+00:03:32,879 --> 00:03:35,760
+and one for pdq sort b and this is
+
+105
+00:03:35,760 --> 00:03:37,440
+number well this is the amount of
+
+106
+00:03:37,440 --> 00:03:39,760
+comparisons that you need to sort two to
+
+107
+00:03:39,760 --> 00:03:42,159
+the 24 uniformly distributed 32-bit
+
+108
+00:03:42,159 --> 00:03:43,840
+integers that's i'm not going to keep
+
+109
+00:03:43,840 --> 00:03:45,120
+saying that that's like almost
+
+110
+00:03:45,120 --> 00:03:46,799
+everything in this talk
+
+111
+00:03:46,799 --> 00:03:48,159
+um
+
+112
+00:03:48,159 --> 00:03:50,480
+and we divide how many comparisons that
+
+113
+00:03:50,480 --> 00:03:52,480
+takes by n log n because
+
+114
+00:03:52,480 --> 00:03:54,319
+well we expect a skill like amlogenso
+
+115
+00:03:54,319 --> 00:03:56,400
+that makes the numbers compare
+
+116
+00:03:56,400 --> 00:03:59,439
+across sizes and stuff and we see that
+
+117
+00:03:59,439 --> 00:04:01,680
+uh heap sort does quite a bit worse than
+
+118
+00:04:01,680 --> 00:04:03,920
+pdq sword on this regard but there's no
+
+119
+00:04:03,920 --> 00:04:06,400
+difference between ptq sword a and b so
+
+120
+00:04:06,400 --> 00:04:08,640
+there was a 61 improvement and then zero
+
+121
+00:04:08,640 --> 00:04:09,840
+percent
+
+122
+00:04:09,840 --> 00:04:12,560
+but then if we look at actual run time
+
+123
+00:04:12,560 --> 00:04:15,519
+in nanoseconds divided by n log n
+
+124
+00:04:15,519 --> 00:04:16,799
+we see that
+
+125
+00:04:16,799 --> 00:04:19,600
+this 60 improvement in runtimes only
+
+126
+00:04:19,600 --> 00:04:20,600
+becomes
+
+127
+00:04:20,600 --> 00:04:22,639
+174 percent
+
+128
+00:04:22,639 --> 00:04:24,479
+uh improvement and even though there was
+
+129
+00:04:24,479 --> 00:04:26,160
+no difference in comparisons between
+
+130
+00:04:26,160 --> 00:04:29,360
+pdqs or a and b it's almost three times
+
+131
+00:04:29,360 --> 00:04:30,639
+faster
+
+132
+00:04:30,639 --> 00:04:32,479
+so why
+
+133
+00:04:32,479 --> 00:04:34,720
+well uh the difference between pdq's or
+
+134
+00:04:34,720 --> 00:04:36,320
+a and b is that one is branchless and
+
+135
+00:04:36,320 --> 00:04:38,160
+the other one isn't
+
+136
+00:04:38,160 --> 00:04:40,320
+and eepstore does a whole lot worse than
+
+137
+00:04:40,320 --> 00:04:41,680
+pdq swords
+
+138
+00:04:41,680 --> 00:04:44,000
+well we saw 60 of that was due to
+
+139
+00:04:44,000 --> 00:04:46,240
+comparisons and the rest is
+
+140
+00:04:46,240 --> 00:04:48,560
+mostly cache misses because it jumps all
+
+141
+00:04:48,560 --> 00:04:49,840
+over the place
+
+142
+00:04:49,840 --> 00:04:51,520
+so
+
+143
+00:04:51,520 --> 00:04:53,360
+there's a massive performance gap
+
+144
+00:04:53,360 --> 00:04:54,840
+between these three
+
+145
+00:04:54,840 --> 00:04:57,680
+algorithms and comparisons doesn't tell
+
+146
+00:04:57,680 --> 00:05:00,240
+you that at all so traditional
+
+147
+00:05:00,240 --> 00:05:01,680
+old uh
+
+148
+00:05:01,680 --> 00:05:03,840
+academic exercises regarding sorting are
+
+149
+00:05:03,840 --> 00:05:05,840
+all mostly about
+
+150
+00:05:05,840 --> 00:05:07,280
+comparisons but
+
+151
+00:05:07,280 --> 00:05:08,720
+i don't know it's it's really not the
+
+152
+00:05:08,720 --> 00:05:10,400
+full story and probably not even the
+
+153
+00:05:10,400 --> 00:05:13,120
+most important thing on modern hardware
+
+154
+00:05:13,120 --> 00:05:15,600
+so i want to talk about branchlist
+
+155
+00:05:15,600 --> 00:05:17,280
+or petitioning i don't know if i
+
+156
+00:05:17,280 --> 00:05:20,479
+pronounce that person's name right
+
+157
+00:05:20,479 --> 00:05:22,560
+but yeah branches partitioning
+
+158
+00:05:22,560 --> 00:05:24,639
+and the idea is that
+
+159
+00:05:24,639 --> 00:05:26,800
+if we've identified a pair of elements
+
+160
+00:05:26,800 --> 00:05:28,800
+so first of all what partitioning is we
+
+161
+00:05:28,800 --> 00:05:31,199
+have a a pointer on the left and a point
+
+162
+00:05:31,199 --> 00:05:33,759
+on the right we find a pair of elements
+
+163
+00:05:33,759 --> 00:05:35,680
+that should be on the opposing side of
+
+164
+00:05:35,680 --> 00:05:38,320
+the pivot we swap them and then we keep
+
+165
+00:05:38,320 --> 00:05:40,000
+moving the pointers until we know then
+
+166
+00:05:40,000 --> 00:05:42,479
+for another pair we swap the pair etc so
+
+167
+00:05:42,479 --> 00:05:45,039
+the idea behind branchless partitioning
+
+168
+00:05:45,039 --> 00:05:47,840
+is that every time we identify a pair of
+
+169
+00:05:47,840 --> 00:05:49,120
+things that need to go on the other side
+
+170
+00:05:49,120 --> 00:05:51,199
+we don't swap them immediately we just
+
+171
+00:05:51,199 --> 00:05:53,680
+push the offset that they are
+
+172
+00:05:53,680 --> 00:05:55,919
+into an array
+
+173
+00:05:55,919 --> 00:05:57,440
+and
+
+174
+00:05:57,440 --> 00:05:59,120
+that we keep doing that until our little
+
+175
+00:05:59,120 --> 00:06:00,800
+buffer of offsets is full and then we
+
+176
+00:06:00,800 --> 00:06:03,440
+swap the whole buffer at once
+
+177
+00:06:03,440 --> 00:06:05,680
+and you can do this branchlessly so in
+
+178
+00:06:05,680 --> 00:06:07,520
+using this example
+
+179
+00:06:07,520 --> 00:06:09,039
+you just constantly overwrite the last
+
+180
+00:06:09,039 --> 00:06:11,120
+slot in the offset table and then you
+
+181
+00:06:11,120 --> 00:06:14,000
+increment uh the length of the offset
+
+182
+00:06:14,000 --> 00:06:14,960
+buffer
+
+183
+00:06:14,960 --> 00:06:17,280
+uh if the comparison
+
+184
+00:06:17,280 --> 00:06:19,199
+fails or is true depending on what you
+
+185
+00:06:19,199 --> 00:06:20,639
+want to do
+
+186
+00:06:20,639 --> 00:06:22,639
+so that's completely branchless
+
+187
+00:06:22,639 --> 00:06:24,240
+uh you can also loop and roll this
+
+188
+00:06:24,240 --> 00:06:26,639
+really well there is a data data
+
+189
+00:06:26,639 --> 00:06:28,639
+dependency between iterations but you
+
+190
+00:06:28,639 --> 00:06:30,560
+can apply tricks
+
+191
+00:06:30,560 --> 00:06:32,319
+to help that but i didn't find it to be
+
+192
+00:06:32,319 --> 00:06:33,280
+worth it
+
+193
+00:06:33,280 --> 00:06:35,919
+and on top of that because we are not
+
+194
+00:06:35,919 --> 00:06:38,479
+doing swaps now we have buffers of
+
+195
+00:06:38,479 --> 00:06:41,440
+elements that we want to swap between
+
+196
+00:06:41,440 --> 00:06:42,479
+uh
+
+197
+00:06:42,479 --> 00:06:43,919
+instead of constantly having to move
+
+198
+00:06:43,919 --> 00:06:45,680
+into a temporary move over move
+
+199
+00:06:45,680 --> 00:06:47,440
+temporary back over which is usually
+
+200
+00:06:47,440 --> 00:06:48,400
+three
+
+201
+00:06:48,400 --> 00:06:51,599
+moves per uh to swap now we only need to
+
+202
+00:06:51,599 --> 00:06:53,599
+do two moves per swap essentially so
+
+203
+00:06:53,599 --> 00:06:55,919
+it's also less data
+
+204
+00:06:55,919 --> 00:06:58,080
+this isn't my idea it's by stefan
+
+205
+00:06:58,080 --> 00:07:01,360
+edelkamp and armin weiss block quicksort
+
+206
+00:07:01,360 --> 00:07:02,639
+how branch space predictions don't
+
+207
+00:07:02,639 --> 00:07:04,720
+affect quicksort very important paper
+
+208
+00:07:04,720 --> 00:07:07,039
+and is a massive massive massive speed
+
+209
+00:07:07,039 --> 00:07:07,680
+up
+
+210
+00:07:07,680 --> 00:07:10,400
+uh even like they reported 80 speed up
+
+211
+00:07:10,400 --> 00:07:12,240
+and i found similar numbers back on my
+
+212
+00:07:12,240 --> 00:07:14,319
+old intel machine now that i've rerun
+
+213
+00:07:14,319 --> 00:07:16,240
+the benchmarks on
+
+214
+00:07:16,240 --> 00:07:17,840
+my new macbook
+
+215
+00:07:17,840 --> 00:07:20,000
+the performance difference is even
+
+216
+00:07:20,000 --> 00:07:21,919
+bigger probably because the branch
+
+217
+00:07:21,919 --> 00:07:24,000
+predictor is worse in the macbook but i
+
+218
+00:07:24,000 --> 00:07:25,919
+don't know
+
+219
+00:07:25,919 --> 00:07:27,520
+then i want to talk about pivot
+
+220
+00:07:27,520 --> 00:07:30,000
+selection and for this i pulled an old
+
+221
+00:07:30,000 --> 00:07:32,560
+graph from my uh paper
+
+222
+00:07:32,560 --> 00:07:34,240
+that i think is very important for
+
+223
+00:07:34,240 --> 00:07:36,240
+understanding why quicksort is generally
+
+224
+00:07:36,240 --> 00:07:39,680
+so fast and how pivot selection
+
+225
+00:07:39,680 --> 00:07:42,479
+how you should design that in quick sort
+
+226
+00:07:42,479 --> 00:07:45,199
+so this graph on the on the x-axis we
+
+227
+00:07:45,199 --> 00:07:47,840
+have a mysterious value called p
+
+228
+00:07:47,840 --> 00:07:50,800
+and p is in is basically
+
+229
+00:07:50,800 --> 00:07:52,720
+how good our pivot was so
+
+230
+00:07:52,720 --> 00:07:55,199
+0.5 means 50 it means our pivot was
+
+231
+00:07:55,199 --> 00:07:56,560
+right in the middle
+
+232
+00:07:56,560 --> 00:07:59,599
+uh 0.1 would be that the pivot is like
+
+233
+00:07:59,599 --> 00:08:02,400
+roughly 10 towards the array after
+
+234
+00:08:02,400 --> 00:08:04,000
+uh
+
+235
+00:08:04,000 --> 00:08:06,160
+after partitioning
+
+236
+00:08:06,160 --> 00:08:08,400
+uh in this scenario we're assuming that
+
+237
+00:08:08,400 --> 00:08:10,879
+we consistently through some magic we
+
+238
+00:08:10,879 --> 00:08:12,960
+consistently choose an equally bad or
+
+239
+00:08:12,960 --> 00:08:15,680
+good pivot so p equals 0.1 means that
+
+240
+00:08:15,680 --> 00:08:17,280
+every time we do a partition operator we
+
+241
+00:08:17,280 --> 00:08:20,000
+magically chose an operator a pivot that
+
+242
+00:08:20,000 --> 00:08:21,840
+was at roughly 10
+
+243
+00:08:21,840 --> 00:08:24,160
+in the data distribution
+
+244
+00:08:24,160 --> 00:08:27,280
+and here we see that okay well
+
+245
+00:08:27,280 --> 00:08:29,840
+0.5 we always choose the perfect pivot
+
+246
+00:08:29,840 --> 00:08:33,039
+if that is uh unit in terms of
+
+247
+00:08:33,039 --> 00:08:35,519
+comparisons or operations it's all the
+
+248
+00:08:35,519 --> 00:08:38,560
+same in this case uh even if we choose
+
+249
+00:08:38,560 --> 00:08:39,599
+if
+
+250
+00:08:39,599 --> 00:08:41,839
+choose a pivot that's roughly around 12
+
+251
+00:08:41,839 --> 00:08:43,680
+of the array so quite a poor pivot
+
+252
+00:08:43,680 --> 00:08:46,160
+choice we're still only
+
+253
+00:08:46,160 --> 00:08:47,600
+half as fast
+
+254
+00:08:47,600 --> 00:08:49,600
+there really is a performance clip after
+
+255
+00:08:49,600 --> 00:08:51,680
+that so if you consistently choose like
+
+256
+00:08:51,680 --> 00:08:53,040
+the smallest element in the rate of
+
+257
+00:08:53,040 --> 00:08:56,320
+pivot you go quadratic but
+
+258
+00:08:56,320 --> 00:08:57,920
+if you just choose random pivots or
+
+259
+00:08:57,920 --> 00:09:00,480
+randomly sample pivots it really doesn't
+
+260
+00:09:00,480 --> 00:09:02,080
+matter all that much
+
+261
+00:09:02,080 --> 00:09:03,120
+uh
+
+262
+00:09:03,120 --> 00:09:05,760
+quicksort is just really fast even with
+
+263
+00:09:05,760 --> 00:09:09,200
+relatively poor pivots
+
+264
+00:09:09,200 --> 00:09:11,200
+so to that end
+
+265
+00:09:11,200 --> 00:09:12,720
+you could choose always the median and
+
+266
+00:09:12,720 --> 00:09:14,160
+then you always get a perfect split but
+
+267
+00:09:14,160 --> 00:09:15,920
+that's way too expensive to compute and
+
+268
+00:09:15,920 --> 00:09:17,600
+it's also the chicken and egg problem if
+
+269
+00:09:17,600 --> 00:09:19,040
+you look into how medians are actually
+
+270
+00:09:19,040 --> 00:09:20,560
+computed
+
+271
+00:09:20,560 --> 00:09:22,560
+people generally use quick select
+
+272
+00:09:22,560 --> 00:09:24,000
+um
+
+273
+00:09:24,000 --> 00:09:26,240
+you can approximate by choosing the
+
+274
+00:09:26,240 --> 00:09:28,959
+median of three elements so
+
+275
+00:09:28,959 --> 00:09:31,120
+and then just using that as your pivot
+
+276
+00:09:31,120 --> 00:09:33,120
+there's also a thing called achookies
+
+277
+00:09:33,120 --> 00:09:35,120
+showcase i don't i don't pronounce that
+
+278
+00:09:35,120 --> 00:09:37,279
+person's name either chuki's ninther
+
+279
+00:09:37,279 --> 00:09:39,760
+where you choose the median of three
+
+280
+00:09:39,760 --> 00:09:41,360
+three times and then you choose the
+
+281
+00:09:41,360 --> 00:09:44,800
+median of those three medians so it's uh
+
+282
+00:09:44,800 --> 00:09:46,480
+three three three and then the median of
+
+283
+00:09:46,480 --> 00:09:48,240
+those
+
+284
+00:09:48,240 --> 00:09:51,440
+uh that's what i do kind of i'll talk
+
+285
+00:09:51,440 --> 00:09:53,680
+about more on the next slide but very
+
+286
+00:09:53,680 --> 00:09:55,200
+important to keep in mind here that
+
+287
+00:09:55,200 --> 00:09:57,519
+sample position matters it doesn't
+
+288
+00:09:57,519 --> 00:10:00,720
+matter if you're doing uh
+
+289
+00:10:00,720 --> 00:10:02,880
+if you're sorting uniformly random data
+
+290
+00:10:02,880 --> 00:10:04,399
+but later in the talk we'll talk about
+
+291
+00:10:04,399 --> 00:10:05,360
+patterns
+
+292
+00:10:05,360 --> 00:10:08,160
+and if you're talking about an ascending
+
+293
+00:10:08,160 --> 00:10:09,279
+case
+
+294
+00:10:09,279 --> 00:10:11,040
+you probably want to be sampling from
+
+295
+00:10:11,040 --> 00:10:12,640
+the first to middle and the last element
+
+296
+00:10:12,640 --> 00:10:15,440
+so you get a perfect pivot in the middle
+
+297
+00:10:15,440 --> 00:10:17,600
+so the sound if you talk about if you're
+
+298
+00:10:17,600 --> 00:10:20,079
+expecting to be patterns in your inputs
+
+299
+00:10:20,079 --> 00:10:23,839
+the sample position actually does matter
+
+300
+00:10:23,839 --> 00:10:25,600
+so here i'm talking about those uh
+
+301
+00:10:25,600 --> 00:10:26,640
+approaches
+
+302
+00:10:26,640 --> 00:10:28,160
+so here uh
+
+303
+00:10:28,160 --> 00:10:30,160
+you can either choose the first pivot or
+
+304
+00:10:30,160 --> 00:10:31,839
+the meaning of three or the chukki's
+
+305
+00:10:31,839 --> 00:10:33,440
+ninth and then i have a mysterious
+
+306
+00:10:33,440 --> 00:10:35,920
+method called adaptive
+
+307
+00:10:35,920 --> 00:10:37,760
+uh we can see that there's
+
+308
+00:10:37,760 --> 00:10:38,959
+there's some other performance
+
+309
+00:10:38,959 --> 00:10:41,360
+improvements especially choosing first
+
+310
+00:10:41,360 --> 00:10:42,959
+which since we're sorting uniformly
+
+311
+00:10:42,959 --> 00:10:44,880
+distributed integers here first is
+
+312
+00:10:44,880 --> 00:10:47,120
+essentially picking a random pivot
+
+313
+00:10:47,120 --> 00:10:49,120
+uh the meaning of three is quite a bit
+
+314
+00:10:49,120 --> 00:10:51,200
+better seven point two percent less run
+
+315
+00:10:51,200 --> 00:10:52,320
+time
+
+316
+00:10:52,320 --> 00:10:54,320
+the chucky's ninth there is only a
+
+317
+00:10:54,320 --> 00:10:57,519
+little bit faster but i found that the
+
+318
+00:10:57,519 --> 00:10:59,839
+overhead of choosing a better pivot
+
+319
+00:10:59,839 --> 00:11:01,360
+because you're doing a median of three
+
+320
+00:11:01,360 --> 00:11:02,480
+three times
+
+321
+00:11:02,480 --> 00:11:04,800
+was not worth it for smaller arrays so
+
+322
+00:11:04,800 --> 00:11:07,200
+that's what the adaptive is if the input
+
+323
+00:11:07,200 --> 00:11:09,760
+array is bigger than 128
+
+324
+00:11:09,760 --> 00:11:12,079
+we um we should do the two keys nine
+
+325
+00:11:12,079 --> 00:11:13,600
+there otherwise we only do a medium of
+
+326
+00:11:13,600 --> 00:11:15,760
+three and that was an actually bigger
+
+327
+00:11:15,760 --> 00:11:17,200
+improvement over
+
+328
+00:11:17,200 --> 00:11:18,800
+just doing turkey's 93 in the first
+
+329
+00:11:18,800 --> 00:11:20,640
+place
+
+330
+00:11:20,640 --> 00:11:22,959
+um
+
+331
+00:11:24,160 --> 00:11:25,760
+in general this is a pattern you'll
+
+332
+00:11:25,760 --> 00:11:28,959
+notice with a quick sort is that the
+
+333
+00:11:28,959 --> 00:11:32,000
+performance on small arrays matters
+
+334
+00:11:32,000 --> 00:11:33,519
+because we're a recursive algorithm
+
+335
+00:11:33,519 --> 00:11:34,959
+we're actually spending most of our time
+
+336
+00:11:34,959 --> 00:11:36,800
+in the leaves so
+
+337
+00:11:36,800 --> 00:11:38,560
+you always want to be optimizing for the
+
+338
+00:11:38,560 --> 00:11:40,160
+small case as well because you'll always
+
+339
+00:11:40,160 --> 00:11:42,720
+end up in the small case and that's why
+
+340
+00:11:42,720 --> 00:11:44,880
+adaptive and
+
+341
+00:11:44,880 --> 00:11:46,240
+introspective algorithms are very
+
+342
+00:11:46,240 --> 00:11:48,079
+important for quicksort
+
+343
+00:11:48,079 --> 00:11:50,399
+and to that end i come to what i got the
+
+344
+00:11:50,399 --> 00:11:52,320
+insertion base case so every recursive
+
+345
+00:11:52,320 --> 00:11:55,279
+algorithm needs a base case you could do
+
+346
+00:11:55,279 --> 00:11:57,200
+a quick sort all the way down to when
+
+347
+00:11:57,200 --> 00:11:58,399
+you get to one element which is
+
+348
+00:11:58,399 --> 00:12:00,079
+trivially sorted
+
+349
+00:12:00,079 --> 00:12:01,760
+uh it really complicates your
+
+350
+00:12:01,760 --> 00:12:03,120
+implementation because you don't want to
+
+351
+00:12:03,120 --> 00:12:04,639
+have to deal with
+
+352
+00:12:04,639 --> 00:12:06,240
+out of bounds from median of three
+
+353
+00:12:06,240 --> 00:12:08,160
+computations and stuff
+
+354
+00:12:08,160 --> 00:12:09,600
+and you don't want to do it in the first
+
+355
+00:12:09,600 --> 00:12:11,040
+place because switching to insertion
+
+356
+00:12:11,040 --> 00:12:13,839
+sword for small arrays is faster
+
+357
+00:12:13,839 --> 00:12:16,720
+uh both in comparisons so
+
+358
+00:12:16,720 --> 00:12:18,720
+i found in my experiments that switching
+
+359
+00:12:18,720 --> 00:12:21,519
+to insertion sort when the array size is
+
+360
+00:12:21,519 --> 00:12:23,279
+12 or less
+
+361
+00:12:23,279 --> 00:12:24,959
+actually it's just always faster it
+
+362
+00:12:24,959 --> 00:12:27,200
+minimizes the amount of comparisons
+
+363
+00:12:27,200 --> 00:12:30,959
+compared to only doing uh in quicksort
+
+364
+00:12:30,959 --> 00:12:32,399
+but i found that
+
+365
+00:12:32,399 --> 00:12:33,920
+even though the number of comparisons
+
+366
+00:12:33,920 --> 00:12:36,079
+goes up a bit again if you choose a
+
+367
+00:12:36,079 --> 00:12:38,480
+larger threshold
+
+368
+00:12:38,480 --> 00:12:40,639
+the runtime keeps going down up until
+
+369
+00:12:40,639 --> 00:12:42,639
+certain points so in my original
+
+370
+00:12:42,639 --> 00:12:44,160
+implementation the one that's still on
+
+371
+00:12:44,160 --> 00:12:45,680
+github
+
+372
+00:12:45,680 --> 00:12:46,880
+i used k
+
+373
+00:12:46,880 --> 00:12:49,040
+equals 24.
+
+374
+00:12:49,040 --> 00:12:51,440
+in the experiment shown in the slides i
+
+375
+00:12:51,440 --> 00:12:53,600
+chose k equals 32
+
+376
+00:12:53,600 --> 00:12:55,600
+because it was still a little bit faster
+
+377
+00:12:55,600 --> 00:12:57,680
+after that the benefits really are
+
+378
+00:12:57,680 --> 00:13:00,399
+diminished to almost nothing
+
+379
+00:13:00,399 --> 00:13:03,200
+honestly honestly there's no
+
+380
+00:13:03,200 --> 00:13:04,720
+right or wrong choice here it all
+
+381
+00:13:04,720 --> 00:13:06,639
+depends on how expensive you expect your
+
+382
+00:13:06,639 --> 00:13:08,240
+comparisons to be
+
+383
+00:13:08,240 --> 00:13:09,519
+in this case it's just an integer
+
+384
+00:13:09,519 --> 00:13:11,600
+comparison if you expect a more
+
+385
+00:13:11,600 --> 00:13:12,880
+expensive comparison like you're
+
+386
+00:13:12,880 --> 00:13:14,959
+comparing tuples of integers or pairs of
+
+387
+00:13:14,959 --> 00:13:17,120
+integers then you might want the smaller
+
+388
+00:13:17,120 --> 00:13:20,399
+k value what i noticed in the lipstick
+
+389
+00:13:20,399 --> 00:13:23,040
+source code is that they do add up
+
+390
+00:13:23,040 --> 00:13:25,920
+adaptive uh they make this threshold
+
+391
+00:13:25,920 --> 00:13:27,839
+adaptive as well if you're just sorting
+
+392
+00:13:27,839 --> 00:13:30,800
+integers i believe they use 32 but if
+
+393
+00:13:30,800 --> 00:13:32,720
+you're sorting strings it goes back to
+
+394
+00:13:32,720 --> 00:13:33,519
+eight
+
+395
+00:13:33,519 --> 00:13:35,360
+probably 12 would be a better value as
+
+396
+00:13:35,360 --> 00:13:37,600
+these experiments show but
+
+397
+00:13:37,600 --> 00:13:40,079
+yeah you if you're so if if your
+
+398
+00:13:40,079 --> 00:13:41,279
+performance assumptions are different
+
+399
+00:13:41,279 --> 00:13:43,040
+than just sorting small integers you
+
+400
+00:13:43,040 --> 00:13:44,720
+probably want to hover around 12 for
+
+401
+00:13:44,720 --> 00:13:47,440
+your threshold
+
+402
+00:13:47,440 --> 00:13:51,360
+um pdq sword is a comparison sword so if
+
+403
+00:13:51,360 --> 00:13:53,120
+you can see we have a can you guys see
+
+404
+00:13:53,120 --> 00:13:57,120
+my cursor by the way uh or not
+
+405
+00:13:57,279 --> 00:13:58,160
+uh
+
+406
+00:13:58,160 --> 00:14:01,519
+either way yes we can okay yeah
+
+407
+00:14:01,519 --> 00:14:02,480
+yeah
+
+408
+00:14:02,480 --> 00:14:04,480
+so as you can see that you can offer a
+
+409
+00:14:04,480 --> 00:14:07,199
+general comparison function to pdq sort
+
+410
+00:14:07,199 --> 00:14:09,360
+which is very flexible
+
+411
+00:14:09,360 --> 00:14:11,040
+just defaults to standard less so if
+
+412
+00:14:11,040 --> 00:14:13,760
+you're sorting integers or your objects
+
+413
+00:14:13,760 --> 00:14:15,199
+as a custom comparison operator you
+
+414
+00:14:15,199 --> 00:14:17,279
+don't need to do anything special
+
+415
+00:14:17,279 --> 00:14:20,399
+but like std sort pdq sort assumes a
+
+416
+00:14:20,399 --> 00:14:23,600
+strict weak ordering which is these
+
+417
+00:14:23,600 --> 00:14:25,040
+assumptions about your comparison
+
+418
+00:14:25,040 --> 00:14:27,839
+operator and violating these assumptions
+
+419
+00:14:27,839 --> 00:14:30,480
+is undefined behavior
+
+420
+00:14:30,480 --> 00:14:33,199
+um like it could be a buffer overflow or
+
+421
+00:14:33,199 --> 00:14:34,959
+it could be anything
+
+422
+00:14:34,959 --> 00:14:36,240
+nance
+
+423
+00:14:36,240 --> 00:14:38,000
+violate the assumptions of strictly
+
+424
+00:14:38,000 --> 00:14:39,760
+ordering so if you have a vector of
+
+425
+00:14:39,760 --> 00:14:40,880
+doubles
+
+426
+00:14:40,880 --> 00:14:44,000
+that contains nance sorting it is ub
+
+427
+00:14:44,000 --> 00:14:47,839
+that that could be a uh explo explosion
+
+428
+00:14:47,839 --> 00:14:49,360
+why
+
+429
+00:14:49,360 --> 00:14:51,199
+uh well
+
+430
+00:14:51,199 --> 00:14:52,959
+assuming that these
+
+431
+00:14:52,959 --> 00:14:53,839
+uh
+
+432
+00:14:53,839 --> 00:14:56,320
+identities hold allows you to eliminate
+
+433
+00:14:56,320 --> 00:14:58,880
+bounce checks in the most tightest core
+
+434
+00:14:58,880 --> 00:15:02,639
+loops of quicksort and insertion sort
+
+435
+00:15:02,639 --> 00:15:04,480
+because you're you can assume that a
+
+436
+00:15:04,480 --> 00:15:06,720
+previously sorted element prevents you
+
+437
+00:15:06,720 --> 00:15:08,399
+from going out of bounds when doing a
+
+438
+00:15:08,399 --> 00:15:10,720
+scan
+
+439
+00:15:11,120 --> 00:15:13,760
+and this applies to not just my code
+
+440
+00:15:13,760 --> 00:15:15,680
+also all the implementations i found in
+
+441
+00:15:15,680 --> 00:15:18,240
+std sort of both lipsy plus and lip
+
+442
+00:15:18,240 --> 00:15:21,279
+standard c plus plus
+
+443
+00:15:21,360 --> 00:15:24,320
+how much does it actually benefit
+
+444
+00:15:24,320 --> 00:15:28,000
+well i found across a variety of sizes
+
+445
+00:15:28,000 --> 00:15:31,199
+and variety of like either a branchless
+
+446
+00:15:31,199 --> 00:15:33,759
+q sword or the branchy variant i found
+
+447
+00:15:33,759 --> 00:15:35,680
+that it only really matters for like the
+
+448
+00:15:35,680 --> 00:15:37,519
+larger sizes
+
+449
+00:15:37,519 --> 00:15:39,680
+and only for the branchy variant the
+
+450
+00:15:39,680 --> 00:15:41,120
+branchless variant
+
+451
+00:15:41,120 --> 00:15:43,600
+is really not affected by it much
+
+452
+00:15:43,600 --> 00:15:46,720
+and not doing this optimization means
+
+453
+00:15:46,720 --> 00:15:49,519
+that i'm 9.6 percent slower than std
+
+454
+00:15:49,519 --> 00:15:52,079
+sort if i do the optimization i'm within
+
+455
+00:15:52,079 --> 00:15:55,120
+two percent uh when we're assuming the
+
+456
+00:15:55,120 --> 00:15:57,839
+branchy path
+
+457
+00:15:58,320 --> 00:16:00,399
+um
+
+458
+00:16:00,399 --> 00:16:02,240
+if you're security researchers you can
+
+459
+00:16:02,240 --> 00:16:05,680
+find cves here uh this this is bad
+
+460
+00:16:05,680 --> 00:16:07,279
+i don't want to be doing it but i also
+
+461
+00:16:07,279 --> 00:16:09,120
+don't want to say yeah i use pdq sword
+
+462
+00:16:09,120 --> 00:16:11,600
+it's only 10 slower than sd sword
+
+463
+00:16:11,600 --> 00:16:14,000
+uh so i i kind of feel my hands are
+
+464
+00:16:14,000 --> 00:16:16,240
+bound i want to be a drop-in replacement
+
+465
+00:16:16,240 --> 00:16:17,199
+so i
+
+466
+00:16:17,199 --> 00:16:18,959
+you know they do the optimization i do
+
+467
+00:16:18,959 --> 00:16:20,800
+the optimization the standard says it's
+
+468
+00:16:20,800 --> 00:16:23,040
+it's all kosher
+
+469
+00:16:23,040 --> 00:16:25,440
+you can do if you're comparing comparing
+
+470
+00:16:25,440 --> 00:16:27,120
+doubles you can do a branches operator
+
+471
+00:16:27,120 --> 00:16:29,360
+that works for nance that's a total
+
+472
+00:16:29,360 --> 00:16:30,959
+comparison operator but
+
+473
+00:16:30,959 --> 00:16:33,839
+i'm just not happy about the situation
+
+474
+00:16:33,839 --> 00:16:36,320
+but it is a relatively important
+
+475
+00:16:36,320 --> 00:16:38,240
+optimization for the
+
+476
+00:16:38,240 --> 00:16:41,120
+branchy path
+
+477
+00:16:41,680 --> 00:16:43,279
+all right now we get to the second part
+
+478
+00:16:43,279 --> 00:16:45,680
+of the talk this was all just straight
+
+479
+00:16:45,680 --> 00:16:46,560
+uh
+
+480
+00:16:46,560 --> 00:16:49,519
+make it go fast
+
+481
+00:16:49,680 --> 00:16:51,120
+now we're going to talk about patterns
+
+482
+00:16:51,120 --> 00:16:52,800
+so why is it called pattern defeating
+
+483
+00:16:52,800 --> 00:16:54,800
+quicksort there are a couple of patterns
+
+484
+00:16:54,800 --> 00:16:57,360
+i identified that i conjecture as common
+
+485
+00:16:57,360 --> 00:16:59,199
+in real world
+
+486
+00:16:59,199 --> 00:17:00,800
+data
+
+487
+00:17:00,800 --> 00:17:02,560
+and they're listed here on the slides
+
+488
+00:17:02,560 --> 00:17:03,839
+and we're going to discuss them one by
+
+489
+00:17:03,839 --> 00:17:06,720
+one to see what pdq sort does to defeat
+
+490
+00:17:06,720 --> 00:17:08,799
+those patterns because
+
+491
+00:17:08,799 --> 00:17:10,319
+most patterns
+
+492
+00:17:10,319 --> 00:17:13,199
+uh going back to our previous graph here
+
+493
+00:17:13,199 --> 00:17:16,400
+most patterns really don't matter like
+
+494
+00:17:16,400 --> 00:17:18,160
+if you if your pattern always makes you
+
+495
+00:17:18,160 --> 00:17:20,160
+choose the perfect pivot it's only a
+
+496
+00:17:20,160 --> 00:17:23,679
+little bit faster than a random pivot
+
+497
+00:17:23,679 --> 00:17:25,839
+but if your pattern in the data
+
+498
+00:17:25,839 --> 00:17:27,760
+consistently makes you choose the worst
+
+499
+00:17:27,760 --> 00:17:29,440
+pivot or a really bad pivot your
+
+500
+00:17:29,440 --> 00:17:31,760
+performance explodes so quicksort really
+
+501
+00:17:31,760 --> 00:17:32,640
+doesn't
+
+502
+00:17:32,640 --> 00:17:34,320
+exploit patterns so much is that it
+
+503
+00:17:34,320 --> 00:17:36,559
+wants to defeat them it wants to get rid
+
+504
+00:17:36,559 --> 00:17:37,600
+of them
+
+505
+00:17:37,600 --> 00:17:40,400
+for the most part
+
+506
+00:17:40,640 --> 00:17:42,320
+uh first pattern here i'm going to talk
+
+507
+00:17:42,320 --> 00:17:44,240
+about is low cardinality this is
+
+508
+00:17:44,240 --> 00:17:46,000
+actually more exploiting than the
+
+509
+00:17:46,000 --> 00:17:47,600
+feeding um
+
+510
+00:17:47,600 --> 00:17:49,919
+well depending on okay i'll get to that
+
+511
+00:17:49,919 --> 00:17:51,039
+um
+
+512
+00:17:51,039 --> 00:17:52,480
+even though your data set might not
+
+513
+00:17:52,480 --> 00:17:54,880
+necessarily be low cardinality
+
+514
+00:17:54,880 --> 00:17:56,640
+whatever you're sorting by might be low
+
+515
+00:17:56,640 --> 00:17:58,080
+cardinality
+
+516
+00:17:58,080 --> 00:17:59,919
+so for sorting it's actually a
+
+517
+00:17:59,919 --> 00:18:01,600
+relatively common case like you might be
+
+518
+00:18:01,600 --> 00:18:04,400
+sorting songs but you're sorting them
+
+519
+00:18:04,400 --> 00:18:06,720
+by duration that's rounded to the second
+
+520
+00:18:06,720 --> 00:18:08,720
+and then all of a sudden there's really
+
+521
+00:18:08,720 --> 00:18:10,400
+not all that much variant most will
+
+522
+00:18:10,400 --> 00:18:12,160
+hover around two and a half to three
+
+523
+00:18:12,160 --> 00:18:13,919
+minutes that's not a lot of potential
+
+524
+00:18:13,919 --> 00:18:17,120
+different values etc etc
+
+525
+00:18:17,120 --> 00:18:17,840
+so
+
+526
+00:18:17,840 --> 00:18:19,679
+how do i solve this in pdq sort this is
+
+527
+00:18:19,679 --> 00:18:23,039
+a novel uh idea uh only found so far in
+
+528
+00:18:23,039 --> 00:18:26,720
+pdq sort i introduce a new partitioning
+
+529
+00:18:26,720 --> 00:18:28,480
+rule that's a bit rough to get your head
+
+530
+00:18:28,480 --> 00:18:30,240
+around but it's actually conceptually
+
+531
+00:18:30,240 --> 00:18:32,000
+quite simple
+
+532
+00:18:32,000 --> 00:18:34,000
+we compare our pivot
+
+533
+00:18:34,000 --> 00:18:36,640
+that we chose to the element before our
+
+534
+00:18:36,640 --> 00:18:38,080
+current sub array
+
+535
+00:18:38,080 --> 00:18:39,440
+in the recursive call if it doesn't
+
+536
+00:18:39,440 --> 00:18:41,520
+exist we we always use partition right
+
+537
+00:18:41,520 --> 00:18:43,600
+the the the normal case but we compared
+
+538
+00:18:43,600 --> 00:18:45,200
+to the before
+
+539
+00:18:45,200 --> 00:18:47,120
+if they uh compare equal
+
+540
+00:18:47,120 --> 00:18:49,280
+then we do what's known as a partition
+
+541
+00:18:49,280 --> 00:18:51,039
+left that puts equal elements to the
+
+542
+00:18:51,039 --> 00:18:54,160
+left of the pivot otherwise we do a
+
+543
+00:18:54,160 --> 00:18:56,240
+partition right where it puts the
+
+544
+00:18:56,240 --> 00:18:57,840
+elements equal to the pivot on the right
+
+545
+00:18:57,840 --> 00:19:00,080
+and i have this visualized
+
+546
+00:19:00,080 --> 00:19:03,039
+so we have our current recursive call
+
+547
+00:19:03,039 --> 00:19:05,280
+and we have an ancestor pivot
+
+548
+00:19:05,280 --> 00:19:07,679
+uh since we are assuming that this is a
+
+549
+00:19:07,679 --> 00:19:09,360
+sub-recursive call so from an earlier
+
+550
+00:19:09,360 --> 00:19:11,840
+call we know that the element just
+
+551
+00:19:11,840 --> 00:19:14,160
+before it must have been the pivot that
+
+552
+00:19:14,160 --> 00:19:16,559
+was chosen in an ancestor doesn't
+
+553
+00:19:16,559 --> 00:19:18,160
+necessarily have to be a direct parent
+
+554
+00:19:18,160 --> 00:19:20,480
+where we got put on the right so all the
+
+555
+00:19:20,480 --> 00:19:22,400
+elements that are equal to one were put
+
+556
+00:19:22,400 --> 00:19:24,640
+on the right back then
+
+557
+00:19:24,640 --> 00:19:25,760
+we also
+
+558
+00:19:25,760 --> 00:19:27,679
+choose our pivot using median of three
+
+559
+00:19:27,679 --> 00:19:29,919
+so these are our candidate elements and
+
+560
+00:19:29,919 --> 00:19:31,679
+then we did a median of three and we
+
+561
+00:19:31,679 --> 00:19:33,360
+swapped the pivot to the front
+
+562
+00:19:33,360 --> 00:19:35,360
+so now we have our red pivot here and we
+
+563
+00:19:35,360 --> 00:19:37,600
+check if these two are equal
+
+564
+00:19:37,600 --> 00:19:39,120
+in this case they're not so we're going
+
+565
+00:19:39,120 --> 00:19:40,880
+to put equal elements
+
+566
+00:19:40,880 --> 00:19:42,480
+on the right
+
+567
+00:19:42,480 --> 00:19:44,559
+so here we partitioned the array and all
+
+568
+00:19:44,559 --> 00:19:46,960
+the equal elements so all the sevens
+
+569
+00:19:46,960 --> 00:19:48,640
+were put on the right if they weren't
+
+570
+00:19:48,640 --> 00:19:50,240
+already
+
+571
+00:19:50,240 --> 00:19:53,200
+and now we recurse so we find that all
+
+572
+00:19:53,200 --> 00:19:55,280
+the stuff on the left is less than seven
+
+573
+00:19:55,280 --> 00:19:56,960
+so that's a recursive call we're not
+
+574
+00:19:56,960 --> 00:19:59,520
+going to look at that that's solved
+
+575
+00:19:59,520 --> 00:20:00,880
+and now we're going to recurse on the
+
+576
+00:20:00,880 --> 00:20:02,960
+right
+
+577
+00:20:02,960 --> 00:20:05,280
+uh and again we're choosing a pivot a
+
+578
+00:20:05,280 --> 00:20:07,520
+median of three so here are three
+
+579
+00:20:07,520 --> 00:20:09,120
+sample positions
+
+580
+00:20:09,120 --> 00:20:11,280
+and we find that the median is seven
+
+581
+00:20:11,280 --> 00:20:13,039
+so we choose that move it to the front
+
+582
+00:20:13,039 --> 00:20:14,960
+and now we do this comparison again
+
+583
+00:20:14,960 --> 00:20:17,039
+again with the element right before the
+
+584
+00:20:17,039 --> 00:20:19,120
+recursive call in this case they are
+
+585
+00:20:19,120 --> 00:20:21,039
+equal
+
+586
+00:20:21,039 --> 00:20:22,320
+in this case we
+
+587
+00:20:22,320 --> 00:20:24,480
+do again a partition operator but we put
+
+588
+00:20:24,480 --> 00:20:26,799
+all the equal elements on the left
+
+589
+00:20:26,799 --> 00:20:28,720
+of the pivot so then it ends up looking
+
+590
+00:20:28,720 --> 00:20:30,000
+like this
+
+591
+00:20:30,000 --> 00:20:32,240
+and if you do some thinking about it
+
+592
+00:20:32,240 --> 00:20:34,080
+all the elements that are less than or
+
+593
+00:20:34,080 --> 00:20:36,799
+equal well if they were less they must
+
+594
+00:20:36,799 --> 00:20:38,559
+have already been handled in this block
+
+595
+00:20:38,559 --> 00:20:40,400
+there can't be any any elements that are
+
+596
+00:20:40,400 --> 00:20:43,679
+less so less than or equal is actually
+
+597
+00:20:43,679 --> 00:20:44,960
+equal
+
+598
+00:20:44,960 --> 00:20:46,799
+and as you can see this this partition
+
+599
+00:20:46,799 --> 00:20:48,640
+operator that put all the less than
+
+600
+00:20:48,640 --> 00:20:50,320
+equal elements on the left
+
+601
+00:20:50,320 --> 00:20:51,840
+made a block of all equal elements and
+
+602
+00:20:51,840 --> 00:20:53,360
+we can deduce that they must all be
+
+603
+00:20:53,360 --> 00:20:54,320
+equal
+
+604
+00:20:54,320 --> 00:20:56,880
+so we don't recurse on that sub array we
+
+605
+00:20:56,880 --> 00:20:58,960
+already know that's done
+
+606
+00:20:58,960 --> 00:21:00,880
+and we only have to recurse on the right
+
+607
+00:21:00,880 --> 00:21:02,960
+this is the partitioning scheme that uh
+
+608
+00:21:02,960 --> 00:21:04,720
+pdq uses
+
+609
+00:21:04,720 --> 00:21:07,360
+uh and
+
+610
+00:21:07,360 --> 00:21:09,679
+it's uh on k if you have k distinct
+
+611
+00:21:09,679 --> 00:21:12,159
+values you can actually prove that each
+
+612
+00:21:12,159 --> 00:21:13,760
+distinct value can only be chosen as a
+
+613
+00:21:13,760 --> 00:21:15,440
+pivot twice
+
+614
+00:21:15,440 --> 00:21:16,480
+at most
+
+615
+00:21:16,480 --> 00:21:18,080
+and
+
+616
+00:21:18,080 --> 00:21:19,520
+well there's n operations for a
+
+617
+00:21:19,520 --> 00:21:21,440
+partition operator so it's okay this is
+
+618
+00:21:21,440 --> 00:21:23,679
+an upper bound it doesn't mean that
+
+619
+00:21:23,679 --> 00:21:26,000
+it becomes very bad it just means that
+
+620
+00:21:26,000 --> 00:21:27,760
+it can't be worse than that
+
+621
+00:21:27,760 --> 00:21:29,840
+it doesn't use any three-way comparisons
+
+622
+00:21:29,840 --> 00:21:32,799
+or ternary quick swords uh there are
+
+623
+00:21:32,799 --> 00:21:33,919
+previous
+
+624
+00:21:33,919 --> 00:21:35,919
+comparison schemes where like you choose
+
+625
+00:21:35,919 --> 00:21:37,039
+you compare it to here and then you
+
+626
+00:21:37,039 --> 00:21:38,559
+compare to this one and if it goes in
+
+627
+00:21:38,559 --> 00:21:40,480
+the middle you can check later if if the
+
+628
+00:21:40,480 --> 00:21:42,320
+whole middle block is equal
+
+629
+00:21:42,320 --> 00:21:43,600
+there's also no like three-way
+
+630
+00:21:43,600 --> 00:21:45,280
+comparison so
+
+631
+00:21:45,280 --> 00:21:46,720
+um
+
+632
+00:21:46,720 --> 00:21:48,960
+at least in c plus plus inverse is a bit
+
+633
+00:21:48,960 --> 00:21:51,039
+different but in c plus the comparison
+
+634
+00:21:51,039 --> 00:21:52,640
+operator is always just
+
+635
+00:21:52,640 --> 00:21:55,039
+a less than and performing a three-way
+
+636
+00:21:55,039 --> 00:21:56,159
+comparison
+
+637
+00:21:56,159 --> 00:21:57,440
+generally actually just means that
+
+638
+00:21:57,440 --> 00:21:59,600
+you're doing two comparisons so it could
+
+639
+00:21:59,600 --> 00:22:02,640
+be doubling your comparison cost
+
+640
+00:22:02,640 --> 00:22:05,520
+uh it not only handles and sorts
+
+641
+00:22:05,520 --> 00:22:07,840
+low cardiology stuff but it also detects
+
+642
+00:22:07,840 --> 00:22:10,400
+long runs so we actually
+
+643
+00:22:10,400 --> 00:22:12,320
+we could we don't recurse here but we
+
+644
+00:22:12,320 --> 00:22:13,120
+could
+
+645
+00:22:13,120 --> 00:22:15,760
+do something here to maybe break ties or
+
+646
+00:22:15,760 --> 00:22:17,679
+something similar so it also detects the
+
+647
+00:22:17,679 --> 00:22:18,880
+long runs
+
+648
+00:22:18,880 --> 00:22:21,120
+uh it also works if only a part of your
+
+649
+00:22:21,120 --> 00:22:22,159
+data
+
+650
+00:22:22,159 --> 00:22:25,200
+is low cardinality and our overhead is
+
+651
+00:22:25,200 --> 00:22:27,440
+only one extra comparison per recursive
+
+652
+00:22:27,440 --> 00:22:30,000
+call so it's only having to do this one
+
+653
+00:22:30,000 --> 00:22:34,159
+extra check so it's very low overhead
+
+654
+00:22:34,640 --> 00:22:36,720
+our next pattern is pre-sorted and
+
+655
+00:22:36,720 --> 00:22:39,200
+mostly sorted and i have a little uh
+
+656
+00:22:39,200 --> 00:22:41,280
+example for that so we have a guy named
+
+657
+00:22:41,280 --> 00:22:43,919
+john he works at some corporation
+
+658
+00:22:43,919 --> 00:22:46,159
+and he's tasked to implement a new
+
+659
+00:22:46,159 --> 00:22:48,080
+feature and for that feature he needs to
+
+660
+00:22:48,080 --> 00:22:50,480
+maintain some ordering on elements
+
+661
+00:22:50,480 --> 00:22:52,240
+and there's three options you can use a
+
+662
+00:22:52,240 --> 00:22:53,679
+b3
+
+663
+00:22:53,679 --> 00:22:55,919
+you can use a smart priority queue or
+
+664
+00:22:55,919 --> 00:22:57,679
+you can just repeatedly push to a vector
+
+665
+00:22:57,679 --> 00:22:59,520
+and call a city sword on it
+
+666
+00:22:59,520 --> 00:23:00,320
+all right
+
+667
+00:23:00,320 --> 00:23:02,559
+place your bets as what to what he's
+
+668
+00:23:02,559 --> 00:23:05,520
+actually going to do in reality
+
+669
+00:23:05,520 --> 00:23:07,760
+so i actually think that
+
+670
+00:23:07,760 --> 00:23:10,240
+mostly sorted or already sorted data is
+
+671
+00:23:10,240 --> 00:23:12,240
+actually one of the most common inputs
+
+672
+00:23:12,240 --> 00:23:14,799
+to a sorting algorithm in the real world
+
+673
+00:23:14,799 --> 00:23:16,640
+i don't actually have research to back
+
+674
+00:23:16,640 --> 00:23:18,320
+this up i haven't gone out and done
+
+675
+00:23:18,320 --> 00:23:21,600
+surveys or looked at getup code but
+
+676
+00:23:21,600 --> 00:23:23,919
+i i i just can't imagine anything else
+
+677
+00:23:23,919 --> 00:23:24,880
+really
+
+678
+00:23:24,880 --> 00:23:26,320
+so i think it's an important case to
+
+679
+00:23:26,320 --> 00:23:28,240
+handle for a certain algorithm
+
+680
+00:23:28,240 --> 00:23:31,679
+uh to do this uh in pdq sort i have an
+
+681
+00:23:31,679 --> 00:23:34,000
+idea due to howard hinnon
+
+682
+00:23:34,000 --> 00:23:35,200
+implement it
+
+683
+00:23:35,200 --> 00:23:38,159
+and during partitioning when we detect a
+
+684
+00:23:38,159 --> 00:23:40,480
+perfect partition meaning that we never
+
+685
+00:23:40,480 --> 00:23:42,080
+swapped any elements we just scanned
+
+686
+00:23:42,080 --> 00:23:43,520
+through the array and we found it was
+
+687
+00:23:43,520 --> 00:23:45,760
+already perfectly partitioned according
+
+688
+00:23:45,760 --> 00:23:48,159
+to the pivot which is very rare to
+
+689
+00:23:48,159 --> 00:23:50,159
+happen in any sort of random case like
+
+690
+00:23:50,159 --> 00:23:52,159
+to have an already perfectly partitioned
+
+691
+00:23:52,159 --> 00:23:55,279
+ring we do an optimistic insertion sort
+
+692
+00:23:55,279 --> 00:23:57,039
+so we just on the whole array we just
+
+693
+00:23:57,039 --> 00:23:59,039
+start an insertion sort
+
+694
+00:23:59,039 --> 00:24:02,080
+and we keep doing that
+
+695
+00:24:02,080 --> 00:24:04,080
+and then if it succeeds we're done we're
+
+696
+00:24:04,080 --> 00:24:05,840
+great for an incen for the ascending
+
+697
+00:24:05,840 --> 00:24:08,480
+case you just do a scan and
+
+698
+00:24:08,480 --> 00:24:10,480
+nothing had to be moved or out of place
+
+699
+00:24:10,480 --> 00:24:11,919
+we're done
+
+700
+00:24:11,919 --> 00:24:13,039
+the
+
+701
+00:24:13,039 --> 00:24:14,400
+that would only handle the ascending
+
+702
+00:24:14,400 --> 00:24:16,720
+case but again it could be that
+
+703
+00:24:16,720 --> 00:24:18,320
+like three elements were pushed through
+
+704
+00:24:18,320 --> 00:24:20,159
+the array and and then we called sword
+
+705
+00:24:20,159 --> 00:24:20,960
+again
+
+706
+00:24:20,960 --> 00:24:21,840
+so
+
+707
+00:24:21,840 --> 00:24:24,799
+it does allow you to move eight elements
+
+708
+00:24:24,799 --> 00:24:26,720
+to the correct position but if it
+
+709
+00:24:26,720 --> 00:24:28,159
+detects that there's more than eight
+
+710
+00:24:28,159 --> 00:24:30,159
+elements out of place
+
+711
+00:24:30,159 --> 00:24:32,159
+it will abort the optimistic insertion
+
+712
+00:24:32,159 --> 00:24:36,400
+sort and we just go back to uh pdq sort
+
+713
+00:24:36,400 --> 00:24:38,480
+so this handles the ascending cases it
+
+714
+00:24:38,480 --> 00:24:41,200
+handles the descending cases uh it
+
+715
+00:24:41,200 --> 00:24:43,360
+doesn't handle it immediately because
+
+716
+00:24:43,360 --> 00:24:45,520
+first we do have to do a lot of swaps
+
+717
+00:24:45,520 --> 00:24:47,679
+but then on the second iteration
+
+718
+00:24:47,679 --> 00:24:49,760
+the it will trigger this detection
+
+719
+00:24:49,760 --> 00:24:52,000
+so it handles those cases and it handles
+
+720
+00:24:52,000 --> 00:24:52,799
+the
+
+721
+00:24:52,799 --> 00:24:54,400
+push a couple elements and then sort
+
+722
+00:24:54,400 --> 00:24:55,440
+again
+
+723
+00:24:55,440 --> 00:24:57,840
+so i have a couple patterns here that i
+
+724
+00:24:57,840 --> 00:25:00,840
+benchmarked
+
+725
+00:25:02,080 --> 00:25:04,080
+against lip c plus plus so what you get
+
+726
+00:25:04,080 --> 00:25:07,919
+in standard sort at least on a mac os
+
+727
+00:25:07,919 --> 00:25:09,360
+the branch sheet the branchless variant
+
+728
+00:25:09,360 --> 00:25:12,480
+of pdq sort and ips4o which i think is
+
+729
+00:25:12,480 --> 00:25:14,960
+our main competitor for
+
+730
+00:25:14,960 --> 00:25:17,200
+fast sorting i'll get talk more about
+
+731
+00:25:17,200 --> 00:25:19,520
+ips4o in a bit
+
+732
+00:25:19,520 --> 00:25:21,120
+and i have some patterns here so random
+
+733
+00:25:21,120 --> 00:25:22,640
+we already saw
+
+734
+00:25:22,640 --> 00:25:25,840
+uh mod 16 is so there's only 16 distinct
+
+735
+00:25:25,840 --> 00:25:27,120
+values
+
+736
+00:25:27,120 --> 00:25:29,520
+half random and half mod 16. so half of
+
+737
+00:25:29,520 --> 00:25:30,720
+it is just completely random but the
+
+738
+00:25:30,720 --> 00:25:33,120
+other half is low cardinality descending
+
+739
+00:25:33,120 --> 00:25:35,360
+case descending case and our earlier
+
+740
+00:25:35,360 --> 00:25:37,440
+scenario where john pushes a couple
+
+741
+00:25:37,440 --> 00:25:40,240
+elements and then calls sort
+
+742
+00:25:40,240 --> 00:25:43,279
+and what what i like to notice is that
+
+743
+00:25:43,279 --> 00:25:45,440
+at least modern sorting implementations
+
+744
+00:25:45,440 --> 00:25:47,520
+these are all modern implementations
+
+745
+00:25:47,520 --> 00:25:50,320
+they actually all handle these cases
+
+746
+00:25:50,320 --> 00:25:52,720
+uh if i included lip standard sequence
+
+747
+00:25:52,720 --> 00:25:55,200
+plus in this thing so the
+
+748
+00:25:55,200 --> 00:25:58,159
+if you compile uh with gcc on linux by
+
+749
+00:25:58,159 --> 00:25:59,520
+default or
+
+750
+00:25:59,520 --> 00:26:00,320
+uh
+
+751
+00:26:00,320 --> 00:26:02,000
+i mean w
+
+752
+00:26:02,000 --> 00:26:04,559
+they it would get bullied because it it
+
+753
+00:26:04,559 --> 00:26:06,559
+misses a lot of these optimizations but
+
+754
+00:26:06,559 --> 00:26:08,880
+these all have these optimizations
+
+755
+00:26:08,880 --> 00:26:10,640
+but they can be quite fragile for
+
+756
+00:26:10,640 --> 00:26:12,480
+example ips4o
+
+757
+00:26:12,480 --> 00:26:14,159
+i'm sure it handles the ascending case
+
+758
+00:26:14,159 --> 00:26:16,000
+quite well but then if you append two
+
+759
+00:26:16,000 --> 00:26:18,000
+elements and call sort again suddenly
+
+760
+00:26:18,000 --> 00:26:20,720
+your sorting algorithm is like 50 times
+
+761
+00:26:20,720 --> 00:26:22,159
+slower
+
+762
+00:26:22,159 --> 00:26:25,120
+so
+
+763
+00:26:25,120 --> 00:26:27,200
+yeah fragility is a big problem with
+
+764
+00:26:27,200 --> 00:26:29,200
+handling these these good cases and
+
+765
+00:26:29,200 --> 00:26:30,799
+patterns and
+
+766
+00:26:30,799 --> 00:26:32,159
+even though i didn't show it in this
+
+767
+00:26:32,159 --> 00:26:35,600
+little table the same holds for pdq sort
+
+768
+00:26:35,600 --> 00:26:38,159
+if you append more than eight elements
+
+769
+00:26:38,159 --> 00:26:40,640
+it will get a lot worse than the speed
+
+770
+00:26:40,640 --> 00:26:42,159
+that we see here
+
+771
+00:26:42,159 --> 00:26:43,600
+but in general we see quite a good speed
+
+772
+00:26:43,600 --> 00:26:44,559
+up
+
+773
+00:26:44,559 --> 00:26:47,200
+uh for all of these patterns compared to
+
+774
+00:26:47,200 --> 00:26:50,880
+uh the random sorting case
+
+775
+00:26:51,200 --> 00:26:53,200
+yeah
+
+776
+00:26:53,200 --> 00:26:54,720
+and uh oh yeah the green thing i
+
+777
+00:26:54,720 --> 00:26:56,000
+highlighted here
+
+778
+00:26:56,000 --> 00:26:58,320
+is just to really show that this
+
+779
+00:26:58,320 --> 00:27:00,159
+optimization with this out of order
+
+780
+00:27:00,159 --> 00:27:01,039
+append
+
+781
+00:27:01,039 --> 00:27:03,440
+actually makes it like four to seven
+
+782
+00:27:03,440 --> 00:27:07,520
+times as fast as not doing that for john
+
+783
+00:27:07,520 --> 00:27:10,559
+in our example
+
+784
+00:27:10,880 --> 00:27:12,159
+so another
+
+785
+00:27:12,159 --> 00:27:14,240
+problem is what i noticed is
+
+786
+00:27:14,240 --> 00:27:16,720
+self-similarity i
+
+787
+00:27:16,720 --> 00:27:18,240
+didn't want to include the slides
+
+788
+00:27:18,240 --> 00:27:20,000
+because slides generally don't like gifs
+
+789
+00:27:20,000 --> 00:27:22,159
+in my experience but there's a really
+
+790
+00:27:22,159 --> 00:27:24,159
+nice program called the sound of sorting
+
+791
+00:27:24,159 --> 00:27:25,679
+you might have seen the youtube videos
+
+792
+00:27:25,679 --> 00:27:26,480
+it
+
+793
+00:27:26,480 --> 00:27:29,279
+visualizes how an algorithm sorts
+
+794
+00:27:29,279 --> 00:27:31,919
+and in the past i've played a lot with
+
+795
+00:27:31,919 --> 00:27:34,080
+that in pdq search actually like
+
+796
+00:27:34,080 --> 00:27:35,679
+visualize what it was doing and i
+
+797
+00:27:35,679 --> 00:27:38,559
+noticed that if there was a bad input
+
+798
+00:27:38,559 --> 00:27:41,679
+case uh for pdq sort
+
+799
+00:27:41,679 --> 00:27:43,200
+it would generally be because it's
+
+800
+00:27:43,200 --> 00:27:45,600
+repeatedly essentially
+
+801
+00:27:45,600 --> 00:27:48,480
+sampling from the self-similar partition
+
+802
+00:27:48,480 --> 00:27:49,840
+if you choose a bad pivot let's say you
+
+803
+00:27:49,840 --> 00:27:52,320
+choose a pivot that only costs one swap
+
+804
+00:27:52,320 --> 00:27:53,760
+and then you choose a pivot on that
+
+805
+00:27:53,760 --> 00:27:55,840
+array again using the same pivot
+
+806
+00:27:55,840 --> 00:27:57,279
+selection scheme
+
+807
+00:27:57,279 --> 00:27:59,039
+you're probably gonna end up with a
+
+808
+00:27:59,039 --> 00:28:02,399
+similarly bad pivot so it's like
+
+809
+00:28:02,399 --> 00:28:03,760
+it's all good it's all good and then
+
+810
+00:28:03,760 --> 00:28:06,320
+suddenly you're quadratic on a bad input
+
+811
+00:28:06,320 --> 00:28:08,799
+case so you really have to defeat that
+
+812
+00:28:08,799 --> 00:28:12,720
+um and the way we do that in pdq sort
+
+813
+00:28:12,720 --> 00:28:14,799
+i don't have a separate slide for that
+
+814
+00:28:14,799 --> 00:28:17,200
+we introduce fresh pivot candidates
+
+815
+00:28:17,200 --> 00:28:18,640
+so
+
+816
+00:28:18,640 --> 00:28:20,880
+we know what our sample positions are
+
+817
+00:28:20,880 --> 00:28:22,880
+where we choose our median of three if
+
+818
+00:28:22,880 --> 00:28:25,840
+we detect a bad partition so a partition
+
+819
+00:28:25,840 --> 00:28:27,919
+that uh i think i defined it bad
+
+820
+00:28:27,919 --> 00:28:31,600
+partition exactly on the on the red area
+
+821
+00:28:31,600 --> 00:28:33,200
+of the graph here so if we detect a
+
+822
+00:28:33,200 --> 00:28:35,440
+partition that was more than
+
+823
+00:28:35,440 --> 00:28:37,120
+10 percent roughly
+
+824
+00:28:37,120 --> 00:28:39,120
+uh like worse than 10 percent roughly of
+
+825
+00:28:39,120 --> 00:28:40,720
+the array
+
+826
+00:28:40,720 --> 00:28:42,399
+then i can call the bad partition and
+
+827
+00:28:42,399 --> 00:28:45,279
+then we do some swapping of elements i
+
+828
+00:28:45,279 --> 00:28:47,919
+did it deterministically which honestly
+
+829
+00:28:47,919 --> 00:28:50,000
+only shifts the bad patterns from one
+
+830
+00:28:50,000 --> 00:28:52,399
+case to another case the rust
+
+831
+00:28:52,399 --> 00:28:53,840
+implementation i'll talk more about that
+
+832
+00:28:53,840 --> 00:28:56,000
+later
+
+833
+00:28:56,000 --> 00:28:57,279
+does it
+
+834
+00:28:57,279 --> 00:28:58,960
+pseudorandomly
+
+835
+00:28:58,960 --> 00:29:00,399
+which i think is actually probably a
+
+836
+00:29:00,399 --> 00:29:02,640
+better idea go revisiting it now i
+
+837
+00:29:02,640 --> 00:29:04,080
+didn't like it in the past but think
+
+838
+00:29:04,080 --> 00:29:06,000
+about it now i do think it's a better
+
+839
+00:29:06,000 --> 00:29:07,039
+idea
+
+840
+00:29:07,039 --> 00:29:10,840
+and finally malicious inputs
+
+841
+00:29:10,840 --> 00:29:13,039
+um mcilroy
+
+842
+00:29:13,039 --> 00:29:15,440
+wrote a paper about this in 1999
+
+843
+00:29:15,440 --> 00:29:18,240
+uh he came up with a clever technique to
+
+844
+00:29:18,240 --> 00:29:21,120
+construct malicious inputs for quicksort
+
+845
+00:29:21,120 --> 00:29:24,000
+essentially by
+
+846
+00:29:24,240 --> 00:29:26,640
+the having two values in an array gas
+
+847
+00:29:26,640 --> 00:29:27,840
+and frozen
+
+848
+00:29:27,840 --> 00:29:30,080
+and your gas values when you compare two
+
+849
+00:29:30,080 --> 00:29:31,679
+gas values it will always choose the
+
+850
+00:29:31,679 --> 00:29:34,159
+worst case uh and freeze one of them
+
+851
+00:29:34,159 --> 00:29:35,840
+into a particular country's value so it
+
+852
+00:29:35,840 --> 00:29:37,760
+basically is being very shady about what
+
+853
+00:29:37,760 --> 00:29:41,120
+the exact values of elements are
+
+854
+00:29:41,120 --> 00:29:42,480
+until you actually compare them and then
+
+855
+00:29:42,480 --> 00:29:44,559
+you'll always choose your worst case
+
+856
+00:29:44,559 --> 00:29:45,840
+and it doesn't need to inspect your
+
+857
+00:29:45,840 --> 00:29:47,120
+algorithm for this
+
+858
+00:29:47,120 --> 00:29:50,399
+it's actually quite clever
+
+859
+00:29:50,399 --> 00:29:52,320
+but the resulting you only have to run
+
+860
+00:29:52,320 --> 00:29:55,039
+it once the resulting input distribution
+
+861
+00:29:55,039 --> 00:29:57,039
+that you get is always a bad case so you
+
+862
+00:29:57,039 --> 00:29:59,440
+could feed it to someone in a in a text
+
+863
+00:29:59,440 --> 00:30:03,279
+file or in their html form or whatever
+
+864
+00:30:03,279 --> 00:30:05,840
+and i use this technique
+
+865
+00:30:05,840 --> 00:30:07,840
+to find that the lip c plus plus
+
+866
+00:30:07,840 --> 00:30:10,320
+implementation was actually quadratic it
+
+867
+00:30:10,320 --> 00:30:12,480
+didn't have a fallback
+
+868
+00:30:12,480 --> 00:30:14,080
+algorithm
+
+869
+00:30:14,080 --> 00:30:16,159
+and then they fixed that
+
+870
+00:30:16,159 --> 00:30:18,720
+what is it seven years later and then i
+
+871
+00:30:18,720 --> 00:30:21,039
+found the same bug in their standard
+
+872
+00:30:21,039 --> 00:30:23,120
+f element implementation so we'll find
+
+873
+00:30:23,120 --> 00:30:25,520
+out when that gets fixed
+
+874
+00:30:25,520 --> 00:30:28,159
+um how do we handle that in pdq sort
+
+875
+00:30:28,159 --> 00:30:30,240
+well if we detect once again those bad
+
+876
+00:30:30,240 --> 00:30:32,000
+partitions which we've already detected
+
+877
+00:30:32,000 --> 00:30:33,039
+earlier
+
+878
+00:30:33,039 --> 00:30:35,039
+we just increment a counter and the
+
+879
+00:30:35,039 --> 00:30:38,640
+counter is per recursive troll tree so
+
+880
+00:30:38,640 --> 00:30:40,799
+if you view the call tree it increments
+
+881
+00:30:40,799 --> 00:30:42,320
+accounting for that and all the things
+
+882
+00:30:42,320 --> 00:30:47,600
+below it if the counter beats a log to n
+
+883
+00:30:47,600 --> 00:30:49,919
+threshold we switch the heap sort eap
+
+884
+00:30:49,919 --> 00:30:51,679
+sword as we saw earlier is quite a bit
+
+885
+00:30:51,679 --> 00:30:54,960
+slower but it's not quadratic and we're
+
+886
+00:30:54,960 --> 00:30:56,399
+basically giving up and we're saying
+
+887
+00:30:56,399 --> 00:30:58,320
+well we want to guarantee n log n let's
+
+888
+00:30:58,320 --> 00:31:01,519
+switch to heap sort in my experience it
+
+889
+00:31:01,519 --> 00:31:03,440
+for random data it never triggers it
+
+890
+00:31:03,440 --> 00:31:05,440
+just doesn't trigger it's only
+
+891
+00:31:05,440 --> 00:31:07,200
+specifically like
+
+892
+00:31:07,200 --> 00:31:10,320
+very bad patterns uh or malicious inputs
+
+893
+00:31:10,320 --> 00:31:12,159
+that this triggers on but i do still
+
+894
+00:31:12,159 --> 00:31:13,600
+think it's important to include it in
+
+895
+00:31:13,600 --> 00:31:15,360
+your algorithm
+
+896
+00:31:15,360 --> 00:31:18,240
+again this is also not a new idea uh lip
+
+897
+00:31:18,240 --> 00:31:19,760
+standard c plus plus does it right and
+
+898
+00:31:19,760 --> 00:31:21,679
+it implements interswords
+
+899
+00:31:21,679 --> 00:31:23,760
+which is just like better than defeating
+
+900
+00:31:23,760 --> 00:31:25,120
+quicksort
+
+901
+00:31:25,120 --> 00:31:26,880
+uh quicksort plus insertion sword was
+
+902
+00:31:26,880 --> 00:31:28,399
+heapsort
+
+903
+00:31:28,399 --> 00:31:30,720
+but what they do there is they just have
+
+904
+00:31:30,720 --> 00:31:32,960
+a maximum call death which i think is
+
+905
+00:31:32,960 --> 00:31:34,399
+like two log n
+
+906
+00:31:34,399 --> 00:31:36,559
+and even though it really doesn't matter
+
+907
+00:31:36,559 --> 00:31:38,000
+much i think this approach is a bit
+
+908
+00:31:38,000 --> 00:31:40,880
+better uh because we're actually looking
+
+909
+00:31:40,880 --> 00:31:42,480
+at whether we're making progress or not
+
+910
+00:31:42,480 --> 00:31:44,480
+because we can switch to
+
+911
+00:31:44,480 --> 00:31:47,519
+heapsort earlier on bad cases
+
+912
+00:31:47,519 --> 00:31:49,919
+and if we have a bad start on an input
+
+913
+00:31:49,919 --> 00:31:51,919
+but then we're running fine we don't
+
+914
+00:31:51,919 --> 00:31:54,240
+then still hit the maximum call them so
+
+915
+00:31:54,240 --> 00:31:55,120
+i think it's
+
+916
+00:31:55,120 --> 00:31:56,799
+ever slightly cleverer scheme but i
+
+917
+00:31:56,799 --> 00:31:58,240
+doubt you'll ever
+
+918
+00:31:58,240 --> 00:31:59,840
+really see it in any benchmark that
+
+919
+00:31:59,840 --> 00:32:02,480
+actually matters
+
+920
+00:32:02,480 --> 00:32:04,320
+uh then i have a quote from andy pavlov
+
+921
+00:32:04,320 --> 00:32:05,600
+from his course
+
+922
+00:32:05,600 --> 00:32:07,039
+quicksort is almost like the pickup
+
+923
+00:32:07,039 --> 00:32:08,559
+truck of sorting hearts and it can
+
+924
+00:32:08,559 --> 00:32:10,480
+handle almost everything pretty good but
+
+925
+00:32:10,480 --> 00:32:12,720
+certainly you can do better so what how
+
+926
+00:32:12,720 --> 00:32:14,880
+can you do better i have a whole bunch
+
+927
+00:32:14,880 --> 00:32:16,000
+of things
+
+928
+00:32:16,000 --> 00:32:17,919
+uh if you need a stable sort someone
+
+929
+00:32:17,919 --> 00:32:19,600
+that preserves the order between equal
+
+930
+00:32:19,600 --> 00:32:22,159
+elements pdq sort is literally unusable
+
+931
+00:32:22,159 --> 00:32:24,159
+so i have the the hard requirements
+
+932
+00:32:24,159 --> 00:32:26,240
+marked in red you can't use pdq swords
+
+933
+00:32:26,240 --> 00:32:27,760
+you probably want merge short merchant
+
+934
+00:32:27,760 --> 00:32:29,360
+is all right and that
+
+935
+00:32:29,360 --> 00:32:31,679
+you want input independent sorting times
+
+936
+00:32:31,679 --> 00:32:32,480
+so
+
+937
+00:32:32,480 --> 00:32:35,679
+if you're doing like a cryptographic uh
+
+938
+00:32:35,679 --> 00:32:37,840
+uh
+
+939
+00:32:37,840 --> 00:32:40,559
+application and you don't want people to
+
+940
+00:32:40,559 --> 00:32:42,799
+find out any patterns about your data
+
+941
+00:32:42,799 --> 00:32:44,720
+because you're sorting it you want dgb
+
+942
+00:32:44,720 --> 00:32:47,679
+sort by daniel j bernstein
+
+943
+00:32:47,679 --> 00:32:49,039
+you know that it's always low
+
+944
+00:32:49,039 --> 00:32:51,440
+cardinality like you're sorting based on
+
+945
+00:32:51,440 --> 00:32:53,600
+yes or no you probably want accounting
+
+946
+00:32:53,600 --> 00:32:54,799
+sort
+
+947
+00:32:54,799 --> 00:32:57,360
+if you're only sorting strings
+
+948
+00:32:57,360 --> 00:32:59,039
+uh then again you can't use the
+
+949
+00:32:59,039 --> 00:33:01,519
+branchless optimizations and probably
+
+950
+00:33:01,519 --> 00:33:05,360
+you're better off using radix sort
+
+951
+00:33:05,440 --> 00:33:07,200
+if you want to minimize the amount of
+
+952
+00:33:07,200 --> 00:33:08,880
+comparisons that you're making because
+
+953
+00:33:08,880 --> 00:33:11,120
+your comparisons are very expensive you
+
+954
+00:33:11,120 --> 00:33:13,279
+want merge insertions for it if you want
+
+955
+00:33:13,279 --> 00:33:15,120
+to minimize the rights etc you can read
+
+956
+00:33:15,120 --> 00:33:17,600
+the slides
+
+957
+00:33:18,880 --> 00:33:21,600
+one important competitor is ips4o i
+
+958
+00:33:21,600 --> 00:33:23,279
+mentioned them earlier
+
+959
+00:33:23,279 --> 00:33:25,279
+i believe that they are state of the art
+
+960
+00:33:25,279 --> 00:33:26,320
+they are
+
+961
+00:33:26,320 --> 00:33:28,640
+doing what's known as sample sort which
+
+962
+00:33:28,640 --> 00:33:31,039
+is essentially quicksort but you build
+
+963
+00:33:31,039 --> 00:33:32,880
+up a little tree
+
+964
+00:33:32,880 --> 00:33:35,200
+of pivots and then you sort each value
+
+965
+00:33:35,200 --> 00:33:37,120
+according to a tree it's very cash
+
+966
+00:33:37,120 --> 00:33:38,880
+efficient it's very good for modern
+
+967
+00:33:38,880 --> 00:33:41,279
+hardware it's very parallel
+
+968
+00:33:41,279 --> 00:33:42,480
+uh
+
+969
+00:33:42,480 --> 00:33:44,720
+it there it's great work in my
+
+970
+00:33:44,720 --> 00:33:47,279
+benchmarks on my little macbook they
+
+971
+00:33:47,279 --> 00:33:49,919
+weren't faster even for large data sets
+
+972
+00:33:49,919 --> 00:33:50,720
+but
+
+973
+00:33:50,720 --> 00:33:53,440
+on another machine i tested they blew me
+
+974
+00:33:53,440 --> 00:33:54,799
+out of the water
+
+975
+00:33:54,799 --> 00:33:57,519
+uh so really your your mileage may vary
+
+976
+00:33:57,519 --> 00:33:59,360
+your mileage will vary but i do think
+
+977
+00:33:59,360 --> 00:34:01,600
+they are more sophisticated and it's a
+
+978
+00:34:01,600 --> 00:34:04,240
+very interesting technique
+
+979
+00:34:04,240 --> 00:34:05,760
+um
+
+980
+00:34:05,760 --> 00:34:07,600
+but they are really focused on very
+
+981
+00:34:07,600 --> 00:34:10,000
+large data like still fitting in memory
+
+982
+00:34:10,000 --> 00:34:12,240
+but nowhere near cache so if for smaller
+
+983
+00:34:12,240 --> 00:34:14,560
+race maybe not so much
+
+984
+00:34:14,560 --> 00:34:16,879
+uh finally let's say you do want to use
+
+985
+00:34:16,879 --> 00:34:19,440
+pdq where can you get it well on c plus
+
+986
+00:34:19,440 --> 00:34:22,320
+plus there's my implementation on github
+
+987
+00:34:22,320 --> 00:34:24,399
+you can also find it in boost
+
+988
+00:34:24,399 --> 00:34:26,639
+uh most people have heard of the boost c
+
+989
+00:34:26,639 --> 00:34:28,960
+plus libraries it's there blue sword bdq
+
+990
+00:34:28,960 --> 00:34:31,119
+sword
+
+991
+00:34:31,119 --> 00:34:33,679
+a guy named peter lamech i found out
+
+992
+00:34:33,679 --> 00:34:36,079
+made a formally verified implementation
+
+993
+00:34:36,079 --> 00:34:37,599
+of pdq sort
+
+994
+00:34:37,599 --> 00:34:39,520
+i don't know how that works or or what
+
+995
+00:34:39,520 --> 00:34:41,839
+machine that runs or what isabel llvm is
+
+996
+00:34:41,839 --> 00:34:43,599
+but i think it's very cool so go check
+
+997
+00:34:43,599 --> 00:34:44,639
+it out
+
+998
+00:34:44,639 --> 00:34:46,960
+finally if you're using rust
+
+999
+00:34:46,960 --> 00:34:48,879
+you're already using pdq sort because
+
+1000
+00:34:48,879 --> 00:34:50,480
+it's the standard sorting algorithm
+
+1001
+00:34:50,480 --> 00:34:52,960
+there for the unstable sort
+
+1002
+00:34:52,960 --> 00:34:54,879
+not implemented by me but implemented by
+
+1003
+00:34:54,879 --> 00:34:57,119
+stephen lavina
+
+1004
+00:34:57,119 --> 00:34:59,280
+and that was essentially my talk are
+
+1005
+00:34:59,280 --> 00:35:02,680
+there any questions
+
+1006
+00:35:07,440 --> 00:35:10,160
+thank you very much awesome
+
+1007
+00:35:10,160 --> 00:35:13,800
+are there questions
+
+1008
+00:35:16,800 --> 00:35:20,760
+from the big room
+
+1009
+00:35:31,200 --> 00:35:34,480
+what do you consider yourself the
+
+1010
+00:35:34,480 --> 00:35:37,520
+most crucial contribution of
+
+1011
+00:35:37,520 --> 00:35:40,079
+pdq sword
+
+1012
+00:35:40,079 --> 00:35:42,880
+um well i actually used to consider it
+
+1013
+00:35:42,880 --> 00:35:45,280
+my uh
+
+1014
+00:35:45,280 --> 00:35:49,680
+my very clever partitioning algorithm uh
+
+1015
+00:35:49,680 --> 00:35:52,000
+for handling equal values but then i
+
+1016
+00:35:52,000 --> 00:35:53,839
+actually when i redid the benchmarks
+
+1017
+00:35:53,839 --> 00:35:56,240
+just now i actually realized
+
+1018
+00:35:56,240 --> 00:35:59,440
+that the optimistic insertion source
+
+1019
+00:35:59,440 --> 00:36:02,000
+uh case also actually kind of takes care
+
+1020
+00:36:02,000 --> 00:36:04,560
+of it uh it really doesn't show up here
+
+1021
+00:36:04,560 --> 00:36:06,320
+that all much because the data moves are
+
+1022
+00:36:06,320 --> 00:36:08,480
+very cheap and the comparisons are again
+
+1023
+00:36:08,480 --> 00:36:10,480
+very cheap so it really doesn't matter
+
+1024
+00:36:10,480 --> 00:36:13,839
+mattering much um you can do
+
+1025
+00:36:13,839 --> 00:36:15,760
+again you can detect it so it's very
+
+1026
+00:36:15,760 --> 00:36:18,480
+good at that uh
+
+1027
+00:36:18,480 --> 00:36:19,680
+so i i
+
+1028
+00:36:19,680 --> 00:36:22,240
+it's it's it's academically very
+
+1029
+00:36:22,240 --> 00:36:24,240
+interesting i'm so very proud of it but
+
+1030
+00:36:24,240 --> 00:36:26,400
+it doesn't end up mattering that much in
+
+1031
+00:36:26,400 --> 00:36:29,119
+the real world uh beyond that i can't
+
+1032
+00:36:29,119 --> 00:36:30,240
+say like
+
+1033
+00:36:30,240 --> 00:36:32,320
+it's just a bag of tricks it's it's the
+
+1034
+00:36:32,320 --> 00:36:34,800
+collection it's the collective uh
+
+1035
+00:36:34,800 --> 00:36:36,720
+do miss any of these tricks and you're
+
+1036
+00:36:36,720 --> 00:36:39,119
+gonna suffer worse performance sometimes
+
+1037
+00:36:39,119 --> 00:36:41,839
+significantly so
+
+1038
+00:36:41,839 --> 00:36:43,680
+collecting the the bag of tricks is
+
+1039
+00:36:43,680 --> 00:36:45,839
+really important to get a good algorithm
+
+1040
+00:36:45,839 --> 00:36:50,640
+for a lot of different cases
+
+1041
+00:36:51,680 --> 00:36:53,200
+that is actually an interesting
+
+1042
+00:36:53,200 --> 00:36:55,040
+observation as such
+
+1043
+00:36:55,040 --> 00:36:57,280
+yeah indeed
+
+1044
+00:36:57,280 --> 00:36:59,760
+another question
+
+1045
+00:36:59,760 --> 00:37:02,079
+uh yeah i have a question um well a
+
+1046
+00:37:02,079 --> 00:37:03,680
+great talk arsene
+
+1047
+00:37:03,680 --> 00:37:05,760
+really liked your slides
+
+1048
+00:37:05,760 --> 00:37:07,359
+um
+
+1049
+00:37:07,359 --> 00:37:09,200
+you said there is a cv waiting somewhere
+
+1050
+00:37:09,200 --> 00:37:11,280
+with sorting of nas
+
+1051
+00:37:11,280 --> 00:37:12,320
+uh
+
+1052
+00:37:12,320 --> 00:37:14,240
+and i was i was a bit fussy that was
+
+1053
+00:37:14,240 --> 00:37:16,880
+something that existed generally in the
+
+1054
+00:37:16,880 --> 00:37:18,960
+in the std sword or was that something
+
+1055
+00:37:18,960 --> 00:37:20,839
+that you found only in specific
+
+1056
+00:37:20,839 --> 00:37:24,480
+ones um
+
+1057
+00:37:24,640 --> 00:37:26,640
+i i mean i looked at the implementations
+
+1058
+00:37:26,640 --> 00:37:29,280
+uh i i didn't actually create test cases
+
+1059
+00:37:29,280 --> 00:37:30,960
+that trigger it i looked at the
+
+1060
+00:37:30,960 --> 00:37:32,320
+implementations
+
+1061
+00:37:32,320 --> 00:37:33,599
+and they all
+
+1062
+00:37:33,599 --> 00:37:36,160
+well they all eliminate bounce checks in
+
+1063
+00:37:36,160 --> 00:37:38,720
+in their tight loops because again it
+
+1064
+00:37:38,720 --> 00:37:42,480
+gives a significant performance win
+
+1065
+00:37:42,480 --> 00:37:44,560
+and nands are just my like
+
+1066
+00:37:44,560 --> 00:37:46,240
+example as stuff that people don't
+
+1067
+00:37:46,240 --> 00:37:48,480
+realize violates these assumptions if
+
+1068
+00:37:48,480 --> 00:37:51,359
+you use custom comparison operators it's
+
+1069
+00:37:51,359 --> 00:37:53,040
+easy to blow these out of the water you
+
+1070
+00:37:53,040 --> 00:37:54,800
+can easily make an evil comparison
+
+1071
+00:37:54,800 --> 00:37:55,839
+operator
+
+1072
+00:37:55,839 --> 00:37:56,640
+uh
+
+1073
+00:37:56,640 --> 00:37:58,480
+and you don't even need to be evil like
+
+1074
+00:37:58,480 --> 00:38:00,000
+i think a problem
+
+1075
+00:38:00,000 --> 00:38:01,599
+a very common mistake is when you're
+
+1076
+00:38:01,599 --> 00:38:03,599
+comparing a
+
+1077
+00:38:03,599 --> 00:38:05,359
+a pair of elements
+
+1078
+00:38:05,359 --> 00:38:07,040
+or you first have to check for equality
+
+1079
+00:38:07,040 --> 00:38:08,480
+and only then do the second person
+
+1080
+00:38:08,480 --> 00:38:10,400
+people mess it up all the time
+
+1081
+00:38:10,400 --> 00:38:13,040
+uh it's easy to violate this but again i
+
+1082
+00:38:13,040 --> 00:38:15,040
+didn't make any like proper test cases
+
+1083
+00:38:15,040 --> 00:38:15,839
+that
+
+1084
+00:38:15,839 --> 00:38:17,520
+trigger this
+
+1085
+00:38:17,520 --> 00:38:20,800
+like a cv but i i do think like either
+
+1086
+00:38:20,800 --> 00:38:22,640
+through nance or through someone doing a
+
+1087
+00:38:22,640 --> 00:38:24,560
+custom comparison operator it's it's
+
+1088
+00:38:24,560 --> 00:38:27,520
+possible to trigger ub here and this was
+
+1089
+00:38:27,520 --> 00:38:29,520
+in the in the standard library of
+
+1090
+00:38:29,520 --> 00:38:30,800
+like in the standard library already
+
+1091
+00:38:30,800 --> 00:38:32,800
+that's not something that is specific to
+
+1092
+00:38:32,800 --> 00:38:34,720
+one particular compiler or something
+
+1093
+00:38:34,720 --> 00:38:36,400
+like that i checked lip standard c plus
+
+1094
+00:38:36,400 --> 00:38:38,240
+plus i checked lip sequence plus so it's
+
+1095
+00:38:38,240 --> 00:38:40,000
+clang and gcc
+
+1096
+00:38:40,000 --> 00:38:41,520
+i didn't check
+
+1097
+00:38:41,520 --> 00:38:43,599
+msvc i still have to do that but i
+
+1098
+00:38:43,599 --> 00:38:45,359
+wouldn't be surprised if they also have
+
+1099
+00:38:45,359 --> 00:38:47,280
+this problem okay
+
+1100
+00:38:47,280 --> 00:38:49,760
+maybe it's a fun project for
+
+1101
+00:38:49,760 --> 00:38:53,359
+our friends from the security group
+
+1102
+00:38:53,680 --> 00:38:54,640
+thank you
+
+1103
+00:38:54,640 --> 00:38:57,640
+yeah
+
+1104
+00:39:00,400 --> 00:39:02,000
+but as i said like my i feel my hands
+
+1105
+00:39:02,000 --> 00:39:03,359
+are a bit tight like i don't want to be
+
+1106
+00:39:03,359 --> 00:39:05,680
+doing this i don't want to have it
+
+1107
+00:39:05,680 --> 00:39:07,760
+make an sword call you b because your
+
+1108
+00:39:07,760 --> 00:39:09,839
+comparison operator is a bit wonky
+
+1109
+00:39:09,839 --> 00:39:11,680
+uh but yeah i mean i also don't want to
+
+1110
+00:39:11,680 --> 00:39:14,880
+say look i'm slower than std swords uh
+
+1111
+00:39:14,880 --> 00:39:18,400
+by like 99.5 or something so
+
+1112
+00:39:18,400 --> 00:39:20,240
+yeah it's it's uh
+
+1113
+00:39:20,240 --> 00:39:22,640
+it's rough the the rust implementation
+
+1114
+00:39:22,640 --> 00:39:24,880
+doesn't have this problem uh because
+
+1115
+00:39:24,880 --> 00:39:28,839
+their safety is key
+
+1116
+00:39:45,119 --> 00:39:46,880
+he has no other questions other
+
+1117
+00:39:46,880 --> 00:39:48,480
+questions well i have a
+
+1118
+00:39:48,480 --> 00:39:49,839
+well i'm
+
+1119
+00:39:49,839 --> 00:39:52,160
+i just got triggered by the
+
+1120
+00:39:52,160 --> 00:39:53,440
+um
+
+1121
+00:39:53,440 --> 00:39:56,480
+branch less um
+
+1122
+00:39:56,480 --> 00:39:58,079
+partitioning
+
+1123
+00:39:58,079 --> 00:39:59,359
+and i wasn't aware of that block
+
+1124
+00:39:59,359 --> 00:40:00,800
+partitioning
+
+1125
+00:40:00,800 --> 00:40:05,040
+uh yet i said i want to look into it um
+
+1126
+00:40:05,040 --> 00:40:06,800
+there is some work out of the group and
+
+1127
+00:40:06,800 --> 00:40:10,000
+i'll put it in the chat for a minute uh
+
+1128
+00:40:10,000 --> 00:40:11,599
+i'm not going to look into it but it was
+
+1129
+00:40:11,599 --> 00:40:14,000
+ever interesting so there have been some
+
+1130
+00:40:14,000 --> 00:40:15,440
+some um
+
+1131
+00:40:15,440 --> 00:40:17,520
+some work on
+
+1132
+00:40:17,520 --> 00:40:18,640
+doing a
+
+1133
+00:40:18,640 --> 00:40:20,400
+predicated partitioning in the context
+
+1134
+00:40:20,400 --> 00:40:22,000
+of database tracking
+
+1135
+00:40:22,000 --> 00:40:26,240
+so um maybe that's a you know we could
+
+1136
+00:40:26,240 --> 00:40:27,760
+if i find the time i will look into it
+
+1137
+00:40:27,760 --> 00:40:29,920
+and compare those two or try to think
+
+1138
+00:40:29,920 --> 00:40:31,760
+about those two but uh
+
+1139
+00:40:31,760 --> 00:40:33,119
+i i cannot
+
+1140
+00:40:33,119 --> 00:40:35,280
+think about it right now
+
+1141
+00:40:35,280 --> 00:40:36,240
+yeah
+
+1142
+00:40:36,240 --> 00:40:38,319
+uh yeah yeah
+
+1143
+00:40:38,319 --> 00:40:41,440
+this group calls it predication uh uh
+
+1144
+00:40:41,440 --> 00:40:44,160
+the i still use branchless partitioning
+
+1145
+00:40:44,160 --> 00:40:46,400
+it's essentially predication and i i
+
+1146
+00:40:46,400 --> 00:40:47,839
+didn't include it in the slides because
+
+1147
+00:40:47,839 --> 00:40:50,400
+i was worried about going over time
+
+1148
+00:40:50,400 --> 00:40:51,119
+i
+
+1149
+00:40:51,119 --> 00:40:53,359
+i did come up with a very clever trick
+
+1150
+00:40:53,359 --> 00:40:55,440
+to get rid of this data dependency
+
+1151
+00:40:55,440 --> 00:40:57,359
+because here again you're constantly
+
+1152
+00:40:57,359 --> 00:41:00,720
+writing into the the same slot but you
+
+1153
+00:41:00,720 --> 00:41:03,200
+if you were to like on loop unroll this
+
+1154
+00:41:03,200 --> 00:41:05,359
+you can't like compute the later things
+
+1155
+00:41:05,359 --> 00:41:07,200
+because it depends on num l the there's
+
+1156
+00:41:07,200 --> 00:41:09,280
+a data dependency from line of line
+
+1157
+00:41:09,280 --> 00:41:11,040
+i did come up with a trick to get rid of
+
+1158
+00:41:11,040 --> 00:41:11,839
+that
+
+1159
+00:41:11,839 --> 00:41:13,839
+uh involving a small lookup table to
+
+1160
+00:41:13,839 --> 00:41:16,079
+essentially insert eight elements into
+
+1161
+00:41:16,079 --> 00:41:18,800
+this buffer at once but in my benchmarks
+
+1162
+00:41:18,800 --> 00:41:20,640
+at least the ones i did a couple years
+
+1163
+00:41:20,640 --> 00:41:23,040
+ago maybe things have changed now
+
+1164
+00:41:23,040 --> 00:41:24,480
+it was slower
+
+1165
+00:41:24,480 --> 00:41:26,640
+so that's why i also didn't include it
+
+1166
+00:41:26,640 --> 00:41:28,000
+because it's not actually in the source
+
+1167
+00:41:28,000 --> 00:41:30,240
+code
+
+1168
+00:41:30,880 --> 00:41:31,120
+um
+
+1169
+00:41:31,120 --> 00:41:32,560
+[Music]
+
+1170
+00:41:32,560 --> 00:41:34,480
+since you already do some some detection
+
+1171
+00:41:34,480 --> 00:41:36,400
+of certain scenarios and
+
+1172
+00:41:36,400 --> 00:41:37,839
+and try to
+
+1173
+00:41:37,839 --> 00:41:40,400
+to handle those but the patterns uh and
+
+1174
+00:41:40,400 --> 00:41:43,839
+you have your your list of uh cases
+
+1175
+00:41:43,839 --> 00:41:45,040
+where
+
+1176
+00:41:45,040 --> 00:41:47,599
+ptq set is not applicable or not
+
+1177
+00:41:47,599 --> 00:41:49,119
+advisable
+
+1178
+00:41:49,119 --> 00:41:50,960
+could you envision
+
+1179
+00:41:50,960 --> 00:41:51,680
+the
+
+1180
+00:41:51,680 --> 00:41:53,359
+an idea to use that name board by
+
+1181
+00:41:53,359 --> 00:41:55,760
+somebody else in general sort out
+
+1182
+00:41:55,760 --> 00:41:56,960
+algorithm
+
+1183
+00:41:56,960 --> 00:41:58,800
+[Music]
+
+1184
+00:41:58,800 --> 00:42:01,599
+is that that would automatically
+
+1185
+00:42:01,599 --> 00:42:03,920
+take over and and make this decisions
+
+1186
+00:42:03,920 --> 00:42:06,400
+which want to soothe on which kind of
+
+1187
+00:42:06,400 --> 00:42:08,319
+scenarios
+
+1188
+00:42:08,319 --> 00:42:09,920
+including all the other one algorithms
+
+1189
+00:42:09,920 --> 00:42:11,680
+under the hood and improved versions and
+
+1190
+00:42:11,680 --> 00:42:14,000
+branch-free versions of those as well
+
+1191
+00:42:14,000 --> 00:42:17,839
+so i i really don't think so because it
+
+1192
+00:42:17,839 --> 00:42:19,200
+at least like the most of these
+
+1193
+00:42:19,200 --> 00:42:21,359
+alternatives here are not so much
+
+1194
+00:42:21,359 --> 00:42:24,160
+input like input distribution dependent
+
+1195
+00:42:24,160 --> 00:42:25,280
+as they are
+
+1196
+00:42:25,280 --> 00:42:26,720
+more like
+
+1197
+00:42:26,720 --> 00:42:29,280
+input uh
+
+1198
+00:42:29,280 --> 00:42:32,240
+type dependent or or or or criteria
+
+1199
+00:42:32,240 --> 00:42:34,000
+dependent so let's say you're trying you
+
+1200
+00:42:34,000 --> 00:42:35,680
+let's say you you're
+
+1201
+00:42:35,680 --> 00:42:37,599
+you're using some kind of like tape
+
+1202
+00:42:37,599 --> 00:42:39,359
+storage where you have to like move in a
+
+1203
+00:42:39,359 --> 00:42:41,680
+different tape or whatever or some flash
+
+1204
+00:42:41,680 --> 00:42:43,920
+that you can only write a thousand times
+
+1205
+00:42:43,920 --> 00:42:46,000
+to before the cell is busted
+
+1206
+00:42:46,000 --> 00:42:47,599
+uh you really want to minimize the
+
+1207
+00:42:47,599 --> 00:42:49,520
+amount of writes you do like all the
+
+1208
+00:42:49,520 --> 00:42:52,160
+work is is fine but you want to only do
+
+1209
+00:42:52,160 --> 00:42:54,240
+one right per element for example
+
+1210
+00:42:54,240 --> 00:42:55,599
+there's no sorting
+
+1211
+00:42:55,599 --> 00:42:57,599
+like no nothing can detect that you'll
+
+1212
+00:42:57,599 --> 00:42:58,720
+just have to
+
+1213
+00:42:58,720 --> 00:43:01,200
+instruct it or or leak
+
+1214
+00:43:01,200 --> 00:43:03,599
+so i don't know i most of these things
+
+1215
+00:43:03,599 --> 00:43:04,640
+are just
+
+1216
+00:43:04,640 --> 00:43:07,359
+uh too specific i would say or straight
+
+1217
+00:43:07,359 --> 00:43:10,240
+up impossible to detect
+
+1218
+00:43:10,240 --> 00:43:13,599
+so i i think the human will have to stay
+
+1219
+00:43:13,599 --> 00:43:15,599
+in the loop essentially here
+
+1220
+00:43:15,599 --> 00:43:18,079
+okay our technology is not sufficiently
+
+1221
+00:43:18,079 --> 00:43:19,839
+advanced to
+
+1222
+00:43:19,839 --> 00:43:22,640
+yeah thicker like our entire programming
+
+1223
+00:43:22,640 --> 00:43:25,440
+world essentially
+
+1224
+00:43:25,440 --> 00:43:29,200
+okay other more questions
+
+1225
+00:43:32,079 --> 00:43:34,160
+doesn't seem to be the case if not
+
+1226
+00:43:34,160 --> 00:43:35,200
+indeed
+
+1227
+00:43:35,200 --> 00:43:37,839
+thanks again awesome thanks everybody
+
+1228
+00:43:37,839 --> 00:43:39,680
+and thanks
+
+1229
+00:43:39,680 --> 00:43:41,440
+see you guys around
+
+1230
+00:43:41,440 --> 00:43:42,319
+okay
+
+1231
+00:43:42,319 --> 00:43:47,079
+have a good uh good evening everybody
+
+1232
+00:43:47,540 --> 00:43:50,639
+[Music]
