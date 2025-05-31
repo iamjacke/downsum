@@ -1,0 +1,3483 @@
+1
+00:00:00,199 --> 00:00:02,399
+how would you differentiate between an
+
+2
+00:00:02,399 --> 00:00:04,839
+idea that could be a great foundation
+
+3
+00:00:04,839 --> 00:00:07,040
+for a billion doll company and an idea
+
+4
+00:00:07,040 --> 00:00:10,000
+that is likely to get run over by GPT 5
+
+5
+00:00:10,000 --> 00:00:11,960
+something that's boring might actually
+
+6
+00:00:11,960 --> 00:00:14,599
+be an incredible business but why is
+
+7
+00:00:14,599 --> 00:00:16,760
+that yeah let's talk about GPT rappers
+
+8
+00:00:16,760 --> 00:00:18,800
+are people worried about giving these
+
+9
+00:00:18,800 --> 00:00:21,800
+data sets to open AI all these AI agents
+
+10
+00:00:21,800 --> 00:00:23,840
+are passing the touring test I mean this
+
+11
+00:00:23,840 --> 00:00:25,359
+is why I think the chat interface is
+
+12
+00:00:25,359 --> 00:00:27,039
+wrong you want to do something in AI
+
+13
+00:00:27,039 --> 00:00:29,160
+like this is a good place to like look
+
+14
+00:00:29,160 --> 00:00:30,880
+into big generational companies are
+
+15
+00:00:30,880 --> 00:00:32,640
+getting built as we speak great startup
+
+16
+00:00:32,640 --> 00:00:34,200
+ideas just lying on the ground you'd
+
+17
+00:00:34,200 --> 00:00:35,800
+like trip over them this might actually
+
+18
+00:00:35,800 --> 00:00:36,840
+be like a once- in a lifetime
+
+19
+00:00:36,840 --> 00:00:38,480
+opportunity and I I think I actually
+
+20
+00:00:38,480 --> 00:00:41,680
+agree what a time to be
+
+21
+00:00:41,890 --> 00:00:47,160
+[Music]
+
+22
+00:00:47,160 --> 00:00:50,120
+alive welcome to the very first episode
+
+23
+00:00:50,120 --> 00:00:52,840
+of the light cone I'm Gary this is Jared
+
+24
+00:00:52,840 --> 00:00:55,000
+Harge and Diana and we're group Partners
+
+25
+00:00:55,000 --> 00:00:56,960
+at Y combinator and we get to work with
+
+26
+00:00:56,960 --> 00:00:59,519
+some of the best Founders in the world
+
+27
+00:00:59,519 --> 00:01:01,440
+Jared why are we calling it The Light
+
+28
+00:01:01,440 --> 00:01:05,080
+cone well in special relativity the
+
+29
+00:01:05,080 --> 00:01:07,680
+light cone is the path that light takes
+
+30
+00:01:07,680 --> 00:01:09,320
+from a flash of light you can imagine a
+
+31
+00:01:09,320 --> 00:01:11,280
+flash of light and it spreads out in a
+
+32
+00:01:11,280 --> 00:01:14,720
+cone shape and in special relativity you
+
+33
+00:01:14,720 --> 00:01:16,640
+think about it spreading out in a cone
+
+34
+00:01:16,640 --> 00:01:20,040
+both in the future but also in the past
+
+35
+00:01:20,040 --> 00:01:22,520
+and in this podcast we are here in the
+
+36
+00:01:22,520 --> 00:01:24,079
+present but we are going to talk about
+
+37
+00:01:24,079 --> 00:01:26,640
+both the past and future of technology
+
+38
+00:01:26,640 --> 00:01:29,079
+so that's how we came up with the name
+
+39
+00:01:29,079 --> 00:01:31,520
+and one of the things that we're all
+
+40
+00:01:31,520 --> 00:01:34,360
+seeing is the encroachment of AI into
+
+41
+00:01:34,360 --> 00:01:37,920
+almost every piece of uh Society at this
+
+42
+00:01:37,920 --> 00:01:39,320
+point you know every business
+
+43
+00:01:39,320 --> 00:01:42,040
+transaction every uh thing that we sort
+
+44
+00:01:42,040 --> 00:01:45,079
+of use with computers uh suddenly a new
+
+45
+00:01:45,079 --> 00:01:48,040
+burst of technology is sort of entering
+
+46
+00:01:48,040 --> 00:01:49,719
+everything we're doing and we're seeing
+
+47
+00:01:49,719 --> 00:01:51,520
+it in the startups that we're funding
+
+48
+00:01:51,520 --> 00:01:53,360
+which is why we're so excited about it I
+
+49
+00:01:53,360 --> 00:01:55,159
+think you know what what's the
+
+50
+00:01:55,159 --> 00:01:57,520
+percentage of companies you've backed
+
+51
+00:01:57,520 --> 00:01:59,520
+right now that have large language
+
+52
+00:01:59,520 --> 00:02:01,280
+models I think for summer 23 was close
+
+53
+00:02:01,280 --> 00:02:03,840
+to 50% of the batch and it's pretty
+
+54
+00:02:03,840 --> 00:02:06,079
+interesting like I think a lot of people
+
+55
+00:02:06,079 --> 00:02:08,399
+like see that number and they think oh
+
+56
+00:02:08,399 --> 00:02:10,800
+YC must have funded so many AI companies
+
+57
+00:02:10,800 --> 00:02:15,040
+because we have this thesis about Ai and
+
+58
+00:02:15,040 --> 00:02:16,920
+like it's just easier to get into YC if
+
+59
+00:02:16,920 --> 00:02:18,400
+you're an AI company because we just
+
+60
+00:02:18,400 --> 00:02:20,840
+like love funding AI companies and it's
+
+61
+00:02:20,840 --> 00:02:23,319
+funny to us because we know how that's
+
+62
+00:02:23,319 --> 00:02:24,920
+not true and yet that's probably what
+
+63
+00:02:24,920 --> 00:02:27,160
+like 90 that's probably how 90 plus per
+
+64
+00:02:27,160 --> 00:02:29,400
+of people actually think YC Works how
+
+65
+00:02:29,400 --> 00:02:31,480
+does Howes how's it actually work can we
+
+66
+00:02:31,480 --> 00:02:33,720
+tell people like how it actually works I
+
+67
+00:02:33,720 --> 00:02:34,640
+actually think it's interesting the
+
+68
+00:02:34,640 --> 00:02:36,160
+smart Founders apply to us with what
+
+69
+00:02:36,160 --> 00:02:37,920
+they want to work on and we fund the
+
+70
+00:02:37,920 --> 00:02:39,840
+smart Founders like irrespective of what
+
+71
+00:02:39,840 --> 00:02:41,840
+they want to work on actually and
+
+72
+00:02:41,840 --> 00:02:43,480
+exactly and so the fact that half the
+
+73
+00:02:43,480 --> 00:02:45,959
+batch is working on AI says something
+
+74
+00:02:45,959 --> 00:02:47,800
+much more interesting than just the YC
+
+75
+00:02:47,800 --> 00:02:49,800
+Partners think AI is cool it's an
+
+76
+00:02:49,800 --> 00:02:52,560
+emergent phenomenon of what the the
+
+77
+00:02:52,560 --> 00:02:54,159
+smart Founders want to work on right now
+
+78
+00:02:54,159 --> 00:02:55,959
+is like where do they think there's the
+
+79
+00:02:55,959 --> 00:02:58,239
+high beta to build the largest company
+
+80
+00:02:58,239 --> 00:03:00,400
+and I think the most ambitious and
+
+81
+00:03:00,400 --> 00:03:02,680
+smartest Founders are going after this
+
+82
+00:03:02,680 --> 00:03:04,640
+because it's definitely I think the
+
+83
+00:03:04,640 --> 00:03:06,480
+exciting thing about right now with AI I
+
+84
+00:03:06,480 --> 00:03:08,319
+think it's like real there's been a lot
+
+85
+00:03:08,319 --> 00:03:11,440
+of waves for AI and multiple AI Winters
+
+86
+00:03:11,440 --> 00:03:15,440
+but this one actually gbt 3.5 and then
+
+87
+00:03:15,440 --> 00:03:19,440
+four blew out of the water a lot of task
+
+88
+00:03:19,440 --> 00:03:21,040
+and it impressed a lot of smart people
+
+89
+00:03:21,040 --> 00:03:22,440
+when a lot of smart people start paying
+
+90
+00:03:22,440 --> 00:03:25,159
+attention and building in this current
+
+91
+00:03:25,159 --> 00:03:27,959
+idea mace I think big generational
+
+92
+00:03:27,959 --> 00:03:29,920
+companies are getting built as we speak
+
+93
+00:03:29,920 --> 00:03:31,000
+one thing I'm seeing that's interesting
+
+94
+00:03:31,000 --> 00:03:34,080
+is I feel like a lot um a lot more
+
+95
+00:03:34,080 --> 00:03:35,680
+Founders are dropping out of college to
+
+96
+00:03:35,680 --> 00:03:37,360
+start working on AI because they don't
+
+97
+00:03:37,360 --> 00:03:39,000
+there's a f off yeah there's like an
+
+98
+00:03:39,000 --> 00:03:41,159
+actual like and usually it's so funny my
+
+99
+00:03:41,159 --> 00:03:42,720
+my interview question is almost always
+
+100
+00:03:42,720 --> 00:03:44,040
+like what's the rush like why do you
+
+101
+00:03:44,040 --> 00:03:45,280
+want to drop out of college like why
+
+102
+00:03:45,280 --> 00:03:47,080
+don't you just like graduate because it
+
+103
+00:03:47,080 --> 00:03:48,519
+makes a lot more sense to graduate and
+
+104
+00:03:48,519 --> 00:03:50,640
+then do a startup um and the reply is
+
+105
+00:03:50,640 --> 00:03:51,760
+usually like well like this might
+
+106
+00:03:51,760 --> 00:03:53,040
+actually be like a once in A- lifetime
+
+107
+00:03:53,040 --> 00:03:54,640
+opportunity and I I think I actually
+
+108
+00:03:54,640 --> 00:03:56,439
+agree and and the other cool thing is
+
+109
+00:03:56,439 --> 00:03:58,280
+that this is an opportunity where
+
+110
+00:03:58,280 --> 00:04:00,959
+college students are particularly well
+
+111
+00:04:00,959 --> 00:04:02,319
+like young Founders are particularly
+
+112
+00:04:02,319 --> 00:04:04,680
+well positioned to work in it because
+
+113
+00:04:04,680 --> 00:04:06,959
+nobody has like like there's no one
+
+114
+00:04:06,959 --> 00:04:08,400
+walking around with like four years of
+
+115
+00:04:08,400 --> 00:04:11,040
+LM experience so like everyone is
+
+116
+00:04:11,040 --> 00:04:12,599
+starting from the same playing field and
+
+117
+00:04:12,599 --> 00:04:14,159
+so if you can learn fast you're going to
+
+118
+00:04:14,159 --> 00:04:16,560
+be at the same level as everybody else
+
+119
+00:04:16,560 --> 00:04:18,919
+that's right and you know one an area
+
+120
+00:04:18,919 --> 00:04:21,160
+I've seen that come to play is like
+
+121
+00:04:21,160 --> 00:04:24,240
+developer tools for prompt engineering
+
+122
+00:04:24,240 --> 00:04:25,280
+I've been seeing like these sorts of
+
+123
+00:04:25,280 --> 00:04:26,560
+tools are getting uptick it's like
+
+124
+00:04:26,560 --> 00:04:28,120
+ability to like chain together different
+
+125
+00:04:28,120 --> 00:04:30,160
+prompts and test your prompts and see
+
+126
+00:04:30,160 --> 00:04:32,759
+like the second order effects um and
+
+127
+00:04:32,759 --> 00:04:34,039
+actually a lot of college students are
+
+128
+00:04:34,039 --> 00:04:35,199
+the people who are just like playing
+
+129
+00:04:35,199 --> 00:04:37,160
+around with like prompting models and
+
+130
+00:04:37,160 --> 00:04:39,240
+seeing what comes out and it's a really
+
+131
+00:04:39,240 --> 00:04:40,960
+easy startup idea for them to like just
+
+132
+00:04:40,960 --> 00:04:42,880
+build the tools that they want and like
+
+133
+00:04:42,880 --> 00:04:44,240
+the tools that they want are literally
+
+134
+00:04:44,240 --> 00:04:45,960
+setting like the standard for what every
+
+135
+00:04:45,960 --> 00:04:48,080
+developer should want like I know a lot
+
+136
+00:04:48,080 --> 00:04:50,639
+of the headlines are all around like AGI
+
+137
+00:04:50,639 --> 00:04:52,199
+and all of the fancy stuff and then the
+
+138
+00:04:52,199 --> 00:04:55,360
+really cool demos of like multimodal AI
+
+139
+00:04:55,360 --> 00:04:57,199
+like AI generated video and and this
+
+140
+00:04:57,199 --> 00:04:58,840
+kind of stuff the stuff that I've seen
+
+141
+00:04:58,840 --> 00:05:00,639
+in the batches actually taking off is a
+
+142
+00:05:00,639 --> 00:05:04,039
+little bit more mundane like it's um I
+
+143
+00:05:04,039 --> 00:05:05,199
+probably say a lot of it sort like
+
+144
+00:05:05,199 --> 00:05:08,240
+workflow automation like um it's finding
+
+145
+00:05:08,240 --> 00:05:09,639
+things where there was like a human
+
+146
+00:05:09,639 --> 00:05:12,039
+doing some repetitive task usually
+
+147
+00:05:12,039 --> 00:05:13,759
+involved like searching for things or
+
+148
+00:05:13,759 --> 00:05:16,199
+filling out forms and then using like
+
+149
+00:05:16,199 --> 00:05:19,400
+llms to replace that it feels very
+
+150
+00:05:19,400 --> 00:05:21,880
+obvious to us the people who work at YC
+
+151
+00:05:21,880 --> 00:05:23,360
+that this is an amazing opportunity
+
+152
+00:05:23,360 --> 00:05:25,400
+there's so many jobs in the world that
+
+153
+00:05:25,400 --> 00:05:27,759
+are basically very mundane information
+
+154
+00:05:27,759 --> 00:05:29,880
+processing typically stuff that's hidden
+
+155
+00:05:29,880 --> 00:05:31,280
+in some back office somewhere where
+
+156
+00:05:31,280 --> 00:05:33,199
+there's somebody who's just like reading
+
+157
+00:05:33,199 --> 00:05:35,520
+stuff and summarizing it re-entering it
+
+158
+00:05:35,520 --> 00:05:37,400
+from one system into a different system
+
+159
+00:05:37,400 --> 00:05:39,120
+and like a slightly different format and
+
+160
+00:05:39,120 --> 00:05:41,600
+it's such a perfect fit for llms LMS are
+
+161
+00:05:41,600 --> 00:05:45,039
+like perfect for this job and yet we
+
+162
+00:05:45,039 --> 00:05:46,960
+actually don't get that many
+
+163
+00:05:46,960 --> 00:05:48,639
+applications for people working on this
+
+164
+00:05:48,639 --> 00:05:49,720
+and there's a lot of Founders out there
+
+165
+00:05:49,720 --> 00:05:51,440
+who are searching for a great idea so if
+
+166
+00:05:51,440 --> 00:05:52,479
+you're out there and you're looking for
+
+167
+00:05:52,479 --> 00:05:53,639
+a great startup idea and you want to do
+
+168
+00:05:53,639 --> 00:05:55,680
+something in AI like this is a good
+
+169
+00:05:55,680 --> 00:05:57,759
+place to like look into I give you an
+
+170
+00:05:57,759 --> 00:05:59,600
+example so last patch had a company I
+
+171
+00:05:59,600 --> 00:06:01,240
+worked with called sweet spot and we
+
+172
+00:06:01,240 --> 00:06:04,400
+funded them the idea was something about
+
+173
+00:06:04,400 --> 00:06:06,800
+like food ordering from food trucks
+
+174
+00:06:06,800 --> 00:06:09,599
+something like random and they pivoted
+
+175
+00:06:09,599 --> 00:06:12,120
+immediately looking for a new idea and
+
+176
+00:06:12,120 --> 00:06:16,759
+the idea they found was um using llms to
+
+177
+00:06:16,759 --> 00:06:18,479
+automate searching for government
+
+178
+00:06:18,479 --> 00:06:21,000
+contracts to bid on and God such a good
+
+179
+00:06:21,000 --> 00:06:22,800
+idea yeah and submitting the proposals
+
+180
+00:06:22,800 --> 00:06:24,360
+that sounds so boring what could be more
+
+181
+00:06:24,360 --> 00:06:26,440
+boring than searching through like a
+
+182
+00:06:26,440 --> 00:06:28,360
+list of all the government contracts you
+
+183
+00:06:28,360 --> 00:06:30,919
+know how they found it is um exploring
+
+184
+00:06:30,919 --> 00:06:32,720
+startup ideas and then they realized one
+
+185
+00:06:32,720 --> 00:06:35,599
+of their friends his job was to work for
+
+186
+00:06:35,599 --> 00:06:37,520
+one of these like government contractors
+
+187
+00:06:37,520 --> 00:06:39,479
+and his whole day was just spent like
+
+188
+00:06:39,479 --> 00:06:42,199
+refreshing this government website um to
+
+189
+00:06:42,199 --> 00:06:43,639
+like find things and then submitted
+
+190
+00:06:43,639 --> 00:06:44,840
+proposals and they're like what like
+
+191
+00:06:44,840 --> 00:06:46,720
+that's like exactly that that's so
+
+192
+00:06:46,720 --> 00:06:48,919
+boring like wouldn't you like a tool
+
+193
+00:06:48,919 --> 00:06:51,120
+that did this for you yeah and they
+
+194
+00:06:51,120 --> 00:06:52,800
+launched and like pretty much straight
+
+195
+00:06:52,800 --> 00:06:54,880
+out of the gate got like um a pretty
+
+196
+00:06:54,880 --> 00:06:56,479
+decent amount of traction because
+
+197
+00:06:56,479 --> 00:06:59,240
+they're like opening up um the people
+
+198
+00:06:59,240 --> 00:07:00,919
+who who would actually do it like it
+
+199
+00:07:00,919 --> 00:07:02,800
+becomes easier to like find government
+
+200
+00:07:02,800 --> 00:07:04,919
+contracts to bid on when it's all
+
+201
+00:07:04,919 --> 00:07:06,919
+automated away and like software does it
+
+202
+00:07:06,919 --> 00:07:10,160
+for you you know obviously we all know
+
+203
+00:07:10,160 --> 00:07:12,599
+that you know something that's boring is
+
+204
+00:07:12,599 --> 00:07:15,080
+actually kind of awesome but why is that
+
+205
+00:07:15,080 --> 00:07:17,039
+that's like you know just off the bat
+
+206
+00:07:17,039 --> 00:07:18,840
+you know we have a sense that something
+
+207
+00:07:18,840 --> 00:07:20,800
+that's boring might actually be an
+
+208
+00:07:20,800 --> 00:07:23,160
+incredible business there's an old PG
+
+209
+00:07:23,160 --> 00:07:24,919
+essay where he talks about this and he
+
+210
+00:07:24,919 --> 00:07:27,319
+says um he he quotes a phrase where
+
+211
+00:07:27,319 --> 00:07:30,039
+there's muck there's brass it's like
+
+212
+00:07:30,039 --> 00:07:32,039
+it's as it's almost like Old English you
+
+213
+00:07:32,039 --> 00:07:34,080
+want to explain it har just means like
+
+214
+00:07:34,080 --> 00:07:35,639
+you can find treasure in surprising
+
+215
+00:07:35,639 --> 00:07:37,440
+places yeah and I think the cool thing
+
+216
+00:07:37,440 --> 00:07:41,319
+is you have to go deep and vertical and
+
+217
+00:07:41,319 --> 00:07:43,520
+solve a very concrete problem like some
+
+218
+00:07:43,520 --> 00:07:46,000
+of the problems with let's maybe talk
+
+219
+00:07:46,000 --> 00:07:48,960
+about AI tarpits what a tarpet idea is
+
+220
+00:07:48,960 --> 00:07:52,280
+is it's an idea that from the outside
+
+221
+00:07:52,280 --> 00:07:54,159
+looks really shiny and attractive it
+
+222
+00:07:54,159 --> 00:07:56,159
+looks like a great startup idea and so
+
+223
+00:07:56,159 --> 00:07:57,479
+lots of Founders go and they start
+
+224
+00:07:57,479 --> 00:07:59,560
+working on it and then you realize once
+
+225
+00:07:59,560 --> 00:08:00,840
+you're in it that it's actually not a
+
+226
+00:08:00,840 --> 00:08:02,720
+good startup idea but but by the time
+
+227
+00:08:02,720 --> 00:08:04,720
+you're there you're like stuck in it and
+
+228
+00:08:04,720 --> 00:08:06,560
+so it just attracts founder after
+
+229
+00:08:06,560 --> 00:08:08,120
+founder and they just get stuck in the
+
+230
+00:08:08,120 --> 00:08:10,879
+tarpet idea and we see this a lot at YC
+
+231
+00:08:10,879 --> 00:08:12,159
+because we see all these applications
+
+232
+00:08:12,159 --> 00:08:14,080
+and so it's really obvious to us when
+
+233
+00:08:14,080 --> 00:08:16,159
+like 500 people apply to a YC bat for
+
+234
+00:08:16,159 --> 00:08:18,000
+the same idea but they don't know that
+
+235
+00:08:18,000 --> 00:08:20,360
+499 other Founders are also stuck in the
+
+236
+00:08:20,360 --> 00:08:22,720
+same tarpet what's tricky I think about
+
+237
+00:08:22,720 --> 00:08:25,800
+topet ideas for AI is like we know
+
+238
+00:08:25,800 --> 00:08:27,199
+something's that top it idea in
+
+239
+00:08:27,199 --> 00:08:28,759
+hindsight once like enough people have
+
+240
+00:08:28,759 --> 00:08:31,680
+been stuck in it so with AI it's so new
+
+241
+00:08:31,680 --> 00:08:33,479
+we don't know yet so I have a couple
+
+242
+00:08:33,479 --> 00:08:34,839
+that I'm actually like Keen to get
+
+243
+00:08:34,839 --> 00:08:37,800
+your's thoughts on um a very common one
+
+244
+00:08:37,800 --> 00:08:39,959
+is AI co-pilot so it's like hey I'm
+
+245
+00:08:39,959 --> 00:08:43,880
+going to make it easy for um people to
+
+246
+00:08:43,880 --> 00:08:46,360
+like build an AI co-pilot for their
+
+247
+00:08:46,360 --> 00:08:49,000
+product or or service it's it's really
+
+248
+00:08:49,000 --> 00:08:52,560
+unusual type of phenomenon where there's
+
+249
+00:08:52,560 --> 00:08:54,720
+so much interest from potential
+
+250
+00:08:54,720 --> 00:08:57,399
+customers to like want a co-pilot that
+
+251
+00:08:57,399 --> 00:08:58,959
+it's actually quite easy to start
+
+252
+00:08:58,959 --> 00:09:00,519
+getting getting like inbound leads if
+
+253
+00:09:00,519 --> 00:09:02,720
+you pitch this and if it's even easy to
+
+254
+00:09:02,720 --> 00:09:04,839
+get people to pay you money up front but
+
+255
+00:09:04,839 --> 00:09:07,480
+what's really hard is to get them to
+
+256
+00:09:07,480 --> 00:09:10,440
+actually like use the co-pilot because
+
+257
+00:09:10,440 --> 00:09:11,360
+they don't actually know what they want
+
+258
+00:09:11,360 --> 00:09:13,240
+it for like they just heard that AI
+
+259
+00:09:13,240 --> 00:09:14,880
+co-pilots might be changing the feature
+
+260
+00:09:14,880 --> 00:09:16,800
+of software so we should have an AI
+
+261
+00:09:16,800 --> 00:09:18,480
+co-pilot but they don't actually know
+
+262
+00:09:18,480 --> 00:09:20,640
+what their customers will use it for I
+
+263
+00:09:20,640 --> 00:09:23,480
+think for me and maybe I just have a uh
+
+264
+00:09:23,480 --> 00:09:26,120
+a mental block around chat interfaces
+
+265
+00:09:26,120 --> 00:09:28,519
+but I've never been that big a fan of
+
+266
+00:09:28,519 --> 00:09:30,800
+chat because it puts so much of the
+
+267
+00:09:30,800 --> 00:09:33,720
+emphasis on the user knowing how to
+
+268
+00:09:33,720 --> 00:09:36,680
+speak to a computer and you know while
+
+269
+00:09:36,680 --> 00:09:38,760
+in the next five or 10 years I think we
+
+270
+00:09:38,760 --> 00:09:41,160
+will all get far more used to using it
+
+271
+00:09:41,160 --> 00:09:44,560
+that way um I think the the lwh hanging
+
+272
+00:09:44,560 --> 00:09:46,519
+fruit right now is just using the large
+
+273
+00:09:46,519 --> 00:09:49,720
+language model to actually do the sort
+
+274
+00:09:49,720 --> 00:09:51,880
+of knowledge work that a human being
+
+275
+00:09:51,880 --> 00:09:55,399
+could do and then package it into the UI
+
+276
+00:09:55,399 --> 00:09:57,959
+that you know whether it's a mobile app
+
+277
+00:09:57,959 --> 00:10:00,680
+or a web app that is just familiar like
+
+278
+00:10:00,680 --> 00:10:02,440
+sort of what people use to do their work
+
+279
+00:10:02,440 --> 00:10:05,440
+right now and it's you know basically
+
+280
+00:10:05,440 --> 00:10:08,760
+the llm is better used as sort of this
+
+281
+00:10:08,760 --> 00:10:11,959
+like I I mean it's almost like you know
+
+282
+00:10:11,959 --> 00:10:13,760
+this thing that's sprinkled in that you
+
+283
+00:10:13,760 --> 00:10:15,680
+know the software suddenly does
+
+284
+00:10:15,680 --> 00:10:17,880
+something really powerful but you don't
+
+285
+00:10:17,880 --> 00:10:19,680
+have to change the way you would want to
+
+286
+00:10:19,680 --> 00:10:22,320
+use the software as it is sort of like a
+
+287
+00:10:22,320 --> 00:10:25,040
+an example of a phenomenon that like I I
+
+288
+00:10:25,040 --> 00:10:27,160
+think we have seen in the past when like
+
+289
+00:10:27,160 --> 00:10:29,200
+some technology gets really hot and all
+
+290
+00:10:29,200 --> 00:10:30,959
+of a sudden like all these companies are
+
+291
+00:10:30,959 --> 00:10:33,040
+like they're being asked by people like
+
+292
+00:10:33,040 --> 00:10:35,000
+what's our AI strategy they're like oh
+
+293
+00:10:35,000 --> 00:10:37,079
+well we better get an AI strategy or
+
+294
+00:10:37,079 --> 00:10:38,519
+like with crypto there was like oh
+
+295
+00:10:38,519 --> 00:10:40,279
+everybody needed a blockchain strategy
+
+296
+00:10:40,279 --> 00:10:41,440
+and even before that it was like
+
+297
+00:10:41,440 --> 00:10:43,839
+everybody needed a mobile strategy for a
+
+298
+00:10:43,839 --> 00:10:46,200
+moment in time it's like easy to sell
+
+299
+00:10:46,200 --> 00:10:47,920
+them something that like placates their
+
+300
+00:10:47,920 --> 00:10:50,839
+desire to check some box but in the end
+
+301
+00:10:50,839 --> 00:10:53,920
+you've got to actually make it
+
+302
+00:10:53,920 --> 00:10:55,880
+successful for them like otherwise it's
+
+303
+00:10:55,880 --> 00:10:58,399
+not going to stick I agree and so like
+
+304
+00:10:58,399 --> 00:11:00,000
+perhaps with this AI co-pilot thing like
+
+305
+00:11:00,000 --> 00:11:01,200
+maybe it's too early to call like
+
+306
+00:11:01,200 --> 00:11:02,880
+perhaps they actually will find product
+
+307
+00:11:02,880 --> 00:11:04,720
+Market fit maybe with something that's
+
+308
+00:11:04,720 --> 00:11:06,800
+not a chap out UI like they'll like keep
+
+309
+00:11:06,800 --> 00:11:08,240
+iterating on the UI until they find
+
+310
+00:11:08,240 --> 00:11:09,639
+something that's an AI co-pilot people
+
+311
+00:11:09,639 --> 00:11:10,720
+actually want or maybe it's just going
+
+312
+00:11:10,720 --> 00:11:12,519
+to like fizzle it just like turns out
+
+313
+00:11:12,519 --> 00:11:13,880
+most people don't need an AI co-pilot
+
+314
+00:11:13,880 --> 00:11:15,560
+some of the advice I've been giving
+
+315
+00:11:15,560 --> 00:11:18,560
+those those specific companies is the
+
+316
+00:11:18,560 --> 00:11:21,279
+another old PG essay about if you if
+
+317
+00:11:21,279 --> 00:11:22,639
+you're trying to sell technology to
+
+318
+00:11:22,639 --> 00:11:24,480
+someone and they're not buying like see
+
+319
+00:11:24,480 --> 00:11:26,399
+if you can just build a competitor and
+
+320
+00:11:26,399 --> 00:11:27,480
+so it's like hey if you're trying to
+
+321
+00:11:27,480 --> 00:11:29,560
+sell like um
+
+322
+00:11:29,560 --> 00:11:32,399
+uh fintech company a co-pilot and
+
+323
+00:11:32,399 --> 00:11:34,079
+they're not buying it well like if you
+
+324
+00:11:34,079 --> 00:11:35,440
+are convinced they should have a
+
+325
+00:11:35,440 --> 00:11:37,800
+co-pilot like why don't you just like
+
+326
+00:11:37,800 --> 00:11:40,040
+build the company with the co-pilot as
+
+327
+00:11:40,040 --> 00:11:41,600
+the main experience and see if you can
+
+328
+00:11:41,600 --> 00:11:43,720
+out compete them or not I like that that
+
+329
+00:11:43,720 --> 00:11:45,079
+I like that I think getting people to
+
+330
+00:11:45,079 --> 00:11:46,480
+focus on the use case I think the
+
+331
+00:11:46,480 --> 00:11:49,160
+problem is the whole thing with um kind
+
+332
+00:11:49,160 --> 00:11:51,480
+of the Gold Rush people selling more the
+
+333
+00:11:51,480 --> 00:11:54,680
+shovels and the tools and even then in
+
+334
+00:11:54,680 --> 00:11:56,760
+this case it is a bit of that but a lot
+
+335
+00:11:56,760 --> 00:11:59,160
+of people aren't digging gold yet like
+
+336
+00:11:59,160 --> 00:12:00,959
+the reality is this is such a new
+
+337
+00:12:00,959 --> 00:12:03,600
+technology and even the end applications
+
+338
+00:12:03,600 --> 00:12:07,519
+that apply AI the reality is there so
+
+339
+00:12:07,519 --> 00:12:09,200
+early they don't have product Market
+
+340
+00:12:09,200 --> 00:12:10,920
+fits so it's sort of bit of a the blind
+
+341
+00:12:10,920 --> 00:12:13,360
+leading the blind in here it's like what
+
+342
+00:12:13,360 --> 00:12:15,800
+do I even know what the pattern is for
+
+343
+00:12:15,800 --> 00:12:18,040
+copilot I mean it sounds cool just to
+
+344
+00:12:18,040 --> 00:12:20,880
+join the cool kid Club of we're doing Ai
+
+345
+00:12:20,880 --> 00:12:22,639
+and we're going to check mark So I think
+
+346
+00:12:22,639 --> 00:12:24,079
+that's the danger for a lot of these uh
+
+347
+00:12:24,079 --> 00:12:26,040
+startup it's like it seems that they're
+
+348
+00:12:26,040 --> 00:12:28,040
+getting traction as you mentioned but
+
+349
+00:12:28,040 --> 00:12:30,199
+then when you we poke them closer is
+
+350
+00:12:30,199 --> 00:12:32,240
+anyone actually using you what are the
+
+351
+00:12:32,240 --> 00:12:34,519
+actual use case and then the founders
+
+352
+00:12:34,519 --> 00:12:35,839
+come back and they startare a blank at
+
+353
+00:12:35,839 --> 00:12:38,160
+us oh but look at all the sign up look
+
+354
+00:12:38,160 --> 00:12:40,920
+at the revenue but then they're not
+
+355
+00:12:40,920 --> 00:12:42,880
+really using your product I mean we're
+
+356
+00:12:42,880 --> 00:12:44,480
+seeing even the second order effects
+
+357
+00:12:44,480 --> 00:12:46,480
+right so a bunch of us are funding uh
+
+358
+00:12:46,480 --> 00:12:49,800
+Dev tools companies that sell to AI
+
+359
+00:12:49,800 --> 00:12:52,000
+companies and they're selling tooling
+
+360
+00:12:52,000 --> 00:12:54,120
+but then they might you know they might
+
+361
+00:12:54,120 --> 00:12:56,560
+sell an Enterprise contract to someone
+
+362
+00:12:56,560 --> 00:12:59,440
+who also Upstream has a Fortune 00 that
+
+363
+00:12:59,440 --> 00:13:01,560
+said that they'd pay $100,000 a year for
+
+364
+00:13:01,560 --> 00:13:04,240
+that contract and then 6 to n months
+
+365
+00:13:04,240 --> 00:13:07,440
+later that you know Fortune 100 went
+
+366
+00:13:07,440 --> 00:13:09,920
+back to the incumbent uh you know some
+
+367
+00:13:09,920 --> 00:13:13,120
+other leading you know IBM Salesforce
+
+368
+00:13:13,120 --> 00:13:16,120
+like something like that um because they
+
+369
+00:13:16,120 --> 00:13:17,880
+ended up adding large language model
+
+370
+00:13:17,880 --> 00:13:19,800
+technology to what they they were doing
+
+371
+00:13:19,800 --> 00:13:21,519
+and people just switched back and
+
+372
+00:13:21,519 --> 00:13:23,240
+suddenly the dev Tool Company suddenly
+
+373
+00:13:23,240 --> 00:13:25,760
+realizes oh I had five contracts but
+
+374
+00:13:25,760 --> 00:13:27,880
+three of them went away because my
+
+375
+00:13:27,880 --> 00:13:30,399
+customer actually their customer so it's
+
+376
+00:13:30,399 --> 00:13:32,399
+actually like sort of remarkable how
+
+377
+00:13:32,399 --> 00:13:34,839
+fast this is evolving you know right now
+
+378
+00:13:34,839 --> 00:13:37,360
+in 2024 a specific type of idea I'm
+
+379
+00:13:37,360 --> 00:13:39,279
+curious to get thoughts on here as well
+
+380
+00:13:39,279 --> 00:13:43,199
+is um offering like fine-tuning open
+
+381
+00:13:43,199 --> 00:13:45,959
+source models sort of as a as a service
+
+382
+00:13:45,959 --> 00:13:49,000
+broadly like that's a very popular idea
+
+383
+00:13:49,000 --> 00:13:52,040
+I think over the course of 2023 here's
+
+384
+00:13:52,040 --> 00:13:54,079
+what I've seen so like why do people
+
+385
+00:13:54,079 --> 00:13:55,880
+want like why is there any demand for a
+
+386
+00:13:55,880 --> 00:13:58,920
+fine-tuned like open source model at all
+
+387
+00:13:58,920 --> 00:14:01,839
+um it tends to be initially I think the
+
+388
+00:14:01,839 --> 00:14:04,040
+Big Driver was cost like open AI like
+
+389
+00:14:04,040 --> 00:14:06,880
+chat GPT was expensive and people wanted
+
+390
+00:14:06,880 --> 00:14:09,839
+a um cheaper version of it and so I
+
+391
+00:14:09,839 --> 00:14:11,639
+think it was very easy to get customers
+
+392
+00:14:11,639 --> 00:14:13,320
+with the pitch of hey like we can f tune
+
+393
+00:14:13,320 --> 00:14:15,160
+an open source model and it's just going
+
+394
+00:14:15,160 --> 00:14:18,240
+to be much cheaper what I think a bunch
+
+395
+00:14:18,240 --> 00:14:19,880
+of the companies in space are seeing is
+
+396
+00:14:19,880 --> 00:14:22,079
+that like that's not enough to keep the
+
+397
+00:14:22,079 --> 00:14:24,600
+customers especially because like open a
+
+398
+00:14:24,600 --> 00:14:26,199
+like the cost of all of the models just
+
+399
+00:14:26,199 --> 00:14:27,680
+going down and that's going to keep
+
+400
+00:14:27,680 --> 00:14:29,519
+happening with the
+
+401
+00:14:29,519 --> 00:14:32,079
+open AI has a plan for all of those so
+
+402
+00:14:32,079 --> 00:14:33,360
+there's something more that all these
+
+403
+00:14:33,360 --> 00:14:35,800
+fine-tuning companies need to do yeah it
+
+404
+00:14:35,800 --> 00:14:37,720
+has be better not just cheaper I think
+
+405
+00:14:37,720 --> 00:14:39,800
+where is exactly that where I think is
+
+406
+00:14:39,800 --> 00:14:42,920
+having more legs is when these companies
+
+407
+00:14:42,920 --> 00:14:45,480
+need to customize it to private data
+
+408
+00:14:45,480 --> 00:14:48,560
+sets so you have the open General big
+
+409
+00:14:48,560 --> 00:14:51,040
+foundation model but then you have to
+
+410
+00:14:51,040 --> 00:14:52,560
+tune it up
+
+411
+00:14:52,560 --> 00:14:55,800
+to specific data sets that for example a
+
+412
+00:14:55,800 --> 00:14:58,360
+healthcare or fintech can't give out can
+
+413
+00:14:58,360 --> 00:15:00,600
+give out and they don't have the team of
+
+414
+00:15:00,600 --> 00:15:03,680
+um experts to do it so I think the one
+
+415
+00:15:03,680 --> 00:15:05,199
+company that I think Brad worked with
+
+416
+00:15:05,199 --> 00:15:06,920
+was credle that kind of was doing that
+
+417
+00:15:06,920 --> 00:15:09,040
+what are you seeing about like so the
+
+418
+00:15:09,040 --> 00:15:11,199
+concern around data privacy is another
+
+419
+00:15:11,199 --> 00:15:14,120
+big reason like are you seeing that as
+
+420
+00:15:14,120 --> 00:15:16,399
+being enough like are people worried
+
+421
+00:15:16,399 --> 00:15:19,399
+about giving these data sets to open AI
+
+422
+00:15:19,399 --> 00:15:20,959
+it's really interesting I mean whenever
+
+423
+00:15:20,959 --> 00:15:23,199
+you have something so new like this it's
+
+424
+00:15:23,199 --> 00:15:26,199
+actually um sort of resets the clock on
+
+425
+00:15:26,199 --> 00:15:29,160
+the competitive landscape again so
+
+426
+00:15:29,160 --> 00:15:31,079
+you know you almost can expect all the
+
+427
+00:15:31,079 --> 00:15:33,600
+same things will happen again um you
+
+428
+00:15:33,600 --> 00:15:36,000
+know just as 10 15 years ago Cloud was
+
+429
+00:15:36,000 --> 00:15:38,199
+brand new and then you had Cloud cyber
+
+430
+00:15:38,199 --> 00:15:39,920
+security and Cloud strike and all these
+
+431
+00:15:39,920 --> 00:15:42,120
+companies sort of come out um you know
+
+432
+00:15:42,120 --> 00:15:43,880
+we're seeing the first wave of cyber
+
+433
+00:15:43,880 --> 00:15:45,839
+security companies you're like prompt
+
+434
+00:15:45,839 --> 00:15:48,279
+armor so they sort of wrap your API
+
+435
+00:15:48,279 --> 00:15:50,480
+calls and uh what they actually have
+
+436
+00:15:50,480 --> 00:15:52,720
+figured out is that for a lot of large
+
+437
+00:15:52,720 --> 00:15:54,360
+language models if you do any sort of
+
+438
+00:15:54,360 --> 00:15:56,199
+fine-tuning or training with private
+
+439
+00:15:56,199 --> 00:15:58,240
+data you can actually just speak to the
+
+440
+00:15:58,240 --> 00:15:59,120
+model
+
+441
+00:15:59,120 --> 00:16:01,440
+and get it to spit out your private data
+
+442
+00:16:01,440 --> 00:16:03,680
+again and they have a solution that
+
+443
+00:16:03,680 --> 00:16:06,639
+stops IT so it's so interesting because
+
+444
+00:16:06,639 --> 00:16:08,240
+you know it's entirely possible you know
+
+445
+00:16:08,240 --> 00:16:09,959
+they're basically creating a new
+
+446
+00:16:09,959 --> 00:16:12,959
+industry again um of cyber security for
+
+447
+00:16:12,959 --> 00:16:15,440
+llms sort of in the same way that cloud
+
+448
+00:16:15,440 --> 00:16:17,240
+opened up that space and created cyber
+
+449
+00:16:17,240 --> 00:16:19,160
+security for the cloud yeah I definitely
+
+450
+00:16:19,160 --> 00:16:21,839
+think that whole world of controlling
+
+451
+00:16:21,839 --> 00:16:23,519
+within an Enterprise in particular like
+
+452
+00:16:23,519 --> 00:16:25,680
+controlling who has access to like which
+
+453
+00:16:25,680 --> 00:16:27,959
+llm has access to like what data and who
+
+454
+00:16:27,959 --> 00:16:29,800
+has permission is like a really ripe
+
+455
+00:16:29,800 --> 00:16:31,639
+space for building interesting software
+
+456
+00:16:31,639 --> 00:16:34,399
+I think the other exciting area that a
+
+457
+00:16:34,399 --> 00:16:36,279
+lot of the tools are getting built is
+
+458
+00:16:36,279 --> 00:16:39,000
+getting more this is like a step further
+
+459
+00:16:39,000 --> 00:16:42,040
+fine-tuning but more purpose
+
+460
+00:16:42,040 --> 00:16:45,600
+trained models that are smaller so take
+
+461
+00:16:45,600 --> 00:16:48,440
+a for instance a llama and getting those
+
+462
+00:16:48,440 --> 00:16:51,639
+to run locally in machines for inference
+
+463
+00:16:51,639 --> 00:16:53,800
+and when you customize some train on a
+
+464
+00:16:53,800 --> 00:16:55,839
+specific domain and Target data is going
+
+465
+00:16:55,839 --> 00:16:58,000
+to perform better than the general model
+
+466
+00:16:58,000 --> 00:17:00,440
+The General model was kind of trained on
+
+467
+00:17:00,440 --> 00:17:03,000
+all of the human language for all of the
+
+468
+00:17:03,000 --> 00:17:05,600
+task but if you wanted to build like the
+
+469
+00:17:05,600 --> 00:17:09,880
+best let's say um language model for
+
+470
+00:17:09,880 --> 00:17:13,319
+parsing SQL queries you would then parse
+
+471
+00:17:13,319 --> 00:17:15,880
+very specifically just a set for SQL
+
+472
+00:17:15,880 --> 00:17:18,559
+quer and I think some of those that are
+
+473
+00:17:18,559 --> 00:17:19,679
+interesting companies that we funded is
+
+474
+00:17:19,679 --> 00:17:21,400
+like AMA that you funded that's trying
+
+475
+00:17:21,400 --> 00:17:23,240
+to make the development process for
+
+476
+00:17:23,240 --> 00:17:24,919
+running all of these locally a lot
+
+477
+00:17:24,919 --> 00:17:26,880
+faster and I think we're also funding
+
+478
+00:17:26,880 --> 00:17:29,720
+some of these that are custom for coding
+
+479
+00:17:29,720 --> 00:17:31,039
+the thing that was surprised learning
+
+480
+00:17:31,039 --> 00:17:32,720
+from some of the startups that are
+
+481
+00:17:32,720 --> 00:17:37,080
+building um coder type of uh co- Pilots
+
+482
+00:17:37,080 --> 00:17:39,039
+which I think is is a use case that's
+
+483
+00:17:39,039 --> 00:17:40,799
+working out making a lot of the workflow
+
+484
+00:17:40,799 --> 00:17:43,360
+for programming a lot faster it's kind
+
+485
+00:17:43,360 --> 00:17:45,240
+of like autocomplete and co-pilot type
+
+486
+00:17:45,240 --> 00:17:48,320
+of thing they're training on older
+
+487
+00:17:48,320 --> 00:17:51,080
+models of a GPT they don't even need the
+
+488
+00:17:51,080 --> 00:17:52,880
+newest one and then I asked like why is
+
+489
+00:17:52,880 --> 00:17:54,120
+that and even for like one of the
+
+490
+00:17:54,120 --> 00:17:55,559
+companies who funded last batch
+
+491
+00:17:55,559 --> 00:17:57,679
+metalware for Hardware they're not using
+
+492
+00:17:57,679 --> 00:18:00,480
+the stateof the AR model like the older
+
+493
+00:18:00,480 --> 00:18:02,600
+GPT I forget which one was like the
+
+494
+00:18:02,600 --> 00:18:04,799
+older 2.5 or three was sufficient and
+
+495
+00:18:04,799 --> 00:18:06,880
+actually creating good enough results
+
+496
+00:18:06,880 --> 00:18:10,559
+because the vocabulary for a specific
+
+497
+00:18:10,559 --> 00:18:12,600
+domain for Hardware or software is a lot
+
+498
+00:18:12,600 --> 00:18:14,679
+smaller than the human language so this
+
+499
+00:18:14,679 --> 00:18:17,840
+is other world where the open model
+
+500
+00:18:17,840 --> 00:18:20,240
+that's customized I think is going to
+
+501
+00:18:20,240 --> 00:18:22,400
+win and compete versus the big one for
+
+502
+00:18:22,400 --> 00:18:24,200
+specific domains so there lots of
+
+503
+00:18:24,200 --> 00:18:26,039
+companies with this yeah that's what uh
+
+504
+00:18:26,039 --> 00:18:29,400
+Toby loty from uh shop actually still
+
+505
+00:18:29,400 --> 00:18:30,799
+dabbles with the stuff I think he
+
+506
+00:18:30,799 --> 00:18:33,360
+actually built the uh internal co-pilot
+
+507
+00:18:33,360 --> 00:18:36,960
+for Shopify and what he was saying is
+
+508
+00:18:36,960 --> 00:18:39,480
+the best way to use whatever gp4 or the
+
+509
+00:18:39,480 --> 00:18:41,679
+you know latest Clos Source models that
+
+510
+00:18:41,679 --> 00:18:43,400
+are most expensive and have the most
+
+511
+00:18:43,400 --> 00:18:45,799
+parameters uh just think of it as a
+
+512
+00:18:45,799 --> 00:18:48,240
+prototyping tool anything you do with
+
+513
+00:18:48,240 --> 00:18:50,640
+those prompts you can get your own model
+
+514
+00:18:50,640 --> 00:18:53,320
+to do with a little bit more training
+
+515
+00:18:53,320 --> 00:18:54,880
+it's kind of like uh when people build
+
+516
+00:18:54,880 --> 00:18:56,919
+Hardware you have the analogy of uh
+
+517
+00:18:56,919 --> 00:18:58,880
+prototyping with fpga
+
+518
+00:18:58,880 --> 00:19:01,039
+which are very expensive right and then
+
+519
+00:19:01,039 --> 00:19:02,760
+when you have the right architecture for
+
+520
+00:19:02,760 --> 00:19:05,840
+Hardware then you do the circuit path
+
+521
+00:19:05,840 --> 00:19:08,520
+and actually do the custom s so so right
+
+522
+00:19:08,520 --> 00:19:11,280
+now for some of these tasks the large
+
+523
+00:19:11,280 --> 00:19:14,120
+language model is sort of like your
+
+524
+00:19:14,120 --> 00:19:16,880
+fpga whatever GPT 4 and then when you
+
+525
+00:19:16,880 --> 00:19:18,440
+customize it you do like the super
+
+526
+00:19:18,440 --> 00:19:20,679
+efficient one coding path for I don't
+
+527
+00:19:20,679 --> 00:19:22,640
+know Shopify for coding assistance and
+
+528
+00:19:22,640 --> 00:19:25,159
+Hardware software Etc that becomes your
+
+529
+00:19:25,159 --> 00:19:27,240
+so that you train and customize which is
+
+530
+00:19:27,240 --> 00:19:29,240
+cool I think that patterns emerging it's
+
+531
+00:19:29,240 --> 00:19:30,520
+like as I hear you talk about that
+
+532
+00:19:30,520 --> 00:19:33,720
+what's I just think it's just like so
+
+533
+00:19:33,720 --> 00:19:35,440
+many different startups that could be
+
+534
+00:19:35,440 --> 00:19:38,000
+built it just feels like we've never had
+
+535
+00:19:38,000 --> 00:19:39,520
+this moment at least I didn't feel like
+
+536
+00:19:39,520 --> 00:19:41,280
+I've never experienced a moment where
+
+537
+00:19:41,280 --> 00:19:42,840
+there's just so many potential startup
+
+538
+00:19:42,840 --> 00:19:45,000
+ideas to be built like all that ones
+
+539
+00:19:45,000 --> 00:19:46,679
+yeah there there absolutely hasn't in we
+
+540
+00:19:46,679 --> 00:19:48,360
+we definitely saw this in the last batch
+
+541
+00:19:48,360 --> 00:19:51,440
+with all the pivoting companies oh yes
+
+542
+00:19:51,440 --> 00:19:53,120
+people don't always realize this but
+
+543
+00:19:53,120 --> 00:19:54,840
+like many of the companies get into YC
+
+544
+00:19:54,840 --> 00:19:56,400
+within a month after we fund them
+
+545
+00:19:56,400 --> 00:19:57,799
+they're looking for a new idea cuz the
+
+546
+00:19:57,799 --> 00:19:58,760
+old thing didn't didn't work or they
+
+547
+00:19:58,760 --> 00:20:00,880
+lost interest in it or something and
+
+548
+00:20:00,880 --> 00:20:02,280
+it's normally like not actually that
+
+549
+00:20:02,280 --> 00:20:03,840
+easy to find a great startup idea for a
+
+550
+00:20:03,840 --> 00:20:05,760
+team to work on but man was it easy last
+
+551
+00:20:05,760 --> 00:20:07,640
+summer God it was just just like great
+
+552
+00:20:07,640 --> 00:20:09,400
+startup ideas just lying on the ground
+
+553
+00:20:09,400 --> 00:20:11,480
+you'd like trip over them yeah that was
+
+554
+00:20:11,480 --> 00:20:12,840
+a fast I think you actually had a tweet
+
+555
+00:20:12,840 --> 00:20:15,039
+about it that was one pretty uh viral
+
+556
+00:20:15,039 --> 00:20:18,520
+that talked about this is the batch the
+
+557
+00:20:18,520 --> 00:20:20,320
+batch ever in your whole career working
+
+558
+00:20:20,320 --> 00:20:22,760
+at YC where Founders got to good ideas
+
+559
+00:20:22,760 --> 00:20:25,120
+the fastest ever and hard has been here
+
+560
+00:20:25,120 --> 00:20:27,559
+even even longer yeah know it definitely
+
+561
+00:20:27,559 --> 00:20:28,880
+feels unique I've never had so many
+
+562
+00:20:28,880 --> 00:20:31,679
+successful pivots yeah and Gary to your
+
+563
+00:20:31,679 --> 00:20:34,039
+point about the chat gbt rapper I think
+
+564
+00:20:34,039 --> 00:20:36,200
+back like I feel like that Meme really
+
+565
+00:20:36,200 --> 00:20:38,440
+came out like just about a year ago yeah
+
+566
+00:20:38,440 --> 00:20:40,720
+let's talk about GPT rappers yeah like
+
+567
+00:20:40,720 --> 00:20:42,799
+like I feel like the first sort of group
+
+568
+00:20:42,799 --> 00:20:44,720
+of ideas I saw in the batch were all
+
+569
+00:20:44,720 --> 00:20:47,120
+generative AI ideas built on Chop top of
+
+570
+00:20:47,120 --> 00:20:49,240
+chat gbt so was stuff like hey like
+
+571
+00:20:49,240 --> 00:20:51,640
+automate your marketing copy or automate
+
+572
+00:20:51,640 --> 00:20:54,000
+like your creative content or something
+
+573
+00:20:54,000 --> 00:20:56,360
+like that and that term got thrown out
+
+574
+00:20:56,360 --> 00:20:57,240
+oh these things are all just like
+
+575
+00:20:57,240 --> 00:21:00,559
+rappers on top of chat GPT and um open
+
+576
+00:21:00,559 --> 00:21:02,600
+AI is going to like take all of like
+
+577
+00:21:02,600 --> 00:21:03,640
+it's just going to build all of these
+
+578
+00:21:03,640 --> 00:21:04,720
+things and they were going to release
+
+579
+00:21:04,720 --> 00:21:06,159
+their App Store and like it's just going
+
+580
+00:21:06,159 --> 00:21:07,320
+to take all the value and these things
+
+581
+00:21:07,320 --> 00:21:09,679
+will die of the mem all of all of SAS
+
+582
+00:21:09,679 --> 00:21:12,039
+software is just my sequel rappers
+
+583
+00:21:12,039 --> 00:21:14,960
+exactly I think this is a great analogy
+
+584
+00:21:14,960 --> 00:21:17,039
+you can think about any SAS product as
+
+585
+00:21:17,039 --> 00:21:19,480
+basically a database rapper like you
+
+586
+00:21:19,480 --> 00:21:21,679
+could imagine like negging any SAS
+
+587
+00:21:21,679 --> 00:21:23,240
+product CU like the first version of a
+
+588
+00:21:23,240 --> 00:21:25,240
+sass prod it's basically just a crud app
+
+589
+00:21:25,240 --> 00:21:28,240
+and just like you took like my SQL then
+
+590
+00:21:28,240 --> 00:21:30,120
+you like built like a website on top of
+
+591
+00:21:30,120 --> 00:21:32,520
+it and I think people are going to look
+
+592
+00:21:32,520 --> 00:21:35,600
+back on this term GPT GPT rapper like
+
+593
+00:21:35,600 --> 00:21:37,840
+similarly how we think of like how we
+
+594
+00:21:37,840 --> 00:21:39,200
+would look at the term database rapper
+
+595
+00:21:39,200 --> 00:21:41,080
+which just seems like silly I mean this
+
+596
+00:21:41,080 --> 00:21:42,600
+is why I think the chat interface is
+
+597
+00:21:42,600 --> 00:21:44,159
+wrong like I actually think there is
+
+598
+00:21:44,159 --> 00:21:47,720
+value acur to really great ux like good
+
+599
+00:21:47,720 --> 00:21:51,400
+copy good um you know interaction design
+
+600
+00:21:51,400 --> 00:21:54,320
+information hierarchy uh you know being
+
+601
+00:21:54,320 --> 00:21:56,240
+able to approach a product and say like
+
+602
+00:21:56,240 --> 00:21:58,159
+this is the job to be done and for for
+
+603
+00:21:58,159 --> 00:22:00,559
+users to come in just sort of naturally
+
+604
+00:22:00,559 --> 00:22:02,640
+understand what to do like there is a
+
+605
+00:22:02,640 --> 00:22:05,480
+craft to building software that is
+
+606
+00:22:05,480 --> 00:22:07,600
+timeless and that sort of transcends
+
+607
+00:22:07,600 --> 00:22:08,840
+whether or not you're using a large
+
+608
+00:22:08,840 --> 00:22:12,559
+language model and so you know that that
+
+609
+00:22:12,559 --> 00:22:15,279
+I think is what I mean by you know these
+
+610
+00:22:15,279 --> 00:22:17,279
+things are not you know SAS software is
+
+611
+00:22:17,279 --> 00:22:20,760
+not uh a MySQL rapper well here'd be a
+
+612
+00:22:20,760 --> 00:22:22,960
+question I'd be interested in in in
+
+613
+00:22:22,960 --> 00:22:25,240
+everyone's thoughts on suppose you're a
+
+614
+00:22:25,240 --> 00:22:27,799
+new founder and you really want to build
+
+615
+00:22:27,799 --> 00:22:28,559
+a
+
+616
+00:22:28,559 --> 00:22:30,440
+company and you want to do something on
+
+617
+00:22:30,440 --> 00:22:31,600
+top of
+
+618
+00:22:31,600 --> 00:22:34,559
+LMS how would you differentiate between
+
+619
+00:22:34,559 --> 00:22:37,240
+an idea that could be a great foundation
+
+620
+00:22:37,240 --> 00:22:39,400
+for a billion dollar company and an idea
+
+621
+00:22:39,400 --> 00:22:42,400
+that is likely to get run over by gbt 5
+
+622
+00:22:42,400 --> 00:22:44,760
+and is probably like not a good starting
+
+623
+00:22:44,760 --> 00:22:47,960
+point I think if a Founder is working on
+
+624
+00:22:47,960 --> 00:22:51,240
+something too General and not solving a
+
+625
+00:22:51,240 --> 00:22:52,960
+specific need for a user they can
+
+626
+00:22:52,960 --> 00:22:55,640
+actually go talk to another use case so
+
+627
+00:22:55,640 --> 00:22:57,559
+I I worry about the ones that are too
+
+628
+00:22:57,559 --> 00:23:01,240
+generic generic and building going
+
+629
+00:23:01,240 --> 00:23:03,919
+after some kind of
+
+630
+00:23:03,919 --> 00:23:06,200
+abstract it will solve all the things
+
+631
+00:23:06,200 --> 00:23:08,559
+yeah if it's like hey like throw your
+
+632
+00:23:08,559 --> 00:23:10,240
+data in here and we'll do like
+
+633
+00:23:10,240 --> 00:23:12,600
+automations on top of it like for
+
+634
+00:23:12,600 --> 00:23:15,039
+everything that's probably hard to
+
+635
+00:23:15,039 --> 00:23:17,200
+compete with whatever one of the
+
+636
+00:23:17,200 --> 00:23:19,480
+foundation models might offer but if
+
+637
+00:23:19,480 --> 00:23:23,480
+it's like hey we are give us like your
+
+638
+00:23:23,480 --> 00:23:28,080
+sales log data and will like um spit
+
+639
+00:23:28,080 --> 00:23:30,480
+back like suggested next actions like
+
+640
+00:23:30,480 --> 00:23:32,440
+you can like for sales people to make
+
+641
+00:23:32,440 --> 00:23:33,760
+them better at sales that's probably
+
+642
+00:23:33,760 --> 00:23:35,799
+going to work better or give us all your
+
+643
+00:23:35,799 --> 00:23:37,840
+compliance checklist to pass Hippa
+
+644
+00:23:37,840 --> 00:23:39,559
+compliance and process that it's like
+
+645
+00:23:39,559 --> 00:23:41,120
+that's very specific and lots of
+
+646
+00:23:41,120 --> 00:23:44,120
+business logic or give us all of your
+
+647
+00:23:44,120 --> 00:23:45,760
+data
+
+648
+00:23:45,760 --> 00:23:48,400
+for processing government forms right
+
+649
+00:23:48,400 --> 00:23:50,799
+yeah so a lot of custom business logic
+
+650
+00:23:50,799 --> 00:23:53,240
+so the same thing with the SAS era a lot
+
+651
+00:23:53,240 --> 00:23:55,880
+of the applications and how you build
+
+652
+00:23:55,880 --> 00:23:57,360
+applications in there there's always the
+
+653
+00:23:57,360 --> 00:23:59,799
+separation business logic and they crow
+
+654
+00:23:59,799 --> 00:24:02,080
+in a lot of architectures for these app
+
+655
+00:24:02,080 --> 00:24:04,080
+and a lot of the value of the company is
+
+656
+00:24:04,080 --> 00:24:06,720
+accured on that business logic that is
+
+657
+00:24:06,720 --> 00:24:09,120
+so custom per company and there's a
+
+658
+00:24:09,120 --> 00:24:10,880
+whole pattern of uh programming patterns
+
+659
+00:24:10,880 --> 00:24:13,840
+on how people separate those yeah gu as
+
+660
+00:24:13,840 --> 00:24:15,520
+this all goes multimodal this is going
+
+661
+00:24:15,520 --> 00:24:17,400
+to get really interesting so early days
+
+662
+00:24:17,400 --> 00:24:19,600
+but yeah we've seen companies work on
+
+663
+00:24:19,600 --> 00:24:22,320
+voice AI apps to be like a sales rep and
+
+664
+00:24:22,320 --> 00:24:25,000
+I think um it's an interesting example
+
+665
+00:24:25,000 --> 00:24:26,399
+of the kinds of ideas that might be
+
+666
+00:24:26,399 --> 00:24:28,399
+possible now with AI is where you take
+
+667
+00:24:28,399 --> 00:24:31,520
+something like a Salesforce and you try
+
+668
+00:24:31,520 --> 00:24:33,799
+and reimagine like what would Salesforce
+
+669
+00:24:33,799 --> 00:24:36,120
+do if it were started today with all the
+
+670
+00:24:36,120 --> 00:24:38,320
+power of AI what it almost certainly do
+
+671
+00:24:38,320 --> 00:24:41,039
+more than just be like a CRM right like
+
+672
+00:24:41,039 --> 00:24:43,679
+it would make like it would find who
+
+673
+00:24:43,679 --> 00:24:45,760
+your leads might be like maybe now it
+
+674
+00:24:45,760 --> 00:24:48,520
+can make the calls for you it could like
+
+675
+00:24:48,520 --> 00:24:50,880
+set them up like maybe it goes all the
+
+676
+00:24:50,880 --> 00:24:53,760
+way to start like implementing like the
+
+677
+00:24:53,760 --> 00:24:55,159
+first version of the product for them
+
+678
+00:24:55,159 --> 00:24:57,320
+like I think it's just like the scope of
+
+679
+00:24:57,320 --> 00:24:59,399
+software you can build with AI now is so
+
+680
+00:24:59,399 --> 00:25:01,279
+big I think that's another good way to
+
+681
+00:25:01,279 --> 00:25:03,039
+find ideas like look at software today
+
+682
+00:25:03,039 --> 00:25:06,080
+and reimagine it with the power of AI
+
+683
+00:25:06,080 --> 00:25:07,399
+today which you funded a number of
+
+684
+00:25:07,399 --> 00:25:10,960
+companies that effectively are AI voice
+
+685
+00:25:10,960 --> 00:25:12,960
+agents for small businesses because they
+
+686
+00:25:12,960 --> 00:25:14,480
+receive I don't know if you're like a
+
+687
+00:25:14,480 --> 00:25:18,200
+flower shop or a AC repair man in the
+
+688
+00:25:18,200 --> 00:25:19,880
+middle of U the US there's a lot of
+
+689
+00:25:19,880 --> 00:25:22,080
+calls for you to schedule and you don't
+
+690
+00:25:22,080 --> 00:25:24,200
+have a lot of stuff automated and
+
+691
+00:25:24,200 --> 00:25:25,679
+there's these YC companies that are
+
+692
+00:25:25,679 --> 00:25:28,039
+using that building these AI voice
+
+693
+00:25:28,039 --> 00:25:30,120
+agents to basically be the
+
+694
+00:25:30,120 --> 00:25:32,840
+receptionist I know one of our partners
+
+695
+00:25:32,840 --> 00:25:34,840
+Paul buight is quite worried about this
+
+696
+00:25:34,840 --> 00:25:35,919
+actually he's worried about there's
+
+697
+00:25:35,919 --> 00:25:37,880
+going to be a world of just s like all
+
+698
+00:25:37,880 --> 00:25:39,880
+these AI agents that are out trying to
+
+699
+00:25:39,880 --> 00:25:42,679
+do malicious things and that we're going
+
+700
+00:25:42,679 --> 00:25:45,320
+to need like our own like good defensive
+
+701
+00:25:45,320 --> 00:25:47,919
+AI agents out there making sure we don't
+
+702
+00:25:47,919 --> 00:25:50,039
+get scammed out of all of our money I
+
+703
+00:25:50,039 --> 00:25:52,080
+mean this is actually why I'm so uh an
+
+704
+00:25:52,080 --> 00:25:54,520
+advocate for open source AI because
+
+705
+00:25:54,520 --> 00:25:56,000
+these things are sort of real
+
+706
+00:25:56,000 --> 00:25:58,279
+considerations um you know can you
+
+707
+00:25:58,279 --> 00:26:01,120
+imagine there only being one hyperd
+
+708
+00:26:01,120 --> 00:26:03,960
+dominant AGI and it's totally close
+
+709
+00:26:03,960 --> 00:26:07,840
+Source it's owned by one company and uh
+
+710
+00:26:07,840 --> 00:26:09,520
+you know it's only available to the
+
+711
+00:26:09,520 --> 00:26:12,120
+highest bidder and uh you know imagine
+
+712
+00:26:12,120 --> 00:26:14,600
+you being uh you know someone who just
+
+713
+00:26:14,600 --> 00:26:17,080
+had to go to the doctor and uh on the
+
+714
+00:26:17,080 --> 00:26:19,320
+other end of it is uh some health
+
+715
+00:26:19,320 --> 00:26:21,720
+insurance company that uh you know
+
+716
+00:26:21,720 --> 00:26:23,799
+bought the bought access and blocked it
+
+717
+00:26:23,799 --> 00:26:25,760
+out from everyone else and you know you
+
+718
+00:26:25,760 --> 00:26:27,240
+getting on the phone you're not able to
+
+719
+00:26:27,240 --> 00:26:29,720
+sort of navigate or go against the sort
+
+720
+00:26:29,720 --> 00:26:32,080
+of you know impenetrable AGI that is
+
+721
+00:26:32,080 --> 00:26:34,360
+able to sort of get around anything that
+
+722
+00:26:34,360 --> 00:26:36,360
+you know your side might throw at it
+
+723
+00:26:36,360 --> 00:26:38,240
+like we actually want you know some form
+
+724
+00:26:38,240 --> 00:26:40,880
+of actually Equity at the AI level like
+
+725
+00:26:40,880 --> 00:26:43,799
+we actually want uh you know not merely
+
+726
+00:26:43,799 --> 00:26:46,159
+the biggest companies to own the most
+
+727
+00:26:46,159 --> 00:26:48,559
+capable AIS we want all consumers to be
+
+728
+00:26:48,559 --> 00:26:50,919
+able to have from the bottom up uh the
+
+729
+00:26:50,919 --> 00:26:53,799
+same access to that same technology and
+
+730
+00:26:53,799 --> 00:26:56,880
+that's uh you know the best insurance
+
+731
+00:26:56,880 --> 00:26:58,399
+against tyranny
+
+732
+00:26:58,399 --> 00:27:00,520
+certain that's actually what a lot of uh
+
+733
+00:27:00,520 --> 00:27:03,000
+also not just Founders but smartest
+
+734
+00:27:03,000 --> 00:27:04,679
+researchers who are really at The
+
+735
+00:27:04,679 --> 00:27:07,440
+Cutting Edge is I went to near IPS this
+
+736
+00:27:07,440 --> 00:27:10,080
+past December which was incredible to
+
+737
+00:27:10,080 --> 00:27:12,080
+see the energy in there the conference
+
+738
+00:27:12,080 --> 00:27:14,399
+has grown so much I think it like over
+
+739
+00:27:14,399 --> 00:27:17,440
+10,000 attendees there were 3,000 papers
+
+740
+00:27:17,440 --> 00:27:20,200
+more than 3,000 papers accepted and I
+
+741
+00:27:20,200 --> 00:27:22,880
+think um back in 2017 there was only
+
+742
+00:27:22,880 --> 00:27:26,240
+around 600 papers when I went back in
+
+743
+00:27:26,240 --> 00:27:29,200
+2010 it was was just in a ski lodge and
+
+744
+00:27:29,200 --> 00:27:32,840
+maybe like a 100 papers it's crazy the
+
+745
+00:27:32,840 --> 00:27:35,279
+kind of exponential growth and one of
+
+746
+00:27:35,279 --> 00:27:36,960
+the big topics of Interest was a lot
+
+747
+00:27:36,960 --> 00:27:39,200
+around AI ethics and Regulation and how
+
+748
+00:27:39,200 --> 00:27:42,440
+do we measure that so that that was
+
+749
+00:27:42,440 --> 00:27:44,200
+interesting um but the thing that's
+
+750
+00:27:44,200 --> 00:27:45,960
+different about typically that was
+
+751
+00:27:45,960 --> 00:27:47,200
+interesting in this conference is the
+
+752
+00:27:47,200 --> 00:27:49,080
+amount of interest from researchers
+
+753
+00:27:49,080 --> 00:27:51,760
+wanting to start companies too one
+
+754
+00:27:51,760 --> 00:27:54,679
+interesting data point is um a lot of
+
+755
+00:27:54,679 --> 00:27:57,760
+this era with GPT came about from from
+
+756
+00:27:57,760 --> 00:28:00,919
+One Foundation paper is all attention
+
+757
+00:28:00,919 --> 00:28:03,080
+you can need it was this paper that got
+
+758
+00:28:03,080 --> 00:28:06,200
+released got launched in a New York IPS
+
+759
+00:28:06,200 --> 00:28:10,080
+back in 2017 it was a team at Google who
+
+760
+00:28:10,080 --> 00:28:11,760
+was trying to figure out how to make a
+
+761
+00:28:11,760 --> 00:28:14,120
+machine translation between
+
+762
+00:28:14,120 --> 00:28:17,480
+languages more cheap because the English
+
+763
+00:28:17,480 --> 00:28:18,960
+translation to any language was actually
+
+764
+00:28:18,960 --> 00:28:21,080
+pretty good but if you wanted to do I
+
+765
+00:28:21,080 --> 00:28:22,720
+don't know German to Japanese there was
+
+766
+00:28:22,720 --> 00:28:25,200
+not enough data so they figur out this
+
+767
+00:28:25,200 --> 00:28:27,480
+way to compress data which became the
+
+768
+00:28:27,480 --> 00:28:29,799
+Transformer models for GPT and it was
+
+769
+00:28:29,799 --> 00:28:31,440
+like groundbreaking and this is the
+
+770
+00:28:31,440 --> 00:28:34,279
+foundation for llms that paper came out
+
+771
+00:28:34,279 --> 00:28:35,440
+in
+
+772
+00:28:35,440 --> 00:28:37,799
+2017 and the fun fact I was just looking
+
+773
+00:28:37,799 --> 00:28:40,440
+this up out of all those author eight
+
+774
+00:28:40,440 --> 00:28:43,240
+authors seven of them start at different
+
+775
+00:28:43,240 --> 00:28:46,480
+companies and all of the companies in
+
+776
+00:28:46,480 --> 00:28:49,519
+total their rate their worth valuation
+
+777
+00:28:49,519 --> 00:28:50,799
+more than six
+
+778
+00:28:50,799 --> 00:28:53,799
+billion and now people are seeing oh
+
+779
+00:28:53,799 --> 00:28:56,320
+these like industry Pioneers did this
+
+780
+00:28:56,320 --> 00:28:58,159
+and it's creating this new crop of I
+
+781
+00:28:58,159 --> 00:28:59,679
+think Founders that I don't think would
+
+782
+00:28:59,679 --> 00:29:01,039
+have started because I talked to a lot
+
+783
+00:29:01,039 --> 00:29:03,240
+of AI researchers and I don't think they
+
+784
+00:29:03,240 --> 00:29:05,039
+wanted to be Founders and I got a l this
+
+785
+00:29:05,039 --> 00:29:06,960
+question how can I turn my paper into a
+
+786
+00:29:06,960 --> 00:29:09,080
+company which I think is cool because
+
+787
+00:29:09,080 --> 00:29:10,960
+this is like going back to the root of
+
+788
+00:29:10,960 --> 00:29:14,679
+um why I F funding hardcore technical
+
+789
+00:29:14,679 --> 00:29:16,760
+Founders and I think it's cool to see
+
+790
+00:29:16,760 --> 00:29:18,240
+that energy there so when we went and
+
+791
+00:29:18,240 --> 00:29:22,080
+host our event we uh I didn't plan and
+
+792
+00:29:22,080 --> 00:29:24,880
+it was like 3x over subscribed nice
+
+793
+00:29:24,880 --> 00:29:27,799
+standing room only huh yeah yeah it's
+
+794
+00:29:27,799 --> 00:29:29,519
+that sounds like really the new Homebrew
+
+795
+00:29:29,519 --> 00:29:32,799
+Computer Club so NPS in December yeah we
+
+796
+00:29:32,799 --> 00:29:34,960
+got to mark it on the calendar we'll
+
+797
+00:29:34,960 --> 00:29:36,720
+come back yep Diana I love your point
+
+798
+00:29:36,720 --> 00:29:38,440
+about how this is sort of like returning
+
+799
+00:29:38,440 --> 00:29:40,480
+YC to its roots it definitely felt that
+
+800
+00:29:40,480 --> 00:29:45,519
+way last summer because when YC got
+
+801
+00:29:45,519 --> 00:29:48,200
+started the internet was really new and
+
+802
+00:29:48,200 --> 00:29:49,480
+the people who were building stuff on
+
+803
+00:29:49,480 --> 00:29:51,039
+the internet were mostly technologist
+
+804
+00:29:51,039 --> 00:29:52,080
+because actually like pretty hard to
+
+805
+00:29:52,080 --> 00:29:53,559
+build websites back then and pretty hard
+
+806
+00:29:53,559 --> 00:29:57,320
+to build like good software and like as
+
+807
+00:29:57,320 --> 00:29:58,559
+building software and building websites
+
+808
+00:29:58,559 --> 00:30:00,480
+got commoditized a lot more people came
+
+809
+00:30:00,480 --> 00:30:01,640
+into the
+
+810
+00:30:01,640 --> 00:30:04,200
+space and this is a cool reversion back
+
+811
+00:30:04,200 --> 00:30:05,840
+to the like Origins where like the
+
+812
+00:30:05,840 --> 00:30:07,080
+people who are building the most
+
+813
+00:30:07,080 --> 00:30:08,480
+interesting stuff are like mostly really
+
+814
+00:30:08,480 --> 00:30:11,279
+hardcore like researchers and
+
+815
+00:30:11,279 --> 00:30:13,519
+technologists because there's actually
+
+816
+00:30:13,519 --> 00:30:15,519
+real new technology being invented it's
+
+817
+00:30:15,519 --> 00:30:17,640
+not just like innovating on business
+
+818
+00:30:17,640 --> 00:30:20,440
+models with like commoditized technology
+
+819
+00:30:20,440 --> 00:30:21,840
+and again just like every great
+
+820
+00:30:21,840 --> 00:30:24,200
+technology it's being dismissed right so
+
+821
+00:30:24,200 --> 00:30:26,360
+going back to like the chat gbt rapper
+
+822
+00:30:26,360 --> 00:30:28,840
+meme I actually think that was great for
+
+823
+00:30:28,840 --> 00:30:31,559
+YC because it meant we only got the
+
+824
+00:30:31,559 --> 00:30:34,120
+people who are like tune who could tune
+
+825
+00:30:34,120 --> 00:30:35,559
+that out and we just like hey like
+
+826
+00:30:35,559 --> 00:30:36,640
+either I'm just so interested in this
+
+827
+00:30:36,640 --> 00:30:38,159
+technology I don't care like what the
+
+828
+00:30:38,159 --> 00:30:39,600
+memes are or I'm just too busy building
+
+829
+00:30:39,600 --> 00:30:41,200
+it to pay attention to the meme on
+
+830
+00:30:41,200 --> 00:30:43,720
+Twitter which is also great but like I
+
+831
+00:30:43,720 --> 00:30:45,159
+feel like this has always been the case
+
+832
+00:30:45,159 --> 00:30:47,399
+right like Homebrew Computer Club like
+
+833
+00:30:47,399 --> 00:30:50,200
+PCS are like dismissed as like toys like
+
+834
+00:30:50,200 --> 00:30:52,559
+the internet is dismissed as a toy like
+
+835
+00:30:52,559 --> 00:30:54,279
+all all of these things so feels like
+
+836
+00:30:54,279 --> 00:30:56,880
+that moment again yeah there is a a
+
+837
+00:30:56,880 --> 00:30:58,480
+class
+
+838
+00:30:58,480 --> 00:31:00,679
+essay that I love that I saw off Hacker
+
+839
+00:31:00,679 --> 00:31:02,000
+News do you guys remember this it's
+
+840
+00:31:02,000 --> 00:31:03,600
+Geeks mops and
+
+841
+00:31:03,600 --> 00:31:07,519
+sociopaths in a subculture Evolution and
+
+842
+00:31:07,519 --> 00:31:09,279
+you know I think that that actually is
+
+843
+00:31:09,279 --> 00:31:10,799
+the one thing that's quite durable and
+
+844
+00:31:10,799 --> 00:31:12,600
+like keeps returning right it's always
+
+845
+00:31:12,600 --> 00:31:14,760
+the Geeks Who are going to be into the
+
+846
+00:31:14,760 --> 00:31:16,200
+tech no matter what they're on The
+
+847
+00:31:16,200 --> 00:31:18,760
+Cutting Edge you know uh I always think
+
+848
+00:31:18,760 --> 00:31:22,039
+of Steve wnc talking about like you know
+
+849
+00:31:22,039 --> 00:31:24,440
+we started Apple computer with no idea
+
+850
+00:31:24,440 --> 00:31:26,399
+that it would ever be a company like we
+
+851
+00:31:26,399 --> 00:31:28,159
+just wanted computers for ourselves and
+
+852
+00:31:28,159 --> 00:31:30,880
+our friends and so you know at some
+
+853
+00:31:30,880 --> 00:31:34,240
+point the you know sociopaths come along
+
+854
+00:31:34,240 --> 00:31:37,639
+and they start sort of uh monetizing the
+
+855
+00:31:37,639 --> 00:31:39,919
+people who you know come to the scene
+
+856
+00:31:39,919 --> 00:31:42,760
+and then the cycle returns and repeats
+
+857
+00:31:42,760 --> 00:31:44,600
+so that's why I like being at the
+
+858
+00:31:44,600 --> 00:31:47,240
+beginning of a new cycle and clearly AI
+
+859
+00:31:47,240 --> 00:31:50,360
+is exactly that so don't don't count it
+
+860
+00:31:50,360 --> 00:31:52,639
+out don't write it off it's one of the
+
+861
+00:31:52,639 --> 00:31:54,279
+most interesting things that are is
+
+862
+00:31:54,279 --> 00:31:56,320
+happening out there um but you know
+
+863
+00:31:56,320 --> 00:31:58,039
+there are clearly things to be careful
+
+864
+00:31:58,039 --> 00:32:01,080
+of like don't be uh attracted to the new
+
+865
+00:32:01,080 --> 00:32:04,159
+shiny thing uh instead look for the muck
+
+866
+00:32:04,159 --> 00:32:06,720
+because where there's muuk there's brass
+
+867
+00:32:06,720 --> 00:32:08,840
+so that might be a great place to call
+
+868
+00:32:08,840 --> 00:32:11,440
+it for the very first episode of the
+
+869
+00:32:11,440 --> 00:32:14,640
+light cone we'll see you next
+
+870
+00:32:14,640 --> 00:32:25,559
+[Music]
+
+871
+00:32:25,559 --> 00:32:28,559
+time

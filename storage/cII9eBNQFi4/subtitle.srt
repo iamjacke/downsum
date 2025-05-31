@@ -1,0 +1,711 @@
+1
+00:00:00,320 --> 00:00:03,280
+I heard my boss on Zoom ask, "Wait, who
+
+2
+00:00:03,280 --> 00:00:06,640
+was that?" My heart dropped. In that
+
+3
+00:00:06,640 --> 00:00:08,720
+instant, I realized that I left my mic
+
+4
+00:00:08,720 --> 00:00:10,880
+unmuted on job A's meeting while I was
+
+5
+00:00:10,880 --> 00:00:14,160
+on a call with job B. Busted. After
+
+6
+00:00:14,160 --> 00:00:16,160
+months of successfully juggling two
+
+7
+00:00:16,160 --> 00:00:18,480
+remote jobs, one forgotten mute button
+
+8
+00:00:18,480 --> 00:00:21,199
+blew my cover. This is the embarrassing
+
+9
+00:00:21,199 --> 00:00:23,039
+story of how I got caught working two
+
+10
+00:00:23,039 --> 00:00:25,279
+jobs at once and how I recovered from
+
+11
+00:00:25,279 --> 00:00:28,000
+it. Yes, I was working two full-time
+
+12
+00:00:28,000 --> 00:00:30,320
+remote jobs simultaneously. It's
+
+13
+00:00:30,320 --> 00:00:32,480
+honestly more common than you'd think.
+
+14
+00:00:32,480 --> 00:00:34,239
+During the pandemic, a whole
+
+15
+00:00:34,239 --> 00:00:36,719
+overemployment movement emerged. People
+
+16
+00:00:36,719 --> 00:00:38,480
+have begun doing this to stop living
+
+17
+00:00:38,480 --> 00:00:40,239
+paycheck to paycheck and to achieve
+
+18
+00:00:40,239 --> 00:00:43,120
+financial freedom. I was one of them.
+
+19
+00:00:43,120 --> 00:00:45,280
+With bills rising and my single salary
+
+20
+00:00:45,280 --> 00:00:47,280
+stretched thin, taking on a second
+
+21
+00:00:47,280 --> 00:00:49,840
+salary secretly seemed like the only way
+
+22
+00:00:49,840 --> 00:00:52,800
+to go ahead. And while it's not legal in
+
+23
+00:00:52,800 --> 00:00:54,879
+the US, at least most companies would
+
+24
+00:00:54,879 --> 00:00:56,960
+fire you if they found out. I knew the
+
+25
+00:00:56,960 --> 00:00:58,960
+risks and for a while the double life
+
+26
+00:00:58,960 --> 00:01:00,879
+worked out perfectly and my bank account
+
+27
+00:01:00,879 --> 00:01:03,479
+was thriving. But here's how it all went
+
+28
+00:01:03,479 --> 00:01:07,119
+wrong. The double life. For 6 months, I
+
+29
+00:01:07,119 --> 00:01:09,520
+managed two jobs smoothly. I was a
+
+30
+00:01:09,520 --> 00:01:11,600
+software engineer at one company, job A,
+
+31
+00:01:11,600 --> 00:01:14,400
+and a project manager at another, job B.
+
+32
+00:01:14,400 --> 00:01:16,560
+I kept rigid separation between both
+
+33
+00:01:16,560 --> 00:01:18,479
+jobs. separate laptops, separate
+
+34
+00:01:18,479 --> 00:01:20,960
+browsers, literally separate everything.
+
+35
+00:01:20,960 --> 00:01:22,799
+Mornings was taking care of job A
+
+36
+00:01:22,799 --> 00:01:25,119
+standups and afternoons, job B's clients
+
+37
+00:01:25,119 --> 00:01:27,200
+would call. I was careful to avoid
+
+38
+00:01:27,200 --> 00:01:28,799
+conflicts. I mean, I blocked off my
+
+39
+00:01:28,799 --> 00:01:30,560
+calendar so meetings wouldn't overlap. I
+
+40
+00:01:30,560 --> 00:01:32,159
+pushed to talk on Zoom so I wouldn't
+
+41
+00:01:32,159 --> 00:01:34,000
+accidentally broadcast one job's audio
+
+42
+00:01:34,000 --> 00:01:36,479
+to the other. Life was hectic but
+
+43
+00:01:36,479 --> 00:01:38,400
+exciting. I mean, come on, double pay
+
+44
+00:01:38,400 --> 00:01:41,600
+will do that for you. But the slip up.
+
+45
+00:01:41,600 --> 00:01:43,280
+One morning, I had a Zoom meeting with
+
+46
+00:01:43,280 --> 00:01:45,520
+job A and an overlapping urgent call
+
+47
+00:01:45,520 --> 00:01:47,680
+with job B. Now, normally I'd
+
+48
+00:01:47,680 --> 00:01:49,520
+reschedule, but I thought I could handle
+
+49
+00:01:49,520 --> 00:01:52,240
+both at once. Mistake number one. I
+
+50
+00:01:52,240 --> 00:01:54,159
+joined job B's call on my phone while
+
+51
+00:01:54,159 --> 00:01:55,920
+keeping job A's Zoom running on my
+
+52
+00:01:55,920 --> 00:01:59,040
+laptop with my mic supposedly muted. A
+
+53
+00:01:59,040 --> 00:02:01,040
+few minutes in, as I listened to job A's
+
+54
+00:02:01,040 --> 00:02:03,200
+meeting, my job B manager's voice came
+
+55
+00:02:03,200 --> 00:02:05,920
+through my phone loud and clear. To my
+
+56
+00:02:05,920 --> 00:02:08,879
+horror, I saw my job A teammates react.
+
+57
+00:02:08,879 --> 00:02:11,280
+They could hear him. My boss on Zoom
+
+58
+00:02:11,280 --> 00:02:12,480
+said, "Is there's someone else on a
+
+59
+00:02:12,480 --> 00:02:14,800
+call?" I'd forgotten to actually mute
+
+60
+00:02:14,800 --> 00:02:17,120
+myself. So, panic set in. I quickly
+
+61
+00:02:17,120 --> 00:02:19,280
+muted, but it was too late. I
+
+62
+00:02:19,280 --> 00:02:21,120
+essentially broadcasted another work
+
+63
+00:02:21,120 --> 00:02:23,920
+call into our team meeting. My cover was
+
+64
+00:02:23,920 --> 00:02:26,720
+blown in front of all of my colleagues.
+
+65
+00:02:26,720 --> 00:02:29,280
+The fallout. After the meeting, my job
+
+66
+00:02:29,280 --> 00:02:31,680
+manager immediately messaged me, "Can we
+
+67
+00:02:31,680 --> 00:02:34,000
+talk?" The conversation was direct. He
+
+68
+00:02:34,000 --> 00:02:35,760
+asked if I was working a second job, and
+
+69
+00:02:35,760 --> 00:02:37,440
+I owned up since there was no denying
+
+70
+00:02:37,440 --> 00:02:39,920
+it. He wasn't too happy. HR got involved
+
+71
+00:02:39,920 --> 00:02:41,840
+and I was asked to formally disclose the
+
+72
+00:02:41,840 --> 00:02:44,080
+other job. Knowing termination was
+
+73
+00:02:44,080 --> 00:02:46,000
+likely, I simply resigned from job A
+
+74
+00:02:46,000 --> 00:02:48,160
+before they could fire me. Losing that
+
+75
+00:02:48,160 --> 00:02:50,000
+job hurt, but I understood why it
+
+76
+00:02:50,000 --> 00:02:51,519
+happened. I mean, I'd broken their trust
+
+77
+00:02:51,519 --> 00:02:53,519
+and their company policy. But on the
+
+78
+00:02:53,519 --> 00:02:56,000
+bright side, job B never found out, so I
+
+79
+00:02:56,000 --> 00:02:58,239
+at least still had one income. That
+
+80
+00:02:58,239 --> 00:03:00,879
+evening, I felt utterly defeated and
+
+81
+00:03:00,879 --> 00:03:03,120
+admittedly embarrassed, but also oddly
+
+82
+00:03:03,120 --> 00:03:04,480
+relieved that I didn't have to keep up
+
+83
+00:03:04,480 --> 00:03:07,280
+the lie at job A anymore. lessons
+
+84
+00:03:07,280 --> 00:03:09,840
+learned and recovery. In the aftermath,
+
+85
+00:03:09,840 --> 00:03:11,519
+I was determined to learn from my
+
+86
+00:03:11,519 --> 00:03:14,480
+mistakes and try again, but smarter this
+
+87
+00:03:14,480 --> 00:03:16,560
+time. Here are the key lessons that I
+
+88
+00:03:16,560 --> 00:03:19,280
+took away. Never ever double book
+
+89
+00:03:19,280 --> 00:03:21,519
+meetings. Avoid overlapping calls at all
+
+90
+00:03:21,519 --> 00:03:23,760
+costs. I mean, if two meetings conflict,
+
+91
+00:03:23,760 --> 00:03:25,440
+just you got to find a way to reschedule
+
+92
+00:03:25,440 --> 00:03:27,680
+or skip one. No meeting is worth losing
+
+93
+00:03:27,680 --> 00:03:30,159
+your job over. Use tech to prevent
+
+94
+00:03:30,159 --> 00:03:32,319
+slip-ups. I now use a physical mute
+
+95
+00:03:32,319 --> 00:03:34,400
+button and always enable pushto talk.
+
+96
+00:03:34,400 --> 00:03:35,680
+This guarantees that I won't
+
+97
+00:03:35,680 --> 00:03:37,680
+accidentally transmit audio from one job
+
+98
+00:03:37,680 --> 00:03:39,680
+while on a call for the other.
+
+99
+00:03:39,680 --> 00:03:42,319
+Completely separate work setups. Each
+
+100
+00:03:42,319 --> 00:03:45,040
+job now has its own laptop and screen. I
+
+101
+00:03:45,040 --> 00:03:46,799
+even use color-coded accessories so that
+
+102
+00:03:46,799 --> 00:03:48,720
+I never mix up which job I'm dealing
+
+103
+00:03:48,720 --> 00:03:50,879
+with. This prevents mistakes like typing
+
+104
+00:03:50,879 --> 00:03:52,680
+in the wrong chat or sharing the wrong
+
+105
+00:03:52,680 --> 00:03:56,159
+screen. Stay ultra secret. Remember,
+
+106
+00:03:56,159 --> 00:03:59,360
+loose lips sink ships. And I don't tell
+
+107
+00:03:59,360 --> 00:04:02,000
+anyone. Not friends, not family,
+
+108
+00:04:02,000 --> 00:04:04,080
+especially not co-workers, but I have a
+
+109
+00:04:04,080 --> 00:04:05,680
+second job. I mean, the fewer people who
+
+110
+00:04:05,680 --> 00:04:08,080
+know, the safer your secret is. Armed
+
+111
+00:04:08,080 --> 00:04:10,000
+with these changes, I applied for a new
+
+112
+00:04:10,000 --> 00:04:11,840
+job C a couple of months later to get
+
+113
+00:04:11,840 --> 00:04:14,159
+back to double income. And I landed it.
+
+114
+00:04:14,159 --> 00:04:16,079
+And this time around, I've been juggling
+
+115
+00:04:16,079 --> 00:04:19,440
+job B and job C with zero close calls.
+
+116
+00:04:19,440 --> 00:04:21,199
+Getting caught once was pretty humbling,
+
+117
+00:04:21,199 --> 00:04:24,160
+but it taught me exactly what not to do.
+
+118
+00:04:24,160 --> 00:04:26,639
+I'm a much more careful and slightly
+
+119
+00:04:26,639 --> 00:04:28,800
+paranoid overemployed worker now, which
+
+120
+00:04:28,800 --> 00:04:30,759
+is exactly what's needed to make this
+
+121
+00:04:30,759 --> 00:04:32,720
+sustainable. If you're considering the
+
+122
+00:04:32,720 --> 00:04:34,880
+overemployment route or already doing
+
+123
+00:04:34,880 --> 00:04:36,960
+it, do yourself a favor and get the
+
+124
+00:04:36,960 --> 00:04:39,280
+right resources. The overemployment
+
+125
+00:04:39,280 --> 00:04:40,720
+master class link down in the
+
+126
+00:04:40,720 --> 00:04:42,560
+description is a step-by-step course on
+
+127
+00:04:42,560 --> 00:04:44,479
+how to land and manage multiple remote
+
+128
+00:04:44,479 --> 00:04:47,360
+jobs safely. It covers everything from
+
+129
+00:04:47,360 --> 00:04:49,600
+time management to tech setup so you
+
+130
+00:04:49,600 --> 00:04:52,160
+don't repeat my mistakes. Also, check
+
+131
+00:04:52,160 --> 00:04:54,080
+out the résé revamp service linked down
+
+132
+00:04:54,080 --> 00:04:55,759
+below if you need help crafting a resume
+
+133
+00:04:55,759 --> 00:04:57,759
+that can win you that second job. A
+
+134
+00:04:57,759 --> 00:05:00,000
+polished, tailored resume can make a big
+
+135
+00:05:00,000 --> 00:05:02,160
+difference in landing multiple offers.
+
+136
+00:05:02,160 --> 00:05:04,720
+And I can't emphasize enough how helpful
+
+137
+00:05:04,720 --> 00:05:07,199
+the overemployed Discord community is.
+
+138
+00:05:07,199 --> 00:05:08,720
+Join it through a link down below and
+
+139
+00:05:08,720 --> 00:05:10,080
+connect with thousands of others
+
+140
+00:05:10,080 --> 00:05:12,000
+balancing two jobs at once. You'll get
+
+141
+00:05:12,000 --> 00:05:13,919
+practical tips, moral support, and you
+
+142
+00:05:13,919 --> 00:05:15,120
+can learn from people who have been
+
+143
+00:05:15,120 --> 00:05:17,280
+doing this successfully. All these
+
+144
+00:05:17,280 --> 00:05:18,960
+resources are there to help you succeed
+
+145
+00:05:18,960 --> 00:05:20,800
+in working two jobs without getting
+
+146
+00:05:20,800 --> 00:05:22,960
+caught and basically to help you do it
+
+147
+00:05:22,960 --> 00:05:25,520
+smarter and safer than I did initially.
+
+148
+00:05:25,520 --> 00:05:27,759
+Now, getting caught working two jobs was
+
+149
+00:05:27,759 --> 00:05:29,919
+scary and embarrassing, but it wasn't
+
+150
+00:05:29,919 --> 00:05:32,160
+the end of my story. I bounced back and
+
+151
+00:05:32,160 --> 00:05:33,759
+if something similar happened to you,
+
+152
+00:05:33,759 --> 00:05:35,360
+don't worry, you can bounce back as
+
+153
+00:05:35,360 --> 00:05:37,360
+well. With the right precautions, it's
+
+154
+00:05:37,360 --> 00:05:39,039
+absolutely possible to double your
+
+155
+00:05:39,039 --> 00:05:41,280
+income and keep it under the radar. The
+
+156
+00:05:41,280 --> 00:05:43,120
+extra money and financial security have
+
+157
+00:05:43,120 --> 00:05:45,120
+been life-changing for me, and I've
+
+158
+00:05:45,120 --> 00:05:46,400
+learned how to do it in a way that
+
+159
+00:05:46,400 --> 00:05:48,639
+minimizes the risks. If you were able to
+
+160
+00:05:48,639 --> 00:05:50,000
+find my experience from this video
+
+161
+00:05:50,000 --> 00:05:51,440
+helpful, please be sure to like the
+
+162
+00:05:51,440 --> 00:05:52,800
+video and subscribe to the channel for
+
+163
+00:05:52,800 --> 00:05:54,160
+more honest stories and tips on
+
+164
+00:05:54,160 --> 00:05:55,840
+navigating overemployment and remote
+
+165
+00:05:55,840 --> 00:05:57,759
+work. I would love to hear your thoughts
+
+166
+00:05:57,759 --> 00:05:58,960
+and questions down in the comments
+
+167
+00:05:58,960 --> 00:06:01,520
+below. Also, have you tried working two
+
+168
+00:06:01,520 --> 00:06:03,440
+jobs or are you just thinking about it?
+
+169
+00:06:03,440 --> 00:06:05,360
+Let me know down below. And don't forget
+
+170
+00:06:05,360 --> 00:06:06,479
+to check out the links to the
+
+171
+00:06:06,479 --> 00:06:08,400
+masterclass resume service and Discord
+
+172
+00:06:08,400 --> 00:06:09,759
+community all down below in the
+
+173
+00:06:09,759 --> 00:06:11,039
+description to help you out on your
+
+174
+00:06:11,039 --> 00:06:12,960
+journey. Thanks for watching and
+
+175
+00:06:12,960 --> 00:06:14,560
+remember, you can have your
+
+176
+00:06:14,560 --> 00:06:17,120
+overemployment cake and eat it too. Just
+
+177
+00:06:17,120 --> 00:06:18,479
+remember to double check your mute
+
+178
+00:06:18,479 --> 00:06:21,360
+button.

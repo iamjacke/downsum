@@ -1,0 +1,618 @@
+0.0
+36412 we've all been there semantic
+versioning is kind of nonsense and I
+don't know why it is the standard but at
+the same time it's the best thing we
+have so it makes sense that we all use
+it we've been religious about following
+semantic versioning over an upload thing
+and we've actually gotten quite a bit of
+for it people are like wait you
+just started why are you on version
+s is a reason semantics and it's a weird
+reason but as great as semantic
+versioning is it also kind of sucks it
+makes no sense I just saw a new proposal
+that I'm actually pretty excited about
+this comes from our friend ant Fu he is
+a legend in The View Community that's
+been helping more with the general JS
+ecosystem tooling also the creator of
+aest he knows his packages really well
+just one of those people that has made
+and distributed so many different things
+at npm that if we disagree I'm probably
+wrong so I'm super excited to read
+through this with you the new concept of
+epoch semantic versioning and how it
+might hopefully May
+solve all of the weirdness that we deal
+with with semantic versions every day do
+you know what isn't weird today sponsor
+so let's hear from them really quick is
+your company trying to build a good
+mobile app do you have a bunch of web
+Engineers that wish they could
+contribute to mobile or do you have an
+old react native app that needs some
+love today's sponsor infinite red are
+the industry leading experts here to
+help they know react native better than
+pretty much anybody their clients
+include a bunch of huge companies many
+of which you're probably familiar with
+from Zoom to Dominoes yes dominoes if
+you're trying to build an AI app you
+couldn't be in in better hands these
+guys wrote the book for AI no literally
+one of the owners of infinite red Gant
+wrote the official O'Reilly learning
+tensor flow book these guys get it if
+you want to build a great experience for
+web and mobile and you want your team to
+be able to contribute to it you should
+at least reach out to infinite red
+they're down to do a chat they might end
+up being the ones who build your app or
+at the very least they'll help steer you
+in the right direction I know these guys
+well the CTO Jamon was one of my first
+community members and one of the biggest
+supporters when I first got started and
+they've been awesome to work with for my
+entire experience in space if I was
+shipping a mobile app they're the first
+people I would reach out to and I
+recommend you do the same huge shout out
+to infinite red for sponsoring check
+them out today at soy. l/ infinit Red if
+you've been following my work in open
+source you might have noticed that I
+have a tendency to stick with zero major
+versions like 0. x.x for instance as of
+right in this post the latest version of
+Uno CSS is
+0.653 if you're not familiar with Uno
+it's his client side Tailwind like thing
+that has support for tailin synex as
+well as a bunch of cool customization I
+know people who are obsessed with Uno
+it's like their favorite thing ever he
+also did slev which is 0.50 and unplug
+in view components which is 0.28 then
+there are even big projects like react
+native which is on 0.76 yes react native
+hasn't had their V1 yet as well as sharp
+which is the like main image processing
+in node on 0.33 Etc people often assume
+that a zero major version indicates that
+the software is not ready for prod yet
+however all of these projects mentioned
+here are quite stable and production
+ready and they're being used by millions
+of people why are we doing this why do
+we have so many things that aren't even
+on version one yet version numbers act
+as snapshots of our code base they help
+us communicate changes effectively so we
+could say something like this works in
+version 1.3.2 but not in 1.3.3 so there
+might be a regression this makes it
+easier for maintainers to locate bugs by
+comparing the differences between these
+versions a version is essentially a
+marker a seal of the code base at a
+specific point in time however code is
+complex and every change involves
+tradeoffs describing how a change
+affects the code can be tricky even with
+natural language version number alone
+can capture all the nuances of a release
+that's why we have change logs release
+notes and commit messages to provide
+more context if you're a public thing
+please don't rely on Commit messages for
+context please write a real change
+log I see versioning is a way to
+communicate changes to users it's a
+contract between the library maintainers
+and the user to ensure compatibility and
+stability during upgrades I really like
+this framing this is why we've been so
+about semantic versioning is if somebody
+sees a DOT update they can confidently
+just do it but if they see a major
+update they should at least go check our
+docs and see what changed it's to
+indicate to people doing these upgrades
+and using these packages effectively how
+much do you have to double check before
+you confidently hit the ship button and
+for most users hell if you took a
+codebase using upload thing from like
+the v0 that we initially shipped and
+tried upgrading it to V7 or 8 it would
+probably be the smoothest migration ever
+because you wouldn't be using any of the
+weird features that we introduced and
+changed and removed over time migration
+guides and paths to be on the latest
+version are important and as crazy as
+upload thing is and as many versions as
+we have going from v0 to V7 is not that
+bad but there are changes in each of
+those Majors that are worth at least
+looking at so you know confidently that
+you're doing things the right way and as
+a user you can't always tell what change
+between 2 3 4 and 2 35 without checking
+the change log by looking at the numbers
+you can infer that it's a patch release
+meant to fix bugs which should be safe
+to upgrade should be the times where it
+is not are painful this ability to
+understand changes just by looking at
+the version number is possible because
+both the library maintainer and the user
+agree on the versioning scheme since
+versioning is only a contract and it can
+be interpreted differently to each
+specific project you shouldn't just
+blindly trust it it serves as an
+indication to help you decide when to
+take a closer look at the change log and
+be cautious about upgrading but it's not
+a guarantee that everything will work as
+expected as every change might introduce
+Behavior changes whether it's intended
+or not PP that Anu and I fully agree
+here that's the point of this
+contract that's why we have semantic
+versioning sver is the shorthand sver
+number consists of three parts the major
+the minor and the patch major is when
+you make incompatible API changes minor
+is when you add new functionality in a
+backwards compatible way and Patch is
+when you make a backwards compatible bug
+fix package managers like npm pnpm and
+yarn all operate under the assumption
+that every package on npm adheres to
+sver when you or package specify
+dependency with a version range like
+carat 1.2.3 it indicates that you're
+comfortable with upgrading to any
+version that shares the same major 1.
+x.x for example so now if 1.5 comes out
+pnpm will just let you install that
+there are problems though which is why
+package locks became so popular but
+we'll get there in a bit as Anu says
+here though in those scenarios the
+package manager will do its best to
+determine the right version that is the
+latest that is most suitable for your
+project this convention works well
+technically package releases a new major
+version your package manager won't
+install it if your specified range is
+below that major so if you put out 2.0
+but you're on 1.2.3 it won't upgrade to
+the new major but this helps prevent
+breaking changes but the problem here is
+human perception humans perceive numbers
+on a logarithmic scale we tend to see
+version 2.0 to 3 as a huge
+groundbreaking change while version 125
+to 126 seems a lot more trivial even
+though they both indicate incompatible
+API changes in sver this has been really
+upsetting to me as I mentioned earlier
+people were upset that upload thing had
+seven versions despite only being 2
+years old people also didn't see how big
+a jump 6 to7 was because 1 to six wasn't
+that big a jump version 6 to7 of upload
+thing was a fundamental change of how
+the server and client interact that made
+uploads 10 to 50 times faster but 1 to
+six were just API changes and the number
+doesn't indicate the size of that change
+both in the sense of like How likely is
+this to break your stuff but more
+importantly doesn't communicate it in
+the sense of how important this change
+is and if you should pay attention and
+see how big this was like the the bump
+to seven didn't show how significant we
+had changed things it was just a one
+number bump from six to seven because
+humans humans kind of suck this
+perception can make maintainers hesitant
+to bump the major version for minor
+breaking changes leading to the
+accumulation of many Breaking changes in
+a single major version making upgrad
+harder for users we have this problem
+right now we have a bunch of changes we
+want to ship but we have to do a major
+for them so we're waiting until we have
+enough and we hit a certain threshold
+and then we cut the major that's stupid
+and I hadn't really thought of that as a
+flaw in sver until this moment but he is
+fully right the fact that we're scared
+to do that major jump means that our
+users aren't getting improved
+functionality as quickly as they could
+because all of this is stupid and on the
+other hand version 125 to 126 could
+break a ton of things but you're not
+going to care or pay attention because
+it seems like a small change between
+those two numbers I didn't realize that
+Dominic had a talk about this that's
+awesome if you're not familiar Dominic's
+the lead maintainer of react query now
+Legend one of my favorite people in the
+space his blog series practical Rea
+query is incredible all of these are
+really good reads I didn't realize there
+was one about lessons learned that is
+specifically about major versions
+breaking changes are not equal to
+marketing events agreed Progressive and
+this is back to anfu I'm a strong
+believer in the principle of
+progressiveness rather than make a giant
+leap to a significantly higher stage all
+at once progressiveness allows users to
+adopt changes gradually at their own
+pace provides opportunities pause and
+assess making it easier to understand
+the impact of each change I love this
+it's not directly the same but a thing I
+often encourage when I'm like teaching
+workshops or doing tutorials is when
+you're building a new thing from scratch
+try to get all of the parts publicly
+deployed and connected before you start
+actually iterating a common failure case
+I see is somebody builds a project with
+like 15 Parts all locally on their
+machine and then they hit deploy and
+there's some catch in one of the
+services that wasn't quite what they
+expected that was a change they made 15
+commits ago that they can't see because
+they weren't progressively deploying and
+seeing what did and didn't work over
+time they don't know what commit it
+broken because they never deployed it so
+they don't know when it was or wasn't
+broken but if you get the project and
+all the parts connected even if the
+actual app does nothing yet then as you
+push up changes and things break it
+becomes way easier to realize oh it was
+steps three to four where this broke
+instead of getting to the top of the
+staircase looking back and realizing
+that it's on fire being more Progressive
+with the way you ship is so so important
+it's interesting proposal anfu says that
+he believes we should apply the same
+principle to versioning instead of
+treating a major version as a massive
+overhaul we can break it down into
+smaller more manageable updates for
+example rather than releasing 2.0.0 with
+10 breaking changes from version 1.x We
+distribute those changes across several
+smaller releases so we could have two
+with two breaking changes followed by a
+3.0 with one breaking change and so on
+this approach makes it easier for users
+to adopt changes gradually and it
+reduces the risk of overwhelming them
+with too many changes all at
+once yes and this is why we do new
+versions relatively regularly with
+upload thing but because there's this
+weird assumption that a major version is
+a big event so if you have a lot of
+major versions you've had a lot of big
+events I'm seeing where this is coming
+from and I'm getting more excited as we
+go leading zero major versioning the
+reason that Anu stuck with the 0. x.x is
+that it's his own unconventional
+approach to versioning I refer to
+introduce necessary and minor breaking
+changes as early as I can making
+upgrades easier without causing alarm
+that typically comes with a major
+version jump like V2 to V3 the amount of
+times has happened in nextjs where
+people assumed like to this day people
+think next 13 is moving to app router
+next 13 introduced the experimental app
+router as an option for building nextjs
+apps moving to next 13 from 12 doesn't
+mean rewriting your next stop with a new
+pattern it's a version bump to indicate
+the fundamental changes to the library
+the newest version of no. JS support and
+the ability to have this new router
+optionally but the amount of times I
+heard
+wow you upgraded to next 13 with no
+issues even recently people were
+surprised I upgraded to next1 15 I
+wasn't using any of the features in next
+15 I just upgraded so I was on the
+latest version what the hell are you
+talking about people associate the
+version of the package with the feature
+set that they're getting and it sucks
+it's really dumb because then they make
+bad decisions because of a number they
+don't understand and I see this so often
+that it horrifies me I don't know if
+I've just been in Linux for long enough
+to know that these numbers are just
+indication of changes not an important
+major marketing event to care about but
+as I said before the average human is
+pretty stupid my favorite thought
+experiment imagine a perfectly average
+intelligence person just somebody in
+your life that you would say they're not
+smart but they're not dumb they're
+average they're right in the middle get
+that person in your head think about
+them think about what they can and can't
+do think about how smart or not smart
+that average person is half of people
+are dumber than them that's why we have
+this problem anyways some changes might
+technically be breaking but they don't
+impact 99.9% of users in practice a
+change being breaking is relative even a
+bug fix can be breaking for those
+relying on the previous Behavior the
+best xkcds ever changeed version 107 the
+CPU no longer overheats when you hold
+down the space bar this update broke my
+workflow my control key is hard to reach
+so I hold spacebar instead and I
+configure emac to interpret a rapid
+temperature rise as control that's
+horrifying look my setup works for me
+just add an option to reenable the space
+bar heating yeah every change breaks
+someone's workflow what's the Alex on
+this one there probably children out
+there holding down space bar to stay
+warm in the winter your update murders
+children classic yeah so every change
+could break someone so the concept of
+major and minor is already relatively
+arbitrary o didn't know this there's a
+special rule in sver that states when
+the leading major version is a zero
+every minor version bump is considered
+breaking I did not know that I am
+upset at how many of my packages are on
+a major because you can't go back once
+you've done a certain number you can't
+go back you can't undeploy the package
+so as soon as when we first grabbed the
+upload thing npm package if I recall I
+accidentally deployed 1.0 because that
+was what was generated with npm now I
+can't do the zero major version and
+what's even more fun is if somebody
+accidentally uses your like npm token
+and deploys a major you can never have
+this Behavior
+again yeah I am sad that most of my
+packages are on at least a V1 because
+I'll never get to use this for them and
+now it makes sense why everything's on V
+Zer it makes so much sense now wow we're
+all learning together aren't we and as
+Anu says he's effectively abusing this
+rule to work around limitations of
+semantic versioning the zero major
+version we're effectively abandoning the
+first number and we're merging the minor
+and Patch into a single number the minor
+patch is now treated as like a sum there
+the other option that Anu calls out here
+is that you can have a regular rollout
+scheduled things like node or vit or
+vest they all have an interval where
+they come out every year with the new
+version so when there are breaking
+changes they're just waiting for that
+new major to hit and then that's the
+thing that will have those changes
+obviously zero major versions are not
+the best practice an Fu even admits it
+well I aimed for a more gran versioning
+to improve communication using the zero
+major version has actually limited my
+ability to communicate and convey
+changes effectively in reality I've been
+wasting a valueable part of the
+versioning scheme due to my peculiar
+insistence well I'm jealous you get to
+because it is too late for me to do it
+but anfu is proposing a change and I
+think he's already won me over I haven't
+even read it yet Epoch semantic
+versioning in an Ideal World I wish for
+sver to have four numbers Epoch major
+minor patch the epoch version is for
+those big announcements while major is
+for Technical and compatible API changes
+that might not be significant this way
+we can have a more granular way to
+communicate change it is effectively
+putting a number in front that has no
+purpose other than marketing but I think
+that's a really good idea because people
+think of version numbers so deeply like
+it's it's kind of I'm kind of like on
+one hand this is because humans are dumb
+on the other hand think about the hype
+for the iPhone 4 launch it is a way
+better phone than the iPhone 3GS was the
+number in front people get really
+attached to so we should treat it that
+way we should treat this number as a
+thing people are arbitrarily attached to
+for no reason and the way we handle it
+is by putting a number there that has no
+reason or meaning except the fact that's
+how people think and put it there and
+give it no reason because people
+associate it with stupid things that
+make no sense genius I'm in this gives
+us more granular communication we also
+have romantic versioning that proposes
+human. major. minor the creator of sver
+is Tom Preston Warner one of the
+founders of GitHub he also had similar
+concerns major versions are not sacred
+10 years ago I sat down and wrote the
+first version of what became the
+semantic versioning spec I was tired of
+everyone using version numbers in what
+way they wanted and I knew that we could
+do better if we agreed on one way it
+worked bumping the major often
+corresponded with a marketing push which
+resulted in a natural outcome increasing
+the version for the major was a big deal
+still treated like a big deal and that's
+a problem major version numbers are not
+sacred sadly we now treat them like that
+which sucks
+cool to see the actual creator of the
+format coming out and saying this back
+to anfu it's too late for the entire
+ecosystem to adopt a new versioning
+scheme if we can't change sver maybe we
+can at least extend it proposing a new
+versioning scheme called Epoch semantic
+versioning or Epoch sver it's built on
+top of the current structure of major
+minor patch extending the first number
+to be a combination of epoch and major
+to put a difference between them we use
+the third digit to represent the epoch
+which gives major a range from 0 to
+99 interesting so we put a bigger number
+in front so with upload thing we'd be on
+like 776 or something if we had 76 minor
+changes and then in Epoch that was like
+our marketing push for V7 and we made 76
+changes since then and we reset to 800
+when we do like a big marketing push I
+like this here so for Uno It Go from
+0653 to V6 6 5.3.0 because it hasn't had
+its major but if they did a major it
+would become version
+100 my one hesitation here is that
+there's already a lot of packages that
+are on version 100 plus like AWS and
+they won't adhere to this they will
+never change anything is a AWS
+multiply by a th make it explicitly
+clear that this is what you're doing if
+I see a major version that is a th000 or
+4,000 or 12,000 I know you're doing this
+new versioning scheme so that my only
+suggestion is add a zero so it's
+indicating that you're doing this new
+weird thing so that people are more
+likely to try and figure out what's
+going on if they've never seen it or if
+they have they'll just know we can't
+just add a new DOT because of how every
+single package manager Works they all
+expect the major version to indicate a
+very specific thing and that's the
+problem we can't go back and change how
+every package in the past works just to
+do this but we can change what the
+number means to humans
+unironically yes I actually think
+Windows version numbers aren't that bad
+because they communicate so much info
+and as an says here if they make
+significant changes and they want to do
+a big marketing they bump to 100 to
+Signal a new era and make a big
+announcement I suggest assigning a code
+name to each nonzero Epoch to make it
+more memorable and easier to reference
+to this approach provides maintainers
+with more flexibility to communicate the
+scale of changes to users more
+effectively the the need to bump Epoch
+should be relatively low like with
+upload thing I would say we're on our
+second Epoch for upload thing like we
+did a big marketing push with B7 which
+was weird because we were doing a huge
+marketing for version 7 but where was
+the marketing for 1 through six I even
+did like V7 is here I I fell for it I'm
+realizing now I fell for the same trap I
+have a lot of thinking to do even here
+I'm comparing V6 to V7 not old to new if
+this was version 1xx to version 20 it
+would make much more sense and giving me
+the control to do my marketing around
+the versioning separate from how package
+managers need this information I really
+like this anfu is planning on adopting
+this and I am very excited because if he
+has success with this I am going to do
+the same I already think this might be
+the right call for upload thing but I'm
+going to stick around a little bit and
+see how this goes for Uno slev and all
+the other packages that he is
+maintaining and if it goes well for him
+I'm going to steal this this is very
+exciting stuff I genu Ely hyped an his
+contributions to the ecosystem are
+criminally underrated he one of the most
+important devs in modern open source
+especially the web world and he just
+broke my brain yet again you got to stop
+doing this Anthony I can only take so
+much but I think I am ready to come out
+in full support of epoch semantic
+versioning I can't see any flaws this
+just seems right it is accepting the
+weird stupid position that we are in in
+the weird stupid way humans think and
+work in order to get the right behaviors
+in our tools while also communicating
+the things that we need to communicate
+it just seems like the right compromise
+and I don't know if I'm missing
+something but I'm pretty sure I'm in
+curious how you guys feel though because
+changing how versioning works is not a
+simple thing and it's not one we can
+take back either do you think that we're
+in scene for caring this much or do you
+think this makes a lot of sense let me
+know in the comments and until next time
+peace nerds

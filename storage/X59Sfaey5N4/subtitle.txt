@@ -1,0 +1,1264 @@
+welcome to the coldest room in coldest
+room in all of london
+and welcome to my talk as well today i
+want to talk about on-call and more
+specifically about alerting inside
+on-call
+i'm curious to
+hear from you who of you is who has been
+part of our on-call rotation can i get
+some hands
+okay who of you is on call right now
+there is
+if you get an incident come here we'll
+fix it together
+so
+the thesis of this talk is that
+bad alerting can add a lot of friction
+can make uh something that is already
+certainly a bit might be difficult can
+make it worse
+but we can do better that's the message
+of this talk i want to talk about
+concrete
+uh
+[Music]
+dysfunctions that's how i call them that
+i've seen
+all over my time operating production
+software and what to do about them so
+that you have some actual
+tangible things that you can do in case
+you want to improve things not just talk
+about what doesn't work
+given how many how many hands were
+raised i don't think i need to talk a
+lot about on call so i'm going to fly
+over this for me on call it's not about
+action it's about reaction it's about
+being available
+when you get called like the
+same shirt there in the back
+when you get called you can jump in you
+are not checking constantly like a
+dashboard right the whole day
+and this happens as part of the rotation
+sadly enough
+i know some people that have done on
+call in their companies or in their
+teams or in organizations alone and i
+find that something that it's hard to
+comprehend but
+it is something that you do as a team
+right there's a certain rotation you are
+swapping it can be a week like here can
+be more often maybe longer and can be
+business hours can be 24 7. that's but
+it's a rotation in any case
+and i think one question that one might
+ask themselves
+we might ask ourselves is why actually
+are going to do all this why do we go
+through this
+and it's about expectations users
+nowadays they really expect your website
+your application to work instantly if i
+pull my phone i want to order something
+and it doesn't work i go to the next one
+right that's
+expectations of the user demand that
+things are available at all times
+this has
+been driven by big tech mostly right i
+think google
+netflix
+or facebook have set the expectations
+although to be fair facebook hasn't done
+the best job lately of of of keeping
+those expectations right
+and that just goes to show that this
+stuff is not easy this is a hard thing
+to do
+and the second reason
+is i would call it like you build you
+run it you know as started by amazon i
+believe
+where
+application teams take on more
+responsibility operational
+responsibility for their apps they are
+more responsible to keep them up
+and that is
+i say it's skinning the game in a sense
+right like applica the developers of an
+application are encouraged to build it
+in a way that is more resilient and it's
+going to give less
+issues
+and also it makes
+it easier in a sense because there are
+fewer handovers
+so you don't really need to like pass it
+to an operations team which might be
+very hard to do
+in case you have like a complex i mean
+say you're doing micro services every
+team is doing
+things slightly differently
+it might be really hard for an
+operations team to take ownership of all
+that so this idea if you will you run it
+is you kind of bring it back so that
+there's a bit more collaboration right
+and you can i mean those two reasons are
+the ones i came up you can
+be more or less happy with them but i
+think on call and operating production
+software all at all times is a reality
+and it's getting more and more prevalent
+the only exception i could think of is
+like i don't know if i at least in spain
+if you want to pay your taxes you have
+to do it during business hours because
+the transfer will fail otherwise but i
+don't think everybody can afford to do
+that except you are a government if you
+are a government and even then i think
+the uk government is really a tech savvy
+so
+expectations are there so then it comes
+alerting
+on-call is a very big topic and it's a
+topic that you can do a conference about
+so i kind of really in 40 minutes cover
+everything so i just want to focus
+on the alerting part and before that i
+just want to go over what i
+mean when i talk about alerting
+to put it blindly
+or as simple as possible you want to
+detect problems
+in production before your customers do
+and i had another one you know like you
+this is emails when a base i mean some
+top management figures out that
+something is not working and then it
+goes to the next one and the next one
+down to the person was supposed to
+observe the systems
+you really want those emails to go up
+not downwards right that's also an
+encouragement to to do alerting and to
+figure out things before your management
+does although maybe
+shouldn't happen right an alerting is a
+combination
+of monitoring and notification
+monitoring is about observability about
+extracting signals out of a system so
+that we know the state in which that
+system is
+those signals we want to do something
+with them we want to base on certain
+thresholds based on certain conditions
+we want to
+notify the right person and that's where
+a notification part comes so we want to
+reach the right
+the right person that is capable of
+handling that
+monitoring alert so it's these two
+things
+and you know if you have read the sre
+book
+there are many ways of monitoring it's
+another topic on its own and the four
+yeah what they call the four golden
+signals are latency traffic errors and
+saturation
+which cover most of it latency right how
+fast a
+website response to an answer to our
+request
+traffic is the amount of actual traffic
+there is errors is how many of these
+requests are actually failing and
+saturation is like how overloaded the
+system is so based on this you can
+really cover most of it
+and
+i like i've talked about friction a few
+minutes ago and
+you have been i mean i saw a lot of
+people that have been on call
+uncle can suck
+it can suck in a man in many different
+ways but i want to talk about the
+alerting part of it and it can be really
+something that
+is uh yeah like a source of friction in
+your life
+so let's go over some examples one is
+constant interruptions i mean you see
+there i happen to be interrupted quite a
+bit in that rotation
+and that can take you out of your day to
+day right like if you are trying to i
+mean at least in the teams have been on
+when you are in a rotation you're
+actually still working on your
+day-to-day so if you're getting
+constantly interrupted you kind of lose
+your flow and it can really be
+disruptive for your day-to-day work
+and that's actually the that's a good
+case because that means that you're
+getting interrupted during business
+hours
+what happens if you start getting like
+called uh by by this
+by some random numbers at night
+that
+is okay if it happens once but what if
+you have a rotation where you are
+getting this multiple days in a row
+then it's when your quality of life
+starts decreasing very sharply and it
+can really lead to burnout very quickly
+so it's something that you cannot really
+do for a long time
+and this this alerts it's
+double
+uh doubly frustrating when they're
+actually
+things that don't really matter so if
+you see this alert i mean if you see the
+the timestamps if they're readable this
+thing trigger at 831 and resolve itself
+at 83
+which means that if i had been waking up
+for this by the time i get to my
+computer and i open it it's already
+resolved so not only i'm getting
+disrupted but it's for nothing
+i could go on and on but i think you get
+the point
+alerting
+is a potential cause of developers being
+grumpy and nobody wants that
+so that's that's what i want to talk
+about today i want to talk about
+alerting these functions
+and i want to talk
+you know like i have five of them like
+five dysfunctions of a team
+and
+this is
+summary of a couple of experiences i've
+been i think on call in
+for the past two years at least in
+different organizations and before that
+also operating things that are yeah with
+production responsibilities to say
+and i've seen patterns and they tend to
+repeat themselves so i would say well
+maybe this is something that is unique
+to a certain set but actually i tend to
+see the same things happening over and
+over so that's the one
+the ones i want to talk about there are
+these five i'm going to go over each of
+it each of those
+talk about you know like what is that
+when how does it happen and
+have a learning in the end like what is
+something that can be do something
+actionable
+so that is not just about you know
+recognizing what's wrong but also about
+how to change it
+so let me get started
+i want to start with mix abstraction
+levels
+and that might not make sense yet but i
+hope it will be in a second
+it will do in a second so
+it comes down to the question of what
+are you monitoring when you are
+observing a system what are you trying
+to
+see
+and there are many different ways many
+different types of monitoring so you can
+actually really do a lot
+so you have things that are more high
+level right when you are monitoring
+something that from the perspective of
+the user like how a user is interacting
+with an application
+and there are other signals that are
+lower level where you are getting closer
+all the way down to the infrastructure
+maybe you want to see how particular
+server is behaving or even a process
+and you know like this high level and
+low level for me lends itself
+to think in terms of a pyramid you know
+like
+you're familiar with the testing pyramid
+uh
+it's you know that you have at the
+bottom things that are low level like
+unit tests and then you build on top of
+that there are tests like integration
+tests perhaps then maybe like things
+like very high level like end to end or
+acceptance test
+and each has a purpose it's not like one
+is more important than the other but you
+really have to consider where where they
+fit
+and i think monitoring for me it feels
+natural to think about that
+but actually i didn't really find a lot
+about monitoring pyramids when i was
+looking it so
+i'll i'll keep going with it anyways so
+we will try
+to fill this pyramid
+there are way more
+ways i mean way more monitoring tools
+than this but i just wanted to give you
+an idea right
+at the bottom we have something like
+infrastructure
+uh monitoring very low level like
+something where
+uh yeah individual pieces and then you
+build on top of it you have something
+like apm where you are monitoring a
+single application and then you continue
+going up
+where you start seeing
+the application from the perspective of
+a user all the way to synthetic
+monitoring which i'll go i'll get to
+that in a second in case you're not
+familiar with that
+and so the part here the important part
+here is that you should use the right i
+mean
+when you're writing code right like a
+typical uh
+no no go is to monitor something very
+simple with a very high level end-to-end
+test that takes long to run
+it's like very broad
+and it's it's hard to figure out what's
+i mean maybe even flaky it's hard to
+figure out
+what you are looking for right and so
+that's the learning
+and i have some examples this is a
+synthetic test
+and in case you don't know what
+synthetic synthetic monitor synthetic
+transactions synthetic tests i think it
+has a few names it's basically an
+end-to-end test
+i'm running a series of steps my from
+like simulating the actions of a user
+and performing a certain flow
+it can be browser-based or it can be uh
+api based it can't even be dns based uh
+for instance
+and
+you run this and it much like an i mean
+similar to an end-to-end test but it's
+it's something that you're running
+continuously you're running continuously
+from different locations so you get a
+constant uh stream of feedback of can
+my user
+perform certain actions
+like logging or or check out like
+certain core flows so it's a very high
+level and it answers a very concrete
+question about is my use are my user
+able to interact in the with the site in
+a certain way
+if we move all the way down in there to
+other end of the spectrum we have
+something like uh like an infrastructure
+test where this is just monitoring the
+cpu
+usage of a certain server
+over time this says nothing about how a
+user is you know and i mean
+i cannot really draw conclusions about
+what users are doing with my site based
+on this but i can understand like the
+single pieces if i'm trying to
+understand i mean if i have this thing
+pointing at a database server and i'm
+keep getting cpu load of 95 percent over
+a period of time i can probably infer
+that something might not going
+might go wrong with that server at some
+point
+and that's the thing right like if you
+think in terms of a permit
+you have to choose the right alert for
+the right situation
+coming back to the on-call part i
+personally when i get page
+one thing i really need want to know is
+what's the user impact of this
+because
+based on that assessment the next steps
+follow very naturally right
+if i'm being page and there is
+i can i can verify that users cannot use
+my my site or the application i'm
+responsible for
+i really need to think about
+communication i really need to think
+about who needs to know who needs to be
+involved like what are the next actions
+what is the checklist
+whereas if i
+get a page and it's like yeah this cpu
+stuff is elevated but we cannot confirm
+any impact i might be able to say i can
+think of that a bit later i don't need
+to do it in the middle of the night
+and that reflects in the dashboards
+any i mean everybody has a ton of
+dashboards right today
+and
+i think one common pattern is to put
+everything you have there right this
+typical grafana dashboard with 50 60
+widgets which says
+everything about
+everything you might want to know about
+your application or whole system and at
+the same time it says nothing because
+there is so much stuff there that you
+cannot really know like you know like
+just understanding that is a job on its
+own so i really i really want i mean i
+really encourage when in the teams we do
+operational
+we take a personal responsibility to
+think of do we have a place where we can
+say are the users impacted
+and this
+is a really important thing especially
+when you when you are reacting to an
+alert when you really need to make a
+decision right
+so the first learning is use the right
+alert for the right job
+so
+think in terms of monitoring pyramid if
+that helps
+second one
+is the lack of automation
+getting used to do things by hand
+manual work is not reproducible
+i mean have you checked the aws has a
+lot of documentation regarding you know
+like how to set up things and somehow it
+often is based on on manual you know
+going through the ui and clicking on
+hundred thousand pages and doing that
+and you see that the tutorials from aws
+are super comprehensive
+and yet they are super hard as well like
+they must be really hard to maintain and
+right because that's that's really for
+me how to transmit that information
+where a piece of code could
+do the exact same thing in a way that's
+executable
+so my claim
+is that automation is fundamental in
+alerting and
+i mean
+i think infrastructure as code is not
+really something that is
+very controversial these days anymore
+so
+we have accepted right as
+a in in the industry that infrastructure
+is something that you can manage much
+more easily if you use code if you use
+automated processes to provision code
+well
+infrastructure monitoring alerting all
+that is part of infrastructure
+i mean it's not accurate
+it's not accurate cluster but it's still
+part of your infrastructure so for me it
+follows that you should also automate
+that
+and i see very
+i mean there are many benefits but i
+want to talk about two in particular
+ones one is maintenance
+if you're a i mean if you have a complex
+setup you will have a complex set of
+monitoring on top of it and that gets
+hard to maintain
+at pretty notorious example in my
+experience i run books keeping the
+rambooks up to date is
+a pretty heroic effort if you do it by
+hand
+but if you have it automated in some way
+it's a lot less effort and there's
+always this tension between future work
+and infrastructure rather than
+maintaining things and building new
+things if you
+reduce the amount of effort that it
+takes
+they disco the conversation gets a lot
+easier
+the second one is spreading best
+practices
+let's say like through trial and error
+you build a set of alerts that really
+give a really strong signal for a
+service
+and then for the next service that you
+write you start from scratch
+which would
+that's what happens if you don't really
+have any automation right
+so then you relearn all the lessons
+from from zero so that doesn't make any
+sense to me so that's why i think
+automation is like core
+i particularly like terraform a lot but
+it's not about concrete tools there are
+many alternatives and honestly you can
+even write a bash script if that really
+helps that's enough
+but i like terraform and i want to show
+some some examples
+this is uh
+how to provision a data doc monitor
+and it's a bit simplified so that it
+fits in the slide so the the code would
+probably go
+to the i mean a bit more
+and it's a building block that you can
+reuse right you parameterize so that you
+can kind of use this
+with the values that make sense for you
+the same as i said
+uh
+alerts also have a notification
+component so if you're using something
+like figured you can also configure like
+things like schedules
+uh like
+service topologies
+many other things can be configured and
+terraform and other tools have there is
+a lot of tooling
+out there
+and this is good right i this is these
+are building blocks right this is simple
+i mean maybe this on its own it's not
+super available
+but the thing with building blocks is
+that you reuse them
+and so
+i want to
+you know
+think of more complex example i don't
+know if you're familiar with
+multi-window multi-bandwidth alerts
+it's a thing that comes out of the sre
+handbook and
+it's probably a talk on its own to to go
+in detail over that
+but the main the tldr is that is a
+relatively complex alert
+i have here
+chart and the idea
+behind these alerts is that you have
+different burn rates like you measure
+the speed at which you consume your
+error budget so it's tied to a nice low
+and you measure that at different speeds
+right so those are the three blue lines
+but then to make them more reliable you
+have different windows for each burner
+so you have two of them and so
+this is a lot of
+i mean at the end what i'm saying is
+this one of these alerts ends up being
+like six different alerts that you kind
+of combine
+and i can tell you this is close to
+impossible to do by hand
+might be might be but i think that's
+this is your
+you go mad if you try to do this more
+too often and so that that's where our
+building blocks come in the building
+blocks we had before we can build on top
+of that we take this monitor and we
+build uh observing an error an error
+ratio here for
+it's for a java service but it also
+works for four other so it's
+configurable so you have this base block
+and then you build again something else
+on top
+you put a burn rate on top of this with
+some thresholds like
+the burn rate the window what not
+all these again could
+can be done by hand but there are so
+many numbers there it's very easy to
+make mistakes so you have this and then
+you keep iterating
+up until building the whole thing like
+the block there that would be a
+collection of couple of different alerts
+with its own nicely formatted run book
+and you end up building something that
+is relatively complex in my
+in my view
+and this
+is maintainable
+i mean it's fair to say that this
+example is heavily simplified i think
+the whole thing is a
+very recently a couple hundred lines of
+terrar form all you know
+so it's not like you are i mean
+definitely not something that is
+simple but it makes
+it's possible and my claim is that this
+is not possible to do by hand
+unless you have superhuman discipline to
+keep tuning this and not forget the
+single spot that will break the whole
+thing
+so
+it's about scaling you scale inside your
+team so you're consistent about
+monitoring you shouldn't be defining
+different monitoring uh
+different ways of monitoring or alerting
+for different services right you should
+do it once and kind of apply it
+consistently
+and you scale it across teams because
+not every team
+moves at the same speed
+some are maybe
+further in journey some are maybe a bit
+behind and that doesn't mean that
+everybody has to relearn the same
+lessons from scratch right so that's
+that's the key
+so the learner second learning is
+use automation if you're using it use
+more of it i don't know if you can use
+too much automation maybe you can
+but i think it's hard to reach and if
+they are going to take one thing out of
+the stock i would probably pick this one
+there is a lot of room for automation
+so we spoke about
+the
+levels of abstractions
+and automation now i want to talk about
+noise
+you know alerting
+has we want a lot of signal and we want
+don't want to be drowning noise
+and the
+big risk that you have when you have too
+much noise is fatigue
+i mean it's totally natural right
+imagine that you are
+i mean imagine that your phone is
+ringing constantly because you are being
+paid for things and 80 of them are not
+meaningful or don't have enough
+information
+what do you do over time you start like
+tuning out it's totally natural right
+alerting is something it's about tension
+in a sense like it could be that the
+time that your phone rings your whole
+side is down and you are having a
+significant problem
+but you cannot live in that state
+continuously if you do that
+the natural
+reaction to that is to ignore it
+and that's something once you start
+ignoring alerts then
+it's lost because you will definitely
+sooner or later ignore the one that is
+super important
+and the
+frustrating part about noise is that
+a lot of it is accidental i mean
+any system has a certain amount of
+inherent complexity to it
+you cannot avoid it but we somehow at
+least where i've been we somehow managed
+to add a noise on top of it that seems
+to me a bit for free
+i have some examples and these alerts
+are
+there's not a lot of context to it so
+it's
+okay like maybe it won't make as much
+sense as it should
+but it's i just want to focus on some
+some key aspects
+this alert is one that we actually have
+in my
+uh we had my break and we were
+essentially monitoring that kubernetes
+was restarting pods it came down to that
+and then you start thinking
+i mean isn't keyword net is like the
+whole point of qrnet is restarting pots
+like you know like you have auto scaling
+you have quotas you have nodes that go
+up and down like that's pretty much the
+reason why we don't do it by ourselves
+and we let it we leave it for kubernetes
+so if i'm trying to monitor that
+kubernetes is doing its job and actually
+triggering
+warning alerts for that
+i don't really know what i'm trying to
+do but it doesn't seem to make a lot of
+sense to me and yet you can find this in
+the wild
+sadly i didn't make this up
+this one
+i'm even less context here this is an
+alert and you are saying right i have no
+idea what this is but the problem is
+that i also don't have any idea what
+this is
+this thing i found this in a triggering
+slack channel
+and i couldn't find anybody to explain
+to me what the purpose of this was and
+so i think warnings are evil
+in linters in alerts i really i really
+like you know like
+binary decisions either something is
+important enough that i need to take an
+action so it's a proper alert or is it
+not important enough and then i ignore
+it but i don't like this in the middle
+of we don't want to commit to it so
+let's put a warning and somebody will
+look at it which
+won't be for long
+and this is another personal favorite of
+mine
+this is a
+it's a real quote and it's uh
+it's from a project i joined uh some
+time ago as a tech lead and they already
+were doing uh operating a bunch of
+infrastructure and they were doing
+on-call
+and one of the developers told me once
+yeah yeah this alert when it triggers i
+just you know turn around and continue
+sleeping
+and i i i just i don't know
+i was flabbergasted because like how can
+something you know how can you get to a
+point where that feels normal where you
+can be called at four in the morning and
+it's like yeah well it happens you know
+it's a
+it's just life
+i don't i
+i cannot believe we can get to that and
+i think that's something that has to be
+rejected from the get-go like you can
+never get to that point
+and again
+another alert without context
+just focus on the timeline for this one
+because that's the interesting part here
+this is another alert
+that i found
+in in a project
+and this one had the nice uh i mean you
+see there july mid-july was the first
+occurrence like the spikes are when they
+would trigger
+we have august and we have something end
+of september so
+we have a period of three four months
+where this thing was triggering and
+nobody managed to fix it because
+you see it here
+and that is you know accepting the
+status quo which is
+it's it's more organizationalized it
+doesn't have to do anything with
+technology or tools it's more like what
+getting used to things and i don't think
+we should get used to these things
+so delete them that's i will say that
+delete all this crap
+if it's needed surely somebody will uh
+find it important and we'll recreate it
+and that's the point right if you have
+invested in automation deleting things
+is very cheap because you can always
+recreate it if you're afraid that you if
+you delete it you won't be able to
+recreate it that's that's that's not a
+reason not to delete it that's a reason
+to invest in the process of being able
+to recreate it right
+so the third learning is noise is
+really poisonous and has to be reduced
+at all costs
+i feel like i'm pointing the obvious
+here and yet
+i can tell you
+it's it's a pattern that i see in almost
+every project i join
+so
+in time okay
+for the fourth one i want to talk a bit
+about tools
+and tools
+for me the purpose of tools especially
+automation is making our life easier
+and i'm going to code myself for this
+one and i really find that crappy tools
+are extra crappy when you have to use
+them at three in the morning
+and so as i said
+tooling in alerting is a mixture of
+monitoring notifications so
+the space is
+over
+i mean it's
+booming with with really high quality
+tools and the point of this is not used
+to
+use a tool that is helping you
+my examples are based on data doc and
+pager duty because honestly it's what
+i'm using right now and it was easier to
+get screenshots
+but it's definitely not the only
+alternative
+and
+i want to ask you do you take this tool
+for granted
+and it's a bit of a rhetorical question
+because i've learned that
+at least you cannot always take them for
+granted
+i was in a project for a german client
+all like very known german company
+and for they were moving vast majority
+of their infrastructure to the cloud
+but for some reason
+they were attached to their old
+ticketing system and we had to send
+alerts to it don't ask me why
+and that thing was a project out of the
+90s that i mean
+should have never existed in the first
+place i would say
+and it had like
+a lot of features that you assume are
+are basic for and i mean if you use
+your ud option anything
+a lot of these features were not there
+things like auto closing things like
+auto grouping conditional routing so it
+didn't have any of that so what happened
+was
+we had like some kubernetes clusters and
+they might have an i mean there might be
+a
+problem like a note was will go down
+and then we had a lot of alerts we were
+working with prometheus so we had a very
+comprehensive setup
+so all these alerts would start to
+trigger but given that the tool didn't
+really group them didn't really close
+them
+we had a first level support team which
+is another talk on its own
+and they would wake up and they was fine
+150 emails because this tool did emails
+they didn't do any other notification
+so they had 150 emails there
+and
+147 of them were actually closed by the
+time i mean didn't exist anymore by the
+time they
+they checked them but there was no way
+of of
+uh
+doing this other than going through the
+emails manually one by one
+and so
+i think that yeah
+you know like
+there are a lot of things to say there
+but i think it can be summarizing
+use the right tool there is there is
+there are very good tools and sometimes
+you have to pay for them but that's
+that's the way it should be right
+you cannot forget that when you i mean
+when when teams start
+taking on call duties they're making a
+pretty significant commitment
+i mean
+i don't know about you but i i kind of
+like sleeping
+it's one thing i like and also i like
+you know like if you take this stuff
+seriously if you are in on call
+are you actually going to go to a
+restaurant maybe have a glass of wine
+too much and then say oh they are
+calling me and now i'm not sure if i'm
+in a condition of respond to this
+so depending on i mean depending on the
+system depending on how many people and
+so on it's something that you take
+seriously so if you expect professionals
+from your developers you should give
+them professional tools
+and
+i hope i wouldn't have to have this
+slide here but honestly my experience is
+that it's not always something that you
+can assume
+and so
+for the next
+this function i want to talk about
+tuning
+turing alerts
+is hard
+that's
+that has been my experience
+and it's hard because you're doing two
+things at the same time when you are
+trying to configure an alarm you want to
+do two things you want to minimize false
+positives and minimize false negatives
+so false positive meaning that if an
+alert triggers it should be because
+there is a serious issue and false
+negatives means that if alert triggers
+is i mean that issues should actually
+trigger alerts
+and these two things are a bit
+conflicting with each other right i mean
+an excellent way of uh minimizing a
+false positive is to
+delete all your alerts right you will
+never get a false positive if you don't
+do alerts
+but that kind of goes against the other
+points so you have to find this balance
+in the middle and this is like you know
+like it's always
+it's always something like flimsy and
+it's always very dynamic because it
+devolves all the time
+and so i have some thoughts here like
+i
+would encourage using ratios and what do
+i mean by that this is an alert that
+measures errors but it has an absolute
+number so it will trigger if the number
+of errors in uh
+that we collect in the in the client set
+is higher than 20.
+and why 20 and what does mean 20 it's 20
+a lot this is
+20 out of how many requests like it
+doesn't have any context
+so it's essentially untunable by design
+because you yeah that
+is not something you can really adapt
+so it's much better to say i mean if i
+tell you 20 errors you say i have no
+idea what you're talking about but if i
+say you or system is
+uh
+like 50
+of the requests from our system are
+failing
+you would say that's not the most
+resilient system i've ever heard of
+and that's the ratio brings a lot of
+context which is something that you
+really need
+data i mean in the end monitoring
+to a certain extent this is a bit about
+numbers right like about compiling uh
+enough signals so that cert i mean so
+that the
+yeah so that the outliers get even out
+in this example
+a service with low traffic is really
+really hard to tune
+this one i think it's i don't know if
+it's thousand requests a day
+or an hour but one way or the other it's
+not a lot
+that means that a system with low
+traffic
+it just takes a few requests you know
+some outliers something going slightly
+wrong for the whole metric to ski a lot
+and to create these peaks that are the
+ones that trigger alerts and thus things
+are close to impossible to
+to really get i mean
+again
+minimizing false positives and false
+negatives at the same time right
+so
+solutions are
+they're not really a lot of solutions
+for this but one is synthetic traffic
+like if you can create some sort of
+synthetic traffic you can
+more or less fake it
+or
+group them in
+is that an alert
+you can group them
+in like multiple services so make like
+at the end get a corpus of data big
+enough to draw meaningful conclusions
+out of it
+and then
+it's the
+like i like
+i like to talk i mean i like to have a
+lot of small alerts but that i mean
+let's assume we're talking about error
+rates you are trying to understand the
+error rates in an application
+and you are sometimes trying to measure
+more than one thing at the same time you
+want to detect like if the service goes
+down the error rate will go to 100
+i want to react to that very quickly
+but also there are other type of
+problems maybe there is something that
+starts going wrong but not very wrong
+you know like it's an elevated error
+rate but
+not too high but that
+lasts for a longer period of time
+if i'm trying to
+create one alert that catches all of
+this it's exceedingly hard
+not to overtune it in one of the
+directions i mean maybe you'll trigger
+it too soon when it's actually not
+threatening your slos
+all the way around it's not
+sensitive enough and you are ignoring a
+problem
+so for me
+the solution is to decompose this in
+smaller pieces half alerts focus i mean
+that's that's kind of the idea behind
+multiburn uh medieval red alerts have a
+lot of smaller alerts that measure very
+small things
+that are relatively easy to keep in your
+head and easy to to keep in tune and
+this builds on top of
+everything else right if you have if you
+are considering the the you know the
+abstraction level
+if you have the tools to create alerts
+in an automated way this is not
+expensive
+if you have the right tool having a lot
+of alerts is not really a problem
+because it gets filtered properly so if
+you have all these steps this is not
+really an issue but you shouldn't start
+with
+small alerts if you don't have their
+things before
+level reliable alerts are hard one way
+or the other and there's another point i
+want to make
+in the end alerting is
+about i mean reflects the underlying
+reality of a system
+there are a lot of things that we can do
+like i've gone through a bunch of
+different actions that we can take so
+there is definitely things we can do to
+improve
+but if a system is fundamentally
+unreliable flaky inconsistent
+the alerting is going to reflect that so
+at some point there is so much i mean
+there is a limit of what you can
+accomplish just by working on the
+on learning which is the symptom
+at some point you have to treat the
+cause as well
+having said that there is a lot of
+potential in tuning and you can get a
+lot of mileage out of it so it's
+definitely something to consider
+so those were the five dysfunctions i
+wanted to talk about today and before i
+finish i want to show them again and
+show their actions
+to you know as a sort of a summary
+so after
+i've talked about mixed abstraction
+levels
+about lag of automation
+about noise alerts about inadequate
+tools and about tuning
+and i wanted
+as you know so side by side
+actions that
+one can do using the right alert
+leverage automation reduce noise
+adopting tools tune alerts often
+as i said i'm up my personal favorite is
+automation but this is very context
+dependent
+if you are having issues in your own you
+know like team
+organization
+it really depends maybe you have
+invested already in some areas and some
+are invested so that's something that is
+a personal call so i wouldn't
+they're in this order but i wouldn't
+consider
+that have to be treated in that order
+necessarily
+and
+i mean this is just a starting point
+there is a ton that can be said about
+alerts and there are whole books reading
+about it and this is something that you
+can get inspired for so this is starting
+point in a journey
+i didn't introduce myself until now how
+rude of me so my name is mario i'm a
+staff engineer at wafer
+and i hope that my talk has
+given you some some
+nuggets in your journey to make your own
+on-call rotations uh
+more bearable did you get called during
+the call
+perfect
+thanks a lot for your attention and i'll
+be happy to answer any questions you
+might have
+[Applause]
+initiatives in certain areas do you
+think it makes sense to
+set up these
+all right so the question was where it
+makes sense to shift left the alerts and
+and
+build them early and have the developers
+take the ownership of that
+i totally think
+that makes sense and i mean
+like i don't know how early is too early
+like i guess
+you definitely i mean for me a service
+is not in production if there is no
+monitoring for it and
+if you don't really know what's going on
+so for me there should be like
+something that happens quite early
+and maybe if you have like if you have
+the tooling in the end it's something
+that maybe you can do it in as part of
+bootstrapping the app or maybe we can
+start with same defaults or reusing this
+this terraform models or something like
+that but i definitely
+would say yeah that has to happen i
+would
+to put it differently i probably think
+it's fair to block a service from being
+like you cannot rely on if you are
+starting to rely on a service in
+production and that thing is not
+confirmed to work that shouldn't be
+allowed i would say at some stage and
+the earlier the better
+um
+i mean the question is regarding like
+there is the testing pyramid where you
+usually have more tests the the lower
+level ones you have more of them and you
+have fewer of the others whether that
+applies to monitoring
+i think it does in a sense because
+i mean in the end i mean it depends how
+you count
+alerts right if if you are monitoring
+individual servers
+each alert i mean it's going to be a ton
+of alerts but even then like for
+instance synthetics which are a very
+powerful tool
+i would i could i would use them to
+cover car flows like i wouldn't really
+try to cover every single interaction
+there but more like these are the core
+flows that i really want to ensure that
+work and so there shouldn't be that many
+of them right whereas for infrastructure
+i would say that there's especially if
+you are using a lot of i don't know like
+cloud infrastructure there are a ton of
+moving pieces so i definitely think that
+it should be like it's a
+i mean i wouldn't say a rule but i would
+say like i would tend to expect more
+more lower level alerts to be present
+than higher level ones
+okay is there any other more questions
+i don't see any reasons
+all right then that should be it thanks
+a lot for your attention

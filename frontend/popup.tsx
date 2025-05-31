@@ -390,6 +390,19 @@ export const Popup = () => {
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     className="flex-1 pr-20 border-border"
+                    onKeyDown={(e) => {
+                      if (
+                        e.key === "Enter" &&
+                        isValidYoutubeURL(search) &&
+                        !subtitles.some(
+                          (s) => s.videoId === extractYouTubeVideoId(search)
+                        )
+                      ) {
+                        handleSubmit();
+                      } else if (e.key === "Escape") {
+                        setSearch("");
+                      }
+                    }}
                   />
                   {search.length > 0 ? (
                     <button
@@ -427,7 +440,7 @@ export const Popup = () => {
                       {isLoading ? (
                         <Loader2 className="w-4 h-4 animate-spin" />
                       ) : (
-                        "Скачать"
+                        "Download"
                       )}
                     </Button>
                   )}

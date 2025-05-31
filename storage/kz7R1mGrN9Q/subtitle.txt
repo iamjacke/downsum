@@ -1,0 +1,1065 @@
+[Music]
+good morning everyone my name is alex uh
+today we're going to talk about
+co-design and raft on a threat per core
+model
+uh for the kafka api all of the code
+will be available on github today this
+is for
+qcon
+so background
+my name is alex feel free to find me on
+on twitter if it's probably the easiest
+way to engage with me but i'm a
+developer i originally wrote the storage
+engine and all of the techniques that
+we're going to cover today i i was
+heavily involved with either uh as the
+developer that that wrote the code or or
+as a
+reviewer on on the code
+we've been hacking on on red panda which
+is the the project that we're going to
+talk about today
+it's a streaming platform for mission
+critical systems prior to this i was an
+engineer at akamai uh through
+an acquisition of concord that i o you
+can think of it like spark streaming but
+we wrote it in c plus
+on top of mesos
+the agenda today will cover
+um two observations
+a new way of building software using a
+throttle core model and the practical
+implementation specific will cover eight
+techniques for building low latency
+software
+and so
+the the first real observation here is
+how hardware is fundamentally different
+than it was a decade ago
+the second observation is that given the
+fundamental shifts in
+in hardware cpu becomes the new
+bottleneck for the storage system like
+ours
+and so embracing the hardware where
+everything is asynchronous is really the
+second observation
+and so with these two premises we can
+reason about how to build new software
+or what are what are
+what are new techniques to build in
+software
+in particular uh we will walk through
+the the most impactful techniques for
+red panda to achieve 10 to 100 x better
+tail latencies um i'll highlight that
+all of the source code that i'll be
+talking about today is available on
+github so
+if you have any questions if you want to
+interact with the code or the software
+feel free to go on github and ask us
+questions
+etc
+one of our advisors really loves this
+this saying and and it goes sometimes
+you get to reinvent the wheel when the
+road changes
+and the the road is is the hardware in
+this in this analogy um the idea here is
+that hardware is fundamentally different
+from what it was a decade ago
+in particular for storage engine and in
+the things that is materially different
+is one
+disks are a thousand times faster
+and at the same time they are 100x
+cheaper
+the second material improvement on
+hardware over the last decade
+is that
+computers are 20 times taller so you can
+go on on gcp and rent a 225 core vcpu vm
+and
+in in so so massively different scales
+and and and and the contention moves
+uh for
+for a storage engine out of the
+spinning disc subsystem for older
+storage systems to cpu coordination
+and then the last one that i think is
+worth noting and and i didn't highlight
+it here
+in bold
+but it is an important distinction is
+that in
+the
+in the land basically on on on amazon
+you can go and rent a hundred gigabit
+per second nix and actually get that
+sustained traffic delivered to all of
+the vms
+and so the idea is that software doesn't
+run on category theory it runs on the
+super scalar cpus
+with massive amounts of memory
+multi-socket motherboards discs that are
+two you actually three orders of
+magnitude uh faster and so you start to
+move the bottleneck and compute to a
+different subsystem
+this is an evolution of this the system
+that i'll i'll talk to you guys about
+today
+in particular the mental modeling
+techniques and how it evolved through
+history
+superimposed with the evolutions of
+hardware and so rabbit and q really came
+about and replaced a bunch of older
+enterprise
+kind of old-school uh message queuing
+like tipco and and solas and around that
+time ssds were about two thousand five
+hundred dollars in uh per terabyte
+in 2010-2011 um kafka came out uh really
+bringing a lot of the mapreduce style
+thinking
+to streaming the idea is can you do
+streaming on cheap spinning disc type
+computers with four vcpus perhaps maybe
+a gigabit of network
+and and the the
+the
+point i want to highlight here is that
+the threading model
+and the mental model for building
+software a decade ago
+was for a totally different bottleneck
+in computing namely that to write a page
+to spin and disk it was in the order of
+milliseconds rather than microseconds
+pulsar came about
+as the evolution of streaming here and
+added the disaggregation of computer and
+store
+uh largely with the context of hdfs in
+the public clouds uh the s3 api became
+the true disaggregation of compute and
+store
+and so uh as of this year red panda is
+is now stable and ready for production
+using and what i wanted to highlight
+here
+is that is software design for the
+modern platform
+and so
+when we ask ourselves what could we do
+differently if we were to start from
+zero we knew where we wanted to be
+which was to provide
+you know effectively a raft
+implementation on on with the kafka api
+given the modern platform given the
+modern hardware
+the second observation here is that
+everything in hardware is actually
+asynchronous
+the
+the most important point of this slide
+is really that even on an nvme ssd
+device
+the one the one on the right is western
+uh digital
+nvme ssd device
+you can have sustained writes throughput
+of 1.2 gigabytes per second
+however
+if you use the classical model of io
+where it's it's blocking right so you do
+a file right
+and you give it the file handle and some
+bytes and and then you do file close
+right so
+basically synchronous and sequential in
+your in your program
+to write a single page
+to disk you're roughly wasting 60 to 420
+million clock cycles
+and so the observation here is could the
+cpu be actually doing something else
+instead of waiting for the hardware to
+complete the operation
+and uh you know obviously the answer is
+yes
+and but from a software construction
+perspective is if we embrace
+the platform if we embrace that hardware
+is always asynchronous and we design our
+software from the ground up to be
+asynchronous first
+then we get to take advantage of this
+420 million clock cycles that are wasted
+to do other interesting work like
+compression or verifying you know
+checksum and verifying the integrity of
+your data or pulling more data out of
+the network while your nvme ssd device
+is busy writing it to the to the actual
+sectors of the nvme controller
+the architecture
+that we chose to build red panda
+is uh on on
+threat per core architecture
+and for building a storage engine
+we think that
+we've measured right that the the new
+bottleneck is a cpu and so how do we how
+do we start to build on on a new way to
+to build new storage engine or new
+software using a threat record
+architecture the distinction here is
+that
+asynchronicity is a first-class citizen
+and it becomes
+explicitly how you start to reason about
+uh your your your software
+building
+a word of warning though is there's no
+real free lunch here and when you move
+to a threat record architecture you will
+end up rewriting large parts of your
+software that come with built-in
+threading models a classical example is
+that often you add a login library to
+your program and it has this thread
+pooling implementation while that
+doesn't really work that well with the
+threat per core
+architecture where
+every every logical core presented to
+the program is an actual p thread
+and inside that particular p thread
+there is a comparative scheduling
+implementation
+and it doesn't necessarily have to be
+the the way that i'm going to explain
+but this is rather
+an example of an architectural thinking
+that you can that you can
+leverage
+so the
+idea that we're going to cover is uh in
+nc plus plus because we wrote the
+storage engine in c plus in large
+because we're we're trying to extract
+every ounce of performance of the
+hardware and so it was important to us
+to be able to be able to access all of
+the lowest level primitives
+so
+uh this comparative scheduling framework
+with with c plus plus futures
+and the we use the library called c star
+that gives us this threat record
+architecture
+um and a comparative scheduling
+mechanism and so
+uh go has a similar thing where every
+time you return on a function call the
+comparative scheduler gets to choose
+what is the next go routine that is
+going to run similarly for
+cstar
+every time you return a future
+the future is either executing or
+suspended there is no possible there is
+no other state about this particular
+future
+and so what it is
+is that you start to worry about
+software
+about the concurrent structure of your
+program rather than the
+parallelism and the parallelism is a
+free variable that is decided at runtime
+so you can take a program
+that was built for concurrent structure
+on your four core laptop and run it on
+225
+physical course or you know present and
+say virtual course
+um present it to to your program on on
+google
+on on gcp
+and
+know that
+because you've programmed to the correct
+concurrent structure parallelism is a
+variable that you can turn that you can
+tune at runtime
+the idea here is that
+these futures are viral primitives and
+so just like actors and you know in
+frameworks like orleans or akka or pony
+the language
+they're really composable and so you can
+mix them map reduce them for an
+aggregation you can filter them change
+them complete a particular future you
+can have a generator
+sleeves for example is a really powerful
+mechanism because
+sleep on a future
+is actually just a suspension of the
+particular frame
+um
+in in systar the framework that we're
+using
+it gives you no no locks once once you
+enter the thread local domain
+you don't have to worry about other
+actual
+parallel access to the same
+variable
+because
+there's exactly one thread to do
+everything
+and so it's really freeing it is limited
+in that there's exactly one unit one way
+to write code but it is freeing in that
+as long as your
+domain fits into this threadbar core
+model
+and we made the kafka api fit in this
+bottle so we think it's fairly flexible
+then you no longer have to worry about
+parallel access to a particular variable
+and so
+a lot of problems with with
+parallel programming just sort of go
+away because you are sort of explicitly
+doing this from from the get-go
+that one of the so we'll cover eight
+techniques in this talk the first
+technique that we use to achieve 10 to
+100x lower to latency
+inward panda and exposing the kafka api
+was to use no virtual memory and this is
+rather a contentious object
+but what we do is remember that we're
+using a threat record architecture
+and so when the program starts up
+we allocate the entire machine's memory
+and we actually do some reservation for
+the operating system and
+demons etc but the point is that you
+take the memory that you present to the
+program
+and the program allocates a hundred
+percent of the memory presented
+and then
+you split
+the memory evenly across the number of
+course so let's say that you have 10
+cores and 20 gigabytes of ram
+well then every core is gonna have two
+two gigabytes of memory for it
+and that is it a hundred percent like as
+in if your core allocates more than two
+gigabytes of memory you will oom and
+crash your program
+but what it gives you
+is this low latency thread local
+memory allocation access
+and at the lowest level we use a body
+allocator and the body allocator says
+it's it's this basically um
+it divides memory by half every time he
+needs a new region and so the mental
+model
+is that for allocation pools right every
+time you say new integer it has to come
+from somewhere right and so we swap the
+allocator library so that
+all allocation pools below 64 kilobytes
+are you know part of part of a range of
+allocations so that you could do you
+could recycle the allocations etc
+and everything above
+64 kilobytes just gets added to the to
+the large uh memory pool allocation
+and so
+one thing to highlight here is it is
+difficult to use this technique in
+practice because every data structure
+you have to think a priori you're like
+oh how much memory am i going to
+dedicate to my rpc subsystem versus my
+compaction and my background threading
+model versus
+you know
+any any other part of the subsystem or
+my reader head for the disc or my right
+behind
+you know my my my training for my
+dictionary compression etc as a
+programmer
+just like you have explicitly opted into
+a concurrent and parallel execution
+model you're also opting in to deciding
+explicitly where and how your memory is
+allocated
+and this is perhaps one of the more
+difficult
+mental
+sort of modeling techniques that we have
+to retreat that we had to retrain
+ourselves
+so that we we don't own uh especially
+this is really hard as memory
+fragmentation increases over time
+the second technique is we call io buff
+and it's a throw per core buffer
+management system
+so the idea uh with
+threat record architecture is that once
+you land on a particular core and let's
+reduce the mental complexity model for
+the sake of this talk into having a
+single core right
+let's say two cars so that the mental
+model is simple
+for fragmentation
+as your program
+runs over time let's say weeks or months
+uh your memory is going to to start to
+look like uh you know great cheese right
+like it has this particular holes of
+memory
+and so what an i above optimization does
+for us is that instead of forcing a
+reallocation and compaction of memory
+where
+it's it's similar to the disk
+defragmentation in the windows you know
+on the spinning disk days where you
+would click you know defragment disk and
+you would take a bunch of fragments and
+put them together and all of a sudden
+your program would get um faster
+so similar things happen to memory where
+as a function of time your program is
+going to allocate memory in in the
+entire memory region allocated to it and
+it's never going to be
+uh pretty it's never going to be like
+the program always allocates from the
+bottom part of the memory it's just the
+the allocator just keeps a pointer to
+the next to where it is that the next
+free slot
+and then you know it moves around and
+scans until it finds the next pointer
+and so it's a really low latency in that
+it doesn't do any compaction at runtime
+this is fundamentally different how some
+of the you know virtual memory
+subsystems work but fundamentally
+we never allocate
+a large linearized memory because that
+puts a lot of pressure on our memory
+allocator the body allocator
+and if not done correctly if if you do
+that for really large allocations then
+um you can actually end up um in your
+system remember that we only have
+usually around two gigabytes per core
+and we don't use virtual memory
+and so what this is saying is like let's
+embrace that
+you are going to be mostly in a memory
+fragmented world and let's just use
+memory um
+as efficiently as possible without
+causing this latency spike
+of um
+you know of of causing a compaction
+where you take all of your memory you
+re-compact it to the bottom part of the
+region and you leave this the upper
+regions of memory free so you could do
+linearized memory allocation instead we
+built iterate we built this structure
+that allows us to iterate over data
+structures as though they were
+contiguous memory
+in code but in reality it's backed by a
+bunch of fragmented buffers we weren't
+the first ones to invent this this thing
+this the linux kernel has a k-buff
+implementation that is very similar and
+the freebsd kernel has another
+implementation called mbuff which is
+exactly the same
+and these techniques have been around
+for a long time what we've added here
+is
+we've sort of tied it to our threat
+record architecture and so instead of
+having a global deallocation pool
+when you send memory to a remote region
+instead of calling free on that remote
+region because that region doesn't own
+that particular core doesn't actually
+own the data it'll send a message back
+to the originating core and then the
+originated core has to delete the memory
+and this is sort of all handled for you
+as a as a buffer abstraction and so as
+long as you build everything on on on
+top of this buffer abstraction uh you
+know largely your code ends up looking
+roughly dissimilar
+or the same
+the next technique is out of order
+rights and this is really important for
+trying to maximize uh
+throughput of the device and it's in
+like your physical uh
+hard drive has a particular set of
+parallelism
+and and um and also concurrent structure
+but
+to to highlight this technique is
+we
+ask the the file system hey give me your
+your um your alignment for writing a
+page to
+effectively the nvme ssd controller
+and it tells you
+uh let's say 4096 bytes is the alignment
+and so when you allocate something you
+say okay give me a hardware align
+4096 byte boundary
+and then i'm going to write the page in
+this particular case the size is 128
+kilobytes for this example
+instead of dispatching one waiting for
+acknowledgement dispatching the next one
+waiting for acknowledgement and so on we
+dispatch them all and simply do this
+scatter gather
+approach to writing a particular set of
+pages so that what we are doing is we're
+trying to saturate the hardware while
+minimizing latency so you're doing both
+things here you are reducing the latency
+for a particular batch of operations not
+a particular operation but a particular
+batch of operations
+and uh so the average latency is much
+lower right so the average latency for
+writing a
+block in this case is higher but the
+average latency for writing all of them
+is much much lower it's probably like
+1.5 x the cost of writing one
+and your throughput in this case you
+know could potentially quadruple
+um so this is a really powerful
+technique when you're trying to saturate
+the dma device uh sorry the nvme uh
+device
+the next techniques that we use uh
+you know sort of building on top of this
+swept record architecture is no page
+cache and this is uh you know the second
+most most uh controversial thing for us
+uh for for the particular application
+that we're building which is a red panda
+a a drop in kafka replacement right so
+we give the user a kafka api you can
+take
+your 100 000 you know kafka api
+compatible code and point it at red
+panda and it should just work there
+should be no code changes so that's the
+api we give the user
+kafka as an api has a very specific you
+know it is a very specific problem it is
+not a generic problem
+and so
+to us the linux kernel page cache
+actually introduces non-determinism in
+the i o path and at worst it introduces
+correctness bugs so let's walk through
+it every time you instantiate a file
+handle the kernel will instantiate a
+page cache object that has global
+locking semantics for that particular
+page cache object
+so if you have
+two writers or if you have a writer and
+a reader they're all competing and
+contending on that particular lock
+um especially if you have tailing
+iterators
+uh
+to to get access to get exclusive access
+to that particular memory region so so
+that's the first one
+but we've architected our code in a way
+that is a thread per core which means we
+have a single thing at any point in time
+accessing files
+and so perhaps the way i like to frame
+this as a general rule of thumb is that
+the page cache the generic page cache is
+never a bad choice it's just always not
+a good choice
+if you have an application specific
+problem that you're trying to solve like
+offering our users
+you know effectively
+a log interface with the kafka api
+access patterns and so it is always
+really a good middle ground to use and
+and and writing your code against cma is
+really tricky and hard to get right and
+it took us a couple of years to make
+sure that is that it's solid and and it
+crashes correctly and so on
+um
+and the last one that i'll mention here
+is that it introduces hearts to trackbox
+and i linked in the presentation uh a
+postgres blog where
+you know it was it was basically uh the
+bug
+was there for 20 years in postgres and
+postgres is one of the better engineers
+out in the world and so so you can
+understand you can start to understand
+why
+a generic scheduling algorithm is not
+really that useful when you have
+specific embedded domain knowledge about
+the problem you're trying to solve
+what eliminating the page catch gives us
+though
+in particular for performance because
+remember the the goal is to get 10 to
+100 x better tail latencies is that it
+gives us a thread local so really low
+latency cache
+that the format is ready to be shipped
+straight onto the wire so there's very
+little translation right we move away
+from caching pages into caching objects
+the reason that works for us is because
+the kafka model is just a header with a
+bunch of payload data
+and so we paid the cost of materializing
+the header
+a priori so that we can just take that
+entire byte array and ship it over onto
+the wire when the next request comes in
+so there's really no translation
+and perhaps more fundamentally
+is that we can learn the statistics from
+the file system
+latency back pressure and actually fail
+the next request one example is assume
+that you're trying to heartbeat
+a particular endpoint um
+and you know that in order to do the
+next heartbeat you have to write some
+data on the file system well we know if
+the current latency is twice as much as
+the next heartbeat then we can simply
+fail it without adding additional
+throughput or latency onto you know that
+is effectively wasted work on on the
+disk and so
+that transparency really bases a lot of
+performance
+when you get to the saturation when you
+get the to the to the tail latency scale
+so above 99.9 percentile and and every
+percentile between that and the max
+latency
+another big allocation that we have
+three left is adaptive allocation
+this is really a trivial thing that i
+think a lot of applications could could
+really benefit from you don't really
+need even a threat record architecture
+here
+the idea is that every time you update a
+global metadata like your file size it
+incurs all sorts of additional costs in
+the linux kernel it might have to update
+other inodes or other metadata whether
+it's folder
+metadata or just the file system and the
+data but anyways
+that operation is a global operation and
+it requires a lock
+on the kernel and so what we're doing
+here is you can use the follow cases
+call to effectively write zeros every 32
+megabytes
+and so instead of doing f sync we do f
+data sync because we know we have the
+size and every time we're about to heat
+over that 32 megabytes we pre-allocated
+or 32 megabytes
+and in real life use case that has
+anywhere from 15 to 20 latency
+improvement by doing this ahead of time
+you know effectively what you're doing
+is you're amortizing the cost of
+updating metadata in the kernel
+how does this all of this relate to to
+raft
+by bypassing the page cache and virtual
+memory and all of these techniques we
+get to
+embed
+hardware level knowledge into uh
+interrupt but one really interesting use
+case that we found while trying to
+optimize trying to reduce the flushes
+which are a global file system operation
+is
+um every time you're right in raft you
+have to flush to guarantee durability of
+the rights on this
+and so what we did is we learned from
+the guys
+that were building hardware where they
+get to scan the next series of
+operations and reorder them as long as
+the resulting set
+doesn't change the semantics so we can't
+change the right order but what we can
+do is we can drop the flushes if you
+have the right flush right flush right
+flush ratio what we do is we say okay
+for this batch of operations
+we're going to write three times drop
+two flushes and then flush at the end of
+the call and that has this huge
+performance improvement
+at the cost of a throughput improvement
+at the cost
+of actually artificially debouncing
+latency so actually increasing the
+latency just a little bit
+reduces the overall system latency and
+increases the throughput
+and so
+this is really useful for us and we do
+this because we get to learn
+transparently what the latencies being
+propagated from this are
+all the way into higher application
+level protocols and so this gives if you
+really think about it what we're doing
+here is we're just doing better buffer
+packing at the lowest level bits right
+instead of writing half a page flush
+read the next half page etc what we're
+doing is we're writing bigger buffers
+and and then we're flushing bigger
+buffers and we're reducing the number of
+flash operations
+then the next one that i think is really
+important when you build the threat per
+core model is
+an execution model for pipelining and
+pipelining is really critical in order
+to get latency why without pipelining
+you can do the de-bouncing trick that i
+mentioned right so if you dispatch one
+request wait for it to finish and then
+you know do the next one and do the next
+one that sequential order and it's
+really really slow and so what we do is
+the dispatching once you get a tcp
+connection accepted let's say on in this
+example is on core 0
+and you write into both core
+0 and core 1 in this particular example
+what we do is
+we we figure out the assignment
+of
+okay which cores are actually going to
+handle this particular data
+and then for those cores we simply
+pipeline the writes so if they're on two
+different course you're actually getting
+true parallelism and if you're in the
+same core then you're getting pipelining
+and you can take advantage of a lot of
+other optimizations like the debouncing
+for lowering the number of flush
+operations
+and the last one perhaps the most
+important one
+that you'll do is
+when you adopt
+a threepercore execution model
+its metadata becomes really difficult
+and the idea is that you no longer have
+global metadata
+and so if you don't have global metadata
+you always are going to be operating on
+a stale metadata and so you have to
+embrace that idea right you are will
+never have a global view of the data it
+is very expensive to do a
+synchronization event across 225 course
+right that that includes basically
+pushing a barrier to all of the cores
+serializing the metadata and then making
+sure that every core has a copy of it
+instead what we do is every time we send
+data to a remote core
+we piggyback information on the way back
+that is useful to the protocol
+dispatcher so for the kafka model we say
+okay go write this partition on a remote
+core and on your way back tell me what
+are the latency statistics of disk for
+that particular core how much data
+is there on that particular core if this
+tcp connection is a consumer let me know
+what is the gap between my head and the
+tail of the log so that i can start to
+do an execution planning on the next
+phase that comes in
+and this particular metadata
+piggybacking has had some of the most
+profound effects
+in simplifying the architecture so
+we could do this many different ways you
+could you know you could add an
+exception to the rule and simply say
+okay for for metadata we're going to
+have a global lock etc but what we found
+is that piggybacking information is very
+cheap computationally speaking right
+you're copying integers around
+and two really gives the tcp connection
+the view that it needs to do the job it
+doesn't have to be correct at all times
+or and by correct it just can't be
+incorrect right it can have a partial
+view of the data which is fine because
+not every core needs to have an
+understanding of what every other core
+is doing it just needs to know the
+information that it needs to know and so
+it's a much smaller problem
+and piggybacking information on the way
+back from a remote core to the
+originating core was one of the most
+profound architectural differences
+with that i will wrap it up the bottom
+two graphs show
+uh you know
+what are what are the difference in
+impact in terms of performance and what
+i'll highlight here is that a lot of
+these techniques are really aim
+for anything above the p90th percentile
+as you can see
+um i'm comparing kafka in black with red
+panda and red
+and one once red panda understand the
+hardware saturation right if your
+hardware isn't being saturated there's
+really very little that we could do
+if there's lots of room for computation
+and growth and and there's really no no
+back pressure all of these techniques
+matter when you start to care about the
+tail latency when you start to care
+about you know basically the entire
+distribution of your users and when you
+care to give predictable performance to
+your application
+all of this code is available online if
+you have any questions i'm always on on
+slack feel free to chat me there
+or feel free to say hi on twitter i hope
+you enjoy all right thanks
+excellent talk uh we have only about
+five minutes for questions uh i think
+can you join the hangouts just after
+this
+sure it's on zoom so if people have
+questions that's the best way
+to talk to you
+um i think you've answered a bunch of
+questions already um
+i think listening to this
+one question i have is
+do you still need an operating system or
+is to have your operating system become
+your enemy
+yeah that's a that's a great question um
+[Music]
+not not we you know
+i've thought i've thought a lot about
+this um not not as much as as
+as as other programs do um
+[Music]
+you know we really kind of want to own
+most of it for for predictable latencies
+and so
+the next step for us would be to write
+our own file system and we're actually
+not very far from it so if you look at
+the kafka api we keep track of of
+timestamps of offset of metadata we have
+multiple indexes and so
+you know i've thought about actually
+writing our own file system so that it
+just like you open up a block device
+file that's supposed to open up a file
+handle file you just open up
+just the device block file and you do a
+little bit of recovery and we have to do
+a lot of these techniques already if
+you're any kind of storage system
+because if the system crashes
+you have to look up some metadata and
+then you have to recover and recheck
+some that the data is the thing that you
+you know that the program said it is
+stored
+and so if we have recovery if we have
+time stamp if we have offset we have
+sizes we have minute data compression
+then what is the file system really
+doing for us you know
+what it's really doing is it's sort of
+being compatible with other programs and
+the reason we we haven't gone into just
+a fool on include os is that there's
+just other programs that people need to
+run often on the same machine whether
+it's for like
+you know authorization authentication
+like in our cloud there's like an ssh
+program that verifies that you know only
+the sre is allowed to ssh into that
+machine
+and so it becomes
+uh kind of a an operational hassle to to
+to just own them
+you know really create your own os image
+and
+um but yeah right now um
+you're right i think that's a really
+fantastic observation we really try to
+to just own the whole thing which is
+funny
+yeah it seems
+forget the name now but there's a
+trend of uh things of exokernel type
+development where you basically link
+your program into the kernel
+if as long as you use a safe language
+it's fine so if you consider that maybe
+as an option or ramp kernels i think
+they're also
+called yeah no and you know there are
+there isn't that much like all we need
+is really the initialization sequence
+um of of like okay bootstrap and really
+start this process but in terms of
+owning it in terms of like managing
+memory like you mentioned cpu cross-core
+one of i think the hardest thing was to
+do proper cpu accounting
+and
+and i posted a link on the chat
+it's really not just crossing the memory
+boundary is actually crossing the memory
+bounding boundary with
+with accounting so you say okay what is
+what is my budget to to leave my core
+and and otherwise i need to do local
+operations before i spend all my budget
+all my latency going to remote course
+so once once we got that worked out in
+red panda um then the rest you know i
+really started thinking about that
+there's so many cool problems to solve
+that it's just it's hard to
+hard to work on that
+i think it's only next year
+so
+um
+two minutes um
+maybe it's a bad question to ask with
+two minutes to go but
+what do you think about um
+has the the rise of arm on the server
+uh is this interesting for you or is it
+uh hugely interesting yeah
+so we uh we're releasing um
+arm support hopefully this week or next
+week our rva support and what it does is
+actually your price per byte on on a on
+a storage subsystem even for your active
+workload it's
+hugely cheaper it's like 30 20 20 to 30
+cheaper on the on the price per byte
+or or price per
+dollar per cycle basically spent
+it's very very cheap
+um
+i know i think it just has to do with
+the cost of how amazon is renting those
+computers to you is just cheaper um but
+yeah and you know what's an interesting
+stuff it's someone in the in the
+audience asked it which is
+is uh is this designed for super high
+you know like super tall machines and
+and the answer is actually the opposite
+and the idea is that when you design
+your system concurrently then
+parallelism becomes a free variable so
+we have this embedded firewall company
+that is using us in an arm
+setting actually not an arm sense uh
+just in a single core in a distributed
+uh router
+and instead of using the file system
+they use the kafka api because they get
+apples and you know tls and a bunch of
+like security and user management and so
+uh you know encryption and so
+um
+yeah anyways i i think that is a that is
+a really interesting thing to to think
+about parallelism and concurrency where
+parallelism is just a number of cores
+and it's this free runtime variable and
+so you can run from one core all the way
+up to 225 cores right so i get the
+signal that we have to wrap up uh but i
+think we'll see you in the hangout room
+thank you alex yeah all right thank you
+guys bye everyone
+[Music]
+you
