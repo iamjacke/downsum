@@ -8,7 +8,6 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
-	"sync"
 	"time"
 
 	"github.com/abadojack/whatlanggo"
@@ -18,6 +17,35 @@ import (
 
 const maxTokensPerChunk = 2000 // безопасный лимит (для GPT-4)
 const maxTotalTokens = 8000    // fallback для very long inputs
+
+type ModelInfo struct {
+	ID          string
+	Name        string
+	Description string
+}
+
+type ModelManager struct {
+	AvailableModels []ModelInfo
+	CurrentModel    ModelInfo
+}
+
+var (
+	GPT4 = ModelInfo{
+		ID:          "openai/o4-mini",
+		Name:        "GPT-4o Mini",
+		Description: "Optimized smaller GPT-4 variant",
+	}
+	DeepSeek = ModelInfo{
+		ID:          "deepseek/deepseek-r1-0528:free",
+		Name:        "deepseek-r1 free",
+		Description: "",
+	}
+)
+
+var llmModels = ModelManager{
+	AvailableModels: []ModelInfo{GPT4, DeepSeek},
+	CurrentModel:    DeepSeek,
+}
 
 func SummarizeSubtitlesFromStorage(client *openai.Client, storagePath string, maxSummaries int) {
 	count := 0
@@ -57,65 +85,50 @@ func SummarizeSubtitlesFromStorage(client *openai.Client, storagePath string, ma
 
 			log.Printf("📚 Summarizing %d chunk(s) for %s", len(chunks), videoDir)
 
-			var (
-				wg          sync.WaitGroup
-				summaryCh   = make(chan string, len(chunks))
-				ctx, cancel = context.WithTimeout(context.Background(), 2*time.Minute)
-			)
-			defer cancel()
+			var allSummaries []string
+			ctx := context.Background()
+			enc, _ := tiktoken.EncodingForModel("gpt-4o")
 
 			start := time.Now()
 			totalPromptTokens := 0
 			totalCompletionTokens := 0
 
 			for i, chunk := range chunks {
-				wg.Add(1)
-				go func(i int, chunk string) {
-					defer wg.Done()
+				prompt := buildMapPrompt(chunk, lang)
+				stream, err := client.CreateChatCompletionStream(ctx, openai.ChatCompletionRequest{
+					Model:    llmModels.CurrentModel.ID,
+					Messages: []openai.ChatCompletionMessage{{Role: "user", Content: prompt}},
+					Stream:   true,
+				})
+				if err != nil {
+					log.Printf("❌ Error opening stream for chunk %d in %s: %v", i+1, videoDir, err)
+					continue
+				}
+				promptTokens := enc.Encode(prompt, nil, nil)
+				totalPromptTokens += len(promptTokens)
 
-					prompt := buildMapPrompt(chunk, lang)
-					stream, err := client.CreateChatCompletionStream(ctx, openai.ChatCompletionRequest{
-						Model:    openai.GPT4oMini,
-						Messages: []openai.ChatCompletionMessage{{Role: "user", Content: prompt}},
-						Stream:   true,
-					})
+				defer stream.Close()
+				log.Printf("🟡 Streaming summary for chunk %d in %s:", i+1, videoDir)
+
+				var chunkSummary strings.Builder
+				for {
+					resp, err := stream.Recv()
+					if err == io.EOF {
+						break
+					}
 					if err != nil {
-						log.Printf("❌ Error opening stream for chunk %d in %s: %v", i+1, videoDir, err)
-						return
+						log.Printf("❌ Stream receive error in chunk %d: %v", i+1, err)
+						break
 					}
-					enc, _ := tiktoken.EncodingForModel("gpt-4o")
-					promptTokens := enc.Encode(prompt, nil, nil)
-					totalPromptTokens += len(promptTokens)
+					totalCompletionTokens += len(enc.Encode(resp.Choices[0].Delta.Content, nil, nil))
+					fmt.Print(resp.Choices[0].Delta.Content)
+					chunkSummary.WriteString(resp.Choices[0].Delta.Content)
+				}
 
-					defer stream.Close()
+				allSummaries = append(allSummaries, chunkSummary.String())
 
-					log.Printf("🟡 Streaming summary for chunk %d in %s:", i+1, videoDir)
-
-					var chunkSummary strings.Builder
-					for {
-						resp, err := stream.Recv()
-						if err == io.EOF {
-							break
-						}
-						if err != nil {
-							log.Printf("❌ Stream receive error in chunk %d: %v", i+1, err)
-							return
-						}
-						totalCompletionTokens += len(enc.Encode(resp.Choices[0].Delta.Content, nil, nil))
-						fmt.Print(resp.Choices[0].Delta.Content)
-						chunkSummary.WriteString(resp.Choices[0].Delta.Content)
-					}
-
-					summaryCh <- chunkSummary.String()
-				}(i, chunk)
-			}
-
-			wg.Wait()
-			close(summaryCh)
-
-			var allSummaries []string
-			for s := range summaryCh {
-				allSummaries = append(allSummaries, s)
+				// (optional) добавь паузу, если получишь ошибку rate limit даже при последовательном вызове
+				time.Sleep(2 * time.Second)
 			}
 
 			// Reduce stage (unchanged except context added and defer removed)
@@ -124,7 +137,8 @@ func SummarizeSubtitlesFromStorage(client *openai.Client, storagePath string, ma
 
 			finalPrompt := buildReducePrompt(allSummaries)
 			reduceStream, err := client.CreateChatCompletionStream(ctxReduce, openai.ChatCompletionRequest{
-				Model:    openai.GPT4oMini,
+				//Model:    openai.GPT4oMini,
+				Model:    llmModels.CurrentModel.ID,
 				Messages: []openai.ChatCompletionMessage{{Role: "user", Content: finalPrompt}},
 				Stream:   true,
 			})
@@ -133,7 +147,7 @@ func SummarizeSubtitlesFromStorage(client *openai.Client, storagePath string, ma
 				return nil
 			}
 			defer reduceStream.Close()
-			enc, _ := tiktoken.EncodingForModel("gpt-4o")
+			enc, _ = tiktoken.EncodingForModel("gpt-4o")
 			promptTokens := enc.Encode(finalPrompt, nil, nil)
 			totalPromptTokens += len(promptTokens)
 

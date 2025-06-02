@@ -15,8 +15,6 @@ export interface SubtitleWindowProps {
   content: string;
   format: ContentFormat | null;
   video: SubtitleData | null;
-  copied: boolean;
-  onCopy: () => void;
   textAreaRef?: React.RefObject<HTMLTextAreaElement>;
   onOpenLocation?: (type: "txt" | "srt" | "sum", videoId: string | undefined) => void;
 }
@@ -28,11 +26,12 @@ export const SubtitleWindow = (props: SubtitleWindowProps) => {
     content,
     format,
     video,
-    copied,
-    onCopy,
     textAreaRef,
     onOpenLocation,
   } = props;
+
+  const [copied, setCopied] = useState(false);
+  const [toast, setToast] = useState(false);
 
   // Все хуки должны быть вызваны всегда, до любого return
   const [activeHash, setActiveHash] = useState<string>(
@@ -76,6 +75,7 @@ export const SubtitleWindow = (props: SubtitleWindowProps) => {
   const srtEntries = React.useMemo(() => (format === "srt" ? parseSRT(content) : []), [format, content]);
 
   useEffect(() => {
+    setCopied(false);
     // moved hook to always run, with open as a dep, but effect logic gated as before
     if (!open) return;
     // Save previous hash
@@ -128,6 +128,25 @@ export const SubtitleWindow = (props: SubtitleWindowProps) => {
     },
     []
   );
+
+  const isMobile = typeof window !== "undefined" && window.innerWidth <= 600; // или см. либу useMediaQuery
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(content);
+      setCopied(true);
+      if (isMobile) {
+        setToast(true);
+        setTimeout(() => {
+          setToast(false);
+        }, 2000);
+      } else {
+        onClose();
+      }
+    } catch {
+      // ignore errors
+    }
+  };
 
   // Plain text (TXT) rendering
   function renderTXT(txt: string) {
@@ -204,8 +223,6 @@ export const SubtitleWindow = (props: SubtitleWindowProps) => {
     );
   }
 
-  const isMobile = typeof window !== "undefined" && window.innerWidth <= 600; // или см. либу useMediaQuery
-
   const headerClass = isMobile
     ? subtitleWindowUi.headerMobileFixed
     : subtitleWindowUi.header;
@@ -255,7 +272,7 @@ export const SubtitleWindow = (props: SubtitleWindowProps) => {
           </div>
         )}
         <div className="mb-4">
-          <Button onClick={onCopy} className={subtitleWindowUi.copyButton} variant="secondary">
+          <Button onClick={handleCopy} className={subtitleWindowUi.copyButton} variant="secondary">
             {copied ? (
               <>
                 <ClipboardCheck className="w-4 h-4 mr-2" /> Copied!
@@ -266,6 +283,11 @@ export const SubtitleWindow = (props: SubtitleWindowProps) => {
               </>
             )}
           </Button>
+          {isMobile && toast && (
+            <div className="mt-2 text-sm text-center text-green-600 dark:text-green-400">
+              Text copied to clipboard!
+            </div>
+          )}
         </div>
         {format === "sum" ? (
           <div className={subtitleWindowUi.sumContent}>

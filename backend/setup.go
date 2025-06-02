@@ -36,7 +36,7 @@ func setup(s3Client *s3.Client, forceUpdate bool, openaiClient *openai.Client) {
 
 	downloadMissingVideos(s3Client, bucket, videoMap, localDirs, forceUpdate)
 	syncMetadata(videoMap, forceUpdate)
-	summarizer.SummarizeSubtitlesFromStorage(openaiClient, getStoragePath(), 0)
+	summarizer.SummarizeSubtitlesFromStorage(openaiClient, getStoragePath(), 200)
 }
 
 // scanLocalStorage builds a set of local video folders in ./storage

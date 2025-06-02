@@ -542,11 +542,14 @@ func deleteHandler(w http.ResponseWriter, r *http.Request) {
 }
 
 func initOpenAIClient() *openai.Client {
-	apiKey := os.Getenv("OPENAI_API_KEY")
-	if apiKey == "" {
-		log.Fatal("❌ OPENAI_API_KEY not set")
-	}
-	return openai.NewClient(apiKey)
+	// apiKey := os.Getenv("OPENAI_API_KEY")
+	// if apiKey == "" {
+	// 	log.Fatal("❌ OPENAI_API_KEY not set")
+	// }
+	cfg := openai.DefaultConfig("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")
+	cfg.BaseURL = "https://openrouter.ai/api/v1"
+
+	return openai.NewClientWithConfig(cfg)
 }
 
 func recoveryMiddleware(next http.Handler) http.Handler {

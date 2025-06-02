@@ -308,8 +308,18 @@ export const Popup = () => {
     }
   });
 
+  const isLocalEnv =
+    typeof window !== "undefined" &&
+    (
+      window.location.hostname === "localhost" ||
+      window.location.hostname === "127.0.0.1"
+    );
+
   const [apiHost, setApiHost] = useState<string>(
-    () => localStorage.getItem("apiHost") || LOCAL_URL
+    () =>
+      isLocalEnv
+        ? LOCAL_URL
+        : PRODUCTION_URL
   );
 
   useEffect(() => {
@@ -596,8 +606,6 @@ export const Popup = () => {
           format={modalSumContent ? "sum" : modalFormat}
           video={currentVideo}
           onOpenLocation={handleOpenLocation}
-          copied={copied}
-          onCopy={handleCopy}
         />
       )}
     </div>
