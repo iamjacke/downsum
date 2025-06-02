@@ -487,7 +487,7 @@ func getVideoSummaryHandler(w http.ResponseWriter, r *http.Request) {
 		text := string(data)
 		summary = &text
 	}
-	log.Printf("⚠️ Sumamry: %s %s", summary, summaryPath)
+	log.Printf("-> Sumamry: %s %s", summary, summaryPath)
 
 	resp := models.SummaryResponse{
 		VideoID: videoID,
