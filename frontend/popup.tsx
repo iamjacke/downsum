@@ -23,7 +23,7 @@ import {
 } from "./components/ui/dropdown";
 import { DropdownMenuSeparator } from "@radix-ui/react-dropdown-menu";
 import { API_HOST, PRODUCTION_URL, LOCAL_URL, INITIAL_DATE } from "@/constants";
-import { cn, extractYouTubeVideoId, fetchWithTimeout, isChromeExtension } from "@/lib/utils";
+import { cn, extractYouTubeVideoId, fetchWithTimeout, isChromeExtension, isLocalEnv } from "@/lib/utils";
 import { FETCH_TIMEOUT_MS } from "@/constants";
 import { CSSTransition } from "react-transition-group";
 import { SubtitleData, SubtitleStatus, ContentFormat } from "@/types";
@@ -308,26 +308,23 @@ export const Popup = () => {
     }
   });
 
-  const isLocalEnv =
-    typeof window !== "undefined" &&
-    (
-      window.location.hostname === "localhost" ||
-      window.location.hostname === "127.0.0.1"
-    );
-
-  const [apiHost, setApiHost] = useState<string>(
-    () =>
-      isLocalEnv
-        ? LOCAL_URL
-        : PRODUCTION_URL
-  );
+  const [apiHost, setApiHost] = useState<string>(() => {
+    const stored = localStorage.getItem("apiHost");
+    if (stored) return stored;
+    return isLocalEnv ? LOCAL_URL : PRODUCTION_URL;
+  });
 
   useEffect(() => {
     localStorage.setItem("apiHost", apiHost);
   }, [apiHost]);
 
   const toggleHost = () => {
-    setApiHost((prev) => (prev === LOCAL_URL ? PRODUCTION_URL : LOCAL_URL));
+    setApiHost((prev) => {
+      const next = prev === LOCAL_URL ? PRODUCTION_URL : LOCAL_URL;
+      localStorage.setItem("apiHost", next);
+      return next;
+    });
+    window.location.reload();
   };
 
   // Handle location.hash after subtitles are loaded
@@ -364,7 +361,7 @@ export const Popup = () => {
   return (
     <div className={clsx(popupUi.container)}>
       <div
-        style={{ maxWidth: 380, width: "100%" }}
+        style={{ minWidth: 380, maxWidth: 380, width: "100%" }}
         className={clsx(
           popupUi.inner,
           isChromeExtension() ? "h-[480px]" : "h-screen"
@@ -379,7 +376,7 @@ export const Popup = () => {
                   href={
                     apiHost === LOCAL_URL
                       ? "http://localhost:5173/"
-                      : "https://positive-comfort-production.up.railway.app/"
+                      : "https://downsub-production.up.railway.app/"
                   }
                   target="_blank"
                   rel="noopener noreferrer"

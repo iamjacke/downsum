@@ -56,3 +56,12 @@ export const isChromeExtension = (): boolean => {
     typeof (window as any).chrome !== "undefined" &&
     typeof (window as any).chrome.runtime !== "undefined";
 };
+
+export const isLocalEnv =
+  typeof window !== "undefined" &&
+  (
+    window.location.hostname === "localhost" ||
+    window.location.hostname === "127.0.0.1" ||
+    window.location.protocol === "chrome-extension:"
+
+  );
