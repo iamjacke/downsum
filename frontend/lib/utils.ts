@@ -53,8 +53,7 @@ export const isExtensionPopup = () => {
 
 export const isChromeExtension = (): boolean => {
   return typeof window !== "undefined" &&
-    typeof (window as any).chrome !== "undefined" &&
-    typeof (window as any).chrome.runtime !== "undefined";
+    window.location.protocol === "chrome-extension:"
 };
 
 export const isLocalEnv =
@@ -63,5 +62,4 @@ export const isLocalEnv =
     window.location.hostname === "localhost" ||
     window.location.hostname === "127.0.0.1" ||
     window.location.protocol === "chrome-extension:"
-
   );

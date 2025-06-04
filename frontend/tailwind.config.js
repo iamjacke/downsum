@@ -6,6 +6,7 @@ const config: Config = {
     "./index.html",
     "./main.tsx",
     "./popup.tsx",
+    './styles/uiClasses.ts',
     "./components/**/*.{ts,tsx}",
   ],
   theme: {

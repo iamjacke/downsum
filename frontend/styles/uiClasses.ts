@@ -1,5 +1,5 @@
 export const popupUi = {
-  container: "flex w-screen h-screen",
+  container: "flex h-screen w-[100%]",
   inner:
     "relative bg-background text-foreground border border-border rounded-md max-w-sm flex-shrink-0",
   scroll: "inset-0 overflow-y",
@@ -56,7 +56,7 @@ export const subtitleWindowUi = {
   mobile:[width:380px] mobile:max-w-full
   mobile:left-1/2 mobile:top-1/2 mobile:-translate-x-1/2 mobile:-translate-y-1/2 mobile:rounded-md mobile:shadow-2xl
 `,
-stickyHeader: '',
+  stickyHeader: "",
   srtEntryBase: "p-2 mb-1 border rounded shadow-sm border-border bg-muted/40", // from SubtitleWindow
   srtEntryActive: "bg-yellow-100 dark:bg-yellow-900 border-yellow-400", // from SubtitleWindow
   srtIndex: "font-mono text-xs text-muted-foreground", // from SubtitleWindow
@@ -81,6 +81,8 @@ export const subtitleModalUi = {
     "w-full min-h-[200px] p-4 border border-muted rounded resize-none bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-blue-500",
   textareaMobile:
     "w-full min-h-[150px] p-3 border border-muted rounded resize-none bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-blue-500",
+  textareaDesktop:
+    "text-sm whitespace-pre-wrap overflow-y-auto mb-4 w-full bg-white dark:bg-zinc-900 border border-input rounded p-2 resize-none focus:outline focus:outline-ring focus:outline-2 grow h-[78vh] min-h-[200px]",
   markdown: "prose max-w-none p-4 overflow-auto",
   selectAllButton:
     "mr-2 px-3 py-1 text-sm font-medium border border-muted rounded hover:bg-muted/20",
@@ -89,10 +91,8 @@ export const subtitleModalUi = {
   mobileToast:
     "fixed bottom-4 left-1/2 transform -translate-x-1/2 bg-blue-600 text-white px-4 py-2 rounded shadow-lg",
   contentBase:
-    "fixed z-50 top-1/2 left-1/2 overflow-y-auto -translate-x-1/2 -translate-y-1/2 bg-white dark:bg-zinc-900 rounded-lg shadow-lg p-4 border border-border",
+    "fixed z-50 top-1/2 left-1/2 overflow-y-auto -translate-x-1/2 -translate-y-1/2 bg-white dark:bg-zinc-900 rounded-lg shadow-lg p-4 border border-border w-full h-full",
   contentMobile: "w-[99vw] max-w-[99vw] max-h-[95dvh] p-2 rounded-md",
   contentExtensionPopup: "w-[95vw] max-w-[480px] max-h-[85vh] p-4 rounded-lg",
   contentDefault: "w-[95vw] max-w-4xl max-h-[95vh] p-4 rounded-lg",
-  textareaDesktop:
-    "text-sm whitespace-pre-wrap max-h-[50vh] overflow-y-auto mb-4 w-full bg-white dark:bg-zinc-900 border border-input rounded p-2 resize-none focus:outline focus:outline-ring focus:outline-2",
 };
