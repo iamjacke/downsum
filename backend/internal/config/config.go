@@ -18,6 +18,7 @@ type Config struct {
 	OpenAI   OpenAIConfig   `yaml:"openai"`
 	Worker   WorkerConfig   `yaml:"worker"`
 	Prompt   PromptConfig   `yaml:"prompt"`
+	YouTube  YouTubeConfig  `yaml:"youtube"`
 	CORS     struct {
 		AllowedOrigins []string `yaml:"allowed_origins"`
 	} `yaml:"cors"`
@@ -85,6 +86,11 @@ type PromptConfig struct {
 	Template string `yaml:"template"`
 }
 
+// YouTubeConfig represents YouTube API configuration
+type YouTubeConfig struct {
+	APIKey string `yaml:"api_key"`
+}
+
 var globalConfig *Config
 
 // LoadConfig loads the configuration from a file
@@ -138,5 +144,6 @@ func validateConfig(config *Config) error {
 		return fmt.Errorf("openai api key is required")
 	}
 
+	// YouTube API key is optional
 	return nil
 }
