@@ -3,16 +3,16 @@ package summarizer
 import (
 	"context"
 	"fmt"
-	"io"
-	"log"
 	"os"
 	"path/filepath"
 	"strings"
-	"time"
 
-	"github.com/abadojack/whatlanggo"
+	"github.com/Jacke/downsub/config"
+	"github.com/Jacke/downsub/internal/prompts"
+	"github.com/Jacke/downsub/internal/service"
 	"github.com/pkoukk/tiktoken-go"
 	"github.com/sashabaranov/go-openai"
+	"go.uber.org/zap"
 )
 
 const maxTokensPerChunk = 2000 // безопасный лимит (для GPT-4)
@@ -47,146 +47,153 @@ var llmModels = ModelManager{
 	CurrentModel:    DeepSeek,
 }
 
-func SummarizeSubtitlesFromStorage(client *openai.Client, storagePath string, maxSummaries int) {
-	count := 0
+// Summarizer handles the summarization of subtitles
+type Summarizer struct {
+	client         *openai.Client
+	cfg            *config.Config
+	logger         *zap.Logger
+	summaryService service.SummaryServiceInterface
+}
 
-	_ = filepath.Walk(storagePath, func(path string, info os.FileInfo, err error) error {
-		if err != nil || info.IsDir() {
-			return nil
+// NewSummarizer creates a new Summarizer instance
+func NewSummarizer(
+	client *openai.Client,
+	cfg *config.Config,
+	logger *zap.Logger,
+	summaryService service.SummaryServiceInterface,
+) *Summarizer {
+	return &Summarizer{
+		client:         client,
+		cfg:            cfg,
+		logger:         logger,
+		summaryService: summaryService,
+	}
+}
+
+func SummarizeSubtitlesFromStorage(
+	client *openai.Client,
+	storagePath string,
+	maxSummaries int,
+	cfg *config.Config,
+	summaryService service.SummaryServiceInterface,
+) error {
+	logger := zap.L().Named("summarizer")
+	summarizer := NewSummarizer(client, cfg, logger, summaryService)
+
+	// Get all subtitle files
+	files, err := filepath.Glob(filepath.Join(storagePath, "*.srt"))
+	if err != nil {
+		return fmt.Errorf("failed to list subtitle files: %w", err)
+	}
+
+	// Process each file
+	for _, file := range files {
+		// Skip if we've reached the maximum number of summaries
+		if maxSummaries <= 0 {
+			break
 		}
-		if count >= maxSummaries {
-			return filepath.SkipDir
+
+		// Read the subtitle file
+		content, err := os.ReadFile(file)
+		if err != nil {
+			logger.Error("failed to read subtitle file",
+				zap.String("file", file),
+				zap.Error(err))
+			continue
 		}
 
-		if filepath.Base(path) == "subtitle.txt" {
-			videoDir := filepath.Dir(path)
-			summaryPath := filepath.Join(videoDir, "summary_common.txt")
-			if _, err := os.Stat(summaryPath); err == nil {
-				log.Printf("✅ Already summarized: %s", videoDir)
-				return nil
-			}
-
-			content, err := os.ReadFile(path)
-			if err != nil {
-				log.Printf("❌ Failed to read %s: %v", path, err)
-				return nil
-			}
-
-			lang := whatlanggo.Detect(string(content)).Lang.Iso6391()
-			if lang == "" {
-				lang = "en"
-			}
-
-			chunks, err := splitIntoChunks(string(content), maxTokensPerChunk)
-			if err != nil {
-				log.Printf("❌ Tokenization error in %s: %v", videoDir, err)
-				return nil
-			}
-
-			log.Printf("📚 Summarizing %d chunk(s) for %s", len(chunks), videoDir)
-
-			var allSummaries []string
-			ctx := context.Background()
-			enc, _ := tiktoken.EncodingForModel("gpt-4o")
-
-			start := time.Now()
-			totalPromptTokens := 0
-			totalCompletionTokens := 0
-
-			for i, chunk := range chunks {
-				prompt := buildMapPrompt(chunk, lang)
-				stream, err := client.CreateChatCompletionStream(ctx, openai.ChatCompletionRequest{
-					Model:    llmModels.CurrentModel.ID,
-					Messages: []openai.ChatCompletionMessage{{Role: "user", Content: prompt}},
-					Stream:   true,
-				})
-				if err != nil {
-					log.Printf("❌ Error opening stream for chunk %d in %s: %v", i+1, videoDir, err)
-					continue
-				}
-				promptTokens := enc.Encode(prompt, nil, nil)
-				totalPromptTokens += len(promptTokens)
-
-				defer stream.Close()
-				log.Printf("🟡 Streaming summary for chunk %d in %s:", i+1, videoDir)
-
-				var chunkSummary strings.Builder
-				for {
-					resp, err := stream.Recv()
-					if err == io.EOF {
-						break
-					}
-					if err != nil {
-						log.Printf("❌ Stream receive error in chunk %d: %v", i+1, err)
-						break
-					}
-					totalCompletionTokens += len(enc.Encode(resp.Choices[0].Delta.Content, nil, nil))
-					fmt.Print(resp.Choices[0].Delta.Content)
-					chunkSummary.WriteString(resp.Choices[0].Delta.Content)
-				}
-
-				allSummaries = append(allSummaries, chunkSummary.String())
-
-				// (optional) добавь паузу, если получишь ошибку rate limit даже при последовательном вызове
-				time.Sleep(2 * time.Second)
-			}
-
-			// Reduce stage (unchanged except context added and defer removed)
-			ctxReduce, cancelReduce := context.WithTimeout(context.Background(), 1*time.Minute)
-			defer cancelReduce()
-
-			finalPrompt := buildReducePrompt(allSummaries)
-			reduceStream, err := client.CreateChatCompletionStream(ctxReduce, openai.ChatCompletionRequest{
-				//Model:    openai.GPT4oMini,
-				Model:    llmModels.CurrentModel.ID,
-				Messages: []openai.ChatCompletionMessage{{Role: "user", Content: finalPrompt}},
-				Stream:   true,
-			})
-			if err != nil {
-				log.Printf("❌ Error opening reduce stream: %v", err)
-				return nil
-			}
-			defer reduceStream.Close()
-			enc, _ = tiktoken.EncodingForModel("gpt-4o")
-			promptTokens := enc.Encode(finalPrompt, nil, nil)
-			totalPromptTokens += len(promptTokens)
-
-			log.Println("🔵 Starting final reduce stage...")
-
-			var reducedSummary strings.Builder
-			for {
-				resp, err := reduceStream.Recv()
-				if err == io.EOF {
-					break
-				}
-				if err != nil {
-					log.Printf("❌ Stream receive error (reduce): %v", err)
-					break
-				}
-				totalCompletionTokens += len(enc.Encode(resp.Choices[0].Delta.Content, nil, nil))
-				fmt.Print(resp.Choices[0].Delta.Content)
-				reducedSummary.WriteString(resp.Choices[0].Delta.Content)
-			}
-			fmt.Println("\n✅ Final summary complete.")
-
-			count++
-			duration := time.Since(start)
-			fmt.Printf("⏱ Время суммаризации: %v\n", duration)
-
-			totalTokens := totalPromptTokens + totalCompletionTokens
-
-			pricePer1K := 0.005
-			cost := float64(totalTokens) / 1000 * pricePer1K
-			fmt.Printf("💸 Оценочная стоимость: $%.4f (%d токенов)\n", cost, totalTokens)
-
-			if err := os.WriteFile(summaryPath, []byte(reducedSummary.String()), 0644); err != nil {
-				log.Printf("❌ Failed to save summary for %s: %v", videoDir, err)
-			} else {
-				log.Printf("✅ Summary saved: %s", videoDir)
-			}
+		// Process the subtitles
+		summary, err := summarizer.processSubtitles(context.Background(), string(content))
+		if err != nil {
+			logger.Error("failed to process subtitles",
+				zap.String("file", file),
+				zap.Error(err))
+			continue
 		}
-		return nil
-	})
+
+		// Save the summary using the summary service
+		summaryRecord, err := summaryService.GenerateSummary(
+			context.Background(),
+			0,    // TODO: Get actual subtitle ID
+			"en", // TODO: Detect language
+			1,    // Using 1 as default prompt template ID
+			summary,
+		)
+		if err != nil {
+			logger.Error("failed to save summary",
+				zap.String("file", file),
+				zap.Error(err))
+			continue
+		}
+
+		// Log success
+		logger.Info("successfully generated summary",
+			zap.String("file", file),
+			zap.Int64("summary_id", summaryRecord.ID),
+			zap.String("storage_path", summaryRecord.StoragePath))
+
+		maxSummaries--
+	}
+
+	return nil
+}
+
+func (s *Summarizer) processSubtitles(ctx context.Context, content string) (string, error) {
+	// Split content into chunks
+	chunks := splitIntoChunks(content, s.cfg.LLM.MaxTokensPerChunk)
+
+	// Process each chunk
+	var summaries []string
+	for i, chunk := range chunks {
+		summary, err := s.processChunk(ctx, chunk, i+1, len(chunks))
+		if err != nil {
+			return "", fmt.Errorf("failed to process chunk %d: %w", i+1, err)
+		}
+		summaries = append(summaries, summary)
+	}
+
+	// If we have multiple chunks, reduce them into a final summary
+	if len(summaries) > 1 {
+		finalSummary, err := s.reduceSummaries(ctx, summaries)
+		if err != nil {
+			return "", fmt.Errorf("failed to reduce summaries: %w", err)
+		}
+		return finalSummary, nil
+	}
+
+	return summaries[0], nil
+}
+
+func splitIntoChunks(content string, maxTokens int) []string {
+	// Simple implementation - split by newlines and combine until we reach maxTokens
+	var chunks []string
+	var currentChunk strings.Builder
+	currentTokens := 0
+
+	lines := strings.Split(content, "\n")
+	for _, line := range lines {
+		// Estimate tokens (rough estimate: 1 token ≈ 4 characters)
+		lineTokens := len(line) / 4
+		if lineTokens == 0 {
+			lineTokens = 1
+		}
+
+		if currentTokens+lineTokens > maxTokens && currentChunk.Len() > 0 {
+			chunks = append(chunks, currentChunk.String())
+			currentChunk.Reset()
+			currentTokens = 0
+		}
+
+		currentChunk.WriteString(line)
+		currentChunk.WriteString("\n")
+		currentTokens += lineTokens
+	}
+
+	if currentChunk.Len() > 0 {
+		chunks = append(chunks, currentChunk.String())
+	}
+
+	return chunks
 }
 
 // Строит промт
@@ -224,36 +231,6 @@ func buildMapPrompt(text string, lang string) string {
 `, text)
 }
 
-// Разбивает текст на чанки, не превышающие maxTokens
-func splitIntoChunks(text string, maxTokens int) ([]string, error) {
-	enc, err := tiktoken.EncodingForModel("gpt-4")
-	if err != nil {
-		return nil, err
-	}
-
-	words := strings.Split(text, " ")
-	var chunks []string
-	var currentChunk []string
-	currentTokens := 0
-
-	for _, word := range words {
-		tokens := len(enc.Encode(word, nil, nil))
-		if currentTokens+tokens > maxTokens {
-			chunks = append(chunks, strings.Join(currentChunk, " "))
-			currentChunk = []string{word}
-			currentTokens = tokens
-		} else {
-			currentChunk = append(currentChunk, word)
-			currentTokens += tokens
-		}
-	}
-
-	if len(currentChunk) > 0 {
-		chunks = append(chunks, strings.Join(currentChunk, " "))
-	}
-	return chunks, nil
-}
-
 func NumTokensFromMessages(messages []openai.ChatCompletionMessage, model string) (int, error) {
 	tkm, err := tiktoken.EncodingForModel(model)
 	if err != nil {
@@ -281,4 +258,127 @@ func NumTokensFromMessages(messages []openai.ChatCompletionMessage, model string
 	numTokens += 3 // для assistant'а
 
 	return numTokens, nil
+}
+
+func (s *Summarizer) processChunk(ctx context.Context, chunk string, chunkIndex int, totalChunks int) (string, error) {
+	// Get the chunk prompt template
+	template, err := prompts.GetManager().GetTemplate("summary_chunk")
+	if err != nil {
+		return "", fmt.Errorf("failed to get chunk prompt template: %w", err)
+	}
+
+	// Replace template variables
+	prompt := strings.Replace(template.Template, "{{.Content}}", chunk, -1)
+
+	// Create a context with timeout
+	ctx, cancel := context.WithTimeout(ctx, s.cfg.Timeouts.Summary)
+	defer cancel()
+
+	// Create the chat completion request
+	req := openai.ChatCompletionRequest{
+		Model: openai.GPT4,
+		Messages: []openai.ChatCompletionMessage{
+			{
+				Role:    openai.ChatMessageRoleSystem,
+				Content: prompt,
+			},
+		},
+		Temperature: 0.7,
+	}
+
+	// Make the API call
+	resp, err := s.client.CreateChatCompletion(ctx, req)
+	if err != nil {
+		return "", fmt.Errorf("failed to create chat completion: %w", err)
+	}
+
+	if len(resp.Choices) == 0 {
+		return "", fmt.Errorf("no response from OpenAI API")
+	}
+
+	return resp.Choices[0].Message.Content, nil
+}
+
+func (s *Summarizer) reduceSummaries(ctx context.Context, summaries []string) (string, error) {
+	// Get the reduce prompt template
+	template, err := prompts.GetManager().GetTemplate("summary_reduce")
+	if err != nil {
+		return "", fmt.Errorf("failed to get reduce prompt template: %w", err)
+	}
+
+	// Join summaries with newlines
+	content := strings.Join(summaries, "\n\n")
+
+	// Replace template variables
+	prompt := strings.Replace(template.Template, "{{.Content}}", content, -1)
+
+	// Create a context with timeout
+	ctx, cancel := context.WithTimeout(ctx, s.cfg.Timeouts.Summary)
+	defer cancel()
+
+	// Create the chat completion request
+	req := openai.ChatCompletionRequest{
+		Model: openai.GPT4,
+		Messages: []openai.ChatCompletionMessage{
+			{
+				Role:    openai.ChatMessageRoleSystem,
+				Content: prompt,
+			},
+		},
+		Temperature: 0.7,
+	}
+
+	// Make the API call
+	resp, err := s.client.CreateChatCompletion(ctx, req)
+	if err != nil {
+		return "", fmt.Errorf("failed to create chat completion: %w", err)
+	}
+
+	if len(resp.Choices) == 0 {
+		return "", fmt.Errorf("no response from OpenAI API")
+	}
+
+	return resp.Choices[0].Message.Content, nil
+}
+
+func (s *Summarizer) generateCommonSummary(ctx context.Context, summaries []string) (string, error) {
+	// Get the common summary prompt template
+	template, err := prompts.GetManager().GetTemplate("summary_common")
+	if err != nil {
+		return "", fmt.Errorf("failed to get common summary prompt template: %w", err)
+	}
+
+	// Join summaries with newlines
+	content := strings.Join(summaries, "\n\n")
+
+	// Replace template variables
+	prompt := strings.Replace(template.Template, "{{.Content}}", content, -1)
+
+	// Create a context with timeout
+	ctx, cancel := context.WithTimeout(ctx, s.cfg.Timeouts.Summary)
+	defer cancel()
+
+	// Create the chat completion request
+	req := openai.ChatCompletionRequest{
+		Model: openai.GPT4,
+		Messages: []openai.ChatCompletionMessage{
+			{
+				Role:    openai.ChatMessageRoleSystem,
+				Content: prompt,
+			},
+		},
+		Temperature: 0.7,
+	}
+
+	// Make the API call
+	resp, err := s.client.CreateChatCompletion(ctx, req)
+	if err != nil {
+		return "", fmt.Errorf("failed to create chat completion: %w", err)
+	}
+
+	if len(resp.Choices) == 0 {
+		return "", fmt.Errorf("no response from OpenAI API")
+	}
+
+	return resp.Choices[0].Message.Content, nil
 }

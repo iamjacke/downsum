@@ -7,8 +7,9 @@ import (
 	"os"
 	"path/filepath"
 
+	"github.com/Jacke/downsub/config"
 	"github.com/aws/aws-sdk-go-v2/aws"
-	"github.com/aws/aws-sdk-go-v2/config"
+	awsconfig "github.com/aws/aws-sdk-go-v2/config"
 	"github.com/aws/aws-sdk-go-v2/credentials"
 	"github.com/aws/aws-sdk-go-v2/feature/s3/manager"
 	"github.com/aws/aws-sdk-go-v2/service/s3"
@@ -128,12 +129,12 @@ func removeDisableGzip(stack *middleware.Stack) error {
 }
 
 func initS3Client() *s3.Client {
-	cfg, err := config.LoadDefaultConfig(context.Background(),
-		config.WithRegion("us-east-1"), // используйте регион, как AWS CLI
-		config.WithCredentialsProvider(credentials.StaticCredentialsProvider{
+	cfg, err := awsconfig.LoadDefaultConfig(context.Background(),
+		awsconfig.WithRegion(config.AppConfig.S3.Region),
+		awsconfig.WithCredentialsProvider(credentials.StaticCredentialsProvider{
 			Value: aws.Credentials{
-				AccessKeyID:     "629f5a4c022d2920a13548f798245084",
-				SecretAccessKey: "c80791acaecee6ba2acd02fbe845afc9e7404eef40b5897cd0cd537819413767",
+				AccessKeyID:     config.AppConfig.S3.AccessKeyID,
+				SecretAccessKey: config.AppConfig.S3.SecretKey,
 			},
 		}),
 	)
@@ -144,7 +145,7 @@ func initS3Client() *s3.Client {
 
 	client := s3.NewFromConfig(cfg, func(o *s3.Options) {
 		o.UsePathStyle = true
-		o.BaseEndpoint = aws.String("https://***REMOVED***/storage/v1/s3")
+		o.BaseEndpoint = aws.String(config.AppConfig.S3.Endpoint)
 		o.APIOptions = nil
 		o.ClientLogMode = aws.ClientLogMode(0)
 		o.APIOptions = append(o.APIOptions, removeDisableGzip)

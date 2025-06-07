@@ -15,7 +15,7 @@ import (
 
 type SubtitleService struct {
 	Logger        *zap.Logger
-	Repo          *repository.SubtitleRepository
+	Repo          repository.SubtitleRepository
 	S3Uploader    func(videoID, dir string) error
 	Downloader    func(title, token, videoID string) (string, error)
 	MetaFetcher   func(videoID, dir string, force bool) (models.SubtitleInfo, error)
@@ -34,6 +34,11 @@ func (s *SubtitleService) HasSubtitles(videoID string) bool {
 var ErrInvalidURL = errors.New("invalid or empty URL")
 
 func ExtractYouTubeID(link string) string {
+	// Check if the input is a plain video ID
+	if matched, _ := regexp.MatchString(`^[a-zA-Z0-9_-]{11}$`, link); matched {
+		return link
+	}
+
 	u, err := url.Parse(link)
 	if err != nil {
 		return ""

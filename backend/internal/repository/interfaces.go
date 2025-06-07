@@ -1,0 +1,34 @@
+package repository
+
+import (
+	"context"
+
+	"github.com/Jacke/downsub/internal/model"
+)
+
+type SubtitleRepository interface {
+	Create(ctx context.Context, subtitle *model.Subtitle) error
+	Get(ctx context.Context, id int64) (*model.Subtitle, error)
+	GetByVideoID(ctx context.Context, videoID string) (*model.Subtitle, error)
+	List(ctx context.Context) ([]*model.Subtitle, error)
+	Update(ctx context.Context, subtitle *model.Subtitle) error
+	Delete(ctx context.Context, id int64) error
+}
+
+type SummaryRepository interface {
+	Create(ctx context.Context, summary *model.Summary) error
+	Get(ctx context.Context, id int64) (*model.Summary, error)
+	GetBySubtitleAndTemplate(ctx context.Context, subtitleID int64, templateID int64) (*model.Summary, error)
+	ListBySubtitle(ctx context.Context, subtitleID int64) ([]*model.Summary, error)
+	Update(ctx context.Context, summary *model.Summary) error
+	Delete(ctx context.Context, id int64) error
+	GetLatestRevision(ctx context.Context, subtitleID int64, templateID int64) (int32, error)
+}
+
+type PromptTemplateRepository interface {
+	Create(ctx context.Context, template *model.PromptTemplate) error
+	Get(ctx context.Context, id int64) (*model.PromptTemplate, error)
+	List(ctx context.Context) ([]*model.PromptTemplate, error)
+	Update(ctx context.Context, template *model.PromptTemplate) error
+	Delete(ctx context.Context, id int64) error
+}

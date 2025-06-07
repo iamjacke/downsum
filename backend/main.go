@@ -1,42 +1,43 @@
 package main
 
 import (
-	"bufio"
-	"bytes"
 	"context"
+	"database/sql"
 	"encoding/json"
-	"errors"
 	"fmt"
-	"io"
 	"log"
 	"net/http"
 	"os"
-	"os/exec"
 	"os/signal"
 	"path/filepath"
 	"runtime/debug"
-	"slices"
+	"sort"
 	"strings"
 	"sync"
 	"syscall"
 	"time"
 
-	"github.com/go-chi/chi/v5"
-
-	"strconv"
-
-	"github.com/Jacke/downsub/summarizer"
-
-	"github.com/aws/aws-sdk-go-v2/aws"
-	"github.com/aws/aws-sdk-go-v2/service/s3"
-	"github.com/sashabaranov/go-openai"
-	"go.uber.org/zap"
-
 	"github.com/Jacke/downsub/config"
-	"github.com/Jacke/downsub/db"
+	"github.com/Jacke/downsub/internal/db"
+	appmiddleware "github.com/Jacke/downsub/internal/middleware"
+	"github.com/Jacke/downsub/internal/models"
 	"github.com/Jacke/downsub/internal/repository"
-	"github.com/Jacke/downsub/models"
-	"github.com/Jacke/downsub/svc"
+	"github.com/Jacke/downsub/internal/service"
+	"github.com/Jacke/downsub/internal/storage"
+	"github.com/Jacke/downsub/internal/worker"
+	"github.com/aws/aws-sdk-go-v2/service/s3"
+	"github.com/go-chi/chi/v5"
+	"github.com/go-chi/chi/v5/middleware"
+	"go.uber.org/zap"
+	"go.uber.org/zap/zapcore"
+
+	i18nerr "github.com/Jacke/downsub/internal/i18n"
+	validation "github.com/go-ozzo/ozzo-validation/v4"
+	"github.com/jmoiron/sqlx"
+	"github.com/nicksnyder/go-i18n/v2/i18n"
+	"github.com/sashabaranov/go-openai"
+	"golang.org/x/text/language"
+	"gopkg.in/yaml.v2"
 )
 
 var (
@@ -44,6 +45,14 @@ var (
 	repo     *repository.SubtitleRepository
 	mu       sync.Mutex
 )
+
+// Config holds the application configuration
+type Config struct {
+	GoogleClientID     string
+	GoogleClientSecret string
+	GoogleRedirectURL  string
+	// ... other config fields ...
+}
 
 // SubtitleState represents the possible states of subtitle processing
 type SubtitleState string
@@ -140,629 +149,672 @@ func SetSubtitleStatus(videoID string, state SubtitleState, progress uint8) {
 	stateManager.SetState(videoID, state, progress, nil)
 }
 
-// Update the GetSubtitleStatus function to use the new state manager
-func GetSubtitleStatus(s *svc.SubtitleService, videoID string) models.SubtitleStatus {
+// GetSubtitleStatus returns the current state and progress for a video
+func GetSubtitleStatus(s service.SubtitleServiceInterface, videoID string) models.SubtitleProcessingStatus {
 	state := stateManager.GetState(videoID)
-	if state.State == StateUnknown && s.HasSubtitles(videoID) {
-		return models.SubtitleStatus{
-			State:    string(StateCompleted),
-			Progress: 100,
+	if state.State == StateUnknown && s.HasSubtitles(context.Background(), videoID) {
+		return models.SubtitleProcessingStatus{
+			BaseStatus: models.BaseStatus{
+				Type:      models.StatusTypeCompleted,
+				Progress:  100,
+				UpdatedAt: time.Now(),
+			},
+			VideoID: videoID,
 		}
 	}
-	return models.SubtitleStatus{
-		State:    string(state.State),
-		Progress: state.Progress,
+	return models.SubtitleProcessingStatus{
+		BaseStatus: models.BaseStatus{
+			Type:      models.StatusType(state.State),
+			Progress:  state.Progress,
+			UpdatedAt: time.Now(),
+		},
+		VideoID: videoID,
 	}
 }
 
 // Только обновить прогресс, не меняя статус
-func UpdateSubtitleProgress(s *svc.SubtitleService, videoID string, progress uint8) {
+func UpdateSubtitleProgress(s service.SubtitleServiceInterface, videoID string, progress uint8) {
 	state := stateManager.GetState(videoID)
 	stateManager.SetState(videoID, state.State, progress, nil)
 }
 
-func statusHandler(s *svc.SubtitleService) http.HandlerFunc {
-	return func(w http.ResponseWriter, r *http.Request) {
-		videoID := chi.URLParam(r, "videoId")
-		status := GetSubtitleStatus(s, videoID)
-
-		// Базовая структура (все поля пустые по умолчанию)
-		res := models.SubtitleInfo{
-			VideoID: videoID,
-		}
-
-		// Если статус "completed", пробуем подгрузить метаданные
-		if status.State == "completed" {
-			meta, err := FetchAndSaveMetadata(videoID, filepath.Join(getStoragePath(), videoID), false)
-			if err == nil {
-				res = meta
-			} else {
-				status.State = "error"
-				// Если не получилось — остаётся только VideoID, остальное пусто
-			}
-		}
-
-		type resp struct {
-			Status models.SubtitleStatus `json:"status"`
-			Data   models.SubtitleInfo   `json:"data"`
-		}
-
-		w.Header().Set("Content-Type", "application/json")
-		_ = json.NewEncoder(w).Encode(resp{
-			Status: status,
-			Data:   res,
-		})
-	}
+// Translation map for error messages
+var errorTranslations = map[string]map[string]string{
+	"bad_request": {
+		"en": "Bad request",
+		"ru": "Некорректный запрос",
+		"es": "Solicitud incorrecta",
+	},
+	"internal_error": {
+		"en": "Internal server error",
+		"ru": "Внутренняя ошибка сервера",
+		"es": "Error interno del servidor",
+	},
 }
 
-func fetchHandler(s *svc.SubtitleService) http.HandlerFunc {
-	return func(w http.ResponseWriter, r *http.Request) {
-		// ctx := r.Context()
-		logger := s.Logger
-
-		normalizedUrl, err := svc.NormalizeYouTubeURLWithValidation(strings.TrimPrefix(r.URL.Path, "/api/v1/fetch/"))
-		if err != nil {
-			logger.Error("failed to normalize URL", zap.Error(err))
-			http.Error(w, "internal error", http.StatusInternalServerError)
-			return
+func translateError(key, lang string) string {
+	if m, ok := errorTranslations[key]; ok {
+		if msg, ok := m[lang]; ok {
+			return msg
 		}
-		videoID := svc.ExtractYouTubeID(normalizedUrl)
-		if videoID == "" {
-			http.Error(w, "Invalid video URL", http.StatusBadRequest)
-			return
-		}
-
-		// 1. Ставим статус "downloading"
-		SetSubtitleStatus(videoID, "downloading", 10)
-
-		logger.Info("Started goroutine for videoID=%s", zap.String("videoID", videoID))
-		// 2. Запускаем фоновую обработку!
-		go func() {
-			ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
-			defer cancel()
-
-			errCh := make(chan error, 1)
-
-			go func() {
-				errCh <- processVideoJob(ctx, s, normalizedUrl, videoID, logger)
-			}()
-
-			select {
-			case err := <-errCh:
-				if err != nil {
-					logger.Error("processVideoJob error", zap.String("videoID", videoID), zap.Error(err))
-				} else {
-					logger.Info("processVideoJob completed", zap.String("videoID", videoID))
-				}
-			case <-ctx.Done():
-				logger.Warn("processVideoJob timed out", zap.String("videoID", videoID), zap.Error(ctx.Err()))
-			}
-		}()
-		// 3. Сразу пробуем достать метаданные (или частичные)
-		meta, err := FetchAndSaveMetadata(videoID, filepath.Join(getStoragePath(), videoID), false)
-		// meta может быть nil, если метаданные ещё не появились
-
-		// 4. Формируем ответ: даже если meta пустая — всегда возвращаем videoID и статус
-		res := models.SubtitleInfo{
-			VideoID: videoID,
-		}
-		status := GetSubtitleStatus(s, videoID)
-		res.Status = &status
-		log.Printf("Fetched metadata %v %v", meta, err)
-		if err == nil {
-			res.Title = meta.Title
-			res.Files = meta.Files
-			res.AddedAt = meta.AddedAt
-			res.Author = meta.Author
-			res.AuthorURL = meta.AuthorURL
-			res.URL = meta.URL
-			res.Thumbnail = meta.Thumbnail
-		}
-		w.Header().Set("Content-Type", "application/json")
-		_ = json.NewEncoder(w).Encode(res)
 	}
+	return key
 }
 
-// --------------- Фоновая задача -----------------
-
-func processVideoJob(ctx context.Context, s *svc.SubtitleService, normalizedUrl, videoID string, logger *zap.Logger) error {
-	defer func() {
-		if r := recover(); r != nil {
-			SetSubtitleStatus(videoID, "error", 0)
-			logger.Error("panic in processVideoJob", zap.Any("err", r))
+// Хелпер для JSON-ответа с локализацией ошибок через i18n
+func respondJSONWithLang(w http.ResponseWriter, code int, payload interface{}, localizer *i18n.Localizer) {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(code)
+	if m, ok := payload.(map[string]string); ok {
+		if errMsg, exists := m["error"]; exists {
+			m["error"] = localizer.MustLocalize(&i18n.LocalizeConfig{MessageID: errMsg})
 		}
-	}()
-
-	logger.Info("starting subtitle processing", zap.String("videoID", videoID))
-	select {
-	case <-ctx.Done():
-		logger.Warn("context cancelled", zap.Error(ctx.Err()))
-		SetSubtitleStatus(videoID, "error", 0)
-		return ctx.Err()
-	default:
-		// continue execution
 	}
+	_ = json.NewEncoder(w).Encode(payload)
+}
 
-	// 1. Запуск main.py
-	cmd := exec.Command("python3", "../main.py", normalizedUrl)
-	stdoutPipe, err1 := cmd.StdoutPipe()
-	stderrPipe, err2 := cmd.StderrPipe()
-	if err := errors.Join(err1, err2); err != nil {
-		logger.Error("failed to create pipes", zap.Error(err))
-		SetSubtitleStatus(videoID, "error", 0)
-		return fmt.Errorf("pipe creation failed: %w", err)
-	}
+// Старый respondJSON для обратной совместимости
+func respondJSON(w http.ResponseWriter, code int, payload interface{}) {
+	respondJSONWithLang(w, code, payload, nil)
+}
 
-	logger.Info("starting python script", zap.String("videoID", videoID))
-	if err := cmd.Start(); err != nil {
-		logger.Error("failed to start python script", zap.Error(err))
-		SetSubtitleStatus(videoID, "error", 0)
-		return fmt.Errorf("failed to start python script: %w", err)
-	}
+// Хелпер для текстового ответа
+func respondText(w http.ResponseWriter, code int, contentType string, data []byte) {
+	w.Header().Set("Content-Type", contentType)
+	w.WriteHeader(code)
+	_, _ = w.Write(data)
+}
 
-	var stdoutBuf bytes.Buffer
-	stdoutScanner := bufio.NewScanner(stdoutPipe)
-	done := make(chan struct{})
-
-	go func() {
-		for stdoutScanner.Scan() {
-			line := stdoutScanner.Text()
-			stdoutBuf.WriteString(line)
-			logger.Debug("python stdout", zap.String("videoID", videoID), zap.String("line", line))
-		}
-		close(done)
-	}()
-
-	go func() {
-		for stderrScanner := bufio.NewScanner(stderrPipe); stderrScanner.Scan(); {
-			logger.Warn("stderr python", zap.String("videoID", videoID), zap.String("stderr", stderrScanner.Text()))
-		}
-	}()
-
-	<-done
-	if err := cmd.Wait(); err != nil {
-		logger.Error("python script failed", zap.Error(err))
-		SetSubtitleStatus(videoID, "error", 0)
-		return fmt.Errorf("python script failed: %w", err)
-	}
-	SetSubtitleStatus(videoID, "downloading", 30)
-	logger.Info("python script completed", zap.String("videoID", videoID))
-
-	var pyOut models.PyOutput
-	if err := json.Unmarshal(stdoutBuf.Bytes(), &pyOut); err != nil {
-		logger.Error("invalid python JSON output", zap.Error(err), zap.String("raw", stdoutBuf.String()))
-		SetSubtitleStatus(videoID, "error", 0)
-		return fmt.Errorf("invalid python JSON output: %w", err)
-	}
-
-	if pyOut.Status == "404" {
-		logger.Error("video not found or returned 404", zap.String("videoID", videoID))
-		SetSubtitleStatus(videoID, "error", 0)
-		return fmt.Errorf("video not found: status 404")
-	}
-
-	// 2. Скачать субтитры
-	logger.Info("downloading subtitles", zap.String("videoID", videoID))
-	if _, err := downloadSubtitle(pyOut.Title, pyOut.Token, videoID); err != nil {
-		logger.Error("failed to download subtitle", zap.String("videoID", videoID), zap.Error(err))
-		SetSubtitleStatus(videoID, "error", 0)
-		return fmt.Errorf("failed to download subtitle: %w", err)
-	}
-	SetSubtitleStatus(videoID, "downloading", 50)
-	logger.Info("subtitle downloaded", zap.String("videoID", videoID))
-
-	// 3. Получить и сохранить метаданные
-	logger.Info("fetching metadata", zap.String("videoID", videoID))
-	meta, err := FetchAndSaveMetadata(videoID, filepath.Join(getStoragePath(), videoID), false)
-	if err != nil {
-		logger.Warn("metadata fetch failed", zap.String("videoID", videoID), zap.Error(err))
-	}
-	SetSubtitleStatus(videoID, "downloading", 70)
-	logger.Info("metadata processed", zap.String("videoID", videoID))
-
-	// 4. Загрузка в S3
-	logger.Info("uploading to S3", zap.String("videoID", videoID))
-	if err := UploadDirectoryToS3(s3Client, "subs", filepath.Join(getStoragePath(), videoID), videoID); err != nil {
-		logger.Error("s3 upload failed", zap.String("videoID", videoID), zap.Error(err))
-		SetSubtitleStatus(videoID, "error", 0)
-		return fmt.Errorf("s3 upload failed: %w", err)
-	}
-	SetSubtitleStatus(videoID, "downloading", 90)
-	logger.Info("upload to S3 completed", zap.String("videoID", videoID))
-
-	// 5. Запись в БД
-	logger.Info("inserting into DB", zap.String("videoID", videoID))
-	err = repository.New(db.DB).InsertSubtitle(context.Background(), repository.InsertSubtitleParams{
-		VideoID:   videoID,
-		Title:     nullStr(meta.Title),
-		AddedAt:   nullStr(meta.AddedAt),
-		Author:    nullStr(meta.Author),
-		AuthorUrl: nullStr(meta.AuthorURL),
-		Url:       nullStr(meta.URL),
-		Thumbnail: nullStr(meta.Thumbnail),
+// Middleware для логирования
+func loggingMiddleware(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		start := time.Now()
+		next.ServeHTTP(w, r)
+		log.Printf("%s %s %s", r.Method, r.URL.Path, time.Since(start))
 	})
-	if err != nil {
-		logger.Warn("failed to save in DB", zap.String("videoID", videoID), zap.Error(err))
-	}
-	logger.Info("DB insert completed", zap.String("videoID", videoID))
-
-	// 6. Успешно
-	SetSubtitleStatus(videoID, "completed", 100)
-	logger.Info("subtitle processing complete", zap.String("videoID", videoID))
-	return nil
 }
 
-func listHandler(sv *svc.SubtitleService) http.HandlerFunc {
-	return func(w http.ResponseWriter, r *http.Request) {
-		// Получаем все субтитры из базы данных
-		subtitles, err := repo.GetAllSubtitles(context.Background())
-		if err != nil {
-			http.Error(w, "❌ Ошибка при получении субтитров из базы", http.StatusInternalServerError)
-			return
-		}
-
-		var results []models.SubtitleInfo
-
-		// Для каждого субтитра проверяем, есть ли локальные файлы
-		for _, s := range subtitles {
-			videoID := s.VideoID
-			localDir := filepath.Join(getStoragePath(), videoID)
-
-			var files []string
-			var summary *string
-
-			if _, err := os.Stat(filepath.Join(localDir, "subtitle.txt")); err == nil {
-				files = append(files, "subtitle.txt")
-			}
-			if _, err := os.Stat(filepath.Join(localDir, "subtitle.srt")); err == nil {
-				files = append(files, "subtitle.srt")
-			}
-
-			if _, err := os.Stat(filepath.Join(localDir, "summary_common.txt")); err == nil {
-				path := "summary_common.txt"
-				summary = &path
-			}
-			subtitleStatus := GetSubtitleStatus(sv, videoID)
-			status := &subtitleStatus
-
-			// Возвращаем только те, у которых есть локальные файлы
-			if len(files) > 0 {
-				results = append(results, models.SubtitleInfo{
-					VideoID:   s.VideoID,
-					Title:     s.Title.String,
-					Files:     files,
-					AddedAt:   s.AddedAt,
-					Author:    s.Author,
-					AuthorURL: s.AuthorURL,
-					URL:       s.URL,
-					Thumbnail: s.Thumbnail,
-					Summary:   summary,
-					Status:    status,
-				})
-			}
-		}
-
-		w.Header().Set("Content-Type", "application/json")
-		json.NewEncoder(w).Encode(results)
-	}
-}
-
-func viewSubtitleHandler(w http.ResponseWriter, r *http.Request) {
-	videoID := chi.URLParam(r, "videoId")
-	format := chi.URLParam(r, "format")
-
-	if !slices.Contains(SubtitleTypes, format) {
-		http.Error(w, "Invalid file type", http.StatusBadRequest)
-		return
-	}
-
-	key := fmt.Sprintf("%s/subtitle.%s", videoID, format)
-	resp, err := s3Client.GetObject(context.Background(), &s3.GetObjectInput{
-		Bucket: aws.String("subs"),
-		Key:    aws.String(key),
-	})
-	if err != nil {
-		http.Error(w, "Subtitle not found", http.StatusNotFound)
-		return
-	}
-	defer resp.Body.Close()
-
-	raw, _ := io.ReadAll(resp.Body)
-	response := models.SubtitleResponse{
-		VideoID: videoID,
-		Format:  format,
-		Content: string(cleanAwsBody(raw)),
-	}
-
-	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(response)
-}
-
-func getVideoSummaryHandler(w http.ResponseWriter, r *http.Request) {
-	videoID := chi.URLParam(r, "videoId")
-	summaryPath := filepath.Join(getStoragePath(), videoID, "summary_common.txt")
-
-	var summary *string
-	if data, err := os.ReadFile(summaryPath); err == nil {
-		text := string(data)
-		summary = &text
-	}
-	log.Printf("-> Sumamry: %s %s", summary, summaryPath)
-
-	resp := models.SummaryResponse{
-		VideoID: videoID,
-		Summary: summary,
-	}
-
-	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(resp)
-}
-
-func metadataHandler(w http.ResponseWriter, r *http.Request) {
-	videoID := strings.TrimPrefix(r.URL.Path, "/api/v1/metadata/")
-	if videoID == "" {
-		http.Error(w, "Video ID required", http.StatusBadRequest)
-		return
-	}
-
-	filePath := filepath.Join(getStoragePath(), videoID, "metadata.json")
-	data, err := os.ReadFile(filePath)
-	if err != nil {
-		http.Error(w, "Metadata not found", http.StatusNotFound)
-		return
-	}
-
-	w.Header().Set("Content-Type", "application/json")
-	w.Write(data)
-}
-
-func deleteHandler(w http.ResponseWriter, r *http.Request) {
-	id := strings.TrimPrefix(r.URL.Path, "/api/v1/delete/")
-	if id == "" {
-		http.Error(w, "Missing ID", http.StatusBadRequest)
-		return
-	}
-
-	// Удаление локальной директории
-	dir := filepath.Join(getStoragePath(), id)
-	if err := os.RemoveAll(dir); err != nil {
-		log.Printf("❌ Не удалось удалить локальную директорию %s: %v", dir, err)
-		http.Error(w, "Failed to delete local files", http.StatusInternalServerError)
-		return
-	}
-
-	// Удаление файлов из S3
-	if err := deleteS3Prefix(context.Background(), s3Client, "subs", id+"/"); err != nil {
-		log.Printf("❌ Не удалось удалить файлы из S3 с префиксом %s: %v", id+"/", err)
-		http.Error(w, "Failed to delete S3 files", http.StatusInternalServerError)
-		return
-	}
-
-	w.WriteHeader(http.StatusNoContent)
-}
-
-func initOpenAIClient() *openai.Client {
-	// apiKey := os.Getenv("OPENAI_API_KEY")
-	// if apiKey == "" {
-	// 	log.Fatal("❌ OPENAI_API_KEY not set")
-	// }
-	cfg := openai.DefaultConfig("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")
-	cfg.BaseURL = "https://openrouter.ai/api/v1"
-
-	return openai.NewClientWithConfig(cfg)
-}
-
+// Middleware для обработки ошибок (заглушка, можно расширить)
 func recoveryMiddleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		defer func() {
 			if err := recover(); err != nil {
-				zap.L().Error("panic in http handler",
-					zap.Any("err", err),
-					zap.ByteString("stack", debug.Stack()),
-					zap.String("path", r.URL.Path),
-				)
-				http.Error(w, "Internal server error", http.StatusInternalServerError)
+				log.Printf("panic: %v\n%s", err, debug.Stack())
+				http.Error(w, "Internal Server Error", http.StatusInternalServerError)
 			}
 		}()
 		next.ServeHTTP(w, r)
 	})
 }
 
-func main() {
-	defer func() {
-		if r := recover(); r != nil {
-			log.Printf("PANIC in main: %v\n%s", r, debug.Stack())
+// App holds the application dependencies
+type App struct {
+	Config             *config.Config
+	Logger             *zap.Logger
+	DB                 *sql.DB
+	Router             *chi.Mux
+	UserRepo           models.UserRepository
+	UserSvc            models.UserService
+	UserSettingsRepo   models.UserSettingsRepository
+	UserSettingsSvc    models.UserSettingsService
+	AuthConfig         *appmiddleware.AuthConfig
+	SubtitleSvc        service.SubtitleServiceInterface
+	SubtitleContentSvc service.SubtitleContentServiceInterface
+	StateManager       service.StateManagerInterface
+	StatusService      *service.StatusService
+	Pool               worker.PoolInterface
+	I18nBundle         *i18n.Bundle
+	SummaryService     service.SummaryServiceInterface
+}
+
+// NewApp создает новый экземпляр App
+func NewApp(logger *zap.Logger, subtitleSvc service.SubtitleServiceInterface, stateManager service.StateManagerInterface, pool worker.PoolInterface, i18nBundle *i18n.Bundle, summaryService service.SummaryServiceInterface) *App {
+	return &App{
+		Logger:         logger,
+		SubtitleSvc:    subtitleSvc,
+		StateManager:   stateManager,
+		Pool:           pool,
+		I18nBundle:     i18nBundle,
+		SummaryService: summaryService,
+	}
+}
+
+// Методы App для обработчиков
+func (a *App) statusHandler(w http.ResponseWriter, r *http.Request) {
+	localizer := i18n.NewLocalizer(a.I18nBundle, appmiddleware.GetLang(r.Context()))
+	videoID := chi.URLParam(r, "id")
+	status := a.StateManager.GetState(videoID)
+	respondJSONWithLang(w, http.StatusOK, status, localizer)
+}
+
+func (a *App) fetchHandler(w http.ResponseWriter, r *http.Request) {
+	localizer := i18n.NewLocalizer(a.I18nBundle, appmiddleware.GetLang(r.Context()))
+	var req struct {
+		VideoID string `json:"video_id"`
+	}
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+		respondJSONWithLang(w, http.StatusBadRequest, map[string]string{"error": "BadRequest"}, localizer)
+		return
+	}
+	err := validation.ValidateStruct(&req,
+		validation.Field(&req.VideoID, validation.Required, validation.Length(5, 64)),
+	)
+	if err != nil {
+		respondJSONWithLang(w, http.StatusBadRequest, map[string]string{"error": "BadRequest"}, localizer)
+		return
+	}
+	task := worker.NewFetchTask(req.VideoID)
+	if err := a.Pool.SubmitTask(task); err != nil {
+		respondJSONWithLang(w, http.StatusInternalServerError, map[string]string{"error": "InternalError"}, localizer)
+		return
+	}
+	respondJSONWithLang(w, http.StatusAccepted, map[string]interface{}{
+		"message": localizer.MustLocalize(&i18n.LocalizeConfig{MessageID: "TaskSubmitted"}),
+		"task_id": task.ID,
+	}, localizer)
+}
+
+func (a *App) getHandler(w http.ResponseWriter, r *http.Request) {
+	localizer := i18n.NewLocalizer(a.I18nBundle, appmiddleware.GetLang(r.Context()))
+	videoID := chi.URLParam(r, "id")
+	format := r.URL.Query().Get("format")
+	if format == "" {
+		format = "srt"
+	}
+	subtitle, err := a.SubtitleContentSvc.GetSubtitleContent(videoID, format)
+	if err != nil || subtitle == nil {
+		respondJSONWithLang(w, http.StatusNotFound, map[string]string{"error": "FileNotFound"}, localizer)
+		return
+	}
+	respondText(w, http.StatusOK, "text/plain", subtitle)
+}
+
+func (a *App) deleteHandler(w http.ResponseWriter, r *http.Request) {
+	localizer := i18n.NewLocalizer(a.I18nBundle, appmiddleware.GetLang(r.Context()))
+	videoID := chi.URLParam(r, "id")
+	if err := a.SubtitleContentSvc.DeleteSubtitleContent(videoID); err != nil {
+		respondJSONWithLang(w, http.StatusInternalServerError, map[string]string{"error": "InternalError"}, localizer)
+		return
+	}
+	w.WriteHeader(http.StatusNoContent)
+}
+
+func listHandler(sv service.SubtitleServiceInterface, bundle *i18n.Bundle) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		localizer := i18n.NewLocalizer(bundle, appmiddleware.GetLang(r.Context()))
+		subtitles, err := sv.GetSubtitles(r.Context())
+		if err != nil {
+			// Get logger from context
+			logger := r.Context().Value("logger").(*zap.Logger)
+			if logger == nil {
+				logger = zap.L()
+			}
+
+			// Log detailed error in DEV mode
+			if os.Getenv("ENV") == "DEV" {
+				logger.Error("Failed to list subtitles",
+					zap.Error(err),
+					zap.String("path", r.URL.Path),
+					zap.String("method", r.Method),
+					zap.String("remote_addr", r.RemoteAddr),
+				)
+			}
+
+			respondJSONWithLang(w, http.StatusInternalServerError, map[string]string{
+				"error":   "FailedToListSubtitles",
+				"details": err.Error(),
+			}, localizer)
+			return
 		}
-	}()
-	config := config.Init()
-	db.InitDB(config.DBPath)
-	repo = repository.NewSubtitleRepository(db.DB)
-
-	port := config.ServerPort
-	host := fmt.Sprintf("0.0.0.0:%s", port)
-	forceUpdate := config.ForceRefresh
-
-	s3Client = initS3Client()
-	openAIClient := initOpenAIClient()
-	setup(s3Client, forceUpdate, openAIClient)
-
-	r := chi.NewRouter()
-	r.Use(corsMiddleware)
-	r.Use(recoveryMiddleware)
-
-	logger, _ := zap.NewDevelopment()
-	zap.ReplaceGlobals(logger)
-
-	subService := &svc.SubtitleService{
-		Logger:        logger,
-		Repo:          repo,
-		S3Uploader:    nil,
-		Downloader:    nil,
-		MetaFetcher:   nil,
-		StoragePathFn: getStoragePath,
+		respondJSONWithLang(w, http.StatusOK, subtitles, localizer)
 	}
+}
 
-	r.Handle("/", http.FileServer(http.Dir("frontend")))
-	r.Get("/api/v1/fetch/*", fetchHandler(subService))
-	r.Get("/api/v1/list", listHandler(subService))
-	r.Get("/api/v1/view/{videoId}/status", statusHandler(subService))
-	r.Get("/api/v1/view/{videoId}/summary", getVideoSummaryHandler)
-	r.Get("/api/v1/view/{videoId}/summary", getVideoSummaryHandler)
-	r.Get("/api/v1/view/{videoId}/{format}", viewSubtitleHandler)
-	r.Get("/api/v1/metadata/*", metadataHandler)
-	r.Delete("/api/v1/delete/*", deleteHandler)
+func viewSubtitleHandler(bundle *i18n.Bundle) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		localizer := i18n.NewLocalizer(bundle, appmiddleware.GetLang(r.Context()))
+		videoID := chi.URLParam(r, "videoId")
+		format := chi.URLParam(r, "format")
+		filePath := filepath.Join(storage.GetStoragePath(), videoID, fmt.Sprintf("subtitle.%s", format))
 
-	// --- Admin Routes ---
-	r.Get("/api/v1/admin/list", adminListHandler(subService))
-	// r.Get("/api/v1/admin/refetch/{videoId}", adminRefetchHandler(subService))
-	r.Get("/api/v1/admin/summarize", adminSummarizeHandler(openAIClient))
-
-	srv := &http.Server{
-		Addr:    host,
-		Handler: r,
-	}
-	go func() {
-		log.Printf("✅ Server running at http://%s", host)
-		if err := srv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
-			log.Fatalf("ListenAndServe error: %v", err)
+		data, err := os.ReadFile(filePath)
+		if err != nil {
+			errorMsg := i18nerr.GetErrorMessage(appmiddleware.GetLang(r.Context()), "FileNotFound")
+			respondJSONWithLang(w, http.StatusNotFound, map[string]string{"error": errorMsg}, localizer)
+			return
 		}
-	}()
 
-	stop := make(chan os.Signal, 1)
-	signal.Notify(stop, syscall.SIGINT, syscall.SIGTERM)
-	<-stop
+		if len(data) == 0 {
+			errorMsg := i18nerr.GetErrorMessage(appmiddleware.GetLang(r.Context()), "FileEmpty")
+			respondJSONWithLang(w, http.StatusNotFound, map[string]string{"error": errorMsg}, localizer)
+			return
+		}
 
-	log.Println("⏳ Shutting down server...")
-
-	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
-	defer cancel()
-	if err := srv.Shutdown(ctx); err != nil {
-		log.Fatalf("Graceful shutdown failed: %v", err)
+		respondText(w, http.StatusOK, "text/plain", data)
 	}
-	log.Println("✅ Server gracefully stopped")
+}
+
+func getVideoSummaryHandler(bundle *i18n.Bundle) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		localizer := i18n.NewLocalizer(bundle, appmiddleware.GetLang(r.Context()))
+		videoID := chi.URLParam(r, "videoId")
+		summaryPath := filepath.Join(storage.GetStoragePath(), videoID, "summary_common.txt")
+
+		data, err := os.ReadFile(summaryPath)
+		if err != nil {
+			errorMsg := i18nerr.GetErrorMessage(appmiddleware.GetLang(r.Context()), "FileNotFound")
+			respondJSONWithLang(w, http.StatusNotFound, map[string]string{"error": errorMsg}, localizer)
+			return
+		}
+
+		if len(data) == 0 {
+			errorMsg := i18nerr.GetErrorMessage(appmiddleware.GetLang(r.Context()), "FileEmpty")
+			respondJSONWithLang(w, http.StatusNotFound, map[string]string{"error": errorMsg}, localizer)
+			return
+		}
+
+		summary := string(data)
+		respondJSONWithLang(w, http.StatusOK, map[string]interface{}{
+			"video_id": videoID,
+			"summary":  &summary,
+		}, localizer)
+	}
+}
+
+func metadataHandler(bundle *i18n.Bundle) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		localizer := i18n.NewLocalizer(bundle, appmiddleware.GetLang(r.Context()))
+		videoID := chi.URLParam(r, "videoId")
+		filePath := filepath.Join(storage.GetStoragePath(), videoID, "metadata.json")
+
+		data, err := os.ReadFile(filePath)
+		if err != nil {
+			errorMsg := i18nerr.GetErrorMessage(appmiddleware.GetLang(r.Context()), "FileNotFound")
+			respondJSONWithLang(w, http.StatusNotFound, map[string]string{"error": errorMsg}, localizer)
+			return
+		}
+
+		if len(data) == 0 {
+			errorMsg := i18nerr.GetErrorMessage(appmiddleware.GetLang(r.Context()), "FileEmpty")
+			respondJSONWithLang(w, http.StatusNotFound, map[string]string{"error": errorMsg}, localizer)
+			return
+		}
+
+		respondText(w, http.StatusOK, "application/json", data)
+	}
+}
+
+func initOpenAIClient() *openai.Client {
+	return openai.NewClient(os.Getenv("OPENAI_API_KEY"))
 }
 
 func corsMiddleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Access-Control-Allow-Origin", "*")
-		w.Header().Set("Access-Control-Allow-Methods", "GET, POST, PUT, OPTIONS, DELETE")
-		w.Header().Set("Access-Control-Allow-Headers", "Content-Type")
+		w.Header().Set("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS")
+		w.Header().Set("Access-Control-Allow-Headers", "Content-Type, Authorization")
 
-		if r.Method == http.MethodOptions {
+		if r.Method == "OPTIONS" {
 			w.WriteHeader(http.StatusOK)
 			return
 		}
+
 		next.ServeHTTP(w, r)
 	})
 }
 
-// --- Admin Handlers ---
-
-// /api/v1/admin/list — расширенный список SubtitleInfo c файловой и metadata-информацией.
-func adminListHandler(sv *svc.SubtitleService) http.HandlerFunc {
+func adminListHandler(s service.SubtitleServiceInterface, bundle *i18n.Bundle) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
-		subtitles, err := repo.GetAllSubtitles(context.Background())
+		localizer := i18n.NewLocalizer(bundle, appmiddleware.GetLang(r.Context()))
+		subtitles, err := s.GetSubtitles(r.Context())
 		if err != nil {
-			http.Error(w, "❌ Ошибка при получении субтитров из базы", http.StatusInternalServerError)
+			respondJSONWithLang(w, http.StatusInternalServerError, map[string]string{"error": "FailedToListSubtitles"}, localizer)
 			return
 		}
-		var results []map[string]interface{}
-		for _, s := range subtitles {
-			videoID := s.VideoID
-			localDir := filepath.Join(getStoragePath(), videoID)
-			info := map[string]interface{}{
-				"video_id":   s.VideoID,
-				"title":      s.Title.String,
-				"added_at":   s.AddedAt,
-				"author":     s.Author,
-				"author_url": s.AuthorURL,
-				"url":        s.URL,
-				"thumbnail":  s.Thumbnail,
-			}
-			// Файлы в директории
-			files, _ := os.ReadDir(localDir)
-			var fileList []string
-			for _, f := range files {
-				fileList = append(fileList, f.Name())
-			}
-			info["files"] = fileList
-			// metadata.json (если есть)
-			metaPath := filepath.Join(localDir, "metadata.json")
-			if metaBytes, err := os.ReadFile(metaPath); err == nil {
-				var meta map[string]interface{}
-				if err := json.Unmarshal(metaBytes, &meta); err == nil {
-					info["metadata"] = meta
-				}
-			}
-			results = append(results, info)
-		}
-		w.Header().Set("Content-Type", "application/json")
-		json.NewEncoder(w).Encode(results)
+		respondJSONWithLang(w, http.StatusOK, subtitles, localizer)
 	}
 }
 
-// /api/v1/admin/refetch/{videoId} — повторное скачивание субтитров по videoId.
-// func adminRefetchHandler(sv *svc.SubtitleService) http.HandlerFunc {
-// 	return func(w http.ResponseWriter, r *http.Request) {
-// 		videoID := chi.URLParam(r, "videoId")
-// 		if videoID == "" {
-// 			http.Error(w, "Missing videoId", http.StatusBadRequest)
-// 			return
-// 		}
-// 		// TODO: выделить downloadSubtitleOnly как отдельную функцию, если потребуется.
-// 		// Здесь повторяем только скачивание субтитров (без метаданных и прочего)
-// 		storageDir := filepath.Join(getStoragePath(), videoID)
-// 		// Удаляем только subtitle.txt и subtitle.srt для повторной загрузки
-// 		_ = os.Remove(filepath.Join(storageDir, "subtitle.txt"))
-// 		_ = os.Remove(filepath.Join(storageDir, "subtitle.srt"))
-// 		// Попробуем загрузить субтитры снова (реализация зависит от существующего пайплайна)
-// 		// В данном проекте нет чистой функции "downloadSubtitleOnly", только через processVideoJob.
-// 		// Поэтому повторяем processVideoJob только для скачивания субтитров — в реальной ситуации лучше вынести отдельную функцию.
-// 		// Для простоты: вызываем processVideoJob с пустым normalizedUrl (или можно получить url из БД)
-// 		sub, err := repo.GetSubtitleByID(context.Background(), videoID)
-// 		if err != nil || !sub.URL.Valid {
-// 			http.Error(w, "Video not found in DB or URL missing", http.StatusNotFound)
-// 			return
-// 		}
-// 		normalizedUrl := sub.URL.String
-// 		go func() {
-// 			// Только скачивание субтитров — но processVideoJob выполнит весь пайплайн
-// 			_ = processVideoJob(context.Background(), sv, normalizedUrl, videoID, sv.Logger)
-// 		}()
-// 		w.Header().Set("Content-Type", "application/json")
-// 		json.NewEncoder(w).Encode(map[string]string{"status": "refetch started"})
-// 	}
-// }
-
-// /api/v1/admin/summarize — запуск SummarizeSubtitlesFromStorage.
-func adminSummarizeHandler(openAIClient *openai.Client) http.HandlerFunc {
+func adminSummarizeHandler(s service.SubtitleServiceInterface, pool *worker.Pool, maxRetries int, bundle *i18n.Bundle) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
-		// maxSummaries — по умолчанию 10, можно задать через query param
-		maxSummaries := 10
-		if ms := r.URL.Query().Get("max"); ms != "" {
-			if n, err := strconv.Atoi(ms); err == nil {
-				maxSummaries = n
+		localizer := i18n.NewLocalizer(bundle, appmiddleware.GetLang(r.Context()))
+		videoID := chi.URLParam(r, "videoId")
+		err := pool.SubmitTask(&worker.Task{
+			ID:         fmt.Sprintf("summary_%s", videoID),
+			Type:       "summary",
+			Data:       map[string]interface{}{"videoID": videoID},
+			Priority:   worker.PriorityNormal,
+			MaxRetries: maxRetries,
+		})
+		if err != nil {
+			respondJSONWithLang(w, http.StatusInternalServerError, map[string]string{"error": "FailedToSubmitSummaryTask"}, localizer)
+			return
+		}
+		w.WriteHeader(http.StatusAccepted)
+	}
+}
+
+// Обновляем setupRouter для использования App и middleware
+func (app *App) setupRouter() *chi.Mux {
+	r := chi.NewRouter()
+
+	// Add middleware
+	r.Use(func(next http.Handler) http.Handler {
+		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			// Add logger to context
+			ctx := context.WithValue(r.Context(), "logger", app.Logger)
+			next.ServeHTTP(w, r.WithContext(ctx))
+		})
+	})
+	r.Use(middleware.Logger)
+	r.Use(middleware.Recoverer)
+	r.Use(appmiddleware.ErrorHandlerMiddleware(app.Logger))
+	r.Use(appmiddleware.CORSMiddleware(appmiddleware.DefaultCORSConfig()))
+	r.Use(appmiddleware.RequestID())
+	r.Use(app.AuthConfig.AuthMiddleware())
+
+	// Add custom request logging middleware in DEV mode
+	if os.Getenv("ENV") == "DEV" {
+		r.Use(func(next http.Handler) http.Handler {
+			return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				start := time.Now()
+				ww := middleware.NewWrapResponseWriter(w, r.ProtoMajor)
+
+				defer func() {
+					app.Logger.Info("Request completed",
+						zap.String("method", r.Method),
+						zap.String("path", r.URL.Path),
+						zap.String("remote_addr", r.RemoteAddr),
+						zap.Int("status", ww.Status()),
+						zap.Int("bytes", ww.BytesWritten()),
+						zap.Duration("duration", time.Since(start)),
+						zap.String("user_agent", r.UserAgent()),
+					)
+				}()
+
+				next.ServeHTTP(ww, r)
+			})
+		})
+	}
+
+	// API routes
+	r.Route("/api/v1", func(r chi.Router) {
+		// Public routes
+		r.Get("/", app.statusHandler)
+		r.Post("/fetch", app.fetchHandler)
+		r.Get("/subtitle/{videoID}", app.getHandler)
+		r.Delete("/subtitle/{videoID}", app.deleteHandler)
+		r.Get("/list", listHandler(app.SubtitleSvc, app.I18nBundle))
+		r.Get("/view/{videoID}", viewSubtitleHandler(app.I18nBundle))
+		r.Get("/summary/{videoID}", getVideoSummaryHandler(app.I18nBundle))
+		r.Get("/metadata/{videoID}", metadataHandler(app.I18nBundle))
+
+		// Protected routes
+		r.Group(func(r chi.Router) {
+			r.Use(app.AuthConfig.RequireAuth())
+			r.Get("/admin/list", adminListHandler(app.SubtitleSvc, app.I18nBundle))
+
+			// Type assert the pool
+			pool, ok := app.Pool.(*worker.Pool)
+			if !ok {
+				app.Logger.Error("Failed to type assert Pool")
+				return
+			}
+			r.Post("/admin/summarize/{videoID}", adminSummarizeHandler(app.SubtitleSvc, pool, 3, app.I18nBundle))
+		})
+	})
+
+	return r
+}
+
+func initDB() (*sql.DB, error) {
+	db, err := sql.Open("sqlite3", config.AppConfig.Database.Path)
+	if err != nil {
+		return nil, fmt.Errorf("failed to open database: %w", err)
+	}
+
+	if err := db.Ping(); err != nil {
+		return nil, fmt.Errorf("failed to ping database: %w", err)
+	}
+
+	// Run migrations
+	if err := runMigrations(db); err != nil {
+		return nil, fmt.Errorf("failed to run migrations: %w", err)
+	}
+
+	return db, nil
+}
+
+func runMigrations(db *sql.DB) error {
+	// Create migrations table if it doesn't exist
+	_, err := db.Exec(`
+		CREATE TABLE IF NOT EXISTS migrations (
+			id INTEGER PRIMARY KEY AUTOINCREMENT,
+			name TEXT NOT NULL,
+			applied_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+		)
+	`)
+	if err != nil {
+		return fmt.Errorf("failed to create migrations table: %w", err)
+	}
+
+	// Get list of applied migrations
+	rows, err := db.Query("SELECT name FROM migrations")
+	if err != nil {
+		return fmt.Errorf("failed to get applied migrations: %w", err)
+	}
+	defer rows.Close()
+
+	applied := make(map[string]bool)
+	for rows.Next() {
+		var name string
+		if err := rows.Scan(&name); err != nil {
+			return fmt.Errorf("failed to scan migration name: %w", err)
+		}
+		applied[name] = true
+	}
+
+	// Read migration files
+	files, err := os.ReadDir("migrations")
+	if err != nil {
+		return fmt.Errorf("failed to read migrations directory: %w", err)
+	}
+
+	// Sort files by name to ensure correct order
+	sort.Slice(files, func(i, j int) bool {
+		return files[i].Name() < files[j].Name()
+	})
+
+	// Apply migrations
+	for _, file := range files {
+		if !strings.HasSuffix(file.Name(), ".sql") {
+			continue
+		}
+
+		if applied[file.Name()] {
+			continue
+		}
+
+		// Read migration file
+		content, err := os.ReadFile(filepath.Join("migrations", file.Name()))
+		if err != nil {
+			return fmt.Errorf("failed to read migration file %s: %w", file.Name(), err)
+		}
+
+		// Split into up and down migrations
+		parts := strings.Split(string(content), "-- +goose Down")
+		if len(parts) != 2 {
+			return fmt.Errorf("invalid migration file %s: missing -- +goose Down separator", file.Name())
+		}
+
+		// Extract up migration
+		upMigration := strings.TrimSpace(strings.TrimPrefix(parts[0], "-- +goose Up"))
+
+		// Start transaction
+		tx, err := db.Begin()
+		if err != nil {
+			return fmt.Errorf("failed to begin transaction for %s: %w", file.Name(), err)
+		}
+
+		// Execute migration
+		if _, err := tx.Exec(upMigration); err != nil {
+			tx.Rollback()
+			return fmt.Errorf("failed to execute migration %s: %w", file.Name(), err)
+		}
+
+		// Record migration
+		if _, err := tx.Exec("INSERT INTO migrations (name) VALUES (?)", file.Name()); err != nil {
+			tx.Rollback()
+			return fmt.Errorf("failed to record migration %s: %w", file.Name(), err)
+		}
+
+		// Commit transaction
+		if err := tx.Commit(); err != nil {
+			return fmt.Errorf("failed to commit migration %s: %w", file.Name(), err)
+		}
+	}
+
+	return nil
+}
+
+func initI18n() *i18n.Bundle {
+	b := i18n.NewBundle(language.English)
+	b.RegisterUnmarshalFunc("yaml", yaml.Unmarshal)
+
+	languages := []string{"en", "ru", "es"}
+	for _, lang := range languages {
+		b.MustLoadMessageFile(fmt.Sprintf("active.%s.yaml", lang))
+	}
+	return b
+}
+
+func main() {
+	// Initialize logger based on environment
+	var logConfig zap.Config
+	if os.Getenv("ENV") == "PROD" {
+		logConfig = zap.NewProductionConfig()
+	} else {
+		logConfig = zap.NewDevelopmentConfig()
+		logConfig.EncoderConfig.EncodeLevel = zapcore.CapitalColorLevelEncoder
+		// Enable more verbose logging in DEV mode
+		logConfig.Level = zap.NewAtomicLevelAt(zap.DebugLevel)
+		logConfig.EncoderConfig.EncodeTime = zapcore.ISO8601TimeEncoder
+		logConfig.EncoderConfig.EncodeDuration = zapcore.StringDurationEncoder
+	}
+
+	logger, err := logConfig.Build()
+	if err != nil {
+		log.Fatalf("Failed to initialize logger: %v", err)
+	}
+	defer logger.Sync()
+
+	// Load configuration
+	cfg, err := config.LoadConfig("config.yaml")
+	if err != nil {
+		logger.Fatal("Failed to load configuration", zap.Error(err))
+	}
+
+	// Initialize database
+	dbConn, err := initDB()
+	if err != nil {
+		logger.Fatal("Failed to initialize database", zap.Error(err))
+	}
+	defer dbConn.Close()
+
+	// Convert *sql.DB to *sqlx.DB
+	sqlxDB := sqlx.NewDb(dbConn, "sqlite3")
+
+	// Initialize storage
+	localStorage := storage.NewLocalStorage(storage.GetStoragePath())
+
+	// Initialize OpenAI client
+	openAIClient := initOpenAIClient()
+
+	// Initialize repositories
+	queries := db.New(sqlxDB)
+	subtitleRepo := repository.NewSubtitleRepository(sqlxDB)
+	summaryRepo := repository.NewSummaryRepository(sqlxDB)
+	promptTemplateRepo := repository.NewPromptTemplateRepository(queries)
+
+	// Initialize services
+	subtitleService := service.NewSubtitleService(
+		subtitleRepo,
+		summaryRepo,
+		promptTemplateRepo,
+		localStorage,
+		logger,
+	)
+
+	summaryService := service.NewSummaryService(
+		summaryRepo,
+		subtitleRepo,
+		promptTemplateRepo,
+		localStorage,
+		openAIClient,
+		logger,
+		cfg.Prompt.DefaultTemplate,
+	)
+
+	// Initialize state manager
+	stateManager := service.NewSubtitleStateManager()
+
+	// Initialize worker pool
+	pool := worker.NewPool(logger, cfg.Worker.PoolSize)
+	pool.Start()
+	defer pool.GracefulStop()
+
+	// Initialize i18n bundle
+	i18nBundle := initI18n()
+
+	// Initialize application
+	app := NewApp(
+		logger,
+		subtitleService,
+		stateManager,
+		pool,
+		i18nBundle,
+		summaryService,
+	)
+
+	// Initialize router
+	router := app.setupRouter()
+
+	// Start server
+	server := &http.Server{
+		Addr:    fmt.Sprintf(":%d", cfg.Server.Port),
+		Handler: router,
+	}
+
+	// Channel to listen for errors coming from the server
+	serverErrors := make(chan error, 1)
+
+	go func() {
+		logger.Info("Starting server", zap.Int("port", cfg.Server.Port))
+		serverErrors <- server.ListenAndServe()
+	}()
+
+	// Channel to listen for an interrupt or terminate signal from the OS
+	shutdown := make(chan os.Signal, 1)
+	signal.Notify(shutdown, os.Interrupt, syscall.SIGTERM)
+
+	// Blocking main and waiting for shutdown
+	select {
+	case err := <-serverErrors:
+		logger.Error("Server error", zap.Error(err))
+
+	case sig := <-shutdown:
+		logger.Info("Start shutdown", zap.String("signal", sig.String()))
+
+		// Give outstanding requests a deadline for completion
+		ctx, cancel := context.WithTimeout(context.Background(), cfg.Server.ShutdownTimeout)
+		defer cancel()
+
+		// Asking listener to shut down and shed load
+		if err := server.Shutdown(ctx); err != nil {
+			logger.Error("Graceful shutdown did not complete", zap.Error(err))
+			if err := server.Close(); err != nil {
+				logger.Error("Could not stop server", zap.Error(err))
 			}
 		}
-		storagePath := getStoragePath()
-		go func() {
-			// SummarizeSubtitlesFromStorage работает асинхронно
-			imported := false
-			// Импортируем summarizer только здесь, чтобы не ломать основной импорт
-			if !imported {
-				// nothing to do, already imported at top
-			}
-			// Вызов summarizer
-			// summarizer.SummarizeSubtitlesFromStorage(openAIClient, storagePath, maxSummaries)
-			// Пакет импортирован, вызываем напрямую:
-			// (импорт summarizer уже есть в go.mod)
-			// (импортируйте summarizer, если потребуется)
-			// Импорт summarizer в начале файла:
-			// "github.com/Jacke/downsub/summarizer"
-			// Вызываем:
-			summarizer.SummarizeSubtitlesFromStorage(openAIClient, storagePath, maxSummaries)
-		}()
-		w.Header().Set("Content-Type", "application/json")
-		json.NewEncoder(w).Encode(map[string]string{"status": "summarization started"})
 	}
 }

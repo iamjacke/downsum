@@ -18,6 +18,8 @@ func TestExtractYouTubeID(t *testing.T) {
 		{"watch?v= with params", "https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=43s", "dQw4w9WgXcQ"},
 		{"embed", "https://www.youtube.com/embed/dQw4w9WgXcQ", "dQw4w9WgXcQ"},
 		{"v/", "https://www.youtube.com/v/dQw4w9WgXcQ", "dQw4w9WgXcQ"},
+		{"shorts", "https://www.youtube.com/shorts/dQw4w9WgXcQ", "dQw4w9WgXcQ"},
+		{"live", "https://www.youtube.com/live/dQw4w9WgXcQ", "dQw4w9WgXcQ"},
 		{"plain ID", "dQw4w9WgXcQ", "dQw4w9WgXcQ"},
 		{"invalid url", "not a url", ""},
 		{"unknown pattern", "https://example.com/video/abc", ""},

@@ -7,8 +7,9 @@ CREATE TABLE IF NOT EXISTS subtitles (
     author TEXT NOT NULL DEFAULT '',
     author_url TEXT NOT NULL DEFAULT '',
     url TEXT NOT NULL DEFAULT '',
-    thumbnail TEXT NOT NULL DEFAULT ''
+    thumbnail TEXT NOT NULL DEFAULT '',
+    user_id INTEGER NOT NULL DEFAULT 1
 );
 
 -- +goose Down
-DROP TABLE subtitles;
+DROP TABLE subtitles; 

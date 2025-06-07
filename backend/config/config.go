@@ -2,29 +2,257 @@ package config
 
 import (
 	"os"
+	"strconv"
+	"time"
+
+	"github.com/Jacke/downsub/internal/errors"
+	"gopkg.in/yaml.v3"
 )
 
+// Environment represents the application environment
+type Environment string
+
+const (
+	// EnvironmentDevelopment represents development environment
+	EnvironmentDevelopment Environment = "DEV"
+	// EnvironmentProduction represents production environment
+	EnvironmentProduction Environment = "PROD"
+)
+
+// GetEnvironment returns the current environment
+func GetEnvironment() Environment {
+	env := os.Getenv("ENV")
+	if env == string(EnvironmentDevelopment) {
+		return EnvironmentDevelopment
+	}
+	return EnvironmentProduction
+}
+
+// IsDevelopment returns true if the current environment is development
+func IsDevelopment() bool {
+	return GetEnvironment() == EnvironmentDevelopment
+}
+
+// Config contains all application settings
 type Config struct {
-	DBPath       string
-	ServerPort   string
-	ForceRefresh bool
+	// Server settings
+	Server struct {
+		Port            int           `yaml:"port" env:"SERVER_PORT"`
+		ReadTimeout     time.Duration `yaml:"read_timeout" env:"READ_TIMEOUT"`
+		WriteTimeout    time.Duration `yaml:"write_timeout" env:"WRITE_TIMEOUT"`
+		ShutdownTimeout time.Duration `yaml:"shutdown_timeout" env:"SHUTDOWN_TIMEOUT"`
+	} `yaml:"server"`
+
+	// Database settings
+	Database struct {
+		Host     string `yaml:"host" env:"DB_HOST"`
+		Port     string `yaml:"port" env:"DB_PORT"`
+		User     string `yaml:"user" env:"DB_USER"`
+		Password string `yaml:"password" env:"DB_PASSWORD"`
+		Name     string `yaml:"name" env:"DB_NAME"`
+		SSLMode  string `yaml:"ssl_mode" env:"DB_SSL_MODE"`
+		Path     string `yaml:"path" env:"DB_PATH"`
+	} `yaml:"database"`
+
+	// Storage settings
+	Storage struct {
+		Path     string        `yaml:"path" env:"STORAGE_PATH"`
+		CacheTTL time.Duration `yaml:"cache_ttl" env:"CACHE_TTL"`
+		Cache    struct {
+			Capacity  int `yaml:"capacity" env:"CACHE_CAPACITY"`
+			MaxSizeMB int `yaml:"max_size_mb" env:"CACHE_MAX_SIZE_MB"`
+		} `yaml:"cache"`
+	} `yaml:"storage"`
+
+	// Worker settings
+	Worker struct {
+		PoolSize   int `yaml:"pool_size" env:"WORKER_POOL_SIZE"`
+		MaxRetries int `yaml:"max_retries" env:"WORKER_MAX_RETRIES"`
+	} `yaml:"worker"`
+
+	// S3 settings
+	S3 struct {
+		Region      string `yaml:"region" env:"S3_REGION"`
+		Bucket      string `yaml:"bucket" env:"S3_BUCKET"`
+		Endpoint    string `yaml:"endpoint" env:"S3_ENDPOINT"`
+		AccessKeyID string `yaml:"access_key_id" env:"S3_ACCESS_KEY_ID"`
+		SecretKey   string `yaml:"secret_key" env:"S3_SECRET_KEY"`
+	} `yaml:"s3"`
+
+	// OpenAI settings
+	OpenAI struct {
+		APIKey string `yaml:"api_key" env:"OPENAI_API_KEY"`
+	} `yaml:"openai"`
+
+	// Google OAuth2 settings
+	Google struct {
+		ClientID     string `yaml:"client_id" env:"GOOGLE_CLIENT_ID"`
+		ClientSecret string `yaml:"client_secret" env:"GOOGLE_CLIENT_SECRET"`
+		RedirectURL  string `yaml:"redirect_url" env:"GOOGLE_REDIRECT_URL"`
+	} `yaml:"google"`
+
+	// LLM settings
+	LLM struct {
+		MaxTokensPerChunk int `yaml:"max_tokens_per_chunk" env:"MAX_TOKENS_PER_CHUNK"`
+	} `yaml:"llm"`
+
+	// Prompt settings
+	Prompt struct {
+		TemplatesPath   string `yaml:"templates_path" env:"PROMPT_TEMPLATES_PATH"`
+		DefaultTemplate string `yaml:"default_template" env:"DEFAULT_PROMPT_TEMPLATE"`
+	} `yaml:"prompt"`
+
+	// Timeouts
+	Timeouts struct {
+		Default  time.Duration `yaml:"default_timeout" env:"DEFAULT_TIMEOUT"`
+		LLM      time.Duration `yaml:"llm_timeout" env:"LLM_TIMEOUT"`
+		Storage  time.Duration `yaml:"storage_timeout" env:"STORAGE_TIMEOUT"`
+		Metadata time.Duration `yaml:"metadata_timeout" env:"METADATA_TIMEOUT"`
+		Download time.Duration `yaml:"download_timeout" env:"DOWNLOAD_TIMEOUT"`
+		Upload   time.Duration `yaml:"upload_timeout" env:"UPLOAD_TIMEOUT"`
+		Summary  time.Duration `yaml:"summary_timeout" env:"SUMMARY_TIMEOUT"`
+		Retry    time.Duration `yaml:"retry_timeout" env:"RETRY_TIMEOUT"`
+		MaxRetry time.Duration `yaml:"max_retry_timeout" env:"MAX_RETRY_TIMEOUT"`
+	} `yaml:"timeouts"`
+
+	// Debug mode
+	Debug bool `yaml:"debug" env:"DEBUG"`
 }
 
-var AppConfig *Config
+// AppConfig is the global configuration instance
+var AppConfig = &Config{}
 
-func Init() *Config {
-	AppConfig = &Config{
-		DBPath:       getEnv("DB_PATH", "./storage/subtitles.db"),
-		ServerPort:   getEnv("PORT", "8080"),
-		ForceRefresh: os.Getenv("FORCE") != "",
+// LoadConfig loads configuration from a YAML file and environment variables
+func LoadConfig(path string) (*Config, error) {
+	// Read YAML file
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return nil, errors.NewStorageError("failed to read config file", err)
 	}
 
-	return AppConfig
+	// Parse YAML
+	if err := yaml.Unmarshal(data, AppConfig); err != nil {
+		return nil, errors.NewValidationError("failed to parse config file", err)
+	}
+
+	// Override with environment variables
+	if err := loadFromEnv(AppConfig); err != nil {
+		return nil, err
+	}
+
+	// Validate configuration
+	if err := validateConfig(AppConfig); err != nil {
+		return nil, err
+	}
+
+	return AppConfig, nil
 }
 
-func getEnv(key string, fallback string) string {
-	if val := os.Getenv(key); val != "" {
-		return val
+// loadFromEnv loads configuration from environment variables
+func loadFromEnv(cfg *Config) error {
+	// Server settings
+	if port := os.Getenv("SERVER_PORT"); port != "" {
+		if p, err := strconv.Atoi(port); err == nil {
+			cfg.Server.Port = p
+		}
 	}
-	return fallback
+
+	// Database settings
+	cfg.Database.Host = getEnv("DB_HOST", cfg.Database.Host)
+	cfg.Database.Port = getEnv("DB_PORT", cfg.Database.Port)
+	cfg.Database.User = getEnv("DB_USER", cfg.Database.User)
+	cfg.Database.Password = getEnv("DB_PASSWORD", cfg.Database.Password)
+	cfg.Database.Name = getEnv("DB_NAME", cfg.Database.Name)
+	cfg.Database.SSLMode = getEnv("DB_SSL_MODE", cfg.Database.SSLMode)
+	cfg.Database.Path = getEnv("DB_PATH", cfg.Database.Path)
+
+	// Storage settings
+	cfg.Storage.Path = getEnv("STORAGE_PATH", cfg.Storage.Path)
+	if ttl := os.Getenv("CACHE_TTL"); ttl != "" {
+		if d, err := time.ParseDuration(ttl); err == nil {
+			cfg.Storage.CacheTTL = d
+		}
+	}
+
+	// Worker settings
+	if size := os.Getenv("WORKER_POOL_SIZE"); size != "" {
+		if s, err := strconv.Atoi(size); err == nil {
+			cfg.Worker.PoolSize = s
+		}
+	}
+	if retries := os.Getenv("WORKER_MAX_RETRIES"); retries != "" {
+		if r, err := strconv.Atoi(retries); err == nil {
+			cfg.Worker.MaxRetries = r
+		}
+	}
+
+	// S3 settings
+	cfg.S3.Region = getEnv("S3_REGION", cfg.S3.Region)
+	cfg.S3.Bucket = getEnv("S3_BUCKET", cfg.S3.Bucket)
+	cfg.S3.Endpoint = getEnv("S3_ENDPOINT", cfg.S3.Endpoint)
+	cfg.S3.AccessKeyID = getEnv("S3_ACCESS_KEY_ID", cfg.S3.AccessKeyID)
+	cfg.S3.SecretKey = getEnv("S3_SECRET_KEY", cfg.S3.SecretKey)
+
+	// OpenAI settings
+	cfg.OpenAI.APIKey = getEnv("OPENAI_API_KEY", cfg.OpenAI.APIKey)
+
+	// Google OAuth2 settings
+	cfg.Google.ClientID = getEnv("GOOGLE_CLIENT_ID", cfg.Google.ClientID)
+	cfg.Google.ClientSecret = getEnv("GOOGLE_CLIENT_SECRET", cfg.Google.ClientSecret)
+	cfg.Google.RedirectURL = getEnv("GOOGLE_REDIRECT_URL", cfg.Google.RedirectURL)
+
+	// LLM settings
+	if tokens := os.Getenv("MAX_TOKENS_PER_CHUNK"); tokens != "" {
+		if t, err := strconv.Atoi(tokens); err == nil {
+			cfg.LLM.MaxTokensPerChunk = t
+		}
+	}
+
+	// Prompt settings
+	cfg.Prompt.TemplatesPath = getEnv("PROMPT_TEMPLATES_PATH", cfg.Prompt.TemplatesPath)
+	cfg.Prompt.DefaultTemplate = getEnv("DEFAULT_PROMPT_TEMPLATE", cfg.Prompt.DefaultTemplate)
+
+	// Debug mode
+	if debug := os.Getenv("DEBUG"); debug != "" {
+		cfg.Debug = debug == "true"
+	}
+
+	return nil
+}
+
+// validateConfig validates the configuration
+func validateConfig(cfg *Config) error {
+	if cfg.Server.Port <= 0 {
+		return errors.NewValidationError("invalid server port", nil)
+	}
+
+	if cfg.Database.Host == "" && cfg.Database.Path == "" {
+		return errors.NewValidationError("either database host or path is required", nil)
+	}
+
+	if cfg.Storage.Path == "" {
+		return errors.NewValidationError("storage path is required", nil)
+	}
+
+	if cfg.Worker.PoolSize <= 0 {
+		return errors.NewValidationError("invalid worker pool size", nil)
+	}
+
+	if cfg.S3.Region == "" || cfg.S3.Bucket == "" {
+		return errors.NewValidationError("S3 region and bucket are required", nil)
+	}
+
+	if cfg.OpenAI.APIKey == "" {
+		return errors.NewValidationError("OpenAI API key is required", nil)
+	}
+
+	return nil
+}
+
+// getEnv gets a value from environment variable or returns the default value
+func getEnv(key, defaultValue string) string {
+	if value, exists := os.LookupEnv(key); exists {
+		return value
+	}
+	return defaultValue
 }
