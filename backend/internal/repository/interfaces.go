@@ -6,13 +6,12 @@ import (
 	"github.com/Jacke/downsub/internal/model"
 )
 
+// SubtitleRepository defines the interface for subtitle data access
 type SubtitleRepository interface {
-	Create(ctx context.Context, subtitle *model.Subtitle) error
-	Get(ctx context.Context, id int64) (*model.Subtitle, error)
-	GetByVideoID(ctx context.Context, videoID string) (*model.Subtitle, error)
-	List(ctx context.Context) ([]*model.Subtitle, error)
-	Update(ctx context.Context, subtitle *model.Subtitle) error
-	Delete(ctx context.Context, id int64) error
+	GetSubtitle(ctx context.Context, videoID string) (*model.Subtitle, error)
+	GetSubtitles(ctx context.Context) ([]*model.Subtitle, error)
+	DeleteSubtitle(ctx context.Context, videoID string) error
+	SaveSubtitleMetadata(ctx context.Context, metadata *model.SubtitleMetadata) error
 }
 
 type SummaryRepository interface {

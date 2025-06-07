@@ -8,153 +8,186 @@ import (
 	"os"
 	"os/signal"
 	"syscall"
+	"time"
 
-	"github.com/Jacke/downsub/config"
-	"github.com/Jacke/downsub/internal/app"
-	"github.com/Jacke/downsub/internal/db"
+	"github.com/Jacke/downsub/internal/config"
+	db2 "github.com/Jacke/downsub/internal/db"
+	"github.com/Jacke/downsub/internal/handler"
+	"github.com/Jacke/downsub/internal/logger"
+	"github.com/Jacke/downsub/internal/middleware"
 	"github.com/Jacke/downsub/internal/repository"
 	"github.com/Jacke/downsub/internal/service"
 	"github.com/Jacke/downsub/internal/storage"
 	"github.com/Jacke/downsub/internal/worker"
-	"github.com/nicksnyder/go-i18n/v2/i18n"
+	"github.com/go-chi/chi/v5"
+	chimiddleware "github.com/go-chi/chi/v5/middleware"
+	"github.com/go-chi/cors"
+	"github.com/jmoiron/sqlx"
+	_ "github.com/mattn/go-sqlite3"
 	"github.com/sashabaranov/go-openai"
 	"go.uber.org/zap"
-	"golang.org/x/text/language"
-	"gopkg.in/yaml.v2"
 )
 
+// @title DownSub API
+// @version 1.0
+// @description API for downloading and processing YouTube subtitles
+// @termsOfService http://swagger.io/terms/
+
+// @contact.name API Support
+// @contact.url http://www.swagger.io/support
+// @contact.email support@swagger.io
+
+// @license.name Apache 2.0
+// @license.url http://www.apache.org/licenses/LICENSE-2.0.html
+
+// @host localhost:8080
+// @BasePath /api/v1
+// @schemes http
+
+// @securityDefinitions.apikey BearerAuth
+// @in header
+// @name Authorization
+// @description Type "Bearer" followed by a space and JWT token.
+
 func main() {
+	// Load configuration
+	cfg, err := config.LoadConfig("config.yaml")
+	if err != nil {
+		log.Fatalf("Failed to load config: %v", err)
+	}
+
 	// Initialize logger
-	logger, err := zap.NewProduction()
+	logger, err := logger.NewLogger("info")
 	if err != nil {
 		log.Fatalf("Failed to initialize logger: %v", err)
 	}
 	defer logger.Sync()
 
-	// Load configuration
-	cfg, err := config.LoadConfig("config.yaml")
-	if err != nil {
-		logger.Fatal("Failed to load configuration", zap.Error(err))
-	}
-
 	// Initialize database
-	dbConfig := db.DatabaseConfig{
-		Path: cfg.Database.Path,
-	}
-	dbConn, err := db.InitDB(dbConfig)
+	db, err := sqlx.Connect("sqlite3", cfg.Database.Path)
 	if err != nil {
-		logger.Fatal("Failed to initialize database", zap.Error(err))
+		logger.Fatal("Failed to connect to database", zap.Error(err))
 	}
-	defer dbConn.Close()
+	defer db.Close()
 
-	// Initialize storage
-	localStorage := storage.NewLocalStorage(cfg.Storage.Path)
-
-	// Initialize OpenAI client
-	openAIClient := initOpenAIClient(cfg.OpenAI.APIKey)
+	// Initialize db.Queries for prompt template repository
+	queries := db2.New(db.DB) // db2 is the import alias for "github.com/Jacke/downsub/internal/db"
 
 	// Initialize repositories
-	queries := db.New(dbConn)
-	subtitleRepo := repository.NewSubtitleRepository(dbConn)
-	summaryRepo := repository.NewSummaryRepository(dbConn)
+	subtitleRepo := repository.NewSQLiteSubtitleRepository(db)
+	summaryRepo := repository.NewSummaryRepository(db)
 	promptTemplateRepo := repository.NewPromptTemplateRepository(queries)
 
-	// Initialize services
-	subtitleService := service.NewSubtitleService(
-		subtitleRepo,
-		summaryRepo,
-		promptTemplateRepo,
-		localStorage,
-		logger,
-	)
+	// Initialize storage service
+	storageSvc := storage.NewStorageService(logger)
 
-	summaryService := service.NewSummaryService(
-		summaryRepo,
-		subtitleRepo,
-		promptTemplateRepo,
-		localStorage,
-		openAIClient,
-		logger,
-		cfg.Prompt.DefaultTemplate,
-	)
+	// Initialize status service
+	statusSvc := service.NewStatusService(logger, storageSvc)
+
+	// Initialize OpenAI client
+	openaiClient := openai.NewClient(cfg.OpenAI.APIKey)
+
+	// Initialize services
+	subtitleSvc := service.NewSubtitleService(subtitleRepo, summaryRepo, promptTemplateRepo, storageSvc, logger, cfg, db)
+	summarySvc := service.NewSummaryService(summaryRepo, subtitleRepo, promptTemplateRepo, storageSvc, openaiClient, logger, cfg.OpenAI.Model)
+	contentSvc := service.NewSubtitleContentService(storageSvc)
 
 	// Initialize worker pool
-	pool := worker.NewPool(logger, cfg.Worker.PoolSize)
-	pool.Start()
-	defer pool.GracefulStop()
+	pool := worker.NewPool(logger, 5)
+	go pool.Start()
 
-	// Initialize state manager
-	stateManager := service.NewSubtitleStateManager()
-
-	// Initialize i18n bundle
-	i18nBundle := initI18n()
-
-	// Initialize application
-	application := app.NewApp(
+	// Initialize handlers
+	subtitleHandler := handler.NewSubtitleHandler(subtitleRepo, statusSvc, subtitleSvc, contentSvc, cfg, logger, pool)
+	summaryHandler := handler.NewSummaryHandler(summarySvc, logger)
+	statusHandler := handler.NewStatusHandler(statusSvc, logger)
+	adminHandler := handler.NewAdminHandler(subtitleSvc, summarySvc, statusSvc, logger)
+	listHandler := handler.NewListHandler(subtitleRepo, statusSvc, cfg, logger)
+	authConfig := middleware.NewAuthConfig(
+		cfg.Auth.GoogleClientID,
+		cfg.Auth.GoogleClientSecret,
+		cfg.Auth.RedirectURL,
 		logger,
-		subtitleService,
-		stateManager,
-		pool,
-		i18nBundle,
-		summaryService,
+		nil, // TODO: Add user service
 	)
+	authHandler := handler.NewAuthHandler(authConfig, logger)
 
 	// Initialize router
-	router := application.SetupRouter()
+	r := chi.NewRouter()
+
+	// Middleware
+	r.Use(chimiddleware.Logger)
+	r.Use(chimiddleware.Recoverer)
+	r.Use(cors.Handler(cors.Options{
+		AllowedOrigins:   []string{"*"},
+		AllowedMethods:   []string{"GET", "POST", "PUT", "DELETE", "OPTIONS"},
+		AllowedHeaders:   []string{"Accept", "Authorization", "Content-Type", "X-CSRF-Token"},
+		ExposedHeaders:   []string{"Link"},
+		AllowCredentials: true,
+		MaxAge:           300,
+	}))
+
+	// Register routes
+	r.Route("/api/v1", func(r chi.Router) {
+		// Public routes
+		r.Get("/list", listHandler.Handle)
+		r.Get("/view/{videoID}/{filename}", subtitleHandler.ViewHandler)
+		r.Get("/view/{videoID}/summary", subtitleHandler.ViewSummaryHandler)
+		r.Get("/fetch/{url}", subtitleHandler.FetchHandler)
+		r.Get("/metadata/{videoID}", subtitleHandler.MetadataHandler)
+
+		// Protected routes
+		r.Group(func(r chi.Router) {
+			// Subtitle routes
+			r.Get("/subtitles/{videoID}", subtitleHandler.GetSubtitle)
+			r.Delete("/subtitles/{videoID}", subtitleHandler.DeleteSubtitle)
+
+			// Other routes
+			summaryHandler.RegisterRoutes(r)
+			statusHandler.RegisterRoutes(r)
+			adminHandler.RegisterRoutes(r)
+			authHandler.RegisterRoutes(r)
+		})
+	})
 
 	// Start server
-	server := &http.Server{
-		Addr:         fmt.Sprintf(":%d", cfg.Server.Port),
-		Handler:      router,
-		ReadTimeout:  cfg.Server.ReadTimeout,
-		WriteTimeout: cfg.Server.WriteTimeout,
+	srv := &http.Server{
+		Addr:    fmt.Sprintf(":%d", cfg.Server.Port),
+		Handler: r,
 	}
 
-	// Channel to listen for errors coming from the server
+	// Channel to listen for errors coming from the listener.
 	serverErrors := make(chan error, 1)
 
+	// Start the service listening for requests.
 	go func() {
-		logger.Info("Starting server", zap.Int("port", cfg.Server.Port))
-		serverErrors <- server.ListenAndServe()
+		logger.Info("Server started", zap.String("url", fmt.Sprintf("http://localhost:%d", cfg.Server.Port)))
+		serverErrors <- srv.ListenAndServe()
 	}()
 
-	// Channel to listen for an interrupt or terminate signal from the OS
+	// Channel to listen for an interrupt or terminate signal from the OS.
 	shutdown := make(chan os.Signal, 1)
 	signal.Notify(shutdown, os.Interrupt, syscall.SIGTERM)
 
-	// Blocking main and waiting for shutdown
+	// Blocking main and waiting for shutdown.
 	select {
 	case err := <-serverErrors:
 		logger.Error("Server error", zap.Error(err))
+		os.Exit(0)
 
 	case sig := <-shutdown:
-		logger.Info("Start shutdown", zap.String("signal", sig.String()))
+		logger.Info("Shutdown signal received", zap.String("signal", sig.String()))
 
-		// Give outstanding requests a deadline for completion
-		ctx, cancel := context.WithTimeout(context.Background(), cfg.Server.ShutdownTimeout)
+		// Create shutdown context with timeout
+		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 		defer cancel()
 
-		// Asking listener to shut down and shed load
-		if err := server.Shutdown(ctx); err != nil {
-			logger.Error("Graceful shutdown did not complete", zap.Error(err))
-			if err := server.Close(); err != nil {
-				logger.Error("Could not stop server", zap.Error(err))
-			}
+		// Attempt graceful shutdown
+		if err := srv.Shutdown(ctx); err != nil {
+			logger.Error("Server shutdown failed", zap.Error(err))
+			os.Exit(0)
 		}
+
+		logger.Info("Server shutdown completed")
+		os.Exit(0)
 	}
-}
-
-func initOpenAIClient(apiKey string) *openai.Client {
-	return openai.NewClient(apiKey)
-}
-
-func initI18n() *i18n.Bundle {
-	b := i18n.NewBundle(language.English)
-	b.RegisterUnmarshalFunc("yaml", yaml.Unmarshal)
-
-	languages := []string{"en", "ru", "es"}
-	for _, lang := range languages {
-		b.MustLoadMessageFile(fmt.Sprintf("active.%s.yaml", lang))
-	}
-	return b
 }

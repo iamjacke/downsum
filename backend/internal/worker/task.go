@@ -45,3 +45,14 @@ func NewDeleteTask(videoID string) *Task {
 		MaxRetries: 3,
 	}
 }
+
+// NewSummarizeTask creates a new summarize task
+func NewSummarizeTask(videoID string) *Task {
+	return &Task{
+		ID:         fmt.Sprintf("summarize_%s", videoID),
+		Type:       string(TaskTypeSummary),
+		Data:       map[string]interface{}{"videoID": videoID},
+		Priority:   PriorityNormal,
+		MaxRetries: 3,
+	}
+}

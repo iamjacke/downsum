@@ -88,16 +88,16 @@ func TestListSubtitles(t *testing.T) {
 					VideoID:   "test1",
 					Title:     "Test Video 1",
 					AddedAt:   time.Now().Format(time.RFC3339),
-					CreatedAt: time.Now(),
-					UpdatedAt: time.Now(),
+					CreatedAt: time.Now().Truncate(time.Second),
+					UpdatedAt: time.Now().Truncate(time.Second),
 				},
 				{
 					ID:        2,
 					VideoID:   "test2",
 					Title:     "Test Video 2",
 					AddedAt:   time.Now().Format(time.RFC3339),
-					CreatedAt: time.Now(),
-					UpdatedAt: time.Now(),
+					CreatedAt: time.Now().Truncate(time.Second),
+					UpdatedAt: time.Now().Truncate(time.Second),
 				},
 			},
 			mockError:      nil,
@@ -119,6 +119,10 @@ func TestListSubtitles(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
+			// Reset mock
+			mockService.ExpectedCalls = nil
+			mockService.Calls = nil
+
 			// Setup mock
 			mockService.On("GetSubtitles", mock.Anything).Return(tt.mockSubtitles, tt.mockError)
 
@@ -136,7 +140,15 @@ func TestListSubtitles(t *testing.T) {
 				var response []*model.Subtitle
 				err := json.NewDecoder(w.Body).Decode(&response)
 				assert.NoError(t, err)
-				assert.Equal(t, tt.mockSubtitles, response)
+				for i, subtitle := range response {
+					expected := tt.mockSubtitles[i]
+					assert.Equal(t, expected.ID, subtitle.ID)
+					assert.Equal(t, expected.VideoID, subtitle.VideoID)
+					assert.Equal(t, expected.Title, subtitle.Title)
+					assert.Equal(t, expected.AddedAt, subtitle.AddedAt)
+					assert.Equal(t, expected.CreatedAt.Truncate(time.Second), subtitle.CreatedAt.Truncate(time.Second))
+					assert.Equal(t, expected.UpdatedAt.Truncate(time.Second), subtitle.UpdatedAt.Truncate(time.Second))
+				}
 			}
 		})
 	}
@@ -164,8 +176,8 @@ func TestGetSubtitle(t *testing.T) {
 				VideoID:   "test1",
 				Title:     "Test Video",
 				AddedAt:   time.Now().Format(time.RFC3339),
-				CreatedAt: time.Now(),
-				UpdatedAt: time.Now(),
+				CreatedAt: time.Now().Truncate(time.Second),
+				UpdatedAt: time.Now().Truncate(time.Second),
 			},
 			mockError:      nil,
 			expectedStatus: http.StatusOK,
@@ -195,6 +207,10 @@ func TestGetSubtitle(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
+			// Reset mock
+			mockService.ExpectedCalls = nil
+			mockService.Calls = nil
+
 			// Setup mock
 			mockService.On("GetSubtitle", mock.Anything, tt.videoID).Return(tt.mockSubtitle, tt.mockError)
 
@@ -215,7 +231,12 @@ func TestGetSubtitle(t *testing.T) {
 				var response model.Subtitle
 				err := json.NewDecoder(w.Body).Decode(&response)
 				assert.NoError(t, err)
-				assert.Equal(t, tt.mockSubtitle, &response)
+				assert.Equal(t, tt.mockSubtitle.ID, response.ID)
+				assert.Equal(t, tt.mockSubtitle.VideoID, response.VideoID)
+				assert.Equal(t, tt.mockSubtitle.Title, response.Title)
+				assert.Equal(t, tt.mockSubtitle.AddedAt, response.AddedAt)
+				assert.Equal(t, tt.mockSubtitle.CreatedAt.Truncate(time.Second), response.CreatedAt.Truncate(time.Second))
+				assert.Equal(t, tt.mockSubtitle.UpdatedAt.Truncate(time.Second), response.UpdatedAt.Truncate(time.Second))
 			}
 		})
 	}

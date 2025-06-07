@@ -22,8 +22,17 @@ type BaseStatus struct {
 	UpdatedAt time.Time  `json:"updated_at"`
 }
 
-// SubtitleProgress represents the progress of a subtitle processing task
-type SubtitleProgress struct {
+// StatusProvider defines the interface for status providers
+type StatusProvider interface {
+	GetStatus() *BaseStatus
+	GetType() StatusType
+	GetProgress() uint8
+	GetError() string
+	GetUpdatedAt() time.Time
+}
+
+// SubtitleProcessingStatus represents the status of subtitle processing
+type SubtitleProcessingStatus struct {
 	BaseStatus
 	VideoID    string `json:"video_id"`
 	Language   string `json:"language,omitempty"`
@@ -31,8 +40,8 @@ type SubtitleProgress struct {
 	TokenCount int32  `json:"token_count,omitempty"`
 }
 
-// SummaryProgress represents the progress of a summary generation task
-type SummaryProgress struct {
+// SummaryStatus represents the status of summary generation
+type SummaryStatus struct {
 	BaseStatus
 	SubtitleID       int64  `json:"subtitle_id"`
 	Language         string `json:"language"`
@@ -42,9 +51,9 @@ type SummaryProgress struct {
 	ProcessingTime   int32  `json:"processing_time,omitempty"`
 }
 
-// NewSubtitleProgress creates a new SubtitleProgress
-func NewSubtitleProgress(videoID string) *SubtitleProgress {
-	return &SubtitleProgress{
+// NewSubtitleProcessingStatus creates a new SubtitleProcessingStatus
+func NewSubtitleProcessingStatus(videoID string) *SubtitleProcessingStatus {
+	return &SubtitleProcessingStatus{
 		BaseStatus: BaseStatus{
 			Type:      StatusTypeUnknown,
 			Progress:  0,
@@ -54,9 +63,9 @@ func NewSubtitleProgress(videoID string) *SubtitleProgress {
 	}
 }
 
-// NewSummaryProgress creates a new SummaryProgress
-func NewSummaryProgress(subtitleID int64, language string, promptTemplateID int64) *SummaryProgress {
-	return &SummaryProgress{
+// NewSummaryStatus creates a new SummaryStatus
+func NewSummaryStatus(subtitleID int64, language string, promptTemplateID int64) *SummaryStatus {
+	return &SummaryStatus{
 		BaseStatus: BaseStatus{
 			Type:      StatusTypeUnknown,
 			Progress:  0,
@@ -67,4 +76,54 @@ func NewSummaryProgress(subtitleID int64, language string, promptTemplateID int6
 		PromptTemplateID: promptTemplateID,
 		RevisionNumber:   1,
 	}
+}
+
+// GetStatus implements StatusProvider interface for SubtitleProcessingStatus
+func (s *SubtitleProcessingStatus) GetStatus() *BaseStatus {
+	return &s.BaseStatus
+}
+
+// GetType implements StatusProvider interface for SubtitleProcessingStatus
+func (s *SubtitleProcessingStatus) GetType() StatusType {
+	return s.Type
+}
+
+// GetProgress implements StatusProvider interface for SubtitleProcessingStatus
+func (s *SubtitleProcessingStatus) GetProgress() uint8 {
+	return s.Progress
+}
+
+// GetError implements StatusProvider interface for SubtitleProcessingStatus
+func (s *SubtitleProcessingStatus) GetError() string {
+	return s.Error
+}
+
+// GetUpdatedAt implements StatusProvider interface for SubtitleProcessingStatus
+func (s *SubtitleProcessingStatus) GetUpdatedAt() time.Time {
+	return s.UpdatedAt
+}
+
+// GetStatus implements StatusProvider interface for SummaryStatus
+func (s *SummaryStatus) GetStatus() *BaseStatus {
+	return &s.BaseStatus
+}
+
+// GetType implements StatusProvider interface for SummaryStatus
+func (s *SummaryStatus) GetType() StatusType {
+	return s.Type
+}
+
+// GetProgress implements StatusProvider interface for SummaryStatus
+func (s *SummaryStatus) GetProgress() uint8 {
+	return s.Progress
+}
+
+// GetError implements StatusProvider interface for SummaryStatus
+func (s *SummaryStatus) GetError() string {
+	return s.Error
+}
+
+// GetUpdatedAt implements StatusProvider interface for SummaryStatus
+func (s *SummaryStatus) GetUpdatedAt() time.Time {
+	return s.UpdatedAt
 }

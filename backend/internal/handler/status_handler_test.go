@@ -54,40 +54,54 @@ func TestGetSubtitleStatus(t *testing.T) {
 	tests := []struct {
 		name           string
 		videoID        string
-		mockStatus     *model.SubtitleProgress
+		mockProgress   *model.SubtitleProgress
+		mockError      error
 		expectedStatus int
 	}{
 		{
 			name:    "successful get",
 			videoID: "test1",
-			mockStatus: &model.SubtitleProgress{
+			mockProgress: &model.SubtitleProgress{
 				BaseStatus: model.BaseStatus{
-					Type:      model.StatusTypeCompleted,
+					Type:      "completed",
 					Progress:  100,
-					UpdatedAt: time.Now(),
+					Error:     "",
+					UpdatedAt: time.Now().Truncate(time.Second),
 				},
-				VideoID: "test1",
+				VideoID:    "test1",
+				Language:   "",
+				Format:     "",
+				TokenCount: 0,
 			},
+			mockError:      nil,
 			expectedStatus: http.StatusOK,
 		},
 		{
 			name:           "not found",
 			videoID:        "nonexistent",
-			mockStatus:     nil,
+			mockProgress:   nil,
+			mockError:      nil,
 			expectedStatus: http.StatusNotFound,
 		},
 		{
 			name:           "missing video ID",
 			videoID:        "",
-			mockStatus:     nil,
+			mockProgress:   nil,
+			mockError:      nil,
 			expectedStatus: http.StatusBadRequest,
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
+			// Reset mock
+			mockService.ExpectedCalls = nil
+			mockService.Calls = nil
+
 			// Setup mock
-			mockService.On("GetSubtitleStatus", tt.videoID).Return(tt.mockStatus)
+			if tt.videoID != "" {
+				mockService.On("GetSubtitleStatus", tt.videoID).Return(tt.mockProgress)
+			}
 
 			// Create request
 			req := httptest.NewRequest("GET", "/api/status/subtitle/"+tt.videoID, nil)
@@ -102,11 +116,18 @@ func TestGetSubtitleStatus(t *testing.T) {
 			// Assertions
 			assert.Equal(t, tt.expectedStatus, w.Code)
 
-			if tt.mockStatus != nil {
+			if tt.mockError == nil && tt.mockProgress != nil {
 				var response model.SubtitleProgress
 				err := json.NewDecoder(w.Body).Decode(&response)
 				assert.NoError(t, err)
-				assert.Equal(t, tt.mockStatus, &response)
+				assert.Equal(t, tt.mockProgress.Type, response.Type)
+				assert.Equal(t, tt.mockProgress.Progress, response.Progress)
+				assert.Equal(t, tt.mockProgress.Error, response.Error)
+				assert.Equal(t, tt.mockProgress.VideoID, response.VideoID)
+				assert.Equal(t, tt.mockProgress.Language, response.Language)
+				assert.Equal(t, tt.mockProgress.Format, response.Format)
+				assert.Equal(t, tt.mockProgress.TokenCount, response.TokenCount)
+				assert.Equal(t, tt.mockProgress.UpdatedAt.Truncate(time.Second), response.UpdatedAt.Truncate(time.Second))
 			}
 		})
 	}
@@ -122,52 +143,66 @@ func TestGetSummaryStatus(t *testing.T) {
 	tests := []struct {
 		name           string
 		subtitleID     string
-		mockStatus     *model.SummaryProgress
+		mockProgress   *model.SummaryProgress
+		mockError      error
 		expectedStatus int
 	}{
 		{
 			name:       "successful get",
 			subtitleID: "1",
-			mockStatus: &model.SummaryProgress{
+			mockProgress: &model.SummaryProgress{
 				BaseStatus: model.BaseStatus{
-					Type:      model.StatusTypeCompleted,
+					Type:      "completed",
 					Progress:  100,
-					UpdatedAt: time.Now(),
+					Error:     "",
+					UpdatedAt: time.Now().Truncate(time.Second),
 				},
-				SubtitleID: 1,
-				Language:   "en",
+				SubtitleID:       1,
+				Language:         "en",
+				PromptTemplateID: 0,
+				RevisionNumber:   0,
+				TokenCount:       0,
+				ProcessingTime:   0,
 			},
+			mockError:      nil,
 			expectedStatus: http.StatusOK,
 		},
 		{
 			name:           "not found",
 			subtitleID:     "999",
-			mockStatus:     nil,
+			mockProgress:   nil,
+			mockError:      nil,
 			expectedStatus: http.StatusNotFound,
 		},
 		{
 			name:           "invalid subtitle ID",
 			subtitleID:     "invalid",
-			mockStatus:     nil,
+			mockProgress:   nil,
+			mockError:      nil,
 			expectedStatus: http.StatusBadRequest,
 		},
 		{
 			name:           "missing subtitle ID",
 			subtitleID:     "",
-			mockStatus:     nil,
+			mockProgress:   nil,
+			mockError:      nil,
 			expectedStatus: http.StatusBadRequest,
 		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
+			// Reset mock
+			mockService.ExpectedCalls = nil
+			mockService.Calls = nil
+
 			// Setup mock
-			if tt.subtitleID != "invalid" && tt.subtitleID != "" {
-				subtitleID := int64(1)
+			if tt.subtitleID != "" && tt.subtitleID != "invalid" {
+				id := int64(1)
 				if tt.subtitleID == "999" {
-					subtitleID = 999
+					id = 999
 				}
-				mockService.On("GetSummaryStatus", subtitleID).Return(tt.mockStatus)
+				mockService.On("GetSummaryStatus", id).Return(tt.mockProgress)
 			}
 
 			// Create request
@@ -183,11 +218,20 @@ func TestGetSummaryStatus(t *testing.T) {
 			// Assertions
 			assert.Equal(t, tt.expectedStatus, w.Code)
 
-			if tt.mockStatus != nil {
+			if tt.mockError == nil && tt.mockProgress != nil {
 				var response model.SummaryProgress
 				err := json.NewDecoder(w.Body).Decode(&response)
 				assert.NoError(t, err)
-				assert.Equal(t, tt.mockStatus, &response)
+				assert.Equal(t, tt.mockProgress.Type, response.Type)
+				assert.Equal(t, tt.mockProgress.Progress, response.Progress)
+				assert.Equal(t, tt.mockProgress.Error, response.Error)
+				assert.Equal(t, tt.mockProgress.SubtitleID, response.SubtitleID)
+				assert.Equal(t, tt.mockProgress.Language, response.Language)
+				assert.Equal(t, tt.mockProgress.PromptTemplateID, response.PromptTemplateID)
+				assert.Equal(t, tt.mockProgress.RevisionNumber, response.RevisionNumber)
+				assert.Equal(t, tt.mockProgress.TokenCount, response.TokenCount)
+				assert.Equal(t, tt.mockProgress.ProcessingTime, response.ProcessingTime)
+				assert.Equal(t, tt.mockProgress.UpdatedAt.Truncate(time.Second), response.UpdatedAt.Truncate(time.Second))
 			}
 		})
 	}

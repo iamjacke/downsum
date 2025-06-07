@@ -3,18 +3,18 @@ package service
 import (
 	"time"
 
-	"github.com/Jacke/downsub/internal/models"
+	"github.com/Jacke/downsub/internal/model"
 	"go.uber.org/zap"
 )
 
-// UserService implements models.UserService
+// UserService implements model.UserService
 type UserService struct {
 	logger *zap.Logger
-	repo   models.UserRepository
+	repo   model.UserRepository
 }
 
 // NewUserService creates a new UserService
-func NewUserService(logger *zap.Logger, repo models.UserRepository) *UserService {
+func NewUserService(logger *zap.Logger, repo model.UserRepository) *UserService {
 	return &UserService{
 		logger: logger,
 		repo:   repo,
@@ -22,7 +22,7 @@ func NewUserService(logger *zap.Logger, repo models.UserRepository) *UserService
 }
 
 // GetOrCreateUser gets an existing user or creates a new one
-func (s *UserService) GetOrCreateUser(email, name, picture, googleID string) (*models.User, error) {
+func (s *UserService) GetOrCreateUser(email, name, picture, googleID string) (*model.User, error) {
 	// Try to find user by Google ID first
 	user, err := s.repo.GetByGoogleID(googleID)
 	if err != nil {
@@ -49,7 +49,7 @@ func (s *UserService) GetOrCreateUser(email, name, picture, googleID string) (*m
 	}
 
 	// Create new user
-	user = &models.User{
+	user = &model.User{
 		Email:    email,
 		Name:     name,
 		Picture:  picture,
@@ -64,17 +64,17 @@ func (s *UserService) GetOrCreateUser(email, name, picture, googleID string) (*m
 }
 
 // GetUserByID gets a user by ID
-func (s *UserService) GetUserByID(id int64) (*models.User, error) {
+func (s *UserService) GetUserByID(id int64) (*model.User, error) {
 	return s.repo.GetByID(id)
 }
 
 // GetUserByEmail gets a user by email
-func (s *UserService) GetUserByEmail(email string) (*models.User, error) {
+func (s *UserService) GetUserByEmail(email string) (*model.User, error) {
 	return s.repo.GetByEmail(email)
 }
 
 // UpdateUser updates a user
-func (s *UserService) UpdateUser(user *models.User) error {
+func (s *UserService) UpdateUser(user *model.User) error {
 	user.UpdatedAt = time.Now()
 	return s.repo.Update(user)
 }

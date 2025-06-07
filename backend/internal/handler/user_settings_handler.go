@@ -4,19 +4,19 @@ import (
 	"encoding/json"
 	"net/http"
 
-	"github.com/Jacke/downsub/internal/models"
+	"github.com/Jacke/downsub/internal/model"
 	"github.com/go-chi/chi/v5"
 	"go.uber.org/zap"
 )
 
 // UserSettingsHandler handles HTTP requests for user settings
 type UserSettingsHandler struct {
-	userSettingsService models.UserSettingsService
+	userSettingsService model.UserSettingsService
 	logger              *zap.Logger
 }
 
 // NewUserSettingsHandler creates a new UserSettingsHandler
-func NewUserSettingsHandler(userSettingsService models.UserSettingsService, logger *zap.Logger) *UserSettingsHandler {
+func NewUserSettingsHandler(userSettingsService model.UserSettingsService, logger *zap.Logger) *UserSettingsHandler {
 	return &UserSettingsHandler{
 		userSettingsService: userSettingsService,
 		logger:              logger,
@@ -25,7 +25,7 @@ func NewUserSettingsHandler(userSettingsService models.UserSettingsService, logg
 
 // RegisterRoutes registers the user settings routes
 func (h *UserSettingsHandler) RegisterRoutes(r chi.Router) {
-	r.Route("/api/user/settings", func(r chi.Router) {
+	r.Route("/user/settings", func(r chi.Router) {
 		r.Get("/", h.GetSettings)
 		r.Put("/", h.UpdateSettings)
 		r.Delete("/", h.DeleteSettings)
@@ -57,7 +57,7 @@ func (h *UserSettingsHandler) GetSettings(w http.ResponseWriter, r *http.Request
 // UpdateSettings handles PUT /api/user/settings
 func (h *UserSettingsHandler) UpdateSettings(w http.ResponseWriter, r *http.Request) {
 	userID := r.Context().Value("user_id").(int64)
-	var settings models.UserSettings
+	var settings model.UserSettings
 	if err := json.NewDecoder(r.Body).Decode(&settings); err != nil {
 		http.Error(w, "Invalid request body", http.StatusBadRequest)
 		return

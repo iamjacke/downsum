@@ -5,7 +5,6 @@ import (
 	"io"
 
 	"github.com/Jacke/downsub/internal/model"
-	"github.com/Jacke/downsub/internal/models"
 	"github.com/Jacke/downsub/internal/service"
 )
 
@@ -45,19 +44,19 @@ type SummaryServiceInterface interface {
 
 // UserServiceInterface defines the interface for user operations
 type UserServiceInterface interface {
-	GetOrCreateUser(email, name, picture, googleID string) (*models.User, error)
-	GetUserByID(id int64) (*models.User, error)
-	GetUserByEmail(email string) (*models.User, error)
-	UpdateUser(user *models.User) error
+	GetOrCreateUser(email, name, picture, googleID string) (*model.User, error)
+	GetUserByID(id int64) (*model.User, error)
+	GetUserByEmail(email string) (*model.User, error)
+	UpdateUser(user *model.User) error
 	DeleteUser(id int64) error
 }
 
 // UserSettingsServiceInterface defines the interface for user settings operations
 type UserSettingsServiceInterface interface {
-	GetSettings(ctx context.Context, userID int64) (*models.UserSettings, error)
-	UpdateSettings(ctx context.Context, settings *models.UserSettings) error
+	GetSettings(ctx context.Context, userID int64) (*model.UserSettings, error)
+	UpdateSettings(ctx context.Context, settings *model.UserSettings) error
 	DeleteSettings(ctx context.Context, userID int64) error
-	CreateSettings(ctx context.Context, settings *models.UserSettings) error
+	CreateSettings(ctx context.Context, settings *model.UserSettings) error
 }
 
 // StorageServiceInterface defines the interface for storage operations
@@ -80,7 +79,7 @@ type StorageServiceInterface interface {
 
 // MetadataServiceInterface defines the interface for metadata operations
 type MetadataServiceInterface interface {
-	FetchAndSaveMetadata(videoID string, force bool) (model.SubtitleInfo, error)
+	FetchAndSaveMetadata(ctx context.Context, videoID string, force bool) (model.SubtitleInfo, error)
 }
 
 // StateManagerInterface defines the interface for state management

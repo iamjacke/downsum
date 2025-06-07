@@ -5,44 +5,89 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Jacke/downsub/internal/models"
+	"github.com/Jacke/downsub/internal/model"
+	"github.com/Jacke/downsub/internal/storage"
 	"go.uber.org/zap"
 )
 
 // StatusService manages the status of various operations
 type StatusService struct {
-	logger *zap.Logger
-	mu     sync.RWMutex
+	logger  *zap.Logger
+	storage storage.Storage
+	mu      sync.RWMutex
 	// Map of video ID to subtitle status
-	subtitleStatuses map[string]*models.SubtitleProcessingStatus
+	subtitleStatuses map[string]*model.SubtitleProcessingStatus
 	// Map of subtitle ID to summary status
-	summaryStatuses map[int64]*models.SummaryStatus
+	summaryStatuses map[int64]*model.SummaryStatus
 }
 
 // NewStatusService creates a new StatusService
-func NewStatusService(logger *zap.Logger) *StatusService {
+func NewStatusService(logger *zap.Logger, storage storage.Storage) *StatusService {
 	return &StatusService{
 		logger:           logger,
-		subtitleStatuses: make(map[string]*models.SubtitleProcessingStatus),
-		summaryStatuses:  make(map[int64]*models.SummaryStatus),
+		storage:          storage,
+		subtitleStatuses: make(map[string]*model.SubtitleProcessingStatus),
+		summaryStatuses:  make(map[int64]*model.SummaryStatus),
 	}
 }
 
 // GetSubtitleStatus gets the status of subtitle processing
-func (s *StatusService) GetSubtitleStatus(videoID string) *models.SubtitleProcessingStatus {
+func (s *StatusService) GetSubtitleStatus(videoID string) *model.SubtitleProcessingStatus {
 	s.mu.RLock()
 	defer s.mu.RUnlock()
 
 	status, exists := s.subtitleStatuses[videoID]
 	if !exists {
-		status = models.NewSubtitleProcessingStatus(videoID)
+		status = model.NewSubtitleProcessingStatus(videoID)
 		s.subtitleStatuses[videoID] = status
 	}
+
+	// Если статус unknown, проверяем наличие файлов
+	if status.Type == model.StatusTypeUnknown {
+		ctx := context.Background()
+		paths := []string{
+			videoID + "/subtitle.txt",
+			videoID + "/subtitle.srt",
+			videoID + "/metadata.json",
+		}
+
+		allFilesExist := true
+		for _, path := range paths {
+			exists, err := s.storage.Exists(ctx, path)
+			if err != nil {
+				s.logger.Error("Failed to check file existence",
+					zap.String("videoID", videoID),
+					zap.String("path", path),
+					zap.Error(err),
+				)
+				allFilesExist = false
+				break
+			}
+			if !exists {
+				s.logger.Info("File not found",
+					zap.String("videoID", videoID),
+					zap.String("path", path),
+				)
+				allFilesExist = false
+				break
+			}
+		}
+
+		if allFilesExist {
+			s.logger.Info("All subtitle files exist, updating status to completed",
+				zap.String("videoID", videoID),
+			)
+			status.Type = model.StatusTypeCompleted
+			status.Progress = 100
+			status.UpdatedAt = time.Now()
+		}
+	}
+
 	return status
 }
 
 // GetSummaryStatus gets the status of summary generation
-func (s *StatusService) GetSummaryStatus(subtitleID int64) *models.SummaryStatus {
+func (s *StatusService) GetSummaryStatus(subtitleID int64) *model.SummaryStatus {
 	s.mu.RLock()
 	defer s.mu.RUnlock()
 
@@ -54,13 +99,13 @@ func (s *StatusService) GetSummaryStatus(subtitleID int64) *models.SummaryStatus
 }
 
 // UpdateSubtitleStatus updates the status of subtitle processing
-func (s *StatusService) UpdateSubtitleStatus(videoID string, statusType models.StatusType, progress uint8, err string) {
+func (s *StatusService) UpdateSubtitleStatus(videoID string, statusType model.StatusType, progress uint8, err string) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 
 	status, exists := s.subtitleStatuses[videoID]
 	if !exists {
-		status = models.NewSubtitleProcessingStatus(videoID)
+		status = model.NewSubtitleProcessingStatus(videoID)
 		s.subtitleStatuses[videoID] = status
 	}
 
@@ -71,7 +116,7 @@ func (s *StatusService) UpdateSubtitleStatus(videoID string, statusType models.S
 }
 
 // UpdateSummaryStatus updates the status of summary generation
-func (s *StatusService) UpdateSummaryStatus(subtitleID int64, statusType models.StatusType, progress uint8, err string) {
+func (s *StatusService) UpdateSummaryStatus(subtitleID int64, statusType model.StatusType, progress uint8, err string) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 
@@ -87,11 +132,11 @@ func (s *StatusService) UpdateSummaryStatus(subtitleID int64, statusType models.
 }
 
 // CreateSummaryStatus creates a new summary status
-func (s *StatusService) CreateSummaryStatus(subtitleID int64, language string, promptTemplateID int64) *models.SummaryStatus {
+func (s *StatusService) CreateSummaryStatus(subtitleID int64, language string, promptTemplateID int64) *model.SummaryStatus {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 
-	status := models.NewSummaryStatus(subtitleID, language, promptTemplateID)
+	status := model.NewSummaryStatus(subtitleID, language, promptTemplateID)
 	s.summaryStatuses[subtitleID] = status
 	return status
 }

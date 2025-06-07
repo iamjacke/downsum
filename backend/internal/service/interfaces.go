@@ -3,7 +3,9 @@ package service
 import (
 	"context"
 
+	"github.com/Jacke/downsub/internal/config"
 	"github.com/Jacke/downsub/internal/model"
+	"github.com/jmoiron/sqlx"
 )
 
 // SubtitleServiceInterface defines the interface for subtitle operations
@@ -13,32 +15,35 @@ type SubtitleServiceInterface interface {
 	GetSubtitleByID(ctx context.Context, id string) (*model.Subtitle, error)
 	CreateSubtitle(ctx context.Context, subtitle *model.Subtitle) error
 	UpdateSubtitle(ctx context.Context, subtitle *model.Subtitle) error
-	DeleteSubtitle(ctx context.Context, id string) error
+	DeleteSubtitle(ctx context.Context, videoID string) error
 	HasSubtitles(ctx context.Context, videoID string) bool
+	GetSubtitleWithSummaries(ctx context.Context, id int64) (*model.Subtitle, []*model.Summary, error)
+	GetDB() *sqlx.DB
+	GetConfig() *config.Config
 }
 
 // SubtitleContentServiceInterface defines the interface for subtitle content operations
 type SubtitleContentServiceInterface interface {
-	GetSubtitleContent(videoID, format string) ([]byte, error)
-	DeleteSubtitleContent(videoID string) error
+	GetSubtitleContent(ctx context.Context, videoID string, format string) ([]byte, error)
+	GetSubtitleMetadata(ctx context.Context, videoID string) (map[string]interface{}, error)
+	DeleteSubtitleContent(ctx context.Context, videoID string) error
 }
 
 // StateManagerInterface defines the interface for state management
 type StateManagerInterface interface {
-	GetState(videoID string) SubtitleProgress
 	SetState(videoID string, state SubtitleState, progress uint8, err error)
+	GetState(videoID string) SubtitleProgress
 	UpdateProgress(videoID string, progress uint8)
 	ValidateStateTransition(from, to SubtitleState) bool
 }
 
 // SummaryServiceInterface defines the interface for summary operations
 type SummaryServiceInterface interface {
-	GenerateSummary(ctx context.Context, subtitleID int64, language string, promptTemplateID int64, content string) (*model.Summary, error)
 	GetSummary(ctx context.Context, id int64) (*model.Summary, error)
-	GetSummaryBySubtitleAndTemplate(ctx context.Context, subtitleID int64, templateID int64) (*model.Summary, error)
-	ListSummariesBySubtitle(ctx context.Context, subtitleID int64) ([]*model.Summary, error)
 	CreateSummary(ctx context.Context, summary *model.Summary) error
 	UpdateSummary(ctx context.Context, summary *model.Summary) error
 	DeleteSummary(ctx context.Context, id int64) error
 	RegenerateSummary(ctx context.Context, summaryID int64) (*model.Summary, error)
+	GenerateSummaryByVideoID(ctx context.Context, videoID string) (*model.Summary, error)
+	ListSummariesBySubtitle(ctx context.Context, subtitleID int64) ([]*model.Summary, error)
 }

@@ -2,6 +2,7 @@ package service
 
 import (
 	"bytes"
+	"context"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -12,32 +13,34 @@ import (
 	"time"
 
 	"github.com/Jacke/downsub/internal/model"
+	"github.com/Jacke/downsub/internal/storage"
 	"go.uber.org/zap"
 )
 
 // MetadataService handles all metadata-related operations
 type MetadataService struct {
-	Logger        *zap.Logger
-	StoragePathFn func() string
+	Logger  *zap.Logger
+	Storage storage.Storage
 }
 
 // NewMetadataService creates a new instance of MetadataService
-func NewMetadataService(logger *zap.Logger, storagePathFn func() string) *MetadataService {
+func NewMetadataService(logger *zap.Logger, storage storage.Storage) *MetadataService {
 	return &MetadataService{
-		Logger:        logger,
-		StoragePathFn: storagePathFn,
+		Logger:  logger,
+		Storage: storage,
 	}
 }
 
 // FetchAndSaveMetadata retrieves and saves metadata for a video
-func (s *MetadataService) FetchAndSaveMetadata(videoID string, force bool) (model.SubtitleInfo, error) {
-	targetDir := filepath.Join(s.StoragePathFn(), videoID)
+func (s *MetadataService) FetchAndSaveMetadata(ctx context.Context, videoID string, force bool) (model.SubtitleInfo, error) {
+	targetDir := videoID
 	metadataPath := filepath.Join(targetDir, "metadata.json")
 
 	// If file exists and no force update, read it
 	if !force {
-		if _, err := os.Stat(metadataPath); err == nil {
-			data, err := os.ReadFile(metadataPath)
+		exists, err := s.Storage.FileExists(ctx, metadataPath)
+		if err == nil && exists {
+			data, err := s.Storage.GetFile(ctx, metadataPath)
 			if err != nil {
 				return model.SubtitleInfo{}, err
 			}
@@ -51,7 +54,7 @@ func (s *MetadataService) FetchAndSaveMetadata(videoID string, force bool) (mode
 			if meta.AddedAt.IsZero() {
 				meta.AddedAt = time.Now().UTC()
 				newData, _ := json.MarshalIndent(meta, "", "  ")
-				_ = os.WriteFile(metadataPath, newData, 0o644)
+				_ = s.Storage.SaveFile(ctx, metadataPath, newData)
 			}
 
 			return meta, nil
@@ -68,10 +71,16 @@ func (s *MetadataService) FetchAndSaveMetadata(videoID string, force bool) (mode
 	}
 
 	// Check for subtitle files
-	if _, err := os.Stat(filepath.Join(targetDir, "subtitle.txt")); err == nil {
+	txtPath := filepath.Join(targetDir, "subtitle.txt")
+	srtPath := filepath.Join(targetDir, "subtitle.srt")
+
+	txtExists, _ := s.Storage.FileExists(ctx, txtPath)
+	if txtExists {
 		meta.Files = append(meta.Files, "subtitle.txt")
 	}
-	if _, err := os.Stat(filepath.Join(targetDir, "subtitle.srt")); err == nil {
+
+	srtExists, _ := s.Storage.FileExists(ctx, srtPath)
+	if srtExists {
 		meta.Files = append(meta.Files, "subtitle.srt")
 	}
 
@@ -81,10 +90,7 @@ func (s *MetadataService) FetchAndSaveMetadata(videoID string, force bool) (mode
 		return model.SubtitleInfo{}, fmt.Errorf("error serializing metadata: %v", err)
 	}
 
-	if err := os.MkdirAll(filepath.Dir(metadataPath), 0o755); err != nil {
-		return model.SubtitleInfo{}, fmt.Errorf("error creating directories: %v", err)
-	}
-	if err := os.WriteFile(metadataPath, final, 0o644); err != nil {
+	if err := s.Storage.SaveFile(ctx, metadataPath, final); err != nil {
 		return model.SubtitleInfo{}, fmt.Errorf("error writing metadata file: %v", err)
 	}
 
