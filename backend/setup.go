@@ -3,6 +3,7 @@ package main
 import (
 	"bytes"
 	"context"
+	"database/sql"
 	"fmt"
 	"io"
 	"io/fs"
@@ -13,12 +14,18 @@ import (
 	"sync"
 	"time"
 
+	"github.com/Jacke/downsub/config"
+	"github.com/Jacke/downsub/internal/db"
+	"github.com/Jacke/downsub/internal/model"
 	"github.com/Jacke/downsub/internal/repository"
-	"github.com/Jacke/downsub/models"
+	"github.com/Jacke/downsub/internal/service"
+	"github.com/Jacke/downsub/internal/storage"
 	"github.com/Jacke/downsub/summarizer"
 	"github.com/aws/aws-sdk-go-v2/aws"
 	"github.com/aws/aws-sdk-go-v2/service/s3"
+	"github.com/jmoiron/sqlx"
 	"github.com/sashabaranov/go-openai"
+	"go.uber.org/zap"
 )
 
 // Setup runs the migration logic:
@@ -26,7 +33,7 @@ import (
 // 2. Lists all S3 objects and groups them by videoID
 // 3. Downloads missing or outdated local files from S3
 // 4. Updates local metadata and saves to SQLite
-func setup(s3Client *s3.Client, forceUpdate bool, openaiClient *openai.Client) {
+func setup(s3Client *s3.Client, forceUpdate bool, openaiClient *openai.Client, cfg *config.Config) error {
 	log.Println("📦 Running metadata migration...")
 	bucket := "subs"
 
@@ -34,9 +41,56 @@ func setup(s3Client *s3.Client, forceUpdate bool, openaiClient *openai.Client) {
 	existingObjects := fetchS3Objects(s3Client, bucket)
 	videoMap := groupByVideoID(existingObjects)
 
-	downloadMissingVideos(s3Client, bucket, videoMap, localDirs, forceUpdate)
-	syncMetadata(videoMap, forceUpdate)
-	summarizer.SummarizeSubtitlesFromStorage(openaiClient, getStoragePath(), 200)
+	// Создаем подключение к базе и репозиторий заранее
+	dbConn, err := sql.Open("sqlite", fmt.Sprintf(
+		"host=%s port=%s user=%s password=%s dbname=%s sslmode=%s",
+		cfg.Database.Host, cfg.Database.Port, cfg.Database.User, cfg.Database.Password, cfg.Database.Name, cfg.Database.SSLMode,
+	))
+	if err != nil {
+		log.Printf("Error connecting to database: %v", err)
+		return err
+	}
+	defer dbConn.Close()
+	sqlxDB := sqlx.NewDb(dbConn, "sqlite")
+	subtitleRepo := repository.NewSubtitleRepository(sqlxDB)
+
+	// Download missing videos from S3
+	if err := downloadMissingVideos(s3Client, bucket, videoMap, localDirs, forceUpdate, cfg); err != nil {
+		return fmt.Errorf("failed to download videos: %w", err)
+	}
+
+	// Sync metadata
+	if err := syncMetadata(videoMap, forceUpdate, cfg, subtitleRepo); err != nil {
+		return fmt.Errorf("failed to sync metadata: %w", err)
+	}
+
+	// Run summarization in background with error handling
+	go func() {
+		logger, _ := zap.NewDevelopment()
+		storageSvc := storage.NewStorageService(
+			logger,
+		)
+
+		queries := db.New(sqlxDB)
+		summaryRepo := repository.NewSummaryRepository(sqlxDB)
+		promptTemplateRepo := repository.NewPromptTemplateRepository(queries)
+
+		var summarySvc service.SummaryServiceInterface = service.NewSummaryService(
+			summaryRepo,
+			subtitleRepo,
+			promptTemplateRepo,
+			storageSvc,
+			openaiClient,
+			logger,
+			cfg.Prompt.DefaultTemplate,
+		)
+
+		if err := summarizer.SummarizeSubtitlesFromStorage(openaiClient, getStoragePath(), 200, cfg, summarySvc); err != nil {
+			log.Printf("Error during summarization: %v", err)
+		}
+	}()
+
+	return nil
 }
 
 // scanLocalStorage builds a set of local video folders in ./storage
@@ -81,10 +135,13 @@ func downloadMissingVideos(
 	videoMap map[string][]string,
 	localDirs map[string]bool,
 	forceUpdate bool,
-) {
+	cfg *config.Config,
+) error {
 	const maxWorkers = 8 // ограничиваем количество параллельных задач
 	sem := make(chan struct{}, maxWorkers)
 	var wg sync.WaitGroup
+	var errors []error
+	var mu sync.Mutex
 
 	for videoID, files := range videoMap {
 		localPath := filepath.Join(getStoragePath(), videoID)
@@ -92,7 +149,9 @@ func downloadMissingVideos(
 		if os.IsNotExist(err) || forceUpdate {
 			log.Printf("⬇️ Загрузка %s из S3...", videoID)
 			if err := os.MkdirAll(localPath, os.ModePerm); err != nil {
-				log.Printf("❌ Не удалось создать директорию %s: %v", localPath, err)
+				mu.Lock()
+				errors = append(errors, fmt.Errorf("failed to create directory %s: %w", localPath, err))
+				mu.Unlock()
 				continue
 			}
 
@@ -103,25 +162,45 @@ func downloadMissingVideos(
 					defer wg.Done()
 					defer func() { <-sem }()
 
+					ctx, cancel := context.WithTimeout(context.Background(), cfg.Timeouts.Download)
+					defer cancel()
+
 					key := fmt.Sprintf("%s/%s", videoID, file)
 					outPath := filepath.Join(localPath, file)
-					resp, err := s3Client.GetObject(context.Background(), &s3.GetObjectInput{
+
+					select {
+					case <-ctx.Done():
+						mu.Lock()
+						errors = append(errors, fmt.Errorf("timeout downloading %s", key))
+						mu.Unlock()
+						return
+					default:
+					}
+
+					resp, err := s3Client.GetObject(ctx, &s3.GetObjectInput{
 						Bucket: aws.String(bucket),
 						Key:    aws.String(key),
 					})
 					if err != nil {
-						log.Printf("⚠️ Не удалось скачать %s: %v", key, err)
+						mu.Lock()
+						errors = append(errors, fmt.Errorf("failed to download %s: %w", key, err))
+						mu.Unlock()
 						return
 					}
 					defer resp.Body.Close()
 
 					data, err := io.ReadAll(resp.Body)
 					if err != nil {
-						log.Printf("❌ Ошибка чтения данных %s: %v", key, err)
+						mu.Lock()
+						errors = append(errors, fmt.Errorf("error reading data %s: %w", key, err))
+						mu.Unlock()
 						return
 					}
+
 					if err := os.WriteFile(outPath, data, 0o644); err != nil {
-						log.Printf("❌ Ошибка записи файла %s: %v", outPath, err)
+						mu.Lock()
+						errors = append(errors, fmt.Errorf("error writing file %s: %w", outPath, err))
+						mu.Unlock()
 						return
 					}
 					log.Printf("✅ Скачан: %s", outPath)
@@ -130,18 +209,25 @@ func downloadMissingVideos(
 		}
 	}
 	wg.Wait()
+
+	if len(errors) > 0 {
+		return fmt.Errorf("encountered %d errors during download: %v", len(errors), errors)
+	}
+	return nil
 }
 
 // syncMetadata loads metadata from local storage, converts and saves to DB
-func syncMetadata(videoMap map[string][]string, forceUpdate bool) {
+func syncMetadata(videoMap map[string][]string, forceUpdate bool, cfg *config.Config, subtitleRepo repository.SubtitleRepository) error {
 	const maxWorkers = 8
 	type metaResult struct {
-		Sub *models.Subtitle
+		Sub *model.Subtitle
 		Err error
 	}
 
 	metaChan := make(chan *metaResult, maxWorkers*2)
 	var wg sync.WaitGroup
+	var errors []error
+	var mu sync.Mutex
 
 	// 1. Чтение метаданных (параллельно)
 	for videoID := range videoMap {
@@ -150,22 +236,38 @@ func syncMetadata(videoMap map[string][]string, forceUpdate bool) {
 			defer wg.Done()
 			path := filepath.Join(getStoragePath(), videoID)
 			log.Printf("🔍 Updating metadata for %s...", videoID)
+
+			ctx, cancel := context.WithTimeout(context.Background(), cfg.Timeouts.Metadata)
+			defer cancel()
+
+			select {
+			case <-ctx.Done():
+				mu.Lock()
+				errors = append(errors, fmt.Errorf("timeout updating metadata for %s", videoID))
+				mu.Unlock()
+				metaChan <- &metaResult{nil, ctx.Err()}
+				return
+			default:
+			}
+
 			meta, err := FetchAndSaveMetadata(videoID, path, forceUpdate)
 			if err != nil {
-				log.Printf("⚠️ Failed to update metadata for %s: %v", videoID, err)
+				mu.Lock()
+				errors = append(errors, fmt.Errorf("failed to update metadata for %s: %w", videoID, err))
+				mu.Unlock()
 				metaChan <- &metaResult{nil, err}
 				return
 			}
-			sub := &models.Subtitle{
-				VideoID:   meta.VideoID,
-				Title:     repository.NewNullString(meta.Title),
-				AddedAt:   meta.AddedAt,
+			subtitle := &model.Subtitle{
+				VideoID:   videoID,
+				Title:     meta.Title,
+				AddedAt:   meta.AddedAt.Format(time.RFC3339),
 				Author:    meta.Author,
 				AuthorURL: meta.AuthorURL,
 				URL:       meta.URL,
 				Thumbnail: meta.Thumbnail,
 			}
-			metaChan <- &metaResult{sub, nil}
+			metaChan <- &metaResult{subtitle, nil}
 		}(videoID)
 	}
 
@@ -180,10 +282,30 @@ func syncMetadata(videoMap map[string][]string, forceUpdate bool) {
 			continue
 		}
 		log.Printf("Save subtitles %v", res.Sub)
-		if err := repo.SaveSubtitle(context.Background(), res.Sub); err != nil {
-			log.Printf("❌ Ошибка при сохранении субтитров в SQLite: %v", err)
+
+		ctx, cancel := context.WithTimeout(context.Background(), cfg.Timeouts.Storage)
+		defer cancel()
+
+		select {
+		case <-ctx.Done():
+			mu.Lock()
+			errors = append(errors, fmt.Errorf("timeout saving subtitle %s", res.Sub.VideoID))
+			mu.Unlock()
+			continue
+		default:
+		}
+
+		if err := subtitleRepo.Create(ctx, res.Sub); err != nil {
+			mu.Lock()
+			errors = append(errors, fmt.Errorf("error saving subtitle %s: %w", res.Sub.VideoID, err))
+			mu.Unlock()
 		}
 	}
+
+	if len(errors) > 0 {
+		return fmt.Errorf("encountered %d errors during metadata sync: %v", len(errors), errors)
+	}
+	return nil
 }
 
 func uploadIfNotExists(client *s3.Client, bucket string, videoID string, existing map[string]bool, forced bool) {
@@ -243,7 +365,7 @@ func uploadIfNotExists(client *s3.Client, bucket string, videoID string, existin
 func RestoreStorageFromS3(
 	ctx context.Context,
 	s3Client *s3.Client,
-	repo *repository.SubtitleRepository,
+	repo repository.SubtitleRepository,
 	bucket string,
 	storagePath string,
 	maxConcurrency int,
@@ -366,7 +488,7 @@ func RestoreStorageFromS3(
 
 	// --- Step 4: Update/Create metadata in DB ---
 	type metaResult struct {
-		Sub     *models.Subtitle
+		Sub     *model.Subtitle
 		VideoID string
 		Err     error
 	}
@@ -392,16 +514,16 @@ func RestoreStorageFromS3(
 					dbResCh <- metaResult{nil, videoID, err}
 					continue
 				}
-				sub := &models.Subtitle{
+				subtitle := &model.Subtitle{
 					VideoID:   meta.VideoID,
-					Title:     repository.NewNullString(meta.Title),
-					AddedAt:   meta.AddedAt,
+					Title:     meta.Title,
+					AddedAt:   meta.AddedAt.Format(time.RFC3339),
 					Author:    meta.Author,
 					AuthorURL: meta.AuthorURL,
 					URL:       meta.URL,
 					Thumbnail: meta.Thumbnail,
 				}
-				dbResCh <- metaResult{sub, videoID, nil}
+				dbResCh <- metaResult{subtitle, videoID, nil}
 			}
 		}()
 	}
@@ -426,7 +548,7 @@ func RestoreStorageFromS3(
 			}
 			continue
 		}
-		if err := repo.SaveSubtitle(ctx, res.Sub); err != nil {
+		if err := repo.Create(ctx, res.Sub); err != nil {
 			log.Printf("❌ Ошибка при сохранении субтитров в SQLite: %v", err)
 			metaErrs = append(metaErrs, err)
 		} else {

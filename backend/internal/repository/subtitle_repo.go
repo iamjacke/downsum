@@ -3,73 +3,112 @@ package repository
 import (
 	"context"
 	"database/sql"
-	"log"
 
-	"github.com/Jacke/downsub/models"
+	"github.com/Jacke/downsub/internal/model"
 	"github.com/jmoiron/sqlx"
 )
 
-type SubtitleRepository struct {
+type subtitleRepository struct {
 	db *sqlx.DB
 }
 
-func NewSubtitleRepository(db *sqlx.DB) *SubtitleRepository {
-	return &SubtitleRepository{db: db}
+func NewSubtitleRepository(db *sqlx.DB) *subtitleRepository {
+	return &subtitleRepository{db: db}
 }
 
-func (r *SubtitleRepository) SaveSubtitle(ctx context.Context, s *models.Subtitle) error {
-	_, err := r.db.NamedExecContext(ctx, `
-		INSERT INTO subtitles (video_id, title, added_at, author, author_url, url, thumbnail)
-		VALUES (:video_id, :title, :added_at, :author, :author_url, :url, :thumbnail)
-		ON CONFLICT(video_id) DO UPDATE SET
-			title=excluded.title,
-			added_at=excluded.added_at,
-			author=excluded.author,
-			author_url=excluded.author_url,
-			url=excluded.url,
-			thumbnail=excluded.thumbnail;
-	`, s)
-	return err
+func (r *subtitleRepository) Create(ctx context.Context, subtitle *model.Subtitle) error {
+	query := `
+		INSERT INTO subtitles (video_id, title, added_at, author, author_url, url, thumbnail, user_id)
+		VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+		RETURNING id, created_at, updated_at
+	`
+	var result struct {
+		ID        int64        `db:"id"`
+		CreatedAt sql.NullTime `db:"created_at"`
+		UpdatedAt sql.NullTime `db:"updated_at"`
+	}
+
+	err := r.db.QueryRowContext(ctx, query,
+		subtitle.VideoID,
+		subtitle.Title,
+		subtitle.AddedAt,
+		subtitle.Author,
+		subtitle.AuthorURL,
+		subtitle.URL,
+		subtitle.Thumbnail,
+		subtitle.UserID,
+	).Scan(&result.ID, &result.CreatedAt, &result.UpdatedAt)
+
+	if err != nil {
+		return err
+	}
+
+	subtitle.ID = result.ID
+	subtitle.CreatedAt = result.CreatedAt.Time
+	subtitle.UpdatedAt = result.UpdatedAt.Time
+	return nil
 }
 
-func (r *SubtitleRepository) GetSubtitle(ctx context.Context, videoID string) (*models.Subtitle, error) {
-	var subtitle models.Subtitle
-	err := r.db.GetContext(ctx, &subtitle, `SELECT * FROM subtitles WHERE video_id = ?`, videoID)
+func (r *subtitleRepository) Get(ctx context.Context, id int64) (*model.Subtitle, error) {
+	var subtitle model.Subtitle
+	err := r.db.GetContext(ctx, &subtitle, `SELECT * FROM subtitles WHERE id = $1`, id)
 	if err != nil {
 		return nil, err
 	}
 	return &subtitle, nil
 }
 
-func (r *SubtitleRepository) GetAllSubtitles(ctx context.Context) ([]models.Subtitle, error) {
-	var subtitles []models.Subtitle
-	err := r.db.SelectContext(ctx, &subtitles, `SELECT * FROM subtitles ORDER BY added_at DESC`)
+func (r *subtitleRepository) GetByVideoID(ctx context.Context, videoID string) (*model.Subtitle, error) {
+	var subtitle model.Subtitle
+	err := r.db.GetContext(ctx, &subtitle, `SELECT * FROM subtitles WHERE video_id = $1`, videoID)
 	if err != nil {
-		log.Printf("❌ %s", err)
+		return nil, err
+	}
+	return &subtitle, nil
+}
+
+func (r *subtitleRepository) List(ctx context.Context) ([]*model.Subtitle, error) {
+	var subtitles []*model.Subtitle
+	err := r.db.SelectContext(ctx, &subtitles, `SELECT * FROM subtitles ORDER BY created_at DESC`)
+	if err != nil {
 		return nil, err
 	}
 	return subtitles, nil
 }
 
-func (r *SubtitleRepository) DeleteSubtitle(ctx context.Context, videoID string) error {
-	_, err := r.db.ExecContext(ctx, `DELETE FROM subtitles WHERE video_id = ?`, videoID)
-	return err
-}
-
-func (r *SubtitleRepository) UpdateSubtitleFields(ctx context.Context, videoID string, title string, author string) error {
-	_, err := r.db.ExecContext(ctx, `
+func (r *subtitleRepository) Update(ctx context.Context, subtitle *model.Subtitle) error {
+	query := `
 		UPDATE subtitles
-		SET title = ?, author = ?
-		WHERE video_id = ?
-	`, title, author, videoID)
-	return err
+		SET title = $1,
+			added_at = $2,
+			author = $3,
+			author_url = $4,
+			url = $5,
+			thumbnail = $6,
+			updated_at = CURRENT_TIMESTAMP
+		WHERE id = $7
+		RETURNING updated_at
+	`
+	var updatedAt sql.NullTime
+	err := r.db.QueryRowContext(ctx, query,
+		subtitle.Title,
+		subtitle.AddedAt,
+		subtitle.Author,
+		subtitle.AuthorURL,
+		subtitle.URL,
+		subtitle.Thumbnail,
+		subtitle.ID,
+	).Scan(&updatedAt)
+
+	if err != nil {
+		return err
+	}
+
+	subtitle.UpdatedAt = updatedAt.Time
+	return nil
 }
 
-type NullString = sql.NullString
-
-func NewNullString(s string) NullString {
-	return NullString{
-		String: s,
-		Valid:  s != "",
-	}
+func (r *subtitleRepository) Delete(ctx context.Context, id int64) error {
+	_, err := r.db.ExecContext(ctx, `DELETE FROM subtitles WHERE id = $1`, id)
+	return err
 }

@@ -1,0 +1,65 @@
+# Server settings
+server:
+  port: 8080
+  read_timeout: 5s
+  write_timeout: 10s
+  shutdown_timeout: 15s
+
+# Database settings
+database:
+  path: data/subtitles.db  # SQLite database path
+
+# Storage settings
+storage:
+  path: data/storage
+  cache_ttl: 24h
+  cache:
+    capacity: 1000
+    max_size_mb: 100
+
+# Worker settings
+worker:
+  pool_size: 10
+  max_retries: 3
+
+# S3 settings
+s3:
+  region: us-east-1
+  bucket: subtitles
+  endpoint: https://tdutwxpkdtjfmlxkapnx.supabase.co/storage/v1/s3
+  access_key_id: "629f5a4c022d2920a13548f798245084"
+  secret_key: "c80791acaecee6ba2acd02fbe845afc9e7404eef40b5897cd0cd537819413767"
+
+# OpenAI settings
+openai:
+  api_key: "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"
+
+# Google OAuth2 settings
+google:
+  client_id: ""
+  client_secret: ""
+  redirect_url: http://localhost:8080/auth/callback
+
+# LLM settings
+llm:
+  max_tokens_per_chunk: 4000
+
+# Prompt settings
+prompt:
+  templates_path: data/prompts/templates.json
+  default_template: "Summarize the following text in a concise way:"
+
+# Timeouts
+timeouts:
+  default_timeout: "30s"
+  llm_timeout: "60s"
+  storage_timeout: "30s"
+  metadata_timeout: "30s"
+  download_timeout: "30s"
+  upload_timeout: "30s"
+  summary_timeout: "120s"
+  retry_timeout: "5s"
+  max_retry_timeout: "60s"
+
+# Debug mode
+debug: false 

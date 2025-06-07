@@ -20,7 +20,7 @@ func (q *Queries) DeleteSubtitle(ctx context.Context, videoID string) error {
 }
 
 const getSubtitle = `-- name: GetSubtitle :one
-SELECT id, video_id, title, added_at, author, author_url, url, thumbnail FROM subtitles WHERE video_id = ?1
+SELECT id, video_id, title, added_at, author, author_url, url, thumbnail, user_id FROM subtitles WHERE video_id = ?1
 `
 
 func (q *Queries) GetSubtitle(ctx context.Context, videoID string) (Subtitle, error) {
@@ -35,20 +35,22 @@ func (q *Queries) GetSubtitle(ctx context.Context, videoID string) (Subtitle, er
 		&i.AuthorUrl,
 		&i.Url,
 		&i.Thumbnail,
+		&i.UserID,
 	)
 	return i, err
 }
 
 const insertSubtitle = `-- name: InsertSubtitle :exec
-INSERT INTO subtitles (video_id, title, added_at, author, author_url, url, thumbnail)
-VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)
+INSERT INTO subtitles (video_id, title, added_at, author, author_url, url, thumbnail, user_id)
+VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)
 ON CONFLICT(video_id) DO UPDATE SET
   title = excluded.title,
   added_at = excluded.added_at,
   author = excluded.author,
   author_url = excluded.author_url,
   url = excluded.url,
-  thumbnail = excluded.thumbnail
+  thumbnail = excluded.thumbnail,
+  user_id = excluded.user_id
 `
 
 type InsertSubtitleParams struct {
@@ -59,6 +61,7 @@ type InsertSubtitleParams struct {
 	AuthorUrl sql.NullString
 	Url       sql.NullString
 	Thumbnail sql.NullString
+	UserID    int64
 }
 
 func (q *Queries) InsertSubtitle(ctx context.Context, arg InsertSubtitleParams) error {
@@ -70,12 +73,13 @@ func (q *Queries) InsertSubtitle(ctx context.Context, arg InsertSubtitleParams) 
 		arg.AuthorUrl,
 		arg.Url,
 		arg.Thumbnail,
+		arg.UserID,
 	)
 	return err
 }
 
 const listSubtitles = `-- name: ListSubtitles :many
-SELECT id, video_id, title, added_at, author, author_url, url, thumbnail FROM subtitles ORDER BY added_at DESC
+SELECT id, video_id, title, added_at, author, author_url, url, thumbnail, user_id FROM subtitles ORDER BY added_at DESC
 `
 
 func (q *Queries) ListSubtitles(ctx context.Context) ([]Subtitle, error) {
@@ -96,6 +100,7 @@ func (q *Queries) ListSubtitles(ctx context.Context) ([]Subtitle, error) {
 			&i.AuthorUrl,
 			&i.Url,
 			&i.Thumbnail,
+			&i.UserID,
 		); err != nil {
 			return nil, err
 		}

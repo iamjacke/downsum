@@ -1,0 +1,123 @@
+package config
+
+import (
+	"fmt"
+	"os"
+	"time"
+
+	"gopkg.in/yaml.v3"
+)
+
+// Config represents the application configuration
+type Config struct {
+	App      AppConfig      `yaml:"app"`
+	Server   ServerConfig   `yaml:"server"`
+	Database DatabaseConfig `yaml:"database"`
+	Storage  StorageConfig  `yaml:"storage"`
+	Auth     AuthConfig     `yaml:"auth"`
+	OpenAI   OpenAIConfig   `yaml:"openai"`
+}
+
+// AppConfig represents application-specific configuration
+type AppConfig struct {
+	Name    string `yaml:"name"`
+	Version string `yaml:"version"`
+	Env     string `yaml:"env"`
+}
+
+// ServerConfig represents server configuration
+type ServerConfig struct {
+	Port         int    `yaml:"port"`
+	Host         string `yaml:"host"`
+	ReadTimeout  int    `yaml:"read_timeout"`
+	WriteTimeout int    `yaml:"write_timeout"`
+}
+
+// DatabaseConfig represents database configuration
+type DatabaseConfig struct {
+	Path string `yaml:"path"`
+}
+
+// StorageConfig represents storage configuration
+type StorageConfig struct {
+	Type     string        `yaml:"type"` // "local" or "s3"
+	Path     string        `yaml:"path"`
+	Endpoint string        `yaml:"endpoint"`
+	Bucket   string        `yaml:"bucket"`
+	Region   string        `yaml:"region"`
+	CacheTTL time.Duration `yaml:"cache_ttl"`
+	Cache    struct {
+		Capacity  int `yaml:"capacity"`
+		MaxSizeMB int `yaml:"max_size_mb"`
+	} `yaml:"cache"`
+}
+
+// AuthConfig represents authentication configuration
+type AuthConfig struct {
+	SecretKey string `yaml:"secret_key"`
+	TokenTTL  int    `yaml:"token_ttl"`
+}
+
+// OpenAIConfig represents OpenAI configuration
+type OpenAIConfig struct {
+	APIKey      string  `yaml:"api_key"`
+	Model       string  `yaml:"model"`
+	Temperature float64 `yaml:"temperature"`
+	MaxTokens   int     `yaml:"max_tokens"`
+}
+
+var globalConfig *Config
+
+// LoadConfig loads the configuration from a file
+func LoadConfig(path string) (*Config, error) {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return nil, fmt.Errorf("error reading config file: %w", err)
+	}
+
+	config := &Config{}
+	if err := yaml.Unmarshal(data, config); err != nil {
+		return nil, fmt.Errorf("error parsing config file: %w", err)
+	}
+
+	if err := validateConfig(config); err != nil {
+		return nil, fmt.Errorf("error validating config: %w", err)
+	}
+
+	globalConfig = config
+	return config, nil
+}
+
+// GetConfig returns the global configuration instance
+func GetConfig() *Config {
+	return globalConfig
+}
+
+// validateConfig validates the configuration
+func validateConfig(config *Config) error {
+	if config.App.Name == "" {
+		return fmt.Errorf("app name is required")
+	}
+
+	if config.Server.Port <= 0 {
+		return fmt.Errorf("invalid server port")
+	}
+
+	if config.Database.Path == "" {
+		return fmt.Errorf("database path is required")
+	}
+
+	if config.Storage.Type == "" {
+		return fmt.Errorf("storage type is required")
+	}
+
+	if config.Auth.SecretKey == "" {
+		return fmt.Errorf("auth secret key is required")
+	}
+
+	if config.OpenAI.APIKey == "" {
+		return fmt.Errorf("openai api key is required")
+	}
+
+	return nil
+}

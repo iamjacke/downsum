@@ -1,0 +1,12 @@
+- id: BadRequest
+  translation: Solicitud incorrecta
+- id: InternalError
+  translation: Error interno del servidor
+- id: FileNotFound
+  translation: Archivo no encontrado
+- id: FailedToListSubtitles
+  translation: No se pudo obtener la lista de subtítulos
+- id: FailedToSubmitSummaryTask
+  translation: No se pudo enviar la tarea de resumen
+- id: TaskSubmitted
+  translation: Tarea enviada 
