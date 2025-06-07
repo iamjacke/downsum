@@ -22,6 +22,9 @@ storage:
     capacity: 1000
     max_size_mb: 100
 
+youtube:
+  api_key: "AIzaSyB8pa_boYuFwW9dcQ9DhbzTKFrLjQ8qqqY"
+
 # Worker settings
 worker:
   pool_size: 10

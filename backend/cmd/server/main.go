@@ -19,6 +19,7 @@ import (
 	"github.com/Jacke/downsub/internal/service"
 	"github.com/Jacke/downsub/internal/storage"
 	"github.com/Jacke/downsub/internal/worker"
+	"github.com/Jacke/downsub/internal/youtube"
 	"github.com/go-chi/chi/v5"
 	chimiddleware "github.com/go-chi/chi/v5/middleware"
 	"github.com/go-chi/cors"
@@ -88,7 +89,22 @@ func main() {
 	openaiClient := openai.NewClient(cfg.OpenAI.APIKey)
 
 	// Initialize services
-	subtitleSvc := service.NewSubtitleService(subtitleRepo, summaryRepo, promptTemplateRepo, storageSvc, logger, cfg, db)
+	var youtubeSvc *service.YouTubeService
+	if cfg.YouTube.APIKey != "" {
+		youtubeService, err := youtube.NewService(cfg.YouTube.APIKey)
+		if err != nil {
+			logger.Warn("Failed to create YouTube service, continuing without it",
+				zap.Error(err),
+				zap.String("reason", "API key validation or connection test failed"))
+		} else {
+			youtubeSvc = service.NewYouTubeService(youtubeService)
+			logger.Info("YouTube service initialized successfully")
+		}
+	} else {
+		logger.Info("YouTube API key not provided, continuing without YouTube service")
+	}
+
+	subtitleSvc := service.NewSubtitleService(subtitleRepo, youtubeSvc, cfg, db)
 	summarySvc := service.NewSummaryService(summaryRepo, subtitleRepo, promptTemplateRepo, storageSvc, openaiClient, logger, cfg.OpenAI.Model)
 	contentSvc := service.NewSubtitleContentService(storageSvc)
 

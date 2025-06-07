@@ -45,7 +45,7 @@ func NewListHandler(repo repository.SubtitleRepository, statusSvc *service.Statu
 func (h *ListHandler) Handle(w http.ResponseWriter, r *http.Request) {
 	h.logger.Info("Handling list request")
 
-	subtitles, err := h.repo.List(r.Context())
+	subtitles, err := h.repo.GetSubtitles(r.Context())
 	if err != nil {
 		h.logger.Error("Failed to fetch subtitles",
 			zap.Error(err),
