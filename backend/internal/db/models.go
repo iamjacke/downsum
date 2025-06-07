@@ -6,6 +6,7 @@ package db
 
 import (
 	"database/sql"
+	"time"
 )
 
 type PromptTemplate struct {
@@ -17,15 +18,17 @@ type PromptTemplate struct {
 }
 
 type Subtitle struct {
-	ID        int64  `json:"id"`
-	VideoID   string `json:"video_id"`
-	Title     string `json:"title"`
-	AddedAt   string `json:"added_at"`
-	Author    string `json:"author"`
-	AuthorUrl string `json:"author_url"`
-	Url       string `json:"url"`
-	Thumbnail string `json:"thumbnail"`
-	UserID    int64  `json:"user_id"`
+	ID        int64     `json:"id"`
+	VideoID   string    `json:"video_id"`
+	Title     string    `json:"title"`
+	AddedAt   string    `json:"added_at"`
+	Author    string    `json:"author"`
+	AuthorUrl string    `json:"author_url"`
+	Url       string    `json:"url"`
+	Thumbnail string    `json:"thumbnail"`
+	UserID    int64     `json:"user_id"`
+	CreatedAt time.Time `json:"created_at"`
+	UpdatedAt time.Time `json:"updated_at"`
 }
 
 type Summary struct {

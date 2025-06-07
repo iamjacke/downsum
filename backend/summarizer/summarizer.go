@@ -102,6 +102,10 @@ func SummarizeSubtitlesFromStorage(
 			continue
 		}
 
+		// Get video ID from filename
+		videoID := filepath.Base(file)
+		videoID = strings.TrimSuffix(videoID, filepath.Ext(videoID))
+
 		// Process the subtitles
 		summary, err := summarizer.processSubtitles(context.Background(), string(content))
 		if err != nil {
@@ -112,15 +116,18 @@ func SummarizeSubtitlesFromStorage(
 		}
 
 		// Save the summary using the summary service
-		summaryRecord, err := summaryService.GenerateSummary(
-			context.Background(),
-			0,    // TODO: Get actual subtitle ID
-			"en", // TODO: Detect language
-			1,    // Using 1 as default prompt template ID
-			summary,
-		)
+		summaryRecord, err := summaryService.GenerateSummaryByVideoID(context.Background(), videoID)
 		if err != nil {
 			logger.Error("failed to save summary",
+				zap.String("file", file),
+				zap.Error(err))
+			continue
+		}
+
+		// Update summary content
+		summaryRecord.StoragePath = summary
+		if err := summaryService.UpdateSummary(context.Background(), summaryRecord); err != nil {
+			logger.Error("failed to update summary content",
 				zap.String("file", file),
 				zap.Error(err))
 			continue

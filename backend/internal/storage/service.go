@@ -14,6 +14,28 @@ import (
 	"go.uber.org/zap"
 )
 
+// Storage defines the interface for storage operations
+type Storage interface {
+	// GetFile returns the content of a file
+	GetFile(ctx context.Context, path string) ([]byte, error)
+	// SaveFile saves content to a file
+	SaveFile(ctx context.Context, path string, content []byte) error
+	// DeleteFile deletes a file
+	DeleteFile(ctx context.Context, path string) error
+	// ListFiles lists files in a directory
+	ListFiles(ctx context.Context, path string) ([]string, error)
+	// FileExists checks if a file exists
+	FileExists(ctx context.Context, path string) (bool, error)
+	// Get is an alias for GetFile
+	Get(ctx context.Context, path string) ([]byte, error)
+	// Put is an alias for SaveFile
+	Put(ctx context.Context, path string, content []byte) error
+	// Delete is an alias for DeleteFile
+	Delete(ctx context.Context, path string) error
+	// Exists is an alias for FileExists
+	Exists(ctx context.Context, path string) (bool, error)
+}
+
 // StorageService handles file storage operations
 type StorageService struct {
 	logger    *zap.Logger
@@ -27,9 +49,34 @@ type StorageService struct {
 
 // NewStorageService creates a new storage service
 func NewStorageService(logger *zap.Logger) *StorageService {
+	// Get the absolute path to the backend directory
+	backendDir, err := os.Getwd()
+	if err != nil {
+		logger.Error("Failed to get working directory",
+			zap.Error(err),
+		)
+		backendDir = "."
+	}
+
+	// Construct absolute path to storage directory
+	basePath := filepath.Join(backendDir, "data", "storage")
+
+	// Create storage directory if it doesn't exist
+	if err := os.MkdirAll(basePath, 0755); err != nil {
+		logger.Error("Failed to create storage directory",
+			zap.String("path", basePath),
+			zap.Error(err),
+		)
+	}
+
+	logger.Info("Initialized storage service",
+		zap.String("base_path", basePath),
+		zap.String("backend_dir", backendDir),
+	)
+
 	return &StorageService{
 		logger:    logger,
-		basePath:  config.AppConfig.Storage.Path,
+		basePath:  basePath,
 		cache:     &sync.Map{},
 		cacheTTL:  config.AppConfig.Storage.CacheTTL,
 		maxSizeMB: config.AppConfig.Storage.Cache.MaxSizeMB,
@@ -38,37 +85,137 @@ func NewStorageService(logger *zap.Logger) *StorageService {
 	}
 }
 
-// SaveFile saves a file to storage
-func (s *StorageService) SaveFile(path string, data []byte) error {
+// GetFile returns the content of a file
+func (s *StorageService) GetFile(ctx context.Context, path string) ([]byte, error) {
+	// Check cache first
+	cacheKey := fmt.Sprintf("file:%s", path)
+	if data, ok := s.cache.Load(cacheKey); ok {
+		s.logger.Info("Cache hit",
+			zap.String("path", path),
+			zap.String("cache_key", cacheKey),
+		)
+		return data.([]byte), nil
+	}
+
+	// Read from file
+	fullPath := filepath.Join(s.basePath, path)
+	s.logger.Info("Reading file",
+		zap.String("relative_path", path),
+		zap.String("full_path", fullPath),
+		zap.String("base_path", s.basePath),
+	)
+
+	data, err := os.ReadFile(fullPath)
+	if err != nil {
+		s.logger.Error("Failed to read file",
+			zap.String("path", fullPath),
+			zap.Error(err),
+		)
+		return nil, fmt.Errorf("failed to read file: %w", err)
+	}
+
+	// Cache the result
+	s.cache.Store(cacheKey, data)
+	s.logger.Info("File read successfully",
+		zap.String("path", fullPath),
+		zap.Int("size", len(data)),
+	)
+
+	return data, nil
+}
+
+// SaveFile saves content to a file
+func (s *StorageService) SaveFile(ctx context.Context, path string, content []byte) error {
 	fullPath := filepath.Join(s.basePath, path)
 	if err := os.MkdirAll(filepath.Dir(fullPath), 0755); err != nil {
 		return errors.NewStorageError("failed to create directory", err)
 	}
-	return os.WriteFile(fullPath, data, 0644)
+	if err := os.WriteFile(fullPath, content, 0644); err != nil {
+		return errors.NewStorageError("failed to write file", err)
+	}
+
+	// Cache the content
+	cacheKey := fmt.Sprintf("file:%s", path)
+	s.cache.Store(cacheKey, content)
+
+	return nil
 }
 
-// ReadFile reads a file from storage
-func (s *StorageService) ReadFile(path string) ([]byte, error) {
+// DeleteFile deletes a file
+func (s *StorageService) DeleteFile(ctx context.Context, path string) error {
 	fullPath := filepath.Join(s.basePath, path)
-	return os.ReadFile(fullPath)
+	if err := os.Remove(fullPath); err != nil && !os.IsNotExist(err) {
+		return errors.NewStorageError("failed to delete file", err)
+	}
+
+	// Remove from cache
+	cacheKey := fmt.Sprintf("file:%s", path)
+	s.cache.Delete(cacheKey)
+
+	return nil
 }
 
-// DeleteFile deletes a file from storage
-func (s *StorageService) DeleteFile(path string) error {
+// ListFiles lists files in a directory
+func (s *StorageService) ListFiles(ctx context.Context, path string) ([]string, error) {
 	fullPath := filepath.Join(s.basePath, path)
-	return os.Remove(fullPath)
+	var files []string
+
+	err := filepath.WalkDir(fullPath, func(path string, d os.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+		if !d.IsDir() {
+			relPath, err := filepath.Rel(s.basePath, path)
+			if err != nil {
+				return err
+			}
+			files = append(files, relPath)
+		}
+		return nil
+	})
+
+	return files, err
+}
+
+// FileExists checks if a file exists
+func (s *StorageService) FileExists(ctx context.Context, path string) (bool, error) {
+	fullPath := filepath.Join(s.basePath, path)
+	s.logger.Info("Checking if file exists",
+		zap.String("relative_path", path),
+		zap.String("full_path", fullPath),
+		zap.String("base_path", s.basePath),
+	)
+
+	_, err := os.Stat(fullPath)
+	if err == nil {
+		s.logger.Info("File exists",
+			zap.String("path", fullPath),
+		)
+		return true, nil
+	}
+	if os.IsNotExist(err) {
+		s.logger.Info("File does not exist",
+			zap.String("path", fullPath),
+		)
+		return false, nil
+	}
+	s.logger.Error("Error checking file existence",
+		zap.String("path", fullPath),
+		zap.Error(err),
+	)
+	return false, err
 }
 
 // SaveSubtitle saves a subtitle file
 func (s *StorageService) SaveSubtitle(videoID, format string, content []byte) error {
 	path := filepath.Join(videoID, fmt.Sprintf("subtitle.%s", format))
-	return s.SaveFile(path, content)
+	return s.SaveFile(context.Background(), path, content)
 }
 
 // SaveMetadata saves metadata for a video
 func (s *StorageService) SaveMetadata(videoID string, metadata []byte) error {
 	path := filepath.Join(videoID, "metadata.json")
-	return s.SaveFile(path, metadata)
+	return s.SaveFile(context.Background(), path, metadata)
 }
 
 // DeleteFromS3 deletes files from S3 storage
@@ -91,75 +238,30 @@ func (s *StorageService) UploadToS3(videoID string) error {
 	return nil // S3 upload not implemented in this stub
 }
 
-// Delete removes data at the specified path
-func (s *StorageService) Delete(ctx context.Context, path string) error {
-	fullPath := filepath.Join(s.basePath, path)
-	if err := os.RemoveAll(fullPath); err != nil {
-		return fmt.Errorf("failed to delete file: %w", err)
-	}
-
-	// Remove from cache
-	cacheKey := fmt.Sprintf("file:%s", path)
-	s.cache.Delete(cacheKey)
-
-	return nil
-}
-
-// Put stores data at the specified path
-func (s *StorageService) Put(ctx context.Context, path string, data []byte) error {
-	fullPath := filepath.Join(s.basePath, path)
-	if err := os.MkdirAll(filepath.Dir(fullPath), 0755); err != nil {
-		return fmt.Errorf("failed to create directory: %w", err)
-	}
-	if err := os.WriteFile(fullPath, data, 0644); err != nil {
-		return fmt.Errorf("failed to write file: %w", err)
-	}
-
-	// Cache the content
-	cacheKey := fmt.Sprintf("file:%s", path)
-	s.cache.Store(cacheKey, data)
-
-	return nil
-}
-
-// Get retrieves data from the specified path
+// Get is an alias for GetFile
 func (s *StorageService) Get(ctx context.Context, path string) ([]byte, error) {
-	// Check cache first
-	cacheKey := fmt.Sprintf("file:%s", path)
-	if data, ok := s.cache.Load(cacheKey); ok {
-		return data.([]byte), nil
-	}
+	return s.GetFile(ctx, path)
+}
 
-	// Read from file
-	fullPath := filepath.Join(s.basePath, path)
-	data, err := os.ReadFile(fullPath)
-	if err != nil {
-		return nil, fmt.Errorf("failed to read file: %w", err)
-	}
+// Put is an alias for SaveFile
+func (s *StorageService) Put(ctx context.Context, path string, content []byte) error {
+	return s.SaveFile(ctx, path, content)
+}
 
-	// Cache the result
-	s.cache.Store(cacheKey, data)
+// Delete is an alias for DeleteFile
+func (s *StorageService) Delete(ctx context.Context, path string) error {
+	return s.DeleteFile(ctx, path)
+}
 
-	return data, nil
+// Exists is an alias for FileExists
+func (s *StorageService) Exists(ctx context.Context, path string) (bool, error) {
+	return s.FileExists(ctx, path)
 }
 
 // GetReader returns a reader for the data at the specified path
 func (s *StorageService) GetReader(ctx context.Context, path string) (io.ReadCloser, error) {
 	fullPath := filepath.Join(s.basePath, path)
 	return os.Open(fullPath)
-}
-
-// Exists checks if data exists at the specified path
-func (s *StorageService) Exists(ctx context.Context, path string) (bool, error) {
-	fullPath := filepath.Join(s.basePath, path)
-	_, err := os.Stat(fullPath)
-	if err == nil {
-		return true, nil
-	}
-	if os.IsNotExist(err) {
-		return false, nil
-	}
-	return false, err
 }
 
 // List lists all files under the specified prefix

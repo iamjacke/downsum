@@ -3,13 +3,13 @@ package storage
 import (
 	"context"
 	"fmt"
-	"io"
 	"log"
 	"os"
 	"path/filepath"
 
+	"github.com/Jacke/downsub/config"
 	"github.com/aws/aws-sdk-go-v2/aws"
-	"github.com/aws/aws-sdk-go-v2/config"
+	awsconfig "github.com/aws/aws-sdk-go-v2/config"
 	"github.com/aws/aws-sdk-go-v2/credentials"
 	"github.com/aws/aws-sdk-go-v2/feature/s3/manager"
 	"github.com/aws/aws-sdk-go-v2/service/s3"
@@ -21,27 +21,6 @@ var SubtitleFiles = []string{
 	"subtitle.txt",
 	"subtitle.srt",
 	"metadata.json",
-}
-
-// Storage defines the interface for file storage operations
-type Storage interface {
-	// Put stores data at the specified path
-	Put(ctx context.Context, path string, data []byte) error
-
-	// Get retrieves data from the specified path
-	Get(ctx context.Context, path string) ([]byte, error)
-
-	// GetReader returns a reader for the data at the specified path
-	GetReader(ctx context.Context, path string) (io.ReadCloser, error)
-
-	// Delete removes data at the specified path
-	Delete(ctx context.Context, path string) error
-
-	// Exists checks if data exists at the specified path
-	Exists(ctx context.Context, path string) (bool, error)
-
-	// List lists all files under the specified prefix
-	List(ctx context.Context, prefix string) ([]string, error)
 }
 
 func listObjectsMap(client *s3.Client, bucket string, prefix string) (map[string]bool, error) {
@@ -107,8 +86,7 @@ func UploadDirectoryToS3(client *s3.Client, bucketName, localDir, s3Prefix strin
 	return err
 }
 
-// DeleteS3Prefix deletes all objects with the given prefix from the S3 bucket
-func DeleteS3Prefix(ctx context.Context, client *s3.Client, bucket, prefix string) error {
+func deleteS3Prefix(ctx context.Context, client *s3.Client, bucket, prefix string) error {
 	paginator := s3.NewListObjectsV2Paginator(client, &s3.ListObjectsV2Input{
 		Bucket: aws.String(bucket),
 		Prefix: aws.String(prefix),
@@ -145,18 +123,18 @@ func DeleteS3Prefix(ctx context.Context, client *s3.Client, bucket, prefix strin
 }
 
 func removeDisableGzip(stack *middleware.Stack) error {
-	// Remove middleware with identifier "DisableAcceptEncodingGzip"
+	// Удаляем middleware с идентификатором "DisableAcceptEncodingGzip"
 	_, err := stack.Finalize.Remove("DisableAcceptEncodingGzip")
 	return err
 }
 
-func InitS3Client() *s3.Client {
-	cfg, err := config.LoadDefaultConfig(context.Background(),
-		config.WithRegion("us-east-1"), // use region as AWS CLI
-		config.WithCredentialsProvider(credentials.StaticCredentialsProvider{
+func initS3Client() *s3.Client {
+	cfg, err := awsconfig.LoadDefaultConfig(context.Background(),
+		awsconfig.WithRegion(config.AppConfig.S3.Region),
+		awsconfig.WithCredentialsProvider(credentials.StaticCredentialsProvider{
 			Value: aws.Credentials{
-				AccessKeyID:     "629f5a4c022d2920a13548f798245084",
-				SecretAccessKey: "c80791acaecee6ba2acd02fbe845afc9e7404eef40b5897cd0cd537819413767",
+				AccessKeyID:     config.AppConfig.S3.AccessKeyID,
+				SecretAccessKey: config.AppConfig.S3.SecretKey,
 			},
 		}),
 	)
@@ -167,22 +145,10 @@ func InitS3Client() *s3.Client {
 
 	client := s3.NewFromConfig(cfg, func(o *s3.Options) {
 		o.UsePathStyle = true
-		o.BaseEndpoint = aws.String("https://tdutwxpkdtjfmlxkapnx.supabase.co/storage/v1/s3")
+		o.BaseEndpoint = aws.String(config.AppConfig.S3.Endpoint)
 		o.APIOptions = nil
 		o.ClientLogMode = aws.ClientLogMode(0)
 		o.APIOptions = append(o.APIOptions, removeDisableGzip)
 	})
 	return client
-}
-
-func GetStoragePath() string {
-	if custom := os.Getenv("STORAGE_PATH"); custom != "" {
-		return custom
-	}
-
-	root, err := os.Getwd()
-	if err != nil {
-		log.Fatal("Cannot get working directory:", err)
-	}
-	return filepath.Join(root, "../storage")
 }

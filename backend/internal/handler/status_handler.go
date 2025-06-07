@@ -6,62 +6,68 @@ import (
 	"strconv"
 
 	"github.com/Jacke/downsub/internal/model"
+	"github.com/Jacke/downsub/internal/service"
 	"github.com/go-chi/chi/v5"
 	"go.uber.org/zap"
 )
 
 // StatusServiceInterface defines the interface for status service
 type StatusServiceInterface interface {
-	GetSubtitleStatus(videoID string) *model.SubtitleProgress
-	GetSummaryStatus(subtitleID int64) *model.SummaryProgress
+	GetSubtitleStatus(videoID string) *model.SubtitleProcessingStatus
+	GetSummaryStatus(subtitleID int64) *model.SummaryStatus
 	UpdateSubtitleStatus(videoID string, status string, progress uint8, errorMsg string)
 	UpdateSummaryStatus(subtitleID int64, status string, progress uint8, errorMsg string)
 }
 
 // StatusHandler handles HTTP requests for status information
 type StatusHandler struct {
-	statusService StatusServiceInterface
-	logger        *zap.Logger
+	statusSvc *service.StatusService
+	logger    *zap.Logger
 }
 
 // NewStatusHandler creates a new StatusHandler
-func NewStatusHandler(statusService StatusServiceInterface, logger *zap.Logger) *StatusHandler {
+func NewStatusHandler(statusSvc *service.StatusService, logger *zap.Logger) *StatusHandler {
 	return &StatusHandler{
-		statusService: statusService,
-		logger:        logger,
+		statusSvc: statusSvc,
+		logger:    logger,
 	}
 }
 
 // RegisterRoutes registers the status routes
 func (h *StatusHandler) RegisterRoutes(r chi.Router) {
-	r.Route("/api/status", func(r chi.Router) {
-		r.Get("/subtitle/{videoID}", h.GetSubtitleStatus)
+	r.Route("/status", func(r chi.Router) {
+		r.Get("/subtitle/{videoID}", h.Handle)
 		r.Get("/summary/{subtitleID}", h.GetSummaryStatus)
 	})
 }
 
-// GetSubtitleStatus handles GET /api/status/subtitle/{videoID}
-func (h *StatusHandler) GetSubtitleStatus(w http.ResponseWriter, r *http.Request) {
+// @Summary Get subtitle status
+// @Description Get the current status of subtitle processing
+// @Tags status
+// @Accept json
+// @Produce json
+// @Param videoId path string true "Video ID"
+// @Success 200 {object} model.StatusResponse
+// @Failure 400 {object} model.ErrorResponse
+// @Failure 404 {object} model.ErrorResponse
+// @Failure 500 {object} model.ErrorResponse
+// @Security BearerAuth
+// @Router /status/{videoId} [get]
+func (h *StatusHandler) Handle(w http.ResponseWriter, r *http.Request) {
 	videoID := chi.URLParam(r, "videoID")
 	if videoID == "" {
-		http.Error(w, "Video ID is required", http.StatusBadRequest)
+		http.Error(w, "Missing video ID", http.StatusBadRequest)
 		return
 	}
 
-	status := h.statusService.GetSubtitleStatus(videoID)
-	if status == nil {
-		http.Error(w, "Status not found", http.StatusNotFound)
-		return
+	status := h.statusSvc.GetSubtitleStatus(videoID)
+	response := model.StatusResponse{
+		State:    string(status.Type),
+		Progress: float64(status.Progress),
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	if err := json.NewEncoder(w).Encode(status); err != nil {
-		h.logger.Error("failed to encode subtitle status",
-			zap.String("video_id", videoID),
-			zap.Error(err))
-		http.Error(w, "Failed to encode status", http.StatusInternalServerError)
-		return
-	}
+	json.NewEncoder(w).Encode(response)
 }
 
 // GetSummaryStatus handles GET /api/status/summary/{subtitleID}
@@ -73,7 +79,7 @@ func (h *StatusHandler) GetSummaryStatus(w http.ResponseWriter, r *http.Request)
 		return
 	}
 
-	status := h.statusService.GetSummaryStatus(subtitleID)
+	status := h.statusSvc.GetSummaryStatus(subtitleID)
 	if status == nil {
 		http.Error(w, "Status not found", http.StatusNotFound)
 		return

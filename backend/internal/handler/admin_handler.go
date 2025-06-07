@@ -185,7 +185,8 @@ func (h *AdminHandler) Summarize(w http.ResponseWriter, r *http.Request) {
 
 	// Запускаем генерацию в горутине
 	go func() {
-		_, err := h.summaryService.GenerateSummary(r.Context(), subtitle.ID, "en", 1, "")
+		// Generate summary
+		_, err = h.summaryService.GenerateSummaryByVideoID(r.Context(), subtitle.VideoID)
 		if err != nil {
 			h.logger.Error("failed to generate summary",
 				zap.Int64("subtitle_id", subtitle.ID),

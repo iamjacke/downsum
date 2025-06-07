@@ -3,11 +3,11 @@ package repository
 import (
 	"time"
 
-	"github.com/Jacke/downsub/internal/models"
+	"github.com/Jacke/downsub/internal/model"
 	"github.com/jmoiron/sqlx"
 )
 
-// UserSettingsRepository implements models.UserSettingsRepository
+// UserSettingsRepository implements model.UserSettingsRepository
 type UserSettingsRepository struct {
 	db *sqlx.DB
 }
@@ -18,7 +18,7 @@ func NewUserSettingsRepository(db *sqlx.DB) *UserSettingsRepository {
 }
 
 // Create creates new user settings
-func (r *UserSettingsRepository) Create(settings *models.UserSettings) error {
+func (r *UserSettingsRepository) Create(settings *model.UserSettings) error {
 	query := `
 		INSERT INTO user_settings (user_id, language, default_prompt_template_id, created_at, updated_at)
 		VALUES (?, ?, ?, ?, ?)
@@ -44,8 +44,8 @@ func (r *UserSettingsRepository) Create(settings *models.UserSettings) error {
 }
 
 // GetByUserID gets user settings by user ID
-func (r *UserSettingsRepository) GetByUserID(userID int64) (*models.UserSettings, error) {
-	var settings models.UserSettings
+func (r *UserSettingsRepository) GetByUserID(userID int64) (*model.UserSettings, error) {
+	var settings model.UserSettings
 	err := r.db.Get(&settings, "SELECT * FROM user_settings WHERE user_id = ?", userID)
 	if err != nil {
 		return nil, err
@@ -54,7 +54,7 @@ func (r *UserSettingsRepository) GetByUserID(userID int64) (*models.UserSettings
 }
 
 // Update updates user settings
-func (r *UserSettingsRepository) Update(settings *models.UserSettings) error {
+func (r *UserSettingsRepository) Update(settings *model.UserSettings) error {
 	query := `
 		UPDATE user_settings
 		SET language = ?, default_prompt_template_id = ?, updated_at = ?

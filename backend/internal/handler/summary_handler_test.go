@@ -59,12 +59,17 @@ func (m *MockSummaryService) GetSummaryBySubtitleAndTemplate(ctx context.Context
 	return args.Get(0).(*model.Summary), args.Error(1)
 }
 
-func (m *MockSummaryService) RegenerateSummary(ctx context.Context, id int64, language string, promptTemplate string) (*model.Summary, error) {
-	args := m.Called(ctx, id, language, promptTemplate)
+func (m *MockSummaryService) RegenerateSummary(ctx context.Context, id int64) (*model.Summary, error) {
+	args := m.Called(ctx, id)
 	if args.Get(0) == nil {
 		return nil, args.Error(1)
 	}
 	return args.Get(0).(*model.Summary), args.Error(1)
+}
+
+func (m *MockSummaryService) UpdateSummary(ctx context.Context, summary *model.Summary) error {
+	args := m.Called(ctx, summary)
+	return args.Error(0)
 }
 
 func TestGetSummary(t *testing.T) {
@@ -94,8 +99,8 @@ func TestGetSummary(t *testing.T) {
 				TokenCount:       100,
 				ProcessingTime:   500,
 				Status:           "completed",
-				CreatedAt:        time.Now(),
-				UpdatedAt:        time.Now(),
+				CreatedAt:        time.Now().Truncate(time.Second),
+				UpdatedAt:        time.Now().Truncate(time.Second),
 			},
 			mockError:      nil,
 			expectedStatus: http.StatusOK,
@@ -125,6 +130,10 @@ func TestGetSummary(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
+			// Reset mock
+			mockService.ExpectedCalls = nil
+			mockService.Calls = nil
+
 			// Setup mock
 			if tt.id != "invalid" {
 				id := int64(1)
@@ -151,7 +160,17 @@ func TestGetSummary(t *testing.T) {
 				var response model.Summary
 				err := json.NewDecoder(w.Body).Decode(&response)
 				assert.NoError(t, err)
-				assert.Equal(t, tt.mockSummary, &response)
+				assert.Equal(t, tt.mockSummary.ID, response.ID)
+				assert.Equal(t, tt.mockSummary.SubtitleID, response.SubtitleID)
+				assert.Equal(t, tt.mockSummary.Language, response.Language)
+				assert.Equal(t, tt.mockSummary.PromptTemplateID, response.PromptTemplateID)
+				assert.Equal(t, tt.mockSummary.RevisionNumber, response.RevisionNumber)
+				assert.Equal(t, tt.mockSummary.StoragePath, response.StoragePath)
+				assert.Equal(t, tt.mockSummary.TokenCount, response.TokenCount)
+				assert.Equal(t, tt.mockSummary.ProcessingTime, response.ProcessingTime)
+				assert.Equal(t, tt.mockSummary.Status, response.Status)
+				assert.Equal(t, tt.mockSummary.CreatedAt.Truncate(time.Second), response.CreatedAt.Truncate(time.Second))
+				assert.Equal(t, tt.mockSummary.UpdatedAt.Truncate(time.Second), response.UpdatedAt.Truncate(time.Second))
 			}
 		})
 	}
@@ -185,8 +204,8 @@ func TestListSummaries(t *testing.T) {
 					TokenCount:       100,
 					ProcessingTime:   500,
 					Status:           "completed",
-					CreatedAt:        time.Now(),
-					UpdatedAt:        time.Now(),
+					CreatedAt:        time.Now().Truncate(time.Second),
+					UpdatedAt:        time.Now().Truncate(time.Second),
 				},
 				{
 					ID:               2,
@@ -198,8 +217,8 @@ func TestListSummaries(t *testing.T) {
 					TokenCount:       150,
 					ProcessingTime:   600,
 					Status:           "completed",
-					CreatedAt:        time.Now(),
-					UpdatedAt:        time.Now(),
+					CreatedAt:        time.Now().Truncate(time.Second),
+					UpdatedAt:        time.Now().Truncate(time.Second),
 				},
 			},
 			mockError:      nil,
@@ -230,6 +249,10 @@ func TestListSummaries(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
+			// Reset mock
+			mockService.ExpectedCalls = nil
+			mockService.Calls = nil
+
 			// Setup mock
 			if tt.subtitleID != "invalid" {
 				subtitleID := int64(1)
@@ -249,11 +272,30 @@ func TestListSummaries(t *testing.T) {
 			// Assertions
 			assert.Equal(t, tt.expectedStatus, w.Code)
 
+			if tt.expectedStatus == http.StatusBadRequest {
+				// Do not decode JSON, just check status code
+				return
+			}
+
 			if tt.mockError == nil {
 				var response []*model.Summary
 				err := json.NewDecoder(w.Body).Decode(&response)
 				assert.NoError(t, err)
-				assert.Equal(t, tt.mockSummaries, response)
+				assert.Equal(t, len(tt.mockSummaries), len(response))
+				for i, summary := range response {
+					expected := tt.mockSummaries[i]
+					assert.Equal(t, expected.ID, summary.ID)
+					assert.Equal(t, expected.SubtitleID, summary.SubtitleID)
+					assert.Equal(t, expected.Language, summary.Language)
+					assert.Equal(t, expected.PromptTemplateID, summary.PromptTemplateID)
+					assert.Equal(t, expected.RevisionNumber, summary.RevisionNumber)
+					assert.Equal(t, expected.StoragePath, summary.StoragePath)
+					assert.Equal(t, expected.TokenCount, summary.TokenCount)
+					assert.Equal(t, expected.ProcessingTime, summary.ProcessingTime)
+					assert.Equal(t, expected.Status, summary.Status)
+					assert.Equal(t, expected.CreatedAt.Truncate(time.Second), summary.CreatedAt.Truncate(time.Second))
+					assert.Equal(t, expected.UpdatedAt.Truncate(time.Second), summary.UpdatedAt.Truncate(time.Second))
+				}
 			}
 		})
 	}

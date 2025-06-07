@@ -3,6 +3,8 @@ package model
 import (
 	"database/sql"
 	"time"
+
+	"github.com/Jacke/downsub/internal/db"
 )
 
 // NullString is a wrapper around sql.NullString
@@ -15,19 +17,23 @@ func NewNullString(s string) NullString {
 	return NullString{sql.NullString{String: s, Valid: s != ""}}
 }
 
-// Subtitle represents a subtitle file
+// Subtitle represents a subtitle record
+// @Description Subtitle information
 type Subtitle struct {
-	ID        int64     `json:"id"`
-	VideoID   string    `json:"video_id"`
-	Title     string    `json:"title,omitempty"`
-	AddedAt   string    `json:"added_at,omitempty"`
-	Author    string    `json:"author,omitempty"`
-	AuthorURL string    `json:"author_url,omitempty"`
-	URL       string    `json:"url,omitempty"`
-	Thumbnail string    `json:"thumbnail,omitempty"`
-	UserID    int64     `json:"user_id"`
-	CreatedAt time.Time `json:"created_at"`
-	UpdatedAt time.Time `json:"updated_at"`
+	ID        int64          `json:"id" db:"id"`
+	VideoID   string         `json:"videoId" db:"video_id"`
+	Title     string         `json:"title" db:"title"`
+	AddedAt   string         `json:"added_at" db:"added_at"`
+	Author    string         `json:"author" db:"author"`
+	AuthorURL string         `json:"authorUrl" db:"author_url"`
+	URL       string         `json:"url" db:"url"`
+	Thumbnail string         `json:"thumbnail" db:"thumbnail"`
+	UserID    int64          `json:"user_id" db:"user_id"`
+	CreatedAt time.Time      `json:"createdAt" db:"created_at"`
+	UpdatedAt time.Time      `json:"updatedAt" db:"updated_at"`
+	Summary   string         `json:"summary,omitempty"`
+	Files     []SubtitleFile `json:"files" db:"files"`
+	Status    Status         `json:"status" db:"status"`
 }
 
 // TableName specifies the table name for the Subtitle model
@@ -35,16 +41,43 @@ func (Subtitle) TableName() string {
 	return "subtitles"
 }
 
+// FromDBSubtitle converts a database Subtitle to a model Subtitle
+func FromDBSubtitle(dbSubtitle *db.Subtitle) *Subtitle {
+	return &Subtitle{
+		ID:        dbSubtitle.ID,
+		VideoID:   dbSubtitle.VideoID,
+		Title:     dbSubtitle.Title,
+		AddedAt:   dbSubtitle.AddedAt,
+		Author:    dbSubtitle.Author,
+		AuthorURL: dbSubtitle.AuthorUrl,
+		URL:       dbSubtitle.Url,
+		Thumbnail: dbSubtitle.Thumbnail,
+		UserID:    dbSubtitle.UserID,
+		CreatedAt: dbSubtitle.CreatedAt,
+		UpdatedAt: dbSubtitle.UpdatedAt,
+		Files:     []SubtitleFile{{Format: "subtitle.txt", URL: "subtitle.txt"}, {Format: "subtitle.srt", URL: "subtitle.srt"}, {Format: "metadata.json", URL: "metadata.json"}},
+		Status:    Status{State: "completed"},
+	}
+}
+
+// SubtitleStatus represents the status of a subtitle
+type SubtitleStatus struct {
+	State    string `json:"state"`
+	Progress int    `json:"progress"`
+}
+
 // SubtitleInfo represents metadata for a subtitle
 type SubtitleInfo struct {
-	VideoID   string    `json:"video_id"`
-	Title     string    `json:"title"`
-	Author    string    `json:"author,omitempty"`
-	AuthorURL string    `json:"author_url,omitempty"`
-	Thumbnail string    `json:"thumbnail,omitempty"`
-	URL       string    `json:"url,omitempty"`
-	AddedAt   time.Time `json:"added_at"`
-	Files     []string  `json:"files,omitempty"`
+	VideoID   string          `json:"videoId"`
+	Title     string          `json:"title"`
+	Files     []string        `json:"files"`
+	AddedAt   time.Time       `json:"added_at"`
+	Author    string          `json:"author"`
+	AuthorURL string          `json:"author_url"`
+	URL       string          `json:"url"`
+	Thumbnail string          `json:"thumbnail"`
+	Status    *SubtitleStatus `json:"status,omitempty"`
+	Summary   string          `json:"summary,omitempty"`
 }
 
 // NoEmbedResponse represents the response from noembed.com
@@ -61,4 +94,28 @@ type PyOutput struct {
 	Title  string `json:"title"`
 	Token  string `json:"token"`
 	Status string `json:"status"`
+}
+
+// SubtitleMetadata represents metadata for a video
+type SubtitleMetadata struct {
+	VideoID   string         `json:"videoId" db:"video_id"`
+	Title     string         `json:"title" db:"title"`
+	Author    string         `json:"author" db:"author"`
+	AuthorURL string         `json:"authorUrl" db:"author_url"`
+	Thumbnail string         `json:"thumbnail" db:"thumbnail"`
+	URL       string         `json:"url" db:"url"`
+	CreatedAt time.Time      `json:"createdAt" db:"created_at"`
+	Status    Status         `json:"status" db:"status"`
+	Files     []SubtitleFile `json:"files" db:"files"`
+}
+
+// Status represents the status of a subtitle
+type Status struct {
+	State string `json:"state" db:"state"`
+}
+
+// SubtitleFile represents a subtitle file
+type SubtitleFile struct {
+	Format string `json:"format" db:"format"`
+	URL    string `json:"url" db:"url"`
 }

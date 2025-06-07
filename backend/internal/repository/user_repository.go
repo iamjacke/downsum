@@ -4,11 +4,11 @@ import (
 	"database/sql"
 	"time"
 
-	"github.com/Jacke/downsub/internal/models"
+	"github.com/Jacke/downsub/internal/model"
 	"github.com/jmoiron/sqlx"
 )
 
-// UserRepository implements models.UserRepository
+// UserRepository implements model.UserRepository
 type UserRepository struct {
 	db *sqlx.DB
 }
@@ -19,7 +19,7 @@ func NewUserRepository(db *sqlx.DB) *UserRepository {
 }
 
 // Create creates a new user
-func (r *UserRepository) Create(user *models.User) error {
+func (r *UserRepository) Create(user *model.User) error {
 	query := `
 		INSERT INTO users (email, name, picture, google_id, role, created_at, updated_at)
 		VALUES (?, ?, ?, ?, ?, ?, ?)
@@ -47,8 +47,8 @@ func (r *UserRepository) Create(user *models.User) error {
 }
 
 // GetByID gets a user by ID
-func (r *UserRepository) GetByID(id int64) (*models.User, error) {
-	var user models.User
+func (r *UserRepository) GetByID(id int64) (*model.User, error) {
+	var user model.User
 	err := r.db.Get(&user, "SELECT * FROM users WHERE id = ?", id)
 	if err == sql.ErrNoRows {
 		return nil, nil
@@ -60,8 +60,8 @@ func (r *UserRepository) GetByID(id int64) (*models.User, error) {
 }
 
 // GetByEmail gets a user by email
-func (r *UserRepository) GetByEmail(email string) (*models.User, error) {
-	var user models.User
+func (r *UserRepository) GetByEmail(email string) (*model.User, error) {
+	var user model.User
 	err := r.db.Get(&user, "SELECT * FROM users WHERE email = ?", email)
 	if err == sql.ErrNoRows {
 		return nil, nil
@@ -73,8 +73,8 @@ func (r *UserRepository) GetByEmail(email string) (*models.User, error) {
 }
 
 // GetByGoogleID gets a user by Google ID
-func (r *UserRepository) GetByGoogleID(googleID string) (*models.User, error) {
-	var user models.User
+func (r *UserRepository) GetByGoogleID(googleID string) (*model.User, error) {
+	var user model.User
 	err := r.db.Get(&user, "SELECT * FROM users WHERE google_id = ?", googleID)
 	if err == sql.ErrNoRows {
 		return nil, nil
@@ -86,7 +86,7 @@ func (r *UserRepository) GetByGoogleID(googleID string) (*models.User, error) {
 }
 
 // Update updates a user
-func (r *UserRepository) Update(user *models.User) error {
+func (r *UserRepository) Update(user *model.User) error {
 	query := `
 		UPDATE users
 		SET email = ?, name = ?, picture = ?, google_id = ?, role = ?, updated_at = ?

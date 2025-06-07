@@ -8,8 +8,8 @@ import (
 	"regexp"
 	"strings"
 
+	"github.com/Jacke/downsub/internal/model"
 	"github.com/Jacke/downsub/internal/repository"
-	"github.com/Jacke/downsub/models"
 	"go.uber.org/zap"
 )
 
@@ -18,7 +18,7 @@ type SubtitleService struct {
 	Repo          repository.SubtitleRepository
 	S3Uploader    func(videoID, dir string) error
 	Downloader    func(title, token, videoID string) (string, error)
-	MetaFetcher   func(videoID, dir string, force bool) (models.SubtitleInfo, error)
+	MetaFetcher   func(videoID, dir string, force bool) (model.SubtitleInfo, error)
 	StoragePathFn func() string
 }
 

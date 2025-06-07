@@ -16,7 +16,7 @@ import (
 // SummaryService handles business logic for summaries
 type SummaryService struct {
 	summaryRepo        repository.SummaryRepository
-	subtitleRepo       repository.SubtitleRepository
+	subtitleRepo       model.SubtitleRepository
 	promptTemplateRepo repository.PromptTemplateRepository
 	storage            storage.Storage
 	openaiClient       *openai.Client
@@ -27,7 +27,7 @@ type SummaryService struct {
 // NewSummaryService creates a new SummaryService instance
 func NewSummaryService(
 	summaryRepo repository.SummaryRepository,
-	subtitleRepo repository.SubtitleRepository,
+	subtitleRepo model.SubtitleRepository,
 	promptTemplateRepo repository.PromptTemplateRepository,
 	storage storage.Storage,
 	openaiClient *openai.Client,
@@ -46,7 +46,7 @@ func NewSummaryService(
 }
 
 // GenerateSummary generates a new summary for a subtitle
-func (s *SummaryService) GenerateSummary(ctx context.Context, subtitleID int64, language string, promptTemplateID int64, content string) (*model.Summary, error) {
+func (s *SummaryService) GenerateSummary(ctx context.Context, subtitleID int64, language string, promptTemplateID int64, subtitleContent string) (*model.Summary, error) {
 	// Get the latest revision number
 	revision, err := s.summaryRepo.GetLatestRevision(ctx, subtitleID, promptTemplateID)
 	if err != nil {
@@ -78,8 +78,37 @@ func (s *SummaryService) GenerateSummary(ctx context.Context, subtitleID int64, 
 		return nil, fmt.Errorf("failed to create summary record: %w", err)
 	}
 
+	// Create the prompt using the template
+	prompt := fmt.Sprintf(s.promptTemplate, subtitleContent)
+
+	// Call OpenAI API to generate the summary
+	resp, err := s.openaiClient.CreateChatCompletion(
+		ctx,
+		openai.ChatCompletionRequest{
+			Model: openai.GPT4,
+			Messages: []openai.ChatCompletionMessage{
+				{
+					Role:    openai.ChatMessageRoleUser,
+					Content: prompt,
+				},
+			},
+		},
+	)
+	if err != nil {
+		summary.Status = "failed"
+		summary.Error = err.Error()
+		if updateErr := s.summaryRepo.Update(ctx, summary); updateErr != nil {
+			s.logger.Error("failed to update summary status",
+				zap.Error(updateErr),
+				zap.Int64("summary_id", summary.ID))
+		}
+		return nil, fmt.Errorf("failed to generate summary: %w", err)
+	}
+
+	generatedContent := resp.Choices[0].Message.Content
+
 	// Save content to storage
-	if err := s.storage.Put(ctx, storagePath, []byte(content)); err != nil {
+	if err := s.storage.Put(ctx, storagePath, []byte(generatedContent)); err != nil {
 		summary.Status = "failed"
 		summary.Error = err.Error()
 		if updateErr := s.summaryRepo.Update(ctx, summary); updateErr != nil {
@@ -92,7 +121,7 @@ func (s *SummaryService) GenerateSummary(ctx context.Context, subtitleID int64, 
 
 	// Update summary record with success status
 	summary.Status = "completed"
-	summary.TokenCount = int32(len(content) / 4) // Rough estimate of token count
+	summary.TokenCount = int32(len(generatedContent) / 4) // Rough estimate of token count
 	if err := s.summaryRepo.Update(ctx, summary); err != nil {
 		return nil, fmt.Errorf("failed to update summary record: %w", err)
 	}
@@ -143,13 +172,6 @@ func (s *SummaryService) DeleteSummary(ctx context.Context, id int64) error {
 	return s.summaryRepo.Delete(ctx, id)
 }
 
-// generateContent generates the summary content using OpenAI
-func (s *SummaryService) generateContent(ctx context.Context, subtitleID uint) (string, error) {
-	// TODO: Implement actual content generation using OpenAI
-	// This is a placeholder that should be replaced with actual implementation
-	return "Generated summary content", nil
-}
-
 // RegenerateSummary повторно генерирует summary по его ID
 func (s *SummaryService) RegenerateSummary(ctx context.Context, summaryID int64) (*model.Summary, error) {
 	summary, err := s.GetSummary(ctx, summaryID)
@@ -167,11 +189,44 @@ func (s *SummaryService) RegenerateSummary(ctx context.Context, summaryID int64)
 
 	// Получаем путь к файлу субтитров (например, srt)
 	storagePath := filepath.Join("subtitles", subtitle.VideoID, "subtitle.srt")
-	content, err := s.storage.Get(ctx, storagePath)
+	subtitleContent, err := s.storage.Get(ctx, storagePath)
 	if err != nil {
 		return nil, fmt.Errorf("failed to get subtitle content: %w", err)
 	}
 
-	// Генерируем summary
-	return s.GenerateSummary(ctx, summary.SubtitleID, summary.Language, summary.PromptTemplateID, string(content))
+	// Генерируем summary с использованием полученного контента
+	return s.GenerateSummary(ctx, summary.SubtitleID, summary.Language, summary.PromptTemplateID, string(subtitleContent))
+}
+
+// GenerateSummaryByVideoID generates a summary for a video by its ID
+func (s *SummaryService) GenerateSummaryByVideoID(ctx context.Context, videoID string) (*model.Summary, error) {
+	subtitle, err := s.subtitleRepo.GetByVideoID(ctx, videoID)
+	if err != nil {
+		return nil, fmt.Errorf("failed to get subtitle: %w", err)
+	}
+
+	summary := &model.Summary{
+		SubtitleID:       subtitle.ID,
+		Language:         "en", // Default language
+		PromptTemplateID: 1,    // Default template
+		RevisionNumber:   1,
+		Status:           "pending",
+		CreatedAt:        time.Now(),
+		UpdatedAt:        time.Now(),
+	}
+
+	if err := s.summaryRepo.Create(ctx, summary); err != nil {
+		return nil, fmt.Errorf("failed to create summary: %w", err)
+	}
+
+	// TODO: Implement OpenAI summary generation
+	// This is a placeholder for the actual implementation
+	summary.Status = "completed"
+	summary.StoragePath = filepath.Join(subtitle.VideoID, "summary.txt")
+
+	if err := s.summaryRepo.Update(ctx, summary); err != nil {
+		return nil, fmt.Errorf("failed to update summary: %w", err)
+	}
+
+	return summary, nil
 }

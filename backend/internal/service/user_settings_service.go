@@ -3,29 +3,29 @@ package service
 import (
 	"context"
 
-	"github.com/Jacke/downsub/internal/models"
+	"github.com/Jacke/downsub/internal/model"
 	"go.uber.org/zap"
 )
 
-// UserSettingsService implements models.UserSettingsService
+// UserSettingsService implements model.UserSettingsService
 type UserSettingsService struct {
 	logger *zap.Logger
-	repo   models.UserSettingsRepository
+	repo   model.UserSettingsRepository
 }
 
 // NewUserSettingsService creates a new UserSettingsService
-func NewUserSettingsService(logger *zap.Logger, repo models.UserSettingsRepository) *UserSettingsService {
+func NewUserSettingsService(logger *zap.Logger, repo model.UserSettingsRepository) *UserSettingsService {
 	return &UserSettingsService{
 		logger: logger,
 		repo:   repo,
 	}
 }
 
-func (s *UserSettingsService) GetSettings(ctx context.Context, userID int64) (*models.UserSettings, error) {
+func (s *UserSettingsService) GetSettings(ctx context.Context, userID int64) (*model.UserSettings, error) {
 	return s.repo.GetByUserID(ctx, userID)
 }
 
-func (s *UserSettingsService) UpdateSettings(ctx context.Context, settings *models.UserSettings) error {
+func (s *UserSettingsService) UpdateSettings(ctx context.Context, settings *model.UserSettings) error {
 	return s.repo.Update(ctx, settings)
 }
 
@@ -33,6 +33,6 @@ func (s *UserSettingsService) DeleteSettings(ctx context.Context, userID int64) 
 	return s.repo.Delete(ctx, userID)
 }
 
-func (s *UserSettingsService) CreateSettings(ctx context.Context, settings *models.UserSettings) error {
+func (s *UserSettingsService) CreateSettings(ctx context.Context, settings *model.UserSettings) error {
 	return s.repo.Create(ctx, settings)
 }

@@ -1,8 +1,12 @@
+app:
+  name: "downsub"
+
 # Server settings
 server:
+  host: "localhost"
   port: 8080
-  read_timeout: 5s
-  write_timeout: 10s
+  read_timeout: 5
+  write_timeout: 10
   shutdown_timeout: 15s
 
 # Database settings
@@ -11,6 +15,7 @@ database:
 
 # Storage settings
 storage:
+  type: local
   path: data/storage
   cache_ttl: 24h
   cache:
@@ -62,4 +67,16 @@ timeouts:
   max_retry_timeout: "60s"
 
 # Debug mode
-debug: false 
+debug: false
+
+# Auth settings
+auth:
+  secret_key: "dev-secret"
+  token_ttl: 3600
+
+# CORS settings
+cors:
+  allowed_origins:
+    - http://localhost:5173
+    - https://downsub-production.up.railway.app
+    - https://downsub-frontend.up.railway.app 

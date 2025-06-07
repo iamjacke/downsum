@@ -7,7 +7,7 @@ import (
 	"strings"
 
 	"github.com/Jacke/downsub/config"
-	"github.com/Jacke/downsub/internal/models"
+	"github.com/Jacke/downsub/internal/model"
 	"go.uber.org/zap"
 	"golang.org/x/oauth2"
 	"golang.org/x/oauth2/google"
@@ -26,11 +26,11 @@ type AuthConfig struct {
 	GoogleClientSecret string
 	RedirectURL        string
 	Logger             *zap.Logger
-	UserService        models.UserService
+	UserService        model.UserService
 }
 
 // NewAuthConfig creates a new AuthConfig
-func NewAuthConfig(clientID, clientSecret, redirectURL string, logger *zap.Logger, userService models.UserService) *AuthConfig {
+func NewAuthConfig(clientID, clientSecret, redirectURL string, logger *zap.Logger, userService model.UserService) *AuthConfig {
 	return &AuthConfig{
 		GoogleClientID:     clientID,
 		GoogleClientSecret: clientSecret,
@@ -60,7 +60,7 @@ func (c *AuthConfig) AuthMiddleware() func(http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			if config.IsDevelopment() {
 				// DEV mode: always inject admin user
-				user := &models.User{
+				user := &model.User{
 					ID:    1,
 					Email: "iamjacke@gmail.com",
 					Name:  "Jacke Dev",
@@ -137,8 +137,8 @@ func (c *AuthConfig) AuthMiddleware() func(http.Handler) http.Handler {
 }
 
 // GetUserFromContext gets the user from context
-func GetUserFromContext(ctx context.Context) *models.User {
-	if user, ok := ctx.Value(UserContextKeyValue).(*models.User); ok {
+func GetUserFromContext(ctx context.Context) *model.User {
+	if user, ok := ctx.Value(UserContextKeyValue).(*model.User); ok {
 		return user
 	}
 	return nil

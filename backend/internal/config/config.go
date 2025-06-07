@@ -16,6 +16,11 @@ type Config struct {
 	Storage  StorageConfig  `yaml:"storage"`
 	Auth     AuthConfig     `yaml:"auth"`
 	OpenAI   OpenAIConfig   `yaml:"openai"`
+	Worker   WorkerConfig   `yaml:"worker"`
+	Prompt   PromptConfig   `yaml:"prompt"`
+	CORS     struct {
+		AllowedOrigins []string `yaml:"allowed_origins"`
+	} `yaml:"cors"`
 }
 
 // AppConfig represents application-specific configuration
@@ -27,10 +32,11 @@ type AppConfig struct {
 
 // ServerConfig represents server configuration
 type ServerConfig struct {
-	Port         int    `yaml:"port"`
-	Host         string `yaml:"host"`
-	ReadTimeout  int    `yaml:"read_timeout"`
-	WriteTimeout int    `yaml:"write_timeout"`
+	Port            int           `yaml:"port"`
+	Host            string        `yaml:"host"`
+	ReadTimeout     int           `yaml:"read_timeout"`
+	WriteTimeout    int           `yaml:"write_timeout"`
+	ShutdownTimeout time.Duration `yaml:"shutdown_timeout"`
 }
 
 // DatabaseConfig represents database configuration
@@ -54,8 +60,11 @@ type StorageConfig struct {
 
 // AuthConfig represents authentication configuration
 type AuthConfig struct {
-	SecretKey string `yaml:"secret_key"`
-	TokenTTL  int    `yaml:"token_ttl"`
+	SecretKey          string `yaml:"secret_key"`
+	TokenTTL           int    `yaml:"token_ttl"`
+	GoogleClientID     string `yaml:"google_client_id"`
+	GoogleClientSecret string `yaml:"google_client_secret"`
+	RedirectURL        string `yaml:"redirect_url"`
 }
 
 // OpenAIConfig represents OpenAI configuration
@@ -64,6 +73,16 @@ type OpenAIConfig struct {
 	Model       string  `yaml:"model"`
 	Temperature float64 `yaml:"temperature"`
 	MaxTokens   int     `yaml:"max_tokens"`
+}
+
+// WorkerConfig represents worker configuration
+type WorkerConfig struct {
+	MaxWorkers int `yaml:"max_workers"`
+}
+
+// PromptConfig represents prompt configuration
+type PromptConfig struct {
+	Template string `yaml:"template"`
 }
 
 var globalConfig *Config

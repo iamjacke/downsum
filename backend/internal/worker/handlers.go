@@ -49,7 +49,7 @@ func (h *TaskHandlers) HandleFetchTask(ctx context.Context, task *Task) error {
 	h.stateManager.SetState(videoID, service.StateDownloading, 10, nil)
 
 	// Get token and title (txt)
-	tokenAndTitle, err := h.subtitleSvc.GetSubtitleContent(videoID, "txt")
+	tokenAndTitle, err := h.subtitleSvc.GetSubtitleContent(ctx, videoID, "txt")
 	if err != nil {
 		h.stateManager.SetState(videoID, service.StateError, 0, err)
 		return err
@@ -57,7 +57,7 @@ func (h *TaskHandlers) HandleFetchTask(ctx context.Context, task *Task) error {
 
 	// Download subtitles (srt)
 	h.stateManager.SetState(videoID, service.StateDownloading, 50, nil)
-	srtContent, err := h.subtitleSvc.GetSubtitleContent(videoID, "srt")
+	srtContent, err := h.subtitleSvc.GetSubtitleContent(ctx, videoID, "srt")
 	if err != nil {
 		h.stateManager.SetState(videoID, service.StateError, 0, err)
 		return err
@@ -105,7 +105,7 @@ func (h *TaskHandlers) HandleSummaryTask(ctx context.Context, task *Task) error 
 
 	// Generate summary
 	h.stateManager.SetState(videoID, service.StateSummarizing, 50, nil)
-	summary, err := h.subtitleSvc.GetSubtitleContent(videoID, "summary")
+	summary, err := h.subtitleSvc.GetSubtitleContent(ctx, videoID, "summary")
 	if err != nil {
 		h.stateManager.SetState(videoID, service.StateError, 0, err)
 		return err
@@ -114,6 +114,7 @@ func (h *TaskHandlers) HandleSummaryTask(ctx context.Context, task *Task) error 
 	// Save summary
 	h.stateManager.SetState(videoID, service.StateSummarizing, 80, nil)
 	if err := h.storageSvc.SaveFile(
+		ctx,
 		filepath.Join(videoID, "summary.txt"),
 		[]byte(summary),
 	); err != nil {
@@ -139,7 +140,7 @@ func (h *TaskHandlers) HandleDeleteTask(ctx context.Context, task *Task) error {
 	h.stateManager.SetState(videoID, service.StateError, 0, nil)
 
 	// Delete from storage
-	if err := h.subtitleSvc.DeleteSubtitleContent(videoID); err != nil {
+	if err := h.subtitleSvc.DeleteSubtitleContent(ctx, videoID); err != nil {
 		return err
 	}
 
@@ -149,4 +150,12 @@ func (h *TaskHandlers) HandleDeleteTask(ctx context.Context, task *Task) error {
 	}
 
 	return nil
+}
+
+func (h *TaskHandlers) handleSubtitleContent(ctx context.Context, videoID string, format string) ([]byte, error) {
+	return h.subtitleSvc.GetSubtitleContent(ctx, videoID, format)
+}
+
+func (h *TaskHandlers) handleDeleteSubtitleContent(ctx context.Context, videoID string) error {
+	return h.subtitleSvc.DeleteSubtitleContent(ctx, videoID)
 }

@@ -12,42 +12,53 @@ import (
 
 // SummaryHandler handles summary-related HTTP requests
 type SummaryHandler struct {
-	summaryService service.SummaryServiceInterface
-	logger         *zap.Logger
+	summarySvc *service.SummaryService
+	logger     *zap.Logger
 }
 
 // NewSummaryHandler creates a new SummaryHandler instance
-func NewSummaryHandler(summaryService service.SummaryServiceInterface, logger *zap.Logger) *SummaryHandler {
+func NewSummaryHandler(summarySvc *service.SummaryService, logger *zap.Logger) *SummaryHandler {
 	return &SummaryHandler{
-		summaryService: summaryService,
-		logger:         logger,
+		summarySvc: summarySvc,
+		logger:     logger,
 	}
 }
 
 // RegisterRoutes registers the summary routes
 func (h *SummaryHandler) RegisterRoutes(r chi.Router) {
-	r.Route("/api/summaries", func(r chi.Router) {
-		r.Get("/{id}", h.GetSummary)
+	r.Route("/summaries", func(r chi.Router) {
+		r.Get("/{id}", h.Handle)
 		r.Get("/subtitle/{subtitleID}", h.ListSummaries)
 		r.Delete("/{id}", h.DeleteSummary)
 		r.Post("/{id}/regenerate", h.RegenerateSummary)
 	})
 }
 
-// GetSummary handles GET /api/summaries/{id}
-func (h *SummaryHandler) GetSummary(w http.ResponseWriter, r *http.Request) {
-	idStr := chi.URLParam(r, "id")
-	id, err := strconv.ParseInt(idStr, 10, 64)
-	if err != nil {
-		http.Error(w, "Invalid summary ID", http.StatusBadRequest)
-		return
-	}
+// @Summary Get summary
+// @Description Get summary for a subtitle
+// @Tags subtitles
+// @Accept json
+// @Produce json
+// @Param id path string true "Subtitle ID"
+// @Success 200 {object} model.Summary
+// @Failure 400 {object} model.ErrorResponse
+// @Failure 404 {object} model.ErrorResponse
+// @Failure 500 {object} model.ErrorResponse
+// @Router /summary/{id} [get]
+func (h *SummaryHandler) Handle(w http.ResponseWriter, r *http.Request) {
 
-	summary, err := h.summaryService.GetSummary(r.Context(), id)
+	id := int64(0) // chi.URLParam(r, "videoID") //strconv.ParseInt(idStr, 10, 64)
+	// if err != nil {
+	// 	http.Error(w, "Invalid ID", http.StatusBadRequest)
+	// 	return
+	// }
+
+	summary, err := h.summarySvc.GetSummary(r.Context(), id)
 	if err != nil {
 		h.logger.Error("failed to get summary",
-			zap.Int64("id", id),
-			zap.Error(err))
+			zap.Int64("videoID", id),
+			zap.Error(err),
+		)
 		http.Error(w, "Failed to get summary", http.StatusInternalServerError)
 		return
 	}
@@ -57,19 +68,8 @@ func (h *SummaryHandler) GetSummary(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Ensure no NULL values in the response
-	if summary.Error == "" {
-		summary.Error = "" // Ensure empty string instead of NULL
-	}
-
 	w.Header().Set("Content-Type", "application/json")
-	if err := json.NewEncoder(w).Encode(summary); err != nil {
-		h.logger.Error("failed to encode summary",
-			zap.Int64("id", id),
-			zap.Error(err))
-		http.Error(w, "Failed to encode summary", http.StatusInternalServerError)
-		return
-	}
+	json.NewEncoder(w).Encode(summary)
 }
 
 // ListSummaries handles GET /api/summaries/subtitle/{subtitleID}
@@ -81,7 +81,7 @@ func (h *SummaryHandler) ListSummaries(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	summaries, err := h.summaryService.ListSummariesBySubtitle(r.Context(), subtitleID)
+	summaries, err := h.summarySvc.ListSummariesBySubtitle(r.Context(), subtitleID)
 	if err != nil {
 		h.logger.Error("failed to list summaries",
 			zap.Int64("subtitle_id", subtitleID),
@@ -116,7 +116,7 @@ func (h *SummaryHandler) DeleteSummary(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	if err := h.summaryService.DeleteSummary(r.Context(), id); err != nil {
+	if err := h.summarySvc.DeleteSummary(r.Context(), id); err != nil {
 		h.logger.Error("failed to delete summary",
 			zap.Int64("id", id),
 			zap.Error(err))
@@ -136,7 +136,7 @@ func (h *SummaryHandler) RegenerateSummary(w http.ResponseWriter, r *http.Reques
 		return
 	}
 
-	summary, err := h.summaryService.RegenerateSummary(r.Context(), id)
+	summary, err := h.summarySvc.RegenerateSummary(r.Context(), id)
 	if err != nil {
 		h.logger.Error("failed to regenerate summary",
 			zap.Int64("id", id),
@@ -146,11 +146,5 @@ func (h *SummaryHandler) RegenerateSummary(w http.ResponseWriter, r *http.Reques
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	if err := json.NewEncoder(w).Encode(summary); err != nil {
-		h.logger.Error("failed to encode summary",
-			zap.Int64("id", id),
-			zap.Error(err))
-		http.Error(w, "Failed to encode summary", http.StatusInternalServerError)
-		return
-	}
+	json.NewEncoder(w).Encode(summary)
 }
