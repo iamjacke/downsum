@@ -22,6 +22,7 @@ type Config struct {
 	CORS     struct {
 		AllowedOrigins []string `yaml:"allowed_origins"`
 	} `yaml:"cors"`
+	GoogleOAuth2 GoogleOAuth2Config `yaml:"google_oauth2"`
 }
 
 // AppConfig represents application-specific configuration
@@ -91,10 +92,44 @@ type YouTubeConfig struct {
 	APIKey string `yaml:"api_key"`
 }
 
+// GoogleOAuth2Config represents Google OAuth2 configuration
+type GoogleOAuth2Config struct {
+	ClientID     string `yaml:"client_id"`
+	ClientSecret string `yaml:"client_secret"`
+	RedirectURL  string `yaml:"redirect_url"`
+}
+
 var globalConfig *Config
+
+// Environment represents the application environment
+type Environment string
+
+const (
+	Development Environment = "development"
+	Production  Environment = "production"
+)
+
+// GetEnvironment returns the current environment
+func GetEnvironment() Environment {
+	if env := os.Getenv("APP_ENV"); env != "" {
+		return Environment(env)
+	}
+	return Development
+}
 
 // LoadConfig loads the configuration from a file
 func LoadConfig(path string) (*Config, error) {
+	// If path is not specified, use environment-specific config
+	if path == "" {
+		env := GetEnvironment()
+		switch env {
+		case Production:
+			path = "config/prod.yaml"
+		default:
+			path = "config/dev.yaml"
+		}
+	}
+
 	data, err := os.ReadFile(path)
 	if err != nil {
 		return nil, fmt.Errorf("error reading config file: %w", err)

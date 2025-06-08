@@ -30,11 +30,20 @@ func Prepare(ctx context.Context, db DBTX) (*Queries, error) {
 	if q.createSummaryStmt, err = db.PrepareContext(ctx, createSummary); err != nil {
 		return nil, fmt.Errorf("error preparing query CreateSummary: %w", err)
 	}
+	if q.createUserStmt, err = db.PrepareContext(ctx, createUser); err != nil {
+		return nil, fmt.Errorf("error preparing query CreateUser: %w", err)
+	}
+	if q.createUserSettingsStmt, err = db.PrepareContext(ctx, createUserSettings); err != nil {
+		return nil, fmt.Errorf("error preparing query CreateUserSettings: %w", err)
+	}
 	if q.deletePromptTemplateStmt, err = db.PrepareContext(ctx, deletePromptTemplate); err != nil {
 		return nil, fmt.Errorf("error preparing query DeletePromptTemplate: %w", err)
 	}
 	if q.deleteSummaryStmt, err = db.PrepareContext(ctx, deleteSummary); err != nil {
 		return nil, fmt.Errorf("error preparing query DeleteSummary: %w", err)
+	}
+	if q.deleteUserStmt, err = db.PrepareContext(ctx, deleteUser); err != nil {
+		return nil, fmt.Errorf("error preparing query DeleteUser: %w", err)
 	}
 	if q.getLatestRevisionStmt, err = db.PrepareContext(ctx, getLatestRevision); err != nil {
 		return nil, fmt.Errorf("error preparing query GetLatestRevision: %w", err)
@@ -50,6 +59,18 @@ func Prepare(ctx context.Context, db DBTX) (*Queries, error) {
 	}
 	if q.getSummaryBySubtitleAndTemplateStmt, err = db.PrepareContext(ctx, getSummaryBySubtitleAndTemplate); err != nil {
 		return nil, fmt.Errorf("error preparing query GetSummaryBySubtitleAndTemplate: %w", err)
+	}
+	if q.getUserByEmailStmt, err = db.PrepareContext(ctx, getUserByEmail); err != nil {
+		return nil, fmt.Errorf("error preparing query GetUserByEmail: %w", err)
+	}
+	if q.getUserByGoogleIDStmt, err = db.PrepareContext(ctx, getUserByGoogleID); err != nil {
+		return nil, fmt.Errorf("error preparing query GetUserByGoogleID: %w", err)
+	}
+	if q.getUserByIDStmt, err = db.PrepareContext(ctx, getUserByID); err != nil {
+		return nil, fmt.Errorf("error preparing query GetUserByID: %w", err)
+	}
+	if q.getUserSettingsStmt, err = db.PrepareContext(ctx, getUserSettings); err != nil {
+		return nil, fmt.Errorf("error preparing query GetUserSettings: %w", err)
 	}
 	if q.insertSubtitleStmt, err = db.PrepareContext(ctx, insertSubtitle); err != nil {
 		return nil, fmt.Errorf("error preparing query InsertSubtitle: %w", err)
@@ -69,6 +90,12 @@ func Prepare(ctx context.Context, db DBTX) (*Queries, error) {
 	if q.updateSummaryStmt, err = db.PrepareContext(ctx, updateSummary); err != nil {
 		return nil, fmt.Errorf("error preparing query UpdateSummary: %w", err)
 	}
+	if q.updateUserStmt, err = db.PrepareContext(ctx, updateUser); err != nil {
+		return nil, fmt.Errorf("error preparing query UpdateUser: %w", err)
+	}
+	if q.updateUserSettingsStmt, err = db.PrepareContext(ctx, updateUserSettings); err != nil {
+		return nil, fmt.Errorf("error preparing query UpdateUserSettings: %w", err)
+	}
 	return &q, nil
 }
 
@@ -84,6 +111,16 @@ func (q *Queries) Close() error {
 			err = fmt.Errorf("error closing createSummaryStmt: %w", cerr)
 		}
 	}
+	if q.createUserStmt != nil {
+		if cerr := q.createUserStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing createUserStmt: %w", cerr)
+		}
+	}
+	if q.createUserSettingsStmt != nil {
+		if cerr := q.createUserSettingsStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing createUserSettingsStmt: %w", cerr)
+		}
+	}
 	if q.deletePromptTemplateStmt != nil {
 		if cerr := q.deletePromptTemplateStmt.Close(); cerr != nil {
 			err = fmt.Errorf("error closing deletePromptTemplateStmt: %w", cerr)
@@ -92,6 +129,11 @@ func (q *Queries) Close() error {
 	if q.deleteSummaryStmt != nil {
 		if cerr := q.deleteSummaryStmt.Close(); cerr != nil {
 			err = fmt.Errorf("error closing deleteSummaryStmt: %w", cerr)
+		}
+	}
+	if q.deleteUserStmt != nil {
+		if cerr := q.deleteUserStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing deleteUserStmt: %w", cerr)
 		}
 	}
 	if q.getLatestRevisionStmt != nil {
@@ -117,6 +159,26 @@ func (q *Queries) Close() error {
 	if q.getSummaryBySubtitleAndTemplateStmt != nil {
 		if cerr := q.getSummaryBySubtitleAndTemplateStmt.Close(); cerr != nil {
 			err = fmt.Errorf("error closing getSummaryBySubtitleAndTemplateStmt: %w", cerr)
+		}
+	}
+	if q.getUserByEmailStmt != nil {
+		if cerr := q.getUserByEmailStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing getUserByEmailStmt: %w", cerr)
+		}
+	}
+	if q.getUserByGoogleIDStmt != nil {
+		if cerr := q.getUserByGoogleIDStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing getUserByGoogleIDStmt: %w", cerr)
+		}
+	}
+	if q.getUserByIDStmt != nil {
+		if cerr := q.getUserByIDStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing getUserByIDStmt: %w", cerr)
+		}
+	}
+	if q.getUserSettingsStmt != nil {
+		if cerr := q.getUserSettingsStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing getUserSettingsStmt: %w", cerr)
 		}
 	}
 	if q.insertSubtitleStmt != nil {
@@ -147,6 +209,16 @@ func (q *Queries) Close() error {
 	if q.updateSummaryStmt != nil {
 		if cerr := q.updateSummaryStmt.Close(); cerr != nil {
 			err = fmt.Errorf("error closing updateSummaryStmt: %w", cerr)
+		}
+	}
+	if q.updateUserStmt != nil {
+		if cerr := q.updateUserStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing updateUserStmt: %w", cerr)
+		}
+	}
+	if q.updateUserSettingsStmt != nil {
+		if cerr := q.updateUserSettingsStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing updateUserSettingsStmt: %w", cerr)
 		}
 	}
 	return err
@@ -190,19 +262,28 @@ type Queries struct {
 	tx                                  *sql.Tx
 	createPromptTemplateStmt            *sql.Stmt
 	createSummaryStmt                   *sql.Stmt
+	createUserStmt                      *sql.Stmt
+	createUserSettingsStmt              *sql.Stmt
 	deletePromptTemplateStmt            *sql.Stmt
 	deleteSummaryStmt                   *sql.Stmt
+	deleteUserStmt                      *sql.Stmt
 	getLatestRevisionStmt               *sql.Stmt
 	getPromptTemplateStmt               *sql.Stmt
 	getSubtitleStmt                     *sql.Stmt
 	getSummaryStmt                      *sql.Stmt
 	getSummaryBySubtitleAndTemplateStmt *sql.Stmt
+	getUserByEmailStmt                  *sql.Stmt
+	getUserByGoogleIDStmt               *sql.Stmt
+	getUserByIDStmt                     *sql.Stmt
+	getUserSettingsStmt                 *sql.Stmt
 	insertSubtitleStmt                  *sql.Stmt
 	listPromptTemplatesStmt             *sql.Stmt
 	listSubtitlesStmt                   *sql.Stmt
 	listSummariesBySubtitleStmt         *sql.Stmt
 	updatePromptTemplateStmt            *sql.Stmt
 	updateSummaryStmt                   *sql.Stmt
+	updateUserStmt                      *sql.Stmt
+	updateUserSettingsStmt              *sql.Stmt
 }
 
 func (q *Queries) WithTx(tx *sql.Tx) *Queries {
@@ -211,18 +292,27 @@ func (q *Queries) WithTx(tx *sql.Tx) *Queries {
 		tx:                                  tx,
 		createPromptTemplateStmt:            q.createPromptTemplateStmt,
 		createSummaryStmt:                   q.createSummaryStmt,
+		createUserStmt:                      q.createUserStmt,
+		createUserSettingsStmt:              q.createUserSettingsStmt,
 		deletePromptTemplateStmt:            q.deletePromptTemplateStmt,
 		deleteSummaryStmt:                   q.deleteSummaryStmt,
+		deleteUserStmt:                      q.deleteUserStmt,
 		getLatestRevisionStmt:               q.getLatestRevisionStmt,
 		getPromptTemplateStmt:               q.getPromptTemplateStmt,
 		getSubtitleStmt:                     q.getSubtitleStmt,
 		getSummaryStmt:                      q.getSummaryStmt,
 		getSummaryBySubtitleAndTemplateStmt: q.getSummaryBySubtitleAndTemplateStmt,
+		getUserByEmailStmt:                  q.getUserByEmailStmt,
+		getUserByGoogleIDStmt:               q.getUserByGoogleIDStmt,
+		getUserByIDStmt:                     q.getUserByIDStmt,
+		getUserSettingsStmt:                 q.getUserSettingsStmt,
 		insertSubtitleStmt:                  q.insertSubtitleStmt,
 		listPromptTemplatesStmt:             q.listPromptTemplatesStmt,
 		listSubtitlesStmt:                   q.listSubtitlesStmt,
 		listSummariesBySubtitleStmt:         q.listSummariesBySubtitleStmt,
 		updatePromptTemplateStmt:            q.updatePromptTemplateStmt,
 		updateSummaryStmt:                   q.updateSummaryStmt,
+		updateUserStmt:                      q.updateUserStmt,
+		updateUserSettingsStmt:              q.updateUserSettingsStmt,
 	}
 }

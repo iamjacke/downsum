@@ -5,6 +5,7 @@ import (
 	"net/http"
 
 	"github.com/Jacke/downsub/internal/middleware"
+	"github.com/Jacke/downsub/internal/model"
 	"github.com/go-chi/chi/v5"
 	"go.uber.org/zap"
 	"golang.org/x/oauth2"
@@ -12,15 +13,17 @@ import (
 
 // AuthHandler handles authentication related requests
 type AuthHandler struct {
-	authConfig *middleware.AuthConfig
-	logger     *zap.Logger
+	authConfig          *middleware.AuthConfig
+	logger              *zap.Logger
+	userSettingsService model.UserSettingsService
 }
 
 // NewAuthHandler creates a new AuthHandler
-func NewAuthHandler(authConfig *middleware.AuthConfig, logger *zap.Logger) *AuthHandler {
+func NewAuthHandler(authConfig *middleware.AuthConfig, logger *zap.Logger, userSettingsService model.UserSettingsService) *AuthHandler {
 	return &AuthHandler{
-		authConfig: authConfig,
-		logger:     logger,
+		authConfig:          authConfig,
+		logger:              logger,
+		userSettingsService: userSettingsService,
 	}
 }
 
@@ -111,10 +114,43 @@ func (h *AuthHandler) Callback(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
+// Profile returns the current user's profile and settings
+func (h *AuthHandler) Profile(w http.ResponseWriter, r *http.Request) {
+	user := middleware.GetUserFromContext(r.Context())
+	if user == nil {
+		http.Error(w, "Unauthorized", http.StatusUnauthorized)
+		return
+	}
+
+	// Получаем настройки пользователя
+	settings, err := h.userSettingsService.GetSettings(r.Context(), user.ID)
+	if err != nil {
+		h.logger.Error("Failed to get user settings", zap.Error(err))
+		http.Error(w, "Internal server error", http.StatusInternalServerError)
+		return
+	}
+
+	response := struct {
+		User     interface{} `json:"user"`
+		Settings interface{} `json:"settings"`
+	}{
+		User:     user,
+		Settings: settings,
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	if err := json.NewEncoder(w).Encode(response); err != nil {
+		h.logger.Error("Failed to encode profile response", zap.Error(err))
+		http.Error(w, "Internal server error", http.StatusInternalServerError)
+		return
+	}
+}
+
 // RegisterRoutes registers the auth routes
 func (h *AuthHandler) RegisterRoutes(r chi.Router) {
 	r.Route("/auth", func(r chi.Router) {
 		r.Get("/login", h.Login)
 		r.Get("/callback", h.Callback)
+		r.With(h.authConfig.RequireAuth()).Get("/profile", h.Profile)
 	})
 }

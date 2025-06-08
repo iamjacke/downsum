@@ -31,6 +31,23 @@ type Subtitle struct {
 	UpdatedAt time.Time `json:"updated_at"`
 }
 
+type SubtitleFile struct {
+	ID         int64     `json:"id"`
+	SubtitleID int64     `json:"subtitle_id"`
+	Name       string    `json:"name"`
+	CreatedAt  time.Time `json:"created_at"`
+	UpdatedAt  time.Time `json:"updated_at"`
+}
+
+type SubtitleProgress struct {
+	ID        int64     `json:"id"`
+	VideoID   string    `json:"video_id"`
+	Type      string    `json:"type"`
+	Progress  int64     `json:"progress"`
+	CreatedAt time.Time `json:"created_at"`
+	UpdatedAt time.Time `json:"updated_at"`
+}
+
 type Summary struct {
 	ID               int64          `json:"id"`
 	SubtitleID       int64          `json:"subtitle_id"`
@@ -44,6 +61,17 @@ type Summary struct {
 	Error            sql.NullString `json:"error"`
 	CreatedAt        sql.NullTime   `json:"created_at"`
 	UpdatedAt        sql.NullTime   `json:"updated_at"`
+}
+
+type User struct {
+	ID        int64          `json:"id"`
+	Email     string         `json:"email"`
+	Name      string         `json:"name"`
+	Picture   sql.NullString `json:"picture"`
+	GoogleID  string         `json:"google_id"`
+	Role      string         `json:"role"`
+	CreatedAt time.Time      `json:"created_at"`
+	UpdatedAt time.Time      `json:"updated_at"`
 }
 
 type UserSetting struct {
