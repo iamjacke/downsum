@@ -10,16 +10,17 @@ import (
 
 // Config represents the application configuration
 type Config struct {
-	App      AppConfig      `yaml:"app"`
-	Server   ServerConfig   `yaml:"server"`
-	Database DatabaseConfig `yaml:"database"`
-	Storage  StorageConfig  `yaml:"storage"`
-	Auth     AuthConfig     `yaml:"auth"`
-	OpenAI   OpenAIConfig   `yaml:"openai"`
-	Worker   WorkerConfig   `yaml:"worker"`
-	Prompt   PromptConfig   `yaml:"prompt"`
-	YouTube  YouTubeConfig  `yaml:"youtube"`
-	CORS     struct {
+	App        AppConfig        `yaml:"app"`
+	Server     ServerConfig     `yaml:"server"`
+	Database   DatabaseConfig   `yaml:"database"`
+	Storage    StorageConfig    `yaml:"storage"`
+	Auth       AuthConfig       `yaml:"auth"`
+	OpenAI     OpenAIConfig     `yaml:"openai"`
+	Worker     WorkerConfig     `yaml:"worker"`
+	Prompt     PromptConfig     `yaml:"prompt"`
+	YouTube    YouTubeConfig    `yaml:"youtube"`
+	Summarizer SummarizerConfig `yaml:"summarizer"`
+	CORS       struct {
 		AllowedOrigins []string `yaml:"allowed_origins"`
 	} `yaml:"cors"`
 	GoogleOAuth2 GoogleOAuth2Config `yaml:"google_oauth2"`
@@ -97,6 +98,13 @@ type GoogleOAuth2Config struct {
 	ClientID     string `yaml:"client_id"`
 	ClientSecret string `yaml:"client_secret"`
 	RedirectURL  string `yaml:"redirect_url"`
+}
+
+// SummarizerConfig represents summarizer configuration
+type SummarizerConfig struct {
+	PromptTemplate string `yaml:"prompt_template"`
+	APIURL         string `yaml:"api_url"`
+	APIKey         string `yaml:"api_key"`
 }
 
 var globalConfig *Config

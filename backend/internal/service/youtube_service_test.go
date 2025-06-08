@@ -5,8 +5,8 @@ import (
 	"os/exec"
 	"testing"
 
-	"github.com/Jacke/downsub/internal/config"
-	"github.com/Jacke/downsub/internal/youtube"
+	"github.com/Jacke/downsum/internal/config"
+	"github.com/Jacke/downsum/internal/youtube"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

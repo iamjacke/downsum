@@ -376,7 +376,7 @@ export const Popup = () => {
                   href={
                     apiHost === LOCAL_URL
                       ? "http://localhost:5173/"
-                      : "https://downsub-production.up.railway.app/"
+                      : "https://downsum-production.up.railway.app/"
                   }
                   target="_blank"
                   rel="noopener noreferrer"

@@ -4,8 +4,8 @@ import (
 	"context"
 	"io"
 
-	"github.com/Jacke/downsub/internal/model"
-	"github.com/Jacke/downsub/internal/service"
+	"github.com/Jacke/downsum/internal/model"
+	"github.com/Jacke/downsum/internal/service"
 )
 
 // ServiceInterfaces contains all service interfaces

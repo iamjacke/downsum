@@ -4,7 +4,7 @@ import (
 	"context"
 	"database/sql"
 
-	"github.com/Jacke/downsub/internal/model"
+	"github.com/Jacke/downsum/internal/model"
 	"github.com/jmoiron/sqlx"
 )
 

@@ -1,3 +1,4 @@
+// Package service provides business logic implementation for the application.
 package service
 
 import (
@@ -5,36 +6,55 @@ import (
 	"time"
 )
 
-// SubtitleState represents the possible states of subtitle processing
+// SubtitleState represents the possible states of subtitle processing.
+// It defines the lifecycle stages that a subtitle can be in during processing.
 type SubtitleState string
 
 const (
-	StateUnknown     SubtitleState = "unknown"
+	// StateUnknown indicates that the subtitle state is not yet determined
+	StateUnknown SubtitleState = "unknown"
+	// StateDownloading indicates that the subtitle is currently being downloaded
 	StateDownloading SubtitleState = "downloading"
+	// StateSummarizing indicates that the subtitle is being processed for summary generation
 	StateSummarizing SubtitleState = "summarizing"
-	StateCompleted   SubtitleState = "completed"
-	StateError       SubtitleState = "error"
+	// StateCompleted indicates that the subtitle processing has been successfully completed
+	StateCompleted SubtitleState = "completed"
+	// StateError indicates that an error occurred during subtitle processing
+	StateError SubtitleState = "error"
 )
 
-// SubtitleProgress represents progress within a specific state
+// SubtitleProgress represents the progress information for a subtitle processing operation.
+// It tracks the current state, progress percentage, any errors, and when the status was last updated.
 type SubtitleProgress struct {
-	State     SubtitleState `json:"state"`
-	Progress  uint8         `json:"progress"`
-	Error     string        `json:"error,omitempty"`
-	UpdatedAt time.Time     `json:"updated_at"`
+	State     SubtitleState `json:"state"`           // Current state of the subtitle processing
+	Progress  uint8         `json:"progress"`        // Progress percentage (0-100)
+	Error     string        `json:"error,omitempty"` // Error message if any
+	UpdatedAt time.Time     `json:"updated_at"`      // Timestamp of the last status update
 }
 
-// SubtitleStateManager handles state transitions and progress tracking
+// SubtitleStateManager handles state transitions and progress tracking for subtitle processing.
+// It provides thread-safe operations for managing the state of multiple subtitle processing operations.
 type SubtitleStateManager struct {
-	states sync.Map // map[string]SubtitleProgress
+	states sync.Map // map[string]SubtitleProgress - Thread-safe map of video IDs to their processing states
 }
 
-// NewSubtitleStateManager creates a new state manager
+// NewSubtitleStateManager creates a new instance of SubtitleStateManager.
+// It initializes a new state manager with an empty state map.
+//
+// Returns:
+//   - *SubtitleStateManager: A new SubtitleStateManager instance
 func NewSubtitleStateManager() *SubtitleStateManager {
 	return &SubtitleStateManager{}
 }
 
-// SetState sets the state and progress for a video
+// SetState sets the state and progress for a video's subtitle processing.
+// It updates the state, progress percentage, and any error information for the specified video.
+//
+// Parameters:
+//   - videoID: The YouTube video ID
+//   - state: The new state to set
+//   - progress: The progress percentage (0-100)
+//   - err: Any error that occurred during processing
 func (m *SubtitleStateManager) SetState(videoID string, state SubtitleState, progress uint8, err error) {
 	if progress > 100 {
 		progress = 100
@@ -53,7 +73,14 @@ func (m *SubtitleStateManager) SetState(videoID string, state SubtitleState, pro
 	})
 }
 
-// GetState returns the current state and progress for a video
+// GetState returns the current state and progress for a video's subtitle processing.
+// If no state is found for the video, it returns a default state with StateUnknown.
+//
+// Parameters:
+//   - videoID: The YouTube video ID
+//
+// Returns:
+//   - SubtitleProgress: The current progress information for the video
 func (m *SubtitleStateManager) GetState(videoID string) SubtitleProgress {
 	if v, ok := m.states.Load(videoID); ok {
 		return v.(SubtitleProgress)
@@ -65,7 +92,12 @@ func (m *SubtitleStateManager) GetState(videoID string) SubtitleProgress {
 	}
 }
 
-// UpdateProgress updates only the progress for a video
+// UpdateProgress updates only the progress percentage for a video's subtitle processing.
+// It preserves the current state and error information while updating the progress.
+//
+// Parameters:
+//   - videoID: The YouTube video ID
+//   - progress: The new progress percentage (0-100)
 func (m *SubtitleStateManager) UpdateProgress(videoID string, progress uint8) {
 	if v, ok := m.states.Load(videoID); ok {
 		current := v.(SubtitleProgress)
@@ -73,7 +105,15 @@ func (m *SubtitleStateManager) UpdateProgress(videoID string, progress uint8) {
 	}
 }
 
-// ValidateStateTransition checks if a state transition is valid
+// ValidateStateTransition checks if a state transition is valid according to the defined state machine.
+// It ensures that state transitions follow the allowed paths in the processing workflow.
+//
+// Parameters:
+//   - from: The current state
+//   - to: The target state
+//
+// Returns:
+//   - bool: True if the transition is valid, false otherwise
 func (m *SubtitleStateManager) ValidateStateTransition(from, to SubtitleState) bool {
 	validTransitions := map[SubtitleState][]SubtitleState{
 		StateUnknown:     {StateDownloading, StateError},

@@ -1,201 +1,213 @@
+// Package service provides business logic implementation for the application.
 package service
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
+	"io"
+	"net/http"
 	"path/filepath"
+	"strings"
 	"time"
 
-	"github.com/Jacke/downsub/internal/model"
-	"github.com/Jacke/downsub/internal/repository"
-	"github.com/Jacke/downsub/internal/storage"
+	"github.com/Jacke/downsum/internal/model"
+	"github.com/Jacke/downsum/internal/repository"
+	"github.com/Jacke/downsum/internal/storage"
 	"github.com/sashabaranov/go-openai"
 	"go.uber.org/zap"
 )
 
-// SummaryService handles business logic for summaries
+// SummaryService handles the generation and management of text summaries.
+// It provides functionality to create summaries from text content using AI models,
+// store and retrieve summaries, and manage their lifecycle.
 type SummaryService struct {
-	summaryRepo        repository.SummaryRepository
-	subtitleRepo       model.SubtitleRepository
-	promptTemplateRepo repository.PromptTemplateRepository
-	storage            storage.Storage
-	openaiClient       *openai.Client
-	logger             *zap.Logger
-	promptTemplate     string
+	repo         repository.SummaryRepository
+	subtitleRepo repository.SubtitleRepository
+	promptRepo   repository.PromptTemplateRepository
+	storage      storage.Storage
+	openaiClient *openai.Client
+	logger       *zap.Logger
+	apiURL       string
+	statusSvc    *StatusService
+	httpClient   *http.Client
+	apiKey       string
+	model        string
 }
 
-// NewSummaryService creates a new SummaryService instance
+// NewSummaryService creates a new instance of SummaryService.
+// It requires a logger for logging operations, a storage service for persistence,
+// a status service for tracking progress, and configuration for the AI API.
+//
+// Parameters:
+//   - logger: The logger instance for logging operations
+//   - storage: The storage service for persistence
+//   - status: The status service for tracking progress
+//   - apiURL: The URL of the AI API endpoint
+//   - apiKey: The API key for authentication
+//
+// Returns:
+//   - *SummaryService: A new SummaryService instance
 func NewSummaryService(
-	summaryRepo repository.SummaryRepository,
-	subtitleRepo model.SubtitleRepository,
-	promptTemplateRepo repository.PromptTemplateRepository,
+	repo repository.SummaryRepository,
+	subtitleRepo repository.SubtitleRepository,
+	promptRepo repository.PromptTemplateRepository,
 	storage storage.Storage,
 	openaiClient *openai.Client,
 	logger *zap.Logger,
-	promptTemplate string,
+	apiURL string,
+	statusSvc *StatusService,
+	httpClient *http.Client,
+	apiKey string,
+	model string,
 ) *SummaryService {
 	return &SummaryService{
-		summaryRepo:        summaryRepo,
-		subtitleRepo:       subtitleRepo,
-		promptTemplateRepo: promptTemplateRepo,
-		storage:            storage,
-		openaiClient:       openaiClient,
-		logger:             logger,
-		promptTemplate:     promptTemplate,
+		repo:         repo,
+		subtitleRepo: subtitleRepo,
+		promptRepo:   promptRepo,
+		storage:      storage,
+		openaiClient: openaiClient,
+		logger:       logger,
+		apiURL:       apiURL,
+		statusSvc:    statusSvc,
+		httpClient:   httpClient,
+		apiKey:       apiKey,
+		model:        model,
 	}
 }
 
-// GenerateSummary generates a new summary for a subtitle
-func (s *SummaryService) GenerateSummary(ctx context.Context, subtitleID int64, language string, promptTemplateID int64, subtitleContent string) (*model.Summary, error) {
-	// Get the latest revision number
-	revision, err := s.summaryRepo.GetLatestRevision(ctx, subtitleID, promptTemplateID)
-	if err != nil {
-		return nil, fmt.Errorf("failed to get latest revision: %w", err)
+// GenerateSummary creates a new summary from the provided text content.
+// It uses an AI model to generate a concise summary and stores it in the database.
+//
+// Parameters:
+//   - ctx: The context for the operation
+//   - subtitleID: The ID of the subtitle to summarize
+//   - text: The text content to summarize
+//
+// Returns:
+//   - *model.Summary: The generated summary
+//   - error: Any error that occurred during generation
+func (s *SummaryService) GenerateSummary(ctx context.Context, subtitleID int64, text string) (*model.Summary, error) {
+	// Create initial status
+	s.statusSvc.UpdateSummaryStatus(subtitleID, model.StatusTypeProcessing, 0, "")
+
+	// Prepare request to AI API
+	reqBody := map[string]interface{}{
+		"text":       text,
+		"max_length": 200,
 	}
-	revision++
+	jsonBody, err := json.Marshal(reqBody)
+	if err != nil {
+		s.statusSvc.UpdateSummaryStatus(subtitleID, model.StatusTypeError, 0, fmt.Sprintf("Failed to prepare request: %v", err))
+		return nil, fmt.Errorf("failed to prepare request: %w", err)
+	}
 
-	// Create storage path for the summary
-	storagePath := filepath.Join(
-		"summaries",
-		fmt.Sprintf("%d", subtitleID),
-		language,
-		fmt.Sprintf("%d", promptTemplateID),
-		fmt.Sprintf("summary_%d.txt", revision),
-	)
+	// Create HTTP request
+	req, err := http.NewRequestWithContext(ctx, "POST", s.apiURL, strings.NewReader(string(jsonBody)))
+	if err != nil {
+		s.statusSvc.UpdateSummaryStatus(subtitleID, model.StatusTypeError, 0, fmt.Sprintf("Failed to create request: %v", err))
+		return nil, fmt.Errorf("failed to create request: %w", err)
+	}
 
-	// Create summary record
+	// Set headers
+	req.Header.Set("Content-Type", "application/json")
+	req.Header.Set("Authorization", fmt.Sprintf("Bearer %s", s.apiKey))
+
+	// Update progress
+	s.statusSvc.UpdateSummaryStatus(subtitleID, model.StatusTypeProcessing, 30, "")
+
+	// Send request
+	resp, err := s.httpClient.Do(req)
+	if err != nil {
+		s.statusSvc.UpdateSummaryStatus(subtitleID, model.StatusTypeError, 0, fmt.Sprintf("Failed to send request: %v", err))
+		return nil, fmt.Errorf("failed to send request: %w", err)
+	}
+	defer resp.Body.Close()
+
+	// Update progress
+	s.statusSvc.UpdateSummaryStatus(subtitleID, model.StatusTypeProcessing, 60, "")
+
+	// Read response
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		s.statusSvc.UpdateSummaryStatus(subtitleID, model.StatusTypeError, 0, fmt.Sprintf("Failed to read response: %v", err))
+		return nil, fmt.Errorf("failed to read response: %w", err)
+	}
+
+	// Parse response
+	var result struct {
+		Summary string `json:"summary"`
+	}
+	if err := json.Unmarshal(body, &result); err != nil {
+		s.statusSvc.UpdateSummaryStatus(subtitleID, model.StatusTypeError, 0, fmt.Sprintf("Failed to parse response: %v", err))
+		return nil, fmt.Errorf("failed to parse response: %w", err)
+	}
+
+	// Update progress
+	s.statusSvc.UpdateSummaryStatus(subtitleID, model.StatusTypeProcessing, 90, "")
+
+	// Create summary
 	summary := &model.Summary{
 		SubtitleID:       subtitleID,
-		Language:         language,
-		PromptTemplateID: promptTemplateID,
-		RevisionNumber:   revision,
-		StoragePath:      storagePath,
-		Status:           "processing",
+		Language:         "en", // TODO: Get from parameters
+		PromptTemplateID: 1,    // TODO: Get from parameters
+		RevisionNumber:   1,    // TODO: Get from repository
+		StoragePath:      "",   // TODO: Save to storage and get path
+		TokenCount:       0,    // TODO: Calculate from result
+		ProcessingTime:   0,    // TODO: Calculate from start time
+		Status:           string(model.StatusTypeCompleted),
+		CreatedAt:        time.Now(),
+		UpdatedAt:        time.Now(),
 	}
 
-	// Save initial record
-	if err := s.summaryRepo.Create(ctx, summary); err != nil {
-		return nil, fmt.Errorf("failed to create summary record: %w", err)
+	// Save to repository
+	if err := s.repo.Create(ctx, summary); err != nil {
+		s.statusSvc.UpdateSummaryStatus(subtitleID, model.StatusTypeError, 0, fmt.Sprintf("Failed to save summary: %v", err))
+		return nil, fmt.Errorf("failed to save summary: %w", err)
 	}
 
-	// Create the prompt using the template
-	prompt := fmt.Sprintf(s.promptTemplate, subtitleContent)
-
-	// Call OpenAI API to generate the summary
-	resp, err := s.openaiClient.CreateChatCompletion(
-		ctx,
-		openai.ChatCompletionRequest{
-			Model: openai.GPT4,
-			Messages: []openai.ChatCompletionMessage{
-				{
-					Role:    openai.ChatMessageRoleUser,
-					Content: prompt,
-				},
-			},
-		},
-	)
-	if err != nil {
-		summary.Status = "failed"
-		summary.Error = err.Error()
-		if updateErr := s.summaryRepo.Update(ctx, summary); updateErr != nil {
-			s.logger.Error("failed to update summary status",
-				zap.Error(updateErr),
-				zap.Int64("summary_id", summary.ID))
-		}
-		return nil, fmt.Errorf("failed to generate summary: %w", err)
-	}
-
-	generatedContent := resp.Choices[0].Message.Content
-
-	// Save content to storage
-	if err := s.storage.Put(ctx, storagePath, []byte(generatedContent)); err != nil {
-		summary.Status = "failed"
-		summary.Error = err.Error()
-		if updateErr := s.summaryRepo.Update(ctx, summary); updateErr != nil {
-			s.logger.Error("failed to update summary status",
-				zap.Error(updateErr),
-				zap.Int64("summary_id", summary.ID))
-		}
-		return nil, fmt.Errorf("failed to save summary content: %w", err)
-	}
-
-	// Update summary record with success status
-	summary.Status = "completed"
-	summary.TokenCount = int32(len(generatedContent) / 4) // Rough estimate of token count
-	if err := s.summaryRepo.Update(ctx, summary); err != nil {
-		return nil, fmt.Errorf("failed to update summary record: %w", err)
-	}
+	// Update final status
+	s.statusSvc.UpdateSummaryStatus(subtitleID, model.StatusTypeCompleted, 100, "")
 
 	return summary, nil
 }
 
-// GetSummary retrieves a summary by ID
-func (s *SummaryService) GetSummary(ctx context.Context, id int64) (*model.Summary, error) {
-	return s.summaryRepo.Get(ctx, id)
+// GetSummary retrieves a summary by its ID.
+//
+// Parameters:
+//   - ctx: The context for the operation
+//   - summaryID: The ID of the summary to retrieve
+//
+// Returns:
+//   - *model.Summary: The retrieved summary
+//   - error: Any error that occurred during retrieval
+func (s *SummaryService) GetSummary(ctx context.Context, summaryID int64) (*model.Summary, error) {
+	return s.repo.Get(ctx, summaryID)
 }
 
-// GetSummaryBySubtitleAndTemplate retrieves a summary by subtitle and template
-func (s *SummaryService) GetSummaryBySubtitleAndTemplate(ctx context.Context, subtitleID int64, templateID int64) (*model.Summary, error) {
-	return s.summaryRepo.GetBySubtitleAndTemplate(ctx, subtitleID, templateID)
+// GetSummariesBySubtitleID retrieves all summaries for a specific subtitle.
+//
+// Parameters:
+//   - ctx: The context for the operation
+//   - subtitleID: The ID of the subtitle
+//
+// Returns:
+//   - []*model.Summary: The list of summaries for the subtitle
+//   - error: Any error that occurred during retrieval
+func (s *SummaryService) GetSummariesBySubtitleID(ctx context.Context, subtitleID int64) ([]*model.Summary, error) {
+	return s.repo.ListBySubtitle(ctx, subtitleID)
 }
 
-// ListSummariesBySubtitle retrieves all summaries for a subtitle
-func (s *SummaryService) ListSummariesBySubtitle(ctx context.Context, subtitleID int64) ([]*model.Summary, error) {
-	return s.summaryRepo.ListBySubtitle(ctx, subtitleID)
-}
-
-// CreateSummary creates a new summary
-func (s *SummaryService) CreateSummary(ctx context.Context, summary *model.Summary) error {
-	// Get the latest revision number
-	latestRevision, err := s.summaryRepo.GetLatestRevision(ctx, summary.SubtitleID, summary.PromptTemplateID)
-	if err != nil {
-		return fmt.Errorf("failed to get latest revision: %w", err)
-	}
-
-	// Set the new revision number
-	summary.RevisionNumber = latestRevision + 1
-	summary.Status = "pending"
-	summary.CreatedAt = time.Now()
-	summary.UpdatedAt = time.Now()
-
-	return s.summaryRepo.Create(ctx, summary)
-}
-
-// UpdateSummary updates an existing summary
-func (s *SummaryService) UpdateSummary(ctx context.Context, summary *model.Summary) error {
-	summary.UpdatedAt = time.Now()
-	return s.summaryRepo.Update(ctx, summary)
-}
-
-// DeleteSummary deletes a summary
-func (s *SummaryService) DeleteSummary(ctx context.Context, id int64) error {
-	return s.summaryRepo.Delete(ctx, id)
-}
-
-// RegenerateSummary повторно генерирует summary по его ID
-func (s *SummaryService) RegenerateSummary(ctx context.Context, summaryID int64) (*model.Summary, error) {
-	summary, err := s.GetSummary(ctx, summaryID)
-	if err != nil {
-		return nil, err
-	}
-	if summary == nil {
-		return nil, fmt.Errorf("summary not found")
-	}
-
-	subtitle, err := s.subtitleRepo.Get(ctx, summary.SubtitleID)
-	if err != nil {
-		return nil, fmt.Errorf("subtitle not found: %w", err)
-	}
-
-	// Получаем путь к файлу субтитров (например, srt)
-	storagePath := filepath.Join("subtitles", subtitle.VideoID, "subtitle.srt")
-	subtitleContent, err := s.storage.Get(ctx, storagePath)
-	if err != nil {
-		return nil, fmt.Errorf("failed to get subtitle content: %w", err)
-	}
-
-	// Генерируем summary с использованием полученного контента
-	return s.GenerateSummary(ctx, summary.SubtitleID, summary.Language, summary.PromptTemplateID, string(subtitleContent))
+// DeleteSummary removes a summary from the system.
+//
+// Parameters:
+//   - ctx: The context for the operation
+//   - summaryID: The ID of the summary to delete
+//
+// Returns:
+//   - error: Any error that occurred during deletion
+func (s *SummaryService) DeleteSummary(ctx context.Context, summaryID int64) error {
+	return s.repo.Delete(ctx, summaryID)
 }
 
 // GenerateSummaryByVideoID generates a summary for a video by its ID
@@ -215,7 +227,7 @@ func (s *SummaryService) GenerateSummaryByVideoID(ctx context.Context, videoID s
 		UpdatedAt:        time.Now(),
 	}
 
-	if err := s.summaryRepo.Create(ctx, summary); err != nil {
+	if err := s.repo.Create(ctx, summary); err != nil {
 		return nil, fmt.Errorf("failed to create summary: %w", err)
 	}
 
@@ -224,9 +236,110 @@ func (s *SummaryService) GenerateSummaryByVideoID(ctx context.Context, videoID s
 	summary.Status = "completed"
 	summary.StoragePath = filepath.Join(subtitle.VideoID, "summary.txt")
 
-	if err := s.summaryRepo.Update(ctx, summary); err != nil {
+	if err := s.repo.Update(ctx, summary); err != nil {
 		return nil, fmt.Errorf("failed to update summary: %w", err)
 	}
 
 	return summary, nil
+}
+
+// ListSummariesBySubtitle retrieves all summaries for a specific subtitle.
+//
+// Parameters:
+//   - ctx: The context for the operation
+//   - subtitleID: The ID of the subtitle
+//
+// Returns:
+//   - []*model.Summary: The list of summaries for the subtitle
+//   - error: Any error that occurred during retrieval
+func (s *SummaryService) ListSummariesBySubtitle(ctx context.Context, subtitleID int64) ([]*model.Summary, error) {
+	return s.repo.ListBySubtitle(ctx, subtitleID)
+}
+
+// RegenerateSummary regenerates a summary using the same parameters as the original.
+// It creates a new revision of the summary with updated content.
+//
+// Parameters:
+//   - ctx: The context for the operation
+//   - summaryID: The ID of the summary to regenerate
+//
+// Returns:
+//   - *model.Summary: The newly generated summary
+//   - error: Any error that occurred during regeneration
+func (s *SummaryService) RegenerateSummary(ctx context.Context, summaryID int64) (*model.Summary, error) {
+	// Get the original summary
+	originalSummary, err := s.repo.Get(ctx, summaryID)
+	if err != nil {
+		return nil, fmt.Errorf("failed to get original summary: %w", err)
+	}
+
+	// Get the latest revision number
+	latestRevision, err := s.repo.GetLatestRevision(ctx, originalSummary.SubtitleID, originalSummary.PromptTemplateID)
+	if err != nil {
+		return nil, fmt.Errorf("failed to get latest revision: %w", err)
+	}
+
+	// Create a new summary with incremented revision number
+	newSummary := &model.Summary{
+		SubtitleID:       originalSummary.SubtitleID,
+		Language:         originalSummary.Language,
+		PromptTemplateID: originalSummary.PromptTemplateID,
+		RevisionNumber:   latestRevision + 1,
+		Status:           "pending",
+		CreatedAt:        time.Now(),
+		UpdatedAt:        time.Now(),
+	}
+
+	// Save the new summary
+	if err := s.repo.Create(ctx, newSummary); err != nil {
+		return nil, fmt.Errorf("failed to create new summary: %w", err)
+	}
+
+	// Get the subtitle content
+	subtitle, err := s.subtitleRepo.GetByID(ctx, originalSummary.SubtitleID)
+	if err != nil {
+		return nil, fmt.Errorf("failed to get subtitle: %w", err)
+	}
+
+	// Generate new summary content
+	content, err := s.storage.Get(ctx, filepath.Join(subtitle.VideoID, "subtitle.txt"))
+	if err != nil {
+		return nil, fmt.Errorf("failed to get subtitle content: %w", err)
+	}
+
+	// Update status to processing
+	s.statusSvc.UpdateSummaryStatus(newSummary.SubtitleID, model.StatusTypeProcessing, 0, "")
+
+	// Generate new summary
+	summary, err := s.GenerateSummary(ctx, newSummary.SubtitleID, string(content))
+	if err != nil {
+		s.statusSvc.UpdateSummaryStatus(newSummary.SubtitleID, model.StatusTypeError, 0, err.Error())
+		return nil, fmt.Errorf("failed to generate new summary: %w", err)
+	}
+
+	return summary, nil
+}
+
+// CreateSummary creates a new summary record.
+//
+// Parameters:
+//   - ctx: The context for the operation
+//   - summary: The summary to create
+//
+// Returns:
+//   - error: Any error that occurred during creation
+func (s *SummaryService) CreateSummary(ctx context.Context, summary *model.Summary) error {
+	return s.repo.Create(ctx, summary)
+}
+
+// UpdateSummary updates an existing summary record.
+//
+// Parameters:
+//   - ctx: The context for the operation
+//   - summary: The summary to update
+//
+// Returns:
+//   - error: Any error that occurred during update
+func (s *SummaryService) UpdateSummary(ctx context.Context, summary *model.Summary) error {
+	return s.repo.Update(ctx, summary)
 }

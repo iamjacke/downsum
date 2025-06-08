@@ -1,3 +1,4 @@
+// Package service provides business logic implementation for the application.
 package service
 
 import (
@@ -12,18 +13,28 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/Jacke/downsub/internal/model"
-	"github.com/Jacke/downsub/internal/storage"
+	"github.com/Jacke/downsum/internal/model"
+	"github.com/Jacke/downsum/internal/storage"
 	"go.uber.org/zap"
 )
 
-// MetadataService handles all metadata-related operations
+// MetadataService handles all metadata-related operations for subtitles.
+// It provides methods to fetch, store, and manage metadata for YouTube videos,
+// including information about the video, its subtitles, and associated files.
 type MetadataService struct {
 	Logger  *zap.Logger
 	Storage storage.Storage
 }
 
-// NewMetadataService creates a new instance of MetadataService
+// NewMetadataService creates a new instance of MetadataService.
+// It requires a logger for logging operations and a storage service for file operations.
+//
+// Parameters:
+//   - logger: The logger instance for logging operations
+//   - storage: The storage service for file operations
+//
+// Returns:
+//   - *MetadataService: A new MetadataService instance
 func NewMetadataService(logger *zap.Logger, storage storage.Storage) *MetadataService {
 	return &MetadataService{
 		Logger:  logger,
@@ -31,7 +42,20 @@ func NewMetadataService(logger *zap.Logger, storage storage.Storage) *MetadataSe
 	}
 }
 
-// FetchAndSaveMetadata retrieves and saves metadata for a video
+// FetchAndSaveMetadata retrieves and saves metadata for a video.
+// It first checks if metadata already exists and returns it if found (unless force is true).
+// If metadata needs to be fetched, it tries multiple sources in order:
+// 1. noembed.com API
+// 2. yt-dlp tool
+//
+// Parameters:
+//   - ctx: The context for the operation
+//   - videoID: The YouTube video ID
+//   - force: Whether to force a refresh of the metadata
+//
+// Returns:
+//   - model.SubtitleInfo: The video metadata
+//   - error: Any error that occurred during the operation
 func (s *MetadataService) FetchAndSaveMetadata(ctx context.Context, videoID string, force bool) (model.SubtitleInfo, error) {
 	targetDir := videoID
 	metadataPath := filepath.Join(targetDir, "metadata.json")
@@ -97,7 +121,15 @@ func (s *MetadataService) FetchAndSaveMetadata(ctx context.Context, videoID stri
 	return meta, nil
 }
 
-// fetchMetadataNoEmbed gets metadata through noembed
+// fetchMetadataNoEmbed retrieves video metadata using the noembed.com API.
+// This is the primary method for getting video information.
+//
+// Parameters:
+//   - videoID: The YouTube video ID
+//
+// Returns:
+//   - model.SubtitleInfo: The video metadata
+//   - error: Any error that occurred during the operation
 func (s *MetadataService) fetchMetadataNoEmbed(videoID string) (model.SubtitleInfo, error) {
 	url := fmt.Sprintf("https://www.youtube.com/watch?v=%s", videoID)
 	apiURL := fmt.Sprintf("https://noembed.com/embed?url=%s", url)
@@ -142,7 +174,15 @@ func (s *MetadataService) fetchMetadataNoEmbed(videoID string) (model.SubtitleIn
 	return meta, nil
 }
 
-// fetchMetadataYTDLP gets metadata through yt-dlp
+// fetchMetadataYTDLP retrieves video metadata using the yt-dlp tool.
+// This is used as a fallback when noembed.com is unavailable.
+//
+// Parameters:
+//   - videoID: The YouTube video ID
+//
+// Returns:
+//   - model.SubtitleInfo: The video metadata
+//   - error: Any error that occurred during the operation
 func (s *MetadataService) fetchMetadataYTDLP(videoID string) (model.SubtitleInfo, error) {
 	url := fmt.Sprintf("https://www.youtube.com/watch?v=%s", videoID)
 
@@ -180,7 +220,14 @@ func (s *MetadataService) fetchMetadataYTDLP(videoID string) (model.SubtitleInfo
 	return subtitleInfo, nil
 }
 
-// cleanJSONBody removes BOM and other potential issues from JSON data
+// cleanJSONBody removes BOM and other potential issues from JSON data.
+// This is a helper function used internally to clean JSON data before parsing.
+//
+// Parameters:
+//   - data: The JSON data to clean
+//
+// Returns:
+//   - []byte: The cleaned JSON data
 func cleanJSONBody(data []byte) []byte {
 	return bytes.TrimPrefix(data, []byte("\xef\xbb\xbf"))
 }

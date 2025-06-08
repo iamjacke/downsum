@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/Jacke/downsub/internal/service"
+	"github.com/Jacke/downsum/internal/service"
 	"github.com/go-chi/chi/v5"
 	"go.uber.org/zap"
 )
@@ -48,7 +48,7 @@ func (h *AdminHandler) AdminPage(w http.ResponseWriter, r *http.Request) {
 <!DOCTYPE html>
 <html>
 <head>
-    <title>DownSub Admin Panel</title>
+    <title>DownSum Admin Panel</title>
     <style>
         body { font-family: Arial, sans-serif; margin: 20px; }
         .container { max-width: 800px; margin: 0 auto; }
@@ -62,7 +62,7 @@ func (h *AdminHandler) AdminPage(w http.ResponseWriter, r *http.Request) {
 </head>
 <body>
     <div class="container">
-        <h1>DownSub Admin Panel</h1>
+        <h1>DownSum Admin Panel</h1>
         <div class="form-group">
             <input type="text" id="videoID" placeholder="Enter Video ID" required>
             <button onclick="downloadSubtitles()">Download Subtitles</button>

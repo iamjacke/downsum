@@ -1,16 +1,18 @@
+// Package service provides business logic implementation for the application.
 package service
 
 import (
 	"context"
 	"fmt"
 
-	"github.com/Jacke/downsub/internal/config"
-	"github.com/Jacke/downsub/internal/model"
-	"github.com/Jacke/downsub/internal/repository"
+	"github.com/Jacke/downsum/internal/config"
+	"github.com/Jacke/downsum/internal/model"
+	"github.com/Jacke/downsum/internal/repository"
 	"github.com/jmoiron/sqlx"
 )
 
-// SubtitleService handles subtitle-related business logic
+// SubtitleService handles subtitle-related business logic.
+// It manages operations for retrieving, creating, updating, and deleting subtitles.
 type SubtitleService struct {
 	subtitleRepo repository.SubtitleRepository
 	youtubeSvc   *YouTubeService
@@ -18,7 +20,8 @@ type SubtitleService struct {
 	db           *sqlx.DB
 }
 
-// NewSubtitleService creates a new SubtitleService instance
+// NewSubtitleService creates a new instance of SubtitleService.
+// It requires a subtitle repository, YouTube service, configuration, and database connection.
 func NewSubtitleService(
 	subtitleRepo repository.SubtitleRepository,
 	youtubeSvc *YouTubeService,
@@ -33,32 +36,55 @@ func NewSubtitleService(
 	}
 }
 
-// GetSubtitles retrieves all subtitles
+// GetSubtitles retrieves all subtitles from the system.
+//
+// Parameters:
+//   - ctx: The context for the operation
+//
+// Returns:
+//   - []*model.Subtitle: List of all subtitles
+//   - error: Any error that occurred during the operation
 func (s *SubtitleService) GetSubtitles(ctx context.Context) ([]*model.Subtitle, error) {
 	return s.subtitleRepo.GetSubtitles(ctx)
 }
 
-// GetSubtitle retrieves a subtitle by video ID
+// GetSubtitle retrieves a subtitle by its video ID.
+//
+// Parameters:
+//   - ctx: The context for the operation
+//   - videoID: The YouTube video ID
+//
+// Returns:
+//   - *model.Subtitle: The found subtitle
+//   - error: Any error that occurred during the operation
 func (s *SubtitleService) GetSubtitle(ctx context.Context, videoID string) (*model.Subtitle, error) {
 	return s.subtitleRepo.GetSubtitle(ctx, videoID)
 }
 
-// GetSubtitleByID retrieves a subtitle by its ID
+// GetSubtitleByID retrieves a subtitle by its internal ID.
+// Note: This method is currently not implemented.
+//
+// Parameters:
+//   - ctx: The context for the operation
+//   - id: The internal subtitle ID
+//
+// Returns:
+//   - *model.Subtitle: The found subtitle
+//   - error: Any error that occurred during the operation
 func (s *SubtitleService) GetSubtitleByID(ctx context.Context, id string) (*model.Subtitle, error) {
-	// Since we don't have a direct Get method, we'll return an error
 	return nil, fmt.Errorf("method not implemented")
 }
 
-// CreateSubtitle creates a new subtitle
+// CreateSubtitle creates a new subtitle entry.
+//
+// Parameters:
+//   - ctx: The context for the operation
+//   - subtitle: The subtitle object to create
+//
+// Returns:
+//   - error: Any error that occurred during the operation
 func (s *SubtitleService) CreateSubtitle(ctx context.Context, subtitle *model.Subtitle) error {
-	// Check if subtitle already exists
-	existing, err := s.subtitleRepo.GetSubtitle(ctx, subtitle.VideoID)
-	if err == nil && existing != nil {
-		return fmt.Errorf("subtitle already exists")
-	}
-
-	// Save metadata
-	return s.subtitleRepo.SaveSubtitleMetadata(ctx, &model.SubtitleMetadata{
+	metadata := &model.SubtitleMetadata{
 		VideoID:   subtitle.VideoID,
 		Title:     subtitle.Title,
 		Author:    subtitle.Author,
@@ -68,19 +94,20 @@ func (s *SubtitleService) CreateSubtitle(ctx context.Context, subtitle *model.Su
 		CreatedAt: subtitle.CreatedAt,
 		Status:    subtitle.Status,
 		Files:     subtitle.Files,
-	})
+	}
+	return s.subtitleRepo.SaveSubtitleMetadata(ctx, metadata)
 }
 
-// UpdateSubtitle updates an existing subtitle
+// UpdateSubtitle updates an existing subtitle entry.
+//
+// Parameters:
+//   - ctx: The context for the operation
+//   - subtitle: The updated subtitle object
+//
+// Returns:
+//   - error: Any error that occurred during the operation
 func (s *SubtitleService) UpdateSubtitle(ctx context.Context, subtitle *model.Subtitle) error {
-	// Check if subtitle exists
-	existing, err := s.subtitleRepo.GetSubtitle(ctx, subtitle.VideoID)
-	if err != nil || existing == nil {
-		return fmt.Errorf("subtitle not found")
-	}
-
-	// Save metadata
-	return s.subtitleRepo.SaveSubtitleMetadata(ctx, &model.SubtitleMetadata{
+	metadata := &model.SubtitleMetadata{
 		VideoID:   subtitle.VideoID,
 		Title:     subtitle.Title,
 		Author:    subtitle.Author,
@@ -90,32 +117,61 @@ func (s *SubtitleService) UpdateSubtitle(ctx context.Context, subtitle *model.Su
 		CreatedAt: subtitle.CreatedAt,
 		Status:    subtitle.Status,
 		Files:     subtitle.Files,
-	})
+	}
+	return s.subtitleRepo.SaveSubtitleMetadata(ctx, metadata)
 }
 
-// DeleteSubtitle deletes a subtitle by video ID
+// DeleteSubtitle removes a subtitle by its video ID.
+//
+// Parameters:
+//   - ctx: The context for the operation
+//   - videoID: The YouTube video ID
+//
+// Returns:
+//   - error: Any error that occurred during the operation
 func (s *SubtitleService) DeleteSubtitle(ctx context.Context, videoID string) error {
 	return s.subtitleRepo.DeleteSubtitle(ctx, videoID)
 }
 
-// HasSubtitles checks if a subtitle exists for a video
+// HasSubtitles checks if subtitles exist for a given video ID.
+//
+// Parameters:
+//   - ctx: The context for the operation
+//   - videoID: The YouTube video ID
+//
+// Returns:
+//   - bool: True if subtitles exist, false otherwise
 func (s *SubtitleService) HasSubtitles(ctx context.Context, videoID string) bool {
-	subtitle, err := s.subtitleRepo.GetSubtitle(ctx, videoID)
+	subtitle, err := s.GetSubtitle(ctx, videoID)
 	return err == nil && subtitle != nil
 }
 
-// GetSubtitleWithSummaries retrieves a subtitle with its summaries
+// GetSubtitleWithSummaries retrieves a subtitle along with its associated summaries.
+//
+// Parameters:
+//   - ctx: The context for the operation
+//   - id: The internal subtitle ID
+//
+// Returns:
+//   - *model.Subtitle: The found subtitle
+//   - []*model.Summary: List of associated summaries
+//   - error: Any error that occurred during the operation
 func (s *SubtitleService) GetSubtitleWithSummaries(ctx context.Context, id int64) (*model.Subtitle, []*model.Summary, error) {
-	// Since we don't have a direct Get method, we'll return an error
 	return nil, nil, fmt.Errorf("method not implemented")
 }
 
-// GetDB returns the database connection
+// GetDB returns the database connection.
+//
+// Returns:
+//   - *sqlx.DB: The database connection
 func (s *SubtitleService) GetDB() *sqlx.DB {
 	return s.db
 }
 
-// GetConfig returns the configuration
+// GetConfig returns the service configuration.
+//
+// Returns:
+//   - *config.Config: The service configuration
 func (s *SubtitleService) GetConfig() *config.Config {
 	return s.cfg
 }

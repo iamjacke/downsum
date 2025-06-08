@@ -8,7 +8,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/Jacke/downsub/internal/model"
+	"github.com/Jacke/downsum/internal/model"
 	"github.com/stretchr/testify/require"
 	"go.uber.org/zap"
 )

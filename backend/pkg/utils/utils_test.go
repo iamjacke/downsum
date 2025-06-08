@@ -3,7 +3,7 @@ package utils
 import (
 	"testing"
 
-	"github.com/Jacke/downsub/svc"
+	"github.com/Jacke/downsum/svc"
 	"github.com/stretchr/testify/require"
 )
 

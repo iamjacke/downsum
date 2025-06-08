@@ -3,8 +3,8 @@ package service
 import (
 	"context"
 
-	"github.com/Jacke/downsub/internal/config"
-	"github.com/Jacke/downsub/internal/model"
+	"github.com/Jacke/downsum/internal/config"
+	"github.com/Jacke/downsum/internal/model"
 	"github.com/jmoiron/sqlx"
 )
 

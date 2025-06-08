@@ -1,5 +1,5 @@
 app:
-  name: "downsub"
+  name: "downsum"
 
 # Server settings
 server:
@@ -26,7 +26,7 @@ storage:
 google_oauth2:
   client_id: 559497539587-h0r3sr7hnfrhsoticg57g4dc91igk5kr.apps.googleusercontent.com
   client_secret: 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
-  redirect_url: https://downsub-production.up.railway.app/auth/callback
+  redirect_url: https://downsum-production.up.railway.app/auth/callback
 
 # Auth settings
 auth:
@@ -36,8 +36,8 @@ auth:
 # CORS settings
 cors:
   allowed_origins:
-    - https://downsub-production.up.railway.app
-    - https://downsub-frontend.up.railway.app
+    - https://downsum-production.up.railway.app
+    - https://downsum-frontend.up.railway.app
 
 # Debug mode
 debug: false 

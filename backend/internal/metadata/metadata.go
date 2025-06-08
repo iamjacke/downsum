@@ -13,9 +13,9 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/Jacke/downsub/internal/model"
-	"github.com/Jacke/downsub/internal/storage"
-	"github.com/Jacke/downsub/pkg/utils"
+	"github.com/Jacke/downsum/internal/model"
+	"github.com/Jacke/downsum/internal/storage"
+	"github.com/Jacke/downsum/pkg/utils"
 )
 
 type MetadataService struct {

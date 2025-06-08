@@ -7,9 +7,9 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/Jacke/downsub/config"
-	"github.com/Jacke/downsub/internal/prompts"
-	"github.com/Jacke/downsub/internal/service"
+	"github.com/Jacke/downsum/config"
+	"github.com/Jacke/downsum/internal/prompts"
+	"github.com/Jacke/downsum/internal/service"
 	"github.com/pkoukk/tiktoken-go"
 	"github.com/sashabaranov/go-openai"
 	"go.uber.org/zap"

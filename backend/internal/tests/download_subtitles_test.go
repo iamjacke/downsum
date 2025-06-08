@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Jacke/downsub/pkg/utils"
+	"github.com/Jacke/downsum/pkg/utils"
 	"github.com/stretchr/testify/assert"
 )
 
