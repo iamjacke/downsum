@@ -11,19 +11,28 @@ import (
 type Querier interface {
 	CreatePromptTemplate(ctx context.Context, arg CreatePromptTemplateParams) error
 	CreateSummary(ctx context.Context, arg CreateSummaryParams) error
+	CreateUser(ctx context.Context, arg CreateUserParams) (User, error)
+	CreateUserSettings(ctx context.Context, arg CreateUserSettingsParams) error
 	DeletePromptTemplate(ctx context.Context, id int64) error
 	DeleteSummary(ctx context.Context, id int64) error
+	DeleteUser(ctx context.Context, id int64) error
 	GetLatestRevision(ctx context.Context, arg GetLatestRevisionParams) (int64, error)
 	GetPromptTemplate(ctx context.Context, id int64) (PromptTemplate, error)
 	GetSubtitle(ctx context.Context, videoID string) (Subtitle, error)
 	GetSummary(ctx context.Context, id int64) (Summary, error)
 	GetSummaryBySubtitleAndTemplate(ctx context.Context, arg GetSummaryBySubtitleAndTemplateParams) (Summary, error)
+	GetUserByEmail(ctx context.Context, email string) (User, error)
+	GetUserByGoogleID(ctx context.Context, googleID string) (User, error)
+	GetUserByID(ctx context.Context, id int64) (User, error)
+	GetUserSettings(ctx context.Context, userID int64) (UserSetting, error)
 	InsertSubtitle(ctx context.Context, arg InsertSubtitleParams) error
 	ListPromptTemplates(ctx context.Context) ([]PromptTemplate, error)
 	ListSubtitles(ctx context.Context) ([]Subtitle, error)
 	ListSummariesBySubtitle(ctx context.Context, subtitleID int64) ([]Summary, error)
 	UpdatePromptTemplate(ctx context.Context, arg UpdatePromptTemplateParams) error
 	UpdateSummary(ctx context.Context, arg UpdateSummaryParams) error
+	UpdateUser(ctx context.Context, arg UpdateUserParams) error
+	UpdateUserSettings(ctx context.Context, arg UpdateUserSettingsParams) error
 }
 
 var _ Querier = (*Queries)(nil)

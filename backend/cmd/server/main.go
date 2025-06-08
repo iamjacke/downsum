@@ -112,6 +112,14 @@ func main() {
 	pool := worker.NewPool(logger, 5)
 	go pool.Start()
 
+	// Initialize user service
+	userRepo := repository.NewUserRepository(db)
+	userService := service.NewUserService(logger, userRepo)
+
+	// Initialize user settings service
+	userSettingsRepo := repository.NewUserSettingsRepository(db)
+	userSettingsService := service.NewUserSettingsService(logger, userSettingsRepo)
+
 	// Initialize handlers
 	subtitleHandler := handler.NewSubtitleHandler(subtitleRepo, statusSvc, subtitleSvc, contentSvc, cfg, logger, pool)
 	summaryHandler := handler.NewSummaryHandler(summarySvc, logger)
@@ -119,13 +127,13 @@ func main() {
 	adminHandler := handler.NewAdminHandler(subtitleSvc, summarySvc, statusSvc, logger)
 	listHandler := handler.NewListHandler(subtitleRepo, statusSvc, cfg, logger)
 	authConfig := middleware.NewAuthConfig(
-		cfg.Auth.GoogleClientID,
-		cfg.Auth.GoogleClientSecret,
-		cfg.Auth.RedirectURL,
+		cfg.GoogleOAuth2.ClientID,
+		cfg.GoogleOAuth2.ClientSecret,
+		cfg.GoogleOAuth2.RedirectURL,
 		logger,
-		nil, // TODO: Add user service
+		userService,
 	)
-	authHandler := handler.NewAuthHandler(authConfig, logger)
+	authHandler := handler.NewAuthHandler(authConfig, logger, userSettingsService)
 
 	// Initialize router
 	r := chi.NewRouter()

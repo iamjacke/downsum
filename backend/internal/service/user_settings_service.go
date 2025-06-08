@@ -21,14 +21,17 @@ func NewUserSettingsService(logger *zap.Logger, repo model.UserSettingsRepositor
 	}
 }
 
+// GetSettings gets user settings
 func (s *UserSettingsService) GetSettings(ctx context.Context, userID int64) (*model.UserSettings, error) {
 	return s.repo.GetByUserID(ctx, userID)
 }
 
+// UpdateSettings updates user settings
 func (s *UserSettingsService) UpdateSettings(ctx context.Context, settings *model.UserSettings) error {
 	return s.repo.Update(ctx, settings)
 }
 
+// DeleteSettings deletes user settings
 func (s *UserSettingsService) DeleteSettings(ctx context.Context, userID int64) error {
 	return s.repo.Delete(ctx, userID)
 }

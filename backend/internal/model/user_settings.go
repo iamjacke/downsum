@@ -7,7 +7,7 @@ import (
 
 // UserSettings represents user preferences
 type UserSettings struct {
-	ID                      int64     `json:"id"`
+	ID                      int64     `json:"-"`
 	UserID                  int64     `json:"user_id"`
 	Language                string    `json:"language"`
 	DefaultPromptTemplateID int64     `json:"default_prompt_template_id"`

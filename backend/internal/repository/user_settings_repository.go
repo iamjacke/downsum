@@ -1,7 +1,7 @@
 package repository
 
 import (
-	"time"
+	"context"
 
 	"github.com/Jacke/downsub/internal/model"
 	"github.com/jmoiron/sqlx"
@@ -18,17 +18,14 @@ func NewUserSettingsRepository(db *sqlx.DB) *UserSettingsRepository {
 }
 
 // Create creates new user settings
-func (r *UserSettingsRepository) Create(settings *model.UserSettings) error {
+func (r *UserSettingsRepository) Create(ctx context.Context, settings *model.UserSettings) error {
 	query := `
-		INSERT INTO user_settings (user_id, language, default_prompt_template_id, created_at, updated_at)
-		VALUES (?, ?, ?, ?, ?)
+		INSERT INTO user_settings (user_id, language, created_at, updated_at)
+		VALUES (?, ?, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
 	`
-	result, err := r.db.Exec(query,
+	result, err := r.db.ExecContext(ctx, query,
 		settings.UserID,
 		settings.Language,
-		settings.DefaultPromptTemplateID,
-		time.Now(),
-		time.Now(),
 	)
 	if err != nil {
 		return err
@@ -44,9 +41,9 @@ func (r *UserSettingsRepository) Create(settings *model.UserSettings) error {
 }
 
 // GetByUserID gets user settings by user ID
-func (r *UserSettingsRepository) GetByUserID(userID int64) (*model.UserSettings, error) {
+func (r *UserSettingsRepository) GetByUserID(ctx context.Context, userID int64) (*model.UserSettings, error) {
 	var settings model.UserSettings
-	err := r.db.Get(&settings, "SELECT * FROM user_settings WHERE user_id = ?", userID)
+	err := r.db.GetContext(ctx, &settings, "SELECT * FROM user_settings WHERE user_id = ?", userID)
 	if err != nil {
 		return nil, err
 	}
@@ -54,23 +51,21 @@ func (r *UserSettingsRepository) GetByUserID(userID int64) (*model.UserSettings,
 }
 
 // Update updates user settings
-func (r *UserSettingsRepository) Update(settings *model.UserSettings) error {
+func (r *UserSettingsRepository) Update(ctx context.Context, settings *model.UserSettings) error {
 	query := `
 		UPDATE user_settings
-		SET language = ?, default_prompt_template_id = ?, updated_at = ?
+		SET language = ?, updated_at = CURRENT_TIMESTAMP
 		WHERE user_id = ?
 	`
-	_, err := r.db.Exec(query,
+	_, err := r.db.ExecContext(ctx, query,
 		settings.Language,
-		settings.DefaultPromptTemplateID,
-		time.Now(),
 		settings.UserID,
 	)
 	return err
 }
 
 // Delete deletes user settings
-func (r *UserSettingsRepository) Delete(userID int64) error {
-	_, err := r.db.Exec("DELETE FROM user_settings WHERE user_id = ?", userID)
+func (r *UserSettingsRepository) Delete(ctx context.Context, userID int64) error {
+	_, err := r.db.ExecContext(ctx, "DELETE FROM user_settings WHERE user_id = ?", userID)
 	return err
 }
