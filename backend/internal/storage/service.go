@@ -1,3 +1,4 @@
+// Package storage provides file storage functionality for the application.
 package storage
 
 import (
@@ -9,12 +10,14 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Jacke/downsub/config"
-	"github.com/Jacke/downsub/internal/errors"
+	"github.com/Jacke/downsum/config"
+	"github.com/Jacke/downsum/internal/errors"
 	"go.uber.org/zap"
 )
 
-// Storage defines the interface for storage operations
+// Storage defines the interface for storage operations.
+// It provides methods for basic file operations like reading, writing, and deleting files,
+// as well as checking file existence and listing directory contents.
 type Storage interface {
 	// GetFile returns the content of a file
 	GetFile(ctx context.Context, path string) ([]byte, error)
@@ -36,18 +39,28 @@ type Storage interface {
 	Exists(ctx context.Context, path string) (bool, error)
 }
 
-// StorageService handles file storage operations
+// StorageService handles file storage operations for the application.
+// It provides functionality for managing files in both local storage and S3,
+// including caching mechanisms for improved performance.
 type StorageService struct {
-	logger    *zap.Logger
-	basePath  string
-	cache     *sync.Map
-	cacheTTL  time.Duration
-	maxSizeMB int
-	capacity  int
-	bucket    string
+	logger    *zap.Logger   // Logger for operation logging
+	basePath  string        // Base path for local storage
+	cache     *sync.Map     // Thread-safe cache for file contents
+	cacheTTL  time.Duration // Time-to-live for cached items
+	maxSizeMB int           // Maximum size of cached items in megabytes
+	capacity  int           // Maximum number of items in cache
+	bucket    string        // S3 bucket name for cloud storage
 }
 
-// NewStorageService creates a new storage service
+// NewStorageService creates a new instance of StorageService.
+// It initializes the storage service with the specified configuration and creates
+// necessary directories for file storage.
+//
+// Parameters:
+//   - logger: The logger instance for logging operations
+//
+// Returns:
+//   - *StorageService: A new StorageService instance
 func NewStorageService(logger *zap.Logger) *StorageService {
 	// Get the absolute path to the backend directory
 	backendDir, err := os.Getwd()
@@ -85,7 +98,17 @@ func NewStorageService(logger *zap.Logger) *StorageService {
 	}
 }
 
-// GetFile returns the content of a file
+// GetFile returns the content of a file.
+// It first checks the cache for the file content, and if not found,
+// reads the file from storage and caches the result.
+//
+// Parameters:
+//   - ctx: The context for the operation
+//   - path: The path to the file
+//
+// Returns:
+//   - []byte: The file content
+//   - error: Any error that occurred during the operation
 func (s *StorageService) GetFile(ctx context.Context, path string) ([]byte, error) {
 	// Check cache first
 	cacheKey := fmt.Sprintf("file:%s", path)
@@ -124,7 +147,16 @@ func (s *StorageService) GetFile(ctx context.Context, path string) ([]byte, erro
 	return data, nil
 }
 
-// SaveFile saves content to a file
+// SaveFile saves content to a file.
+// It creates any necessary directories and caches the content for future reads.
+//
+// Parameters:
+//   - ctx: The context for the operation
+//   - path: The path where to save the file
+//   - content: The content to save
+//
+// Returns:
+//   - error: Any error that occurred during the operation
 func (s *StorageService) SaveFile(ctx context.Context, path string, content []byte) error {
 	fullPath := filepath.Join(s.basePath, path)
 	if err := os.MkdirAll(filepath.Dir(fullPath), 0755); err != nil {
@@ -141,7 +173,15 @@ func (s *StorageService) SaveFile(ctx context.Context, path string, content []by
 	return nil
 }
 
-// DeleteFile deletes a file
+// DeleteFile deletes a file from storage.
+// It also removes the file from the cache if it exists there.
+//
+// Parameters:
+//   - ctx: The context for the operation
+//   - path: The path of the file to delete
+//
+// Returns:
+//   - error: Any error that occurred during the operation
 func (s *StorageService) DeleteFile(ctx context.Context, path string) error {
 	fullPath := filepath.Join(s.basePath, path)
 	if err := os.Remove(fullPath); err != nil && !os.IsNotExist(err) {
@@ -155,7 +195,16 @@ func (s *StorageService) DeleteFile(ctx context.Context, path string) error {
 	return nil
 }
 
-// ListFiles lists files in a directory
+// ListFiles lists all files in a directory.
+// It recursively traverses the directory and returns relative paths of all files.
+//
+// Parameters:
+//   - ctx: The context for the operation
+//   - path: The directory path to list
+//
+// Returns:
+//   - []string: List of file paths
+//   - error: Any error that occurred during the operation
 func (s *StorageService) ListFiles(ctx context.Context, path string) ([]string, error) {
 	fullPath := filepath.Join(s.basePath, path)
 	var files []string
@@ -177,20 +226,28 @@ func (s *StorageService) ListFiles(ctx context.Context, path string) ([]string, 
 	return files, err
 }
 
-// FileExists checks if a file exists
+// FileExists checks if a file exists in storage.
+//
+// Parameters:
+//   - ctx: The context for the operation
+//   - path: The path to check
+//
+// Returns:
+//   - bool: True if the file exists, false otherwise
+//   - error: Any error that occurred during the operation
 func (s *StorageService) FileExists(ctx context.Context, path string) (bool, error) {
 	fullPath := filepath.Join(s.basePath, path)
-	s.logger.Info("Checking if file exists",
-		zap.String("relative_path", path),
-		zap.String("full_path", fullPath),
-		zap.String("base_path", s.basePath),
-	)
+	//s.logger.Info("Checking if file exists",
+	//	zap.String("relative_path", path),
+	//	zap.String("full_path", fullPath),
+	//	zap.String("base_path", s.basePath),
+	//)
 
 	_, err := os.Stat(fullPath)
 	if err == nil {
-		s.logger.Info("File exists",
-			zap.String("path", fullPath),
-		)
+		//s.logger.Info("File exists",
+		//	zap.String("path", fullPath),
+		//)
 		return true, nil
 	}
 	if os.IsNotExist(err) {
@@ -206,65 +263,109 @@ func (s *StorageService) FileExists(ctx context.Context, path string) (bool, err
 	return false, err
 }
 
-// SaveSubtitle saves a subtitle file
+// SaveSubtitle saves a subtitle file in the specified format.
+//
+// Parameters:
+//   - videoID: The YouTube video ID
+//   - format: The subtitle format (e.g., "srt", "txt")
+//   - content: The subtitle content
+//
+// Returns:
+//   - error: Any error that occurred during the operation
 func (s *StorageService) SaveSubtitle(videoID, format string, content []byte) error {
 	path := filepath.Join(videoID, fmt.Sprintf("subtitle.%s", format))
 	return s.SaveFile(context.Background(), path, content)
 }
 
-// SaveMetadata saves metadata for a video
+// SaveMetadata saves metadata for a video.
+//
+// Parameters:
+//   - videoID: The YouTube video ID
+//   - metadata: The metadata content
+//
+// Returns:
+//   - error: Any error that occurred during the operation
 func (s *StorageService) SaveMetadata(videoID string, metadata []byte) error {
 	path := filepath.Join(videoID, "metadata.json")
 	return s.SaveFile(context.Background(), path, metadata)
 }
 
-// DeleteFromS3 deletes files from S3 storage
+// DeleteFromS3 deletes files from S3 storage.
+// Note: This is a placeholder for future S3 implementation.
+//
+// Parameters:
+//   - videoID: The YouTube video ID
+//
+// Returns:
+//   - error: Any error that occurred during the operation
 func (s *StorageService) DeleteFromS3(videoID string) error {
 	// TODO: Implement S3 deletion
 	return nil
 }
 
-// StoragePath returns the base storage path
+// StoragePath returns the base storage path.
+//
+// Returns:
+//   - string: The base path for storage
 func (s *StorageService) StoragePath() string {
 	return s.basePath
 }
 
-// UploadToS3 uploads a directory to S3 (stubbed, needs s3Client)
+// UploadToS3 uploads a directory to S3.
+// Note: This is a placeholder for future S3 implementation.
+//
+// Parameters:
+//   - videoID: The YouTube video ID
+//
+// Returns:
+//   - error: Any error that occurred during the operation
 func (s *StorageService) UploadToS3(videoID string) error {
-	// start := time.Now()
-	// localDir := filepath.Join(s.basePath, videoID)
-	// err := UploadDirectoryToS3(s.s3Client, s.bucket, localDir, videoID)
-	// return err
 	return nil // S3 upload not implemented in this stub
 }
 
-// Get is an alias for GetFile
+// Get is an alias for GetFile.
 func (s *StorageService) Get(ctx context.Context, path string) ([]byte, error) {
 	return s.GetFile(ctx, path)
 }
 
-// Put is an alias for SaveFile
+// Put is an alias for SaveFile.
 func (s *StorageService) Put(ctx context.Context, path string, content []byte) error {
 	return s.SaveFile(ctx, path, content)
 }
 
-// Delete is an alias for DeleteFile
+// Delete is an alias for DeleteFile.
 func (s *StorageService) Delete(ctx context.Context, path string) error {
 	return s.DeleteFile(ctx, path)
 }
 
-// Exists is an alias for FileExists
+// Exists is an alias for FileExists.
 func (s *StorageService) Exists(ctx context.Context, path string) (bool, error) {
 	return s.FileExists(ctx, path)
 }
 
-// GetReader returns a reader for the data at the specified path
+// GetReader returns a reader for the data at the specified path.
+//
+// Parameters:
+//   - ctx: The context for the operation
+//   - path: The path to read from
+//
+// Returns:
+//   - io.ReadCloser: A reader for the file content
+//   - error: Any error that occurred during the operation
 func (s *StorageService) GetReader(ctx context.Context, path string) (io.ReadCloser, error) {
 	fullPath := filepath.Join(s.basePath, path)
 	return os.Open(fullPath)
 }
 
-// List lists all files under the specified prefix
+// List lists all files under the specified prefix.
+//
+// Parameters:
+//   - ctx: The context for the operation
+//   - prefix: The directory prefix to list
+//
+// Returns:
+//   - []string: List of file paths
+//   - error: Any error that occurred during the operation
 func (s *StorageService) List(ctx context.Context, prefix string) ([]string, error) {
 	fullPath := filepath.Join(s.basePath, prefix)
 	var files []string

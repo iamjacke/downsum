@@ -7,7 +7,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Jacke/downsub/internal/metrics"
+	"github.com/Jacke/downsum/internal/metrics"
 	"go.uber.org/zap"
 )
 

@@ -10,26 +10,25 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/Jacke/downsub/internal/config"
-	db2 "github.com/Jacke/downsub/internal/db"
-	"github.com/Jacke/downsub/internal/handler"
-	"github.com/Jacke/downsub/internal/logger"
-	"github.com/Jacke/downsub/internal/middleware"
-	"github.com/Jacke/downsub/internal/repository"
-	"github.com/Jacke/downsub/internal/service"
-	"github.com/Jacke/downsub/internal/storage"
-	"github.com/Jacke/downsub/internal/worker"
-	"github.com/Jacke/downsub/internal/youtube"
+	config "github.com/Jacke/downsum/config"
+	internalconfig "github.com/Jacke/downsum/internal/config"
+	db2 "github.com/Jacke/downsum/internal/db"
+	"github.com/Jacke/downsum/internal/handler"
+	"github.com/Jacke/downsum/internal/logger"
+	"github.com/Jacke/downsum/internal/repository"
+	"github.com/Jacke/downsum/internal/service"
+	"github.com/Jacke/downsum/internal/storage"
+	"github.com/Jacke/downsum/internal/worker"
+	"github.com/Jacke/downsum/internal/youtube"
 	"github.com/go-chi/chi/v5"
 	chimiddleware "github.com/go-chi/chi/v5/middleware"
 	"github.com/go-chi/cors"
-	"github.com/jmoiron/sqlx"
 	_ "github.com/mattn/go-sqlite3"
 	"github.com/sashabaranov/go-openai"
 	"go.uber.org/zap"
 )
 
-// @title DownSub API
+// @title DownSum API
 // @version 1.0
 // @description API for downloading and processing YouTube subtitles
 // @termsOfService http://swagger.io/terms/
@@ -57,6 +56,74 @@ func main() {
 		log.Fatalf("Failed to load config: %v", err)
 	}
 
+	// Convert config to internal config
+	internalCfg := &internalconfig.Config{
+		App: internalconfig.AppConfig{
+			Name:    "downsub",
+			Version: "1.0.0",
+			Env:     string(config.GetEnvironment()),
+		},
+		Server: internalconfig.ServerConfig{
+			Port:            cfg.Server.Port,
+			Host:            "localhost",
+			ReadTimeout:     int(cfg.Server.ReadTimeout.Seconds()),
+			WriteTimeout:    int(cfg.Server.WriteTimeout.Seconds()),
+			ShutdownTimeout: cfg.Server.ShutdownTimeout,
+		},
+		Database: internalconfig.DatabaseConfig{
+			Path: cfg.Database.Path,
+		},
+		Storage: internalconfig.StorageConfig{
+			Type:     "s3",
+			Path:     cfg.Storage.Path,
+			Endpoint: cfg.S3.Endpoint,
+			Bucket:   cfg.S3.Bucket,
+			Region:   cfg.S3.Region,
+			CacheTTL: cfg.Storage.CacheTTL,
+			Cache: struct {
+				Capacity  int `yaml:"capacity"`
+				MaxSizeMB int `yaml:"max_size_mb"`
+			}(cfg.Storage.Cache),
+		},
+		Auth: internalconfig.AuthConfig{
+			SecretKey:          "your-secret-key",
+			TokenTTL:           3600,
+			GoogleClientID:     cfg.Google.ClientID,
+			GoogleClientSecret: cfg.Google.ClientSecret,
+			RedirectURL:        cfg.Google.RedirectURL,
+		},
+		OpenAI: internalconfig.OpenAIConfig{
+			APIKey:      cfg.OpenAI.APIKey,
+			Model:       "gpt-3.5-turbo",
+			Temperature: 0.7,
+			MaxTokens:   2000,
+		},
+		Worker: internalconfig.WorkerConfig{
+			MaxWorkers: cfg.Worker.PoolSize,
+		},
+		Prompt: internalconfig.PromptConfig{
+			Template: cfg.Prompt.DefaultTemplate,
+		},
+		YouTube: internalconfig.YouTubeConfig{
+			APIKey: cfg.YouTube.APIKey,
+		},
+		Summarizer: internalconfig.SummarizerConfig{
+			PromptTemplate: cfg.Prompt.DefaultTemplate,
+			APIURL:         "https://api.openai.com/v1/chat/completions",
+			APIKey:         cfg.OpenAI.APIKey,
+		},
+		CORS: struct {
+			AllowedOrigins []string `yaml:"allowed_origins"`
+		}{
+			AllowedOrigins: []string{"*"},
+		},
+		GoogleOAuth2: internalconfig.GoogleOAuth2Config{
+			ClientID:     cfg.Google.ClientID,
+			ClientSecret: cfg.Google.ClientSecret,
+			RedirectURL:  cfg.Google.RedirectURL,
+		},
+	}
+
 	// Initialize logger
 	logger, err := logger.NewLogger("info")
 	if err != nil {
@@ -64,76 +131,97 @@ func main() {
 	}
 	defer logger.Sync()
 
-	// Initialize database
-	db, err := sqlx.Connect("sqlite3", cfg.Database.Path)
-	if err != nil {
-		logger.Fatal("Failed to connect to database", zap.Error(err))
-	}
-	defer db.Close()
-
-	// Initialize db.Queries for prompt template repository
-	queries := db2.New(db.DB) // db2 is the import alias for "github.com/Jacke/downsub/internal/db"
-
-	// Initialize repositories
-	subtitleRepo := repository.NewSQLiteSubtitleRepository(db)
-	summaryRepo := repository.NewSummaryRepository(db)
-	promptTemplateRepo := repository.NewPromptTemplateRepository(queries)
-
-	// Initialize storage service
-	storageSvc := storage.NewStorageService(logger)
-
-	// Initialize status service
-	statusSvc := service.NewStatusService(logger, storageSvc)
+	// Initialize S3 client
+	s3Client := storage.InitS3Client()
 
 	// Initialize OpenAI client
 	openaiClient := openai.NewClient(cfg.OpenAI.APIKey)
 
-	// Initialize services
-	var youtubeSvc *service.YouTubeService
-	if cfg.YouTube.APIKey != "" {
-		youtubeService, err := youtube.NewService(cfg.YouTube.APIKey)
-		if err != nil {
-			logger.Warn("Failed to create YouTube service, continuing without it",
-				zap.Error(err),
-				zap.String("reason", "API key validation or connection test failed"))
-		} else {
-			youtubeSvc = service.NewYouTubeService(youtubeService)
-			logger.Info("YouTube service initialized successfully")
-		}
-	} else {
-		logger.Info("YouTube API key not provided, continuing without YouTube service")
+	// Run setup
+	if err := Setup(s3Client, false, openaiClient, cfg); err != nil {
+		logger.Fatal("Failed to run setup", zap.Error(err))
 	}
 
-	subtitleSvc := service.NewSubtitleService(subtitleRepo, youtubeSvc, cfg, db)
-	summarySvc := service.NewSummaryService(summaryRepo, subtitleRepo, promptTemplateRepo, storageSvc, openaiClient, logger, cfg.OpenAI.Model)
+	// Initialize database
+	db, err := db2.InitDB(db2.DatabaseConfig{
+		Path: cfg.Database.Path,
+	})
+	if err != nil {
+		logger.Fatal("Failed to initialize database", zap.Error(err))
+	}
+	defer db.Close()
+
+	// Initialize repositories
+	subtitleRepo := repository.NewSQLiteSubtitleRepository(db)
+	summaryRepo := repository.NewSummaryRepository(db)
+	promptRepo := repository.NewPromptTemplateRepository(db)
+
+	// Initialize services
+	storageSvc := storage.NewStorageService(logger)
+	statusSvc := service.NewStatusService(logger, storageSvc)
 	contentSvc := service.NewSubtitleContentService(storageSvc)
 
+	// Initialize HTTP client
+	httpClient := &http.Client{
+		Timeout: 30 * time.Second,
+	}
+
+	// Initialize summary service
+	summarySvc := service.NewSummaryService(
+		summaryRepo,
+		subtitleRepo,
+		promptRepo,
+		storageSvc,
+		openaiClient,
+		logger,
+		"https://api.openai.com/v1/chat/completions",
+		statusSvc,
+		httpClient,
+		cfg.OpenAI.APIKey,
+		"gpt-3.5-turbo",
+	)
+
+	// Initialize YouTube service
+	youtubeSvc, err := youtube.NewService(internalCfg.YouTube.APIKey)
+	if err != nil {
+		logger.Warn("Failed to create YouTube service, continuing without it",
+			zap.Error(err),
+			zap.String("reason", "API key validation or connection test failed"))
+	} else {
+		logger.Info("YouTube service created successfully")
+	}
+
+	subtitleSvc := service.NewSubtitleService(
+		subtitleRepo,
+		service.NewYouTubeService(youtubeSvc),
+		internalCfg,
+		db,
+	)
+
 	// Initialize worker pool
-	pool := worker.NewPool(logger, 5)
+	pool := worker.NewPool(logger, internalCfg.Worker.MaxWorkers)
 	go pool.Start()
 
-	// Initialize user service
-	userRepo := repository.NewUserRepository(db)
-	userService := service.NewUserService(logger, userRepo)
-
-	// Initialize user settings service
-	userSettingsRepo := repository.NewUserSettingsRepository(db)
-	userSettingsService := service.NewUserSettingsService(logger, userSettingsRepo)
-
 	// Initialize handlers
-	subtitleHandler := handler.NewSubtitleHandler(subtitleRepo, statusSvc, subtitleSvc, contentSvc, cfg, logger, pool)
-	summaryHandler := handler.NewSummaryHandler(summarySvc, logger)
-	statusHandler := handler.NewStatusHandler(statusSvc, logger)
-	adminHandler := handler.NewAdminHandler(subtitleSvc, summarySvc, statusSvc, logger)
-	listHandler := handler.NewListHandler(subtitleRepo, statusSvc, cfg, logger)
-	authConfig := middleware.NewAuthConfig(
-		cfg.GoogleOAuth2.ClientID,
-		cfg.GoogleOAuth2.ClientSecret,
-		cfg.GoogleOAuth2.RedirectURL,
+	subtitleHandler := handler.NewSubtitleHandler(
+		subtitleRepo,
+		statusSvc,
+		subtitleSvc,
+		contentSvc,
+		internalCfg,
 		logger,
-		userService,
+		pool,
 	)
-	authHandler := handler.NewAuthHandler(authConfig, logger, userSettingsService)
+	listHandler := handler.NewListHandler(
+		subtitleRepo,
+		statusSvc,
+		internalCfg,
+		logger,
+	)
+	statusHandler := handler.NewStatusHandler(statusSvc, logger)
+	summaryHandler := handler.NewSummaryHandler(summarySvc, logger)
+	adminHandler := handler.NewAdminHandler(subtitleSvc, summarySvc, statusSvc, logger)
+	userSettingsHandler := handler.NewUserSettingsHandler(nil, logger)
 
 	// Initialize router
 	r := chi.NewRouter()
@@ -142,7 +230,7 @@ func main() {
 	r.Use(chimiddleware.Logger)
 	r.Use(chimiddleware.Recoverer)
 	r.Use(cors.Handler(cors.Options{
-		AllowedOrigins:   []string{"*"},
+		AllowedOrigins:   internalCfg.CORS.AllowedOrigins,
 		AllowedMethods:   []string{"GET", "POST", "PUT", "DELETE", "OPTIONS"},
 		AllowedHeaders:   []string{"Accept", "Authorization", "Content-Type", "X-CSRF-Token"},
 		ExposedHeaders:   []string{"Link"},
@@ -150,68 +238,55 @@ func main() {
 		MaxAge:           300,
 	}))
 
-	// Register routes
+	// Register all routes
 	r.Route("/api/v1", func(r chi.Router) {
-		// Public routes
+		// DO NOT REMOVE
+		//r.Route("/subtitles", func(r chi.Router) {
+		//	r.Get("/", listHandler.Handle)
+		//	r.Get("/{videoID}", subtitleHandler.GetSubtitle)
+		//	r.Delete("/{videoID}", subtitleHandler.DeleteSubtitle)
+		//})
+		r.Get("/fetch/{url}", subtitleHandler.FetchHandler)
 		r.Get("/list", listHandler.Handle)
 		r.Get("/view/{videoID}/{filename}", subtitleHandler.ViewHandler)
 		r.Get("/view/{videoID}/summary", subtitleHandler.ViewSummaryHandler)
-		r.Get("/fetch/{url}", subtitleHandler.FetchHandler)
-		r.Get("/metadata/{videoID}", subtitleHandler.MetadataHandler)
-
-		// Protected routes
-		r.Group(func(r chi.Router) {
-			// Subtitle routes
-			r.Get("/subtitles/{videoID}", subtitleHandler.GetSubtitle)
-			r.Delete("/subtitles/{videoID}", subtitleHandler.DeleteSubtitle)
-
-			// Other routes
-			summaryHandler.RegisterRoutes(r)
-			statusHandler.RegisterRoutes(r)
-			adminHandler.RegisterRoutes(r)
-			authHandler.RegisterRoutes(r)
-		})
+		subtitleHandler.RegisterRoutes(r)
+		listHandler.RegisterRoutes(r)
+		statusHandler.RegisterRoutes(r)
+		summaryHandler.RegisterRoutes(r)
+		adminHandler.RegisterRoutes(r)
+		userSettingsHandler.RegisterRoutes(r)
 	})
 
 	// Start server
 	srv := &http.Server{
-		Addr:    fmt.Sprintf(":%d", cfg.Server.Port),
-		Handler: r,
+		Addr:         fmt.Sprintf(":%d", internalCfg.Server.Port),
+		Handler:      r,
+		ReadTimeout:  time.Duration(internalCfg.Server.ReadTimeout) * time.Second,
+		WriteTimeout: time.Duration(internalCfg.Server.WriteTimeout) * time.Second,
 	}
 
-	// Channel to listen for errors coming from the listener.
-	serverErrors := make(chan error, 1)
-
-	// Start the service listening for requests.
+	// Start server in a goroutine
 	go func() {
-		logger.Info("Server started", zap.String("url", fmt.Sprintf("http://localhost:%d", cfg.Server.Port)))
-		serverErrors <- srv.ListenAndServe()
+		logger.Info("Starting server", zap.Int("port", internalCfg.Server.Port))
+		if err := srv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
+			logger.Fatal("Failed to start server", zap.Error(err))
+		}
 	}()
 
-	// Channel to listen for an interrupt or terminate signal from the OS.
-	shutdown := make(chan os.Signal, 1)
-	signal.Notify(shutdown, os.Interrupt, syscall.SIGTERM)
+	// Wait for interrupt signal
+	quit := make(chan os.Signal, 1)
+	signal.Notify(quit, syscall.SIGINT, syscall.SIGTERM)
+	<-quit
 
-	// Blocking main and waiting for shutdown.
-	select {
-	case err := <-serverErrors:
-		logger.Error("Server error", zap.Error(err))
-		os.Exit(0)
+	// Graceful shutdown
+	logger.Info("Shutting down server...")
+	ctx, cancel := context.WithTimeout(context.Background(), internalCfg.Server.ShutdownTimeout)
+	defer cancel()
 
-	case sig := <-shutdown:
-		logger.Info("Shutdown signal received", zap.String("signal", sig.String()))
-
-		// Create shutdown context with timeout
-		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
-		defer cancel()
-
-		// Attempt graceful shutdown
-		if err := srv.Shutdown(ctx); err != nil {
-			logger.Error("Server shutdown failed", zap.Error(err))
-			os.Exit(0)
-		}
-
-		logger.Info("Server shutdown completed")
-		os.Exit(0)
+	if err := srv.Shutdown(ctx); err != nil {
+		logger.Fatal("Server forced to shutdown", zap.Error(err))
 	}
+
+	logger.Info("Server exited properly")
 }

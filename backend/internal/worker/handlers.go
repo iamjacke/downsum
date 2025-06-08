@@ -7,9 +7,9 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/Jacke/downsub/internal/model"
-	"github.com/Jacke/downsub/internal/service"
-	"github.com/Jacke/downsub/internal/storage"
+	"github.com/Jacke/downsum/internal/model"
+	"github.com/Jacke/downsum/internal/service"
+	"github.com/Jacke/downsum/internal/storage"
 	"go.uber.org/zap"
 )
 

@@ -5,7 +5,7 @@ import (
 	"database/sql"
 	"time"
 
-	"github.com/Jacke/downsub/internal/model"
+	"github.com/Jacke/downsum/internal/model"
 	"github.com/jmoiron/sqlx"
 )
 
@@ -166,6 +166,29 @@ func (r *SQLiteSubtitleRepository) SaveSubtitleMetadata(ctx context.Context, met
 			url = :url,
 			status = :status
 	`
-	_, err := r.db.NamedExecContext(ctx, query, metadata)
+	// Создаем временную структуру для сохранения
+	type tempMetadata struct {
+		VideoID   string    `db:"video_id"`
+		Title     string    `db:"title"`
+		Author    string    `db:"author"`
+		AuthorURL string    `db:"author_url"`
+		Thumbnail string    `db:"thumbnail"`
+		URL       string    `db:"url"`
+		CreatedAt time.Time `db:"created_at"`
+		Status    string    `db:"status"`
+	}
+
+	temp := tempMetadata{
+		VideoID:   metadata.VideoID,
+		Title:     metadata.Title,
+		Author:    metadata.Author,
+		AuthorURL: metadata.AuthorURL,
+		Thumbnail: metadata.Thumbnail,
+		URL:       metadata.URL,
+		CreatedAt: metadata.CreatedAt,
+		Status:    metadata.Status.State,
+	}
+
+	_, err := r.db.NamedExecContext(ctx, query, temp)
 	return err
 }

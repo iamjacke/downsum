@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"strconv"
 
-	"github.com/Jacke/downsub/internal/service"
+	"github.com/Jacke/downsum/internal/service"
 	"github.com/go-chi/chi/v5"
 	"go.uber.org/zap"
 )

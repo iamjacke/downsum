@@ -4,7 +4,7 @@ import (
 	"context"
 	"database/sql"
 
-	"github.com/Jacke/downsub/internal/model"
+	"github.com/Jacke/downsum/internal/model"
 	"github.com/jmoiron/sqlx"
 )
 
@@ -161,7 +161,7 @@ func (r *summaryRepository) ListBySubtitle(ctx context.Context, subtitleID int64
 
 	err := r.db.SelectContext(ctx, &results, `
 		SELECT * FROM summaries 
-		WHERE subtitle_id = $1 
+		WHERE subtitle_id = $1
 		ORDER BY revision_number DESC
 	`, subtitleID)
 	if err != nil {
@@ -191,21 +191,15 @@ func (r *summaryRepository) ListBySubtitle(ctx context.Context, subtitleID int64
 
 func (r *summaryRepository) Update(ctx context.Context, summary *model.Summary) error {
 	query := `
-		UPDATE summaries
-		SET language = $1,
-			prompt_template_id = $2,
-			revision_number = $3,
-			storage_path = $4,
-			token_count = $5,
-			processing_time = $6,
-			status = $7,
-			error = $8,
-			updated_at = CURRENT_TIMESTAMP
-		WHERE id = $9
+		UPDATE summaries 
+		SET subtitle_id = $1, language = $2, prompt_template_id = $3, revision_number = $4, 
+			storage_path = $5, token_count = $6, processing_time = $7, status = $8, error = $9, updated_at = CURRENT_TIMESTAMP
+		WHERE id = $10
 		RETURNING updated_at
 	`
 	var updatedAt sql.NullTime
 	err := r.db.QueryRowContext(ctx, query,
+		summary.SubtitleID,
 		summary.Language,
 		summary.PromptTemplateID,
 		summary.RevisionNumber,

@@ -10,7 +10,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/Jacke/downsub/internal/storage"
+	"github.com/Jacke/downsum/internal/storage"
 )
 
 var SubtitleTypes = []string{"txt", "srt"}

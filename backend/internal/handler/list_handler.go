@@ -8,10 +8,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Jacke/downsub/internal/config"
-	"github.com/Jacke/downsub/internal/model"
-	"github.com/Jacke/downsub/internal/repository"
-	"github.com/Jacke/downsub/internal/service"
+	"github.com/Jacke/downsum/internal/config"
+	"github.com/Jacke/downsum/internal/model"
+	"github.com/Jacke/downsum/internal/repository"
+	"github.com/Jacke/downsum/internal/service"
 	"github.com/go-chi/chi/v5"
 	"go.uber.org/zap"
 )

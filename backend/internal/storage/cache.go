@@ -1,3 +1,4 @@
+// Package storage provides file storage functionality for the application.
 package storage
 
 import (
@@ -5,31 +6,39 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Jacke/downsub/internal/metrics"
+	"github.com/Jacke/downsum/internal/metrics"
 )
 
-// CacheEntry представляет элемент кэша с TTL
+// CacheEntry represents a cache item with TTL (Time To Live).
+// It stores the key, value, size, and expiration time for each cached item.
 type CacheEntry struct {
-	Key       string    // Ключ элемента
-	Value     []byte    // Значение элемента
-	Size      int64     // Размер в байтах
-	ExpiresAt time.Time // Время истечения
+	Key       string    // The unique identifier for the cache entry
+	Value     []byte    // The actual data stored in the cache
+	Size      int64     // Size of the value in bytes
+	ExpiresAt time.Time // When the entry expires
 }
 
-// LRUCache реализует потокобезопасный LRU кэш с TTL
-// Использует двусвязный список для LRU и map для быстрого доступа
+// LRUCache implements a thread-safe LRU (Least Recently Used) cache with TTL.
+// It uses a doubly-linked list for LRU ordering and a map for O(1) access.
+// The cache automatically evicts items when they expire or when capacity limits are reached.
 type LRUCache struct {
-	capacity    int64                    // Максимальное количество элементов
-	maxSize     int64                    // Максимальный размер в байтах
-	currentSize int64                    // Текущий размер в байтах
-	list        *list.List               // Двусвязный список для LRU
-	items       map[string]*list.Element // Map для быстрого доступа
-	mu          sync.RWMutex             // Мьютекс для потокобезопасности
+	capacity    int64                    // Maximum number of items in the cache
+	maxSize     int64                    // Maximum total size in bytes
+	currentSize int64                    // Current total size in bytes
+	list        *list.List               // Doubly-linked list for LRU ordering
+	items       map[string]*list.Element // Map for O(1) access to cache entries
+	mu          sync.RWMutex             // Mutex for thread safety
 }
 
-// NewLRUCache создает новый LRU кэш
-// capacity - максимальное количество элементов
-// maxSize - максимальный размер в байтах
+// NewLRUCache creates a new LRU cache with the specified capacity and size limits.
+// It initializes the cache and starts a background cleanup goroutine.
+//
+// Parameters:
+//   - capacity: Maximum number of items in the cache
+//   - maxSize: Maximum total size in bytes
+//
+// Returns:
+//   - *LRUCache: A new LRU cache instance
 func NewLRUCache(capacity int, maxSize int64) *LRUCache {
 	cache := &LRUCache{
 		capacity: int64(capacity),
@@ -37,12 +46,20 @@ func NewLRUCache(capacity int, maxSize int64) *LRUCache {
 		list:     list.New(),
 		items:    make(map[string]*list.Element),
 	}
-	go cache.startCleanup() // Запускаем фоновую очистку
+	go cache.startCleanup() // Start background cleanup
 	return cache
 }
 
-// Get возвращает значение из кэша
-// Если элемент не найден или истек TTL, возвращает false
+// Get retrieves a value from the cache.
+// If the item is found and not expired, it is moved to the front of the LRU list.
+// If the item is expired, it is removed from the cache.
+//
+// Parameters:
+//   - key: The key to look up
+//
+// Returns:
+//   - []byte: The cached value, if found and not expired
+//   - bool: True if the value was found and not expired, false otherwise
 func (c *LRUCache) Get(key string) ([]byte, bool) {
 	c.mu.RLock()
 	defer c.mu.RUnlock()
@@ -50,34 +67,40 @@ func (c *LRUCache) Get(key string) ([]byte, bool) {
 	if element, ok := c.items[key]; ok {
 		entry := element.Value.(*CacheEntry)
 		if time.Now().Before(entry.ExpiresAt) {
-			c.list.MoveToFront(element) // Обновляем LRU
+			c.list.MoveToFront(element) // Update LRU
 			metrics.CacheHits.WithLabelValues("lru").Inc()
 			return entry.Value, true
 		}
-		// Удаляем истекший элемент
+		// Remove expired entry
 		c.removeElement(element)
 	}
 	metrics.CacheMisses.WithLabelValues("lru").Inc()
 	return nil, false
 }
 
-// Set добавляет или обновляет значение в кэше
-// Если элемент слишком большой или нет места, он не будет добавлен
+// Set adds or updates a value in the cache.
+// If the item is too large or there isn't enough space, it won't be added.
+// Existing items may be evicted to make space for the new item.
+//
+// Parameters:
+//   - key: The key to store the value under
+//   - value: The value to store
+//   - ttl: Time-to-live duration for the cache entry
 func (c *LRUCache) Set(key string, value []byte, ttl time.Duration) {
 	c.mu.Lock()
 	defer c.mu.Unlock()
 
 	size := int64(len(value))
 	if size > c.maxSize {
-		return // Элемент слишком большой
+		return // Item too large
 	}
 
-	// Удаляем старый элемент если есть
+	// Remove old item if exists
 	if element, ok := c.items[key]; ok {
 		c.removeElement(element)
 	}
 
-	// Освобождаем место если нужно
+	// Make space if needed
 	for c.currentSize+size > c.maxSize || int64(c.list.Len()) >= c.capacity {
 		if element := c.list.Back(); element != nil {
 			c.removeElement(element)
@@ -86,7 +109,7 @@ func (c *LRUCache) Set(key string, value []byte, ttl time.Duration) {
 		}
 	}
 
-	// Добавляем новый элемент
+	// Add new item
 	entry := &CacheEntry{
 		Key:       key,
 		Value:     value,
@@ -97,11 +120,15 @@ func (c *LRUCache) Set(key string, value []byte, ttl time.Duration) {
 	c.items[key] = element
 	c.currentSize += size
 
-	// Обновляем метрики
+	// Update metrics
 	metrics.CacheSize.WithLabelValues("lru").Set(float64(c.currentSize))
 }
 
-// Remove удаляет элемент из кэша
+// Remove removes an item from the cache.
+// If the item doesn't exist, this is a no-op.
+//
+// Parameters:
+//   - key: The key of the item to remove
 func (c *LRUCache) Remove(key string) {
 	c.mu.Lock()
 	defer c.mu.Unlock()
@@ -111,7 +138,8 @@ func (c *LRUCache) Remove(key string) {
 	}
 }
 
-// Clear очищает весь кэш
+// Clear removes all items from the cache.
+// This resets the cache to its initial state.
 func (c *LRUCache) Clear() {
 	c.mu.Lock()
 	defer c.mu.Unlock()
@@ -122,8 +150,11 @@ func (c *LRUCache) Clear() {
 	metrics.CacheSize.WithLabelValues("lru").Set(0)
 }
 
-// removeElement удаляет элемент из кэша
-// Должен вызываться с заблокированным мьютексом
+// removeElement removes an element from the cache.
+// This is an internal method that should be called with the mutex locked.
+//
+// Parameters:
+//   - element: The list element to remove
 func (c *LRUCache) removeElement(element *list.Element) {
 	entry := element.Value.(*CacheEntry)
 	c.list.Remove(element)
@@ -132,7 +163,8 @@ func (c *LRUCache) removeElement(element *list.Element) {
 	metrics.CacheSize.WithLabelValues("lru").Set(float64(c.currentSize))
 }
 
-// startCleanup запускает фоновую очистку истекших элементов
+// startCleanup starts a background goroutine that periodically removes expired items.
+// The cleanup runs every minute.
 func (c *LRUCache) startCleanup() {
 	ticker := time.NewTicker(time.Minute)
 	defer ticker.Stop()
@@ -142,8 +174,8 @@ func (c *LRUCache) startCleanup() {
 	}
 }
 
-// cleanup удаляет истекшие элементы
-// Должен вызываться с заблокированным мьютексом
+// cleanup removes expired items from the cache.
+// This is an internal method that should be called with the mutex locked.
 func (c *LRUCache) cleanup() {
 	c.mu.Lock()
 	defer c.mu.Unlock()

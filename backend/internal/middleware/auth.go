@@ -6,8 +6,8 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/Jacke/downsub/config"
-	"github.com/Jacke/downsub/internal/model"
+	"github.com/Jacke/downsum/config"
+	"github.com/Jacke/downsum/internal/model"
 	"go.uber.org/zap"
 	"golang.org/x/oauth2"
 	"golang.org/x/oauth2/google"

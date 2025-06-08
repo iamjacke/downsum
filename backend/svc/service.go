@@ -8,8 +8,8 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/Jacke/downsub/internal/model"
-	"github.com/Jacke/downsub/internal/repository"
+	"github.com/Jacke/downsum/internal/model"
+	"github.com/Jacke/downsum/internal/repository"
 	"go.uber.org/zap"
 )
 

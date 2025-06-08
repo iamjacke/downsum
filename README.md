@@ -1,4 +1,4 @@
-# DownSub Project
+# DownSum Project
 
 A modern backend and frontend stack for subtitle downloading and YouTube utilities, supporting Chrome Extension, Python backend scripts, and Go API.
 
@@ -19,8 +19,8 @@ Make sure you have installed:
 ### 2. Clone the repository
 
 ```sh
-git clone https://github.com/your-org/downsub.git
-cd downsub
+git clone https://github.com/your-org/downsum.git
+cd downsum
 
 ### 3. Running with Just
 

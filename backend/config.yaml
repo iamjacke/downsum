@@ -1,12 +1,12 @@
 app:
-  name: "downsub"
+  name: "downsum"
 
 # Server settings
 server:
   host: "localhost"
   port: 8080
-  read_timeout: 5
-  write_timeout: 10
+  read_timeout: "5s"
+  write_timeout: "10s"
   shutdown_timeout: 15s
 
 # Database settings
@@ -81,5 +81,10 @@ auth:
 cors:
   allowed_origins:
     - http://localhost:5173
-    - https://downsub-production.up.railway.app
-    - https://downsub-frontend.up.railway.app 
+    - https://downsum-production.up.railway.app
+    - https://downsum-frontend.up.railway.app
+
+summarizer:
+  prompt_template: "Summarize the following text in a concise way, highlighting the main points and key ideas:"
+  api_url: "https://api.openai.com/v1/chat/completions"
+  api_key: "${OPENAI_API_KEY}" 

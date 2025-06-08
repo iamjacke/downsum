@@ -4,7 +4,7 @@ import (
 	"database/sql"
 	"time"
 
-	"github.com/Jacke/downsub/internal/db"
+	"github.com/Jacke/downsum/internal/db"
 )
 
 // NullString is a wrapper around sql.NullString

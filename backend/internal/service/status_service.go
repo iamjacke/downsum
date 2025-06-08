@@ -1,3 +1,4 @@
+// Package service provides business logic implementation for the application.
 package service
 
 import (
@@ -5,12 +6,16 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Jacke/downsub/internal/model"
-	"github.com/Jacke/downsub/internal/storage"
+	"github.com/Jacke/downsum/internal/model"
+	"github.com/Jacke/downsum/internal/storage"
 	"go.uber.org/zap"
 )
 
-// StatusService manages the status of various operations
+// StatusService manages the status of various operations in the system.
+// It tracks the progress and state of subtitle processing and summary generation.
+// The service maintains two types of statuses:
+// 1. Subtitle processing status (for video subtitles)
+// 2. Summary generation status (for text summaries)
 type StatusService struct {
 	logger  *zap.Logger
 	storage storage.Storage
@@ -21,7 +26,15 @@ type StatusService struct {
 	summaryStatuses map[int64]*model.SummaryStatus
 }
 
-// NewStatusService creates a new StatusService
+// NewStatusService creates a new instance of StatusService.
+// It requires a logger for logging operations and a storage service for persistence.
+//
+// Parameters:
+//   - logger: The logger instance for logging operations
+//   - storage: The storage service for persistence
+//
+// Returns:
+//   - *StatusService: A new StatusService instance
 func NewStatusService(logger *zap.Logger, storage storage.Storage) *StatusService {
 	return &StatusService{
 		logger:           logger,
@@ -31,7 +44,13 @@ func NewStatusService(logger *zap.Logger, storage storage.Storage) *StatusServic
 	}
 }
 
-// GetSubtitleStatus gets the status of subtitle processing
+// GetSubtitleStatus retrieves the current status of subtitle processing for a video.
+//
+// Parameters:
+//   - videoID: The YouTube video ID
+//
+// Returns:
+//   - *model.SubtitleProcessingStatus: The current status of subtitle processing
 func (s *StatusService) GetSubtitleStatus(videoID string) *model.SubtitleProcessingStatus {
 	s.mu.RLock()
 	defer s.mu.RUnlock()
@@ -86,7 +105,13 @@ func (s *StatusService) GetSubtitleStatus(videoID string) *model.SubtitleProcess
 	return status
 }
 
-// GetSummaryStatus gets the status of summary generation
+// GetSummaryStatus retrieves the current status of summary generation for a subtitle.
+//
+// Parameters:
+//   - subtitleID: The ID of the subtitle
+//
+// Returns:
+//   - *model.SummaryStatus: The current status of summary generation
 func (s *StatusService) GetSummaryStatus(subtitleID int64) *model.SummaryStatus {
 	s.mu.RLock()
 	defer s.mu.RUnlock()

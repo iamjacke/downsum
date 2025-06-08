@@ -7,7 +7,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/Jacke/downsub/config"
+	"github.com/Jacke/downsum/config"
 	"github.com/aws/aws-sdk-go-v2/aws"
 	awsconfig "github.com/aws/aws-sdk-go-v2/config"
 	"github.com/aws/aws-sdk-go-v2/credentials"
@@ -128,7 +128,7 @@ func removeDisableGzip(stack *middleware.Stack) error {
 	return err
 }
 
-func initS3Client() *s3.Client {
+func InitS3Client() *s3.Client {
 	cfg, err := awsconfig.LoadDefaultConfig(context.Background(),
 		awsconfig.WithRegion(config.AppConfig.S3.Region),
 		awsconfig.WithCredentialsProvider(credentials.StaticCredentialsProvider{

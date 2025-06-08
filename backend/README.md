@@ -1,6 +1,6 @@
-# Downsub Backend Project Structure
+# DownSum Backend Project Structure
 
-This document describes the structure and purpose of each file and directory in the `backend/` folder of the Downsub project.
+This document describes the structure and purpose of each file and directory in the `backend/` folder of the DownSum project.
 
 ---
 
@@ -19,7 +19,7 @@ This document describes the structure and purpose of each file and directory in 
 - **fetch_handler_integration_test.go** — Integration tests for fetch handler.
 - **active.*.yaml** — Language-specific configuration files.
 - **TODO.go.md** — Project TODOs and notes.
-- **downsub / main** — Compiled binaries.
+- **downsum / main** — Compiled binaries.
 - **subtitles.db** — SQLite database file (for development/testing).
 
 ---
@@ -299,8 +299,8 @@ You can use only SQLite and local storage, leaving S3 and OpenAI keys empty (sum
 From the `backend/` directory:
 
 ```sh
-go build -o downsub
-./downsub
+go build -o downsum
+./downsum
 ```
 
 Or, to run with hot reload (if you use [air](https://github.com/cosmtrek/air)):

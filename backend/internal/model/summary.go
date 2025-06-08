@@ -3,7 +3,7 @@ package model
 import (
 	"time"
 
-	"github.com/Jacke/downsub/internal/db"
+	"github.com/Jacke/downsum/internal/db"
 )
 
 // Summary represents a generated summary for subtitles

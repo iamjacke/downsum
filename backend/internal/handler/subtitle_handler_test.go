@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Jacke/downsub/internal/model"
+	"github.com/Jacke/downsum/internal/model"
 	"github.com/go-chi/chi/v5"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"

@@ -4,8 +4,8 @@ import (
 	"encoding/json"
 	"net/http"
 
-	"github.com/Jacke/downsub/internal/middleware"
-	"github.com/Jacke/downsub/internal/model"
+	"github.com/Jacke/downsum/internal/middleware"
+	"github.com/Jacke/downsum/internal/model"
 	"github.com/go-chi/chi/v5"
 	"go.uber.org/zap"
 	"golang.org/x/oauth2"

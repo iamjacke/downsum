@@ -5,7 +5,7 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/Jacke/downsub/internal/errors"
+	"github.com/Jacke/downsum/internal/errors"
 	"gopkg.in/yaml.v3"
 )
 
@@ -90,6 +90,11 @@ type Config struct {
 		ClientSecret string `yaml:"client_secret" env:"GOOGLE_CLIENT_SECRET"`
 		RedirectURL  string `yaml:"redirect_url" env:"GOOGLE_REDIRECT_URL"`
 	} `yaml:"google"`
+
+	// YouTube settings
+	YouTube struct {
+		APIKey string `yaml:"api_key" env:"YOUTUBE_API_KEY"`
+	} `yaml:"youtube"`
 
 	// LLM settings
 	LLM struct {
@@ -200,6 +205,9 @@ func loadFromEnv(cfg *Config) error {
 	cfg.Google.ClientID = getEnv("GOOGLE_CLIENT_ID", cfg.Google.ClientID)
 	cfg.Google.ClientSecret = getEnv("GOOGLE_CLIENT_SECRET", cfg.Google.ClientSecret)
 	cfg.Google.RedirectURL = getEnv("GOOGLE_REDIRECT_URL", cfg.Google.RedirectURL)
+
+	// YouTube settings
+	cfg.YouTube.APIKey = getEnv("YOUTUBE_API_KEY", cfg.YouTube.APIKey)
 
 	// LLM settings
 	if tokens := os.Getenv("MAX_TOKENS_PER_CHUNK"); tokens != "" {

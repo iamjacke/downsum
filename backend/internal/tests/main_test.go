@@ -3,8 +3,8 @@ package tests
 import (
 	"context"
 
-	"github.com/Jacke/downsub/internal/model"
-	"github.com/Jacke/downsub/internal/worker"
+	"github.com/Jacke/downsum/internal/model"
+	"github.com/Jacke/downsum/internal/worker"
 	"github.com/stretchr/testify/mock"
 )
 
