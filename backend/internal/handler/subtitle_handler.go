@@ -213,7 +213,7 @@ func (h *SubtitleHandler) FetchHandler(w http.ResponseWriter, r *http.Request) {
 
 	// Submit task to worker pool in parallel
 	go func() {
-		task := worker.NewFetchTask(url)
+		task := worker.NewFetchTask(videoID)
 		if err := h.pool.SubmitTask(task); err != nil {
 			h.logger.Error("Failed to submit task",
 				zap.String("videoID", videoID),
@@ -221,6 +221,12 @@ func (h *SubtitleHandler) FetchHandler(w http.ResponseWriter, r *http.Request) {
 			)
 		}
 	}()
+
+	// Add status to metadata
+	metadata.Status = &model.SubtitleStatus{
+		State:    "downloading",
+		Progress: 0,
+	}
 
 	// Return metadata
 	utils.RespondJSON(w, http.StatusOK, metadata)

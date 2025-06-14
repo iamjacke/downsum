@@ -111,14 +111,14 @@ func NewStorageService(logger *zap.Logger) *StorageService {
 //   - error: Any error that occurred during the operation
 func (s *StorageService) GetFile(ctx context.Context, path string) ([]byte, error) {
 	// Check cache first
-	cacheKey := fmt.Sprintf("file:%s", path)
-	if data, ok := s.cache.Load(cacheKey); ok {
-		s.logger.Info("Cache hit",
-			zap.String("path", path),
-			zap.String("cache_key", cacheKey),
-		)
-		return data.([]byte), nil
-	}
+	// cacheKey := fmt.Sprintf("file:%s", path)
+	// if data, ok := s.cache.Load(cacheKey); ok {
+	// 	s.logger.Info("Cache hit",
+	// 		zap.String("path", path),
+	// 		zap.String("cache_key", cacheKey),
+	// 	)
+	// 	return data.([]byte), nil
+	// }
 
 	// Read from file
 	fullPath := filepath.Join(s.basePath, path)
@@ -138,7 +138,7 @@ func (s *StorageService) GetFile(ctx context.Context, path string) ([]byte, erro
 	}
 
 	// Cache the result
-	s.cache.Store(cacheKey, data)
+	// s.cache.Store(cacheKey, data)
 	s.logger.Info("File read successfully",
 		zap.String("path", fullPath),
 		zap.Int("size", len(data)),

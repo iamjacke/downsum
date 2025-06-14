@@ -37,8 +37,8 @@ type AppConfig struct {
 type ServerConfig struct {
 	Port            int           `yaml:"port"`
 	Host            string        `yaml:"host"`
-	ReadTimeout     int           `yaml:"read_timeout"`
-	WriteTimeout    int           `yaml:"write_timeout"`
+	ReadTimeout     time.Duration `yaml:"read_timeout"`
+	WriteTimeout    time.Duration `yaml:"write_timeout"`
 	ShutdownTimeout time.Duration `yaml:"shutdown_timeout"`
 }
 

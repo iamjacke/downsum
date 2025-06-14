@@ -212,3 +212,8 @@ func (s *StatusService) CleanupOldStatuses(ctx context.Context, maxAge time.Dura
 		}
 	}
 }
+
+// GetStateManager returns the state manager for subtitle processing
+func (s *StatusService) GetStateManager() *SubtitleStateManager {
+	return NewSubtitleStateManager(s)
+}

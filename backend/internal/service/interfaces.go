@@ -27,6 +27,7 @@ type SubtitleContentServiceInterface interface {
 	GetSubtitleContent(ctx context.Context, videoID string, format string) ([]byte, error)
 	GetSubtitleMetadata(ctx context.Context, videoID string) (map[string]interface{}, error)
 	DeleteSubtitleContent(ctx context.Context, videoID string) error
+	DownloadAndSaveSubtitle(ctx context.Context, videoID string, format string) ([]byte, error)
 }
 
 // StateManagerInterface defines the interface for state management

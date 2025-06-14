@@ -229,5 +229,21 @@ func (s *MetadataService) fetchMetadataYTDLP(videoID string) (model.SubtitleInfo
 // Returns:
 //   - []byte: The cleaned JSON data
 func cleanJSONBody(data []byte) []byte {
-	return bytes.TrimPrefix(data, []byte("\xef\xbb\xbf"))
+	// Удаляем BOM
+	data = bytes.TrimPrefix(data, []byte("\xef\xbb\xbf"))
+
+	// Находим начало JSON (первая открывающая скобка)
+	start := bytes.IndexByte(data, '{')
+	if start == -1 {
+		return data
+	}
+
+	// Находим конец JSON (последняя закрывающая скобка)
+	end := bytes.LastIndexByte(data, '}')
+	if end == -1 {
+		return data
+	}
+
+	// Возвращаем только JSON часть
+	return data[start : end+1]
 }

@@ -38,8 +38,11 @@ func NewTaskHandlers(
 
 // HandleFetchTask processes a fetch task
 func (h *TaskHandlers) HandleFetchTask(ctx context.Context, task *Task) error {
+	h.logger.Info("HandleFetchTask", zap.Any("task", task))
+
 	payload, ok := task.Data.(map[string]interface{})
 	if !ok {
+		h.logger.Error("HandleFetchTask invalid payload type for fetch task", zap.Any("task", task))
 		return fmt.Errorf("invalid payload type for fetch task")
 	}
 
@@ -48,29 +51,23 @@ func (h *TaskHandlers) HandleFetchTask(ctx context.Context, task *Task) error {
 	// Update state
 	h.stateManager.SetState(videoID, service.StateDownloading, 10, nil)
 
-	// Get token and title (txt)
-	tokenAndTitle, err := h.subtitleSvc.GetSubtitleContent(ctx, videoID, "txt")
+	// Download and save txt file
+	tokenAndTitle, err := h.subtitleSvc.DownloadAndSaveSubtitle(ctx, videoID, "txt")
 	if err != nil {
 		h.stateManager.SetState(videoID, service.StateError, 0, err)
 		return err
 	}
 
-	// Download subtitles (srt)
+	// Download and save srt file
 	h.stateManager.SetState(videoID, service.StateDownloading, 50, nil)
-	srtContent, err := h.subtitleSvc.GetSubtitleContent(ctx, videoID, "srt")
+	_, err = h.subtitleSvc.DownloadAndSaveSubtitle(ctx, videoID, "srt")
 	if err != nil {
-		h.stateManager.SetState(videoID, service.StateError, 0, err)
-		return err
-	}
-
-	// Save SRT subtitle
-	h.stateManager.SetState(videoID, service.StateDownloading, 80, nil)
-	if err := h.storageSvc.SaveSubtitle(videoID, "srt", srtContent); err != nil {
 		h.stateManager.SetState(videoID, service.StateError, 0, err)
 		return err
 	}
 
 	// Save metadata
+	h.stateManager.SetState(videoID, service.StateCompleted, 100, nil)
 	metadata := model.SubtitleInfo{
 		VideoID: videoID,
 		Title:   string(tokenAndTitle),
@@ -85,9 +82,6 @@ func (h *TaskHandlers) HandleFetchTask(ctx context.Context, task *Task) error {
 		h.stateManager.SetState(videoID, service.StateError, 0, err)
 		return err
 	}
-
-	// Update state to completed
-	h.stateManager.SetState(videoID, service.StateCompleted, 100, nil)
 	return nil
 }
 

@@ -92,7 +92,6 @@ func (s *SubtitleService) CreateSubtitle(ctx context.Context, subtitle *model.Su
 		Thumbnail: subtitle.Thumbnail,
 		URL:       subtitle.URL,
 		CreatedAt: subtitle.CreatedAt,
-		Status:    subtitle.Status,
 		Files:     subtitle.Files,
 	}
 	return s.subtitleRepo.SaveSubtitleMetadata(ctx, metadata)
@@ -115,7 +114,6 @@ func (s *SubtitleService) UpdateSubtitle(ctx context.Context, subtitle *model.Su
 		Thumbnail: subtitle.Thumbnail,
 		URL:       subtitle.URL,
 		CreatedAt: subtitle.CreatedAt,
-		Status:    subtitle.Status,
 		Files:     subtitle.Files,
 	}
 	return s.subtitleRepo.SaveSubtitleMetadata(ctx, metadata)
@@ -191,7 +189,6 @@ func (s *SubtitleService) GetSubtitleMetadata(ctx context.Context, videoID strin
 		Thumbnail: subtitle.Thumbnail,
 		URL:       subtitle.URL,
 		CreatedAt: subtitle.CreatedAt,
-		Status:    subtitle.Status,
 		Files:     subtitle.Files,
 	}, nil
 }

@@ -2,8 +2,10 @@ package main
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"log"
+	"net"
 	"net/http"
 	"os"
 	"os/signal"
@@ -66,8 +68,8 @@ func main() {
 		Server: internalconfig.ServerConfig{
 			Port:            cfg.Server.Port,
 			Host:            "localhost",
-			ReadTimeout:     int(cfg.Server.ReadTimeout.Seconds()),
-			WriteTimeout:    int(cfg.Server.WriteTimeout.Seconds()),
+			ReadTimeout:     cfg.Server.ReadTimeout,
+			WriteTimeout:    cfg.Server.WriteTimeout,
 			ShutdownTimeout: cfg.Server.ShutdownTimeout,
 		},
 		Database: internalconfig.DatabaseConfig{
@@ -131,16 +133,8 @@ func main() {
 	}
 	defer logger.Sync()
 
-	// Initialize S3 client
-	s3Client := storage.InitS3Client()
-
 	// Initialize OpenAI client
 	openaiClient := openai.NewClient(cfg.OpenAI.APIKey)
-
-	// Run setup
-	if err := Setup(s3Client, false, openaiClient, cfg); err != nil {
-		logger.Fatal("Failed to run setup", zap.Error(err))
-	}
 
 	// Initialize database
 	db, err := db2.InitDB(db2.DatabaseConfig{
@@ -159,7 +153,25 @@ func main() {
 	// Initialize services
 	storageSvc := storage.NewStorageService(logger)
 	statusSvc := service.NewStatusService(logger, storageSvc)
-	contentSvc := service.NewSubtitleContentService(storageSvc)
+
+	// Initialize YouTube service
+	youtubeSvc, err := youtube.NewService(internalCfg.YouTube.APIKey)
+	if err != nil {
+		logger.Warn("Failed to create YouTube service, continuing without it",
+			zap.Error(err),
+			zap.String("reason", "API key validation or connection test failed"))
+	} else {
+		logger.Info("YouTube service created successfully")
+	}
+
+	subtitleSvc := service.NewSubtitleService(
+		subtitleRepo,
+		service.NewYouTubeService(youtubeSvc),
+		internalCfg,
+		db,
+	)
+
+	contentSvc := service.NewSubtitleContentService(storageSvc, subtitleSvc, logger)
 
 	// Initialize HTTP client
 	httpClient := &http.Client{
@@ -181,25 +193,20 @@ func main() {
 		"gpt-3.5-turbo",
 	)
 
-	// Initialize YouTube service
-	youtubeSvc, err := youtube.NewService(internalCfg.YouTube.APIKey)
-	if err != nil {
-		logger.Warn("Failed to create YouTube service, continuing without it",
-			zap.Error(err),
-			zap.String("reason", "API key validation or connection test failed"))
-	} else {
-		logger.Info("YouTube service created successfully")
-	}
-
-	subtitleSvc := service.NewSubtitleService(
-		subtitleRepo,
-		service.NewYouTubeService(youtubeSvc),
-		internalCfg,
-		db,
-	)
-
 	// Initialize worker pool
 	pool := worker.NewPool(logger, internalCfg.Worker.MaxWorkers)
+
+	// Initialize task handlers
+	taskHandlers := worker.NewTaskHandlers(
+		logger,
+		contentSvc,
+		storageSvc,
+		statusSvc.GetStateManager(),
+	)
+
+	// Register task handlers
+	pool.RegisterHandler(string(worker.TaskTypeFetch), taskHandlers.HandleFetchTask)
+
 	go pool.Start()
 
 	// Initialize handlers
@@ -246,30 +253,78 @@ func main() {
 		//	r.Get("/{videoID}", subtitleHandler.GetSubtitle)
 		//	r.Delete("/{videoID}", subtitleHandler.DeleteSubtitle)
 		//})
+		// r.Route("/subtitles", func(r chi.Router) {
+		// 	r.Get("/", listHandler.Handle)
+		// 	r.Get("/{videoID}", subtitleHandler.GetSubtitle)
+		// 	r.Delete("/{videoID}", subtitleHandler.DeleteSubtitle)
+		// })
+		// r.Get("/fetch/{url}", subtitleHandler.FetchHandler)
+		// r.Get("/list", listHandler.Handle)
+		// r.Get("/view/{videoID}/{filename}", subtitleHandler.ViewHandler)
+		// r.Get("/view/{videoID}/summary", subtitleHandler.ViewSummaryHandler)
+
 		r.Get("/fetch/{url}", subtitleHandler.FetchHandler)
 		r.Get("/list", listHandler.Handle)
 		r.Get("/view/{videoID}/{filename}", subtitleHandler.ViewHandler)
 		r.Get("/view/{videoID}/summary", subtitleHandler.ViewSummaryHandler)
-		subtitleHandler.RegisterRoutes(r)
-		listHandler.RegisterRoutes(r)
-		statusHandler.RegisterRoutes(r)
-		summaryHandler.RegisterRoutes(r)
+		r.Get("/view/{videoID}/status", statusHandler.Handle)
+
+		// Новые RESTful эндпоинты
+		r.Route("/subtitles", func(r chi.Router) {
+			r.Get("/", listHandler.Handle)
+			r.Post("/fetch", func(w http.ResponseWriter, req *http.Request) {
+				type fetchReq struct {
+					URL string `json:"url"`
+				}
+				var fr fetchReq
+				if err := json.NewDecoder(req.Body).Decode(&fr); err != nil || fr.URL == "" {
+					http.Error(w, "invalid request", http.StatusBadRequest)
+					return
+				}
+				// Подменяем path-параметр url и вызываем старый FetchHandler
+				ctx := chi.NewRouteContext()
+				ctx.URLParams.Add("url", fr.URL)
+				req = req.WithContext(context.WithValue(req.Context(), chi.RouteCtxKey, ctx))
+				subtitleHandler.FetchHandler(w, req)
+			})
+			r.Get("/{videoID}/files/{filename}", subtitleHandler.ViewHandler)
+			r.Get("/{videoID}/summary", subtitleHandler.ViewSummaryHandler)
+			r.Get("/{videoID}/status", statusHandler.Handle)
+		})
+		// subtitleHandler.RegisterRoutes(r)
+		// listHandler.RegisterRoutes(r)
+		// statusHandler.RegisterRoutes(r)
+		//summaryHandler.RegisterRoutes(r)
+		log.Printf("summaryHandler: %v", summaryHandler)
 		adminHandler.RegisterRoutes(r)
 		userSettingsHandler.RegisterRoutes(r)
 	})
 
 	// Start server
+	port := internalCfg.Server.Port
+	if envPort := os.Getenv("SERVER_PORT"); envPort != "" {
+		fmt.Sscanf(envPort, "%d", &port)
+	}
+	addr := fmt.Sprintf(":%d", port)
+	if port == 0 {
+		addr = ":0"
+	}
 	srv := &http.Server{
-		Addr:         fmt.Sprintf(":%d", internalCfg.Server.Port),
+		Addr:         addr,
 		Handler:      r,
 		ReadTimeout:  time.Duration(internalCfg.Server.ReadTimeout) * time.Second,
 		WriteTimeout: time.Duration(internalCfg.Server.WriteTimeout) * time.Second,
 	}
 
-	// Start server in a goroutine
+	ln, err := net.Listen("tcp", srv.Addr)
+	if err != nil {
+		logger.Fatal("Failed to listen", zap.Error(err))
+	}
+	actualPort := ln.Addr().(*net.TCPAddr).Port
+	logger.Info("Starting server", zap.Int("port", actualPort))
+
 	go func() {
-		logger.Info("Starting server", zap.Int("port", internalCfg.Server.Port))
-		if err := srv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
+		if err := srv.Serve(ln); err != nil && err != http.ErrServerClosed {
 			logger.Fatal("Failed to start server", zap.Error(err))
 		}
 	}()
