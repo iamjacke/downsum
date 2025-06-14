@@ -2,8 +2,10 @@
 package service
 
 import (
-	"sync"
 	"time"
+
+	"github.com/Jacke/downsum/internal/model"
+	"go.uber.org/zap"
 )
 
 // SubtitleState represents the possible states of subtitle processing.
@@ -35,16 +37,21 @@ type SubtitleProgress struct {
 // SubtitleStateManager handles state transitions and progress tracking for subtitle processing.
 // It provides thread-safe operations for managing the state of multiple subtitle processing operations.
 type SubtitleStateManager struct {
-	states sync.Map // map[string]SubtitleProgress - Thread-safe map of video IDs to their processing states
+	statusService *StatusService
 }
 
 // NewSubtitleStateManager creates a new instance of SubtitleStateManager.
-// It initializes a new state manager with an empty state map.
+// It initializes a new state manager with a reference to the status service.
+//
+// Parameters:
+//   - statusService: The status service to use for state updates
 //
 // Returns:
 //   - *SubtitleStateManager: A new SubtitleStateManager instance
-func NewSubtitleStateManager() *SubtitleStateManager {
-	return &SubtitleStateManager{}
+func NewSubtitleStateManager(statusService *StatusService) *SubtitleStateManager {
+	return &SubtitleStateManager{
+		statusService: statusService,
+	}
 }
 
 // SetState sets the state and progress for a video's subtitle processing.
@@ -56,6 +63,7 @@ func NewSubtitleStateManager() *SubtitleStateManager {
 //   - progress: The progress percentage (0-100)
 //   - err: Any error that occurred during processing
 func (m *SubtitleStateManager) SetState(videoID string, state SubtitleState, progress uint8, err error) {
+	m.statusService.logger.Info("SetState", zap.String("videoID", videoID), zap.String("state", string(state)), zap.Uint8("progress", progress), zap.Error(err))
 	if progress > 100 {
 		progress = 100
 	}
@@ -65,12 +73,7 @@ func (m *SubtitleStateManager) SetState(videoID string, state SubtitleState, pro
 		errMsg = err.Error()
 	}
 
-	m.states.Store(videoID, SubtitleProgress{
-		State:     state,
-		Progress:  progress,
-		Error:     errMsg,
-		UpdatedAt: time.Now(),
-	})
+	m.statusService.UpdateSubtitleStatus(videoID, model.StatusType(state), progress, errMsg)
 }
 
 // GetState returns the current state and progress for a video's subtitle processing.
@@ -82,13 +85,12 @@ func (m *SubtitleStateManager) SetState(videoID string, state SubtitleState, pro
 // Returns:
 //   - SubtitleProgress: The current progress information for the video
 func (m *SubtitleStateManager) GetState(videoID string) SubtitleProgress {
-	if v, ok := m.states.Load(videoID); ok {
-		return v.(SubtitleProgress)
-	}
+	status := m.statusService.GetSubtitleStatus(videoID)
 	return SubtitleProgress{
-		State:     StateUnknown,
-		Progress:  0,
-		UpdatedAt: time.Now(),
+		State:     SubtitleState(status.Type),
+		Progress:  status.Progress,
+		Error:     status.Error,
+		UpdatedAt: status.UpdatedAt,
 	}
 }
 
@@ -99,10 +101,8 @@ func (m *SubtitleStateManager) GetState(videoID string) SubtitleProgress {
 //   - videoID: The YouTube video ID
 //   - progress: The new progress percentage (0-100)
 func (m *SubtitleStateManager) UpdateProgress(videoID string, progress uint8) {
-	if v, ok := m.states.Load(videoID); ok {
-		current := v.(SubtitleProgress)
-		m.SetState(videoID, current.State, progress, nil)
-	}
+	status := m.statusService.GetSubtitleStatus(videoID)
+	m.statusService.UpdateSubtitleStatus(videoID, status.Type, progress, status.Error)
 }
 
 // ValidateStateTransition checks if a state transition is valid according to the defined state machine.

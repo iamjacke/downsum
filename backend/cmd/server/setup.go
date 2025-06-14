@@ -37,8 +37,8 @@ var (
 // 3. Downloads missing or outdated local files from S3
 // 4. Updates local metadata and saves to SQLite
 func Setup(s3Client *s3.Client, forceUpdate bool, openaiClient *openai.Client, cfg *config.Config) error {
-	log.Println("📦 Running metadata migration...")
 	bucket := cfg.S3.Bucket
+	log.Printf("📦 Running metadata migration... %s", bucket)
 
 	localDirs := scanLocalStorage(cfg)
 	existingObjects := fetchS3Objects(s3Client, bucket)
@@ -125,7 +125,7 @@ func getStoragePath(cfg *config.Config) string {
 func fetchS3Objects(s3Client *s3.Client, bucket string) map[string]bool {
 	existingObjects, err := listObjectsMap(s3Client, bucket, "")
 	if err != nil {
-		log.Printf("❌ Ошибка при получении всех объектов S3: %v", err)
+		log.Printf("❌ Ошибка при получении всех объектов S3: %v %s", err, bucket)
 		return nil
 	}
 	return existingObjects

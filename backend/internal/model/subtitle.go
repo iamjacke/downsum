@@ -33,7 +33,6 @@ type Subtitle struct {
 	UpdatedAt time.Time      `json:"updatedAt" db:"updated_at"`
 	Summary   string         `json:"summary,omitempty"`
 	Files     []SubtitleFile `json:"files" db:"files"`
-	Status    Status         `json:"status" db:"status"`
 }
 
 // TableName specifies the table name for the Subtitle model
@@ -56,7 +55,6 @@ func FromDBSubtitle(dbSubtitle *db.Subtitle) *Subtitle {
 		CreatedAt: dbSubtitle.CreatedAt,
 		UpdatedAt: dbSubtitle.UpdatedAt,
 		Files:     []SubtitleFile{{Format: "subtitle.txt", URL: "subtitle.txt"}, {Format: "subtitle.srt", URL: "subtitle.srt"}, {Format: "metadata.json", URL: "metadata.json"}},
-		Status:    Status{State: "completed"},
 	}
 }
 
@@ -98,15 +96,15 @@ type PyOutput struct {
 
 // SubtitleMetadata represents metadata for a video
 type SubtitleMetadata struct {
-	VideoID   string         `json:"videoId" db:"video_id"`
-	Title     string         `json:"title" db:"title"`
-	Author    string         `json:"author" db:"author"`
-	AuthorURL string         `json:"authorUrl" db:"author_url"`
-	Thumbnail string         `json:"thumbnail" db:"thumbnail"`
-	URL       string         `json:"url" db:"url"`
-	CreatedAt time.Time      `json:"createdAt" db:"created_at"`
-	Status    Status         `json:"status" db:"status"`
-	Files     []SubtitleFile `json:"files" db:"files"`
+	VideoID   string          `json:"videoId" db:"video_id"`
+	Title     string          `json:"title" db:"title"`
+	Author    string          `json:"author" db:"author"`
+	AuthorURL string          `json:"authorUrl" db:"author_url"`
+	Thumbnail string          `json:"thumbnail" db:"thumbnail"`
+	URL       string          `json:"url" db:"url"`
+	CreatedAt time.Time       `json:"createdAt" db:"created_at"`
+	Files     []SubtitleFile  `json:"files" db:"files"`
+	Status    *SubtitleStatus `json:"status,omitempty"`
 }
 
 // Status represents the status of a subtitle

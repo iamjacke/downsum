@@ -73,7 +73,6 @@ func (s *YouTubeService) GetVideoMetadata(ctx context.Context, videoID string) (
 			Thumbnail: info.Thumbnail,
 			URL:       info.URL,
 			CreatedAt: time.Now(),
-			Status:    model.Status{State: "pending"},
 			Files:     []model.SubtitleFile{},
 		}, nil
 	}
@@ -92,7 +91,6 @@ func (s *YouTubeService) GetVideoMetadata(ctx context.Context, videoID string) (
 		Thumbnail: info.Thumbnail,
 		URL:       info.URL,
 		CreatedAt: time.Now(),
-		Status:    model.Status{State: "pending"},
 		Files:     []model.SubtitleFile{},
 	}, nil
 }
@@ -126,7 +124,6 @@ func (s *YouTubeService) GetVideoMetadataByAPI(ctx context.Context, videoID stri
 		Thumbnail: snippet.Thumbnails.Default.Url,
 		URL:       fmt.Sprintf("https://www.youtube.com/watch?v=%s", videoID),
 		CreatedAt: time.Now(),
-		Status:    model.Status{State: "pending"},
 		Files:     []model.SubtitleFile{},
 	}, nil
 }

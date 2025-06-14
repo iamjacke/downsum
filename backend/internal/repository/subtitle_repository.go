@@ -155,16 +155,15 @@ func (r *SQLiteSubtitleRepository) DeleteSubtitle(ctx context.Context, videoID s
 func (r *SQLiteSubtitleRepository) SaveSubtitleMetadata(ctx context.Context, metadata *model.SubtitleMetadata) error {
 	query := `
 		INSERT INTO subtitles (
-			video_id, title, author, author_url, thumbnail, url, created_at, status
+			video_id, title, author, author_url, thumbnail, url, created_at
 		) VALUES (
-			:video_id, :title, :author, :author_url, :thumbnail, :url, :created_at, :status
+			:video_id, :title, :author, :author_url, :thumbnail, :url, :created_at
 		) ON CONFLICT(video_id) DO UPDATE SET
 			title = :title,
 			author = :author,
 			author_url = :author_url,
 			thumbnail = :thumbnail,
-			url = :url,
-			status = :status
+			url = :url
 	`
 	// Создаем временную структуру для сохранения
 	type tempMetadata struct {
@@ -175,7 +174,6 @@ func (r *SQLiteSubtitleRepository) SaveSubtitleMetadata(ctx context.Context, met
 		Thumbnail string    `db:"thumbnail"`
 		URL       string    `db:"url"`
 		CreatedAt time.Time `db:"created_at"`
-		Status    string    `db:"status"`
 	}
 
 	temp := tempMetadata{
@@ -186,7 +184,6 @@ func (r *SQLiteSubtitleRepository) SaveSubtitleMetadata(ctx context.Context, met
 		Thumbnail: metadata.Thumbnail,
 		URL:       metadata.URL,
 		CreatedAt: metadata.CreatedAt,
-		Status:    metadata.Status.State,
 	}
 
 	_, err := r.db.NamedExecContext(ctx, query, temp)
