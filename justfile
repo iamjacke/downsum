@@ -60,6 +60,9 @@ watch-extension:
 
 # ==== BACKEND ====
 
+backend-test: 
+    cd {{BACKEND_DIR}} && go test ./...
+
 ensure-air:
     if ! command -v air >/dev/null 2>&1; then \
       echo "air not found, installing..."; \

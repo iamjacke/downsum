@@ -1,0 +1,1087 @@
+1
+00:00:00,160 --> 00:00:02,399
+So, the other day I was wondering, are
+
+2
+00:00:02,399 --> 00:00:05,279
+there fishes that never get caught?
+
+3
+00:00:05,279 --> 00:00:07,359
+Fishes that know that bait is way too
+
+4
+00:00:07,359 --> 00:00:09,360
+good to be true, and if that they take
+
+5
+00:00:09,360 --> 00:00:11,759
+it, they'll end up well getting hooked.
+
+6
+00:00:11,759 --> 00:00:14,080
+Because for most fishes, a delicious
+
+7
+00:00:14,080 --> 00:00:16,720
+worm seems way too enticing to pass up,
+
+8
+00:00:16,720 --> 00:00:18,720
+even if later it means death. If it
+
+9
+00:00:18,720 --> 00:00:21,439
+means getting unalived. Just kidding. If
+
+10
+00:00:21,439 --> 00:00:24,640
+it means getting chopped up. But hey,
+
+11
+00:00:24,640 --> 00:00:26,480
+the worm was right there and they got
+
+12
+00:00:26,480 --> 00:00:29,119
+hooked on its convenient. In the case of
+
+13
+00:00:29,119 --> 00:00:31,439
+man, we don't pay we don't usually pay
+
+14
+00:00:31,439 --> 00:00:33,280
+for convenience with our life, but
+
+15
+00:00:33,280 --> 00:00:35,840
+rather with our wallet. Now, at this
+
+16
+00:00:35,840 --> 00:00:37,600
+point, I think most of us have heard of
+
+17
+00:00:37,600 --> 00:00:39,600
+rugpools before. The concept of a
+
+18
+00:00:39,600 --> 00:00:41,760
+rugpool, which is in general terms,
+
+19
+00:00:41,760 --> 00:00:43,840
+getting a ton of people to invest, let's
+
+20
+00:00:43,840 --> 00:00:45,760
+say, into a crypto asset that will
+
+21
+00:00:45,760 --> 00:00:47,760
+definitely become the next big thing,
+
+22
+00:00:47,760 --> 00:00:49,760
+except it doesn't. And the creators of
+
+23
+00:00:49,760 --> 00:00:51,920
+the scheme end up running away with the
+
+24
+00:00:51,920 --> 00:00:54,399
+money. Rugpulls can be illegal, which on
+
+25
+00:00:54,399 --> 00:00:56,399
+its own already sounds nuts. like what
+
+26
+00:00:56,399 --> 00:00:58,879
+do you mean can be illegal? Yeah, very
+
+27
+00:00:58,879 --> 00:01:00,640
+poorly regulated and a lot of people
+
+28
+00:01:00,640 --> 00:01:02,480
+have gotten away with it. Along those
+
+29
+00:01:02,480 --> 00:01:04,239
+lines, we also find the Kickstarter
+
+30
+00:01:04,239 --> 00:01:06,720
+scam, which is a rugpull of sorts. We
+
+31
+00:01:06,720 --> 00:01:08,000
+all know Kickstarter, massive
+
+32
+00:01:08,000 --> 00:01:09,920
+crowdfunding platform, sell people on
+
+33
+00:01:09,920 --> 00:01:12,320
+some crazy idea, get people to invest on
+
+34
+00:01:12,320 --> 00:01:14,880
+that crazy idea and never deliver. Just
+
+35
+00:01:14,880 --> 00:01:16,799
+run away with that money. And I think
+
+36
+00:01:16,799 --> 00:01:18,560
+it's pretty easy to call these out for
+
+37
+00:01:18,560 --> 00:01:20,720
+what they are, scams, and not have
+
+38
+00:01:20,720 --> 00:01:22,720
+anyone disagree except probably the
+
+39
+00:01:22,720 --> 00:01:25,360
+scammers. So really quick rant on that
+
+40
+00:01:25,360 --> 00:01:27,439
+hot take if you will. I personally
+
+41
+00:01:27,439 --> 00:01:29,439
+dislike the idea that when someone gets
+
+42
+00:01:29,439 --> 00:01:31,200
+rugpulled like last year with the hawk
+
+43
+00:01:31,200 --> 00:01:33,119
+to a coin. The general reaction of a lot
+
+44
+00:01:33,119 --> 00:01:35,280
+of people is those people deserved to
+
+45
+00:01:35,280 --> 00:01:37,200
+get scammed. I don't like the argument
+
+46
+00:01:37,200 --> 00:01:39,600
+of people who fall for traps and scams
+
+47
+00:01:39,600 --> 00:01:41,759
+deserve it. Just because you wouldn't
+
+48
+00:01:41,759 --> 00:01:43,520
+fall for a crypto scam doesn't mean
+
+49
+00:01:43,520 --> 00:01:45,680
+you're impervious to all types of scams.
+
+50
+00:01:45,680 --> 00:01:47,520
+I mean maybe you are. But generally if
+
+51
+00:01:47,520 --> 00:01:49,920
+something can be designed to maliciously
+
+52
+00:01:49,920 --> 00:01:52,079
+coersse or deceive someone out of their
+
+53
+00:01:52,079 --> 00:01:54,479
+money then it should be regulated. On
+
+54
+00:01:54,479 --> 00:01:56,479
+the other hand regulation means less
+
+55
+00:01:56,479 --> 00:01:59,040
+freedom. But if everything was legal and
+
+56
+00:01:59,040 --> 00:02:01,280
+unregulated and free but you fell for
+
+57
+00:02:01,280 --> 00:02:03,520
+something that scammed or kill you then
+
+58
+00:02:03,520 --> 00:02:05,840
+what? It's on you. I guess this is part
+
+59
+00:02:05,840 --> 00:02:08,000
+of a greater debate. Being in a wild
+
+60
+00:02:08,000 --> 00:02:10,239
+west free-for-all versus being in an
+
+61
+00:02:10,239 --> 00:02:12,800
+ordered safe quote unquote surveillance
+
+62
+00:02:12,800 --> 00:02:15,040
+state where everything is regulated. H
+
+63
+00:02:15,040 --> 00:02:16,800
+topic for another day. But back to the
+
+64
+00:02:16,800 --> 00:02:18,879
+point, rugpools, crypto rugpools,
+
+65
+00:02:18,879 --> 00:02:20,560
+Kickstarter scams. What does this have
+
+66
+00:02:20,560 --> 00:02:23,520
+to do with AI or fish? There's this
+
+67
+00:02:23,520 --> 00:02:25,599
+concept which I like to call in a very
+
+68
+00:02:25,599 --> 00:02:28,080
+critical way the corporate rugpool. The
+
+69
+00:02:28,080 --> 00:02:30,239
+corporate rugpool is a newer business
+
+70
+00:02:30,239 --> 00:02:32,319
+model than tech where a company provides
+
+71
+00:02:32,319 --> 00:02:34,640
+an innovative product or service or
+
+72
+00:02:34,640 --> 00:02:36,640
+product as a service and at first it
+
+73
+00:02:36,640 --> 00:02:38,560
+seems way too good to be true like it's
+
+74
+00:02:38,560 --> 00:02:40,400
+a great product, great service. In
+
+75
+00:02:40,400 --> 00:02:41,680
+reality, it's too good to be
+
+76
+00:02:41,680 --> 00:02:43,680
+sustainable. this good product or
+
+77
+00:02:43,680 --> 00:02:46,560
+service is just good for now and the
+
+78
+00:02:46,560 --> 00:02:48,080
+company is actually losing a ton of
+
+79
+00:02:48,080 --> 00:02:49,760
+money. So, this is a phase and this
+
+80
+00:02:49,760 --> 00:02:51,920
+phase has a name. It's the subsidizing
+
+81
+00:02:51,920 --> 00:02:53,599
+phase. So, it's not a problem to lose
+
+82
+00:02:53,599 --> 00:02:55,519
+money so long as the product or service
+
+83
+00:02:55,519 --> 00:02:57,519
+is so good that it generates a massive
+
+84
+00:02:57,519 --> 00:02:59,360
+user base. It almost gets to the point
+
+85
+00:02:59,360 --> 00:03:01,760
+where new users get paid to not use the
+
+86
+00:03:01,760 --> 00:03:04,000
+competition. Like, not really, but
+
+87
+00:03:04,000 --> 00:03:05,840
+almost. The point is to beat the
+
+88
+00:03:05,840 --> 00:03:07,920
+competition just by having more money
+
+89
+00:03:07,920 --> 00:03:09,920
+than them. It's like you can't sustain
+
+90
+00:03:09,920 --> 00:03:11,840
+your business because you can't bear to
+
+91
+00:03:11,840 --> 00:03:14,480
+lose as much money as I, the giant
+
+92
+00:03:14,480 --> 00:03:16,480
+corporation, can. And then once you're
+
+93
+00:03:16,480 --> 00:03:18,879
+really hooked alongside a ton of people,
+
+94
+00:03:18,879 --> 00:03:20,640
+the company decides it needs to make
+
+95
+00:03:20,640 --> 00:03:22,480
+money. Now, I'm not saying that they
+
+96
+00:03:22,480 --> 00:03:24,480
+shouldn't make money. Obviously, it's
+
+97
+00:03:24,480 --> 00:03:26,159
+not a charity. But the problem is that
+
+98
+00:03:26,159 --> 00:03:28,159
+the changes these companies make in
+
+99
+00:03:28,159 --> 00:03:30,400
+order to actually make money sometimes,
+
+100
+00:03:30,400 --> 00:03:32,799
+often times shattered the illusion or
+
+101
+00:03:32,799 --> 00:03:34,799
+the standout factor that the original
+
+102
+00:03:34,799 --> 00:03:36,959
+product or service provided in the first
+
+103
+00:03:36,959 --> 00:03:39,200
+place. It makes the experience worse or
+
+104
+00:03:39,200 --> 00:03:41,200
+it costs more and it's no longer a
+
+105
+00:03:41,200 --> 00:03:43,920
+better or affordable alternative. It's
+
+106
+00:03:43,920 --> 00:03:46,560
+just the only option because it outspent
+
+107
+00:03:46,560 --> 00:03:48,799
+the competition out of existence. Oftent
+
+108
+00:03:48,799 --> 00:03:50,959
+times it's both a worse experience and a
+
+109
+00:03:50,959 --> 00:03:53,680
+pricier one. So that's what I call the
+
+110
+00:03:53,680 --> 00:03:55,920
+corporate rugpool. Unlike a crypto
+
+111
+00:03:55,920 --> 00:03:58,480
+rugpool, it's not as black and white. No
+
+112
+00:03:58,480 --> 00:04:00,480
+one technically got scammed. They just
+
+113
+00:04:00,480 --> 00:04:03,200
+got the first hit for free or for cheap.
+
+114
+00:04:03,200 --> 00:04:05,840
+But to me, it's not a tactic that I like
+
+115
+00:04:05,840 --> 00:04:08,000
+to amass a consumer base and then
+
+116
+00:04:08,000 --> 00:04:09,599
+squeeze them once they're hooked. All
+
+117
+00:04:09,599 --> 00:04:11,439
+this to say that in the emerging
+
+118
+00:04:11,439 --> 00:04:13,439
+industry of AI, that's where we
+
+119
+00:04:13,439 --> 00:04:16,320
+currently are, the first free hit.
+
+120
+00:04:16,320 --> 00:04:18,959
+Currently, I'd say AI is pretty much the
+
+121
+00:04:18,959 --> 00:04:21,440
+best tool for research, advice,
+
+122
+00:04:21,440 --> 00:04:23,040
+essentially getting things done, pretty
+
+123
+00:04:23,040 --> 00:04:25,600
+much anything with very little downside.
+
+124
+00:04:25,600 --> 00:04:27,680
+There's a ton of free options and
+
+125
+00:04:27,680 --> 00:04:29,600
+currently the paid tier is almost not
+
+126
+00:04:29,600 --> 00:04:31,520
+even worth it because the free version
+
+127
+00:04:31,520 --> 00:04:33,280
+is good enough for most people. There
+
+128
+00:04:33,280 --> 00:04:35,120
+are stories like this Reddit user and
+
+129
+00:04:35,120 --> 00:04:36,720
+his experience with a jaw clicking
+
+130
+00:04:36,720 --> 00:04:38,720
+issue. Basically, he typed out what he
+
+131
+00:04:38,720 --> 00:04:41,600
+felt to chat GPT and it fixed it in 60
+
+132
+00:04:41,600 --> 00:04:43,759
+seconds after years of professionals not
+
+133
+00:04:43,759 --> 00:04:45,600
+being able to. More and more people are
+
+134
+00:04:45,600 --> 00:04:47,840
+finding tons of utility with AI and
+
+135
+00:04:47,840 --> 00:04:49,840
+incorporating it into their work, their
+
+136
+00:04:49,840 --> 00:04:52,000
+lives, their hobbies in a way that makes
+
+137
+00:04:52,000 --> 00:04:54,880
+them more and more dependent on it. Like
+
+138
+00:04:54,880 --> 00:04:56,320
+a lot of people, I'm I'm pretty much
+
+139
+00:04:56,320 --> 00:04:58,639
+hooked on AI at this point. And I
+
+140
+00:04:58,639 --> 00:05:00,960
+decided to run this idea of the
+
+141
+00:05:00,960 --> 00:05:03,440
+corporate rugpool by GPT. And its
+
+142
+00:05:03,440 --> 00:05:05,840
+response was, "Yeah, honestly, kind of
+
+143
+00:05:05,840 --> 00:05:08,800
+sinister." I asked, "Is AI currently
+
+144
+00:05:08,800 --> 00:05:10,560
+profitable? Tons of people like me are
+
+145
+00:05:10,560 --> 00:05:12,800
+using the free version of GPT and many
+
+146
+00:05:12,800 --> 00:05:15,039
+other AIs. Will it be like Uber that
+
+147
+00:05:15,039 --> 00:05:16,720
+used to be a great service at a low
+
+148
+00:05:16,720 --> 00:05:18,639
+price, but once the adoption rate grew
+
+149
+00:05:18,639 --> 00:05:20,400
+and the competition dwindled, they
+
+150
+00:05:20,400 --> 00:05:22,080
+raised their prices and lowered the
+
+151
+00:05:22,080 --> 00:05:24,240
+quality of their service? And it went
+
+152
+00:05:24,240 --> 00:05:26,320
+pretty in-depth. But the last sentence
+
+153
+00:05:26,320 --> 00:05:28,000
+before encouraging me to continue the
+
+154
+00:05:28,000 --> 00:05:30,400
+conversation was, "You're absolutely
+
+155
+00:05:30,400 --> 00:05:33,199
+right. This is the subsidized phase. The
+
+156
+00:05:33,199 --> 00:05:35,120
+real cost will show up once AI is
+
+157
+00:05:35,120 --> 00:05:37,759
+embedded in your phone, browser,
+
+158
+00:05:37,759 --> 00:05:40,960
+workplace, and even your body. And
+
+159
+00:05:40,960 --> 00:05:43,039
+there's no going back." Yeah, it's
+
+160
+00:05:43,039 --> 00:05:45,039
+pretty much a Black Mirror episode. It
+
+161
+00:05:45,039 --> 00:05:46,880
+It is a Black Mirror episode, actually.
+
+162
+00:05:46,880 --> 00:05:49,600
+The first one from season 7. Now,
+
+163
+00:05:49,600 --> 00:05:51,759
+currently, no one has AI chips embedded
+
+164
+00:05:51,759 --> 00:05:53,360
+in their brains or elsewhere in their
+
+165
+00:05:53,360 --> 00:05:55,440
+bodies. But AI has become a pretty big
+
+166
+00:05:55,440 --> 00:05:58,240
+part, a fundamental part of a ton of
+
+167
+00:05:58,240 --> 00:06:00,160
+people's lives, I think. Who would
+
+168
+00:06:00,160 --> 00:06:02,160
+suffer the most? Who would feel the pain
+
+169
+00:06:02,160 --> 00:06:05,120
+of using AI to get work done, but then
+
+170
+00:06:05,120 --> 00:06:06,319
+they announced they're not going to have
+
+171
+00:06:06,319 --> 00:06:08,479
+a free tier anymore? And my first
+
+172
+00:06:08,479 --> 00:06:10,400
+thought would have to be students. I
+
+173
+00:06:10,400 --> 00:06:12,880
+wouldn't be surprised. I expect even
+
+174
+00:06:12,880 --> 00:06:14,560
+that their students who have no idea
+
+175
+00:06:14,560 --> 00:06:16,400
+what's going on in their classes, at
+
+176
+00:06:16,400 --> 00:06:18,240
+least one, and the only way they're
+
+177
+00:06:18,240 --> 00:06:20,400
+currently surviving is by using AI for
+
+178
+00:06:20,400 --> 00:06:22,319
+everything. Imagine when all of a sudden
+
+179
+00:06:22,319 --> 00:06:24,240
+they have to pay or they won't be able
+
+180
+00:06:24,240 --> 00:06:26,000
+to use it anymore. There's no doubt
+
+181
+00:06:26,000 --> 00:06:27,919
+they're going to do it right away. I
+
+182
+00:06:27,919 --> 00:06:31,199
+wonder if if that's the case, then if AI
+
+183
+00:06:31,199 --> 00:06:33,919
+will start to monetize around the finals
+
+184
+00:06:33,919 --> 00:06:36,240
+season of a semester. And the thing is,
+
+185
+00:06:36,240 --> 00:06:38,479
+it's not like all AI companies will
+
+186
+00:06:38,479 --> 00:06:40,400
+start monetizing at the same time,
+
+187
+00:06:40,400 --> 00:06:41,919
+right? But I'm pretty sure it will be
+
+188
+00:06:41,919 --> 00:06:43,840
+just like when Samsung would mock Apple
+
+189
+00:06:43,840 --> 00:06:45,919
+for getting rid of the headphone jack
+
+190
+00:06:45,919 --> 00:06:47,759
+only to get rid of it themselves the
+
+191
+00:06:47,759 --> 00:06:50,000
+next year. AI companies will mock others
+
+192
+00:06:50,000 --> 00:06:52,400
+for not being free, not having a free
+
+193
+00:06:52,400 --> 00:06:54,319
+tier. And a ton of people will migrate
+
+194
+00:06:54,319 --> 00:06:56,319
+to the free services only to face
+
+195
+00:06:56,319 --> 00:06:58,400
+another pay wall just a couple months
+
+196
+00:06:58,400 --> 00:07:00,560
+in. And thinking about it, a paid
+
+197
+00:07:00,560 --> 00:07:02,800
+service, a subscriptionbased service
+
+198
+00:07:02,800 --> 00:07:04,880
+doesn't sound like the worst thing ever.
+
+199
+00:07:04,880 --> 00:07:06,639
+But once a company gets comfortable
+
+200
+00:07:06,639 --> 00:07:08,639
+charging money, there really is no
+
+201
+00:07:08,639 --> 00:07:10,880
+underestimating corporate greed. So
+
+202
+00:07:10,880 --> 00:07:12,319
+really, it won't be a matter of just
+
+203
+00:07:12,319 --> 00:07:14,479
+having to pay a price. But also, I
+
+204
+00:07:14,479 --> 00:07:16,240
+imagine the features will either
+
+205
+00:07:16,240 --> 00:07:17,759
+stagnate because currently we're seeing
+
+206
+00:07:17,759 --> 00:07:20,240
+a ton of improvements really fast. So
+
+207
+00:07:20,240 --> 00:07:22,880
+some stagnation, like a roll back to a
+
+208
+00:07:22,880 --> 00:07:25,280
+cheaper AI model. And like I said, once
+
+209
+00:07:25,280 --> 00:07:27,440
+one company starts, the rest will follow
+
+210
+00:07:27,440 --> 00:07:30,000
+inevitably. The problem with monetizing
+
+211
+00:07:30,000 --> 00:07:33,120
+AI is that beyond a paid service, which
+
+212
+00:07:33,120 --> 00:07:35,120
+I don't have much of a problem with,
+
+213
+00:07:35,120 --> 00:07:36,880
+there's also more, in my opinion,
+
+214
+00:07:36,880 --> 00:07:39,599
+heinous ways of making money, ads. And I
+
+215
+00:07:39,599 --> 00:07:41,440
+really hate ads. Ads have always been
+
+216
+00:07:41,440 --> 00:07:43,599
+the quick and dirty way of monetizing
+
+217
+00:07:43,599 --> 00:07:45,199
+pretty much anything. Whether it's an
+
+218
+00:07:45,199 --> 00:07:47,520
+annoying banner in a mobile game or an
+
+219
+00:07:47,520 --> 00:07:49,840
+even more annoying full screen ad, an ad
+
+220
+00:07:49,840 --> 00:07:51,680
+in the shape of an Instagram post or
+
+221
+00:07:51,680 --> 00:07:53,759
+real, they all suck. And we're dealing
+
+222
+00:07:53,759 --> 00:07:56,080
+with AI here. So, the ads will be based
+
+223
+00:07:56,080 --> 00:07:57,919
+on your interactions. And I think it's
+
+224
+00:07:57,919 --> 00:08:00,400
+an extra layer of pain when the ads are
+
+225
+00:08:00,400 --> 00:08:02,400
+related to your interests. So AI will
+
+226
+00:08:02,400 --> 00:08:04,080
+pretty much psychoanalyze you in a way
+
+227
+00:08:04,080 --> 00:08:06,560
+that its ads will be beyond targeted.
+
+228
+00:08:06,560 --> 00:08:08,560
+Owners of Samsung phones will soon have
+
+229
+00:08:08,560 --> 00:08:11,199
+the option to display lock screen ads
+
+230
+00:08:11,199 --> 00:08:13,440
+featuring AI generated versions of
+
+231
+00:08:13,440 --> 00:08:16,000
+themselves wearing the advertised
+
+232
+00:08:16,000 --> 00:08:17,919
+products. I think back to that story
+
+233
+00:08:17,919 --> 00:08:20,000
+about the jaw clicking issue. Imagine
+
+234
+00:08:20,000 --> 00:08:22,319
+once chat GPT starts cutting corners,
+
+235
+00:08:22,319 --> 00:08:24,400
+it'll instead refer you to ads. like I
+
+236
+00:08:24,400 --> 00:08:25,840
+wouldn't be surprised if instead of
+
+237
+00:08:25,840 --> 00:08:27,919
+actually helping you, it would say as an
+
+238
+00:08:27,919 --> 00:08:30,000
+AI model, I am not qualified for such
+
+239
+00:08:30,000 --> 00:08:32,000
+and such and then you get an ad for some
+
+240
+00:08:32,000 --> 00:08:34,080
+medication instead or I guess equally
+
+241
+00:08:34,080 --> 00:08:36,640
+bad having to pay extra for the health
+
+242
+00:08:36,640 --> 00:08:39,200
+and fitness add-on. I really hope I'm
+
+243
+00:08:39,200 --> 00:08:41,279
+not giving them any ideas here. Imagine
+
+244
+00:08:41,279 --> 00:08:44,080
+AI morphing into the Adobe suite. AI
+
+245
+00:08:44,080 --> 00:08:45,920
+companies should be smarter than that
+
+246
+00:08:45,920 --> 00:08:47,920
+and not shoot themselves in the foot.
+
+247
+00:08:47,920 --> 00:08:49,519
+But that's the thing. It's like Google.
+
+248
+00:08:49,519 --> 00:08:51,680
+Google is ironically getting a ton of
+
+249
+00:08:51,680 --> 00:08:54,080
+hate because how it's incorporating AI
+
+250
+00:08:54,080 --> 00:08:56,160
+in its search responses. You go to
+
+251
+00:08:56,160 --> 00:08:57,760
+Google for reliable sources of
+
+252
+00:08:57,760 --> 00:09:00,080
+information and instead you get an AI
+
+253
+00:09:00,080 --> 00:09:01,600
+that a lot of times answers the
+
+254
+00:09:01,600 --> 00:09:03,519
+stupidest [ __ ] imaginable. So, what's
+
+255
+00:09:03,519 --> 00:09:05,680
+the takeaway here? Realistically, AI is
+
+256
+00:09:05,680 --> 00:09:07,760
+too good and too convenient for it to be
+
+257
+00:09:07,760 --> 00:09:09,760
+sustainable long term the way it
+
+258
+00:09:09,760 --> 00:09:11,680
+currently is. Whether you love it or
+
+259
+00:09:11,680 --> 00:09:13,279
+hate it, we're currently going through a
+
+260
+00:09:13,279 --> 00:09:15,040
+hyped up phase of this emerging
+
+261
+00:09:15,040 --> 00:09:16,880
+technology. So, things are bound to
+
+262
+00:09:16,880 --> 00:09:19,040
+change. And I hate to say it, but I
+
+263
+00:09:19,040 --> 00:09:20,880
+think things will get worse. The good
+
+264
+00:09:20,880 --> 00:09:22,480
+thing, though, is that there's plenty of
+
+265
+00:09:22,480 --> 00:09:24,560
+options and open- source alternatives
+
+266
+00:09:24,560 --> 00:09:26,640
+should remain available. Let's just hope
+
+267
+00:09:26,640 --> 00:09:28,560
+they don't lag too far behind. I guess
+
+268
+00:09:28,560 --> 00:09:30,800
+we'll have to see how AI matures as a
+
+269
+00:09:30,800 --> 00:09:32,959
+technology and how it will continue to
+
+270
+00:09:32,959 --> 00:09:34,560
+influence the world, but most
+
+271
+00:09:34,560 --> 00:09:37,680
+importantly, how things will change once
+
+272
+00:09:37,680 --> 00:09:41,720
+AI starts to monetize.
