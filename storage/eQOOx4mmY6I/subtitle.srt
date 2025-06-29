@@ -1,0 +1,1195 @@
+1
+00:00:04,720 --> 00:00:06,480
+as I was mindlessly scrolling for a game
+
+2
+00:00:06,480 --> 00:00:08,360
+to play I was struck with a thought
+
+3
+00:00:08,360 --> 00:00:09,960
+could a beloved game from my childhood
+
+4
+00:00:09,960 --> 00:00:12,639
+run on my modern Windows 11 PC Worms 2
+
+5
+00:00:12,639 --> 00:00:15,080
+was released in 1997 also the last year
+
+6
+00:00:15,080 --> 00:00:17,000
+of the uk1 euro
+
+7
+00:00:17,000 --> 00:00:19,439
+vision but due to window's Relentless
+
+8
+00:00:19,439 --> 00:00:21,080
+obsession with backwards compatibility I
+
+9
+00:00:21,080 --> 00:00:23,039
+was wondering if it would just work
+
+10
+00:00:23,039 --> 00:00:24,720
+heading over to good old games I saw
+
+11
+00:00:24,720 --> 00:00:26,240
+that not only did they have it it was
+
+12
+00:00:26,240 --> 00:00:28,920
+also only a quit not being able to pass
+
+13
+00:00:28,920 --> 00:00:31,000
+up a bargain I part with 1 Sterling
+
+14
+00:00:31,000 --> 00:00:33,210
+downloaded and launched
+
+15
+00:00:33,210 --> 00:00:37,800
+[Music]
+
+16
+00:00:37,800 --> 00:00:40,719
+it however all was not as it seemed
+
+17
+00:00:40,719 --> 00:00:42,840
+after that incredible intro movie
+
+18
+00:00:42,840 --> 00:00:45,160
+nothing
+
+19
+00:00:46,120 --> 00:00:50,039
+happened uh computer
+
+20
+00:00:50,039 --> 00:00:52,320
+Hello
+
+21
+00:00:52,320 --> 00:00:55,559
+computer hello after trying a few times
+
+22
+00:00:55,559 --> 00:00:57,519
+to no avail I headed to the comment
+
+23
+00:00:57,519 --> 00:00:59,480
+section it seems I'm not alone in my
+
+24
+00:00:59,480 --> 00:01:01,640
+struggle to play Worms 2 there's
+
+25
+00:01:01,640 --> 00:01:03,079
+multiple reports of it failing to play
+
+26
+00:01:03,079 --> 00:01:05,159
+on Windows 10 and it seems that despite
+
+27
+00:01:05,159 --> 00:01:06,600
+all the improvements of Windows 11
+
+28
+00:01:06,600 --> 00:01:09,520
+fixing Worms 2 is not one of
+
+29
+00:01:09,520 --> 00:01:12,280
+them the comment section has led me to
+
+30
+00:01:12,280 --> 00:01:13,920
+this forum where apparently there is a
+
+31
+00:01:13,920 --> 00:01:16,759
+fix however it involves downloading a
+
+32
+00:01:16,759 --> 00:01:18,960
+zip file and then copying over some
+
+33
+00:01:18,960 --> 00:01:19,799
+random
+
+34
+00:01:19,799 --> 00:01:23,200
+DLS now I have two issues with this one
+
+35
+00:01:23,200 --> 00:01:26,119
+Not To Doubt the Integrity ofet but I'm
+
+36
+00:01:26,119 --> 00:01:27,320
+skeptical of downloading and running
+
+37
+00:01:27,320 --> 00:01:30,119
+code from a random 2012 Forum post and
+
+38
+00:01:30,119 --> 00:01:32,640
+two where's the fun in that maybe we can
+
+39
+00:01:32,640 --> 00:01:33,840
+figure out what's wrong and fix it
+
+40
+00:01:33,840 --> 00:01:37,200
+ourselves how hard can it be okay let's
+
+41
+00:01:37,200 --> 00:01:39,000
+figure out why it's not running my guess
+
+42
+00:01:39,000 --> 00:01:40,560
+is that it's crashing somewhere in some
+
+43
+00:01:40,560 --> 00:01:42,920
+sort of startup or initialization code
+
+44
+00:01:42,920 --> 00:01:44,479
+so let's run it under a debugger I'm
+
+45
+00:01:44,479 --> 00:01:48,320
+using x64 debug to see where it
+
+46
+00:01:49,520 --> 00:01:52,360
+crashes so the debugger never stops
+
+47
+00:01:52,360 --> 00:01:55,560
+which means it's never reaching
+
+48
+00:01:55,560 --> 00:01:58,039
+main what's happening to my process I
+
+49
+00:01:58,039 --> 00:01:59,520
+can see in the task manager it's still
+
+50
+00:01:59,520 --> 00:02:00,439
+running
+
+51
+00:02:00,439 --> 00:02:02,719
+so let's run procmon which is a Windows
+
+52
+00:02:02,719 --> 00:02:04,520
+tool that shows all the real time file
+
+53
+00:02:04,520 --> 00:02:07,320
+system activity and I can see here it's
+
+54
+00:02:07,320 --> 00:02:09,440
+stuck in an endless loop trying to find
+
+55
+00:02:09,440 --> 00:02:12,360
+and load win mm. dll which according to
+
+56
+00:02:12,360 --> 00:02:14,280
+the internet is a library for Windows
+
+57
+00:02:14,280 --> 00:02:15,840
+Legacy audio
+
+58
+00:02:15,840 --> 00:02:18,040
+components although presumably it wasn't
+
+59
+00:02:18,040 --> 00:02:20,360
+Legacy back in
+
+60
+00:02:20,360 --> 00:02:22,760
+1997 so looking at the stack Trace
+
+61
+00:02:22,760 --> 00:02:24,200
+provided by proon we can see that the
+
+62
+00:02:24,200 --> 00:02:25,840
+code originates in
+
+63
+00:02:25,840 --> 00:02:28,080
+nl.d and this is why our code never
+
+64
+00:02:28,080 --> 00:02:30,040
+reaches main it's getting stuck in an
+
+65
+00:02:30,040 --> 00:02:31,720
+infinite Loop trying to do its initial
+
+66
+00:02:31,720 --> 00:02:33,760
+Library loading so I've done a quick
+
+67
+00:02:33,760 --> 00:02:36,160
+search for the string win mm. dll in the
+
+68
+00:02:36,160 --> 00:02:37,800
+game files to see what might be loading
+
+69
+00:02:37,800 --> 00:02:39,720
+it and it's used by this mysteriously
+
+70
+00:02:39,720 --> 00:02:42,879
+named win 32.dll so let's peek inside
+
+71
+00:02:42,879 --> 00:02:45,239
+the guts of this mysterious DL and to do
+
+72
+00:02:45,239 --> 00:02:46,920
+that I'm using gedra an open source
+
+73
+00:02:46,920 --> 00:02:49,440
+decompiler and disassembler so the first
+
+74
+00:02:49,440 --> 00:02:50,800
+thing I'm going to do is get a list of
+
+75
+00:02:50,800 --> 00:02:53,680
+all the strings in this DL and I'm just
+
+76
+00:02:53,680 --> 00:02:55,640
+looking through them and surprisingly
+
+77
+00:02:55,640 --> 00:02:57,920
+there's a GitHub link so I've gone to
+
+78
+00:02:57,920 --> 00:02:59,519
+this GitHub link and after a bit of
+
+79
+00:02:59,519 --> 00:03:01,040
+reading I've come to the following
+
+80
+00:03:01,040 --> 00:03:03,440
+realization this game assumes it will
+
+81
+00:03:03,440 --> 00:03:05,200
+always be loaded from a CD which was
+
+82
+00:03:05,200 --> 00:03:07,440
+probably a fair assumption back in 1997
+
+83
+00:03:07,440 --> 00:03:08,560
+so that's where it's trying to load all
+
+84
+00:03:08,560 --> 00:03:10,799
+the audio files from what this Library
+
+85
+00:03:10,799 --> 00:03:13,720
+does is effectively patch win mm. dll so
+
+86
+00:03:13,720 --> 00:03:15,080
+that any functions which try to load
+
+87
+00:03:15,080 --> 00:03:17,120
+audio from a CD instead get loaded from
+
+88
+00:03:17,120 --> 00:03:19,319
+a file and all the other functions just
+
+89
+00:03:19,319 --> 00:03:21,560
+get passed through as normal I guess go
+
+90
+00:03:21,560 --> 00:03:24,400
+just ships this with old CD ends anyway
+
+91
+00:03:24,400 --> 00:03:26,400
+there's a GitHub issue which says that
+
+92
+00:03:26,400 --> 00:03:28,599
+it doesn't work on Windows 10 I've
+
+93
+00:03:28,599 --> 00:03:30,239
+skimmed through the code and it looks
+
+94
+00:03:30,239 --> 00:03:32,319
+fairly innocuous so I'm going to clone
+
+95
+00:03:32,319 --> 00:03:35,439
+it build it cross my fingers and import
+
+96
+00:03:35,439 --> 00:03:38,439
+it into the game still broken still
+
+97
+00:03:38,439 --> 00:03:40,439
+endlessly searching for
+
+98
+00:03:40,439 --> 00:03:42,799
+W.D so the GitHub issue says that it's
+
+99
+00:03:42,799 --> 00:03:44,959
+due to the relative paths in the def
+
+100
+00:03:44,959 --> 00:03:47,400
+file So Def file is a Microsoft
+
+101
+00:03:47,400 --> 00:03:48,760
+construct that allows you to map
+
+102
+00:03:48,760 --> 00:03:50,879
+function calls when building a library
+
+103
+00:03:50,879 --> 00:03:52,439
+basically it says that when a user calls
+
+104
+00:03:52,439 --> 00:03:53,959
+X it should actually forward that call
+
+105
+00:03:53,959 --> 00:03:56,360
+to Y and that's how this Library
+
+106
+00:03:56,360 --> 00:03:58,319
+forwards all the non CD audio functions
+
+107
+00:03:58,319 --> 00:04:00,000
+to the original dll you can you can see
+
+108
+00:04:00,000 --> 00:04:01,680
+here that all these functions just get
+
+109
+00:04:01,680 --> 00:04:03,799
+patched through to the wind mm DL
+
+110
+00:04:03,799 --> 00:04:05,360
+version and any of the ones that have
+
+111
+00:04:05,360 --> 00:04:08,239
+been over overridden get passed to the
+
+112
+00:04:08,239 --> 00:04:10,439
+uh libraryies implementation I can see
+
+113
+00:04:10,439 --> 00:04:11,840
+from prop one that it's searching in the
+
+114
+00:04:11,840 --> 00:04:13,920
+right location for these DLS so I'm just
+
+115
+00:04:13,920 --> 00:04:17,760
+going to remove these relative
+
+116
+00:04:20,359 --> 00:04:23,359
+paths
+
+117
+00:04:27,639 --> 00:04:30,440
+and this glorious menu have not seen in
+
+118
+00:04:30,440 --> 00:04:32,199
+over two
+
+119
+00:04:32,199 --> 00:04:34,320
+decades so I played a few rounds to
+
+120
+00:04:34,320 --> 00:04:37,039
+remind myself how bad I was at the
+
+121
+00:04:37,039 --> 00:04:39,160
+game but something was still bothering
+
+122
+00:04:39,160 --> 00:04:42,240
+me the menu specifically this option
+
+123
+00:04:42,240 --> 00:04:44,520
+feels off not only is it lost in the
+
+124
+00:04:44,520 --> 00:04:45,960
+negative space there seems to be
+
+125
+00:04:45,960 --> 00:04:48,199
+something strange with the background so
+
+126
+00:04:48,199 --> 00:04:50,160
+let's grab a screenshot and open it up
+
+127
+00:04:50,160 --> 00:04:52,639
+in photo
+
+128
+00:04:58,560 --> 00:05:00,639
+shop
+
+129
+00:05:00,639 --> 00:05:02,039
+there's clearly a hard edge around this
+
+130
+00:05:02,039 --> 00:05:04,080
+menu
+
+131
+00:05:04,080 --> 00:05:06,479
+option I found a video recording of the
+
+132
+00:05:06,479 --> 00:05:07,960
+original Worms 2 game and there's
+
+133
+00:05:07,960 --> 00:05:10,320
+another menu option this is for Network
+
+134
+00:05:10,320 --> 00:05:11,880
+play and referring back to Gog we can
+
+135
+00:05:11,880 --> 00:05:13,520
+see that the only multiplayer available
+
+136
+00:05:13,520 --> 00:05:15,840
+is local multiplayer but this got me
+
+137
+00:05:15,840 --> 00:05:17,680
+thinking if Gog is just patching
+
+138
+00:05:17,680 --> 00:05:19,360
+libraries and removing menu items then
+
+139
+00:05:19,360 --> 00:05:21,080
+the code for the networking and the menu
+
+140
+00:05:21,080 --> 00:05:23,280
+is probably still in there somewhere so
+
+141
+00:05:23,280 --> 00:05:25,160
+let's see if we can find it so back to
+
+142
+00:05:25,160 --> 00:05:26,520
+looking at all the strings in the binary
+
+143
+00:05:26,520 --> 00:05:27,840
+and I can see that there's a network
+
+144
+00:05:27,840 --> 00:05:31,479
+menu string
+
+145
+00:05:32,919 --> 00:05:34,759
+So This lends Credence to my assumption
+
+146
+00:05:34,759 --> 00:05:36,440
+that the code is in there somewhere
+
+147
+00:05:36,440 --> 00:05:37,759
+however there's no code that actually
+
+148
+00:05:37,759 --> 00:05:39,840
+loads this string or indeed any of the
+
+149
+00:05:39,840 --> 00:05:42,039
+menu strings so I've set a hardware
+
+150
+00:05:42,039 --> 00:05:43,479
+breakpoint on the menu string which
+
+151
+00:05:43,479 --> 00:05:45,000
+means the debug will stop when the
+
+152
+00:05:45,000 --> 00:05:46,280
+string is
+
+153
+00:05:46,280 --> 00:05:48,520
+loaded so we just continue through till
+
+154
+00:05:48,520 --> 00:05:50,960
+the program
+
+155
+00:05:51,840 --> 00:05:54,680
+runs then hover over the menu item Okay
+
+156
+00:05:54,680 --> 00:05:57,639
+so we've breaked so if I take this
+
+157
+00:05:57,639 --> 00:06:00,319
+address and load up into G we can see
+
+158
+00:06:00,319 --> 00:06:02,199
+that the string is loaded with a load
+
+159
+00:06:02,199 --> 00:06:03,520
+string a
+
+160
+00:06:03,520 --> 00:06:08,000
+function and and according to the
+
+161
+00:06:08,000 --> 00:06:10,759
+dots this load this loads a stream from
+
+162
+00:06:10,759 --> 00:06:13,319
+a resource so a resource is a way to
+
+163
+00:06:13,319 --> 00:06:15,120
+embed data directly into a Windows
+
+164
+00:06:15,120 --> 00:06:16,960
+executable this means the data is always
+
+165
+00:06:16,960 --> 00:06:18,560
+available without having to distribute
+
+166
+00:06:18,560 --> 00:06:21,479
+additional files using a tool called cff
+
+167
+00:06:21,479 --> 00:06:23,479
+Explorer we can see all the resources in
+
+168
+00:06:23,479 --> 00:06:26,000
+the worms executable so if we look into
+
+169
+00:06:26,000 --> 00:06:28,000
+the bit Maps folder we can see all the
+
+170
+00:06:28,000 --> 00:06:30,240
+menu icons are actually bit M resources
+
+171
+00:06:30,240 --> 00:06:32,440
+in the executable itself and these are
+
+172
+00:06:32,440 --> 00:06:35,319
+loaded with the load image a function so
+
+173
+00:06:35,319 --> 00:06:36,759
+if we go back to our debugger we can set
+
+174
+00:06:36,759 --> 00:06:38,360
+a break point on this load image a
+
+175
+00:06:38,360 --> 00:06:39,840
+function and in fact we can make it a
+
+176
+00:06:39,840 --> 00:06:41,720
+conditional breakpoint so that only
+
+177
+00:06:41,720 --> 00:06:44,319
+stops when we load bit map 211 I.E the
+
+178
+00:06:44,319 --> 00:06:46,520
+start campaign image from the Resources
+
+179
+00:06:46,520 --> 00:06:48,599
+directory so if we look at the call
+
+180
+00:06:48,599 --> 00:06:51,800
+stack we can take the address of this
+
+181
+00:06:51,800 --> 00:06:54,440
+function and then load that again load
+
+182
+00:06:54,440 --> 00:06:56,960
+that up into gidra so looking at this
+
+183
+00:06:56,960 --> 00:06:58,680
+this is the function that loads the menu
+
+184
+00:06:58,680 --> 00:06:59,919
+items
+
+185
+00:06:59,919 --> 00:07:01,240
+so in fact looking at this it actually
+
+186
+00:07:01,240 --> 00:07:04,400
+loads two images the normal one and then
+
+187
+00:07:04,400 --> 00:07:07,199
+the onclick image as well and in fact
+
+188
+00:07:07,199 --> 00:07:08,560
+actually if we keep walking up the stack
+
+189
+00:07:08,560 --> 00:07:10,360
+we eventually end up in this function
+
+190
+00:07:10,360 --> 00:07:14,160
+which looks like it calls that Double
+
+191
+00:07:14,160 --> 00:07:15,919
+Image load function multiple time so
+
+192
+00:07:15,919 --> 00:07:17,440
+this is probably the function that's
+
+193
+00:07:17,440 --> 00:07:18,840
+being used to build the menu it's
+
+194
+00:07:18,840 --> 00:07:20,800
+loading one icon and then another icon
+
+195
+00:07:20,800 --> 00:07:22,919
+then another
+
+196
+00:07:22,919 --> 00:07:25,360
+icon to prove to myself that this code
+
+197
+00:07:25,360 --> 00:07:26,400
+is doing what I think it's doing I'm
+
+198
+00:07:26,400 --> 00:07:28,680
+going to patch the resource ID for the
+
+199
+00:07:28,680 --> 00:07:31,319
+onclick
+
+200
+00:07:42,879 --> 00:07:46,120
+image look at
+
+201
+00:07:46,120 --> 00:07:48,240
+that now we need to figure out how
+
+202
+00:07:48,240 --> 00:07:51,639
+clicking on an icon loads to next menu
+
+203
+00:07:51,639 --> 00:07:53,560
+and this was the start of my
+
+204
+00:07:53,560 --> 00:07:56,039
+misery So reading up about how Wind 32
+
+205
+00:07:56,039 --> 00:07:58,639
+forms works I found call Window proc a
+
+206
+00:07:58,639 --> 00:08:00,840
+which is used to Pass events down to sub
+
+207
+00:08:00,840 --> 00:08:03,680
+elements so I set a break point on this
+
+208
+00:08:03,680 --> 00:08:05,360
+conditionally on the on button event
+
+209
+00:08:05,360 --> 00:08:06,960
+type as as loads of messages flying
+
+210
+00:08:06,960 --> 00:08:09,560
+around and sure enough I can break when
+
+211
+00:08:09,560 --> 00:08:12,000
+I click the
+
+212
+00:08:12,000 --> 00:08:14,400
+button so looking at the stab we can see
+
+213
+00:08:14,400 --> 00:08:16,400
+we start in a fairly standard win32
+
+214
+00:08:16,400 --> 00:08:18,080
+message Loop and eventually end up in
+
+215
+00:08:18,080 --> 00:08:20,680
+this switch statement so what I think is
+
+216
+00:08:20,680 --> 00:08:22,159
+happening is that each button press
+
+217
+00:08:22,159 --> 00:08:24,560
+fires an event with an ID this then
+
+218
+00:08:24,560 --> 00:08:26,879
+triggers this function which then uses
+
+219
+00:08:26,879 --> 00:08:29,240
+the ID to decide which menu to render
+
+220
+00:08:29,240 --> 00:08:30,720
+and we can verify this by hacking around
+
+221
+00:08:30,720 --> 00:08:33,280
+with a process
+
+222
+00:08:33,599 --> 00:08:36,880
+memory I can see that id2 is on the
+
+223
+00:08:36,880 --> 00:08:39,360
+stack this is the ID of the campaign
+
+224
+00:08:39,360 --> 00:08:41,200
+menu that we're trying to load when we
+
+225
+00:08:41,200 --> 00:08:44,519
+click on the button so let's change that
+
+226
+00:08:44,519 --> 00:08:46,839
+let's just try and making it one
+
+227
+00:08:46,839 --> 00:08:50,320
+larger and now we
+
+228
+00:08:50,880 --> 00:08:54,240
+continue and oh we're at the we're at
+
+229
+00:08:54,240 --> 00:08:56,480
+the network menu okay so it turns out
+
+230
+00:08:56,480 --> 00:08:59,399
+that the network menu is just one Beyond
+
+231
+00:08:59,399 --> 00:09:03,120
+the campaign menu so that's ni surprise
+
+232
+00:09:03,120 --> 00:09:04,720
+but the final piece of the puzzle is how
+
+233
+00:09:04,720 --> 00:09:07,240
+can I patch the binary to do that I
+
+234
+00:09:07,240 --> 00:09:08,560
+don't want to have to attach a debugger
+
+235
+00:09:08,560 --> 00:09:10,160
+and Hot Patch my memory every time I
+
+236
+00:09:10,160 --> 00:09:11,640
+want to access this hidden
+
+237
+00:09:11,640 --> 00:09:13,760
+menu and it was here I lost a
+
+238
+00:09:13,760 --> 00:09:15,640
+considerable amount of time falling down
+
+239
+00:09:15,640 --> 00:09:17,279
+rabbit holes and clawing myself out just
+
+240
+00:09:17,279 --> 00:09:19,160
+to fall into the next one I was tempted
+
+241
+00:09:19,160 --> 00:09:20,839
+just to call it a day here after all i'
+
+242
+00:09:20,839 --> 00:09:22,600
+done about 90% of the work I set out to
+
+243
+00:09:22,600 --> 00:09:24,440
+do but there was this Goring feeling in
+
+244
+00:09:24,440 --> 00:09:26,240
+the back of my mind I had to fix this
+
+245
+00:09:26,240 --> 00:09:28,279
+last issue when I get stuck like this
+
+246
+00:09:28,279 --> 00:09:29,839
+it's useful just to take a step back and
+
+247
+00:09:29,839 --> 00:09:32,480
+ask myself what do I actually know and
+
+248
+00:09:32,480 --> 00:09:34,680
+that is pressing a button fires an event
+
+249
+00:09:34,680 --> 00:09:37,079
+with an ID and the ID determines which
+
+250
+00:09:37,079 --> 00:09:39,279
+menu is rendered so where does that ID
+
+251
+00:09:39,279 --> 00:09:40,839
+come from that seems to be the key to
+
+252
+00:09:40,839 --> 00:09:41,600
+this
+
+253
+00:09:41,600 --> 00:09:43,760
+puzzle it's not easy to track down
+
+254
+00:09:43,760 --> 00:09:45,320
+because when that message is fired it
+
+255
+00:09:45,320 --> 00:09:46,880
+disappears off into the windows kernel
+
+256
+00:09:46,880 --> 00:09:49,000
+then pops out in our message Handler
+
+257
+00:09:49,000 --> 00:09:50,760
+there's no clear path between the code
+
+258
+00:09:50,760 --> 00:09:52,240
+that sends the message and the code that
+
+259
+00:09:52,240 --> 00:09:55,320
+handles it however I've painstakingly
+
+260
+00:09:55,320 --> 00:09:57,160
+traced the stack variable all the way up
+
+261
+00:09:57,160 --> 00:09:59,120
+the call stack back to the original mage
+
+262
+00:09:59,120 --> 00:10:01,720
+message Handler and it's this
+
+263
+00:10:01,720 --> 00:10:04,240
+argument in Windows you can register a
+
+264
+00:10:04,240 --> 00:10:05,920
+custom message Handler function which
+
+265
+00:10:05,920 --> 00:10:07,680
+has to have this signature and the last
+
+266
+00:10:07,680 --> 00:10:10,040
+argument is for custom data so someone
+
+267
+00:10:10,040 --> 00:10:11,560
+somewhere is sending us a message and
+
+268
+00:10:11,560 --> 00:10:13,000
+passing us
+
+269
+00:10:13,000 --> 00:10:15,519
+two there's two ways to send messages in
+
+270
+00:10:15,519 --> 00:10:18,480
+Windows set message and post message
+
+271
+00:10:18,480 --> 00:10:20,000
+with the former being blocking and the
+
+272
+00:10:20,000 --> 00:10:22,519
+latter being fire and forget so set
+
+273
+00:10:22,519 --> 00:10:24,200
+break points on these messages
+
+274
+00:10:24,200 --> 00:10:25,560
+conditionally on the last argument being
+
+275
+00:10:25,560 --> 00:10:28,800
+two and sure enough it breaks when I
+
+276
+00:10:28,800 --> 00:10:30,880
+click menu option walking up the stack
+
+277
+00:10:30,880 --> 00:10:32,600
+we end up at this function which calls
+
+278
+00:10:32,600 --> 00:10:35,079
+post message a and uses two as the last
+
+279
+00:10:35,079 --> 00:10:37,279
+value it also does similar thing with
+
+280
+00:10:37,279 --> 00:10:39,000
+some other messages with different last
+
+281
+00:10:39,000 --> 00:10:40,639
+values so presumably this is some sort
+
+282
+00:10:40,639 --> 00:10:43,320
+of um button Handler code anyway I'm
+
+283
+00:10:43,320 --> 00:10:48,200
+going to patch this two to a
+
+284
+00:10:48,200 --> 00:10:51,760
+three and see what
+
+285
+00:10:58,040 --> 00:10:59,560
+happens
+
+286
+00:10:59,560 --> 00:11:01,680
+but
+
+287
+00:11:01,680 --> 00:11:04,680
+works however my dreams of showcasing my
+
+288
+00:11:04,680 --> 00:11:06,000
+lack of skills to strangers on the
+
+289
+00:11:06,000 --> 00:11:08,040
+internet were dashed as it turns out the
+
+290
+00:11:08,040 --> 00:11:10,440
+servers were Switched Off in 2020 which
+
+291
+00:11:10,440 --> 00:11:12,200
+is presumably why Gog has removed the
+
+292
+00:11:12,200 --> 00:11:14,639
+menu option so whilst my hack might be a
+
+293
+00:11:14,639 --> 00:11:16,360
+few years too late to be actually useful
+
+294
+00:11:16,360 --> 00:11:17,680
+the real priz is the break points that
+
+295
+00:11:17,680 --> 00:11:19,519
+we set along the way don't worry though
+
+296
+00:11:19,519 --> 00:11:20,920
+because the low level fund doesn't end
+
+297
+00:11:20,920 --> 00:11:22,399
+here if you want to see how I reverse
+
+298
+00:11:22,399 --> 00:11:24,040
+engineered roller coast Tycoon then
+
+299
+00:11:24,040 --> 00:11:27,600
+check out this next video

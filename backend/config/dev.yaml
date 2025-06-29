@@ -1,0 +1,43 @@
+app:
+  name: "downsum-dev"
+
+# Server settings
+server:
+  host: "localhost"
+  port: 8080
+  read_timeout: 5
+  write_timeout: 10
+  shutdown_timeout: 15s
+
+# Database settings
+database:
+  path: data/subtitles.db
+
+# Storage settings
+storage:
+  type: local
+  path: data/storage
+  cache_ttl: 24h
+  cache:
+    capacity: 1000
+    max_size_mb: 100
+
+# Google OAuth2 settings
+google_oauth2:
+  client_id: ***REMOVED***
+  client_secret: ***REMOVED***
+  redirect_url: http://localhost:8080/auth/callback
+
+# Auth settings
+auth:
+  secret_key: "dev-secret"
+  token_ttl: 3600
+
+# CORS settings
+cors:
+  allowed_origins:
+    - http://localhost:5173
+    - http://localhost:8080
+
+# Debug mode
+debug: true 

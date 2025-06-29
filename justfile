@@ -60,11 +60,32 @@ watch-extension:
 
 # ==== BACKEND ====
 
+ensure-air:
+    if ! command -v air >/dev/null 2>&1; then \
+      echo "air not found, installing..."; \
+      go install github.com/air-verse/air@latest; \
+      echo "✅ air installed."; \
+    else \
+      echo "✅ air already installed."; \
+    fi
+
+ensure-swag:
+    if ! command -v swag >/dev/null 2>&1; then \
+      echo "swag not found, installing..."; \
+      go install github.com/swaggo/swag/cmd/swag@latest; \
+      echo "✅ swag installed."; \
+    else \
+      echo "✅ swag already installed."; \
+    fi
+
+generate-swagger: ensure-swag
+    cd {{BACKEND_DIR}} && swag init -g main.go -o docs
+
 dev-backend: ensure-yt-dlp
     cd {{BACKEND_DIR}} && go run .
 
-watch-backend:
-    cd {{BACKEND_DIR}} && reflex -r '\.go$$' -s -- sh -c 'go run .'
+watch-backend: ensure-air
+    cd {{BACKEND_DIR}} && ENV=DEV air -c .air.toml
 
 # ==== COMBINED DEV ====
 

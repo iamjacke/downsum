@@ -1,0 +1,12 @@
+- id: BadRequest
+  translation: Bad request
+- id: InternalError
+  translation: Internal server error
+- id: FileNotFound
+  translation: File not found
+- id: FailedToListSubtitles
+  translation: Failed to list subtitles
+- id: FailedToSubmitSummaryTask
+  translation: Failed to submit summary task
+- id: TaskSubmitted
+  translation: Task submitted 

@@ -108,8 +108,7 @@ export const SubtitleModal = ({
             <div className={subtitleModalUi.markdown}>
               <ReactMarkdown>{content}</ReactMarkdown>
             </div>
-          ) : (
-            <>
+          ) : (<div className="flex-1 max-h-[80%]">
               {/* textarea */}
               <textarea
                 ref={textAreaRef}
@@ -134,7 +133,7 @@ export const SubtitleModal = ({
                   Выделить всё
                 </Button>
               )}
-            </>
+            </div>
           )}
 
           {/* copy button */}
