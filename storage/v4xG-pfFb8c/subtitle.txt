@@ -1,0 +1,378 @@
+So, my name is Cal and I'm building a
+startup completely from scratch. The
+idea, a dating app where you actually
+talk. That's about all I can reveal for
+now, though. My goal is to document
+every single line of code written from
+start to finish. The successes and the
+struggles as authentically as possible.
+I wish the people that built Tinder had
+a series like this, and my hope is that
+one day my app will become an actual
+competitor to Tinder. So, thank you so
+much for clicking on this video, and I
+hope you enjoy it.
+I came up with the idea of having like
+an event night every week on the fact
+that like essentially at the start there
+won't be that many people there. And if
+there's not that many users on a dating
+app, the dating app pretty much loses
+its entire value. But if we do the event
+thing, then we could take 10 users and
+condense it into a one-hour event where
+those 10 users felt like this is such a
+like everyone's here like and is that a
+good I think it's a I don't know why I'm
+questioning things
+today, but I am questioning things.
+[Music]
+Okay, I've been talking to Grock now for
+the past like 2 hours just trying to
+think through the idea cuz I really want
+the app trying to actually help people
+find someone. The goal is to make it
+better than whatever is out there right
+now. My original idea came from Tim
+Ferrris said something in an interview
+with Chris Williamson where he said like
+I wish there was just an amigal for
+dating. When he said that I was like oh
+well I could probably build something
+like that. And so the original idea was
+just to have like an omegle but make it
+more specific towards dating, but
+there's a lot of problems with that. And
+one of the main issues is just the
+ratio. Like the classic thing right now
+is that it's oversaturated with men and
+undersaturated with women. That's
+generally on the whole if you do a bell
+curve of this, that is what it looks
+like. Most women get lots of matches and
+they have tons of people there for them
+waiting that they could talk to. And
+then there's lots of guys that just
+don't get any matches at all. And the
+main issue with that, I think, is also
+that the dating apps almost pull in
+opposite directions in what they're
+doing. For guys, the way to optimize is
+to have as many women as possible on the
+platform. For girls, the way to optimize
+is to make sure that they actually find
+a genuine connection to people that they
+swipe through. Uh, okay. So, today was
+just a thinking day. Uh, but we need
+these days, too. All right, good
+morning. Um, what I've decided to do is
+revamp the idea a little bit and just
+scale back a lot because I feel like
+I've gotten a little bit lost in what
+I'm doing. I'm trying to do too much for
+the first product, which is going to be
+just a proof of concept type of app or
+the MVP of the whole thing. What I've
+decided is we're going to scale it back
+by a lot. So, we're going to basically
+just have a signup page where people can
+set things like a profile picture, some
+information about themselves, their
+preferred gender, and their own gender.
+And that's about it, I think. And then
+once you've signed up for the app, you
+just get to a call page where you just
+get randomly sorted into a phone call
+with someone that's online that is of
+your preference. And that's going to be
+the start of the app. Just make it as
+small as possible, as easy as possible
+to create and publish. And then we can
+kind of iterate on that scale or just
+change things, make it better, make it
+see what people like, what people don't
+like, and also fix different bugs that
+will come up. I think I've gotten a
+little bit stuck on trying to almost
+change the game when it comes to dating
+apps, which I don't think is is
+necessary. I think that if you look at
+like Tinder, Hinge, all those type of
+dating apps, they're super popular. that
+probably I would guess they're probably
+some of the most used apps out there. If
+that works, then what I'm trying to do
+might not necessarily need to completely
+change what's happening on there. Maybe
+we just need to tweak it a little bit to
+make it slightly more niched towards
+like genuine connections with people. I
+think there will still be space for the
+Tinder and for the Hinge and all all
+those types of dating apps. What I think
+I'm doing is I'm just taking a small
+percentage of people that are sick of it
+and want something uh more genuine. So
+that means that we've now limited things
+to just a sign up page and a call page.
+And that we're not even going to have to
+start out with at least we're not even
+going to have like a matches page where
+you can talk to people that you matched
+with I don't think. But anyway, let's
+figure out what we need to do for each
+page. All right. So, I think you guys
+know or remember that I've had this
+workout tracking app idea in the back of
+my head for ages, but I've not really
+been able to finish it. I've started
+that project several times on this
+channel publicly and just never really
+finished it. What if I told you that
+I through today's video sponsor Lovable,
+I literally just typed in a prompt to
+test this sponsor out and 1 hour later
+I'd bought a domain name because I
+realized that well, I'm going to be able
+to build this with this freaking
+tool. Okay, this is actually like this
+is legitimately the first time that I
+tried this. It should be added that I
+wrote the shittiest prompt. This is what
+it starts out looking like. This is a
+workout tracking app. And uh I basically
+told it I wanted the combination of
+notes and Excel. That was my
+explanation. And uh we can write in here
+deadlift uh 3 * 5 at
+uh some weight 100
+kg. And then we press add. And there you
+go. You get it. And at the bottom here,
+we get three total sets, 15 total reps,
+and 1,500 kilos lifted. I feel like I'm
+being fake right now cuz this is like an
+ad, but this is genuinely so cool cuz
+like really, this is something that I
+could be using myself. Like, this is all
+I want for my workout tracking app.
+Like, it's completely incredible. And
+then I spent like a few more days just
+giving a prompt and trying to refine it,
+improve it, add features. And now at
+this point it's a fullblown social
+network. Users can sign up because it
+integrates or lovable integrates with
+Superbase for you. It does everything
+for you. The setup all the stuff that
+you need. It just does that for you so
+that you can have users in your database
+and then you can add whatever you want
+into your database using Lovable. And
+now users can sign up. They can follow
+each other. I can follow you. You can
+follow me. You can see all the workouts
+that I do. You can repeat my workouts,
+you can like my workouts, you can
+comment on them, etc., etc. And I'm just
+adding features as I go. I spent almost
+no time trying to get this done. And
+it's literally all that I wanted from
+this app, from the very start of me like
+wanting to learn how to code. This is
+exactly what I wanted to build. And this
+is exactly what I
+wanted. And now I have it thanks to
+Lovable. So genuinely go try it out. If
+you use the link in my description, like
+I said, you will get double the amount
+of starting credits, which is what you
+use to message the lovable. So, go check
+it out. Genuinely, if you have any sort
+of idea lying in the back of your head
+where you're just like, well, maybe I
+should try that someday, but you don't
+have time, go try it. Just send the
+simplest prompt to Lovable and see what
+it creates. And I'm sure that you will
+be surprised and blown away by what what
+you can create. So yeah, thank you so
+much to Lovable for just giving me the
+ability to make this app and uh for
+sponsoring this video, obviously. Uh
+thank you.
+Okay, I'm looking a little bit like cuz
+I know chat GBT is the way place to go
+ask this question, but it's basically
+the question of like, well, if I want to
+have sexual or orientation and I want to
+be inclusive. I was like, well, is
+straight, gay, and by does that like
+include everyone? And apparently
+definitely not. But basically it says
+that well if you say gay you have to
+have the lesbian option because gay is
+sometimes used as an umbrella term. I
+don't know. I feel like gay is for
+anyone that is attracted the same
+gender. I don't know though. But maybe
+these three and then an other if you
+want to have an
+other. Okay. I don't know really what is
+happening but the only thing that I
+tried to add was about me as a variable
+for the user model and then I kind of
+realized that well the amplify command
+to add user like the models for the
+database stuff hasn't actually been
+working. So, I tried some things and now
+I'm just stuck on this error where just
+basically generate the models for the
+database, which is something that it
+will do automatically if you run this
+command. So, I've been stuck just trying
+to figure out how to solve that because
+I asked Grock to create a couple like
+pages for me for signing up. Um, I don't
+know what they look like yet, but it was
+able to create them, I think. But I'm a
+little bit nervous now because I
+realized that the models haven't been
+updating for a while. So it's hard for
+me to tell where the error occurred. Uh
+which means it's kind of hard to debug.
+So instead of running the uh previous
+command which was this one model gen,
+we're instead running GraphQL code gen
+that generates different styles of
+models, different files in the models
+folder. Not sure if this is going to
+work. We're trying to deploy it now.
+Maybe it will work, maybe it won't, but
+it seems to actually generate something.
+And it also seems to work here in the
+actual uh signup page. Uh, we now have
+the about me uh section here, which is
+what this whole thing was about. I
+haven't tested any of the pages yet, but
+the next step is basically just going to
+be to save it to the database than to
+actually test it out, which we're going
+to do in the next video because this uh
+has taken me a lot longer today than I
+thought it was going to take. And I
+thought I was done like debugging
+Amplify, but I guess I guess not. It's
+probably a bit premature to say that
+we're not going to have to debug Amplify
+anymore. We're probably going to have to
+do that a lot. I'm just a little bit
+worried about this deployment thing if
+it's going to deploy, if it's going to
+mess up our already created uh fields in
+the database. Uh so I'm just going to
+wait until this deploys and then uh
+we'll come back tomorrow. Hopefully it
+will just deploy. Otherwise, we'll have
+debugging to do in the next video. Now
+we're going to see if the thing that we
+did yesterday if we actually got
+somewhere with that. So what I want to
+try to do is I'm going to try to run
+this. Now I basically tried to create a
+signup flow for the app. All of this is
+designed by rock. So we'll see if it
+actually works or if it if there's
+something else that's wrong or if
+there's something that's wrong with
+it. Okay. So it turns out that the
+problem I guess I'm pretty sure I should
+say. So what I think is kind of annoying
+with this is that typically what you
+would do if you have a database we would
+have a user here called user. This is a
+model and the user has ID and it has a
+name. Then we have a phone call and the
+phone call has an ID of some kind just
+to identify the actual phone call. And
+then we have the caller and this would
+be something where we could actually
+create a relationship where it
+references the ID of user. And then we
+could have a cold thing that could again
+reference the ID of different user user
+B and user A. And this is how simple you
+should be able to make an SQL database.
+But in amplify for some reason we have
+to do this. We have to create another ID
+called ID here. That can then be some
+sort of ID. Then we have to create
+another variable called caller and that
+could be symbolized then the
+relationship to the call. So then this
+has to say that well we reference call
+what we're sending here is the caller
+ID. So we're sending the caller ID into
+this one and then what we have to do
+here on caller we have to do well this
+references user and it references the
+caller ID in user and that's just for
+one relationship. If you want to do this
+relationship as well, we also have to
+create a called id and then a called
+variable that references that then
+belongs to I guess called like is a
+different relationship. It's just so
+like we have to create 1 2 3 four extra
+variables where we could have just done
+with one. And that's what I don't get. I
+don't get why that has to be done. It
+seems like it's very unnecessary and
+it's not very programary to need to do
+that. But what happened after I did
+that, after I changed that, first of
+all, I didn't think that was a problem.
+But I was like, how could that not work
+either way? Um, after I ran that or
+after I did that and then ran the uh
+model gen command again, all of a
+sudden it seems like it works.
+It looks like we have the models the way
+that we expect. Okay. And now if we run
+this and see what we get. Lib pages sign
+up page
+three. All right. We now actually got
+this to run. So we have a progress bar
+indication. Now we can set a name cal.
+We can select a birth date. March. So,
+okay. 2011. No, 2005. You can add a
+profile picture if you want
+to. Although that doesn't do anything,
+but that's fine. Next. Oh, all fields
+are required. Either way, we what
+we can do now is we can add all these
+things. We can just remove that button
+if we want to for now and then add it
+back once we cuz I think what we need to
+do is we need to add the permission for
+the for photos of on the phone and then
+we can add uh a photo but then we also
+need to upload it to the database and do
+all that stuff which is going to be
+another day problem. But this seems
+really good. Now we can sign up to the
+app and then once the app is signed up
+to we get to these pages where we can
+actually create the profile uh which is
+then going to be necessary for the next
+step which is to actually connect with
+people and have conversations. Okay. But
+we did solve the problem of creating the
+models today and we also solved the
+problem of showing the page on the
+screen for actually starting to add uh
+profile
+information which is good. Uh now I've
+got to go do some other things. Uh but
+thank you so much for watching. I hope
+you enjoyed it and I hope I'll see you
+in the next one which will be on Monday.
