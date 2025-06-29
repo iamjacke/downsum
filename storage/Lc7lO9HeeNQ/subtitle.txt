@@ -1,0 +1,254 @@
+there's only a few good resources that
+really help you learn the math for
+machine learning learning mathematics
+can be very intimidating and I have been
+through this so I want to show you some
+of the best resources that help me and I
+hope that it helps you too I've looked
+at factors like how much these resources
+cost how accessible it is the quality of
+teaching do they have exercises that
+will help you reinforce the concepts
+that you learn and most importantly how
+easy is it to understand the difficult
+Concepts like for example do they use
+illustrations to explain these complex
+Concepts I reviewed resources ranging
+from textbooks all the way to online
+courses and including some YouTube
+videos however one thing that I didn't
+review is the workshops because number
+one workshops are hard to access you
+have to sit through the entire workshop
+and not to mention you probably have to
+pay for it and there's just too many of
+them in the end I will reveal the best
+resource that I would prefer if I had to
+start from scratch all over again so
+stay tuned for that I also want to know
+which of these resources you would
+prefer so let me know down below after
+you see this entire list before I reveal
+all of them I want to mention that some
+of the resources explain certain
+Concepts well and miss out on a few
+other Concepts so as I go along for each
+resource I will mention which Concepts
+they explain really well and which
+Concepts they don't disclaimer here I'm
+not sponsored by any of them and what
+you see are my personal and honest
+opinions let's start with the First
+Resource this is a course that's on
+corsera but they also have videos on
+YouTube and obviously on corsera if you
+want to do the assignments and quizzes
+which I highly recommend you will need
+to pay for their monthly subscription
+but if you wish to only audit the course
+you can do that for free what if you
+audit the course completely and then
+take on the assignments and quizzes that
+might save you some time and money
+something to think about the course I'm
+talking about is the mathematics for
+machine learning specialization by
+Imperial College London overall I think
+that this course is well structured to
+learn linear algebra and multivariate
+calculus but it stops short of teaching
+statistics and probability Theory so you
+will need to find a separate course for
+that I do like the video's style of
+teaching but I think the exercises are
+not rewarding enough and they don't seem
+to have a forum to discuss and ask
+questions the second resource is also on
+corsera but I think this is a way better
+course for two specific reasons they
+have a forum and if you can find people
+to learn with together believe me it
+goes a long way the course I'm talking
+about is the very popular mathematics
+for machine learning and data science
+specialization course by deeplearning.ai
+the second reason why I think this is a
+really good course to start with is they
+cover statistics and probability theory
+in addition to linear algebra and
+calculus these topics are essential for
+machine learning since this is an
+intermediate level course you can check
+out the prerequisites here to make sure
+you are well equipped before you begin
+the course they also have program in
+exercises that will help you reinforce
+the concepts but you have to pay for it
+of course by the way if you don't know
+how to audit a course without paying for
+it let me quickly show you how you can
+do that on corsera first what you need
+to realize is they have a course with
+multiple modules so for example let's
+look at the mathematics for machine
+learning and data science specialization
+course here and it says here that you
+can enroll for free but if you click on
+that it says start free trial now do not
+start the free trial because you will
+have to provide credit card and it will
+start charging you after a certain
+period of time in this case about 7 days
+so instead what you do is just close
+this and if you scroll down it says a
+three course series here so if you click
+on that you've got three different
+courses here so select on the first one
+if that's the one that you want to start
+with you just select that and oh it
+looks like I've already enrolled in this
+so let me just go back so let's say I
+want to start with probability and
+statistics so when I click on this here
+it says enroll for free now if I click
+on this here down below now you can see
+that button for uh button to audit the
+course so you can click that and just go
+straight to the course you don't have to
+pay for it you don't have to save your
+card details or anything there now when
+I started learning Ai and ml the first
+course that I took was on corsera it was
+a course by Andrew Yang it was a
+beginner level machine learning course
+which I don't think is available on
+corsera anymore which is very sad
+because I think that's the best course I
+took hands down we had to program
+everything from scratch using octave and
+it was amazing anyway I digress this
+course is very solid covers most
+Concepts you need as a beginner and if
+you want to get into deep learning they
+have a separate course on that too the
+only downside with these courses is time
+and availability obviously to do the
+assignments you will probably have to
+pay some money so that's where
+availability comes into the picture and
+as you can see the course says you
+probably need about 3 months to learn
+the entire thing so there's a lot of
+time that you will be investing in it
+which is not necessarily A Bad Thing
+given the fact that you'll be learning
+so much in depth so it will take you a
+while to complete these assignments and
+courses but again if you need access to
+the assignments and a certificate at the
+end of it you will have to pay up for it
+so let's say you don't want to pay but
+you still want the best resources then
+your best bet is these two fantastic
+books personally I've used them to learn
+many Concepts and these two books
+complement each other very well but
+don't worry you don't need to read both
+the books completely the first book I'm
+talking about is the elements of
+statistical learning by Trevor Hasty
+Robert tip shirani and Jerome fredman I
+use this book to read and learn the
+concepts and to practice example
+problems and coding I use their second
+book which is an introduction to
+statistical learning with applications
+in Python written by Garrett James and
+Co with these two books you almost don't
+need to refer anything else both these
+books are free to download and covers
+almost all the concepts you need as a
+beginner although the chapters in these
+two books don't exactly line up they do
+overlap quite a lot the good thing is
+they also have sections on deep learning
+if that's your ultimate goal and if you
+want a hard copy of these books check
+out the links in the description now
+here's a downside to these resources
+unlike the courses on corsera you don't
+get visualizations via a video however
+there are some very good illustrations
+that I am okay with if you're someone
+who needs video visualizations of
+Concepts then there's a couple of
+YouTube channels that I highly recommend
+the number one being three blue one
+brown with some fantastic illustrations
+however you might not find an
+explanation for all the concepts that
+you need when it comes to deep learning
+I find Andre kpa's series to be one of
+the best to follow there's also video
+lectures of Andrew Ang on YouTube by
+Stanford online the cs229 playlist
+however you cannot learn by just
+watching YouTube videos by the way while
+I was doing this deep dive into
+different resources I came across old
+videos of Andrew Ang's course I
+mentioned earlier it's all on YouTube on
+deep Learning ai's Channel I will leave
+the link in the description these videos
+seem like they have almost zero
+programming but they're still a good
+place to start also these videos are for
+absolute beginners so if you want to
+learn more advanced topics and Concepts
+you may need to refer to other resources
+that I mentioned ah it made me feel good
+for some reason looking at these old
+lecture videos anyway one thing you
+should know is always supplement YouTube
+videos with a book or an exercise to
+reinforce what you learned if you need
+more resources I found this GitHub page
+with links to more resources do check it
+out link will be in the description now
+that you have all these resources if I
+were to start over again all over from
+scratch here's how I would do it if I
+knew nothing about machine learning I
+would start with the Deep learning AIS
+course I mentioned earlier on corsera or
+the lectures from Andrew Ang on YouTube
+side by side I will also refer to the
+two textbooks that I mentioned to learn
+more about any concepts that I don't
+understand from the videos most
+definitely what I will try and focus on
+is to try and code from scratch all the
+concepts that I learned remember if your
+goal is to learn the math concepts in
+machine learning it doesn't matter which
+resource you pick as long as you learn
+it thoroughly but if it helps try to
+pick very specific resources that you
+will commit to use and discard the other
+resources it might just end up being a
+distraction stick to the resources that
+you choose and only go for other
+resources if you don't understand a
+particular concept so let me know which
+of these resources you would prefer and
+if there's a resource that is really
+good that you think is really good and I
+have not mentioned here do let us know
+in the comments below and while you're
+there support me by hitting the like
+button it goes a long way thank you so
+much having resources is one thing but
+you still need a plan to learn
+effectively so here's a video that will
+do just that thank you for watching I
+will see you in the next one

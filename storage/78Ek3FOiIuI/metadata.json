@@ -1,10 +1,13 @@
 {
   "videoId": "78Ek3FOiIuI",
   "title": "10 тысяч баксов — это много или мало? А айтишники не обнаглели такое спрашивать? — Павел Комаровский",
-  "files": [],
-  "added_at": "2025-06-08T12:42:14.362981Z",
+  "files": [
+    "subtitle.txt",
+    "subtitle.srt"
+  ],
+  "added_at": "2025-06-24T07:50:47.811622+03:00",
   "author": "Мы обречены",
-  "author_url": "",
+  "author_url": "https://www.youtube.com/channel/UCUSbYJK87rpBUJ5KGQd7oHA",
   "url": "https://www.youtube.com/watch?v=78Ek3FOiIuI",
-  "thumbnail": "https://i.ytimg.com/vi/78Ek3FOiIuI/hqdefault.jpg"
+  "thumbnail": "https://i.ytimg.com/vi/78Ek3FOiIuI/default.jpg"
 }

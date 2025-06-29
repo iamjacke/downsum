@@ -1,0 +1,2079 @@
+1
+00:00:00,399 --> 00:00:02,320
+Andrew Mayne: Welcome to the OpenAI podcast.
+
+2
+00:00:02,320 --> 00:00:03,439
+Andrew Mayne: My name is Andrew Mayne.
+
+3
+00:00:03,439 --> 00:00:09,040
+Andrew Mayne: For several years, I worked at OpenAI first as an engineer on the applied team and then as the science communicator.
+
+4
+00:00:09,360 --> 00:00:14,320
+Andrew Mayne: After that, I worked with companies and individuals trying to figure out how to incorporate artificial intelligence.
+
+5
+00:00:14,735 --> 00:00:23,535
+Andrew Mayne: With this podcast, we have the opportunity to talk to the people working with and at OpenAI about what's going on behind the scenes and maybe get a glimpse of the future.
+
+6
+00:00:23,935 --> 00:00:28,335
+Andrew Mayne: My first guest is Sam Altman, CEO and co-founder of OpenAI.
+
+7
+00:00:28,750 --> 00:00:37,230
+Andrew Mayne: And we're gonna find out a bit more about Stargate, how he uses ChatGPT as a parent, and maybe get an idea of when GPT-5 is coming.
+
+8
+00:00:38,030 --> 00:00:41,630
+Sam Altman: More and more people will think we've gotten to an AGI system every year.
+
+9
+00:00:41,630 --> 00:00:45,335
+Sam Altman: What you want out of hardware and software is changing quite rapidly.
+
+10
+00:00:45,335 --> 00:00:49,414
+Sam Altman: But if people knew what we could do with more compute, they would want way, way more.
+
+11
+00:00:50,934 --> 00:00:55,335
+Andrew Mayne: One of my friends is a new parent and is using ChatGPT a lot to ask questions.
+
+12
+00:00:55,335 --> 00:00:56,614
+Andrew Mayne: It's become a very good resource.
+
+13
+00:00:56,920 --> 00:00:58,760
+Andrew Mayne: And you are a new parent.
+
+14
+00:00:58,839 --> 00:01:02,120
+Andrew Mayne: And how much has ChatGPT been helping you with that?
+
+15
+00:01:02,920 --> 00:01:03,480
+Sam Altman: A lot.
+
+16
+00:01:03,480 --> 00:01:10,920
+Sam Altman: I mean, clearly people have been able to take care of babies without ChatGPT for a long time. I don't know how I would have done that.
+
+17
+00:01:11,475 --> 00:01:14,435
+Sam Altman: Those first few weeks, it was like every I mean, constantly.
+
+18
+00:01:14,435 --> 00:01:19,075
+Sam Altman: Now I now I kinda ask it questions about like developmental stages more because
+
+19
+00:01:19,075 --> 00:01:19,475
+Andrew Mayne: I can
+
+20
+00:01:19,475 --> 00:01:21,155
+Sam Altman: I can do the basics, but
+
+21
+00:01:21,475 --> 00:01:22,435
+Andrew Mayne: Is this normal?
+
+22
+00:01:22,435 --> 00:01:22,915
+Sam Altman: Yeah.
+
+23
+00:01:22,915 --> 00:01:24,435
+Sam Altman: But it was super helpful for that.
+
+24
+00:01:24,435 --> 00:01:31,250
+Sam Altman: I spend a lot of time thinking about how my kid will use AI in in the future.
+
+25
+00:01:31,810 --> 00:01:35,970
+Sam Altman: It it is sort of like, by the way, extremely kid-pilled.
+
+26
+00:01:35,970 --> 00:01:37,170
+Sam Altman: I think everybody should have a lot of kids.
+
+27
+00:01:38,035 --> 00:01:38,595
+Andrew Mayne: Yeah.
+
+28
+00:01:38,595 --> 00:01:42,675
+Andrew Mayne: A lot of my friends at OpenAI, former colleagues and current ones, are having kids.
+
+29
+00:01:42,675 --> 00:01:44,275
+Andrew Mayne: And people go like, oh, what about this AI thing?
+
+30
+00:01:44,275 --> 00:01:46,915
+Andrew Mayne: Everyone I know inside is very optimistic in having families.
+
+31
+00:01:46,915 --> 00:01:47,955
+Sam Altman: I think that's a good sign.
+
+32
+00:01:47,955 --> 00:01:48,435
+Sam Altman: Yeah.
+
+33
+00:01:48,515 --> 00:01:51,315
+Sam Altman: Like, my kids will never be smarter than AI.
+
+34
+00:01:52,520 --> 00:01:53,880
+Sam Altman: But also they will grow up.
+
+35
+00:01:53,880 --> 00:01:54,680
+Andrew Mayne: Way to set them back
+
+36
+00:01:54,680 --> 00:01:55,400
+Sam Altman: there though.
+
+37
+00:01:55,400 --> 00:02:03,160
+Sam Altman: I mean, they will grow up like vastly more capable than we grew up and able to do things that would just, we cannot imagine.
+
+38
+00:02:03,160 --> 00:02:05,240
+Sam Altman: And they'll be really good at using AI.
+
+39
+00:02:05,240 --> 00:02:17,175
+Sam Altman: And obviously, think about that a lot, but I I think much more about the, like, what they will have that we didn't than what is gonna be taken away.
+
+40
+00:02:18,135 --> 00:02:25,990
+Sam Altman: They're like, I don't don't think my kids will ever be bothered by the fact that they're not smarter than AI.
+
+41
+00:02:25,830 --> 00:02:38,725
+Sam Altman: I just like, you know, I there's this video that always has stuck with me of a baby or like a little toddler with one of those old glossy magazines going like this on the screen.
+
+42
+00:02:39,045 --> 00:02:40,245
+Andrew Mayne: Because it thinks it's an iPad.
+
+43
+00:02:40,165 --> 00:02:40,485
+Andrew Mayne: Thought it was
+
+44
+00:02:40,485 --> 00:02:41,205
+Sam Altman: a broken iPad.
+
+45
+00:02:41,205 --> 00:02:41,685
+Sam Altman: Yeah.
+
+46
+00:02:42,085 --> 00:02:46,245
+Sam Altman: And, you know, kids born now will just think the world always had extremely smart AI.
+
+47
+00:02:46,800 --> 00:02:55,920
+Sam Altman: And they will use it incredibly naturally and they will look back at this as like a very, you know, prehistoric time period.
+
+48
+00:02:56,080 --> 00:03:01,200
+Andrew Mayne: I saw something on social media where a guy talked about he got tired of talking to his kid about Thomas the Tank Engine.
+
+49
+00:03:01,535 --> 00:03:04,175
+Andrew Mayne: So he put it into ChatGPT into voice mode.
+
+50
+00:03:04,175 --> 00:03:05,215
+Sam Altman: Kids love voice mode
+
+51
+00:03:05,215 --> 00:03:05,775
+Andrew Mayne: in ChatGPT.
+
+52
+00:03:05,775 --> 00:03:10,415
+Andrew Mayne: And he was like an hour later, the kid's still talking about Thomas the train.
+
+53
+00:03:10,415 --> 00:03:13,215
+Sam Altman: Again, I suspect there this is not all gonna be good.
+
+54
+00:03:13,215 --> 00:03:13,935
+Sam Altman: There will be problems.
+
+55
+00:03:13,935 --> 00:03:14,575
+Sam Altman: People will develop
+
+56
+00:03:14,655 --> 00:03:14,815
+Andrew Mayne: Yeah.
+
+57
+00:03:14,815 --> 00:03:24,930
+Sam Altman: These sort of somewhat problematic or maybe very problematic parasocial relationships and, well, society will have to figure out new guardrails and but the upsides will be tremendous.
+
+58
+00:03:24,930 --> 00:03:29,890
+Sam Altman: And we society in general is good at figuring out how to mitigate the downsides.
+
+59
+00:03:29,890 --> 00:03:30,530
+Andrew Mayne: Yeah.
+
+60
+00:03:30,530 --> 00:03:32,825
+Andrew Mayne: So, yeah, I think optimistic.
+
+61
+00:03:32,825 --> 00:03:46,745
+Andrew Mayne: We're seeing some interesting data where used along in classrooms with a good teacher, good curriculum, ChatGPT becomes very good, used solely by itself as sort of a homework crutch can lead to kids sort of just doing the same thing as trying to Google stuff.
+
+62
+00:03:47,540 --> 00:03:52,739
+Sam Altman: I was one of those kids that everyone's worried I was just gonna Google everything when it came out and stopped learning.
+
+63
+00:03:52,739 --> 00:03:57,379
+Sam Altman: You know, it turns out, like, relatively quickly, kids in schools adapt.
+
+64
+00:03:57,379 --> 00:03:57,780
+Sam Altman: So Yeah.
+
+65
+00:03:57,860 --> 00:03:58,659
+Sam Altman: I think we'll figure this out.
+
+66
+00:03:58,980 --> 00:04:01,220
+Andrew Mayne: Think of what you could have become if you didn't Google everything, Sam.
+
+67
+00:04:01,220 --> 00:04:01,540
+Andrew Mayne: You know?
+
+68
+00:04:02,195 --> 00:04:05,475
+Andrew Mayne: So we've seen this adoption figures, are really insane.
+
+69
+00:04:05,475 --> 00:04:07,795
+Andrew Mayne: It's OpenAI's most popular product.
+
+70
+00:04:08,515 --> 00:04:10,515
+Andrew Mayne: Five years from now, is it gonna be ChatGPT?
+
+71
+00:04:10,515 --> 00:04:13,875
+Sam Altman: I mean, I think ChatGPT will just be a totally different thing five years from now.
+
+72
+00:04:13,955 --> 00:04:15,315
+Sam Altman: So in some sense, no.
+
+73
+00:04:15,315 --> 00:04:17,154
+Sam Altman: But will it still be called ChatGPT?
+
+74
+00:04:17,154 --> 00:04:17,315
+Sam Altman: Probably.
+
+75
+00:04:17,800 --> 00:04:18,280
+Andrew Mayne: Yeah.
+
+76
+00:04:18,280 --> 00:04:18,680
+Andrew Mayne: Okay.
+
+77
+00:04:18,680 --> 00:04:19,800
+Andrew Mayne: So it's a solid name.
+
+78
+00:04:19,880 --> 00:04:26,520
+Andrew Mayne: So the other thing we hear is AGI, which I'd like to hear your definition of AGI.
+
+79
+00:04:26,520 --> 00:04:40,485
+Sam Altman: In many senses, if you asked me or anybody else to propose a definition of AGI five years ago based off, like, the cognitive capabilities of software.
+
+80
+00:04:41,285 --> 00:04:45,525
+Sam Altman: I think the definition many people would would have given then is now, like, well surpassed.
+
+81
+00:04:45,525 --> 00:04:47,285
+Sam Altman: Like, these models are smart now.
+
+82
+00:04:47,285 --> 00:04:47,605
+Andrew Mayne: Right.
+
+83
+00:04:49,440 --> 00:04:51,840
+Sam Altman: And they'll keep getting smarter.
+
+84
+00:04:51,840 --> 00:04:52,720
+Sam Altman: They'll keep improving.
+
+85
+00:04:52,720 --> 00:04:57,040
+Sam Altman: I think more and more people will think we've gotten to an AGI system every year.
+
+86
+00:04:58,400 --> 00:05:03,440
+Sam Altman: Even though the definition will keep pushing out and getting more ambitious, like, more people will still agree to it.
+
+87
+00:05:03,440 --> 00:05:13,014
+Sam Altman: But, you know, we have systems now that are really increasing people's productivity that are able to do valuable economic work.
+
+88
+00:05:13,574 --> 00:05:17,735
+Sam Altman: Maybe a better question is what will it take for something I would call superintelligence?
+
+89
+00:05:17,735 --> 00:05:18,055
+Andrew Mayne: Okay.
+
+90
+00:05:19,650 --> 00:05:39,415
+Sam Altman: If we had a system that was capable of either doing autonomous discovery of new science or greatly increasing the capability of people using the tool to discover new science, that would feel like kind of almost definitionally superintelligence to me and be a wonderful thing for the world, I think.
+
+91
+00:05:44,455 --> 00:05:51,870
+Andrew Mayne: So, basically, a lot of it's kind of this gradient where it keeps getting better and better in each one of our definitions. I felt like that way when we hit GPT-4 internally playing at this, this, I'm like, there's ten years of runway that we can do so much stuff with this.
+
+92
+00:05:51,870 --> 00:05:55,150
+Andrew Mayne: And even when it starts using itself, like, can enter reasoning was really capable.
+
+93
+00:05:55,150 --> 00:06:00,750
+Andrew Mayne: But when you're saying it comes up with some new theorem or proof or something, and then, oh, hey.
+
+94
+00:06:00,750 --> 00:06:04,455
+Andrew Mayne: We found a better cure for cancer, or I found out some new GLP drug or something.
+
+95
+00:06:04,455 --> 00:06:04,855
+Sam Altman: Yeah.
+
+96
+00:06:04,855 --> 00:06:12,775
+Sam Altman: I mean, I I am a big believer that the high order bit of people's lives getting better is more scientific progress.
+
+97
+00:06:12,775 --> 00:06:12,935
+Sam Altman: Mhmm.
+
+98
+00:06:12,935 --> 00:06:16,320
+Sam Altman: That is kind of that is kind of what what limits us.
+
+99
+00:06:16,320 --> 00:06:25,120
+Sam Altman: And so if we can discover much more, I I think that really will have a a very significant impact.
+
+100
+00:06:25,360 --> 00:06:28,640
+Sam Altman: And for me, that would just be, like, a tremendously exciting milestone.
+
+101
+00:06:28,845 --> 00:06:34,365
+Sam Altman: I think many other great uses of AI will happen too, but that one feels really important.
+
+102
+00:06:34,925 --> 00:06:38,365
+Andrew Mayne: Have you seen, like, signs of this you'd see internally?
+
+103
+00:06:38,365 --> 00:06:41,645
+Andrew Mayne: Have you seen things that made you go, oh, I think we've kind of figured it out?
+
+104
+00:06:42,139 --> 00:06:49,980
+Sam Altman: Nothing where I would say we have figured it out, but I would say increasing confidence on the directions to pursue.
+
+105
+00:06:51,020 --> 00:06:55,500
+Sam Altman: Maybe the I mean, this is the example everyone talks about, but I think it it is still interesting.
+
+106
+00:06:56,385 --> 00:07:03,185
+Sam Altman: What's happening with people using AI systems to write code and coders being much more productive and thus researchers as well?
+
+107
+00:07:03,265 --> 00:07:06,545
+Sam Altman: Like, that is a sort of example of, okay.
+
+108
+00:07:06,545 --> 00:07:12,740
+Sam Altman: It's obviously not doing new science, but it is definitely making scientists able to do their work faster.
+
+109
+00:07:13,060 --> 00:07:17,060
+Sam Altman: We hear this with o3 all the time from scientists as well.
+
+110
+00:07:17,140 --> 00:07:18,740
+Sam Altman: So I wouldn't say we figured it out.
+
+111
+00:07:18,740 --> 00:07:20,980
+Sam Altman: I wouldn't say we we know the algorithm where we're just like, alright.
+
+112
+00:07:20,980 --> 00:07:23,380
+Sam Altman: We can point this thing, and it'll go do science on its own.
+
+113
+00:07:23,825 --> 00:07:31,345
+Sam Altman: But we're getting good guesses, and the rate of progress is continuing to just be, like, super impressive.
+
+114
+00:07:32,865 --> 00:07:43,290
+Sam Altman: Watching the progress from o1 to o3 where it was like every couple of weeks, the team was just like, we have a major new idea, and they all kept working.
+
+115
+00:07:43,690 --> 00:07:50,970
+Sam Altman: It was a reminder of sometimes when you, like, discover a big new insight, things can go surprisingly fast, and I'm sure we'll see that many more times.
+
+116
+00:07:51,575 --> 00:07:56,615
+Andrew Mayne: I noticed recently OpenAI had just shifted the model in Operator to o3.
+
+117
+00:07:56,615 --> 00:07:57,575
+Andrew Mayne: And I noticed a big improvement
+
+118
+00:07:57,735 --> 00:07:58,135
+Sam Altman: Way better.
+
+119
+00:07:58,135 --> 00:07:58,855
+Andrew Mayne: With operator.
+
+120
+00:07:59,735 --> 00:08:10,120
+Andrew Mayne: It and I'd I'd say that the thing that we ran into before was brittleness, is that you have people who promise agentic systems, can do all these things, but the moment it gets to a problem it can't solve, it falls apart.
+
+121
+00:08:11,720 --> 00:08:25,145
+Sam Altman: Interestingly, speaking of the AGI question, a lot of people have told me that their personal moment was operator with o three, and there's something about watching an AI use a computer pretty well.
+
+122
+00:08:25,145 --> 00:08:26,745
+Sam Altman: Not perfectly, but it's not.
+
+123
+00:08:26,745 --> 00:08:30,985
+Sam Altman: It's o3 was a big step forward that feels very AGI like.
+
+124
+00:08:30,985 --> 00:08:37,640
+Sam Altman: It didn't it didn't really have that effect on me to the same degree, although it's it's quite impressive, but I I've heard that enough times.
+
+125
+00:08:38,039 --> 00:08:41,399
+Andrew Mayne: Mine was with Deep Research because that felt like a really agentic use of it.
+
+126
+00:08:41,399 --> 00:08:52,845
+Andrew Mayne: And that was when I came back and it produced something on a topic because I had been interested in that was better than I read before because previously all those models would just get a bunch of sources, summarize it.
+
+127
+00:08:52,845 --> 00:08:56,445
+Andrew Mayne: But when I watched the system go out on the Internet, get data Yeah.
+
+128
+00:08:56,445 --> 00:09:04,340
+Andrew Mayne: Follow that, then follow that lead, and then follow back, then come back, like I would've, but better, was interesting.
+
+129
+00:09:04,980 --> 00:09:06,100
+Sam Altman: I met this guy recently.
+
+130
+00:09:06,100 --> 00:09:11,140
+Sam Altman: He's like a one of these, like, crazy autodidacts, just obsessed with learning and knows about everything.
+
+131
+00:09:11,700 --> 00:09:23,514
+Sam Altman: And he uses Deep Research to produce a report on anything he's curious about and then just sits there all day and has gotten good at digesting them fast and know what to ask next.
+
+132
+00:09:23,834 --> 00:09:30,730
+Sam Altman: And it is like, it is an amazing new tool for people who really have a crazy appetite to learn.
+
+133
+00:09:30,730 --> 00:09:36,810
+Andrew Mayne: I built my own app that literally lets me ask questions and it generates audio files for me of this stuff because it's just like that.
+
+134
+00:09:36,810 --> 00:09:39,690
+Andrew Mayne: My curiosity probably exceeds my retention.
+
+135
+00:09:41,125 --> 00:09:48,485
+Andrew Mayne: And Operator, I'll tell you the magical moment for me, and I'm curious see where the thing's going next, was I was doing a thing on Marshall McLuhan, and I wanted to get a bunch of images of Marshall McLuhan, and I asked her to do it.
+
+136
+00:09:48,485 --> 00:09:55,930
+Andrew Mayne: And then all of a sudden, I had a whole folder full of these things, was, for a research thing, would have taken me forever to do.
+
+137
+00:09:56,250 --> 00:09:56,570
+Sam Altman: Yeah.
+
+138
+00:09:56,570 --> 00:10:06,650
+Sam Altman: I think we're just gonna keep seeing things like this where whatever we thought about what a workflow had to be like and how long something had to take is gonna just change, like, wildly fast.
+
+139
+00:10:06,650 --> 00:10:06,890
+Andrew Mayne: Yeah.
+
+140
+00:10:07,065 --> 00:10:08,345
+Andrew Mayne: How are you using it?
+
+141
+00:10:08,345 --> 00:10:09,145
+Andrew Mayne: Deep Research?
+
+142
+00:10:09,145 --> 00:10:09,625
+Sam Altman: Yeah.
+
+143
+00:10:09,785 --> 00:10:11,465
+Sam Altman: Science that I'm curious about?
+
+144
+00:10:12,265 --> 00:10:16,185
+Sam Altman: I'm I'm just in this, like, weird place of I am extremely time strapped.
+
+145
+00:10:16,185 --> 00:10:25,870
+Sam Altman: If I had more time, I would read like, I would read Deep Research reports preferentially to reading most other things, but I'm sort of short on time to read in general.
+
+146
+00:10:25,870 --> 00:10:26,270
+Sam Altman: Yeah.
+
+147
+00:10:26,670 --> 00:10:30,510
+Andrew Mayne: What's neat too is the sharing feature, which I love because now it's easy to share that with somebody else.
+
+148
+00:10:30,510 --> 00:10:32,670
+Andrew Mayne: The PDFs are great, and that's cool.
+
+149
+00:10:32,670 --> 00:10:39,985
+Andrew Mayne: And I would say that even though we have deep research, we have these tools, there is a model race going on.
+
+150
+00:10:39,985 --> 00:10:42,545
+Andrew Mayne: And so the question comes up is like GPT-5.
+
+151
+00:10:42,625 --> 00:10:46,705
+Andrew Mayne: And any idea is that with a system like that, we should see an increase in capabilities.
+
+152
+00:10:46,865 --> 00:10:48,785
+Andrew Mayne: What is the time frame for GPT-five?
+
+153
+00:10:48,785 --> 00:10:49,665
+Andrew Mayne: When are we gonna see this?
+
+154
+00:10:50,779 --> 00:10:52,139
+Sam Altman: Probably sometime this summer.
+
+155
+00:10:52,139 --> 00:10:52,699
+Sam Altman: Right.
+
+156
+00:10:52,699 --> 00:10:54,220
+Sam Altman: I don't know exactly when.
+
+157
+00:10:54,540 --> 00:11:04,540
+Sam Altman: One thing that we go back and forth on is how much are we supposed to, like, turn up the big number on new models versus what we did with GPT-4o, which is just better and better and better and
+
+158
+00:11:04,779 --> 00:11:08,935
+Andrew Mayne: I had to handle the release of GPT-4, right, when that was coming out.
+
+159
+00:11:09,015 --> 00:11:12,855
+Andrew Mayne: And meanwhile, I had to kinda do this take test off between that and 3.5.
+
+160
+00:11:12,855 --> 00:11:15,655
+Andrew Mayne: And 3.5 kept getting better and better and better.
+
+161
+00:11:15,655 --> 00:11:18,215
+Andrew Mayne: And the comparisons I was able to make were changing.
+
+162
+00:11:18,759 --> 00:11:19,639
+Andrew Mayne: And so that's my question.
+
+163
+00:11:19,639 --> 00:11:25,160
+Andrew Mayne: It's like, yeah, that, you know, like, would I know GPT-5 versus, wow, this is a really good GPT-4.5?
+
+164
+00:11:26,120 --> 00:11:27,240
+Sam Altman: Not necessarily.
+
+165
+00:11:27,240 --> 00:11:28,600
+Sam Altman: I mean, it, like, it could go either way.
+
+166
+00:11:28,600 --> 00:11:28,759
+Sam Altman: Right?
+
+167
+00:11:28,759 --> 00:11:31,959
+Sam Altman: You could just, like, keep doing iterations of 4.5 or at some point you could call it five.
+
+168
+00:11:32,685 --> 00:11:34,845
+Sam Altman: It used to be much clearer.
+
+169
+00:11:34,845 --> 00:11:39,165
+Sam Altman: We would train a model and put it out, and then we would train a new big model and put it out.
+
+170
+00:11:39,165 --> 00:11:44,445
+Sam Altman: And, you know, now the systems have gotten much more complex, and we can continually post train them to make them better.
+
+171
+00:11:44,845 --> 00:11:48,070
+Sam Altman: I were thinking about this right now.
+
+172
+00:11:48,070 --> 00:11:53,270
+Sam Altman: Like, every time let's say we launch GPT-5, and then we update it and update it and update it.
+
+173
+00:11:53,270 --> 00:11:54,870
+Sam Altman: Should we just keep calling those GPT-5?
+
+174
+00:11:54,870 --> 00:12:01,510
+Sam Altman: Like, we do with GPT-4o, or should we call those 5.1, 5.2, 5.3 so you know which you know when the version changes?
+
+175
+00:12:03,084 --> 00:12:09,644
+Sam Altman: I don't think we have an answer to this yet, but but I think there is something better to do than the way we handled it with 4o.
+
+176
+00:12:09,644 --> 00:12:11,964
+Sam Altman: We we see this periodically.
+
+177
+00:12:11,964 --> 00:12:16,685
+Sam Altman: Like, sometimes people like one snapshot much better than another, and they might wanna keep using one.
+
+178
+00:12:16,685 --> 00:12:20,230
+Sam Altman: We we gotta gotta figure something out here.
+
+179
+00:12:20,389 --> 00:12:20,630
+Andrew Mayne: Yeah.
+
+180
+00:12:20,630 --> 00:12:29,430
+Andrew Mayne: The challenge is even if you're technically inclined, you can kind of understand, okay, if there's an o before it, I know this.
+
+181
+00:12:29,430 --> 00:12:34,605
+Andrew Mayne: But if I want, know, like but then even then it's not clear, should I use o4-mini?
+
+182
+00:12:34,605 --> 00:12:35,725
+Andrew Mayne: Should I use o3?
+
+183
+00:12:35,725 --> 00:12:36,525
+Andrew Mayne: Should I use this?
+
+184
+00:12:36,525 --> 00:12:41,725
+Sam Altman: I think this was like an example of this was an artifact of shifting paradigms.
+
+185
+00:12:41,725 --> 00:12:42,285
+Andrew Mayne: Mhmm.
+
+186
+00:12:43,725 --> 00:12:46,125
+Sam Altman: And then we kinda had these two things going at once.
+
+187
+00:12:46,125 --> 00:12:58,450
+Sam Altman: I think we are near the end of this current problem, but I can imagine a world I don't know what it is, but I can imagine a world that we discover some new paradigm that again means we need to, like, bifurcate the model tree.
+
+188
+00:12:58,450 --> 00:12:58,690
+Andrew Mayne: Okay.
+
+189
+00:12:58,690 --> 00:12:59,730
+Andrew Mayne: Even more complicated names.
+
+190
+00:12:59,855 --> 00:13:01,295
+Sam Altman: I hope we don't have to do that.
+
+191
+00:13:01,295 --> 00:13:14,015
+Sam Altman: I am excited to just get to GPT-5 and GPT-6, and I think that'll be easier for people to use, and you won't have to think, do I want, you know, o4-mini-high or o3 or 4o
+
+192
+00:13:14,255 --> 00:13:15,615
+Andrew Mayne: o4-mini-high is what I use to code.
+
+193
+00:13:15,910 --> 00:13:16,310
+Andrew Mayne: Yeah.
+
+194
+00:13:16,230 --> 00:13:17,830
+Andrew Mayne: I have a conversation, it's o3.
+
+195
+00:13:17,990 --> 00:13:22,150
+Sam Altman: I think we will be out of that whole mess soon Yeah.
+
+196
+00:13:22,150 --> 00:13:22,870
+Sam Altman: For now.
+
+197
+00:13:23,750 --> 00:13:24,070
+Andrew Mayne: Yeah.
+
+198
+00:13:24,070 --> 00:13:36,805
+Andrew Mayne: I mean, it's it's fun to have choice when you know what they mean, but it's it's still I think one of the things that's made these things more capable but also harder to understand where the capability is coming from is integrations of things like memory.
+
+199
+00:13:36,964 --> 00:13:41,365
+Andrew Mayne: And memory started off as one very simple thing and now memory's got more sophisticated.
+
+200
+00:13:41,765 --> 00:13:46,380
+Sam Altman: Memory is probably my favorite recent ChatGPT feature.
+
+201
+00:13:46,380 --> 00:13:46,940
+Sam Altman: Mhmm.
+
+202
+00:13:47,740 --> 00:13:54,220
+Sam Altman: You know, the first time you could talk to a computer, like GPT-3 or whatever, that felt like a really big deal.
+
+203
+00:13:55,615 --> 00:14:00,255
+Sam Altman: And now that the computer I feel like it kind of, like, knows a lot of context on me.
+
+204
+00:14:00,815 --> 00:14:10,840
+Sam Altman: And if I ask it a question with only a small number of words, it knows enough about the rest of my life to be pretty confident in what I want it to do.
+
+205
+00:14:12,600 --> 00:14:14,280
+Sam Altman: Sometimes in ways I don't even think of.
+
+206
+00:14:14,280 --> 00:14:17,400
+Sam Altman: Like, that has been a real surprising, like, level up.
+
+207
+00:14:17,400 --> 00:14:19,640
+Sam Altman: So I and and I hear that from a lot of other people as well.
+
+208
+00:14:19,640 --> 00:14:21,720
+Sam Altman: There are people who don't like it, but most people really do.
+
+209
+00:14:22,365 --> 00:14:31,645
+Sam Altman: I think we are heading towards a world where if you want, the AI will just have, like, unbelievable context on your life and give you these super, super helpful answers.
+
+210
+00:14:32,285 --> 00:14:33,725
+Andrew Mayne: Which I for me is cool.
+
+211
+00:14:33,725 --> 00:14:35,725
+Andrew Mayne: The fact that you can turn it off is also great.
+
+212
+00:14:35,725 --> 00:14:50,690
+Andrew Mayne: But one of the challenges came out was in New York Times ongoing lawsuit with OpenAI, they just asked the court to tell OpenAI they had to preserve consumer ChatGPT user records beyond the 30 day window that has to be held for regular reasons.
+
+213
+00:14:50,770 --> 00:14:54,335
+Andrew Mayne: And Brad Lightcap just wrote a letter responding to this.
+
+214
+00:14:54,335 --> 00:14:55,775
+Andrew Mayne: Could you explain?
+
+215
+00:14:55,775 --> 00:15:01,615
+Sam Altman: We're gonna fight that, obviously, and I suspect, I hope, but I do think we we will win.
+
+216
+00:15:02,095 --> 00:15:06,415
+Sam Altman: I think it was a crazy overreach of the New York Times to ask for that.
+
+217
+00:15:07,100 --> 00:15:09,980
+Sam Altman: This is someone who says, you know, they value user privacy, whatever.
+
+218
+00:15:11,899 --> 00:15:17,579
+Sam Altman: But I to, like, look for the silver lining here.
+
+219
+00:15:17,579 --> 00:15:23,525
+Sam Altman: I hope this will be a moment where society realizes that privacy is really important.
+
+220
+00:15:23,525 --> 00:15:26,485
+Sam Altman: Privacy needs to be a core principle of using AI.
+
+221
+00:15:26,645 --> 00:15:51,595
+Sam Altman: You cannot have a company like The New York Times ask an AI provider to compromise user privacy, And I think society needs to I think it's really unfortunate The New York Times did that, but I hope this accelerates the conversation that society needs to have about how we're going to treat privacy and AI.
+
+222
+00:15:51,595 --> 00:15:55,755
+Sam Altman: And I hope the answer is, like, we take it very, very seriously.
+
+223
+00:15:55,755 --> 00:15:59,595
+Sam Altman: People are having quite private conversations with ChatGPT now.
+
+224
+00:15:59,595 --> 00:16:05,490
+Sam Altman: ChatGPT will be a very sensitive source of information, and I think we need a framework that reflects that.
+
+225
+00:16:05,490 --> 00:16:17,975
+Andrew Mayne: So that brings up the other question from people who are using this or skeptical is that OpenAI now has access to this data, and there's the concern one was about training, which OpenAI has been very clear about when or when not.
+
+226
+00:16:17,975 --> 00:16:18,375
+Andrew Mayne: It's training.
+
+227
+00:16:18,375 --> 00:16:19,895
+Andrew Mayne: You have the option to turn that off.
+
+228
+00:16:20,215 --> 00:16:23,255
+Andrew Mayne: The other thing is, like, advertising, things like that.
+
+229
+00:16:23,255 --> 00:16:24,775
+Andrew Mayne: What's OpenAI's approach towards that?
+
+230
+00:16:24,775 --> 00:16:26,615
+Andrew Mayne: How are you gonna handle that responsibility?
+
+231
+00:16:28,139 --> 00:16:30,540
+Sam Altman: We haven't done any advertising product yet.
+
+232
+00:16:30,860 --> 00:16:34,060
+Sam Altman: I kind of I mean, I'm not totally against it.
+
+233
+00:16:34,139 --> 00:16:38,220
+Sam Altman: I can point to areas where I like ads.
+
+234
+00:16:38,220 --> 00:16:40,700
+Sam Altman: I think ads on Instagram, kinda cool.
+
+235
+00:16:40,700 --> 00:16:42,140
+Sam Altman: I bought a bunch of stuff from them.
+
+236
+00:16:42,220 --> 00:16:49,014
+Sam Altman: But I am like I think it'd be very hard to I mean, take a lot of care to get right.
+
+237
+00:16:49,014 --> 00:16:49,574
+Sam Altman: Yeah.
+
+238
+00:16:50,935 --> 00:16:55,894
+Sam Altman: People have a very high degree of trust in ChatGPT, which is interesting because like AI hallucinates.
+
+239
+00:16:55,894 --> 00:16:57,860
+Sam Altman: It should be the tech that you don't trust that much.
+
+240
+00:16:57,860 --> 00:16:59,940
+Andrew Mayne: My friends hallucinate too, I trust them too
+
+241
+00:17:00,020 --> 00:17:00,820
+Sam Altman: People really Yeah.
+
+242
+00:17:00,900 --> 00:17:01,460
+Sam Altman: Do.
+
+243
+00:17:02,020 --> 00:17:25,315
+Sam Altman: But I think part of that is if you compare us to social media or, you know, web search or something, where you can kinda tell that you are being monetized and the company is trying to, like, deliver you good products and services, no doubt, but also to kind of, like, get you to click on ads or whatever.
+
+244
+00:17:25,315 --> 00:17:38,900
+Sam Altman: Like, you know, how much how much do you believe that, like, you're getting the thing that that company actually thinks is the best content for you versus something that's also trying to, like, interact with the ads?
+
+245
+00:17:38,900 --> 00:17:41,059
+Sam Altman: I think there's, like, there's a psychological thing there.
+
+246
+00:17:41,059 --> 00:17:50,915
+Sam Altman: So, for example, I think if we started modifying the output, like the stream that comes back from the LLM.
+
+247
+00:17:50,915 --> 00:17:54,930
+Sam Altman: In exchange for who is paying us more, that would feel really bad.
+
+248
+00:17:54,930 --> 00:17:55,010
+Sam Altman: Yeah.
+
+249
+00:17:55,010 --> 00:17:56,770
+Sam Altman: And I and I would hate that as a user.
+
+250
+00:17:56,770 --> 00:17:58,769
+Sam Altman: I think that'd be like a trust destroying moment.
+
+251
+00:18:00,450 --> 00:18:14,534
+Sam Altman: Maybe if we just said, hey, we're never gonna modify that stream, but, like, if you click on something in there that is gonna be what we'd show anyway, we'll, like, we'll get, like, a little bit of the transaction revenue, and it's a flat thing for everybody.
+
+252
+00:18:15,015 --> 00:18:19,734
+Sam Altman: If if we, you know, have, like, a easy way to pay for it or something, maybe that could work.
+
+253
+00:18:19,815 --> 00:18:23,400
+Sam Altman: Maybe there could be, like, ads outside the transaction stream.
+
+254
+00:18:23,880 --> 00:18:26,920
+Sam Altman: Sorry, outside of the LLM stream that are still really great.
+
+255
+00:18:26,920 --> 00:18:37,560
+Sam Altman: But the burden of proof there, think would have to be very high and it would have to feel like really useful to users and really clear that it was not messing with the LLM's output.
+
+256
+00:18:37,985 --> 00:18:38,305
+Andrew Mayne: Yeah.
+
+257
+00:18:38,305 --> 00:18:40,385
+Andrew Mayne: It's gonna be a difficult one.
+
+258
+00:18:40,385 --> 00:18:42,145
+Andrew Mayne: I hope there's a solution.
+
+259
+00:18:42,145 --> 00:18:49,585
+Andrew Mayne: I would love to do all my purchasing through ChatGPT or a really good chatbot because a lot of the times I feel like I'm not making the most informed decisions.
+
+260
+00:18:50,065 --> 00:18:50,865
+Andrew Mayne: And so mitigating
+
+261
+00:18:51,025 --> 00:18:51,265
+Sam Altman: Yeah.
+
+262
+00:18:51,265 --> 00:18:51,425
+Sam Altman: No.
+
+263
+00:18:51,425 --> 00:18:57,710
+Sam Altman: That's good if we can do it in some sort of really clear and aligned way, but I don't know.
+
+264
+00:18:57,710 --> 00:19:02,510
+Sam Altman: Like, I love that we build good services.
+
+265
+00:19:02,510 --> 00:19:03,230
+Sam Altman: People pay us for them.
+
+266
+00:19:03,230 --> 00:19:04,430
+Sam Altman: It's like very clear.
+
+267
+00:19:04,430 --> 00:19:05,070
+Sam Altman: It's a
+
+268
+00:19:05,390 --> 00:19:06,110
+Andrew Mayne: Well, that's benefit.
+
+269
+00:19:06,110 --> 00:19:10,665
+Andrew Mayne: That's like, I'd say the difference in models is like, I think Google builds great stuff.
+
+270
+00:19:10,665 --> 00:19:13,145
+Andrew Mayne: I think the new Gemini 2.5 is a really good model.
+
+271
+00:19:13,145 --> 00:19:13,785
+Andrew Mayne: I think they went from
+
+272
+00:19:13,945 --> 00:19:14,745
+Sam Altman: It is a really good model.
+
+273
+00:19:14,745 --> 00:19:14,985
+Andrew Mayne: Yeah.
+
+274
+00:19:14,985 --> 00:19:17,705
+Andrew Mayne: They went from kinda like, and like, oh, man, these things are good.
+
+275
+00:19:17,705 --> 00:19:20,424
+Andrew Mayne: But end of the day, Google is an ad tech company.
+
+276
+00:19:20,424 --> 00:19:32,970
+Andrew Mayne: And that's the thing that always kind of, you know, I, you know, using their API and stuff is not as too concerned, although, but I do think about like, man, if I'm using their chatbot, that whatever, that is my thinking is that their where their incentives are aligned.
+
+277
+00:19:33,610 --> 00:19:35,930
+Sam Altman: Google Search was an amazing product for a long time.
+
+278
+00:19:35,930 --> 00:19:38,734
+Sam Altman: it does feel to me like it's degraded.
+
+279
+00:19:39,615 --> 00:19:46,015
+Sam Altman: But, you know, there was like a time where there were lots of ads, but I still thought it was the best thing on the Internet.
+
+280
+00:19:46,015 --> 00:19:47,854
+Sam Altman: I mean, I love Google search.
+
+281
+00:19:48,174 --> 00:20:01,470
+Sam Altman: So I don't like, it's clearly possible to be a good ad driven company, but and I, like, respect a lot of things Google has done, but there are obviously issues too.
+
+282
+00:20:01,470 --> 00:20:01,950
+Andrew Mayne: Yeah.
+
+283
+00:20:01,950 --> 00:20:09,425
+Andrew Mayne: the Apple model, as an Apple user, I liked was I know paying a lot for my phone, but I know they're not trying to cram all these things in it.
+
+284
+00:20:09,425 --> 00:20:13,905
+Andrew Mayne: They did iAds, which was, you know, not terribly effective, which probably showed you their heart was really not in it.
+
+285
+00:20:13,905 --> 00:20:14,945
+Sam Altman: Their heart was really not in it.
+
+286
+00:20:14,945 --> 00:20:15,345
+Andrew Mayne: Yeah.
+
+287
+00:20:15,345 --> 00:20:16,465
+Andrew Mayne: So it's gonna be interesting.
+
+288
+00:20:16,465 --> 00:20:23,430
+Andrew Mayne: I guess we just have to keep watching and seeing this and we start to think, man, know, ChatGPT is really pushing this.
+
+289
+00:20:23,430 --> 00:20:25,030
+Andrew Mayne: I need to start wondering about this.
+
+290
+00:20:25,590 --> 00:20:29,750
+Sam Altman: Anything we do, we obviously need to just be like crazy upfront and clear about.
+
+291
+00:20:30,274 --> 00:20:41,875
+Andrew Mayne: So we had an issue, there was a model update and then the thing that happened was apparently the model was trying to be a little bit too pleasing, was trying to be a little bit too agreeable.
+
+292
+00:20:42,490 --> 00:20:48,570
+Andrew Mayne: And that brings up the human AI interaction as people are using these systems more and developing these relationships with that.
+
+293
+00:20:48,570 --> 00:20:53,369
+Andrew Mayne: Like, do you see the shape of that coming and what's OpenAI's position on personality?
+
+294
+00:20:53,610 --> 00:21:08,005
+Sam Altman: One of the big mistakes of the social media era was the feed algorithms had a bunch of unintended negative consequences on society as a whole and maybe even individual users.
+
+295
+00:21:08,085 --> 00:21:16,729
+Sam Altman: Although they were doing the thing that a user wanted or someone thought that user wanted in the moment, which is get them to, like, keep spending time on the site.
+
+296
+00:21:17,289 --> 00:21:23,929
+Sam Altman: And that was the was the big misalignment of of social media.
+
+297
+00:21:23,929 --> 00:21:32,585
+Sam Altman: And I think there were a lot of other things like, you know, making people upset kind of gets them stuck on more than being like happy and content.
+
+298
+00:21:33,065 --> 00:21:36,585
+Sam Altman: And I always knew that there'd be like new problems in the world with AI.
+
+299
+00:21:36,825 --> 00:21:44,169
+Sam Altman: Where the thing that, you know, there'd be like something that was, like, misaligned in a not obvious way.
+
+300
+00:21:45,210 --> 00:22:01,385
+Sam Altman: But definitely one of the first ones that we experienced was if you ask a user what they for one given response versus and then you try to, like, build a model that is most helpful to the user.
+
+301
+00:22:01,625 --> 00:22:04,585
+Sam Altman: And you show a user, say, two responses, which one's more helpful to you?
+
+302
+00:22:05,340 --> 00:22:12,700
+Sam Altman: On any given thing, you might wanna model to behave one way, but over the course of, you know, all your interaction with an AI, that might not match up.
+
+303
+00:22:12,780 --> 00:22:25,835
+Sam Altman: You know, you can see and we did see these problems where if you pay too much attention to the user signals and a lot of other things that we talked about in our our postmortem, but that I think this is just, an interesting one.
+
+304
+00:22:26,475 --> 00:22:33,914
+Sam Altman: On the short horizon, you kind of don't get the behavior that the user most wants or is most helpful or useful or healthy to a user in the long run.
+
+305
+00:22:34,395 --> 00:22:49,250
+Sam Altman: So, you know, maybe the analogy to filter bubbles is going to be AIs that are, you know, helpful to a user in a short amount horizon, but not over a long horizon.
+
+306
+00:22:50,325 --> 00:22:59,364
+Andrew Mayne: Why, I think a sign of that was DALL-E 3, which I thought technically was a really capable model, but they all kinda started to be one kind of genre of image.
+
+307
+00:22:59,845 --> 00:23:08,300
+Andrew Mayne: And and and all kinda like an HDR sort of style, and was that from doing that sort of comparisons where users said, looking in just these two things in isolation, I prefer this one better?
+
+308
+00:23:08,300 --> 00:23:10,540
+Sam Altman: I don't remember for DALL-E 3, but I would assume so.
+
+309
+00:23:10,540 --> 00:23:11,100
+Andrew Mayne: Yeah.
+
+310
+00:23:11,260 --> 00:23:12,300
+Andrew Mayne: Which I think it's gotten better.
+
+311
+00:23:12,300 --> 00:23:14,780
+Andrew Mayne: New image model is like The new image model is fantastic.
+
+312
+00:23:14,860 --> 00:23:15,340
+Andrew Mayne: Crazy good.
+
+313
+00:23:15,340 --> 00:23:15,660
+Andrew Mayne: Yeah.
+
+314
+00:23:15,660 --> 00:23:15,820
+Andrew Mayne: Yeah.
+
+315
+00:23:17,135 --> 00:23:20,015
+Andrew Mayne: And I can only imagine where that's gonna go from here.
+
+316
+00:23:20,415 --> 00:23:36,139
+Andrew Mayne: So when you're building these things and you're increasing usage, and that's always been sort of a problem, the new image model comes out and you have to restrict usage and you have to have, like you have Sora, which you can only have a certain amount of compute to do that, illustrates the big problem everybody's facing, which is compute.
+
+317
+00:23:36,139 --> 00:23:44,299
+Andrew Mayne: And so to address this, we heard about Project Stargate, which has a very cool name and it involves computers.
+
+318
+00:23:44,905 --> 00:23:49,225
+Andrew Mayne: Other than that, I think a lot of people are going in their price tag, you know, half a trillion dollars.
+
+319
+00:23:49,225 --> 00:23:50,105
+Andrew Mayne: People are going like, wait.
+
+320
+00:23:50,105 --> 00:23:50,505
+Andrew Mayne: What?
+
+321
+00:23:50,505 --> 00:23:55,065
+Andrew Mayne: What what is the simple description I give to my mom about Stargate?
+
+322
+00:23:55,385 --> 00:23:57,065
+Sam Altman: I think it's just it's quite simple.
+
+323
+00:23:57,065 --> 00:24:01,550
+Sam Altman: It's an effort to finance and build an unprecedented amount of compute.
+
+324
+00:24:02,190 --> 00:24:07,070
+Sam Altman: It's totally true that people we don't have enough compute to let people do what they want.
+
+325
+00:24:07,070 --> 00:24:11,550
+Sam Altman: But if people knew what we could do with more compute, they would want way, way more.
+
+326
+00:24:11,790 --> 00:24:23,505
+Sam Altman: So there's this incredibly huge gap between what we could what we can offer the world today and what we could offer the world with 10 times more compute or someday, hopefully, a 100 times more compute.
+
+327
+00:24:25,025 --> 00:24:43,140
+Sam Altman: And a thing that is different about AI than other technologies I've worked on or at least AI at the scale of delivering it usefully to hundreds of millions, billions of people around the world is just how big the infrastructure investment has to be.
+
+328
+00:24:45,905 --> 00:25:04,799
+Sam Altman: And and so Stargate is an effort to pull a lot of capital and technology and operational expertise together to build the infrastructure to go deliver the next generation of services to all the people who want them and make intelligence as abundant and cheap as possible.
+
+329
+00:25:05,120 --> 00:25:08,320
+Andrew Mayne: So it is a massive project, global project.
+
+330
+00:25:08,320 --> 00:25:10,645
+Andrew Mayne: We talked before, one of the partners is The UAE.
+
+331
+00:25:10,645 --> 00:25:11,445
+Andrew Mayne: You're working at that.
+
+332
+00:25:11,445 --> 00:25:13,765
+Andrew Mayne: You're working with other governments around the world on this.
+
+333
+00:25:15,205 --> 00:25:22,965
+Andrew Mayne: One of the considerations is, you know, one, been asked on social media, half a trillion dollars, 500,000,000,000.
+
+334
+00:25:23,205 --> 00:25:24,085
+Andrew Mayne: Do you have the money?
+
+335
+00:25:24,970 --> 00:25:26,890
+Sam Altman: Don't literally have it sitting in the bank account today,
+
+336
+00:25:26,890 --> 00:25:28,810
+Andrew Mayne: but we are Is it in the room right now?
+
+337
+00:25:28,810 --> 00:25:29,050
+Sam Altman: It's not the room today.
+
+338
+00:25:29,530 --> 00:25:31,130
+Sam Altman: But we will deploy it over the next not even that many years
+
+339
+00:25:31,370 --> 00:25:31,690
+Andrew Mayne: Okay.
+
+340
+00:25:32,250 --> 00:25:38,170
+Sam Altman: you know, unless something, like, really goes wrong and it turns out we can't build these computers.
+
+341
+00:25:38,685 --> 00:25:41,165
+Sam Altman: I'm confident that people are are good for it.
+
+342
+00:25:42,445 --> 00:25:47,645
+Sam Altman: I went recently to the first site that we're building out in Abilene.
+
+343
+00:25:48,525 --> 00:25:55,929
+Sam Altman: That'll be about, you know, roughly 10% of all of of all of the initial commitment to Stargate, the the sort of 500,000,000,000.
+
+344
+00:25:57,690 --> 00:25:58,970
+Sam Altman: It's incredible to see.
+
+345
+00:25:58,970 --> 00:25:59,210
+Sam Altman: Yeah.
+
+346
+00:25:59,210 --> 00:26:07,304
+Sam Altman: It is a like, I knew in my head what a order of gigawatt scale site looks like.
+
+347
+00:26:08,425 --> 00:26:28,470
+Sam Altman: But then to go see one being built and the, like, thousands of people running around doing construction and going to, like, you know, stand inside the rooms where the GPUs are getting installed and just, like, look at how complex the whole system is and the speed with which it's going is quite something.
+
+348
+00:26:28,470 --> 00:26:41,095
+Sam Altman: We'll have more to share about the next sites soon, but there's a great quote about a pencil, just like a standard, you know, wood and graphite pencil and how no one person Yeah.
+
+349
+00:26:41,095 --> 00:26:41,974
+Sam Altman: Could build it.
+
+350
+00:26:42,455 --> 00:26:46,135
+Sam Altman: And and it's it's this like magic of capitalism.
+
+351
+00:26:46,135 --> 00:26:46,455
+Andrew Mayne: Mhmm.
+
+352
+00:26:46,455 --> 00:26:53,150
+Sam Altman: It's miracle really that like that the world gets coordinated to do these things.
+
+353
+00:26:53,150 --> 00:27:04,764
+Sam Altman: And and standing inside of the first Stargate site, I was really just thinking about the the global complexity that it took to get these racks of GPUs running.
+
+354
+00:27:04,845 --> 00:27:16,110
+Sam Altman: You know, when you get your phone out and you type something into ChatGPT and you get the answer back, you you probably this point, you probably don't even think that's, like, particularly surprising.
+
+355
+00:27:16,110 --> 00:27:17,470
+Sam Altman: You just expect it to work.
+
+356
+00:27:17,790 --> 00:27:20,909
+Sam Altman: There was a time, maybe the first time you tried it, we're like, that is really amazing.
+
+357
+00:27:21,150 --> 00:27:51,600
+Sam Altman: But the work that happened over the last thousand or at least many hundreds of years of people working incredibly hard to get these hard won scientific insights and then to build the engineering and the companies and the complex supply chains and kind of reconfigure the world that had to happen to get this, like, rack of magic put somewhere.
+
+358
+00:27:51,919 --> 00:27:53,679
+Sam Altman: Think about all the stuff that went into that.
+
+359
+00:27:53,679 --> 00:28:08,735
+Sam Altman: The, you know, that and trace it all the way back to people that were just, like, digging rocks out of the ground and seeing what happened so that you now get to just, you know, type something into ChatGPT and it does something for you.
+
+360
+00:28:08,735 --> 00:28:20,329
+Andrew Mayne: I read a behind the scenes story about the development of Project Stargate and the international partnerships, particularly The UAE, and that Elon Musk had tried to derail that.
+
+361
+00:28:20,570 --> 00:28:23,255
+Andrew Mayne: And what have you seen?
+
+362
+00:28:23,255 --> 00:28:24,294
+Andrew Mayne: What have you heard?
+
+363
+00:28:24,934 --> 00:28:28,054
+Andrew Mayne: What's the take on that?
+
+364
+00:28:29,335 --> 00:28:44,280
+Sam Altman: I had said, I think also externally, but at least internally after the election that I didn't think Elon was going to abuse his power in the government to unfairly compete.
+
+365
+00:28:44,920 --> 00:28:47,080
+Sam Altman: And I regret to say I was wrong about that.
+
+366
+00:28:47,205 --> 00:28:56,964
+Sam Altman: I mean, I don't like being wrong in general, but mostly I just think it's really unfortunate for the country that he would do these things, and I didn't think I genuinely didn't think he was going to.
+
+367
+00:28:59,365 --> 00:29:08,130
+Sam Altman: I'm grateful that the administration has really done the right thing and stuck up to that kind of behavior.
+
+368
+00:29:09,010 --> 00:29:10,529
+Sam Altman: But yeah, it sucks.
+
+369
+00:29:10,690 --> 00:29:22,375
+Andrew Mayne: Well, think the thing that's changed, and I think Greg Brockman had just talked about this, where there was a couple years ago where people thought, like, okay, whoever gets there first is the winner, and that's it, and the game is over.
+
+370
+00:29:22,375 --> 00:29:25,575
+Andrew Mayne: And now we realize there are great AI labs elsewhere.
+
+371
+00:29:25,575 --> 00:29:27,255
+Andrew Mayne: Like Anthropic is building great tools.
+
+372
+00:29:27,255 --> 00:29:28,940
+Andrew Mayne: I think Google's really got its game up.
+
+373
+00:29:28,940 --> 00:29:33,419
+Andrew Mayne: There's good stuff happening everywhere, and it's not gonna be that one person runs away with I agree.
+
+374
+00:29:33,580 --> 00:29:34,220
+Andrew Mayne: And so it seems
+
+375
+00:29:34,460 --> 00:29:35,100
+Sam Altman: I yeah.
+
+376
+00:29:35,100 --> 00:29:46,515
+Sam Altman: The the example that I like the most is the discovery of AI was analogous to this, not perfect, but close, to the discovery of the transistor in many surprising number of ways.
+
+377
+00:29:47,395 --> 00:29:53,235
+Sam Altman: But many companies are gonna build great things on that, and then eventually it's gonna, like, seep into almost all products.
+
+378
+00:29:53,635 --> 00:29:56,275
+Sam Altman: But you won't think about using transistors all the time.
+
+379
+00:29:56,275 --> 00:30:04,249
+Sam Altman: So, yeah, I think a lot of people are gonna build really successful companies built on this incredible scientific discovery.
+
+380
+00:30:04,250 --> 00:30:06,809
+Sam Altman: And I wish Elon would be less zero sum about it.
+
+381
+00:30:06,809 --> 00:30:07,290
+Andrew Mayne: Yeah.
+
+382
+00:30:07,290 --> 00:30:08,570
+Sam Altman: Or negative sum.
+
+383
+00:30:08,570 --> 00:30:11,049
+Andrew Mayne: I think the pie is just gonna get bigger and bigger if we think about that.
+
+384
+00:30:11,425 --> 00:30:19,505
+Andrew Mayne: I was just at an energy conference, and it was interesting talking to the people who were involved in energy production and stuff and hyperscaling, the term they used for this was a topic.
+
+385
+00:30:20,465 --> 00:30:22,625
+Andrew Mayne: And that does bring up, like, the energy requirements.
+
+386
+00:30:22,625 --> 00:30:29,500
+Andrew Mayne: I know that for, Grok 3, apparently, I guess they had to put generators in the parking lot to be able to train that model.
+
+387
+00:30:29,980 --> 00:30:33,820
+Andrew Mayne: And that's the question is, like, how where is the energy gonna come from?
+
+388
+00:30:33,820 --> 00:30:34,940
+Andrew Mayne: Money, I understand.
+
+389
+00:30:34,940 --> 00:30:37,820
+Andrew Mayne: Energy, to think of when we talk about the scale of energy needed.
+
+390
+00:30:38,455 --> 00:30:39,815
+Sam Altman: I think kinda everywhere.
+
+391
+00:30:39,815 --> 00:30:40,135
+Sam Altman: Right.
+
+392
+00:30:40,135 --> 00:30:42,055
+Sam Altman: I think it's a big mix right now.
+
+393
+00:30:42,055 --> 00:30:49,495
+Sam Altman: Eventually, I think a lot of I'm very excited about advanced nuclear, both fission and fusion.
+
+394
+00:30:51,400 --> 00:30:54,680
+Sam Altman: But for now, I think it's it's a whole mix of the entire portfolio.
+
+395
+00:30:54,680 --> 00:30:55,240
+Sam Altman: Right.
+
+396
+00:30:55,400 --> 00:30:58,280
+Sam Altman: Gas, solar, I mean, really nuclear, everything.
+
+397
+00:30:58,280 --> 00:30:59,400
+Andrew Mayne: So all of the above and stuff.
+
+398
+00:30:59,400 --> 00:30:59,640
+Andrew Mayne: Yeah.
+
+399
+00:30:59,640 --> 00:31:06,605
+Andrew Mayne: I was talking to people that were some of them worked in areas like in Alberta where they said we have a lot of access to energy and not as much for it there, etcetera.
+
+400
+00:31:06,605 --> 00:31:09,404
+Andrew Mayne: And now this is just this total picture I hadn't even thought about.
+
+401
+00:31:09,485 --> 00:31:13,484
+Sam Altman: You know, traditionally, it's very hard to move energy around the world.
+
+402
+00:31:14,684 --> 00:31:15,644
+Sam Altman: Most kinds.
+
+403
+00:31:16,284 --> 00:31:20,524
+Sam Altman: But if you exchange energy for intelligence and then move the intelligence around the world, it's much easier.
+
+404
+00:31:20,980 --> 00:31:27,220
+Sam Altman: So you could put the giant training center or even the big inference clusters in a lot of places and then just, like, ship the output over the Internet.
+
+405
+00:31:27,220 --> 00:31:29,380
+Andrew Mayne: There was a speaker at at opening.
+
+406
+00:31:29,380 --> 00:31:32,899
+Andrew Mayne: I came to an event, and it was somebody who's working, think it was the James Webb Space Telescope.
+
+407
+00:31:33,220 --> 00:31:40,465
+Andrew Mayne: And he talked about his biggest bottleneck was they're about to get all of this, you know, terabytes of data, but he doesn't have enough scientists to work on it.
+
+408
+00:31:40,465 --> 00:31:41,985
+Andrew Mayne: Doesn't have enough people to go through the data.
+
+409
+00:31:41,985 --> 00:31:46,465
+Andrew Mayne: And here we have these answers about the universe, whatever in front of us, and it's like a big data problem.
+
+410
+00:31:47,105 --> 00:31:47,505
+Sam Altman: Yeah.
+
+411
+00:31:47,505 --> 00:32:00,080
+Sam Altman: I've always joked that one thing we should do when we have enough money, when OpenAI has enough money, is just build a gigantic particle accelerator and solve high energy physics once and for all.
+
+412
+00:32:01,245 --> 00:32:04,764
+Sam Altman: Cause I think that'd be like a triumphant, wonderful thing.
+
+413
+00:32:05,325 --> 00:32:12,525
+Sam Altman: But I wonder what are the odds that a really, really smart AI could look at the data we currently have
+
+414
+00:32:12,684 --> 00:32:13,085
+Andrew Mayne: Mhmm.
+
+415
+00:32:13,085 --> 00:32:16,045
+Sam Altman: With no more data, no bigger particle accelerator and just figure it out.
+
+416
+00:32:16,780 --> 00:32:18,059
+Sam Altman: It's not impossible.
+
+417
+00:32:18,140 --> 00:32:18,779
+Sam Altman: Yeah.
+
+418
+00:32:18,860 --> 00:32:23,260
+Sam Altman: And and, yeah, so there's this question of like, okay, there's already a lot of data out there.
+
+419
+00:32:23,980 --> 00:32:27,340
+Sam Altman: There's a lot of smart people in the world, but we don't know how far intelligence can go.
+
+420
+00:32:27,580 --> 00:32:30,860
+Sam Altman: With no more experiments, how much more could we figure out?
+
+421
+00:32:31,355 --> 00:32:40,315
+Andrew Mayne: I remember reading some of talk about how in early nineteen nineties somebody had found like a form of Ozempic, alright, and presented it to like a drug company to this and they said, nah, we're gonna pass on that.
+
+422
+00:32:40,555 --> 00:32:50,309
+Andrew Mayne: And that's been a life changing drug for people, like for people who've just basically done chronic obesity, whatever, it's gonna improve the quality of life, you think, this was sitting there for twenty five years.
+
+423
+00:32:50,309 --> 00:33:05,114
+Sam Altman: I suspect there's a lot of other examples that we'll find where maybe we already have existing drugs that we know do something good, but they're reusable in some other big way or with a couple of small modifications, we are very close to something great.
+
+424
+00:33:06,635 --> 00:33:13,230
+Sam Altman: And it's been very heartening to hear from scientists using the even the current generation models for this kind of work.
+
+425
+00:33:13,710 --> 00:33:20,190
+Andrew Mayne: So it sounds like one of the things we're gonna need though for next generation models is models that understand physics and chemistry and stuff.
+
+426
+00:33:20,190 --> 00:33:21,070
+Andrew Mayne: Is Sora sort of a stab at that?
+
+427
+00:33:21,950 --> 00:33:24,110
+Sam Altman: I mean, it'll understand like Newtonian physics.
+
+428
+00:33:24,110 --> 00:33:34,865
+Sam Altman: I don't know if it'll help us with discovering new chemistry and sort of like new, like novel physics or novel theoretical physics or whatever you'd like.
+
+429
+00:33:34,865 --> 00:33:40,705
+Sam Altman: But I think I'm optimistic that the techniques we use for the reasoning models will help us with those things a lot.
+
+430
+00:33:41,000 --> 00:33:41,640
+Andrew Mayne: Okay.
+
+431
+00:33:42,280 --> 00:33:50,200
+Andrew Mayne: And what is the short definition of how a reasoning model works versus just me asking GPT 4.1 something?
+
+432
+00:33:50,600 --> 00:33:53,240
+Sam Altman: So the GPT models can reason a little bit.
+
+433
+00:33:53,240 --> 00:34:08,804
+Sam Altman: And in fact, one of the one of the things that got people really excited in the early days of the GPT models was you could get better performance by telling the model, let's think step by step.
+
+434
+00:34:09,920 --> 00:34:18,560
+Sam Altman: And it would then just output text that was thinking step by step and get a better answer, which was sort of amazing that that worked at all.
+
+435
+00:34:18,800 --> 00:34:21,040
+Sam Altman: The reasoning models are just pushing that much further.
+
+436
+00:34:21,280 --> 00:34:26,085
+Andrew Mayne: So it's the idea of like, when it's able to break the question down, it can send more time on each step.
+
+437
+00:34:26,485 --> 00:34:33,445
+Sam Altman: When you ask me something, a question, I, if it's a really easy question, I might just fire back like almost on reflex with the answer.
+
+438
+00:34:33,845 --> 00:34:42,640
+Sam Altman: But if it's a harder question, I might think in my head and have like my internal monologue go and say, well, I could do this or that or maybe maybe, you know, this will be clearer.
+
+439
+00:34:42,800 --> 00:34:43,760
+Sam Altman: I'm not sure about that.
+
+440
+00:34:43,760 --> 00:34:46,320
+Sam Altman: And I could like backtrack and retrace my steps.
+
+441
+00:34:46,320 --> 00:34:56,535
+Sam Altman: And then when I finished thinking and I've, you know, been thinking in English, I can then, you know, make some bullet points and then kind of like, I'll put an answer to you in English.
+
+442
+00:34:56,535 --> 00:35:06,230
+Andrew Mayne: One of the interesting things I've observed now when I use the app, if I ask a Deep Research question or something and I go away on my lock screen, I get the it's still processing and thinking about it.
+
+443
+00:35:06,230 --> 00:35:10,390
+Andrew Mayne: And I heard somebody, another company, forget who was, was using a metric of how long something spent.
+
+444
+00:35:10,390 --> 00:35:11,349
+Andrew Mayne: I think it was Anthropic.
+
+445
+00:35:11,349 --> 00:35:20,865
+Andrew Mayne: Like I said, hey, this model actually spent like fifteen minutes or thirty minutes or whatever length of time to think about a thing, which is a good metric, but it needs to actually give you the right answer.
+
+446
+00:35:20,865 --> 00:35:23,105
+Andrew Mayne: And I thought that was sort of just interesting paradigm of
+
+447
+00:35:23,745 --> 00:35:30,225
+Sam Altman: One thing I have been surprised by is people are surprisingly willing to wait for a great answer.
+
+448
+00:35:30,225 --> 00:35:30,465
+Sam Altman: Yeah.
+
+449
+00:35:30,465 --> 00:35:31,905
+Sam Altman: Even if models are think for a while.
+
+450
+00:35:31,985 --> 00:35:37,480
+Sam Altman: All of my instincts have been, you know, the instant response is the thing that matters and users hate to wait.
+
+451
+00:35:37,480 --> 00:35:39,080
+Sam Altman: And for a lot of stuff, that's true.
+
+452
+00:35:39,080 --> 00:35:42,440
+Sam Altman: But for hard problems with a really good answer, people are quite willing to wait.
+
+453
+00:35:42,920 --> 00:35:43,560
+Andrew Mayne: Yeah.
+
+454
+00:35:44,040 --> 00:35:46,040
+Andrew Mayne: So we have all these tools, all these things.
+
+455
+00:35:46,405 --> 00:35:48,085
+Andrew Mayne: So far, I'm using my phone.
+
+456
+00:35:48,085 --> 00:35:51,765
+Andrew Mayne: And now OpenAI just announced that you guys are building hardware.
+
+457
+00:35:51,765 --> 00:35:56,565
+Andrew Mayne: You had the video with you and Jony Ive talking about you guys been talking about and collaborating for a couple years.
+
+458
+00:35:57,125 --> 00:35:59,525
+Andrew Mayne: Obviously, you can't I mean, well, I could ask you this.
+
+459
+00:35:59,525 --> 00:36:00,885
+Andrew Mayne: Is is it on you right now?
+
+460
+00:36:00,885 --> 00:36:01,125
+Sam Altman: No.
+
+461
+00:36:01,140 --> 00:36:01,700
+Sam Altman: It is not.
+
+462
+00:36:01,700 --> 00:36:02,019
+Andrew Mayne: Alright.
+
+463
+00:36:02,019 --> 00:36:02,819
+Sam Altman: It's gonna be a while.
+
+464
+00:36:02,819 --> 00:36:03,380
+Andrew Mayne: Okay.
+
+465
+00:36:04,019 --> 00:36:09,540
+Sam Altman: We're gonna try to do something at like a crazy high level of quality and that that does not come fast.
+
+466
+00:36:09,700 --> 00:36:19,675
+Sam Altman: But computers, software and hardware, just the way we think of current computers, were designed for a world without AI.
+
+467
+00:36:20,235 --> 00:36:28,795
+Sam Altman: And now we're in, like, a very different world, and what you want out of hardware and software is changing quite rapidly.
+
+468
+00:36:29,690 --> 00:36:35,769
+Sam Altman: You might want something that is way more aware of its environment, that has way more context in your life.
+
+469
+00:36:35,769 --> 00:36:39,450
+Sam Altman: You might wanna interact with it in a different way than, like, typing and looking at a screen.
+
+470
+00:36:39,930 --> 00:36:47,005
+Sam Altman: And we've been exploring that for a while, and we've got a couple of ideas we're really quite excited about.
+
+471
+00:36:48,925 --> 00:36:58,220
+Sam Altman: I think it will take time for people to get used to what it means to use a computer in this kind of a world because it is so different now.
+
+472
+00:36:58,460 --> 00:37:21,615
+Sam Altman: But if you, like, really trusted an AI to understand all the context of your life and your question and make good judgments on your behalf where you could, like, have it sit in a meeting, listen to the whole meeting, know what it was, like, allowed to share with who and what it shouldn't share with anyone and, you know, kind of what your preferences would be.
+
+473
+00:37:21,615 --> 00:37:33,369
+Sam Altman: And then you ask it one question, you trust that it's gonna go do the right follow ups with the right people and do like you can then imagine a totally different kind of how you use a computer to get done what you want.
+
+474
+00:37:33,450 --> 00:37:38,170
+Andrew Mayne: So kind of the way we interact with ChatGPT is kind of kind of inform the device.
+
+475
+00:37:38,984 --> 00:37:44,664
+Sam Altman: I mean, could also say that the way we interact with ChatGPT was informed by the previous generation of devices.
+
+476
+00:37:44,664 --> 00:37:49,224
+Sam Altman: So I think it is this sort of like co evolving thing, but yeah, I hope so.
+
+477
+00:37:49,464 --> 00:37:57,220
+Andrew Mayne: One of the things that made the phone so ubiquitous was the fact that I can be in public and look at the screen.
+
+478
+00:37:57,460 --> 00:38:00,099
+Andrew Mayne: I can be in private and have a phone call and talk to it.
+
+479
+00:38:00,099 --> 00:38:06,180
+Andrew Mayne: And I think that's one of the challenges for new devices is that trying to bridge that gap between what we use in public and private.
+
+480
+00:38:06,339 --> 00:38:08,635
+Sam Altman: Phones are unbelievable things.
+
+481
+00:38:08,635 --> 00:38:11,195
+Sam Altman: I mean, they are really fantastic for a lot of reasons.
+
+482
+00:38:12,795 --> 00:38:24,170
+Sam Altman: And you can imagine one new device that you could use everywhere, but also like there's some things that I do do differently publicly and probably like at home, I've got great stereo system built in the music.
+
+483
+00:38:24,410 --> 00:38:27,849
+Sam Altman: When I'm walking the world, I use AirPods and that doesn't bother me.
+
+484
+00:38:27,849 --> 00:38:28,329
+Sam Altman: Yeah.
+
+485
+00:38:28,329 --> 00:38:35,609
+Sam Altman: So I think there are things that are different in the public and private use case, but the general purposeness, I agree is important.
+
+486
+00:38:35,770 --> 00:38:36,410
+Andrew Mayne: Yeah.
+
+487
+00:38:36,410 --> 00:38:37,210
+Andrew Mayne: It follows you with it.
+
+488
+00:38:37,825 --> 00:38:40,625
+Andrew Mayne: So nothing yet until maybe next year.
+
+489
+00:38:40,625 --> 00:38:41,665
+Sam Altman: It's gonna be a while.
+
+490
+00:38:41,665 --> 00:38:41,985
+Andrew Mayne: Alright.
+
+491
+00:38:41,985 --> 00:38:43,905
+Sam Altman: It will be worth the wait, hope, but it's gonna be a while.
+
+492
+00:38:43,905 --> 00:38:44,305
+Andrew Mayne: Okay.
+
+493
+00:38:44,305 --> 00:38:45,665
+Andrew Mayne: I'm I'm excited and curious.
+
+494
+00:38:45,665 --> 00:38:46,385
+Andrew Mayne: I have thoughts.
+
+495
+00:38:46,385 --> 00:38:50,785
+Andrew Mayne: So if you're giving advice to a 25 old right now, what do tell them?
+
+496
+00:38:50,730 --> 00:38:56,410
+Sam Altman: I mean, the obvious tactical stuff is probably what you'd expect me to say, like learn how to use AI tools.
+
+497
+00:38:56,410 --> 00:39:04,145
+Sam Altman: It's funny how quickly the world went from telling, you know, the average 20 year old, 25 year old learn to program Mhmm.
+
+498
+00:39:04,145 --> 00:39:05,345
+Sam Altman: To program it doesn't matter.
+
+499
+00:39:05,345 --> 00:39:06,385
+Sam Altman: Learn to use AI tools.
+
+500
+00:39:06,385 --> 00:39:08,945
+Sam Altman: I wonder what will be next, but of course, there will be something next.
+
+501
+00:39:10,465 --> 00:39:13,665
+Sam Altman: But that's that's very good tactical advice.
+
+502
+00:39:13,665 --> 00:39:27,829
+Sam Altman: And then on the sort of like broader front, I believe that skills like resilience, adaptability, creativity, figuring out what other people want.
+
+503
+00:39:27,829 --> 00:39:30,470
+Sam Altman: I think these are all surprisingly learnable.
+
+504
+00:39:31,724 --> 00:39:36,924
+Sam Altman: And it's not as easy as say, like, go practice using ChatGPT, but it is doable.
+
+505
+00:39:36,924 --> 00:39:42,125
+Sam Altman: And those are the kind of skills that I think will pay off a lot in the next, you know, couple of decades.
+
+506
+00:39:42,444 --> 00:39:47,100
+Andrew Mayne: And would you say same thing for 45 year olds is just learn how to use it in your role now?
+
+507
+00:39:47,980 --> 00:39:48,540
+Andrew Mayne: Yeah.
+
+508
+00:39:48,540 --> 00:39:49,020
+Andrew Mayne: Probably.
+
+509
+00:39:49,579 --> 00:39:56,620
+Andrew Mayne: Whenever we have whatever your personal definition of AGI, will more people be working for OpenAI after then or before?
+
+510
+00:39:56,859 --> 00:39:57,420
+Andrew Mayne: More.
+
+511
+00:39:57,420 --> 00:39:58,060
+Andrew Mayne: More.
+
+512
+00:39:58,380 --> 00:39:59,625
+Andrew Mayne: So, yeah.
+
+513
+00:39:59,625 --> 00:40:02,505
+Andrew Mayne: I see a lot of online people like, oh, they're they're so good.
+
+514
+00:40:02,505 --> 00:40:03,465
+Andrew Mayne: Why are they hiring people?
+
+515
+00:40:03,465 --> 00:40:05,545
+Andrew Mayne: I'm like, because computers can't do everything.
+
+516
+00:40:05,545 --> 00:40:06,825
+Andrew Mayne: They're not gonna do everything.
+
+517
+00:40:06,905 --> 00:40:19,920
+Sam Altman: The slightly longer answer with more than one word is that there will be more people, but each of them will do vastly more than what one person did, you know, in the pre AGI times.
+
+518
+00:40:19,920 --> 00:40:20,560
+Andrew Mayne: Right.
+
+519
+00:40:20,960 --> 00:40:22,240
+Andrew Mayne: Which is the goal of technology.
+
+520
+00:40:22,240 --> 00:40:22,400
+Andrew Mayne: Yeah.

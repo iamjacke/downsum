@@ -189,3 +189,40 @@ func (r *SQLiteSubtitleRepository) SaveSubtitleMetadata(ctx context.Context, met
 	_, err := r.db.NamedExecContext(ctx, query, temp)
 	return err
 }
+
+// SearchSubtitles ищет субтитры по title с пагинацией
+func (r *SQLiteSubtitleRepository) SearchSubtitles(ctx context.Context, query string, offset, limit int) ([]*model.Subtitle, int, error) {
+	var subtitles []*model.Subtitle
+	likeQuery := "%" + query + "%"
+	// Теперь ищем по title ИЛИ по url
+	err := r.db.SelectContext(ctx, &subtitles,
+		`SELECT * FROM subtitles WHERE LOWER(title) LIKE LOWER(?) OR LOWER(url) LIKE LOWER(?) ORDER BY created_at DESC LIMIT ? OFFSET ?`,
+		likeQuery, likeQuery, limit, offset)
+	if err != nil {
+		return nil, 0, err
+	}
+	// Получаем общее количество совпадений
+	var total int
+	err = r.db.GetContext(ctx, &total, `SELECT COUNT(*) FROM subtitles WHERE LOWER(title) LIKE LOWER(?) OR LOWER(url) LIKE LOWER(?)`, likeQuery, likeQuery)
+	if err != nil {
+		return nil, 0, err
+	}
+	return subtitles, total, nil
+}
+
+// ListSubtitlesPaginated возвращает все субтитры с пагинацией
+func (r *SQLiteSubtitleRepository) ListSubtitlesPaginated(ctx context.Context, offset, limit int) ([]*model.Subtitle, int, error) {
+	var subtitles []*model.Subtitle
+	err := r.db.SelectContext(ctx, &subtitles,
+		`SELECT * FROM subtitles ORDER BY created_at DESC LIMIT ? OFFSET ?`,
+		limit, offset)
+	if err != nil {
+		return nil, 0, err
+	}
+	var total int
+	err = r.db.GetContext(ctx, &total, `SELECT COUNT(*) FROM subtitles`)
+	if err != nil {
+		return nil, 0, err
+	}
+	return subtitles, total, nil
+}

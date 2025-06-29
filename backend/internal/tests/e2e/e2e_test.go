@@ -111,6 +111,16 @@ func (m *MockSubtitleRepository) Update(ctx context.Context, subtitle *model.Sub
 	return args.Error(0)
 }
 
+func (m *MockSubtitleRepository) ListSubtitlesPaginated(ctx context.Context, offset, limit int) ([]*model.Subtitle, int, error) {
+	args := m.Called(ctx, offset, limit)
+	return args.Get(0).([]*model.Subtitle), args.Int(1), args.Error(2)
+}
+
+func (m *MockSubtitleRepository) SearchSubtitles(ctx context.Context, query string, offset, limit int) ([]*model.Subtitle, int, error) {
+	args := m.Called(ctx, query, offset, limit)
+	return args.Get(0).([]*model.Subtitle), args.Int(1), args.Error(2)
+}
+
 // MockStorage is a mock implementation of storage.Storage
 type MockStorage struct {
 	mock.Mock
@@ -206,7 +216,7 @@ func TestFetchHandler_E2E(t *testing.T) {
 
 	// Initialize services
 	statusSvc := service.NewStatusService(logger, mockStorage)
-	subSvc := service.NewSubtitleService(mockRepo, service.NewYouTubeService(youtubeSvc), cfg, nil)
+	subSvc := service.NewSubtitleService(mockRepo, service.NewYouTubeService(youtubeSvc), cfg, nil, mockStorage)
 	contentSvc := service.NewSubtitleContentService(mockStorage, subSvc, logger)
 	pool := worker.NewPool(logger, 1)
 
@@ -323,9 +333,7 @@ func TestFetchHandler_E2E(t *testing.T) {
 		if err == nil {
 			// Читаем stdout/stderr и ищем порт
 			portCh := make(chan int, 1)
-			doneCh := make(chan struct{})
 			go func() {
-				defer close(doneCh)
 				buf := make([]byte, 4096)
 				for {
 					n, err := stdoutPipe.Read(buf)
@@ -357,12 +365,14 @@ func TestFetchHandler_E2E(t *testing.T) {
 					}
 				}
 			}()
+			timer := time.NewTimer(5 * time.Second)
+			defer timer.Stop()
 			select {
 			case port := <-portCh:
 				serverPort = port
 				serverStarted = true
 				break
-			case <-time.After(5 * time.Second):
+			case <-timer.C:
 				cmd.Process.Kill()
 				cmd.Wait()
 			}
@@ -423,7 +433,7 @@ func TestFetchHandler_E2E_RandomPort(t *testing.T) {
 
 	// Initialize services
 	statusSvc := service.NewStatusService(logger, mockStorage)
-	subSvc := service.NewSubtitleService(mockRepo, service.NewYouTubeService(youtubeSvc), cfg, nil)
+	subSvc := service.NewSubtitleService(mockRepo, service.NewYouTubeService(youtubeSvc), cfg, nil, mockStorage)
 	contentSvc := service.NewSubtitleContentService(mockStorage, subSvc, logger)
 	pool := worker.NewPool(logger, 1)
 
@@ -575,12 +585,14 @@ func TestFetchHandler_E2E_RandomPort(t *testing.T) {
 					}
 				}
 			}()
+			timer := time.NewTimer(5 * time.Second)
+			defer timer.Stop()
 			select {
 			case port := <-portCh:
 				serverPort = port
 				serverStarted = true
 				break
-			case <-time.After(5 * time.Second):
+			case <-timer.C:
 				cmd.Process.Kill()
 				cmd.Wait()
 			}

@@ -1,10 +1,13 @@
 {
   "videoId": "4PXBSWwusnU",
   "title": "Веб-сайты - делюсь опытом за 10+ лет в самой конченной нише",
-  "files": [],
-  "added_at": "2025-06-08T12:42:14.368532Z",
+  "files": [
+    "subtitle.txt",
+    "subtitle.srt"
+  ],
+  "added_at": "2025-06-24T07:50:45.865297+03:00",
   "author": "digital на минималках",
-  "author_url": "",
+  "author_url": "https://www.youtube.com/channel/UCZ_UaeYIGSQODBsdfumo8Ig",
   "url": "https://www.youtube.com/watch?v=4PXBSWwusnU",
-  "thumbnail": "https://i.ytimg.com/vi/4PXBSWwusnU/hqdefault.jpg"
+  "thumbnail": "https://i.ytimg.com/vi/4PXBSWwusnU/default.jpg"
 }

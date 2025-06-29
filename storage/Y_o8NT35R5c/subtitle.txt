@@ -1,0 +1,482 @@
+I got this message the other day it says
+hey Tony I'm
+45 I've been coding for 20 years and I
+feel
+invisible am I done in
+Tech if you've ever felt this way it's
+not your fault but if you don't adapt it
+will be because here's the hard truth
+Tech isn't Le leaving you behind unless
+you let it today I'm breaking down
+exactly how devs over 40 can stay
+relevant work smart and build a career
+that
+lasts so here's the deal tech companies
+love hiring younger devs fresh grads no
+commitments willing to pull in all
+nighters just to prove themselves we've
+all done it we were all young ones and
+honestly I get it younger devs bring
+energy hustle and new ideas but if
+you're over 40 you start hearing things
+like you know you should be a manager by
+now or are you keeping up with reactor
+view or worst of all just silence
+nothing no callbacks no interviews just
+plain silence and to top it off your
+knees sound like bubble wrap and your
+back is not doing too well it's aching
+all the time
+and after a long day of cating your
+hands feel like they're you know you're
+getting arthritis of some sort but but
+let me be clear this video is not about
+bashing young devs if anything I respect
+the grind every Dev starts somewhere but
+let's be real Tech moves fast and if
+you're over 40 it can feel like you're
+being pushed aside just because of your
+age but here's the thing you don't have
+to compete on their terms because you've
+got something they don't
+experience decision making and
+efficiency while younger devs are
+grinding through tutorials you already
+know how to solve real problems and if
+you're a younger Dev watching this this
+is good news for you too because today
+I'm not just talking about surviving
+Tech after 40 I'm talking about how to
+build a career that lasts so whether
+you're just starting out or you've been
+in the game for decades stick around
+because today I'm breaking down exactly
+how to flip script stop competing and
+start playing the senior Dev game let's
+get into it all right let's talk about
+the elephant in the room why do tech
+companies prefer younger devs is it
+because they're faster smarter better at
+writing
+code no I don't think so it's about cost
+and control a fresh grad is excited to
+get their foot in the door they'll take
+a lower salary work late nights and
+survive on free snacks in the break room
+but scratch that we all love free snacks
+right so but you get what I mean all
+because they think it's part of the
+grind meanwhile the senior Dev you know
+your worth you expect real pay real
+benefits and some damn work life balance
+and companies they love cheap labor
+younger devs don't push back they're
+still learning and excited to prove
+themselves and that's not a bad thing we
+were all there once right but after a
+while you start to notice things like
+how the architecture is held together
+with duct tape or how every Sprint is
+just chaos with a jira ticket attached
+and here's the thing some companies
+don't want questioning that they want
+devs who'll just nod and code they want
+devs who don't care about agile or
+burnout they want Lemmings if a
+24-year-old Dev burns out no problem I
+mean we got a fresh batch of boot camp
+grads waiting right but a season Dev I
+mean replacing you isn't that simple I
+mean you've got years of domain
+knowledge system expertise and
+Leadership skills that makes you less
+replaceable but also more expensive so
+now if you're a junior Dev watching this
+this isn't bad news for you actually
+it's great news because the more
+experience you gain the more you start
+seeing how the game is played and the
+sooner you can start making better
+career moves and if you're an older Dev
+this only matters if you try to compete
+like a junior Dev if you're out here
+trying to grind lead Cod chasing every
+new framework trying to prove you still
+got it you're playing the wrong game
+instead you need to flip the script play
+to your strengths and that's exactly
+what we're going to talk about next all
+right let's talk about one of the
+biggest traps older devs fall into
+trying to keep up with every new
+language framework and
+Tool so look I get it Tech moves fast
+right I mean one day you're writing
+solid back in you know Java code Logic
+the next some startup bro is telling you
+that you know everything should be
+written in Rust now for example and if
+you push back you get the classic
+response oh man you just don't get it
+you know this is the future yeah sure
+just like Scala Ruby on Rails and
+Objective C were the future right see
+here's the thing languages change but
+principles don't if you understand
+system design clean code architecture
+and systems integration you can pick up
+any language because the real problems
+in Tech they aren't about syntax they're
+about
+scalability can this handle a million
+users or will it collapse under heavy
+load like my knes after leg day so
+readability will future devs understand
+this or will they need a
+translator
+maintainability can we actually uh can
+we actually build on this or did we just
+create a tech at time bomb and then
+there's systems integration because at
+some point every shiny new stack needs
+to talk to an old crusty system that
+refuses to die and the next one is AI
+and automation are also changing the
+game AI tools can write boilerplate code
+but the real skill isn't just about
+coding it's knowing what to automate
+when to trust Ai and when to step in
+before it makes a mess and here's the
+kicker none of these problems are solved
+by learning yet another JavaScript
+framework the moment you finally get
+comfortable with something guess what
+it's already outdated in the early 2000s
+it was all about Pearl Python and PHP
+then came Ruby on Rails then no JS now
+it's cotland go rust and whatever else
+is trending on Hacker
+News chasing languages it's a losing
+game but if you understand core
+principles you don't have to chase you
+just adapt a junior Dev starts by
+thinking in Frameworks which is totally
+normal we've all been there but as as
+you gain experience you start thinking
+in Solutions a junior Dev asks how do I
+build this in react a senior Dev says
+you know forget the tool for a second
+what's the actual problem here what's
+the actual problem we're solving it's
+not about who's better it's about it's
+about where you are in the journey so
+every senior Deb was once a junior and
+every Junior can become a senior Faster
+by learning how to think beyond the
+tools if you're over 40 and worried
+about being replaced stop focusing on
+learning every new language get really
+good at architecture debugging and
+design patterns focus on communication
+explaining Tech to non-tech people learn
+how to simplify uh complexity because at
+the end of the day nobody cares cares if
+you know the latest hot framework they
+care if you can deliver results all
+right let's be real if you're a senior
+devb you shouldn't be competing with
+Juniors you bring a completely different
+value to the table while a junior Dev is
+doing grunt work or trying to figure out
+why their async function keeps breaking
+a senior Dev is thinking 10 steps ahead
+but this isn't about who's better it's
+about who does what best juniors are in
+the building phase of their careers
+they're absorbing knowledge
+learning the fundamentals and getting
+their hands dirty with code I mean
+seniors have already been through that
+they made mistakes learned from them
+adapted now their value isn't just about
+writing code it's about helping teams
+build better faster and smarter so
+instead of trying to keep up with
+younger devs senior Engineers should
+focus on skills that make them
+Irreplaceable a junior Dev focuses on
+getting their code to work the senior
+Dev however focuses on why the code
+matters a junior Dev might write a
+function that passes the tests but a
+senior Dev asks will this solution scale
+how will it impact the system in 6
+months is this the simplest way to solve
+the problem that doesn't mean Juniors
+don't think about this stuff doesn't
+mean they don't think about
+architectures I mean they're just still
+building that skill set seniors on the
+other hand have years of experience
+spotting patterns and knowing what works
+they also have the responsibility of
+helping Juniors grow into into future
+senior developers senior engineers and
+that's not something chat GPT can
+replace let's be honest most projects
+are a Ms documentation is outdated even
+if it exists half the apis were built by
+someone who left years ago I mean there
+are mystery functions that nobody dares
+to touch Juniors get overwhelmed in this
+kind of environment seniors uh we thrive
+in it because after years in the
+trenches you develop an internal
+debugging Compass you know how to
+reverse engineer bad code write
+effective mocks for you know some
+untestable external dependencies read
+between the lines of old J tickets and
+get things moving fast that's a skill
+that only comes with time here's
+something most companies don't talk
+about senior devs are arous Engineers
+they are Force multipliers when a junior
+Dev gets stuck they turn to Google Chat
+GPT and stack Overflow sometimes for
+hours when a senior Dev gets stuck they
+know how to ask the right questions and
+where to get the best answers faster but
+even more than that they Mentor a good
+senior devb doesn't just solve problems
+they teach others how to solve them they
+make sure their team understands the
+reasoning behind decisions and shares
+their thought process openly that makes
+you more valuable than any single piece
+of code you write help Juniors get
+unstuck faster improve the team's
+overall efficiency become the person
+leadership relies to keep things running
+that's way more valuable than just
+writing code and here's the secret the
+best senior devs make their entire team
+look good without needing to take credit
+for it well maybe just just a few rsus
+when the time comes but you know kidding
+not kidding soft skills separate senior
+dos from replacable ones it's not just
+about code it's about how you explain
+complex problems to non-technical people
+or push back on bad ideas without making
+enemies I mean convince leadership to
+give your team the time they actually
+need juniors are still developing these
+skills and they learn from you they're
+watching you every step step seniors
+have had years of practice and here's
+the thing AI can generate code but it
+can't lead a meeting it can't negotiate
+a deadline it can't stop a manager from
+making a terrible decision if you can do
+that you're untouchable Juniors get
+excited about building things from
+scratch seniors know when to build when
+to buy and when to run the other way
+they ask is this problem even real are
+we over engineering or how will this
+scale or is there an existing tool that
+does the job instead Tech isn't just
+about what you build it's about what to
+avoid wasting time on seniors think like
+Architects not just developers if you're
+over 40 you don't need to out code a 22y
+old or a 25-year-old who's been grinding
+lead code for 6 months straight you just
+need to see the bigger picture and make
+better decisions but this isn't just for
+senior devs if you're a junior Dev this
+is your
+this is your road map Juniors and
+seniors aren't all that different
+they're just different points along a
+shared path at the end of the day Tech
+doesn't need more coders it needs more
+problem solvers and that applies no
+matter where you are in your career Tech
+moves fast too fast one day you're
+writing solid backend logic in Java I
+mean the next some startup founder is
+like on stage claiming AI is replacing
+developers and you know your LinkedIn
+feed is flooded with posts about how you
+should drop everything and learn rust
+web 3 or whatever new tech is trending
+this week I mean it's exhausting if
+you've been in this industry long enough
+you've probably had that moment where
+you wonder am I even keeping up anymore
+but here's the truth you don't have to
+the developers who actually last in this
+industry are the ones who learn to
+control what they can and ignore the
+noise you can't control the industry but
+you can control your skills I mean Tech
+layoffs new Frameworks every 6 months AI
+writing code none of that is in your
+hands what is in your hands is how you
+adopt companies will always chase the
+next big thing but you can focus on
+learning the principles that Outlast
+Trends AI will automate tasks but you
+can learn how to use it as a tool rather
+than uh fear it layoffs happen but if
+you build skills that make you valuable
+anywhere you'll always have
+options instead of chasing every new
+technology focus on the skills that will
+always be relevant problem solving
+because Frameworks change but business
+problems don't communication because the
+best Engineers aren't just great at
+coding they're great at explaining stuff
+systems engineer and architecture
+because business businesses need
+scalable Solutions not just code if you
+focus on these you won't have to keep up
+you'll already be ahead you can't
+control agism but you can control how
+you show up it's no secret that Tech
+favors younger devs startups want hungry
+Engineers willing to grind in late
+nights for low pay right companies
+assume that after a certain age you
+should already be in management or
+moving on I mean you can't control
+hiring biases you can't control how
+companies think but you can control how
+you present yourself keep your network
+strong the best jobs come from real
+relationships not job boards I mean look
+at LinkedIn right and the other thing is
+stay visible speak up at meetups I mean
+write long write Long blog post right
+share your expertise you don't need to
+chase every new tool but stay informed
+enough to have a conversation about it
+to someone instead of you know worrying
+about being too old for Tech because
+here's a fact companies don't need
+coders they need problem solvers who can
+navigate complexity I mean you can't
+control every job market shift but you
+can control your career's direction the
+market goes up the market goes down Tech
+is hiring Tech is laying off this cycle
+never ends the best Engineers don't
+chase stability in jobs they create
+stability in themselves learn skills
+that apply across Industries not just
+you know the one stack position yourself
+as a leader not just a developer build a
+portfolio that proves your value Beyond
+a resume and most importantly play the
+long game a career isn't about being the
+best at today's hot framework it's about
+staying valuable for decades
+I mean let's let's be real coating at 40
+plus I mean it hits different than it
+did in your 20s I mean back then you
+could pull an all nighter survive on
+energy drinks coffee and debug until
+sunrise and it wouldn't even it would't
+even affect you right now I mean sitting
+too long wrecks your back standing too
+long wrecks your knees you can't win
+after a long day of coating your your
+hands feel like they're running a
+pre-release version of arthritis and
+it's not just physical I mean the
+emotional toll kicks in too at some
+point you're asking yourself do I still
+belong in this field am I falling behind
+do I really need to learn another
+JavaScript
+framework so here's the
+truth Aging in Tech is a different
+game but that doesn't mean you can't
+keep it it up you just have to
+adapt your body is a code base if you
+don't maintain it it breaks sitting for
+hours wrecks your back shoulders and
+wrists sleep deprivation doesn't make
+you tired it tanks your focus strength
+training and stretching yeah they're not
+just for athletes I mean they keep you
+functional no one's saying you need to
+become a gym rant but if you didn't take
+care of yourself your body will become a
+bottleneck and here's the thing Energy
+Management beats time management in your
+20s you had Infinite Energy in your 40s
+your 50s you have to spend it wisely I
+mean schedule your deep work when you're
+actually you know most productive take
+real breaks staring at Twitter doesn't
+count I mean walk stretch step away and
+while you're at it I mean look at the
+sky for a few minutes I mean your eyes
+need a break too right and let's be real
+you don't want another visit to the eye
+doctor for a new prescription trust me
+and the other thing is learn to say no
+not every request is urgent and not
+every problem is yours to solve your
+brain is your best tool protect it at
+this stage your value isn't in how much
+code you write it's in the decisions you
+make think longterm your job isn't just
+to push code it's it's to build things
+that last new tech always emerges you
+don't need to learn everything you just
+need to stay adaptable and know what
+really matters Aging in Tech isn't a
+death sentence but it it does require a
+mindset shift take care of your body so
+it doesn't limit your career protect
+your energy because burnout is real
+shift your focus from grinding out code
+to solving bigger problems you don't
+need to work harder you need to work
+smarter so can you still compete in Tech
+as a software Dev after 40 absolutely
+and here's why Aging in Tech isn't a
+problem it's an advantage if you know
+how to play the game you don't need to
+outcode younger devs you just need to
+think differently more strategically
+more longterm the ones who last in this
+industry aren't the ones who chase every
+new framework they're the ones who can
+focus on principles not trends they
+manage their energy not just their time
+and they solve problems not just write
+code because at the end of the day the
+industry will keep changing new
+Frameworks will keep coming AI will keep
+evolving but the skills that actually
+matter they never go out of demand if
+you're over 40 and still coding you're
+not outdated you're battle tested so
+keep building keep leading because Tech
+still needs you now I want to hear from
+you if you're over 40 what's been the
+biggest challenge in Tech if you're
+under 40 what do you think your career
+will look like when you get there drop a
+comment below and if you found this
+video helpful smash that like button and
+subscribe because the next time we're
+talking about the biggest career trap
+devs fall into and how to avoid them and
+I'll see you on the next one

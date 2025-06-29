@@ -2,11 +2,15 @@ package repository
 
 import (
 	"database/sql"
+	"os"
 	"time"
 
 	"github.com/Jacke/downsum/internal/model"
+	"github.com/Jacke/downsum/internal/utils"
 	"github.com/jmoiron/sqlx"
 )
+
+var refreshTokenKey = []byte(os.Getenv("REFRESH_TOKEN_SECRET"))
 
 // UserRepository implements model.UserRepository
 type UserRepository struct {
@@ -21,8 +25,8 @@ func NewUserRepository(db *sqlx.DB) *UserRepository {
 // Create creates a new user
 func (r *UserRepository) Create(user *model.User) error {
 	query := `
-		INSERT INTO users (email, name, picture, google_id, role, created_at, updated_at)
-		VALUES (?, ?, ?, ?, ?, ?, ?)
+		INSERT INTO users (email, name, picture, google_id, role, created_at, updated_at, refresh_token)
+		VALUES (?, ?, ?, ?, ?, ?, ?, ?)
 	`
 	result, err := r.db.Exec(query,
 		user.Email,
@@ -32,6 +36,7 @@ func (r *UserRepository) Create(user *model.User) error {
 		user.Role,
 		time.Now(),
 		time.Now(),
+		user.RefreshToken,
 	)
 	if err != nil {
 		return err
@@ -89,7 +94,7 @@ func (r *UserRepository) GetByGoogleID(googleID string) (*model.User, error) {
 func (r *UserRepository) Update(user *model.User) error {
 	query := `
 		UPDATE users
-		SET email = ?, name = ?, picture = ?, google_id = ?, role = ?, updated_at = ?
+		SET email = ?, name = ?, picture = ?, google_id = ?, role = ?, updated_at = ?, refresh_token = ?
 		WHERE id = ?
 	`
 	_, err := r.db.Exec(query,
@@ -99,6 +104,7 @@ func (r *UserRepository) Update(user *model.User) error {
 		user.GoogleID,
 		user.Role,
 		time.Now(),
+		user.RefreshToken,
 		user.ID,
 	)
 	return err
@@ -108,4 +114,31 @@ func (r *UserRepository) Update(user *model.User) error {
 func (r *UserRepository) Delete(id int64) error {
 	_, err := r.db.Exec("DELETE FROM users WHERE id = ?", id)
 	return err
+}
+
+// SetRefreshToken сохраняет refresh токен пользователя
+func (r *UserRepository) SetRefreshToken(userID int64, token string) error {
+	enc, err := utils.EncryptAES(refreshTokenKey, token)
+	if err != nil {
+		return err
+	}
+	_, err = r.db.Exec("UPDATE users SET refresh_token = ?, updated_at = ? WHERE id = ?", enc, time.Now(), userID)
+	return err
+}
+
+// GetRefreshToken возвращает refresh токен пользователя
+func (r *UserRepository) GetRefreshToken(userID int64) (string, error) {
+	var token sql.NullString
+	err := r.db.Get(&token, "SELECT refresh_token FROM users WHERE id = ?", userID)
+	if err != nil {
+		return "", err
+	}
+	if !token.Valid {
+		return "", nil
+	}
+	plain, err := utils.DecryptAES(refreshTokenKey, token.String)
+	if err != nil {
+		return "", err
+	}
+	return plain, nil
 }

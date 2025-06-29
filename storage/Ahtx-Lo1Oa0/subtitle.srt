@@ -1,0 +1,663 @@
+1
+00:00:00,080 --> 00:00:01,760
+we need to take a few minutes to talk
+
+2
+00:00:01,760 --> 00:00:03,600
+about what good benchmarks and bad
+
+3
+00:00:03,600 --> 00:00:06,960
+benchmarks look like because I am so
+
+4
+00:00:06,960 --> 00:00:09,800
+tired of seeing people in my comments on
+
+5
+00:00:09,800 --> 00:00:12,880
+Tik Tok on YouTube other places trying
+
+6
+00:00:12,880 --> 00:00:16,880
+to argue for the Apple reasoning paper
+
+7
+00:00:16,880 --> 00:00:18,720
+and I've been avoiding talking about it
+
+8
+00:00:18,720 --> 00:00:21,119
+not because I don't want to but because
+
+9
+00:00:21,119 --> 00:00:23,439
+I generally don't like to do takedowns
+
+10
+00:00:23,439 --> 00:00:25,199
+but here we are we're going to do a
+
+11
+00:00:25,199 --> 00:00:28,560
+takeown of the Apple paper on AI
+
+12
+00:00:28,560 --> 00:00:30,039
+reasoning and why I think it's
+
+13
+00:00:30,039 --> 00:00:32,399
+fundamentally flawed and I want to give
+
+14
+00:00:32,399 --> 00:00:34,760
+some credit where it's due Andrew M
+
+15
+00:00:34,760 --> 00:00:36,440
+wrote an incredible blog post
+
+16
+00:00:36,440 --> 00:00:38,079
+articulating some of the flaws in the
+
+17
+00:00:38,079 --> 00:00:40,360
+paper and I want to give him credit he's
+
+18
+00:00:40,360 --> 00:00:42,760
+done a fantastic job calling it out and
+
+19
+00:00:42,760 --> 00:00:46,199
+I want us to reset the bar around what
+
+20
+00:00:46,199 --> 00:00:48,000
+the Stanford study really called for
+
+21
+00:00:48,000 --> 00:00:50,480
+when they asked us to think about as a
+
+22
+00:00:50,480 --> 00:00:52,480
+community what are some benchmarks and
+
+23
+00:00:52,480 --> 00:00:55,600
+tests that would be good for AI to try
+
+24
+00:00:55,600 --> 00:00:59,000
+and hit that AI isn't good at yet this
+
+25
+00:00:59,000 --> 00:01:01,280
+apple benchmark around reasoning is not
+
+26
+00:01:01,280 --> 00:01:04,199
+one of them even though they say it is
+
+27
+00:01:04,199 --> 00:01:07,040
+so GSM symbolic is The Benchmark that
+
+28
+00:01:07,040 --> 00:01:08,960
+Apple proposed in their paper and too
+
+29
+00:01:08,960 --> 00:01:11,159
+long didn't read essentially what
+
+30
+00:01:11,159 --> 00:01:14,520
+they're saying is large language models
+
+31
+00:01:14,520 --> 00:01:17,400
+cannot reason because if you give them
+
+32
+00:01:17,400 --> 00:01:20,040
+symbolic shifts in the problem space
+
+33
+00:01:20,040 --> 00:01:22,680
+that are fairly nuanced and fairly small
+
+34
+00:01:22,680 --> 00:01:25,079
+you get dramatically different outputs
+
+35
+00:01:25,079 --> 00:01:27,320
+which suggest that they can't read
+
+36
+00:01:27,320 --> 00:01:28,880
+through what we would call in human
+
+37
+00:01:28,880 --> 00:01:31,159
+terms a trick
+
+38
+00:01:31,159 --> 00:01:34,759
+question well Apple's researchers took
+
+39
+00:01:34,759 --> 00:01:37,920
+that perspective they ran the test they
+
+40
+00:01:37,920 --> 00:01:39,680
+saw that large language models are bad
+
+41
+00:01:39,680 --> 00:01:41,560
+at this and their conclusion was there's
+
+42
+00:01:41,560 --> 00:01:43,600
+really only one option here which is
+
+43
+00:01:43,600 --> 00:01:45,759
+that the llm is just doing
+
+44
+00:01:45,759 --> 00:01:48,000
+vectorization and pattern matching and
+
+45
+00:01:48,000 --> 00:01:49,960
+there's no reasoning whatsoever going on
+
+46
+00:01:49,960 --> 00:01:52,079
+it doesn't the parallel pathing we all
+
+47
+00:01:52,079 --> 00:01:53,960
+talk about at inference isn't producing
+
+48
+00:01:53,960 --> 00:01:56,680
+value and net net there is no novel
+
+49
+00:01:56,680 --> 00:01:59,600
+reasoning going on here because if there
+
+50
+00:01:59,600 --> 00:02:01,479
+was because their argument was that the
+
+51
+00:02:01,479 --> 00:02:03,560
+AI would be able to reason through the
+
+52
+00:02:03,560 --> 00:02:05,880
+small symbolic differences and nuances
+
+53
+00:02:05,880 --> 00:02:09,759
+the trick questions and get it right
+
+54
+00:02:09,759 --> 00:02:13,440
+well Apple was wrong and the reason why
+
+55
+00:02:13,440 --> 00:02:16,599
+Apple was wrong is because the AI can
+
+56
+00:02:16,599 --> 00:02:19,360
+get it right it just needs to be
+
+57
+00:02:19,360 --> 00:02:21,519
+reminded that it's looking for a little
+
+58
+00:02:21,519 --> 00:02:24,760
+bit of maybe a trick question and if you
+
+59
+00:02:24,760 --> 00:02:26,640
+say oh that's giving the AI too much
+
+60
+00:02:26,640 --> 00:02:30,239
+help I disagree with you and here is why
+
+61
+00:02:30,239 --> 00:02:33,160
+at the end of the day you are measuring
+
+62
+00:02:33,160 --> 00:02:35,640
+two things not one thing which is always
+
+63
+00:02:35,640 --> 00:02:38,280
+a mark of a bad Benchmark when you use
+
+64
+00:02:38,280 --> 00:02:42,440
+the GSM symbolic the GSM symbolic yes it
+
+65
+00:02:42,440 --> 00:02:44,959
+it measures logical reasoning I agree
+
+66
+00:02:44,959 --> 00:02:48,480
+with apple there it also measures naiv
+
+67
+00:02:48,480 --> 00:02:51,000
+it measures whether the large language
+
+68
+00:02:51,000 --> 00:02:53,959
+model is used to being tricked and if
+
+69
+00:02:53,959 --> 00:02:56,159
+you have ever used a large language
+
+70
+00:02:56,159 --> 00:02:58,760
+model you know their entire personality
+
+71
+00:02:58,760 --> 00:03:01,480
+the entire train training process that
+
+72
+00:03:01,480 --> 00:03:04,599
+they go through is all about Earnest
+
+73
+00:03:04,599 --> 00:03:06,640
+questions and Earnest answers they are
+
+74
+00:03:06,640 --> 00:03:09,000
+so helpful in fact one of the real
+
+75
+00:03:09,000 --> 00:03:10,920
+weaknesses they have is it's really hard
+
+76
+00:03:10,920 --> 00:03:12,920
+for them to say no to you when they
+
+77
+00:03:12,920 --> 00:03:16,560
+should and so if you're training a large
+
+78
+00:03:16,560 --> 00:03:19,599
+language model to be incredibly helpful
+
+79
+00:03:19,599 --> 00:03:21,760
+it would make sense that it would assume
+
+80
+00:03:21,760 --> 00:03:23,400
+any question it was asked was actually
+
+81
+00:03:23,400 --> 00:03:25,680
+not a trick question it was an Earnest
+
+82
+00:03:25,680 --> 00:03:28,319
+question asked in good faith and that
+
+83
+00:03:28,319 --> 00:03:30,480
+seems to be what llms are cried for
+
+84
+00:03:30,480 --> 00:03:32,920
+unless you tell them otherwise and so
+
+85
+00:03:32,920 --> 00:03:35,000
+credit to Andrew he went in and he
+
+86
+00:03:35,000 --> 00:03:37,000
+basically said let me take the GSM
+
+87
+00:03:37,000 --> 00:03:39,519
+symbolic data set and let me tweak it
+
+88
+00:03:39,519 --> 00:03:41,480
+not by changing the problems not by
+
+89
+00:03:41,480 --> 00:03:44,319
+asking the AI to solve an easier problem
+
+90
+00:03:44,319 --> 00:03:46,760
+but by giving a prompt at the top that
+
+91
+00:03:46,760 --> 00:03:48,959
+basically says Hey warning sign watch
+
+92
+00:03:48,959 --> 00:03:52,280
+out AI there may or may not be a little
+
+93
+00:03:52,280 --> 00:03:54,920
+weirdness going on in this question and
+
+94
+00:03:54,920 --> 00:03:56,879
+I'm paraphrasing but that's the basic
+
+95
+00:03:56,879 --> 00:03:59,439
+idea he put up a verbal warning sign
+
+96
+00:03:59,439 --> 00:04:01,280
+with line at the top of the prompt
+
+97
+00:04:01,280 --> 00:04:04,000
+basically saying watch out there may be
+
+98
+00:04:04,000 --> 00:04:05,680
+some oddness with this prompt think
+
+99
+00:04:05,680 --> 00:04:06,640
+about it
+
+100
+00:04:06,640 --> 00:04:08,760
+carefully and all of a sudden
+
+101
+00:04:08,760 --> 00:04:12,680
+performance improved by 90% if you can
+
+102
+00:04:12,680 --> 00:04:16,720
+improve performance by 90% by changing
+
+103
+00:04:16,720 --> 00:04:19,000
+one line of the prompt and saying hey
+
+104
+00:04:19,000 --> 00:04:21,320
+watch out and suddenly the AI can
+
+105
+00:04:21,320 --> 00:04:22,919
+magically see through all the trick
+
+106
+00:04:22,919 --> 00:04:25,800
+questions and can reason correctly you
+
+107
+00:04:25,800 --> 00:04:27,919
+don't have a benchmark you have flawed
+
+108
+00:04:27,919 --> 00:04:30,320
+data and a bad paper
+
+109
+00:04:30,320 --> 00:04:31,919
+it's just not
+
+110
+00:04:31,919 --> 00:04:35,280
+correct the evidence we have is actually
+
+111
+00:04:35,280 --> 00:04:38,199
+adding up in favor of AI reasoning and I
+
+112
+00:04:38,199 --> 00:04:39,479
+think that if we're going to demand
+
+113
+00:04:39,479 --> 00:04:41,160
+better benchmarks which Stanford is
+
+114
+00:04:41,160 --> 00:04:42,960
+correct to do and I do appreciate the
+
+115
+00:04:42,960 --> 00:04:45,520
+Apple researchers for attempting to put
+
+116
+00:04:45,520 --> 00:04:47,080
+one together it's a ton of work to
+
+117
+00:04:47,080 --> 00:04:50,160
+produce a paper I don't want to sort of
+
+118
+00:04:50,160 --> 00:04:53,080
+demean or disregard the work that they
+
+119
+00:04:53,080 --> 00:04:55,000
+did it moves the field
+
+120
+00:04:55,000 --> 00:04:57,639
+forward I just think you need to be
+
+121
+00:04:57,639 --> 00:04:59,240
+careful at what you're measuring and you
+
+122
+00:04:59,240 --> 00:05:03,720
+need to measure not just naive but also
+
+123
+00:05:03,720 --> 00:05:08,280
+the ability to reason directly and maybe
+
+124
+00:05:08,280 --> 00:05:11,120
+maybe we should start less
+
+125
+00:05:11,120 --> 00:05:13,280
+skeptically because I think at this
+
+126
+00:05:13,280 --> 00:05:15,280
+point the burden of proof is really on
+
+127
+00:05:15,280 --> 00:05:18,240
+the Skeptics it's not on the people
+
+128
+00:05:18,240 --> 00:05:20,720
+propounding AI reasoning there is enough
+
+129
+00:05:20,720 --> 00:05:24,080
+evidence that AI is doing some kind of
+
+130
+00:05:24,080 --> 00:05:27,280
+reasoning that you have a higher burden
+
+131
+00:05:27,280 --> 00:05:28,960
+of proof or you should have a higher
+
+132
+00:05:28,960 --> 00:05:30,240
+burden of proof If if you want to say
+
+133
+00:05:30,240 --> 00:05:32,240
+the other way and one of the implicit
+
+134
+00:05:32,240 --> 00:05:34,199
+methodology flaws in the paper is it
+
+135
+00:05:34,199 --> 00:05:36,880
+basically assumes AI doesn't reason
+
+136
+00:05:36,880 --> 00:05:39,639
+unless proven otherwise and I actually
+
+137
+00:05:39,639 --> 00:05:42,840
+think that given the year we've had
+
+138
+00:05:42,840 --> 00:05:44,639
+that's incorrect that is not an
+
+139
+00:05:44,639 --> 00:05:46,919
+empirically based assessment of the
+
+140
+00:05:46,919 --> 00:05:48,479
+reality on the
+
+141
+00:05:48,479 --> 00:05:51,759
+ground instead the correct frame is to
+
+142
+00:05:51,759 --> 00:05:54,479
+say empirically speaking AI does appear
+
+143
+00:05:54,479 --> 00:05:57,160
+to reason and we should be thinking
+
+144
+00:05:57,160 --> 00:05:59,039
+about how we can more effectively
+
+145
+00:05:59,039 --> 00:06:00,759
+understand what reasoning looks like and
+
+146
+00:06:00,759 --> 00:06:02,440
+by the way if you're wondering is it
+
+147
+00:06:02,440 --> 00:06:03,960
+really reasoning is it just the
+
+148
+00:06:03,960 --> 00:06:06,120
+appearance of reasoning I would like to
+
+149
+00:06:06,120 --> 00:06:08,560
+say most humans only use the appearance
+
+150
+00:06:08,560 --> 00:06:11,440
+of reasoning I rarely hear tight
+
+151
+00:06:11,440 --> 00:06:13,800
+coherent cogent reasoning in most human
+
+152
+00:06:13,800 --> 00:06:16,199
+conversations or frankly in most human
+
+153
+00:06:16,199 --> 00:06:18,479
+writing if that is the bar then most of
+
+154
+00:06:18,479 --> 00:06:22,000
+us are going to fail it too and so I
+
+155
+00:06:22,000 --> 00:06:24,160
+think in a sense the simplest answer
+
+156
+00:06:24,160 --> 00:06:26,360
+using aam's razor is the easiest if it
+
+157
+00:06:26,360 --> 00:06:27,880
+walks like a duck and it talks like a
+
+158
+00:06:27,880 --> 00:06:29,680
+duck it's a duck if it looks like a
+
+159
+00:06:29,680 --> 00:06:30,840
+reasoning and it acts like it's
+
+160
+00:06:30,840 --> 00:06:32,199
+reasoning and you can write a little
+
+161
+00:06:32,199 --> 00:06:34,840
+prompt that says hey watch out this
+
+162
+00:06:34,840 --> 00:06:36,759
+might be a trick question and suddenly
+
+163
+00:06:36,759 --> 00:06:39,360
+it reasons it's probably reasoning and
+
+164
+00:06:39,360 --> 00:06:41,880
+that's why I think apple is incorrect
+
+165
+00:06:41,880 --> 00:06:44,520
+and I think AI can reason sound off in
+
+166
+00:06:44,520 --> 00:06:47,880
+the comments let me know what you think

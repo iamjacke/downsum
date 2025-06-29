@@ -32,11 +32,11 @@ worker:
 
 # S3 settings
 s3:
-  region: us-east-1
+  region: eu-central-1
   bucket: subs
   endpoint: https://***REMOVED***/storage/v1/s3
-  access_key_id: "629f5a4c022d2920a13548f798245084"
-  secret_key: "c80791acaecee6ba2acd02fbe845afc9e7404eef40b5897cd0cd537819413767"
+  access_key_id: "***REMOVED***"
+  secret_key: "***REMOVED***"
 
 # OpenAI settings
 openai:
@@ -44,8 +44,8 @@ openai:
 
 # Google OAuth2 settings
 google:
-  client_id: ""
-  client_secret: ""
+  client_id: "***REMOVED***"
+  client_secret: "***REMOVED***"
   redirect_url: http://localhost:8080/auth/callback
 
 # LLM settings

@@ -2,12 +2,12 @@ package worker
 
 import (
 	"context"
-	"encoding/json"
 	"fmt"
 	"path/filepath"
-	"time"
+	"sync"
 
-	"github.com/Jacke/downsum/internal/model"
+	"errors"
+
 	"github.com/Jacke/downsum/internal/service"
 	"github.com/Jacke/downsum/internal/storage"
 	"go.uber.org/zap"
@@ -51,37 +51,53 @@ func (h *TaskHandlers) HandleFetchTask(ctx context.Context, task *Task) error {
 	// Update state
 	h.stateManager.SetState(videoID, service.StateDownloading, 10, nil)
 
-	// Download and save txt file
-	tokenAndTitle, err := h.subtitleSvc.DownloadAndSaveSubtitle(ctx, videoID, "txt")
+	// Получаем pyOut один раз
+	pyOut, err := h.subtitleSvc.GetSubtitlePyOutput(ctx, videoID)
 	if err != nil {
 		h.stateManager.SetState(videoID, service.StateError, 0, err)
 		return err
 	}
 
-	// Download and save srt file
-	h.stateManager.SetState(videoID, service.StateDownloading, 50, nil)
-	_, err = h.subtitleSvc.DownloadAndSaveSubtitle(ctx, videoID, "srt")
-	if err != nil {
-		h.stateManager.SetState(videoID, service.StateError, 0, err)
-		return err
+	formats := []string{"txt", "srt"}
+	errCh := make(chan struct {
+		format  string
+		err     error
+		content []byte
+	}, len(formats))
+
+	var wg sync.WaitGroup
+	wg.Add(len(formats))
+	for _, format := range formats {
+		f := format
+		go func() {
+			defer wg.Done()
+			content, err := h.subtitleSvc.DownloadAndSaveSubtitleWithPyOut(ctx, videoID, f, pyOut)
+			errCh <- struct {
+				format  string
+				err     error
+				content []byte
+			}{f, err, content}
+		}()
+	}
+	wg.Wait()
+	close(errCh)
+
+	var errs []error
+	for res := range errCh {
+		if res.err != nil {
+			h.logger.Error("subtitle download failed", zap.String("format", res.format), zap.Error(res.err))
+			errs = append(errs, fmt.Errorf("%s: %w", res.format, res.err))
+		}
+	}
+
+	if len(errs) > 0 {
+		joined := errors.Join(errs...)
+		h.stateManager.SetState(videoID, service.StateError, 0, joined)
+		return joined
 	}
 
 	// Save metadata
 	h.stateManager.SetState(videoID, service.StateCompleted, 100, nil)
-	metadata := model.SubtitleInfo{
-		VideoID: videoID,
-		Title:   string(tokenAndTitle),
-		AddedAt: time.Now(),
-	}
-	metadataBytes, err := json.Marshal(metadata)
-	if err != nil {
-		h.stateManager.SetState(videoID, service.StateError, 0, err)
-		return err
-	}
-	if err := h.storageSvc.SaveMetadata(videoID, metadataBytes); err != nil {
-		h.stateManager.SetState(videoID, service.StateError, 0, err)
-		return err
-	}
 	return nil
 }
 

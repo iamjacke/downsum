@@ -322,4 +322,38 @@ goose -dir migrations sqlite3 ../storage/subtitles.db up
 
 ---
 
+## Authentication Flow (OAuth2, JWT, Secure Cookies)
+
+### Overview
+- Пользователь логинится через Google OAuth2 (через /auth/login → /auth/callback).
+- После успешного входа:
+  - В базе создаётся/обновляется пользователь.
+  - Генерируются собственные JWT access (15 мин) и refresh (7 дней) токены.
+  - **Access token** кладётся в HttpOnly Secure cookie (`access_token`).
+  - **Refresh token** кладётся в HttpOnly Secure cookie (`refresh_token`) и зашифрованно хранится в базе (никогда не возвращается в API).
+  - Все куки имеют флаги: `HttpOnly`, `Secure`, `SameSite=Strict`, `Max-Age`.
+
+### Endpoints
+- `POST /auth/refresh` — обновляет access/refresh токены по refresh_token из cookie (и обновляет куки).
+- `POST /auth/logout` — удаляет оба cookie (выход).
+- `GET /auth/profile` — возвращает профиль пользователя (требует валидный access_token в cookie).
+
+### Security Best Practices
+- **Токены только в cookie**: access/refresh не возвращаются в JSON, только в куки.
+- **Refresh token** хранится только в базе и cookie, никогда не возвращается в API.
+- **Все куки**: HttpOnly, Secure, SameSite=Strict, Max-Age.
+- **Валидация**: access_token валидируется как JWT в middleware, пользователь берётся по claims.UserID.
+- **HTTPS**: обязательно использовать только по HTTPS.
+
+### Пример Flow
+1. Фронт получает ссылку на Google OAuth2 через `/auth/login`.
+2. После авторизации Google редиректит на `/auth/callback?code=...`.
+3. Сервер обменивает code на access_token Google, получает user info, создаёт/обновляет пользователя.
+4. Генерирует свои access/refresh токены, кладёт их в secure cookie.
+5. Для защищённых эндпоинтов (`/auth/profile` и др.) access_token берётся из cookie, валидируется middleware.
+6. Если access_token истёк — фронт вызывает `/auth/refresh` (cookie), получает новые токены в cookie.
+7. Для выхода — `/auth/logout` (cookie очищаются).
+
+---
+
 For any questions, see the code comments in each file or contact the project maintainer. 

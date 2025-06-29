@@ -1,10 +1,13 @@
 {
   "videoId": "xbhuUoSi95Y",
   "title": "The White Lotus - The Power Dynamics of Attraction",
-  "files": [],
-  "added_at": "2025-06-08T12:42:14.33035Z",
+  "files": [
+    "subtitle.txt",
+    "subtitle.srt"
+  ],
+  "added_at": "2025-06-22T13:56:46.004193Z",
   "author": "Just an Observation",
-  "author_url": "",
+  "author_url": "https://www.youtube.com/@JustanObservation",
   "url": "https://www.youtube.com/watch?v=xbhuUoSi95Y",
   "thumbnail": "https://i.ytimg.com/vi/xbhuUoSi95Y/hqdefault.jpg"
 }

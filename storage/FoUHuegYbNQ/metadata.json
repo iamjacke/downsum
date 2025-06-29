@@ -1,10 +1,13 @@
 {
   "videoId": "FoUHuegYbNQ",
   "title": "Свой стартап на LLM — миф или реальность? | Александр Горный",
-  "files": [],
-  "added_at": "2025-06-08T12:42:14.3355Z",
+  "files": [
+    "subtitle.txt",
+    "subtitle.srt"
+  ],
+  "added_at": "2025-06-22T13:55:38.747295Z",
   "author": "Yappi Days",
-  "author_url": "",
+  "author_url": "https://www.youtube.com/@yappidays2501",
   "url": "https://www.youtube.com/watch?v=FoUHuegYbNQ",
   "thumbnail": "https://i.ytimg.com/vi/FoUHuegYbNQ/hqdefault.jpg"
 }

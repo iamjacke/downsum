@@ -1,0 +1,4523 @@
+1
+00:00:06,360 --> 00:00:09,059
+yeah thank you for showing up in in this
+
+2
+00:00:09,059 --> 00:00:09,660
+room
+
+3
+00:00:09,660 --> 00:00:10,570
+I'm really
+
+4
+00:00:10,570 --> 00:00:12,090
+decided to talk about this topic
+
+5
+00:00:12,090 --> 00:00:13,650
+I didn't really know a lot about it when
+
+6
+00:00:13,650 --> 00:00:16,650
+I submitted this I had a manager at one
+
+7
+00:00:16,650 --> 00:00:18,689
+time who encouraged me to submit
+
+8
+00:00:18,689 --> 00:00:20,730
+conference talks on systems that we
+
+9
+00:00:20,730 --> 00:00:22,680
+hadn't built yet so that you had to
+
+10
+00:00:22,680 --> 00:00:25,079
+build them in time for the conference we
+
+11
+00:00:25,079 --> 00:00:27,050
+call this conference driven development
+
+12
+00:00:27,050 --> 00:00:30,149
+in this case its conference driven
+
+13
+00:00:30,149 --> 00:00:32,460
+learning and what I'm going to talk
+
+14
+00:00:32,460 --> 00:00:35,520
+about today is using napkin calculations
+
+15
+00:00:35,520 --> 00:00:37,800
+or back up the envelope calculations we
+
+16
+00:00:37,800 --> 00:00:40,379
+use them interchangeably to estimate the
+
+17
+00:00:40,379 --> 00:00:42,660
+actual expected performance of a system
+
+18
+00:00:42,660 --> 00:00:45,269
+in milliseconds microseconds even
+
+19
+00:00:45,269 --> 00:00:48,030
+nanoseconds in some cases and the reason
+
+20
+00:00:48,030 --> 00:00:49,559
+why I think this is an INT or important
+
+21
+00:00:49,559 --> 00:00:51,899
+topic is because some of the engineers
+
+22
+00:00:51,899 --> 00:00:54,030
+that I have observed that round me both
+
+23
+00:00:54,030 --> 00:01:01,019
+at Spotify ha ha and and in the industry
+
+24
+00:01:01,019 --> 00:01:02,339
+is that they're they have a really good
+
+25
+00:01:02,339 --> 00:01:08,690
+sorry oh oh oh oh yeah I don't know
+
+26
+00:01:08,690 --> 00:01:15,350
+great sorry ok I guess it is early yes
+
+27
+00:01:15,350 --> 00:01:17,070
+okay where was I
+
+28
+00:01:17,070 --> 00:01:19,439
+yeah so the engineers that I've observed
+
+29
+00:01:19,439 --> 00:01:22,829
+in industry and around my peers tend to
+
+30
+00:01:22,829 --> 00:01:24,240
+have a really good intuitive
+
+31
+00:01:24,240 --> 00:01:27,060
+understanding of how fast a system
+
+32
+00:01:27,060 --> 00:01:29,909
+should be for a certain action so they
+
+33
+00:01:29,909 --> 00:01:31,619
+have a really good understanding of well
+
+34
+00:01:31,619 --> 00:01:33,659
+this IO does the IO speed here really
+
+35
+00:01:33,659 --> 00:01:35,009
+matter for the overall performance of
+
+36
+00:01:35,009 --> 00:01:36,570
+the system how long might this take on
+
+37
+00:01:36,570 --> 00:01:39,030
+to network and I find that often they
+
+38
+00:01:39,030 --> 00:01:40,680
+can something that may it may take a
+
+39
+00:01:40,680 --> 00:01:42,390
+more inexperienced developer weeks to
+
+40
+00:01:42,390 --> 00:01:44,009
+figure out they can reason out in a few
+
+41
+00:01:44,009 --> 00:01:45,329
+seconds because they've seen it before
+
+42
+00:01:45,329 --> 00:01:47,310
+so what I want to show to you in this
+
+43
+00:01:47,310 --> 00:01:48,600
+talk is to give you a little bit of a
+
+44
+00:01:48,600 --> 00:01:50,880
+shortcut which for many engineers takes
+
+45
+00:01:50,880 --> 00:01:52,649
+decades to build this experience and a
+
+46
+00:01:52,649 --> 00:01:54,689
+bit of a framework and methodology to do
+
+47
+00:01:54,689 --> 00:01:56,369
+these kind of napkin calculations very
+
+48
+00:01:56,369 --> 00:01:58,560
+rapidly I wanted to start with a little
+
+49
+00:01:58,560 --> 00:02:02,009
+bit of a gauge of the room so earlier a
+
+50
+00:02:02,009 --> 00:02:03,689
+couple of weeks ago I was doing a test
+
+51
+00:02:03,689 --> 00:02:06,509
+on this laptop where I had a local
+
+52
+00:02:06,509 --> 00:02:08,070
+client written in Russ so the
+
+53
+00:02:08,070 --> 00:02:10,740
+performance is fine and then a Redis
+
+54
+00:02:10,740 --> 00:02:12,990
+instance and I was doing some get
+
+55
+00:02:12,990 --> 00:02:15,180
+operations but did with just the 8 bytes
+
+56
+00:02:15,180 --> 00:02:17,100
+and I want to get a little bit of a feel
+
+57
+00:02:17,100 --> 00:02:18,810
+of the room here for how long people in
+
+58
+00:02:18,810 --> 00:02:21,360
+this room think that that would take so
+
+59
+00:02:21,360 --> 00:02:22,950
+I'm gonna start at 10 milliseconds and
+
+60
+00:02:22,950 --> 00:02:24,120
+then go down in
+
+61
+00:02:24,120 --> 00:02:27,209
+like sort of 10x down so 10 milliseconds
+
+62
+00:02:27,209 --> 00:02:28,860
+1 milliseconds 100 microseconds 10
+
+63
+00:02:28,860 --> 00:02:30,000
+microseconds in less than one
+
+64
+00:02:30,000 --> 00:02:31,770
+microsecond and I want you to raise your
+
+65
+00:02:31,770 --> 00:02:33,660
+hand if you think that the actual
+
+66
+00:02:33,660 --> 00:02:35,250
+performance of red is on this machine
+
+67
+00:02:35,250 --> 00:02:38,190
+for it gets for a get of 8 bytes is
+
+68
+00:02:38,190 --> 00:02:40,500
+closest to the do that number so let's
+
+69
+00:02:40,500 --> 00:02:42,180
+start who thinks that it's closest to 10
+
+70
+00:02:42,180 --> 00:02:43,620
+milliseconds in performance please raise
+
+71
+00:02:43,620 --> 00:02:47,610
+your hand okay a few not too many one
+
+72
+00:02:47,610 --> 00:02:51,830
+millisecond few more a hundred
+
+73
+00:02:51,830 --> 00:02:56,160
+microseconds quite a few people okay
+
+74
+00:02:56,160 --> 00:03:00,480
+good 10 microseconds a little fewer we
+
+75
+00:03:00,480 --> 00:03:02,190
+have consensus around 100 microseconds
+
+76
+00:03:02,190 --> 00:03:03,720
+who thinks that it takes less than 1
+
+77
+00:03:03,720 --> 00:03:05,910
+microsecond to do that operation on this
+
+78
+00:03:05,910 --> 00:03:10,560
+laptop no one ok so we we have consensus
+
+79
+00:03:10,560 --> 00:03:12,630
+at around 100 microseconds if we look at
+
+80
+00:03:12,630 --> 00:03:14,400
+this as a distribution the actual time
+
+81
+00:03:14,400 --> 00:03:16,260
+is around 25 microseconds so 10
+
+82
+00:03:16,260 --> 00:03:17,790
+microseconds was that was the right one
+
+83
+00:03:17,790 --> 00:03:20,489
+the closest one and and by the end of
+
+84
+00:03:20,489 --> 00:03:21,900
+this talk you should have a bunch of
+
+85
+00:03:21,900 --> 00:03:24,180
+numbers like that in your head to be
+
+86
+00:03:24,180 --> 00:03:27,630
+able to get to that for a bunch of
+
+87
+00:03:27,630 --> 00:03:28,739
+different problems that we'll look at
+
+88
+00:03:28,739 --> 00:03:33,480
+today so let's start by going to a I
+
+89
+00:03:33,480 --> 00:03:35,610
+think a really good example of someone
+
+90
+00:03:35,610 --> 00:03:38,220
+who's really mastered thinking about
+
+91
+00:03:38,220 --> 00:03:40,079
+systems from first principles and
+
+92
+00:03:40,079 --> 00:03:41,640
+building up and building an expectation
+
+93
+00:03:41,640 --> 00:03:45,780
+of cost and performance of them so when
+
+94
+00:03:45,780 --> 00:03:48,780
+when musk was in the middle of the 2000s
+
+95
+00:03:48,780 --> 00:03:51,090
+he was gonna rolling around the LA area
+
+96
+00:03:51,090 --> 00:03:53,310
+talking to aerospace engineers at
+
+97
+00:03:53,310 --> 00:03:55,500
+Lockheed and NASA and so on to try to
+
+98
+00:03:55,500 --> 00:03:57,510
+figure out whether he could build an
+
+99
+00:03:57,510 --> 00:03:59,340
+aerospace company and one of the first
+
+100
+00:03:59,340 --> 00:04:00,720
+problems you faced as an aerospace
+
+101
+00:04:00,720 --> 00:04:02,549
+company is that you need a rocket so you
+
+102
+00:04:02,549 --> 00:04:05,160
+can propel whatever device you need into
+
+103
+00:04:05,160 --> 00:04:08,670
+space and when he went to so he sort of
+
+104
+00:04:08,670 --> 00:04:10,290
+asked NASA and they said well it's
+
+105
+00:04:10,290 --> 00:04:12,480
+probably around 130 million the Russians
+
+106
+00:04:12,480 --> 00:04:14,010
+could do it a little bit cheaper but we
+
+107
+00:04:14,010 --> 00:04:15,989
+were talking about 110 to 130 million
+
+108
+00:04:15,989 --> 00:04:18,660
+dollars for him to buy a rocket that
+
+109
+00:04:18,660 --> 00:04:20,519
+would propel his spaceships or whatever
+
+110
+00:04:20,519 --> 00:04:23,510
+he wanted to send into space into space
+
+111
+00:04:23,510 --> 00:04:27,390
+and this just this just wasn't really
+
+112
+00:04:27,390 --> 00:04:29,190
+sufficient for what he needed right a
+
+113
+00:04:29,190 --> 00:04:30,630
+hundred and thirty million to send
+
+114
+00:04:30,630 --> 00:04:32,130
+something into space didn't really allow
+
+115
+00:04:32,130 --> 00:04:34,560
+him to build the the crazy like Mars
+
+116
+00:04:34,560 --> 00:04:36,900
+funneling company that he wanted to one
+
+117
+00:04:36,900 --> 00:04:39,090
+to build and so there's this really I
+
+118
+00:04:39,090 --> 00:04:41,340
+think illuminating quote where
+
+119
+00:04:41,340 --> 00:04:43,470
+essentially he looks at the rocket but
+
+120
+00:04:43,470 --> 00:04:44,639
+he doesn't look at the rocket at this
+
+121
+00:04:44,639 --> 00:04:46,830
+thing that cost of 120 million but
+
+122
+00:04:46,830 --> 00:04:49,380
+rather at this metal thing right
+
+123
+00:04:49,380 --> 00:04:51,210
+so there's aluminium maybe some cobalt
+
+124
+00:04:51,210 --> 00:04:53,009
+for some strengthen in the alloys you
+
+125
+00:04:53,009 --> 00:04:54,419
+might have you have carbon fiber you
+
+126
+00:04:54,419 --> 00:04:56,460
+have all of these materials and so he
+
+127
+00:04:56,460 --> 00:04:57,990
+looks at the rocket and then thinks okay
+
+128
+00:04:57,990 --> 00:05:00,840
+maybe it's 90% this 10% this or I mean
+
+129
+00:05:00,840 --> 00:05:02,850
+lower numbers that out of 200 percent
+
+130
+00:05:02,850 --> 00:05:05,520
+and then went on to I think his favorite
+
+131
+00:05:05,520 --> 00:05:09,720
+website London Metal Exchange and looked
+
+132
+00:05:09,720 --> 00:05:11,250
+up the spot prices for all the different
+
+133
+00:05:11,250 --> 00:05:13,199
+metals and then he multiplied the weight
+
+134
+00:05:13,199 --> 00:05:15,030
+of all the different materials with the
+
+135
+00:05:15,030 --> 00:05:17,220
+spot price at the middle of exchange in
+
+136
+00:05:17,220 --> 00:05:19,260
+London and got some number and that
+
+137
+00:05:19,260 --> 00:05:21,630
+number was about 2 million so orders of
+
+138
+00:05:21,630 --> 00:05:23,669
+magnitude less than the actual cost that
+
+139
+00:05:23,669 --> 00:05:25,410
+the rocket then he looks at the two
+
+140
+00:05:25,410 --> 00:05:27,720
+numbers two million and 120 million and
+
+141
+00:05:27,720 --> 00:05:30,030
+then of course is as well all of the
+
+142
+00:05:30,030 --> 00:05:32,520
+like those 118 million is just in
+
+143
+00:05:32,520 --> 00:05:34,740
+officious inefficiencies bureaucracies
+
+144
+00:05:34,740 --> 00:05:36,599
+and inefficiencies in of manufacturing
+
+145
+00:05:36,599 --> 00:05:38,940
+and he was confident that he could do
+
+146
+00:05:38,940 --> 00:05:40,830
+something much much better by using
+
+147
+00:05:40,830 --> 00:05:42,479
+modern manufacturing techniques right a
+
+148
+00:05:42,479 --> 00:05:43,830
+lot of these rockets were invented
+
+149
+00:05:43,830 --> 00:05:46,050
+during the Cold War 3d printing and so
+
+150
+00:05:46,050 --> 00:05:47,940
+on and finally he got the Falcon down
+
+151
+00:05:47,940 --> 00:05:50,389
+Falcon 1 down to about a 7 million cost
+
+152
+00:05:50,389 --> 00:05:52,530
+but I think this is a really good
+
+153
+00:05:52,530 --> 00:05:54,210
+example of using first principle
+
+154
+00:05:54,210 --> 00:05:55,710
+thinking to go from something really
+
+155
+00:05:55,710 --> 00:05:57,780
+complicated distilling it down to the
+
+156
+00:05:57,780 --> 00:05:59,729
+first principles and then doing some
+
+157
+00:05:59,729 --> 00:06:01,770
+simple math and then seeing these the
+
+158
+00:06:01,770 --> 00:06:03,630
+discrepancy between his naive
+
+159
+00:06:03,630 --> 00:06:05,280
+interpretation of what a rocket is an
+
+160
+00:06:05,280 --> 00:06:07,260
+actual cost of a rocket and then
+
+161
+00:06:07,260 --> 00:06:09,210
+arriving somewhere much much closer to
+
+162
+00:06:09,210 --> 00:06:11,039
+the naive interpretation because because
+
+163
+00:06:11,039 --> 00:06:13,740
+when you have a gap between your
+
+164
+00:06:13,740 --> 00:06:15,659
+expectation and the actual performance
+
+165
+00:06:15,659 --> 00:06:18,060
+of a system or cost of a system that gap
+
+166
+00:06:18,060 --> 00:06:19,500
+is always going to be an opportunity
+
+167
+00:06:19,500 --> 00:06:21,000
+either for you to correct your mental
+
+168
+00:06:21,000 --> 00:06:23,130
+model of the system or there's a huge
+
+169
+00:06:23,130 --> 00:06:25,169
+opportunity in this case it was there's
+
+170
+00:06:25,169 --> 00:06:28,020
+a big opportunity so if we apply this to
+
+171
+00:06:28,020 --> 00:06:30,870
+a more everyday example a boring cloud
+
+172
+00:06:30,870 --> 00:06:33,030
+bill that comes in once a month or
+
+173
+00:06:33,030 --> 00:06:34,500
+whatever we might have a cloud bill
+
+174
+00:06:34,500 --> 00:06:36,090
+that's a hundred thousand a hundred
+
+175
+00:06:36,090 --> 00:06:38,010
+thousand dollars maybe it's ten thousand
+
+176
+00:06:38,010 --> 00:06:41,789
+or whatever and by boiling this down to
+
+177
+00:06:41,789 --> 00:06:43,320
+first principles you should very quickly
+
+178
+00:06:43,320 --> 00:06:45,240
+be able to do a calculation along the
+
+179
+00:06:45,240 --> 00:06:47,070
+lines of let's say that this is a SAS
+
+180
+00:06:47,070 --> 00:06:49,110
+company right so you might say well I
+
+181
+00:06:49,110 --> 00:06:50,009
+have ten thousand
+
+182
+00:06:50,009 --> 00:06:52,650
+rps I know that I'm responding with
+
+183
+00:06:52,650 --> 00:06:54,659
+about a hundred milliseconds I multiply
+
+184
+00:06:54,659 --> 00:06:56,099
+those two numbers and I know I have
+
+185
+00:06:56,099 --> 00:06:57,809
+single-threaded workers so that means
+
+186
+00:06:57,809 --> 00:06:59,699
+that I require about a thousand CPUs I
+
+187
+00:06:59,699 --> 00:07:01,800
+know that each CPU cost $10 so that
+
+188
+00:07:01,800 --> 00:07:03,029
+means that I should be spending about
+
+189
+00:07:03,029 --> 00:07:06,539
+$10,000 on my main application that's
+
+190
+00:07:06,539 --> 00:07:09,509
+making me money right so that's the 10%
+
+191
+00:07:09,509 --> 00:07:11,999
+maybe you're at 20% because again this
+
+192
+00:07:11,999 --> 00:07:13,199
+is sort of napkin you want a little bit
+
+193
+00:07:13,199 --> 00:07:14,819
+of overhead to not run at 100%
+
+194
+00:07:14,819 --> 00:07:17,430
+utilization but where's that other 90%
+
+195
+00:07:17,430 --> 00:07:20,159
+going these are the kinds of calculation
+
+196
+00:07:20,159 --> 00:07:21,599
+that you should be able to do very very
+
+197
+00:07:21,599 --> 00:07:23,939
+quickly in the middle of the meeting to
+
+198
+00:07:23,939 --> 00:07:25,620
+arrive at some more interesting
+
+199
+00:07:25,620 --> 00:07:27,629
+discussions and also not just eat up
+
+200
+00:07:27,629 --> 00:07:29,729
+this cost right maybe you're storing a
+
+201
+00:07:29,729 --> 00:07:30,930
+bunch of data that you don't need to
+
+202
+00:07:30,930 --> 00:07:33,479
+store maybe you let left some instances
+
+203
+00:07:33,479 --> 00:07:35,520
+on or maybe you're hugely over-provision
+
+204
+00:07:35,520 --> 00:07:37,439
+but again the gap between your naive
+
+205
+00:07:37,439 --> 00:07:39,870
+expectation and reality always presents
+
+206
+00:07:39,870 --> 00:07:43,080
+an opportunity so I'll present the first
+
+207
+00:07:43,080 --> 00:07:44,759
+base rates here and a base rate really
+
+208
+00:07:44,759 --> 00:07:46,860
+is some kind of semi constant number
+
+209
+00:07:46,860 --> 00:07:48,659
+that's really useful to memorize so you
+
+210
+00:07:48,659 --> 00:07:50,699
+can do these kinds of calculations so in
+
+211
+00:07:50,699 --> 00:07:53,009
+this case I used to cost of a CPU
+
+212
+00:07:53,009 --> 00:07:57,120
+these are almost all very very close to
+
+213
+00:07:57,120 --> 00:07:59,339
+what it costs in a normal cloud so not
+
+214
+00:07:59,339 --> 00:08:01,439
+dedicated for hardware but in a cloud
+
+215
+00:08:01,439 --> 00:08:02,999
+this is where you can rent computers for
+
+216
+00:08:02,999 --> 00:08:06,149
+on Amazon Google Microsoft if your pay
+
+217
+00:08:06,149 --> 00:08:07,669
+if your number is more than 100 percent
+
+218
+00:08:07,669 --> 00:08:09,990
+greater than this then you're paying too
+
+219
+00:08:09,990 --> 00:08:11,819
+much for your compute but it should be
+
+220
+00:08:11,819 --> 00:08:13,709
+within 10 to 20 percent of here I've
+
+221
+00:08:13,709 --> 00:08:15,149
+just rounded the numbers a bit to make
+
+222
+00:08:15,149 --> 00:08:17,879
+them easy to remember the the it's kind
+
+223
+00:08:17,879 --> 00:08:19,229
+of easy to remember because it's 10
+
+224
+00:08:19,229 --> 00:08:21,870
+dollars per CPU and then you kind of go
+
+225
+00:08:21,870 --> 00:08:24,089
+down by an order of magnitude as your as
+
+226
+00:08:24,089 --> 00:08:25,349
+the performance of your storage system
+
+227
+00:08:25,349 --> 00:08:28,439
+in decreases this is these numbers are
+
+228
+00:08:28,439 --> 00:08:30,449
+hugely useful and I found myself using
+
+229
+00:08:30,449 --> 00:08:33,000
+them in so many situations where we
+
+230
+00:08:33,000 --> 00:08:34,169
+might that's going to be too expensive
+
+231
+00:08:34,169 --> 00:08:35,819
+to do you do the math really quickly in
+
+232
+00:08:35,819 --> 00:08:38,490
+your head walking or in a meeting or on
+
+233
+00:08:38,490 --> 00:08:39,719
+a whiteboard and you say no it's not
+
+234
+00:08:39,719 --> 00:08:41,219
+expensive at all let's do it
+
+235
+00:08:41,219 --> 00:08:42,870
+and instead of having 4 meetings where
+
+236
+00:08:42,870 --> 00:08:44,279
+in one meeting you're deciding that you
+
+237
+00:08:44,279 --> 00:08:45,540
+need to figure this out another meeting
+
+238
+00:08:45,540 --> 00:08:47,220
+you're deciding who needs to figure it
+
+239
+00:08:47,220 --> 00:08:48,690
+out then in the third meeting you're
+
+240
+00:08:48,690 --> 00:08:50,370
+deciding that this person is going to
+
+241
+00:08:50,370 --> 00:08:51,510
+figure it out because the other person
+
+242
+00:08:51,510 --> 00:08:53,310
+is now on like now somewhere else I'm
+
+243
+00:08:53,310 --> 00:08:54,660
+working on another project and then the
+
+244
+00:08:54,660 --> 00:08:55,769
+fourth project they didn't come back
+
+245
+00:08:55,769 --> 00:08:57,449
+with a very precise measurement that's
+
+246
+00:08:57,449 --> 00:08:58,829
+way more precise than you actually need
+
+247
+00:08:58,829 --> 00:09:00,660
+it instead you can do this in 30 seconds
+
+248
+00:09:00,660 --> 00:09:02,250
+you remember these numbers
+
+249
+00:09:02,250 --> 00:09:03,900
+the other numbers that are useful to
+
+250
+00:09:03,900 --> 00:09:05,040
+remember and we're going to I'm going to
+
+251
+00:09:05,040 --> 00:09:08,330
+present a bunch more in in this talk are
+
+252
+00:09:08,330 --> 00:09:12,690
+the the base rates for your application
+
+253
+00:09:12,690 --> 00:09:14,310
+so things like median response time use
+
+254
+00:09:14,310 --> 00:09:16,260
+that before how many turns actions you
+
+255
+00:09:16,260 --> 00:09:17,430
+do into a database how many customers
+
+256
+00:09:17,430 --> 00:09:20,070
+you have throughput and so on these are
+
+257
+00:09:20,070 --> 00:09:21,390
+all going to be very specific to your
+
+258
+00:09:21,390 --> 00:09:24,270
+application and if you see sort of the
+
+259
+00:09:24,270 --> 00:09:25,710
+old timers that do company you may see
+
+260
+00:09:25,710 --> 00:09:26,670
+that they have a really good
+
+261
+00:09:26,670 --> 00:09:28,650
+representation of how the app behaves in
+
+262
+00:09:28,650 --> 00:09:32,580
+their head so I'm gonna go back to one
+
+263
+00:09:32,580 --> 00:09:34,890
+other good example outside of computer
+
+264
+00:09:34,890 --> 00:09:37,380
+engineering of someone who I think did a
+
+265
+00:09:37,380 --> 00:09:39,210
+an awesome job
+
+266
+00:09:39,210 --> 00:09:41,040
+doing some really good napkin
+
+267
+00:09:41,040 --> 00:09:43,050
+calculations so this guy whose name I
+
+268
+00:09:43,050 --> 00:09:45,210
+can barely pronounce I'm gonna go with
+
+269
+00:09:45,210 --> 00:09:49,830
+Eratosthenes lived in 200 BC and I don't
+
+270
+00:09:49,830 --> 00:09:51,420
+know how of a controversial belief this
+
+271
+00:09:51,420 --> 00:09:53,430
+was at the time but he was pretty sure
+
+272
+00:09:53,430 --> 00:09:55,350
+the earth was round and he wanted to
+
+273
+00:09:55,350 --> 00:09:56,850
+figure out what the circumference of the
+
+274
+00:09:56,850 --> 00:09:59,280
+globe was tried to imagine how he would
+
+275
+00:09:59,280 --> 00:10:02,520
+do this in 200 BC you what do you have
+
+276
+00:10:02,520 --> 00:10:04,800
+available right today it will probably
+
+277
+00:10:04,800 --> 00:10:06,240
+be pretty easy to do this I don't you
+
+278
+00:10:06,240 --> 00:10:07,680
+can probably like do something with a
+
+279
+00:10:07,680 --> 00:10:09,480
+ruler and Google Earth in like a
+
+280
+00:10:09,480 --> 00:10:11,640
+heartbeat if you wanted to or something
+
+281
+00:10:11,640 --> 00:10:13,440
+much much easier and it just would be
+
+282
+00:10:13,440 --> 00:10:15,600
+very easy to look up but Eratosthenes
+
+283
+00:10:15,600 --> 00:10:17,870
+needed to come up with a more ingenious
+
+284
+00:10:17,870 --> 00:10:19,680
+methodology of solving this impossible
+
+285
+00:10:19,680 --> 00:10:22,860
+problem at an impossible time so what he
+
+286
+00:10:22,860 --> 00:10:25,710
+observed was that in aswan egypt at noon
+
+287
+00:10:25,710 --> 00:10:27,870
+the Sun was directly overhead and he
+
+288
+00:10:27,870 --> 00:10:29,160
+could see that because he couldn't see
+
+289
+00:10:29,160 --> 00:10:31,260
+his own his own shadows directly on top
+
+290
+00:10:31,260 --> 00:10:34,340
+of him in Alexandria there was a 7.2
+
+291
+00:10:34,340 --> 00:10:37,830
+degree angle of the of the of his of his
+
+292
+00:10:37,830 --> 00:10:40,050
+shadow and he knew the distance between
+
+293
+00:10:40,050 --> 00:10:43,770
+Alexandria and Aswan and now he knew
+
+294
+00:10:43,770 --> 00:10:45,150
+this angle and he knows that the whole
+
+295
+00:10:45,150 --> 00:10:47,370
+globe is gonna be 360 degrees he divides
+
+296
+00:10:47,370 --> 00:10:50,220
+that by 3.7 he gets that then the total
+
+297
+00:10:50,220 --> 00:10:51,900
+circumference of Earth is going to be 50
+
+298
+00:10:51,900 --> 00:10:53,640
+times the distance between those two
+
+299
+00:10:53,640 --> 00:10:56,040
+cities and then arrives at a result that
+
+300
+00:10:56,040 --> 00:10:58,320
+is within three percent of the number
+
+301
+00:10:58,320 --> 00:11:02,550
+that we use today in 200 BC at a time
+
+302
+00:11:02,550 --> 00:11:04,320
+where the new world and old world hadn't
+
+303
+00:11:04,320 --> 00:11:08,010
+even met each other yet right only in
+
+304
+00:11:08,010 --> 00:11:10,710
+the 1700s a bunch of Frenchmen who were
+
+305
+00:11:10,710 --> 00:11:13,630
+figuring out the definition of a meter
+
+306
+00:11:13,630 --> 00:11:15,670
+only den was the number made more
+
+307
+00:11:15,670 --> 00:11:18,029
+precise and they had massive grants
+
+308
+00:11:18,029 --> 00:11:21,069
+seven years and it's a big team of
+
+309
+00:11:21,069 --> 00:11:22,870
+people and I always think of this guy
+
+310
+00:11:22,870 --> 00:11:26,040
+whose name I can't pronounce every time
+
+311
+00:11:26,040 --> 00:11:28,149
+someone tells me that we can't measure
+
+312
+00:11:28,149 --> 00:11:31,680
+something so here's kind of the idea of
+
+313
+00:11:31,680 --> 00:11:34,329
+using very very simple calculations to
+
+314
+00:11:34,329 --> 00:11:36,810
+figure this out
+
+315
+00:11:37,329 --> 00:11:39,100
+the last guy I'll present you to until
+
+316
+00:11:39,100 --> 00:11:40,690
+we go into just computer related
+
+317
+00:11:40,690 --> 00:11:43,779
+examples is Fermi so Fermi was a
+
+318
+00:11:43,779 --> 00:11:45,279
+physicist who worked on the Manhattan
+
+319
+00:11:45,279 --> 00:11:47,410
+Project and he was really revered among
+
+320
+00:11:47,410 --> 00:11:49,569
+his colleagues for his remarkable
+
+321
+00:11:49,569 --> 00:11:52,300
+ability to estimate things very very
+
+322
+00:11:52,300 --> 00:11:55,029
+quickly and surprisingly accurately when
+
+323
+00:11:55,029 --> 00:11:56,350
+they were detonating the first nuclear
+
+324
+00:11:56,350 --> 00:11:59,170
+bomb in New Mexico he dropped a couple
+
+325
+00:11:59,170 --> 00:12:00,819
+scraps of paper and based on the
+
+326
+00:12:00,819 --> 00:12:02,769
+distance that they traveled from where
+
+327
+00:12:02,769 --> 00:12:05,470
+he dropped them from he was able to to
+
+328
+00:12:05,470 --> 00:12:07,089
+estimate that the yield that the atomic
+
+329
+00:12:07,089 --> 00:12:08,649
+bomb of which there had never been
+
+330
+00:12:08,649 --> 00:12:11,740
+detonated and one in in the US before
+
+331
+00:12:11,740 --> 00:12:15,310
+was ten kilotons the real answer which
+
+332
+00:12:15,310 --> 00:12:17,019
+they only got to through laborious
+
+333
+00:12:17,019 --> 00:12:19,449
+calculation over several I'm assuming
+
+334
+00:12:19,449 --> 00:12:21,430
+days or hours you didn't really have
+
+335
+00:12:21,430 --> 00:12:23,230
+much compute tower power available in
+
+336
+00:12:23,230 --> 00:12:25,870
+the 40s they were at around 18 kilo tons
+
+337
+00:12:25,870 --> 00:12:28,810
+right the first time anyone had ever let
+
+338
+00:12:28,810 --> 00:12:30,279
+lose one of these bombs in the Western
+
+339
+00:12:30,279 --> 00:12:33,009
+world right he was able to to estimate
+
+340
+00:12:33,009 --> 00:12:35,610
+that very very accurately
+
+341
+00:12:35,610 --> 00:12:39,639
+so what Fermi is really famous for are
+
+342
+00:12:39,639 --> 00:12:41,410
+these Fermi problems and you may have
+
+343
+00:12:41,410 --> 00:12:43,540
+heard this one before of how many piano
+
+344
+00:12:43,540 --> 00:12:45,430
+tuners are there in Chicago now this is
+
+345
+00:12:45,430 --> 00:12:46,959
+obviously a super ridiculous question
+
+346
+00:12:46,959 --> 00:12:48,910
+and not even that interesting but the
+
+347
+00:12:48,910 --> 00:12:51,699
+methodology that he uses to figure out a
+
+348
+00:12:51,699 --> 00:12:53,709
+answer to this through some very simple
+
+349
+00:12:53,709 --> 00:12:55,300
+numbers that probably all of you have in
+
+350
+00:12:55,300 --> 00:12:57,610
+your heads is really interesting and you
+
+351
+00:12:57,610 --> 00:12:59,230
+could imagine how you could use this to
+
+352
+00:12:59,230 --> 00:13:02,439
+solve almost impossible problems very
+
+353
+00:13:02,439 --> 00:13:05,889
+quickly in computers but also something
+
+354
+00:13:05,889 --> 00:13:09,220
+along the lines of if we put solar cells
+
+355
+00:13:09,220 --> 00:13:10,839
+on all roofs in Chicago would we be able
+
+356
+00:13:10,839 --> 00:13:12,699
+to self-sustain the city in terms of
+
+357
+00:13:12,699 --> 00:13:14,290
+energy you would be able to estimate
+
+358
+00:13:14,290 --> 00:13:16,029
+that through the same methodology so
+
+359
+00:13:16,029 --> 00:13:18,189
+what he does is he just kind of notes
+
+360
+00:13:18,189 --> 00:13:19,720
+down a bunch of things that he knows so
+
+361
+00:13:19,720 --> 00:13:21,069
+there's about nine million in in
+
+362
+00:13:21,069 --> 00:13:23,079
+Chicago's metro area if you if you live
+
+363
+00:13:23,079 --> 00:13:24,279
+in America I'm sure you probably
+
+364
+00:13:24,279 --> 00:13:26,600
+remember something like that
+
+365
+00:13:26,600 --> 00:13:28,280
+there's maybe around two people per
+
+366
+00:13:28,280 --> 00:13:30,920
+household one in 20 household has a
+
+367
+00:13:30,920 --> 00:13:32,240
+piano so this is the kind of thing that
+
+368
+00:13:32,240 --> 00:13:33,890
+you might not quite remember but you
+
+369
+00:13:33,890 --> 00:13:36,080
+might sort of agree that okay one in
+
+370
+00:13:36,080 --> 00:13:38,540
+fifty is maybe a little bit too rarely
+
+371
+00:13:38,540 --> 00:13:40,490
+one in five is too much that just seems
+
+372
+00:13:40,490 --> 00:13:43,460
+like roughly correct pianos are tuned
+
+373
+00:13:43,460 --> 00:13:44,930
+once a year I don't know if that's true
+
+374
+00:13:44,930 --> 00:13:46,610
+I don't think my grandparents have have
+
+375
+00:13:46,610 --> 00:13:49,940
+tuned their piano in 15 years but you
+
+376
+00:13:49,940 --> 00:13:51,380
+could imagine maybe something roughly
+
+377
+00:13:51,380 --> 00:13:52,880
+like that we can tune that it get it get
+
+378
+00:13:52,880 --> 00:13:55,340
+a get a bit of a bookend tuning it takes
+
+379
+00:13:55,340 --> 00:13:58,070
+two maybe two hours piano tuners work on
+
+380
+00:13:58,070 --> 00:14:01,190
+on a very American schedule here two
+
+381
+00:14:01,190 --> 00:14:02,720
+weeks of vacation a year eight hours a
+
+382
+00:14:02,720 --> 00:14:06,050
+day and you then combine all of these
+
+383
+00:14:06,050 --> 00:14:08,570
+numbers and you get how many piano
+
+384
+00:14:08,570 --> 00:14:10,160
+tunings are gonna happen per year how
+
+385
+00:14:10,160 --> 00:14:12,020
+many piano tuner tunings could each
+
+386
+00:14:12,020 --> 00:14:14,030
+piano tuner do you combine those numbers
+
+387
+00:14:14,030 --> 00:14:15,740
+and you get that there's probably around
+
+388
+00:14:15,740 --> 00:14:18,260
+225 piano tuners in Chicago all right
+
+389
+00:14:18,260 --> 00:14:20,090
+and we arrived here from some very very
+
+390
+00:14:20,090 --> 00:14:21,590
+simple numbers and we can see how this
+
+391
+00:14:21,590 --> 00:14:23,420
+could apply to thousands of other
+
+392
+00:14:23,420 --> 00:14:24,620
+questions that we might ask ourselves
+
+393
+00:14:24,620 --> 00:14:27,770
+now of course the answer is not 225
+
+394
+00:14:27,770 --> 00:14:29,390
+piano tuners it would be presumptuous of
+
+395
+00:14:29,390 --> 00:14:30,950
+us to assume that we arrived at the
+
+396
+00:14:30,950 --> 00:14:32,930
+right answer but it's probably within an
+
+397
+00:14:32,930 --> 00:14:34,370
+order of magnitude of the right answer
+
+398
+00:14:34,370 --> 00:14:36,410
+like I'd be willing to bet money that
+
+399
+00:14:36,410 --> 00:14:39,020
+it's somewhere between 20 and 2,000 with
+
+400
+00:14:39,020 --> 00:14:41,090
+kind of the peak probability at probably
+
+401
+00:14:41,090 --> 00:14:44,090
+around 225 and then scattered around the
+
+402
+00:14:44,090 --> 00:14:48,530
+low hundreds right so what Fermi and and
+
+403
+00:14:48,530 --> 00:14:51,410
+musk observed is that most of the time
+
+404
+00:14:51,410 --> 00:14:52,820
+you need a lot less precision than you
+
+405
+00:14:52,820 --> 00:14:53,900
+think
+
+406
+00:14:53,900 --> 00:14:55,730
+I read in a book that I was reading a
+
+407
+00:14:55,730 --> 00:14:57,650
+preparation for this talk that if we
+
+408
+00:14:57,650 --> 00:15:00,560
+pulled this entire room for for their
+
+409
+00:15:00,560 --> 00:15:03,110
+age we only needed to pull if we only
+
+410
+00:15:03,110 --> 00:15:05,120
+pulled five people in this entire room
+
+411
+00:15:05,120 --> 00:15:07,640
+for their age we would have a 95% chance
+
+412
+00:15:07,640 --> 00:15:09,560
+that the median would be within that
+
+413
+00:15:09,560 --> 00:15:12,470
+tiny population today we talked a lot
+
+414
+00:15:12,470 --> 00:15:14,150
+about how we need so much data attend to
+
+415
+00:15:14,150 --> 00:15:16,460
+the you know 20 or whatever data points
+
+416
+00:15:16,460 --> 00:15:17,960
+in order to say anything with accuracy
+
+417
+00:15:17,960 --> 00:15:20,030
+but a lot of the time we need a lot less
+
+418
+00:15:20,030 --> 00:15:22,490
+data than we think for the kinds of
+
+419
+00:15:22,490 --> 00:15:24,170
+decisions we need to make right musk
+
+420
+00:15:24,170 --> 00:15:25,970
+doesn't need to know that it can cost
+
+421
+00:15:25,970 --> 00:15:28,550
+him exactly you know two million two
+
+422
+00:15:28,550 --> 00:15:30,740
+hundred two hundred thousand twenty one
+
+423
+00:15:30,740 --> 00:15:32,750
+blah blah blah blah blah cents to build
+
+424
+00:15:32,750 --> 00:15:34,340
+the Rockets he just directionally needs
+
+425
+00:15:34,340 --> 00:15:35,900
+to know that it can be a lot cheaper
+
+426
+00:15:35,900 --> 00:15:37,460
+than one hundred and twenty million when
+
+427
+00:15:37,460 --> 00:15:38,610
+you just look at the
+
+428
+00:15:38,610 --> 00:15:41,220
+raw materials a lot of the decisions we
+
+429
+00:15:41,220 --> 00:15:42,750
+make we just need a general direction
+
+430
+00:15:42,750 --> 00:15:44,970
+and what I find that a lot of decision
+
+431
+00:15:44,970 --> 00:15:47,399
+makers in in in in software software
+
+432
+00:15:47,399 --> 00:15:49,589
+design do is that they prefer to have
+
+433
+00:15:49,589 --> 00:15:51,810
+very exact calculations but then they
+
+434
+00:15:51,810 --> 00:15:53,700
+only have time to evaluate maybe one or
+
+435
+00:15:53,700 --> 00:15:56,100
+two options what I find is much superior
+
+436
+00:15:56,100 --> 00:15:58,170
+and a lot of the decision research I've
+
+437
+00:15:58,170 --> 00:16:00,240
+read agrees with this is to go much
+
+438
+00:16:00,240 --> 00:16:02,630
+wider which much which much less
+
+439
+00:16:02,630 --> 00:16:05,100
+accuracy in your calculations you're
+
+440
+00:16:05,100 --> 00:16:06,930
+able to evaluate a lot more solutions a
+
+441
+00:16:06,930 --> 00:16:10,920
+lot more quickly so let's try to use a
+
+442
+00:16:10,920 --> 00:16:13,560
+Fermi decomposition of a problem on a
+
+443
+00:16:13,560 --> 00:16:16,140
+real problem now we get into due to the
+
+444
+00:16:16,140 --> 00:16:19,380
+more computer part of this talk so a
+
+445
+00:16:19,380 --> 00:16:21,180
+problem that I had and all the problems
+
+446
+00:16:21,180 --> 00:16:22,970
+here are problems that I've actually had
+
+447
+00:16:22,970 --> 00:16:25,350
+which may make them a little boring but
+
+448
+00:16:25,350 --> 00:16:28,200
+they're at least real is was that a
+
+449
+00:16:28,200 --> 00:16:30,450
+couple years ago we started very
+
+450
+00:16:30,450 --> 00:16:31,829
+seriously investing in our failover
+
+451
+00:16:31,829 --> 00:16:33,390
+architecture from from one region to
+
+452
+00:16:33,390 --> 00:16:35,670
+another and as part of that you need to
+
+453
+00:16:35,670 --> 00:16:36,540
+do a bunch of things you need to
+
+454
+00:16:36,540 --> 00:16:38,579
+failover your read replica of your of
+
+455
+00:16:38,579 --> 00:16:40,470
+your database to become the writer in
+
+456
+00:16:40,470 --> 00:16:41,880
+the other region wait for it to catch up
+
+457
+00:16:41,880 --> 00:16:44,190
+and we also had all these met in memory
+
+458
+00:16:44,190 --> 00:16:46,140
+data stores and these in-memory data
+
+459
+00:16:46,140 --> 00:16:48,240
+stores had some data that was important
+
+460
+00:16:48,240 --> 00:16:49,800
+but not critical to lose things like
+
+461
+00:16:49,800 --> 00:16:52,920
+sessions and we we would like to try to
+
+462
+00:16:52,920 --> 00:16:54,779
+restore that in the new region and get
+
+463
+00:16:54,779 --> 00:16:56,519
+all the data transferred over but the
+
+464
+00:16:56,519 --> 00:16:57,779
+data store we were using we were not
+
+465
+00:16:57,779 --> 00:16:59,459
+really very very comfortable with the
+
+466
+00:16:59,459 --> 00:17:01,649
+replication and and we'd had some bad
+
+467
+00:17:01,649 --> 00:17:03,480
+experiences with that in the past so
+
+468
+00:17:03,480 --> 00:17:05,760
+what I wish would have happened was that
+
+469
+00:17:05,760 --> 00:17:07,740
+or something that that could have
+
+470
+00:17:07,740 --> 00:17:09,419
+happened at the time was that we could
+
+471
+00:17:09,419 --> 00:17:10,500
+have said well what if we do the most
+
+472
+00:17:10,500 --> 00:17:12,600
+naive thing possible dump the entire
+
+473
+00:17:12,600 --> 00:17:15,120
+memory to disk transfer it over the
+
+474
+00:17:15,120 --> 00:17:16,319
+network and then restored in the other
+
+475
+00:17:16,319 --> 00:17:18,089
+region what was it feasible to do that
+
+476
+00:17:18,089 --> 00:17:19,709
+within the constraints of the couple of
+
+477
+00:17:19,709 --> 00:17:21,600
+seconds that we want to failover in so
+
+478
+00:17:21,600 --> 00:17:23,429
+again we can use some of these space
+
+479
+00:17:23,429 --> 00:17:25,140
+rates again of how a computer performs
+
+480
+00:17:25,140 --> 00:17:27,689
+so we read from disk we write to disk
+
+481
+00:17:27,689 --> 00:17:29,520
+sorry read for memory write to disk then
+
+482
+00:17:29,520 --> 00:17:31,950
+we transfer it over the network then we
+
+483
+00:17:31,950 --> 00:17:34,559
+read again from from from disk and we
+
+484
+00:17:34,559 --> 00:17:36,510
+write all of those memory all of that
+
+485
+00:17:36,510 --> 00:17:38,910
+memory into the target region right so
+
+486
+00:17:38,910 --> 00:17:40,890
+what you can see from here as well is
+
+487
+00:17:40,890 --> 00:17:42,570
+that there's really only one number that
+
+488
+00:17:42,570 --> 00:17:44,760
+matters here which is the the network
+
+489
+00:17:44,760 --> 00:17:46,470
+from one region to the other all the
+
+490
+00:17:46,470 --> 00:17:47,730
+other numbers don't really matter too
+
+491
+00:17:47,730 --> 00:17:51,250
+much and this is only for one
+
+492
+00:17:51,250 --> 00:17:53,580
+just gonna use gigabyte and Gabi byte
+
+493
+00:17:53,580 --> 00:17:55,780
+interchangeably because Gabi by this is
+
+494
+00:17:55,780 --> 00:17:58,929
+terrible to pronounce so one gigabyte
+
+495
+00:17:58,929 --> 00:18:00,190
+transferring that takes about a minute
+
+496
+00:18:00,190 --> 00:18:01,990
+and we have sixteen of them so that
+
+497
+00:18:01,990 --> 00:18:03,669
+would take about fifteen minutes even
+
+498
+00:18:03,669 --> 00:18:05,740
+assuming a very generous compression
+
+499
+00:18:05,740 --> 00:18:08,260
+ratio or two or three three times we're
+
+500
+00:18:08,260 --> 00:18:09,669
+talking minutes to fail this over which
+
+501
+00:18:09,669 --> 00:18:12,340
+is just not feasible now this result
+
+502
+00:18:12,340 --> 00:18:14,559
+alone is really really feasible as the
+
+503
+00:18:14,559 --> 00:18:16,690
+example below or that I had earlier of
+
+504
+00:18:16,690 --> 00:18:17,890
+like having all these meetings instead
+
+505
+00:18:17,890 --> 00:18:19,090
+you can just say in the meeting Oh could
+
+506
+00:18:19,090 --> 00:18:20,590
+we do this blah blah blah like walk
+
+507
+00:18:20,590 --> 00:18:22,240
+through these rates okay I oh is this
+
+508
+00:18:22,240 --> 00:18:24,190
+sketch it out sketch it out in 30
+
+509
+00:18:24,190 --> 00:18:25,780
+seconds and say no this is not feasible
+
+510
+00:18:25,780 --> 00:18:27,909
+if you want to do this we need to invest
+
+511
+00:18:27,909 --> 00:18:29,890
+in some kind of incremental transfer of
+
+512
+00:18:29,890 --> 00:18:32,679
+data through replication or inspecting
+
+513
+00:18:32,679 --> 00:18:35,590
+the LRU for the most hot keys and only
+
+514
+00:18:35,590 --> 00:18:37,059
+transfer those or something different
+
+515
+00:18:37,059 --> 00:18:38,530
+unfortunately we can't do the most neat
+
+516
+00:18:38,530 --> 00:18:41,500
+thing here so with that I'll take a
+
+517
+00:18:41,500 --> 00:18:43,120
+little bit of a discourse because at
+
+518
+00:18:43,120 --> 00:18:45,669
+this point it may remind you of Big O
+
+519
+00:18:45,669 --> 00:18:48,880
+notation which is used in algorithms and
+
+520
+00:18:48,880 --> 00:18:50,140
+data structure resource to tell us
+
+521
+00:18:50,140 --> 00:18:51,760
+something about how many times we need
+
+522
+00:18:51,760 --> 00:18:53,620
+to look at a piece of data so if you
+
+523
+00:18:53,620 --> 00:18:55,299
+have an O of n algorithm then it means
+
+524
+00:18:55,299 --> 00:18:56,530
+that you need to look at every single
+
+525
+00:18:56,530 --> 00:18:58,690
+element once if you have an n square an
+
+526
+00:18:58,690 --> 00:19:00,880
+N squared algorithm it means that every
+
+527
+00:19:00,880 --> 00:19:02,320
+time you look at one element you also
+
+528
+00:19:02,320 --> 00:19:04,299
+need to look at every other element the
+
+529
+00:19:04,299 --> 00:19:08,620
+problem with Big O notation is that it's
+
+530
+00:19:08,620 --> 00:19:10,750
+not very sympathetic to how the Hardware
+
+531
+00:19:10,750 --> 00:19:13,059
+underneath performs so if we take a very
+
+532
+00:19:13,059 --> 00:19:15,370
+exaggerated example if we have an O of n
+
+533
+00:19:15,370 --> 00:19:18,130
+algorithm that's doing random SSD seeks
+
+534
+00:19:18,130 --> 00:19:20,320
+so seeking randomly on disk for every
+
+535
+00:19:20,320 --> 00:19:23,530
+single element then random random memory
+
+536
+00:19:23,530 --> 00:19:25,179
+access I don't know why this is not
+
+537
+00:19:25,179 --> 00:19:27,820
+going up to 4,000 but is 4,000 times
+
+538
+00:19:27,820 --> 00:19:31,059
+faster to do random memory access than
+
+539
+00:19:31,059 --> 00:19:34,179
+random SSD access so Big O notation is
+
+540
+00:19:34,179 --> 00:19:37,179
+good for algorithms research but at this
+
+541
+00:19:37,179 --> 00:19:39,309
+day and age it's very very rare that we
+
+542
+00:19:39,309 --> 00:19:42,520
+find a improvement in the Big O of an
+
+543
+00:19:42,520 --> 00:19:44,799
+implementation most of the algorithms
+
+544
+00:19:44,799 --> 00:19:46,690
+and data structure research today is
+
+545
+00:19:46,690 --> 00:19:49,840
+about being more having more of what's
+
+546
+00:19:49,840 --> 00:19:51,940
+called mechanical sympathy so more
+
+547
+00:19:51,940 --> 00:19:53,289
+sympathy for how the hardware works
+
+548
+00:19:53,289 --> 00:19:56,890
+using CPU caches using the Numa
+
+549
+00:19:56,890 --> 00:20:00,250
+architecture properly limiting i/o using
+
+550
+00:20:00,250 --> 00:20:02,110
+as much sequential i/o as possible and
+
+551
+00:20:02,110 --> 00:20:03,070
+all these things that are
+
+552
+00:20:03,070 --> 00:20:04,269
+relevant to how the computers actually
+
+553
+00:20:04,269 --> 00:20:06,429
+behave the other thing that's the
+
+554
+00:20:06,429 --> 00:20:08,110
+problem with big o-notation is that it
+
+555
+00:20:08,110 --> 00:20:10,090
+doesn't tell us any expected number if
+
+556
+00:20:10,090 --> 00:20:11,980
+our program is running in ten
+
+557
+00:20:11,980 --> 00:20:14,110
+milliseconds we have no idea given Big O
+
+558
+00:20:14,110 --> 00:20:16,210
+whether that's fast or slow that's why
+
+559
+00:20:16,210 --> 00:20:17,590
+we need something a little bit more
+
+560
+00:20:17,590 --> 00:20:19,559
+sophisticated
+
+561
+00:20:19,559 --> 00:20:22,720
+so just earlier I mentioned a bunch of
+
+562
+00:20:22,720 --> 00:20:25,000
+numbers that I was using this failover
+
+563
+00:20:25,000 --> 00:20:27,820
+scenario and this is by the way this
+
+564
+00:20:27,820 --> 00:20:29,830
+whole thing is not my idea at all it was
+
+565
+00:20:29,830 --> 00:20:32,080
+it was popularized by Jeff Dean and a
+
+566
+00:20:32,080 --> 00:20:33,279
+lot of these numbers are floating around
+
+567
+00:20:33,279 --> 00:20:34,899
+and I guarantee a lot of you have seen
+
+568
+00:20:34,899 --> 00:20:38,139
+them before I spent some time writing a
+
+569
+00:20:38,139 --> 00:20:39,759
+Russ program to try to replicate those
+
+570
+00:20:39,759 --> 00:20:41,289
+numbers and see what they would be on my
+
+571
+00:20:41,289 --> 00:20:43,090
+laptop and so that I can run them in our
+
+572
+00:20:43,090 --> 00:20:44,590
+production systems and see what they
+
+573
+00:20:44,590 --> 00:20:48,039
+would evolve into and hear a lot at the
+
+574
+00:20:48,039 --> 00:20:49,809
+time you only get the latency numbers so
+
+575
+00:20:49,809 --> 00:20:52,480
+how long does it take to do an SSD read
+
+576
+00:20:52,480 --> 00:20:54,669
+of eight kilobytes in in one
+
+577
+00:20:54,669 --> 00:20:57,250
+microseconds but I also really wanted to
+
+578
+00:20:57,250 --> 00:20:58,629
+know what it would take to read a
+
+579
+00:20:58,629 --> 00:21:00,309
+megabyte a gigabyte and things like that
+
+580
+00:21:00,309 --> 00:21:01,419
+because that's something that we find
+
+581
+00:21:01,419 --> 00:21:03,190
+ourselves doing and just staring at
+
+582
+00:21:03,190 --> 00:21:04,840
+these numbers alone can be really really
+
+583
+00:21:04,840 --> 00:21:06,759
+helpful because we see something like
+
+584
+00:21:06,759 --> 00:21:11,679
+how sequential SSD reads are remarkably
+
+585
+00:21:11,679 --> 00:21:13,990
+fast in terms of throughput we're
+
+586
+00:21:13,990 --> 00:21:15,250
+getting pretty close to the same
+
+587
+00:21:15,250 --> 00:21:16,389
+throughput from reading from disk
+
+588
+00:21:16,389 --> 00:21:17,830
+sequentially as we're getting from
+
+589
+00:21:17,830 --> 00:21:19,710
+memory but the latency is a lot higher
+
+590
+00:21:19,710 --> 00:21:22,000
+so these observations are interesting
+
+591
+00:21:22,000 --> 00:21:23,259
+and another thing you could take out of
+
+592
+00:21:23,259 --> 00:21:25,629
+this is how a TCP echo server so you
+
+593
+00:21:25,629 --> 00:21:27,309
+know the what you may have written at
+
+594
+00:21:27,309 --> 00:21:28,750
+some point where you have a server
+
+595
+00:21:28,750 --> 00:21:30,279
+that's just responding to whatever the
+
+596
+00:21:30,279 --> 00:21:31,899
+client is sending if you're doing that
+
+597
+00:21:31,899 --> 00:21:34,779
+with just eight bytes or so or 68 bytes
+
+598
+00:21:34,779 --> 00:21:38,440
+or 64 bytes sorry then you're getting an
+
+599
+00:21:38,440 --> 00:21:40,809
+overhead about 15 microseconds remember
+
+600
+00:21:40,809 --> 00:21:42,429
+the Redis example in the beginning where
+
+601
+00:21:42,429 --> 00:21:44,799
+is around 25 or so microseconds well
+
+602
+00:21:44,799 --> 00:21:46,480
+most of that overhead you can now see is
+
+603
+00:21:46,480 --> 00:21:48,460
+from actually just the TCP and Traverse
+
+604
+00:21:48,460 --> 00:21:49,870
+in the kernel stack we're only spending
+
+605
+00:21:49,870 --> 00:21:52,330
+about 10 microseconds or so in red is
+
+606
+00:21:52,330 --> 00:21:53,620
+actually getting things from memory
+
+607
+00:21:53,620 --> 00:21:56,350
+parsing the protocol and so on similarly
+
+608
+00:21:56,350 --> 00:21:58,360
+if you have a proxy that's spending one
+
+609
+00:21:58,360 --> 00:22:00,009
+millisecond in overhead well that's a
+
+610
+00:22:00,009 --> 00:22:01,809
+really terrible proxy because you can
+
+611
+00:22:01,809 --> 00:22:03,610
+see that from a sim a very simple proxy
+
+612
+00:22:03,610 --> 00:22:05,230
+should be spending just into tens of
+
+613
+00:22:05,230 --> 00:22:06,850
+microseconds not in the hundreds of
+
+614
+00:22:06,850 --> 00:22:09,970
+thousands of microseconds so something
+
+615
+00:22:09,970 --> 00:22:12,220
+else that I thought of while while
+
+616
+00:22:12,220 --> 00:22:14,320
+making this talk is that maybe some of
+
+617
+00:22:14,320 --> 00:22:16,600
+you want to practice this kind of thing
+
+618
+00:22:16,600 --> 00:22:18,550
+because to recognize these problems you
+
+619
+00:22:18,550 --> 00:22:19,870
+need to have this kind of as a sharp
+
+620
+00:22:19,870 --> 00:22:21,550
+tool so I created this like little
+
+621
+00:22:21,550 --> 00:22:23,440
+mailing list and if enough of you sign
+
+622
+00:22:23,440 --> 00:22:25,630
+up for it then I might start emailing a
+
+623
+00:22:25,630 --> 00:22:27,250
+problem that needs to use these base
+
+624
+00:22:27,250 --> 00:22:28,960
+rates and send resources along about
+
+625
+00:22:28,960 --> 00:22:30,460
+once a month but this link will be in
+
+626
+00:22:30,460 --> 00:22:32,680
+the slide later as well but just syrup
+
+627
+00:22:32,680 --> 00:22:37,030
+Singh Kham slash napkin so let's now
+
+628
+00:22:37,030 --> 00:22:39,430
+take it an existing system right one of
+
+629
+00:22:39,430 --> 00:22:40,750
+the things that was really interesting
+
+630
+00:22:40,750 --> 00:22:42,370
+about the example with musk was how he
+
+631
+00:22:42,370 --> 00:22:45,160
+created a an expectation of the system
+
+632
+00:22:45,160 --> 00:22:46,390
+and then took the difference between the
+
+633
+00:22:46,390 --> 00:22:49,390
+actual system and and his expectation
+
+634
+00:22:49,390 --> 00:22:51,280
+and in a difference between them found
+
+635
+00:22:51,280 --> 00:22:54,220
+an opportunity so a problem that I
+
+636
+00:22:54,220 --> 00:22:56,530
+encountered a while ago was that we were
+
+637
+00:22:56,530 --> 00:22:59,160
+having Australian merchants reporting a
+
+638
+00:22:59,160 --> 00:23:02,080
+two to three second response time for
+
+639
+00:23:02,080 --> 00:23:05,890
+their for their sites and this didn't
+
+640
+00:23:05,890 --> 00:23:07,480
+really jive in my intuition like we
+
+641
+00:23:07,480 --> 00:23:09,400
+render a page in about 100 milliseconds
+
+642
+00:23:09,400 --> 00:23:10,900
+the round-trip time between Australia
+
+643
+00:23:10,900 --> 00:23:12,820
+and DC which is where our data centers
+
+644
+00:23:12,820 --> 00:23:15,040
+are close to is 250 milliseconds there
+
+645
+00:23:15,040 --> 00:23:16,600
+should be about four and a half to five
+
+646
+00:23:16,600 --> 00:23:18,130
+round-trip you add all of those numbers
+
+647
+00:23:18,130 --> 00:23:21,460
+up and you get about a second so why is
+
+648
+00:23:21,460 --> 00:23:22,990
+this taken two to three seconds right
+
+649
+00:23:22,990 --> 00:23:25,120
+why is there this 1 to 2 second gap
+
+650
+00:23:25,120 --> 00:23:27,730
+between what my napkin math is telling
+
+651
+00:23:27,730 --> 00:23:29,950
+me and the actual systems performance so
+
+652
+00:23:29,950 --> 00:23:31,720
+again is this because there's a bug and
+
+653
+00:23:31,720 --> 00:23:33,670
+opportunity in the system or is there a
+
+654
+00:23:33,670 --> 00:23:36,250
+bug in my mental model of the system so
+
+655
+00:23:36,250 --> 00:23:37,900
+it turns out in this case it's a bug in
+
+656
+00:23:37,900 --> 00:23:40,030
+my understanding and what I remembered
+
+657
+00:23:40,030 --> 00:23:42,850
+is that TCP has slow start right it
+
+658
+00:23:42,850 --> 00:23:44,260
+doesn't know the size of the pipe
+
+659
+00:23:44,260 --> 00:23:45,790
+between the client and the server so it
+
+660
+00:23:45,790 --> 00:23:47,500
+can't send all the data atom all it
+
+661
+00:23:47,500 --> 00:23:49,450
+needs to kind of try to inch its way to
+
+662
+00:23:49,450 --> 00:23:51,130
+figure out what the bandwidth is between
+
+663
+00:23:51,130 --> 00:23:52,360
+the client and the server
+
+664
+00:23:52,360 --> 00:23:54,940
+so what TCP does is that initially it
+
+665
+00:23:54,940 --> 00:23:57,430
+will send 15 kilobytes from the server
+
+666
+00:23:57,430 --> 00:23:58,690
+to the client that's the default in
+
+667
+00:23:58,690 --> 00:24:01,450
+Linux you can tune it but 15 kilobytes
+
+668
+00:24:01,450 --> 00:24:04,300
+is very standard then in the next one if
+
+669
+00:24:04,300 --> 00:24:05,770
+all of those packets made it made it
+
+670
+00:24:05,770 --> 00:24:07,540
+safely to the client it's gonna send 30
+
+671
+00:24:07,540 --> 00:24:10,840
+then 60 then 120 and so on and so forth
+
+672
+00:24:10,840 --> 00:24:13,150
+and then what I graphed was well how
+
+673
+00:24:13,150 --> 00:24:15,040
+much data is transferred after how many
+
+674
+00:24:15,040 --> 00:24:17,350
+round trips so my assumption of one
+
+675
+00:24:17,350 --> 00:24:19,990
+round trip for HTTP was wrong and it
+
+676
+00:24:19,990 --> 00:24:21,670
+depends on the size and when I look at
+
+677
+00:24:21,670 --> 00:24:23,110
+these merchant sites some of them were
+
+678
+00:24:23,110 --> 00:24:26,050
+150 kilobytes right so it requires three
+
+679
+00:24:26,050 --> 00:24:27,400
+full round trips on that initial
+
+680
+00:24:27,400 --> 00:24:29,000
+connection
+
+681
+00:24:29,000 --> 00:24:31,640
+so this was a gap in my understanding
+
+682
+00:24:31,640 --> 00:24:33,530
+and now like now what I found in my
+
+683
+00:24:33,530 --> 00:24:35,059
+personal website I thought I was making
+
+684
+00:24:35,059 --> 00:24:37,429
+everything fast by base64 encoding
+
+685
+00:24:37,429 --> 00:24:39,049
+images but that actually just got the
+
+686
+00:24:39,049 --> 00:24:41,840
+size about 15 kilobytes so if your site
+
+687
+00:24:41,840 --> 00:24:43,640
+is below 15 kilobytes is the fastest
+
+688
+00:24:43,640 --> 00:24:45,799
+possible right and if it's above that
+
+689
+00:24:45,799 --> 00:24:46,940
+you're gonna have a little bit more
+
+690
+00:24:46,940 --> 00:24:49,850
+trouble so this was also I think an
+
+691
+00:24:49,850 --> 00:24:51,470
+interesting example of doing the napkin
+
+692
+00:24:51,470 --> 00:24:53,120
+calculation looking at the difference
+
+693
+00:24:53,120 --> 00:24:54,980
+and then appearing a new appreciation of
+
+694
+00:24:54,980 --> 00:24:58,190
+the understanding and of course you want
+
+695
+00:24:58,190 --> 00:24:59,570
+to memorize some of these base rates as
+
+696
+00:24:59,570 --> 00:25:01,580
+well of how fast a packets transfer
+
+697
+00:25:01,580 --> 00:25:03,200
+around the globe I find that if you
+
+698
+00:25:03,200 --> 00:25:04,820
+remember these you can generally figure
+
+699
+00:25:04,820 --> 00:25:07,429
+out from one point to another within 50
+
+700
+00:25:07,429 --> 00:25:10,340
+milliseconds or so how fast how fast the
+
+701
+00:25:10,340 --> 00:25:13,700
+packet will go from from A to B so
+
+702
+00:25:13,700 --> 00:25:16,820
+finally I want to talk about this very
+
+703
+00:25:16,820 --> 00:25:19,700
+real problem that we that we have at
+
+704
+00:25:19,700 --> 00:25:21,919
+Shopify so fundamentally Shopify is
+
+705
+00:25:21,919 --> 00:25:25,340
+about showing or a big part of Shopify
+
+706
+00:25:25,340 --> 00:25:28,520
+now we do a lot more but the original
+
+707
+00:25:28,520 --> 00:25:30,320
+Shopify experience was that you had an
+
+708
+00:25:30,320 --> 00:25:32,770
+online or you have an online store and
+
+709
+00:25:32,770 --> 00:25:35,150
+what is an online store fundamentally
+
+710
+00:25:35,150 --> 00:25:37,429
+about was about narrowing down what it
+
+711
+00:25:37,429 --> 00:25:38,900
+is that you want to purchase right a
+
+712
+00:25:38,900 --> 00:25:40,970
+merchant has potentially millions
+
+713
+00:25:40,970 --> 00:25:42,530
+hundreds of thousands of products and
+
+714
+00:25:42,530 --> 00:25:44,210
+you need to find the one that's just for
+
+715
+00:25:44,210 --> 00:25:47,299
+you and so you're gonna go to the men's
+
+716
+00:25:47,299 --> 00:25:48,380
+collection is going to show you
+
+717
+00:25:48,380 --> 00:25:49,700
+everything from men's are you gonna go
+
+718
+00:25:49,700 --> 00:25:51,770
+to the women's collection and in there
+
+719
+00:25:51,770 --> 00:25:53,120
+you might filter oh I want to see only
+
+720
+00:25:53,120 --> 00:25:55,159
+dresses or I want to see on the shoes
+
+721
+00:25:55,159 --> 00:25:56,929
+and you end up with it with all of these
+
+722
+00:25:56,929 --> 00:25:58,490
+rules apply like I only want to see
+
+723
+00:25:58,490 --> 00:26:00,350
+shoes they need to have shoe laces
+
+724
+00:26:00,350 --> 00:26:02,929
+they need to be brown I want them to
+
+725
+00:26:02,929 --> 00:26:04,940
+have cat in the title for whatever
+
+726
+00:26:04,940 --> 00:26:06,530
+reason and you just kind of keep
+
+727
+00:26:06,530 --> 00:26:08,270
+layering on all of this until you find
+
+728
+00:26:08,270 --> 00:26:11,059
+the thing you want so the first part of
+
+729
+00:26:11,059 --> 00:26:13,760
+solving any any complicated sufficiently
+
+730
+00:26:13,760 --> 00:26:15,380
+complicated problem is to start to
+
+731
+00:26:15,380 --> 00:26:18,110
+really define the problem so first we
+
+732
+00:26:18,110 --> 00:26:20,570
+say we kind of place the assumption and
+
+733
+00:26:20,570 --> 00:26:21,650
+do the firming the composite the
+
+734
+00:26:21,650 --> 00:26:23,390
+composition of this saying okay there's
+
+735
+00:26:23,390 --> 00:26:25,070
+probably around two billion or so
+
+736
+00:26:25,070 --> 00:26:28,429
+products for a merchant then we say that
+
+737
+00:26:28,429 --> 00:26:31,100
+a collection can filter it by up to 64
+
+738
+00:26:31,100 --> 00:26:33,169
+rules right you're adding rules the
+
+739
+00:26:33,169 --> 00:26:34,520
+merchant is adding some rules and
+
+740
+00:26:34,520 --> 00:26:36,919
+there's a gloats 64 of those and each
+
+741
+00:26:36,919 --> 00:26:38,809
+one of those rules can take the form of
+
+742
+00:26:38,809 --> 00:26:41,090
+it contains the string cat or
+
+743
+00:26:41,090 --> 00:26:43,550
+price is less than $300 and and so on
+
+744
+00:26:43,550 --> 00:26:45,920
+and so forth each product and has all of
+
+745
+00:26:45,920 --> 00:26:47,690
+these fields attached to it like what is
+
+746
+00:26:47,690 --> 00:26:49,910
+the average rating and what is what is a
+
+747
+00:26:49,910 --> 00:26:52,550
+and what is B and on average these these
+
+748
+00:26:52,550 --> 00:26:54,020
+product rows are maybe going to take up
+
+749
+00:26:54,020 --> 00:26:55,340
+about half a kilobyte of just
+
+750
+00:26:55,340 --> 00:26:58,400
+information about that product then what
+
+751
+00:26:58,400 --> 00:26:59,660
+we want to do is that we want to serve
+
+752
+00:26:59,660 --> 00:27:03,350
+quarries that are nailing down what a
+
+753
+00:27:03,350 --> 00:27:06,230
+the products that we want so in this
+
+754
+00:27:06,230 --> 00:27:08,000
+case I'm just writing this out as sequel
+
+755
+00:27:08,000 --> 00:27:10,010
+just because it's it's something that
+
+756
+00:27:10,010 --> 00:27:11,810
+most people are familiar with but we
+
+757
+00:27:11,810 --> 00:27:13,490
+want all the product IDs with the prices
+
+758
+00:27:13,490 --> 00:27:15,350
+less than $200 the product description
+
+759
+00:27:15,350 --> 00:27:17,840
+has sneaker in it the product rating is
+
+760
+00:27:17,840 --> 00:27:19,700
+more than three and the product color is
+
+761
+00:27:19,700 --> 00:27:21,680
+out of black yellow or red we want to
+
+762
+00:27:21,680 --> 00:27:23,540
+order that by the product color and we
+
+763
+00:27:23,540 --> 00:27:26,990
+want to get page ten and if you if
+
+764
+00:27:26,990 --> 00:27:28,340
+you've spent a lot of time with sequel
+
+765
+00:27:28,340 --> 00:27:29,510
+you will understand how the database
+
+766
+00:27:29,510 --> 00:27:31,850
+will cry if it sees a query like this
+
+767
+00:27:31,850 --> 00:27:33,980
+for a sufficiently large merchant so
+
+768
+00:27:33,980 --> 00:27:36,260
+this is a problematic query and we have
+
+769
+00:27:36,260 --> 00:27:37,430
+this constraint that we want to serve
+
+770
+00:27:37,430 --> 00:27:38,840
+this really fast so that your browsing
+
+771
+00:27:38,840 --> 00:27:40,370
+experience and your filtering experience
+
+772
+00:27:40,370 --> 00:27:43,850
+is fast so the first thing you do is the
+
+773
+00:27:43,850 --> 00:27:46,010
+way that I like to think about it is as
+
+774
+00:27:46,010 --> 00:27:47,810
+a sort of a decision tree so at the root
+
+775
+00:27:47,810 --> 00:27:49,760
+of it you have the problem that you're
+
+776
+00:27:49,760 --> 00:27:51,410
+trying to solve and you're continuing to
+
+777
+00:27:51,410 --> 00:27:53,720
+try to refine and make it as concrete as
+
+778
+00:27:53,720 --> 00:27:55,430
+possible so it looks more and more like
+
+779
+00:27:55,430 --> 00:27:57,740
+a physics problem that you might have
+
+780
+00:27:57,740 --> 00:27:59,420
+been handed in high school and less and
+
+781
+00:27:59,420 --> 00:28:01,040
+less like this abstract thing with
+
+782
+00:28:01,040 --> 00:28:02,420
+people in the room arguing about which
+
+783
+00:28:02,420 --> 00:28:05,690
+kind of features they want so the first
+
+784
+00:28:05,690 --> 00:28:06,800
+thing to do then is that you've
+
+785
+00:28:06,800 --> 00:28:08,510
+considered in the eve solution so you do
+
+786
+00:28:08,510 --> 00:28:09,830
+kind of the napkin math okay we have
+
+787
+00:28:09,830 --> 00:28:11,270
+these like two 221st
+
+788
+00:28:11,270 --> 00:28:13,190
+products each of them is half a kilobyte
+
+789
+00:28:13,190 --> 00:28:14,390
+you kind of multiply some of these
+
+790
+00:28:14,390 --> 00:28:16,610
+numbers together and you arrive at okay
+
+791
+00:28:16,610 --> 00:28:18,050
+this is probably about a gigabyte of
+
+792
+00:28:18,050 --> 00:28:21,290
+data for that worst case merchant so how
+
+793
+00:28:21,290 --> 00:28:23,120
+long does it take to traverse a hundred
+
+794
+00:28:23,120 --> 00:28:25,820
+or one gigabyte of memory sequentially
+
+795
+00:28:25,820 --> 00:28:27,860
+about 100 milliseconds we remember that
+
+796
+00:28:27,860 --> 00:28:29,990
+from earlier so is that feasible well
+
+797
+00:28:29,990 --> 00:28:31,670
+not really right we want it less than
+
+798
+00:28:31,670 --> 00:28:33,770
+ten millisecond response times but it
+
+799
+00:28:33,770 --> 00:28:35,870
+does tell us something useful right like
+
+800
+00:28:35,870 --> 00:28:37,490
+100 milliseconds to traverse all of that
+
+801
+00:28:37,490 --> 00:28:40,520
+data is still it's pretty good it could
+
+802
+00:28:40,520 --> 00:28:43,160
+be a lot better but it's pretty good and
+
+803
+00:28:43,160 --> 00:28:45,710
+maybe we can use some of that neva T in
+
+804
+00:28:45,710 --> 00:28:48,830
+our solution so 100 milliseconds for
+
+805
+00:28:48,830 --> 00:28:50,990
+like the most naive solution we possibly
+
+806
+00:28:50,990 --> 00:28:53,150
+can is pretty good so we might kind of
+
+807
+00:28:53,150 --> 00:28:54,590
+try to consider another them
+
+808
+00:28:54,590 --> 00:28:56,659
+maybe an inverted index as a data
+
+809
+00:28:56,659 --> 00:28:58,279
+structure could be useful
+
+810
+00:28:58,279 --> 00:29:00,860
+my Seco is not going to be very good at
+
+811
+00:29:00,860 --> 00:29:02,690
+these like wildcard matches of sneaker
+
+812
+00:29:02,690 --> 00:29:04,070
+just doesn't really cope very well with
+
+813
+00:29:04,070 --> 00:29:06,230
+the data structures that it uses so what
+
+814
+00:29:06,230 --> 00:29:07,850
+is an inverted index well you can think
+
+815
+00:29:07,850 --> 00:29:09,740
+of as an inverted index where you have a
+
+816
+00:29:09,740 --> 00:29:12,049
+big hash map and the key in the hash map
+
+817
+00:29:12,049 --> 00:29:15,650
+is a string in this case it could it
+
+818
+00:29:15,650 --> 00:29:17,929
+will be all of the words in your product
+
+819
+00:29:17,929 --> 00:29:20,330
+descriptions and product titles so for
+
+820
+00:29:20,330 --> 00:29:21,710
+example we might have a sneaker that
+
+821
+00:29:21,710 --> 00:29:23,750
+sneaker that's called like big GC
+
+822
+00:29:23,750 --> 00:29:26,150
+sneaker or whatever they're called and
+
+823
+00:29:26,150 --> 00:29:28,760
+then sneaker would be a key in that
+
+824
+00:29:28,760 --> 00:29:31,820
+inverted index the value for sneaker
+
+825
+00:29:31,820 --> 00:29:33,590
+would then be all of the product IDs
+
+826
+00:29:33,590 --> 00:29:36,590
+that have sneaker in the title and then
+
+827
+00:29:36,590 --> 00:29:38,470
+we can do these kind of wildcard may
+
+828
+00:29:38,470 --> 00:29:40,730
+queries very very fast because we can
+
+829
+00:29:40,730 --> 00:29:41,990
+then just look at all the products in
+
+830
+00:29:41,990 --> 00:29:43,940
+there and and filter further so we might
+
+831
+00:29:43,940 --> 00:29:45,500
+well maybe an inverted index is really
+
+832
+00:29:45,500 --> 00:29:47,360
+useful to to serve some of this we don't
+
+833
+00:29:47,360 --> 00:29:49,669
+really know we doing the like less than
+
+834
+00:29:49,669 --> 00:29:52,730
+and less than an equals ten sorry less
+
+835
+00:29:52,730 --> 00:29:55,010
+than greater than operations are going
+
+836
+00:29:55,010 --> 00:29:56,270
+to be a bit tricky but something like
+
+837
+00:29:56,270 --> 00:29:57,799
+this but maybe it's useful for part of
+
+838
+00:29:57,799 --> 00:29:59,899
+the operations and when we do the math
+
+839
+00:29:59,899 --> 00:30:02,059
+we sort of like we say okay each title
+
+840
+00:30:02,059 --> 00:30:04,730
+was maybe a maximum of 13 words the
+
+841
+00:30:04,730 --> 00:30:06,890
+descriptions may be on average like 27
+
+842
+00:30:06,890 --> 00:30:10,220
+words so the total size of this of this
+
+843
+00:30:10,220 --> 00:30:13,190
+whole index is only gonna be 64 Meg's we
+
+844
+00:30:13,190 --> 00:30:14,720
+also know from earlier that a gigabyte
+
+845
+00:30:14,720 --> 00:30:18,470
+of RAM cost about 1.1 dollar and so 64
+
+846
+00:30:18,470 --> 00:30:20,779
+64 megabytes is in the in the low sense
+
+847
+00:30:20,779 --> 00:30:22,640
+this seems economical as well so this is
+
+848
+00:30:22,640 --> 00:30:23,750
+kind of this is kind of an interesting
+
+849
+00:30:23,750 --> 00:30:26,000
+result as well so then something else we
+
+850
+00:30:26,000 --> 00:30:27,679
+might look at is well right now these
+
+851
+00:30:27,679 --> 00:30:28,909
+collections are stored in my sequel
+
+852
+00:30:28,909 --> 00:30:30,740
+that's kind of slow well is it slow
+
+853
+00:30:30,740 --> 00:30:33,080
+because B trees are fundamentally a poor
+
+854
+00:30:33,080 --> 00:30:34,730
+data structure for these kinds of things
+
+855
+00:30:34,730 --> 00:30:36,440
+and we can imagine doing a little bit
+
+856
+00:30:36,440 --> 00:30:38,179
+more napkin calculations of seeing well
+
+857
+00:30:38,179 --> 00:30:40,640
+for 64 of these rules how much do we
+
+858
+00:30:40,640 --> 00:30:42,049
+narrow it down and going back to the
+
+859
+00:30:42,049 --> 00:30:43,940
+problem and looking at what what would
+
+860
+00:30:43,940 --> 00:30:45,409
+the shape of the problem have to be for
+
+861
+00:30:45,409 --> 00:30:48,289
+the B trees to be really good now this
+
+862
+00:30:48,289 --> 00:30:50,120
+is very unsatisfying because I don't
+
+863
+00:30:50,120 --> 00:30:51,380
+know the solution to this problem if you
+
+864
+00:30:51,380 --> 00:30:53,570
+have some ideas let me know but this is
+
+865
+00:30:53,570 --> 00:30:55,399
+really to illustrate the process of
+
+866
+00:30:55,399 --> 00:30:57,350
+using napkin calculations to go wide I
+
+867
+00:30:57,350 --> 00:30:59,720
+said earlier that I think it's vastly
+
+868
+00:30:59,720 --> 00:31:02,059
+superior to go wide with approximated
+
+869
+00:31:02,059 --> 00:31:04,820
+calculations then just go like all in on
+
+870
+00:31:04,820 --> 00:31:06,679
+trying to use B trees and do all the
+
+871
+00:31:06,679 --> 00:31:08,240
+exact calculations
+
+872
+00:31:08,240 --> 00:31:10,700
+and you're also just going to fall in
+
+873
+00:31:10,700 --> 00:31:12,380
+love with that solution very easily and
+
+874
+00:31:12,380 --> 00:31:14,420
+it really think that breaking down the
+
+875
+00:31:14,420 --> 00:31:16,070
+problem that way and continuing to go
+
+876
+00:31:16,070 --> 00:31:19,040
+back to refine it is really required if
+
+877
+00:31:19,040 --> 00:31:20,600
+you want to step out of the box of
+
+878
+00:31:20,600 --> 00:31:23,060
+iterative improvements if you need to
+
+879
+00:31:23,060 --> 00:31:24,590
+make an order of magnitude improvement
+
+880
+00:31:24,590 --> 00:31:27,200
+to your to your design you really need
+
+881
+00:31:27,200 --> 00:31:28,700
+to understand the abstraction levels
+
+882
+00:31:28,700 --> 00:31:30,230
+below you need to understand the layers
+
+883
+00:31:30,230 --> 00:31:32,030
+around you and put the puzzle together
+
+884
+00:31:32,030 --> 00:31:34,790
+in a completely new way you just can't
+
+885
+00:31:34,790 --> 00:31:37,790
+do step changes or order of magnitude
+
+886
+00:31:37,790 --> 00:31:39,620
+improvements of your systems if you're
+
+887
+00:31:39,620 --> 00:31:42,110
+only iterating and confining yourself to
+
+888
+00:31:42,110 --> 00:31:44,030
+the abstraction that you're currently at
+
+889
+00:31:44,030 --> 00:31:47,420
+you're gonna have to combine more things
+
+890
+00:31:47,420 --> 00:31:50,750
+around you so finally how do you
+
+891
+00:31:50,750 --> 00:31:52,790
+memorize and practice these base rates
+
+892
+00:31:52,790 --> 00:31:54,380
+first principle thinking and the Fermi
+
+893
+00:31:54,380 --> 00:31:57,920
+decomposition of problems well I'm for
+
+894
+00:31:57,920 --> 00:32:00,710
+some reason today memorization is this
+
+895
+00:32:00,710 --> 00:32:02,150
+like thing that we shouldn't practice
+
+896
+00:32:02,150 --> 00:32:04,790
+and it's a I don't really know why it's
+
+897
+00:32:04,790 --> 00:32:06,320
+gotten this reputation because I find it
+
+898
+00:32:06,320 --> 00:32:08,240
+immensely useful the excuses that you
+
+899
+00:32:08,240 --> 00:32:10,580
+can just rip out this on your phone but
+
+900
+00:32:10,580 --> 00:32:11,900
+a lot of the time we don't like that
+
+901
+00:32:11,900 --> 00:32:13,610
+friction of going into your phone and
+
+902
+00:32:13,610 --> 00:32:14,750
+finding the base rate and things like
+
+903
+00:32:14,750 --> 00:32:16,760
+that you're not as likely to do that
+
+904
+00:32:16,760 --> 00:32:18,200
+when you find yourself needing this in
+
+905
+00:32:18,200 --> 00:32:19,610
+the middle of conversation over dinner
+
+906
+00:32:19,610 --> 00:32:22,130
+with only napkins available or in a
+
+907
+00:32:22,130 --> 00:32:23,870
+whiteboard you need to memorize these
+
+908
+00:32:23,870 --> 00:32:25,250
+numbers they're not that hard to
+
+909
+00:32:25,250 --> 00:32:28,670
+memorize what I recommend is you can use
+
+910
+00:32:28,670 --> 00:32:30,380
+a space repetition which is essentially
+
+911
+00:32:30,380 --> 00:32:33,260
+it shows you these dspace rates on an
+
+912
+00:32:33,260 --> 00:32:34,850
+exponential schedule so that you will
+
+913
+00:32:34,850 --> 00:32:36,680
+remember them there's software called
+
+914
+00:32:36,680 --> 00:32:40,160
+Anki which is kind of a power tool to to
+
+915
+00:32:40,160 --> 00:32:41,810
+do that if you're not familiar with
+
+916
+00:32:41,810 --> 00:32:43,610
+flashcards there's a messenger bot
+
+917
+00:32:43,610 --> 00:32:46,130
+called communists which were essentially
+
+918
+00:32:46,130 --> 00:32:47,270
+you can sell they're like hey I want to
+
+919
+00:32:47,270 --> 00:32:48,500
+remember this and then it will send you
+
+920
+00:32:48,500 --> 00:32:50,540
+messages once in a while asking you hey
+
+921
+00:32:50,540 --> 00:32:51,860
+do you remember how long it takes to
+
+922
+00:32:51,860 --> 00:32:53,810
+read a gigabyte from from an SSD and
+
+923
+00:32:53,810 --> 00:32:55,370
+then if you answer incorrectly it will
+
+924
+00:32:55,370 --> 00:32:57,080
+show it to you more often that's a
+
+925
+00:32:57,080 --> 00:32:59,000
+really good way of doing it the other
+
+926
+00:32:59,000 --> 00:33:00,470
+way is to sign up for those periodic
+
+927
+00:33:00,470 --> 00:33:02,510
+challenges that I mentioned earlier so
+
+928
+00:33:02,510 --> 00:33:04,190
+you get get something in your inbox once
+
+929
+00:33:04,190 --> 00:33:06,650
+in a while to practice this you could
+
+930
+00:33:06,650 --> 00:33:08,030
+also spend some time developing your own
+
+931
+00:33:08,030 --> 00:33:09,410
+base rates if you're interested in
+
+932
+00:33:09,410 --> 00:33:10,640
+mechanical sympathy and understanding
+
+933
+00:33:10,640 --> 00:33:12,890
+more about how computers work it's a
+
+934
+00:33:12,890 --> 00:33:14,300
+really good way of doing it you can read
+
+935
+00:33:14,300 --> 00:33:16,160
+the source of my project there's a lot
+
+936
+00:33:16,160 --> 00:33:17,420
+of base rates that are missing that are
+
+937
+00:33:17,420 --> 00:33:18,890
+in the readme that you can contribute if
+
+938
+00:33:18,890 --> 00:33:20,720
+you'd like to but that's a really good
+
+939
+00:33:20,720 --> 00:33:21,530
+way of remember
+
+940
+00:33:21,530 --> 00:33:23,840
+bring these numbers as well and then
+
+941
+00:33:23,840 --> 00:33:25,880
+finally of course applying these numbers
+
+942
+00:33:25,880 --> 00:33:28,880
+to your own systems right I'm sure that
+
+943
+00:33:28,880 --> 00:33:30,410
+you right now have a problem that is
+
+944
+00:33:30,410 --> 00:33:32,960
+begging for some napkin calculations or
+
+945
+00:33:32,960 --> 00:33:34,850
+you have a problem where you can widen a
+
+946
+00:33:34,850 --> 00:33:36,080
+search base of solutions that you're
+
+947
+00:33:36,080 --> 00:33:40,070
+going for dramatically that way as I
+
+948
+00:33:40,070 --> 00:33:41,660
+said earlier I think that napkin
+
+949
+00:33:41,660 --> 00:33:43,970
+calculations are great because every
+
+950
+00:33:43,970 --> 00:33:45,950
+time you do a napkin calculation and you
+
+951
+00:33:45,950 --> 00:33:47,900
+look at the real systems performance and
+
+952
+00:33:47,900 --> 00:33:49,580
+you look at that difference there's
+
+953
+00:33:49,580 --> 00:33:51,260
+always an opportunity either for you to
+
+954
+00:33:51,260 --> 00:33:53,780
+improve the system or improve your
+
+955
+00:33:53,780 --> 00:33:59,380
+mental model of the system thank you
+
+956
+00:34:04,960 --> 00:34:07,450
+Thank You Simon we have five minutes for
+
+957
+00:34:07,450 --> 00:34:15,010
+questions so anyone so I'm gonna pose a
+
+958
+00:34:15,010 --> 00:34:19,990
+problem to you that I was listening to a
+
+959
+00:34:19,990 --> 00:34:23,500
+podcast and one of the things on the
+
+960
+00:34:23,500 --> 00:34:29,320
+podcast 80 was was pushing 5 g y5 5g
+
+961
+00:34:29,320 --> 00:34:30,490
+cellular service it's gonna be great
+
+962
+00:34:30,490 --> 00:34:33,040
+it's gonna be so much faster that any
+
+963
+00:34:33,040 --> 00:34:34,690
+and he talked about the speed at which
+
+964
+00:34:34,690 --> 00:34:36,700
+you know you can get data on your phone
+
+965
+00:34:36,700 --> 00:34:40,800
+and the thing that he said was using
+
+966
+00:34:40,800 --> 00:34:44,080
+using 5g you'll be able to have a
+
+967
+00:34:44,080 --> 00:34:47,410
+surgeon in LA do surgery on a patient in
+
+968
+00:34:47,410 --> 00:34:50,980
+New York and I thought to myself and and
+
+969
+00:34:50,980 --> 00:34:52,000
+this is what I kind of want to puzzle
+
+970
+00:34:52,000 --> 00:34:53,920
+this through like is that possible so
+
+971
+00:34:53,920 --> 00:34:55,900
+you're gonna have a robotic tool kit
+
+972
+00:34:55,900 --> 00:34:58,720
+that's in a patient that's being
+
+973
+00:34:58,720 --> 00:35:01,240
+controlled by someone in LA so it's
+
+974
+00:35:01,240 --> 00:35:04,270
+dominated by the round-trip time the 60
+
+975
+00:35:04,270 --> 00:35:07,360
+60 millisecond round-trip time and I
+
+976
+00:35:07,360 --> 00:35:09,430
+thought I don't care how fast like I can
+
+977
+00:35:09,430 --> 00:35:12,040
+get self speed from here to the cell
+
+978
+00:35:12,040 --> 00:35:14,230
+tower it matters that New York to LA
+
+979
+00:35:14,230 --> 00:35:16,510
+thing and I thought the last thing I
+
+980
+00:35:16,510 --> 00:35:18,400
+want is for that to happen to me so me
+
+981
+00:35:18,400 --> 00:35:20,230
+puzzled that through is that something
+
+982
+00:35:20,230 --> 00:35:22,510
+that would be possible to make happen if
+
+983
+00:35:22,510 --> 00:35:23,950
+you've got toolkits it seems to me
+
+984
+00:35:23,950 --> 00:35:25,690
+you're gonna need a lot more AI to
+
+985
+00:35:25,690 --> 00:35:28,660
+control the the speed of the tools and I
+
+986
+00:35:28,660 --> 00:35:31,240
+don't know just because I don't think
+
+987
+00:35:31,240 --> 00:35:32,590
+you're gonna be able to get the accuracy
+
+988
+00:35:32,590 --> 00:35:34,180
+and the quickness you know the tool
+
+989
+00:35:34,180 --> 00:35:35,650
+starts moving towards something in it
+
+990
+00:35:35,650 --> 00:35:37,540
+and it starts to bump into something and
+
+991
+00:35:37,540 --> 00:35:38,920
+you want to stop it you know so yeah
+
+992
+00:35:38,920 --> 00:35:41,110
+it's it's it's so funny you mentioned
+
+993
+00:35:41,110 --> 00:35:43,150
+this because just as a quick aside
+
+994
+00:35:43,150 --> 00:35:46,930
+before going into that a big I was going
+
+995
+00:35:46,930 --> 00:35:48,130
+to have a part of my presentation about
+
+996
+00:35:48,130 --> 00:35:52,480
+sort of like decision making in in in in
+
+997
+00:35:52,480 --> 00:35:53,890
+software and one of the one of the
+
+998
+00:35:53,890 --> 00:35:55,330
+problems they are one of the examples I
+
+999
+00:35:55,330 --> 00:35:57,130
+had is that we always assume that if the
+
+1000
+00:35:57,130 --> 00:35:58,630
+problem is really big we need a really
+
+1001
+00:35:58,630 --> 00:36:01,060
+big and complicated solution and what
+
+1002
+00:36:01,060 --> 00:36:02,350
+you're seeing in like the medical field
+
+1003
+00:36:02,350 --> 00:36:03,610
+that one of the examples I was going to
+
+1004
+00:36:03,610 --> 00:36:07,150
+give right is that like if surgery if if
+
+1005
+00:36:07,150 --> 00:36:08,710
+surgeons use a checklist to just go
+
+1006
+00:36:08,710 --> 00:36:10,000
+through everything before the surgery
+
+1007
+00:36:10,000 --> 00:36:11,830
+the surgery there's like a 10% of
+
+1008
+00:36:11,830 --> 00:36:14,110
+whatever decrease in mortality rates
+
+1009
+00:36:14,110 --> 00:36:16,000
+right and so one of the things I posited
+
+1010
+00:36:16,000 --> 00:36:17,710
+was like okay like let's say you instead
+
+1011
+00:36:17,710 --> 00:36:18,280
+invested
+
+1012
+00:36:18,280 --> 00:36:20,680
+ten million robotic arm is that going to
+
+1013
+00:36:20,680 --> 00:36:22,210
+decrease your fatality rate more than
+
+1014
+00:36:22,210 --> 00:36:23,830
+doing something simple like a checklist
+
+1015
+00:36:23,830 --> 00:36:25,570
+and I kind of wonder if that also
+
+1016
+00:36:25,570 --> 00:36:27,940
+applies here right like that's I find it
+
+1017
+00:36:27,940 --> 00:36:29,920
+the weird example from AT&T because yeah
+
+1018
+00:36:29,920 --> 00:36:31,540
+I would also say it's latency dominated
+
+1019
+00:36:31,540 --> 00:36:34,030
+right and and I don't really like you
+
+1020
+00:36:34,030 --> 00:36:35,320
+should be able to get high fidelity
+
+1021
+00:36:35,320 --> 00:36:38,050
+video over just fiber so yeah I'm also
+
+1022
+00:36:38,050 --> 00:36:39,970
+puzzled by it I I don't really
+
+1023
+00:36:39,970 --> 00:36:41,830
+understand why that was an example of 5g
+
+1024
+00:36:41,830 --> 00:36:45,670
+I just think that you know it was it was
+
+1025
+00:36:45,670 --> 00:36:46,930
+a great way to toss something out that
+
+1026
+00:36:46,930 --> 00:36:48,580
+nobody would understand and it sounds
+
+1027
+00:36:48,580 --> 00:36:50,500
+absolutely terrific and so go buy 5g now
+
+1028
+00:36:50,500 --> 00:36:52,750
+yeah yeah I'm glad I'm glad it like went
+
+1029
+00:36:52,750 --> 00:36:54,100
+through your filter and you're like nah
+
+1030
+00:36:54,100 --> 00:36:55,990
+this is cuz it sounds like it's
+
+1031
+00:36:55,990 --> 00:36:58,450
+this yeah I mean it's probably great but
+
+1032
+00:36:58,450 --> 00:37:00,400
+I don't think it's a 5g it's not 5g
+
+1033
+00:37:00,400 --> 00:37:02,200
+enabled right probably 5g is gonna be
+
+1034
+00:37:02,200 --> 00:37:04,390
+more about sending like videos and
+
+1035
+00:37:04,390 --> 00:37:06,190
+social media then and things like that
+
+1036
+00:37:06,190 --> 00:37:08,230
+well the other thing about 5t was that I
+
+1037
+00:37:08,230 --> 00:37:09,850
+doubt the surgeons gonna be sitting
+
+1038
+00:37:09,850 --> 00:37:11,110
+somewhere doing it on his cell phone
+
+1039
+00:37:11,110 --> 00:37:13,090
+using 5g he's probably gonna be in an
+
+1040
+00:37:13,090 --> 00:37:14,680
+office that's hardwired with fiber
+
+1041
+00:37:14,680 --> 00:37:16,750
+rather than on his cell phone please I
+
+1042
+00:37:16,750 --> 00:37:18,190
+don't want him I just imagined a
+
+1043
+00:37:18,190 --> 00:37:19,630
+scenario of like a surgeon sitting in a
+
+1044
+00:37:19,630 --> 00:37:21,310
+Starbucks like ah this is great 5g is
+
+1045
+00:37:21,310 --> 00:37:23,980
+best like it's like this seems like
+
+1046
+00:37:23,980 --> 00:37:25,060
+something where you should be in a room
+
+1047
+00:37:25,060 --> 00:37:27,370
+with like you know 10 10 feet of like
+
+1048
+00:37:27,370 --> 00:37:28,390
+metal to make sure you're not
+
+1049
+00:37:28,390 --> 00:37:30,040
+interrupted I I don't know I I agree
+
+1050
+00:37:30,040 --> 00:37:42,820
+yeah in here the human reactions is half
+
+1051
+00:37:42,820 --> 00:37:45,160
+a second like the feedback between your
+
+1052
+00:37:45,160 --> 00:37:48,070
+hand and your brain so from my point of
+
+1053
+00:37:48,070 --> 00:37:50,500
+view 60 millisecond is not the most
+
+1054
+00:37:50,500 --> 00:37:52,720
+important factor in that computation
+
+1055
+00:37:52,720 --> 00:37:53,770
+there we go
+
+1056
+00:37:53,770 --> 00:37:55,630
+that's an awesome example of using base
+
+1057
+00:37:55,630 --> 00:37:57,130
+rates right you're like well this is the
+
+1058
+00:37:57,130 --> 00:37:58,630
+same example as the failover right well
+
+1059
+00:37:58,630 --> 00:38:00,280
+actually this latency doesn't matter at
+
+1060
+00:38:00,280 --> 00:38:01,600
+all it's all about the human reaction
+
+1061
+00:38:01,600 --> 00:38:03,520
+time right and I'm sure there's also
+
+1062
+00:38:03,520 --> 00:38:05,140
+something to be said about like whether
+
+1063
+00:38:05,140 --> 00:38:06,550
+you're going to be able to like do
+
+1064
+00:38:06,550 --> 00:38:07,960
+people have the same actions through a
+
+1065
+00:38:07,960 --> 00:38:09,760
+screen as they would have in person I I
+
+1066
+00:38:09,760 --> 00:38:11,050
+don't know that would also be
+
+1067
+00:38:11,050 --> 00:38:14,350
+interesting terrific so 500 milliseconds
+
+1068
+00:38:14,350 --> 00:38:16,450
+versus the 60 millisecond round-trip
+
+1069
+00:38:16,450 --> 00:38:21,720
+time thank you any more questions
+
+1070
+00:38:22,200 --> 00:38:24,880
+you know I saw albeit the I'll be up
+
+1071
+00:38:24,880 --> 00:38:29,320
+here and at the booth one one question
+
+1072
+00:38:29,320 --> 00:38:32,170
+oh thank you can you go back to that
+
+1073
+00:38:32,170 --> 00:38:34,630
+earlier slide that said order of
+
+1074
+00:38:34,630 --> 00:38:39,640
+magnitudes etc etc this one yeah that's
+
+1075
+00:38:39,640 --> 00:38:43,540
+like one of the most impressive slides
+
+1076
+00:38:43,540 --> 00:38:45,850
+that I've seen in the last number of
+
+1077
+00:38:45,850 --> 00:38:48,580
+years and it's certainly something that
+
+1078
+00:38:48,580 --> 00:38:52,720
+I've been fighting over oh you know
+
+1079
+00:38:52,720 --> 00:38:56,320
+throughout most most of my career what
+
+1080
+00:38:56,320 --> 00:38:59,140
+where did you arrive at that is that
+
+1081
+00:38:59,140 --> 00:39:01,510
+something that you gradually arrived did
+
+1082
+00:39:01,510 --> 00:39:04,570
+you find it somewhere did you is this
+
+1083
+00:39:04,570 --> 00:39:07,600
+your own personal wisdom and if not I
+
+1084
+00:39:07,600 --> 00:39:10,990
+was curious how you got there or where
+
+1085
+00:39:10,990 --> 00:39:16,060
+you found that there's a secret book no
+
+1086
+00:39:16,060 --> 00:39:20,710
+I I so I just this quote is not over
+
+1087
+00:39:20,710 --> 00:39:23,470
+over from anywhere specifically and and
+
+1088
+00:39:23,470 --> 00:39:25,390
+if it it probably is from somewhere that
+
+1089
+00:39:25,390 --> 00:39:26,650
+I don't remember right it's like kind of
+
+1090
+00:39:26,650 --> 00:39:28,240
+like you read a book that you haven't
+
+1091
+00:39:28,240 --> 00:39:29,560
+read in a long time and you recognize a
+
+1092
+00:39:29,560 --> 00:39:30,820
+lot of ideas that you didn't attribute
+
+1093
+00:39:30,820 --> 00:39:34,450
+to there but no I I wrote this I think
+
+1094
+00:39:34,450 --> 00:39:36,820
+like in I've been really fascinated in
+
+1095
+00:39:36,820 --> 00:39:38,170
+the past year about sort of like
+
+1096
+00:39:38,170 --> 00:39:41,290
+scientific advancement and like reading
+
+1097
+00:39:41,290 --> 00:39:42,790
+about like the the invention of the
+
+1098
+00:39:42,790 --> 00:39:44,830
+steam engine and things like that
+
+1099
+00:39:44,830 --> 00:39:47,980
+and like how we got from like even even
+
+1100
+00:39:47,980 --> 00:39:49,090
+whaling like how do we get out of
+
+1101
+00:39:49,090 --> 00:39:50,350
+whaling to have light and things like
+
+1102
+00:39:50,350 --> 00:39:52,210
+that and I feel like one of the things
+
+1103
+00:39:52,210 --> 00:39:53,410
+that all of these inventors have in
+
+1104
+00:39:53,410 --> 00:39:55,750
+common and I'm using Elon Musk is as a
+
+1105
+00:39:55,750 --> 00:39:58,060
+modern example because most people in
+
+1106
+00:39:58,060 --> 00:39:59,320
+the room would be familiar with him is
+
+1107
+00:39:59,320 --> 00:40:01,480
+that they just tend to have such a deep
+
+1108
+00:40:01,480 --> 00:40:03,370
+understanding of the systems and I keep
+
+1109
+00:40:03,370 --> 00:40:04,900
+seeing that in my colleagues around me
+
+1110
+00:40:04,900 --> 00:40:07,360
+as well like there's there's a guy
+
+1111
+00:40:07,360 --> 00:40:08,680
+sitting in the room here and like what I
+
+1112
+00:40:08,680 --> 00:40:10,780
+learned from him is he just continues to
+
+1113
+00:40:10,780 --> 00:40:12,130
+just be in the source code of whatever
+
+1114
+00:40:12,130 --> 00:40:14,080
+system that is underneath the one that
+
+1115
+00:40:14,080 --> 00:40:15,400
+might be having a problem and he's
+
+1116
+00:40:15,400 --> 00:40:17,410
+always opening the source code and
+
+1117
+00:40:17,410 --> 00:40:19,060
+people in meetings were doing the same
+
+1118
+00:40:19,060 --> 00:40:20,920
+thing right and the people who don't
+
+1119
+00:40:20,920 --> 00:40:22,720
+tend to do that they tend to be too
+
+1120
+00:40:22,720 --> 00:40:25,420
+constrained they tend to think about the
+
+1121
+00:40:25,420 --> 00:40:27,250
+the problem and the attributes of the
+
+1122
+00:40:27,250 --> 00:40:28,930
+problem rather than the fundamental data
+
+1123
+00:40:28,930 --> 00:40:30,430
+structures in the shape of the numbers
+
+1124
+00:40:30,430 --> 00:40:32,680
+and data so I can't attribute this to
+
+1125
+00:40:32,680 --> 00:40:34,810
+one source but I think if you look at
+
+1126
+00:40:34,810 --> 00:40:36,580
+history through this lens I think it's
+
+1127
+00:40:36,580 --> 00:40:37,690
+something that a lot of those great
+
+1128
+00:40:37,690 --> 00:40:41,380
+inventors have in common so thank you so
+
+1129
+00:40:41,380 --> 00:40:43,000
+much the round of applause for our
+
+1130
+00:40:43,000 --> 00:40:44,020
+speaker please
+
+1131
+00:40:44,020 --> 00:40:48,590
+[Applause]

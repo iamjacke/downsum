@@ -1,0 +1,1063 @@
+1
+00:00:00,080 --> 00:00:01,839
+All right, so welcome to this new
+
+2
+00:00:01,839 --> 00:00:03,840
+episode of the Devlog series. The series
+
+3
+00:00:03,840 --> 00:00:05,680
+where I take you along on my journey
+
+4
+00:00:05,680 --> 00:00:07,759
+while I'm building my own startup. So, a
+
+5
+00:00:07,759 --> 00:00:09,280
+real quick introduction if this is your
+
+6
+00:00:09,280 --> 00:00:11,280
+first video of mine. I'm a 26-year-old
+
+7
+00:00:11,280 --> 00:00:13,200
+self-taught software developer currently
+
+8
+00:00:13,200 --> 00:00:14,960
+working as a cloud developer. Besides
+
+9
+00:00:14,960 --> 00:00:16,800
+that, it's my dream to publish my own
+
+10
+00:00:16,800 --> 00:00:19,359
+app. So, outside my 9 to5, I spend a lot
+
+11
+00:00:19,359 --> 00:00:21,279
+of time coding. I also wake up early,
+
+12
+00:00:21,279 --> 00:00:23,039
+stick to routines, and therefore some
+
+13
+00:00:23,039 --> 00:00:24,880
+people call me a little autistic, which
+
+14
+00:00:24,880 --> 00:00:27,119
+I deny to my grave. And also important,
+
+15
+00:00:27,119 --> 00:00:28,880
+I'm not some child prodigy who's been
+
+16
+00:00:28,880 --> 00:00:30,800
+coding since he was a little kid. I was
+
+17
+00:00:30,800 --> 00:00:32,640
+at 18 years old playing League of
+
+18
+00:00:32,640 --> 00:00:36,399
+Legends and stuck in so for the game. So
+
+19
+00:00:36,399 --> 00:00:38,079
+yeah, I'm more the type of kid who needs
+
+20
+00:00:38,079 --> 00:00:40,079
+to work his ass off to just get a seed.
+
+21
+00:00:40,079 --> 00:00:42,239
+Anyway, enough backstory. Let's talk
+
+22
+00:00:42,239 --> 00:00:44,320
+about how I got sucked into the high
+
+23
+00:00:44,320 --> 00:00:47,680
+bubble called
+
+24
+00:00:47,879 --> 00:00:50,559
+AI. If you've seen my last video, you
+
+25
+00:00:50,559 --> 00:00:52,160
+know I'm building a mobile application
+
+26
+00:00:52,160 --> 00:00:54,079
+using Flutter. And news flash, I don't
+
+27
+00:00:54,079 --> 00:00:55,760
+think Flutter is dead. And till this
+
+28
+00:00:55,760 --> 00:00:57,600
+day, I'm still very happy that I chose
+
+29
+00:00:57,600 --> 00:00:59,680
+it as my tax stack. And since that last
+
+30
+00:00:59,680 --> 00:01:02,320
+video, I've been working on, I think,
+
+31
+00:01:02,320 --> 00:01:04,840
+everything except unit
+
+32
+00:01:04,840 --> 00:01:07,680
+tests. I added loading buttons, search
+
+33
+00:01:07,680 --> 00:01:10,000
+functionality. I tried implementing the
+
+34
+00:01:10,000 --> 00:01:12,000
+result pattern in my back end, cleaned
+
+35
+00:01:12,000 --> 00:01:15,040
+up loads of code, and to be honest, the
+
+36
+00:01:15,040 --> 00:01:17,119
+app is finally getting some structure.
+
+37
+00:01:17,119 --> 00:01:19,280
+And while this structure finally felt
+
+38
+00:01:19,280 --> 00:01:21,880
+familiar, I knew it was time for some
+
+39
+00:01:21,880 --> 00:01:25,880
+unfamiliar territory.
+
+40
+00:01:26,000 --> 00:01:28,000
+And it was because it was finally time
+
+41
+00:01:28,000 --> 00:01:29,680
+to build a feature that I really wanted
+
+42
+00:01:29,680 --> 00:01:31,759
+my app to have. But I also knew just for
+
+43
+00:01:31,759 --> 00:01:34,159
+my gut that it wouldn't be easy. And
+
+44
+00:01:34,159 --> 00:01:36,000
+instead of me taking huge amounts of
+
+45
+00:01:36,000 --> 00:01:38,400
+time trying to explain my feature, I
+
+46
+00:01:38,400 --> 00:01:40,479
+just show you a familiar one you already
+
+47
+00:01:40,479 --> 00:01:42,479
+know. It's in My Fitness P. An app
+
+48
+00:01:42,479 --> 00:01:44,400
+designed to help you lose weight. An app
+
+49
+00:01:44,400 --> 00:01:46,479
+where you track your calories, macros,
+
+50
+00:01:46,479 --> 00:01:48,479
+film your foods, yada yada yada. You
+
+51
+00:01:48,479 --> 00:01:50,960
+probably know it or not because I just
+
+52
+00:01:50,960 --> 00:01:52,799
+realized most programmers don't come
+
+53
+00:01:52,799 --> 00:01:55,119
+outside and really don't give a about
+
+54
+00:01:55,119 --> 00:01:57,119
+their weight. Uh worst example I could
+
+55
+00:01:57,119 --> 00:01:59,200
+have ever chosen. I suck. I know. But
+
+56
+00:01:59,200 --> 00:02:01,520
+we're going to run with it. Sometimes
+
+57
+00:02:01,520 --> 00:02:03,200
+the food or the product you try to
+
+58
+00:02:03,200 --> 00:02:05,520
+register isn't in their database. So you
+
+59
+00:02:05,520 --> 00:02:07,759
+have to manually fill it in. Unless you
+
+60
+00:02:07,759 --> 00:02:09,679
+of course have a premium subscription.
+
+61
+00:02:09,679 --> 00:02:11,360
+Then you can just take a picture of the
+
+62
+00:02:11,360 --> 00:02:13,840
+label and boom, it scans and autofills
+
+63
+00:02:13,840 --> 00:02:15,760
+the data. I wanted a very similar
+
+64
+00:02:15,760 --> 00:02:18,560
+functionality, but I had no idea how to
+
+65
+00:02:18,560 --> 00:02:20,520
+build
+
+66
+00:02:20,520 --> 00:02:23,120
+it. And after some Googling, I found out
+
+67
+00:02:23,120 --> 00:02:25,360
+it takes two steps. First, I need to be
+
+68
+00:02:25,360 --> 00:02:27,520
+able to read text from an image. And in
+
+69
+00:02:27,520 --> 00:02:29,840
+fancy words, this is called OCR, which
+
+70
+00:02:29,840 --> 00:02:31,599
+stands for optical character
+
+71
+00:02:31,599 --> 00:02:33,599
+recognition. And in step two, I then
+
+72
+00:02:33,599 --> 00:02:35,599
+take the recognized text and need to
+
+73
+00:02:35,599 --> 00:02:37,360
+identify what's what. So, what are
+
+74
+00:02:37,360 --> 00:02:39,440
+nutrition facts and what, for example,
+
+75
+00:02:39,440 --> 00:02:41,680
+is the food's description. And OCR was
+
+76
+00:02:41,680 --> 00:02:43,680
+pretty easy. Google already has a great
+
+77
+00:02:43,680 --> 00:02:45,599
+machine learning library that already
+
+78
+00:02:45,599 --> 00:02:47,680
+has this functionality inside it. So
+
+79
+00:02:47,680 --> 00:02:49,440
+after some time messing around with the
+
+80
+00:02:49,440 --> 00:02:51,440
+library, the character recognition part
+
+81
+00:02:51,440 --> 00:02:53,760
+from a picture was done. But step two,
+
+82
+00:02:53,760 --> 00:02:56,640
+the classifying thing, not so easy and
+
+83
+00:02:56,640 --> 00:02:58,720
+has a conservative in life and
+
+84
+00:02:58,720 --> 00:03:00,720
+programming. I knew I no longer could
+
+85
+00:03:00,720 --> 00:03:03,159
+avoid every marketing manager's favorite
+
+86
+00:03:03,159 --> 00:03:08,120
+word, artificial intelligence.
+
+87
+00:03:08,879 --> 00:03:10,640
+Okay, and before we continue, we got
+
+88
+00:03:10,640 --> 00:03:13,040
+your favorite side segment book of the
+
+89
+00:03:13,040 --> 00:03:15,360
+month. And this month, I read The Lean
+
+90
+00:03:15,360 --> 00:03:18,159
+Startup by Eric Rice. It's a very small,
+
+91
+00:03:18,159 --> 00:03:20,000
+cool book with some practical tips
+
+92
+00:03:20,000 --> 00:03:21,840
+straight out of Silicon Valley with
+
+93
+00:03:21,840 --> 00:03:23,760
+smart frameworks, guides to iterate
+
+94
+00:03:23,760 --> 00:03:25,760
+fast, and a constant reminder to get
+
+95
+00:03:25,760 --> 00:03:28,879
+your MVP out as fast as possible, which
+
+96
+00:03:28,879 --> 00:03:30,480
+hit pretty hard because I've been
+
+97
+00:03:30,480 --> 00:03:32,319
+working on this thing for 6 months and
+
+98
+00:03:32,319 --> 00:03:34,799
+realized, let's just say, it's time to
+
+99
+00:03:34,799 --> 00:03:36,560
+publish. And yeah, I found the book
+
+100
+00:03:36,560 --> 00:03:38,000
+really useful, but if you're not
+
+101
+00:03:38,000 --> 00:03:39,680
+building a startup, I wouldn't recommend
+
+102
+00:03:39,680 --> 00:03:42,280
+it. But anyway, let's get back to text
+
+103
+00:03:42,280 --> 00:03:44,239
+classification. And for this, I found
+
+104
+00:03:44,239 --> 00:03:46,319
+out I had three options. First one
+
+105
+00:03:46,319 --> 00:03:48,560
+actually not being AI is making use of
+
+106
+00:03:48,560 --> 00:03:50,480
+rejecting rules, but this was just too
+
+107
+00:03:50,480 --> 00:03:52,879
+rigid and inflexible for my use case.
+
+108
+00:03:52,879 --> 00:03:54,959
+The second one was using big LLMs like
+
+109
+00:03:54,959 --> 00:03:57,280
+Chip or CL, but then I would be so
+
+110
+00:03:57,280 --> 00:03:58,799
+dependent on these big corporate
+
+111
+00:03:58,799 --> 00:04:00,640
+companies and find myself waking up in
+
+112
+00:04:00,640 --> 00:04:02,879
+Black Mirror season 7 episode 1. So
+
+113
+00:04:02,879 --> 00:04:04,879
+yeah, I really wanted to avoid that. And
+
+114
+00:04:04,879 --> 00:04:06,480
+finally, I found the third option,
+
+115
+00:04:06,480 --> 00:04:09,040
+fine-tuning a model like bird, which
+
+116
+00:04:09,040 --> 00:04:12,000
+sounds techy and cool, but how the
+
+117
+00:04:12,000 --> 00:04:13,920
+do I do that? And here's the funny part.
+
+118
+00:04:13,920 --> 00:04:16,479
+I had a concrete real world use case for
+
+119
+00:04:16,479 --> 00:04:18,799
+AI. But when I asked for some guidance
+
+120
+00:04:18,799 --> 00:04:21,680
+on Reddit, on forums, even some other
+
+121
+00:04:21,680 --> 00:04:24,320
+devs in the company I work with AI in
+
+122
+00:04:24,320 --> 00:04:26,479
+their job title, but nobody was able to
+
+123
+00:04:26,479 --> 00:04:28,639
+give me a concrete road map to follow.
+
+124
+00:04:28,639 --> 00:04:30,479
+They all said just fine-tune a model.
+
+125
+00:04:30,479 --> 00:04:32,560
+And I'll be like, "Cool, how?" and they
+
+126
+00:04:32,560 --> 00:04:34,400
+respond something like, "Yeah, just put
+
+127
+00:04:34,400 --> 00:04:36,800
+some Python library, man." I would ask,
+
+128
+00:04:36,800 --> 00:04:39,120
+"Which one?" At the end of the day, they
+
+129
+00:04:39,120 --> 00:04:41,520
+just didn't know. And they find it funny
+
+130
+00:04:41,520 --> 00:04:43,360
+because for all this AI hype that's
+
+131
+00:04:43,360 --> 00:04:45,120
+going on in the world, nobody could tell
+
+132
+00:04:45,120 --> 00:04:47,360
+me. And it's absolutely insane to me.
+
+133
+00:04:47,360 --> 00:04:49,120
+But, uh, yeah. So, I was back at the
+
+134
+00:04:49,120 --> 00:04:51,040
+square where I always seem to end up
+
+135
+00:04:51,040 --> 00:04:53,360
+locking myself in a room for a couple of
+
+136
+00:04:53,360 --> 00:04:57,880
+weeks and doing my own research.
+
+137
+00:04:58,080 --> 00:05:00,160
+Yeah, I'm sorry. Another side segment,
+
+138
+00:05:00,160 --> 00:05:02,400
+but it's a cool one because I almost
+
+139
+00:05:02,400 --> 00:05:04,800
+landed a flut developer job. I applied
+
+140
+00:05:04,800 --> 00:05:06,560
+for some vacancy with little to no
+
+141
+00:05:06,560 --> 00:05:09,440
+expectations and suddenly I was emailing
+
+142
+00:05:09,440 --> 00:05:11,440
+with the lead developer and I showed him
+
+143
+00:05:11,440 --> 00:05:13,759
+some of my hobby projects I made and he
+
+144
+00:05:13,759 --> 00:05:15,680
+actually seemed really interested and he
+
+145
+00:05:15,680 --> 00:05:17,199
+actually gave them a look. In the end,
+
+146
+00:05:17,199 --> 00:05:19,199
+they went for someone else, probably a
+
+147
+00:05:19,199 --> 00:05:21,840
+child genius with a PhD and I don't know
+
+148
+00:05:21,840 --> 00:05:23,919
+what else. But uh but hey, for someone
+
+149
+00:05:23,919 --> 00:05:25,919
+who learned Flutter 8 months ago, I
+
+150
+00:05:25,919 --> 00:05:28,400
+really felt like I was being considered.
+
+151
+00:05:28,400 --> 00:05:30,240
+So for any self-taught software
+
+152
+00:05:30,240 --> 00:05:31,919
+developer out there in the wild, I know
+
+153
+00:05:31,919 --> 00:05:35,919
+it's hard, but we got some hope.
+
+154
+00:05:36,199 --> 00:05:39,199
+Okay, so I wanted an offline AI model
+
+155
+00:05:39,199 --> 00:05:41,440
+and found out about TF light package,
+
+156
+00:05:41,440 --> 00:05:43,360
+which let you use a TensorFlow model
+
+157
+00:05:43,360 --> 00:05:45,759
+inside your Flutter app. It was perfect.
+
+158
+00:05:45,759 --> 00:05:47,840
+There was only one issue. I didn't know
+
+159
+00:05:47,840 --> 00:05:50,639
+what the hell a TensorFlow was. So yeah,
+
+160
+00:05:50,639 --> 00:05:52,479
+what did I do? I immediately bought a
+
+161
+00:05:52,479 --> 00:05:54,639
+Udemy course. And I found out that I
+
+162
+00:05:54,639 --> 00:05:56,960
+needed multiclass classification. In
+
+163
+00:05:56,960 --> 00:05:58,720
+simple terms, I wanted my model to be
+
+164
+00:05:58,720 --> 00:06:01,520
+able to sort of categorize the text. So
+
+165
+00:06:01,520 --> 00:06:03,280
+being able to distinguish the amount of
+
+166
+00:06:03,280 --> 00:06:05,039
+carbs, the food's title, and the
+
+167
+00:06:05,039 --> 00:06:06,800
+description of the food. And in the
+
+168
+00:06:06,800 --> 00:06:08,639
+course, I immediately found out that
+
+169
+00:06:08,639 --> 00:06:10,400
+deep learning is a lot about Python
+
+170
+00:06:10,400 --> 00:06:13,440
+libraries, a lot of math, and basically
+
+171
+00:06:13,440 --> 00:06:15,600
+a lot a lot of math. But first, I
+
+172
+00:06:15,600 --> 00:06:17,280
+learned how to use Google Collab, which
+
+173
+00:06:17,280 --> 00:06:19,039
+is a free cloud-based environment where
+
+174
+00:06:19,039 --> 00:06:20,800
+you can train your own machine learning
+
+175
+00:06:20,800 --> 00:06:23,039
+models. I explored Python libraries like
+
+176
+00:06:23,039 --> 00:06:25,440
+Numpy, Pandas, and other libraries to
+
+177
+00:06:25,440 --> 00:06:27,360
+transform data sets, which you can get
+
+178
+00:06:27,360 --> 00:06:29,440
+for free on this awesome Keggo website.
+
+179
+00:06:29,440 --> 00:06:31,199
+And no, I'm not sponsored. It's just
+
+180
+00:06:31,199 --> 00:06:32,960
+free stuff. And using these libraries,
+
+181
+00:06:32,960 --> 00:06:34,479
+you can split your data set into
+
+182
+00:06:34,479 --> 00:06:36,400
+training and testing sets. Then I also
+
+183
+00:06:36,400 --> 00:06:38,560
+learned how to tokenize text. In simple
+
+184
+00:06:38,560 --> 00:06:40,880
+terms, it means that my AI is actually
+
+185
+00:06:40,880 --> 00:06:42,960
+able to understand it. And it was at
+
+186
+00:06:42,960 --> 00:06:44,400
+this point I realized that bird is
+
+187
+00:06:44,400 --> 00:06:46,160
+probably awesome. But my model just
+
+188
+00:06:46,160 --> 00:06:48,080
+needed to be able to do this one task
+
+189
+00:06:48,080 --> 00:06:50,000
+and training it for just that would be
+
+190
+00:06:50,000 --> 00:06:52,000
+enough. So I put the fine-tuning bird
+
+191
+00:06:52,000 --> 00:06:53,680
+path in the dumpster and started
+
+192
+00:06:53,680 --> 00:06:55,759
+creating my own AI baby which I named
+
+193
+00:06:55,759 --> 00:06:58,479
+Antonio Emilio the mil hunter 69. So
+
+194
+00:06:58,479 --> 00:07:00,319
+with Garis I was able to start building
+
+195
+00:07:00,319 --> 00:07:02,080
+my own neural network that involves
+
+196
+00:07:02,080 --> 00:07:04,080
+choosing key components like activation
+
+197
+00:07:04,080 --> 00:07:05,759
+function, loss function and an
+
+198
+00:07:05,759 --> 00:07:07,680
+optimizer. In simple terms that's like
+
+199
+00:07:07,680 --> 00:07:10,000
+all the math I mentioned earlier. And I
+
+200
+00:07:10,000 --> 00:07:11,919
+would really recommend that you just
+
+201
+00:07:11,919 --> 00:07:14,080
+search this online for your own specific
+
+202
+00:07:14,080 --> 00:07:15,919
+case. So are you doing binary
+
+203
+00:07:15,919 --> 00:07:18,240
+classification? Then use these set of
+
+204
+00:07:18,240 --> 00:07:20,080
+functions. Or if you're like me and you
+
+205
+00:07:20,080 --> 00:07:22,639
+use multiclass classification, use these
+
+206
+00:07:22,639 --> 00:07:24,720
+functions. And all this information is
+
+207
+00:07:24,720 --> 00:07:26,880
+really available online or simply ask
+
+208
+00:07:26,880 --> 00:07:29,039
+GBT. And to be honest, I also really
+
+209
+00:07:29,039 --> 00:07:30,960
+want to dive deeper into the math and
+
+210
+00:07:30,960 --> 00:07:33,199
+find out why this all really works. But
+
+211
+00:07:33,199 --> 00:07:35,360
+right now, as mentioned earlier, my main
+
+212
+00:07:35,360 --> 00:07:37,360
+and solely focus should be on getting
+
+213
+00:07:37,360 --> 00:07:39,520
+the MVP out into the world. So, we'll
+
+214
+00:07:39,520 --> 00:07:41,280
+save this side quest for later. So,
+
+215
+00:07:41,280 --> 00:07:42,880
+after building the model layers, you
+
+216
+00:07:42,880 --> 00:07:44,800
+train it over several epochs, which is
+
+217
+00:07:44,800 --> 00:07:47,280
+just a fancy term for training cycles.
+
+218
+00:07:47,280 --> 00:07:49,039
+And after a few tweaks, I honestly
+
+219
+00:07:49,039 --> 00:07:51,199
+couldn't believe my own eyes. Antonio
+
+220
+00:07:51,199 --> 00:07:54,400
+Emilio de Mil 69 was actually performing
+
+221
+00:07:54,400 --> 00:07:56,080
+really well on the test data and
+
+222
+00:07:56,080 --> 00:07:58,240
+predicting with a super high accuracy.
+
+223
+00:07:58,240 --> 00:08:00,400
+And I was just so happy and a proud dad
+
+224
+00:08:00,400 --> 00:08:02,400
+because I was finally making some
+
+225
+00:08:02,400 --> 00:08:04,720
+progress for my new features. It's
+
+226
+00:08:04,720 --> 00:08:07,360
+actually working.
+
+227
+00:08:07,360 --> 00:08:09,560
+What the
+
+228
+00:08:09,560 --> 00:08:12,960
+look? It took a very long time to sort
+
+229
+00:08:12,960 --> 00:08:15,199
+of wrap my head around what I was doing
+
+230
+00:08:15,199 --> 00:08:17,199
+and it was a bit of a struggle, but I
+
+231
+00:08:17,199 --> 00:08:20,080
+managed to get out until I hit a wall
+
+232
+00:08:20,080 --> 00:08:22,879
+because I had now made Antonio the mail
+
+233
+00:08:22,879 --> 00:08:25,039
+to 69. But I still needed to get it
+
+234
+00:08:25,039 --> 00:08:26,879
+inside my Flutter app. And remember the
+
+235
+00:08:26,879 --> 00:08:28,720
+TF light package from earlier that does
+
+236
+00:08:28,720 --> 00:08:30,560
+this? It doesn't support all
+
+237
+00:08:30,560 --> 00:08:33,039
+TensorFlow's capabilities. Imagine that
+
+238
+00:08:33,039 --> 00:08:35,680
+TensorFlow is like a Ferrari and TF Lite
+
+239
+00:08:35,680 --> 00:08:37,599
+only accepts Toyotas, something like
+
+240
+00:08:37,599 --> 00:08:40,479
+that with no LSTM layers or a
+
+241
+00:08:40,479 --> 00:08:42,560
+birectional layer. So I had to spend
+
+242
+00:08:42,560 --> 00:08:44,240
+another couple of days redoing things
+
+243
+00:08:44,240 --> 00:08:46,320
+and finding out what TensorFlow features
+
+244
+00:08:46,320 --> 00:08:48,320
+I needed to dump, which sadly meant I
+
+245
+00:08:48,320 --> 00:08:50,000
+had to drop some performance of my
+
+246
+00:08:50,000 --> 00:08:52,320
+model. But eventually I was able to
+
+247
+00:08:52,320 --> 00:08:54,800
+export my model, load it into Flutter,
+
+248
+00:08:54,800 --> 00:08:56,480
+and I don't want to blow my own horn,
+
+249
+00:08:56,480 --> 00:08:59,120
+but my model, it gets the job done. It
+
+250
+00:08:59,120 --> 00:09:00,640
+makes some minor mistakes here and
+
+251
+00:09:00,640 --> 00:09:02,800
+there, but it's freaking solid. So,
+
+252
+00:09:02,800 --> 00:09:05,200
+after I think a side quest for like a
+
+253
+00:09:05,200 --> 00:09:07,279
+month plus, I now finally have an
+
+254
+00:09:07,279 --> 00:09:10,000
+offline AI model that actually works.
+
+255
+00:09:10,000 --> 00:09:12,080
+This was Death Vlog one. I'll be back
+
+256
+00:09:12,080 --> 00:09:15,040
+with Deflog 2 and I hope I could give
+
+257
+00:09:15,040 --> 00:09:17,040
+you a glimpse in what I've been through
+
+258
+00:09:17,040 --> 00:09:19,040
+these last couple of weeks and keep you
+
+259
+00:09:19,040 --> 00:09:20,720
+up to date on my progress and
+
+260
+00:09:20,720 --> 00:09:22,560
+everything. When the time is ready, I
+
+261
+00:09:22,560 --> 00:09:24,800
+will show my app, show what it does, and
+
+262
+00:09:24,800 --> 00:09:26,959
+all that stuff. But uh yeah, if you're
+
+263
+00:09:26,959 --> 00:09:28,959
+still watching, as always, I really
+
+264
+00:09:28,959 --> 00:09:31,200
+appreciate it. Thanks for watching, and
+
+265
+00:09:31,200 --> 00:09:33,920
+as always, I see you all in the next
+
+266
+00:09:33,920 --> 00:09:39,720
+video. 3 2 1 Here we go.

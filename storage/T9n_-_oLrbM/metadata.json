@@ -1,10 +1,13 @@
 {
   "videoId": "T9n_-_oLrbM",
   "title": "Indexing in PostgreSQL vs MySQL",
-  "files": [],
-  "added_at": "2025-06-08T12:42:14.325901Z",
+  "files": [
+    "subtitle.txt",
+    "subtitle.srt"
+  ],
+  "added_at": "2025-06-22T13:56:37.094274Z",
   "author": "Hussein Nasser",
-  "author_url": "",
+  "author_url": "https://www.youtube.com/@hnasr",
   "url": "https://www.youtube.com/watch?v=T9n_-_oLrbM",
   "thumbnail": "https://i.ytimg.com/vi/T9n_-_oLrbM/hqdefault.jpg"
 }

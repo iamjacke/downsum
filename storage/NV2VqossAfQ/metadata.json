@@ -1,10 +1,13 @@
 {
   "videoId": "NV2VqossAfQ",
   "title": "Блеск и нищета Hibernate",
-  "files": [],
-  "added_at": "2025-06-08T12:42:14.356575Z",
+  "files": [
+    "subtitle.txt",
+    "subtitle.srt"
+  ],
+  "added_at": "2025-06-22T13:56:44.901679Z",
   "author": "JPoint, Joker и JUG ru — Java-конференции",
-  "author_url": "",
+  "author_url": "https://www.youtube.com/@JUGru",
   "url": "https://www.youtube.com/watch?v=NV2VqossAfQ",
   "thumbnail": "https://i.ytimg.com/vi/NV2VqossAfQ/hqdefault.jpg"
 }

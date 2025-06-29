@@ -1,10 +1,13 @@
 {
   "videoId": "5TIDnT9LTFc",
   "title": "It's time to fix semantic versioning",
-  "files": [],
-  "added_at": "2025-06-08T12:42:14.335712Z",
+  "files": [
+    "subtitle.txt",
+    "subtitle.srt"
+  ],
+  "added_at": "2025-06-24T07:50:46.517813+03:00",
   "author": "Theo - t3․gg",
-  "author_url": "",
+  "author_url": "https://www.youtube.com/channel/UCbRP3c757lWg9M-U7TyEkXA",
   "url": "https://www.youtube.com/watch?v=5TIDnT9LTFc",
-  "thumbnail": "https://i.ytimg.com/vi/5TIDnT9LTFc/hqdefault.jpg"
+  "thumbnail": "https://i.ytimg.com/vi/5TIDnT9LTFc/default.jpg"
 }

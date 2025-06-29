@@ -42,6 +42,17 @@ type Pool struct {
 	handlers   map[string]HandlerFunc // Обработчики задач по типу
 	handlersMu sync.RWMutex           // Мьютекс для доступа к обработчикам
 	stop       chan struct{}          // Канал для остановки пула
+
+	queue   []*Task    // Очередь задач для мониторинга
+	queueMu sync.Mutex // Мьютекс для очереди
+}
+
+// TaskInfo описывает задачу для мониторинга
+type TaskInfo struct {
+	ID       string `json:"id"`
+	Type     string `json:"type"`
+	Retries  int    `json:"retries"`
+	Priority int    `json:"priority"`
 }
 
 // NewPool создает новый пул воркеров
@@ -84,6 +95,7 @@ func (p *Pool) SubmitTask(task *Task) error {
 	select {
 	case p.tasks <- task:
 		metrics.QueueSize.Inc()
+		p.AddToQueue(task)
 		return nil
 	case <-p.stop:
 		return ErrPoolStopped
@@ -159,6 +171,8 @@ func (p *Pool) worker(id int) {
 			metrics.TaskDuration.WithLabelValues(task.Type, status).Observe(duration)
 			metrics.TaskCounter.WithLabelValues(task.Type, status).Inc()
 
+			p.RemoveFromQueue(task.ID)
+
 		case <-p.stop:
 			return
 		}
@@ -192,6 +206,41 @@ func (p *Pool) processTask(task *Task) error {
 	}
 
 	return fmt.Errorf("task failed after %d retries: %w", task.Retries, err)
+}
+
+// AddToQueue добавляет задачу в мониторинговую очередь
+func (p *Pool) AddToQueue(task *Task) {
+	p.queueMu.Lock()
+	defer p.queueMu.Unlock()
+	p.queue = append(p.queue, task)
+}
+
+// RemoveFromQueue удаляет задачу из мониторинговой очереди по ID
+func (p *Pool) RemoveFromQueue(taskID string) {
+	p.queueMu.Lock()
+	defer p.queueMu.Unlock()
+	for i, t := range p.queue {
+		if t.ID == taskID {
+			p.queue = append(p.queue[:i], p.queue[i+1:]...)
+			break
+		}
+	}
+}
+
+// GetQueueSnapshot возвращает срез TaskInfo для мониторинга
+func (p *Pool) GetQueueSnapshot() []TaskInfo {
+	p.queueMu.Lock()
+	defer p.queueMu.Unlock()
+	res := make([]TaskInfo, 0, len(p.queue))
+	for _, t := range p.queue {
+		res = append(res, TaskInfo{
+			ID:       t.ID,
+			Type:     t.Type,
+			Retries:  t.Retries,
+			Priority: int(t.Priority),
+		})
+	}
+	return res
 }
 
 // Errors

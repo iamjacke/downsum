@@ -1,10 +1,13 @@
 {
   "videoId": "AI-5dHnnyiA",
   "title": "Kent C. Dodds - The stack of the Future - React Miami 2022",
-  "files": [],
-  "added_at": "2025-06-08T12:42:14.340229Z",
+  "files": [
+    "subtitle.txt",
+    "subtitle.srt"
+  ],
+  "added_at": "2025-06-24T07:50:49.858947+03:00",
   "author": "JSWORLD Conference",
-  "author_url": "",
+  "author_url": "https://www.youtube.com/channel/UC1nBp6ouBB1o5P8YvPznPOw",
   "url": "https://www.youtube.com/watch?v=AI-5dHnnyiA",
-  "thumbnail": "https://i.ytimg.com/vi/AI-5dHnnyiA/hqdefault.jpg"
+  "thumbnail": "https://i.ytimg.com/vi/AI-5dHnnyiA/default.jpg"
 }

@@ -7,15 +7,30 @@ package db
 
 import (
 	"context"
+	"time"
 )
 
 const getSubtitle = `-- name: GetSubtitle :one
 SELECT id, video_id, title, added_at, author, author_url, url, thumbnail, user_id, created_at, updated_at FROM subtitles WHERE video_id = ?
 `
 
-func (q *Queries) GetSubtitle(ctx context.Context, videoID string) (Subtitle, error) {
+type GetSubtitleRow struct {
+	ID        int64     `json:"id"`
+	VideoID   string    `json:"video_id"`
+	Title     string    `json:"title"`
+	AddedAt   string    `json:"added_at"`
+	Author    string    `json:"author"`
+	AuthorUrl string    `json:"author_url"`
+	Url       string    `json:"url"`
+	Thumbnail string    `json:"thumbnail"`
+	UserID    int64     `json:"user_id"`
+	CreatedAt time.Time `json:"created_at"`
+	UpdatedAt time.Time `json:"updated_at"`
+}
+
+func (q *Queries) GetSubtitle(ctx context.Context, videoID string) (GetSubtitleRow, error) {
 	row := q.queryRow(ctx, q.getSubtitleStmt, getSubtitle, videoID)
-	var i Subtitle
+	var i GetSubtitleRow
 	err := row.Scan(
 		&i.ID,
 		&i.VideoID,
@@ -75,15 +90,29 @@ const listSubtitles = `-- name: ListSubtitles :many
 SELECT id, video_id, title, added_at, author, author_url, url, thumbnail, user_id, created_at, updated_at FROM subtitles ORDER BY added_at DESC
 `
 
-func (q *Queries) ListSubtitles(ctx context.Context) ([]Subtitle, error) {
+type ListSubtitlesRow struct {
+	ID        int64     `json:"id"`
+	VideoID   string    `json:"video_id"`
+	Title     string    `json:"title"`
+	AddedAt   string    `json:"added_at"`
+	Author    string    `json:"author"`
+	AuthorUrl string    `json:"author_url"`
+	Url       string    `json:"url"`
+	Thumbnail string    `json:"thumbnail"`
+	UserID    int64     `json:"user_id"`
+	CreatedAt time.Time `json:"created_at"`
+	UpdatedAt time.Time `json:"updated_at"`
+}
+
+func (q *Queries) ListSubtitles(ctx context.Context) ([]ListSubtitlesRow, error) {
 	rows, err := q.query(ctx, q.listSubtitlesStmt, listSubtitles)
 	if err != nil {
 		return nil, err
 	}
 	defer rows.Close()
-	items := []Subtitle{}
+	items := []ListSubtitlesRow{}
 	for rows.Next() {
-		var i Subtitle
+		var i ListSubtitlesRow
 		if err := rows.Scan(
 			&i.ID,
 			&i.VideoID,

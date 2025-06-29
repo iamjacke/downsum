@@ -1,10 +1,13 @@
 {
   "videoId": "1b8ZRrLMrl4",
   "title": "Why ‘Making It’ Feels Impossible In The U.S. Now",
-  "files": [],
-  "added_at": "2025-06-08T12:42:14.357714Z",
+  "files": [
+    "subtitle.txt",
+    "subtitle.srt"
+  ],
+  "added_at": "2025-06-24T07:50:35.426092+03:00",
   "author": "CNBC",
-  "author_url": "",
+  "author_url": "https://www.youtube.com/channel/UCvJJ_dzjViJCoLf5uKUTwoA",
   "url": "https://www.youtube.com/watch?v=1b8ZRrLMrl4",
-  "thumbnail": "https://i.ytimg.com/vi/1b8ZRrLMrl4/hqdefault.jpg"
+  "thumbnail": "https://i.ytimg.com/vi/1b8ZRrLMrl4/default.jpg"
 }
