@@ -1,0 +1,1206 @@
+foreign
+we have another session coming up now
+and uh I'm Anton uh here today I have
+Pasha with me uh which is my colleague
+and we decided to have this stream
+together about very
+beneficial topic about server-side
+development with kotlin and we were
+asking people what do they want to hear
+and apparently spring is still very
+popular so Pasha said that he has a lot
+of experience and tips and tricks to
+share so why not to run this session
+about spring
+so without further Ado Pasha uh yeah
+let's check what you have today yeah
+let's check uh actually we can see
+several interesting comments like it
+would be fun to have a quark plus kotlin
+commercial projects I think it will be
+fun I think it won't be useful
+okay it can be useful of course nothing
+I have nothing against quarkus I just
+want to say that spring is by far the
+most popular backhand development
+framework for jvm for maybe for the
+languages it will be different things
+but uh and the second place is I believe
+Java ee am I correct
+well to be honest uh quarkus actually
+supports Java ee with microprofile and
+and we did have a session about Marcus
+and kotlin probably already like almost
+two years ago with Justin Lee who is the
+author of the integration
+uh
+uh maybe the comment was about uh the
+fact that the person wants to use
+quarkus with kotlin on a commercial
+project
+well yeah probably Sebastian you can
+clarify actually agree yeah and
+Sebastian writes that In Spring by far
+has the most reflection Magic
+oh we can argue we can argue about that
+actually but it's probably not the topic
+of this webinar today yeah and we should
+invite Sebastian to reveal what happened
+with the reflection in spring with
+spring aot so yeah I mean spring is very
+magical but I'm not sure I I believe
+that quercus is even more magical
+because lots of this magic regarding
+native flying of the applications right
+VM and so on they don't actually work
+for spring right now right right out of
+the box
+film shame yeah I mean of course they do
+they do uh quarkus does support yeah yes
+but not correct no not spring
+so I would say they do with spring
+spring aot if you use spring aot it will
+be a growvium native image compatible
+that's true oh nice but talking about
+magic computers are magical so
+magic is everywhere let's let's talk
+about magic uh in Spring today yeah and
+actually we'll spring a talk and about a
+magic and spring and not only magic in
+Spring but also magic and kotlin the
+stock is aimed at people who are more or
+less familiar with both kotlin and
+spring it's uh for it it will be most
+beneficial for them but it will it won't
+be too difficult to understand I mean
+I'm not going to dive in some crazy
+complications of huge Enterprise
+applications the thing is magic reveals
+itself on the very basic examples and
+we'll talk about it a bit later and uh
+now allow me to jump to introducing
+myself I'm Parsha I work as developer
+advocate for Quadrant at gel brains I'm
+like 10 or 12 years in jvm I actually
+don't remember I always put some random
+number here and most part most part of
+my time I've been developing with Java
+and kotlin and of course Spring England
+for me spring is the Kinko full
+Frameworks uh even though other
+Frameworks are very good too
+uh you can follow me if you want on
+Twitter on uh Mastodon anywhere else but
+yeah today I'm going to talk about
+things I learned during my last I don't
+know five or six years of development in
+Cotton spring uh we will we are going to
+speak very about very simple example
+like non-service with what one entity
+responsible for one domain entity just
+the main entity of person or user uh of
+course the service will include MVC some
+validation for this and we see jpa and
+jdbc
+and of course we will talk about tests
+just a bit it's it's a very deep topic
+and probably it deserves its own
+separate talk but I won't cover it today
+when I start this any kind of spring
+application I always start with the
+start.spring.io and I always select the
+latest versions of everything glitches
+Gradle rate latest spring Boot and of
+course Scotland
+um I will use this generic package for
+the sake of this example and I believe
+you should do the same because it gives
+us a very good start and as I said we
+will have this I don't know small set of
+dependencies including test containers
+and postgresql and when you will go
+through this presentation PJ for online
+you can click on full config link and
+have the same project generated for you
+for speaking about the generated project
+we have actually we have generated only
+two files uh build Gradle Kites and
+spring quartet start
+application.kc and build Gradle is very
+long it's like
+160 lines and I won't dive into them but
+I actually want to start from the main
+class
+main class is simplistic it's 11 lengths
+of code and it gives us their very basic
+writing runnable and running spring
+application it has spring boot
+application on class probably if you're
+familiar with spring boot you already
+know how it works it just says that okay
+this class is responsible for handling
+the for having the whole application and
+also it has this line function made with
+a run application with generic type of
+spring quote and start application and
+also we bypass all our arcs from command
+line to the main function
+what is this run application it's an
+inline function
+is the first function uh specifically
+built in spring for kotlin just to have
+a better way to call to start our
+application inside it's called
+springcuplication.tran a nice thing we
+don't have to pass this spring something
+complication dot class or in ja in
+kotlin and would be calling colon class
+dot Java instead it just runs our
+application by type then just short and
+concise laconic syntax
+it it's actually amazing how terse is
+this line if you try counting how many
+uh features of the language you have in
+this one simple function
+uh I mean
+VAR arcs spread operator what else do we
+have there probably something else I
+don't remember
+uh we also have that t should be
+non-nullable type or if I see you
+derived from any me right here means
+that you we can't put here nullable type
+but it's not that important but yes it's
+like
+small magic for kotlin I wouldn't dive
+into all complications I believe that
+you know something about kotlin if you
+are here probably you know both in line
+and re-fight if you don't please comment
+and I will explain it deeply if if
+needed I can return back to it at any
+moment
+but yeah okay starting application is
+not enough I mean it's good of course
+but again we want to have some very
+simple service that will work with some
+entity so let's start implementing it
+and of course I always start from MVC
+and validation I know there are some
+people who start from defining the
+domain they work from with database and
+so on but I'm kind of top to bottom
+person
+so I just create controller and again if
+you're familiar if you are not familiar
+with spring then I will explain if
+you're familiar you already understand
+all the chord written here first of all
+it's rest control controller it's a
+magical notation that says that
+it will be a rest and point uh uh mapped
+to the slash person and of course we
+have some methods if some function in
+our case it will be post uh it will be
+called by post verb
+and we have this empty function body the
+calls that is called create person uh
+with a person as its argument person
+should be valid and person should be
+request by you uh request by the body
+means that we should provide the person
+inside the body of our request and valid
+means that we should validate not only
+this person
+but also all its Fields like if they
+have something to validate we should
+validate them
+that simple
+and I have defined a person like this
+it's just a simple data class no any
+annotations no nothing just name and age
+name with string ages in we have a small
+fight with Anton if H should be double
+Orient and we eventually decided that e
+in this a little bit simpler but it can
+actually be anything for the sake of the
+circle for the sake of this example so
+now let's try to make our post request
+to this endpoint we and first of all
+just empty post request
+uh we'll post localhost ath slash person
+with content type application Json
+sorry
+it was too fast
+and we get our
+400 bed request answer with all this
+status 400 error but requests path and
+so on
+think is
+we don't have any validation we don't
+have the validation that it should it
+should be not nullable we don't have not
+now annotation right
+how does it work it's very simple inside
+our generation build Gradle kts we have
+this small block
+tasks with type kotlin compiled and it
+means that when we compile kotlin we
+should do something and this something
+is we should add this argument xjsr 305
+equals strict
+what is jsr 305 it's annotation for
+software defect detection kinda older
+jsr
+which says that we want to have some
+annotations to be supported on the
+language level and all validators should
+support them for example uh it should be
+non-null annotations and uh
+internationization annotations such as
+nonetheless or NLS strings
+and for kotlin it means that since we
+have no nullable types and they're
+explicitly defined as not malleable it
+should be equal to having this known
+annotation or check for normal notation
+and that's a very cool thing we don't
+have to write this addition orientation
+magic because jsr 305 is supported by
+Spring and is at the same time supported
+by kotlin
+okay
+positive we got our 400 error now let's
+try to post a non-now person but all the
+fields of this person should be now
+will be now and of course we will get
+our 400 bit request because because what
+because
+there's some property name is missing
+and of course again it's the same jsr
+305 and valid annotation together valid
+checks everything inside our data class
+while jsr 305 says that name cannot be
+noun and the last experiment you should
+perform with whole predictable result
+right we should pass
+uh name let's say partial and H now
+and what is oops where result is 200th
+I mean it says that everything is fine
+let's just
+recheck our data class real quick oops I
+didn't fix H here so okay we have person
+and here H is double it could be as well
+is be end it's not nullable
+so our jsr 305 should check it right
+first of all
+yeah look
+in gvm primitive types have default
+values
+so in our data class this age has
+default value of zero there are of
+course other primitive types double Lins
+floats characters shorts bytes and
+booleans uh all of them but booleans
+have the value
+Zero by default and booleans has have
+the value Falls by default
+and it
+ish
+because we should have to feel we have
+to fix classes this way
+we should put we should Mark our age as
+explicitly nullable thing
+and also now we have to put annotation
+on the field on the field on the gvm
+field that it should be not now why does
+why do we have field here because
+otherwise it will be annotation on the
+argument Constructor and it won't be
+validated by Spring it's not how
+hibernate validation works it checks
+annotations on fields or on getters
+and it's not too beautiful
+but
+probably it should it will do its work
+now let's try to post our uh entity with
+MTH again
+and we get our expected 400 bit requests
+which is
+kind of what we want also we have the
+same error on the back on the back end
+filter or an object person uh on field H
+rejects it while you're null hooray
+so quick summary of this small section
+is first of all uh we it's better to add
+xjsr 305 equals strict it will make the
+validation easier or if other parts of
+your application rely on this uh kind of
+annotations
+it will make them work better it will
+make your code clearer more clear and
+more laconic actually and also we should
+remember that 4G jvm primitive types we
+have to put this field not now and
+explicitly mark them nullable
+so before we will move to the next part
+and don't do we have any questions about
+this part
+uh there was a question about validation
+and extension methods
+what was the question
+did validation have some problems when
+using it
+as kotlin extension functions
+um I'm not sure I'm not sure I'm not
+sure yeah uh look uh validation is a
+very broad term and maybe I have to
+specify it more explicitly that I'm
+talking about this jsr 303 I believe
+303 right
+um
+okay there is a jsr for validation and
+I'm talking about this jsr with
+validation of course you can validate
+your own times with your own ways but
+spring supports this jsr validations and
+the the most popular framework for
+validation is hibernate valid validator
+and I'm actually talking speaking about
+it
+uh I also see the question it's weird
+that not now and double
+uh could you please clarify the question
+I think it's that it's just kind of
+surprising that you have double it's an
+object and people are surprised that it
+converts to primitive yeah it's I
+believe it's a matter of optimization
+it's a very interesting question because
+in Java we have this distinction between
+between primitive double and box double
+lowerkey is double and uh uppercase
+double in kotlin uh we are trying to
+optimize things and when we know that
+double is not nullable there is no real
+reason
+to make it box double so we just we just
+coded this primitive but some in
+sometimes in very rare cases like this
+validation we have to work it around I
+would say that probably we need some
+annotation in kotlin but it's up to the
+up to language designers like I wanna
+jvm boxed object or something like that
+oh yeah
+yeah it's it's a little strange
+at first but then you probably have to
+learn how it works yeah
+it's it's I I think I think it's the
+kind of this uh interoperability story
+between Java because we have spring it's
+a Java framework essentially and then we
+have kotlin and there are some places
+where we have this boundary between
+kotlin code and and Java framework and
+this is one of them right
+oh there is an awesome question from
+researcher manovsky do you need the same
+annotation if you wrap age in an online
+value class it's a very good question
+because actually spring wood does not
+support inline value classes yet maybe
+they will be supported in future but now
+it's a bit not relevant to discuss it
+because we won't know that the the
+future details of implementation
+however my thinking my way of thinking
+about it is inline classes should be as
+cheap as possible and they probably
+should disappear in compile time
+so I would say that probably we won't we
+will need this annotation too but I am
+not sure how it will work in future
+should we move forward now
+yep I believe that okay
+so we have this MVC it's definitely not
+enough because we should somehow store
+our persons and retrieve our persons
+right and it's a way usually gpms GPA
+comes handy
+and also folks who are aware of
+of data classes and of kotlin tend to
+write things this way they declare some
+entity class
+entity is a basic primitive of GPA
+they declared this class data class
+they put some values in it because like
+age and name are immutable it's my way
+of thinking at least they are immutable
+in the moment
+probably I will update them later but
+not currently I'm fine with value
+and of course there is no noar
+Constructor because I don't need a trade
+well because I I always should provide
+name H and ID which is malleable so I
+don't need to provide it database will
+generate it for me
+but here are some issues
+first of all data classes have this
+methods copy equals hash code
+and confinetics and I set copy two times
+and opposite nobody points that's it
+yeah and we actually don't need them
+inside GPA and we are not sure if we
+will work or in if they will work
+correctly inside GP GPA definitely won't
+use this component text classes
+code we are not sure how they are
+defined is it okay for JPI or not it's a
+good question and copy okay GPA doesn't
+know anything about copy we know but it
+won't help in any way
+so first thing I do I remove this class
+data data
+um words and make it just a class person
+and this way I remove all these methods
+GPA isn't aware of
+but it's not enough because we have this
+value name uh immutable name and age
+and jpa won't be able to write to value
+and actually GPA doesn't have any real
+magic inside it just calls Setter by
+name okay it Finds Its sector by
+reflection
+but here it won't find this Setter so
+for GPA to work correctly in this aspect
+I have to to change the vowel to VAR
+from value to variable
+but one issue Still Remains there is no
+no our Constructor and it's required by
+the GPA specification
+because again they just call reflexive
+init method
+how to make this work is it is actually
+a good question and here we need a bit
+of magic we need a kotlin plug-in GPA of
+the same version of our
+as our kotlin the actual version is also
+1.8.10 but okay
+it is already included in the generated
+build file because spring developers
+know everything about kotlin plugin jpa
+and how to make it better it's cool that
+we don't have to think about it but if I
+would write application
+the application from scratch I had to
+discover it so hopefully if you didn't
+know about this plugin you already found
+something new in the stock
+what what this plugin does it does two
+things
+first of all it puts annotations on the
+field you could mention the that you
+could notice that we have this idea
+annotation on the Constructor argument
+it's not how it supports the work it
+should be on the field
+second of all it adds the default
+Constructor in byte code in some
+bytecode magic and actually this default
+Constructor now our Constructor doesn't
+do anything at all in kotlin it won't be
+possible
+but in Java and in jvm it is because
+Java and jvm allow default values for
+name and age and this is how our current
+result look like looks like
+in reality all the annotations all the
+proper examinations will lie on fields
+and
+after call of default Constructor which
+we can't call from from the kotlin but
+but can call from with a reflection will
+make age and a name now as well as IG
+but is it enough
+not quite at the very least we have to
+redefine equals and hash code
+for example like this we should add this
+I don't know block after the class
+installation and put a hash code inside
+it
+and probably the best way to define hash
+code is just to return a constant just
+zero or something and equals is kinda
+complement
+complicated maybe even over complicated
+topic I didn't find the link but we had
+a webinar about how how should you
+correctly Implement hatchcode and equals
+dive deeply into this topic it's really
+really complicated
+uh do we have uh before we will go to
+the jdpc part do we have anything new
+you mean in any any questions
+we do have mentions of lombok of course
+yeah we there was a question I think
+it's relevant uh about kotlin with r2dbc
+if it has a different implementations of
+entities
+I didn't research it do my own sharing a
+bit
+yeah well basically with r2dbc because
+it's uh it's not really really uh um an
+orm object relationship I see it's like
+with jdbc
+it's a protocol and therefore you design
+your entities yourself and then you just
+use the protocol to
+yeah uh otherwise I don't think there
+are any like big questions right now we
+can we can refer this webinar one more
+time because like we have it on our
+channel uh so if you haven't subscribed
+to our Channel please do in order not to
+miss any new uh updates and webinars
+that are coming but otherwise the the
+playlist we have for the server side
+development with kotlin includes all the
+sessions we run through the years it's
+now I think the third year we are
+running it and uh there you will find
+this specific webinar about jpa with
+kotlin and there are a lot of tips and
+tricks you know included in that one
+hour session you will learn a lot of
+that
+Okay cool so now we have the next topic
+is kinda closer to the question about
+rgbc because the next topic is jdbc
+again I am talking about very simple
+application we don't really need rgbc
+r2dbc here but let's imagine that we
+need for some reason performance a GDP
+secure query
+uh like even simple like this select
+asterisks from users where IG equals
+something
+how would we do it with Java it with
+gdpc and gdbc template it would look
+like this we have this function or
+method probably find by ID we pass our
+idea there inside we call gdpc
+template.query Select address from users
+where ID equals something then we create
+some mysterious user roll mapper we'll
+die definitely a little bit deeper and
+we pass our ID as an argument
+because yeah we need to Define what our
+arguments are
+user role mapper is in turn a class that
+implements a row mapper that returns
+person
+that actually has it's like five lines
+uh it should relate method map row that
+accepts two arguments result set and int
+e actually it's not e it's actually a
+row number but we won't use it here so
+we give it some a nonsensical name just
+to not think about it then the Logics is
+very simple we go we get ID we get name
+and we get double uh we we get H with
+their respective types and then we
+return and you constructed person with
+just obtained
+values ID name and age and after that
+our thing is probably working
+the problem here is there are too many
+potential row mappers because we want to
+have different outcomes from different
+queries
+and it's an issue
+to avoid it we might want to inline
+these members and code will look we'll
+start starts looking like this
+and again it's Java code it's nothing
+nothing to kotlin nothing about kotlin
+here
+uh the security and then this lamp there
+is defined and then the body of the
+Lambda and then on the last line we have
+this parameter imagine that we have more
+complex query with um I don't know five
+parameters it will be
+almost not readable much harder to read
+because we have this Lambda bit in
+between
+query and parameters
+and also
+if we have too many mappers it won't
+look nice
+why does it why is the Design This Way
+why does it work this way
+let's look at the signature of query
+method it accepts three arguments first
+of them is a scale which is our query
+second of them is row mapper
+and this third is varark arguments
+arguments of any type
+because in Java variable arguments can
+be only the last argument we can't put
+it in the middle button currently
+this query will look like this we have
+jdbc template.query and then we have all
+the parameters enumerated like user ID
+or whatever parameters we need and only
+then we have our
+um our construction logic inside a
+separate Lambda this code is much easier
+to read and also you can notice that we
+have renamed this unneeded row number
+parameter to just underscore it's a
+special notation from kotlin it's how
+you will name your unused parameters
+how does it work in thingies in Java in
+kotlin we have extension function
+which overloads kinda overloads
+already existing functions its function
+query it accepts sql's first parameter
+then it accepts arguments as a second
+parameter which is very nice because we
+actually want to have our parameters
+right after our SQL query and not after
+the Lambda and then in accepts Lambda
+which allows us to have this nice syntax
+that we have closing parenthesis
+and then we have our Lambda and if you
+want we can even put it on a separate
+line and still it will be a valid code
+some people find it more readable and
+who am I to argue with them
+there are lots of
+extensions in Spring
+um spring beans spring context spring
+gdpc spring r2dbc spring the flux uh web
+MVC and many others even for spring
+transactions we have something
+and this is all I wanted to say about
+gdpc and path extension functions in
+Spring do we have some questions about
+gdpc
+uh there is a good comment I think about
+the deprecation of query method in gdbc
+template and it really is deprecated so
+in favor of the database client
+wait what I checked this code like two
+weeks ago yeah I'm not really sure
+but I I checked quickly in in Google if
+there are any mentions of that it seems
+there are but I have to check the code
+to actually confirm okay okay look I
+have I have this link uh let me put post
+it into the chat
+um
+it's a link to the current uh 6.0.4
+documentation of spring and gdbc
+template is not marked as duplicated at
+least for uh for now okay well anyways I
+think the the Highlight here is not that
+we are using the query method for jdbc
+template the Highlight here is that we
+can use kotlin features to actually
+enable this kind of extension with
+better usability for Content developers
+in a Java framework
+yeah it's an awesome thing it's it's an
+awesome thing we are not bound to have
+varark arguments as last argument and it
+makes the code better and easier to read
+and easier and therefore either to
+maintain I believe for a moment imagine
+that you are not using spring but you
+are using jdbc directly you can actually
+create your extension methods functions
+whatever around the pure jdbc API and
+have it you know
+uh beautifully arranged in your
+application without the need to for for
+the for the verbose you know calls
+arguments you can arrange it for
+yourself uh so that it looks idiomatic
+as if it's caught in API not a Java API
+yeah absolutely I believe it's what I'm
+talking
+one of his last frame micro Frameworks
+to create applications who have
+applications there were some
+um some extensions for gdpc specifically
+to make it more readable and just easier
+to use
+okay let's move further I believe the
+next interesting question and I believe
+it's the most
+Innovative part of spring and cotton
+integration is actually a configuration
+because all previous things were about
+readability but this is a configuration
+usually we need to provide some custom
+bins inside our application
+and in Spring we have spatial
+uh kotlin Bin definition DSL to Define
+beans which reads like this we have some
+value and beans and we have this beans
+Lambda and inside it we just create
+Beans by calling method bin and
+providing our actual bin implementation
+in In the comparison this is how it
+would look in usual in usual code
+configuration if you would use
+annotations to configurate uh to
+configure all bins
+we would have this bill annotation
+and then we will have this method called
+in mapper or and then we will have this
+return Jackson object mapper which is
+just a modified version of Jackson's
+object mapper that supports data classes
+basically
+and then we should have this function
+kotlin mapper that should return object
+mapper that can be used inside GIF
+inside other bins it's like full full
+lines instead of one for extremely
+simplistic code
+now let's look at how it can be used
+further
+let's say we have some our own bin Json
+logger that accept accepts object mapper
+that we created on the previous step
+and it has some function log that can do
+that calls object mapper rate value a
+string if it's data class otherwise it's
+it brings just to string it's a very
+basic implementation oversimplified of
+course you will need something different
+but highlight is
+but highlight is different look how do
+we create how how do we declare this bin
+we have this just a method reference
+to the Constructor of Json logger
+spring itself itself understands
+what which arguments which bins does
+this bin require as Constructor
+arguments and provide them as you know
+spring builds the whole graph of
+dependencies and after that starts the
+building starts building the whole graph
+from the leaves to the root this is what
+happens here
+and also yeah and it would be a little
+bit more complicated if you would if we
+would use a typical programming
+configuration because it's very simple
+to read it justifies that we need a bill
+of Json logger that's all we don't even
+need to call this uh
+The Constructor itself
+and also we can put any arbitrary Logics
+in here let's look at this small snippet
+of code we have been called random good
+thing
+uh which is
+being lazy initialized depending on
+random
+and inside if again it calls random if
+it's true then a random good thing will
+be Norway otherwise it will be well
+again it's oversimplified example but
+doing it with Java configuration and
+annotation configuration would be much
+more tricky because we don't actually
+have this ability to
+to Define lazy initial initialization of
+one beam when it's not
+defined statically
+okay now when we have it
+uh let's run our verify let's switch on
+let's return to our very first file with
+run application sample application
+um I hope you remember but that we have
+this value beans defined somewhere with
+beans inside
+make application aware of these beans
+we should add Lambda to this run
+application code and add call
+excuse me as initializers bins
+to these applications
+then spring will understand that this
+beans are a little part of application
+and add them all to the application
+context and our application should
+probably
+should probably work as expected
+and let's run it
+yeah in my case application was started
+in under two seconds which is kind of
+fine hooray or not
+Let's test it let's just just to check
+that everything works fine
+for that I will Define a new component
+competences as you can know just generic
+annotation from Spring
+little is defining our own beans now I
+have uh class my bin
+that is dependent on our previously
+created jinson logger and it looks just
+test it's just think that that's all
+they say everything everything
+every time it repeats the same operation
+just looks test
+and now I want to
+write test now for that I Define spring
+put test application orientation on it I
+create a field in it afterward
+privately they need to wire my been my
+bin uh afterwards you are probably
+familiar with it's an annotation from
+Spring that allows us to inject the bin
+late in your fire is kind of way to
+promise to kotlin that we will
+initialize this bin later it will be
+initialized at the time of call and then
+we have this very simple test called
+tested that I saw that asserts that when
+we call our test function it Returns the
+line test
+and
+what happened sorry
+yeah it blows up it blows up with a
+messenger no qualifying Bean of type
+Json logger but it worked in runtime
+right
+well
+that's because our tests Do Not Call
+Main if you think about it really hard
+it's it becomes very obvious we don't
+call Main inside outer so how should the
+worker work it around
+and we have this beans think we should
+define a class
+we can call it whatever we want for
+example Bean centralizer the important
+thing it should uh extend application
+context initializer of generic
+application context
+and inside it we should a variety a
+function initialize
+that we'll call
+bills.initialize our context and this
+also in our application Properties or
+application yaml you should say that we
+have this additional context initializer
+classes in our case it's been been
+centralized
+and you should remove our Lambda from
+run application
+and this way adding this small glue
+that's been centralizer declaration and
+application yaml we will make the
+application work not only work with our
+newly defined beans but also work with
+tests which is very important usually
+and before we will move to the next part
+do we have anything
+anything uh I don't see any unanswered
+questions okay there were a few uh
+questions before your when you started
+explaining the topic and and then you
+actually answered it yourself with the
+important slides
+my comment on this is that why why why
+such a beautiful feature as the uh the
+initializers function inside the Lambda
+becomes void
+uh if you want to you can Implement
+tests right and and then you have to do
+this ugly work around uh kind of
+diminishes everything all the beauty you
+had
+I would say rather it's not void I would
+say it's just
+not done enough inside the spring
+framework there should be some magic
+inside this beans function that declares
+the bin definition that will register
+itself inside spring
+and this way will allow us to avoid all
+this all this glue code that I don't I
+don't actually like to
+uh folks from the spring itself says say
+that
+it will probably will be fixed uh during
+development of spring full
+but as far as I am aware springfu is not
+under active development
+it's not it's rather experimental as far
+as I know and when they Implement a
+feature there they just merge it back to
+the Upstream version of spring and it
+happened with a few features like this
+beans DSL was first defined in Spring
+full and now we have it in the kind of
+main framework but it's not really
+complete
+yeah I would say that we need okay we
+need some
+easier way to declare these beans maybe
+one one configuration property in
+application yamu would be fine why do I
+need a
+specializer class is not completely
+transparent to me but you know what is
+the the most disappointing here for me
+is it's not written anywhere I had to
+find it some myself somewhere on stacker
+overflow it's not documented there is
+some link to the stock secular flow
+question from the documentation but how
+many links are going to follow during
+reading the documentation I prefer to
+follow zero actually I prefer to not
+follow ing
+there is a good comment by Lucas that
+why like uh it doesn't see a reason why
+to use the bins definition GSL when you
+can use the beautiful annotations and I
+think it's rather a philosophical
+question but I think there is an answer
+for this right because like if you are
+using annotations they are spread across
+the application
+it's not the only thing it's important
+but it's not the only thing annotations
+are actually quite limited when you when
+you're when you want to put some
+arbitrary logic in your business
+definition do you can you use uh can you
+declare annotations with loop I believe
+no
+uh I and you can easily do you can just
+create the pins
+with the in the foreign Loop in we've
+been definition GSL you can do
+everything you can I don't know a lot a
+lot some class from your database and uh
+do accordingly to this class and it will
+still work it won't work for uh
+beautiful notations so I I would say
+that it's not that one is better than
+the other it's just the different two
+different things
+uh and you can combine them by the way
+so oh of course you can combine them and
+actually if you would use annotations
+you would benefit
+because you don't need this glue code
+and it's a good thing I would say
+because spring is all about magic and
+this glue code removes the magic from us
+it makes us to do all the filthy things
+with our hands we just know what we want
+to do talking about reflection right
+uh talking about reflection what talking
+about reflection yeah if you have if you
+have annotations then you are going into
+the reflections lab yeah actually we
+have Reflections here too because we
+have this method references and so on
+it's kind of reflection magic too
+it's more obviously
+it's a compile time reflection is still
+reflection and it will cost you
+something not that expensive as the
+reason call annotations on all methods
+of the call applications but it will
+cost you something but I I like it and
+also I believe that it's a bit faster
+and
+as groovy configuration DSL was a bit
+faster I also believe that kotlin
+configurations yourself is a bit faster
+too
+I believe that the answer is given
+yep so now let's jump to
+The Last Stand also interesting part of
+our application because no applications
+exist without security we have this MBC
+endpoint we should defend it from Evil
+attackers some somehow and you know you
+already can see that I'm going to talk
+about gsls because we have this bins
+again and we will Define our bin our our
+Spring Security also inside the beam how
+we will do it
+we will have this HTTP which is a
+reference to http security this
+reference to http Securities is a very
+interesting thing it actually goes to
+the context and grabs HTTP security mctc
+security from it and creates some
+creates an instance and allows us to
+configure it and then we can work with
+this instance
+thanks to invoke method on HTTP as is it
+was your usual kotlin GSL so we can
+Define all the nice things for example
+we can disable csrf
+in one line
+and it won't be your usual Builder GSL I
+actually hate default HTTP security
+configuration because it involves lots
+of dots and calls and so on and it's not
+very readable it doesn't have any
+hierarchy
+and here it is very obvious we have this
+CSL block inside CSR block you can
+either disable it or do something more
+interesting we can enable HTTP basic
+authentication like this
+and again it's very readable we just
+understand what's going on here then we
+say that we have security mature like
+where should we have our security and we
+should we will have it on our
+application in this case
+and then we have after X requests block
+which is kind of the most important part
+of the whole htcp security staff because
+inside this block we will Define the
+actual rules that on slash auth slash
+double asterisk we allow only
+authenticated people and or on any other
+request we permit all people
+and it's very reasonable and concise in
+usual Spring Security it would be a huge
+wall of text
+and only I don't know specifically
+teached people
+specifically thought people could
+understand it here it's very simple
+and it goes as simple as this the only
+thing we have to do after configuration
+you should say
+http.build and then at this moment the
+whole bin is configured it knows that it
+returns HTTP security
+and at the same at this moment we have
+the security configured and what I like
+about it is is a it's actually that one
+DSL inside another GSL but it doesn't
+look LM
+it looks absolutely familiar we have
+this builds yourselves with curly braces
+one inside another and we have this
+security right inside our bin definition
+and again this hierarchical structure is
+csrf disabled or authorized requests on
+different different addresses
+what did I learn
+first I always generate projects with
+stars.spring.io to not think about Minor
+complications I could I could face
+secondary five generics might make an
+API actually better like in this run
+application stuff
+validation is better and easier with
+kotlin but you have to remember about
+platform Primitives
+data classes should not be used for jpa
+because they have uh invalid in terms of
+GPA implementations of equals and hash
+code and also GPA is not accustomed to
+work with values instead of variables
+jdbc and jdbc template and future things
+I believe GDP uh what is what was the
+database connection will benefit from
+the code calling the same way because
+you will put parameters right after your
+query
+build definition GSL is awesome here for
+me I like it it's very beautiful and it
+is specifically awesome with security
+at this place I want to thank you if you
+have any questions is the best time to
+ask them otherwise here are lots of
+content lots of ways to contact me uh
+doing his date I laughed answered
+questions helping people and so on
+well it's it seems to be motivated a lot
+of people to try kotlin DSL or at least
+learn about it uh the fact is cotton GSL
+is not a feature like please keep in
+mind it's a notion uh or a term but it's
+not a kotlin feature that you can go and
+find in documentation we do mention it
+in one place in the typesafe builders
+page which is actually not a feature as
+well like it consists of multiple
+features like trading land this top
+level functions default parameters uh
+Lambda with the receiver that's the
+ultimate thing to understand about
+kotlin dsls so if you learn about those
+features you can actually make your own
+dsls around your apis uh add your
+extensions to your favorite framework
+whatever
+yeah actually well it's kind of feature
+it's I would disagree with Anton it's
+feature but it's feature of language
+design the language is designed in this
+specific way for you to be able to build
+this uh what is yourself domain specific
+languages and here we have an example
+it's just an example of how we can
+compose this domain specific languages
+specific uh domain specific language for
+bin definition and domain specific
+language for security and folks in
+Spring car it was I believe it was very
+smart move that they allowed it and they
+invented it for their framework empty
+you can do it for your application too
+please do it's rather Advanced topic
+requires some learn and some experiment
+experimenting but I love it very much
+that's true thank you Pasha I think it
+was a very nice session and some people
+mentioned that some of uh some of the
+individual parts were worth coming to
+this session alone uh so I think a lot
+of people actually you know learn
+something from this uh from this talk uh
+we had some questions about the slides
+and the code I think we will just add
+the uh link to the description of this
+video right yeah actually you can see
+the link you can you can see the link to
+the slides right now on your screens jbg
+ksw
+right so probably you can use it
+and maybe if you have a GitHub
+repository we can link it as well right
+sure you can find it in my um in my
+GitHub but I will post the link to the
+GitHub repository right now in the on
+the YouTube and on the twitch boss
+nice okay then uh then I think we can
+wrap it up we have another session
+coming this week like in two days on
+Thursday we have a a very interesting uh
+session about Arrow ktk tour and
+structured concurrency uh so don't miss
+it if you haven't subscribed to the
+YouTube channel you should and uh well
+have a nice Scotland everybody

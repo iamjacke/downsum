@@ -1,0 +1,2343 @@
+1
+00:00:00,719 --> 00:00:04,480
+Um is an opinionated mix of Hyperland
+
+2
+00:00:04,480 --> 00:00:08,240
+and Arch Linux. I've set it up after
+
+3
+00:00:08,240 --> 00:00:11,840
+using omacoup for about a year which was
+
+4
+00:00:11,840 --> 00:00:14,799
+an opinionated setup of Ubuntu and
+
+5
+00:00:14,799 --> 00:00:18,480
+Gnome. But what I found in Hyperland is
+
+6
+00:00:18,480 --> 00:00:22,880
+quite remarkable. It is an unbelievably
+
+7
+00:00:22,880 --> 00:00:25,279
+smooth experience to use a computer.
+
+8
+00:00:25,279 --> 00:00:27,519
+I've heard about tiling window managers
+
+9
+00:00:27,519 --> 00:00:29,439
+in the past. I'd even tried a couple of
+
+10
+00:00:29,439 --> 00:00:32,640
+them, but really until trying Hyperland,
+
+11
+00:00:32,640 --> 00:00:34,640
+I didn't realize that it would click for
+
+12
+00:00:34,640 --> 00:00:38,079
+me in the way it has. Hyperland is not
+
+13
+00:00:38,079 --> 00:00:40,320
+just gorgeous in all of its animations
+
+14
+00:00:40,320 --> 00:00:43,280
+and its setup. It is also a complete
+
+15
+00:00:43,280 --> 00:00:45,760
+delight to use. The one thing about
+
+16
+00:00:45,760 --> 00:00:48,480
+Hyperland though is it comes as a
+
+17
+00:00:48,480 --> 00:00:50,800
+million different pieces and config
+
+18
+00:00:50,800 --> 00:00:53,840
+files that you have to carefully figure
+
+19
+00:00:53,840 --> 00:00:55,600
+out how to work together and how to set
+
+20
+00:00:55,600 --> 00:00:58,239
+it all up. And that's what I've spent an
+
+21
+00:00:58,239 --> 00:01:01,039
+ungodly amount of time actually doing.
+
+22
+00:01:01,039 --> 00:01:03,680
+So now that I have finished my own setup
+
+23
+00:01:03,680 --> 00:01:06,159
+that I use on a daily basis at this
+
+24
+00:01:06,159 --> 00:01:08,320
+point to do everything that I do on
+
+25
+00:01:08,320 --> 00:01:11,119
+development and whatnot, I thought I'd
+
+26
+00:01:11,119 --> 00:01:13,680
+share it just like I did with Amakoup.
+
+27
+00:01:13,680 --> 00:01:19,200
+So Omachi is that compilation of my
+
+28
+00:01:19,200 --> 00:01:22,159
+aesthetics, my preferences, and my
+
+29
+00:01:22,159 --> 00:01:24,799
+default applications as I run my
+
+30
+00:01:24,799 --> 00:01:28,080
+computer on either a framework laptop or
+
+31
+00:01:28,080 --> 00:01:31,600
+a desktop. Bottomatch is also not for
+
+32
+00:01:31,600 --> 00:01:35,600
+everyone. Hyperland and Arch is a little
+
+33
+00:01:35,600 --> 00:01:38,079
+bit more um I don't even know if I want
+
+34
+00:01:38,079 --> 00:01:40,640
+to say advanced, but it can certainly be
+
+35
+00:01:40,640 --> 00:01:43,119
+slightly more nerdy. There's a lot of
+
+36
+00:01:43,119 --> 00:01:45,759
+configuration and setup that happens in
+
+37
+00:01:45,759 --> 00:01:48,960
+config files spread out over the system
+
+38
+00:01:48,960 --> 00:01:51,360
+where you might be used to just having a
+
+39
+00:01:51,360 --> 00:01:54,000
+guey to set things up. So if you're new
+
+40
+00:01:54,000 --> 00:01:56,399
+to Linux, I would recommend that you
+
+41
+00:01:56,399 --> 00:01:58,960
+check out. It's still a wonderful
+
+42
+00:01:58,960 --> 00:02:00,880
+distribution. I've used it for over a
+
+43
+00:02:00,880 --> 00:02:03,439
+year. It is really great. It's easy to
+
+44
+00:02:03,439 --> 00:02:05,680
+get going with. But if you are ready for
+
+45
+00:02:05,680 --> 00:02:08,239
+a little more, if you're curious about
+
+46
+00:02:08,239 --> 00:02:11,039
+tiling window managers, Umachi is a
+
+47
+00:02:11,039 --> 00:02:12,959
+great way to experience all that
+
+48
+00:02:12,959 --> 00:02:15,520
+Hyperland and Arch has to offer. Let's
+
+49
+00:02:15,520 --> 00:02:18,400
+get going. So, let's dive into Umachi.
+
+50
+00:02:18,400 --> 00:02:20,080
+And by diving into Umachi, it's really
+
+51
+00:02:20,080 --> 00:02:22,000
+diving into Hyperland because Hyperland
+
+52
+00:02:22,000 --> 00:02:25,520
+is the heart of Omachi here. And it's an
+
+53
+00:02:25,520 --> 00:02:28,560
+amazing tiling window manager. And as
+
+54
+00:02:28,560 --> 00:02:31,200
+you can see here, um there are no icons,
+
+55
+00:02:31,200 --> 00:02:32,480
+there's no dock, there's nothing to
+
+56
+00:02:32,480 --> 00:02:34,879
+click on. you drive everything through
+
+57
+00:02:34,879 --> 00:02:36,239
+the keyboard. So the first thing we can
+
+58
+00:02:36,239 --> 00:02:39,200
+do is hit superb. That starts a new
+
+59
+00:02:39,200 --> 00:02:42,000
+browser. And then I can hit super enter
+
+60
+00:02:42,000 --> 00:02:44,239
+and I get a new terminal right next to
+
+61
+00:02:44,239 --> 00:02:47,680
+it. And that's really how you start
+
+62
+00:02:47,680 --> 00:02:49,040
+applications. We can start one more
+
+63
+00:02:49,040 --> 00:02:51,920
+here. If I hit app or super t, I'm going
+
+64
+00:02:51,920 --> 00:02:55,680
+to start um btop down below. If I hit
+
+65
+00:02:55,680 --> 00:02:59,280
+super W, I close it again. If I hit a
+
+66
+00:02:59,280 --> 00:03:02,560
+super shift arrow, I can swap the
+
+67
+00:03:02,560 --> 00:03:05,760
+positions of these. And if I hit
+
+68
+00:03:05,760 --> 00:03:10,640
+uh super J, I um change it from
+
+69
+00:03:10,640 --> 00:03:13,280
+horizontal to vertical uh alignment.
+
+70
+00:03:13,280 --> 00:03:16,080
+Here, if I bring this top back, you can
+
+71
+00:03:16,080 --> 00:03:19,280
+also see that I can pop windows from one
+
+72
+00:03:19,280 --> 00:03:20,959
+workspace, we're in workspace number one
+
+73
+00:03:20,959 --> 00:03:23,120
+here, to another workspace, and it'll
+
+74
+00:03:23,120 --> 00:03:25,519
+retile that workspace. So, if I hit
+
+75
+00:03:25,519 --> 00:03:28,720
+super shift 2, boom, it jumped over in
+
+76
+00:03:28,720 --> 00:03:30,560
+workspace two where I already had
+
+77
+00:03:30,560 --> 00:03:32,480
+another terminal. And I can jump right
+
+78
+00:03:32,480 --> 00:03:36,000
+back. Super shift uh one. And I'll go
+
+79
+00:03:36,000 --> 00:03:39,440
+back to workspace number one.
+
+80
+00:03:39,440 --> 00:03:41,280
+I'll close this back down again. I can
+
+81
+00:03:41,280 --> 00:03:42,879
+close this one. And as you can see,
+
+82
+00:03:42,879 --> 00:03:45,360
+you're not resizing anything. The
+
+83
+00:03:45,360 --> 00:03:47,920
+windows will just automatically fill the
+
+84
+00:03:47,920 --> 00:03:49,840
+screen as they see fit. But you don't
+
+85
+00:03:49,840 --> 00:03:51,040
+actually have to do it like that. Let's
+
+86
+00:03:51,040 --> 00:03:53,920
+imagine you just have one uh browser for
+
+87
+00:03:53,920 --> 00:03:55,599
+example on a single workspace and you
+
+88
+00:03:55,599 --> 00:03:57,599
+don't want it that wide. You can hit
+
+89
+00:03:57,599 --> 00:04:02,000
+super P and then you get to resize it by
+
+90
+00:04:02,000 --> 00:04:04,720
+holding down super and the right arrow
+
+91
+00:04:04,720 --> 00:04:07,280
+button. And look how nice that is. It is
+
+92
+00:04:07,280 --> 00:04:08,959
+just centering it. So if I'm reading
+
+93
+00:04:08,959 --> 00:04:11,760
+something and I have this alone on my uh
+
+94
+00:04:11,760 --> 00:04:14,080
+workspace, I can just narrow down like
+
+95
+00:04:14,080 --> 00:04:16,959
+that. If I hit super P again, it'll go
+
+96
+00:04:16,959 --> 00:04:20,000
+back to the tiling mode. And here I am
+
+97
+00:04:20,000 --> 00:04:22,880
+with uh with everything. Now those are
+
+98
+00:04:22,880 --> 00:04:24,720
+just some of the applications. There are
+
+99
+00:04:24,720 --> 00:04:27,360
+a bunch bound by default. And some of
+
+100
+00:04:27,360 --> 00:04:29,280
+the ones I really like is the fact that
+
+101
+00:04:29,280 --> 00:04:31,840
+you can bind web apps with the same
+
+102
+00:04:31,840 --> 00:04:34,479
+level of fidelity and feel as you would
+
+103
+00:04:34,479 --> 00:04:36,560
+bind any other application. For example,
+
+104
+00:04:36,560 --> 00:04:41,360
+on super a I have chatbt. So, I can just
+
+105
+00:04:41,360 --> 00:04:44,960
+pop it up and ask, uh, what is Omachi?
+
+106
+00:04:44,960 --> 00:04:47,520
+And while it's figuring that out, um, I
+
+107
+00:04:47,520 --> 00:04:50,560
+can hop up here and do some other work,
+
+108
+00:04:50,560 --> 00:04:53,199
+do whatever. I can start my filing
+
+109
+00:04:53,199 --> 00:04:56,400
+manager, for example, that's Nautilus,
+
+110
+00:04:56,400 --> 00:04:59,759
+um, and see all my files here. You can
+
+111
+00:04:59,759 --> 00:05:02,160
+actually also hold down super and then
+
+112
+00:05:02,160 --> 00:05:05,680
+left arrow button and drag the um, the
+
+113
+00:05:05,680 --> 00:05:07,120
+window around if you want to scale it
+
+114
+00:05:07,120 --> 00:05:09,280
+differently here. Um, and again, we can
+
+115
+00:05:09,280 --> 00:05:13,520
+use that super J to get a different uh
+
+116
+00:05:13,520 --> 00:05:17,680
+layout of it. If, for example, I want um
+
+117
+00:05:17,680 --> 00:05:20,560
+this in the middle, I'll hold down super
+
+118
+00:05:20,560 --> 00:05:22,720
+and the right arrow and I can readjust
+
+119
+00:05:22,720 --> 00:05:27,120
+everything down here. Um, pretty cool.
+
+120
+00:05:27,120 --> 00:05:29,759
+Now, what's funny about Omachi is that
+
+121
+00:05:29,759 --> 00:05:31,120
+it's built on top of Arch, which
+
+122
+00:05:31,120 --> 00:05:33,280
+basically ships with nothing in the box.
+
+123
+00:05:33,280 --> 00:05:35,360
+And I have jammed everything into the
+
+124
+00:05:35,360 --> 00:05:38,160
+box, everything that I need on a regular
+
+125
+00:05:38,160 --> 00:05:40,400
+basis to do my work. So, let's shut this
+
+126
+00:05:40,400 --> 00:05:42,400
+one down. And then, for example, I have
+
+127
+00:05:42,400 --> 00:05:45,520
+Super M. I have my music here from
+
+128
+00:05:45,520 --> 00:05:52,240
+Spotify. Um, I have u Neovim on Super N.
+
+129
+00:05:52,240 --> 00:05:57,199
+I have uh my signal on Super G. I have
+
+130
+00:05:57,199 --> 00:05:59,840
+even X on
+
+131
+00:05:59,840 --> 00:06:02,479
+Super X. But let's close all this up
+
+132
+00:06:02,479 --> 00:06:04,880
+again. and see another neat feature of
+
+133
+00:06:04,880 --> 00:06:06,800
+omachi that I've built in. So if you
+
+134
+00:06:06,800 --> 00:06:11,120
+hold down u super control shift space,
+
+135
+00:06:11,120 --> 00:06:13,360
+boom, you're gonna pop to a different
+
+136
+00:06:13,360 --> 00:06:17,360
+theme is cappuccin. Um jump to another
+
+137
+00:06:17,360 --> 00:06:19,120
+theme ever forest. Let's actually have a
+
+138
+00:06:19,120 --> 00:06:23,280
+look at um this while we do it because
+
+139
+00:06:23,280 --> 00:06:25,520
+you see that the terminal which is
+
+140
+00:06:25,520 --> 00:06:29,360
+elacrity will change its view and layout
+
+141
+00:06:29,360 --> 00:06:31,840
+along with the themes as we jump through
+
+142
+00:06:31,840 --> 00:06:34,639
+these themes. There are uh six of them
+
+143
+00:06:34,639 --> 00:06:37,520
+in all uh none of them are light themed
+
+144
+00:06:37,520 --> 00:06:39,840
+right now. They're all dark themed, but
+
+145
+00:06:39,840 --> 00:06:43,280
+they extend their theming across uh a
+
+146
+00:06:43,280 --> 00:06:44,960
+bunch of different applications. The
+
+147
+00:06:44,960 --> 00:06:47,280
+default editor that I use here is
+
+148
+00:06:47,280 --> 00:06:50,319
+Neovim, which I think is an awesome
+
+149
+00:06:50,319 --> 00:06:52,000
+editor. You can of course install
+
+150
+00:06:52,000 --> 00:06:54,080
+whatever you like. But if we hop in and
+
+151
+00:06:54,080 --> 00:06:56,400
+have a look at the config here, I have
+
+152
+00:06:56,400 --> 00:06:59,440
+neoim and just n and then dot to jump
+
+153
+00:06:59,440 --> 00:07:01,840
+into the um current directory, we can
+
+154
+00:07:01,840 --> 00:07:04,960
+see here is the config for hyperland
+
+155
+00:07:04,960 --> 00:07:06,800
+that's set up. These are some of the
+
+156
+00:07:06,800 --> 00:07:09,199
+extra bindings for especially web apps
+
+157
+00:07:09,199 --> 00:07:10,479
+that I've set up. You can just change
+
+158
+00:07:10,479 --> 00:07:14,319
+these to something else. I run Dropbox.
+
+159
+00:07:14,319 --> 00:07:18,400
+um on this setup as well. And here are
+
+160
+00:07:18,400 --> 00:07:19,680
+all the defaults. You can have a look at
+
+161
+00:07:19,680 --> 00:07:20,800
+these defaults and you can of course
+
+162
+00:07:20,800 --> 00:07:22,319
+override them with whatever you like and
+
+163
+00:07:22,319 --> 00:07:23,360
+you can see what the default
+
+164
+00:07:23,360 --> 00:07:25,280
+applications are set to. But now that I
+
+165
+00:07:25,280 --> 00:07:26,880
+mentioned Dropbox, let's have a quick
+
+166
+00:07:26,880 --> 00:07:29,440
+look at the menu bar up here. So this
+
+167
+00:07:29,440 --> 00:07:31,520
+bar up here is run by something called
+
+168
+00:07:31,520 --> 00:07:35,199
+way bar. It has the uh workspaces. It
+
+169
+00:07:35,199 --> 00:07:37,520
+has the time of day and you can actually
+
+170
+00:07:37,520 --> 00:07:39,680
+click on that to see the date. Click
+
+171
+00:07:39,680 --> 00:07:41,599
+back to go back on time. And then over
+
+172
+00:07:41,599 --> 00:07:43,840
+here it has all those control services
+
+173
+00:07:43,840 --> 00:07:46,080
+that are running. I have my Dropbox just
+
+174
+00:07:46,080 --> 00:07:47,280
+giving me an update if anything is
+
+175
+00:07:47,280 --> 00:07:51,199
+updating. I have my uh Bluetooth. I have
+
+176
+00:07:51,199 --> 00:07:53,520
+my Ethernet that shows uh upload and
+
+177
+00:07:53,520 --> 00:07:56,000
+download speeds. And then I have uh my
+
+178
+00:07:56,000 --> 00:07:57,440
+volume, which by the way, if you hover
+
+179
+00:07:57,440 --> 00:07:59,120
+over that and you use the scroll wheel
+
+180
+00:07:59,120 --> 00:08:01,280
+on your uh on your mouse, you can turn
+
+181
+00:08:01,280 --> 00:08:03,360
+it up and down. And if you right click
+
+182
+00:08:03,360 --> 00:08:04,960
+on it, you can mute it. Right click
+
+183
+00:08:04,960 --> 00:08:07,759
+again to unmute it. And then we have um
+
+184
+00:08:07,759 --> 00:08:11,199
+the CPU usage which actually if you just
+
+185
+00:08:11,199 --> 00:08:13,120
+click on that it'll load Btop as we were
+
+186
+00:08:13,120 --> 00:08:15,039
+just running before. And then finally
+
+187
+00:08:15,039 --> 00:08:16,960
+here I also have the performance
+
+188
+00:08:16,960 --> 00:08:19,440
+profile. You can click on that to cycle
+
+189
+00:08:19,440 --> 00:08:20,800
+between the different profiles. This is
+
+190
+00:08:20,800 --> 00:08:22,160
+a desktop it doesn't really matter so
+
+191
+00:08:22,160 --> 00:08:26,160
+much but on a laptop it's quite nice.
+
+192
+00:08:26,160 --> 00:08:28,960
+So let's h of all this. Now I've shown
+
+193
+00:08:28,960 --> 00:08:30,720
+you a bunch of ways to start these
+
+194
+00:08:30,720 --> 00:08:32,320
+different applications just using the
+
+195
+00:08:32,320 --> 00:08:34,800
+keyboard. You can of course also start
+
+196
+00:08:34,800 --> 00:08:37,279
+things through the launcher. Hold down
+
+197
+00:08:37,279 --> 00:08:39,440
+super and then press space and you will
+
+198
+00:08:39,440 --> 00:08:42,640
+see this nicely themed launcher that'll
+
+199
+00:08:42,640 --> 00:08:44,800
+show all the applications that are
+
+200
+00:08:44,800 --> 00:08:46,880
+installed on the system by default that
+
+201
+00:08:46,880 --> 00:08:48,160
+I've installed. As you can see here, if
+
+202
+00:08:48,160 --> 00:08:50,959
+we actually go from the top um we have
+
+203
+00:08:50,959 --> 00:08:55,279
+the about page just showing fast fetch
+
+204
+00:08:55,279 --> 00:08:57,120
+on what this kind of machine is. This is
+
+205
+00:08:57,120 --> 00:08:59,760
+on my Intel box. But if we hop back
+
+206
+00:08:59,760 --> 00:09:01,600
+here, I have one password set up. It's a
+
+207
+00:09:01,600 --> 00:09:03,680
+wonderful password manager and with the
+
+208
+00:09:03,680 --> 00:09:06,320
+latest version that basically is still
+
+209
+00:09:06,320 --> 00:09:08,720
+in beta but I've baked into it. It works
+
+210
+00:09:08,720 --> 00:09:11,360
+finally properly with Whan all the copy
+
+211
+00:09:11,360 --> 00:09:14,000
+and pasting. Uh none of those issues.
+
+212
+00:09:14,000 --> 00:09:15,120
+There were actually a bunch of those
+
+213
+00:09:15,120 --> 00:09:18,959
+issues. I needed Chrome uh 138 to come
+
+214
+00:09:18,959 --> 00:09:20,320
+out because there was some issues there
+
+215
+00:09:20,320 --> 00:09:22,080
+too. Things are a little bit bleeding
+
+216
+00:09:22,080 --> 00:09:23,600
+edge. That is a little bit how it is on
+
+217
+00:09:23,600 --> 00:09:26,880
+on Arch, but I finally managed to nail
+
+218
+00:09:26,880 --> 00:09:29,440
+it all down into a cohesive package that
+
+219
+00:09:29,440 --> 00:09:32,800
+just works. Um, this one is fun. So,
+
+220
+00:09:32,800 --> 00:09:36,080
+with Docker, I have it set up for Lacy
+
+221
+00:09:36,080 --> 00:09:38,240
+Docker, which is amazing, where you can
+
+222
+00:09:38,240 --> 00:09:40,800
+see all the um different stats, you can
+
+223
+00:09:40,800 --> 00:09:41,920
+see all the different containers you're
+
+224
+00:09:41,920 --> 00:09:43,200
+running, all the different images that
+
+225
+00:09:43,200 --> 00:09:46,080
+you have. This is uh super nice for
+
+226
+00:09:46,080 --> 00:09:48,320
+developers. Um, let's see what else we
+
+227
+00:09:48,320 --> 00:09:50,000
+hide here. There's a bunch of web apps
+
+228
+00:09:50,000 --> 00:09:52,320
+that I just use. There's GitHub and some
+
+229
+00:09:52,320 --> 00:09:55,040
+Google platforms. There's Hey. Um, and
+
+230
+00:09:55,040 --> 00:09:56,640
+then there's Caden Live, which is a
+
+231
+00:09:56,640 --> 00:09:58,640
+great video editor. That's what I'm now
+
+232
+00:09:58,640 --> 00:10:00,640
+using to edit all my videos. They come
+
+233
+00:10:00,640 --> 00:10:03,200
+straight out of OBS Studio, which is
+
+234
+00:10:03,200 --> 00:10:05,279
+what I'm using to record this with. Of
+
+235
+00:10:05,279 --> 00:10:08,320
+course, we have Libra Office, which I
+
+236
+00:10:08,320 --> 00:10:10,959
+don't use a lot except for opening
+
+237
+00:10:10,959 --> 00:10:13,600
+Microsoft Office files for one reason or
+
+238
+00:10:13,600 --> 00:10:16,240
+another. Um, it's there. It's nice to
+
+239
+00:10:16,240 --> 00:10:17,519
+have just all these things so
+
+240
+00:10:17,519 --> 00:10:20,480
+compatibility is not an issue. Um, let's
+
+241
+00:10:20,480 --> 00:10:22,320
+see what else we got here. As I
+
+242
+00:10:22,320 --> 00:10:24,000
+mentioned, OP Studio for recording
+
+243
+00:10:24,000 --> 00:10:25,920
+things. Oh, Obsidian is really nice.
+
+244
+00:10:25,920 --> 00:10:29,680
+Obsidian is a um great notetaking app.
+
+245
+00:10:29,680 --> 00:10:32,160
+Um, Pinta, which is essentially like a
+
+246
+00:10:32,160 --> 00:10:36,720
+Microsoft Paint or or whatever uh setup
+
+247
+00:10:36,720 --> 00:10:38,560
+when you just need to make small
+
+248
+00:10:38,560 --> 00:10:41,279
+adjustments to images or paint on
+
+249
+00:10:41,279 --> 00:10:43,600
+something or whatever else you have you.
+
+250
+00:10:43,600 --> 00:10:45,040
+That's pretty nice. Which brings me to
+
+251
+00:10:45,040 --> 00:10:46,880
+another point actually. Um, I've also
+
+252
+00:10:46,880 --> 00:10:49,040
+hooked up uh screenshotting with
+
+253
+00:10:49,040 --> 00:10:50,640
+something called Hypershot. You just
+
+254
+00:10:50,640 --> 00:10:53,519
+press print screen and you'll drag it
+
+255
+00:10:53,519 --> 00:10:55,680
+around and it will save the screenshot
+
+256
+00:10:55,680 --> 00:10:57,440
+and it'll also place it on the
+
+257
+00:10:57,440 --> 00:10:59,040
+clipboard. I think maybe we can actually
+
+258
+00:10:59,040 --> 00:11:01,040
+even paste it in here. Let's just do
+
+259
+00:11:01,040 --> 00:11:02,959
+that. Um,
+
+260
+00:11:02,959 --> 00:11:06,560
+no. Oh, okay. Oh, it was an image of the
+
+261
+00:11:06,560 --> 00:11:08,240
+app itself. That's confusing for a
+
+262
+00:11:08,240 --> 00:11:10,560
+little second there. Let's jump back out
+
+263
+00:11:10,560 --> 00:11:12,640
+of this and see what else we got uh
+
+264
+00:11:12,640 --> 00:11:15,040
+installed by default. Um, as I
+
+265
+00:11:15,040 --> 00:11:17,839
+mentioned, uh, Steam and Spotify to, um,
+
+266
+00:11:17,839 --> 00:11:20,959
+Pora is what I use to actually write all
+
+267
+00:11:20,959 --> 00:11:23,120
+of my essays. I do have a license. I
+
+268
+00:11:23,120 --> 00:11:24,880
+just haven't entered it on on this
+
+269
+00:11:24,880 --> 00:11:28,720
+machine. And you can push, uh, F11 to go
+
+270
+00:11:28,720 --> 00:11:31,519
+into full screen and say, "This is a
+
+271
+00:11:31,519 --> 00:11:34,560
+demo of Omachi." I love this writing
+
+272
+00:11:34,560 --> 00:11:37,360
+environment. It is so pure, clean, and
+
+273
+00:11:37,360 --> 00:11:39,279
+without any form of distraction. But
+
+274
+00:11:39,279 --> 00:11:41,760
+let's hop out of that again.
+
+275
+00:11:41,760 --> 00:11:44,320
+I think that's almost um the end of the
+
+276
+00:11:44,320 --> 00:11:46,079
+Oh, the volume control. That is actually
+
+277
+00:11:46,079 --> 00:11:48,720
+a good one to have a quick look at. It
+
+278
+00:11:48,720 --> 00:11:50,720
+is also available if you just click on
+
+279
+00:11:50,720 --> 00:11:52,640
+the little uh speaker up here. But as
+
+280
+00:11:52,640 --> 00:11:54,959
+you can see, there's different uh ways
+
+281
+00:11:54,959 --> 00:11:56,560
+you can set this up mainly with the
+
+282
+00:11:56,560 --> 00:11:57,920
+input and output devices. So, if you're
+
+283
+00:11:57,920 --> 00:12:01,600
+not hearing something on your lovely LX2
+
+284
+00:12:01,600 --> 00:12:03,279
+speakers, it's probably because this
+
+285
+00:12:03,279 --> 00:12:05,760
+little flag has to be clicked such that
+
+286
+00:12:05,760 --> 00:12:07,360
+you set it as a default and it's playing
+
+287
+00:12:07,360 --> 00:12:10,320
+on the internal um internal servers or
+
+288
+00:12:10,320 --> 00:12:14,240
+internal uh speakers.
+
+289
+00:12:14,240 --> 00:12:17,200
+Oh, Zoom as well. I have lots of um
+
+290
+00:12:17,200 --> 00:12:19,760
+wonderful meetings on that platform. Uh
+
+291
+00:12:19,760 --> 00:12:21,600
+even something like YouTube. Again, this
+
+292
+00:12:21,600 --> 00:12:24,800
+is just a web app, but look how nice it
+
+293
+00:12:24,800 --> 00:12:27,440
+looks that there's nothing around it. It
+
+294
+00:12:27,440 --> 00:12:30,079
+is simply just the content itself. There
+
+295
+00:12:30,079 --> 00:12:32,720
+is no things for minimizing, maximizing.
+
+296
+00:12:32,720 --> 00:12:34,320
+You know how to do that. You know how to
+
+297
+00:12:34,320 --> 00:12:36,720
+do it on the keyboard. You just hit
+
+298
+00:12:36,720 --> 00:12:39,600
+super W if you want to want to close it.
+
+299
+00:12:39,600 --> 00:12:40,639
+Which actually brings me to another
+
+300
+00:12:40,639 --> 00:12:42,399
+point here that's pretty neat. When I
+
+301
+00:12:42,399 --> 00:12:44,160
+jump back and forth these with super
+
+302
+00:12:44,160 --> 00:12:45,600
+arrow keys, you can see there's an
+
+303
+00:12:45,600 --> 00:12:47,440
+outline of the window that's active. But
+
+304
+00:12:47,440 --> 00:12:49,920
+look at the cursor too. The cursor will
+
+305
+00:12:49,920 --> 00:12:51,920
+actually also move back and forth.
+
+306
+00:12:51,920 --> 00:12:54,720
+That's super nice when you have a larger
+
+307
+00:12:54,720 --> 00:12:56,720
+screen than this. Normally I work on a
+
+308
+00:12:56,720 --> 00:12:59,600
+6K XDR monitor, so I have a bunch of
+
+309
+00:12:59,600 --> 00:13:01,920
+different um windows open at the same
+
+310
+00:13:01,920 --> 00:13:04,800
+time. And when you have all of these
+
+311
+00:13:04,800 --> 00:13:06,639
+windows around, when you jump into
+
+312
+00:13:06,639 --> 00:13:08,160
+something, it has focus. And now you're
+
+313
+00:13:08,160 --> 00:13:09,680
+moving the mouse over there. You hop
+
+314
+00:13:09,680 --> 00:13:11,680
+over here, boom, now the mouse has focus
+
+315
+00:13:11,680 --> 00:13:13,120
+over there. One of those little things
+
+316
+00:13:13,120 --> 00:13:14,720
+with tiling window managers that I
+
+317
+00:13:14,720 --> 00:13:16,959
+didn't actually know was a thing, but it
+
+318
+00:13:16,959 --> 00:13:20,320
+is absolutely wonderful in practice.
+
+319
+00:13:20,320 --> 00:13:23,360
+Well, let's hop back to
+
+320
+00:13:23,360 --> 00:13:25,519
+Tokyo Nights, which is the default theme
+
+321
+00:13:25,519 --> 00:13:27,040
+that I use. And I'll show you one more
+
+322
+00:13:27,040 --> 00:13:29,760
+thing. Tokyo Nights is the the one theme
+
+323
+00:13:29,760 --> 00:13:31,440
+that I've set up since it has two
+
+324
+00:13:31,440 --> 00:13:33,519
+possible backgrounds here. If you hold
+
+325
+00:13:33,519 --> 00:13:36,560
+super control and then space, you jump
+
+326
+00:13:36,560 --> 00:13:38,160
+between the two backgrounds that are set
+
+327
+00:13:38,160 --> 00:13:39,600
+up. So, let's actually have a look at
+
+328
+00:13:39,600 --> 00:13:44,079
+that. If I just do um super P here, and
+
+329
+00:13:44,079 --> 00:13:47,120
+I'm going to make it nice and square.
+
+330
+00:13:47,120 --> 00:13:49,680
+We're going to hop into config, then
+
+331
+00:13:49,680 --> 00:13:53,120
+into umachi. Have a look at that. We
+
+332
+00:13:53,120 --> 00:13:54,880
+have the backgrounds that are being
+
+333
+00:13:54,880 --> 00:13:57,120
+used. You see there's one directory for
+
+334
+00:13:57,120 --> 00:13:59,199
+each theme. And if we hop into Tokyo
+
+335
+00:13:59,199 --> 00:14:02,079
+night, you can see that there are two.
+
+336
+00:14:02,079 --> 00:14:03,519
+These are two that we can go back and
+
+337
+00:14:03,519 --> 00:14:05,920
+forth between. But I'll show you here
+
+338
+00:14:05,920 --> 00:14:08,160
+how it's actually set up. So when we
+
+339
+00:14:08,160 --> 00:14:10,480
+switch the themes back and forth, it's
+
+340
+00:14:10,480 --> 00:14:13,040
+all just done with sim links. So these
+
+341
+00:14:13,040 --> 00:14:15,600
+siblings are being changed. When I
+
+342
+00:14:15,600 --> 00:14:16,959
+change the background here, we can do
+
+343
+00:14:16,959 --> 00:14:18,639
+the simling again. You saw that the
+
+344
+00:14:18,639 --> 00:14:20,880
+bottom one background now points to a
+
+345
+00:14:20,880 --> 00:14:23,440
+different image. This is how everything
+
+346
+00:14:23,440 --> 00:14:26,240
+is tied in with the default files which
+
+347
+00:14:26,240 --> 00:14:27,600
+you can actually see here. We can make
+
+348
+00:14:27,600 --> 00:14:30,160
+our own themes. Well, I made all these
+
+349
+00:14:30,160 --> 00:14:31,680
+themes by copying things off the
+
+350
+00:14:31,680 --> 00:14:33,040
+internet and putting them in there. But
+
+351
+00:14:33,040 --> 00:14:34,800
+if you want to add your own theme, you
+
+352
+00:14:34,800 --> 00:14:37,120
+can see we have six themes by default.
+
+353
+00:14:37,120 --> 00:14:40,160
+You can just add your your own inside
+
+354
+00:14:40,160 --> 00:14:42,240
+that uh themes folder. And if we hop
+
+355
+00:14:42,240 --> 00:14:45,040
+into say this one capine, you can see
+
+356
+00:14:45,040 --> 00:14:47,519
+exactly what's in there. Now let's start
+
+357
+00:14:47,519 --> 00:14:50,480
+neoim and then have a look. You have
+
+358
+00:14:50,480 --> 00:14:52,959
+elacrity. That's the terminal that we're
+
+359
+00:14:52,959 --> 00:14:55,760
+in. Um you have the background which is
+
+360
+00:14:55,760 --> 00:14:58,240
+this setup for let's just do this where
+
+361
+00:14:58,240 --> 00:15:00,800
+you can uh download the background
+
+362
+00:15:00,800 --> 00:15:02,079
+images off the internet. So you don't
+
+363
+00:15:02,079 --> 00:15:05,279
+need to include it and gum up the git
+
+364
+00:15:05,279 --> 00:15:07,839
+repo for it. Um let's see. We got the
+
+365
+00:15:07,839 --> 00:15:11,040
+btop here. That was this one. that is
+
+366
+00:15:11,040 --> 00:15:13,760
+nicely styled with the theme that we're
+
+367
+00:15:13,760 --> 00:15:16,240
+on. Um, what else we got? We got the
+
+368
+00:15:16,240 --> 00:15:17,839
+hyperlang config which is basically just
+
+369
+00:15:17,839 --> 00:15:19,680
+for the outline by you can see on Tokyo
+
+370
+00:15:19,680 --> 00:15:22,959
+nice we got this cool um gradient one
+
+371
+00:15:22,959 --> 00:15:24,639
+that changes colors on the others it's a
+
+372
+00:15:24,639 --> 00:15:27,120
+bit of a more of a a solid color but you
+
+373
+00:15:27,120 --> 00:15:28,959
+can do it whichever way you want. then
+
+374
+00:15:28,959 --> 00:15:31,360
+hyper lock which is your lock screen and
+
+375
+00:15:31,360 --> 00:15:35,680
+you'll get to that on um super escape
+
+376
+00:15:35,680 --> 00:15:37,760
+super escape and it'll lock the screen
+
+377
+00:15:37,760 --> 00:15:41,040
+and you can enter your um your password
+
+378
+00:15:41,040 --> 00:15:43,279
+there and the coloring of that is also
+
+379
+00:15:43,279 --> 00:15:46,480
+nicely fit with the different themes.
+
+380
+00:15:46,480 --> 00:15:50,480
+Marco is the um notification manager.
+
+381
+00:15:50,480 --> 00:15:52,240
+You saw the little outline when we
+
+382
+00:15:52,240 --> 00:15:53,839
+change between the themes up there.
+
+383
+00:15:53,839 --> 00:15:55,759
+Theme changed to Capuin. You see that
+
+384
+00:15:55,759 --> 00:15:58,160
+also changes color. That's actually done
+
+385
+00:15:58,160 --> 00:16:00,320
+with uh with macro. One thing you can
+
+386
+00:16:00,320 --> 00:16:01,839
+notice here is that as we're changing
+
+387
+00:16:01,839 --> 00:16:04,320
+these themes, the elacrity terminal
+
+388
+00:16:04,320 --> 00:16:07,440
+updates, but the Neo Vim does um does
+
+389
+00:16:07,440 --> 00:16:09,360
+not. For Neo Vim to update, you actually
+
+390
+00:16:09,360 --> 00:16:10,720
+have to quit it and go back into it
+
+391
+00:16:10,720 --> 00:16:13,519
+again. We can actually see here on Neo
+
+392
+00:16:13,519 --> 00:16:15,759
+Vim that also have a theme specific um
+
+393
+00:16:15,759 --> 00:16:17,839
+setup. And for Cappuccin, obviously,
+
+394
+00:16:17,839 --> 00:16:19,839
+it's just loading in that. We got the
+
+395
+00:16:19,839 --> 00:16:21,759
+way bar
+
+396
+00:16:21,759 --> 00:16:23,920
+um setup. That's what changes that top
+
+397
+00:16:23,920 --> 00:16:26,399
+bar as we go through things. And then
+
+398
+00:16:26,399 --> 00:16:29,120
+woy, that's the application launcher as
+
+399
+00:16:29,120 --> 00:16:30,639
+I showed you here. You can see that's
+
+400
+00:16:30,639 --> 00:16:34,320
+themed. If I jump uh let's see over to
+
+401
+00:16:34,320 --> 00:16:36,639
+Grub Bugs and then open it. You can see
+
+402
+00:16:36,639 --> 00:16:38,480
+it's nicely themed. Doesn't that just
+
+403
+00:16:38,480 --> 00:16:43,279
+look lovely? I think this is the best
+
+404
+00:16:43,279 --> 00:16:46,000
+looking desktop environment that I have
+
+405
+00:16:46,000 --> 00:16:48,560
+ever used. It is certainly also the most
+
+406
+00:16:48,560 --> 00:16:52,399
+pleasant. Hyperland is simply a delight.
+
+407
+00:16:52,399 --> 00:16:54,480
+And once you get used to just starting
+
+408
+00:16:54,480 --> 00:16:57,040
+everything straight off key commands
+
+409
+00:16:57,040 --> 00:16:58,880
+that you're not writing anything out,
+
+410
+00:16:58,880 --> 00:17:02,800
+it's like one hotkey, one hotkey will uh
+
+411
+00:17:02,800 --> 00:17:04,400
+literally start anything that you want
+
+412
+00:17:04,400 --> 00:17:08,319
+to do. It is extremely
+
+413
+00:17:08,319 --> 00:17:10,240
+addictive to work like this. And when
+
+414
+00:17:10,240 --> 00:17:11,520
+you go back to something else that
+
+415
+00:17:11,520 --> 00:17:13,760
+doesn't that isn't set up in this way,
+
+416
+00:17:13,760 --> 00:17:17,679
+it kind of just feels broken. So
+
+417
+00:17:17,679 --> 00:17:22,079
+um this is um and by um this is really
+
+418
+00:17:22,079 --> 00:17:24,480
+hyperland. I have just wrapped all these
+
+419
+00:17:24,480 --> 00:17:26,480
+things that you need to have copy and
+
+420
+00:17:26,480 --> 00:17:28,480
+paste working to oh actually speaking of
+
+421
+00:17:28,480 --> 00:17:31,360
+copy and paste we have this uh nice
+
+422
+00:17:31,360 --> 00:17:33,919
+little setup where you can hit caps lock
+
+423
+00:17:33,919 --> 00:17:37,840
+um space e and it'll actually insert
+
+424
+00:17:37,840 --> 00:17:40,080
+your email address because when you set
+
+425
+00:17:40,080 --> 00:17:41,440
+up a machi it'll ask for your email
+
+426
+00:17:41,440 --> 00:17:44,080
+addresses and it can configure your git
+
+427
+00:17:44,080 --> 00:17:46,960
+credentials. You can also do caps lock
+
+428
+00:17:46,960 --> 00:17:48,640
+space N. You're going to get your name
+
+429
+00:17:48,640 --> 00:17:50,480
+there. And then, of course, we have
+
+430
+00:17:50,480 --> 00:17:54,400
+emojis. That's caps lock uh M and then
+
+431
+00:17:54,400 --> 00:17:56,720
+Y, for example, for a thumbs up. You can
+
+432
+00:17:56,720 --> 00:18:00,559
+look at all of those things on the
+
+433
+00:18:00,559 --> 00:18:04,400
+manual site for this manuals on my
+
+434
+00:18:04,400 --> 00:18:07,679
+Let's see. Yep, we got the Umachi manual
+
+435
+00:18:07,679 --> 00:18:09,840
+here. Oh, another thing that's really
+
+436
+00:18:09,840 --> 00:18:14,960
+neat. So when you um move between these
+
+437
+00:18:14,960 --> 00:18:17,200
+windows with your cursor, there's
+
+438
+00:18:17,200 --> 00:18:19,280
+instant focus. So you don't have to
+
+439
+00:18:19,280 --> 00:18:21,039
+click on something to make it focus
+
+440
+00:18:21,039 --> 00:18:23,280
+first. As soon as I move over here, I
+
+441
+00:18:23,280 --> 00:18:25,520
+can write. As soon as I move over here,
+
+442
+00:18:25,520 --> 00:18:28,160
+I can write up here. But if we hop down
+
+443
+00:18:28,160 --> 00:18:31,440
+and have a look at um all these hotkeys,
+
+444
+00:18:31,440 --> 00:18:32,960
+you can see there's quite a lot. There's
+
+445
+00:18:32,960 --> 00:18:34,559
+quite a lot of hot keys. There's a bunch
+
+446
+00:18:34,559 --> 00:18:36,880
+of hotkeys for controlling all these uh
+
+447
+00:18:36,880 --> 00:18:38,880
+the appearances, the next theme and
+
+448
+00:18:38,880 --> 00:18:40,480
+background image. There's a bunch of hot
+
+449
+00:18:40,480 --> 00:18:42,240
+keys for the system, for locking it, for
+
+450
+00:18:42,240 --> 00:18:43,919
+restarting Hyperline, for restarting the
+
+451
+00:18:43,919 --> 00:18:46,320
+computer and and so on and so forth. But
+
+452
+00:18:46,320 --> 00:18:48,559
+you'll get the hang of that really quick
+
+453
+00:18:48,559 --> 00:18:52,320
+and you will be amazed at how well it
+
+454
+00:18:52,320 --> 00:18:54,960
+feels to operate a system like that. So
+
+455
+00:18:54,960 --> 00:18:58,160
+that's it. That is Umachi. Now, let me
+
+456
+00:18:58,160 --> 00:19:00,400
+show you how to install it by first
+
+457
+00:19:00,400 --> 00:19:02,640
+installing Arch Linux and then running
+
+458
+00:19:02,640 --> 00:19:05,039
+the Umachi installer.
+
+459
+00:19:05,039 --> 00:19:07,120
+So let's install Arch Linux. I'm going
+
+460
+00:19:07,120 --> 00:19:08,320
+to assume that you've downloaded the
+
+461
+00:19:08,320 --> 00:19:11,039
+ISO, that you've put it onto a USB key,
+
+462
+00:19:11,039 --> 00:19:13,120
+and that's what we're booting off here.
+
+463
+00:19:13,120 --> 00:19:14,720
+As you can see, this is the Arch Linux
+
+464
+00:19:14,720 --> 00:19:16,880
+installed boot screen, and it's going to
+
+465
+00:19:16,880 --> 00:19:18,240
+run for a second, and then it's going to
+
+466
+00:19:18,240 --> 00:19:22,240
+dump you straight into the terminal.
+
+467
+00:19:22,240 --> 00:19:25,919
+If you are running off Wi-Fi, run the
+
+468
+00:19:25,919 --> 00:19:27,679
+WCTL
+
+469
+00:19:27,679 --> 00:19:30,240
+utility. I have another little clip on
+
+470
+00:19:30,240 --> 00:19:31,840
+that showing you how to connect. It's
+
+471
+00:19:31,840 --> 00:19:34,160
+actually quite simple, but still a
+
+472
+00:19:34,160 --> 00:19:36,320
+little strange if you've been used to
+
+473
+00:19:36,320 --> 00:19:40,960
+using a guey to set up your new OS, but
+
+474
+00:19:40,960 --> 00:19:42,720
+I'm on Ethernet with this machine. So,
+
+475
+00:19:42,720 --> 00:19:44,400
+we're going to jump straight into
+
+476
+00:19:44,400 --> 00:19:47,280
+running the Arch Install
+
+477
+00:19:47,280 --> 00:19:50,640
+uh TUI and you know, I love a good TUI
+
+478
+00:19:50,640 --> 00:19:54,400
+and the Arch Install TUI is really easy
+
+479
+00:19:54,400 --> 00:19:55,760
+to go through. There's not that many
+
+480
+00:19:55,760 --> 00:19:57,840
+steps you need. It just looks a little
+
+481
+00:19:57,840 --> 00:19:59,840
+strange again if you are not familiar to
+
+482
+00:19:59,840 --> 00:20:02,000
+this way of installing an OS. So the
+
+483
+00:20:02,000 --> 00:20:03,039
+first thing we're going to do is we're
+
+484
+00:20:03,039 --> 00:20:04,720
+going to set up our mirrors. That's
+
+485
+00:20:04,720 --> 00:20:05,760
+where we're going to download all the
+
+486
+00:20:05,760 --> 00:20:07,039
+software from. We're going to select
+
+487
+00:20:07,039 --> 00:20:08,799
+regions. And you see a long list here.
+
+488
+00:20:08,799 --> 00:20:11,039
+And then you can see down in the lower
+
+489
+00:20:11,039 --> 00:20:15,600
+left corner I'm typing slash uni to sort
+
+490
+00:20:15,600 --> 00:20:17,520
+down the list so that I get just the
+
+491
+00:20:17,520 --> 00:20:19,679
+United States which I'm going to pick as
+
+492
+00:20:19,679 --> 00:20:21,760
+my region. So I have the servers close
+
+493
+00:20:21,760 --> 00:20:23,600
+to me. We're going to back out of that
+
+494
+00:20:23,600 --> 00:20:25,520
+and then we are going to do the most
+
+495
+00:20:25,520 --> 00:20:27,039
+important thing which is the disk
+
+496
+00:20:27,039 --> 00:20:28,720
+configuration. The first thing you're
+
+497
+00:20:28,720 --> 00:20:30,159
+going to do is set up the partitioning
+
+498
+00:20:30,159 --> 00:20:32,320
+on the disc that you're installing Arch
+
+499
+00:20:32,320 --> 00:20:33,919
+on. So, we're going to do that. We're
+
+500
+00:20:33,919 --> 00:20:36,799
+going to use the default layout. Um, you
+
+501
+00:20:36,799 --> 00:20:39,120
+hit space to select the drive and then
+
+502
+00:20:39,120 --> 00:20:40,400
+return. And then you're going to pick
+
+503
+00:20:40,400 --> 00:20:42,480
+your file system. I'm just going to use
+
+504
+00:20:42,480 --> 00:20:46,720
+the recommended BT RFS. And we're going
+
+505
+00:20:46,720 --> 00:20:48,880
+to use the default structure for that as
+
+506
+00:20:48,880 --> 00:20:50,880
+well. We're going to use compression.
+
+507
+00:20:50,880 --> 00:20:52,480
+And you can figure all that stuff out
+
+508
+00:20:52,480 --> 00:20:54,559
+later what that means. In the end, it
+
+509
+00:20:54,559 --> 00:20:56,320
+should look something like this on an
+
+510
+00:20:56,320 --> 00:20:58,480
+NVME drive probably on your machine.
+
+511
+00:20:58,480 --> 00:21:01,200
+This is just running inside of uh Qumo
+
+512
+00:21:01,200 --> 00:21:04,320
+KVM. But here comes the important part.
+
+513
+00:21:04,320 --> 00:21:07,840
+You must you must turn on disk
+
+514
+00:21:07,840 --> 00:21:10,640
+encryption when you're using Arch to run
+
+515
+00:21:10,640 --> 00:21:13,120
+Umachi. Um is set up in such a way that
+
+516
+00:21:13,120 --> 00:21:15,360
+it'll automatically lock you into the
+
+517
+00:21:15,360 --> 00:21:16,799
+user that we're going to create in just
+
+518
+00:21:16,799 --> 00:21:18,400
+a second. And of course, that's not
+
+519
+00:21:18,400 --> 00:21:19,679
+going to work very well if you don't
+
+520
+00:21:19,679 --> 00:21:21,840
+have any protection on that computer.
+
+521
+00:21:21,840 --> 00:21:23,200
+So, the best kind of protection to get
+
+522
+00:21:23,200 --> 00:21:25,280
+on that computer is to get disk
+
+523
+00:21:25,280 --> 00:21:27,760
+encryption, which requires you to enter
+
+524
+00:21:27,760 --> 00:21:30,400
+a password to even access the drive. So,
+
+525
+00:21:30,400 --> 00:21:31,679
+that's what we're going to set up. So,
+
+526
+00:21:31,679 --> 00:21:32,720
+you're going to hop down to disk
+
+527
+00:21:32,720 --> 00:21:35,039
+encryption. You're going to hit return
+
+528
+00:21:35,039 --> 00:21:38,000
+here. Pick Lux. You're going to enter an
+
+529
+00:21:38,000 --> 00:21:40,400
+encryption password.
+
+530
+00:21:40,400 --> 00:21:43,039
+Um, obviously
+
+531
+00:21:43,039 --> 00:21:45,600
+secure that somehow. This is where all
+
+532
+00:21:45,600 --> 00:21:48,000
+the crown jewels are hidden. And then
+
+533
+00:21:48,000 --> 00:21:50,320
+key. And I made this mistake before
+
+534
+00:21:50,320 --> 00:21:52,400
+myself installing this. If you do not go
+
+535
+00:21:52,400 --> 00:21:54,720
+down to partitions and then apply that
+
+536
+00:21:54,720 --> 00:21:57,679
+encryption to the drive that you just
+
+537
+00:21:57,679 --> 00:21:58,880
+set up, nothing's going to happen. So
+
+538
+00:21:58,880 --> 00:22:00,400
+you hit space and you hit return. And
+
+539
+00:22:00,400 --> 00:22:02,640
+then boom, it should look just like
+
+540
+00:22:02,640 --> 00:22:04,320
+this. Now you know that you've set up
+
+541
+00:22:04,320 --> 00:22:05,919
+your Lux encryption. It's got a password
+
+542
+00:22:05,919 --> 00:22:08,799
+and it's been applied to the volume.
+
+543
+00:22:08,799 --> 00:22:10,240
+That's it. But that is the most
+
+544
+00:22:10,240 --> 00:22:11,760
+important part of this entire setup
+
+545
+00:22:11,760 --> 00:22:13,360
+process. When you're using Arch for
+
+546
+00:22:13,360 --> 00:22:15,679
+Umachi, um we're just going to continue
+
+547
+00:22:15,679 --> 00:22:17,600
+with the grub boot loader. You might use
+
+548
+00:22:17,600 --> 00:22:19,360
+um system D loader. Doesn't really
+
+549
+00:22:19,360 --> 00:22:21,280
+matter. Set up your host name. Pick
+
+550
+00:22:21,280 --> 00:22:23,440
+something for that machine. That works
+
+551
+00:22:23,440 --> 00:22:26,400
+really well when you're on um VPN or
+
+552
+00:22:26,400 --> 00:22:28,000
+whatever you're referring to it later.
+
+553
+00:22:28,000 --> 00:22:29,600
+Setting the root password for the
+
+554
+00:22:29,600 --> 00:22:32,880
+machine. And then we're going to add a
+
+555
+00:22:32,880 --> 00:22:34,559
+user account.
+
+556
+00:22:34,559 --> 00:22:37,360
+Um, I'm going to just add my DHH account
+
+557
+00:22:37,360 --> 00:22:39,280
+here and enter the password for that.
+
+558
+00:22:39,280 --> 00:22:42,159
+And now we've entered four passwords.
+
+559
+00:22:42,159 --> 00:22:44,000
+Um, already that should be quite enough.
+
+560
+00:22:44,000 --> 00:22:45,440
+And we should be ready to go. Of course,
+
+561
+00:22:45,440 --> 00:22:47,919
+you want to be part of the pseudo clan.
+
+562
+00:22:47,919 --> 00:22:50,640
+On audio, you're going to use pipe wire.
+
+563
+00:22:50,640 --> 00:22:52,320
+And on network configuration, you're
+
+564
+00:22:52,320 --> 00:22:53,919
+just going to copy over whatever you set
+
+565
+00:22:53,919 --> 00:22:55,520
+up to do the install. And then finally,
+
+566
+00:22:55,520 --> 00:22:56,960
+we're going to add one additional
+
+567
+00:22:56,960 --> 00:22:59,840
+package. We're going to add wget. You
+
+568
+00:22:59,840 --> 00:23:01,760
+can do the same trick here. Here you see
+
+569
+00:23:01,760 --> 00:23:04,559
+slashwget to sort down the list because
+
+570
+00:23:04,559 --> 00:23:06,640
+we're going to use wget to install
+
+571
+00:23:06,640 --> 00:23:09,440
+omachi with. So we pick that and we're
+
+572
+00:23:09,440 --> 00:23:10,799
+also going to pick a time zone. Again
+
+573
+00:23:10,799 --> 00:23:12,799
+here you can use the slash to narrow
+
+574
+00:23:12,799 --> 00:23:15,200
+down if you need. Jump into install.
+
+575
+00:23:15,200 --> 00:23:20,720
+Pick yes. And 5 4 3 2 1. The drive is
+
+576
+00:23:20,720 --> 00:23:24,080
+wiped out. And it's going to take a
+
+577
+00:23:24,080 --> 00:23:25,200
+couple of minutes. It actually goes
+
+578
+00:23:25,200 --> 00:23:28,080
+quite fast especially if you have a fast
+
+579
+00:23:28,080 --> 00:23:29,600
+pipe here. And when you're done you're
+
+580
+00:23:29,600 --> 00:23:32,559
+just going to reboot. the system and
+
+581
+00:23:32,559 --> 00:23:34,799
+Arch is going to start back up and
+
+582
+00:23:34,799 --> 00:23:36,880
+you're going to enter that password for
+
+583
+00:23:36,880 --> 00:23:38,559
+the full encryption to your root drive.
+
+584
+00:23:38,559 --> 00:23:42,159
+Then you're going to log in and you're
+
+585
+00:23:42,159 --> 00:23:45,280
+going to be ready to install Umachi.
+
+586
+00:23:45,280 --> 00:23:50,080
+This is what you're going to write.

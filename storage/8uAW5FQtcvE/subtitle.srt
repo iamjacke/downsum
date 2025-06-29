@@ -1,0 +1,6335 @@
+1
+00:00:00,179 --> 00:00:02,760
+today we're going to talk about low
+
+2
+00:00:02,760 --> 00:00:06,920
+latency C plus present trading system
+
+3
+00:00:07,020 --> 00:00:09,059
+so first of all
+
+4
+00:00:09,059 --> 00:00:10,980
+what would you like to
+
+5
+00:00:10,980 --> 00:00:13,200
+build such system like an automated
+
+6
+00:00:13,200 --> 00:00:14,639
+trading one
+
+7
+00:00:14,639 --> 00:00:17,760
+well um it's a heistics game everyone
+
+8
+00:00:17,760 --> 00:00:22,080
+wants to crack the S P 500 or here in
+
+9
+00:00:22,080 --> 00:00:25,460
+Germany the Dax index or the Euro stocks
+
+10
+00:00:25,460 --> 00:00:28,500
+there is a lot to make or lose
+
+11
+00:00:28,500 --> 00:00:31,920
+and it's a hard problem there is a lot
+
+12
+00:00:31,920 --> 00:00:35,280
+of people on the market so here
+
+13
+00:00:35,280 --> 00:00:37,260
+on the bottom of that slide you can see
+
+14
+00:00:37,260 --> 00:00:40,320
+a graph of the average daily traded
+
+15
+00:00:40,320 --> 00:00:43,559
+volume in the past 10 years and so this
+
+16
+00:00:43,559 --> 00:00:45,600
+is on derivatives but it doesn't really
+
+17
+00:00:45,600 --> 00:00:47,760
+matter too much the general information
+
+18
+00:00:47,760 --> 00:00:50,340
+to take from this graph is that more and
+
+19
+00:00:50,340 --> 00:00:52,260
+more people trade on financial markets
+
+20
+00:00:52,260 --> 00:00:54,079
+right so compared to like 10 years ago
+
+21
+00:00:54,079 --> 00:00:57,059
+on stock options we have three times
+
+22
+00:00:57,059 --> 00:00:59,640
+more volume traded
+
+23
+00:00:59,640 --> 00:01:03,719
+why that it's mostly retail flow as we
+
+24
+00:01:03,719 --> 00:01:05,820
+said so like people like you and me we
+
+25
+00:01:05,820 --> 00:01:07,380
+have a smartphone and we have an
+
+26
+00:01:07,380 --> 00:01:08,880
+application where we can buy and sell
+
+27
+00:01:08,880 --> 00:01:11,220
+stocks and you know it's just much
+
+28
+00:01:11,220 --> 00:01:13,280
+easier than before to access
+
+29
+00:01:13,280 --> 00:01:15,720
+markets so that means that a lot of
+
+30
+00:01:15,720 --> 00:01:18,180
+people are there trading and that's why
+
+31
+00:01:18,180 --> 00:01:20,880
+it's such a hard problem because it's
+
+32
+00:01:20,880 --> 00:01:23,220
+both a trading problem and also a
+
+33
+00:01:23,220 --> 00:01:24,960
+technological one right you need to be
+
+34
+00:01:24,960 --> 00:01:28,020
+at the same time smart to come up with a
+
+35
+00:01:28,020 --> 00:01:30,720
+price at which you're happy to sell obey
+
+36
+00:01:30,720 --> 00:01:32,880
+because you want to make good trades but
+
+37
+00:01:32,880 --> 00:01:35,280
+there is a big technological aspect to
+
+38
+00:01:35,280 --> 00:01:36,320
+it
+
+39
+00:01:36,320 --> 00:01:40,100
+the need of latency
+
+40
+00:01:40,500 --> 00:01:43,860
+so now why do we need such latency
+
+41
+00:01:43,860 --> 00:01:45,119
+um
+
+42
+00:01:45,119 --> 00:01:48,360
+well so I work for Optimum and we are a
+
+43
+00:01:48,360 --> 00:01:50,159
+market maker
+
+44
+00:01:50,159 --> 00:01:53,700
+and in our case when you take to the
+
+45
+00:01:53,700 --> 00:01:55,140
+application of a smartphone you know to
+
+46
+00:01:55,140 --> 00:01:57,180
+buy or sell if you want to buy a stock
+
+47
+00:01:57,180 --> 00:01:59,220
+we will be there on the other side you
+
+48
+00:01:59,220 --> 00:02:01,979
+know to sell and vice versa to have to
+
+49
+00:02:01,979 --> 00:02:04,259
+imagine that in our case we have a few
+
+50
+00:02:04,259 --> 00:02:06,659
+hundred thousand orders
+
+51
+00:02:06,659 --> 00:02:09,239
+out there at any given time
+
+52
+00:02:09,239 --> 00:02:10,800
+um a bit more I would say probably more
+
+53
+00:02:10,800 --> 00:02:12,840
+like a million but anyway let's say 100
+
+54
+00:02:12,840 --> 00:02:15,120
+000 is already a lot on any on any
+
+55
+00:02:15,120 --> 00:02:17,700
+instrument you know to facilitate
+
+56
+00:02:17,700 --> 00:02:19,800
+um you know like the trading with other
+
+57
+00:02:19,800 --> 00:02:20,879
+people
+
+58
+00:02:20,879 --> 00:02:22,440
+and so let's imagine that you have this
+
+59
+00:02:22,440 --> 00:02:24,780
+order out there and you have
+
+60
+00:02:24,780 --> 00:02:27,980
+a headline like this
+
+61
+00:02:28,560 --> 00:02:30,660
+um so you you get you know you you want
+
+62
+00:02:30,660 --> 00:02:32,040
+to do a few things when you have such
+
+63
+00:02:32,040 --> 00:02:33,060
+headline
+
+64
+00:02:33,060 --> 00:02:34,620
+um but there is one thing that you
+
+65
+00:02:34,620 --> 00:02:39,140
+should always do so what is it
+
+66
+00:02:40,760 --> 00:02:44,519
+yeah you are indeed I mean you could do
+
+67
+00:02:44,519 --> 00:02:46,019
+that but the first thing you want to do
+
+68
+00:02:46,019 --> 00:02:48,360
+regardless of of you know you being a
+
+69
+00:02:48,360 --> 00:02:50,519
+market maker a retail investor or any
+
+70
+00:02:50,519 --> 00:02:51,959
+you know hedge fund or any kind of like
+
+71
+00:02:51,959 --> 00:02:53,940
+a trading
+
+72
+00:02:53,940 --> 00:02:56,340
+um you know actor a financial actor is
+
+73
+00:02:56,340 --> 00:02:58,800
+that you want to cancel your buy orders
+
+74
+00:02:58,800 --> 00:03:01,440
+if you had buy orders anywhere for a
+
+75
+00:03:01,440 --> 00:03:03,120
+certain price you know now this
+
+76
+00:03:03,120 --> 00:03:04,560
+information is Obsolete and you
+
+77
+00:03:04,560 --> 00:03:06,599
+immediately want to cancel this that's
+
+78
+00:03:06,599 --> 00:03:08,400
+the first thing you want to do after
+
+79
+00:03:08,400 --> 00:03:10,200
+that you're going to do other things
+
+80
+00:03:10,200 --> 00:03:12,360
+but so that is of course just one
+
+81
+00:03:12,360 --> 00:03:14,580
+example of where you need this like very
+
+82
+00:03:14,580 --> 00:03:18,060
+like low latency in trading is uh for
+
+83
+00:03:18,060 --> 00:03:20,400
+for headlines there are many many others
+
+84
+00:03:20,400 --> 00:03:23,840
+of course but that's um that's one
+
+85
+00:03:24,840 --> 00:03:27,480
+so today we are going to
+
+86
+00:03:27,480 --> 00:03:29,879
+um you know we we want to we would like
+
+87
+00:03:29,879 --> 00:03:31,500
+to buy
+
+88
+00:03:31,500 --> 00:03:33,720
+um build sorry together
+
+89
+00:03:33,720 --> 00:03:36,239
+um such low latency automated trading
+
+90
+00:03:36,239 --> 00:03:37,800
+system
+
+91
+00:03:37,800 --> 00:03:40,560
+and uh well you know it's it's it's hard
+
+92
+00:03:40,560 --> 00:03:42,420
+to cover everything in an hour talk so I
+
+93
+00:03:42,420 --> 00:03:44,400
+had to pick a few things and I would
+
+94
+00:03:44,400 --> 00:03:46,680
+like to cover with you four
+
+95
+00:03:46,680 --> 00:03:48,720
+um topics the first one would be data
+
+96
+00:03:48,720 --> 00:03:50,239
+model
+
+97
+00:03:50,239 --> 00:03:52,140
+access
+
+98
+00:03:52,140 --> 00:03:54,420
+then system tuning
+
+99
+00:03:54,420 --> 00:03:57,360
+and eventually we would like to talk
+
+100
+00:03:57,360 --> 00:04:00,480
+about how to measure performance
+
+101
+00:04:00,480 --> 00:04:02,459
+and we are going to focus on some like
+
+102
+00:04:02,459 --> 00:04:04,620
+really building you know like this this
+
+103
+00:04:04,620 --> 00:04:06,599
+building blocks that you can use on that
+
+104
+00:04:06,599 --> 00:04:08,519
+effective you're being used in any low
+
+105
+00:04:08,519 --> 00:04:10,260
+latency system
+
+106
+00:04:10,260 --> 00:04:12,540
+it's also time to say a bit more about
+
+107
+00:04:12,540 --> 00:04:13,439
+me
+
+108
+00:04:13,439 --> 00:04:15,659
+to introduce myself I'm David I've been
+
+109
+00:04:15,659 --> 00:04:18,720
+working on automated trading system for
+
+110
+00:04:18,720 --> 00:04:22,580
+almost 10 years so optivia Market maker
+
+111
+00:04:22,580 --> 00:04:25,259
+before that I was working on high
+
+112
+00:04:25,259 --> 00:04:27,240
+throughput system so quite some overlap
+
+113
+00:04:27,240 --> 00:04:30,000
+with the low latency side of things but
+
+114
+00:04:30,000 --> 00:04:33,620
+in very different industry in defense
+
+115
+00:04:35,460 --> 00:04:37,680
+so first of all designed for performance
+
+116
+00:04:37,680 --> 00:04:39,660
+that's what we're going to talk about
+
+117
+00:04:39,660 --> 00:04:40,680
+today
+
+118
+00:04:40,680 --> 00:04:43,020
+is it actually a good idea
+
+119
+00:04:43,020 --> 00:04:45,479
+do you know what Knute said premature
+
+120
+00:04:45,479 --> 00:04:47,639
+optimization is the root of all evil
+
+121
+00:04:47,639 --> 00:04:49,740
+also a friend saying you know we will
+
+122
+00:04:49,740 --> 00:04:51,900
+make it fast if it needs to be but that
+
+123
+00:04:51,900 --> 00:04:53,880
+sounds reasonable you know myself I
+
+124
+00:04:53,880 --> 00:04:54,960
+consider
+
+125
+00:04:54,960 --> 00:04:57,540
+um myself a pragmatic engineer you know
+
+126
+00:04:57,540 --> 00:04:59,340
+only solving problems when they when
+
+127
+00:04:59,340 --> 00:05:00,720
+they happen
+
+128
+00:05:00,720 --> 00:05:03,000
+um so so I like that I agree with that
+
+129
+00:05:03,000 --> 00:05:05,460
+um but what I also say
+
+130
+00:05:05,460 --> 00:05:07,440
+um and actually heard it also yesterday
+
+131
+00:05:07,440 --> 00:05:10,500
+at meeting CBP doing another talk on the
+
+132
+00:05:10,500 --> 00:05:13,380
+deadline on the on the real-time system
+
+133
+00:05:13,380 --> 00:05:15,960
+uh matya said you know performance
+
+134
+00:05:15,960 --> 00:05:17,220
+should be considered at the beginning
+
+135
+00:05:17,220 --> 00:05:19,259
+when you design a system
+
+136
+00:05:19,259 --> 00:05:21,600
+so yeah performance can really be enough
+
+137
+00:05:21,600 --> 00:05:23,759
+default and this you know this these two
+
+138
+00:05:23,759 --> 00:05:25,500
+quotes you know they seem to contradict
+
+139
+00:05:25,500 --> 00:05:27,600
+each other
+
+140
+00:05:27,600 --> 00:05:28,320
+um
+
+141
+00:05:28,320 --> 00:05:33,080
+so who agrees with Knute
+
+142
+00:05:33,720 --> 00:05:35,639
+got some people I would expect more
+
+143
+00:05:35,639 --> 00:05:38,160
+people to agree but uh who agrees with
+
+144
+00:05:38,160 --> 00:05:40,199
+uh with me saying it can rarely be an
+
+145
+00:05:40,199 --> 00:05:41,340
+afterthought
+
+146
+00:05:41,340 --> 00:05:43,620
+a very sweet oh okay you agree more with
+
+147
+00:05:43,620 --> 00:05:46,500
+me that's that's very sweet of you well
+
+148
+00:05:46,500 --> 00:05:49,620
+effectively um I think we I mean both
+
+149
+00:05:49,620 --> 00:05:50,820
+statement are correct and they don't
+
+150
+00:05:50,820 --> 00:05:52,860
+really contradict each other the reason
+
+151
+00:05:52,860 --> 00:05:55,860
+is that there are two things to look at
+
+152
+00:05:55,860 --> 00:05:57,539
+um when we consider are not just
+
+153
+00:05:57,539 --> 00:05:59,280
+performance but but in general systems
+
+154
+00:05:59,280 --> 00:06:00,479
+strategy
+
+155
+00:06:00,479 --> 00:06:02,240
+and tactics
+
+156
+00:06:02,240 --> 00:06:05,940
+the strategy is your um you know is your
+
+157
+00:06:05,940 --> 00:06:07,860
+is the approach like the overall
+
+158
+00:06:07,860 --> 00:06:10,139
+overarching approach you know to meet a
+
+159
+00:06:10,139 --> 00:06:11,820
+goal
+
+160
+00:06:11,820 --> 00:06:14,220
+so let's for example take as a goal
+
+161
+00:06:14,220 --> 00:06:16,620
+um I'd like to handle a million of even
+
+162
+00:06:16,620 --> 00:06:19,860
+per second or I would like to react off
+
+163
+00:06:19,860 --> 00:06:22,919
+a certain event with a certain latency
+
+164
+00:06:22,919 --> 00:06:25,199
+distribution like average less than 100
+
+165
+00:06:25,199 --> 00:06:27,120
+nanoseconds standard deviation less than
+
+166
+00:06:27,120 --> 00:06:28,919
+10 and a second there are requirements
+
+167
+00:06:28,919 --> 00:06:30,840
+that are there are goals that you have
+
+168
+00:06:30,840 --> 00:06:33,000
+and so the strategy is like your overall
+
+169
+00:06:33,000 --> 00:06:35,819
+approach to to you know to solve that
+
+170
+00:06:35,819 --> 00:06:36,660
+problem
+
+171
+00:06:36,660 --> 00:06:38,400
+another tactics
+
+172
+00:06:38,400 --> 00:06:41,520
+they are your individual actions and so
+
+173
+00:06:41,520 --> 00:06:43,020
+if I translate that to like an
+
+174
+00:06:43,020 --> 00:06:45,360
+engineering uh approach it would be like
+
+175
+00:06:45,360 --> 00:06:47,639
+a or just when we develop it would be
+
+176
+00:06:47,639 --> 00:06:50,460
+like the implementation details like hey
+
+177
+00:06:50,460 --> 00:06:52,680
+should I call Reserve understood Vector
+
+178
+00:06:52,680 --> 00:06:53,940
+which are the hash Maps the most
+
+179
+00:06:53,940 --> 00:06:56,039
+efficient and so on and so forth
+
+180
+00:06:56,039 --> 00:06:58,080
+and so you need both and now back to the
+
+181
+00:06:58,080 --> 00:07:00,139
+previous slide with like a Knutson
+
+182
+00:07:00,139 --> 00:07:01,860
+saying a lot about premature
+
+183
+00:07:01,860 --> 00:07:03,780
+optimization is definitely talking about
+
+184
+00:07:03,780 --> 00:07:05,160
+tactics
+
+185
+00:07:05,160 --> 00:07:08,639
+we shouldn't immediately try to you know
+
+186
+00:07:08,639 --> 00:07:10,979
+do some local optimization everywhere um
+
+187
+00:07:10,979 --> 00:07:12,960
+because in general our intuition is
+
+188
+00:07:12,960 --> 00:07:15,960
+wrong and we would just be complicating
+
+189
+00:07:15,960 --> 00:07:19,020
+our software for probably nothing
+
+190
+00:07:19,020 --> 00:07:20,340
+um so he's talking about tactics and
+
+191
+00:07:20,340 --> 00:07:21,539
+then when I said you shouldn't be an
+
+192
+00:07:21,539 --> 00:07:23,220
+after food talking about strategy so
+
+193
+00:07:23,220 --> 00:07:26,160
+today we are going to look at a bit of
+
+194
+00:07:26,160 --> 00:07:27,120
+both
+
+195
+00:07:27,120 --> 00:07:28,800
+um again unlike the photo picks that I
+
+196
+00:07:28,800 --> 00:07:31,199
+mentioned previously try to give you
+
+197
+00:07:31,199 --> 00:07:33,180
+like a general strategy when it comes to
+
+198
+00:07:33,180 --> 00:07:35,819
+what a very concrete topic of building a
+
+199
+00:07:35,819 --> 00:07:38,699
+trading system and then look at some
+
+200
+00:07:38,699 --> 00:07:41,300
+details still
+
+201
+00:07:44,160 --> 00:07:46,620
+so if you want to have a strategy on how
+
+202
+00:07:46,620 --> 00:07:48,900
+to build such system we need you know a
+
+203
+00:07:48,900 --> 00:07:50,099
+goal
+
+204
+00:07:50,099 --> 00:07:53,520
+so what is our goal how fast is fast so
+
+205
+00:07:53,520 --> 00:07:55,800
+five years ago uh one of my colleague
+
+206
+00:07:55,800 --> 00:07:57,780
+from Optical presented the talk at
+
+207
+00:07:57,780 --> 00:08:01,199
+meeting CBP here and then CVP gone
+
+208
+00:08:01,199 --> 00:08:03,419
+and here the similar slide
+
+209
+00:08:03,419 --> 00:08:05,699
+and so you know if you can see on the
+
+210
+00:08:05,699 --> 00:08:08,240
+slide that we are talking about 2.5
+
+211
+00:08:08,240 --> 00:08:10,680
+microseconds you know software
+
+212
+00:08:10,680 --> 00:08:13,380
+turning system that's roughly
+
+213
+00:08:13,380 --> 00:08:17,300
+very well or what we're talking about
+
+214
+00:08:17,460 --> 00:08:20,720
+so where are we nowadays
+
+215
+00:08:21,539 --> 00:08:23,360
+um you know things change a little bit
+
+216
+00:08:23,360 --> 00:08:27,060
+so the exchange drawers very quickly
+
+217
+00:08:27,060 --> 00:08:29,099
+um on financial markets so what you can
+
+218
+00:08:29,099 --> 00:08:31,680
+see on that slide on the right is what
+
+219
+00:08:31,680 --> 00:08:34,500
+we call a trigger to Target latency okay
+
+220
+00:08:34,500 --> 00:08:36,180
+what is this a bit of a technical term
+
+221
+00:08:36,180 --> 00:08:38,580
+that I will explain
+
+222
+00:08:38,580 --> 00:08:42,240
+um in a bit it's on u-rex it's the the
+
+223
+00:08:42,240 --> 00:08:43,860
+biggest European exchange it's actually
+
+224
+00:08:43,860 --> 00:08:45,720
+in Germany in Frankfurt
+
+225
+00:08:45,720 --> 00:08:47,700
+and so what is this trigger to Target
+
+226
+00:08:47,700 --> 00:08:49,800
+latency
+
+227
+00:08:49,800 --> 00:08:51,720
+um a trigger
+
+228
+00:08:51,720 --> 00:08:54,720
+is when the exchange sends and the event
+
+229
+00:08:54,720 --> 00:08:58,019
+to the market participant so the the
+
+230
+00:08:58,019 --> 00:09:00,660
+event could be a trade or a price change
+
+231
+00:09:00,660 --> 00:09:04,440
+on a stock for example so these events I
+
+232
+00:09:04,440 --> 00:09:06,600
+will send in a very you know Fair way so
+
+233
+00:09:06,600 --> 00:09:08,040
+that all the market participants receive
+
+234
+00:09:08,040 --> 00:09:09,420
+them at the same time
+
+235
+00:09:09,420 --> 00:09:11,760
+and so that that's uh that's what we
+
+236
+00:09:11,760 --> 00:09:13,680
+call a trigger and then the target is
+
+237
+00:09:13,680 --> 00:09:14,459
+when
+
+238
+00:09:14,459 --> 00:09:16,620
+any Market participants send an order
+
+239
+00:09:16,620 --> 00:09:17,700
+back
+
+240
+00:09:17,700 --> 00:09:20,519
+so we have this two timestamp
+
+241
+00:09:20,519 --> 00:09:23,339
+um being taken by like um like a level
+
+242
+00:09:23,339 --> 00:09:25,560
+one switch like a very accurate device I
+
+243
+00:09:25,560 --> 00:09:27,560
+mean a device that can very accurately
+
+244
+00:09:27,560 --> 00:09:30,180
+timestamp packet in and out and if you
+
+245
+00:09:30,180 --> 00:09:31,980
+measure the difference between the two
+
+246
+00:09:31,980 --> 00:09:34,080
+we see on that heat map that we approach
+
+247
+00:09:34,080 --> 00:09:36,600
+or that we already are around
+
+248
+00:09:36,600 --> 00:09:38,459
+10 dollars
+
+249
+00:09:38,459 --> 00:09:39,779
+okay that's
+
+250
+00:09:39,779 --> 00:09:41,399
+it's very fast
+
+251
+00:09:41,399 --> 00:09:44,040
+so what kind of C plus plus can achieve
+
+252
+00:09:44,040 --> 00:09:45,240
+that
+
+253
+00:09:45,240 --> 00:09:48,200
+[Music]
+
+254
+00:09:48,200 --> 00:09:50,459
+by the way taking the energy again of
+
+255
+00:09:50,459 --> 00:09:53,519
+the speed of light it is uh roughly you
+
+256
+00:09:53,519 --> 00:09:54,660
+know the time that it takes for the
+
+257
+00:09:54,660 --> 00:09:57,180
+light to travel between you know me and
+
+258
+00:09:57,180 --> 00:10:00,240
+I think you I think just the very first
+
+259
+00:10:00,240 --> 00:10:03,959
+whoa so it's uh it's it's um it's not a
+
+260
+00:10:03,959 --> 00:10:06,060
+lot not sure what kind of logic we can
+
+261
+00:10:06,060 --> 00:10:07,740
+have that down
+
+262
+00:10:07,740 --> 00:10:09,240
+um so yeah no super Spurs can achieve
+
+263
+00:10:09,240 --> 00:10:12,540
+this even the new uh coming PCI Express
+
+264
+00:10:12,540 --> 00:10:15,000
+standard is you know is already too slow
+
+265
+00:10:15,000 --> 00:10:17,399
+way too slow for land
+
+266
+00:10:17,399 --> 00:10:19,080
+so what people are doing is that they
+
+267
+00:10:19,080 --> 00:10:23,339
+have fpgas right so they have fpga vhgl
+
+268
+00:10:23,339 --> 00:10:25,620
+sorry a flash on the fpga that's a
+
+269
+00:10:25,620 --> 00:10:27,480
+custom board and that's how they achieve
+
+270
+00:10:27,480 --> 00:10:29,880
+the latency so what are we going to talk
+
+271
+00:10:29,880 --> 00:10:34,700
+about today is C plus plus obsolete um
+
+272
+00:10:35,760 --> 00:10:39,660
+well not really effectively not at all
+
+273
+00:10:39,660 --> 00:10:43,320
+um for at least three reasons
+
+274
+00:10:43,320 --> 00:10:46,200
+so hey it's like a simplified but
+
+275
+00:10:46,200 --> 00:10:51,500
+realistic diagram of um trading system
+
+276
+00:10:51,779 --> 00:10:54,120
+and so the first reason that low latency
+
+277
+00:10:54,120 --> 00:10:55,800
+super space is still very much a thing
+
+278
+00:10:55,800 --> 00:10:57,839
+is that what we saw on the police line
+
+279
+00:10:57,839 --> 00:11:00,660
+is just the the tip of the iceberg and
+
+280
+00:11:00,660 --> 00:11:02,100
+so people like to talk about these
+
+281
+00:11:02,100 --> 00:11:04,019
+numbers because while they're impressive
+
+282
+00:11:04,019 --> 00:11:06,959
+that's true but there is there is a a
+
+283
+00:11:06,959 --> 00:11:09,000
+lot a lot going on
+
+284
+00:11:09,000 --> 00:11:12,600
+um in a trading system aside of that
+
+285
+00:11:12,600 --> 00:11:14,040
+and so the first reason you need low
+
+286
+00:11:14,040 --> 00:11:15,899
+latency is well if you have this this
+
+287
+00:11:15,899 --> 00:11:18,000
+amazing fpga that can send a hundred
+
+288
+00:11:18,000 --> 00:11:20,220
+thousand order in a second let's say
+
+289
+00:11:20,220 --> 00:11:22,560
+you probably want to have some low rate
+
+290
+00:11:22,560 --> 00:11:25,380
+and C code around it you know to receive
+
+291
+00:11:25,380 --> 00:11:26,820
+the notification that you send something
+
+292
+00:11:26,820 --> 00:11:28,680
+in order to do some post checks let's
+
+293
+00:11:28,680 --> 00:11:31,260
+say it's not just the safety like a risk
+
+294
+00:11:31,260 --> 00:11:33,300
+mechanism
+
+295
+00:11:33,300 --> 00:11:35,399
+the second reason is
+
+296
+00:11:35,399 --> 00:11:39,000
+um if that fpga is able to send an order
+
+297
+00:11:39,000 --> 00:11:41,760
+within 10 nano second it is then
+
+298
+00:11:41,760 --> 00:11:45,420
+probably uh you know very very simple
+
+299
+00:11:45,420 --> 00:11:47,760
+it's not easy it's a lot of engineering
+
+300
+00:11:47,760 --> 00:11:50,220
+going on in there but it's simple
+
+301
+00:11:50,220 --> 00:11:52,620
+as like it sees bits
+
+302
+00:11:52,620 --> 00:11:54,959
+compare bits and bits doesn't really
+
+303
+00:11:54,959 --> 00:11:57,000
+understand much about you know how to
+
+304
+00:11:57,000 --> 00:12:00,060
+price a derivative instrument or
+
+305
+00:12:00,060 --> 00:12:02,279
+anything it's just not possible because
+
+306
+00:12:02,279 --> 00:12:04,200
+that's always it's a trade-off
+
+307
+00:12:04,200 --> 00:12:06,060
+so what it means is that you see and
+
+308
+00:12:06,060 --> 00:12:07,560
+there is this thing that we call in
+
+309
+00:12:07,560 --> 00:12:09,240
+Industry trigger Pius
+
+310
+00:12:09,240 --> 00:12:11,459
+which is a you know at what point do I
+
+311
+00:12:11,459 --> 00:12:13,260
+want to buy or sell how much do I think
+
+312
+00:12:13,260 --> 00:12:15,660
+that this stock is worth
+
+313
+00:12:15,660 --> 00:12:19,440
+and so this is uh very much an input of
+
+314
+00:12:19,440 --> 00:12:22,380
+this fpga and and again thinking about
+
+315
+00:12:22,380 --> 00:12:24,240
+the headline that we saw before if our
+
+316
+00:12:24,240 --> 00:12:26,940
+friend Elon you know tweet that can
+
+317
+00:12:26,940 --> 00:12:28,980
+imagine that our opinion about the Tesla
+
+318
+00:12:28,980 --> 00:12:30,360
+stock is going to change relatively
+
+319
+00:12:30,360 --> 00:12:32,399
+quickly it's also something there is
+
+320
+00:12:32,399 --> 00:12:34,860
+some latency sensitivity in there so
+
+321
+00:12:34,860 --> 00:12:36,540
+that's again something that's you know
+
+322
+00:12:36,540 --> 00:12:38,220
+all the strategy part of it we need C
+
+323
+00:12:38,220 --> 00:12:41,100
+plus plus again low latency
+
+324
+00:12:41,100 --> 00:12:43,380
+and the final reason is that as for
+
+325
+00:12:43,380 --> 00:12:44,399
+anything
+
+326
+00:12:44,399 --> 00:12:46,380
+um it's just a trade-off
+
+327
+00:12:46,380 --> 00:12:49,200
+um like there are some and just a
+
+328
+00:12:49,200 --> 00:12:50,459
+trade-off on like engineering
+
+329
+00:12:50,459 --> 00:12:52,139
+requirements there are some strategies
+
+330
+00:12:52,139 --> 00:12:55,079
+where you you really want to aim for uh
+
+331
+00:12:55,079 --> 00:12:56,820
+yeah blazing fast standard second
+
+332
+00:12:56,820 --> 00:12:59,519
+latency sure then you you're for you
+
+333
+00:12:59,519 --> 00:13:01,680
+know really complicated Hardware on vhdl
+
+334
+00:13:01,680 --> 00:13:05,399
+on you go for it but there is a lot
+
+335
+00:13:05,399 --> 00:13:07,980
+um for you know trading strategy where
+
+336
+00:13:07,980 --> 00:13:09,899
+you absolutely do not need such a such
+
+337
+00:13:09,899 --> 00:13:11,940
+latency and then you use C plus plus
+
+338
+00:13:11,940 --> 00:13:15,060
+like reasonably fast like you know two
+
+339
+00:13:15,060 --> 00:13:17,220
+micro second one micro second or even a
+
+340
+00:13:17,220 --> 00:13:21,180
+bit below and that's that that's great
+
+341
+00:13:21,180 --> 00:13:23,339
+ah
+
+342
+00:13:23,339 --> 00:13:25,860
+so we still have some things to talk
+
+343
+00:13:25,860 --> 00:13:28,920
+about today that's that's nice
+
+344
+00:13:28,920 --> 00:13:31,500
+um now I'm going to share a story on the
+
+345
+00:13:31,500 --> 00:13:33,480
+you know to come to our first you know
+
+346
+00:13:33,480 --> 00:13:34,740
+strategy
+
+347
+00:13:34,740 --> 00:13:36,899
+um about data modeling a story that when
+
+348
+00:13:36,899 --> 00:13:38,820
+I joined uh when I joined up TV almost
+
+349
+00:13:38,820 --> 00:13:41,100
+10 years ago
+
+350
+00:13:41,100 --> 00:13:43,860
+um there was an algorithm turning study
+
+351
+00:13:43,860 --> 00:13:45,540
+that was really smart
+
+352
+00:13:45,540 --> 00:13:47,579
+um that wanted to be fast
+
+353
+00:13:47,579 --> 00:13:49,200
+now you probably already encountered
+
+354
+00:13:49,200 --> 00:13:50,519
+that
+
+355
+00:13:50,519 --> 00:13:52,019
+um in your career you know there is
+
+356
+00:13:52,019 --> 00:13:53,639
+there is a software a
+
+357
+00:13:53,639 --> 00:13:55,740
+and at some point some Engineers start
+
+358
+00:13:55,740 --> 00:13:57,720
+working on software B
+
+359
+00:13:57,720 --> 00:14:00,300
+and at the beginning b
+
+360
+00:14:00,300 --> 00:14:02,459
+um doesn't really have a the goal of B
+
+361
+00:14:02,459 --> 00:14:04,380
+is not per se to replace a
+
+362
+00:14:04,380 --> 00:14:06,779
+but at some point B becomes so nice but
+
+363
+00:14:06,779 --> 00:14:08,579
+everyone wants to walk on B and then it
+
+364
+00:14:08,579 --> 00:14:11,040
+becomes a goal to replace a
+
+365
+00:14:11,040 --> 00:14:12,959
+right you probably recognize that it's a
+
+366
+00:14:12,959 --> 00:14:14,760
+typical engineering thing
+
+367
+00:14:14,760 --> 00:14:17,339
+well in that case the poem was that our
+
+368
+00:14:17,339 --> 00:14:20,279
+algorithm a was quite fast not not
+
+369
+00:14:20,279 --> 00:14:22,980
+blazing's mouth relatively relatively
+
+370
+00:14:22,980 --> 00:14:23,820
+fast
+
+371
+00:14:23,820 --> 00:14:25,680
+and B was a software that was then
+
+372
+00:14:25,680 --> 00:14:27,540
+designed to be much smarter but not
+
+373
+00:14:27,540 --> 00:14:29,339
+perceive faster
+
+374
+00:14:29,339 --> 00:14:31,139
+and I witnessed
+
+375
+00:14:31,139 --> 00:14:33,600
+brilliant Engineers
+
+376
+00:14:33,600 --> 00:14:36,720
+um working on making this this algorithm
+
+377
+00:14:36,720 --> 00:14:38,399
+build that was very smart trying you
+
+378
+00:14:38,399 --> 00:14:40,320
+know as fast as a
+
+379
+00:14:40,320 --> 00:14:43,560
+month month engineering time
+
+380
+00:14:43,560 --> 00:14:45,540
+um you know were poor into the default
+
+381
+00:14:45,540 --> 00:14:49,079
+and eventually I also tried I was I was
+
+382
+00:14:49,079 --> 00:14:50,940
+quite new in there but you know I also
+
+383
+00:14:50,940 --> 00:14:54,000
+gave it a shot inventory didn't work so
+
+384
+00:14:54,000 --> 00:14:55,920
+I was quite um quite surprised you know
+
+385
+00:14:55,920 --> 00:14:57,660
+I was like oh all these amazing tactics
+
+386
+00:14:57,660 --> 00:14:59,519
+and everything and like all this um all
+
+387
+00:14:59,519 --> 00:15:00,899
+this engineer trying to do that but why
+
+388
+00:15:00,899 --> 00:15:03,360
+Why didn't it walk
+
+389
+00:15:03,360 --> 00:15:05,940
+well back to what we what we said about
+
+390
+00:15:05,940 --> 00:15:07,980
+the designing for performance is that it
+
+391
+00:15:07,980 --> 00:15:10,440
+was not designed for it
+
+392
+00:15:10,440 --> 00:15:13,019
+and again there are many reasons
+
+393
+00:15:13,019 --> 00:15:14,940
+um that you know a certain software
+
+394
+00:15:14,940 --> 00:15:16,440
+wouldn't be able to be fast but the main
+
+395
+00:15:16,440 --> 00:15:18,959
+one that I want to share with you today
+
+396
+00:15:18,959 --> 00:15:21,720
+um is about data
+
+397
+00:15:21,720 --> 00:15:24,540
+is that if you don't really design your
+
+398
+00:15:24,540 --> 00:15:25,980
+software properly
+
+399
+00:15:25,980 --> 00:15:28,920
+it's just gonna be slow everywhere
+
+400
+00:15:28,920 --> 00:15:32,100
+so what's on the on this graph
+
+401
+00:15:32,100 --> 00:15:34,680
+this is like the result of a of a
+
+402
+00:15:34,680 --> 00:15:37,920
+profiler a profiling result
+
+403
+00:15:37,920 --> 00:15:40,079
+um it's an in-house profiler that we
+
+404
+00:15:40,079 --> 00:15:42,360
+built on the top of a clang x-ray
+
+405
+00:15:42,360 --> 00:15:44,399
+so we instrument the code and we add
+
+406
+00:15:44,399 --> 00:15:47,880
+some like time stamping
+
+407
+00:15:47,880 --> 00:15:49,620
+on the right you see some function names
+
+408
+00:15:49,620 --> 00:15:51,899
+and on the left not sure if you can read
+
+409
+00:15:51,899 --> 00:15:53,339
+it it's a bit small but you have some
+
+410
+00:15:53,339 --> 00:15:54,600
+time
+
+411
+00:15:54,600 --> 00:15:56,820
+and then there is this graph
+
+412
+00:15:56,820 --> 00:15:59,220
+and so the take on this thing is that
+
+413
+00:15:59,220 --> 00:16:02,040
+you know what you see in textbook when
+
+414
+00:16:02,040 --> 00:16:04,440
+it comes to profiling and make things
+
+415
+00:16:04,440 --> 00:16:06,120
+fast that usually
+
+416
+00:16:06,120 --> 00:16:08,100
+eighty percent of your CPU time is going
+
+417
+00:16:08,100 --> 00:16:10,139
+to be in 20 of your code
+
+418
+00:16:10,139 --> 00:16:12,360
+but it's awesome then you can just make
+
+419
+00:16:12,360 --> 00:16:13,620
+that fast and you optimize everything
+
+420
+00:16:13,620 --> 00:16:15,980
+well that's actually in the textbook
+
+421
+00:16:15,980 --> 00:16:18,779
+reality is
+
+422
+00:16:18,779 --> 00:16:20,699
+um if you don't model properly your data
+
+423
+00:16:20,699 --> 00:16:23,040
+you will see something like that
+
+424
+00:16:23,040 --> 00:16:25,560
+and that's very underwhelming because
+
+425
+00:16:25,560 --> 00:16:27,540
+there is no there is no kind of hotspot
+
+426
+00:16:27,540 --> 00:16:29,339
+there is nothing to see it's just flow
+
+427
+00:16:29,339 --> 00:16:30,839
+everywhere okay why is it slow
+
+428
+00:16:30,839 --> 00:16:34,279
+everywhere because it cannot fit in cash
+
+429
+00:16:36,060 --> 00:16:38,699
+so the first strategy is all about is is
+
+430
+00:16:38,699 --> 00:16:40,740
+going to be about the size and your
+
+431
+00:16:40,740 --> 00:16:44,519
+locality of the of the data
+
+432
+00:16:44,519 --> 00:16:47,220
+and here I put an example of um you know
+
+433
+00:16:47,220 --> 00:16:48,300
+some
+
+434
+00:16:48,300 --> 00:16:50,399
+some size of cash just you know to get
+
+435
+00:16:50,399 --> 00:16:52,500
+an ID of what we have on like modern
+
+436
+00:16:52,500 --> 00:16:54,540
+modern processors
+
+437
+00:16:54,540 --> 00:16:55,680
+um you know on the different level of
+
+438
+00:16:55,680 --> 00:16:56,690
+cash
+
+439
+00:16:56,690 --> 00:16:57,300
+[Music]
+
+440
+00:16:57,300 --> 00:16:57,899
+um
+
+441
+00:16:57,899 --> 00:17:00,060
+you know up front when you design your
+
+442
+00:17:00,060 --> 00:17:03,420
+system how much data you need
+
+443
+00:17:03,420 --> 00:17:05,720
+look in trading we know roughly how many
+
+444
+00:17:05,720 --> 00:17:07,980
+uh stocks for example we are going to
+
+445
+00:17:07,980 --> 00:17:09,780
+trade in an Argo we know how much data
+
+446
+00:17:09,780 --> 00:17:11,579
+we manipulate so we
+
+447
+00:17:11,579 --> 00:17:13,140
+we know
+
+448
+00:17:13,140 --> 00:17:15,959
+um like if it's gonna fit in this cache
+
+449
+00:17:15,959 --> 00:17:17,699
+or depending on the data structure that
+
+450
+00:17:17,699 --> 00:17:19,679
+we use we already know a phone or we
+
+451
+00:17:19,679 --> 00:17:21,059
+should know we should have an ID if it
+
+452
+00:17:21,059 --> 00:17:22,559
+fits or not if it doesn't then you can
+
+453
+00:17:22,559 --> 00:17:24,839
+choose to have more cash you can split
+
+454
+00:17:24,839 --> 00:17:27,900
+your application across several cores or
+
+455
+00:17:27,900 --> 00:17:30,000
+you want to call several servers but you
+
+456
+00:17:30,000 --> 00:17:31,260
+need you need to take that into account
+
+457
+00:17:31,260 --> 00:17:33,240
+in your in your design
+
+458
+00:17:33,240 --> 00:17:35,160
+and something that is also often
+
+459
+00:17:35,160 --> 00:17:36,720
+Overlook is that we think a lot about
+
+460
+00:17:36,720 --> 00:17:38,280
+our code
+
+461
+00:17:38,280 --> 00:17:40,140
+because we love our card
+
+462
+00:17:40,140 --> 00:17:41,640
+but we don't really think about our
+
+463
+00:17:41,640 --> 00:17:44,940
+colleagues the thing is
+
+464
+00:17:44,940 --> 00:17:46,500
+um you need to think about the system as
+
+465
+00:17:46,500 --> 00:17:48,720
+well so like when you when you actually
+
+466
+00:17:48,720 --> 00:17:50,280
+have your application on a car you
+
+467
+00:17:50,280 --> 00:17:52,500
+effectively share your last level on
+
+468
+00:17:52,500 --> 00:17:55,320
+cash with your you know excluding you
+
+469
+00:17:55,320 --> 00:17:56,760
+know that is not there already for a few
+
+470
+00:17:56,760 --> 00:17:59,160
+years his code is still running uh on
+
+471
+00:17:59,160 --> 00:18:01,500
+that call next to yours and it can it
+
+472
+00:18:01,500 --> 00:18:03,419
+can affect a lot the the performance of
+
+473
+00:18:03,419 --> 00:18:05,960
+your application
+
+474
+00:18:07,679 --> 00:18:11,039
+and so again data model issues are from
+
+475
+00:18:11,039 --> 00:18:13,140
+my experience like the main
+
+476
+00:18:13,140 --> 00:18:16,080
+um the main caveats that um you know
+
+477
+00:18:16,080 --> 00:18:18,299
+Engineers fall into when it comes to uh
+
+478
+00:18:18,299 --> 00:18:19,980
+designing
+
+479
+00:18:19,980 --> 00:18:22,020
+um a system so this is like a war story
+
+480
+00:18:22,020 --> 00:18:24,120
+from just three weeks ago so I thought I
+
+481
+00:18:24,120 --> 00:18:26,460
+would include it in um in today's
+
+482
+00:18:26,460 --> 00:18:28,919
+presentation so what you have on the
+
+483
+00:18:28,919 --> 00:18:30,240
+x-axis is
+
+484
+00:18:30,240 --> 00:18:33,600
+to have two days
+
+485
+00:18:33,600 --> 00:18:36,179
+um and then the second day we updated
+
+486
+00:18:36,179 --> 00:18:38,820
+the binary around you know 20 20 past
+
+487
+00:18:38,820 --> 00:18:41,160
+two or so and so the y-axis is the
+
+488
+00:18:41,160 --> 00:18:42,840
+latency of the system
+
+489
+00:18:42,840 --> 00:18:45,900
+and you have just drastic change
+
+490
+00:18:45,900 --> 00:18:48,240
+um and the change was mostly about
+
+491
+00:18:48,240 --> 00:18:51,179
+moving data around and making sure that
+
+492
+00:18:51,179 --> 00:18:53,520
+it was well couldn't fit internally in
+
+493
+00:18:53,520 --> 00:18:55,440
+the cache but just at least it would fit
+
+494
+00:18:55,440 --> 00:18:56,700
+better
+
+495
+00:18:56,700 --> 00:18:58,200
+so it's not really only if you would see
+
+496
+00:18:58,200 --> 00:18:59,580
+the code change it was not really
+
+497
+00:18:59,580 --> 00:19:01,980
+anything fancy it's just moving things
+
+498
+00:19:01,980 --> 00:19:03,720
+around on removing things so they're
+
+499
+00:19:03,720 --> 00:19:05,640
+more packed and together
+
+500
+00:19:05,640 --> 00:19:08,840
+so let's take an example
+
+501
+00:19:09,419 --> 00:19:11,360
+um a core element of a training system
+
+502
+00:19:11,360 --> 00:19:14,940
+is what we call an instrument store
+
+503
+00:19:14,940 --> 00:19:17,100
+we're not going to you know what is an
+
+504
+00:19:17,100 --> 00:19:18,600
+instrument exactly but you can imagine
+
+505
+00:19:18,600 --> 00:19:22,020
+it's a stock or ETF something like that
+
+506
+00:19:22,020 --> 00:19:23,940
+it's a relatively small data structure
+
+507
+00:19:23,940 --> 00:19:26,520
+it's less than a kilobyte in general
+
+508
+00:19:26,520 --> 00:19:29,940
+and we have you know not so many below
+
+509
+00:19:29,940 --> 00:19:32,160
+so not so sure between one and ten
+
+510
+00:19:32,160 --> 00:19:36,600
+thousands of them in uh in an algo
+
+511
+00:19:36,600 --> 00:19:38,280
+you want to do a lookup from time to
+
+512
+00:19:38,280 --> 00:19:41,280
+time you receive an ID from an external
+
+513
+00:19:41,280 --> 00:19:43,200
+um you know process you receive an ID so
+
+514
+00:19:43,200 --> 00:19:46,380
+you want to do a lookup but it's not
+
+515
+00:19:46,380 --> 00:19:48,240
+the latency of this hookup is not too
+
+516
+00:19:48,240 --> 00:19:51,059
+critical you want to be reasonably fast
+
+517
+00:19:51,059 --> 00:19:53,280
+and last requirement is that most of the
+
+518
+00:19:53,280 --> 00:19:55,200
+code wants to store reference to this
+
+519
+00:19:55,200 --> 00:19:57,360
+instrument we don't want to do
+
+520
+00:19:57,360 --> 00:19:58,799
+um you know within the system lookups
+
+521
+00:19:58,799 --> 00:20:00,000
+all the time we want to keep reference
+
+522
+00:20:00,000 --> 00:20:01,860
+because that's that's just nice
+
+523
+00:20:01,860 --> 00:20:03,600
+it's a nice characteristic so the store
+
+524
+00:20:03,600 --> 00:20:05,160
+the instrument Stone you know it owns
+
+525
+00:20:05,160 --> 00:20:06,900
+all these things
+
+526
+00:20:06,900 --> 00:20:09,780
+so what data structure should we use
+
+527
+00:20:09,780 --> 00:20:12,299
+with search requirements
+
+528
+00:20:12,299 --> 00:20:14,700
+well from my experience what I see most
+
+529
+00:20:14,700 --> 00:20:18,780
+people using is the student Auto map
+
+530
+00:20:18,780 --> 00:20:21,780
+and um I like to know the map I think it
+
+531
+00:20:21,780 --> 00:20:23,520
+does great characteristic you know it's
+
+532
+00:20:23,520 --> 00:20:25,260
+reasonably fast
+
+533
+00:20:25,260 --> 00:20:27,120
+um it does actually stable reference on
+
+534
+00:20:27,120 --> 00:20:30,660
+the riyash so that's that's nice
+
+535
+00:20:30,660 --> 00:20:33,120
+um but now the big downside of another
+
+536
+00:20:33,120 --> 00:20:34,320
+map
+
+537
+00:20:34,320 --> 00:20:35,880
+is that
+
+538
+00:20:35,880 --> 00:20:37,980
+um all the elements the value of the
+
+539
+00:20:37,980 --> 00:20:42,059
+hash map will be all over your Hammer
+
+540
+00:20:42,059 --> 00:20:44,160
+like all over your memory so it's like a
+
+541
+00:20:44,160 --> 00:20:46,799
+random walk through your home
+
+542
+00:20:46,799 --> 00:20:48,360
+so often
+
+543
+00:20:48,360 --> 00:20:49,679
+um you know if you if you if you watch
+
+544
+00:20:49,679 --> 00:20:51,960
+talk or from previous in a meeting CBP
+
+545
+00:20:51,960 --> 00:20:53,520
+or cbbcon about like performance or cash
+
+546
+00:20:53,520 --> 00:20:54,900
+friendliness you see all this Benchmark
+
+547
+00:20:54,900 --> 00:20:57,840
+about stood list and stood vector
+
+548
+00:20:57,840 --> 00:21:00,360
+and and I think sometimes people take a
+
+549
+00:21:00,360 --> 00:21:01,320
+bit to
+
+550
+00:21:01,320 --> 00:21:02,760
+um you know the first degree the fact
+
+551
+00:21:02,760 --> 00:21:04,260
+that you know we look at stood vectors
+
+552
+00:21:04,260 --> 00:21:05,640
+to at least
+
+553
+00:21:05,640 --> 00:21:08,340
+and we say students is bad it's not
+
+554
+00:21:08,340 --> 00:21:10,799
+really about to at least it's about the
+
+555
+00:21:10,799 --> 00:21:12,840
+memory model of stood list
+
+556
+00:21:12,840 --> 00:21:14,760
+if you want to be fast the memory moral
+
+557
+00:21:14,760 --> 00:21:16,620
+of students itself is bad and stood
+
+558
+00:21:16,620 --> 00:21:19,740
+another map of the same memory model
+
+559
+00:21:19,740 --> 00:21:22,200
+um it is a node container which is each
+
+560
+00:21:22,200 --> 00:21:23,460
+element is going to be allocated in
+
+561
+00:21:23,460 --> 00:21:24,720
+separate node
+
+562
+00:21:24,720 --> 00:21:26,580
+and so that's the main the main problem
+
+563
+00:21:26,580 --> 00:21:28,940
+there
+
+564
+00:21:29,760 --> 00:21:32,940
+so like already a better solution or
+
+565
+00:21:32,940 --> 00:21:35,640
+something that is a nicer is uh to use a
+
+566
+00:21:35,640 --> 00:21:39,299
+vector close them up
+
+567
+00:21:39,299 --> 00:21:41,460
+but then this doesn't only satisfy our
+
+568
+00:21:41,460 --> 00:21:42,840
+requirements anymore because stood
+
+569
+00:21:42,840 --> 00:21:45,419
+Vector on the resides we're going to you
+
+570
+00:21:45,419 --> 00:21:47,159
+know not have a value reference anymore
+
+571
+00:21:47,159 --> 00:21:50,360
+so that that's not great
+
+572
+00:21:51,659 --> 00:21:53,760
+so my like my favorite solution for that
+
+573
+00:21:53,760 --> 00:21:55,980
+is to use like a container called stable
+
+574
+00:21:55,980 --> 00:21:57,720
+Vector I'm going to show you like the
+
+575
+00:21:57,720 --> 00:21:59,520
+the current next line
+
+576
+00:21:59,520 --> 00:22:02,220
+it's a very very simple container
+
+577
+00:22:02,220 --> 00:22:05,159
+and it is not boost stable Vector that
+
+578
+00:22:05,159 --> 00:22:06,600
+is actually quite a bit different base
+
+579
+00:22:06,600 --> 00:22:08,820
+uh boost table Vector is again a not
+
+580
+00:22:08,820 --> 00:22:09,840
+container
+
+581
+00:22:09,840 --> 00:22:13,440
+which was the stable Vector as the same
+
+582
+00:22:13,440 --> 00:22:15,299
+property of a vector continuous memory
+
+583
+00:22:15,299 --> 00:22:17,460
+stable pointer
+
+584
+00:22:17,460 --> 00:22:19,559
+um this one actually Vector didn't have
+
+585
+00:22:19,559 --> 00:22:21,480
+it but it actually had the stability to
+
+586
+00:22:21,480 --> 00:22:22,980
+that vector
+
+587
+00:22:22,980 --> 00:22:26,000
+so what is it
+
+588
+00:22:26,159 --> 00:22:29,280
+so it's a stood Vector of
+
+589
+00:22:29,280 --> 00:22:31,320
+static Vector so I'm not sure if you're
+
+590
+00:22:31,320 --> 00:22:34,440
+familiar with Boost static Vector it's
+
+591
+00:22:34,440 --> 00:22:36,659
+it's roughly a stood array
+
+592
+00:22:36,659 --> 00:22:38,700
+with like also a size so that you know
+
+593
+00:22:38,700 --> 00:22:41,539
+how many elements are in the right
+
+594
+00:22:41,539 --> 00:22:44,880
+pre-allocated a vector and so we have a
+
+595
+00:22:44,880 --> 00:22:46,440
+vector of the static vector and we can
+
+596
+00:22:46,440 --> 00:22:47,960
+define a chunk size
+
+597
+00:22:47,960 --> 00:22:51,000
+so can you recognize uh so this this
+
+598
+00:22:51,000 --> 00:22:53,520
+container is very close to
+
+599
+00:22:53,520 --> 00:22:56,640
+a STL container do you recognize it
+
+600
+00:22:56,640 --> 00:22:59,220
+yes that was fast yeah stood deck so
+
+601
+00:22:59,220 --> 00:23:01,140
+indeed it's it's to Deck the big
+
+602
+00:23:01,140 --> 00:23:03,240
+difference to deck is that we can
+
+603
+00:23:03,240 --> 00:23:04,980
+um yeah we can customize this chunk size
+
+604
+00:23:04,980 --> 00:23:06,419
+we might say oh that's just a small
+
+605
+00:23:06,419 --> 00:23:07,679
+difference effectively it's big because
+
+606
+00:23:07,679 --> 00:23:10,140
+for our locality it actually matters and
+
+607
+00:23:10,140 --> 00:23:11,940
+stood deck has a very poor locality
+
+608
+00:23:11,940 --> 00:23:14,640
+because of that while the implementation
+
+609
+00:23:14,640 --> 00:23:16,559
+is compiler dependent but most compiler
+
+610
+00:23:16,559 --> 00:23:19,919
+will take a relatively small chunk size
+
+611
+00:23:19,919 --> 00:23:22,020
+and as I said the downside is that you
+
+612
+00:23:22,020 --> 00:23:23,820
+pay a little bit of overhead
+
+613
+00:23:23,820 --> 00:23:25,200
+um when you call the you know the
+
+614
+00:23:25,200 --> 00:23:27,120
+autopartum Square Market or a few
+
+615
+00:23:27,120 --> 00:23:29,159
+iterators that's what I put on the right
+
+616
+00:23:29,159 --> 00:23:30,900
+if you provide it you will see you can
+
+617
+00:23:30,900 --> 00:23:32,640
+spend a lot of time shifting bits you
+
+618
+00:23:32,640 --> 00:23:34,500
+know to calculate the index
+
+619
+00:23:34,500 --> 00:23:35,940
+because yeah you don't do modulo or
+
+620
+00:23:35,940 --> 00:23:38,580
+division because you take a power of two
+
+621
+00:23:38,580 --> 00:23:40,559
+but that's you know if you have slightly
+
+622
+00:23:40,559 --> 00:23:41,700
+different requirements if you want a
+
+623
+00:23:41,700 --> 00:23:43,020
+good walk through this content of us you
+
+624
+00:23:43,020 --> 00:23:44,220
+can actually do a better implementation
+
+625
+00:23:44,220 --> 00:23:45,539
+I mean different implementation than
+
+626
+00:23:45,539 --> 00:23:48,419
+that it's just a trade-off so this is
+
+627
+00:23:48,419 --> 00:23:50,280
+one of my favorite container because
+
+628
+00:23:50,280 --> 00:23:52,679
+it's simple simple things are fast and
+
+629
+00:23:52,679 --> 00:23:55,700
+you know you keep things together
+
+630
+00:23:56,280 --> 00:23:58,320
+so that's our strategy you know we want
+
+631
+00:23:58,320 --> 00:24:01,380
+to keep things local and and small and a
+
+632
+00:24:01,380 --> 00:24:03,299
+great measure you know to check that
+
+633
+00:24:03,299 --> 00:24:05,640
+you're doing that well is the WSS the
+
+634
+00:24:05,640 --> 00:24:08,460
+working Set Side so not to be
+
+635
+00:24:08,460 --> 00:24:11,280
+um confused with RSS so the RSS is
+
+636
+00:24:11,280 --> 00:24:14,280
+usually what we allocate and touch
+
+637
+00:24:14,280 --> 00:24:15,539
+this is
+
+638
+00:24:15,539 --> 00:24:18,360
+um the size of your workload
+
+639
+00:24:18,360 --> 00:24:20,880
+and in general we can measure it in
+
+640
+00:24:20,880 --> 00:24:22,440
+Cache lines
+
+641
+00:24:22,440 --> 00:24:24,360
+um that effectively there is not really
+
+642
+00:24:24,360 --> 00:24:26,580
+any any tool to measure it in Cache
+
+643
+00:24:26,580 --> 00:24:30,240
+lines so Brandon Greggs your performance
+
+644
+00:24:30,240 --> 00:24:32,280
+engineer from Netflix and developed a
+
+645
+00:24:32,280 --> 00:24:34,260
+small and very nice tool you know to
+
+646
+00:24:34,260 --> 00:24:37,260
+measure it but in pages
+
+647
+00:24:37,260 --> 00:24:39,179
+so you might say oh that's not so nice
+
+648
+00:24:39,179 --> 00:24:40,799
+because you know pages on Cache lines
+
+649
+00:24:40,799 --> 00:24:42,900
+are actually quite different but um
+
+650
+00:24:42,900 --> 00:24:44,760
+let me prove you that it's actually
+
+651
+00:24:44,760 --> 00:24:47,460
+really really nice so we take a
+
+652
+00:24:47,460 --> 00:24:50,360
+benchmark like this
+
+653
+00:24:51,120 --> 00:24:52,320
+um
+
+654
+00:24:52,320 --> 00:24:55,260
+to be clear we do not really care in
+
+655
+00:24:55,260 --> 00:24:56,820
+that Benchmark about the speed of
+
+656
+00:24:56,820 --> 00:24:58,679
+execution we we're not interested in
+
+657
+00:24:58,679 --> 00:25:01,260
+that we just use this code you know to
+
+658
+00:25:01,260 --> 00:25:03,679
+calculate the WSS
+
+659
+00:25:03,679 --> 00:25:06,299
+so we declare a stable Vector we put
+
+660
+00:25:06,299 --> 00:25:07,919
+some integer in there and then we do a
+
+661
+00:25:07,919 --> 00:25:09,059
+sum on the sum you're just going to
+
+662
+00:25:09,059 --> 00:25:10,380
+touch all the elements so we can
+
+663
+00:25:10,380 --> 00:25:12,960
+calculate or see you know the WSS on
+
+664
+00:25:12,960 --> 00:25:14,880
+this load we do similarly on the two
+
+665
+00:25:14,880 --> 00:25:16,799
+dollar map
+
+666
+00:25:16,799 --> 00:25:19,200
+small detail actually important detail
+
+667
+00:25:19,200 --> 00:25:21,240
+you see that there is a stoot list there
+
+668
+00:25:21,240 --> 00:25:22,559
+called TMP
+
+669
+00:25:22,559 --> 00:25:24,360
+where we push back a bunch of elements
+
+670
+00:25:24,360 --> 00:25:27,080
+in between our employees
+
+671
+00:25:27,080 --> 00:25:29,820
+we do this and that's that's very
+
+672
+00:25:29,820 --> 00:25:31,140
+important when you when you do such
+
+673
+00:25:31,140 --> 00:25:33,120
+micro benchmark
+
+674
+00:25:33,120 --> 00:25:34,740
+um it's a it's a it's in order to
+
+675
+00:25:34,740 --> 00:25:36,539
+randomize the Heap
+
+676
+00:25:36,539 --> 00:25:38,520
+otherwise the result you will have will
+
+677
+00:25:38,520 --> 00:25:40,919
+be so different than what you see in
+
+678
+00:25:40,919 --> 00:25:44,100
+production code that you need to do this
+
+679
+00:25:44,100 --> 00:25:46,140
+in in other words
+
+680
+00:25:46,140 --> 00:25:48,179
+um if if you if you don't do that for
+
+681
+00:25:48,179 --> 00:25:49,740
+example then another map you know all
+
+682
+00:25:49,740 --> 00:25:51,120
+your allocation will be one of these
+
+683
+00:25:51,120 --> 00:25:52,860
+other and depending that's the problem
+
+684
+00:25:52,860 --> 00:25:54,900
+depending on the Heap the malloc
+
+685
+00:25:54,900 --> 00:25:56,419
+implementation you're using your system
+
+686
+00:25:56,419 --> 00:25:58,919
+you might have contiguous allocation
+
+687
+00:25:58,919 --> 00:26:01,020
+which will change a lot to results and
+
+688
+00:26:01,020 --> 00:26:02,460
+you might have that but you might also
+
+689
+00:26:02,460 --> 00:26:04,919
+know that at all so the idea is just to
+
+690
+00:26:04,919 --> 00:26:06,720
+um to remove this this pattern that you
+
+691
+00:26:06,720 --> 00:26:08,460
+have when doing micro benchmarking
+
+692
+00:26:08,460 --> 00:26:10,860
+specifically
+
+693
+00:26:10,860 --> 00:26:14,360
+and so this is what we get
+
+694
+00:26:15,120 --> 00:26:16,620
+um
+
+695
+00:26:16,620 --> 00:26:18,840
+one megabytes for the you know the
+
+696
+00:26:18,840 --> 00:26:21,059
+stable vector
+
+697
+00:26:21,059 --> 00:26:24,240
+so we have a hundred thousand in 32 to
+
+698
+00:26:24,240 --> 00:26:27,419
+400 000 uh bytes and then we have 400
+
+699
+00:26:27,419 --> 00:26:29,700
+megabytes of another map
+
+700
+00:26:29,700 --> 00:26:31,620
+of WSS
+
+701
+00:26:31,620 --> 00:26:34,200
+so you might say okay this tool is just
+
+702
+00:26:34,200 --> 00:26:35,880
+not working and you know this is just
+
+703
+00:26:35,880 --> 00:26:37,260
+absolutely not not the truth you know
+
+704
+00:26:37,260 --> 00:26:39,000
+why would why would we look at that
+
+705
+00:26:39,000 --> 00:26:40,620
+and that's why I say that it's it's
+
+706
+00:26:40,620 --> 00:26:42,179
+actually quite a nice thing that it
+
+707
+00:26:42,179 --> 00:26:43,980
+measure in pages
+
+708
+00:26:43,980 --> 00:26:45,659
+because yeah it is what it is it
+
+709
+00:26:45,659 --> 00:26:48,360
+measuring pages and therefore you get a
+
+710
+00:26:48,360 --> 00:26:51,539
+result that is you might say exaggerated
+
+711
+00:26:51,539 --> 00:26:53,400
+but it gives you a sense of the locality
+
+712
+00:26:53,400 --> 00:26:54,600
+of your data
+
+713
+00:26:54,600 --> 00:26:58,320
+in this Benchmark every single in 32 is
+
+714
+00:26:58,320 --> 00:27:00,480
+on a page
+
+715
+00:27:00,480 --> 00:27:01,799
+so when you think about it you're
+
+716
+00:27:01,799 --> 00:27:03,480
+wasting actually quite some memory right
+
+717
+00:27:03,480 --> 00:27:07,080
+so even if even if you know if you
+
+718
+00:27:07,080 --> 00:27:08,700
+measure in Cache line the result will be
+
+719
+00:27:08,700 --> 00:27:10,980
+much closer the point is you're wasting
+
+720
+00:27:10,980 --> 00:27:13,440
+so many pages that you will suffer
+
+721
+00:27:13,440 --> 00:27:15,659
+of course from like many at least the
+
+722
+00:27:15,659 --> 00:27:17,279
+main thing you will suffer will be tlb
+
+723
+00:27:17,279 --> 00:27:19,200
+Miss because you will just do page
+
+724
+00:27:19,200 --> 00:27:20,580
+lookup all the time this is just with
+
+725
+00:27:20,580 --> 00:27:23,299
+one container
+
+726
+00:27:23,340 --> 00:27:26,279
+so again strategy size and locality you
+
+727
+00:27:26,279 --> 00:27:28,159
+can look at WSS
+
+728
+00:27:28,159 --> 00:27:30,779
+but this is why it matters so much to
+
+729
+00:27:30,779 --> 00:27:33,740
+keep things together
+
+730
+00:27:34,620 --> 00:27:37,679
+so now that we talked about data model
+
+731
+00:27:37,679 --> 00:27:40,740
+let's look at you know how to share this
+
+732
+00:27:40,740 --> 00:27:43,080
+data because it's one thing to have
+
+733
+00:27:43,080 --> 00:27:46,260
+a process that is fast you know that
+
+734
+00:27:46,260 --> 00:27:47,520
+stay in cash
+
+735
+00:27:47,520 --> 00:27:49,799
+usually I mean on any modern processor
+
+736
+00:27:49,799 --> 00:27:51,419
+we have many many cores and we want to
+
+737
+00:27:51,419 --> 00:27:52,679
+share data we're going to communicate
+
+738
+00:27:52,679 --> 00:27:55,880
+between this application
+
+739
+00:27:56,760 --> 00:27:58,200
+so
+
+740
+00:27:58,200 --> 00:28:01,559
+one strategy so what we want to do here
+
+741
+00:28:01,559 --> 00:28:03,840
+um is we receive this this Market data
+
+742
+00:28:03,840 --> 00:28:05,580
+10 gigabit per second so that's on the
+
+743
+00:28:05,580 --> 00:28:08,039
+on the top in this market data receiver
+
+744
+00:28:08,039 --> 00:28:10,559
+and we want to that's very typical of
+
+745
+00:28:10,559 --> 00:28:13,320
+trading uh system we want to Fan out all
+
+746
+00:28:13,320 --> 00:28:14,640
+this data
+
+747
+00:28:14,640 --> 00:28:16,500
+to many different applications
+
+748
+00:28:16,500 --> 00:28:18,539
+usually you have like 30 to call on that
+
+749
+00:28:18,539 --> 00:28:20,460
+server you have like yeah roughly 30
+
+750
+00:28:20,460 --> 00:28:23,460
+application running on that server and
+
+751
+00:28:23,460 --> 00:28:25,559
+you want all of them to receive the same
+
+752
+00:28:25,559 --> 00:28:27,059
+Market data
+
+753
+00:28:27,059 --> 00:28:29,700
+right so what should be your strategy
+
+754
+00:28:29,700 --> 00:28:31,200
+there
+
+755
+00:28:31,200 --> 00:28:35,220
+um we want low latency right so average
+
+756
+00:28:35,220 --> 00:28:38,159
+less than 100 nanoseconds
+
+757
+00:28:38,159 --> 00:28:41,279
+um also like not so much cheetah
+
+758
+00:28:41,279 --> 00:28:43,380
+and um and our strategy should Target
+
+759
+00:28:43,380 --> 00:28:45,419
+many consumers
+
+760
+00:28:45,419 --> 00:28:48,360
+but only one producer
+
+761
+00:28:48,360 --> 00:28:51,480
+and the key element is that the consumer
+
+762
+00:28:51,480 --> 00:28:54,600
+should not affect the producer why that
+
+763
+00:28:54,600 --> 00:28:57,140
+because the producer in drain is getting
+
+764
+00:28:57,140 --> 00:28:59,340
+linerates data
+
+765
+00:28:59,340 --> 00:29:01,380
+if any of the consumer would block it
+
+766
+00:29:01,380 --> 00:29:03,179
+you know we would start dropping packets
+
+767
+00:29:03,179 --> 00:29:04,740
+you know and then then you know the old
+
+768
+00:29:04,740 --> 00:29:07,200
+system just falls apart they should not
+
+769
+00:29:07,200 --> 00:29:09,240
+affect it
+
+770
+00:29:09,240 --> 00:29:12,120
+and so in order to do that we have um
+
+771
+00:29:12,120 --> 00:29:13,440
+you know we make the decision between
+
+772
+00:29:13,440 --> 00:29:15,539
+two two things here we want to have
+
+773
+00:29:15,539 --> 00:29:17,340
+events
+
+774
+00:29:17,340 --> 00:29:18,840
+that we want to send
+
+775
+00:29:18,840 --> 00:29:20,760
+and state so
+
+776
+00:29:20,760 --> 00:29:23,880
+what do I mean exactly by that
+
+777
+00:29:23,880 --> 00:29:25,740
+okay first of all how much how much data
+
+778
+00:29:25,740 --> 00:29:28,640
+are we exactly talking about
+
+779
+00:29:28,679 --> 00:29:31,020
+um this is on you know one one multicast
+
+780
+00:29:31,020 --> 00:29:32,940
+channel just to get an ID
+
+781
+00:29:32,940 --> 00:29:34,740
+um it's it's on the on the U.S market
+
+782
+00:29:34,740 --> 00:29:37,200
+SMP future
+
+783
+00:29:37,200 --> 00:29:39,299
+we received per month for at least 300
+
+784
+00:29:39,299 --> 00:29:41,159
+million message
+
+785
+00:29:41,159 --> 00:29:45,000
+all right these are the Lord is that um
+
+786
+00:29:45,000 --> 00:29:48,120
+effectively not so much you know if this
+
+787
+00:29:48,120 --> 00:29:49,380
+is really like what one application
+
+788
+00:29:49,380 --> 00:29:51,120
+should receive it's manageable the
+
+789
+00:29:51,120 --> 00:29:52,140
+problem is
+
+790
+00:29:52,140 --> 00:29:54,179
+it's very busy again think about the
+
+791
+00:29:54,179 --> 00:29:56,159
+headliner we saw before
+
+792
+00:29:56,159 --> 00:29:58,500
+can be very quiet during the day and
+
+793
+00:29:58,500 --> 00:30:01,020
+then there is a headline and and this is
+
+794
+00:30:01,020 --> 00:30:02,880
+it everyone reacts so you get a million
+
+795
+00:30:02,880 --> 00:30:04,200
+message
+
+796
+00:30:04,200 --> 00:30:05,580
+um you get a burst of like a minute
+
+797
+00:30:05,580 --> 00:30:08,659
+message in less than a second
+
+798
+00:30:09,600 --> 00:30:11,760
+back to what we were saying about Evans
+
+799
+00:30:11,760 --> 00:30:12,960
+and States
+
+800
+00:30:12,960 --> 00:30:13,679
+um
+
+801
+00:30:13,679 --> 00:30:15,419
+so what you want to send between this
+
+802
+00:30:15,419 --> 00:30:17,640
+application is for example this order
+
+803
+00:30:17,640 --> 00:30:19,980
+book so think about another book as you
+
+804
+00:30:19,980 --> 00:30:21,899
+know a few Pisces you know that we want
+
+805
+00:30:21,899 --> 00:30:23,520
+to bury or sell
+
+806
+00:30:23,520 --> 00:30:26,039
+and you have that instrument we want to
+
+807
+00:30:26,039 --> 00:30:27,419
+we want to share this
+
+808
+00:30:27,419 --> 00:30:31,140
+we have two ways in um in our system to
+
+809
+00:30:31,140 --> 00:30:33,360
+to share this data the first one is to
+
+810
+00:30:33,360 --> 00:30:35,899
+send an event
+
+811
+00:30:36,299 --> 00:30:37,919
+um so think about it as like every
+
+812
+00:30:37,919 --> 00:30:41,399
+single um you know new insertion or you
+
+813
+00:30:41,399 --> 00:30:44,340
+know deletions like amendment of this uh
+
+814
+00:30:44,340 --> 00:30:47,159
+of this other book we wanna send
+
+815
+00:30:47,159 --> 00:30:49,080
+and the second one is well we just want
+
+816
+00:30:49,080 --> 00:30:51,299
+to share the the old thing we don't want
+
+817
+00:30:51,299 --> 00:30:53,220
+to share the state so in one you receive
+
+818
+00:30:53,220 --> 00:30:55,200
+you receive a notification as well and
+
+819
+00:30:55,200 --> 00:30:57,600
+the other one you don't
+
+820
+00:30:57,600 --> 00:31:01,279
+so they are quite quite different
+
+821
+00:31:01,860 --> 00:31:03,419
+and we want to use both in our system
+
+822
+00:31:03,419 --> 00:31:06,000
+right so like the strategy ABC the one I
+
+823
+00:31:06,000 --> 00:31:07,799
+react of this event in order to be able
+
+824
+00:31:07,799 --> 00:31:10,260
+to send an order so they need to receive
+
+825
+00:31:10,260 --> 00:31:12,539
+this event in a low latency way but then
+
+826
+00:31:12,539 --> 00:31:14,760
+if I take the example of uh you know the
+
+827
+00:31:14,760 --> 00:31:16,679
+at the bottom you see this trading GUI
+
+828
+00:31:16,679 --> 00:31:19,740
+if you just you know send ties to a GUI
+
+829
+00:31:19,740 --> 00:31:21,360
+it doesn't really matter you don't want
+
+830
+00:31:21,360 --> 00:31:23,520
+to push 10 gigabyte 10 gigabyte bits of
+
+831
+00:31:23,520 --> 00:31:25,620
+of price per second to agree you know
+
+832
+00:31:25,620 --> 00:31:27,059
+you're not gonna never going to be able
+
+833
+00:31:27,059 --> 00:31:29,940
+to to see that you just want to
+
+834
+00:31:29,940 --> 00:31:32,159
+to have a state where you can as a
+
+835
+00:31:32,159 --> 00:31:33,480
+consumer just
+
+836
+00:31:33,480 --> 00:31:37,260
+pull the data you know from time to time
+
+837
+00:31:37,260 --> 00:31:39,240
+so it's a push versus full approach here
+
+838
+00:31:39,240 --> 00:31:41,460
+we want to look at both of them so let's
+
+839
+00:31:41,460 --> 00:31:42,480
+start
+
+840
+00:31:42,480 --> 00:31:45,679
+first of all state
+
+841
+00:31:45,720 --> 00:31:47,520
+um we are definitely in the domain of
+
+842
+00:31:47,520 --> 00:31:50,940
+like you know like clock data structure
+
+843
+00:31:50,940 --> 00:31:53,940
+and so we have we have a lot of options
+
+844
+00:31:53,940 --> 00:31:56,100
+there so today I'm just going to talk
+
+845
+00:31:56,100 --> 00:31:58,919
+about one because I think this is this
+
+846
+00:31:58,919 --> 00:32:00,899
+is like the you know like the maybe not
+
+847
+00:32:00,899 --> 00:32:02,460
+the perfect fit but like one that is
+
+848
+00:32:02,460 --> 00:32:05,159
+definitely underrated
+
+849
+00:32:05,159 --> 00:32:07,380
+um not so many people talk about it and
+
+850
+00:32:07,380 --> 00:32:09,360
+it's actually a great fit
+
+851
+00:32:09,360 --> 00:32:11,700
+um for trading system or effectively
+
+852
+00:32:11,700 --> 00:32:13,500
+it's used also in you know in chromium
+
+853
+00:32:13,500 --> 00:32:14,940
+but also
+
+854
+00:32:14,940 --> 00:32:17,279
+in the corner because it was originally
+
+855
+00:32:17,279 --> 00:32:18,960
+introduced into the Linux kernel so
+
+856
+00:32:18,960 --> 00:32:21,000
+that's they were called seclog
+
+857
+00:32:21,000 --> 00:32:23,940
+originally fast read write lock
+
+858
+00:32:23,940 --> 00:32:26,039
+and so the problem that the kernel
+
+859
+00:32:26,039 --> 00:32:28,740
+developers had at the time is between
+
+860
+00:32:28,740 --> 00:32:31,799
+user user land and on Canal land like as
+
+861
+00:32:31,799 --> 00:32:33,480
+a user code if you would do a for Loop
+
+862
+00:32:33,480 --> 00:32:36,419
+we'd get time of the day
+
+863
+00:32:36,419 --> 00:32:38,159
+um the time that you get you know when
+
+864
+00:32:38,159 --> 00:32:39,899
+you recall the C function get time of
+
+865
+00:32:39,899 --> 00:32:43,080
+the day is um I mean it's updated by the
+
+866
+00:32:43,080 --> 00:32:44,039
+canner
+
+867
+00:32:44,039 --> 00:32:46,740
+and before using this lock
+
+868
+00:32:46,740 --> 00:32:49,140
+um it was just a basic log that was
+
+869
+00:32:49,140 --> 00:32:52,559
+there so the the reader the the code in
+
+870
+00:32:52,559 --> 00:32:54,059
+New Zealand could do a Daniel of service
+
+871
+00:32:54,059 --> 00:32:55,440
+where like the kernel wouldn't be able
+
+872
+00:32:55,440 --> 00:32:57,179
+to get the log so I wanted to like
+
+873
+00:32:57,179 --> 00:32:58,260
+change that
+
+874
+00:32:58,260 --> 00:32:59,820
+and I also wanted to be a high
+
+875
+00:32:59,820 --> 00:33:01,740
+performance so they come up with this
+
+876
+00:33:01,740 --> 00:33:05,100
+SEC clock so what is it exactly
+
+877
+00:33:05,100 --> 00:33:07,380
+so let's look at let's look at code I
+
+878
+00:33:07,380 --> 00:33:09,960
+think it will be simple so this is by
+
+879
+00:33:09,960 --> 00:33:12,840
+the way simplified version of the code
+
+880
+00:33:12,840 --> 00:33:14,880
+um it's not a talk about atomics further
+
+881
+00:33:14,880 --> 00:33:17,100
+in my slides the reference in case you
+
+882
+00:33:17,100 --> 00:33:19,080
+know you want to find the full series
+
+883
+00:33:19,080 --> 00:33:20,840
+code
+
+884
+00:33:20,840 --> 00:33:23,519
+so let's not be distracted by atomics
+
+885
+00:33:23,519 --> 00:33:25,080
+but also let's not use this code
+
+886
+00:33:25,080 --> 00:33:27,059
+directly in uh you know in production
+
+887
+00:33:27,059 --> 00:33:29,700
+because I think it compiles
+
+888
+00:33:29,700 --> 00:33:31,500
+so we have an atomic
+
+889
+00:33:31,500 --> 00:33:33,320
+version here
+
+890
+00:33:33,320 --> 00:33:36,659
+and then we have our data
+
+891
+00:33:36,659 --> 00:33:39,179
+and when the writer wants to publish
+
+892
+00:33:39,179 --> 00:33:41,340
+something it's going to do a plus one on
+
+893
+00:33:41,340 --> 00:33:42,600
+the version
+
+894
+00:33:42,600 --> 00:33:44,460
+copy the data
+
+895
+00:33:44,460 --> 00:33:47,840
+and press one on the version again
+
+896
+00:33:48,240 --> 00:33:50,519
+right some
+
+897
+00:33:50,519 --> 00:33:52,740
+on the right I have the assembly node of
+
+898
+00:33:52,740 --> 00:33:54,720
+this version but of the let's say the
+
+899
+00:33:54,720 --> 00:33:56,340
+the version you can find The Links at
+
+900
+00:33:56,340 --> 00:33:58,740
+the end of my slides and it is you know
+
+901
+00:33:58,740 --> 00:34:00,600
+us you know as fast as you can get you
+
+902
+00:34:00,600 --> 00:34:02,460
+don't have actually even any any locked
+
+903
+00:34:02,460 --> 00:34:04,799
+well this is on Intel of course on 86
+
+904
+00:34:04,799 --> 00:34:06,360
+you don't have any prefix locked
+
+905
+00:34:06,360 --> 00:34:08,220
+instruction
+
+906
+00:34:08,220 --> 00:34:10,859
+um so it's it's fast
+
+907
+00:34:10,859 --> 00:34:12,480
+so you might be wondering where is the
+
+908
+00:34:12,480 --> 00:34:15,599
+trick well the trick is in the reader
+
+909
+00:34:15,599 --> 00:34:17,220
+the reader is a bit special that's where
+
+910
+00:34:17,220 --> 00:34:18,839
+like the smartness of that slot come
+
+911
+00:34:18,839 --> 00:34:19,919
+come from
+
+912
+00:34:19,919 --> 00:34:23,220
+as a reader you read the version
+
+913
+00:34:23,220 --> 00:34:26,580
+if the lowest bit is set to one It it
+
+914
+00:34:26,580 --> 00:34:30,200
+means that there is a right in progress
+
+915
+00:34:30,480 --> 00:34:32,700
+and in that case you're going to return
+
+916
+00:34:32,700 --> 00:34:35,700
+you failed reading the data otherwise
+
+917
+00:34:35,700 --> 00:34:38,399
+you copy the data
+
+918
+00:34:38,399 --> 00:34:40,740
+and then you check you need to recheck
+
+919
+00:34:40,740 --> 00:34:41,639
+the version because while you're
+
+920
+00:34:41,639 --> 00:34:43,500
+equipping the data Maybe the writer you
+
+921
+00:34:43,500 --> 00:34:45,240
+know wrote something so it could be
+
+922
+00:34:45,240 --> 00:34:46,980
+corrupted and therefore you check the
+
+923
+00:34:46,980 --> 00:34:48,359
+version again if the version number
+
+924
+00:34:48,359 --> 00:34:49,320
+match
+
+925
+00:34:49,320 --> 00:34:52,679
+awesome it means that there was no right
+
+926
+00:34:52,679 --> 00:34:55,080
+of course uh you know in that case T
+
+927
+00:34:55,080 --> 00:34:56,879
+needs to be trivial equilibrium using
+
+928
+00:34:56,879 --> 00:34:58,260
+student copy
+
+929
+00:34:58,260 --> 00:34:58,680
+[Music]
+
+930
+00:34:58,680 --> 00:34:59,760
+um
+
+931
+00:34:59,760 --> 00:35:02,520
+that's um that's all good
+
+932
+00:35:02,520 --> 00:35:04,800
+so this is quite special
+
+933
+00:35:04,800 --> 00:35:07,080
+um and that are very interesting
+
+934
+00:35:07,080 --> 00:35:09,839
+properties of that log that's you know
+
+935
+00:35:09,839 --> 00:35:13,079
+in in trading system are amazing first
+
+936
+00:35:13,079 --> 00:35:14,400
+of all you see that it's based on
+
+937
+00:35:14,400 --> 00:35:15,660
+something that we call Optimist
+
+938
+00:35:15,660 --> 00:35:17,460
+optimistic looking
+
+939
+00:35:17,460 --> 00:35:20,400
+right why are we optimistic well because
+
+940
+00:35:20,400 --> 00:35:22,560
+we we start copying the data thinking
+
+941
+00:35:22,560 --> 00:35:25,260
+that it's not going to be changed at the
+
+942
+00:35:25,260 --> 00:35:26,940
+same time as we read
+
+943
+00:35:26,940 --> 00:35:28,800
+so if you have a lot of contention that
+
+944
+00:35:28,800 --> 00:35:31,619
+log is going to be quite bad but if in
+
+945
+00:35:31,619 --> 00:35:33,839
+general you don't then you go as fast as
+
+946
+00:35:33,839 --> 00:35:36,000
+you can
+
+947
+00:35:36,000 --> 00:35:38,160
+it fits a particular pattern when you
+
+948
+00:35:38,160 --> 00:35:40,560
+will have only a few
+
+949
+00:35:40,560 --> 00:35:42,599
+um producer in our case you only have
+
+950
+00:35:42,599 --> 00:35:45,480
+one and many consumer in our case I mean
+
+951
+00:35:45,480 --> 00:35:46,980
+on the diagram I showed you know we have
+
+952
+00:35:46,980 --> 00:35:50,160
+like four or five in real trading
+
+953
+00:35:50,160 --> 00:35:51,720
+application it's more like between 10 or
+
+954
+00:35:51,720 --> 00:35:54,359
+100. so that's that's quite nice and
+
+955
+00:35:54,359 --> 00:35:56,339
+then the last characteristic is
+
+956
+00:35:56,339 --> 00:35:59,280
+the producer is weight free the producer
+
+957
+00:35:59,280 --> 00:36:01,200
+always get the right you know you always
+
+958
+00:36:01,200 --> 00:36:03,240
+get the look no matter what the reader
+
+959
+00:36:03,240 --> 00:36:04,859
+are doing and that that's also really
+
+960
+00:36:04,859 --> 00:36:07,099
+nice
+
+961
+00:36:07,440 --> 00:36:09,660
+so again for like um you know a system
+
+962
+00:36:09,660 --> 00:36:11,099
+where you have a hundred thousand of
+
+963
+00:36:11,099 --> 00:36:13,980
+this very small elements to share
+
+964
+00:36:13,980 --> 00:36:16,020
+um the chance of contention are very low
+
+965
+00:36:16,020 --> 00:36:17,460
+and that's a great property that the
+
+966
+00:36:17,460 --> 00:36:19,560
+more elements you have
+
+967
+00:36:19,560 --> 00:36:22,079
+um the better its case uh engineering
+
+968
+00:36:22,079 --> 00:36:24,780
+system it's like it's it's inverse
+
+969
+00:36:24,780 --> 00:36:27,060
+and in general yeah the data we share is
+
+970
+00:36:27,060 --> 00:36:28,079
+quite small you know we are talking
+
+971
+00:36:28,079 --> 00:36:31,260
+about a few double or floats you know we
+
+972
+00:36:31,260 --> 00:36:32,820
+want to have a few prices there or
+
+973
+00:36:32,820 --> 00:36:35,339
+volume you know system so it's um it
+
+974
+00:36:35,339 --> 00:36:36,480
+works quite well
+
+975
+00:36:36,480 --> 00:36:39,359
+so that's that's one of the you know
+
+976
+00:36:39,359 --> 00:36:40,500
+like first Saturday you don't know to
+
+977
+00:36:40,500 --> 00:36:43,320
+share data this is um this is really
+
+978
+00:36:43,320 --> 00:36:45,660
+nice it's um so the latency you know we
+
+979
+00:36:45,660 --> 00:36:47,760
+could measure it but it's it's just the
+
+980
+00:36:47,760 --> 00:36:49,440
+latency of mem copy so I mean I could I
+
+981
+00:36:49,440 --> 00:36:51,060
+could Benchmark it but like it's very
+
+982
+00:36:51,060 --> 00:36:53,160
+much just benchmarking a mem copy and
+
+983
+00:36:53,160 --> 00:36:55,200
+then of course on the reading side yeah
+
+984
+00:36:55,200 --> 00:36:57,599
+it all depends about like you know the
+
+985
+00:36:57,599 --> 00:36:58,980
+main variable will be the number of
+
+986
+00:36:58,980 --> 00:37:01,980
+producer and also the frequency rates of
+
+987
+00:37:01,980 --> 00:37:03,540
+your of the producer as well president
+
+988
+00:37:03,540 --> 00:37:05,160
+or filament so
+
+989
+00:37:05,160 --> 00:37:07,200
+it's actually yeah The Benchmark didn't
+
+990
+00:37:07,200 --> 00:37:09,180
+really feel like adding one because it's
+
+991
+00:37:09,180 --> 00:37:10,980
+uh it just depends on so many variables
+
+992
+00:37:10,980 --> 00:37:13,800
+that depends on your system
+
+993
+00:37:13,800 --> 00:37:15,780
+but yeah so with this you are you know
+
+994
+00:37:15,780 --> 00:37:18,060
+as fast as you can get
+
+995
+00:37:18,060 --> 00:37:20,099
+um when it comes to like sharing data so
+
+996
+00:37:20,099 --> 00:37:21,599
+the second one
+
+997
+00:37:21,599 --> 00:37:25,020
+that we want to look at is events
+
+998
+00:37:25,020 --> 00:37:27,540
+you want to send now events with
+
+999
+00:37:27,540 --> 00:37:29,460
+notification
+
+1000
+00:37:29,460 --> 00:37:31,619
+um not just sharing a state let's say on
+
+1001
+00:37:31,619 --> 00:37:34,460
+shell memory
+
+1002
+00:37:34,619 --> 00:37:36,540
+so in order to do that you have um again
+
+1003
+00:37:36,540 --> 00:37:38,940
+you know a few few options as I said you
+
+1004
+00:37:38,940 --> 00:37:40,619
+know our strategy is to have very low
+
+1005
+00:37:40,619 --> 00:37:41,760
+Jitter
+
+1006
+00:37:41,760 --> 00:37:43,740
+and you're aiming for like you know less
+
+1007
+00:37:43,740 --> 00:37:45,900
+than 100 nanoseconds
+
+1008
+00:37:45,900 --> 00:37:49,859
+so that discards quite a few options TCP
+
+1009
+00:37:49,859 --> 00:37:51,599
+well anyway not really your natural fit
+
+1010
+00:37:51,599 --> 00:37:54,660
+because we want to Fan out so it doesn't
+
+1011
+00:37:54,660 --> 00:37:57,300
+scale very well
+
+1012
+00:37:57,300 --> 00:37:59,760
+um UDP why not
+
+1013
+00:37:59,760 --> 00:38:02,040
+but you need to use or space it right if
+
+1014
+00:38:02,040 --> 00:38:03,720
+you you cannot go to Kernel you cannot
+
+1015
+00:38:03,720 --> 00:38:05,760
+afford going to Kernel for this event
+
+1016
+00:38:05,760 --> 00:38:09,060
+because of our requirements
+
+1017
+00:38:09,060 --> 00:38:11,339
+so you could use a space it but in my
+
+1018
+00:38:11,339 --> 00:38:13,140
+opinion you know a lot of code
+
+1019
+00:38:13,140 --> 00:38:15,839
+um to manage and quite some complexity
+
+1020
+00:38:15,839 --> 00:38:17,520
+while actually we we don't really want
+
+1021
+00:38:17,520 --> 00:38:19,560
+to send anything between server here our
+
+1022
+00:38:19,560 --> 00:38:22,440
+problem is just on one server we have 32
+
+1023
+00:38:22,440 --> 00:38:24,599
+core we wanna you know like have some
+
+1024
+00:38:24,599 --> 00:38:26,400
+communication between this course
+
+1025
+00:38:26,400 --> 00:38:31,260
+so what a proposition is a queue like
+
+1026
+00:38:31,260 --> 00:38:35,220
+very basic ring buffer on share memory
+
+1027
+00:38:35,220 --> 00:38:37,020
+so let's look at you know what kind of
+
+1028
+00:38:37,020 --> 00:38:39,960
+queue can we can we use here
+
+1029
+00:38:39,960 --> 00:38:43,320
+the first one is um not yet
+
+1030
+00:38:43,320 --> 00:38:46,260
+multi-consumer
+
+1031
+00:38:46,260 --> 00:38:48,599
+so this is a typical single producer
+
+1032
+00:38:48,599 --> 00:38:51,359
+single consumer queue it's um it's the
+
+1033
+00:38:51,359 --> 00:38:53,820
+one that's used in the kernel again if
+
+1034
+00:38:53,820 --> 00:38:56,160
+you look at uh you know the the are you
+
+1035
+00:38:56,160 --> 00:38:58,320
+are you urine
+
+1036
+00:38:58,320 --> 00:39:01,140
+um there is a queue it looks like that
+
+1037
+00:39:01,140 --> 00:39:03,720
+um you have two indices one for the
+
+1038
+00:39:03,720 --> 00:39:06,119
+rider one for the reader
+
+1039
+00:39:06,119 --> 00:39:09,599
+dial aligned uh okay this is again x86
+
+1040
+00:39:09,599 --> 00:39:11,700
+you know 64 so that you avoid any any
+
+1041
+00:39:11,700 --> 00:39:14,579
+sharing and that's why and so it's
+
+1042
+00:39:14,579 --> 00:39:15,359
+called
+
+1043
+00:39:15,359 --> 00:39:18,240
+um you know collaborative queue because
+
+1044
+00:39:18,240 --> 00:39:20,460
+the writer can you know the writer knows
+
+1045
+00:39:20,460 --> 00:39:22,020
+when when the queue is full and
+
+1046
+00:39:22,020 --> 00:39:24,920
+therefore you can push back
+
+1047
+00:39:25,140 --> 00:39:27,780
+we're looking at quite a different Beast
+
+1048
+00:39:27,780 --> 00:39:30,740
+here right we want multi multi-consumer
+
+1049
+00:39:30,740 --> 00:39:33,660
+and so this read index do we really want
+
+1050
+00:39:33,660 --> 00:39:35,640
+to have between 10 or 100 read index
+
+1051
+00:39:35,640 --> 00:39:37,220
+well actually not really that's gonna
+
+1052
+00:39:37,220 --> 00:39:39,900
+scale relatively poorly
+
+1053
+00:39:39,900 --> 00:39:42,000
+and at the same time this pushback
+
+1054
+00:39:42,000 --> 00:39:44,339
+mechanism do we actually want it
+
+1055
+00:39:44,339 --> 00:39:47,099
+no we said that we don't want a reader
+
+1056
+00:39:47,099 --> 00:39:49,140
+to compromise the writer right so in a
+
+1057
+00:39:49,140 --> 00:39:51,660
+system again when you have many many
+
+1058
+00:39:51,660 --> 00:39:54,660
+readers I don't want uh the reader to
+
+1059
+00:39:54,660 --> 00:39:57,300
+influence and to compromise the slow
+
+1060
+00:39:57,300 --> 00:39:59,339
+reader to compromise the inter trading
+
+1061
+00:39:59,339 --> 00:40:00,240
+system
+
+1062
+00:40:00,240 --> 00:40:02,040
+that that would be really bad if if a
+
+1063
+00:40:02,040 --> 00:40:04,079
+reader is slow I just want the hero to
+
+1064
+00:40:04,079 --> 00:40:06,540
+die right at some point the writer is
+
+1065
+00:40:06,540 --> 00:40:09,480
+just going to overrun it and then we
+
+1066
+00:40:09,480 --> 00:40:11,220
+will let it die
+
+1067
+00:40:11,220 --> 00:40:13,740
+so that's good news because you know
+
+1068
+00:40:13,740 --> 00:40:14,940
+relaxing
+
+1069
+00:40:14,940 --> 00:40:16,440
+um that constraint and effectively
+
+1070
+00:40:16,440 --> 00:40:17,940
+that's what we want
+
+1071
+00:40:17,940 --> 00:40:20,040
+we can think of something
+
+1072
+00:40:20,040 --> 00:40:20,820
+um
+
+1073
+00:40:20,820 --> 00:40:23,280
+that can scale better
+
+1074
+00:40:23,280 --> 00:40:25,200
+so this is the first first queue that I
+
+1075
+00:40:25,200 --> 00:40:27,500
+propose
+
+1076
+00:40:28,200 --> 00:40:30,359
+it uses two indices
+
+1077
+00:40:30,359 --> 00:40:33,180
+but both will be updated by the writer
+
+1078
+00:40:33,180 --> 00:40:35,280
+you know reader now we have many of them
+
+1079
+00:40:35,280 --> 00:40:37,200
+you can imagine that they are a bit all
+
+1080
+00:40:37,200 --> 00:40:39,180
+over you know like the queue reading we
+
+1081
+00:40:39,180 --> 00:40:40,619
+the writer doesn't really know where
+
+1082
+00:40:40,619 --> 00:40:42,920
+they are
+
+1083
+00:40:43,320 --> 00:40:46,200
+and so what's um what's happening there
+
+1084
+00:40:46,200 --> 00:40:47,940
+is that the
+
+1085
+00:40:47,940 --> 00:40:50,160
+the writer is going to update this
+
+1086
+00:40:50,160 --> 00:40:52,380
+pending index then it's going to copy
+
+1087
+00:40:52,380 --> 00:40:54,900
+the data and then update index
+
+1088
+00:40:54,900 --> 00:40:56,820
+and that's kind of like how we we will
+
+1089
+00:40:56,820 --> 00:40:58,920
+manage like uh you know like how we will
+
+1090
+00:40:58,920 --> 00:41:02,579
+detect that there is an overflow
+
+1091
+00:41:02,579 --> 00:41:05,460
+again we align this index yeah 64 you
+
+1092
+00:41:05,460 --> 00:41:08,280
+know 64 bytes okay this is again very
+
+1093
+00:41:08,280 --> 00:41:11,720
+x86 oriented
+
+1094
+00:41:12,060 --> 00:41:14,820
+and so simplified code again um you know
+
+1095
+00:41:14,820 --> 00:41:16,260
+the full code wouldn't really fit on the
+
+1096
+00:41:16,260 --> 00:41:18,060
+on the slide because we need to you know
+
+1097
+00:41:18,060 --> 00:41:19,680
+manage the whopping of the queue this
+
+1098
+00:41:19,680 --> 00:41:21,060
+kind of things but this is how it looks
+
+1099
+00:41:21,060 --> 00:41:23,119
+like
+
+1100
+00:41:26,040 --> 00:41:30,180
+and so why do we have these two indices
+
+1101
+00:41:30,180 --> 00:41:33,480
+um is again so the the logic
+
+1102
+00:41:33,480 --> 00:41:35,400
+kind of like the smile that is in a way
+
+1103
+00:41:35,400 --> 00:41:37,380
+is in the reader
+
+1104
+00:41:37,380 --> 00:41:38,940
+it's because you need you need the
+
+1105
+00:41:38,940 --> 00:41:40,800
+spending index on this index you need
+
+1106
+00:41:40,800 --> 00:41:42,480
+that to to check for overflow if you
+
+1107
+00:41:42,480 --> 00:41:44,640
+think that if let's imagine you will
+
+1108
+00:41:44,640 --> 00:41:47,400
+only have index so only one one of this
+
+1109
+00:41:47,400 --> 00:41:49,980
+Atomic Barber uh you would have to
+
+1110
+00:41:49,980 --> 00:41:52,200
+choose if you updated before or after
+
+1111
+00:41:52,200 --> 00:41:53,700
+your mem copy
+
+1112
+00:41:53,700 --> 00:41:55,260
+and there wouldn't be a possibility for
+
+1113
+00:41:55,260 --> 00:41:56,760
+the reader to detect if there is
+
+1114
+00:41:56,760 --> 00:41:58,920
+actually an overall so again very
+
+1115
+00:41:58,920 --> 00:42:00,960
+simplified code absolutely not complete
+
+1116
+00:42:00,960 --> 00:42:04,560
+but this is roughly how it looks like
+
+1117
+00:42:04,560 --> 00:42:07,740
+so what kind of performance do we get
+
+1118
+00:42:07,740 --> 00:42:11,060
+with uh with such code
+
+1119
+00:42:11,460 --> 00:42:13,560
+so this is where we are
+
+1120
+00:42:13,560 --> 00:42:16,079
+in Orange
+
+1121
+00:42:16,079 --> 00:42:19,380
+so I Benchmark against you know the
+
+1122
+00:42:19,380 --> 00:42:22,200
+famous Java descriptor because that's
+
+1123
+00:42:22,200 --> 00:42:23,700
+like the reference in terms of like
+
+1124
+00:42:23,700 --> 00:42:25,440
+blazing fast Q
+
+1125
+00:42:25,440 --> 00:42:28,140
+also doing you know fan out
+
+1126
+00:42:28,140 --> 00:42:31,920
+it's fast you know it's um and then two
+
+1127
+00:42:31,920 --> 00:42:33,960
+two other comparison uh I must say you
+
+1128
+00:42:33,960 --> 00:42:36,660
+know not fair comparison boost lock 3Q
+
+1129
+00:42:36,660 --> 00:42:38,760
+and Moody camera one not fair why that
+
+1130
+00:42:38,760 --> 00:42:41,160
+because uh there are although the SPM
+
+1131
+00:42:41,160 --> 00:42:44,040
+cqs they are doing unicast and not
+
+1132
+00:42:44,040 --> 00:42:46,200
+multicast so like each each of the
+
+1133
+00:42:46,200 --> 00:42:48,720
+consumer is going to you know pick pick
+
+1134
+00:42:48,720 --> 00:42:50,040
+on one of the elements it's kind of like
+
+1135
+00:42:50,040 --> 00:42:51,720
+a load balancer like a queue that we use
+
+1136
+00:42:51,720 --> 00:42:54,060
+now so I put them here but I must say
+
+1137
+00:42:54,060 --> 00:42:55,920
+you know not not fair to compare
+
+1138
+00:42:55,920 --> 00:42:57,780
+directly these numbers
+
+1139
+00:42:57,780 --> 00:43:00,540
+okay so now how do we go faster because
+
+1140
+00:43:00,540 --> 00:43:03,359
+you know that's that's nice but uh it's
+
+1141
+00:43:03,359 --> 00:43:05,400
+um it's always interesting to get a
+
+1142
+00:43:05,400 --> 00:43:07,440
+little bit faster effectively when when
+
+1143
+00:43:07,440 --> 00:43:09,780
+we have a queue in in Java that is in
+
+1144
+00:43:09,780 --> 00:43:11,460
+front of us
+
+1145
+00:43:11,460 --> 00:43:14,579
+um so
+
+1146
+00:43:14,940 --> 00:43:16,740
+the idea is to have less contention
+
+1147
+00:43:16,740 --> 00:43:20,160
+right so the reason that we are a bit
+
+1148
+00:43:20,160 --> 00:43:23,099
+limited is that here
+
+1149
+00:43:23,099 --> 00:43:25,200
+these two indices index and pending
+
+1150
+00:43:25,200 --> 00:43:27,300
+index
+
+1151
+00:43:27,300 --> 00:43:30,599
+um every single push and pop that we do
+
+1152
+00:43:30,599 --> 00:43:33,240
+is going to touch this Index right the
+
+1153
+00:43:33,240 --> 00:43:34,440
+writer is going to update them the
+
+1154
+00:43:34,440 --> 00:43:36,240
+reader is going to read them and that is
+
+1155
+00:43:36,240 --> 00:43:39,119
+going to create to cause a lot of cash
+
+1156
+00:43:39,119 --> 00:43:41,280
+currency traffic
+
+1157
+00:43:41,280 --> 00:43:42,480
+um
+
+1158
+00:43:42,480 --> 00:43:44,579
+so modern CPU all you know use different
+
+1159
+00:43:44,579 --> 00:43:47,700
+cash currency protocol but in short the
+
+1160
+00:43:47,700 --> 00:43:50,220
+cache line uh will never be in an
+
+1161
+00:43:50,220 --> 00:43:51,660
+executive state
+
+1162
+00:43:51,660 --> 00:43:53,819
+and that's that's the main bottleneck
+
+1163
+00:43:53,819 --> 00:43:55,319
+here
+
+1164
+00:43:55,319 --> 00:43:57,540
+so the idea that we want to try is to
+
+1165
+00:43:57,540 --> 00:43:59,220
+you know spread out this Atomic counter
+
+1166
+00:43:59,220 --> 00:44:00,359
+over
+
+1167
+00:44:00,359 --> 00:44:03,180
+you know like all over the place in our
+
+1168
+00:44:03,180 --> 00:44:04,319
+queue you know you kind of like a
+
+1169
+00:44:04,319 --> 00:44:07,560
+concept of elements in the queue
+
+1170
+00:44:07,560 --> 00:44:09,599
+and so we still need some atomics of
+
+1171
+00:44:09,599 --> 00:44:11,280
+course I mean some some uh some things
+
+1172
+00:44:11,280 --> 00:44:12,780
+in there you know to detect the Overflow
+
+1173
+00:44:12,780 --> 00:44:14,640
+so we need one bit you know to see if
+
+1174
+00:44:14,640 --> 00:44:16,079
+the elements is being written and we
+
+1175
+00:44:16,079 --> 00:44:18,359
+need a version to see if the if the
+
+1176
+00:44:18,359 --> 00:44:20,400
+writer didn't you know
+
+1177
+00:44:20,400 --> 00:44:22,380
+um didn't catch up with the reader so
+
+1178
+00:44:22,380 --> 00:44:23,819
+this is what it looks like we start at
+
+1179
+00:44:23,819 --> 00:44:27,420
+zero and then we publish a few elements
+
+1180
+00:44:27,420 --> 00:44:30,119
+the the the fifth one uh not sorry the
+
+1181
+00:44:30,119 --> 00:44:32,520
+sixth one is in is in progress
+
+1182
+00:44:32,520 --> 00:44:34,020
+um isn't being written
+
+1183
+00:44:34,020 --> 00:44:37,819
+and then the writer continued like that
+
+1184
+00:44:39,300 --> 00:44:41,160
+so this is now how it looks like we have
+
+1185
+00:44:41,160 --> 00:44:44,760
+a header with still a atomic viable
+
+1186
+00:44:44,760 --> 00:44:46,200
+but now the big difference is that this
+
+1187
+00:44:46,200 --> 00:44:48,359
+header is only used when when the reader
+
+1188
+00:44:48,359 --> 00:44:49,920
+joined the queue
+
+1189
+00:44:49,920 --> 00:44:51,599
+the rest of the time they are going to
+
+1190
+00:44:51,599 --> 00:44:54,980
+use the one per block
+
+1191
+00:44:56,640 --> 00:44:58,560
+and so the code looks like this
+
+1192
+00:44:58,560 --> 00:45:00,720
+again simplified version
+
+1193
+00:45:00,720 --> 00:45:01,440
+um
+
+1194
+00:45:01,440 --> 00:45:02,819
+didn't want to go through all the
+
+1195
+00:45:02,819 --> 00:45:04,380
+atomics because again it's a bit it's a
+
+1196
+00:45:04,380 --> 00:45:06,300
+bit tricky you need a you actually need
+
+1197
+00:45:06,300 --> 00:45:07,460
+fence
+
+1198
+00:45:07,460 --> 00:45:10,200
+to implement this but
+
+1199
+00:45:10,200 --> 00:45:14,660
+so this looks familiar what is it
+
+1200
+00:45:15,359 --> 00:45:18,900
+it it's uh it's a it's a seclog that we
+
+1201
+00:45:18,900 --> 00:45:21,060
+saw just a few slides before so what we
+
+1202
+00:45:21,060 --> 00:45:24,720
+actually did is we we have like this
+
+1203
+00:45:24,720 --> 00:45:27,359
+ring buffer it's an array of Vlog and we
+
+1204
+00:45:27,359 --> 00:45:28,920
+just have all our second there and again
+
+1205
+00:45:28,920 --> 00:45:31,079
+why does it work
+
+1206
+00:45:31,079 --> 00:45:32,819
+um because the secular properties are
+
+1207
+00:45:32,819 --> 00:45:34,619
+you know optimistic looking the more we
+
+1208
+00:45:34,619 --> 00:45:36,780
+have the better it gets
+
+1209
+00:45:36,780 --> 00:45:39,420
+um and also they work greatly you know
+
+1210
+00:45:39,420 --> 00:45:41,160
+as we saw before with just a few
+
+1211
+00:45:41,160 --> 00:45:43,440
+producer in our case one and many
+
+1212
+00:45:43,440 --> 00:45:44,760
+readers
+
+1213
+00:45:44,760 --> 00:45:47,819
+okay so that looks quite promising
+
+1214
+00:45:47,819 --> 00:45:49,440
+and it is
+
+1215
+00:45:49,440 --> 00:45:52,079
+so we we get a you know decent like
+
+1216
+00:45:52,079 --> 00:45:53,579
+performance
+
+1217
+00:45:53,579 --> 00:45:56,400
+um again you know like uh comparing to
+
+1218
+00:45:56,400 --> 00:45:59,099
+the other queues uh okay one reader you
+
+1219
+00:45:59,099 --> 00:46:01,020
+know you are like more than 60 million
+
+1220
+00:46:01,020 --> 00:46:03,180
+messages per second that's that's you
+
+1221
+00:46:03,180 --> 00:46:04,500
+know that's really a lot I'm not sure
+
+1222
+00:46:04,500 --> 00:46:06,060
+what we would do with that exactly but
+
+1223
+00:46:06,060 --> 00:46:08,099
+the nice property of that queue is that
+
+1224
+00:46:08,099 --> 00:46:10,440
+you know even at 10 or 100 readers we we
+
+1225
+00:46:10,440 --> 00:46:12,660
+stay relatively constant and we are
+
+1226
+00:46:12,660 --> 00:46:15,180
+actually like um we stay on like
+
+1227
+00:46:15,180 --> 00:46:16,619
+reasonable numbers you know we're able
+
+1228
+00:46:16,619 --> 00:46:18,420
+to dispatch
+
+1229
+00:46:18,420 --> 00:46:19,740
+um I mean in that case for 10 readers
+
+1230
+00:46:19,740 --> 00:46:23,040
+more than 20 million message per second
+
+1231
+00:46:23,040 --> 00:46:24,900
+so that's nice
+
+1232
+00:46:24,900 --> 00:46:26,040
+um
+
+1233
+00:46:26,040 --> 00:46:27,900
+finish on this concurrent access you
+
+1234
+00:46:27,900 --> 00:46:29,460
+know our strategy you know low latency
+
+1235
+00:46:29,460 --> 00:46:32,760
+low cheetah it doesn't actually also
+
+1236
+00:46:32,760 --> 00:46:34,619
+compromise the the producer that's
+
+1237
+00:46:34,619 --> 00:46:36,359
+that's what we have here to dispatch our
+
+1238
+00:46:36,359 --> 00:46:38,339
+event
+
+1239
+00:46:38,339 --> 00:46:40,680
+so now let's zoom out again a little bit
+
+1240
+00:46:40,680 --> 00:46:42,180
+so you know we looked at first you know
+
+1241
+00:46:42,180 --> 00:46:44,160
+optimizing on a data model in a process
+
+1242
+00:46:44,160 --> 00:46:46,020
+then we see okay how to share data
+
+1243
+00:46:46,020 --> 00:46:47,819
+between different applications
+
+1244
+00:46:47,819 --> 00:46:50,099
+and now the last you know building block
+
+1245
+00:46:50,099 --> 00:46:52,020
+or the last piece of knowledge that you
+
+1246
+00:46:52,020 --> 00:46:52,800
+need
+
+1247
+00:46:52,800 --> 00:46:55,140
+um you know to to build such low latency
+
+1248
+00:46:55,140 --> 00:46:57,480
+system is um is to look at the entire
+
+1249
+00:46:57,480 --> 00:47:01,280
+server serve on its own
+
+1250
+00:47:02,520 --> 00:47:05,660
+so you can run you know a quick test
+
+1251
+00:47:05,660 --> 00:47:09,540
+to see if your server is properly tuned
+
+1252
+00:47:09,540 --> 00:47:11,460
+or not
+
+1253
+00:47:11,460 --> 00:47:13,040
+this graph
+
+1254
+00:47:13,040 --> 00:47:15,540
+is a graph of
+
+1255
+00:47:15,540 --> 00:47:20,460
+each point is consecutive calls of Rd
+
+1256
+00:47:20,460 --> 00:47:24,839
+TSC rdts season 86 instruction
+
+1257
+00:47:24,839 --> 00:47:27,660
+it's uh it's reading the TSC TSC counter
+
+1258
+00:47:27,660 --> 00:47:31,619
+is um the the wall clock that we have in
+
+1259
+00:47:31,619 --> 00:47:34,800
+in the in the CPU itself
+
+1260
+00:47:34,800 --> 00:47:36,900
+so we are reading this clock
+
+1261
+00:47:36,900 --> 00:47:40,980
+you know 200 times or so I mean 256 here
+
+1262
+00:47:40,980 --> 00:47:43,079
+and then we are we are plotting the
+
+1263
+00:47:43,079 --> 00:47:45,240
+distribution where we are plotting uh
+
+1264
+00:47:45,240 --> 00:47:47,280
+the the latency
+
+1265
+00:47:47,280 --> 00:47:48,960
+um and also the standard deviation so
+
+1266
+00:47:48,960 --> 00:47:51,000
+what we see in the graph
+
+1267
+00:47:51,000 --> 00:47:55,260
+is that we have um roughly five or like
+
+1268
+00:47:55,260 --> 00:47:57,660
+six buckets of latency
+
+1269
+00:47:57,660 --> 00:48:01,280
+quite quite a high standard deviation
+
+1270
+00:48:01,980 --> 00:48:03,960
+and so you know why would we get that so
+
+1271
+00:48:03,960 --> 00:48:05,940
+this is what you should get if your
+
+1272
+00:48:05,940 --> 00:48:07,440
+system is properly
+
+1273
+00:48:07,440 --> 00:48:08,220
+um
+
+1274
+00:48:08,220 --> 00:48:10,440
+well configure or tune for low latency
+
+1275
+00:48:10,440 --> 00:48:12,180
+application
+
+1276
+00:48:12,180 --> 00:48:15,560
+okay what is what is the difference
+
+1277
+00:48:17,099 --> 00:48:18,720
+oh this is code actually just for
+
+1278
+00:48:18,720 --> 00:48:21,960
+reference so again you know calling GSM
+
+1279
+00:48:21,960 --> 00:48:24,540
+um using using some boost accumulator to
+
+1280
+00:48:24,540 --> 00:48:26,400
+not do the you know any mistakes when
+
+1281
+00:48:26,400 --> 00:48:29,099
+calculating the statistics
+
+1282
+00:48:29,099 --> 00:48:30,900
+but so the main difference between these
+
+1283
+00:48:30,900 --> 00:48:31,680
+two
+
+1284
+00:48:31,680 --> 00:48:34,980
+um graphs are C States and P States
+
+1285
+00:48:34,980 --> 00:48:38,579
+so your your CPU is uh optimized for
+
+1286
+00:48:38,579 --> 00:48:40,560
+power consumption
+
+1287
+00:48:40,560 --> 00:48:43,500
+and um and the first one is then P
+
+1288
+00:48:43,500 --> 00:48:46,200
+States uh you know this laptop now that
+
+1289
+00:48:46,200 --> 00:48:48,480
+I'm using just to show the slides well
+
+1290
+00:48:48,480 --> 00:48:49,680
+we're not doing high performance
+
+1291
+00:48:49,680 --> 00:48:51,060
+Computing with it at the moment it's
+
+1292
+00:48:51,060 --> 00:48:52,319
+just you know displaying the slides
+
+1293
+00:48:52,319 --> 00:48:54,420
+therefore it's probably running at 400
+
+1294
+00:48:54,420 --> 00:48:55,619
+megahertz
+
+1295
+00:48:55,619 --> 00:48:58,319
+it can run on a much higher uh voltage
+
+1296
+00:48:58,319 --> 00:49:00,480
+and frequency up to three gigahertz but
+
+1297
+00:49:00,480 --> 00:49:03,000
+at the moment it's at 400 megahertz
+
+1298
+00:49:03,000 --> 00:49:04,680
+and that's that's great that's also like
+
+1299
+00:49:04,680 --> 00:49:07,980
+why your battery can last so long
+
+1300
+00:49:07,980 --> 00:49:11,460
+um the problem is uh if you have a lot
+
+1301
+00:49:11,460 --> 00:49:12,359
+of like
+
+1302
+00:49:12,359 --> 00:49:14,040
+if you have a lot of violence in like
+
+1303
+00:49:14,040 --> 00:49:16,319
+the input you get in your system back to
+
+1304
+00:49:16,319 --> 00:49:18,180
+financial markets you can have a very
+
+1305
+00:49:18,180 --> 00:49:20,640
+very quiet day and then there is a
+
+1306
+00:49:20,640 --> 00:49:21,960
+headline or something is happening and
+
+1307
+00:49:21,960 --> 00:49:23,099
+you get a burst of a million of
+
+1308
+00:49:23,099 --> 00:49:24,540
+messenger
+
+1309
+00:49:24,540 --> 00:49:27,119
+it's problematic that we are at 400
+
+1310
+00:49:27,119 --> 00:49:29,040
+megahertz when we start receiving a
+
+1311
+00:49:29,040 --> 00:49:31,319
+burst of a million message you actually
+
+1312
+00:49:31,319 --> 00:49:34,560
+want to wanna you you can't really uh
+
+1313
+00:49:34,560 --> 00:49:37,020
+afford that even worse than that
+
+1314
+00:49:37,020 --> 00:49:38,760
+um if the system is really not doing
+
+1315
+00:49:38,760 --> 00:49:41,760
+much you might and I mean not you but
+
+1316
+00:49:41,760 --> 00:49:43,640
+like your CPU might and
+
+1317
+00:49:43,640 --> 00:49:46,200
+assistate on the C state are effectively
+
+1318
+00:49:46,200 --> 00:49:48,780
+idle States so ECB is sleeping
+
+1319
+00:49:48,780 --> 00:49:50,640
+so imagine as if you were sleeping in a
+
+1320
+00:49:50,640 --> 00:49:52,140
+receive a million message
+
+1321
+00:49:52,140 --> 00:49:53,520
+well that's that's not gonna fly
+
+1322
+00:49:53,520 --> 00:49:55,560
+especially when the CPU enters sea State
+
+1323
+00:49:55,560 --> 00:49:57,240
+depending on the C State without going
+
+1324
+00:49:57,240 --> 00:49:59,040
+into the details you're going to start
+
+1325
+00:49:59,040 --> 00:50:00,660
+flushing all the different levels of
+
+1326
+00:50:00,660 --> 00:50:01,560
+cash
+
+1327
+00:50:01,560 --> 00:50:05,220
+so not just your awake uh you're all of
+
+1328
+00:50:05,220 --> 00:50:07,260
+a sudden being wake up
+
+1329
+00:50:07,260 --> 00:50:10,500
+um but also all your cash are empty so
+
+1330
+00:50:10,500 --> 00:50:12,359
+you're going to be relatively slow
+
+1331
+00:50:12,359 --> 00:50:15,680
+by processing your data
+
+1332
+00:50:16,200 --> 00:50:17,760
+so yeah what do you want to what you
+
+1333
+00:50:17,760 --> 00:50:19,200
+want to do if you already aim and that's
+
+1334
+00:50:19,200 --> 00:50:21,000
+not like for every single server that
+
+1335
+00:50:21,000 --> 00:50:22,740
+you have of course but like for the one
+
+1336
+00:50:22,740 --> 00:50:25,740
+that needs to process at line rate
+
+1337
+00:50:25,740 --> 00:50:27,599
+you need to tune that you need to like
+
+1338
+00:50:27,599 --> 00:50:29,280
+disable this again not on all your
+
+1339
+00:50:29,280 --> 00:50:31,500
+server but just on the one that like
+
+1340
+00:50:31,500 --> 00:50:33,780
+need like to process 10 gigabits per
+
+1341
+00:50:33,780 --> 00:50:35,900
+second
+
+1342
+00:50:37,079 --> 00:50:39,119
+another common optimization is like
+
+1343
+00:50:39,119 --> 00:50:40,319
+shared
+
+1344
+00:50:40,319 --> 00:50:42,839
+um you know L3
+
+1345
+00:50:42,839 --> 00:50:45,780
+and so LLC is like the the L3 last level
+
+1346
+00:50:45,780 --> 00:50:47,819
+of cache it doesn't have to always be as
+
+1347
+00:50:47,819 --> 00:50:50,220
+driven in general days and so here this
+
+1348
+00:50:50,220 --> 00:50:51,780
+is like an optimization that I did a few
+
+1349
+00:50:51,780 --> 00:50:53,460
+years ago we were changing a single line
+
+1350
+00:50:53,460 --> 00:50:55,920
+of code like no code change
+
+1351
+00:50:55,920 --> 00:50:58,520
+just reorganizing application
+
+1352
+00:50:58,520 --> 00:51:01,079
+you know moving them from One Core to
+
+1353
+00:51:01,079 --> 00:51:01,920
+another
+
+1354
+00:51:01,920 --> 00:51:04,140
+and so this is what we
+
+1355
+00:51:04,140 --> 00:51:06,359
+um briefly you know talked about earlier
+
+1356
+00:51:06,359 --> 00:51:07,859
+which is like
+
+1357
+00:51:07,859 --> 00:51:09,420
+you need to consider a system of the
+
+1358
+00:51:09,420 --> 00:51:11,160
+whole some simple some some code not
+
+1359
+00:51:11,160 --> 00:51:12,480
+just even zippers first but like any
+
+1360
+00:51:12,480 --> 00:51:14,640
+application can run on different core or
+
+1361
+00:51:14,640 --> 00:51:16,380
+news more or less memory
+
+1362
+00:51:16,380 --> 00:51:18,240
+and can do what we call you know L3
+
+1363
+00:51:18,240 --> 00:51:20,160
+thrashing
+
+1364
+00:51:20,160 --> 00:51:22,859
+um and so by by moving application
+
+1365
+00:51:22,859 --> 00:51:26,640
+between server or on different cores and
+
+1366
+00:51:26,640 --> 00:51:28,140
+making sure that all the low latency
+
+1367
+00:51:28,140 --> 00:51:30,300
+ones are together and because in general
+
+1368
+00:51:30,300 --> 00:51:33,420
+they shouldn't use so much memory
+
+1369
+00:51:33,420 --> 00:51:35,940
+um you you just you achieve great great
+
+1370
+00:51:35,940 --> 00:51:37,920
+results like that we were changing any
+
+1371
+00:51:37,920 --> 00:51:40,460
+any code
+
+1372
+00:51:42,240 --> 00:51:44,339
+you have much more
+
+1373
+00:51:44,339 --> 00:51:47,880
+um you know CPU Co isolation in
+
+1374
+00:51:47,880 --> 00:51:50,220
+interrupt Affinity
+
+1375
+00:51:50,220 --> 00:51:52,380
+um between servers you definitely you
+
+1376
+00:51:52,380 --> 00:51:54,720
+know we mostly Focus today about sharing
+
+1377
+00:51:54,720 --> 00:51:56,579
+data on the same server so we're talking
+
+1378
+00:51:56,579 --> 00:51:59,099
+about shared memory but between server
+
+1379
+00:51:59,099 --> 00:52:00,359
+definitely yeah you need to use a
+
+1380
+00:52:00,359 --> 00:52:01,680
+networking stack there is not so much
+
+1381
+00:52:01,680 --> 00:52:04,200
+option but you need to to use a space
+
+1382
+00:52:04,200 --> 00:52:06,000
+itself
+
+1383
+00:52:06,000 --> 00:52:09,180
+um and then pneuma aware code
+
+1384
+00:52:09,180 --> 00:52:11,339
+um you know if you allocate your memory
+
+1385
+00:52:11,339 --> 00:52:14,579
+on the far new pneuma node and you
+
+1386
+00:52:14,579 --> 00:52:16,500
+access it you're just gonna pay for for
+
+1387
+00:52:16,500 --> 00:52:18,059
+nothing
+
+1388
+00:52:18,059 --> 00:52:20,280
+um and the last one not least like huge
+
+1389
+00:52:20,280 --> 00:52:21,599
+Pages
+
+1390
+00:52:21,599 --> 00:52:23,940
+um yeah you can get great great benefit
+
+1391
+00:52:23,940 --> 00:52:26,460
+from from huge Pages
+
+1392
+00:52:26,460 --> 00:52:28,380
+um and again you you can enable them
+
+1393
+00:52:28,380 --> 00:52:30,440
+with um what's called on Linux
+
+1394
+00:52:30,440 --> 00:52:32,880
+transparent huge pages but there's also
+
+1395
+00:52:32,880 --> 00:52:35,220
+have a little bit of a cost actually a
+
+1396
+00:52:35,220 --> 00:52:37,380
+quite a quite a quite an expensive cost
+
+1397
+00:52:37,380 --> 00:52:41,400
+so in general again your code if if it
+
+1398
+00:52:41,400 --> 00:52:43,800
+really matters needs to be aware about
+
+1399
+00:52:43,800 --> 00:52:46,260
+huge pages and you you should use
+
+1400
+00:52:46,260 --> 00:52:49,280
+allocator Finance
+
+1401
+00:52:50,280 --> 00:52:51,839
+um further in the slides again on
+
+1402
+00:52:51,839 --> 00:52:54,420
+reference I put some links if you want
+
+1403
+00:52:54,420 --> 00:52:55,260
+to go
+
+1404
+00:52:55,260 --> 00:52:58,819
+further on this
+
+1405
+00:52:59,160 --> 00:53:01,319
+so now that the last last section of
+
+1406
+00:53:01,319 --> 00:53:02,700
+this talk
+
+1407
+00:53:02,700 --> 00:53:06,119
+again zooming out now you have you know
+
+1408
+00:53:06,119 --> 00:53:09,240
+reasonably fast application
+
+1409
+00:53:09,240 --> 00:53:11,280
+um you have also reasonably fast
+
+1410
+00:53:11,280 --> 00:53:13,280
+communication between this application
+
+1411
+00:53:13,280 --> 00:53:16,920
+and you also did all the system tuning
+
+1412
+00:53:16,920 --> 00:53:18,780
+so the system is on everything is fast
+
+1413
+00:53:18,780 --> 00:53:21,200
+awesome
+
+1414
+00:53:21,420 --> 00:53:23,640
+um one thing that you want is to scale
+
+1415
+00:53:23,640 --> 00:53:25,859
+right you you're going to have one
+
+1416
+00:53:25,859 --> 00:53:27,119
+trading server and then you have a
+
+1417
+00:53:27,119 --> 00:53:28,859
+second one and you know maybe at some
+
+1418
+00:53:28,859 --> 00:53:30,599
+point you have a thousand of them and um
+
+1419
+00:53:30,599 --> 00:53:32,940
+and even if you have only ten you still
+
+1420
+00:53:32,940 --> 00:53:34,440
+want to make sure that all the things
+
+1421
+00:53:34,440 --> 00:53:36,059
+that you measure day Zero because it's
+
+1422
+00:53:36,059 --> 00:53:37,500
+always the same you know days yo we're
+
+1423
+00:53:37,500 --> 00:53:40,559
+all very excited so all the eyes are on
+
+1424
+00:53:40,559 --> 00:53:42,599
+the new system
+
+1425
+00:53:42,599 --> 00:53:44,700
+um but how about six months later or a
+
+1426
+00:53:44,700 --> 00:53:46,559
+year later or even five years later you
+
+1427
+00:53:46,559 --> 00:53:48,839
+actually need to make sure that you stay
+
+1428
+00:53:48,839 --> 00:53:51,319
+fast
+
+1429
+00:53:51,780 --> 00:53:55,200
+and yeah no secret you know it's um it's
+
+1430
+00:53:55,200 --> 00:53:56,160
+not really
+
+1431
+00:53:56,160 --> 00:53:57,119
+um
+
+1432
+00:53:57,119 --> 00:53:58,800
+uh a breakthrough here and I'm going to
+
+1433
+00:53:58,800 --> 00:53:59,880
+say but like you just need to
+
+1434
+00:53:59,880 --> 00:54:01,319
+continuously measure
+
+1435
+00:54:01,319 --> 00:54:03,119
+so the same as like you would do a
+
+1436
+00:54:03,119 --> 00:54:04,440
+Google Benchmark to make sure that you
+
+1437
+00:54:04,440 --> 00:54:06,780
+got this fast Day Zero you need to keep
+
+1438
+00:54:06,780 --> 00:54:09,720
+on measuring in pod always
+
+1439
+00:54:09,720 --> 00:54:12,180
+so here this is you know just a graph
+
+1440
+00:54:12,180 --> 00:54:13,559
+and a dashboard
+
+1441
+00:54:13,559 --> 00:54:15,540
+I think it just illustrates so well you
+
+1442
+00:54:15,540 --> 00:54:16,680
+know why you should measure in
+
+1443
+00:54:16,680 --> 00:54:18,900
+production constantly because looking at
+
+1444
+00:54:18,900 --> 00:54:20,339
+this graph immediately you have a few
+
+1445
+00:54:20,339 --> 00:54:22,559
+questions that comes to mind so these
+
+1446
+00:54:22,559 --> 00:54:24,660
+what what is it this is just a period
+
+1447
+00:54:24,660 --> 00:54:26,520
+like a few hours where the same
+
+1448
+00:54:26,520 --> 00:54:27,960
+application running on different
+
+1449
+00:54:27,960 --> 00:54:30,900
+exchanges or products are running and
+
+1450
+00:54:30,900 --> 00:54:32,700
+why access is the latency of a
+
+1451
+00:54:32,700 --> 00:54:34,200
+processing
+
+1452
+00:54:34,200 --> 00:54:36,300
+but even without knowing
+
+1453
+00:54:36,300 --> 00:54:37,800
+um what is this application exactly
+
+1454
+00:54:37,800 --> 00:54:39,059
+doing
+
+1455
+00:54:39,059 --> 00:54:41,339
+because it's the same application
+
+1456
+00:54:41,339 --> 00:54:43,200
+I can immediately you know ask myself
+
+1457
+00:54:43,200 --> 00:54:46,619
+hey why why is this top application like
+
+1458
+00:54:46,619 --> 00:54:48,599
+this instance that is in blue
+
+1459
+00:54:48,599 --> 00:54:51,240
+why is the latency of this one like what
+
+1460
+00:54:51,240 --> 00:54:52,920
+is it two times
+
+1461
+00:54:52,920 --> 00:54:55,740
+yeah actually a four times higher than
+
+1462
+00:54:55,740 --> 00:54:57,780
+the second one
+
+1463
+00:54:57,780 --> 00:54:59,099
+um and then why do I have a difference
+
+1464
+00:54:59,099 --> 00:55:01,260
+of 10 times uh you know with the third
+
+1465
+00:55:01,260 --> 00:55:03,240
+one what's happening there so you need
+
+1466
+00:55:03,240 --> 00:55:06,660
+you need like this very like high level
+
+1467
+00:55:06,660 --> 00:55:09,180
+um dashboards on Matrix in order to yeah
+
+1468
+00:55:09,180 --> 00:55:10,500
+have this like
+
+1469
+00:55:10,500 --> 00:55:13,559
+View and then you can dig in into like
+
+1470
+00:55:13,559 --> 00:55:15,599
+uh a more like you know system level
+
+1471
+00:55:15,599 --> 00:55:16,980
+metrics or something that is a bit more
+
+1472
+00:55:16,980 --> 00:55:19,400
+low level
+
+1473
+00:55:20,520 --> 00:55:22,559
+so how does it work how do you do it
+
+1474
+00:55:22,559 --> 00:55:25,020
+again you need to do that when you
+
+1475
+00:55:25,020 --> 00:55:26,700
+design your application
+
+1476
+00:55:26,700 --> 00:55:29,160
+you can't just uh you know go on every
+
+1477
+00:55:29,160 --> 00:55:30,839
+single server and run perf or something
+
+1478
+00:55:30,839 --> 00:55:33,540
+that's uh you should do that as well if
+
+1479
+00:55:33,540 --> 00:55:35,880
+there is a poem you know if but it's a
+
+1480
+00:55:35,880 --> 00:55:37,859
+later stage first you want to have you
+
+1481
+00:55:37,859 --> 00:55:39,780
+want to collect all these metrics and
+
+1482
+00:55:39,780 --> 00:55:41,160
+therefore it needs to be built in your
+
+1483
+00:55:41,160 --> 00:55:42,660
+application
+
+1484
+00:55:42,660 --> 00:55:46,020
+and it's not really hard to to do it
+
+1485
+00:55:46,020 --> 00:55:48,000
+just needs to be usually done at the
+
+1486
+00:55:48,000 --> 00:55:49,740
+beginning of the you know when when you
+
+1487
+00:55:49,740 --> 00:55:51,780
+design that software
+
+1488
+00:55:51,780 --> 00:55:54,359
+in short what you want to do is you just
+
+1489
+00:55:54,359 --> 00:55:56,960
+want to have like you know time stamping
+
+1490
+00:55:56,960 --> 00:55:59,400
+uh all your you know not just not
+
+1491
+00:55:59,400 --> 00:56:01,079
+functions let's say but like critical
+
+1492
+00:56:01,079 --> 00:56:02,940
+part of your system like you know how
+
+1493
+00:56:02,940 --> 00:56:05,760
+long does it take to process iOS
+
+1494
+00:56:05,760 --> 00:56:09,059
+um so CPU time unlike for example you
+
+1495
+00:56:09,059 --> 00:56:12,300
+took you know earlier about cues
+
+1496
+00:56:12,300 --> 00:56:14,280
+that's awesome all these queues but all
+
+1497
+00:56:14,280 --> 00:56:16,200
+the skus that are fixed size
+
+1498
+00:56:16,200 --> 00:56:17,880
+okay you probably you probably are very
+
+1499
+00:56:17,880 --> 00:56:20,700
+interested about like the the capacity
+
+1500
+00:56:20,700 --> 00:56:22,859
+of the Queue at a given interval you
+
+1501
+00:56:22,859 --> 00:56:27,180
+know am I 10 behind or am I 90 behind
+
+1502
+00:56:27,180 --> 00:56:29,460
+because even 90 behind it means that you
+
+1503
+00:56:29,460 --> 00:56:32,160
+know if it's a bit busier then then the
+
+1504
+00:56:32,160 --> 00:56:33,839
+consumer will be out
+
+1505
+00:56:33,839 --> 00:56:35,579
+so you're interested in all this
+
+1506
+00:56:35,579 --> 00:56:37,680
+characteristic of your system
+
+1507
+00:56:37,680 --> 00:56:39,180
+and then
+
+1508
+00:56:39,180 --> 00:56:41,579
+um even you know better than you know
+
+1509
+00:56:41,579 --> 00:56:43,619
+looking at them because you can only
+
+1510
+00:56:43,619 --> 00:56:45,420
+it also doesn't really scale right I
+
+1511
+00:56:45,420 --> 00:56:46,619
+mean you can look at this graph every
+
+1512
+00:56:46,619 --> 00:56:47,940
+day when you wake up with a bit of
+
+1513
+00:56:47,940 --> 00:56:50,220
+coffee but um what's even better is to
+
+1514
+00:56:50,220 --> 00:56:53,700
+have some code I actually check that
+
+1515
+00:56:53,700 --> 00:56:55,740
+you know the median of the average or
+
+1516
+00:56:55,740 --> 00:56:58,260
+you know you name it the statistic uh
+
+1517
+00:56:58,260 --> 00:56:59,579
+that you that you pick for your system
+
+1518
+00:56:59,579 --> 00:57:01,920
+actually match and the expectation much
+
+1519
+00:57:01,920 --> 00:57:04,700
+and much higherity
+
+1520
+00:57:05,579 --> 00:57:07,740
+and so yeah how does it work concretely
+
+1521
+00:57:07,740 --> 00:57:10,260
+back back to your system
+
+1522
+00:57:10,260 --> 00:57:13,619
+um again cues
+
+1523
+00:57:13,619 --> 00:57:15,180
+um this metrics you know you're going to
+
+1524
+00:57:15,180 --> 00:57:17,460
+have like a timestamp
+
+1525
+00:57:17,460 --> 00:57:21,240
+on a x86 you know we always use rdtsc
+
+1526
+00:57:21,240 --> 00:57:23,520
+because that's like as fast as you can
+
+1527
+00:57:23,520 --> 00:57:26,099
+get you know in just a few cycle you get
+
+1528
+00:57:26,099 --> 00:57:27,839
+you get a nice wall clock
+
+1529
+00:57:27,839 --> 00:57:30,059
+and and then you just you know you have
+
+1530
+00:57:30,059 --> 00:57:31,260
+a you have statistics on the difference
+
+1531
+00:57:31,260 --> 00:57:34,140
+between rdtsc and you push that to a
+
+1532
+00:57:34,140 --> 00:57:37,680
+queue and that's just you know spacq
+
+1533
+00:57:37,680 --> 00:57:40,020
+um and then you have a another process
+
+1534
+00:57:40,020 --> 00:57:41,640
+or thread
+
+1535
+00:57:41,640 --> 00:57:43,859
+feeding this Matrix and then just
+
+1536
+00:57:43,859 --> 00:57:46,079
+publishing that to database
+
+1537
+00:57:46,079 --> 00:57:48,480
+and then you can visualize it in in the
+
+1538
+00:57:48,480 --> 00:57:50,760
+previous slide we're using a grafana to
+
+1539
+00:57:50,760 --> 00:57:53,480
+visualize that
+
+1540
+00:57:55,260 --> 00:57:57,420
+come to the conclusion
+
+1541
+00:57:57,420 --> 00:57:58,680
+um
+
+1542
+00:57:58,680 --> 00:58:02,040
+we you know we we saw a few things today
+
+1543
+00:58:02,040 --> 00:58:04,920
+but there is of course a lot more to say
+
+1544
+00:58:04,920 --> 00:58:07,740
+about low latency systems also about
+
+1545
+00:58:07,740 --> 00:58:10,500
+trading system and ours of course you
+
+1546
+00:58:10,500 --> 00:58:13,079
+know way way too short
+
+1547
+00:58:13,079 --> 00:58:14,819
+um but I hope that you know today's
+
+1548
+00:58:14,819 --> 00:58:17,760
+strategies and tactics die enough or
+
+1549
+00:58:17,760 --> 00:58:19,260
+maybe not to build a full trading system
+
+1550
+00:58:19,260 --> 00:58:21,000
+of course but uh there are definitely
+
+1551
+00:58:21,000 --> 00:58:22,740
+the building blocks that that we use on
+
+1552
+00:58:22,740 --> 00:58:24,900
+that you know most of the companies in
+
+1553
+00:58:24,900 --> 00:58:28,380
+the industry use so that you can be you
+
+1554
+00:58:28,380 --> 00:58:30,780
+know robust
+
+1555
+00:58:30,780 --> 00:58:33,480
+um which means no matter how busy things
+
+1556
+00:58:33,480 --> 00:58:35,700
+get you can keep trading and then also
+
+1557
+00:58:35,700 --> 00:58:36,900
+fast
+
+1558
+00:58:36,900 --> 00:58:38,760
+um back to this latency on like you know
+
+1559
+00:58:38,760 --> 00:58:41,400
+why you need it
+
+1560
+00:58:41,400 --> 00:58:43,440
+um a few reference uh you know if you
+
+1561
+00:58:43,440 --> 00:58:47,099
+wanna go further in in these topics
+
+1562
+00:58:47,099 --> 00:58:48,720
+um I always put up the first reference
+
+1563
+00:58:48,720 --> 00:58:50,819
+you know this uh this famous paper from
+
+1564
+00:58:50,819 --> 00:58:53,520
+ulrish for his maintenance of gdpc
+
+1565
+00:58:53,520 --> 00:58:55,500
+because it's very much when it comes to
+
+1566
+00:58:55,500 --> 00:58:57,720
+data model uh it is the reference
+
+1567
+00:58:57,720 --> 00:59:00,119
+relatively old now but still very much
+
+1568
+00:59:00,119 --> 00:59:04,020
+up to date and then you know some others
+
+1569
+00:59:04,020 --> 00:59:07,079
+um I always like Mike Acton talk or TV
+
+1570
+00:59:07,079 --> 00:59:09,000
+Beacon already eight years ago about
+
+1571
+00:59:09,000 --> 00:59:10,740
+data and the design I think it's great
+
+1572
+00:59:10,740 --> 00:59:13,799
+talk and um on the paper but seclog you
+
+1573
+00:59:13,799 --> 00:59:15,660
+know if you're interested uh it's as I
+
+1574
+00:59:15,660 --> 00:59:17,099
+said it's quite tricky to do in C plus
+
+1575
+00:59:17,099 --> 00:59:19,200
+plus so you know there is a full paper
+
+1576
+00:59:19,200 --> 00:59:21,780
+about you know how to do that correctly
+
+1577
+00:59:21,780 --> 00:59:24,059
+in uh in C plus plus
+
+1578
+00:59:24,059 --> 00:59:27,319
+so I am thank you very much
+
+1579
+00:59:28,740 --> 00:59:31,220
+thank you
+
+1580
+00:59:34,020 --> 00:59:36,780
+I see that it's exactly 2 p.m
+
+1581
+00:59:36,780 --> 00:59:38,880
+um yeah I will stay around if you have a
+
+1582
+00:59:38,880 --> 00:59:42,180
+if you have questions thank you
+
+1583
+00:59:42,180 --> 00:59:43,760
+foreign
+
+1584
+00:59:43,760 --> 00:59:46,139
+[Applause]

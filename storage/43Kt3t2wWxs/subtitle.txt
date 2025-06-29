@@ -1,0 +1,664 @@
+if you've clicked on this video chances
+are you want to build a mobile app of
+your very own which is a daunting
+challenge but trust me it is so worth it
+because mobile apps in my opinion are
+the best business model to build because
+once you finally build your mobile app
+and you push it to the app store or the
+Android store it is there for life it
+will drive you recurring Revenue organic
+downloads this is a business model that
+can give you Financial Freedom and I can
+say that because I've done it myself and
+in this video I'm going to show you
+exactly how I build mobile apps from
+scratch without coding a single line of
+code that's right I don't code my own
+mobile apps I Outsource everything so
+regardless of your skill level
+regardless if you can code or you can't
+code I will show you exactly how to
+bring your mobile app idea to life in
+this video and I'm going to do it in
+real time I have a new idea for a mobile
+app that I will be building with you I
+will do it as fast as possible no fluff
+no BS I have absolutely nothing to sell
+you I am simply going to show you
+exactly how I build successful mobile
+apps in real time if you stick around
+and watch this entire video I guarantee
+that by the end of the video you will
+have all of the Knowledge and Skills
+that you need to bring your mobile app
+idea to life and drive Revenue numbers
+like mine and very last thing I'll say
+before we jump into things thank you so
+much to everyone who has been
+subscribing lately we're at 943
+subscribers I really appreciate all the
+support on the channel it means the
+absolute world to me and it keeps me
+motivated to keep creating videos so
+thank you so much to everyone who has
+subbed let's get into it okay so I'm
+going to show you exactly how to build a
+mobile app but first I am going to show
+you how much revenue that I have made
+over my Lifetime Building mobile apps
+it's right here hopefully this will
+allow you to trust me and kind of
+believe that I might know what I'm
+talking about here are my lifetime sales
+while being a developer on the App Store
+my mobile apps have done $683,000 in
+sales and even in the last 30 days we
+have done $30,000 in sales so my mobile
+apps today are making me around $1,000 a
+day last 30 days $20,000 in sales for
+more I've been featured on ABC
+Washington Post for donating to a
+charity and even the Rolling Stone for
+some of the mobile apps that I have
+built this is real recurring revenue and
+I'll tell you right now I put very
+little work in day today to get these
+numbers I work less than two hours a day
+less than an hour a day sometimes no
+time at all when I'm working on this
+business right it is truly a recurring
+business a micro SAS if you will it will
+earn you recurring Revenue that will
+give you true time freedom and Financial
+Freedom okay so let's dive into it how
+to build a mobile app this video is
+going to be broken down into four
+separate parts those being idea SL
+resesarch design development marketing
+and optimization and this is really all
+you need right there's four simple steps
+to making a mobile app and I'm going to
+go through each one of them and break it
+down as simply as possible and I want to
+stress again if you don't know how to
+code if you don't know how to design if
+you don't know how to Market if you
+literally don't know what app you want
+to build yet it doesn't matter I'm going
+to show you how to do each and every
+single one of these things and again by
+the end of the video you will have
+everything you need to know so let's
+move into phase one phase one is your
+idea slash your research of the idea
+validating making sure that your idea is
+actually a good idea and the way I start
+with building mobile apps is I like to
+solve a problem for people in solving a
+problem for someone they're going to see
+your app as valuable to them they're
+going to want to invest money and it's
+also easy to Market a problem you can
+Market a problem and say Hey you have
+this XYZ problem here's an app here's a
+product that will help you fix it your
+product needs to solve a problem right
+and then how do you validate your app
+idea to know that this is a problem that
+people actually have that there's a
+market for this and that there's a
+little bit of competition right
+competition is good in the in you know
+mobile apps right because you want to
+know that other people are making money
+in the industry or in the sort of Niche
+that you are building your mobile app in
+so with this you can do market research
+and the best way to do market research
+is you can go to a website called sensor
+Tower and you can see exactly how much
+other apps are making so for example I
+have an idea this app that I'm going to
+show you that I'm building in real time
+with you on this video this app that I'm
+building is a macro tracker I've had
+this problem I've been tracking my
+macros manually for the longest time
+because I think all the apps out there
+just aren't good right like here is
+literally my macro sheet I've been
+tracking my macros manually uh over this
+period of time I've been tracking my
+weight Etc right because I think all the
+apps out there kind of suck at it so I'm
+going to build a better version of this
+app and how did I know that this would
+be a good idea how did I validate this
+idea I went to sensor Tower and I
+checked out the revenue of all the apps
+within kind of this health and wellness
+track your calories Niche we have my
+fitness pal which is doing $10 million
+in Revenue every single month we have
+yazio which is doing $3 million in
+Revenue every single month we have fit
+now which is doing $4 million in Revenue
+every month and calorie counter plus
+$900,000 every single month clearly
+there is a market for this and I think
+these products quite frankly I I don't
+think they're good I think I can build a
+better product and I can Market it
+better there is clearly a market for
+this my idea has been validated you can
+go and you can look on the top you know
+uh Revenue charts you can look at the
+top app store charts and see kind of
+what apps are trending right now but
+ultimately you want to solve a problem
+right and then you're going to brain
+dump everything this is kind of my
+strategy for initially getting my idea
+down on paper and kind of thinking about
+exactly what I want to do so this is
+exactly what I did I brain dumped
+everything right we have macr tracker up
+here this is you know the idea that I
+have for the app I have the competitors
+that I just mentioned right here I have
+ideas for the features that I want to I
+want to use right so this whole uh app
+is going to be focused around AI macro
+tracking you can talk to your phone and
+tell it what you a and you'll track your
+Macros but I have all the features that
+I want on the app right here I have all
+the pages all the ideas that I have for
+the app I've brain dumped everything
+here I've brain dumped all of my ideas
+I've explained kind of what each page is
+going to do do and this will set you up
+perfectly because you're going to have a
+singular place where you have all of
+your ideas on paper and this will help
+you really kind of wrap your mind around
+your app idea brain dumping everything
+and then at this point we can get into
+the design of your app and make sure you
+stick around to the end because I'm
+going to show you at the end how to
+Market this and how to make that sweet
+sweet profit I'm going to show you
+exactly how you know I'm making $1,000 a
+day uh with my mobile app and we're
+going to do it together in real time so
+stick around for sure kind of the last
+couple things I'll say about this is is
+solving a problem more likely than not
+it's a problem that you experience right
+so you know when I built my first app my
+first app that is making $3,000 a month
+as of right now puff count it was an app
+that helps people quit vaping I got
+addicted to vaping in college so this is
+a problem that I had and I knew a lot of
+other people had it and I knew it was
+going to be a big problem so I knew
+there was a market I knew that the idea
+was validated because other people are
+going to have this problem I knew it
+would be super marketable and I knew
+people would pay for this because you
+know it's it's a real problem out there
+you know I had all these boxes ticked
+right I was solving a problem the idea
+was validated I did a bunch of market
+research I knew that this was a viral
+problem because vaping was also going
+viral on social media which is kind of
+another way that you can validate your
+idea what's trending on social media
+right now is it vaping is it you know
+sobriety what is it right and then you
+can kind of build your app idea around
+that and then once you have everything
+kind of brain dumped on paper you're
+confident in your idea you're confident
+that your idea solves a problem you're
+confident that this is a value idea to
+people and you've brain dumped
+everything you have you know all the
+pages that you want kind of all the
+features and you know how it's going to
+look you can start to design the app in
+your mind you can develop the app in
+your mind how exactly do you imagine
+that this app is going to work you know
+once it's brought to life once it's
+brought to life on your phone right in
+doing this you can build out a wireframe
+you can sketch out a wireframe and I'll
+kind of show you the wireframe now that
+I have built for my new app the macro
+track app and it's literally simply a
+sketch of exactly how I think the app
+should look right so I'm drawing out
+exactly how I think the app should look
+and kind of the main screens within the
+app and this is all you need to get
+started developing the UI and once you
+have this sketch done what you can do is
+you can upload it to a site called 99
+designs I highly recommend this site
+when you are building the UI for your
+mobile app because again you can take
+your entire sheet that you've brain
+dumped here and you can upload it to 99
+designs and what 99 designs is is it's a
+contest platform so you can upload your
+sketch of your app and you can start a
+contest and you will get hundreds of
+designers all submitting their idea of
+what your app should look like for
+example I have 86 different designers
+who have all submitted their designs and
+this is the best way to go about UI
+design because you get so many different
+options of you know what your app would
+look like that it's easier for you to
+choose for example like if you had only
+seen one girl your entire life you you
+know you might be like okay you know I
+like her I'm going to marry her but
+that's the only girl you've ever seen
+imagine if you had 10 girls in front of
+you and then also that girl was there
+you might be like oh wait she was cute
+but like this one's cute you know what I
+mean like that type of thing so you
+don't know kind of what design you want
+to go with unless you've seen a ton so
+this is why I recommend doing 99 designs
+doing a contest in instead of just
+working with one designer I think it's
+more effective and I'm going to show you
+in a second here the design that I'm
+going with and the design that I think
+is the absolute best out of this but to
+give you a better understanding I'll
+I'll kind of walk through the brief here
+it's essentially everything that we did
+on our brain dump wordoc here we're
+going to do the exact same thing on 99
+designs so you can upload your own brief
+you can kind of name your app describe
+it a little bit you can break down you
+know the screens and the workflows of
+your app and then what you can do is you
+can upload your sketches so the sketches
+that I just showed you I uploaded to 99
+designs and I said hey designers here
+are my sketches this is what I want the
+app to look like and then boom they
+bring the sketches and they bring your
+brain dump to life in the form of a
+beautiful beautiful UI and I will show
+you the winner here this is the winner
+by far to me right super clean you know
+the designer left a comment here it's
+super simple it's playful uh and it
+looks gamified kind of like dual lingo I
+love this design without you know this
+contest there's no way I would have
+gotten this design and you know we could
+check out another one real quick here
+this one doesn't even come close right
+like this doesn't even come close or
+compare to this one so getting a ton of
+designs like this will help you
+understand what you want faster and
+it'll help you get to your most optimal
+design faster this contest I am
+currently running there's about 18 hours
+left so I will be choosing the winner
+which is this guy right here and then he
+will send me either a Photoshop file or
+a figma file that I will then be able to
+take to the developer and bring this UI
+bring this design bring this image to
+life and make it a real functioning
+mobile app on my phone I'm telling you
+guys it is so easy stick with me
+throughout this because this is how I
+built mobile apps time and time again
+this is how I make money with mobile
+apps and it really is simpler than
+people think so in the next step we're
+going to work on the actual development
+so stick around until the end real quick
+I have to tell you how insane doing this
+contest system with 99 designs is you
+could have one designer and pay them the
+same price that I'm paying right now for
+a contest or you could start a contest
+for a couple hundred bucks and you get
+designs from 6070 80 different designers
+this is a no-brainer I'm telling you you
+will after you use this website and use
+this contest software you will never get
+a design built another way again like
+this is the way to go I highly recommend
+99 designs all right guys it's been a
+little while and we have kind of our
+final designs right here as you can see
+I got rid of a bunch of the other
+designs I declined them all and I picked
+kind of the best five here and stick
+with me I know this is taking a little
+bit but the UI and the design of your
+app is one of the most important parts
+of your app it's going to help your
+marketing it's going to help help your
+user experience it will make you more
+money if your app looks good so please
+stick with me throughout the rest of
+this and then after this we're going to
+get to the fun part we're going to get
+to the marketing The Profit the
+development all that so I picked these
+kind of five just so I could like learn
+from the other designs what I like a
+bunch and the beautiful thing about this
+is like this design right here is
+clearly the winner for me but there are
+specific things that I like about these
+other designs that I can learn from
+right like for this one I kind of like
+this layout of the main monitor right
+here more than I like this right and for
+this one I like the way that you know
+the voice recording thing is just a
+popup and I like how they have you know
+the name right here up top so all of
+these small little things I'm going to
+take note of and then I'm going to tell
+this designer to implement those changes
+so without further ado let's confirm him
+as a finalist boom let's go he is now in
+the final round and there's 5 days for
+this designer I will talk with him we'll
+go back and forth and then we'll
+finalize the design and then he'll send
+me the finalized design files on
+Photoshop or figma and then I can take
+these bring them to the the development
+team and then have them actually bring
+the app to life so we can get it
+launched on the store so stay tuned for
+that be sure to watch till the end we're
+almost done here stick with me okay so
+thus far we came up with our idea we'
+validated our idea we've brain dumped
+everything we know everything that we
+want in this mobile app we have our UI
+designs done now we just need to find
+someone to help us bring this to life
+and by that I mean a developer and the
+way we're going to find our developer is
+on upwork.com I highly recommend upwork
+it's way better than Fiverr in my
+opinion and I'm going to show you why
+right now okay so this is upwork.com it
+is essentially a freelancer platform
+where you can find people to do work for
+you and and I am going to show you how
+often I use upwork and why I trust it so
+much as you can see I've had this upwork
+account for quite some time now I've
+posted 103 jobs 100% higher rate I've
+spent
+$119,000 on this website right so I've
+used upwork a bunch I've used all the
+the freelancer platforms I used Fiverr
+I've used agencies I've used all this
+stuff upwork is by far the best so how
+are we going to find a developer on
+upwork what we're going to do is we're
+going to post a job I'm going to walk
+through this with with you right now
+this is going to be a short-term project
+and this is going to be build a mobile
+app developer needed to build AI macr
+tracking mobile app for
+iOS Android so this is our job title
+right developer needed to build AI macr
+tracking mobile app for ios/android Next
+we're going to go to skills iOS uh
+mobile app development Android app
+development
+react native is the coding language and
+the rest of this really doesn't matter
+right next to our scope we're going to
+do medium this is a medium-term thing
+it's going to take us one to three
+months probably a little bit less
+honestly depending on the complexity of
+your app right and we're always looking
+for an expert we're never looking for an
+entry-level person that's just that
+doesn't exist in what we're doing right
+here so we're looking for an expert
+right could this become full-time sure
+why not let's say that location we're
+going to make it world wide and I'm
+going to tell you why I'm going to break
+this down a little bit further but
+there's really only one part of the
+world you should be hiring developers
+from and there's really only one part of
+the world that I recommend you hire
+developers from and it's not the United
+States it's not South America it's not
+Asia it is Eastern Europe Eastern Europe
+is where you are going to find the best
+developers out there they do great work
+high quality work they're driven uh very
+smart and you know they'll they'll do it
+for like 50% of the cost of of us uh
+develop Vel opers so just trust me on
+that I've been around the block enough
+to know um that you should be hiring
+from from Eastern Europe right so as for
+a budget this isn't really going to
+matter either for the post that you do I
+could say $20,000 right here and then I
+could talk to people and try to you know
+negotiate or whatever but let's say you
+know we're going to keep our budget for
+this at
+$3500 so this is what we're going to
+build the app for and then in the
+description right we are going to
+explain what the app is right now we can
+pull up kind of our brain dump right
+this is super useful for us and we are
+going to explain what exactly our app
+does we're going to describe exactly
+what we need the profile page blah blah
+blah the macro app right we're going to
+explain a little bit more this app is
+intended for users trying to track their
+macron nutrients SLC calories and weight
+loss the app utilizes AI to make the
+user experience seamless boom five main
+Pages blah blah blah and then we're also
+going to mention we have the UI has been
+designed completely more details to come
+upon application we don't we don't
+really need
+to explain all this so we're just going
+to make it short and sweet this app is
+intended for users blah blah blah track
+macronutrient calories blah blah blah
+and then boom we are going to review the
+job post and we are going to post the
+job so one thing that you're going to
+want to do is set job success as 90% or
+up we want someone who's experienced so
+we want their amount earned to not be
+zero if someone applies to your job and
+we're going to we're going to go through
+the applicants on this later but like if
+someone applies to your job and they
+don't have at least $100 of earnings on
+upwork you you just don't want to you
+don't want to work with that person okay
+perfect amazing all right so we're gonna
+post our job now and our job post is
+live so I'll be back when we have a
+couple applicants and I'll kind of walk
+through exactly how we're going to be
+managing those applicants I wanted to
+quickly mention if you feel a little bit
+lost right now uh don't worry by the end
+of this video it will all make sense and
+we'll all come together and if you have
+any questions at any time throughout
+kind of this video what I'm talking
+about please shoot me a follow on
+Instagram shoot me a DM on Instagram
+that is where I'm the most active by far
+I will always get back to you on
+Instagram I even take calls with viewers
+so if you want to talk if you want to
+take a call if you want to you know Jam
+a little bit on your app idea hit me up
+on the gram and I'll get back to you so
+let's get back into this okay so it has
+not even been half an hour and we
+already have nine new developers who
+have all applied for our job so I'm
+going to go through these real quick and
+just kind of show you typically what I
+do here's our top guy right here like I
+can already tell right off the bat
+because you know he has 5K earn earned
+100% job success he's top rated and
+guess where he's located Eastern Europe
+baby that is The Sweet Spot that is the
+golden spot where we want to hire from
+just trust me on that you know these
+other guys they look somewhat impressive
+you know we got a guy from Bahrain right
+off the rip though I'm not hiring this
+guy he has zero earned on upw work so
+you know I'm I'm not he's not it us 50k
+earned but the problem is he's
+associated with an agency this can be a
+good or a bad thing but typically
+working with an agency isn't the way you
+want to go unless you're a higher budget
+right like if you have an unlimited
+budget and you have 20
+50,000 to spend like by all means work
+with an agency get an account manager
+and work with developers that way but I
+wouldn't recommend it this guy has $ Z
+to earn so he's out I hate to say it but
+like Eastern Europe is where you want to
+hire from so like this is our guy again
+it's only been 30 minutes so if I gave
+this a little bit more time I would
+definitely get a ton more developers in
+here probably from Eastern Europe that I
+would want to hire so what I would do is
+I would send this guy a message and say
+hey thanks so much for your interest
+would love to hop on a quick 15minute
+call to discuss details and then I'm
+going to send him my calendly link if
+you don't have cly I highly recommend it
+it's completely free and boom I am going
+to schedule a call with this developer
+it's going to be a 15-minute call just
+so I can feel him out a little bit right
+like I want to tell him my idea I want
+to hear his thoughts on it I want to
+hear his excitement level and see if
+he's a professional guy face to face
+because a lot of the times these upwork
+people can hide behind like I hate to
+say it like they they hide behind fake
+profiles right and like a lot of the
+times what you see on upwork is not what
+you really get so I know this guy's
+going to be good I'm shooting him this
+message I'm going to say hey let's hop
+on a quick call together I'm going to
+tell him about my app get his you know
+kind of vibe and then see if I want to
+work with this guy and more likely than
+not this guy's going to be really solid
+you know you can take a look into their
+profile you can see some of their
+previous projects etc etc this guy has
+great reviews boom boom boom all five
+stars you can scroll through so like
+this is probably the guy we're going to
+go with hop on a call hire a developer
+and then you're off to the races all
+right so let's quickly recap what we've
+done here we've come up with an idea we'
+validated that idea we've brain dumped
+everything we've gotten our UI designed
+and now we're hiring a developer
+congratulations you are now a Founder
+you are now an app owner this is the
+exact flow that I follow every single
+time I build a mobile app I'm going to
+work with this developer that I just
+showed you I'm going to hire him you
+know we're going to work on the app
+together and then we're going to get it
+launched into the App Store the
+beautiful thing is the developer will
+handle everything once you hire him
+never hire on an hourly basis always
+hire at a fixed price so when he
+finishes the entire project and the app
+is on the App Store there's no bugs etc
+etc I've tested it only then does the
+developer get paid and I'll remind you
+our budget for this project wasn't that
+insane you know like our project on 99
+designs was you know 800 900 bucks and
+then this developer has just applied for
+for the job for 3500 you could probably
+do even a little bit lower if you want
+to wait a little bit and get a little
+bit less applicants in there for less
+than 5 grand we have pretty much the
+entire makings of a full mobile app
+ready to go again you know I will work
+this developer and I will get the app
+finished and uploaded to the App Store I
+will put that in the next video so be
+sure to subscribe stay tuned and in the
+next part we're going to have a ton of
+fun marketing this app once it's fully
+live on the app store I'm going to show
+you exactly how I set up the pay walls
+and how I optimize it for the most
+profit possible so I hope you enjoyed if
+you got any value out of this video I
+would appreciate a like I would
+appreciate a sub and be sure to leave me
+questions in the comments hit me up on
+Instagram I'm more than happy to chat
+with you guys I'll like let's take a
+call together like let's chat about your
+idea I love talking with you guys I
+really appreciate all the support and
+thank you so much stay tuned for the
+next one peace

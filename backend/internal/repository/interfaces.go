@@ -19,6 +19,8 @@ type SubtitleRepository interface {
 	Delete(ctx context.Context, id int64) error
 	Get(ctx context.Context, id int64) (*model.Subtitle, error)
 	List(ctx context.Context) ([]*model.Subtitle, error)
+	SearchSubtitles(ctx context.Context, query string, offset, limit int) ([]*model.Subtitle, int, error)
+	ListSubtitlesPaginated(ctx context.Context, offset, limit int) ([]*model.Subtitle, int, error)
 }
 
 type SummaryRepository interface {

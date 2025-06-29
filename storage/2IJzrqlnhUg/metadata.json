@@ -1,10 +1,13 @@
 {
   "videoId": "2IJzrqlnhUg",
   "title": "Я учусь на программиста и не знаю что делать | Влад Тен",
-  "files": [],
-  "added_at": "2025-06-08T12:42:14.359957Z",
+  "files": [
+    "subtitle.txt",
+    "subtitle.srt"
+  ],
+  "added_at": "2025-06-24T07:50:35.806259+03:00",
   "author": "Влад Тен",
-  "author_url": "",
+  "author_url": "https://www.youtube.com/channel/UCObTj7Artu3KP5Gb1APKJVA",
   "url": "https://www.youtube.com/watch?v=2IJzrqlnhUg",
-  "thumbnail": "https://i.ytimg.com/vi/2IJzrqlnhUg/hqdefault.jpg"
+  "thumbnail": "https://i.ytimg.com/vi/2IJzrqlnhUg/default.jpg"
 }

@@ -2,11 +2,8 @@ package service
 
 import (
 	"context"
-	"io"
-	"net/http"
 	"strings"
 	"testing"
-	"time"
 
 	"github.com/Jacke/downsum/internal/config"
 	"github.com/Jacke/downsum/internal/model"
@@ -66,46 +63,28 @@ func (m *mockSubtitleService) GetConfig() *config.Config { return nil }
 
 type mockSubtitleService struct{ mock.Mock }
 
-// --- Тест downloadSubtitle2 ---
+// --- Тест downloadSubtitle ---
 
 func TestDownloadSubtitle2_Success(t *testing.T) {
 	logger, _ := zap.NewDevelopment()
 	service := &SubtitleContentService{logger: logger}
 	videoID := "bgXS91nXYkE"
-	videoURL := "https://youtube.com/watch?v=" + videoID
 
-	httpGetOrig := httpGet
-	tokenCh := make(chan string, 1)
-	httpGet = func(url string) (*http.Response, error) {
-		parts := strings.Split(url, "url=")
-		if len(parts) > 1 {
-			token := strings.Split(parts[1], "&")[0]
-			tokenCh <- token
-		}
-		return &http.Response{
-			StatusCode: 200,
-			Body:       io.NopCloser(strings.NewReader("subtitles py here")),
-		}, nil
-	}
-	defer func() { httpGet = httpGetOrig }()
-
-	content, err := service.downloadSubtitle2(context.Background(), videoURL, "txt")
+	content, err := service.downloadSubtitle(context.Background(), videoID, "txt")
 	assert.NoError(t, err)
-	assert.Equal(t, []byte("subtitles py here"), content)
-
-	select {
-	case token := <-tokenCh:
-		assert.NotEmpty(t, token)
-	case <-time.After(2 * time.Second):
-		t.Fatal("Token was not passed to httpGet")
-	}
+	assert.NotEmpty(t, content)
+	logger.Info("content", zap.Int("content length", int(len(content))))
+	assert.Greater(t, len(content), 100, "Контент слишком маленький, возможно скачивание не удалось")
+	assert.Equal(t, len(content), 22782)
+	assert.NotContains(t, strings.ToLower(string(content)), "404", "В ответе не должно быть 404")
+	assert.NotContains(t, strings.ToLower(string(content)), "not found", "В ответе не должно быть 'not found'")
 }
 
 func TestDownloadSubtitle2_BadJSON(t *testing.T) {
 	logger, _ := zap.NewDevelopment()
 	service := &SubtitleContentService{logger: logger}
-	// Передаём некорректный URL, чтобы python-скрипт вывел невалидный JSON
-	_, err := service.downloadSubtitle2(context.Background(), "https://youtube.com/watch?v=invalid", "srt")
+	// Передаём некорректный videoID, чтобы python-скрипт вывел невалидный JSON
+	_, err := service.downloadSubtitle(context.Background(), "invalid", "srt")
 	assert.Error(t, err)
 	assert.Contains(t, err.Error(), "python не вернул title/token")
 }
@@ -113,8 +92,8 @@ func TestDownloadSubtitle2_BadJSON(t *testing.T) {
 func TestDownloadSubtitle2_EmptyToken(t *testing.T) {
 	logger, _ := zap.NewDevelopment()
 	service := &SubtitleContentService{logger: logger}
-	// Передаём URL, который гарантированно не вернёт token (например, несуществующее видео)
-	_, err := service.downloadSubtitle2(context.Background(), "https://youtube.com/watch?v=notarealvideoid", "srt")
+	// Передаём videoID, который гарантированно не вернёт token (например, несуществующее видео)
+	_, err := service.downloadSubtitle(context.Background(), "notarealvideoid", "srt")
 	assert.Error(t, err)
 	assert.Contains(t, err.Error(), "python не вернул title/token")
 }
@@ -122,9 +101,9 @@ func TestDownloadSubtitle2_EmptyToken(t *testing.T) {
 func TestDownloadSubtitle2_PythonError(t *testing.T) {
 	logger, _ := zap.NewDevelopment()
 	service := &SubtitleContentService{logger: logger}
-	// Передаём несуществующий путь к python-скрипту (или невалидный аргумент), чтобы получить ошибку запуска
-	badURL := "not_a_url"
-	_, err := service.downloadSubtitle2(context.Background(), badURL, "srt")
+	// Передаём несуществующий videoID, чтобы получить ошибку запуска
+	badID := "not_a_url"
+	_, err := service.downloadSubtitle(context.Background(), badID, "srt")
 	assert.Error(t, err)
 	assert.Contains(t, err.Error(), "unexpected end of JSON input")
 }

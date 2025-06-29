@@ -1,0 +1,1887 @@
+1
+00:00:00,080 --> 00:00:01,839
+pick one text tag and stick to it
+
+2
+00:00:01,839 --> 00:00:03,520
+forever. 3 years ago, I made the
+
+3
+00:00:03,520 --> 00:00:05,279
+decision to never ever change my text
+
+4
+00:00:05,279 --> 00:00:07,200
+tag ever again. And since that, I have
+
+5
+00:00:07,200 --> 00:00:09,040
+built over 30 website that gets around
+
+6
+00:00:09,040 --> 00:00:11,040
+500,000 page views per month and make
+
+7
+00:00:11,040 --> 00:00:12,639
+over a million dollar per year. Okay,
+
+8
+00:00:12,639 --> 00:00:13,840
+let's start with the front end because
+
+9
+00:00:13,840 --> 00:00:15,440
+front end is always funnier than back
+
+10
+00:00:15,440 --> 00:00:18,800
+end. H I use React, the most popular
+
+11
+00:00:18,800 --> 00:00:20,480
+library, uh to build all my user
+
+12
+00:00:20,480 --> 00:00:21,920
+interface. What I love about it is that
+
+13
+00:00:21,920 --> 00:00:23,519
+they have a bunch of libraries. So, for
+
+14
+00:00:23,519 --> 00:00:24,720
+instance, the beautiful charts I showed
+
+15
+00:00:24,720 --> 00:00:26,000
+you earlier, it's coming from the
+
+16
+00:00:26,000 --> 00:00:27,760
+Rechart library. It's just so easy to
+
+17
+00:00:27,760 --> 00:00:29,199
+build pretty much anything with React.
+
+18
+00:00:29,199 --> 00:00:31,199
+And often people say React is hard. I
+
+19
+00:00:31,199 --> 00:00:32,640
+don't think React is really hard if
+
+20
+00:00:32,640 --> 00:00:34,160
+you're using for like building little uh
+
+21
+00:00:34,160 --> 00:00:36,239
+internet businesses. Those are all the
+
+22
+00:00:36,239 --> 00:00:38,160
+stuff. I don't know how it works in
+
+23
+00:00:38,160 --> 00:00:40,800
+React. I just use those three hooks and
+
+24
+00:00:40,800 --> 00:00:42,800
+it works pretty well for my 30 websites.
+
+25
+00:00:42,800 --> 00:00:44,640
+Okay, now moving on with my favorite
+
+26
+00:00:44,640 --> 00:00:47,440
+part of coding, the design and styling.
+
+27
+00:00:47,440 --> 00:00:50,399
+Uh I use Tailg CSS instead of CSS. Uh
+
+28
+00:00:50,399 --> 00:00:52,320
+man, this is just so good. I don't even
+
+29
+00:00:52,320 --> 00:00:54,559
+know why someone would use CSS. It comes
+
+30
+00:00:54,559 --> 00:00:56,559
+with a bunch of pretty fine colors. Uh
+
+31
+00:00:56,559 --> 00:00:58,160
+you also have all those animation
+
+32
+00:00:58,160 --> 00:00:59,840
+transitions like uh it's super easy to
+
+33
+00:00:59,840 --> 00:01:01,920
+write helm in CSS. I use it for every
+
+34
+00:01:01,920 --> 00:01:03,680
+single my website and even this little
+
+35
+00:01:03,680 --> 00:01:06,320
+uh game I made on top of it. I add Daisy
+
+36
+00:01:06,320 --> 00:01:08,880
+UI. So it's my UI component library. Be
+
+37
+00:01:08,880 --> 00:01:10,560
+very careful here. This is where people
+
+38
+00:01:10,560 --> 00:01:12,799
+will try to get you to switch to their
+
+39
+00:01:12,799 --> 00:01:14,880
+new trendy UI library. Don't fall for
+
+40
+00:01:14,880 --> 00:01:16,560
+it. Stick to one UI library you like.
+
+41
+00:01:16,560 --> 00:01:18,799
+Mine is Daisy UI. You have access to uh
+
+42
+00:01:18,799 --> 00:01:20,560
+all of those components and a bunch of
+
+43
+00:01:20,560 --> 00:01:22,720
+others like toggles, form, etc. And you
+
+44
+00:01:22,720 --> 00:01:24,720
+can also customize each of them if you
+
+45
+00:01:24,720 --> 00:01:26,799
+want. And so for instance, I always
+
+46
+00:01:26,799 --> 00:01:28,720
+start with the same base project. So the
+
+47
+00:01:28,720 --> 00:01:30,720
+buttons always have a similar look. And
+
+48
+00:01:30,720 --> 00:01:32,159
+then I would customize the colors. For
+
+49
+00:01:32,159 --> 00:01:33,680
+instance, uh on this website, it's more
+
+50
+00:01:33,680 --> 00:01:35,680
+of a gradient style, but they behave the
+
+51
+00:01:35,680 --> 00:01:36,880
+same. So there's this like a little
+
+52
+00:01:36,880 --> 00:01:38,880
+animation, popsup animation, but under
+
+53
+00:01:38,880 --> 00:01:40,720
+the hood, those two website are using
+
+54
+00:01:40,720 --> 00:01:43,040
+the exact same Daisy UI templates. And
+
+55
+00:01:43,040 --> 00:01:45,439
+also they have over 30 themes, so you
+
+56
+00:01:45,439 --> 00:01:47,520
+can customize to um as deep as you want.
+
+57
+00:01:47,520 --> 00:01:49,680
+And finally, I wrap everything inside of
+
+58
+00:01:49,680 --> 00:01:52,079
+a Nex.js project. And I absolutely love
+
+59
+00:01:52,079 --> 00:01:53,680
+it. If I want to create a new page, I
+
+60
+00:01:53,680 --> 00:01:55,520
+just create a page.j js file. If I want
+
+61
+00:01:55,520 --> 00:01:57,439
+to create a new layout that applies to
+
+62
+00:01:57,439 --> 00:01:59,680
+all of my other pages, I just create a
+
+63
+00:01:59,680 --> 00:02:01,520
+layout.js file. It's just so easy. And
+
+64
+00:02:01,520 --> 00:02:03,840
+then I can easily have a bunch of pages
+
+65
+00:02:03,840 --> 00:02:05,600
+created for me. For instance, this is
+
+66
+00:02:05,600 --> 00:02:07,360
+another of my project that gets a couple
+
+67
+00:02:07,360 --> 00:02:09,520
+hundred pages ranked on Google. And uh
+
+68
+00:02:09,520 --> 00:02:11,440
+it's using basically pages and layout
+
+69
+00:02:11,440 --> 00:02:13,040
+from Nex.js. So I have those like
+
+70
+00:02:13,040 --> 00:02:15,200
+programmatic SEO pages automatically
+
+71
+00:02:15,200 --> 00:02:16,879
+generated for me. This is just make it
+
+72
+00:02:16,879 --> 00:02:18,879
+so easy to create a proper page and have
+
+73
+00:02:18,879 --> 00:02:20,720
+it indexed on Google. And here we go.
+
+74
+00:02:20,720 --> 00:02:23,680
+For the backend part, I use uh Nex.js js
+
+75
+00:02:23,680 --> 00:02:25,680
+for all of my API endpoint. It's
+
+76
+00:02:25,680 --> 00:02:28,400
+literally that simple. I just create a
+
+77
+00:02:28,400 --> 00:02:32,080
+route.js inside of a big API folder and
+
+78
+00:02:32,080 --> 00:02:34,319
+boom, I have a post endpoint. I have a
+
+79
+00:02:34,319 --> 00:02:35,599
+patch endpoint. I have a delete
+
+80
+00:02:35,599 --> 00:02:37,920
+endpoint. I have literally everything I
+
+81
+00:02:37,920 --> 00:02:40,239
+want inside of the exact same project. I
+
+82
+00:02:40,239 --> 00:02:41,760
+don't have to uh bother creating a new
+
+83
+00:02:41,760 --> 00:02:43,440
+server. I don't have to uh maintain the
+
+84
+00:02:43,440 --> 00:02:44,720
+server. I don't have to update my
+
+85
+00:02:44,720 --> 00:02:46,640
+server. Uh this is using serverless. And
+
+86
+00:02:46,640 --> 00:02:48,560
+this is just so simple. And for the
+
+87
+00:02:48,560 --> 00:02:50,959
+database, I use MongoDB. I don't know
+
+88
+00:02:50,959 --> 00:02:52,720
+why whenever I tweet about MongoDB
+
+89
+00:02:52,720 --> 00:02:54,080
+people say that this is one of the worst
+
+90
+00:02:54,080 --> 00:02:56,160
+database in the world. I have no idea
+
+91
+00:02:56,160 --> 00:02:57,599
+because all of my projects are running
+
+92
+00:02:57,599 --> 00:02:59,840
+on MongoDB. They have a free plan so you
+
+93
+00:02:59,840 --> 00:03:01,360
+can get started for nothing. They have
+
+94
+00:03:01,360 --> 00:03:02,720
+automated backup so I don't have to
+
+95
+00:03:02,720 --> 00:03:04,080
+think about you know what if something
+
+96
+00:03:04,080 --> 00:03:06,159
+goes wrong. And also I forgot to add the
+
+97
+00:03:06,159 --> 00:03:08,560
+icon but on top of MongoDB I use mongus
+
+98
+00:03:08,560 --> 00:03:09,920
+just to organize a little bit my
+
+99
+00:03:09,920 --> 00:03:11,599
+document. So in every of my project
+
+100
+00:03:11,599 --> 00:03:13,599
+there is a models folder. Uh there's one
+
+101
+00:03:13,599 --> 00:03:15,440
+usually for the user who sign in. There
+
+102
+00:03:15,440 --> 00:03:17,920
+is usually a model for every type of
+
+103
+00:03:17,920 --> 00:03:20,080
+data the users can create and inside I
+
+104
+00:03:20,080 --> 00:03:21,920
+have just a bunch of keys that you know
+
+105
+00:03:21,920 --> 00:03:24,400
+I want to say for users a name email
+
+106
+00:03:24,400 --> 00:03:26,800
+customer ID that I get from stripe etc
+
+107
+00:03:26,800 --> 00:03:29,120
+etc and then in any API endpoint I just
+
+108
+00:03:29,120 --> 00:03:31,680
+do userfind by ID and then I retrieve
+
+109
+00:03:31,680 --> 00:03:33,920
+the user I update whatever the data is
+
+110
+00:03:33,920 --> 00:03:36,239
+uh it's just so simple and now for the
+
+111
+00:03:36,239 --> 00:03:38,159
+hosting part where where is the money
+
+112
+00:03:38,159 --> 00:03:41,120
+spent uh in versal and MongoDB Atlas for
+
+113
+00:03:41,120 --> 00:03:43,440
+Versal I host uh my front end and my
+
+114
+00:03:43,440 --> 00:03:44,879
+back end because once again I'm using
+
+115
+00:03:44,879 --> 00:03:47,440
+Nex.js. So I have my API and my front
+
+116
+00:03:47,440 --> 00:03:49,200
+end in the same project. So everything
+
+117
+00:03:49,200 --> 00:03:51,280
+is hosted on Versal. Uh those are all of
+
+118
+00:03:51,280 --> 00:03:53,519
+my projects. I have been using Versal
+
+119
+00:03:53,519 --> 00:03:56,000
+since I guess 2021 or something. And I
+
+120
+00:03:56,000 --> 00:03:58,159
+just love it because it's just so so so
+
+121
+00:03:58,159 --> 00:04:00,239
+easy to I just click and it deploys. All
+
+122
+00:04:00,239 --> 00:04:02,239
+I have to do is to uh commit and push to
+
+123
+00:04:02,239 --> 00:04:03,760
+prod and then it will be redeployed
+
+124
+00:04:03,760 --> 00:04:05,360
+automatically on the internet. And also
+
+125
+00:04:05,360 --> 00:04:07,040
+I wanted to show you what this tech
+
+126
+00:04:07,040 --> 00:04:10,159
+stack costs. Uh so for Versal it is a
+
+127
+00:04:10,159 --> 00:04:12,560
+tricky situation because I have been on
+
+128
+00:04:12,560 --> 00:04:15,680
+the pro plan for like years and um I
+
+129
+00:04:15,680 --> 00:04:17,759
+think about 6 or 12 months ago they
+
+130
+00:04:17,759 --> 00:04:19,440
+changed their pricing structure. Uh for
+
+131
+00:04:19,440 --> 00:04:21,120
+most people they ended up paying more
+
+132
+00:04:21,120 --> 00:04:23,040
+and I was one of them. So I don't know
+
+133
+00:04:23,040 --> 00:04:24,800
+exactly how much I should be paying
+
+134
+00:04:24,800 --> 00:04:26,080
+because around the same time they
+
+135
+00:04:26,080 --> 00:04:27,680
+reached out to me. Uh they say that
+
+136
+00:04:27,680 --> 00:04:29,520
+because I have 30 websites on their on
+
+137
+00:04:29,520 --> 00:04:31,040
+their platforms they want to get some
+
+138
+00:04:31,040 --> 00:04:34,080
+feedback from me in exchange of $0 bill
+
+139
+00:04:34,080 --> 00:04:35,280
+at the end of the month. I am
+
+140
+00:04:35,280 --> 00:04:37,199
+technically not paying for Versal. I am
+
+141
+00:04:37,199 --> 00:04:38,800
+not sponsored by Versal. I am not
+
+142
+00:04:38,800 --> 00:04:40,560
+sponsored with any of the tools I'm
+
+143
+00:04:40,560 --> 00:04:42,320
+mentioning in this video. Uh but I also
+
+144
+00:04:42,320 --> 00:04:43,919
+want to be totally transparent. So they
+
+145
+00:04:43,919 --> 00:04:45,919
+are just uh paying my bills at the end
+
+146
+00:04:45,919 --> 00:04:47,919
+of the month. Um if we look at January
+
+147
+00:04:47,919 --> 00:04:50,479
+for instance, I would have have to pay
+
+148
+00:04:50,479 --> 00:04:54,080
+$1,000 for January, which is roughly 50
+
+149
+00:04:54,080 --> 00:04:56,000
+times more than what I used to pay at
+
+150
+00:04:56,000 --> 00:04:58,160
+the same date last year. But at the same
+
+151
+00:04:58,160 --> 00:05:00,400
+time I also ship a bunch of new apps get
+
+152
+00:05:00,400 --> 00:05:01,919
+way more traffic and one of them is
+
+153
+00:05:01,919 --> 00:05:04,320
+datafast where u it's a web analytics
+
+154
+00:05:04,320 --> 00:05:06,639
+platform and I use versal API endpoints
+
+155
+00:05:06,639 --> 00:05:08,880
+to track those events uh which means
+
+156
+00:05:08,880 --> 00:05:10,800
+like if I have let's say 200 customers
+
+157
+00:05:10,800 --> 00:05:12,639
+who are sending me events from 200
+
+158
+00:05:12,639 --> 00:05:14,479
+websites my API endpoint is called like
+
+159
+00:05:14,479 --> 00:05:16,400
+a multiple time per which is probably
+
+160
+00:05:16,400 --> 00:05:19,280
+also why my versal bill went up and for
+
+161
+00:05:19,280 --> 00:05:21,840
+the database hosting I am using MongoDB
+
+162
+00:05:21,840 --> 00:05:24,560
+Atlas and those are all of my project on
+
+163
+00:05:24,560 --> 00:05:26,560
+the left side I create one cluster per
+
+164
+00:05:26,560 --> 00:05:28,560
+project And then I have usually a prod
+
+165
+00:05:28,560 --> 00:05:30,400
+database. And usually if I want to test
+
+166
+00:05:30,400 --> 00:05:32,479
+stuff, I have like a testing database on
+
+167
+00:05:32,479 --> 00:05:35,280
+my computer. And same for MongoDB since
+
+168
+00:05:35,280 --> 00:05:38,080
+I am now running like this web analytic
+
+169
+00:05:38,080 --> 00:05:41,120
+tool. Uh my bill went up by crazy. It
+
+170
+00:05:41,120 --> 00:05:44,400
+was uh it was at $9 a month. At top I
+
+171
+00:05:44,400 --> 00:05:46,880
+was at $67 per month. And then in
+
+172
+00:05:46,880 --> 00:05:48,720
+October when I launched this web
+
+173
+00:05:48,720 --> 00:05:51,120
+analytics tools, my bill went crazy up.
+
+174
+00:05:51,120 --> 00:05:53,520
+So right now I'm paying about $500 a
+
+175
+00:05:53,520 --> 00:05:56,080
+month for the database. So 10x what I
+
+176
+00:05:56,080 --> 00:05:58,400
+used to pay uh at the same time last
+
+177
+00:05:58,400 --> 00:06:00,720
+year as well. Uh I think for this one I
+
+178
+00:06:00,720 --> 00:06:02,320
+can just optimize a little bit. I need
+
+179
+00:06:02,320 --> 00:06:03,840
+to think I just didn't have time for
+
+180
+00:06:03,840 --> 00:06:05,520
+that. Okay. So this is like the
+
+181
+00:06:05,520 --> 00:06:07,759
+foundation of uh everything I built
+
+182
+00:06:07,759 --> 00:06:10,160
+with. And then likely I will need a
+
+183
+00:06:10,160 --> 00:06:11,520
+third party tools for I don't know
+
+184
+00:06:11,520 --> 00:06:12,479
+processing payments, user
+
+185
+00:06:12,479 --> 00:06:14,479
+authentification, etc. Not all of those
+
+186
+00:06:14,479 --> 00:06:16,319
+tools are used in all of my apps. So I'm
+
+187
+00:06:16,319 --> 00:06:17,759
+going to cover each of them, how much I
+
+188
+00:06:17,759 --> 00:06:19,520
+pay for them and what I use them for.
+
+189
+00:06:19,520 --> 00:06:21,280
+The first one uh is one you're likely
+
+190
+00:06:21,280 --> 00:06:23,600
+going to need to is OJS to authenticate
+
+191
+00:06:23,600 --> 00:06:25,360
+users. Um, I use it for all of my
+
+192
+00:06:25,360 --> 00:06:27,039
+websites. Like I have this like a page
+
+193
+00:06:27,039 --> 00:06:29,120
+build. Then I can just input my Google
+
+194
+00:06:29,120 --> 00:06:31,360
+API key. I set up magic links and then I
+
+195
+00:06:31,360 --> 00:06:33,280
+have an entire login system set up. It's
+
+196
+00:06:33,280 --> 00:06:34,800
+free. It's open source. It's working
+
+197
+00:06:34,800 --> 00:06:36,800
+super well. Now for emails to send
+
+198
+00:06:36,800 --> 00:06:39,360
+transactional emails. I broke my rule of
+
+199
+00:06:39,360 --> 00:06:40,800
+never changing my text tag because I
+
+200
+00:06:40,800 --> 00:06:42,800
+used to use Mail Gun to send emails and
+
+201
+00:06:42,800 --> 00:06:44,880
+I still use Mail Gun for all the apps
+
+202
+00:06:44,880 --> 00:06:47,120
+that I didn't migrate. But every new app
+
+203
+00:06:47,120 --> 00:06:50,240
+I use now are using recent. It's a more
+
+204
+00:06:50,240 --> 00:06:52,000
+I would say friendly like it's uh the
+
+205
+00:06:52,000 --> 00:06:53,440
+user interface is much easier to use
+
+206
+00:06:53,440 --> 00:06:55,360
+than mail gun. But the number one reason
+
+207
+00:06:55,360 --> 00:06:57,039
+I use them is because they don't only
+
+208
+00:06:57,039 --> 00:06:58,560
+have transactional emails which are
+
+209
+00:06:58,560 --> 00:07:00,000
+email you send for like signups and
+
+210
+00:07:00,000 --> 00:07:01,520
+stuff but they also have marketing
+
+211
+00:07:01,520 --> 00:07:03,759
+emails and since I build my product in
+
+212
+00:07:03,759 --> 00:07:06,479
+public I need to update my power users
+
+213
+00:07:06,479 --> 00:07:08,479
+after a week a month about new features
+
+214
+00:07:08,479 --> 00:07:10,479
+that I've released and this is why I
+
+215
+00:07:10,479 --> 00:07:12,400
+switched to recent and so I can create
+
+216
+00:07:12,400 --> 00:07:14,319
+audiences of people when they sign up to
+
+217
+00:07:14,319 --> 00:07:15,919
+my app for instance and then I can
+
+218
+00:07:15,919 --> 00:07:17,840
+broadcast messages. So for instance, the
+
+219
+00:07:17,840 --> 00:07:19,520
+other day I released a new feature. So I
+
+220
+00:07:19,520 --> 00:07:21,120
+can just write an email with like some
+
+221
+00:07:21,120 --> 00:07:22,800
+placeholder stuff and I can just
+
+222
+00:07:22,800 --> 00:07:24,800
+broadcast this email to the exact same
+
+223
+00:07:24,800 --> 00:07:26,639
+emails of people who signed up for my
+
+224
+00:07:26,639 --> 00:07:28,080
+products. The fact that recent have
+
+225
+00:07:28,080 --> 00:07:30,080
+transactional and marketing emails makes
+
+226
+00:07:30,080 --> 00:07:33,120
+my life so much easier. And billing wise
+
+227
+00:07:33,120 --> 00:07:35,840
+I am at $60 a month. So the the
+
+228
+00:07:35,840 --> 00:07:37,360
+transactional emails are pretty cheap.
+
+229
+00:07:37,360 --> 00:07:39,599
+And then marketing as always it's uh
+
+230
+00:07:39,599 --> 00:07:41,520
+it's higher more expensive. And this is
+
+231
+00:07:41,520 --> 00:07:42,880
+pretty much what I'm paying right now.
+
+232
+00:07:42,880 --> 00:07:45,199
+the most expensive and also the most
+
+233
+00:07:45,199 --> 00:07:47,199
+important part of my tech stack, Stripe.
+
+234
+00:07:47,199 --> 00:07:49,280
+I use Stripe to process payments on all
+
+235
+00:07:49,280 --> 00:07:51,840
+websites I create. They take about 5%
+
+236
+00:07:51,840 --> 00:07:54,080
+cut on every payment. So, uh by the end
+
+237
+00:07:54,080 --> 00:07:56,560
+of the year, that's $60,000,
+
+238
+00:07:56,560 --> 00:07:58,560
+but I guess uh you know, that's the the
+
+239
+00:07:58,560 --> 00:08:00,400
+only way to uh get make money on the
+
+240
+00:08:00,400 --> 00:08:02,080
+internet. Uh so, I'm more than happy to
+
+241
+00:08:02,080 --> 00:08:03,759
+pay that. And I mean, the software is
+
+242
+00:08:03,759 --> 00:08:06,000
+just beautiful. I create one project
+
+243
+00:08:06,000 --> 00:08:08,560
+every single time uh I have a new
+
+244
+00:08:08,560 --> 00:08:10,240
+business idea, I will create a new
+
+245
+00:08:10,240 --> 00:08:11,919
+Stripe account. And all those Stripe
+
+246
+00:08:11,919 --> 00:08:13,680
+accounts are owned by the same exact
+
+247
+00:08:13,680 --> 00:08:15,680
+company, my company. I know Stripe is a
+
+248
+00:08:15,680 --> 00:08:17,759
+little uh tricky to uh to set up when
+
+249
+00:08:17,759 --> 00:08:19,120
+you're getting started. If you want,
+
+250
+00:08:19,120 --> 00:08:20,639
+there is a video on my channel called
+
+251
+00:08:20,639 --> 00:08:22,400
+the easy way to set up recurring
+
+252
+00:08:22,400 --> 00:08:24,240
+payments with Stripe. Um you can check
+
+253
+00:08:24,240 --> 00:08:25,759
+that out. All right. Now, moving on with
+
+254
+00:08:25,759 --> 00:08:27,919
+the next product and uh this one is one
+
+255
+00:08:27,919 --> 00:08:30,160
+product I own called Datafast. It's a
+
+256
+00:08:30,160 --> 00:08:32,640
+web analytics platform. Um I build it
+
+257
+00:08:32,640 --> 00:08:34,800
+for myself initially because um all the
+
+258
+00:08:34,800 --> 00:08:36,640
+analytics tool I find are either like
+
+259
+00:08:36,640 --> 00:08:38,719
+very boring like Google Analytics which
+
+260
+00:08:38,719 --> 00:08:40,640
+is just a complete headache or they're
+
+261
+00:08:40,640 --> 00:08:42,479
+more made for like developers. But since
+
+262
+00:08:42,479 --> 00:08:44,640
+I'm on the middle between developers and
+
+263
+00:08:44,640 --> 00:08:46,720
+entrepreneur I wanted to have payment. I
+
+264
+00:08:46,720 --> 00:08:48,959
+wanted to see how does the revenue
+
+265
+00:08:48,959 --> 00:08:50,800
+connects with the traffic. So my dataf
+
+266
+00:08:50,800 --> 00:08:52,320
+dashboard is going to show me a little
+
+267
+00:08:52,320 --> 00:08:54,480
+bit like all the traffic and the revenue
+
+268
+00:08:54,480 --> 00:08:56,160
+I make in the past 24 hours. And for
+
+269
+00:08:56,160 --> 00:08:58,080
+each website I have more information
+
+270
+00:08:58,080 --> 00:08:59,519
+about um you know the data the
+
+271
+00:08:59,519 --> 00:09:00,880
+analytics. So, for instance, for this
+
+272
+00:09:00,880 --> 00:09:02,800
+one, um I can compare what it does
+
+273
+00:09:02,800 --> 00:09:04,480
+compared to the previous month. Um it
+
+274
+00:09:04,480 --> 00:09:06,240
+calculates some metrics like the the
+
+275
+00:09:06,240 --> 00:09:08,160
+revenue generated per visitor. Uh this
+
+276
+00:09:08,160 --> 00:09:09,760
+is good because then I know if I spend
+
+277
+00:09:09,760 --> 00:09:12,399
+less than $1, um in Facebook ads to
+
+278
+00:09:12,399 --> 00:09:13,920
+drive traffic to this product, I am
+
+279
+00:09:13,920 --> 00:09:15,760
+still profitable. For instance, it also
+
+280
+00:09:15,760 --> 00:09:17,760
+connects the revenue to the visitor. So,
+
+281
+00:09:17,760 --> 00:09:19,760
+I know uh which marketing channels bring
+
+282
+00:09:19,760 --> 00:09:21,279
+the most money. Uh I know which
+
+283
+00:09:21,279 --> 00:09:23,440
+countries uh are more profitable. I know
+
+284
+00:09:23,440 --> 00:09:24,959
+which internet browser they're using.
+
+285
+00:09:24,959 --> 00:09:26,480
+And also one thing I was really curious
+
+286
+00:09:26,480 --> 00:09:28,959
+about is what do people do before making
+
+287
+00:09:28,959 --> 00:09:30,880
+a purchase. So I've created this like
+
+288
+00:09:30,880 --> 00:09:33,120
+little thing here called journey where
+
+289
+00:09:33,120 --> 00:09:35,440
+uh I can see for one person what they
+
+290
+00:09:35,440 --> 00:09:37,360
+have done before making the payment. So
+
+291
+00:09:37,360 --> 00:09:39,200
+I can see that this person has found the
+
+292
+00:09:39,200 --> 00:09:41,120
+website through uh YouTube. So likely my
+
+293
+00:09:41,120 --> 00:09:42,959
+YouTube channel uh what they did during
+
+294
+00:09:42,959 --> 00:09:44,959
+that day came back a month later then
+
+295
+00:09:44,959 --> 00:09:47,200
+came back 5 days later and the next day
+
+296
+00:09:47,200 --> 00:09:48,959
+through egg so through Twitter they
+
+297
+00:09:48,959 --> 00:09:50,640
+probably found one of my tweet and ended
+
+298
+00:09:50,640 --> 00:09:52,320
+up making a purchase. It helps me as a
+
+299
+00:09:52,320 --> 00:09:53,760
+business owner understand a little bit
+
+300
+00:09:53,760 --> 00:09:55,760
+what is going on on my site. Now what I
+
+301
+00:09:55,760 --> 00:09:57,600
+want to do is to connect that with an AI
+
+302
+00:09:57,600 --> 00:09:59,760
+and hopefully the AI will find patterns
+
+303
+00:09:59,760 --> 00:10:02,080
+in what are some recurring actions that
+
+304
+00:10:02,080 --> 00:10:03,839
+people do before purchasing a product.
+
+305
+00:10:03,839 --> 00:10:05,600
+So I can just see what do I need to
+
+306
+00:10:05,600 --> 00:10:07,360
+double down to make more money. Okay,
+
+307
+00:10:07,360 --> 00:10:09,920
+next part we have AWS. I use it only
+
+308
+00:10:09,920 --> 00:10:11,680
+when I need to make some stuff with
+
+309
+00:10:11,680 --> 00:10:13,519
+images and videos. For instance, for
+
+310
+00:10:13,519 --> 00:10:15,200
+these little websites it's like a link
+
+311
+00:10:15,200 --> 00:10:17,680
+in bio like a portfolio builder tool. Uh
+
+312
+00:10:17,680 --> 00:10:19,760
+people can upload logos if they want.
+
+313
+00:10:19,760 --> 00:10:21,360
+they can change their profile photos,
+
+314
+00:10:21,360 --> 00:10:23,519
+etc. I put all of those images into a
+
+315
+00:10:23,519 --> 00:10:25,760
+big S3 bucket and then I use Cloud
+
+316
+00:10:25,760 --> 00:10:29,040
+France to load those images fast. Then I
+
+317
+00:10:29,040 --> 00:10:32,000
+use Upstash for background tasks that
+
+318
+00:10:32,000 --> 00:10:33,920
+are pretty long. For instance, I have
+
+319
+00:10:33,920 --> 00:10:36,240
+this little um leaderboard where anyone
+
+320
+00:10:36,240 --> 00:10:38,560
+can sign up and share their revenue uh
+
+321
+00:10:38,560 --> 00:10:40,880
+using Stripe. Um holy wow, this guy
+
+322
+00:10:40,880 --> 00:10:43,120
+crossed 10 million. Crazy. here. Um, for
+
+323
+00:10:43,120 --> 00:10:44,880
+instance, for a guy like him, it would
+
+324
+00:10:44,880 --> 00:10:47,200
+take a long, long time to fetch all the
+
+325
+00:10:47,200 --> 00:10:48,880
+payments from his stripe account in
+
+326
+00:10:48,880 --> 00:10:50,480
+order to display this amount of money.
+
+327
+00:10:50,480 --> 00:10:52,959
+And I do that using up stash. And I also
+
+328
+00:10:52,959 --> 00:10:55,760
+use currency API for uh this website
+
+329
+00:10:55,760 --> 00:10:57,279
+here, this little board, uh, because
+
+330
+00:10:57,279 --> 00:10:58,959
+some people are making money in foreign
+
+331
+00:10:58,959 --> 00:11:01,200
+currencies and I want to unify that in
+
+332
+00:11:01,200 --> 00:11:03,040
+US dollars. So like it's I can compare
+
+333
+00:11:03,040 --> 00:11:05,279
+and like rank them uh based on their uh,
+
+334
+00:11:05,279 --> 00:11:07,519
+revenue. And I use the the actual the
+
+335
+00:11:07,519 --> 00:11:09,839
+actual currency rate from currency API.
+
+336
+00:11:09,839 --> 00:11:11,600
+Also, I forgot to mention this cost me
+
+337
+00:11:11,600 --> 00:11:14,320
+maybe5 or $10 a month. And this is a
+
+338
+00:11:14,320 --> 00:11:16,560
+paid plan and I think it's $30 a month.
+
+339
+00:11:16,560 --> 00:11:18,640
+I use namecheep when I need to buy
+
+340
+00:11:18,640 --> 00:11:20,480
+domain name. This is my favorite place
+
+341
+00:11:20,480 --> 00:11:22,959
+to go for just shopping. And sometimes I
+
+342
+00:11:22,959 --> 00:11:25,519
+need to buy like a exotic domain. For
+
+343
+00:11:25,519 --> 00:11:28,399
+instance, I have this like shipa.st. If
+
+344
+00:11:28,399 --> 00:11:30,800
+I want to buy ST domain names, Namechip.
+
+345
+00:11:30,800 --> 00:11:33,360
+NameChip does not let me do that. So I
+
+346
+00:11:33,360 --> 00:11:35,839
+use Netim instead. Each of the domains I
+
+347
+00:11:35,839 --> 00:11:38,240
+own cost me around $20 a year. So I
+
+348
+00:11:38,240 --> 00:11:41,120
+guess I have maybe four or $600 a year
+
+349
+00:11:41,120 --> 00:11:42,880
+or maybe even more than that of domain
+
+350
+00:11:42,880 --> 00:11:45,120
+name payments. Okay. Uh this is new in
+
+351
+00:11:45,120 --> 00:11:46,800
+my text tag because I didn't need that
+
+352
+00:11:46,800 --> 00:11:49,200
+before but recently I launched a course
+
+353
+00:11:49,200 --> 00:11:51,519
+named codefast where I teach people um
+
+354
+00:11:51,519 --> 00:11:53,120
+how to code an entire software from
+
+355
+00:11:53,120 --> 00:11:54,640
+scratch and I wanted the platform to be
+
+356
+00:11:54,640 --> 00:11:57,040
+good. I wanted to know fast and for that
+
+357
+00:11:57,040 --> 00:11:59,360
+I use Mox. It's like a I don't know it's
+
+358
+00:11:59,360 --> 00:12:01,600
+like a mix of AWS with a good user
+
+359
+00:12:01,600 --> 00:12:02,880
+interface where you can just drag and
+
+360
+00:12:02,880 --> 00:12:04,800
+drop videos and then they will be able
+
+361
+00:12:04,800 --> 00:12:06,959
+to stream your videos with a very nice
+
+362
+00:12:06,959 --> 00:12:09,040
+player uh that you know it looks good
+
+363
+00:12:09,040 --> 00:12:10,880
+like I can go forward backward they will
+
+364
+00:12:10,880 --> 00:12:13,519
+load in 720p if I don't have much data
+
+365
+00:12:13,519 --> 00:12:15,920
+coverage uh you can go up to 4K if my
+
+366
+00:12:15,920 --> 00:12:17,680
+internet connection is great it just
+
+367
+00:12:17,680 --> 00:12:19,360
+feels great and because I started using
+
+368
+00:12:19,360 --> 00:12:21,600
+this for the course I also uh start to
+
+369
+00:12:21,600 --> 00:12:24,000
+use the Mox player for pretty much any
+
+370
+00:12:24,000 --> 00:12:25,440
+product I make because it's just good
+
+371
+00:12:25,440 --> 00:12:26,639
+it's pleasurable to see so for instance
+
+372
+00:12:26,639 --> 00:12:28,480
+for data fast there's the change log
+
+373
+00:12:28,480 --> 00:12:30,959
+where I update people about what's new.
+
+374
+00:12:30,959 --> 00:12:32,880
+Um, I also use the master layer here.
+
+375
+00:12:32,880 --> 00:12:34,880
+Uh, they have this like amazing feature
+
+376
+00:12:34,880 --> 00:12:37,120
+like English autogenerated subtitles.
+
+377
+00:12:37,120 --> 00:12:39,040
+So, I just push the video. It has
+
+378
+00:12:39,040 --> 00:12:40,959
+perfect quality. People can stream it.
+
+379
+00:12:40,959 --> 00:12:42,800
+Their subtitles is just so good. On the
+
+380
+00:12:42,800 --> 00:12:44,959
+downside, it's pretty expensive. Uh, I
+
+381
+00:12:44,959 --> 00:12:48,240
+think for my course, I spend around $500
+
+382
+00:12:48,240 --> 00:12:50,160
+a month just to stream videos. Uh,
+
+383
+00:12:50,160 --> 00:12:51,440
+luckily there's something if you ever
+
+384
+00:12:51,440 --> 00:12:53,200
+use their service where if you make
+
+385
+00:12:53,200 --> 00:12:55,279
+content for developers, they have this
+
+386
+00:12:55,279 --> 00:12:57,519
+like little uh badge that you can add to
+
+387
+00:12:57,519 --> 00:12:59,279
+your site and they will cover up to
+
+388
+00:12:59,279 --> 00:13:01,680
+$1,000 worth of spent on your bill.
+
+389
+00:13:01,680 --> 00:13:04,160
+Okay. And finally, uh, Capacitor. Man,
+
+390
+00:13:04,160 --> 00:13:05,839
+this tool changed my life. This is
+
+391
+00:13:05,839 --> 00:13:07,360
+crazy. I don't know anything about
+
+392
+00:13:07,360 --> 00:13:09,440
+building iOS or Android apps. I just I
+
+393
+00:13:09,440 --> 00:13:11,680
+am a web developer and I built this uh,
+
+394
+00:13:11,680 --> 00:13:13,680
+habit tracker as long as two other uh,
+
+395
+00:13:13,680 --> 00:13:16,399
+web apps and I turned them into a mobile
+
+396
+00:13:16,399 --> 00:13:17,839
+app. though for instance this habit
+
+397
+00:13:17,839 --> 00:13:20,160
+tracker has it's it's actually an app on
+
+398
+00:13:20,160 --> 00:13:21,680
+the app store so you can uh download it
+
+399
+00:13:21,680 --> 00:13:23,760
+on your phone and I still don't know how
+
+400
+00:13:23,760 --> 00:13:26,399
+to code native apps but I use capacitor
+
+401
+00:13:26,399 --> 00:13:29,279
+just to basically wrap like a a native
+
+402
+00:13:29,279 --> 00:13:31,360
+view around my web app I can just push
+
+403
+00:13:31,360 --> 00:13:34,240
+it and boom I have a little uh apps app
+
+404
+00:13:34,240 --> 00:13:36,959
+right here um that is ranked on the app
+
+405
+00:13:36,959 --> 00:13:40,240
+stores and finally we are in 2025 80% of
+
+406
+00:13:40,240 --> 00:13:42,399
+my code is written by an AI so I think I
+
+407
+00:13:42,399 --> 00:13:44,160
+need to mention uh the AI part of my
+
+408
+00:13:44,160 --> 00:13:46,800
+text stack um I use cursor as the code
+
+409
+00:13:46,800 --> 00:13:49,760
+editor and I have a little LLM inside.
+
+410
+00:13:49,760 --> 00:13:52,079
+So, at the moment I'm using code 3.5
+
+411
+00:13:52,079 --> 00:13:54,240
+set. Uh, I use the chat heavily to
+
+412
+00:13:54,240 --> 00:13:56,480
+create stuff. I also use the composer
+
+413
+00:13:56,480 --> 00:13:58,079
+sometimes when I know what I want. Uh,
+
+414
+00:13:58,079 --> 00:13:59,680
+the AI is actually really good and
+
+415
+00:13:59,680 --> 00:14:00,959
+really fast. You can go on the internet.
+
+416
+00:14:00,959 --> 00:14:02,800
+It can open my terminal and run some
+
+417
+00:14:02,800 --> 00:14:05,040
+comments. But I also use cursor AI to do
+
+418
+00:14:05,040 --> 00:14:06,880
+a bunch of other stuff. For instance,
+
+419
+00:14:06,880 --> 00:14:08,880
+since it knows my entire codebase, I can
+
+420
+00:14:08,880 --> 00:14:11,040
+ask if there are any like a security
+
+421
+00:14:11,040 --> 00:14:13,120
+flaws or endpoints that are not secure.
+
+422
+00:14:13,120 --> 00:14:15,360
+It is really good at finding uh security
+
+423
+00:14:15,360 --> 00:14:17,519
+issues in my codebase since it knows the
+
+424
+00:14:17,519 --> 00:14:20,000
+entire copy of my site. It's also really
+
+425
+00:14:20,000 --> 00:14:22,079
+good at writing uh documentation, change
+
+426
+00:14:22,079 --> 00:14:24,160
+logs and also just copy itself and I
+
+427
+00:14:24,160 --> 00:14:25,839
+think very few very few people are using
+
+428
+00:14:25,839 --> 00:14:28,560
+this feature uh but cursor AI is so good
+
+429
+00:14:28,560 --> 00:14:30,320
+at design. What you can do is if you
+
+430
+00:14:30,320 --> 00:14:32,240
+want a time picker just go on Google uh
+
+431
+00:14:32,240 --> 00:14:34,079
+you find whatever link of a time picker
+
+432
+00:14:34,079 --> 00:14:36,079
+you like. You just take a little uh
+
+433
+00:14:36,079 --> 00:14:39,120
+screenshot of it and then in cursor you
+
+434
+00:14:39,120 --> 00:14:41,040
+just well you just copy past the image.
+
+435
+00:14:41,040 --> 00:14:42,240
+you can just write a little piece of
+
+436
+00:14:42,240 --> 00:14:44,320
+text like recreate these components and
+
+437
+00:14:44,320 --> 00:14:45,680
+you know change the colors, change the
+
+438
+00:14:45,680 --> 00:14:47,519
+border radius, whatever it is getting
+
+439
+00:14:47,519 --> 00:14:49,360
+really good at designing at the moment.
+
+440
+00:14:49,360 --> 00:14:50,560
+All right, that's the end of the video.
+
+441
+00:14:50,560 --> 00:14:52,880
+Uh these are all the little website I've
+
+442
+00:14:52,880 --> 00:14:54,079
+created in the past 3 years. If you want
+
+443
+00:14:54,079 --> 00:14:55,600
+to check out, there's a link in uh the
+
+444
+00:14:55,600 --> 00:14:57,199
+description. Also, each of those
+
+445
+00:14:57,199 --> 00:14:59,199
+websites are connected with my Stripe
+
+446
+00:14:59,199 --> 00:15:01,680
+account. So, um my actual revenue is on
+
+447
+00:15:01,680 --> 00:15:03,839
+this page. It took me almost 7 years to
+
+448
+00:15:03,839 --> 00:15:05,519
+get to this point. And in the first 3 to
+
+449
+00:15:05,519 --> 00:15:07,440
+5 years, I kept changing my tech stack
+
+450
+00:15:07,440 --> 00:15:09,199
+over and over. And I really wish I knew
+
+451
+00:15:09,199 --> 00:15:10,880
+that tech stack don't matter. Your
+
+452
+00:15:10,880 --> 00:15:12,000
+customers really don't care about the
+
+453
+00:15:12,000 --> 00:15:13,199
+invisible. They care about the problem
+
+454
+00:15:13,199 --> 00:15:15,120
+you're solving for them. Your tech stack
+
+455
+00:15:15,120 --> 00:15:17,120
+is like a muscle. The more you practice,
+
+456
+00:15:17,120 --> 00:15:18,399
+the more you build apps with the same
+
+457
+00:15:18,399 --> 00:15:20,480
+text, the better I get at it you get. So
+
+458
+00:15:20,480 --> 00:15:21,920
+the faster you'll be able to ship. And
+
+459
+00:15:21,920 --> 00:15:23,440
+the faster you ship, the faster you will
+
+460
+00:15:23,440 --> 00:15:24,720
+get customers because you're going to
+
+461
+00:15:24,720 --> 00:15:26,720
+make a bunch of small bets. And that's
+
+462
+00:15:26,720 --> 00:15:28,240
+the end of this video. If you liked it,
+
+463
+00:15:28,240 --> 00:15:29,680
+well, you can like it. And until the
+
+464
+00:15:29,680 --> 00:15:32,079
+next video, I hope you keep shipping.
+
+465
+00:15:32,079 --> 00:15:34,959
+Oh, I almost forgot. I just made this
+
+466
+00:15:34,959 --> 00:15:37,199
+video. It took me about a month to make
+
+467
+00:15:37,199 --> 00:15:39,920
+that. It's an entire video about how to
+
+468
+00:15:39,920 --> 00:15:42,079
+learn how to code using AI. It goes from
+
+469
+00:15:42,079 --> 00:15:43,680
+complete beginner to learning how to
+
+470
+00:15:43,680 --> 00:15:45,440
+build a SAS. And it's completely free.
+
+471
+00:15:45,440 --> 00:15:47,120
+It's about 3 hours long. So enjoy it.
+
+472
+00:15:47,120 --> 00:15:50,120
+Cheers.

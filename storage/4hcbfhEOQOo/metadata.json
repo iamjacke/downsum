@@ -1,10 +1,13 @@
 {
   "videoId": "4hcbfhEOQOo",
   "title": "103  reindex in PostgreSQL",
-  "files": [],
-  "added_at": "2025-06-08T12:42:14.3429Z",
+  "files": [
+    "subtitle.txt",
+    "subtitle.srt"
+  ],
+  "added_at": "2025-06-24T07:50:46.229553+03:00",
   "author": "E-MultiSkills Database  services",
-  "author_url": "",
+  "author_url": "https://www.youtube.com/channel/UCOyUhDtvRI76sSjdKC4aQYQ",
   "url": "https://www.youtube.com/watch?v=4hcbfhEOQOo",
-  "thumbnail": "https://i.ytimg.com/vi/4hcbfhEOQOo/hqdefault.jpg"
+  "thumbnail": "https://i.ytimg.com/vi/4hcbfhEOQOo/default.jpg"
 }

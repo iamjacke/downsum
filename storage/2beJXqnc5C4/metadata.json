@@ -1,10 +1,13 @@
 {
   "videoId": "2beJXqnc5C4",
   "title": "Сила нетворкинга или Нетворкинг как стиль жизни | Эрик Бурыгин",
-  "files": [],
-  "added_at": "2025-06-08T12:42:14.328163Z",
+  "files": [
+    "subtitle.txt",
+    "subtitle.srt"
+  ],
+  "added_at": "2025-06-24T07:50:35.905611+03:00",
   "author": "Yappi Days",
-  "author_url": "",
+  "author_url": "https://www.youtube.com/channel/UCIA8Jq-lcfegp5NekHKZy2A",
   "url": "https://www.youtube.com/watch?v=2beJXqnc5C4",
-  "thumbnail": "https://i.ytimg.com/vi/2beJXqnc5C4/hqdefault.jpg"
+  "thumbnail": "https://i.ytimg.com/vi/2beJXqnc5C4/default.jpg"
 }

@@ -9,12 +9,36 @@ from urllib.parse import urlparse, parse_qs
 # YouTube transcript API imports
 from youtube_transcript_api import YouTubeTranscriptApi
 from youtube_transcript_api.formatters import TextFormatter
+from youtube_transcript_api.formatters import SRTFormatter
 from youtube_transcript_api._errors import TranscriptsDisabled, NoTranscriptFound
-def fetch_transcript_from_youtube(video_id: str, lang_priority=["en", "ru"]) -> str:
+from youtube_transcript_api.proxies import GenericProxyConfig
+
+import time
+from contextlib import contextmanager
+
+@contextmanager
+def log_duration(label: str, logger):
+    start = time.time()
     try:
-        transcript = YouTubeTranscriptApi().fetch(video_id, languages=lang_priority)
+        yield
+    finally:
+        end = time.time()
+        # logger.info(f"[TIMER] {label} took {end - start:.2f} seconds")
+
+def fetch_transcript_from_youtube(video_id: str, lang_priority=["en", "ru"]) -> tuple[str, str]:
+    ytt_api = YouTubeTranscriptApi(
+        proxy_config=GenericProxyConfig(
+            http_url="http://package-294406-sessionid-dlLX7mbGduL6zYZB-sessionlength-300:1SyaJyxuJREqEm9r@proxy.soax.com:5000",
+            https_url="https://package-294406-sessionid-dlLX7mbGduL6zYZB-sessionlength-300:1SyaJyxuJREqEm9r@proxy.soax.com:5000",
+        )
+    )
+    transcript_list = ytt_api.list(video_id)
+    print(transcript_list)
+    try:
+        transcript = ytt_api.fetch(video_id, languages=lang_priority)
         text = TextFormatter().format_transcript(transcript)
-        return text
+        srt = SRTFormatter().format_transcript(transcript)
+        return text, srt
     except TranscriptsDisabled:
         logger.warning("Transcripts are disabled for this video.")
     except NoTranscriptFound:
@@ -68,31 +92,23 @@ def execute_downsub_request(url: str, output_type: str = None):
         logger.error("Failed to extract video ID.")
         return
 
-    # dir_path = os.path.join("storage", video_id)
-    # subtitle_files = {
-        # ext: os.path.join(dir_path, f"subtitle.{ext}")
-        # for ext in ["txt", "srt"]
-    # }# 
-
-    # if os.path.exists(subtitle_files["txt"]) and os.path.exists(subtitle_files["srt"]):
-        # logger.info("Subtitles already downloaded. Use --type to read specific file.")
-        # return
-
     logger.info(f"Encrypting token for: {url}")
-    token = call_encrypt_post_token(url)
+    with log_duration("Encrypt token", logger):
+        token = call_encrypt_post_token(url)
 
     headers = {'Content-Type': 'application/x-www-form-urlencoded'}
     payload = {"url": url, "data": token}
 
     logger.info("Sending request to https://get.downsub.com")
-    response = requests.post('https://get.downsub.com', headers=headers, json=payload)
+    with log_duration("POST request to downsub", logger):
+        response = requests.post('https://get.downsub.com', headers=headers, json=payload)
 
-    try:
-        response_data = response.json()
-    except requests.JSONDecodeError:
-        logger.error("Failed to parse JSON response.")
-        # print(response.text)
-        return
+    with log_duration("Parsing response JSON", logger):
+        try:
+            response_data = response.json()
+        except requests.JSONDecodeError:
+            logger.error("Failed to parse JSON response.")
+            return
 
     if response_data.get('state') == 0:
         logger.error(f"Error: {response_data.get('message', 'Unknown error')}")
@@ -109,20 +125,28 @@ def execute_downsub_request(url: str, output_type: str = None):
 
     subtitle_token = subtitles[0].get("url")
     if subtitle_token:
-        # download_subtitle(title, subtitle_token, video_id)
-        print(json.dumps({"title": title, "status": "200", "token": subtitle_token}))
+        with log_duration("Output JSON or download (not used here)", logger):
+            print(json.dumps({"title": title, "status": "200", "token": subtitle_token}))
+            # download_subtitle(title, subtitle_token, video_id)
     else:
         logger.error("Subtitle token not found.")
 
     # ✅ Fallback: attempt YouTubeTranscriptApi if no token-based subtitles
-    logger.info("Attempting to fetch transcript from YouTubeTranscriptApi")
-    yt_transcript = fetch_transcript_from_youtube(video_id)
+    # logger.info("Attempting to fetch transcript from YouTubeTranscriptApi")
+    # ✅ Fallback: attempt YouTubeTranscriptApi if no token-based subtitles
+    # with log_duration("Fetch YouTubeTranscriptApi", logger):
+    #     txt, srt = fetch_transcript_from_youtube(video_id)
+    # if txt:
+    #     logger.info("Successfully fetched transcript from YouTubeTranscriptApi.")
+    #     with log_duration("Save transcript file", logger):
+    #         print("\n--- TXT: First 50 lines ---")
+    #         print("\n".join(txt.splitlines()[:50]))# 
 
-    if yt_transcript:
-        logger.info("Successfully fetched transcript from YouTubeTranscriptApi.")
-        save_subtitle_file(video_id, "txt", yt_transcript)
-    else:
-        logger.warning("Failed to fetch transcript from YouTubeTranscriptApi.")
+    #         print("\n--- SRT: First 50 lines ---")
+    #         print("\n".join(srt.splitlines()[:50]))
+    #         # #save_subtitle_file(video_id, "txt", yt_transcript)
+    # else:
+    #     logger.warning("Failed to fetch transcript from YouTubeTranscriptApi.")
 
 # CLI Entry Point
 if __name__ == "__main__":

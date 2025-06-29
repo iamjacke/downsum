@@ -126,3 +126,13 @@ func (s *UserService) UpdateUser(user *model.User) error {
 func (s *UserService) DeleteUser(id int64) error {
 	return s.repo.Delete(id)
 }
+
+// SetRefreshToken сохраняет refresh токен пользователя
+func (s *UserService) SetRefreshToken(userID int64, token string) error {
+	return s.repo.SetRefreshToken(userID, token)
+}
+
+// GetRefreshToken возвращает refresh токен пользователя
+func (s *UserService) GetRefreshToken(userID int64) (string, error) {
+	return s.repo.GetRefreshToken(userID)
+}

@@ -3,6 +3,7 @@ package service
 
 import (
 	"context"
+	"database/sql"
 
 	"github.com/Jacke/downsum/internal/model"
 	"go.uber.org/zap"
@@ -34,7 +35,25 @@ func NewUserSettingsService(logger *zap.Logger, repo model.UserSettingsRepositor
 //   - *model.UserSettings: The user's settings
 //   - error: Any error that occurred during the operation
 func (s *UserSettingsService) GetSettings(ctx context.Context, userID int64) (*model.UserSettings, error) {
-	return s.repo.GetByUserID(ctx, userID)
+	settings, err := s.repo.GetByUserID(ctx, userID)
+	if err != nil {
+		if err == sql.ErrNoRows {
+			// Создаём дефолтные настройки
+			settings = &model.UserSettings{
+				UserID:   userID,
+				Language: "en",
+			}
+			err = s.repo.Create(ctx, settings)
+			if err != nil {
+				s.logger.Error("Failed to create default user settings", zap.Error(err))
+				return nil, err
+			}
+			s.logger.Info("Created default user settings", zap.Any("settings", settings))
+			return settings, nil
+		}
+		return nil, err
+	}
+	return settings, nil
 }
 
 // UpdateSettings updates the settings for a specific user.

@@ -313,12 +313,12 @@ func (h *SubtitleHandler) ViewHandler(w http.ResponseWriter, r *http.Request) {
 
 	filename := fmt.Sprintf("subtitle.%s", format)
 
-	h.logger.Info("Getting subtitle content",
-		zap.String("videoID", videoID),
-		zap.String("format", format),
-		zap.String("filename", filename),
-	)
+	if absPath, ok := h.contentSvc.GetAbsolutePath(videoID, filename); ok {
+		http.ServeFile(w, r, absPath)
+		return
+	}
 
+	// Fallback: старое поведение (на случай если storage не локальный)
 	content, err := h.contentSvc.GetSubtitleContent(r.Context(), videoID, filename)
 	if err != nil {
 		h.logger.Error("failed to get content",
@@ -329,10 +329,6 @@ func (h *SubtitleHandler) ViewHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	response := model.SubtitleContent{
-		Content: string(content),
-	}
-
-	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(response)
+	w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+	w.Write(content)
 }

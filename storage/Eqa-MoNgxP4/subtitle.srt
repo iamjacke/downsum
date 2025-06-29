@@ -1,0 +1,2199 @@
+1
+00:00:05,279 --> 00:00:08,160
+It has been said before that the life
+
+2
+00:00:08,160 --> 00:00:12,080
+path options for Cyberpunk 2077 do not
+
+3
+00:00:12,080 --> 00:00:15,599
+really matter to the game by me. I've
+
+4
+00:00:15,599 --> 00:00:18,720
+said that and I do mostly stand by it.
+
+5
+00:00:18,720 --> 00:00:21,039
+In my first ever video on this channel,
+
+6
+00:00:21,039 --> 00:00:23,039
+I posited the idea that all of the
+
+7
+00:00:23,039 --> 00:00:25,680
+different live paths for 2077 dump you
+
+8
+00:00:25,680 --> 00:00:28,000
+into the exact same place. Because
+
+9
+00:00:28,000 --> 00:00:30,640
+regardless of who you are or where you
+
+10
+00:00:30,640 --> 00:00:33,200
+come from, if you come to Night City,
+
+11
+00:00:33,200 --> 00:00:36,320
+there's only one story you can have. And
+
+12
+00:00:36,320 --> 00:00:38,239
+by and large, I feel like the game and
+
+13
+00:00:38,239 --> 00:00:41,360
+its plot largely supports this idea.
+
+14
+00:00:41,360 --> 00:00:44,719
+Being in or coming to Night City proves
+
+15
+00:00:44,719 --> 00:00:47,520
+to be a disaster for any character we
+
+16
+00:00:47,520 --> 00:00:50,000
+spend time with, whether that be mere
+
+17
+00:00:50,000 --> 00:00:52,239
+minutes or many hours more. And we
+
+18
+00:00:52,239 --> 00:00:55,440
+ourselves as V are no exception to that.
+
+19
+00:00:55,440 --> 00:00:58,160
+mechanically and objectively. It does
+
+20
+00:00:58,160 --> 00:01:01,520
+not matter who V is. The story is
+
+21
+00:01:01,520 --> 00:01:03,440
+inevitable. And if all you want in your
+
+22
+00:01:03,440 --> 00:01:05,519
+game systems is for them to influence
+
+23
+00:01:05,519 --> 00:01:09,680
+objective mechanics, you can largely
+
+24
+00:01:09,680 --> 00:01:12,560
+disregard the life paths.
+
+25
+00:01:12,560 --> 00:01:14,799
+But what if that's not all you want?
+
+26
+00:01:14,799 --> 00:01:17,280
+What if you want something a little more
+
+27
+00:01:17,280 --> 00:01:19,600
+self-defined?
+
+28
+00:01:19,600 --> 00:01:21,920
+During the prime of Dark Souls II, game
+
+29
+00:01:21,920 --> 00:01:23,840
+director Miyazaki mentioned that he
+
+30
+00:01:23,840 --> 00:01:26,159
+thought the only starting item a player
+
+31
+00:01:26,159 --> 00:01:28,400
+should take was the pendant, which was
+
+32
+00:01:28,400 --> 00:01:29,920
+weird because it's mechanically
+
+33
+00:01:29,920 --> 00:01:33,600
+worthless. Or so it seemed, because
+
+34
+00:01:33,600 --> 00:01:35,360
+following this comment was a
+
+35
+00:01:35,360 --> 00:01:38,240
+communitywide mad scramble as Souls
+
+36
+00:01:38,240 --> 00:01:40,640
+enthusiasts tried to deduce the hidden
+
+37
+00:01:40,640 --> 00:01:42,960
+value of this seemingly worthless
+
+38
+00:01:42,960 --> 00:01:45,200
+trinket, only for Miyazaki to later
+
+39
+00:01:45,200 --> 00:01:48,320
+admit that his comment was just a prank.
+
+40
+00:01:48,320 --> 00:01:52,399
+the pendant is in fact worthless. But I
+
+41
+00:01:52,399 --> 00:01:54,799
+kind of don't agree with that. You see,
+
+42
+00:01:54,799 --> 00:01:57,200
+the pendant is described in game as a
+
+43
+00:01:57,200 --> 00:01:59,759
+simple pendant with no effect that still
+
+44
+00:01:59,759 --> 00:02:02,159
+provides pleasant memories, things
+
+45
+00:02:02,159 --> 00:02:05,119
+crucial to survival on arduous journeys,
+
+46
+00:02:05,119 --> 00:02:09,280
+and truly is Dark Souls anything but. If
+
+47
+00:02:09,280 --> 00:02:11,599
+you were really to get into the heart
+
+48
+00:02:11,599 --> 00:02:13,760
+and soul of your character, if you were
+
+49
+00:02:13,760 --> 00:02:16,560
+really trying to feel as they feel, if
+
+50
+00:02:16,560 --> 00:02:20,720
+you were to, dare I say it, roleplay,
+
+51
+00:02:20,720 --> 00:02:23,200
+suddenly I think the pendant becomes the
+
+52
+00:02:23,200 --> 00:02:25,680
+most valuable of the starting gifts. A
+
+53
+00:02:25,680 --> 00:02:28,239
+thing with no objective mechanical value
+
+54
+00:02:28,239 --> 00:02:30,400
+suddenly becomes important not because
+
+55
+00:02:30,400 --> 00:02:32,239
+of its cuttingedge advantage, but
+
+56
+00:02:32,239 --> 00:02:35,440
+because it makes your character feel
+
+57
+00:02:35,440 --> 00:02:40,160
+comfortable when things are difficult.
+
+58
+00:02:40,160 --> 00:02:42,160
+This is the context by which I've come
+
+59
+00:02:42,160 --> 00:02:45,200
+to appreciate the live paths for 2077,
+
+60
+00:02:45,200 --> 00:02:47,280
+not for their mechanical value, but for
+
+61
+00:02:47,280 --> 00:02:49,519
+roleplay and for adding context of my
+
+62
+00:02:49,519 --> 00:02:51,280
+own making and understanding to the
+
+63
+00:02:51,280 --> 00:02:54,160
+broader story. And the life path that I
+
+64
+00:02:54,160 --> 00:02:56,080
+keep coming back to, the one that I
+
+65
+00:02:56,080 --> 00:02:58,319
+think adds the most narrative weight
+
+66
+00:02:58,319 --> 00:03:01,200
+should you choose to engage with it is
+
+67
+00:03:01,200 --> 00:03:03,440
+Corpo.
+
+68
+00:03:03,440 --> 00:03:06,319
+The Corpo life path sees you as V
+
+69
+00:03:06,319 --> 00:03:08,560
+working for Arasaka Counter Intelligence
+
+70
+00:03:08,560 --> 00:03:10,239
+under the direction of one Arthur
+
+71
+00:03:10,239 --> 00:03:14,000
+Jenkins. And things are going very bad.
+
+72
+00:03:14,000 --> 00:03:15,920
+There's been this leak at the Frankfurt
+
+73
+00:03:15,920 --> 00:03:18,239
+branch. Arasaka is at risk to lose
+
+74
+00:03:18,239 --> 00:03:20,560
+millions and your tummy has decided that
+
+75
+00:03:20,560 --> 00:03:22,800
+this public restroom is a great place to
+
+76
+00:03:22,800 --> 00:03:26,080
+vomit. Silver lining, your BFF forever,
+
+77
+00:03:26,080 --> 00:03:28,080
+Jackie Wells, rings to check in and see
+
+78
+00:03:28,080 --> 00:03:29,760
+how you're doing. And it is nice to have
+
+79
+00:03:29,760 --> 00:03:31,200
+a quick chat with him about how
+
+80
+00:03:31,200 --> 00:03:33,440
+everything is totally going just fine,
+
+81
+00:03:33,440 --> 00:03:35,680
+and you super duper have it all under
+
+82
+00:03:35,680 --> 00:03:36,799
+control. But you're going to have to
+
+83
+00:03:36,799 --> 00:03:39,519
+chat later because you're only 9 hours
+
+84
+00:03:39,519 --> 00:03:42,159
+into your 32-hour emergency call-in
+
+85
+00:03:42,159 --> 00:03:44,480
+shift and your boss is pissed off
+
+86
+00:03:44,480 --> 00:03:46,319
+because somehow you're still an hour
+
+87
+00:03:46,319 --> 00:03:49,040
+late. If you don't mind being 2 hours
+
+88
+00:03:49,040 --> 00:03:51,200
+late, I really do recommend chatting
+
+89
+00:03:51,200 --> 00:03:53,200
+with Frank here. He's an old work buddy
+
+90
+00:03:53,200 --> 00:03:55,680
+of yours. Really take some time to catch
+
+91
+00:03:55,680 --> 00:03:58,560
+up. It's always nice to see a friend.
+
+92
+00:03:58,560 --> 00:04:01,519
+Okay, so here's the deal. This board is
+
+93
+00:04:01,519 --> 00:04:03,120
+about to vote on if they're going to
+
+94
+00:04:03,120 --> 00:04:05,280
+revoke contracts and building permits
+
+95
+00:04:05,280 --> 00:04:07,360
+given to Arasaka as a result of
+
+96
+00:04:07,360 --> 00:04:09,760
+information revealed via the leak. And
+
+97
+00:04:09,760 --> 00:04:13,680
+they're 100% going to vote to do so.
+
+98
+00:04:13,680 --> 00:04:17,040
+Unless, of course, they don't vote
+
+99
+00:04:17,040 --> 00:04:19,440
+because it's hard to do democracy when
+
+100
+00:04:19,440 --> 00:04:21,759
+you're a corpse.
+
+101
+00:04:21,759 --> 00:04:23,520
+Arthur Jenkins is rather chuffed with
+
+102
+00:04:23,520 --> 00:04:25,360
+his idea of simply killing everyone
+
+103
+00:04:25,360 --> 00:04:27,840
+who's a problem. But Susan Abernathy,
+
+104
+00:04:27,840 --> 00:04:31,199
+his boss, is remarkably unimpressed.
+
+105
+00:04:31,199 --> 00:04:33,600
+Yeah, the mass assassinations did in
+
+106
+00:04:33,600 --> 00:04:36,240
+fact delay the vote, but it's basically
+
+107
+00:04:36,240 --> 00:04:38,160
+going to cost just as much money to
+
+108
+00:04:38,160 --> 00:04:40,160
+cover up Arasaka's involvement in the
+
+109
+00:04:40,160 --> 00:04:42,479
+killings as they've saved by not having
+
+110
+00:04:42,479 --> 00:04:44,479
+their permits revoked, which is probably
+
+111
+00:04:44,479 --> 00:04:47,040
+still going to happen just one week down
+
+112
+00:04:47,040 --> 00:04:49,600
+the line. Abernathy calls Jenkins a
+
+113
+00:04:49,600 --> 00:04:51,199
+[ __ ] tells him that he can't just keep
+
+114
+00:04:51,199 --> 00:04:52,880
+assassinating his way out of all of his
+
+115
+00:04:52,880 --> 00:04:54,720
+problems, and then hangs up the phone.
+
+116
+00:04:54,720 --> 00:04:56,560
+And I kind of reckon that that's about
+
+117
+00:04:56,560 --> 00:04:58,720
+the exact moment Jenkins decides that
+
+118
+00:04:58,720 --> 00:05:00,560
+someone should assassinate Abernathy,
+
+119
+00:05:00,560 --> 00:05:03,759
+too. Hint, hint, wink, wink. Take this
+
+120
+00:05:03,759 --> 00:05:06,560
+cash and make sure that once it's spent,
+
+121
+00:05:06,560 --> 00:05:08,800
+Abernathy is dead. Here's all the
+
+122
+00:05:08,800 --> 00:05:10,800
+details. Turns out Jenkins has been
+
+123
+00:05:10,800 --> 00:05:13,360
+stalking Abernathy for weeks now, so I'm
+
+124
+00:05:13,360 --> 00:05:16,639
+sure there will be no surprises. With
+
+125
+00:05:16,639 --> 00:05:18,880
+intel acquired and cash in hand, it's
+
+126
+00:05:18,880 --> 00:05:20,880
+off to Lizz's bar to meet with, you'll
+
+127
+00:05:20,880 --> 00:05:22,720
+never believe it, Jackie Wells, who
+
+128
+00:05:22,720 --> 00:05:25,840
+absolutely and with no room for debate,
+
+129
+00:05:25,840 --> 00:05:28,160
+refuses to be the one to pull the
+
+130
+00:05:28,160 --> 00:05:30,800
+trigger on Abernathy. In fact, Jackie
+
+131
+00:05:30,800 --> 00:05:33,199
+really insists that this should be your
+
+132
+00:05:33,199 --> 00:05:36,240
+personal exit point from Arasaka. Today,
+
+133
+00:05:36,240 --> 00:05:38,960
+they get you to kill Abernay. Tomorrow,
+
+134
+00:05:38,960 --> 00:05:42,000
+they get someone to kill you. Speaking
+
+135
+00:05:42,000 --> 00:05:44,639
+of someone killing you, the only problem
+
+136
+00:05:44,639 --> 00:05:46,080
+with trying to orchestrate the
+
+137
+00:05:46,080 --> 00:05:48,479
+assassination of the director of special
+
+138
+00:05:48,479 --> 00:05:50,639
+operations of a mega corporation
+
+139
+00:05:50,639 --> 00:05:52,960
+specializing in corporate security is
+
+140
+00:05:52,960 --> 00:05:54,720
+that they tend to find out about these
+
+141
+00:05:54,720 --> 00:05:58,720
+things. Oh, hey Frank. Crazy to see you
+
+142
+00:05:58,720 --> 00:06:01,199
+here. Who did you say you worked for?
+
+143
+00:06:01,199 --> 00:06:03,919
+Abernathy. Truth is, the game's been
+
+144
+00:06:03,919 --> 00:06:06,240
+rigged from the start. It's honestly
+
+145
+00:06:06,240 --> 00:06:07,759
+pretty likely that by this point in
+
+146
+00:06:07,759 --> 00:06:10,000
+time, Jenkins is already dead. And after
+
+147
+00:06:10,000 --> 00:06:11,919
+scraping all of his acquired intel off
+
+148
+00:06:11,919 --> 00:06:14,000
+of you, these Arasaka goons are stopped
+
+149
+00:06:14,000 --> 00:06:15,840
+from killing you too by the grace of
+
+150
+00:06:15,840 --> 00:06:18,639
+Jackie alone. But that still means that
+
+151
+00:06:18,639 --> 00:06:20,240
+your corporate bank accounts, your
+
+152
+00:06:20,240 --> 00:06:22,319
+cyberware, hell, even your hormone
+
+153
+00:06:22,319 --> 00:06:24,400
+regulators are all revoked. That's
+
+154
+00:06:24,400 --> 00:06:26,560
+company property. If you were throwing
+
+155
+00:06:26,560 --> 00:06:28,880
+up in the bathroom, even while Arasaka
+
+156
+00:06:28,880 --> 00:06:31,199
+was regulating your cortisol levels,
+
+157
+00:06:31,199 --> 00:06:33,360
+imagine how much worse it could have
+
+158
+00:06:33,360 --> 00:06:35,600
+been. And while it's slightly on the
+
+159
+00:06:35,600 --> 00:06:37,520
+nose for Jackie to congratulate you on
+
+160
+00:06:37,520 --> 00:06:40,400
+your new life starting now, it's also
+
+161
+00:06:40,400 --> 00:06:42,319
+very sweet.
+
+162
+00:06:42,319 --> 00:06:45,520
+Okay, literal events aside, let me break
+
+163
+00:06:45,520 --> 00:06:48,800
+down why I cannot get over this intro.
+
+164
+00:06:48,800 --> 00:06:51,199
+Firstly, I love how it establishes a
+
+165
+00:06:51,199 --> 00:06:53,680
+relationship with Jackie. In both the
+
+166
+00:06:53,680 --> 00:06:55,759
+Nomad and the Street Kid openings, you
+
+167
+00:06:55,759 --> 00:06:58,000
+do meet Jackie there as well, but I say
+
+168
+00:06:58,000 --> 00:07:01,120
+meet Jackie in a very literal sense. In
+
+169
+00:07:01,120 --> 00:07:03,039
+both of these intros, you are introduced
+
+170
+00:07:03,039 --> 00:07:05,280
+to Jackie Wells for the first time. But
+
+171
+00:07:05,280 --> 00:07:07,199
+here in Corpo, it's very well
+
+172
+00:07:07,199 --> 00:07:09,440
+established that V and Jackie have been
+
+173
+00:07:09,440 --> 00:07:11,440
+acquainted for a noninssignificant
+
+174
+00:07:11,440 --> 00:07:14,000
+amount of time. Jackie will even mention
+
+175
+00:07:14,000 --> 00:07:16,400
+jobs that they've done with V before,
+
+176
+00:07:16,400 --> 00:07:19,840
+not just for V, with V. And I think
+
+177
+00:07:19,840 --> 00:07:22,319
+that's a big deal. It makes Jackie's
+
+178
+00:07:22,319 --> 00:07:24,720
+response to genuinely care about V when
+
+179
+00:07:24,720 --> 00:07:27,440
+things go wrong into a very real thing.
+
+180
+00:07:27,440 --> 00:07:29,840
+You lost your job at Arasaka. And the
+
+181
+00:07:29,840 --> 00:07:31,840
+first thing Jackie does is invite you
+
+182
+00:07:31,840 --> 00:07:34,000
+into his home with his mom. That's a
+
+183
+00:07:34,000 --> 00:07:36,080
+move that makes a lot of sense here in
+
+184
+00:07:36,080 --> 00:07:38,800
+Corpo. I love how it establishes V as a
+
+185
+00:07:38,800 --> 00:07:40,960
+presence in Night City. If you play
+
+186
+00:07:40,960 --> 00:07:42,880
+Street Kid, the story establishes that
+
+187
+00:07:42,880 --> 00:07:44,880
+you are returning to Night City after
+
+188
+00:07:44,880 --> 00:07:46,960
+time spent away in Atlanta. And if you
+
+189
+00:07:46,960 --> 00:07:49,520
+play Nomad, the game seems to really
+
+190
+00:07:49,520 --> 00:07:51,599
+imply that you are coming to Night City
+
+191
+00:07:51,599 --> 00:07:54,720
+proper for the first time. But a corpo V
+
+192
+00:07:54,720 --> 00:07:57,599
+calls Night City home in a more
+
+193
+00:07:57,599 --> 00:08:00,000
+permanent way. I also want to mention
+
+194
+00:08:00,000 --> 00:08:01,520
+that when reviewing the intel on
+
+195
+00:08:01,520 --> 00:08:03,680
+Abernathy, Jackie will highlight all of
+
+196
+00:08:03,680 --> 00:08:05,840
+the different roles a job of the scope
+
+197
+00:08:05,840 --> 00:08:08,639
+will require, including someone to pull
+
+198
+00:08:08,639 --> 00:08:10,319
+the trigger. To which V responds,
+
+199
+00:08:10,319 --> 00:08:12,639
+"That's the only piece they're missing."
+
+200
+00:08:12,639 --> 00:08:14,720
+Meaning that a driver with wheels from
+
+201
+00:08:14,720 --> 00:08:17,280
+hell, a runner with a gold-plated brain,
+
+202
+00:08:17,280 --> 00:08:20,319
+etc., etc., are all elements and people
+
+203
+00:08:20,319 --> 00:08:22,879
+V knows. It's just that they only trust
+
+204
+00:08:22,879 --> 00:08:24,879
+Jackie for this most important element
+
+205
+00:08:24,879 --> 00:08:27,440
+of the operation. I love how it
+
+206
+00:08:27,440 --> 00:08:29,759
+potentially grounds CorpoV as the
+
+207
+00:08:29,759 --> 00:08:32,240
+character most willing to fight against
+
+208
+00:08:32,240 --> 00:08:36,240
+Arasaka potentially. I say potentially
+
+209
+00:08:36,240 --> 00:08:37,760
+because I also love how it
+
+210
+00:08:37,760 --> 00:08:39,680
+recontextualizes some of the most
+
+211
+00:08:39,680 --> 00:08:41,760
+important characters in the game,
+
+212
+00:08:41,760 --> 00:08:43,760
+including yourself. And to approach
+
+213
+00:08:43,760 --> 00:08:45,839
+that, the first character I want to talk
+
+214
+00:08:45,839 --> 00:08:48,480
+about is Frank.
+
+215
+00:08:48,480 --> 00:08:51,120
+Sometime after meeting Alt, Corpov will
+
+216
+00:08:51,120 --> 00:08:52,880
+get a message from Frank explaining that
+
+217
+00:08:52,880 --> 00:08:54,880
+Abernathy has been downsizing the
+
+218
+00:08:54,880 --> 00:08:56,880
+special operations division and that
+
+219
+00:08:56,880 --> 00:08:59,360
+Frank was one of the people cut. As a
+
+220
+00:08:59,360 --> 00:09:01,040
+result, Frank began collecting
+
+221
+00:09:01,040 --> 00:09:03,120
+information on Abernathy to plan his
+
+222
+00:09:03,120 --> 00:09:04,880
+revenge. But because he saw how well
+
+223
+00:09:04,880 --> 00:09:06,959
+this plan worked the first time, he's
+
+224
+00:09:06,959 --> 00:09:09,600
+included a little extra bit. This
+
+225
+00:09:09,600 --> 00:09:12,320
+message will be forwarded to V should
+
+226
+00:09:12,320 --> 00:09:15,279
+Frank be killed, including details on
+
+227
+00:09:15,279 --> 00:09:17,040
+where Frank has hidden all of the
+
+228
+00:09:17,040 --> 00:09:19,760
+information. Of course, this is not the
+
+229
+00:09:19,760 --> 00:09:22,240
+full truth. Frank was purged, yes, but
+
+230
+00:09:22,240 --> 00:09:24,320
+he's still very much alive and he's
+
+231
+00:09:24,320 --> 00:09:27,519
+hatched a remarkably bold play. If he
+
+232
+00:09:27,519 --> 00:09:30,000
+can bring V to Abernay, then there's a
+
+233
+00:09:30,000 --> 00:09:31,920
+chance that Abernathy will welcome him
+
+234
+00:09:31,920 --> 00:09:34,480
+back into the fold. Of course, the last
+
+235
+00:09:34,480 --> 00:09:36,800
+time he was involved in a ploy to abduct
+
+236
+00:09:36,800 --> 00:09:38,959
+V, Frank had a whole team with him, and
+
+237
+00:09:38,959 --> 00:09:40,640
+that still didn't quite work out in his
+
+238
+00:09:40,640 --> 00:09:42,800
+favor. So, it's pretty clear that this
+
+239
+00:09:42,800 --> 00:09:45,839
+is a desperation play. Of course, it is.
+
+240
+00:09:45,839 --> 00:09:48,160
+They've stripped Frank of his home, his
+
+241
+00:09:48,160 --> 00:09:51,040
+chrome, everything. He's all by himself
+
+242
+00:09:51,040 --> 00:09:53,279
+here. One of the things that I really
+
+243
+00:09:53,279 --> 00:09:54,800
+like about this mission with Frank is
+
+244
+00:09:54,800 --> 00:09:56,560
+that if you play the cards right,
+
+245
+00:09:56,560 --> 00:10:01,120
+everyone walks away alive. Even Frank V
+
+246
+00:10:01,120 --> 00:10:03,200
+will highlight that this is not going to
+
+247
+00:10:03,200 --> 00:10:05,760
+work. The game could not be more clear.
+
+248
+00:10:05,760 --> 00:10:09,680
+Do not try to cut a deal with Arasaka. V
+
+249
+00:10:09,680 --> 00:10:11,680
+knows this. Frank should know this. And
+
+250
+00:10:11,680 --> 00:10:14,800
+as a result, the game says, "You should
+
+251
+00:10:14,800 --> 00:10:18,240
+know this." In a corpo playthrough, V
+
+252
+00:10:18,240 --> 00:10:21,360
+should be dead. Rather, you are alive.
+
+253
+00:10:21,360 --> 00:10:23,839
+You live and you breathe because Jackie
+
+254
+00:10:23,839 --> 00:10:26,160
+went to bat for you. He said it was
+
+255
+00:10:26,160 --> 00:10:28,399
+better on the outside and then he proved
+
+256
+00:10:28,399 --> 00:10:31,120
+it. He put himself at risk to help you
+
+257
+00:10:31,120 --> 00:10:33,360
+find a better life. And I think that
+
+258
+00:10:33,360 --> 00:10:35,680
+comes with some kind of debt, but it's
+
+259
+00:10:35,680 --> 00:10:39,040
+certainly not one you can repay to him.
+
+260
+00:10:39,040 --> 00:10:42,079
+I can't fault you if you kill Frank. I
+
+261
+00:10:42,079 --> 00:10:44,560
+do get it. But I can't help but think
+
+262
+00:10:44,560 --> 00:10:46,720
+that if you care about the story going
+
+263
+00:10:46,720 --> 00:10:48,399
+on here about your growth and
+
+264
+00:10:48,399 --> 00:10:51,040
+development as V, it becomes a
+
+265
+00:10:51,040 --> 00:10:54,079
+remarkably lesser story if you do.
+
+266
+00:10:54,079 --> 00:10:57,120
+Because when I look at Frank, scared and
+
+267
+00:10:57,120 --> 00:11:00,079
+broken on the precipice of nothing or
+
+268
+00:11:00,079 --> 00:11:04,560
+everything, I kind of just see me.
+
+269
+00:11:04,560 --> 00:11:06,480
+The way that the corpo life path
+
+270
+00:11:06,480 --> 00:11:09,120
+contextualizes Jackie here is a major
+
+271
+00:11:09,120 --> 00:11:11,360
+part of why I struggle to consider any
+
+272
+00:11:11,360 --> 00:11:14,399
+other intro story for the game. When
+
+273
+00:11:14,399 --> 00:11:16,640
+presented with the Abernathy hit job,
+
+274
+00:11:16,640 --> 00:11:19,440
+Jackie flat out refuses to kill
+
+275
+00:11:19,440 --> 00:11:21,519
+Abernathy. And the way that some of his
+
+276
+00:11:21,519 --> 00:11:23,279
+dialogue is written, I think you could
+
+277
+00:11:23,279 --> 00:11:25,360
+be deceived into thinking that Jackie
+
+278
+00:11:25,360 --> 00:11:28,240
+won't kill Abernathy translates to
+
+279
+00:11:28,240 --> 00:11:31,279
+Jackie won't kill. But I assure you,
+
+280
+00:11:31,279 --> 00:11:35,040
+this is not the case.
+
+281
+00:11:35,040 --> 00:11:37,519
+The way that I read Jackie's character
+
+282
+00:11:37,519 --> 00:11:40,160
+here is that this whole Jenkins versus
+
+283
+00:11:40,160 --> 00:11:42,880
+Abernathy brawl is a near certain
+
+284
+00:11:42,880 --> 00:11:45,839
+suicide mission for anyone involved
+
+285
+00:11:45,839 --> 00:11:48,079
+regardless of outcome. You need to
+
+286
+00:11:48,079 --> 00:11:50,240
+remember Abernathy isn't just some
+
+287
+00:11:50,240 --> 00:11:52,560
+member of Arasaka. She's the director of
+
+288
+00:11:52,560 --> 00:11:55,600
+an entire division. It's not like she's
+
+289
+00:11:55,600 --> 00:11:58,880
+Saburro Arasaka himself. But still,
+
+290
+00:11:58,880 --> 00:12:01,600
+getting anywhere close to this mess is a
+
+291
+00:12:01,600 --> 00:12:04,240
+death sentence, regardless of intent or
+
+292
+00:12:04,240 --> 00:12:06,800
+position. You want proof? Let's ask
+
+293
+00:12:06,800 --> 00:12:09,839
+Carter Smith. He both worked for you and
+
+294
+00:12:09,839 --> 00:12:12,079
+was the one that leaked Jenkins plan to
+
+295
+00:12:12,079 --> 00:12:16,560
+Abernathy. Oh, wait. We can't ask him.
+
+296
+00:12:16,560 --> 00:12:20,160
+He's dead. That's his reward for even
+
+297
+00:12:20,160 --> 00:12:23,760
+being involved. And so Jackie being a
+
+298
+00:12:23,760 --> 00:12:26,560
+bit more street wise than Carter simply
+
+299
+00:12:26,560 --> 00:12:28,639
+makes the call to not play this game
+
+300
+00:12:28,639 --> 00:12:30,880
+where the only possible outcome is
+
+301
+00:12:30,880 --> 00:12:34,160
+losing. Jackie refuses to be the one to
+
+302
+00:12:34,160 --> 00:12:36,160
+pull the trigger. And he even goes so
+
+303
+00:12:36,160 --> 00:12:38,240
+far as to try and convince you to find a
+
+304
+00:12:38,240 --> 00:12:40,880
+way out yourself. Because while messing
+
+305
+00:12:40,880 --> 00:12:43,279
+with a corp is as natural as breathing
+
+306
+00:12:43,279 --> 00:12:45,920
+to a night city merc, being involved
+
+307
+00:12:45,920 --> 00:12:48,320
+with the assassination of a highlevel
+
+308
+00:12:48,320 --> 00:12:51,519
+corporate personnel is something far far
+
+309
+00:12:51,519 --> 00:12:53,440
+more reckless,
+
+310
+00:12:53,440 --> 00:12:55,760
+which gives new context to his reaction
+
+311
+00:12:55,760 --> 00:12:58,079
+as he watches Saburro Arasaka be
+
+312
+00:12:58,079 --> 00:13:01,040
+assassinated roughly 7 in in front of
+
+313
+00:13:01,040 --> 00:13:03,680
+his face. I don't think he's horrified
+
+314
+00:13:03,680 --> 00:13:05,839
+to watch the head of a corporation die.
+
+315
+00:13:05,839 --> 00:13:07,519
+And I don't think he's particularly
+
+316
+00:13:07,519 --> 00:13:09,440
+bothered at the notion of a son killing
+
+317
+00:13:09,440 --> 00:13:12,000
+his father, but much more so. I think
+
+318
+00:13:12,000 --> 00:13:14,000
+what happens here is that everything he
+
+319
+00:13:14,000 --> 00:13:16,079
+tried to avoid by refusing involvement
+
+320
+00:13:16,079 --> 00:13:18,480
+in the Abernathy hitch job has just
+
+321
+00:13:18,480 --> 00:13:21,680
+hunted him down 100fold over what was
+
+322
+00:13:21,680 --> 00:13:24,560
+supposed to be a remarkably simple, no
+
+323
+00:13:24,560 --> 00:13:27,760
+blood involved, not even smash just grab
+
+324
+00:13:27,760 --> 00:13:30,880
+kind of job. You don't get the context
+
+325
+00:13:30,880 --> 00:13:33,760
+for this fear anywhere else. When Jackie
+
+326
+00:13:33,760 --> 00:13:36,240
+jokes Marose in the elevator of Compi
+
+327
+00:13:36,240 --> 00:13:38,639
+Plaza, it's the fact that he understands
+
+328
+00:13:38,639 --> 00:13:41,600
+that he is already dead. If these
+
+329
+00:13:41,600 --> 00:13:44,240
+bullets don't kill him, then Arasako
+
+330
+00:13:44,240 --> 00:13:46,399
+will surely hunt him down for the
+
+331
+00:13:46,399 --> 00:13:48,639
+shockingly slender duration of the
+
+332
+00:13:48,639 --> 00:13:51,600
+remainder of his life. And he's right,
+
+333
+00:13:51,600 --> 00:13:54,240
+of course. Just look at who they sent to
+
+334
+00:13:54,240 --> 00:13:57,920
+get you. You are alive only by the good
+
+335
+00:13:57,920 --> 00:14:00,000
+fortune of an even more dangerous
+
+336
+00:14:00,000 --> 00:14:03,920
+Arasaka employee needing you alive.
+
+337
+00:14:03,920 --> 00:14:07,440
+Going to Jackie's of telling a story in
+
+338
+00:14:07,440 --> 00:14:10,560
+his memory as a corpo means so much more
+
+339
+00:14:10,560 --> 00:14:13,600
+to me here. Nomad. Hey, remember that
+
+340
+00:14:13,600 --> 00:14:16,160
+time Jackie and I did crimes together?
+
+341
+00:14:16,160 --> 00:14:17,920
+Street kid. Hey, remember the time
+
+342
+00:14:17,920 --> 00:14:19,920
+Jackie and I got caught doing crimes
+
+343
+00:14:19,920 --> 00:14:23,600
+together? Corpo. Jackie saved my life
+
+344
+00:14:23,600 --> 00:14:26,639
+twice. In fact, once in the origin
+
+345
+00:14:26,639 --> 00:14:29,199
+story. Yeah, but another time at another
+
+346
+00:14:29,199 --> 00:14:34,240
+time. Jackie was just good like that.
+
+347
+00:14:34,240 --> 00:14:36,480
+Going through his garage and listening
+
+348
+00:14:36,480 --> 00:14:39,120
+to Misty tell stories in turn of what
+
+349
+00:14:39,120 --> 00:14:41,440
+each of these items meant to Jackie. You
+
+350
+00:14:41,440 --> 00:14:43,680
+know what this feels like? This feels
+
+351
+00:14:43,680 --> 00:14:45,680
+like that scene from Doctor Who with the
+
+352
+00:14:45,680 --> 00:14:47,600
+weeping angels and the man who's
+
+353
+00:14:47,600 --> 00:14:49,680
+trapped, but can watch the angel holding
+
+354
+00:14:49,680 --> 00:14:51,519
+him just long enough for his friend to
+
+355
+00:14:51,519 --> 00:14:53,440
+get away. And the friend is like, "I
+
+356
+00:14:53,440 --> 00:14:55,360
+wish I'd known you better." And the man
+
+357
+00:14:55,360 --> 00:14:57,600
+says, "I like to think you've known me
+
+358
+00:14:57,600 --> 00:14:59,440
+at my best."
+
+359
+00:14:59,440 --> 00:15:02,320
+I didn't know about Jackie's dad or his
+
+360
+00:15:02,320 --> 00:15:04,639
+love of Hemingway before coming into his
+
+361
+00:15:04,639 --> 00:15:06,800
+garage. But I still like to think that I
+
+362
+00:15:06,800 --> 00:15:09,279
+knew him at his best because I knew that
+
+363
+00:15:09,279 --> 00:15:11,120
+Jackie was the kind of friend you could
+
+364
+00:15:11,120 --> 00:15:14,240
+trust to save your life. Knowing that he
+
+365
+00:15:14,240 --> 00:15:17,120
+died to the one thing we see him really
+
+366
+00:15:17,120 --> 00:15:19,760
+genuinely try to avoid getting pulled
+
+367
+00:15:19,760 --> 00:15:22,000
+into and tangled up with the death of a
+
+368
+00:15:22,000 --> 00:15:26,639
+powerful Arasaka leader. It just sucks.
+
+369
+00:15:26,639 --> 00:15:29,199
+But that's Night City for you.
+
+370
+00:15:29,199 --> 00:15:31,519
+A street kid in Night City probably
+
+371
+00:15:31,519 --> 00:15:33,839
+holds a certain amount of respect for
+
+372
+00:15:33,839 --> 00:15:36,560
+Johnny Silverhand. A street kid in Night
+
+373
+00:15:36,560 --> 00:15:38,720
+City probably doesn't go a day without
+
+374
+00:15:38,720 --> 00:15:40,880
+thinking about Johnny Silverhand, a
+
+375
+00:15:40,880 --> 00:15:43,199
+famous merc, one who carried out the
+
+376
+00:15:43,199 --> 00:15:45,680
+most radical anti-corporate job in the
+
+377
+00:15:45,680 --> 00:15:48,320
+history of the city. He's basically the
+
+378
+00:15:48,320 --> 00:15:50,480
+Roman Empire for any young bloodoods
+
+379
+00:15:50,480 --> 00:15:52,720
+aspiring to Knight City greatness. And
+
+380
+00:15:52,720 --> 00:15:54,880
+if you're a nomad, you probably know the
+
+381
+00:15:54,880 --> 00:15:57,920
+deed, but maybe not the man behind it.
+
+382
+00:15:57,920 --> 00:16:01,120
+But to a corpo, to someone who worked
+
+383
+00:16:01,120 --> 00:16:03,839
+for Arasaka, the same company that
+
+384
+00:16:03,839 --> 00:16:06,160
+Silverhand deployed nuclear weapons
+
+385
+00:16:06,160 --> 00:16:08,720
+against, you and Johnny could not start
+
+386
+00:16:08,720 --> 00:16:11,519
+further apart. How much time and energy
+
+387
+00:16:11,519 --> 00:16:13,600
+do you think was spent by the Arasaka
+
+388
+00:16:13,600 --> 00:16:16,240
+company to establish in basic fact in
+
+389
+00:16:16,240 --> 00:16:19,120
+every employees head that Silverhand was
+
+390
+00:16:19,120 --> 00:16:22,399
+a vile, wretched monster and also a
+
+391
+00:16:22,399 --> 00:16:25,440
+stupid, short-sighted fool?
+
+392
+00:16:25,440 --> 00:16:29,680
+Yeah, Johnny exploded Arasaka Tower.
+
+393
+00:16:29,680 --> 00:16:32,720
+Arasaka made a new tower. They didn't
+
+394
+00:16:32,720 --> 00:16:36,240
+even change the address. Understand how
+
+395
+00:16:36,240 --> 00:16:38,480
+pointless resistance is and how stupid
+
+396
+00:16:38,480 --> 00:16:41,199
+you'd have to be to find a hero in
+
+397
+00:16:41,199 --> 00:16:43,759
+Silverhand. This means that if you're
+
+398
+00:16:43,759 --> 00:16:46,320
+really feeling as your character feels,
+
+399
+00:16:46,320 --> 00:16:49,120
+Johnny slipping into your mind is truly,
+
+400
+00:16:49,120 --> 00:16:53,040
+I think, the most horrifying thing. So
+
+401
+00:16:53,040 --> 00:16:55,600
+much brainwashing and propaganda has
+
+402
+00:16:55,600 --> 00:16:58,000
+conditioned you to hate this man for his
+
+403
+00:16:58,000 --> 00:17:00,959
+actions, his ideals, his beliefs. So
+
+404
+00:17:00,959 --> 00:17:03,759
+learning to work with Johnny means so
+
+405
+00:17:03,759 --> 00:17:07,039
+much more here. Coming to trust Johnny
+
+406
+00:17:07,039 --> 00:17:09,679
+with quite frankly ownership of your
+
+407
+00:17:09,679 --> 00:17:12,559
+body in the later stages of the game.
+
+408
+00:17:12,559 --> 00:17:14,720
+Recognizing that Johnny, ever the
+
+409
+00:17:14,720 --> 00:17:17,439
+smartass, the rude, arrogant rocker boy,
+
+410
+00:17:17,439 --> 00:17:19,600
+still finds a way to hold his tongue
+
+411
+00:17:19,600 --> 00:17:21,679
+during moments of terrible grief because
+
+412
+00:17:21,679 --> 00:17:24,720
+in some way Johnny does come to respect
+
+413
+00:17:24,720 --> 00:17:27,039
+you. And that feeling for all of the
+
+414
+00:17:27,039 --> 00:17:28,960
+difficulty of the relationship between
+
+415
+00:17:28,960 --> 00:17:32,080
+you can become mutual. Imagine we're
+
+416
+00:17:32,080 --> 00:17:34,640
+deployed together fighting in a war.
+
+417
+00:17:34,640 --> 00:17:38,480
+Would you take a bullet for me?
+
+418
+00:17:38,480 --> 00:17:43,360
+I would. Yeah. There's so much to be
+
+419
+00:17:43,360 --> 00:17:45,120
+recontextualized with this
+
+420
+00:17:45,120 --> 00:17:46,960
+understanding, but perhaps the most
+
+421
+00:17:46,960 --> 00:17:49,919
+powerful is his classic, "If I need your
+
+422
+00:17:49,919 --> 00:17:52,960
+body, I'll [ __ ] it rant." Listening to
+
+423
+00:17:52,960 --> 00:17:55,200
+Johnny scream about the things he's seen
+
+424
+00:17:55,200 --> 00:17:57,760
+corporations do. Later learning, now
+
+425
+00:17:57,760 --> 00:17:59,919
+knowing that at one part in his life, he
+
+426
+00:17:59,919 --> 00:18:02,480
+was the same as you, a cog in the
+
+427
+00:18:02,480 --> 00:18:05,120
+corporate wheel. This rant stops being
+
+428
+00:18:05,120 --> 00:18:08,320
+about Arasaka or Biotechnica or
+
+429
+00:18:08,320 --> 00:18:12,640
+Milletch. It becomes about you. A nomad
+
+430
+00:18:12,640 --> 00:18:14,480
+would know that suits are trash. A
+
+431
+00:18:14,480 --> 00:18:16,320
+street kid would know that corporations
+
+432
+00:18:16,320 --> 00:18:18,640
+are scum. But man, before you became a
+
+433
+00:18:18,640 --> 00:18:21,520
+merc, you were the corporation. This
+
+434
+00:18:21,520 --> 00:18:24,000
+speech is a meta narrative now. This
+
+435
+00:18:24,000 --> 00:18:26,640
+isn't Johnny speaking to V. This is the
+
+436
+00:18:26,640 --> 00:18:30,799
+game speaking to you. Do you get it yet?
+
+437
+00:18:30,799 --> 00:18:33,280
+That these mega corporations are built
+
+438
+00:18:33,280 --> 00:18:36,480
+by and for villains. Do you understand
+
+439
+00:18:36,480 --> 00:18:38,880
+the things that you personally enabled
+
+440
+00:18:38,880 --> 00:18:41,600
+and supported? Do you understand that
+
+441
+00:18:41,600 --> 00:18:44,960
+you were the problem? Have you learned
+
+442
+00:18:44,960 --> 00:18:47,280
+anything?
+
+443
+00:18:47,280 --> 00:18:50,559
+When it matters, when it genuinely truly
+
+444
+00:18:50,559 --> 00:18:53,280
+matters, at the end of all things, will
+
+445
+00:18:53,280 --> 00:18:57,280
+you have any principles to rely on? Or
+
+446
+00:18:57,280 --> 00:19:01,520
+will temptation lead you astray?
+
+447
+00:19:01,520 --> 00:19:04,320
+Meeting Hanaco at Embers as a corpo, I
+
+448
+00:19:04,320 --> 00:19:06,000
+think, holds the potential for the
+
+449
+00:19:06,000 --> 00:19:09,200
+game's highest highs and lowest lows.
+
+450
+00:19:09,200 --> 00:19:11,600
+Which means in this vein, it's time to
+
+451
+00:19:11,600 --> 00:19:14,240
+talk about the endings. And I could wax
+
+452
+00:19:14,240 --> 00:19:16,240
+poetic about the personal understanding
+
+453
+00:19:16,240 --> 00:19:18,400
+of ethics and morality and understand
+
+454
+00:19:18,400 --> 00:19:20,480
+that good and bad are subjects to
+
+455
+00:19:20,480 --> 00:19:23,200
+context, but honestly, I like to think
+
+456
+00:19:23,200 --> 00:19:25,679
+we all know that that's not exactly true
+
+457
+00:19:25,679 --> 00:19:27,120
+here.
+
+458
+00:19:27,120 --> 00:19:29,679
+There's only really two endings that
+
+459
+00:19:29,679 --> 00:19:32,480
+matter for this kind of narrative play
+
+460
+00:19:32,480 --> 00:19:36,960
+style. The Star and the Devil. In The
+
+461
+00:19:36,960 --> 00:19:39,760
+Star, V makes the call to abandon Night
+
+462
+00:19:39,760 --> 00:19:42,400
+City and leave with the nomads for
+
+463
+00:19:42,400 --> 00:19:45,039
+whatever is left of their life. And it's
+
+464
+00:19:45,039 --> 00:19:47,840
+here again that the corpo life path
+
+465
+00:19:47,840 --> 00:19:50,640
+shows its power. Leaving Night City as a
+
+466
+00:19:50,640 --> 00:19:52,640
+street kid is maybe just a second
+
+467
+00:19:52,640 --> 00:19:55,120
+attempt at a new start. And leaving
+
+468
+00:19:55,120 --> 00:19:57,919
+Night City as a nomad is just a return
+
+469
+00:19:57,919 --> 00:20:00,640
+to your old life. But when you leave as
+
+470
+00:20:00,640 --> 00:20:03,600
+a corpo, you can feel a sense of
+
+471
+00:20:03,600 --> 00:20:07,360
+finality to it. This corpo V was born in
+
+472
+00:20:07,360 --> 00:20:09,919
+Night City, lived and worked in Night
+
+473
+00:20:09,919 --> 00:20:13,039
+City, died in Night City, was reborn in
+
+474
+00:20:13,039 --> 00:20:15,360
+Night City, and finally, for the first
+
+475
+00:20:15,360 --> 00:20:19,280
+time ever, truly leaves it behind. And
+
+476
+00:20:19,280 --> 00:20:22,160
+that naturally comes with leaving
+
+477
+00:20:22,160 --> 00:20:25,919
+Arasaka behind, too. So, of course, the
+
+478
+00:20:25,919 --> 00:20:28,960
+tragedy of siding with Hanukkah is even
+
+479
+00:20:28,960 --> 00:20:31,679
+greater here. Outside of this ending
+
+480
+00:20:31,679 --> 00:20:34,159
+being called literally the devil, it
+
+481
+00:20:34,159 --> 00:20:36,799
+also now contextualizes the game as you
+
+482
+00:20:36,799 --> 00:20:39,840
+failing to learn literally anything from
+
+483
+00:20:39,840 --> 00:20:42,640
+your time here, going so far as to have
+
+484
+00:20:42,640 --> 00:20:45,520
+a dialogue option to ask Haneko for a
+
+485
+00:20:45,520 --> 00:20:48,400
+new job at Arasaka. But for whatever
+
+486
+00:20:48,400 --> 00:20:50,640
+promise this quest chain may hold at the
+
+487
+00:20:50,640 --> 00:20:52,720
+beginning, it ends the same way the
+
+488
+00:20:52,720 --> 00:20:55,840
+story began. Arasaka doesn't care about
+
+489
+00:20:55,840 --> 00:20:59,360
+you. They never have and they never can.
+
+490
+00:20:59,360 --> 00:21:03,120
+Corporations can't care. And if you
+
+491
+00:21:03,120 --> 00:21:04,720
+thought this would be different, if you
+
+492
+00:21:04,720 --> 00:21:06,720
+thought you were special enough now that
+
+493
+00:21:06,720 --> 00:21:08,559
+suddenly they would, if you were
+
+494
+00:21:08,559 --> 00:21:12,320
+genuinely this foolish. If you did truly
+
+495
+00:21:12,320 --> 00:21:14,559
+learn absolutely nothing from your
+
+496
+00:21:14,559 --> 00:21:16,799
+experience here, from your time in this
+
+497
+00:21:16,799 --> 00:21:19,360
+world with these people, if you cannot
+
+498
+00:21:19,360 --> 00:21:21,760
+recognize that Johnny was right, even if
+
+499
+00:21:21,760 --> 00:21:23,679
+you think his actions were wrong, I
+
+500
+00:21:23,679 --> 00:21:26,159
+suppose you deserve what you get.
+
+501
+00:21:26,159 --> 00:21:29,159
+Nothing.
+
+502
+00:21:29,840 --> 00:21:31,280
+One of the things that took me by
+
+503
+00:21:31,280 --> 00:21:33,440
+surprise while working on this video was
+
+504
+00:21:33,440 --> 00:21:36,400
+the results of this poll that I put out.
+
+505
+00:21:36,400 --> 00:21:38,320
+I genuinely would not have expected that
+
+506
+00:21:38,320 --> 00:21:40,320
+people would gravitate so much to the
+
+507
+00:21:40,320 --> 00:21:42,799
+corpo life path. I figured a lot of
+
+508
+00:21:42,799 --> 00:21:45,039
+people got into the game in the same way
+
+509
+00:21:45,039 --> 00:21:46,799
+I did, developing some near
+
+510
+00:21:46,799 --> 00:21:48,640
+unexplainable attachment to the concept
+
+511
+00:21:48,640 --> 00:21:50,720
+of Night City after watching edge
+
+512
+00:21:50,720 --> 00:21:52,640
+runners. And I'd have assumed that that
+
+513
+00:21:52,640 --> 00:21:54,320
+would come with people connecting with
+
+514
+00:21:54,320 --> 00:21:56,159
+the Street Kids start, which is what I
+
+515
+00:21:56,159 --> 00:21:59,200
+did my first playthrough. It was my
+
+516
+00:21:59,200 --> 00:22:01,120
+second playthrough, however, with a
+
+517
+00:22:01,120 --> 00:22:03,840
+corpo start that really fostered a love
+
+518
+00:22:03,840 --> 00:22:06,080
+and obsession with this game and the
+
+519
+00:22:06,080 --> 00:22:09,039
+genre it lives in. So, it feels really
+
+520
+00:22:09,039 --> 00:22:11,200
+validating to know that other people
+
+521
+00:22:11,200 --> 00:22:14,159
+feel the same. And I don't think the
+
+522
+00:22:14,159 --> 00:22:16,159
+other life paths are bad, and I don't
+
+523
+00:22:16,159 --> 00:22:18,000
+look down on people who just want
+
+524
+00:22:18,000 --> 00:22:19,760
+objective mechanics, but the way that
+
+525
+00:22:19,760 --> 00:22:22,720
+Corpo tells its story, the way that it
+
+526
+00:22:22,720 --> 00:22:25,440
+lets me get into the life of my V, the
+
+527
+00:22:25,440 --> 00:22:27,679
+way that the story seems to say that it
+
+528
+00:22:27,679 --> 00:22:30,400
+is possible to rebuild, that there is a
+
+529
+00:22:30,400 --> 00:22:32,640
+value to surrounding yourself with
+
+530
+00:22:32,640 --> 00:22:34,960
+people that care for you, that growing
+
+531
+00:22:34,960 --> 00:22:37,520
+larger than your trauma is not just
+
+532
+00:22:37,520 --> 00:22:40,720
+possible, but the only good ending for
+
+533
+00:22:40,720 --> 00:22:42,559
+your life.
+
+534
+00:22:42,559 --> 00:22:46,640
+It just makes me feel comfortable when
+
+535
+00:22:46,640 --> 00:22:50,200
+things are difficult.
+
+536
+00:22:51,280 --> 00:22:53,760
+Hey, so I want to give a massive thank
+
+537
+00:22:53,760 --> 00:22:55,440
+you to everyone who's been backing the
+
+538
+00:22:55,440 --> 00:22:57,760
+channel on Patreon with a shout out to
+
+539
+00:22:57,760 --> 00:23:00,880
+Jordan, Ivan Theosi, Daddy Biscuit22,
+
+540
+00:23:00,880 --> 00:23:04,320
+Device MD, T.Log, Charlie Bell, Ginger
+
+541
+00:23:04,320 --> 00:23:06,960
+Crow, Veno Warren, William Wheatley, and
+
+542
+00:23:06,960 --> 00:23:09,360
+Comic Killer9 for their incredibly
+
+543
+00:23:09,360 --> 00:23:11,919
+generous support. My patrons are what
+
+544
+00:23:11,919 --> 00:23:13,679
+make this whole thing possible. So, if
+
+545
+00:23:13,679 --> 00:23:15,360
+you like what you just saw, consider
+
+546
+00:23:15,360 --> 00:23:17,039
+making the jump. And if that's not right
+
+547
+00:23:17,039 --> 00:23:18,880
+for you, consider just doing all the
+
+548
+00:23:18,880 --> 00:23:21,760
+YouTube stuff. That helps a lot, too.
+
+549
+00:23:21,760 --> 00:23:25,480
+Thank you for being here.
+
+550
+00:23:28,150 --> 00:23:31,380
+[Music]

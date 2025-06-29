@@ -1,0 +1,2119 @@
+1
+00:00:00,400 --> 00:00:03,600
+Hello community great that you are back
+
+2
+00:00:03,600 --> 00:00:06,720
+logic lies on llm let's talk about it
+
+3
+00:00:06,720 --> 00:00:10,320
+why I picked five papers of today June
+
+4
+00:00:10,320 --> 00:00:14,960
+23rd 2025 and they have one topic it's
+
+5
+00:00:14,960 --> 00:00:18,640
+about challenges in LRM so let's have a
+
+6
+00:00:18,640 --> 00:00:22,000
+look at this I think maybe I painted
+
+7
+00:00:22,000 --> 00:00:24,720
+here a picture of AI that we know
+
+8
+00:00:24,720 --> 00:00:26,640
+everything and everything is known and
+
+9
+00:00:26,640 --> 00:00:29,279
+this is not the case so therefore today
+
+10
+00:00:29,279 --> 00:00:31,119
+I want to show you the challenges that
+
+11
+00:00:31,119 --> 00:00:33,920
+we face today for large language model
+
+12
+00:00:33,920 --> 00:00:36,399
+and a particular reasoning. Now LLMs are
+
+13
+00:00:36,399 --> 00:00:39,840
+great but the more we push those LLMs to
+
+14
+00:00:39,840 --> 00:00:42,079
+creative task or missionritical
+
+15
+00:00:42,079 --> 00:00:45,200
+application we do encounter fundamental
+
+16
+00:00:45,200 --> 00:00:48,000
+limitations of our LLMs
+
+17
+00:00:48,000 --> 00:00:50,160
+and if you want these three papers show
+
+18
+00:00:50,160 --> 00:00:52,239
+us more or less three interconnected
+
+19
+00:00:52,239 --> 00:00:55,039
+topics the crisis of an internal
+
+20
+00:00:55,039 --> 00:00:57,840
+consistencies because the LLM's the same
+
+21
+00:00:57,840 --> 00:01:01,280
+LLM contradict its own reasoning even
+
+22
+00:01:01,280 --> 00:01:04,479
+within the same context the same domain
+
+23
+00:01:04,479 --> 00:01:07,520
+failing here at basic logical coherence
+
+24
+00:01:07,520 --> 00:01:10,400
+and this is not an LLM you want in an EI
+
+25
+00:01:10,400 --> 00:01:12,720
+agent who does health medicine or your
+
+26
+00:01:12,720 --> 00:01:15,840
+finance we do have an inefficiency of
+
+27
+00:01:15,840 --> 00:01:18,240
+sort and you might say okay I have to
+
+28
+00:01:18,240 --> 00:01:20,479
+pay more it is not efficient I have to
+
+29
+00:01:20,479 --> 00:01:24,000
+pay more token I see more token yeah but
+
+30
+00:01:24,000 --> 00:01:26,159
+it is computationally expensive it is
+
+31
+00:01:26,159 --> 00:01:29,119
+slow and this is not necessary so also
+
+32
+00:01:29,119 --> 00:01:31,840
+this we can optimize and then and this
+
+33
+00:01:31,840 --> 00:01:34,159
+is really now something the absence here
+
+34
+00:01:34,159 --> 00:01:36,320
+of formal grounding of the information.
+
+35
+00:01:36,320 --> 00:01:38,560
+No. And you might ask why is this the
+
+36
+00:01:38,560 --> 00:01:41,200
+case? Because simply our language models
+
+37
+00:01:41,200 --> 00:01:43,360
+they lack a native understanding of
+
+38
+00:01:43,360 --> 00:01:46,399
+structured real world concept like time,
+
+39
+00:01:46,399 --> 00:01:49,520
+causality, probability and making here
+
+40
+00:01:49,520 --> 00:01:52,320
+their reasoning fragile and unverifiable
+
+41
+00:01:52,320 --> 00:01:54,720
+because we just have a next token
+
+42
+00:01:54,720 --> 00:01:58,000
+probability distribution prediction
+
+43
+00:01:58,000 --> 00:02:00,960
+but not a general understanding like a
+
+44
+00:02:00,960 --> 00:02:04,399
+real complex world model. So let's start
+
+45
+00:02:04,399 --> 00:02:06,320
+this off and you might say yeah but this
+
+46
+00:02:06,320 --> 00:02:08,879
+is you know yeah it concerns you here
+
+47
+00:02:08,879 --> 00:02:11,520
+today June 23rd MIT Massachusetts
+
+48
+00:02:11,520 --> 00:02:14,080
+Institute of Technology said hey we
+
+49
+00:02:14,080 --> 00:02:16,959
+found here and we did an experiment here
+
+50
+00:02:16,959 --> 00:02:19,040
+researcher found that nonclinical
+
+51
+00:02:19,040 --> 00:02:21,440
+information in the patient messages like
+
+52
+00:02:21,440 --> 00:02:24,879
+a typo or you just add an extra wide
+
+53
+00:02:24,879 --> 00:02:28,400
+space or you have a language that is a
+
+54
+00:02:28,400 --> 00:02:30,640
+little bit non-ypical
+
+55
+00:02:30,640 --> 00:02:32,959
+reduces you the accuracy of an AI model
+
+56
+00:02:32,959 --> 00:02:36,560
+in medical significantly.
+
+57
+00:02:36,560 --> 00:02:38,720
+So, and they tell us here MIT making
+
+58
+00:02:38,720 --> 00:02:40,800
+stylistic or grammarly changes to
+
+59
+00:02:40,800 --> 00:02:43,599
+messages increase the likelihood the LLM
+
+60
+00:02:43,599 --> 00:02:45,760
+will recommend suddenly that the patient
+
+61
+00:02:45,760 --> 00:02:49,280
+where it gets the data should selfmanage
+
+62
+00:02:49,280 --> 00:02:51,840
+their health condition rather than
+
+63
+00:02:51,840 --> 00:02:54,319
+coming to an appointment. to where the
+
+64
+00:02:54,319 --> 00:02:56,640
+patient should seek medical care. And
+
+65
+00:02:56,640 --> 00:02:58,959
+when they evaluated the EI
+
+66
+00:02:58,959 --> 00:03:01,280
+recommendation by human medical
+
+67
+00:03:01,280 --> 00:03:05,680
+professionals, they found that EI is not
+
+68
+00:03:05,680 --> 00:03:08,400
+performing here in any way in any
+
+69
+00:03:08,400 --> 00:03:11,519
+optimal form.
+
+70
+00:03:11,519 --> 00:03:12,879
+And they said, hey, we had a look at
+
+71
+00:03:12,879 --> 00:03:14,239
+this and have a look at the study. I
+
+72
+00:03:14,239 --> 00:03:15,840
+think it's beautiful. And they say, the
+
+73
+00:03:15,840 --> 00:03:18,640
+findings of MIT indicate that LLMs take
+
+74
+00:03:18,640 --> 00:03:21,440
+nonclinical information like an extra
+
+75
+00:03:21,440 --> 00:03:23,760
+wide space. Who cares about an extra
+
+76
+00:03:23,760 --> 00:03:26,080
+wide space? But in the training data of
+
+77
+00:03:26,080 --> 00:03:29,040
+this particular LLM, maybe there were
+
+78
+00:03:29,040 --> 00:03:31,440
+some double white spaces or extra wide
+
+79
+00:03:31,440 --> 00:03:34,480
+spaces. And then the pattern was a
+
+80
+00:03:34,480 --> 00:03:37,519
+different one. And now the LLM sees not
+
+81
+00:03:37,519 --> 00:03:39,280
+the semantic information of the medical
+
+82
+00:03:39,280 --> 00:03:42,080
+information, but hey, there's a double
+
+83
+00:03:42,080 --> 00:03:44,159
+white space. So therefore I have to
+
+84
+00:03:44,159 --> 00:03:47,519
+activate another pattern and not a if
+
+85
+00:03:47,519 --> 00:03:50,640
+you want linguistic semantic medical
+
+86
+00:03:50,640 --> 00:03:54,080
+reasoning process. It is unbelievable.
+
+87
+00:03:54,080 --> 00:03:56,400
+EI is a pattern machine but you don't
+
+88
+00:03:56,400 --> 00:03:58,720
+know what pattern acts towards this
+
+89
+00:03:58,720 --> 00:04:00,959
+machine. So let's say we face three
+
+90
+00:04:00,959 --> 00:04:03,200
+challenges today and I want to be
+
+91
+00:04:03,200 --> 00:04:05,040
+realistic only the papers that I've
+
+92
+00:04:05,040 --> 00:04:08,879
+shown you of 23rd June 2025.
+
+93
+00:04:08,879 --> 00:04:12,480
+The crisis of internal consistency. Why?
+
+94
+00:04:12,480 --> 00:04:14,000
+Now this is the first paper here.
+
+95
+00:04:14,000 --> 00:04:16,479
+Existing LLMs are not self-consistent
+
+96
+00:04:16,479 --> 00:04:18,959
+for simple task. We're not talking about
+
+97
+00:04:18,959 --> 00:04:21,759
+high complexity task. Nothing at all.
+
+98
+00:04:21,759 --> 00:04:23,759
+Simple task. And this is here from
+
+99
+00:04:23,759 --> 00:04:25,759
+Chenua University and Changa AI
+
+100
+00:04:25,759 --> 00:04:28,560
+laboratory. And have a look at this
+
+101
+00:04:28,560 --> 00:04:30,479
+paper. They have a GitHub and they say
+
+102
+00:04:30,479 --> 00:04:33,680
+hey simple problem. LLMs lack a robust
+
+103
+00:04:33,680 --> 00:04:36,800
+logical coherence in their data in their
+
+104
+00:04:36,800 --> 00:04:40,080
+output. Because in the easiest case,
+
+105
+00:04:40,080 --> 00:04:42,320
+imagine a model states that A is before
+
+106
+00:04:42,320 --> 00:04:44,800
+B and B is before C. It should be
+
+107
+00:04:44,800 --> 00:04:48,720
+logical infer A is before C. However,
+
+108
+00:04:48,720 --> 00:04:50,960
+the reasoning shows that LLM frequently
+
+109
+00:04:50,960 --> 00:04:53,919
+violate those relation creating
+
+110
+00:04:53,919 --> 00:04:56,560
+impossible internal world models for
+
+111
+00:04:56,560 --> 00:04:58,560
+themselves
+
+112
+00:04:58,560 --> 00:05:00,960
+and those models are not transparent. We
+
+113
+00:05:00,960 --> 00:05:02,479
+don't see the reasoning process from
+
+114
+00:05:02,479 --> 00:05:04,240
+quite a lot of models. We don't even
+
+115
+00:05:04,240 --> 00:05:06,880
+have an idea how it came to one
+
+116
+00:05:06,880 --> 00:05:10,800
+conclusion that could be catastrophic.
+
+117
+00:05:10,800 --> 00:05:12,560
+And here for this particular paper the
+
+118
+00:05:12,560 --> 00:05:14,240
+researcher tasted here quite a lot of
+
+119
+00:05:14,240 --> 00:05:16,880
+models from llama 3 to GBD4 omni to
+
+120
+00:05:16,880 --> 00:05:18,400
+deepse
+
+121
+00:05:18,400 --> 00:05:20,800
+on simple task on twodimensionalized
+
+122
+00:05:20,800 --> 00:05:23,680
+spacetime and they said no model is
+
+123
+00:05:23,680 --> 00:05:25,759
+fully self-consistent even
+
+124
+00:05:25,759 --> 00:05:27,360
+state-of-the-art model exhibit
+
+125
+00:05:27,360 --> 00:05:30,240
+significant inconsistencies.
+
+126
+00:05:30,240 --> 00:05:32,479
+US city locations
+
+127
+00:05:32,479 --> 00:05:33,600
+we found solution that are
+
+128
+00:05:33,600 --> 00:05:36,400
+geographically impossible
+
+129
+00:05:36,400 --> 00:05:39,600
+problem is not just just about factual
+
+130
+00:05:39,600 --> 00:05:42,080
+errors but about also the breakdown of
+
+131
+00:05:42,080 --> 00:05:45,520
+the logical decomposition the reduction
+
+132
+00:05:45,520 --> 00:05:48,320
+of a complex problems into multiple less
+
+133
+00:05:48,320 --> 00:05:52,400
+complicated problems massive errorprone
+
+134
+00:05:52,400 --> 00:05:54,000
+have a look at this study it's really
+
+135
+00:05:54,000 --> 00:05:56,720
+eyeopening what you think that an LLM
+
+136
+00:05:56,720 --> 00:05:59,039
+should be able to do and then if you
+
+137
+00:05:59,039 --> 00:06:02,160
+check for this capability you see quite
+
+138
+00:06:02,160 --> 00:06:04,240
+some difference.
+
+139
+00:06:04,240 --> 00:06:06,639
+Now the beauty is always not just to
+
+140
+00:06:06,639 --> 00:06:08,240
+show that you have a problem but to come
+
+141
+00:06:08,240 --> 00:06:10,240
+up with two solutions and the authors
+
+142
+00:06:10,240 --> 00:06:11,759
+here used here thank you to all the
+
+143
+00:06:11,759 --> 00:06:14,400
+authors two fixes you have a graph
+
+144
+00:06:14,400 --> 00:06:16,240
+fixing algorithm and an energy based
+
+145
+00:06:16,240 --> 00:06:19,199
+model fixing algorithm. So great. But
+
+146
+00:06:19,199 --> 00:06:22,400
+you know what? Those models here are
+
+147
+00:06:22,400 --> 00:06:26,000
+post hawk corrections. The model itself
+
+148
+00:06:26,000 --> 00:06:28,880
+remains fundamentally inconsistent. And
+
+149
+00:06:28,880 --> 00:06:30,880
+if you use this model at the core of
+
+150
+00:06:30,880 --> 00:06:33,520
+your agent, your agent will be
+
+151
+00:06:33,520 --> 00:06:36,400
+fundamentally inconsistent. And this is
+
+152
+00:06:36,400 --> 00:06:40,800
+here a quote from the artist. So do not
+
+153
+00:06:40,800 --> 00:06:42,560
+expect
+
+154
+00:06:42,560 --> 00:06:46,080
+100% confidence from an AI model. It is
+
+155
+00:06:46,080 --> 00:06:49,360
+not providing this and you auto even
+
+156
+00:06:49,360 --> 00:06:51,360
+found that if you start now fine-tuning
+
+157
+00:06:51,360 --> 00:06:53,039
+no and they did of course smaller model
+
+158
+00:06:53,039 --> 00:06:56,000
+for budgetary reasons no on real factual
+
+159
+00:06:56,000 --> 00:06:58,319
+data no you think you would hear
+
+160
+00:06:58,319 --> 00:06:59,919
+increase the performance but what they
+
+161
+00:06:59,919 --> 00:07:02,479
+found that sometimes this increases the
+
+162
+00:07:02,479 --> 00:07:05,120
+inconsistency score of this model
+
+163
+00:07:05,120 --> 00:07:08,000
+suggesting that even simply feeding more
+
+164
+00:07:08,000 --> 00:07:11,039
+knowledge does not fix the underlying
+
+165
+00:07:11,039 --> 00:07:13,680
+reasoning flaw because the complexity
+
+166
+00:07:13,680 --> 00:07:17,599
+when this pattern has been integrated or
+
+167
+00:07:17,599 --> 00:07:20,639
+imprinted here on the LLM was so
+
+168
+00:07:20,639 --> 00:07:23,199
+dominant that simply providing here some
+
+169
+00:07:23,199 --> 00:07:26,000
+fine-tuning with some more knowledge
+
+170
+00:07:26,000 --> 00:07:28,319
+that is not exactly here in the
+
+171
+00:07:28,319 --> 00:07:31,120
+reasoning trace of the pre-trained data
+
+172
+00:07:31,120 --> 00:07:34,960
+set. It has almost no effect or even a
+
+173
+00:07:34,960 --> 00:07:37,599
+negative effect.
+
+174
+00:07:37,599 --> 00:07:40,080
+Please keep this in mind. It can go
+
+175
+00:07:40,080 --> 00:07:43,039
+wrong if you start to fine-tune. What
+
+176
+00:07:43,039 --> 00:07:45,599
+about efficiency? What about cost? What
+
+177
+00:07:45,599 --> 00:07:48,880
+about energy? What about your money? Now
+
+178
+00:07:48,880 --> 00:07:50,160
+you might say, okay, in this
+
+179
+00:07:50,160 --> 00:07:51,680
+publication, National University of
+
+180
+00:07:51,680 --> 00:07:54,800
+Singapore, concise hint boosting
+
+181
+00:07:54,800 --> 00:07:56,960
+efficient reasoning. And he says, yeah,
+
+182
+00:07:56,960 --> 00:08:00,240
+via a continuous concise hint during the
+
+183
+00:08:00,240 --> 00:08:02,479
+generation of the output. And you say,
+
+184
+00:08:02,479 --> 00:08:04,160
+"No, you're not telling me what I think
+
+185
+00:08:04,160 --> 00:08:06,160
+that it is." Oh, yeah. I'm telling you
+
+186
+00:08:06,160 --> 00:08:07,919
+this is exactly what you think that it
+
+187
+00:08:07,919 --> 00:08:11,360
+is. So the core problem is reasoning
+
+188
+00:08:11,360 --> 00:08:14,160
+chain of sort incredibly verbose mouse
+
+189
+00:08:14,160 --> 00:08:16,800
+generate numerous intermediate tokens.
+
+190
+00:08:16,800 --> 00:08:19,919
+Yeah, selfcorrection filler phrases. Let
+
+191
+00:08:19,919 --> 00:08:21,759
+me think about this in detail because
+
+192
+00:08:21,759 --> 00:08:24,560
+today is Monday and yes all this
+
+193
+00:08:24,560 --> 00:08:27,440
+computes here additional cost,
+
+194
+00:08:27,440 --> 00:08:30,080
+additional latency, large reasoning
+
+195
+00:08:30,080 --> 00:08:32,399
+model expensive and slow especially the
+
+196
+00:08:32,399 --> 00:08:35,200
+large reasoning models.
+
+197
+00:08:35,200 --> 00:08:37,120
+And here this paper and this is why I
+
+198
+00:08:37,120 --> 00:08:39,360
+show it to you published today proposes
+
+199
+00:08:39,360 --> 00:08:42,719
+here a new method this concise hint. So
+
+200
+00:08:42,719 --> 00:08:45,120
+instead of a one-time prompt it
+
+201
+00:08:45,120 --> 00:08:49,120
+continues now injects small logical
+
+202
+00:08:49,120 --> 00:08:52,560
+causal hints into the reasoning chain of
+
+203
+00:08:52,560 --> 00:08:55,440
+this particular LLM to encourage here
+
+204
+00:08:55,440 --> 00:08:57,839
+the conciseness and the coherence of the
+
+205
+00:08:57,839 --> 00:09:01,360
+answer given. Can you imagine this? You
+
+206
+00:09:01,360 --> 00:09:04,000
+are an AI model and you are giving me a
+
+207
+00:09:04,000 --> 00:09:06,959
+task and then you always hear a voice
+
+208
+00:09:06,959 --> 00:09:09,120
+here in in your in the background of
+
+209
+00:09:09,120 --> 00:09:11,600
+your mind so to speak. No. So we are now
+
+210
+00:09:11,600 --> 00:09:13,839
+here on the planet Mars and we are now
+
+211
+00:09:13,839 --> 00:09:15,680
+solving this planet and you have this
+
+212
+00:09:15,680 --> 00:09:17,519
+budget and you have this kind of energy
+
+213
+00:09:17,519 --> 00:09:21,120
+budget available. My goodness. So always
+
+214
+00:09:21,120 --> 00:09:26,560
+injects hints for the reasoning chain
+
+215
+00:09:26,560 --> 00:09:28,880
+and they said okay we have to do this in
+
+216
+00:09:28,880 --> 00:09:31,279
+a clever way. No, the intervention must
+
+217
+00:09:31,279 --> 00:09:34,720
+be adaptive. So we have some complexity
+
+218
+00:09:34,720 --> 00:09:37,839
+adaptive intervals. The frequency of the
+
+219
+00:09:37,839 --> 00:09:40,240
+hint has to change dynamically otherwise
+
+220
+00:09:40,240 --> 00:09:42,560
+this AI is going crazy like any other
+
+221
+00:09:42,560 --> 00:09:45,839
+human would do. And the position of the
+
+222
+00:09:45,839 --> 00:09:48,880
+injection has also be adaptive. No, not
+
+223
+00:09:48,880 --> 00:09:50,399
+always at the beginning, not always at
+
+224
+00:09:50,399 --> 00:09:52,800
+the end. We really have we want that the
+
+225
+00:09:52,800 --> 00:09:54,240
+system learns here from different
+
+226
+00:09:54,240 --> 00:09:56,640
+positioning of those hints so that it
+
+227
+00:09:56,640 --> 00:09:58,240
+can integrate it somehow in its
+
+228
+00:09:58,240 --> 00:09:59,760
+reasoning traces in its reasoning
+
+229
+00:09:59,760 --> 00:10:01,760
+progresses.
+
+230
+00:10:01,760 --> 00:10:04,000
+And they found wow we have even a
+
+231
+00:10:04,000 --> 00:10:06,480
+fundamental tradeoff now because if you
+
+232
+00:10:06,480 --> 00:10:08,800
+overdo it if you overly aggressively
+
+233
+00:10:08,800 --> 00:10:12,640
+hinting here the accuracy degrades the
+
+234
+00:10:12,640 --> 00:10:15,360
+accuracy goes down especially on real
+
+235
+00:10:15,360 --> 00:10:17,600
+complex task because the mall gets so
+
+236
+00:10:17,600 --> 00:10:20,880
+much information redundant information
+
+237
+00:10:20,880 --> 00:10:24,079
+that the complexity capability is
+
+238
+00:10:24,079 --> 00:10:27,200
+reduced. Great.
+
+239
+00:10:27,200 --> 00:10:29,120
+You might think this is not true. No
+
+240
+00:10:29,120 --> 00:10:31,360
+this is not possible. We hit the end of
+
+241
+00:10:31,360 --> 00:10:33,680
+June 2025. We have the best models in
+
+242
+00:10:33,680 --> 00:10:36,240
+the world. We are unbelievable. If we
+
+243
+00:10:36,240 --> 00:10:38,640
+apply AI from I don't know health,
+
+244
+00:10:38,640 --> 00:10:42,480
+finance, autonomous driving. Why are
+
+245
+00:10:42,480 --> 00:10:44,640
+those models here suddenly have this
+
+246
+00:10:44,640 --> 00:10:47,440
+massive limitations? Well, it has to do
+
+247
+00:10:47,440 --> 00:10:49,600
+with marketing. Yeah. Let's look at this
+
+248
+00:10:49,600 --> 00:10:52,079
+study here from Chinua University. Yeah.
+
+249
+00:10:52,079 --> 00:10:54,880
+A multi- aent framework for long story
+
+250
+00:10:54,880 --> 00:10:57,200
+generation. And I posted this I think
+
+251
+00:10:57,200 --> 00:10:59,920
+two days ago. One day ago, two days ago.
+
+252
+00:10:59,920 --> 00:11:02,959
+So it is 4 days old. Oh, okay. This is
+
+253
+00:11:02,959 --> 00:11:05,120
+not valid anymore. Four days. But okay,
+
+254
+00:11:05,120 --> 00:11:06,720
+let's make an exception. Let's say it's
+
+255
+00:11:06,720 --> 00:11:09,600
+good for us. And the question was, can
+
+256
+00:11:09,600 --> 00:11:13,279
+our current LLMs not even write a simple
+
+257
+00:11:13,279 --> 00:11:17,839
+story with more than 1,000 words that is
+
+258
+00:11:17,839 --> 00:11:20,240
+coherent?
+
+259
+00:11:20,240 --> 00:11:22,160
+Look at the study and they show us no,
+
+260
+00:11:22,160 --> 00:11:25,279
+they have massive problems. And what we
+
+261
+00:11:25,279 --> 00:11:27,040
+need and always they find a solution
+
+262
+00:11:27,040 --> 00:11:29,360
+which is great but the solution here is
+
+263
+00:11:29,360 --> 00:11:32,320
+to say we need to decompose the
+
+264
+00:11:32,320 --> 00:11:36,000
+complexity of a 1,000word story
+
+265
+00:11:36,000 --> 00:11:39,120
+into one LLM is not able to do it. So
+
+266
+00:11:39,120 --> 00:11:42,640
+into three agents. The first agent is an
+
+267
+00:11:42,640 --> 00:11:45,200
+outline agent and it generates here a
+
+268
+00:11:45,200 --> 00:11:47,680
+10,000word story about something
+
+269
+00:11:47,680 --> 00:11:50,000
+specific. Yeah. And then we have the
+
+270
+00:11:50,000 --> 00:11:51,839
+planning agent for the different events
+
+271
+00:11:51,839 --> 00:11:53,519
+and for the different chapters and from
+
+272
+00:11:53,519 --> 00:11:55,680
+the different persons or people or
+
+273
+00:11:55,680 --> 00:11:59,120
+whatever happens features and then it
+
+274
+00:11:59,120 --> 00:12:00,640
+all comes together. Here we have then
+
+275
+00:12:00,640 --> 00:12:03,040
+the writing agent and the writing agent
+
+276
+00:12:03,040 --> 00:12:05,600
+does not have to care about what story
+
+277
+00:12:05,600 --> 00:12:07,279
+should I write, what events should
+
+278
+00:12:07,279 --> 00:12:10,160
+happen, what about anything. No, he has
+
+279
+00:12:10,160 --> 00:12:11,680
+all the information from the outline
+
+280
+00:12:11,680 --> 00:12:13,120
+agent. He has all the information from
+
+281
+00:12:13,120 --> 00:12:15,200
+the planning agent. all the events that
+
+282
+00:12:15,200 --> 00:12:17,120
+going to take place, all whatever
+
+283
+00:12:17,120 --> 00:12:19,519
+complexity going to take place, he just
+
+284
+00:12:19,519 --> 00:12:22,480
+has to write it, finalize it, write it
+
+285
+00:12:22,480 --> 00:12:25,040
+down. And they say, "Yeah, this is not a
+
+286
+00:12:25,040 --> 00:12:27,200
+solution." And I said, "This is not
+
+287
+00:12:27,200 --> 00:12:29,760
+possible. It is not possible. We have a
+
+288
+00:12:29,760 --> 00:12:31,680
+token context length here of more than a
+
+289
+00:12:31,680 --> 00:12:35,600
+million, 2 million. And now we found out
+
+290
+00:12:35,600 --> 00:12:38,399
+now at the end of June our airlines have
+
+291
+00:12:38,399 --> 00:12:40,880
+problem to have a coherent data flow and
+
+292
+00:12:40,880 --> 00:12:44,079
+a coherent feature of more than 1,000
+
+293
+00:12:44,079 --> 00:12:48,000
+words. I think it's amazing
+
+294
+00:12:48,000 --> 00:12:50,240
+third
+
+295
+00:12:50,240 --> 00:12:54,560
+the best at last. So June 23rd 2025
+
+296
+00:12:54,560 --> 00:12:57,760
+University of Derby beautiful a temporal
+
+297
+00:12:57,760 --> 00:13:01,200
+causal probabilistic description logic
+
+298
+00:13:01,200 --> 00:13:05,279
+for developing logic rag agents and you
+
+299
+00:13:05,279 --> 00:13:08,560
+say unbelievable rag rag is rag is dead
+
+300
+00:13:08,560 --> 00:13:11,519
+no rag is not dead we have it here again
+
+301
+00:13:11,519 --> 00:13:14,959
+and we com combine it now here with a
+
+302
+00:13:14,959 --> 00:13:16,959
+probabilistic description logic a
+
+303
+00:13:16,959 --> 00:13:19,920
+mathematical logic
+
+304
+00:13:19,920 --> 00:13:21,920
+heaven's sake so where we are we are
+
+305
+00:13:21,920 --> 00:13:24,000
+here in the area of temporal description
+
+306
+00:13:24,000 --> 00:13:26,880
+logic, causal reasoning, probabilistic
+
+307
+00:13:26,880 --> 00:13:29,279
+knowledge representation, alen interval
+
+308
+00:13:29,279 --> 00:13:32,160
+algebra, knowledge graph and everything
+
+309
+00:13:32,160 --> 00:13:33,680
+else.
+
+310
+00:13:33,680 --> 00:13:35,839
+So what they find the authors tell us we
+
+311
+00:13:35,839 --> 00:13:38,720
+have a core problem identified. LLMs are
+
+312
+00:13:38,720 --> 00:13:40,720
+great. They are master of syntax and
+
+313
+00:13:40,720 --> 00:13:43,200
+statistical correlation unbelievable
+
+314
+00:13:43,200 --> 00:13:46,480
+beautiful. But LLMs lack a formal
+
+315
+00:13:46,480 --> 00:13:48,959
+grounded understanding of concepts that
+
+316
+00:13:48,959 --> 00:13:51,600
+are crucial for the real world reasoning
+
+317
+00:13:51,600 --> 00:13:54,560
+path and the first is temporality.
+
+318
+00:13:54,560 --> 00:13:57,040
+Second is causality. Third is
+
+319
+00:13:57,040 --> 00:13:59,440
+probability.
+
+320
+00:13:59,440 --> 00:14:02,560
+It is not there in our LLMs. So
+
+321
+00:14:02,560 --> 00:14:05,519
+therefore they propose now kind of a new
+
+322
+00:14:05,519 --> 00:14:08,560
+neuro symbolic framework. They call it
+
+323
+00:14:08,560 --> 00:14:11,120
+here temporal causal probabilistic
+
+324
+00:14:11,120 --> 00:14:14,000
+description logic. a new logic
+
+325
+00:14:14,000 --> 00:14:18,320
+framework, a logic solver. So they say
+
+326
+00:14:18,320 --> 00:14:20,720
+listen doesn't make sense. The LLM is
+
+327
+00:14:20,720 --> 00:14:23,839
+not able that we can train it on this.
+
+328
+00:14:23,839 --> 00:14:28,000
+So we do like when you code no you have
+
+329
+00:14:28,000 --> 00:14:30,320
+here you have a Python environment C++
+
+330
+00:14:30,320 --> 00:14:31,760
+environment whatever environment you
+
+331
+00:14:31,760 --> 00:14:34,079
+have a coding environment separate to
+
+332
+00:14:34,079 --> 00:14:36,399
+the LLM and in this coding environment
+
+333
+00:14:36,399 --> 00:14:38,240
+you execute your Python files and you
+
+334
+00:14:38,240 --> 00:14:40,399
+get a numerical result and the result
+
+335
+00:14:40,399 --> 00:14:43,040
+goes back to the LLM and then the LLM
+
+336
+00:14:43,040 --> 00:14:45,199
+given the numerical result by the
+
+337
+00:14:45,199 --> 00:14:47,360
+numerical computer simulation of a
+
+338
+00:14:47,360 --> 00:14:49,920
+simple Python file then continues with
+
+339
+00:14:49,920 --> 00:14:51,760
+its reasoning and they say we have to do
+
+340
+00:14:51,760 --> 00:14:54,880
+the same but now here with a complex
+
+341
+00:14:54,880 --> 00:14:57,839
+logical data structure that is based on
+
+342
+00:14:57,839 --> 00:14:59,600
+rack retrieval augmented generation
+
+343
+00:14:59,600 --> 00:15:01,279
+context.
+
+344
+00:15:01,279 --> 00:15:03,279
+Unbelievable
+
+345
+00:15:03,279 --> 00:15:07,040
+how we close here the context and they
+
+346
+00:15:07,040 --> 00:15:09,839
+say yeah we propose this and I think
+
+347
+00:15:09,839 --> 00:15:12,079
+it's beautiful because it kind of fuses
+
+348
+00:15:12,079 --> 00:15:13,680
+together quite a lot of field of
+
+349
+00:15:13,680 --> 00:15:15,680
+research you know everything from this
+
+350
+00:15:15,680 --> 00:15:18,639
+descriptive logic that we have here to
+
+351
+00:15:18,639 --> 00:15:21,680
+the temporal operators to explicit
+
+352
+00:15:21,680 --> 00:15:23,839
+causal operator like fire I'm going to
+
+353
+00:15:23,839 --> 00:15:26,320
+show you an example in a second and some
+
+354
+00:15:26,320 --> 00:15:29,600
+probabilistic tags because finally it's
+
+355
+00:15:29,600 --> 00:15:32,079
+not enough to have in the language.
+
+356
+00:15:32,079 --> 00:15:35,360
+Yeah, maybe this is going to happen. No,
+
+357
+00:15:35,360 --> 00:15:38,720
+be more precise. Let's come here to a
+
+358
+00:15:38,720 --> 00:15:41,199
+mathematical solver based on logic
+
+359
+00:15:41,199 --> 00:15:43,680
+expression that is now doing here the
+
+360
+00:15:43,680 --> 00:15:46,079
+reasoning process. What a beautiful
+
+361
+00:15:46,079 --> 00:15:48,800
+idea. So their grand vision if you want
+
+362
+00:15:48,800 --> 00:15:53,120
+is a logic rag for agents. No, so
+
+363
+00:15:53,120 --> 00:15:55,040
+beautiful. Translate natural language
+
+364
+00:15:55,040 --> 00:16:00,079
+queries into the formal T TCPDL
+
+365
+00:16:00,079 --> 00:16:03,440
+formalism. Do it. This is now a formal
+
+366
+00:16:03,440 --> 00:16:06,079
+reasoner. And then the result translate
+
+367
+00:16:06,079 --> 00:16:08,560
+it back so that the LLM can use it and
+
+368
+00:16:08,560 --> 00:16:10,480
+continue with its reasoning process.
+
+369
+00:16:10,480 --> 00:16:13,600
+Simple, beautiful, but not as easy as
+
+370
+00:16:13,600 --> 00:16:15,759
+you might think to set up because we do
+
+371
+00:16:15,759 --> 00:16:18,399
+have logic solver already. And they have
+
+372
+00:16:18,399 --> 00:16:20,800
+here and this is my demo the way I
+
+373
+00:16:20,800 --> 00:16:23,680
+understand it here. an LL output. No, we
+
+374
+00:16:23,680 --> 00:16:25,600
+imitate here the reasoning process and
+
+375
+00:16:25,600 --> 00:16:27,360
+this is simply about smoking and what
+
+376
+00:16:27,360 --> 00:16:29,440
+about the risk factors here and what
+
+377
+00:16:29,440 --> 00:16:31,360
+about blood pressure and type and
+
+378
+00:16:31,360 --> 00:16:34,720
+everything. No, and now this exactly
+
+379
+00:16:34,720 --> 00:16:37,519
+this human English
+
+380
+00:16:37,519 --> 00:16:40,320
+sentences would be translated now in a
+
+381
+00:16:40,320 --> 00:16:42,480
+kind of formal reasoning representation
+
+382
+00:16:42,480 --> 00:16:45,120
+that looks like this. So you have kind
+
+383
+00:16:45,120 --> 00:16:48,880
+of a coding formalism where you code
+
+384
+00:16:48,880 --> 00:16:51,279
+this into formal machine readable
+
+385
+00:16:51,279 --> 00:16:54,240
+axioms. And you see here clearly on the
+
+386
+00:16:54,240 --> 00:16:56,800
+left side you have here the human story.
+
+387
+00:16:56,800 --> 00:16:59,279
+On the right side you have here kind of
+
+388
+00:16:59,279 --> 00:17:01,839
+a formal machine readable mathematical
+
+389
+00:17:01,839 --> 00:17:06,000
+equation that is optimized for logic for
+
+390
+00:17:06,000 --> 00:17:08,880
+causal reasoning tasks. Really
+
+391
+00:17:08,880 --> 00:17:12,880
+interesting. I just discovered it today.
+
+392
+00:17:12,880 --> 00:17:15,199
+I have not tried it out. I'm just trying
+
+393
+00:17:15,199 --> 00:17:17,039
+to understand it and share my knowledge
+
+394
+00:17:17,039 --> 00:17:19,760
+with you. The lama output of hey this is
+
+395
+00:17:19,760 --> 00:17:22,959
+a risk factor or this is the result of
+
+396
+00:17:22,959 --> 00:17:25,839
+yeah it becomes a mathematical operator.
+
+397
+00:17:25,839 --> 00:17:27,919
+So you see what we did with coding with
+
+398
+00:17:27,919 --> 00:17:32,400
+Python. Now we try to copy this idea.
+
+399
+00:17:32,400 --> 00:17:36,320
+Hey let's build here a formal
+
+400
+00:17:36,320 --> 00:17:39,200
+solver for our topics. No. And now this
+
+401
+00:17:39,200 --> 00:17:41,120
+operator here the LLM uses here
+
+402
+00:17:41,120 --> 00:17:43,120
+correlational language here learned from
+
+403
+00:17:43,120 --> 00:17:45,440
+medical text from medical textbooks but
+
+404
+00:17:45,440 --> 00:17:47,280
+now in this new solver uses here
+
+405
+00:17:47,280 --> 00:17:49,679
+dedicated logical operator fee and this
+
+406
+00:17:49,679 --> 00:17:51,679
+is really the meaning is a sufficient
+
+407
+00:17:51,679 --> 00:17:55,200
+cause of and this is not just a strong
+
+408
+00:17:55,200 --> 00:17:57,520
+association but it's a formal causal
+
+409
+00:17:57,520 --> 00:18:00,000
+assertion that can be used now in
+
+410
+00:18:00,000 --> 00:18:02,480
+logical proofs transitivity element and
+
+411
+00:18:02,480 --> 00:18:05,679
+so on. So you see you have to have a
+
+412
+00:18:05,679 --> 00:18:08,640
+broader knowledge really about what is
+
+413
+00:18:08,640 --> 00:18:10,640
+it that causes what what are the
+
+414
+00:18:10,640 --> 00:18:13,039
+relation between those elements give me
+
+415
+00:18:13,039 --> 00:18:15,039
+the probability the densities and and
+
+416
+00:18:15,039 --> 00:18:18,080
+and the numerical factors. So we leave
+
+417
+00:18:18,080 --> 00:18:21,520
+here the the language behind with the
+
+418
+00:18:21,520 --> 00:18:24,559
+with results with topics like hey this
+
+419
+00:18:24,559 --> 00:18:27,760
+is a leading cause of and we say hey we
+
+420
+00:18:27,760 --> 00:18:30,000
+understand the mechanism we understand
+
+421
+00:18:30,000 --> 00:18:32,000
+the probabilities we understand what's
+
+422
+00:18:32,000 --> 00:18:34,320
+happen next we understand here the the
+
+423
+00:18:34,320 --> 00:18:36,880
+cross or counter references that
+
+424
+00:18:36,880 --> 00:18:40,000
+happening in this system we have to be
+
+425
+00:18:40,000 --> 00:18:41,840
+much more precise in the human language
+
+426
+00:18:41,840 --> 00:18:45,280
+if you want to have successful
+
+427
+00:18:45,280 --> 00:18:48,400
+logic solvers Wait,
+
+428
+00:18:48,400 --> 00:18:50,480
+Outlook.
+
+429
+00:18:50,480 --> 00:18:53,760
+I think there's I've changed this video.
+
+430
+00:18:53,760 --> 00:18:56,400
+I want to show you not one new
+
+431
+00:18:56,400 --> 00:18:58,799
+publication that you can read and enjoy.
+
+432
+00:18:58,799 --> 00:19:01,760
+But what about cross selection, cross
+
+433
+00:19:01,760 --> 00:19:05,360
+topics, multiple five titles, 10, 12
+
+434
+00:19:05,360 --> 00:19:07,200
+publications
+
+435
+00:19:07,200 --> 00:19:09,520
+on a day. They show you clearly what is
+
+436
+00:19:09,520 --> 00:19:12,320
+the hot topic? What are people trying to
+
+437
+00:19:12,320 --> 00:19:14,080
+solve? What problems are we trying to
+
+438
+00:19:14,080 --> 00:19:17,840
+solve? And I think beautiful now the
+
+439
+00:19:17,840 --> 00:19:20,400
+self-consistency paper here a powerful
+
+440
+00:19:20,400 --> 00:19:22,160
+diagnostic tool revealing here the
+
+441
+00:19:22,160 --> 00:19:26,559
+symptom LLM are fundamentally unreliable
+
+442
+00:19:26,559 --> 00:19:28,480
+and if you had the impression that here
+
+443
+00:19:28,480 --> 00:19:30,559
+on my channel I tell you hey LLM are
+
+444
+00:19:30,559 --> 00:19:33,120
+just beautiful yes but they are
+
+445
+00:19:33,120 --> 00:19:36,240
+fundamentally unreliable. You have to be
+
+446
+00:19:36,240 --> 00:19:38,720
+aware of this fact.
+
+447
+00:19:38,720 --> 00:19:41,679
+Second here our concise hint uh PDF our
+
+448
+00:19:41,679 --> 00:19:44,000
+paper here on the inefficiency of
+
+449
+00:19:44,000 --> 00:19:46,400
+current chain of thought offering here a
+
+450
+00:19:46,400 --> 00:19:48,240
+way to make the reasoning process more
+
+451
+00:19:48,240 --> 00:19:52,480
+practical and less costly. Insert here
+
+452
+00:19:52,480 --> 00:19:55,440
+absolutely interesting a radical cure
+
+453
+00:19:55,440 --> 00:19:58,720
+here for that our LLMs are not really
+
+454
+00:19:58,720 --> 00:20:00,880
+excel here at logical cause of reasoning
+
+455
+00:20:00,880 --> 00:20:03,520
+on higher complexity build an external
+
+456
+00:20:03,520 --> 00:20:05,919
+mathematical solver. We have already
+
+457
+00:20:05,919 --> 00:20:08,640
+quite some solvers but built an advanced
+
+458
+00:20:08,640 --> 00:20:10,559
+one. Beautiful
+
+459
+00:20:10,559 --> 00:20:12,559
+augmented with an external formal
+
+460
+00:20:12,559 --> 00:20:15,039
+reasoning engine creating a more
+
+461
+00:20:15,039 --> 00:20:18,160
+powerful neuro symbolic hybrid model.
+
+462
+00:20:18,160 --> 00:20:19,919
+Whatever research goes in this direction
+
+463
+00:20:19,919 --> 00:20:22,880
+to improve the reasoning of our LLMs and
+
+464
+00:20:22,880 --> 00:20:25,600
+you know LLMs are the heart the
+
+465
+00:20:25,600 --> 00:20:28,559
+intelligent the brain the main core
+
+466
+00:20:28,559 --> 00:20:33,280
+element of agents. So without here LLMs
+
+467
+00:20:33,280 --> 00:20:35,600
+your agent will not improve at all and
+
+468
+00:20:35,600 --> 00:20:37,679
+you can add as much memory or as much
+
+469
+00:20:37,679 --> 00:20:40,080
+connectivity. You need the reasoning
+
+470
+00:20:40,080 --> 00:20:43,200
+capabilities of LLMs and they are the
+
+471
+00:20:43,200 --> 00:20:47,600
+core the heart the brain of your agent.
+
+472
+00:20:47,600 --> 00:20:50,159
+So what are the challenges we face today
+
+473
+00:20:50,159 --> 00:20:52,640
+with LLM and just looking at today's
+
+474
+00:20:52,640 --> 00:20:55,360
+five papers on this and I think we have
+
+475
+00:20:55,360 --> 00:20:58,320
+a great coherence because also I looked
+
+476
+00:20:58,320 --> 00:21:00,799
+at more than 200 papers for today and I
+
+477
+00:21:00,799 --> 00:21:03,840
+did not find one paper that contradicted
+
+478
+00:21:03,840 --> 00:21:07,120
+those uh sentences or those findings by
+
+479
+00:21:07,120 --> 00:21:11,280
+those five papers. So challenges are
+
+480
+00:21:11,280 --> 00:21:14,480
+causality causality is still a critical
+
+481
+00:21:14,480 --> 00:21:17,120
+weakness in LLMs. Don't get me wrong,
+
+482
+00:21:17,120 --> 00:21:20,080
+LLM's are master of correlation
+
+483
+00:21:20,080 --> 00:21:22,640
+but not of causation.
+
+484
+00:21:22,640 --> 00:21:25,200
+Causation is the main weakness of an
+
+485
+00:21:25,200 --> 00:21:27,200
+LLM.
+
+486
+00:21:27,200 --> 00:21:29,360
+Second, probability.
+
+487
+00:21:29,360 --> 00:21:31,200
+We have fuzzy terms in our human
+
+488
+00:21:31,200 --> 00:21:33,919
+language. No, likely probable. Yeah,
+
+489
+00:21:33,919 --> 00:21:36,320
+there's a small chance or rarely this is
+
+490
+00:21:36,320 --> 00:21:39,520
+happening. But this is not what we're
+
+491
+00:21:39,520 --> 00:21:41,679
+looking for to have some complex
+
+492
+00:21:41,679 --> 00:21:44,559
+reasoning engines. No, if you have a
+
+493
+00:21:44,559 --> 00:21:46,320
+complex mathematical problem, if you
+
+494
+00:21:46,320 --> 00:21:48,880
+want to go, I don't know, calculate here
+
+495
+00:21:48,880 --> 00:21:51,280
+something specific. If you want to build
+
+496
+00:21:51,280 --> 00:21:54,159
+a rocket to go to Mars or just for
+
+497
+00:21:54,159 --> 00:21:57,360
+autonomous driving, a small chance is
+
+498
+00:21:57,360 --> 00:21:59,600
+not good enough. You have to quantify
+
+499
+00:21:59,600 --> 00:22:01,840
+this. Now,
+
+500
+00:22:01,840 --> 00:22:04,880
+also our LLMs, they have a problems with
+
+501
+00:22:04,880 --> 00:22:06,880
+continuous updates, the learning
+
+502
+00:22:06,880 --> 00:22:09,600
+process. No, if new evidence emerges, it
+
+503
+00:22:09,600 --> 00:22:11,600
+doesn't systematically update here its
+
+504
+00:22:11,600 --> 00:22:14,400
+prior belief. Yes, you can have, hey,
+
+505
+00:22:14,400 --> 00:22:15,840
+this is a new fact. This is a new
+
+506
+00:22:15,840 --> 00:22:17,919
+reasoning pattern, but it is not
+
+507
+00:22:17,919 --> 00:22:20,240
+integrated deeply into the layers of the
+
+508
+00:22:20,240 --> 00:22:22,720
+LLM. No, it just generates a new
+
+509
+00:22:22,720 --> 00:22:25,600
+plausible sounding sentence that
+
+510
+00:22:25,600 --> 00:22:27,440
+incorporates in a way the new
+
+511
+00:22:27,440 --> 00:22:30,240
+information, but it is not deeply
+
+512
+00:22:30,240 --> 00:22:32,640
+interwoven in its reasoning patterns
+
+513
+00:22:32,640 --> 00:22:35,440
+that were generated by its pre-training
+
+514
+00:22:35,440 --> 00:22:40,000
+data sets. So you see today a very bleak
+
+515
+00:22:40,000 --> 00:22:41,840
+almost a dark picture here. What are
+
+516
+00:22:41,840 --> 00:22:44,480
+LLMs doing? What are the strength and
+
+517
+00:22:44,480 --> 00:22:46,960
+the weaknesses? But I think it is
+
+518
+00:22:46,960 --> 00:22:48,880
+absolutely important to make everybody
+
+519
+00:22:48,880 --> 00:22:52,240
+aware LLMs are not perfect. Not at all.
+
+520
+00:22:52,240 --> 00:22:55,280
+Not even close. LLMs have massive
+
+521
+00:22:55,280 --> 00:22:58,640
+limitation and if you do and put your
+
+522
+00:22:58,640 --> 00:23:01,840
+LLM somewhere in a critical process, be
+
+523
+00:23:01,840 --> 00:23:03,760
+aware of this limitation. And I hope
+
+524
+00:23:03,760 --> 00:23:05,840
+I've given you today with the latest AI
+
+525
+00:23:05,840 --> 00:23:07,919
+research on this topic some further
+
+526
+00:23:07,919 --> 00:23:09,600
+insights.
+
+527
+00:23:09,600 --> 00:23:11,120
+If you're interested in this kind of
+
+528
+00:23:11,120 --> 00:23:12,799
+videos and want to see more of this,
+
+529
+00:23:12,799 --> 00:23:15,280
+well, why not subscribe and I see you in
+
+530
+00:23:15,280 --> 00:23:17,679
+my next

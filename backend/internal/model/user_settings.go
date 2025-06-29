@@ -7,12 +7,11 @@ import (
 
 // UserSettings represents user preferences
 type UserSettings struct {
-	ID                      int64     `json:"-"`
-	UserID                  int64     `json:"user_id"`
-	Language                string    `json:"language"`
-	DefaultPromptTemplateID int64     `json:"default_prompt_template_id"`
-	CreatedAt               time.Time `json:"created_at"`
-	UpdatedAt               time.Time `json:"updated_at"`
+	ID        int64     `json:"-" db:"id"`
+	UserID    int64     `json:"user_id" db:"user_id"`
+	Language  string    `json:"language" db:"language"`
+	CreatedAt time.Time `json:"created_at" db:"created_at"`
+	UpdatedAt time.Time `json:"updated_at" db:"updated_at"`
 }
 
 // UserSettingsRepository defines the interface for user settings storage

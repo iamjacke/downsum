@@ -1,0 +1,46 @@
+version: 1
+run:
+  timeout: 5m
+  tests: true
+
+linters:
+  enable:
+    - govet          # Стандартный анализ от Go
+    - staticcheck    # Глубокий анализ кода и антипаттернов
+    - errcheck       # Пропущенные ошибки
+    - unparam        # Неиспользуемые параметры функций
+    - unused         # Неиспользуемые переменные и импорты
+    - gocritic       # Расширенные паттерны ошибок
+    - revive         # Современная альтернатива golint
+    - prealloc       # Подсказывает prealloc slices
+    - gosimple       # Упрощение сложного кода
+    - wsl            # Whitespace linter — структурная чистота
+
+linters-settings:
+  errcheck:
+    check-type-assertions: true
+    exclude: ".*Close.*"
+  revive:
+    severity: warning
+    rules:
+      - name: context-as-argument
+        arguments: [ "context.Context" ]
+      - name: early-return
+      - name: unreachable-code
+  staticcheck:
+    checks: ["all"]
+  gocritic:
+    enabled-checks:
+      - hugeParam
+      - ifElseChain
+      - rangeValCopy
+      - unlambda
+      - captLocal  # обнаруживает неправильные замыкания
+      - wrapperFunc
+
+issues:
+  max-same-issues: 5
+  max-issues-per-linter: 0
+
+output:
+  format: colored-line-number

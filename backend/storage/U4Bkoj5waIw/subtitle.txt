@@ -1,0 +1,1647 @@
+huge repository of information about
+OpenAI and Altman just dropped the
+OpenAI files. There's so much crazy in
+there. Oh boy, there's yet another crazy
+set of things that OpenAI and in
+particular Sam Alman seem to have done
+really wrong. Or is there? I spent way
+too much time digging deep on the OpenAI
+files and I have found a lot of
+interesting stuff. The biggest thing I
+found is that almost every single thing
+listed is either overblown or just kind
+of a lie. It's a big pile of interesting
+accusations, but I'm struggling to find
+any that hold water. That said,
+obviously I'm some amount biased. I am
+becoming an AI bro and I'm part of the Y
+Combinator circle that Sam Alman is
+supposedly part of. But apparently,
+according to this, he's actually screwed
+them over and they hate each other. So,
+there's a lot to dive into here. I am
+obviously not the world's biggest OpenAI
+fan. In fact, they're one of our biggest
+bills and also inarguably one of our
+biggest competitors. They're a place
+that people from T3 Chat go to or from.
+And you get the idea. I have a lot of
+feelings about this and I want to break
+them down. But as you guys know, OpenAI
+is not paying me a dollar. In fact, I
+pay them tens of thousands a month. As
+such, something needs to cover today's
+bills. Quick word from today's sponsor
+and then we'll dive right in. It's hard
+for an AI service to be better than the
+data it has access to. The best data for
+it to have access to is your users data.
+And that's where today's sponsor comes
+in clutch. Raggy is so cool. They allow
+users to sign in with whatever platform
+they use, be it Google Drive, Dropbox,
+Notion, or wherever else their data is.
+And now you have access to it almost the
+way something like Plaid gives you
+access to bank data, but for all of your
+data as an app builder doing AI stuff.
+You want to add connections to Google
+Drive the way that OpenAI does, you can
+do it here. And you can go even further
+with it. Their new native audio and
+video stuff is so cool. It will
+transcribe all of the audio and video in
+a given source. Like imagine a folder in
+Google Drive full of videos and now you
+can communicate with it via AI, whatever
+you want to use, and it can go to the
+specific timestamp in the video that
+it's using as a source. I don't even
+think you can do that with the OpenAI
+integrations. It's nuts. Normally
+setting this type of stuff up is super
+complex, but like read the code. It's
+hilariously easy. You can create and
+access documents. You can link it to
+whatever third party services you want
+to or your user wants to. And even if
+you think you can roll this yourself,
+I'm speaking from experience. Not fun.
+Their implementation will almost
+certainly beat yours with 99.4% recall
+accuracy. That's nuts. The more I look
+into Raggy, the more I think I should be
+using it for T3 chat. You probably
+should give it a shot, too. Check them
+out today at swive.link/raggy.
+As I mentioned at the start, I spent far
+too much time breaking all of this down.
+I actually went through and made a
+thread where I went at every single one
+of the points that was cited in that
+summary report, but there's a lot more
+nuance to dig into with all of these.
+So, yeah, let's just do it. We'll go in
+and go through this one claim at a time
+so it doesn't seem like I'm trying to
+hide specific things or cover things. I
+want to get every single one of these
+claims and explain how severe I think it
+is and whether or not you should care at
+all. Claim number one, Altman listed
+himself as the Y Combinator chairman in
+SEC filings for years, which is a total
+fabrication. Quote, to smooth his exit
+from YC, Altman proposed he moved from
+president to chairman. He preemptively
+published a blog post on the firm's
+website announcing the change, but the
+firm's partnership had never agreed, and
+the announcement was later scrubbed from
+the post. Despite retraction, Altman
+continued falsely listing himself as
+chairman in SEC filings for years.
+despite never actually holding the
+position. Okay, so couple pieces to
+this. Most of these could be broken down
+to severity of accusation, I suppose,
+how Sam benefits and how intentional was
+this. If we take this framework of
+breaking this one down, we'll start with
+the severity of the accusation. Alman
+listed himself as the YC chairman in SEC
+filings. What would the benefit be of
+being listed in SEC filings as something
+that you're not? The SEC is the
+Securities and Exchange Commission
+through the US government. This is where
+there is publicly accessible data about
+who owns and has access to what thing.
+It lets you see for primarily public
+companies, but also private businesses
+as well, who owns and has access to
+what. So, is it severe to lie to the US
+government about what you are and aren't
+in charge of? Absolutely. I'll even say
+here severity relatively severe. Lying
+to the government about what you have
+ownership of, not good. How does Sam
+benefit though? Great question. I don't
+see any way in which Sam or OpenAI
+benefit from this. And as such, for many
+obvious reasons, this seems like a
+stupid clerical error.
+The more interesting detail here isn't
+that he lied to the SEC. That seems like
+a legitimate mistake. Seems like a
+combination of bad communication and
+misunderstandings between Y Combinator
+people and just a straightup filing and
+paperwork management mistake. I got a
+little more information from the writer
+of the OpenAI files about this one. And
+apparently, this is not something that's
+on particularly great references, but
+apparently there was some drama
+internally when Sam was too focused on
+OpenAI when he was supposed to be
+running Y Combinator, which I should
+probably give context. Y Combinator is a
+startup accelerator that is helping tons
+of businesses become particularly
+valuable, successful startups. They
+helped us with T3 Chat back when we were
+still pinging way back in winter 22. I
+had a great time with Accommodator and I
+went in super skeptical, but they are a
+phenomenal source for early stage
+companies to get the help and networking
+they need in order to be successful.
+They also obviously invest in the
+companies that they pull in there. You
+might also notice something on this
+homepage.
+Sam Alman is literally on the homepage
+still because Sam Alman used to be the
+president of Y Combinator and OpenAI
+started originally as like a research
+nonprofit investment by Y Combinator. It
+was originally a YCAI, believe it or
+not. And then they pivoted to calling
+themselves OpenAI and being a bigger
+thing. Paul Graham and Jessica
+Livingston who are the married couple
+that runs YC. They don't run it in the
+day-to-day sense. They are the overseers
+and the creators of it. They had picked
+Sam to be the president of Y Combinator,
+which is the highest position you could
+be in it other than the owner. Sam was
+also the one who helped spin out and
+start up everything with OpenAI. And as
+he was getting more and more involved in
+OpenAI, there seems to have been some
+bad blood from Paul and particularly
+from Jessica where they were
+disappointed that Sam was spending more
+time on OpenAI than he was on the thing
+he was appointed to be the president of
+Y Combinator. Sam also was the one who
+negotiated a bunch of the investment
+deals for other like third party firms
+to invest money into YC so they could
+have enough money to bring in more
+startups. And Sam was close with a lot
+of those LPs from my understanding from
+the limited reporting. That's again not
+particularly well sourced. It seems as
+though Sam had proposed he moved to a
+chairman position that is not president.
+It would still be lower than his current
+position which probably why he assumed
+he could do it cuz he could appoint
+himself a lower position and let someone
+else come in. By doing that he would
+still be perceived as one of the like
+shareholders stakeholders and like
+bigger people at YC. It would keep the
+LPs who invested in Y Combinator from
+being upset. And as a result of all of
+this, he could not have to be the one in
+charge of running it, be perceived as
+one of the higher-ups so that the
+existing investors wouldn't feel burned
+and he could go focus on OpenAI like he
+wanted to. The communication between
+Sam, Paul, Jessica, and I forgot the
+name of the person who became the
+president right after seems to have
+broken down and Sam had a much harder
+exit. But I'm assuming that around the
+time this was happening, he had to make
+his SEC filings. And his SEC filings
+were likely in the process of changing a
+lot because now OpenAI is this bigger
+thing. It's a nonprofit, but it was
+starting to form his profit arm. He was
+exiting his role of president of Y
+Combinator. All of that was happening
+around the same time. I can see why he
+would create a new template for his SEC
+filings that his legal team would handle
+from there going forward and then not
+think about it at all. I cannot tell you
+how much random paperwork you
+have to file as the CEO or president of
+anything. It is obnoxious. And I'm not
+going to say I've made anything even
+resembling a clerical error to this
+level. But I can absolutely see how it
+happens. This really almost certainly
+just comes down to an internal
+disagreement at YC that has been
+resolved long ago and they are very
+close again as we just saw. And since
+that is obvious, since they can't say in
+the files that Sam Alman and YC hate
+each other and that Sam screwed over YC
+because it's so obviously not the case,
+they instead try to claim that this SEC
+filing thing is a really big deal.
+Hopefully, you can see from here how
+this is going to go. We got a lot more
+to dive into. Open AAI's profit cap was
+quietly changed to increase 20%
+annually. At that rate, it would exceed
+a hundred trillion in 40 years. The
+change was not disclosed, and OpenAI
+continued to take credit for its cap
+profit structure without acknowledging
+the modification. I've done my best
+previously to cover the weird structure
+of OpenAI because it did start as a
+nonprofit through YC with the goal of
+making sure AGI benefits everybody and
+that it wouldn't just be owned by one
+single super successful company. I would
+argue that they've been successful with
+that goal already by opening up all of
+their research and sharing as much as
+they have. A lot of the things OpenAI
+does have now been replicated by lots of
+other companies, both big and small. The
+reason we have so many different LLMs
+and so many different tools across all
+these different platforms and companies
+is because of OpenAI being so public
+with their research. I know we like to
+ on OpenAI for not really being open
+anymore because they're all closed. They
+don't share their models and all that.
+They're really public about the things
+that they do and how they do them.
+They're surprisingly public about a lot
+of their research and I am excited about
+the open model that should happen soon.
+I'd go as far as to say they're a hell
+of a lot more open than Mistrol, but
+that's a rant for another time. In order
+to understand the severity of this
+accusation, we need to first understand
+the structure. The OpenAI board of
+directors controls the OpenAI 501c3
+public charity, which is the nonprofit.
+The nonprofit owns a holding company
+which holds the OpenAI nonprofit as well
+as the employees and investors which is
+the majority owner of the OpenAI Global
+LLC. That's the capp profit company.
+Microsoft invested in this even though
+the OpenAI nonprofit owns it. OpenAI GP
+LLC is the controlling force for OpenAI
+Global which means the investors don't
+really control it. the board does. Where
+things start to get confusing is when
+the big breakup happened where Sam left,
+the board kind of got dissolved, and
+then Sam came back with a new board. A
+lot of stuff had to change because that
+mess screwed up a ton of things. It also
+meant that more business interest got
+involved. Specifically, as we all saw
+during that, I covered that drawn to the
+best of my ability at the time.
+Microsoft got their hands a little
+deeper into the chaos that was OpenAI.
+At that point, they wanted to make sure
+they could get a bigger return. The
+capped profit is the interesting detail
+of how the profitable arm of OpenAI
+worked. That was the arm that like owns
+the product and the things that people
+pay for, not the research, but
+everything that comes out of it. That
+company had a capped profit model so
+that investors wouldn't expect to make a
+100,000x return on it. It was capped at
+100x. So if you invested them at a
+billion and they ended up being worth
+100 billion, cash out then because if
+they end up being worth a trillion, you
+don't get any more money. And that cap
+profit model was to try and prevent
+weird incentives of external companies
+coming in, investing, and trying to ruin
+the whole mission, which is make sure AI
+and AGI is accessible to everyone and
+not just owned by one giant company.
+That said, once Microsoft got involved
+to this level and also considering the
+fact that clearly AI models were no
+longer a thing that was exclusive to
+OpenAI, not having more money made it
+harder for them to compete and also
+having this cap structure made it harder
+for them to get the investment that they
+needed. Makes a lot of sense that they
+would change the profit structure there.
+And it seems like they didn't even do a
+sweeping change where they just turned
+it off. They started bumping the cap as
+they moved more and more things over to
+the business arm. Is it kind of weird
+that for a long time they've been seen
+as and published themselves as this
+nonprofit charitable org and now they
+are shifting everything towards the
+for-profit arm? Yeah, that kind of
+sucks. I'm not going to sit here and
+pretend otherwise, but that's been going
+on for a while. I don't think they've
+been hiding it that much. They've
+actually made it quite clear and there's
+been a lot of coverage every step along
+the way that OpenAI no longer sees the
+nonprofit as necessary to prevent the
+centralization of AI. And they're making
+the shift now as a result. And they're
+not doing it all at once. They're doing
+it over time. This is probably the
+closest thing to a smoking gun in all of
+this. And it's not a particularly smoky
+one because this is reporting that's
+existed for 2 years and nobody cared
+enough to really talk about it. So yeah,
+I don't have too much else to say about
+that one. Just the structure of OpenAI
+has always been weird. This is yet
+another thing that is weird. But all of
+the other companies they're competing
+with have much more traditional ways to
+pay investors way more money. So meh, if
+Sam wants to get as much money as
+possible raised to increase the
+likelihood that they are successful, it
+makes sense that he has to move more
+towards a traditional for-profit model,
+it's not that surprising. I would hope
+that that's not this big blowout that
+everybody seems to think it is cuz these
+reports are kind of silly. Okay, point
+three. This is the one where I decided I
+needed to cover this because it is such
+hilariously absurdly Despite
+claiming to Congress that he has no
+equity in OpenAI, Altman held indirect
+stakes through Sequoia and Y Combinator
+funds.
+This is particularly funny. I'm going to
+ask you guys a hypothetical. I talk
+about React a lot, the JavaScript
+framework that was made by Meta,
+previously Facebook. I have a 401k. My
+401k is invested in the Fortune 500,
+which means my 401k, which is my
+retirement fund, has investment money in
+Facebook and Meta. Should I say that I
+have equity in Facebook whenever I talk
+about React? And is it expected that me
+plugging React is done in order to boost
+the value of my freaking Fortune 500
+invested 401k? It's kind of silly. The
+reason I bring this up is again the Y
+Combinator thing. 5,000 startups have
+been funded by Y Combinator. 5,000 of
+them. Since Sam was president, he got a
+percentage of the companies that YC
+invested in at that time. So if YC gets
+7% of a company like Twitch when Sam is
+president, he probably gets like 5% of
+that. So less than like a 20th because
+they need to have a lot more money. I
+don't know what the actual cut would be
+for the president of YC, but it's not a
+whole lot because they have to pay the
+other partners. They have to pay back
+the investors who put the money into YC
+that let them do this. They have to hold
+a bunch. They have to eat a ton of cost
+because most of these 5,000 companies go
+to zero. So, it's not as simple as, oh,
+Sam's president, so they get then he
+gets half the money of what they
+invested. Like, if YC has 7% of OpenAI,
+then he gets 3.5. It's not that simple
+in the slightest. Anybody who's serious
+in the investor business and like
+founding companies world sees this claim
+and laughs at it. I'm doing my best to
+explain why here. And I know it's weird
+because if you're not in this world, it
+doesn't seem like that big a deal. But
+there's a huge difference between owning
+equity as part of a business that you
+work for or have invested in where there
+are shares for that business that are
+under your name and being part of a firm
+that is invested in 5,000 companies that
+has a small stake in another company
+that might someday pay out. It also
+might and more likely than not won't pay
+out. It is absurd to think that if
+anyone's ever invested money in YC, they
+are now biased towards every single
+thing that any YC company does. And if
+they say they don't own shares, they
+they were lying because technically they
+invested in this thing. Like if I put
+10K into a general YC fund, I can now
+apparently no longer talk about any
+of the other companies. That's not how
+this works. Sam does not own equity in
+OpenAI. he likely will once things
+settle down or they do another round.
+But there's been a rumor and this is
+also in there that he's been planned to
+get a 7% allocation for a while now.
+It's been a rumor for over a year and it
+hasn't happened and that would
+absolutely have to be disclosed if it
+did happen. So, it's kind of
+with my reporting on this. Tyler jumped
+in. Tyler Johnson's the person who wrote
+the OpenAI files and I want to do my
+best to cover their responses to my
+points as I can. Still investigating a
+lot of the stuff that they shared. most
+of it's similarly not consequential but
+in the case of the 7% stake this is the
+source that he shared cuz again I said
+originally there was no source the
+source of the rumor was this and the
+valuation in the article that he shared
+that was where this rumor started
+was significantly lower
+150 billion valuation half of what it
+ended up being so clearly all of this
+was very off and dated and also wrong
+none of this ended up happening there is
+Some bias worth talking about here
+though as we've all seen most Y
+combinator companies now the ones that
+are in the most recent batches the vast
+majority of those new YC companies are
+AI focused Altman has very much a vested
+interest in AI being successful and
+right now if there was an OpenAI
+competitor or three of them in YC making
+sure they could all be successful would
+financially benefit him more than OpenAI
+specifically being successful. I'd go as
+far to say that making it so OpenAI's
+APIs and tools are useful to all of
+those startups is much more likely to
+benefit him right now the way things
+stand than the success of OpenAI
+independently crushing all of those
+startups. So if you're going to account
+for his indirect stakes there, you need
+to also account for the same indirect
+stakes existing in all of OpenAI's
+competition that went through YC, all of
+the people who are building on top of
+OpenAI stuff as well as anthropic and
+Google's models and all these other
+things. Sam's interests are very split
+here. And the fact that he is a CEO that
+doesn't have traditional equity in the
+company he is CEO of is absolutely
+interesting and notable and it's way
+more interesting than this
+claim is. it it shows something
+different and it is worth calling out
+and it is something that is true for him
+to say to Congress because it does show
+how fundamentally different OpenAI
+structure is from other businesses. So
+that's my point on this one. Again, any
+person in the investment world reads
+this point and laughs at it because it's
+just such a deep fundamental
+misunderstanding of how these incentive
+structures work. Such a small percentage
+of Altman's worth is tied to OpenAI
+right now. And it's not even directly,
+it's indirectly through multiple layers.
+There's a lot of other things in those
+layers that will make him a lot more
+money. Another favorite, Altman owns
+7.5% of Reddit. And when they announced
+their OpenAI partnership, his net worth
+jumped by $50 million. He also invested
+in Rainai, which was a company that
+OpenAI signed a letter with later to buy
+$51 million of chips from them.
+Fascinating. That sounds like textbook
+collusion or something, right? Like this
+has to be bad, right? This is something
+I have a bit of experience with, believe
+it or not. Not to this level. I don't
+own 7.5% of anything other than my own
+business. But the idea of investing in a
+thing and then partnering with the thing
+is not foreign to me in the slightest.
+I've personally invested in a lot of
+companies that I will likely do
+partnerships with or work with with T3
+Chat in the future. I'm not doing that
+to artificially boost their value. I'm
+doing it because of the same reason I
+invested in them. Think they're building
+things that are good and useful. If I
+invest in a company because I think
+their product is good and make sense and
+then I decide that that product is
+something that makes sense for us to use
+and then I use the fact that I'm now an
+investor and I am close with them to
+make the partnership happen more
+effectively. That's just good business.
+That's not some weird collusion. It's
+not like there's an alternative to
+Reddit that Altman could have went to
+instead that would have gotten them a
+better deal at OpenAI, but he chose
+Reddit instead of those other sources
+because he would make money off of that
+deal. It sounds like he made the deal
+because Reddit had data that they wanted
+to use for all the training for their
+models. I would also make the funny
+point that OpenAI has kind of killed
+Reddit in a lot of ways. AI slop has
+destroyed the platform. The way that
+Reddit manages their APIs now in order
+to keep people from scraping in order to
+make deals like this and sell things is
+destroying the value of Reddit and it is
+plummeting. While I am sure his net
+worth jumped when that happened, it has
+gone down quite a bit since. Like since
+then it has plummeted to be about half
+of where it was at its peak. And I am
+telling you a lot of these drops are
+from OpenAI killing the platform and
+making it way less useful. I'm surprised
+it's having an uptick right now. I would
+not expect it to continue. Reddit is a
+dead platform. Anyone who used it
+heavily in the past knows that it's a
+slopfest and garbage now. I don't know
+where they're getting that valuation
+from, but that's going to plummet. And
+it's half of where it was at their peak.
+So once again, the Reddit point pretty
+ Obviously, he has a
+relationship with companies that he
+invested in and obviously they're a
+company that makes sense for OpenAI to
+partner with. Do we expect him to
+intentionally only partner with
+companies he hasn't invested in and get
+a worse deal and use the worst thing?
+Should he not invest in things that he
+believes in 15ish years ago, like when
+he invested into Reddit? This is such a
+weird claim. And the fact that these are
+the types of things that are making up
+this report, it's starting to show just
+how goofy and weird it is. Also, the
+letter of intent to buy chips from them.
+One of the reasons people pursue someone
+like Sam Alman to invest in their
+company is so that they can have access
+to his email. He's more likely to
+respond and they can sell to him
+directly. Do you think this was Altman's
+secret plan in order to make this one
+investment he had go up in value some
+amount? or do you think he invested
+because he thought what they were doing
+was good or interesting or potentially
+successful and then they were super
+excited and used the opportunity to
+eventually make a deal happen. It's
+pretty obvious what happened here. Next
+claim. Rumors suggest Altman may receive
+a 7% stake worth 20 billion in the
+restructured company. This one is
+particularly funny. The giveaway on this
+is 7% stake worth 20 billion. 7% 7 over
+100. That means it's 20 billion over
+something. So what does the valuation
+have to be? That would put them at
+approximately $286 billion. That's a
+valuable company. But do you know how
+much money OpenAI is worth? This
+reporting came from Bloomberg and is
+being reposted here in Yahoo Finance
+September of last year. Open Eye is
+discussing giving CEO Sam Alman a 7%
+equity stake in the company as it
+restructures into the for-profit
+business model. They did restructure to
+the for-profit business model and Sam
+didn't get a stake. We would know if he
+did because that would have to be
+disclosed. So, this just didn't happen.
+The board has had discussions about
+whether it would be beneficial to the
+company and our mission to have Sam
+compensated with equity, but no specific
+figures have been discussed, nor have
+any decisions been made. actually seems
+like a decision was made and at this
+point in time they have not given him
+equity. So yeah, weird to include this
+in files that came out today, well
+yesterday when it seems as though the
+rumor that came out has been debunked
+both at the time as something that they
+were discussing with no real numbers and
+has been debunked with their actions
+because it would have happened in the
+most recent raise. It didn't. It could
+very well happen. I'm not going to sit
+here and pretend that there is no future
+where Sam is given equity in OpenAI, but
+it didn't happen. Including it here,
+including something that in their own
+words is a rumor from almost a year ago
+that has been proven with real
+information to have not happened and not
+matter once again shows the weirdness of
+the thing that we are reading through.
+Another favorite point 6. Altman denied
+knowing about equity clawback provisions
+that threatened departing employees
+millions invested equity if they ever
+criticized OpenAI. Vox found he
+personally signed those documents
+authorizing them in April of 2023. These
+restrictive NDAs even prohibited
+employees from acknowledging their
+existence. Then why do we know about it?
+They're not allowed to acknowledge that
+they exist. How did that come out? Great
+question. Cuz there's a really funny
+answer. I'm just going to read what I
+wrote about this one directly because
+it's pretty on point. I can't tell you
+how many things I have to sign a week as
+a CEO of a way smaller company. We have
+two employees and then an intern and
+Julius who's parttime, hopefully
+full-time once we can get everything
+settled to get him over here. The amount
+of paperwork I have to go through a day
+is insane. As I said here, my lawyers
+hand me a document. They summarize it
+and tell me to sign. I do it. I'm sure
+there are provisions that I've missed.
+Many are probably worse than what is
+being accused of here. I went out of my
+way to research this one and he's
+already said the same and fixed it.
+They've never once actually clawed back
+equity. This was over a year ago, May of
+2024. We've never clawed back anyone's
+vested equity, nor will we do that if
+people do not sign a separation
+agreement or don't agree to a
+non-disparagement agreement. Vested
+equity is vested equity full stop. That
+means if you have shares that vested in
+your time at OpenAI, they're yours. They
+will not claw them back. There was a
+provision about potential equity
+cancellation in our previous exit docs.
+Although we never clawed anything back,
+it should never have been something we
+had in any document or communication.
+This is on me and one of the few times
+I've been genuinely embarrassed running
+OpenAI. I did not know this was
+happening and I should have. The team
+was already in the process of fixing the
+standard exit paperwork over the past
+month or so. If any former employee who
+signed one of those old agreements is
+worried about it, they can contact me
+and we'll fix that, too. Very sorry
+about this. This is a phenomenal example
+of ownership in leadership. The fact
+that he confidently asserted this wasn't
+a thing. Learned afterwards that it was
+is a thing he could have just blamed his
+lawyers for and moved on, but he didn't
+cuz he's the CEO of OpenAI. He's the one
+who runs it. Full stop. Everything is
+his fault when it fails. When things go
+wrong for T3 chat, I don't blame the
+provider. I don't blame a random
+engineer who might have helped with some
+of the code. It's my fault. It's my
+product. I'm the one who runs it. The
+blame goes to me. He did a phenomenal
+job of owning this to handling it
+properly and making sure no person is
+affected by it. If he had never went
+public about this, we could continue
+talking about it a bit, but this level
+of ownership is something we should
+respect. An honest mistake was made
+because again, these types of provisions
+are common in legal documents. They're
+common in exit documents. They're common
+in all sorts of things. I've signed
+non-disparagement clauses and I'm sure
+I've given them out to just the nature
+of creating exit docs with a traditional
+legal team. He didn't read it through
+fully because he has a lot of these
+things to sign. He missed it. He screwed
+up. He apologized. He fixed it. He owned
+it. We can move on. And again, this was
+in May. This community note is also
+particularly funny to me because the
+community note is he signed them though.
+Yeah. Annoying. I also realized I missed
+one because the author of the original
+seems to be roughly as good at counting
+as AI is at counting letters. So, we
+have two.5s. So, let's do the other.5
+quick. OpenAI had a major security
+breach in 2023 where a hacker stole AI
+technology details but didn't report it
+for over a year. OpenAI fired Leopold.
+I'm not going to try and pronounce that
+last name explicitly because he shared
+security concerns with the board. This
+one is just a combination of bad faith
+and a lie. Uh, I'll be honest that I
+don't know much about the disclosure in
+2023. I haven't looked too hard either.
+Open AAI security breach 2023. The
+official reporting on this is that yeah,
+sure, OpenAI was hacked and a hacker
+gained access to their internal
+messaging systems. Probably Slack.
+Almost certainly someone got into their
+Slack. all the GTA leaks, a bunch of the
+leaks with Octa, so many of these things
+are somebody getting access to a Slack
+account they shouldn't have through some
+reset process and then getting things
+they shouldn't. But as they clarify
+here, no user data was compromised. As
+they say here, they did not get access
+into the systems where Open AI, the firm
+behind the chat station, houses and
+builds AI. So they didn't get access to
+the data. They didn't get access to the
+AI. They didn't get access to the
+servers. They just got access to the
+probably internal Slack channels so they
+could see what they were doing in
+planning and how they thought about it.
+That's not a particularly big deal. And
+it's also not something that they would
+necessarily even need to disclose if it
+doesn't affect end user anything. They
+did still disclose it, it seems. Did
+they? Let me find that. The more I look
+into this one, the more I'm not
+surprised they didn't report it because
+it was their data that was stolen, not
+user data that was stolen. Usually,
+these types of reports come out when
+user data is compromised or you have
+information that you should be concerned
+about. There's nothing weird about this
+one. Just silly to even bring up. One
+last thing on the security breach thing.
+This Leopold dude, I it seemed important
+enough to be here. So, I went and
+researched a bit more and everything I
+found about it was honestly pretty
+funny. After Leupold left OpenAI, fired
+by the seams of it, not for any
+necessarily one specific thing.
+Companies very rarely comment on why
+they fired somebody after leaving or
+being fired. He published this 165page
+document about situational awareness for
+AI. Kind of insane. Uh I haven't seen
+anyone cite this in a positive light
+ever. It seems like the guy's crazy as
+the top commenter pointed out on Reddit.
+My reaction is that even the uniobers
+manifesto wasn't 165 pages.
+Yeah, not necessarily the best source
+for you to use. But if those are the
+names that you can drop, cool. And
+that's the first name so far that isn't
+somebody that has since claimed they
+actually are supporting SIM and these
+are bad quotes or bad attributions. So
+yeah, take that as you will. Point
+seven. This is a great one. Senior
+employees at Altman's first startup,
+Looped, twice tried to get the board to
+fire him for deceptive and chaotic
+behavior. Looped was Sam Alman's first
+company. Looped went defunct in 2012,
+13 years ago. Looped was formed by Sam
+Alman as a sophomore in college when he
+was 19 years old. If you were to judge
+me on reports filed by people who
+thought I was an to work with
+when I was fresh out of high school, my
+life would be over because I was
+terrible to work with for hell until I
+was like 23 or four. I was not a
+pleasant co-orker, much less boss. The
+fact that they are bringing up the
+company that has been closed for 13
+years, it's almost like the midway point
+of his life where it's been closed for
+as long as he was alive when he started
+it. It's hilarious. Obviously, he wasn't
+the best person to work with at the
+time. All of that said, this isn't even
+like execs or the board or any of the
+people that you would care about saying
+it. That is quoted as senior employees.
+That means random engineers
+at any company. There are going to be
+random people that have issues with the
+boss. And I can imagine that 10 to 20
+years later when they see their boss
+getting super successful doing something
+else and they hated him at the time,
+they'll use that opportunity to on
+him. Okay, that's hilarious chat. Hold
+on, guys. I just realized something. Sam
+Alman made a mistake. You know what else
+also makes mistakes? Chat GPT. Chat GPT
+only hallucinates so that Sam looks less
+bad. Bringing this up talks worse about
+the employees than about Altman. Yeah,
+the biggest red flag that I see here by
+far is that Sam would hire people that
+annoying and dumb, but I've hired people
+that are silly talkers in my past.
+There's a viral tweet of somebody
+getting dunked on by FFmpeg that was one
+of my previous employees, so I've made
+mistakes, too. I would not expect that
+particular employee to talk too much on
+me. I went out of my way to help them
+out as much as I could, but like people
+change over 20 years. Crazy. I know. and
+making small mistakes as you learning
+how to run a company almost 20 years
+ago. It's silly. It's absurdity. Someone
+asked, "What about point 6?" There were
+2.5s and I missed one. So, like the
+order of these is going to get a little
+messy and it's about to get a lot
+messier because it seems like the AI
+slop generator that summarized all this
+for us doesn't know what the number
+eight is. We go 55679.
+Let's go to point number nine. Don't
+accuse me of skipping things. cuz I know
+people are going to like, "Oh, you
+skipped point8 cuz it was really bad."
+No, no. I'm going through every single
+one of these one at a time. You can go
+verify it for yourself as well as with
+my thread. Doing my best to cover all of
+this because basically every claim is
+some variation of rumor mill that didn't
+come true, unsighted, or just
+outright lies or misunderstandings.
+There's such a wide range of dumb
+things. According to point 9, OpenAI's
+leading researcher, Ilia, told the
+board, quote, I don't think Sam is the
+guy who should have the finger on the
+button for AGI. Ilia is one of the
+genius researchers that helped make
+OpenAI happen. He's one of the most
+capable people in the AI world. He
+helped invent the transformer model that
+created all of the stuff that we see
+today. In order to come up with a way to
+make computers think and reason, you
+have to be a little insane. I hope we
+can all agree on that, that in order to
+do the things Ilia has done, your brain
+cannot be normal. I hope that's not a
+controversial opinion. It shouldn't be.
+If for some reason you don't want to
+take me at my word for it, I'll give the
+random story of a thing that occurred
+more than one time. Ilia getting robot
+statues carved out of wood and then at
+random open AAI off sites, lighting them
+on fire, getting everyone to surround
+them and chant, "Feel the AGI." Ilia is
+not a normal person. That is fine. Ilia
+is a super genius. He's doing incredible
+things. And Ilia also just turned down a
+$33 billion offer to work at or be
+acquired by Meta. Ilia also just had his
+co-founders of his new company all leave
+him. So all of this is to say at any
+given time a single quote from Ilia is
+not something that we should weigh too
+much into. Especially because since this
+quote was attributed to him, he has come
+out and defended Sam, apologized for
+things he considers a misunderstanding
+and an overreaction and encouraged Sam
+to once again be CEO of OpenAI as well
+as stepping away from the board of
+OpenAI directly. Did IA say this?
+Perhaps. But there is an important
+source that has debunked the meaning of
+this, which is Ilia. So I have to ask,
+who should we trust here? A single
+sentence that supposedly came from Ilia
+or Ilia. Come on, guys. As far as I and
+all the research I've done indicate,
+Ilia and Sam's beef is long since
+squashed. They seem to still be pretty
+damn friendly with each other. Even
+could be more behind the scenes. One
+sentence is not going to confirm that,
+as we will see with the next following
+single sentences. Meera, the original
+CTO of OpenAI, the one who became CEO
+temporarily during all of the drama,
+apparently at some point said, "I don't
+feel comfortable about Sam leading us to
+AGI." The mirror stuff's interesting,
+and I really want to dig into that. So,
+let's do it. You'll also notice like
+these two people, the like higher ups at
+OpenAI that are being cited, they both
+had a single sentence quote that is one
+of these key points, but when you look
+into the details, it starts to fall
+apart fast. Dogpaw hat from my community
+dropped some really good sources here.
+The New York Times article, which is
+obviously a totally unbiased source.
+It's not like they're in a active
+lawsuit with OpenAI right now and
+they're trying to make them look as bad
+as possible. Definitely not a thing. And
+Meera made a post after that article
+went live because she so deeply
+disagrees. And this is also after she
+had already left. If I recall,
+governance of an institution is critical
+for oversight, stability, and
+continuity. I am happy that the
+independent review has concluded and we
+can all move forward united. It's been
+disheartening to witness the previous
+board's efforts to scapegoat me with
+anonymous and misleading claims in a
+last stitch effort to save face to the
+media. Here's the message I sent to my
+team last night again. Okay, she was
+still CTO at the time than if it was her
+team. But yeah, Meera does not believe
+these things. She could very easily make
+a ton of money claiming that Sam was
+awful. That's why she's leaving. She's
+going to go make the real thing happen.
+But she doesn't do that cuz it's not
+true. And we have no reason to distrust
+Meera because she is from everything
+I've heard and seen and the people I
+know who have worked with her. She has
+been an incredible CTO. I have heard
+nothing but incredible words about what
+working with Meera is like and how
+deeply she cares about the things she
+works on. So for her to come out and go
+after the board, which is much more
+damaging to the company and any equity
+she might have, says a lot. This is a
+message she sent internally. Hi
+everyone. Some of you may have seen a
+New York Times article about me in the
+old board. I find it frustrating that
+some people seem to want to cause chaos
+and we are trying to move on, but to
+very briefly comment on the specific
+claims there. Sam and I have a strong
+and productive partnership and I have
+not been shy about sharing feedback with
+him directly. I never reached out to the
+board to give feedback about Sam.
+However, when individual board members
+reached out directly to me for feedback
+about Sam, I provided it. All feedback
+Sam already knew. That does not in any
+way mean that I am responsible for or
+supported the old board's actions, which
+I still find perplexing. I fought their
+actions aggressively, and we all worked
+together to bring Sam back. There you
+go. That's what actually happened.
+Choosing to misreport on this over a
+year later shows your biases in this
+reporting. You would not report on that
+mirror quote unless you wanted to
+intentionally mislead people into
+thinking that Meera is one of many
+people that hated Sam because Sam is
+evil in destroying OpenAI and is going
+to ruin the world as he rules it. This
+pattern hopefully is starting to get
+established here. Tyler responded to my
+original comment on the claim for Meera,
+which is I said Mirror is one of Sam's
+biggest defenders. One sentence isn't
+enough to say anything. He came in with
+the source that I have then since
+trailed as we just saw. You know things
+are weird when they get this deep into
+details without having like good
+sources. Toner had just had coffee with
+Marott on September 29th 2023 which
+Marott had initiated with Altman's
+knowledge to establish a better report
+with the board. That's very detailed and
+you don't have that level of information
+but sure. The part in here that is
+interesting is supposedly Marotti
+described toxic behavior from Altman and
+how he runs the company especially when
+his anxiety flares up such as in recent
+months. her experience, Alman had a
+simple playbook, yada yada. The point
+here that made me not actually care is
+this last couple sentences. Marotti had
+given Altman feedback on all the points
+in the past. Alman had responded by
+bringing the company's head of HR,
+Diane, to their one-on- ones for weeks
+until she finally told him she didn't
+intend to share her feedback with the
+board. This is such an obviously
+manipulative way of writing this that it
+drives me insane. Earlier here,
+Sam's anxiety comes up. Assuming that is
+a true claim and that Sam has anxiety,
+it is not unlikely that that causes him
+to be less pleasant to work with with
+his direct co-workers like the
+high-erups and the execs at OpenAI. If
+we presume the first chunk of this to be
+true, it is not surprising that Marott
+would want to give feedback like this to
+Sam so he can improve. It is also not
+surprising that somebody who is as
+clearly autistic as Sam would not know
+how to navigate this, be scared of
+screwing up and then bring in their head
+of HR in order to help make sure this is
+going well. Not so that like yes,
+obviously HR defends the company, but
+this isn't like HR defends the company,
+the company being Sam against the
+antagonist, which is Marotti. This is HR
+defending the company from both of them.
+Duh. Like Diane could then have gone to
+the board and say, "Hey, I've been
+monitoring these conversations. I'm very
+concerned." And have like the craziest
+career ever. Imagine if she had went
+public with I was the one who watched
+these conversations and Sam is evil. One
+of the like most the amount of money she
+could make doing that is unbelievable.
+But she didn't because she instead did
+her job. She worked to make sure that
+the communication issues and problems
+between Sam and Meera, which almost
+certainly were driven by Sam, because
+I've never heard any bad words ever
+spoken about what working with Meera is
+like, ever. It is almost certain that
+what was going on here is Meera had
+concerns about how Sam was behaving when
+he was anxious. She brought them to him
+and he was concerned enough about it
+that he brought in help to make sure
+that he could correct it. And yes, once
+Meera is confident that the behavior has
+been corrected, she's probably not going
+to report it to the board anymore.
+That's why I hate this last sentence
+here. Diane, the HR person, came to the
+101's for weeks until she she of course
+being Meera, finally told him that she
+didn't intend to share her feedback with
+the board. The the amount of
+manipulative wording in this last chunk
+here, she finally told him, as though he
+was pushing her to do this, which we
+don't necessarily have evidence of. It
+could be that she just said, "Okay, I'm
+happy now. I don't think I have any
+concerns anymore. We've made a lot of
+progress." That is her finally saying
+she's not going to report this. And
+also, they're claiming she's not going
+to report to the board. And that it
+would also make sense at that point, you
+would stop bringing in HR. If you were
+to reframe this sentence a little more
+honestly, the way I would expect it to
+be written is, "Due to Sam and Meera's
+concerns, Diane Yun, the HR
+representative, came to their 101s until
+Meera was no longer concerned."
+Yeah.
+just insanely dumb. I
+like you can tell the more we go in that
+these are people who just they want to
+hate OpenAI really badly and they grasp
+at whatever straws they can to do it and
+it destroys me.
+Somebody in chat, I don't want to quote,
+but said something along the lines of
+like why is there so much hate for HR?
+Because HR is often brought in to go
+after an employee. And if you've
+encountered HR at your job, there's a
+good chance it wasn't a good experience.
+I've personally had bad experiences with
+HR. I've also had decent ones, but
+mostly I've had bad ones. If you haven't
+experienced that type of thing, I'm a
+little bit envious. It's not fun. But
+people will use HR to get what they
+want, usually under the guise of
+protecting the company. And I've had
+some fun run-ins, as you've probably
+seen from my coverage of the Twitch
+stuff. In particular, when I built a new
+mobile app, the mobile org sent HR after
+me to apologize to them for being so
+disrespectful as to say during my like
+presentation of the new React Native
+app, when asked what the flaws were,
+what problems I perceived, I said,
+"There are some devs on the mobile team
+that aren't going to be too happy
+learning and writing JavaScript." And I
+almost got fired for that statement. So,
+I've been on the wrong side of HR
+before. I understand the disdain towards
+it. This seems like the right use of HR.
+And again, if Meera has continued to
+defend Sam and make the claim she has
+made that we've already covered, this is
+such a nons. Like, this is such a a
+nothing burger of a reporting. And to
+include this years after it's been
+debunked is just absurdity. Oh, one more
+thing on that mobile thing. I just I
+like to rant about when I can. When I
+made that statement, I was currently
+getting flamed in DDMs from one of the
+people on the mobile team in all caps
+saying, "I will certainly quit if I ever
+have to let your janky JavaScript touch
+my beautiful Swift code." And that's why
+I made the statement that I made. It was
+a true statement based on the experience
+I was having at the time I made the
+statement. And I still had to deal with
+HR for that. So, we've all been there.
+Not all of us, but enough of us have
+been there. I'm not going to sit here
+and pretend HR is this magical force
+that does nothing but good. It's not.
+They're there to protect the company,
+but keeping the executives from killing
+each other and going after each other is
+protecting the company. And if HR was
+able to help them see eye to eye again,
+then HR did their job. Cool. Next, the
+Emo siblings described Altman's
+management tactics as gaslighting and
+psychological abuse. I'm going to run a
+quick poll in chat. Look at that. of my
+engineering audience, over 90%
+do not know who the emote siblings are.
+I'm going to tell you who they are by
+using slightly different phrasing
+because I think when I use the phrasing
+that most would understand, that point
+is going to read a little bit more
+sinister. The anthropic founders
+described Altman's management tactics as
+gaslighting and psychological abuse.
+Huh. I wonder why they didn't specify
+that these siblings were the founders of
+the biggest competition for OpenAI. Wow,
+great reporting, guys.
+Wonderful. What a surprise that you're
+not going to include the fact in that
+point that the people who are making
+that claim are literally the biggest
+competition with hundreds of billions of
+dollars on the line. That becomes much
+more likely to be realized by them if
+people hate OpenAI and SAM. What a
+surprise that the company that has the
+most to gain from poaching OpenAI's
+employees is trying to make it look like
+Sam's a bad leader and you shouldn't
+want to work there. What a crazy
+surprise. Who would have ever guessed?
+And what good faith reporting we are
+reading that is clearly making sure
+everybody reading it is fully informed
+when they read the sentence. At least
+five other OpenAI executives gave the
+board similar negative feedback about
+Sam. Huh? What executives? This one is
+particularly funny. at least five.
+You know you are being bad faith when
+you word it like that. Can you not count
+past five? Did you count five and you're
+like, "Oh, I can't go higher than that.
+That's enough." Or are you just putting
+at least in front so you can make it
+sound worse? Also, where the are
+your sources on that one, bud? Ah, here
+is the Atlantic report shared again by
+Tyler the writer that covers this. I
+love that at least five is a citation
+and the only instances of the number
+five on this page are $500 billion AI
+computing infrastructure in May 15,
+2025. So which execs are we talking
+about? Meera who has made her comments,
+Ilia, who has since defended OpenAI and
+Sam. Alman and Brockman's dynamic had
+nearly led to people quitting. Seems
+like Brockman and Altman disagreed a
+lot, but they are still working together
+every day. At this point, I'm just going
+to call on the at least five
+execs because there weren't five execs
+at the time that this article is citing
+things from. There have been like six
+executives in the history of OpenAI,
+including Sam himself. So, it's just
+this is just a claim. There's
+just not a one that is backed up. And
+sure, when the board goes and reaches
+out to all of the employees they can,
+saying, "Hey, what are the worst parts
+of working with Sam?" They'll all have
+something to say. Yeah, kind of
+ Next point. Altman owned the
+OpenAI Startup Fund. Okay, this is a fun
+one. I will say first and foremost, this
+is one of the ones that has potentially
+actual implications and a little bit of
+weight, but when you remember the things
+that we were complaining about earlier,
+it makes more sense. As mentioned
+before, Sam was the president of Y
+Combinator. Sam knows a lot about early
+stage startups and investing in them.
+Also, OpenAI is a nonprofit.
+The very least, at the time the startup
+fund was started, OpenAI was still very
+much a nonprofit. So, if OpenAI wants to
+help fund some startups to do more cool
+stuff with AI, but they are a nonprofit.
+Sam's also the one with all of this
+experience, makes a lot of sense for Sam
+to be the one to manage the fund. And if
+he owns it, that also probably means
+he's the one funding it. Should have
+been called the OpenAI Startup Fund.
+Yeah, that's probably the reddest red
+flag here. Probably shouldn't have used
+the name when it was as much his thing
+as it was OpenAI's thing, or at least
+made it a little more clear, but uh
+yeah,
+not the biggest deal. This is how he
+could do this in the position they were
+in. Also says owned, cuz as far as I
+know, that has since changed. The
+startup is no longer owned by Sam. It
+was previously owned by him, but he has
+transferred control to Ian Hathaway, a
+partner of the fund since 2021. This
+change happened because of concerns
+around the fund's unusual governance
+structure and to provide greater clarity
+in its operations. Yeah, solved problem.
+It's kind of crazy how most of the
+reporting here that isn't just
+fabricated or bad interpretations of
+rumors are things that have since been
+addressed because of the concern of the
+like bombshell things in here so far.
+They've either not happened, been
+resolved, or just aren't real. So yeah,
+the other bombshell one that I had some
+real concerns about has been resolved
+and that's why they had to use the word
+owned because he doesn't anymore because
+this was concerning enough that they
+have since made the change. Point 14.
+Altman told board members that other
+board members wanted someone removed
+when it was quote absolutely false. An
+independent review after Alman's firing
+found many instances of him saying
+different things to different people.
+Meh. I say different things to different
+people. Sometimes they contradict a bit.
+Depending on who I'm talking to about
+iOS, my takes on iOS are very different.
+Depending on who I talk to about AI, my
+way of phrasing AI is very different.
+I've even told Aiden here once or twice
+that I kind of like going. There are
+things that it is good for because there
+are different contexts require different
+comments. That doesn't mean they're a
+liar. especially if Sam's goal in these
+conversations is to get as much
+information and perspective from as many
+different people as possible. Without
+more details, this claim is pretty
+useless and the vagueness is a common
+theme with these weirder claims. I did
+comment on the fact that after an
+independent review, all they found was
+these different things were said to
+different people. I also said that the
+absolutely false wasn't attributed, but
+uh Tyler came in and corrected that. It
+was our favorite source that's
+definitely not biased. The New York
+Times
+tisk tesk. I also have to call out this
+is the wildest game of he said she said
+I've ever seen. We're like five layers
+in. The New York Times said that a
+separate reporter said that Miss Toner
+and Miss Collie said to someone else
+that this claim someone else said was
+absolutely false. We're like seven
+layers into he said she said here and
+this is all they could come up with
+after an independent review. I'm going
+to be honest. Even if this is true, I
+don't care. So, the fact that it
+probably isn't makes it harder for me to
+even keep the page open for that one.
+We're in another one of these really
+scary claims. OpenAI required employees
+to wave their federal right to
+whistleblower compensation. Former
+employees filed SEC complaints alleging
+that OpenAI illegally prevented them
+from reporting to regulators. I went and
+hunted for this one pretty hard because
+this is a very damning claim, if it's
+even kind of true. So, I went out of my
+way. I went through the OpenAI files.
+The term whistle only comes up here. And
+the OpenAI insiders warn of a reckless
+race for dominance because a group of
+OpenAI insiders blew the whistle. That
+doesn't seem like they can't. So I went
+and found sources. I went here and
+searched whistleblower
+and I went and looked at some of these
+sources. And the more I looked at these
+sources, many of which are old or
+outdated, some of which are not. This
+one's over a year old. group of openi
+current and former workers is calling on
+the ches team baker and other artificial
+analysis companies to protect employees
+who flag safety risks about AI
+technology. They are asking for stronger
+whistleblower protections. Huh?
+If it was illegal for them to report
+things or they were being restricted
+from doing such, you would expect that
+to come up in something like this,
+right? There's nothing here about
+compensation at all. The more I hunted,
+the more I struggled. So, I just
+outright said when I made my thread, I
+can't vet this claim because I couldn't.
+I said, I'm trying to find the source on
+this, but all the ones linked from the
+official OpenAI files seem to directly
+contradict it. As they said in this one
+that I found, Ziger said in an interview
+he didn't fear speaking out internally
+during his time at OpenAI between 2018
+and 2021, in which he helped develop
+some of the techniques that would later
+make Chacht so successful. But he now
+worries the race to rapidly
+commercialize attack is putting pressure
+on OpenAI and its competitors to
+disregard the risk. That doesn't sound
+like they are being forced to wave
+anything. That sounds like he was
+encouraged to report things, but he's
+scared that might change. And once
+again, we're in reporting that's almost
+a year old. Whistleblower said OpenAI
+issued its employees overly restrictive
+employment severance and non-disclosure
+agreements that could have led to
+penalties against workers who raised
+concerns about OpenAI to federal
+regulators. Remember the thing I showed
+earlier where Sam apologized for this,
+corrected it, and made it clear this
+wouldn't happen? This article came out
+after that, which makes it much funnier.
+Overly broad agreements violate long
+federal laws and regulations meant to
+protect whistleblowers. Cool. So, if
+these agreements are illegal, then
+they're illegal, so they don't matter.
+But we still have not seen any of them.
+I am amazed nobody has published one of
+these, especially since Sam has since
+said things like this were not going on
+to his awareness and they're now fixing
+them. No. And I had to dig to find this
+one source. I just don't care. If this
+one is legit and it isn't fixed, that is
+a big deal. But as far as I know, it is
+either not legit or has been fixed, both
+from much more verifiable sources than
+this. So yeah. Oh, and then the ultimate
+ending, citing the EU. While OpenAI
+publicly supported AI regulation, they
+simultaneously lobbyed to weaken the EU
+AI act because the EU AI act was bad. On
+one hand, you can think AI should be
+regulated. There should be rules about
+transparency, data access, and all of
+these things, which there absolutely
+should be, while at the same time being
+against a piece of legislation that is
+absolute garbage. There has been
+a good bit of research published on why
+this act is not a good thing.
+Specifically, they were trying to frame
+all possible things technology can do as
+fundamental rights that you should have
+against them. It's such a weird generic
+framing that inherently makes things
+political where they shouldn't be. It's
+not good legislation because a bunch of
+people who don't understand AI wrote it.
+Similar to a lot of the other weird EU
+things that I have seen that are a
+disaster. Legislation creates a new
+obligation for deployers to perform a
+fundamental rights impact assessment
+before using a high-risk AI system to
+take specific context into better
+account. None of those terms are even
+defined. It's a mess.
+Thankfully, they took that out in the
+original draft. But ah god, no. This is
+every time I read it, it reads weird.
+Not good legislation. It either doesn't
+do anything or does too much depending
+on how you determine the definitions of
+the weird words that they used.
+The response I got from the author when
+I called out that point that this
+legislation wasn't good is, well, seems
+like Sam's against all legislation now.
+Weird. Let's have some fun with it.
+Let's search what are the main
+criticisms
+and concerns around the EU AI act. I
+love that the some of the critique is
+that it didn't do enough to address the
+water usage of AI. That's that's still
+my favorite meme. AI is using all the
+water because water can be used and then
+go away forever. It doesn't go into the
+air and come back. Definitely how water
+works. I'm not saying the energy usage
+of AI isn't bad. There's massive energy
+usage and these are things we should
+improve. Yeah, not this case. I see
+people defending the USBC thing from the
+EU and I'm gonna go mad. It's
+such a bad idea and the slope is so
+slippery. Anyways, the common cited
+concerns are the economic impact on AI
+companies based out of the EU because
+they're going to have stricter
+regulations and most of them will
+probably just come to the US. More
+importantly, it's again that
+uncertainty. A lot of the terms that
+they are using just aren't defined yet.
+And because of that, there's a lot of
+political interpretation about how these
+things will be enforced. And a change in
+political parties could allow this piece
+of regulation to be used differently and
+used against different companies in
+different ways. That is bad. That is
+quite bad. And the reason this
+legislation is bad is because by being
+vague, it either does nothing or it can
+be weaponized. And neither of those are
+really solving much of anything.
+Ideally, as we find more about where the
+risk of different AI things are, we can
+write specific pointed legislation that
+solve and correct and make more
+transparent the specific harms and
+concerns that we see. That would be
+good, but that's not what this is. This
+is a weird fear-mongering piece that
+doesn't do much of anything, and I can
+see why OpenAI would not be in support
+of it. But I can also see why they would
+be in support of it because it will make
+all of their competitors in the EU
+struggle a lot more to maintain their
+businesses. So yeah, let's keep
+scrolling. Oh, that's the end. I thought
+that there were huge things. I thought
+there was so much crazy
+We just went through all of the things
+and none of it was that crazy. Huh. Were
+we lied to? Gee, crazy how all of these
+people who get really loud about OpenAI
+being evil don't really seem to have
+anything to stand on. And I'm not
+sitting here saying OpenAI has never
+done anything wrong. I'm not saying
+they're some super ethical company
+perfectly aligned with our interests.
+I'm just saying that for whatever reason
+when I see this level of like attack on
+the company, every single time when I
+dig into the details, it comes out like
+this. So going forward, don't look at a
+list with a lot of points and assume
+that means the thing they're talking
+about is obviously bad. The number of
+points does not matter if all of the
+points are bad. And I know plenty of
+people who have lots of frustrations
+with Open AI that are on my side on this
+one because the effectively the entirety
+of the Open AI files says nothing at
+ all.
+Sorry for wasting this much of your time
+to defend a company that will never give
+us any money or really much of anything,
+but I just don't like when this type of
+misinformation is being spread. The fact
+that they've written 10,000 words about
+all this and through that pile we found
+nothing says everything I think I need
+to say here. Let me know what you guys
+think.

@@ -1,0 +1,1614 @@
+Welcome to the first episode of the
+Blake Anderson podcast. My primary
+objective is to have interesting
+conversations with interesting people.
+The first episode is with Zach Edgari.
+Zach is my 18-year-old co-founder and
+CEO of Calai, an app that does over $30
+million a year in revenue. This
+conversation is all over from AI apps to
+brain chips to simulation theory. I hope
+you enjoy. Thank you for joining me on
+my first ever podcast as a host. It's uh
+it's great to have you. Thanks for
+having me on. We can get right into it,
+Zach. Um what are AI apps?
+AI apps could be any kind of software, a
+website, a mobile app that integrates AI
+technology into the main feature set in
+some kind of way. How would you describe
+this to the average person that is
+pretty unfamiliar with AI or artificial
+intelligence and also pretty unfamiliar
+with software as a whole? What what's
+new about AI apps versus the apps that
+they were using on their phone 5 years
+ago? It's a good question. Software, I'm
+sure most people by now would know what
+that means. You interact with software
+every day in your phone, turning on the
+light switch, everything uses software.
+Now, what AI allows people to do that it
+didn't allow previous technology is
+almost a human-like touch to many
+different scenarios. For example, in the
+past in software, there's this term
+called an if statement. And that was
+probably the closest thing that anyone
+could just code up and it mimics
+decision-m. It's a binary thing. You
+could go in one of two directions. If
+this, then that. If the color I detect
+is red, then turn on the light. If it's
+not red, then turn off the light. Versus
+now with AI, you can
+tell the AI to turn on and off the light
+based on the time of day, the mood it's
+feeling, for example, factors that can't
+be easily measured. So essentially
+variables that are not as easy to
+quantify into uh you know some sort of
+binary set and then maybe build branches
+off of that you can take AI which can
+understand context being language images
+whatever it may be and produce a
+humanlike analysis to it. Definitely.
+So what have you done with AI um for
+people that are listening that are
+unfamiliar with you? How did you get
+into it and how did you identify
+opportunity?
+I started coding when I was 7 years old.
+I was obsessed with building video
+games. Built those for a few years. Put
+my first app on the app store when I was
+12. No AI involved. Back then it was
+very difficult. You would have to make a
+custom model if you wanted to put out
+any technology that used AI. Fast
+forward a few years and I built an
+unblocked gaming website. Grew to 5
+million users. Sold that. Still no AI,
+but it taught me a lot about
+distribution. Fast forward, got into the
+app game. Built a few couple a few small
+projects and then teamed up with yours
+truly on Cal AI, an app where you can
+simply take a picture of your food and
+artificial intelligence will tell the
+user the calories and the macros. Um,
+you know, this is obviously a special
+podcast uh to do for the first episode
+being that you and I have been partners
+for over a year. Um, when we first
+started working together, you were 16
+years old. You had had some experience
+in software, but it's not like you were
+a professional by any means. And I think
+that's a testament to how much
+opportunity there is in the AI app
+space, but also how much opportunity
+there is in the economy as a whole right
+now. In that when things move more
+quickly, when you have these massive
+advancements in technology,
+the only differentiating factor or one
+of the primary ones at the very least is
+how much you can stay at the forefront.
+how how much you can stay up to speed on
+the new technologies and their new
+applications. And so for AI here, it's
+like there had been application studios
+or building mobile and uh web
+applications for years, even decades
+prior. And yet people like yourself and
+myself can come into the industry with
+relatively no expertise um in the more
+traditional sense, but we can rise to
+the top pretty quickly. um by applying
+the new technology uh and and and
+becoming relative experts in in the new
+field. I had ideas for all kinds of
+things in the past that simply weren't
+possible to build. But now since all
+these APIs are publicly available,
+anyone for very cheap cost, just a few
+cents for thousands of AI calls can do
+anything. I mean when we started Cali
+there was a YCbacked company that two or
+three years before raised millions of
+dollars but they went nowhere and in the
+matter of probably the first month after
+launch we generated more revenue in a
+month than they probably did that year.
+So I want to get back to AI apps in just
+a moment but I think this thread is
+super interesting. You can be a YCbacked
+company. You can raise millions of
+dollars. You can say that you have the
+best in-class engineering and then get
+out competed by a bootstrap team a few
+years later because of the underlying
+changes in uh the publicly available
+technology right here being the
+advancement of LLMs. You don't need to
+build super sophisticated in-house
+models
+if you just expect that the models in a
+few years that everyone has access to
+are going to get the job done. Yeah.
+Now, following this, what do you think
+are some opportunities right now? Some
+maybe problems that aren't fully solved
+yet, but are going to become easier and
+easier to solve over the course of the
+next few years?
+I think that you can look at almost any
+industry, any product right now that
+doesn't use AI and find ways that AI
+would be useful. For example, a
+calendar. It's a simple calendar. We've
+used these for hundreds, thousands of
+years. And recently, there are now
+companies like Motion who help you
+organize your calendar scheduled around
+your work week. Same with notetaking.
+Everyone's been note-taking pen and
+paper, maybe voice recordings for years.
+And now with AI, you have voice
+note-taking apps where you simply record
+a voice and then the AI will transcribe
+it. I think those are two really
+interesting examples because they're
+both uh products where AI has been
+applied to democratize essentially a
+personal assistant, right? Right? It's
+like two of the main functions of
+personal assistance are manage calendars
+and manage documents or notes. Um, and
+these are two instances in which okay,
+not everyone can afford a personal
+assistant, but this is pretty much
+commoditized intelligence. It's very
+easy to reduce this down into tasks that
+LLMs can complete on their own. So,
+that's a really interesting thread. Then
+there's essentially what we've done,
+which is take a consumer action that
+they already engage in and
+make it more efficient, right? Through
+using LLM, we can allow people to just
+take a picture instead of having to
+manually scan the barcode or uh type out
+the information. Are there any of these
+other sort of meta improvements that you
+think people should focus on when
+they're thinking about how the future of
+AI technology is going to progress? The
+framework that I like to look at is
+anything that's monotonous can be and
+will be replaced. And right now in
+software, it's super easy to do that
+going forward. It will also be in the
+real world with hardware.
+What What are some hardware applications
+that you're excited for?
+It's a great question. There's
+definitely a ton. I'm very excited for
+the future of glasses. I think that
+there will be like the Meta Ray bands
+just came out. Have been playing around
+with them the last week instead of
+AirPods. Just experimenting seeing if if
+I see the vision for it and I do. I
+mean, right now it's just audio, but
+when they actually will overlay
+graphics, I think that's going to be
+awesome. Where does the opportunity
+within AI glasses lie?
+I think that this is something you say
+all the time, a local LLM where you
+could just ask it questions.
+Sure, totally agree. I would add to
+that. I think there's a lot of
+opportunity for AI hardware um in the
+form of a local LLM that you can ask
+questions. Maybe it's a watch. You know,
+a lot of people are uh building on the
+pendant thesis. Maybe it's like a
+computing puck. I think glasses are so
+interesting
+because it seems pretty obvious to me
+that they are going going to be the next
+primary form factor um after the phone
+whereas some of these other things it's
+like the Apple Watch for example like
+that isn't a phone replacement. Glasses
+could be a phone replacement if done
+right. So, when I think about that, um,
+the vast majority of people won't be
+able to compete with Meta, with Google,
+with with Snapchat, even I don't know if
+they're going to be a real player,
+Apple. Um,
+but I think there's going to be an
+insane new software wave. Definitely,
+because they're all like they're not
+going to try to do everything in house,
+you know? They're going to have app
+stores and we're going to have this
+insane like as those floodgates start to
+open, man. It's going to be like the
+wild west all over again. Honestly, I
+think that like the the original Apple
+App Store, that was kind of the wild
+west, but it was a little bit
+rudimentary. You know, it was like
+people were still figuring out uh the
+use cases. It took a number of years.
+the AI wave was like a mini wild west.
+But now when we have glasses, we're
+going to understand a lot of the the the
+the consumer software use cases, but
+there will be no major incumbents. Few
+guys will port over, but for the most
+part, completely unexplored territory.
+Yeah, exactly. I mean, just like you
+said it with the app store, that was
+wild west. And I think it almost became
+saturated where most ideas were built.
+There were very few totally original
+innovative ideas that people actually
+enjoyed using maybe come 2022
+completely new maybe a few so uh not
+even many social apps but during which
+period I think since the app store came
+out and then 2022 I think by 2022 it was
+like a plateau of how many new novel
+apps came out 100%. You look at like the
+the majority of the most popular apps in
+the app store, they're like all built
+before 2016. Yeah. And now we have this
+new it like
+it went somewhat parabolic, you know.
+It's like if we have a graph of the
+number of new apps that are being
+released that that uh gain significant
+traction, it's like initially was a ton
+and then it drops and then in 2022 2023
+Yeah. with AI big spike. I mean, because
+every idea, almost every idea, I think
+every single player idea could just be
+reinvented or innovated on. Absolutely.
+And what's super cool to me and exciting
+to see is
+there there were a lot of thesis when
+when the single player app wave came out
+that like social would quickly follow
+suit. I think that's pretty clearly not
+been the case up to this point. But I
+think that as we evolve the the AI UX
+patterns, there will be more opportunity
+to figure out like, oh, this is how we
+integrate AI into social and oh, this is
+how we design um, you know, completely
+novel messaging experiences, whatever it
+may be. And especially when you have
+when you have the glasses, when that
+unlocks, it's like everything is fair
+game.
+Yeah, I've seen some companies
+experimenting with fake social profiles
+that are Sims or Yeah. And I'm just
+thinking, is that Do you think that's
+something people would actually want? Is
+for example an AI version of George
+Washington responding on people's
+comments? I
+as in that being a new social platform
+paradigm as a whole. Maybe immersed
+within Instagram right now. Yeah,
+I don't I have a hard time.
+I mean, so many of the comments that we
+see already are bots. Yeah. What is it?
+It's got to be nearly 50% of
+interactions on the internet are
+probably bot oriented. Dead internet
+theory. Yeah. Um
+I feel as though it has to take a it has
+to be a new platform for that to be
+integrated effectively.
+And maybe that's true. However, I do
+think that
+we're the generation that has grown up
+on these technologies. And when we die,
+it seems weird to me that we're going to
+have all of these social media accounts,
+Instagram accounts of dead people that
+had millions of followers, whatever it
+was, and they just stopped posting for
+hundreds of years. What's going to
+happen? I mean, what if an AI could
+perfectly replicate their personality
+and continue? Well, it's a
+great argument to be made that
+people talk about like the simulation,
+right? Simulation theory. Are we in one?
+Who knows? Um, but in terms of in our
+base reality, what are we going to
+simulate first? Reality or the
+experience of reality in social media? I
+think that social media is significantly
+easier to simulate a fake reality in
+than than our base reality. And so
+whether or not I would assume that it
+has to be a new player like I think that
+the current social platforms want to
+keep their identities tied to the real
+world with added bot engagement in order
+to in to the extent to which it
+increases retention. They see that if
+they have bots liking your stories every
+once in a while and you think that
+they're real, then you're going to keep
+coming back. But then you still need to
+be grounded to the fact that you see
+your friends on the platform. Y,
+but you know, there certainly could be
+players that built where it's like
+everyone's in on it. Everyone
+understands it's an AI platform and
+you're it's it's almost like you're
+playing a video game, but it feels like
+social media that when I think about the
+future and where we're trending towards
+and always have been, I feel like we're
+always working on building a utopia
+around us. And I think that with brain
+chips and the direction we're heading,
+the virtual world is increasingly
+becoming it's it is the escape. I mean,
+people escape on hours of content. They
+just scroll TikTok mindlessly. The
+matrix. It is literally the matrix. When
+we get to the point of brain chips and
+we could just simulate an entire utopia
+around us. And then one step further,
+what if we can just artificially induce
+the brain chemicals that just make us in
+pure bliss and we're just floating in a
+pod in pure bliss. This is why I'm
+bearish on virtual reality. Personally,
+I'm very bullish on augmented reality,
+very bullish on brain chips. Virtual
+reality, I just don't get it. I'm like,
+wait, so you're saying that I get to
+kind of see and experience
+um a simulated reality, but I don't get
+any of the stimulus, like any of the
+real stimulus. I can maybe see, maybe
+eventually smell, and I can hear, but I
+can't feel. Um,
+and I think that augmented reality will
+enable us to kind of transform the
+physical world that we exist in. And to
+your point, brain chips will enable us
+to enter into a completely new spiritual
+dimension. Um, which is, you know, it's
+sort of like the Black Mirrores, like
+are we currently um experiencing that?
+What do you think about
+AI in the next few years? How do you
+think it will actually work out with job
+displacement and the gap between the
+builders and people that have all their
+jobs replaced? Is the gap of rich and
+poor going to widen?
+Yeah. So I with these things I feel that
+the possibility set expands add
+infinitum right infinitely to the point
+where it's so hard to predict uh 20
+years out. Yeah. because there are so
+many premises that are that in order to
+make those con conclusions, we're just
+like not we don't have any ability to
+accurately predict it. Now, from like a
+theoretical sort of like philosophical
+perspective, where I stand is um yeah,
+power laws will continue to scale. The
+vast majority of people will become
+increasingly um displaced by AI. Their
+skills will become irrelevant.
+I think that this is kind of in line
+with the average individual is a pretty
+low performer to begin with. Totally.
+Um, and if you're able to be completely
+replaced by AI, at least based on where
+it's heading, you probably weren't
+creating that you were kind of
+plugandplay to begin with. Totally. And
+to add on to that, um,
+I think that this is a good thing
+though. I think that it will force
+society.
+It'll force us to ask questions like
+what we
+how we should spend such excess human
+capital because we'll just have so much
+more human time on our hands. It would
+be a shame if that's like everyone just
+becomes like a factory worker sort of
+robot where we're like actually the cost
+to feed these people is less than you
+know and we're like all right [ __ ] to
+the factories you're less expensive than
+robots at this point. I I don't you know
+that would be a shame. I think that my
+techno optimist sort of conclusion is
+that people get to spend more time
+engaging in the beauties of the world,
+engaging in art, spending time with
+friends and family, time outside um and
+in terms of creating meaning with their
+life. They dedicate themselves to the um
+pursuit of excellence and they treat
+their life like a job, right? They they
+they they take their health very
+seriously. They take the time that they
+spend with loved ones seriously. They
+they create um they vibe code, right?
+Like AI tools are going to enable every
+human to become an increasingly high
+lever creator. And even if they're not
+creating all that much economic value,
+you know, may maybe they're able to
+create more beauty and happiness in the
+world. Yeah, I've thought a lot about
+the idea of universal basic income that
+some people have been suggesting could
+be the direction we head toward. And I
+used to always think, it sounds
+ridiculous we would ever pay people to
+do absolutely nothing. But now I'm
+thinking, I mean, people who get paid
+minimum wage, how much value are they
+actually adding? Maybe it's basically
+the same thing. It's not like people
+that are getting paid minimum wage are
+doing much more than what the people on
+UBIS would get when robots are replacing
+their job. Yeah. the I think that UBI
+becomes like pretty obviously necessary
+in my eyes when the average individual
+is not able like
+when when their the highest leverage
+extent of their work is just completely
+commoditized and worthless. Um the
+concern that I have with it is that it
+can enable people to default into an
+insane state of consumption and sloth.
+Yeah. And ideally, that's a problem that
+we can solve and we can figure out how
+to kind of reinvigorate
+um their souls in the sense of like
+still desiring to experience life. And
+you know, to some extent like we already
+see this people that after work they get
+home and they just lock in on Instagram
+reels for the next few hours. It's
+crazy. It's people's it's their actual
+default mode. They'll be on a line for
+like 2 minutes. They instantly pull out
+their phone, scroll until they get to
+the front of the line. And in a world
+where we have such incredible excess,
+such incredible abundance, um
+it's very easy to default to
+consumption. And I think that I don't
+know if this is like a, you know, as
+entrepreneurs, we often view efficiency
+and we're like, what's the efficient
+state? What's the optimal state? Okay,
+now how much opportunity generally
+economic opportunity is there in solving
+this? The question of how much people
+consume versus create, I don't know how
+you capture value on that. I don't know
+how you build a business around it, but
+anybody who can help
+push more people in the direction of
+creation rather than consumption, I
+think will be doing the world a major
+service as we enter into this post AI
+era. I think a lot of this consumption
+behavior stems from schooling. I don't
+think we're taught to actually live
+life. We're not taught how to best
+experience the wonders of the earth. You
+kind of have to seek that on your own.
+And the internet has definitely opened
+many people's eyes to the possibilities.
+But I think
+there should be a big or if we get to
+this point where people need to learn
+how to be more creative and pursue other
+means than just purely a job then I
+think the entire system of the K through
+12 grades should be changed or formed.
+Yeah. Well, there are many threads and
+many factors that you have to balance
+when you design education systems. It's
+like to what degree do you prioritize
+creating Albert Einstein's versus
+creating um you know who's like a you
+know quintessential purist entrepreneur
+like Rockefeller versus creating uh
+people who can work in the factories,
+people who can work in the office.
+But I I certainly would agree that the
+internet, social media, for all of its
+faults and all of the hate that it gets,
+it certainly does a good job enabling
+people to follow the path that that they
+feel most drawn to. Um, and I think you
+and I's generation is kind of the first
+to grow up um, consuming relatively high
+quality content around entrepreneurship
+and technology and philosophy and
+psychology where we're not taught
+very in-depth in school, but we could
+find that on social media by virtue of
+the algorithms recognizing our interests
+and and enabling our progression.
+in those domains. Yeah, totally. I think
+AI will just totally change the
+education system. There's a school using
+it right now. Alpha School. Yeah, Alpha
+School, and their results are pretty
+crazy. It's so sick. They have like I
+don't know if it's the record, but their
+average SAT ACT scores are like crazy
+high. There's certainly like a component
+of selection bias there where it's like
+smart kids going in the first place. But
+no doubt that AI is just more efficient
+learning. I mean, for any relatively
+high intelligence
+highly intelligent individual in K
+through 12, what like what percent of
+your time were you just sitting there
+daydreaming completely disengage in the
+course material like 80 plus%. Yeah, I
+mean it it really is like no joke, no
+exaggeration and
+the question is is that a bad thing
+because boredom I've heard is very good
+for you especially for creativity
+you know I think so. I think that
+intentional boredom is,
+for example, I don't find that I'm all
+that creative. If I'm sitting in a
+subway that's rocking and super loud
+and, you know, people are breathing on
+you and it's smelly, I don't find that
+to be a creativityinducing environment,
+one step lower or or maybe one step less
+bad. Sitting in a classroom where the
+teacher is constantly vying for your
+attention, getting mad at you for
+daydreaming, and kids are kind of making
+noise.
+I don't find that that is all that
+productive for my creativity. It's not
+terrible. It's not zero, but it's
+definitely not one on a scale of 0 to
+one. Um, going on a walk in nature,
+meditating,
+uh, playing a light sport, um, you know,
+socializing with intelligent friends. I
+think that those are more creativity
+inducing tasks or or activities, I
+should say. Yeah, that may be the case.
+I do think I don't know exactly what it
+did, but the extent that I was bored in
+my very early years of elementary
+school, I believe they did have a big
+impact on me. What did you daydream
+about?
+Various things. But as a kid, I was
+always the kind of person who I had all
+these different kinds of pens in my desk
+and I learned how to make pen shooters
+where I would use the different springs
+and parts of a pen to like create
+something that I could launch. That as
+well. Yeah. And so I was just always
+tinkering with random household and
+classroom materials. And
+I mean it's hard to know exactly the
+thoughts, but probably on that front. I
+played um a ton of Minecraft and
+Runescape. Yeah, a lot of Minecraft and
+Fortnite thoughts. I would in both of
+these games I would have factions,
+guilds, uh like towns,
+which were all essentially small
+businesses. Yeah. I would daydream about
+my businesses. We had employees. We had
+times that people would have to get on.
+We had shops that we set up. We were
+running gambling rings. Like, you name
+it. And I would always every day just
+daydream about the moment that I either
+got home or finished sports, whatever,
+and got to hop on that computer and get
+to work. I [ __ ] loved that. It was,
+man. And I think it's um to have those
+experiences as a kid, to have those
+things that just like energize you and
+fuel you up. I think that everybody has
+them as a kid. Yeah. And I think that so
+many people lose it as they get older.
+Yeah. And it turns to it's no longer
+playing sports, but it's uh you know,
+it's watching sports on TV, which you
+know, we we've spoken about recently.
+It's no longer um you know, building
+these little businesses in video games,
+but 9 to5. It's their nine. But, you
+know, even if they're not getting
+excited about that, maybe they're
+getting excited about like going home
+and watching [ __ ] Wolf of Wall Street
+because that's how they get their little
+like fake dopamine fix. Um,
+and I think this comes back to what we
+were saying about creation versus
+consumption. It's like
+I wonder to what degree it's solvable,
+you know, to what degree
+I think by nature
+you need more consumers than producers.
+Otherwise, I mean, if you produce
+something and no one uses it, do you
+consider yourself a producer? Well,
+okay, let's play with this. Kind of
+coming back to AI apps. Um,
+we see the new vibe coding trend. Yeah.
+It's essentially how we've done the
+majority of our coding since AI has come
+out, right? We're both like somewhat
+technical, but we're primarily like
+we're good enough to be able to leverage
+AI, especially in the early days. Like,
+we were able to do it without cursor. we
+were we were able to do it copy and
+pasting from chat GBT writing some code
+splitting it between the two
+as we increasingly abstract that away um
+people can create not just for the
+masses to be consumed but for their own
+consumption. So for example, you can
+create your own sort of Zach CRM that
+has uh the specific sort of task list
+list structure that you want. Um that
+has the sort of goal setting reminders
+that you want pretty easily. And you can
+interface with this application and you
+can tell it to change um how often it
+reminds you and all these different
+things that previously were difficult or
+had to be very static within
+applications. Now you could create that
+for yourself.
+So if we're moving towards this world,
+I actually think that we're moving
+towards a world in which more and more
+people can create. And it doesn't have
+to be that creation is
+is centered or isolated to the few with
+capital and the few with connections and
+the skills, but that everybody can
+become a creator.
+That's true. I think a lot of it I think
+motivations would need to shift. A lot
+of people I mean even now it's
+definitely becoming more popular to vibe
+code just because it's easier. I think a
+lot of it is the friction point and you
+have to be more motivated than the
+amount of effort it's going to take and
+so the effort will consistently continue
+to decrease
+but the effort is always low of just
+consuming. How do we motivate people to
+want to consume? And is that even
+something we should do? Like if someone
+just wants to live their life on TikTok,
+is that objectively a bad thing?
+Uh you mean how do we motivate people to
+want to create? Yeah. Um
+I think that goes to what you said about
+excess human capital and how to best
+spend it which is
+you know to some extent
+like
+I view
+I view going on a walk in nature it's
+creativity inducing and increases my
+capacity for creation but I view that as
+more of an act of creation than I do an
+act of consumption. What it really is is
+it's an act of experience, right? I'm
+experiencing this this moment in nature,
+but it's one of one, you know, and so
+like it feels like I'm kind of like
+creating this experience in my life
+rather than consuming this experience in
+my life. Although it has elements of
+both. It's definitely interesting. I
+think so. Sorry, real quick. We're going
+to finish this analogy.
+So with regards to the excess human
+capital, it's like
+we've both read man's search for
+meaning, right? He posits that there are
+few ways to create meaning in your life.
+There's creation, there's experience,
+um, and there's living with virtue
+through suffering, whatever.
+I think people often take the experience
+and they relate that more to
+consumption. I don't view it as such. I
+think that there's a distinct
+difference. And like I had said, I think
+that the the act of experience is more
+akin to the act of creation. And in this
+world where we have this excess human
+capital, I think that people can use it
+to create things for themsel, but also
+to to experience beauty. Um, not in a
+mind-numbing consumption sense, but in a
+sort of personalized world sense. the
+same way that going on a walk um is is
+beautiful experience versus scrolling on
+Tik Tok is mind-numbing consumption. I
+think that we'll have more opportunity
+um to to cultivate those sort of
+beautiful experiences in people's lives
+if they so choose. Yes. I think the
+problem is if they so choose because
+just like it will be easier and easier
+to do that have the more beautiful
+experiences because
+you won't need the responsibilities of 9
+to5s potentially
+at the same time Tik Tok or whatever the
+Tik Tok is at the time will be so far
+advanced I think we will get to the
+point where you could just inject
+chemicals in your brain that give you
+this like bliss that drugs do without
+actually the harmful effects and at that
+point do you get addicted? You just
+never want to be off it. Then you're not
+living. I think it would be horrible if
+humans got to that point, but I feel
+like capitalism like someone could
+capitalize on that. I think philosophers
+throughout history have kind of answered
+this question for us, which is that the
+optimal life is not one of um of pure
+hedonism and pure pleasure. Yeah. in
+that we are built and we're hardwired to
+to overcome challenges and that we we we
+create meaning through that. Um you know
+similar to in biology there's the
+concept of the there is no biological
+free lunch. You don't get to feel
+amazing or experience some amazing um uh
+release of chemicals uh
+neurotransmitters whatever it may be
+without paying the price later. Is that
+true to some extent? Yes. So the classic
+example here being do you want your
+dopamine from cocaine or do you want it
+from an ice bath?
+Got it. When I I think there is a
+win-win scenario. What about like having
+a kid? So sort of positive some
+scenarios. Um like certainly but the
+point there being with a kid is like
+that's a lot of work. Sure. Yeah. Okay.
+there you you rarely get pleasure
+without any amount of work or sacrifice
+for me for example I'll say what about
+working out I love working out working
+out requires significant energy
+expenditure
+there you don't get the upside without
+having to pay either in the maybe it's
+the um for cocaine you do the you do it
+right now you get the dopamine and it
+lowers your baseline dopamine in the
+future For working out, it increases
+your baseline in the future, but you pay
+with physical energy expenditure. For
+children, you pay with physical energy
+expenditure, you pay with resources, you
+pay with uh the sort of emotional
+attachment that you create. Okay. What
+if you stop before actually having the
+kid? Okay. So, you have sex without
+having a child. you know there
+this gets uh somewhat philosophical
+um but many would say you pay in you're
+decreasing your ability to soul bond and
+pair bond in the future when you have
+sex with a lot of women without really
+developing that um deeper relationship
+that what you're doing is you're kind of
+just numbing your brain and that maybe
+it's fine but that that might impact the
+depth of the relationships that you're
+able to experience. in the future.
+And so that's on like the relationship
+front, but then also like you still have
+to it still requires energy. It still
+requires effort to be able to court a
+girl, you know? That's true. So
+coming back to your point of the why
+don't we just inject chem Well, I not
+that your point was why don't we do it,
+but that we could theoretically in the
+future the black mirrores like let me
+just turn up the bliss mode. Um,
+was that an episode mode on a device?
+Yeah, there was a recent episode where
+you can kind of control the different
+experiences. That's actually super
+interesting because I was talking to
+Will Ahmed from Whoop and he was telling
+me how Whoop, what it does well is it
+helps you measure what's going on in
+your body so that you can improve it.
+Whereas
+other forms of technology could actually
+just solve the problem instead of be a
+measurement tool. So there are devices
+that can cure dep not cure depression
+but like temporarily fix depression by
+hooking up to your brain. So here's
+another example where people that are
+generally less motivated more type B
+people my understanding is that they
+have higher baseline levels of serotonin
+which is like that's awesome right? They
+feel more pleasurable on a
+minute-to-minute basis. And then the
+cost is that they generally have less
+drive. I think my little brother is kind
+of like this. I love Teddy. He's an
+amazing kid. Coolest guy to hang out
+with. Super smart. He doesn't feel that
+like go go go. Um he's a pretty chill
+guy. Like he likes simple things. The
+trade-off is that if he continues like
+that, I don't think that he's going to
+be as successful as me. But that's okay,
+right? that he he has a perfectly happy
+life and is going to create a ton of
+meaning and have a great time. And so I
+feel like with any of these sort of
+futuristic devices of like, oh, I'm just
+gonna change this thing, you always pay
+in some sense. Yeah, maybe you're right.
+And I think that that's what life is.
+It's like there are always tradeoffs.
+And I don't think necessarily that
+there's any calculating your way into
+what the optimal balance is. You know,
+it's not like, oh, well, it's actually
+23 serotonin today and 7 dopamine, but
+following your gut and following your
+soul, right? We're we're complex
+organisms and we've built up these sort
+of um, you know, our genes are encoding
+into us the action that we as
+individuals are supposed to follow, our
+life paths, our destinies, right? I
+don't think there I agree with you. I
+don't think there's a clear answer. I
+don't think we will ever have it
+answered until we die. Um, and
+therefore
+I think that also acts as a problem
+because different people be because it
+leaves it up to the person to figure out
+what is the most important thing to
+focus on and different people that have
+different belief systems will try to
+push those on others and that I think
+that's what leads to most conflict in
+this world. But also, I think it will
+lead to people pushing maybe different
+technologies that we should or should
+not be pushing on others. Okay, I'm
+pulling out a Oh, man. I left it in my I
+left it in my hotel room. I was about to
+pull out a book that I'm currently
+reading, Ego and Archetype. Um, it
+speaks about union psychology. Uh, and
+it's super interesting because you say
+the issue is that it leaves up to the
+individual to determine um how to live
+their life and try to figure out what's
+best for them.
+This is the classic um nichza
+pronunciation that God is dead, right?
+We live in a post uh
+post
+monotheistic religious culture where we
+do not all have this unifying
+Judeo-Christian Islamic God that we all
+follow. And sure, those religions all
+have differences, but they have the
+general same core set of beliefs.
+We don't have that anymore. And so
+previously uh we all figured out how to
+orient our lives based on looking to
+religious texts and and and and what
+we're what we're taught by the church uh
+that manifests itself not just through
+the the Bible, the Quran, the Torah, the
+the the words themselves, but through
+the collective unconscious and the
+collective conscious as well.
+And that that's a major problem now
+because we have these like sort of
+secular godlike structures where it's
+increasingly easy to identify your
+entire sense of self from maybe your
+political ideology be it right-wing left
+leftwing. Um
+and
+there there are two interesting points
+here on a technological front. one which
+is your algorithm can kind of become
+somewhat of your god in that it teaches
+you uh the different um sort of virtues
+and and things that you should strive
+for in life and people have very
+different algorithms as we know. So
+people worship these sort of like
+somewhat individualized somewhat sort of
+um attractor basins where like you get
+fed into similar pipelines
+and then two artificial intelligence
+um and this is the concept of AI
+alignment right it's like how do we
+ensure that AI is funneling people in
+the correct direction towards the
+aspirations that we deem valuable and
+virtuous in western culture
+Some people are starting to believe in
+this idea of a church of AI or AI god
+and it's it's an interesting thing I've
+increasingly started to hear. What are
+your thoughts on this idea?
+It is um it's fascinating.
+when I was a student in Walter Isacson's
+class, he told us that Elon and Sam in
+the early days of OpenAI
+um so we're referring to Sam Alman, the
+CEO of OpenAI and one of the founders
+and Elon Musk who was originally one of
+the co-founders of OpenAI uh but then
+was forced out
+or I think he actually left by his own
+accord. I think he left. Yeah. Uh
+following a dispute.
+Now, Sam and Elon often went back and
+forth uh with regards to whether or not
+there should be one centralized
+uh unifying AI that kind of ruled them
+all, or if it should be collective.
+Um Sam
+generally believed more so in one
+almighty AI kind of like the church of
+AI as you're referring to and Elon in a
+almost decentralized
+um sort of conglomeration of different
+uh specialized AIs. Is this in reference
+to different companies AI models or
+different models that do different
+things?
+I don't want to put words in Isacson's
+mouth. Um
+but my based on how I remember it, it
+was like a theoretical optimal
+structure, but that's kind of both
+additionally how they orient themselves
+as individuals. And this was around the
+time that Open AI started to transition
+its efforts to close source. Yeah. Um,
+now in line with the AI god, I think
+that there's a passage in Isacson's book
+where Elon is speaking to either Larry
+Page or Sergey Brin, founders of Google,
+and Elon's like, "Dude, we need to
+prioritize the human race above all
+else." And they go, "Well, why?
+Artificial intelligence is going to be
+the more intelligent life form. It's
+only natural in the course of the
+history of the universe that the more
+intelligent life forms prevail. And so I
+don't understand why we need to
+prioritize the preservation of the human
+race. We should prioritize the
+acceleration of the AI race at all
+costs.
+It's not word for word. That was how I
+interpreted it. People should do their
+own research, but it's hard to say. I
+generally am a believer in humans. I
+want I love humanity. I want to see
+humans to continue to succeed. Ideally,
+we can foster healthy relationships with
+AI as well. I think getting to the point
+of treating them like gods at this point
+in time is
+probably not something that we should
+universally adopt,
+but
+who am I to say?
+Um these are very interesting points. I
+have noticed that we've started to talk
+very very philosophically when we
+started with just the conversation of
+software and I think something maybe
+interesting is Maslo's hierarchy of
+needs. I don't think I I was always I
+always thought very deeply about things
+but maybe not this deep and to this
+extent until very recently because I
+think I was always on this like
+treadmill or I I was on the journey. I
+was I was still searching for how to
+make it to the top and there's so much
+left to go. But at this point I do feel
+like now I am worried about these
+existential thoughts and ju just I think
+something to the viewers that they might
+appreciate is you do not have to think
+about this stuff to build a successful
+AI app. It's true. I don't think that
+you need to have a fully developed nor
+worldview as a whole. nor do I think
+that you need to debate these sort of
+existential topics.
+That said, I think that developing a
+general holistic understanding of the
+universe is valuable beyond just its
+utility. Though I do think that there is
+real utility. I think that if you can
+think clearly from a
+high level, understand the fabric of the
+cosmos,
+um
+I think both from a a sense of physics,
+a sense of psychology, a sense of
+philosophy, um it's going to increase
+your ability to
+put the more micro things into
+perspective. If you can see the tides of
+the ocean, you're going to be more
+easily
+if you understand the general tides of
+the ocean, you'll be able to more
+effectively
+orient your sales so that you can reach
+the correct destination.
+Um, totally. And I think in addition to
+Maslo's hierarchy of needs, like you're
+probably thinking like, wow, you know, I
+start to have this material success and
+then I start to question the
+existential. Well, you know, there's
+also like I think it's Kirkagard's
+stages of development where um I think
+it's very natural as you get older uh to
+question these things more and more and
+you're probably speed running some of it
+as well because you being 18 years old
+running a company making $35 million a
+year, you are um you you just kind of
+like speedran the game that most people
+play. as you get to that kind of
+uh further further stages of uh
+maturation.
+Well, that's interesting. I always think
+about kind of futurep proofing things
+and building things that one, it's easy
+for consumers, but then secondly, I
+think I think there is good UX to
+anything that we still talk about today
+that was built thousands of years ago,
+including ideas, had some sort of good
+UX to it. like Maslo's hierarchy of
+needs being user experience. User
+experience. That's like the most common
+consumer app term. And
+and this is kind of random, but Maslo's
+hierarchy of needs. If it was named like
+Jared's hierarchy of needs, would it be
+used today? I don't know. I think Maslo
+since it's not a name that's used today,
+maybe something where it's people aren't
+giving too much credit to this one guy.
+I think of it as just like
+it's certainly something to be said
+about sticking power there. That's
+funny. Just a thought. Um, how much time
+we got left? We got a few minutes. Do
+you know if we're going to have extra
+time or no? Um, probably like an extra
+15 minutes. Oh, sick.
+when you think about the future of your
+life, um you know, we talk a lot about
+macro decisions, right? Like what are
+the correct macro decisions, I think one
+example is like going into the right
+career path. Um this applies to
+everybody. Uh if you go to school and
+study gender studies for [ __ ] four
+years and then you go do a PhD in
+another four years, it's probably the
+wrong macro decision.
+Um, and like no, I won't accept like the
+What about the exceptions? No exceptions
+here.
+How do you think about making the
+correct macro decisions in your life?
+Like what are the frameworks that you
+use?
+It's a good question.
+I used to think that the best way to
+make macro decisions was first define a
+purpose and then orient everything
+around trying to achieve that purpose.
+But after doing a lot of deep thinking
+over the last few months, I have came to
+the thought that I don't think there is
+any clear not just purpose. purpose is
+fluid, but I think that there's no clear
+optimal thing, optimal goal to chase.
+Well, I think that that is what you just
+said. It's purpose is fluid. Exactly.
+It's like there's no it changes over
+time. Totally. And therefore, I think
+that so I used to think, okay, let me
+find this one thing and orient
+everything. But now how I think about
+things is what do I want to have done by
+the time I'm maybe 80 and on a deathbed.
+And when I think about the different
+things, it's build a product that
+billions of people use. And there's a
+reason behind everything. The reason
+behind this isn't just oh like it's it's
+not all sure I want to make money, but
+that's not this isn't about money.
+Making money is a separate goal. This is
+more about I love seeing people use
+something I built. I also would like to
+know I had a net positive effect on
+society as a whole. And then there are
+other ones like I want to create a song
+that hits the Spotify top charts. That's
+more of a thing that I think could be
+fun because I love listening to music. I
+listen to it a decent percentage of the
+day. I always have it on. So would love
+to have that done. And then there's a
+bunch of other things like giving a
+keynote speech like Steve Jobs that's
+more rooted to childhood how I was
+always really inspired by that. So I
+want to recreate it. Having a
+documentary created that's probably more
+ego. But all of these things I want to
+do. I think I've thought recently. Okay,
+which ones what makes the most sense to
+order it and then moving in that
+direction. So, right now I'm very
+focused on the entrepreneurial path of
+building businesses, getting to the
+billion users and giving that keynote
+and then maybe after an acquisition I
+would spend a year focused on music and
+then after that focus on the next and
+the next.
+I feel like
+I think a lot of people optimize across
+like individual dimensions. Um you know
+a lot of people are like my objective is
+just [ __ ] work or my objective is
+athletics or my objective is family.
+Um I'm sure this isn't groundbreaking
+news to many people but I don't think
+that that's the right approach. I think
+that like you said to clearly define
+your purpose and then orient everything
+like backtrack how do I achieve this?
+I think that humans are inherently like
+way too complex and fluid to optimize
+like that. And I've certainly done that
+as well. I've been like, "Okay, this is
+what I'm gonna do and then this and then
+this." Rather,
+I like the concept of like
+build your fundamental values. What do
+you stand for? Define them clearly. Is
+it strength? Is it uh family? Is it
+nature? Define the the multiple. It
+could be three, it could be five, it
+could be eight that you really care
+about. Maybe not eight, that might be a
+few too many, but to find the things
+that you really, really care about. Um,
+and then follow your gut. You don't have
+to say like this is the end state for
+all of them. I think it's good to have
+goals like you stated. Um,
+but also follow your creativities or I
+should say follow your curiosities.
+Yeah, follow what interests you at any
+given moment. Have some sort of
+structure, but do the things that are
+most exciting. And I think that the
+world continues to move in this
+direction where
+you know success not just financial but
+holistically becomes less about really
+specializing and diving into
+one field.
+More about how do you become the sort of
+person that is able to be a high
+performer across the board. Follow the
+things that put you into flow state.
+And I've noticed that when I follow that
+sort of framework. I think we've both
+experienced this. When we follow this
+framework,
+life is better, you feel better, you
+make more progress across across every
+domain. I totally agree. And I think to
+dumb down everything you just said. It's
+like follow interestingness while
+staying away and being wary of shiny
+object syndrome. Absolutely. Yeah. Very
+true. Follow your deep curiosities.
+ignore everything else. Yeah. And that's
+like following your gut. I actually
+Yeah, that is how I do want to live my
+life. And I think it's very hard to do
+before you have a lot of success because
+not all forms of curiosities are easily
+monetizable.
+Yeah, dude. I would even say like before
+you have any success, once I feel like
+you have any amount of success,
+everything becomes much more clear. The
+main optimization is like whatever it
+takes, get that first [ __ ] win. Like,
+get it, finish it. Yeah. Um, and then
+and then you're able to to to kind of
+understand what works and what doesn't
+because then you get the real positive
+feedback. Up until that point before
+your first success, everything is
+negative feedback. Everything's like
+didn't work, didn't work, didn't work,
+didn't work, and then one thing works
+and you kind of see behind the curtains
+a little bit and then you figure out
+like, okay, these are the general things
+that do work. This is what I have a
+propensity for. Now you have connections
+with other people that have figured out
+how to make [ __ ] work. Whereas before
+everything's like a black box. All you
+see is like entrepreneurs online. You
+have no idea who's lying, who's not.
+Yeah. Yeah. Once you do have a little
+bit of success and you start integrating
+yourself into the space, it is super
+interesting because first of all, 90% of
+what people put out is just completely
+inaccurate. And also representations of
+their lifestyles.
+So many things, so many too many
+misconceptions.
+And so I think podcasts like this one
+will actually be very, very good
+actually going deep on what a real
+business model is. And it's not just
+extremely high level.
+We've gone really deep on the business
+model today.
+This has not been high level at all.
+This has all been in the trenches.
+No. Well, yeah. I mean to people
+listening
+um who knows actually like [ __ ] it.
+Maybe this will just be the podcast. Um
+Zach and I have a lot of content online.
+You can like find all the all the in the
+weed [ __ ] I don't know if there's all
+that. Like dude, we started off going to
+the AI apps. I'm like, "Holy [ __ ] I've
+heard you say this 20 times. I've said
+this 20 times." And then we both just
+kind of seem to simultaneously agree
+like, "Fuck that. Let's go high. Let's
+talk about AR. It's all about simulation
+theory.
+That's funny. To your point though, um I
+think that honestly in terms of the like
+getting the insider knowledge, the key
+takeaway is like I do think podcasts as
+a whole are good. Um if this one doesn't
+end up being in the trenches, go listen
+to like Brett Malinowski or My First
+Million, whatever. That's Sorry to cut
+you off, but I actually think that's why
+I get way more value. I think most
+people get way more value out of
+mid-tier successful entrepreneurs on
+podcasts than very cuz like billionaires
+they're like talking about there's
+nothing to learn from them bro there's
+nothing but people that are just
+starting to have success they're the
+ones that are like actually in the
+trenches and all they know all they
+think about is their company they're not
+diverging into like what's the next
+stage of my life dude I think you and I
+have also probably both experienced it
+like the further that you move from the
+trenches the like the less you're able
+to easily recall and relate and and
+provide value to people that are in it.
+You know, it's like billionaires who had
+built their first successful business 25
+years ago, they just like they don't
+know what it's like nowadays to be
+trying to to try to get your first win.
+They have no idea. Yeah. I was always I
+I've thought about this and I'm very
+curious your take and then I could give
+mine. But if you put someone like all of
+the billionaires Elon Musk, Jeff Bezos,
+Mark Zuckerberg
+and their goal was to build an AI
+consumer app that uses GPT or something.
+Who do you think all of them would come
+out successful? Zuck would [ __ ] kill
+it. Zuck number one top. Easy. I would
+agree with that. Um,
+you know, it's hard to say. On one
+front, you could be like, they just
+don't understand the times, blah blah
+blah blah blah. On the other front, you
+can be like, these guys are such killer
+operators that if you told them that
+this was their sole focus, I have a hard
+time believing that they couldn't get it
+done. Like sure they might not
+understand the virality as much but to
+get to that level the degree to which
+you have to be able to learn systems
+I would say to get to that level
+continue playing there and continue to
+push it right these guys aren't just
+looking into it. Yeah that's the side I
+lean toward as well that they would be
+able to Yeah. I think it'd be very easy
+to be like nah man we got something that
+they don't. I mean, I think like I think
+their intuition isn't there. Like they
+won't have the intuition for a viral Tik
+Tok, but they they're not going to come
+up. Yeah, they're not going to create
+the viral Tik Tok, but they're like
+they'll just study the space. They'll
+figure out, they'll replicate, they'll
+make something work, make a deal,
+whatever it is. But I think it is um
+the playbooks now are just so different.
+You know, I was talking to um our
+friends who founded Moonshot and they
+were saying they were like or or we were
+all saying we were like, you know, it's
+funny because nowadays
+in the past you look at all these
+previously success or or the the biggest
+founders of the past generation, the
+Jensen Hongs, the Elon Musk, the Mark
+Zuckerbergs, their time horizons on most
+their projects were pretty long. Even
+the like the examples that we use of
+like you can do stepping stone, look at
+Sam Alman, look at Elon Musk, build
+something that makes money and then use
+that to parlay into bigger plays. Um
+this playbook was not nearly as
+accessible for them. Yeah. The
+difficulty to build a successful venture
+it like you couldn't the technology
+didn't exist to spin it up in three
+months as an individual um you know 30
+years ago, right? was possible but
+extremely difficult. You didn't have
+distribution solved. You didn't have
+engineering like all all these software
+service providers. You didn't have
+Figma, you know. It's like um
+so
+I I saw Gary Tan had a tweet the other
+day. CEO of Y Combinator, L Y Cominator.
+I don't actually hate them. Uh I just
+like making fun. Gary Tan had a tweet.
+He was like you simply cannot apply
+frameworks of the past. Um
+what have traditionally worked for
+decades in an era where everything is
+being turned upside down. The technology
+is unlike that which has ever been
+encountered. The rate of progress is
+just like it's there there aren't
+comparables. There there isn't
+precedent. It's a new it's a new day and
+age that we play in.
+Yeah.
+We got five minutes, by the way.
+Um, okay. I want to see if there's
+something fun to wrap this up with.
+Okay, let's let's let's get um let's get
+tangible. We can do this. Will be some
+good clips, too.
+Okay, we started off low, specific. We
+ended up going really high, bouncing in
+between. Um, I want to end this off with
+really pra practical
+I want to end this off with really
+practical actionable advice for people
+that are listening.
+What do you think the greatest sources
+of opportunity are in the mobile app
+industry?
+Um, and adjacent. This could be building
+apps. This could be content agencies.
+This could be design agencies.
+engineering agencies where you
+prioritize building out development
+pipelines unlike any other and you can
+build single player apps for $5,000 and
+pretty high quality, right? Um, if you
+were to get started today and your goal
+was to make $100,000 in cash as quickly
+as possible starting with 5,000, how
+would you do it?
+I would go the app strategy 100% no
+doubt. I would look on the app store. I
+would look through all of the top
+charts, health and fitness category, the
+entertainment category, lifestyle, find
+apps that are ranking the highest or
+find new apps that are up and coming
+ones that ideally don't use AI or ones
+that are just built poorly. They clearly
+have virality to them. It's clearly a
+use case people want, but it's executed
+on very poorly. I'd come in, I would
+figure out a hook, a viral hook, which
+it maybe would use AI, maybe not. And so
+I would create I would innovate on that
+idea. It's already validated. I would
+create a hook within it. So maybe this
+is a new feature, for example, that will
+be used in all of the promotional
+material on Tik Tok. This could be, for
+example, if I'm making some kind of
+learning app, an IQ test could be a
+hook. And then plugging that into a
+bunch of videos that maybe I would start
+creating them myself initially. And then
+after validating the idea some more,
+getting more feedback, I would use that
+capital to push out to influencers in
+the niche that I'm building. Good
+answer. This is our playbook. You know,
+we're experts at this. I would add a new
+one here. If you were to ask me this
+question,
+I would say there's tons of opportunity
+there. But what I would do if I had to
+do it as quickly as possible. Um, my
+previous answer for this, I think, was
+content agency. Um, do UGC, influencer
+marketing, whatever. It's starting to
+become saturated. There actually a lot
+on the market. even though there's still
+a lot of demand, it's becoming
+saturated. Um, I think that would
+actually be the fastest right now
+regardless given our personal brand. But
+assuming that we don't have the personal
+brand, what I would do is I would spin
+up a development agency. I would get a
+few really cracked devs. I would give
+them equity. What we would do is we
+would develop a number of different
+templates. We we would have onboarding
+templates. We'd be really good at payw
+wall strategy and we would be able to
+design the viral AI features as quickly
+as possible. We would then go partner
+with 10, even 20 influencers that have
+solid distribution. We would give them
+each 60% of the product, maybe less, but
+enough to properly incentivize them to
+feel like it's their thing. But we would
+retain general control of the company.
+We give them 60% of the profits. We take
+40. We spin up these apps. We make them
+good, but we don't have to make them
+perfect. We're doing 20. I think that
+pretty reasonably you could get 20
+different influencers all with a million
+plus followers across platforms within a
+month. And you could spin up these 20
+apps if you have the proper templates
+within maybe four months less if you
+have yourself and a team of a couple of
+other engineers. I think this seems like
+pretty much a zerorisk strategy. The big
+thing that you have to do is you have to
+social engineer your way into the
+sufficient uh credibility to get these
+influencers to partner with you if you
+haven't already had success. Right? This
+is for someone with $5,000 and no
+credibility. That's the only hard part.
+You solve that, it's game over. I
+completely agree and that's what I was
+going to bring up. I think the
+reputation without a personal brand,
+that's the biggest challenge. Zack,
+thank you very much for joining. Thanks
+for having me on. To everybody that
+listened, I hope you guys enjoyed. We
+were obviously all over the place. But I
+don't view this as like a this needs to
+be a super dialed in like maybe we'll
+see. Maybe we'll go like really deep
+into business breakdown, super
+structured if that's what you guys want.
+But what I love is having conversations
+like the one I just had with Zach where
+we explore some of the technical weeds,
+um, some of the operational specifics of
+how to build a successful business. um
+us obviously talking about AI apps.
+Maybe that's what I'll do with future
+guests. Maybe we'll we'll go deeper into
+the philosophy. Whatever you guys liked
+hearing about, just like leave a
+comment. Uh if this is on YouTube,
+Instagram, whatever. Um so, yep. Thanks
+for joining, brother. Thanks for having
+me.

@@ -1,10 +1,13 @@
 {
   "videoId": "4IV9luOb-Xs",
   "title": "SaaS + AI: It’s Time to Move Much Faster with SaaStr CEO and Founder Jason Lemkin",
-  "files": [],
-  "added_at": "2025-06-08T12:42:14.361484Z",
-  "author": "SaaStr",
-  "author_url": "",
+  "files": [
+    "subtitle.txt",
+    "subtitle.srt"
+  ],
+  "added_at": "2025-06-24T07:50:45.330981+03:00",
+  "author": "SaaStr AI",
+  "author_url": "https://www.youtube.com/channel/UCwOILzAcxK5CM2M7oRBuWSg",
   "url": "https://www.youtube.com/watch?v=4IV9luOb-Xs",
-  "thumbnail": "https://i.ytimg.com/vi/4IV9luOb-Xs/hqdefault.jpg"
+  "thumbnail": "https://i.ytimg.com/vi/4IV9luOb-Xs/default.jpg"
 }

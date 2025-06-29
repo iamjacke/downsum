@@ -33,6 +33,7 @@ type Subtitle struct {
 	UpdatedAt time.Time      `json:"updatedAt" db:"updated_at"`
 	Summary   string         `json:"summary,omitempty"`
 	Files     []SubtitleFile `json:"files" db:"files"`
+	Status    string         `json:"status,omitempty" db:"status"`
 }
 
 // TableName specifies the table name for the Subtitle model
@@ -105,6 +106,15 @@ type SubtitleMetadata struct {
 	CreatedAt time.Time       `json:"createdAt" db:"created_at"`
 	Files     []SubtitleFile  `json:"files" db:"files"`
 	Status    *SubtitleStatus `json:"status,omitempty"`
+}
+
+// SubtitleMetadataRaw хранит и распарсенные метаданные, и исходный json
+// Используется для сохранения/отладки/аудита
+// json.RawMessage позволяет хранить "сырые" данные
+
+type SubtitleMetadataRaw struct {
+	Metadata *SubtitleMetadata `json:"metadata"`
+	RawJSON  []byte            `json:"raw_json"`
 }
 
 // Status represents the status of a subtitle

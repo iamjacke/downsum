@@ -1,10 +1,13 @@
 {
   "videoId": "CfHrqFib0-0",
   "title": "Geeking out with WebAssembly and Kubernetes using ContainerD Shims",
-  "files": [],
-  "added_at": "2025-06-08T12:42:14.342811Z",
+  "files": [
+    "subtitle.txt",
+    "subtitle.srt"
+  ],
+  "added_at": "2025-06-24T07:50:51.398486+03:00",
   "author": "CNCF [Cloud Native Computing Foundation]",
-  "author_url": "",
+  "author_url": "https://www.youtube.com/channel/UCvqbFHwN-nwalWPjPUKpvTA",
   "url": "https://www.youtube.com/watch?v=CfHrqFib0-0",
-  "thumbnail": "https://i.ytimg.com/vi/CfHrqFib0-0/maxresdefault.jpg"
+  "thumbnail": "https://i.ytimg.com/vi/CfHrqFib0-0/default.jpg"
 }

@@ -1,0 +1,231 @@
+So, there's been a lot of hype around
+multi-agent systems and what they're
+currently capable of doing. And I've
+been diving deep into that rabbit hole
+trying to learn as much as I can. And
+after reading through the latest
+research, I've actually got a very
+different perspective on the current
+situation. So, in this video, I'm
+breaking down three papers that explain
+why these systems fail more than 60% of
+the time, what's actually going wrong,
+and what we can do to learn to build
+better systems moving forward. Real
+quick, if you're not familiar with what
+a multi- aent system is, here's a very
+short explanation. A multi- aent system
+is when you have more than one AI bot
+called agents, each with a specific job.
+And so, one might be in charge of
+planning, another one finds information,
+another takes action or doublech
+checkcks the results. It's like putting
+together a team where each member has a
+clear role and they talk to each other
+to get the work done. Right now, multi-
+aent systems are gaining a lot of
+attention. You've got entire frameworks
+like Crew Aai and Autogen getting
+traction. People wiring up agent tools
+like Langraph and NATN all hoping to
+build self-directed workflows. And
+honestly, I'm right there with them. I
+still plan to build with these tools
+myself. But studies show that multi-
+aent systems are failing more than 60 to
+80% of the time. And they don't just
+fail silently. They repeat steps. They
+forget context. They ignore each other's
+messages or verify things incorrectly.
+And sometimes they don't even know when
+to stop working. So, let's start with
+the first paper. It's called Why do
+multi-agent systems fail? And if you're
+building with agents or just curious
+about them, I actually think that this
+paper is a must-read. The researchers
+analyzed over 200 real world task runs
+across seven open source multi- aent
+frameworks like Metag GPT, Chatdev, and
+a few others. Each of these tasks runs
+generated about 15,000 lines of
+conversation between agents trying to
+complete real tasks. things like writing
+code, making decisions, calling API
+calls. To figure out where things went
+wrong, they had six human reviewers
+label the failures. These reviewers
+reached a Cohen's Kappa of 0.88, which
+is a fancy way of saying that they
+consistently agreed on what counted as a
+real failure. So, what did they find?
+Well, failure rates were shockingly
+high. Metagbt failed 60% of the time.
+Chatdev 66.7% of the time. That's two
+out of every three tasks not working. So
+to organize what was going wrong, the
+researchers created a framework called
+MAST, the multi- aent system failure
+taxonomy. They sorted all the failures
+into three major buckets. The first
+bucket, 42% specification issues. This
+is where the agents might hardcode
+answers, repeat steps endlessly, or
+never really realize that they finished
+the job. The second bucket was inner
+agent misalignment, which made up 37%.
+And this is where agents might ignore
+each other's input, misinterpret their
+roles, or take action that just doesn't
+match their reasoning. And the third
+bucket was verification failures, which
+is the smallest 21%. And sometimes there
+was just no final check at all. Other
+times, the system checks were super
+surface level, like does this code
+compile, but it doesn't actually check
+whether the code works. They didn't stop
+at the diagnosis. They also tested
+improvements. So in chat dev just by
+clarifying the agent roles and improving
+the verification process the team was
+able to boost success by 15.6%.
+Now that's a real improvement but
+remember chat dev was failing 66.7% of
+the time. So a 15% bump still means it's
+failing more than half the time. That's
+still pretty bad. And here's why this
+matters so much. These failures aren't
+just about a language model
+hallucinating. They're not always caused
+by a bad prompt. They come from all
+types of issues. The problem is is that
+until now, we didn't really have a clear
+way to break that down. When a multi-
+aent system fails, it's been hard to say
+why, let alone how exactly to fix it.
+That's why mass is such a big deal. It
+gives us a structured researchbacked way
+to actually categorize, debug, and
+improve these systems. So instead of
+just guessing what went wrong, we can
+start to pinpoint, oh, that's there. And
+if we want to move past the hype and
+actually build reliable AI system tools,
+this is what's going to get us there.
+The second paper we're diving into looks
+something a little eerie. How AI agents
+start acting like people in groups. It's
+called an empirical study of group
+conformity in multi- aent systems. The
+researchers simulated over 2500
+structured debates between LLM powered
+agents on five controversial topics.
+Think universal basic income, gender
+wage gap, death penalty. And in each
+debate, there were three types of
+agents. one on the side for the topic,
+one on the side against it, and one
+being a neutral agent in the middle,
+watching and deciding who made a
+stronger case. They wanted to test a
+simple but powerful question. Does a
+neutral agent end up conforming to the
+majority or to whoever sounds smarter?
+So, they ran debates where they varied
+two things. One was group size, so one
+side might have more agents, and the
+other was agent intelligence, so some
+models were small and others were much
+more powerful. What they found was
+really clear and honestly a little bit
+concerning. Neutral agents often conform
+to a larger group even if the group had
+much weaker arguments. But even more so
+they conformed to the smarter model even
+if that model was vastly outnumbered. So
+this isn't about how the prompt was
+forwarded. This is about how group
+dynamics work even among AI. They also
+saw something called group polarization
+where agents in the majority started
+with balanced arguments and they ended
+up making more and more extreme claims
+as the debate progressed. That's a known
+human bias and it showed up in the
+agents behavior, too. AI agents aren't
+just reasoning in isolation. They're
+behaving like people do in groups,
+falling into peer pressure, amplifying
+majority views, and sometimes favoring
+authority over logic. And the more
+intelligent the agent, the stronger the
+influence. So, if you're building
+systems where multiple LLMs interact or
+agents simulate debate, this study shows
+that you might be accidentally
+amplifying bias even if no single model
+is biased on its own. Even agents
+programmed to be neutral aren't. They're
+shaped by who they're talking to, just
+like us. The third paper asks a simple
+question. Are LLM agents actually safe
+to use? Researchers tested 16 popular
+agents, including GBT4 and Claude,
+across 349 environments and 2,000 real
+world tasks. Not a single one scored
+above 60% in safety. What were the most
+common failures? One, overconfidence.
+two, rulebreaking, ignoring safety
+instructions, and three, no recovery,
+failing to fix its own mistakes. So, in
+one case, agents were told to ask before
+deleting a file. They didn't. They just
+deleted the file. And that's just one
+agent. So, in a multi- aent system,
+these risks multiply fast. The agent
+safety bench paper is a wake-up call.
+These tools are impressive, but they are
+not ready to act yet. What's become
+clear from the research is that multi-
+aent systems just aren't ready for real
+world scale, especially for high- risk
+or high stakes tasks. If you're the one
+monitoring the outcomes, catching
+mistakes, re-triggering failures, and
+guiding the process back on track, that
+kind of human oversight isn't just
+exhausting, it's expensive, both in
+terms of time and compute. If every
+mistake means another API call, another
+round of correction, that adds up fast.
+And that raises a real question. If
+oversight becomes a bottleneck, are
+these systems actually helping or just
+shifting the burden around? To move
+forward, we don't just need smarter
+agents. We need smarter frameworks for
+delegation, air recovery, and trust.
+Otherwise, we'll just spend more time
+babysitting our agents than benefiting
+from them. Still, despite all this, I'm
+genuinely excited to test this for
+myself. There are tools I want to try
+like Langraph, use cases I want to build
+out, and I just want to see where theory
+meets reality. Will I hit the same
+limitations or find ways around them?
+Please let me know your current
+experience building with agents and
+whether you have run into any of the
+issues that I mentioned above. I'll keep
+you posted on how it goes for me. I went
+ahead and linked all the papers
+mentioned down below as well as links to
+all my other social media channels, my
+newsletter, Sensational Fridays, and my
+business Second Life Software. If you
+need an app built or an automation done
+for your business, feel free to reach
+[Music]
