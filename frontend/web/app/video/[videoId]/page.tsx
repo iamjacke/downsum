@@ -1,0 +1,119 @@
+import React from "react";
+import { truncateWithEllipsis } from "../../../utils";
+import { VideoTabs } from "./VideoTabs";
+import { VideoSRT } from "./VideoSRT";
+import { VideoSummary } from "./VideoSummary";
+
+type SubtitleData = {
+  videoId: string;
+  url?: string;
+  title?: string;
+  author?: string;
+  authorUrl?: string;
+  thumbnail?: string;
+  status?: {
+    state: string;
+    progress: number;
+  };
+  summary?: string;
+};
+
+const API_HOST = process.env.API_HOST || "http://localhost:8080";
+
+async function getVideo(videoId: string): Promise<SubtitleData | null> {
+  try {
+    const url = `${API_HOST}/api/v1/view/${videoId}`;
+    console.log('[getVideo] fetch', url);
+    const res = await fetch(url, { next: { revalidate: 60 } });
+    console.log('[getVideo] status', res.status);
+    if (!res.ok) {
+      console.log('[getVideo] not ok', res.status, await res.text());
+      return null;
+    }
+    const data = await res.json();
+    console.log('[getVideo] data', data);
+    return data;
+  } catch (e) {
+    console.log('[getVideo] error', e);
+    return null;
+  }
+}
+
+async function getTextFile(videoId: string, ext: "txt" | "srt"): Promise<string | null> {
+  try {
+    const url = `${API_HOST}/api/v1/view/${videoId}/${ext}`;
+    const res = await fetch(url, { next: { revalidate: 60 } });
+    if (!res.ok) return null;
+    return await res.text();
+  } catch {
+    return null;
+  }
+}
+
+function getYoutubeEmbedUrl(videoId: string) {
+  return `https://www.youtube.com/embed/${videoId}?enablejsapi=1`;
+}
+
+export default async function Page({ params }: { params: { videoId: string } } | { params: Promise<{ videoId: string }> }) {
+  const { videoId } = await params;
+  const video = await getVideo(videoId);
+  if (!video) return (
+    <div style={{ padding: 32 }}>
+      <div style={{ marginBottom: 16 }}>Видео не найдено</div>
+      <a href="/" style={{ color: '#2563eb', textDecoration: 'underline', fontSize: 15 }}>← На главную</a>
+    </div>
+  );
+  const maxTitle = truncateWithEllipsis(video.title || '', 300);
+
+  // Получаем TXT, SRT, Summary
+  const [txt, srt, summary] = await Promise.all([
+    getTextFile(video.videoId, 'txt'),
+    getTextFile(video.videoId, 'srt'),
+    (async () => video.summary || null)()
+  ]);
+
+  return (
+    <main style={{ maxWidth: 1600, margin: "0 auto", padding: 0, position: 'relative' }}>
+      <a href="/" style={{ color: '#2563eb', textDecoration: 'underline', fontSize: 15, display: 'inline-block', margin: 24 }}>← На главную</a>
+      {/* Fixed video */}
+      <div style={{ position: 'fixed', top: 24, left: '50%', transform: 'translateX(-50%)', zIndex: 10, width: 480, background: '#f8fafc', borderRadius: 16, boxShadow: '0 4px 32px #0002', padding: 8 }}>
+        <iframe
+          src={getYoutubeEmbedUrl(video.videoId)}
+          width={480}
+          height={270}
+          style={{ border: 0, borderRadius: 12, width: '100%', maxWidth: 480, display: 'block' }}
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowFullScreen
+          title="YouTube video player"
+          id="yt-iframe"
+        />
+      </div>
+      {/* Контент с отступом сверху под видео */}
+      <div style={{ display: 'flex', gap: 32, marginTop: 340, alignItems: 'flex-start', padding: 32 }}>
+        {/* Левая колонка: TXT */}
+        <div style={{ flex: '0 0 420px', maxWidth: 420, minWidth: 320, background: '#fff', borderRadius: 16, boxShadow: '0 2px 16px #0001', padding: 24, fontFamily: 'JetBrains Mono, Fira Mono, Menlo, monospace', fontSize: 15, color: '#1e293b', border: '1px solid #e5e7eb', height: 'calc(100vh - 380px)', overflow: 'auto', position: 'sticky', top: 340 }}>
+          <h2 style={{ fontSize: 18, fontWeight: 700, marginBottom: 12 }}>TXT</h2>
+          {txt ? <pre style={{ whiteSpace: 'pre-wrap', wordBreak: 'break-word', margin: 0 }}>{txt}</pre> : <span style={{ color: '#aaa' }}>Нет TXT</span>}
+        </div>
+        {/* Вертикальный разделитель */}
+        <div style={{ width: 2, background: '#e5e7eb', borderRadius: 1, alignSelf: 'stretch' }} />
+        {/* Правая колонка: SRT + Summary */}
+        <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 32 }}>
+          {/* SRT */}
+          <div style={{ background: '#fff', borderRadius: 16, boxShadow: '0 2px 16px #0001', padding: 24, border: '1px solid #e5e7eb', maxHeight: '60vh', overflowY: 'auto' }}>
+            <h2 style={{ fontSize: 18, fontWeight: 700, marginBottom: 12 }}>SRT</h2>
+            {/* SRT компонент будет вставлен здесь (VideoSRT) */}
+            <VideoSRT videoId={video.videoId} srt={srt} />
+          </div>
+          {/* Summary (если есть) */}
+          {summary && (
+            <div style={{ background: '#fff', borderRadius: 16, boxShadow: '0 2px 16px #0001', padding: 24, border: '1px solid #e5e7eb' }}>
+              <h2 style={{ fontSize: 18, fontWeight: 700, marginBottom: 12 }}>Summary</h2>
+              <VideoSummary summary={summary} />
+            </div>
+          )}
+        </div>
+      </div>
+    </main>
+  );
+}

@@ -27,9 +27,9 @@ export function extractYouTubeVideoId(url: string): string | null {
 }
 
 export async function fetchWithTimeout(
-  url,
-  options = {},
-  timeout = FETCH_TIMEOUT_MS
+  url: string,
+  options: RequestInit = {},
+  timeout: number = FETCH_TIMEOUT_MS
 ) {
   const controller = new AbortController();
   const id = setTimeout(() => controller.abort(), timeout);
