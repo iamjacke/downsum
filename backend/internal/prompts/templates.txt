@@ -1,0 +1,128 @@
+Academic Session
+Capture key points from academic sessions
+AI Notes
+Capture key points from recordings
+Analysis (General)
+Provide a comprehensive content analysis
+Analysis (Interview)
+Evaluate interviews for various purposes
+Analysis (VC Pitch)
+Evaluate startup pitches to VCs
+Author Interaction
+Capture key points from author interactions
+Board Meeting
+Capture key points from board meetings
+Brainstorming Session
+Capture insights from idea generation meetings
+Change Management Plan
+Develop a change management plan for transitions
+Chapter Summary
+Summarize key details from chapters
+Client Needs Assessment
+Evaluate client requirements and pain points
+Client Onboarding Session
+Capture key points from onboarding sessions
+Client Presentation
+Capture formal presentation of findings
+Couples Therapy Note
+Capture dynamics in couples therapy sessions
+Customer Discovery Call
+Extract insights from discovery interviews
+Customer Feedback
+Extract insights from customer interviews
+Customer Support Interaction
+Capture key points from support interactions
+Discharge Summary
+Consolidate treatment outcomes at discharge
+Educational Content
+Summarize key educational concepts
+EMDR Note
+Document EMDR sessions and client responses
+Event
+Capture key details about an event
+Executive Briefing
+Capture key points from executive briefings
+Family Therapy Note
+Capture family dynamics in therapy sessions
+Financial Planning Meeting
+Capture key points from financial planning meetings
+Follow-up Email
+Generate a professional follow-up email
+Group Note
+Organize shared experiences in group sessions
+Healthcare Consultation
+Capture key points from medical consultations
+Healthcare Documentation
+Create medical documentation and notes
+Intake Assessment
+Capture essential patient history and concerns
+Lecture Notes
+Comprehensive study notes from lectures
+Legal Proceedings
+Examine formal testimony in legal contexts
+Marketing (Blog Post)
+Create engaging blog posts for marketing
+Marketing (Webinar Worksheet)
+Develop a worksheet for marketing webinars
+Meeting Action Items
+Identify and list all action items
+Meeting Minutes
+Generate concise meeting minutes
+Miller Heiman Blue Sheet
+Analyze sales opportunities using Miller Heiman
+Negotiation Meeting
+Capture key points from negotiation meetings
+Paraphrase
+Rewrite content in different words
+Presentation Summary
+Summarize key points from a class presentation or lecture
+Product Demo
+Capture product features presentation
+Progress Note
+Track a patient's progress and updates
+Project Meeting
+Capture project details and team updates
+Project Planning
+Capture key points from project planning
+Project Status Report
+Generate a concise yet comprehensive project status report from meeting discussions
+Public Meeting
+Capture key points from public meetings
+Research Paper Outline
+Develop a structured outline for a research paper
+Sales Interaction
+Extract insights from sales calls
+Scientific Session
+Capture key points from scientific presentations
+SOAP Notes
+Create structured medical SOAP notes
+Speaker Contributions
+Evaluate insights from each speaker
+Standard Operating Procedure (SOP)
+Create a structured SOP from meetings
+Status Update
+Capture key points from status updates
+Step-by-Step Guide
+Create a detailed instructional guide with clear steps
+Strategy Session
+Capture high-level planning discussions
+Study Guide
+Create a comprehensive study guide for exam preparation
+Summary (Long)
+Provide a detailed content summary
+SWOT Analysis
+Conduct a comprehensive SWOT analysis
+Team Retrospective
+Capture insights from team meetings
+Therapeutic Session
+Capture key points from therapy sessions
+TL;DW
+Summarize key points quickly
+Training Session
+Capture key points from training sessions
+Treatment Plan
+Organize patient care effectively
+Turn this into only visuals
+Generate visualizations from content
+VC Portfolio Company Review
+Summarize updates on portfolio companies
