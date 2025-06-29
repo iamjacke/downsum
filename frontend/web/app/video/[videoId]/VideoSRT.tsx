@@ -22,7 +22,7 @@ function parseSrtTimecodeToSeconds(tc: string) {
   return [toSec(start), toSec(end)];
 }
 
-export function VideoSRT({ videoId, srt }: { videoId: string; srt: string | null }) {
+export function VideoSRT({ srt }: { srt: string | null }) {
   const [currentTime, setCurrentTime] = useState(0);
   const srtRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [activeSrtIdx, setActiveSrtIdx] = useState(-1);

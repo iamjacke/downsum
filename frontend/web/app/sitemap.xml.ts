@@ -1,7 +1,3 @@
-import { NextRequest } from "next/server";
-
-const API_HOST = process.env.API_HOST || "http://localhost:8080";
-
 export async function GET() {
   let urls: string[] = [];
   try {

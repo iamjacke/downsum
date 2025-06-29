@@ -1,8 +1,7 @@
 import React from "react";
-import { truncateWithEllipsis } from "../../../utils";
-import { VideoTabs } from "./VideoTabs";
 import { VideoSRT } from "./VideoSRT";
 import { VideoSummary } from "./VideoSummary";
+import Link from "next/link";
 
 type SubtitleData = {
   videoId: string;
@@ -60,10 +59,9 @@ export default async function Page({ params }: { params: { videoId: string } } |
   if (!video) return (
     <div style={{ padding: 32 }}>
       <div style={{ marginBottom: 16 }}>Видео не найдено</div>
-      <a href="/" style={{ color: '#2563eb', textDecoration: 'underline', fontSize: 15 }}>← На главную</a>
+      <Link href="/" style={{ color: '#2563eb', textDecoration: 'underline', fontSize: 15 }}>← На главную</Link>
     </div>
   );
-  const maxTitle = truncateWithEllipsis(video.title || '', 300);
 
   // Получаем TXT, SRT, Summary
   const [txt, srt, summary] = await Promise.all([
@@ -74,7 +72,7 @@ export default async function Page({ params }: { params: { videoId: string } } |
 
   return (
     <main style={{ maxWidth: 1600, margin: "0 auto", padding: 0, position: 'relative' }}>
-      <a href="/" style={{ color: '#2563eb', textDecoration: 'underline', fontSize: 15, display: 'inline-block', margin: 24 }}>← На главную</a>
+      <Link href="/" style={{ color: '#2563eb', textDecoration: 'underline', fontSize: 15, display: 'inline-block', margin: 24 }}>← На главную</Link>
       {/* Fixed video */}
       <div style={{ position: 'fixed', top: 24, left: '50%', transform: 'translateX(-50%)', zIndex: 10, width: 480, background: '#f8fafc', borderRadius: 16, boxShadow: '0 4px 32px #0002', padding: 8 }}>
         <iframe
@@ -103,7 +101,7 @@ export default async function Page({ params }: { params: { videoId: string } } |
           <div style={{ background: '#fff', borderRadius: 16, boxShadow: '0 2px 16px #0001', padding: 24, border: '1px solid #e5e7eb', maxHeight: '60vh', overflowY: 'auto' }}>
             <h2 style={{ fontSize: 18, fontWeight: 700, marginBottom: 12 }}>SRT</h2>
             {/* SRT компонент будет вставлен здесь (VideoSRT) */}
-            <VideoSRT videoId={video.videoId} srt={srt} />
+            <VideoSRT srt={srt} />
           </div>
           {/* Summary (если есть) */}
           {summary && (
