@@ -1,5 +1,5 @@
-import { cookies } from "next/headers";
-import { parse } from "url";
+import Image from "next/image";
+import Link from "next/link";
 import { truncateWithEllipsis } from "../utils";
 
 // Тип данных для видео (локально)
@@ -33,13 +33,6 @@ async function getVideoList(page: number): Promise<{ videos: SubtitleData[]; tot
   }
 }
 
-function getCurrentPage(searchParams: string | undefined): number {
-  if (!searchParams) return 1;
-  const params = new URLSearchParams(searchParams);
-  const page = parseInt(params.get("page") || "1", 10);
-  return isNaN(page) || page < 1 ? 1 : page;
-}
-
 export default async function HomePage({ searchParams }: { searchParams?: { [key: string]: string } } = {}) {
   // SSR: получаем query из searchParams
   const resolvedParams = await searchParams;
@@ -59,28 +52,28 @@ export default async function HomePage({ searchParams }: { searchParams?: { [key
         {videos.map((video) => (
           <li key={video.videoId} style={{ border: "1px solid #eee", borderRadius: 8, padding: 12, display: 'flex', alignItems: 'center', gap: 14 }}>
             {video.thumbnail && typeof video.thumbnail === 'string' && video.thumbnail.trim() !== '' && (
-              <img src={video.thumbnail} alt="thumbnail" width={48} height={30} style={{ objectFit: 'cover', borderRadius: 4, flexShrink: 0 }} loading="lazy" />
+              <Image src={video.thumbnail} alt="thumbnail" width={48} height={30} style={{ objectFit: 'cover', borderRadius: 4, flexShrink: 0 }} loading="lazy" />
             )}
             <div style={{ flex: 1, minWidth: 0 }}>
-              <a href={`/video/${video.videoId}`} style={{ color: '#2563eb', fontWeight: 500, fontSize: 16, textDecoration: 'underline', display: 'block', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: 340 }}>
+              <Link href={`/video/${video.videoId}`} style={{ color: '#2563eb', fontWeight: 500, fontSize: 16, textDecoration: 'underline', display: 'block', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: 340 }}>
                 {truncateWithEllipsis(video.title || video.videoId, 300)}
-              </a>
+              </Link>
               <div style={{ color: '#888', fontSize: 13, marginTop: 2 }}>ID: {video.videoId}</div>
               {video.author && (
                 <div style={{ color: '#666', fontSize: 13, marginTop: 2 }}>
                   {video.authorUrl ? (
-                    <a href={video.authorUrl} target="_blank" rel="noopener noreferrer" style={{ color: '#2563eb', textDecoration: 'underline' }}>
+                    <Link href={video.authorUrl} target="_blank" rel="noopener noreferrer" style={{ color: '#2563eb', textDecoration: 'underline' }}>
                       {truncateWithEllipsis(video.author, 80)}
-                    </a>
+                    </Link>
                   ) : (
                     truncateWithEllipsis(video.author, 80)
                   )}
                 </div>
               )}
               {video.url && (
-                <a href={video.url} target="_blank" rel="noopener noreferrer" style={{ color: '#aaa', fontSize: 12, textDecoration: 'underline', marginTop: 2, display: 'inline-block' }}>
+                <Link href={video.url} target="_blank" rel="noopener noreferrer" style={{ color: '#aaa', fontSize: 12, textDecoration: 'underline', marginTop: 2, display: 'inline-block' }}>
                   Оригинал
-                </a>
+                </Link>
               )}
             </div>
           </li>
@@ -107,7 +100,7 @@ export default async function HomePage({ searchParams }: { searchParams?: { [key
             const pageNum = i + 1;
             const isActive = pageNum === pageParam;
             return (
-              <a
+              <Link
                 key={pageNum}
                 href={`/?page=${pageNum}`}
                 style={{
@@ -128,7 +121,7 @@ export default async function HomePage({ searchParams }: { searchParams?: { [key
                 }}
               >
                 {pageNum}
-              </a>
+              </Link>
             );
           })}
         </nav>
