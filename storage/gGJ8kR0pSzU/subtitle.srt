@@ -1,0 +1,2903 @@
+1
+00:00:00,320 --> 00:00:02,159
+The World Economic Forum recently
+
+2
+00:00:02,159 --> 00:00:05,279
+announced that 85 million jobs were
+
+3
+00:00:05,279 --> 00:00:08,240
+going to be replaced by AI by the end of
+
+4
+00:00:08,240 --> 00:00:11,120
+this year. This report by Goldman Sachs
+
+5
+00:00:11,120 --> 00:00:14,240
+has said that about 2/3 of occupations
+
+6
+00:00:14,240 --> 00:00:17,600
+could be partially automated by AI. So
+
+7
+00:00:17,600 --> 00:00:19,920
+then the question becomes,
+
+8
+00:00:19,920 --> 00:00:23,439
+if no one has a job, who the hell is
+
+9
+00:00:23,439 --> 00:00:25,439
+left to buy everything? So, this has
+
+10
+00:00:25,439 --> 00:00:27,519
+been the single uh most common question
+
+11
+00:00:27,519 --> 00:00:29,279
+we've gotten on all of my recent videos
+
+12
+00:00:29,279 --> 00:00:32,559
+on AI is if AI automates everything
+
+13
+00:00:32,559 --> 00:00:34,960
+away, who is left to buy everything?
+
+14
+00:00:34,960 --> 00:00:36,800
+Because if jobs go away, right, then
+
+15
+00:00:36,800 --> 00:00:38,399
+income drops, then spending goes away,
+
+16
+00:00:38,399 --> 00:00:39,600
+then demand goes away, then growth
+
+17
+00:00:39,600 --> 00:00:41,840
+stops, and then it's bad. So, that's
+
+18
+00:00:41,840 --> 00:00:43,280
+what we're going to answer in this
+
+19
+00:00:43,280 --> 00:00:45,280
+video. And the first question that we
+
+20
+00:00:45,280 --> 00:00:48,239
+need to answer in order to understand if
+
+21
+00:00:48,239 --> 00:00:51,039
+nobody has a job, who buys everything is
+
+22
+00:00:51,039 --> 00:00:54,320
+this. Are jobs actually going to be
+
+23
+00:00:54,320 --> 00:00:56,000
+replaced?
+
+24
+00:00:56,000 --> 00:00:58,079
+The most important idea to understand
+
+25
+00:00:58,079 --> 00:00:59,760
+when you're analyzing any of the
+
+26
+00:00:59,760 --> 00:01:02,000
+propaganda being thrown at you by all of
+
+27
+00:01:02,000 --> 00:01:04,159
+these different tech CEOs and so forth
+
+28
+00:01:04,159 --> 00:01:07,600
+is this. History rhymes. Fears around
+
+29
+00:01:07,600 --> 00:01:09,439
+automation, what we're hearing right
+
+30
+00:01:09,439 --> 00:01:12,479
+now, are not new. And in fact these
+
+31
+00:01:12,479 --> 00:01:16,720
+exact uh catastrophic you know ideas
+
+32
+00:01:16,720 --> 00:01:18,880
+about society ending and the robots
+
+33
+00:01:18,880 --> 00:01:21,040
+taking over and whatever this has been
+
+34
+00:01:21,040 --> 00:01:23,840
+said many many times throughout history.
+
+35
+00:01:23,840 --> 00:01:25,360
+As one example here's an article from
+
+36
+00:01:25,360 --> 00:01:27,759
+courts. Automating automation anxiety
+
+37
+00:01:27,759 --> 00:01:30,479
+dates back to the late 16th century. The
+
+38
+00:01:30,479 --> 00:01:32,079
+future of work is suddenly everywhere
+
+39
+00:01:32,079 --> 00:01:33,920
+which is an interesting feat for a
+
+40
+00:01:33,920 --> 00:01:36,880
+500year-old discussion. The article goes
+
+41
+00:01:36,880 --> 00:01:39,600
+through and explains in in wonderful
+
+42
+00:01:39,600 --> 00:01:41,119
+detail. We'll link this if you want to
+
+43
+00:01:41,119 --> 00:01:43,840
+go read it. All of these different times
+
+44
+00:01:43,840 --> 00:01:45,920
+throughout history in which people
+
+45
+00:01:45,920 --> 00:01:49,040
+basically said that the robots are going
+
+46
+00:01:49,040 --> 00:01:50,880
+to take our work and there's going to be
+
+47
+00:01:50,880 --> 00:01:53,119
+nothing left. Right? This has happened
+
+48
+00:01:53,119 --> 00:01:55,600
+many many times throughout history.
+
+49
+00:01:55,600 --> 00:01:57,360
+Another thing that is really important
+
+50
+00:01:57,360 --> 00:02:01,439
+to understand is this. 60% of of the
+
+51
+00:02:01,439 --> 00:02:04,159
+jobs that people do today didn't even
+
+52
+00:02:04,159 --> 00:02:08,720
+exist 80 years ago. uh cloud architect,
+
+53
+00:02:08,720 --> 00:02:12,800
+product manager, Uber driver, Airbnb
+
+54
+00:02:12,800 --> 00:02:16,640
+host, creator, you know, YouTuber. This
+
+55
+00:02:16,640 --> 00:02:18,400
+is stuff that didn't a lot of this stuff
+
+56
+00:02:18,400 --> 00:02:20,160
+didn't even exist 20 years ago, let
+
+57
+00:02:20,160 --> 00:02:23,360
+alone 80 years ago. So, this idea that
+
+58
+00:02:23,360 --> 00:02:25,760
+old jobs go away and new jobs are
+
+59
+00:02:25,760 --> 00:02:28,160
+created, is as old as time. This is
+
+60
+00:02:28,160 --> 00:02:30,239
+something that happens with innovation
+
+61
+00:02:30,239 --> 00:02:33,840
+again and again and again. However, the
+
+62
+00:02:33,840 --> 00:02:36,319
+caveat to all this is that when these
+
+63
+00:02:36,319 --> 00:02:38,720
+big changes have come in the past, they
+
+64
+00:02:38,720 --> 00:02:40,720
+did in the short term create a lot of
+
+65
+00:02:40,720 --> 00:02:44,160
+labor disruption. And what I'm seeing
+
+66
+00:02:44,160 --> 00:02:46,879
+right now and from when I look back at
+
+67
+00:02:46,879 --> 00:02:49,599
+history from my point of view, the pace
+
+68
+00:02:49,599 --> 00:02:52,239
+of change right now is unprecedented in
+
+69
+00:02:52,239 --> 00:02:55,120
+the speed at which it's coming. So on
+
+70
+00:02:55,120 --> 00:02:56,640
+from a personal note, I've spent the
+
+71
+00:02:56,640 --> 00:02:59,200
+last 15 years advising startups and
+
+72
+00:02:59,200 --> 00:03:01,200
+lately helping people build high dollar
+
+73
+00:03:01,200 --> 00:03:03,840
+consultancies and the as I look at the
+
+74
+00:03:03,840 --> 00:03:05,440
+pace of change and I look at the speed
+
+75
+00:03:05,440 --> 00:03:07,760
+of automation has got me questioning
+
+76
+00:03:07,760 --> 00:03:10,239
+basic like is this time different? Is my
+
+77
+00:03:10,239 --> 00:03:13,760
+whole thesis around work wrong and you
+
+78
+00:03:13,760 --> 00:03:15,680
+know is this going to break the system?
+
+79
+00:03:15,680 --> 00:03:18,080
+Is this the time that it's different?
+
+80
+00:03:18,080 --> 00:03:19,599
+That's why I made this video. I want to
+
+81
+00:03:19,599 --> 00:03:21,760
+explore what the realistic options are
+
+82
+00:03:21,760 --> 00:03:23,920
+that are going to come as a consequence
+
+83
+00:03:23,920 --> 00:03:29,280
+of this big and um unmistakably
+
+84
+00:03:29,280 --> 00:03:31,840
+serious shift in society. Like AI is
+
+85
+00:03:31,840 --> 00:03:35,040
+going to change society. It's just how.
+
+86
+00:03:35,040 --> 00:03:36,879
+So first of all, let's go through the
+
+87
+00:03:36,879 --> 00:03:38,799
+three different cases that exist out
+
+88
+00:03:38,799 --> 00:03:40,640
+there right now for AI. The bear case,
+
+89
+00:03:40,640 --> 00:03:42,159
+the bull case, and then the
+
+90
+00:03:42,159 --> 00:03:45,120
+decentralized case. the bear case. There
+
+91
+00:03:45,120 --> 00:03:47,280
+is a whole growing contingent of very
+
+92
+00:03:47,280 --> 00:03:49,840
+prominent uh educated successful folks
+
+93
+00:03:49,840 --> 00:03:51,599
+out there who are completely sounding
+
+94
+00:03:51,599 --> 00:03:54,480
+the alarm around AI. For example, the
+
+95
+00:03:54,480 --> 00:03:56,480
+anthropic CEO is recently saying that
+
+96
+00:03:56,480 --> 00:04:00,000
+we're headed for 20% unemployment. Immad
+
+97
+00:04:00,000 --> 00:04:03,200
+who's very prominent uh entrepreneur
+
+98
+00:04:03,200 --> 00:04:05,200
+says that outsource coders are going to
+
+99
+00:04:05,200 --> 00:04:08,080
+be replaced in 2 years. McKenzie has a
+
+100
+00:04:08,080 --> 00:04:10,239
+whole report talking about all the
+
+101
+00:04:10,239 --> 00:04:12,480
+displacement that's going to happen as a
+
+102
+00:04:12,480 --> 00:04:15,120
+result of AI. And it's easy enough to
+
+103
+00:04:15,120 --> 00:04:17,359
+look in places like LA and see services
+
+104
+00:04:17,359 --> 00:04:20,720
+like Whimo and say that certainly people
+
+105
+00:04:20,720 --> 00:04:23,440
+will not be driving Ubers or trucks or
+
+106
+00:04:23,440 --> 00:04:26,880
+things like that in 10 years. Now on the
+
+107
+00:04:26,880 --> 00:04:28,560
+other side of the coin, there's the
+
+108
+00:04:28,560 --> 00:04:30,960
+bullcase. the folks who say that AI is
+
+109
+00:04:30,960 --> 00:04:32,960
+not going to be this big negative thing,
+
+110
+00:04:32,960 --> 00:04:35,040
+but is in fact going to create lots of
+
+111
+00:04:35,040 --> 00:04:38,639
+new jobs and occupations and that every
+
+112
+00:04:38,639 --> 00:04:41,040
+time a new technology comes into
+
+113
+00:04:41,040 --> 00:04:43,120
+existence, every time there's been a
+
+114
+00:04:43,120 --> 00:04:46,479
+leap in automation, more prosperity, not
+
+115
+00:04:46,479 --> 00:04:48,560
+less, has come out on the back of it.
+
+116
+00:04:48,560 --> 00:04:50,639
+So, here's a clip from David Friedberg
+
+117
+00:04:50,639 --> 00:04:52,479
+from the All-In podcast. This guy's a
+
+118
+00:04:52,479 --> 00:04:53,759
+very famous entrepreneur, venture
+
+119
+00:04:53,759 --> 00:04:55,919
+capitalist, talking about how he sees
+
+120
+00:04:55,919 --> 00:04:58,639
+the consequences of AI. Folks are
+
+121
+00:04:58,639 --> 00:05:00,639
+underestimating and underrealizing the
+
+122
+00:05:00,639 --> 00:05:02,560
+benefits at this stage of what's going
+
+123
+00:05:02,560 --> 00:05:04,960
+to come out of the AI revolution and how
+
+124
+00:05:04,960 --> 00:05:06,320
+it's ultimately going to benefit
+
+125
+00:05:06,320 --> 00:05:08,479
+people's availability of products, cost
+
+126
+00:05:08,479 --> 00:05:10,800
+of goods, access to things. So the
+
+127
+00:05:10,800 --> 00:05:12,320
+counterbalancing force Jcal is
+
+128
+00:05:12,320 --> 00:05:14,639
+deflationary which is let's assume that
+
+129
+00:05:14,639 --> 00:05:16,479
+the cost of everything comes down by
+
+130
+00:05:16,479 --> 00:05:19,759
+half. That's a huge relief on people's
+
+131
+00:05:19,759 --> 00:05:22,560
+need to work 60 hours a week. Suddenly
+
+132
+00:05:22,560 --> 00:05:24,880
+you only need to work 30 hours a week
+
+133
+00:05:24,880 --> 00:05:27,360
+and you can have the same lifestyle or
+
+134
+00:05:27,360 --> 00:05:29,039
+perhaps even a better lifestyle than you
+
+135
+00:05:29,039 --> 00:05:31,360
+have today. I think the next phase is
+
+136
+00:05:31,360 --> 00:05:32,639
+we're going to end up in less than 30
+
+137
+00:05:32,639 --> 00:05:34,240
+hours a week with people making more
+
+138
+00:05:34,240 --> 00:05:36,400
+money and having more abundance for
+
+139
+00:05:36,400 --> 00:05:38,080
+every dollar that they earn with respect
+
+140
+00:05:38,080 --> 00:05:39,680
+to what they can purchase and the lives
+
+141
+00:05:39,680 --> 00:05:41,520
+they can live. That means more time with
+
+142
+00:05:41,520 --> 00:05:42,800
+your family, more time with your
+
+143
+00:05:42,800 --> 00:05:44,560
+friends, more time to explore
+
+144
+00:05:44,560 --> 00:05:46,080
+interesting opportunities. So, one of
+
+145
+00:05:46,080 --> 00:05:47,680
+the interesting ideas here that I think
+
+146
+00:05:47,680 --> 00:05:50,400
+is really interesting is the idea of
+
+147
+00:05:50,400 --> 00:05:52,080
+more abundance coming on the back of it.
+
+148
+00:05:52,080 --> 00:05:53,199
+And I actually think we'll talk about
+
+149
+00:05:53,199 --> 00:05:54,960
+what I think in a few minutes here and
+
+150
+00:05:54,960 --> 00:05:56,560
+what I see is one of the most exciting
+
+151
+00:05:56,560 --> 00:05:58,320
+opportunities for all of us coming out
+
+152
+00:05:58,320 --> 00:06:00,080
+of the back of this. But one of the
+
+153
+00:06:00,080 --> 00:06:01,039
+things that I think is really
+
+154
+00:06:01,039 --> 00:06:02,639
+interesting around the ideas of more
+
+155
+00:06:02,639 --> 00:06:05,360
+abundance is that if you think about the
+
+156
+00:06:05,360 --> 00:06:07,280
+highest paying sectors of our economy
+
+157
+00:06:07,280 --> 00:06:10,160
+right now, finance, technology, you
+
+158
+00:06:10,160 --> 00:06:12,080
+know, anything adjacent to to to
+
+159
+00:06:12,080 --> 00:06:13,600
+technology, biotechnology,
+
+160
+00:06:13,600 --> 00:06:16,080
+pharmaceuticals, things like this, all
+
+161
+00:06:16,080 --> 00:06:18,240
+of those bases are basically propped up
+
+162
+00:06:18,240 --> 00:06:20,319
+on investment capital of one kind or
+
+163
+00:06:20,319 --> 00:06:21,919
+another, venture capital, private
+
+164
+00:06:21,919 --> 00:06:23,280
+equity, right? They they receive
+
+165
+00:06:23,280 --> 00:06:25,759
+investment to fund innovation. And this
+
+166
+00:06:25,759 --> 00:06:27,600
+is why tech workers are able to be paid
+
+167
+00:06:27,600 --> 00:06:29,440
+so well because they get all this money
+
+168
+00:06:29,440 --> 00:06:32,479
+to fund the innovation. And the way that
+
+169
+00:06:32,479 --> 00:06:34,080
+venture capitalists and all these
+
+170
+00:06:34,080 --> 00:06:35,840
+people, and this is something if you
+
+171
+00:06:35,840 --> 00:06:37,520
+ever sit in treasury meetings at a big
+
+172
+00:06:37,520 --> 00:06:38,960
+company, you'll hear this talked about a
+
+173
+00:06:38,960 --> 00:06:40,960
+lot as well. The term they throw around
+
+174
+00:06:40,960 --> 00:06:43,680
+is ROIC, which means return on invested
+
+175
+00:06:43,680 --> 00:06:46,160
+capital. And all that means is they're
+
+176
+00:06:46,160 --> 00:06:48,319
+looking at how much of of a return if
+
+177
+00:06:48,319 --> 00:06:49,600
+I'm a venture capitalist and I give you
+
+178
+00:06:49,600 --> 00:06:50,960
+a million dollars, how much can of a
+
+179
+00:06:50,960 --> 00:06:52,479
+return can I expect to get on that
+
+180
+00:06:52,479 --> 00:06:55,120
+million dollars? So if more innovation
+
+181
+00:06:55,120 --> 00:06:57,360
+as a result of AI is possible with fewer
+
+182
+00:06:57,360 --> 00:06:59,039
+people, what that means is more
+
+183
+00:06:59,039 --> 00:07:01,759
+innovation at a lower cost. At the lower
+
+184
+00:07:01,759 --> 00:07:03,280
+cost of innovation, that means they can
+
+185
+00:07:03,280 --> 00:07:05,280
+achieve a higher return on capital,
+
+186
+00:07:05,280 --> 00:07:07,199
+which means they can deploy more of it,
+
+187
+00:07:07,199 --> 00:07:09,280
+which should fund even more and more and
+
+188
+00:07:09,280 --> 00:07:11,759
+more abundance. This whole thing should
+
+189
+00:07:11,759 --> 00:07:14,400
+create a big virtuous cycle. And then on
+
+190
+00:07:14,400 --> 00:07:16,000
+the back of this, there should be all
+
+191
+00:07:16,000 --> 00:07:18,960
+sorts of new jobs that we don't even
+
+192
+00:07:18,960 --> 00:07:20,479
+that we haven't even thought about yet.
+
+193
+00:07:20,479 --> 00:07:21,919
+And we'll talk more about this in a
+
+194
+00:07:21,919 --> 00:07:24,639
+second. Now there's a third case here
+
+195
+00:07:24,639 --> 00:07:27,280
+that's sort of more of a consequence of
+
+196
+00:07:27,280 --> 00:07:28,880
+what is going to happen as a result of
+
+197
+00:07:28,880 --> 00:07:31,440
+do jobs go away or new jobs created and
+
+198
+00:07:31,440 --> 00:07:33,759
+this is the decentralized case. I'm
+
+199
+00:07:33,759 --> 00:07:35,120
+going to show you a quick here clip here
+
+200
+00:07:35,120 --> 00:07:37,120
+from Nval Rabicon who's a very famous
+
+201
+00:07:37,120 --> 00:07:39,520
+venture capitalist and investor and sort
+
+202
+00:07:39,520 --> 00:07:42,800
+of public thinker and what he sees is a
+
+203
+00:07:42,800 --> 00:07:45,919
+future where traditional jobs fade away
+
+204
+00:07:45,919 --> 00:07:47,919
+and instead we all work in a more
+
+205
+00:07:47,919 --> 00:07:49,919
+independent fashion where we are highly
+
+206
+00:07:49,919 --> 00:07:52,400
+paid work in a leveraged fashion where
+
+207
+00:07:52,400 --> 00:07:55,120
+rather than be you know beholden to a
+
+208
+00:07:55,120 --> 00:07:56,800
+company we're able to work on our own
+
+209
+00:07:56,800 --> 00:07:59,599
+terms earn more money in less time and
+
+210
+00:07:59,599 --> 00:08:01,840
+achieve more freedom doing this.
+
+211
+00:08:01,840 --> 00:08:04,479
+However, this new way of working has
+
+212
+00:08:04,479 --> 00:08:06,639
+both extreme positives and extreme
+
+213
+00:08:06,639 --> 00:08:09,039
+negatives and extreme risks. And I want
+
+214
+00:08:09,039 --> 00:08:10,400
+to talk about each of those things in
+
+215
+00:08:10,400 --> 00:08:11,840
+just a second, but here's a brief piece
+
+216
+00:08:11,840 --> 00:08:13,919
+of this clip. I will play the whole clip
+
+217
+00:08:13,919 --> 00:08:15,599
+a little later on in this video if you
+
+218
+00:08:15,599 --> 00:08:16,800
+want to see it. Uh, let's say I'm
+
+219
+00:08:16,800 --> 00:08:18,800
+building a house and I need someone to
+
+220
+00:08:18,800 --> 00:08:20,560
+come in and provide the lumber. I'm a
+
+221
+00:08:20,560 --> 00:08:22,560
+developer, right? Do I want that to be
+
+222
+00:08:22,560 --> 00:08:24,560
+part of my company or do I want that to
+
+223
+00:08:24,560 --> 00:08:26,479
+be an external provider? A lot of it
+
+224
+00:08:26,479 --> 00:08:28,240
+just depends on how hard it is to do
+
+225
+00:08:28,240 --> 00:08:30,080
+that transaction with someone externally
+
+226
+00:08:30,080 --> 00:08:32,000
+versus internally. If it's too hard to
+
+227
+00:08:32,000 --> 00:08:33,360
+keep doing the contract every time
+
+228
+00:08:33,360 --> 00:08:35,440
+externally, I'll bring that inhouse. If
+
+229
+00:08:35,440 --> 00:08:37,360
+it's easy to do externally and it's a
+
+230
+00:08:37,360 --> 00:08:38,880
+one-off kind of thing, I'd rather keep
+
+231
+00:08:38,880 --> 00:08:41,039
+it out of the house. Well, information
+
+232
+00:08:41,039 --> 00:08:42,640
+technology is making it easier and
+
+233
+00:08:42,640 --> 00:08:44,720
+easier to do these transactions
+
+234
+00:08:44,720 --> 00:08:46,800
+externally. It's becoming much easier to
+
+235
+00:08:46,800 --> 00:08:48,800
+communicate with people. Gig economy. I
+
+236
+00:08:48,800 --> 00:08:50,399
+can send you small amounts of money. I
+
+237
+00:08:50,399 --> 00:08:52,320
+can hire you through an app. I can rate
+
+238
+00:08:52,320 --> 00:08:54,880
+you afterwards. So, we're seeing an
+
+239
+00:08:54,880 --> 00:08:56,880
+atomization of the firm. We're seeing
+
+240
+00:08:56,880 --> 00:08:59,120
+the optimal size of the firm shrinking.
+
+241
+00:08:59,120 --> 00:09:01,360
+It's most obvious in Silicon Valley.
+
+242
+00:09:01,360 --> 00:09:03,120
+Tons and tons of startups constantly
+
+243
+00:09:03,120 --> 00:09:05,440
+coming up and shaving off little pieces
+
+244
+00:09:05,440 --> 00:09:07,040
+of businesses from large companies and
+
+245
+00:09:07,040 --> 00:09:09,279
+turning them into huge markets. So, what
+
+246
+00:09:09,279 --> 00:09:11,120
+looked like the small little vacation
+
+247
+00:09:11,120 --> 00:09:13,680
+rental market on Craigslist is now
+
+248
+00:09:13,680 --> 00:09:15,519
+suddenly blown up into Airbnb, one
+
+249
+00:09:15,519 --> 00:09:17,279
+example. But what I think we're going to
+
+250
+00:09:17,279 --> 00:09:20,640
+see is whether it's 10, 20, 50, 100
+
+251
+00:09:20,640 --> 00:09:23,440
+years from now, highquality work will be
+
+252
+00:09:23,440 --> 00:09:24,640
+available. We're not talking about
+
+253
+00:09:24,640 --> 00:09:26,000
+driving an Uber. We're talking about
+
+254
+00:09:26,000 --> 00:09:27,360
+super high quality work will be
+
+255
+00:09:27,360 --> 00:09:29,519
+available in a gig fashion where you'll
+
+256
+00:09:29,519 --> 00:09:31,040
+wake up in the morning, your phone will
+
+257
+00:09:31,040 --> 00:09:33,120
+buzz and you'll have five different jobs
+
+258
+00:09:33,120 --> 00:09:34,480
+from people who have worked with you in
+
+259
+00:09:34,480 --> 00:09:35,680
+the past or have been referred to you.
+
+260
+00:09:35,680 --> 00:09:37,120
+It's kind of like how Hollywood already
+
+261
+00:09:37,120 --> 00:09:38,160
+works a little bit with how they
+
+262
+00:09:38,160 --> 00:09:40,240
+organize for a project. You decide where
+
+263
+00:09:40,240 --> 00:09:42,240
+to take the project or not. The contract
+
+264
+00:09:42,240 --> 00:09:43,839
+is right there on the spot. You get paid
+
+265
+00:09:43,839 --> 00:09:45,680
+a certain amount. You get rated every
+
+266
+00:09:45,680 --> 00:09:47,519
+day or every week. You get the money
+
+267
+00:09:47,519 --> 00:09:48,640
+delivered and then when you're done
+
+268
+00:09:48,640 --> 00:09:50,160
+working, you turn it off and you go to
+
+269
+00:09:50,160 --> 00:09:51,600
+Tahiti or wherever you want to spend the
+
+270
+00:09:51,600 --> 00:09:54,000
+next 3 months. So, I don't know who is
+
+271
+00:09:54,000 --> 00:09:56,000
+right. But here's what I do know. If all
+
+272
+00:09:56,000 --> 00:09:58,080
+of a sudden jobs vanish faster than we
+
+273
+00:09:58,080 --> 00:10:00,640
+can replace them, then we are headed for
+
+274
+00:10:00,640 --> 00:10:02,880
+a consumption crisis. So let's not get
+
+275
+00:10:02,880 --> 00:10:04,640
+ideological about what we think here.
+
+276
+00:10:04,640 --> 00:10:06,800
+Let's look at the actual options of what
+
+277
+00:10:06,800 --> 00:10:08,800
+the consequences of each of these cases
+
+278
+00:10:08,800 --> 00:10:10,800
+might be and then what it means for you,
+
+279
+00:10:10,800 --> 00:10:13,360
+what actions you can take right now to
+
+280
+00:10:13,360 --> 00:10:15,440
+future proof, protect yourself, prepare
+
+281
+00:10:15,440 --> 00:10:17,680
+yourself for what's coming. So there are
+
+282
+00:10:17,680 --> 00:10:21,040
+three basic um consequences of a result
+
+283
+00:10:21,040 --> 00:10:22,480
+of each of these cases and they're
+
+284
+00:10:22,480 --> 00:10:24,079
+universal basic income, new kinds of
+
+285
+00:10:24,079 --> 00:10:25,839
+jobs and decentralized labor. Let's
+
+286
+00:10:25,839 --> 00:10:27,680
+explore each of these now. Universal
+
+287
+00:10:27,680 --> 00:10:30,000
+basic income. The premise of this is
+
+288
+00:10:30,000 --> 00:10:32,640
+simple. If I if AI replaces all work,
+
+289
+00:10:32,640 --> 00:10:34,399
+then the government is going to have to
+
+290
+00:10:34,399 --> 00:10:36,240
+pay everyone in order to keep the
+
+291
+00:10:36,240 --> 00:10:38,160
+economy spinning. Proponents of this
+
+292
+00:10:38,160 --> 00:10:41,040
+idea tend to see this as an opportunity
+
+293
+00:10:41,040 --> 00:10:43,279
+for even more human innovation. If we
+
+294
+00:10:43,279 --> 00:10:44,720
+are relieved from the short-term
+
+295
+00:10:44,720 --> 00:10:46,160
+stresses of just meeting basic
+
+296
+00:10:46,160 --> 00:10:48,079
+obligations, then that frees us up to
+
+297
+00:10:48,079 --> 00:10:50,480
+pursue more passions, spend more time
+
+298
+00:10:50,480 --> 00:10:53,279
+with our friends, family, children, to
+
+299
+00:10:53,279 --> 00:10:55,760
+pursue riskier business ideas, things
+
+300
+00:10:55,760 --> 00:10:57,360
+that we may not feel comfortable doing
+
+301
+00:10:57,360 --> 00:10:59,200
+if we were otherwise worried about how
+
+302
+00:10:59,200 --> 00:11:01,279
+we're going to feed our kids in the next
+
+303
+00:11:01,279 --> 00:11:04,240
+month. And uh I can tell you that for
+
+304
+00:11:04,240 --> 00:11:05,920
+myself on a personal note, what I have
+
+305
+00:11:05,920 --> 00:11:07,680
+found is the more financial freedom I
+
+306
+00:11:07,680 --> 00:11:09,680
+get, the more I do continue to pursue
+
+307
+00:11:09,680 --> 00:11:11,120
+things that are more meaningful to me
+
+308
+00:11:11,120 --> 00:11:13,200
+and I think will have a bigger impact
+
+309
+00:11:13,200 --> 00:11:16,000
+rather than just like sit around and do
+
+310
+00:11:16,000 --> 00:11:18,000
+nothing. Detractors of this whole idea
+
+311
+00:11:18,000 --> 00:11:19,040
+basically say that people are going to
+
+312
+00:11:19,040 --> 00:11:22,000
+be too lazy to work. So what is the what
+
+313
+00:11:22,000 --> 00:11:23,680
+is likely to happen as a back of this?
+
+314
+00:11:23,680 --> 00:11:25,839
+Well, one experiment in Finland actually
+
+315
+00:11:25,839 --> 00:11:28,320
+found that there was a modest increase
+
+316
+00:11:28,320 --> 00:11:31,760
+in employment when UBI was implemented.
+
+317
+00:11:31,760 --> 00:11:34,160
+OpenAI's own team has funded a bunch of
+
+318
+00:11:34,160 --> 00:11:36,079
+experiments around this and they have a
+
+319
+00:11:36,079 --> 00:11:38,720
+paper suggesting that UBI could act as a
+
+320
+00:11:38,720 --> 00:11:41,040
+robust safety net. Now, on the other
+
+321
+00:11:41,040 --> 00:11:43,200
+hand, uh on the other side of this coin,
+
+322
+00:11:43,200 --> 00:11:44,640
+there are many people that look at UBI
+
+323
+00:11:44,640 --> 00:11:47,200
+and say this is going to be way too
+
+324
+00:11:47,200 --> 00:11:49,040
+expensive. There's no way that we can
+
+325
+00:11:49,040 --> 00:11:52,959
+fund this. And for me, you don't get
+
+326
+00:11:52,959 --> 00:11:55,040
+economic freedom just by achieving a
+
+327
+00:11:55,040 --> 00:11:57,279
+check. What you really want is work that
+
+328
+00:11:57,279 --> 00:11:59,839
+is personally meaningful to you. I I
+
+329
+00:11:59,839 --> 00:12:01,120
+encourage anyone out there who thinks
+
+330
+00:12:01,120 --> 00:12:03,040
+they just want to do nothing to go do
+
+331
+00:12:03,040 --> 00:12:04,959
+nothing for a few weeks and see if you
+
+332
+00:12:04,959 --> 00:12:06,639
+actually feel good. Well, you don't need
+
+333
+00:12:06,639 --> 00:12:08,560
+a million dollars to do nothing, man.
+
+334
+00:12:08,560 --> 00:12:10,880
+Take a look at my cousin. He's broke.
+
+335
+00:12:10,880 --> 00:12:13,120
+Don't do
+
+336
+00:12:13,120 --> 00:12:15,279
+I promise you, you will not. For a short
+
+337
+00:12:15,279 --> 00:12:16,800
+time, you will. For a long time, you
+
+338
+00:12:16,800 --> 00:12:18,399
+will not. You want to contribute to
+
+339
+00:12:18,399 --> 00:12:20,480
+society. So let's look at section two,
+
+340
+00:12:20,480 --> 00:12:22,880
+new kinds of jobs. So the folks who
+
+341
+00:12:22,880 --> 00:12:24,240
+support this point of view, the David
+
+342
+00:12:24,240 --> 00:12:25,839
+Friedberg, say that every time there's
+
+343
+00:12:25,839 --> 00:12:28,079
+been a new piece of innovation in the
+
+344
+00:12:28,079 --> 00:12:29,920
+world, that automation has increased our
+
+345
+00:12:29,920 --> 00:12:32,399
+productivity, that old jobs disappeared,
+
+346
+00:12:32,399 --> 00:12:34,320
+and new jobs came around. You can look
+
+347
+00:12:34,320 --> 00:12:36,560
+at the switch from agricultural work
+
+348
+00:12:36,560 --> 00:12:37,920
+when that was automated, it went to
+
+349
+00:12:37,920 --> 00:12:39,440
+factory jobs, from factory jobs to
+
+350
+00:12:39,440 --> 00:12:41,440
+office jobs. Now we have all the kinds
+
+351
+00:12:41,440 --> 00:12:45,120
+of jobs we have today. And who knows
+
+352
+00:12:45,120 --> 00:12:46,880
+what kind of jobs we're going to see on
+
+353
+00:12:46,880 --> 00:12:49,120
+the back of you know this new wave of
+
+354
+00:12:49,120 --> 00:12:52,160
+AI. McKenzie looks and says that anytime
+
+355
+00:12:52,160 --> 00:12:53,839
+that people are applying expertise where
+
+356
+00:12:53,839 --> 00:12:56,160
+there's social interaction involved the
+
+357
+00:12:56,160 --> 00:12:59,200
+in these areas AI is currently and in my
+
+358
+00:12:59,200 --> 00:13:01,360
+you know humble point of view is for a
+
+359
+00:13:01,360 --> 00:13:03,120
+very long time not going to be able to
+
+360
+00:13:03,120 --> 00:13:04,800
+replace this sort of stuff and it's not
+
+361
+00:13:04,800 --> 00:13:06,399
+going to be able to replace creativity
+
+362
+00:13:06,399 --> 00:13:08,480
+and so forth. Maybe able to automate
+
+363
+00:13:08,480 --> 00:13:09,839
+some production it's not going to
+
+364
+00:13:09,839 --> 00:13:11,920
+replace creativity. Folks in this camp
+
+365
+00:13:11,920 --> 00:13:14,079
+will also say that new occupations will
+
+366
+00:13:14,079 --> 00:13:15,920
+be invented just like nobody was an app
+
+367
+00:13:15,920 --> 00:13:18,079
+developer 80 years ago or a social media
+
+368
+00:13:18,079 --> 00:13:20,639
+manager 25 years ago. We're already
+
+369
+00:13:20,639 --> 00:13:22,160
+starting to see these new kinds of
+
+370
+00:13:22,160 --> 00:13:25,120
+emerging AI roles. So there's a report
+
+371
+00:13:25,120 --> 00:13:26,720
+from the World Economic Forum. They
+
+372
+00:13:26,720 --> 00:13:28,720
+looked at future jobs of 20 and this was
+
+373
+00:13:28,720 --> 00:13:31,360
+back in 2023. We see the demand for AI
+
+374
+00:13:31,360 --> 00:13:33,120
+specialists growing, data analysts
+
+375
+00:13:33,120 --> 00:13:34,560
+growing, information security and
+
+376
+00:13:34,560 --> 00:13:36,399
+analysts growing. And you could think on
+
+377
+00:13:36,399 --> 00:13:38,000
+the back of this all of the consequences
+
+378
+00:13:38,000 --> 00:13:39,440
+that are going to come out of AI.
+
+379
+00:13:39,440 --> 00:13:40,639
+there's going to be all these new
+
+380
+00:13:40,639 --> 00:13:43,920
+professions that um pop up. Now, the
+
+381
+00:13:43,920 --> 00:13:45,519
+interesting thing for me to think about
+
+382
+00:13:45,519 --> 00:13:48,720
+in this camp is for wherever you are,
+
+383
+00:13:48,720 --> 00:13:51,040
+whatever it is you do. Now, I think one
+
+384
+00:13:51,040 --> 00:13:53,440
+thing that we can say is true is this
+
+385
+00:13:53,440 --> 00:13:55,440
+this quote from the Fiverr CEO where he
+
+386
+00:13:55,440 --> 00:13:57,279
+basically says that everything that's
+
+387
+00:13:57,279 --> 00:13:58,880
+easy is going to become automated. Hard
+
+388
+00:13:58,880 --> 00:14:00,880
+is the new easy and impossible is now
+
+389
+00:14:00,880 --> 00:14:03,680
+required. What that says is that what
+
+390
+00:14:03,680 --> 00:14:05,360
+the world is going to ask of you is to
+
+391
+00:14:05,360 --> 00:14:07,360
+solve more interesting problems and to
+
+392
+00:14:07,360 --> 00:14:09,279
+be more and more specialist. And the
+
+393
+00:14:09,279 --> 00:14:10,800
+good news for many of the f people
+
+394
+00:14:10,800 --> 00:14:12,720
+watching this video that I know from the
+
+395
+00:14:12,720 --> 00:14:14,639
+comments is that you are already working
+
+396
+00:14:14,639 --> 00:14:16,480
+in interesting jobs and interesting
+
+397
+00:14:16,480 --> 00:14:18,800
+sectors or you have passions around
+
+398
+00:14:18,800 --> 00:14:22,160
+whether it's um things like I spoke with
+
+399
+00:14:22,160 --> 00:14:23,680
+someone recently around that they have a
+
+400
+00:14:23,680 --> 00:14:25,279
+passion around helping dogs with
+
+401
+00:14:25,279 --> 00:14:27,279
+anxiety. I you know people have interest
+
+402
+00:14:27,279 --> 00:14:29,839
+in managing diabetes all these different
+
+403
+00:14:29,839 --> 00:14:31,279
+things. There are ways that you can take
+
+404
+00:14:31,279 --> 00:14:33,760
+your unique skills and expertise and
+
+405
+00:14:33,760 --> 00:14:35,600
+provide more and more value to society.
+
+406
+00:14:35,600 --> 00:14:37,360
+We'll talk about that in a little bit.
+
+407
+00:14:37,360 --> 00:14:39,760
+uh we'll talk about this a little bit
+
+408
+00:14:39,760 --> 00:14:41,760
+later. Now something that I do think is
+
+409
+00:14:41,760 --> 00:14:44,880
+going to be uh an important outcome that
+
+410
+00:14:44,880 --> 00:14:46,800
+we all need to understand is I do
+
+411
+00:14:46,800 --> 00:14:48,720
+believe we are going to see a continued
+
+412
+00:14:48,720 --> 00:14:51,519
+polar an a continued polarization of
+
+413
+00:14:51,519 --> 00:14:54,079
+wages. Now I'm not saying that's right
+
+414
+00:14:54,079 --> 00:14:55,920
+or how I want it to be but I do think
+
+415
+00:14:55,920 --> 00:14:57,920
+that's what's going to happen and we saw
+
+416
+00:14:57,920 --> 00:14:59,839
+this on the wave of the last automation
+
+417
+00:14:59,839 --> 00:15:02,399
+also. What I mean by this is I think a
+
+418
+00:15:02,399 --> 00:15:04,079
+lot of the middle wage things are going
+
+419
+00:15:04,079 --> 00:15:06,000
+to go away and it's going to be
+
+420
+00:15:06,000 --> 00:15:08,399
+increasingly more and more halves and
+
+421
+00:15:08,399 --> 00:15:10,240
+have nots. Again, it's not how I want it
+
+422
+00:15:10,240 --> 00:15:11,680
+to be, but I do think that's what's
+
+423
+00:15:11,680 --> 00:15:12,959
+going to happen. And I think as
+
+424
+00:15:12,959 --> 00:15:14,880
+individuals, we have to decide what are
+
+425
+00:15:14,880 --> 00:15:16,160
+we going to do to try and make sure
+
+426
+00:15:16,160 --> 00:15:17,199
+we're on the right side of that
+
+427
+00:15:17,199 --> 00:15:19,440
+equation. You can look back to the last
+
+428
+00:15:19,440 --> 00:15:22,639
+time that automation came around. So as
+
+429
+00:15:22,639 --> 00:15:24,800
+one example on the back of one of the
+
+430
+00:15:24,800 --> 00:15:26,800
+last big technological waves a lot of
+
+431
+00:15:26,800 --> 00:15:28,639
+production labor went away, clerical
+
+432
+00:15:28,639 --> 00:15:30,399
+jobs went away. But then we saw stuff
+
+433
+00:15:30,399 --> 00:15:32,240
+like software engineer top of the
+
+434
+00:15:32,240 --> 00:15:34,880
+earning capacity and home health aid
+
+435
+00:15:34,880 --> 00:15:37,040
+that grew too bottom end of the earning
+
+436
+00:15:37,040 --> 00:15:39,519
+capacity right and this all contributed
+
+437
+00:15:39,519 --> 00:15:41,600
+to wage inequality and unfortunately I
+
+438
+00:15:41,600 --> 00:15:43,120
+do think that is going to continue. So
+
+439
+00:15:43,120 --> 00:15:44,720
+we have to decide how we going to take
+
+440
+00:15:44,720 --> 00:15:46,399
+action to pro protect ourselves as
+
+441
+00:15:46,399 --> 00:15:48,399
+individuals against that. So the
+
+442
+00:15:48,399 --> 00:15:50,240
+question around this then this point of
+
+443
+00:15:50,240 --> 00:15:52,639
+view is more jobs are coming. Are they
+
+444
+00:15:52,639 --> 00:15:53,759
+going to pay enough? Are they going to
+
+445
+00:15:53,759 --> 00:15:56,399
+be widespread enough? Which brings us to
+
+446
+00:15:56,399 --> 00:15:58,800
+what I think is the most exciting
+
+447
+00:15:58,800 --> 00:16:01,759
+portion of this um or an exciting
+
+448
+00:16:01,759 --> 00:16:03,759
+consequence of where the economy is
+
+449
+00:16:03,759 --> 00:16:06,320
+going which is decentralized labor. My
+
+450
+00:16:06,320 --> 00:16:09,600
+thesis is this. In an AIdriven world the
+
+451
+00:16:09,600 --> 00:16:12,320
+tools of production are in your hands.
+
+452
+00:16:12,320 --> 00:16:14,720
+You have the ability to synthesize more
+
+453
+00:16:14,720 --> 00:16:17,040
+information to do more as a small
+
+454
+00:16:17,040 --> 00:16:19,040
+individual, a small company than we have
+
+455
+00:16:19,040 --> 00:16:21,920
+ever had in the whole of human history.
+
+456
+00:16:21,920 --> 00:16:24,079
+The opportunities to create leverage in
+
+457
+00:16:24,079 --> 00:16:26,560
+our lives by monetizing our expertise,
+
+458
+00:16:26,560 --> 00:16:28,880
+by using content, by using code, by
+
+459
+00:16:28,880 --> 00:16:33,360
+using money as levers is unprecedented
+
+460
+00:16:33,360 --> 00:16:34,880
+in our ability to create wealth and
+
+461
+00:16:34,880 --> 00:16:37,120
+independence for ourselves. I know I've
+
+462
+00:16:37,120 --> 00:16:38,800
+done this myself. There are 1300 people
+
+463
+00:16:38,800 --> 00:16:40,399
+in my community doing this. But this is
+
+464
+00:16:40,399 --> 00:16:42,079
+not this is not meant to be a pitch for
+
+465
+00:16:42,079 --> 00:16:43,839
+those things. This is a thought exercise
+
+466
+00:16:43,839 --> 00:16:47,199
+around where might this go. So if you're
+
+467
+00:16:47,199 --> 00:16:49,120
+willing, I encourage you to watch this
+
+468
+00:16:49,120 --> 00:16:51,040
+full 3minut segment I'm about to share
+
+469
+00:16:51,040 --> 00:16:52,720
+here from Nal Robocon talking about the
+
+470
+00:16:52,720 --> 00:16:54,320
+future of work. You can skip ahead if
+
+471
+00:16:54,320 --> 00:16:56,079
+you don't want to, but I think it's very
+
+472
+00:16:56,079 --> 00:16:58,560
+illustrative of what I believe the
+
+473
+00:16:58,560 --> 00:17:01,199
+future is likely to look like. The first
+
+474
+00:17:01,199 --> 00:17:02,480
+thing if you're going to make money is
+
+475
+00:17:02,480 --> 00:17:03,759
+that you're not going to get rich
+
+476
+00:17:03,759 --> 00:17:05,919
+renting out your time. Even lawyers and
+
+477
+00:17:05,919 --> 00:17:07,520
+doctors who are charging three, four,
+
+478
+00:17:07,520 --> 00:17:09,039
+$500 an hour, they're not getting rich
+
+479
+00:17:09,039 --> 00:17:10,319
+because their lifestyle is slowly
+
+480
+00:17:10,319 --> 00:17:12,319
+ramping up along with their income and
+
+481
+00:17:12,319 --> 00:17:14,079
+they're not saving enough. They just
+
+482
+00:17:14,079 --> 00:17:15,679
+don't have that ability to retire. The
+
+483
+00:17:15,679 --> 00:17:16,799
+first thing you have to do is you have
+
+484
+00:17:16,799 --> 00:17:18,559
+to own a piece of a business. You need
+
+485
+00:17:18,559 --> 00:17:20,640
+to have equity either as an owner, an
+
+486
+00:17:20,640 --> 00:17:22,880
+investor, shareholder, or a brand that
+
+487
+00:17:22,880 --> 00:17:24,640
+you're building that acrru to you to
+
+488
+00:17:24,640 --> 00:17:26,160
+gain your financial freedom. I don't
+
+489
+00:17:26,160 --> 00:17:27,520
+care how rich you are. I don't care
+
+490
+00:17:27,520 --> 00:17:28,880
+whether you're like a top Wall Street
+
+491
+00:17:28,880 --> 00:17:31,360
+banker. If you have to go, if somebody
+
+492
+00:17:31,360 --> 00:17:32,960
+has tell you, if somebody can tell you
+
+493
+00:17:32,960 --> 00:17:36,080
+when to be at work and what to wear and
+
+494
+00:17:36,080 --> 00:17:37,840
+how to behave, you're not a free person.
+
+495
+00:17:37,840 --> 00:17:39,840
+You're not actually rich. So, we're in
+
+496
+00:17:39,840 --> 00:17:41,679
+this model now where we think it's all
+
+497
+00:17:41,679 --> 00:17:44,240
+about employment and jobs. And intrinsic
+
+498
+00:17:44,240 --> 00:17:46,080
+in that is that I have to work for
+
+499
+00:17:46,080 --> 00:17:48,400
+somebody else. But the information age
+
+500
+00:17:48,400 --> 00:17:51,120
+is breaking that down. So, Ronald Co is
+
+501
+00:17:51,120 --> 00:17:53,600
+an economist who has this co theorem, a
+
+502
+00:17:53,600 --> 00:17:55,039
+very famous theorem, but it basically
+
+503
+00:17:55,039 --> 00:17:57,760
+just talks about why is a company the
+
+504
+00:17:57,760 --> 00:17:59,840
+size that it is? Why is a company one
+
+505
+00:17:59,840 --> 00:18:01,520
+person instead of 10 people instead of
+
+506
+00:18:01,520 --> 00:18:03,840
+100 instead of a thousand? And it has to
+
+507
+00:18:03,840 --> 00:18:06,160
+do with the internal transaction costs
+
+508
+00:18:06,160 --> 00:18:08,720
+versus the external transaction costs.
+
+509
+00:18:08,720 --> 00:18:10,480
+Let's say I want to do something uh
+
+510
+00:18:10,480 --> 00:18:12,240
+let's say I'm building a house and I
+
+511
+00:18:12,240 --> 00:18:14,000
+need someone to come in and provide the
+
+512
+00:18:14,000 --> 00:18:16,160
+lumber. I'm a developer, right? Do I
+
+513
+00:18:16,160 --> 00:18:18,160
+want that to be part of my company or do
+
+514
+00:18:18,160 --> 00:18:20,000
+I want that to be an external provider?
+
+515
+00:18:20,000 --> 00:18:21,840
+A lot of it just depends on how hard it
+
+516
+00:18:21,840 --> 00:18:23,600
+is to do that transaction with someone
+
+517
+00:18:23,600 --> 00:18:25,600
+externally versus internally. If it's
+
+518
+00:18:25,600 --> 00:18:26,880
+too hard to keep doing the contract
+
+519
+00:18:26,880 --> 00:18:28,559
+every time externally, I'll bring that
+
+520
+00:18:28,559 --> 00:18:30,960
+inhouse. If it's easy to do externally
+
+521
+00:18:30,960 --> 00:18:32,559
+and it's a one-off kind of thing, I'd
+
+522
+00:18:32,559 --> 00:18:34,640
+rather keep it out of the house. Well,
+
+523
+00:18:34,640 --> 00:18:36,240
+information technology is making it
+
+524
+00:18:36,240 --> 00:18:38,000
+easier and easier to do these
+
+525
+00:18:38,000 --> 00:18:40,320
+transactions externally. It's becoming
+
+526
+00:18:40,320 --> 00:18:41,840
+much easier to communicate with people.
+
+527
+00:18:41,840 --> 00:18:43,600
+Gig economy. I can send you small
+
+528
+00:18:43,600 --> 00:18:45,200
+amounts of money. I can hire you through
+
+529
+00:18:45,200 --> 00:18:48,080
+an app. I can rate you afterwards. So,
+
+530
+00:18:48,080 --> 00:18:50,559
+we're seeing an atomization of the firm.
+
+531
+00:18:50,559 --> 00:18:51,919
+We're seeing the optimal size of the
+
+532
+00:18:51,919 --> 00:18:54,640
+firm shrinking. It's most obvious in
+
+533
+00:18:54,640 --> 00:18:56,320
+Silicon Valley. Tons and tons of
+
+534
+00:18:56,320 --> 00:18:58,240
+startups constantly coming up and
+
+535
+00:18:58,240 --> 00:19:00,080
+shaving off little pieces of businesses
+
+536
+00:19:00,080 --> 00:19:01,520
+from large companies and turning them
+
+537
+00:19:01,520 --> 00:19:03,760
+into huge markets. So what looked like
+
+538
+00:19:03,760 --> 00:19:06,240
+the small little vacation rental market
+
+539
+00:19:06,240 --> 00:19:08,480
+on Craigslist is now suddenly blown up
+
+540
+00:19:08,480 --> 00:19:10,640
+into Airbnb, one example. But what I
+
+541
+00:19:10,640 --> 00:19:13,360
+think we're going to see is whether it's
+
+542
+00:19:13,360 --> 00:19:16,240
+10, 20, 50, 100 years from now, high
+
+543
+00:19:16,240 --> 00:19:18,080
+quality work will be available. We're
+
+544
+00:19:18,080 --> 00:19:19,679
+not talking about driving an Uber. We're
+
+545
+00:19:19,679 --> 00:19:21,120
+talking about super high quality work
+
+546
+00:19:21,120 --> 00:19:23,360
+will be available in a gig fashion where
+
+547
+00:19:23,360 --> 00:19:24,720
+you'll wake up in the morning, your
+
+548
+00:19:24,720 --> 00:19:26,640
+phone will buzz and you'll have five
+
+549
+00:19:26,640 --> 00:19:28,000
+different jobs from people who have
+
+550
+00:19:28,000 --> 00:19:29,280
+worked with you in the past or have been
+
+551
+00:19:29,280 --> 00:19:30,400
+referred to you. It's kind of like how
+
+552
+00:19:30,400 --> 00:19:31,760
+Hollywood already works a little bit
+
+553
+00:19:31,760 --> 00:19:33,760
+with how they organized for a project.
+
+554
+00:19:33,760 --> 00:19:35,360
+You decide where to take the project or
+
+555
+00:19:35,360 --> 00:19:37,200
+not. The contract is right there on the
+
+556
+00:19:37,200 --> 00:19:38,960
+spot. You get paid a certain amount. You
+
+557
+00:19:38,960 --> 00:19:41,120
+get rated every day or every week. You
+
+558
+00:19:41,120 --> 00:19:42,400
+get the money delivered. And then when
+
+559
+00:19:42,400 --> 00:19:43,919
+you're done working, you turn it off and
+
+560
+00:19:43,919 --> 00:19:45,360
+you go to Tahiti or wherever you want to
+
+561
+00:19:45,360 --> 00:19:47,440
+spend the next 3 months. And I think the
+
+562
+00:19:47,440 --> 00:19:48,960
+smart people have already started
+
+563
+00:19:48,960 --> 00:19:50,720
+figuring out that the internet enables
+
+564
+00:19:50,720 --> 00:19:52,559
+this and they're starting to work more
+
+565
+00:19:52,559 --> 00:19:54,640
+and more remotely on their own schedule
+
+566
+00:19:54,640 --> 00:19:56,480
+on their own time on their own place
+
+567
+00:19:56,480 --> 00:19:58,400
+with their own friends in their own way
+
+568
+00:19:58,400 --> 00:20:00,160
+and that's actually how we are the most
+
+569
+00:20:00,160 --> 00:20:02,160
+productive. So the information
+
+570
+00:20:02,160 --> 00:20:04,000
+revolution by making it easier to
+
+571
+00:20:04,000 --> 00:20:06,320
+communicate, connect and cooperate is
+
+572
+00:20:06,320 --> 00:20:08,320
+allowing us to go back to working for
+
+573
+00:20:08,320 --> 00:20:10,640
+ourselves. And that is my ultimate
+
+574
+00:20:10,640 --> 00:20:12,720
+dream. Even when I run a company and I
+
+575
+00:20:12,720 --> 00:20:14,799
+have employees, I always tell those
+
+576
+00:20:14,799 --> 00:20:15,919
+people, "Hey, I'm going to help you
+
+577
+00:20:15,919 --> 00:20:17,600
+start your company when you're ready
+
+578
+00:20:17,600 --> 00:20:18,960
+because I think that's the highest
+
+579
+00:20:18,960 --> 00:20:20,720
+calling." Maybe not everybody will get
+
+580
+00:20:20,720 --> 00:20:22,480
+there. Even working at a 10erson company
+
+581
+00:20:22,480 --> 00:20:25,120
+or 20 person company is way better than
+
+582
+00:20:25,120 --> 00:20:26,799
+working in a thousand person company or
+
+583
+00:20:26,799 --> 00:20:29,120
+10,000 person company. So this idea that
+
+584
+00:20:29,120 --> 00:20:31,440
+we're all factory-like cogs in a machine
+
+585
+00:20:31,440 --> 00:20:33,840
+who are specialized and have to do
+
+586
+00:20:33,840 --> 00:20:35,679
+things by wrote memorization or
+
+587
+00:20:35,679 --> 00:20:37,039
+instruction is going to go away and
+
+588
+00:20:37,039 --> 00:20:38,960
+we're going to go back to being small
+
+589
+00:20:38,960 --> 00:20:40,960
+groups of creative bands of individuals
+
+590
+00:20:40,960 --> 00:20:42,799
+setting out to do missions. And when
+
+591
+00:20:42,799 --> 00:20:44,400
+those missions are done, we collect our
+
+592
+00:20:44,400 --> 00:20:47,440
+money. We get rated and then we rest and
+
+593
+00:20:47,440 --> 00:20:49,120
+reassess until we're ready for the next
+
+594
+00:20:49,120 --> 00:20:52,320
+sprint. So let's look then at the data.
+
+595
+00:20:52,320 --> 00:20:54,240
+what is actually happening right now and
+
+596
+00:20:54,240 --> 00:20:55,840
+what are the consequences of an
+
+597
+00:20:55,840 --> 00:20:58,159
+increasing decentralized labor force.
+
+598
+00:20:58,159 --> 00:20:59,679
+There's good and bad associated with
+
+599
+00:20:59,679 --> 00:21:02,000
+this. So right now in the US
+
+600
+00:21:02,000 --> 00:21:06,400
+non-employer firms make up 70 78% of all
+
+601
+00:21:06,400 --> 00:21:08,720
+businesses. There's already this huge
+
+602
+00:21:08,720 --> 00:21:10,720
+explosion of soloreneurs whether they
+
+603
+00:21:10,720 --> 00:21:12,559
+are web designers, consultants, Uber
+
+604
+00:21:12,559 --> 00:21:16,240
+drivers, content creators, etc. And all
+
+605
+00:21:16,240 --> 00:21:18,000
+of these economies have allowed
+
+606
+00:21:18,000 --> 00:21:19,919
+individuals like you and me to
+
+607
+00:21:19,919 --> 00:21:21,919
+dramatically improve the quality of our
+
+608
+00:21:21,919 --> 00:21:23,520
+lives and our earning capacity versus
+
+609
+00:21:23,520 --> 00:21:25,919
+what we could get paid 9 toive jobs. A
+
+610
+00:21:25,919 --> 00:21:27,840
+McKenzie study actually found that found
+
+611
+00:21:27,840 --> 00:21:30,080
+that about a third of independent
+
+612
+00:21:30,080 --> 00:21:32,960
+workers earned over $150,000
+
+613
+00:21:32,960 --> 00:21:35,440
+a year. That's a truckload of money for
+
+614
+00:21:35,440 --> 00:21:38,400
+most people. And I can tell you from my
+
+615
+00:21:38,400 --> 00:21:40,640
+community that the earning capacity of
+
+616
+00:21:40,640 --> 00:21:44,320
+many people is three, four, five times
+
+617
+00:21:44,320 --> 00:21:46,080
+this. In my own practice, it was almost
+
+618
+00:21:46,080 --> 00:21:50,240
+6x that number. Uh working by myself in
+
+619
+00:21:50,240 --> 00:21:52,640
+a my business was messaging positioning
+
+620
+00:21:52,640 --> 00:21:55,200
+strategy for technology companies.
+
+621
+00:21:55,200 --> 00:21:57,840
+And folks are doing this in all sorts of
+
+622
+00:21:57,840 --> 00:22:01,039
+ways from supply chain from advising on
+
+623
+00:22:01,039 --> 00:22:04,159
+supply chain to dog astrology simply by
+
+624
+00:22:04,159 --> 00:22:06,080
+implementing a leverage stack which is
+
+625
+00:22:06,080 --> 00:22:09,039
+knowledge offer systems and scale. And
+
+626
+00:22:09,039 --> 00:22:10,960
+this is not a pie in the sky idea. This
+
+627
+00:22:10,960 --> 00:22:13,440
+is a very practical way to monetize your
+
+628
+00:22:13,440 --> 00:22:15,760
+expertise in a modern age where we have
+
+629
+00:22:15,760 --> 00:22:17,760
+infinite leverage and the economy is
+
+630
+00:22:17,760 --> 00:22:19,440
+going to continue to be more and more
+
+631
+00:22:19,440 --> 00:22:22,960
+decentralized. As a PS very quickly, if
+
+632
+00:22:22,960 --> 00:22:25,280
+this idea is interesting to you, I have
+
+633
+00:22:25,280 --> 00:22:28,880
+both free and paid resources below that
+
+634
+00:22:28,880 --> 00:22:30,799
+can help you accelerate your journey to
+
+635
+00:22:30,799 --> 00:22:32,559
+think about how you might take advantage
+
+636
+00:22:32,559 --> 00:22:34,720
+of this decentralization. This is not
+
+637
+00:22:34,720 --> 00:22:36,080
+meant to be a pitch. If they are
+
+638
+00:22:36,080 --> 00:22:37,440
+interesting, they're below. That's all
+
+639
+00:22:37,440 --> 00:22:40,000
+I'll say about that here. Now all of
+
+640
+00:22:40,000 --> 00:22:42,640
+this this decentralization the shrinking
+
+641
+00:22:42,640 --> 00:22:44,960
+of the firm is going to be accelerated
+
+642
+00:22:44,960 --> 00:22:48,400
+as the opportunity to do more with less
+
+643
+00:22:48,400 --> 00:22:50,480
+becomes more and more pervasive with AI.
+
+644
+00:22:50,480 --> 00:22:52,799
+So we can look at this in the startup
+
+645
+00:22:52,799 --> 00:22:55,840
+economy. As one example, Midjourney, the
+
+646
+00:22:55,840 --> 00:22:57,360
+company that makes all these AI images,
+
+647
+00:22:57,360 --> 00:22:59,440
+they grew from more than they grew to
+
+648
+00:22:59,440 --> 00:23:02,320
+more than 150 million euros in annual
+
+649
+00:23:02,320 --> 00:23:05,360
+revenue with a staff of 10.
+
+650
+00:23:05,360 --> 00:23:09,039
+10 people. That is insane. That would
+
+651
+00:23:09,039 --> 00:23:11,520
+take a thousand people a 100 years ago.
+
+652
+00:23:11,520 --> 00:23:14,000
+More than that maybe. If you look at uh
+
+653
+00:23:14,000 --> 00:23:16,799
+safe super intelligence, they're at a 32
+
+654
+00:23:16,799 --> 00:23:19,919
+billion with a B valuation with 20
+
+655
+00:23:19,919 --> 00:23:21,919
+people. Sam Alman predicts that the
+
+656
+00:23:21,919 --> 00:23:24,480
+first $1 billion oneperson company is
+
+657
+00:23:24,480 --> 00:23:26,559
+going to happen soon. I don't think he's
+
+658
+00:23:26,559 --> 00:23:28,640
+wrong about that.
+
+659
+00:23:28,640 --> 00:23:30,960
+Now, it's important if we're going to
+
+660
+00:23:30,960 --> 00:23:32,240
+look at the positives of
+
+661
+00:23:32,240 --> 00:23:33,600
+decentralization that we look at the
+
+662
+00:23:33,600 --> 00:23:36,240
+negatives. McKenzie's report here shows
+
+663
+00:23:36,240 --> 00:23:39,039
+us that about 62% of these independent
+
+664
+00:23:39,039 --> 00:23:40,400
+workers actually wish that they had
+
+665
+00:23:40,400 --> 00:23:42,159
+full-time employment. So, not everyone
+
+666
+00:23:42,159 --> 00:23:44,400
+sees this transition to a more
+
+667
+00:23:44,400 --> 00:23:46,559
+decentralized labor force as positive.
+
+668
+00:23:46,559 --> 00:23:48,559
+As a side note, if any of you have
+
+669
+00:23:48,559 --> 00:23:50,480
+worked in a big company, you already
+
+670
+00:23:50,480 --> 00:23:52,640
+know that when this is done right,
+
+671
+00:23:52,640 --> 00:23:54,080
+you've seen all the consultants out
+
+672
+00:23:54,080 --> 00:23:55,440
+there selling in your organizations
+
+673
+00:23:55,440 --> 00:23:56,960
+where they're making 10 times what you
+
+674
+00:23:56,960 --> 00:23:58,960
+are in a fraction of the time because
+
+675
+00:23:58,960 --> 00:24:01,360
+they position themselves well. So, this
+
+676
+00:24:01,360 --> 00:24:03,200
+is a reality out there. It's just what
+
+677
+00:24:03,200 --> 00:24:05,200
+we want to do about it. Now, I
+
+678
+00:24:05,200 --> 00:24:07,360
+understand that for many people, this is
+
+679
+00:24:07,360 --> 00:24:10,080
+not seen as a positive. And to me, as
+
+680
+00:24:10,080 --> 00:24:12,400
+the future becomes more decentralized,
+
+681
+00:24:12,400 --> 00:24:15,440
+what I see is the gap here is education.
+
+682
+00:24:15,440 --> 00:24:17,039
+People are not educated on how to
+
+683
+00:24:17,039 --> 00:24:18,720
+package, position, and sell their skills
+
+684
+00:24:18,720 --> 00:24:21,600
+on the open market. Even though this is
+
+685
+00:24:21,600 --> 00:24:23,520
+going to be increasingly the future and
+
+686
+00:24:23,520 --> 00:24:25,600
+even though this is how we all get what
+
+687
+00:24:25,600 --> 00:24:28,559
+we want which is work we like u skill
+
+688
+00:24:28,559 --> 00:24:30,880
+set valued by others more freedom more
+
+689
+00:24:30,880 --> 00:24:33,760
+income more impact there is an education
+
+690
+00:24:33,760 --> 00:24:35,919
+and a skills gap out there that is going
+
+691
+00:24:35,919 --> 00:24:38,559
+to need to be filled if this become if
+
+692
+00:24:38,559 --> 00:24:40,480
+this continues to be more and more of a
+
+693
+00:24:40,480 --> 00:24:43,520
+trend. So let's wrap this up. If AI
+
+694
+00:24:43,520 --> 00:24:46,799
+takes all of our jobs, who buys stuff?
+
+695
+00:24:46,799 --> 00:24:48,720
+I'm going to close out my thesis here
+
+696
+00:24:48,720 --> 00:24:51,360
+with this. We are all conditioned to
+
+697
+00:24:51,360 --> 00:24:54,080
+think that jobs equal money. But in
+
+698
+00:24:54,080 --> 00:24:56,240
+fact, they are the worst way to make
+
+699
+00:24:56,240 --> 00:24:59,600
+money. Whether or not AI eats employment
+
+700
+00:24:59,600 --> 00:25:02,080
+or creates new jobs, the labor force is
+
+701
+00:25:02,080 --> 00:25:04,480
+going to become more decentralized. And
+
+702
+00:25:04,480 --> 00:25:06,720
+the people who buy stuff is the people
+
+703
+00:25:06,720 --> 00:25:09,360
+who create value. It's the same people
+
+704
+00:25:09,360 --> 00:25:11,600
+who have always fueled the economy. is
+
+705
+00:25:11,600 --> 00:25:14,240
+those who are creating and adding value.
+
+706
+00:25:14,240 --> 00:25:16,480
+That's you. That's me. That's all of us
+
+707
+00:25:16,480 --> 00:25:19,039
+if we choose to embrace it. And you can
+
+708
+00:25:19,039 --> 00:25:20,640
+create this value with your current
+
+709
+00:25:20,640 --> 00:25:22,799
+profession, with a new interest, or with
+
+710
+00:25:22,799 --> 00:25:24,480
+any of the new and emerging fields that
+
+711
+00:25:24,480 --> 00:25:26,080
+are going to come out of this new
+
+712
+00:25:26,080 --> 00:25:28,559
+evolution. This shift is something that
+
+713
+00:25:28,559 --> 00:25:31,279
+is coming. It is going to create change,
+
+714
+00:25:31,279 --> 00:25:32,480
+but it's something that should be
+
+715
+00:25:32,480 --> 00:25:35,600
+embraced rather than feared. and know
+
+716
+00:25:35,600 --> 00:25:37,360
+that on the back of all this automation,
+
+717
+00:25:37,360 --> 00:25:39,039
+the ones who learn to use it and learn
+
+718
+00:25:39,039 --> 00:25:41,520
+to create leverage will create freedom.
+
+719
+00:25:41,520 --> 00:25:43,279
+They will create more impact. They will
+
+720
+00:25:43,279 --> 00:25:45,039
+create more economic sustainability for
+
+721
+00:25:45,039 --> 00:25:47,200
+them and the folks around them. So with
+
+722
+00:25:47,200 --> 00:25:48,480
+that, I'm going to share a few other
+
+723
+00:25:48,480 --> 00:25:51,600
+videos uh that explore this uh idea
+
+724
+00:25:51,600 --> 00:25:54,080
+deeper, both of solarreneurship as well
+
+725
+00:25:54,080 --> 00:25:56,640
+as AI. And with that, I'll see you in
+
+726
+00:25:56,640 --> 00:25:58,960
+the next

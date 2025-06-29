@@ -1,0 +1,1763 @@
+1
+00:00:00,080 --> 00:00:03,679
+In 1981, SAP made an appearance at the
+
+2
+00:00:03,679 --> 00:00:06,480
+Systems IT trade show in Germany in
+
+3
+00:00:06,480 --> 00:00:10,240
+order to show off their new R2 software,
+
+4
+00:00:10,240 --> 00:00:12,240
+making it possible for companies to
+
+5
+00:00:12,240 --> 00:00:15,200
+manage resumes, human resources, and job
+
+6
+00:00:15,200 --> 00:00:18,880
+applicants, all from the convenience of
+
+7
+00:00:18,880 --> 00:00:22,160
+computers. The days of filing cabinets
+
+8
+00:00:22,160 --> 00:00:24,800
+and applying to jobs in person had come
+
+9
+00:00:24,800 --> 00:00:28,320
+to an end, and the era of online job
+
+10
+00:00:28,320 --> 00:00:31,119
+boards and applicant tracking systems
+
+11
+00:00:31,119 --> 00:00:34,160
+began. Within a decade, the.com boom
+
+12
+00:00:34,160 --> 00:00:36,079
+completely changed the landscape of
+
+13
+00:00:36,079 --> 00:00:38,320
+recruiting. walking into businesses and
+
+14
+00:00:38,320 --> 00:00:40,879
+applying was replaced by online job
+
+15
+00:00:40,879 --> 00:00:43,520
+boards like Monster and CareerBuilder,
+
+16
+00:00:43,520 --> 00:00:45,840
+allowing people to apply to jobs from
+
+17
+00:00:45,840 --> 00:00:48,960
+anywhere in the world and dramatically
+
+18
+00:00:48,960 --> 00:00:51,680
+increasing the volume of candidates that
+
+19
+00:00:51,680 --> 00:00:54,399
+any one job would receive. To manage the
+
+20
+00:00:54,399 --> 00:00:57,280
+surge, dedicated ATS platforms like
+
+21
+00:00:57,280 --> 00:01:00,800
+TLEO, ISIMS, and job fight became wildly
+
+22
+00:01:00,800 --> 00:01:02,879
+popular in large part because they
+
+23
+00:01:02,879 --> 00:01:05,280
+offered services like resume parsing,
+
+24
+00:01:05,280 --> 00:01:08,640
+analytics, and candidate ranking. By the
+
+25
+00:01:08,640 --> 00:01:12,159
+201s, SAS companies moved ATS onto the
+
+26
+00:01:12,159 --> 00:01:14,720
+cloud, allowing it to be integrated with
+
+27
+00:01:14,720 --> 00:01:17,680
+new websites like LinkedIn and Indeed,
+
+28
+00:01:17,680 --> 00:01:20,080
+and making it now more coste effective
+
+29
+00:01:20,080 --> 00:01:23,119
+to do all of your job hiring online than
+
+30
+00:01:23,119 --> 00:01:25,600
+it was to do it through human resources
+
+31
+00:01:25,600 --> 00:01:29,200
+inhouse. And by 2020, most companies
+
+32
+00:01:29,200 --> 00:01:31,360
+were now pairing their ATS with their
+
+33
+00:01:31,360 --> 00:01:34,640
+own CRM and AI machine learning in order
+
+34
+00:01:34,640 --> 00:01:37,680
+to completely automize the entire job
+
+35
+00:01:37,680 --> 00:01:40,880
+application process. ATS would now rank
+
+36
+00:01:40,880 --> 00:01:42,880
+candidates, communicate with them
+
+37
+00:01:42,880 --> 00:01:44,880
+through email chat bots, and
+
+38
+00:01:44,880 --> 00:01:47,840
+automatically schedule their interviews,
+
+39
+00:01:47,840 --> 00:01:50,079
+making it possible for another human
+
+40
+00:01:50,079 --> 00:01:53,360
+being to have never seen your resume
+
+41
+00:01:53,360 --> 00:01:56,159
+until the day you show up for your
+
+42
+00:01:56,159 --> 00:01:58,640
+interview. For the sake of convenience
+
+43
+00:01:58,640 --> 00:02:01,520
+and profit, corporate America set the
+
+44
+00:02:01,520 --> 00:02:04,560
+entire job market on fire, leaving
+
+45
+00:02:04,560 --> 00:02:08,239
+behind a bottomless void of unemployed,
+
+46
+00:02:08,239 --> 00:02:11,520
+desperate, and ghosted job applicants,
+
+47
+00:02:11,520 --> 00:02:13,520
+dragging millions of potentially
+
+48
+00:02:13,520 --> 00:02:16,400
+qualified people into the trash bin. All
+
+49
+00:02:16,400 --> 00:02:19,040
+because they did not create an ATS
+
+50
+00:02:19,040 --> 00:02:21,599
+optimized resume crammed full of
+
+51
+00:02:21,599 --> 00:02:24,160
+keywords from the job description. For
+
+52
+00:02:24,160 --> 00:02:25,920
+those of you who are new to the channel,
+
+53
+00:02:25,920 --> 00:02:28,000
+I am a job market economist who has
+
+54
+00:02:28,000 --> 00:02:29,680
+worked for the federal government, the
+
+55
+00:02:29,680 --> 00:02:32,640
+private sector, and R1 public university
+
+56
+00:02:32,640 --> 00:02:35,519
+since 2017. I've coached thousands of
+
+57
+00:02:35,519 --> 00:02:37,760
+students, given hundreds of lectures,
+
+58
+00:02:37,760 --> 00:02:39,920
+and taught several courses on career
+
+59
+00:02:39,920 --> 00:02:42,239
+literacy in that time, which is not to
+
+60
+00:02:42,239 --> 00:02:44,879
+brag at all, but to say that I think
+
+61
+00:02:44,879 --> 00:02:47,519
+about the job market probably more than
+
+62
+00:02:47,519 --> 00:02:49,920
+99.9999%
+
+63
+00:02:49,920 --> 00:02:52,720
+of people. So, let me confirm something
+
+64
+00:02:52,720 --> 00:02:58,319
+for you that you already know. It sucks.
+
+65
+00:02:58,319 --> 00:03:02,640
+It is so insanely demoralizing to apply
+
+66
+00:03:02,640 --> 00:03:05,200
+for a job in the United States today.
+
+67
+00:03:05,200 --> 00:03:08,000
+And job seekers know this, but they
+
+68
+00:03:08,000 --> 00:03:10,560
+typically don't have the language or the
+
+69
+00:03:10,560 --> 00:03:13,440
+economic expertise in order to really
+
+70
+00:03:13,440 --> 00:03:16,080
+understand both what's going on and what
+
+71
+00:03:16,080 --> 00:03:19,200
+they can do to fix it. So, that's what
+
+72
+00:03:19,200 --> 00:03:21,360
+I'm going to talk about today. I'm going
+
+73
+00:03:21,360 --> 00:03:24,080
+to break down the nuances of why online
+
+74
+00:03:24,080 --> 00:03:26,159
+job boards don't work most of the time
+
+75
+00:03:26,159 --> 00:03:28,400
+and several different things that you or
+
+76
+00:03:28,400 --> 00:03:31,040
+your loved ones can do to land relevant
+
+77
+00:03:31,040 --> 00:03:33,440
+and hopefully well-paying work in
+
+78
+00:03:33,440 --> 00:03:37,040
+today's economy. And it's a lot to go
+
+79
+00:03:37,040 --> 00:03:39,280
+over, so please be sure to like this
+
+80
+00:03:39,280 --> 00:03:41,519
+video and subscribe if you are new. And
+
+81
+00:03:41,519 --> 00:03:44,480
+let's just get right into it. This last
+
+82
+00:03:44,480 --> 00:03:46,720
+March, which is our most recent data,
+
+83
+00:03:46,720 --> 00:03:50,000
+there were 7.2 million job openings in
+
+84
+00:03:50,000 --> 00:03:53,280
+the United States, 5.4 million of which
+
+85
+00:03:53,280 --> 00:03:55,599
+ended up being filled. According to the
+
+86
+00:03:55,599 --> 00:03:58,000
+best research that we have, only about
+
+87
+00:03:58,000 --> 00:04:00,480
+1th3 of those jobs end up getting filled
+
+88
+00:04:00,480 --> 00:04:03,040
+by public online job boards like Indeed
+
+89
+00:04:03,040 --> 00:04:04,959
+or LinkedIn. And when we look at the
+
+90
+00:04:04,959 --> 00:04:08,239
+people who apply, only about 3% end up
+
+91
+00:04:08,239 --> 00:04:10,480
+getting brought in for an interview. And
+
+92
+00:04:10,480 --> 00:04:12,000
+then of those brought in for an
+
+93
+00:04:12,000 --> 00:04:14,799
+interview, about 48% of them actually
+
+94
+00:04:14,799 --> 00:04:16,880
+end up getting the job, which makes
+
+95
+00:04:16,880 --> 00:04:20,000
+sense. Now, there are about 20 million
+
+96
+00:04:20,000 --> 00:04:22,639
+Americans applying for jobs at any given
+
+97
+00:04:22,639 --> 00:04:25,120
+time, including both unemployed people
+
+98
+00:04:25,120 --> 00:04:27,360
+and currently employed people. Job
+
+99
+00:04:27,360 --> 00:04:30,720
+seekers submit an average of 50 résumés
+
+100
+00:04:30,720 --> 00:04:33,360
+per month, which multiplied by 20
+
+101
+00:04:33,360 --> 00:04:35,600
+million job seekers comes out to an
+
+102
+00:04:35,600 --> 00:04:38,560
+average of a clean 1 billion job
+
+103
+00:04:38,560 --> 00:04:41,120
+applications submitted in the United
+
+104
+00:04:41,120 --> 00:04:44,320
+States every single month. So, let's do
+
+105
+00:04:44,320 --> 00:04:46,320
+some math. Roughly 1 billion
+
+106
+00:04:46,320 --> 00:04:48,720
+applications were submitted in March and
+
+107
+00:04:48,720 --> 00:04:51,280
+5.4 million people ended up getting
+
+108
+00:04:51,280 --> 00:04:53,680
+hired. Of that 5.4 4 million who were
+
+109
+00:04:53,680 --> 00:04:56,639
+hired, 36% of them came from public
+
+110
+00:04:56,639 --> 00:04:58,960
+online job boards. So that means that
+
+111
+00:04:58,960 --> 00:05:00,880
+looking purely at conservative
+
+112
+00:05:00,880 --> 00:05:04,160
+statistical odds, the likelihood that a
+
+113
+00:05:04,160 --> 00:05:06,800
+single resume submitted to a public
+
+114
+00:05:06,800 --> 00:05:09,280
+online job board will lead to you
+
+115
+00:05:09,280 --> 00:05:13,759
+getting hired is 0.19%
+
+116
+00:05:13,759 --> 00:05:18,560
+or 1 in every 514 résumés. It is easier
+
+117
+00:05:18,560 --> 00:05:21,680
+to maxrate shiny hunt in Pokemon Scarlet
+
+118
+00:05:21,680 --> 00:05:24,639
+and Violet than it is to land a job
+
+119
+00:05:24,639 --> 00:05:27,280
+through Indeed in America. But that
+
+120
+00:05:27,280 --> 00:05:29,759
+paints an extremely grim picture and is
+
+121
+00:05:29,759 --> 00:05:31,840
+admittedly not the most academically
+
+122
+00:05:31,840 --> 00:05:34,000
+honest way to look at this problem. But
+
+123
+00:05:34,000 --> 00:05:36,880
+I want you to hold that one in every 514
+
+124
+00:05:36,880 --> 00:05:38,880
+in your mind for a moment because we're
+
+125
+00:05:38,880 --> 00:05:40,560
+going to come back to it later. The
+
+126
+00:05:40,560 --> 00:05:43,039
+truth is that that average of 50
+
+127
+00:05:43,039 --> 00:05:45,360
+applications being submitted by every
+
+128
+00:05:45,360 --> 00:05:48,479
+job seeker every month is absolutely
+
+129
+00:05:48,479 --> 00:05:51,840
+being skewed by bots and unserious job
+
+130
+00:05:51,840 --> 00:05:55,120
+seekers. Anytime that Google, NASA,
+
+131
+00:05:55,120 --> 00:05:57,440
+Apple, or really any company with name
+
+132
+00:05:57,440 --> 00:06:00,400
+recognition posts a job, thousands of
+
+133
+00:06:00,400 --> 00:06:03,039
+unqualified people will apply to it
+
+134
+00:06:03,039 --> 00:06:04,639
+simply because they're shooting their
+
+135
+00:06:04,639 --> 00:06:06,639
+shot because they want to work for that
+
+136
+00:06:06,639 --> 00:06:09,280
+company. Even my office gets hundreds of
+
+137
+00:06:09,280 --> 00:06:11,840
+applicants every time that we post a job
+
+138
+00:06:11,840 --> 00:06:14,080
+because people simply want to work at
+
+139
+00:06:14,080 --> 00:06:16,639
+the university whether they're qualified
+
+140
+00:06:16,639 --> 00:06:20,560
+for that job or not. And then you've got
+
+141
+00:06:20,560 --> 00:06:25,039
+bots. Some people will see those 1 in514
+
+142
+00:06:25,039 --> 00:06:28,319
+odds and think, "Great, all I need to do
+
+143
+00:06:28,319 --> 00:06:31,039
+is have a Chrome extension bot submit
+
+144
+00:06:31,039 --> 00:06:34,160
+500 job applications for me on Indeed,
+
+145
+00:06:34,160 --> 00:06:37,199
+and then I'm good to go, baby." But on
+
+146
+00:06:37,199 --> 00:06:39,440
+top of being extremely smoothrained
+
+147
+00:06:39,440 --> 00:06:41,680
+behavior, this is also where the problem
+
+148
+00:06:41,680 --> 00:06:43,680
+of like the dead internet theory kicks
+
+149
+00:06:43,680 --> 00:06:46,400
+in because online job boards just become
+
+150
+00:06:46,400 --> 00:06:48,639
+this vicious cycle where people are
+
+151
+00:06:48,639 --> 00:06:51,280
+mass-sitting applications through Chrome
+
+152
+00:06:51,280 --> 00:06:52,960
+extension bots and then those
+
+153
+00:06:52,960 --> 00:06:55,520
+applications are getting autorejected by
+
+154
+00:06:55,520 --> 00:06:58,720
+ATS bots. It's a lot like Neon Genesis
+
+155
+00:06:58,720 --> 00:07:01,120
+Evangelion. Not because robots are
+
+156
+00:07:01,120 --> 00:07:02,800
+fighting each other, but because your
+
+157
+00:07:02,800 --> 00:07:04,960
+dad hates you and you're forever alone.
+
+158
+00:07:04,960 --> 00:07:07,599
+But here in lies the problem. In my
+
+159
+00:07:07,599 --> 00:07:09,840
+view, there are really only three
+
+160
+00:07:09,840 --> 00:07:11,840
+possible solutions to this moving
+
+161
+00:07:11,840 --> 00:07:14,639
+forward. The first solution is that we
+
+162
+00:07:14,639 --> 00:07:17,759
+simply embrace the chaos. That we make
+
+163
+00:07:17,759 --> 00:07:21,440
+AI bot optimization the primary way that
+
+164
+00:07:21,440 --> 00:07:24,080
+people apply for and are selected for
+
+165
+00:07:24,080 --> 00:07:26,400
+jobs. This is probably what those tech
+
+166
+00:07:26,400 --> 00:07:28,960
+bros who make HR software want to see
+
+167
+00:07:28,960 --> 00:07:30,960
+happen. But the problem with that
+
+168
+00:07:30,960 --> 00:07:34,160
+solution is twofold. First and foremost,
+
+169
+00:07:34,160 --> 00:07:37,599
+the population is just not educated or
+
+170
+00:07:37,599 --> 00:07:39,599
+tech-savvy enough in order to do this
+
+171
+00:07:39,599 --> 00:07:42,080
+well. And we see this already because
+
+172
+00:07:42,080 --> 00:07:44,960
+ATS optimization requires baseline
+
+173
+00:07:44,960 --> 00:07:47,039
+critical thinking, literacy, and
+
+174
+00:07:47,039 --> 00:07:49,919
+self-marketing skills. Skills that a lot
+
+175
+00:07:49,919 --> 00:07:53,360
+of the seniors I teach in college don't
+
+176
+00:07:53,360 --> 00:07:56,160
+even have yet. probably twothirds of the
+
+177
+00:07:56,160 --> 00:07:57,919
+time that I have this conversation with
+
+178
+00:07:57,919 --> 00:08:00,319
+a student, you can see that it goes in
+
+179
+00:08:00,319 --> 00:08:03,199
+one ear and out the other. Too many
+
+180
+00:08:03,199 --> 00:08:05,360
+people have this dysfunctional belief
+
+181
+00:08:05,360 --> 00:08:07,520
+where they think that their awards and
+
+182
+00:08:07,520 --> 00:08:09,199
+their degrees should speak for
+
+183
+00:08:09,199 --> 00:08:11,120
+themselves and then they end up
+
+184
+00:08:11,120 --> 00:08:13,599
+self-sabotaging themselves when say
+
+185
+00:08:13,599 --> 00:08:15,360
+writing a resume, but that's a whole
+
+186
+00:08:15,360 --> 00:08:17,759
+other video. The other problem with this
+
+187
+00:08:17,759 --> 00:08:21,840
+solution is that ATS just isn't fair.
+
+188
+00:08:21,840 --> 00:08:24,240
+Workday is facing a collective action
+
+189
+00:08:24,240 --> 00:08:27,360
+lawsuit right now because so many people
+
+190
+00:08:27,360 --> 00:08:29,520
+believe that their ATS is actively
+
+191
+00:08:29,520 --> 00:08:31,599
+discriminating against candidates.
+
+192
+00:08:31,599 --> 00:08:34,800
+Amazon had to scrap their old ATS
+
+193
+00:08:34,800 --> 00:08:37,279
+because it was proven to be downvoting
+
+194
+00:08:37,279 --> 00:08:40,240
+resumes that had the word women in it.
+
+195
+00:08:40,240 --> 00:08:43,120
+Because ATS is trained off of previous
+
+196
+00:08:43,120 --> 00:08:46,080
+hires, it optimizes for people who are
+
+197
+00:08:46,080 --> 00:08:48,720
+like those already at the company, which
+
+198
+00:08:48,720 --> 00:08:51,440
+punishes creativity, makes it impossible
+
+199
+00:08:51,440 --> 00:08:53,519
+to get hired with a non-traditional
+
+200
+00:08:53,519 --> 00:08:56,240
+resume format, and rewards practices
+
+201
+00:08:56,240 --> 00:08:59,120
+like keyword cramming at the expense of
+
+202
+00:08:59,120 --> 00:09:02,160
+using context, merit, and transferable
+
+203
+00:09:02,160 --> 00:09:05,360
+skills to assess a potential hire. You
+
+204
+00:09:05,360 --> 00:09:07,440
+know, something that human beings are
+
+205
+00:09:07,440 --> 00:09:09,920
+already pretty damn good at. So that
+
+206
+00:09:09,920 --> 00:09:12,080
+brings us to our second possible
+
+207
+00:09:12,080 --> 00:09:15,920
+solution, tech regulation. Trust me, I
+
+208
+00:09:15,920 --> 00:09:18,399
+know every American who heard that is
+
+209
+00:09:18,399 --> 00:09:21,040
+already laughing because we have never
+
+210
+00:09:21,040 --> 00:09:23,279
+had ethical tech regulation in this
+
+211
+00:09:23,279 --> 00:09:26,240
+country. Our politicians are too old.
+
+212
+00:09:26,240 --> 00:09:29,279
+Our tech CEOs are too greedy. And the
+
+213
+00:09:29,279 --> 00:09:32,399
+general population is just too apathetic
+
+214
+00:09:32,399 --> 00:09:35,120
+to push laws that help make tech and
+
+215
+00:09:35,120 --> 00:09:38,800
+hiring fair. So, I just don't personally
+
+216
+00:09:38,800 --> 00:09:42,320
+see good ATS regulation going through. I
+
+217
+00:09:42,320 --> 00:09:44,560
+would love to be proven wrong, but I'm
+
+218
+00:09:44,560 --> 00:09:47,040
+not holding my breath. So the third
+
+219
+00:09:47,040 --> 00:09:50,480
+solution that I see is also one that I'm
+
+220
+00:09:50,480 --> 00:09:52,880
+seeing a lot of already frustrated
+
+221
+00:09:52,880 --> 00:09:55,440
+companies move towards and that's
+
+222
+00:09:55,440 --> 00:09:59,120
+rehumanizing the hiring process and is
+
+223
+00:09:59,120 --> 00:10:01,040
+probably the biggest opportunity that
+
+224
+00:10:01,040 --> 00:10:03,200
+Americans have in order to land
+
+225
+00:10:03,200 --> 00:10:05,279
+meaningful, relevant and highpaying
+
+226
+00:10:05,279 --> 00:10:07,920
+employment in their target industry in
+
+227
+00:10:07,920 --> 00:10:11,040
+2025. Okay, now I know that that sounds
+
+228
+00:10:11,040 --> 00:10:13,279
+like some woo woo So, let me be
+
+229
+00:10:13,279 --> 00:10:16,560
+perfectly clear. When I say rehumanizing
+
+230
+00:10:16,560 --> 00:10:19,120
+the hiring process, I'm talking about
+
+231
+00:10:19,120 --> 00:10:21,760
+leaning into those activities that we
+
+232
+00:10:21,760 --> 00:10:24,880
+used to do before online job boards even
+
+233
+00:10:24,880 --> 00:10:28,160
+existed. Circa 1980. We're talking about
+
+234
+00:10:28,160 --> 00:10:30,320
+networking events, having full-time
+
+235
+00:10:30,320 --> 00:10:33,360
+recruiters, doing job trials, revamping
+
+236
+00:10:33,360 --> 00:10:35,839
+internship pipeline programs, going to
+
+237
+00:10:35,839 --> 00:10:38,000
+college career fairs, using your local
+
+238
+00:10:38,000 --> 00:10:40,160
+workforce services. in many ways
+
+239
+00:10:40,160 --> 00:10:42,640
+outright rejecting modernity and
+
+240
+00:10:42,640 --> 00:10:44,880
+returning to monkey. But if you're
+
+241
+00:10:44,880 --> 00:10:46,640
+chronically online, you're probably a
+
+242
+00:10:46,640 --> 00:10:49,040
+bit skeptical of me saying this one
+
+243
+00:10:49,040 --> 00:10:51,440
+because return to the past movements
+
+244
+00:10:51,440 --> 00:10:53,440
+literally never work. And like trust me,
+
+245
+00:10:53,440 --> 00:10:55,519
+I I hear you on that one. But also
+
+246
+00:10:55,519 --> 00:10:57,680
+because you could easily point at me and
+
+247
+00:10:57,680 --> 00:11:00,160
+say, "Wait a minute, this guy's a biased
+
+248
+00:11:00,160 --> 00:11:03,360
+shill. He works for a university. So, of
+
+249
+00:11:03,360 --> 00:11:05,360
+course, he wants people convinced that
+
+250
+00:11:05,360 --> 00:11:07,600
+career fairs are effective because he
+
+251
+00:11:07,600 --> 00:11:09,360
+wants more companies to pay to recruit
+
+252
+00:11:09,360 --> 00:11:11,680
+at his school and he wants more students
+
+253
+00:11:11,680 --> 00:11:14,079
+to enroll at his university as a result
+
+254
+00:11:14,079 --> 00:11:16,240
+of them being convinced that college is
+
+255
+00:11:16,240 --> 00:11:19,120
+a viable pathway to employment. And
+
+256
+00:11:19,120 --> 00:11:24,560
+honestly, yeah, a little bit. But I also
+
+257
+00:11:24,560 --> 00:11:27,760
+work for a state school. So unless you
+
+258
+00:11:27,760 --> 00:11:31,839
+are a 17-year-old in my state, I get
+
+259
+00:11:31,839 --> 00:11:34,000
+nothing. whatsoever out of trying to
+
+260
+00:11:34,000 --> 00:11:36,399
+convince you on this. The main reason
+
+261
+00:11:36,399 --> 00:11:39,040
+I'm saying it is because I literally
+
+262
+00:11:39,040 --> 00:11:41,839
+analyze the job market for a living and
+
+263
+00:11:41,839 --> 00:11:44,000
+this is what we are seeing companies
+
+264
+00:11:44,000 --> 00:11:46,240
+move toward. And the data really speaks
+
+265
+00:11:46,240 --> 00:11:49,120
+to it too considering that only 1/3 of
+
+266
+00:11:49,120 --> 00:11:51,120
+jobs are getting filled by these online
+
+267
+00:11:51,120 --> 00:11:53,279
+job boards right now. A number that's
+
+268
+00:11:53,279 --> 00:11:55,200
+probably even lower for full-time
+
+269
+00:11:55,200 --> 00:11:57,680
+salaried positions. The rest of it, the
+
+270
+00:11:57,680 --> 00:12:00,000
+so-called hidden job market that people
+
+271
+00:12:00,000 --> 00:12:03,120
+like to talk about, is really just being
+
+272
+00:12:03,120 --> 00:12:06,959
+done through human centric hiring and is
+
+273
+00:12:06,959 --> 00:12:09,360
+way more statistically likely to
+
+274
+00:12:09,360 --> 00:12:11,760
+actually pay off for you than trying to
+
+275
+00:12:11,760 --> 00:12:13,519
+brute force your way into the
+
+276
+00:12:13,519 --> 00:12:15,839
+professional workforce through Chrome
+
+277
+00:12:15,839 --> 00:12:18,720
+extension bots. So, here's how you take
+
+278
+00:12:18,720 --> 00:12:21,279
+advantage of it. First and foremost,
+
+279
+00:12:21,279 --> 00:12:24,800
+recruiters. There are at least 200,000
+
+280
+00:12:24,800 --> 00:12:26,639
+people working in talent acquisition
+
+281
+00:12:26,639 --> 00:12:29,360
+across the United States. So, take
+
+282
+00:12:29,360 --> 00:12:31,680
+advantage of them. The easiest way to
+
+283
+00:12:31,680 --> 00:12:34,480
+find them is to go onto a company's page
+
+284
+00:12:34,480 --> 00:12:37,120
+on LinkedIn, going into the people tab,
+
+285
+00:12:37,120 --> 00:12:39,120
+and literally typing in the word
+
+286
+00:12:39,120 --> 00:12:42,240
+recruiter or talent acquisition, hitting
+
+287
+00:12:42,240 --> 00:12:45,200
+enter, narrowing it to your geographical
+
+288
+00:12:45,200 --> 00:12:47,279
+region, and then finding whichever
+
+289
+00:12:47,279 --> 00:12:49,519
+person is the most active on LinkedIn
+
+290
+00:12:49,519 --> 00:12:52,079
+and reaching out to them. And then just
+
+291
+00:12:52,079 --> 00:12:53,760
+let them know what your context and
+
+292
+00:12:53,760 --> 00:12:56,480
+intentions are. Say something like, "Hi,
+
+293
+00:12:56,480 --> 00:12:59,360
+my name is Brian and I'm a senior
+
+294
+00:12:59,360 --> 00:13:02,320
+studying marine biology at Oregon State
+
+295
+00:13:02,320 --> 00:13:05,440
+and I'm very interested in role at
+
+296
+00:13:05,440 --> 00:13:07,200
+company and would like to know if
+
+297
+00:13:07,200 --> 00:13:08,959
+there's anything else I can do in order
+
+298
+00:13:08,959 --> 00:13:11,600
+to be an effective candidate. Or better
+
+299
+00:13:11,600 --> 00:13:15,120
+yet, apply first and then reach out to
+
+300
+00:13:15,120 --> 00:13:16,800
+them on LinkedIn to let them know that
+
+301
+00:13:16,800 --> 00:13:18,560
+you applied. This isn't going to
+
+302
+00:13:18,560 --> 00:13:20,800
+guarantee you an interview, but at the
+
+303
+00:13:20,800 --> 00:13:22,639
+very least, it can help ensure that
+
+304
+00:13:22,639 --> 00:13:24,560
+you're not going to get autodeleted by
+
+305
+00:13:24,560 --> 00:13:27,680
+their ATS system. If you are a normal
+
+306
+00:13:27,680 --> 00:13:30,079
+human being like the rest of us, and you
+
+307
+00:13:30,079 --> 00:13:32,320
+don't have the power of nepotism on your
+
+308
+00:13:32,320 --> 00:13:35,040
+side, then recruiters need to become
+
+309
+00:13:35,040 --> 00:13:37,440
+your best friend. Now, if the company's
+
+310
+00:13:37,440 --> 00:13:39,600
+not on LinkedIn, then the next best way
+
+311
+00:13:39,600 --> 00:13:41,600
+to find the recruiters, assuming they're
+
+312
+00:13:41,600 --> 00:13:43,839
+not in the directory, is to look up
+
+313
+00:13:43,839 --> 00:13:46,399
+hiring events that that company goes to.
+
+314
+00:13:46,399 --> 00:13:48,000
+Typically, when there's something like a
+
+315
+00:13:48,000 --> 00:13:50,480
+public job fair, the organizers will
+
+316
+00:13:50,480 --> 00:13:52,639
+list the name of the companies and the
+
+317
+00:13:52,639 --> 00:13:54,560
+email addresses of the recruiters who
+
+318
+00:13:54,560 --> 00:13:56,240
+attended. So, that can be a really
+
+319
+00:13:56,240 --> 00:13:58,240
+effective way too to reach out to that
+
+320
+00:13:58,240 --> 00:14:01,360
+company. And that leads us to career
+
+321
+00:14:01,360 --> 00:14:04,480
+fairs. If you are a college student or
+
+322
+00:14:04,480 --> 00:14:06,800
+if you are at a trade school, then
+
+323
+00:14:06,800 --> 00:14:09,839
+statistically speaking, career fairs are
+
+324
+00:14:09,839 --> 00:14:12,639
+your most viable pathway into the
+
+325
+00:14:12,639 --> 00:14:15,360
+professional workforce. According to the
+
+326
+00:14:15,360 --> 00:14:18,800
+best surveys we have on hiring in the
+
+327
+00:14:18,800 --> 00:14:23,360
+United States, 91% of companies use
+
+328
+00:14:23,360 --> 00:14:25,440
+career fairs in order to hire their
+
+329
+00:14:25,440 --> 00:14:28,480
+entry-level full-time salaried staff for
+
+330
+00:14:28,480 --> 00:14:30,880
+better or worse. Meaning that schools
+
+331
+00:14:30,880 --> 00:14:33,600
+continue to hold a total monopoly over
+
+332
+00:14:33,600 --> 00:14:35,839
+the entry-level job market. If you want
+
+333
+00:14:35,839 --> 00:14:38,240
+to be a graphic designer, a teacher, an
+
+334
+00:14:38,240 --> 00:14:41,279
+engineer, a pilot, etc., etc., etc.,
+
+335
+00:14:41,279 --> 00:14:43,600
+then you are probably going to get your
+
+336
+00:14:43,600 --> 00:14:45,760
+first big boy job at one of these
+
+337
+00:14:45,760 --> 00:14:48,880
+events. Because if a company requires
+
+338
+00:14:48,880 --> 00:14:51,760
+some type of degree, whether that's a
+
+339
+00:14:51,760 --> 00:14:53,279
+traditional four-year degree, something
+
+340
+00:14:53,279 --> 00:14:55,279
+from a trade school, or a technical
+
+341
+00:14:55,279 --> 00:14:57,760
+certification, they're not going to
+
+342
+00:14:57,760 --> 00:15:00,639
+bother posting on Indeed or LinkedIn in
+
+343
+00:15:00,639 --> 00:15:03,040
+order to find entry-level professionals.
+
+344
+00:15:03,040 --> 00:15:05,040
+They are going to take a couple
+
+345
+00:15:05,040 --> 00:15:07,600
+afternoons out of the year, go directly
+
+346
+00:15:07,600 --> 00:15:10,079
+to these events at these schools, and
+
+347
+00:15:10,079 --> 00:15:12,560
+then have the schools quite literally
+
+348
+00:15:12,560 --> 00:15:15,279
+spoon feed them interested, qualified
+
+349
+00:15:15,279 --> 00:15:18,240
+talent. It's just the way that the job
+
+350
+00:15:18,240 --> 00:15:20,480
+market works in America. Online job
+
+351
+00:15:20,480 --> 00:15:22,800
+boards are just really bad for hiring
+
+352
+00:15:22,800 --> 00:15:25,279
+entry-level jobs that require a degree.
+
+353
+00:15:25,279 --> 00:15:26,880
+There are too many bots on these job
+
+354
+00:15:26,880 --> 00:15:29,680
+boards and their own ATS is not going to
+
+355
+00:15:29,680 --> 00:15:32,000
+be good enough to look at the diversity
+
+356
+00:15:32,000 --> 00:15:34,240
+of experiences that somebody can gain in
+
+357
+00:15:34,240 --> 00:15:37,120
+college and accurately predict who will
+
+358
+00:15:37,120 --> 00:15:40,079
+be a good candidate. So at least when it
+
+359
+00:15:40,079 --> 00:15:42,399
+comes to starting your career, career
+
+360
+00:15:42,399 --> 00:15:44,720
+fairs really are your best bet. So
+
+361
+00:15:44,720 --> 00:15:46,800
+here's what you do. Look at the event
+
+362
+00:15:46,800 --> 00:15:48,720
+ahead of time. Figure out which
+
+363
+00:15:48,720 --> 00:15:50,880
+companies are the most relevant to your
+
+364
+00:15:50,880 --> 00:15:53,360
+major and/or your career goals. Print
+
+365
+00:15:53,360 --> 00:15:57,120
+off a folder full of onepage résumés.
+
+366
+00:15:57,120 --> 00:15:58,560
+Anything more is going to make you look
+
+367
+00:15:58,560 --> 00:16:01,759
+like an unfocused dweeb. Take a shower.
+
+368
+00:16:01,759 --> 00:16:04,880
+Put on something professional and go to
+
+369
+00:16:04,880 --> 00:16:07,839
+the event. If you don't have the social
+
+370
+00:16:07,839 --> 00:16:10,399
+skills, the self-awareness, or just the
+
+371
+00:16:10,399 --> 00:16:13,040
+disposition to do something like that,
+
+372
+00:16:13,040 --> 00:16:15,440
+then I really hope your Etsy shop takes
+
+373
+00:16:15,440 --> 00:16:18,240
+off, man, because corporate America is
+
+374
+00:16:18,240 --> 00:16:20,480
+just not for you. And by the way, just
+
+375
+00:16:20,480 --> 00:16:22,880
+to reiterate the point, career fairs are
+
+376
+00:16:22,880 --> 00:16:25,360
+also used by trade schools, community
+
+377
+00:16:25,360 --> 00:16:27,920
+colleges, and technical schools in order
+
+378
+00:16:27,920 --> 00:16:29,920
+to do professional placement into the
+
+379
+00:16:29,920 --> 00:16:31,839
+industries that they partner with. They
+
+380
+00:16:31,839 --> 00:16:33,920
+might call it something like an industry
+
+381
+00:16:33,920 --> 00:16:35,759
+expo in order to sound a little more
+
+382
+00:16:35,759 --> 00:16:37,920
+bluecollar, but all of the same things
+
+383
+00:16:37,920 --> 00:16:40,720
+that I just said equally apply. Now, if
+
+384
+00:16:40,720 --> 00:16:43,040
+you're not a student, then definitely
+
+385
+00:16:43,040 --> 00:16:45,040
+don't sleep on your state's workforce
+
+386
+00:16:45,040 --> 00:16:47,839
+services. They have the best data on
+
+387
+00:16:47,839 --> 00:16:50,160
+what jobs are available, how many are
+
+388
+00:16:50,160 --> 00:16:52,560
+available, and how you can land those
+
+389
+00:16:52,560 --> 00:16:55,759
+jobs in your area. And many smaller
+
+390
+00:16:55,759 --> 00:16:58,000
+companies, especially in rural parts of
+
+391
+00:16:58,000 --> 00:17:00,079
+the state, maintain a working
+
+392
+00:17:00,079 --> 00:17:02,160
+relationship with workforce services.
+
+393
+00:17:02,160 --> 00:17:04,160
+They have career coaches, resume
+
+394
+00:17:04,160 --> 00:17:06,959
+writers, therapists, vocational rehab
+
+395
+00:17:06,959 --> 00:17:09,679
+people, training program scholarships,
+
+396
+00:17:09,679 --> 00:17:12,079
+and are the job market lifeblood of
+
+397
+00:17:12,079 --> 00:17:14,959
+rural America. I know that workforce
+
+398
+00:17:14,959 --> 00:17:17,839
+services gets a bad rap, but trust me,
+
+399
+00:17:17,839 --> 00:17:20,480
+take advantage of it if you are not in
+
+400
+00:17:20,480 --> 00:17:22,880
+school and especially if you live in a
+
+401
+00:17:22,880 --> 00:17:25,520
+rural area. If for no other reason than
+
+402
+00:17:25,520 --> 00:17:27,679
+the fact that your taxpayer dollars are
+
+403
+00:17:27,679 --> 00:17:29,600
+already paying for it, another thing
+
+404
+00:17:29,600 --> 00:17:31,760
+that I'm seeing a lot more companies do
+
+405
+00:17:31,760 --> 00:17:33,360
+that I wish more people would take
+
+406
+00:17:33,360 --> 00:17:36,400
+advantage of are internship pipeline
+
+407
+00:17:36,400 --> 00:17:38,640
+programs. Obviously, most of these are
+
+408
+00:17:38,640 --> 00:17:41,360
+focused on college, but there are
+
+409
+00:17:41,360 --> 00:17:43,520
+internship pipeline programs open to
+
+410
+00:17:43,520 --> 00:17:46,160
+both high schoolers and just community
+
+411
+00:17:46,160 --> 00:17:48,000
+members out working in the world who
+
+412
+00:17:48,000 --> 00:17:50,240
+don't have a degree. If you don't have
+
+413
+00:17:50,240 --> 00:17:53,039
+directly related experience, then this
+
+414
+00:17:53,039 --> 00:17:55,760
+is the most effective way to really
+
+415
+00:17:55,760 --> 00:17:58,400
+bolster your resume and get your foot in
+
+416
+00:17:58,400 --> 00:18:00,720
+the door into a target industry. And the
+
+417
+00:18:00,720 --> 00:18:03,200
+good news is that almost all internships
+
+418
+00:18:03,200 --> 00:18:05,440
+are paid nowadays because of legal
+
+419
+00:18:05,440 --> 00:18:07,120
+interpretations of the Fair Labor
+
+420
+00:18:07,120 --> 00:18:09,440
+Standards Act. Just go onto the company
+
+421
+00:18:09,440 --> 00:18:11,440
+website, see what the baseline
+
+422
+00:18:11,440 --> 00:18:14,160
+qualifications for, and honestly, and
+
+423
+00:18:14,160 --> 00:18:15,440
+I'm going to sound like a total
+
+424
+00:18:15,440 --> 00:18:17,919
+hypocrite here for a second, even if you
+
+425
+00:18:17,919 --> 00:18:20,480
+don't meet all of those qualifications,
+
+426
+00:18:20,480 --> 00:18:24,320
+apply anyway. Job descriptions are often
+
+427
+00:18:24,320 --> 00:18:26,640
+inaccurate and are really bad about
+
+428
+00:18:26,640 --> 00:18:30,480
+asking for too much. And every year,
+
+429
+00:18:30,480 --> 00:18:32,960
+companies repeatedly report that the
+
+430
+00:18:32,960 --> 00:18:36,000
+person they actually hire for jobs on
+
+431
+00:18:36,000 --> 00:18:39,200
+average ends up only having 50 to 70% of
+
+432
+00:18:39,200 --> 00:18:41,039
+what they ask for in a job description
+
+433
+00:18:41,039 --> 00:18:43,760
+anyway. So, don't sell yourself short.
+
+434
+00:18:43,760 --> 00:18:46,640
+Close that Indeed tab and update your
+
+435
+00:18:46,640 --> 00:18:49,360
+job search strategy to include methods
+
+436
+00:18:49,360 --> 00:18:53,120
+that actually work in 2025. You will
+
+437
+00:18:53,120 --> 00:18:55,520
+save yourself hundreds of hours of
+
+438
+00:18:55,520 --> 00:18:58,080
+applying endlessly into the void, and
+
+439
+00:18:58,080 --> 00:19:01,760
+you will just end up much better off.
+
+440
+00:19:01,760 --> 00:19:05,180
+I'll see you in the next one.
+
+441
+00:19:05,180 --> 00:19:14,200
+[Music]

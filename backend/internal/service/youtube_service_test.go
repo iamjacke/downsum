@@ -25,15 +25,15 @@ func TestGetVideoMetadataByAPI(t *testing.T) {
 	service := setupTestYouTubeService(t)
 
 	// Test with a known video ID
-	meta, err := service.GetVideoMetadataByAPI(context.Background(), "dQw4w9WgXcQ")
+	metaRaw, err := service.GetVideoMetadataByAPI(context.Background(), "dQw4w9WgXcQ")
 	require.NoError(t, err)
-	assert.NotNil(t, meta)
-	assert.Equal(t, "dQw4w9WgXcQ", meta.VideoID)
-	assert.NotEmpty(t, meta.Title)
-	assert.NotEmpty(t, meta.Author)
-	assert.NotEmpty(t, meta.AuthorURL)
-	assert.NotEmpty(t, meta.Thumbnail)
-	assert.Equal(t, "pending", meta.Status.State)
+	assert.NotNil(t, metaRaw)
+	assert.Equal(t, "dQw4w9WgXcQ", metaRaw.VideoID)
+	assert.NotEmpty(t, metaRaw.Title)
+	assert.NotEmpty(t, metaRaw.Author)
+	assert.NotEmpty(t, metaRaw.AuthorURL)
+	assert.NotEmpty(t, metaRaw.Thumbnail)
+	assert.Equal(t, "pending", metaRaw.Status.State)
 
 	// Test with invalid video ID
 	_, err = service.GetVideoMetadataByAPI(context.Background(), "invalid_id")
@@ -43,13 +43,14 @@ func TestGetVideoMetadataByAPI(t *testing.T) {
 func TestFetchMetadataNoEmbed(t *testing.T) {
 	// Используем реальный URL noembed.com
 	service := setupTestYouTubeService(t)
-	meta, err := service.fetchMetadataNoEmbed("bDOYN-6gdRE")
+	meta, raw, err := service.fetchMetadataNoEmbed("bDOYN-6gdRE")
 	require.NoError(t, err)
 	assert.Equal(t, "bDOYN-6gdRE", meta.VideoID)
 	assert.Equal(t, "dragons. geese. Michael Vick. (ft. T-Pain) // Auto-Tune the News #8", meta.Title)
 	assert.Equal(t, "schmoyoho", meta.Author)
 	assert.Equal(t, "https://www.youtube.com/@schmoyoho", meta.AuthorURL)
 	assert.Equal(t, "https://i.ytimg.com/vi/bDOYN-6gdRE/hqdefault.jpg", meta.Thumbnail)
+	assert.NotNil(t, raw)
 }
 
 func TestFetchMetadataYTDLP(t *testing.T) {
@@ -62,16 +63,17 @@ func TestFetchMetadataYTDLP(t *testing.T) {
 	service := setupTestYouTubeService(t)
 
 	// Test with a known video ID
-	meta, err := service.fetchMetadataYTDLP("dQw4w9WgXcQ")
+	meta, raw, err := service.fetchMetadataYTDLP("dQw4w9WgXcQ")
 	require.NoError(t, err)
 	assert.Equal(t, "dQw4w9WgXcQ", meta.VideoID)
 	assert.NotEmpty(t, meta.Title)
 	assert.NotEmpty(t, meta.Author)
 	assert.NotEmpty(t, meta.AuthorURL)
 	assert.NotEmpty(t, meta.Thumbnail)
+	assert.NotNil(t, raw)
 
 	// Test with invalid video ID
-	_, err = service.fetchMetadataYTDLP("invalid_id")
+	meta, raw, err = service.fetchMetadataYTDLP("invalid_id")
 	assert.Error(t, err)
 }
 
@@ -79,15 +81,16 @@ func TestGetVideoMetadata(t *testing.T) {
 	service := setupTestYouTubeService(t)
 
 	// Test with a known video ID
-	meta, err := service.GetVideoMetadata(context.Background(), "dQw4w9WgXcQ")
+	metaRaw, err := service.GetVideoMetadata(context.Background(), "dQw4w9WgXcQ")
 	require.NoError(t, err)
-	assert.NotNil(t, meta)
+	assert.NotNil(t, metaRaw)
+	meta := metaRaw.Metadata
 	assert.Equal(t, "dQw4w9WgXcQ", meta.VideoID)
 	assert.NotEmpty(t, meta.Title)
 	assert.NotEmpty(t, meta.Author)
 	assert.NotEmpty(t, meta.AuthorURL)
 	assert.NotEmpty(t, meta.Thumbnail)
-	assert.Equal(t, "pending", meta.Status.State)
+	assert.NotNil(t, metaRaw.RawJSON)
 
 	// Test with invalid video ID
 	_, err = service.GetVideoMetadata(context.Background(), "invalid_id")
@@ -101,12 +104,14 @@ func TestGetVideoMetadataFallback(t *testing.T) {
 	}
 
 	// Test fallback to noembed
-	meta, err := service.GetVideoMetadata(context.Background(), "dQw4w9WgXcQ")
+	metaRaw, err := service.GetVideoMetadata(context.Background(), "dQw4w9WgXcQ")
 	require.NoError(t, err)
-	assert.NotNil(t, meta)
+	assert.NotNil(t, metaRaw)
+	meta := metaRaw.Metadata
 	assert.Equal(t, "dQw4w9WgXcQ", meta.VideoID)
 	assert.NotEmpty(t, meta.Title)
 	assert.NotEmpty(t, meta.Author)
 	assert.NotEmpty(t, meta.AuthorURL)
 	assert.NotEmpty(t, meta.Thumbnail)
+	assert.NotNil(t, metaRaw.RawJSON)
 }

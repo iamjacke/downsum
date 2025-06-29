@@ -1,0 +1,1051 @@
+yeah but what you should not do in
+posters so please welcome Jimmy
+angelagos
+thanks very much
+I'm a Senior Solutions architect at EDB
+and I am grateful to EDB for allowing me
+to make postgres my day job because it
+is a excellent database it is an
+excellent community and thank you all
+for attending your talk with such a
+click-baity title
+and thank you to the guys at home for
+clicking so uh why this title I didn't
+come up with it so this title is the
+title of uh postgres wiki page that's
+called don't do this and I got all the
+content from there so that's the end of
+the talk
+but now anyway so this talk is not
+all-inclusive right
+I'm not gonna tell you all the mistakes
+you can make with postgres
+who can I mean there is literally
+nothing that you cannot mess up with no
+matter which database you use you can
+always find a way to mess up so
+but these are some of the things that
+we've noticed that people are doing
+wrong in general with postgres so some
+of them are misconceptions like I
+believe this thing works this way but it
+doesn't
+um some things are confusing because of
+the way they're implemented in postgres
+especially things that are not part of
+the SQL standard but postgres extensions
+to the SQL standard
+although to be fair
+postgres is the most SQL standard
+compliant database it just has some
+things on top of it other databases
+Implement a subset of the SQL standard
+and also confusing things so we're a bit
+better from that respect
+um and some common mistakes that people
+make that usually have a significant
+impact in production environments so
+we'll be looking at some bad examples of
+SQL whether you can write in postgres
+we'll be looking at some improper data
+types for storing certain things Andreas
+had a good talk this morning about this
+covering many of the same topics
+we will be looking at uh wrong ways to
+use postgres features
+and also some things that affect your
+performance and affect the security of
+the server that you need to be aware of
+so let's start off with some bad SQL
+first and foremost not in
+as in the Boolean not in right it
+doesn't work the way you expect it to so
+when you're writing select something
+where something else is not in this sub
+query
+you have to keep in mind that SQL and
+postgres by extension is not Python and
+it's not Ruby so it doesn't behave the
+way you expect it to if you're used to
+writing not in booleans in programming
+languages so select a from table one
+where a not in
+one constant right so it's always true
+and uh null returns
+nothing
+because if you perform not in
+uh and there's even one null the result
+is null
+not false no
+right so uh equally select a from table
+one a more real world scenario where a
+is not in
+select B from table two
+even if one B is null
+then the whole result is now so it's not
+doing what you're expecting it through
+let's say that table 2 has no null B's
+right B is not null why is this still
+bad and you should not use it because it
+doesn't optimize well in the postgres
+query planner
+and instead of Performing what is known
+as an anti-join
+so it's the complete opposite of a joint
+showing me the rows you cannot join from
+this table
+it uh the postgres query planner chooses
+a sub plan and
+if that's a hashed sub plan that's kind
+of okay if it's a simple sub plan then
+the performance of this thing is
+disastrous so even if you don't have
+nulls you don't want to use it
+what do what should you use instead you
+should use an anti-join as we just said
+which looks something like this select
+column from table one where not exists
+is a better way to write not in
+so wherever uh
+column from table two does not exist
+where table one column equals table two
+column so you want the rows that table
+two doesn't
+uh can't match up to table one okay so
+that's an anti-join
+or another way you could write this is
+Select columns from table one and use a
+left join so left join table two using
+the column
+uh using his postgres shorthand for join
+on column equals column but in in this
+case I'm using column because of the
+same name in both tables so left join
+where table were two dot call is num
+what does that do
+if it cannot find matches uh on the left
+hand side to the right hand side then
+the right hand side the result from
+table two is a null
+and that's how you get your anti-join
+to be fair not in is okay if you know
+that there are no nulls
+and you cannot know that for a table and
+as we said it has performance
+implications but when you're excluding
+constants that's fine
+right because if you have an index and
+you're able to tell that none of this is
+in the index then you're fine to use not
+in but generally speaking
+try to prefer not exist
+or anti-joints another thing
+is that we've seen people use
+the wrong way without knowing is between
+especially when you write a query with a
+where Clause that specifies between
+timestamp 1 and timestamp 2. why is that
+because
+between A and B is inclusive it's a
+closed interval
+so when you're saying between 1 and 100
+you're saying include one and also
+include 100.
+in the results
+when is this bad this is bad when
+your bank let's say and you want to sum
+up the transactions for the day
+right the amount
+from all transactions from the day and
+your DBA has written the following query
+select sum of the amounts from
+transactions where transaction timestamp
+is between the end of the previous day
+and the end of the current day right so
+it should be fine no it's not because if
+a transaction has happened exactly at
+midnight you'll get it twice because
+when you run that query tomorrow it's
+going to return the same row because
+you've included midnight in both queries
+right so that's a bad thing
+so it's better to be explicit instead
+and use select some amount from
+transactions where transaction timestamp
+is greater or equal than
+and transaction timestamp is less than
+excluding the equality with midnight
+right so that is very very safe and
+there's there's no way to read it wrong
+it's very explicit very clear
+another thing
+using uppercase and identifiers many
+people like to do this because it looks
+very professional because they're used
+to some database that was out there in
+the 80s that only could support
+uppercase table names
+and that database can now use lowercase
+but the Habit is still there
+now why is that a bad thing in postgres
+so if you use table or column names that
+are all capitals or mixed case postgres
+will just ignore you and make everything
+lowercase unless you use double quotes
+around the names
+so create table plurp and create table
+Quacks
+what are the consequences of issuing
+these two ddls
+it creates a table named Clip lowercase
+and the table named quacks with a
+capital Q
+why is that a problem so table here is
+shorthand for select star from clerk
+okay so table plurp works
+because it's not quoted so postgres
+ignores the case
+table plurp quoted even if it's exactly
+the same way we specified that when we
+were creating the table will fail and it
+will say there's no such table
+equally
+table quacks fails because there's no
+lower case table quarks
+table quarks in double quotes works fine
+so you can see how you can mess up your
+schema with this if you give your schema
+to a developer and they're not aware
+that there's a difference between a
+double quoted and unquoted table names
+then you get in trouble I think uh
+dot net by default even if you don't do
+anything double quotes everything so if
+you make the mistake of including
+capitals there then they're not going to
+work in postgres
+so uh for unless you create the tables
+from within.net that is uh so
+the same goes for column names
+um if you want pretty column names in
+your output and your reports then just
+use select call
+as president name double quote the
+printing name it can have spaces it can
+have Emoji whatever you want and
+postgres will just return exactly
+that name and you don't have to change
+your column name in your table
+to make accounting happy
+now moving on from SQL let's look at the
+wrong use of some of postgres's built-in
+data types
+again timestamps
+so
+if you create a column that is type
+timestamp
+that means timestamp without time zone
+so these are naive timestamps and they
+represent a local time somewhere but you
+don't know where
+it stores a date and a time with no time
+zone information there's no way to
+retrieve the time zone where this row
+was inserted
+and why is that a bad thing because
+arithmetic breaks down totally you
+cannot add and subtract subtract dates
+and intervals and anything else because
+you can't calculate you can't make
+computations on what the time would be
+because of things such as time zone
+changes in daylight savings times
+right so it's meaningless it will give
+you the wrong results
+so instead please use timestamp TZ or TZ
+if you're British
+timestamp with time zone is the
+equivalent
+um
+timestamp TC is the shorthand and that
+stores a moment in time
+a moment in time means the number of
+seconds that have passed from Midnight
+at the beginning of the 1st of January
+2000.
+so it's absolute it's definite and you
+know exactly
+which moment in time you're specifying
+the arithmetic works correctly as you
+would expect
+and this by default displays in your
+time zone
+but you can also choose to display it at
+time zone so if you've inserted
+something which is uh midnight UTC and
+you want it in Eastern time that would
+automatically convert it if you said at
+time zone eastern it would automatically
+convert it to minus five hours or minus
+six hours if if there's a DST difference
+between the two time zones
+so you don't have to worry about the
+conversions just use timestamp with time
+zone and you won't have to worry about
+it even if you don't need
+time zone calculations and all of your
+operations and all of your queries are
+coming from within the same time zone
+it's better to use this
+because then
+when you have to export your data and
+give it to someone else they know
+exactly what this means even if they
+don't know your time zone
+so also
+if you've decided to only use UTC
+throughout your organization then don't
+use timestamp to Store UTC because
+postgres doesn't know it as UTC it just
+sees a local time it doesn't know where
+it is so it can't convert it
+now something less frequently used is
+the type time teasing
+or time with time zone
+that is a quirk
+of
+SQL it is there because the standard
+specifies it and that's the only way
+postgres implements that's the only
+reason why postgres has implemented this
+so time with time zone has questionable
+usefulness
+because
+time zones in the real world have little
+meaning without dates right it can be
+the middle of the day in Australia and
+the previous day here
+right so it will be times in some time
+zone but the data is different and you
+don't know it
+um so the offset can vary with daily
+savings time
+and that's a bad thing because time TZ
+has a fixed offset
+and that makes it impossible to do date
+calculations
+across daylight savings times boundaries
+so
+just use timestamp TZ instead there's
+also a space saving for some reason this
+thing is 12 bytes I don't know why
+a timestamp is eight bytes so just use
+timestamp t z or timestamp with time
+zone instead
+current underscore time is another
+favorite current time is timestamp TZ
+so we just said don't use timestamp
+thesis instead use current timestamp or
+the function now to get the current time
+with the time zone
+and local timestamp that Returns the
+timestamp if you just want to know what
+time it is here in your local time zone
+equally you can use current date for a
+date and local time for the local time
+these are not time stamps these are
+dates and times right
+this is one of my favorites
+um this morning address showed that many
+people when they want to store a string
+they just create car 255 that should
+take care of it
+um
+what is the problem with that it's that
+this is padded with white space up to n
+so if you create a car 255 and you
+insert a single character to store then
+that inserts 250 254
+blank spaces after it in the database
+for no reason
+the padding spaces are useless because
+they're ignored when comparing but
+equally they create a problem because
+they don't work for like expressions and
+they don't work for regular Expressions
+because a regex
+will see the spaces
+so it's inconsistent so just don't use
+it
+and anyway
+you're not gaining anything by
+specifying a limit in the number of
+characters because it's not even stored
+as a fixed width field in postgres the
+storage is exactly the same
+you're just wasting Space by adding
+white space
+performance wise it's even worse because
+postgres is spending the extra time
+discarding those zeros when you're
+requesting a result that it's supposed
+to ignore those zeros so
+also uh another consequence of
+car n is that an index created for
+character of n length may not work with
+a query that accepts a text parameter
+right or a VAR card parameter with no
+limit
+the index is created for a different
+data type therefore it does not apply to
+that query so
+also limits are bad always limits on
+strings are bad
+if you create a company name and you you
+think 50 characters are enough I don't
+know any company name that is more than
+50 characters and then you get a
+customer that's called Peterson's and
+Sons and Friends bits and parts limited
+which is 54.
+and then you have to go and change the
+column width in the database and your
+DBA starts swearing even though
+they selected the character links
+themselves
+because they were told to
+also it's useless for restricting length
+right it throws an error okay but it
+doesn't make sure that the length is
+exactly what you want so if you want and
+four digit PIN and you enter it as car
+four
+uh that is not enforced if someone
+enters a three-digit pin you need an
+extra check so it doesn't guarantee
+anything
+so to restrict length and make sure that
+the lengths of what everyone enters is
+consistent then use a check constrain
+and enforce it
+so the bottom line is just use text
+is the same as the confusingly named
+varcar with no parentheses
+so text
+my name
+get away
+from the type money because it's useless
+it's fixed point
+which means that it doesn't handle
+fractions of ascent right so for finance
+that's very bad because you usually have
+subdivisions of the lowest denomination
+of currency whether it's a cent or a
+penny or whatever else
+so the rounding may be off and that is a
+bad thing in finance
+another bad thing is that it doesn't
+know which currency it's storing
+the value is four so it assumes that
+the currency is what you specified in LC
+monitoring and if you don't know what LC
+monetary is it's just going to assume
+whatever it finds in your Unix
+configuration or Linux
+even worse it accepts garbage input so
+if you select
+that thing and convert it to money it
+casts it to whatever it believes is
+right
+and because my laptop was set up for UK
+pounds it assumed that that's UK pounds
+so just use numeric and store
+the currency in another column for that
+row with a foreign key so you know which
+currency that is
+um
+cereal
+many how many people here use cereal and
+like it
+okay so I will explain why you shouldn't
+like it
+it used to be useful shorthand
+it is still useful short time but it's
+now less useful than it used to be
+because it's non-sql standard
+and it messes up the permissions when
+you use it so permissions for sequences
+created using serial automatically
+created using the serial keyword when
+creating a table they need to be managed
+separately from the table
+so a consequence of this disconnect is
+that create table like another table
+with a table that uses serial we'll use
+the same sequence from the other table
+and you don't want that usually
+so instead we've come up with identity
+columns
+that are more verbose but much clearer
+in what they do because they're attached
+to the table that created them so create
+table
+ID begins generated by default as
+identity and also primary key
+with an identity column you don't need
+to know the name of the sequence
+so when you alter table tab alter column
+ID
+restart a thousand we don't need to know
+what the sequence is called it's
+attached to the table so it will just
+restart the sequence from a thousand
+a side note here if your application is
+depending on a Serial sequence to
+generate things like receipt IDs receipt
+numbers
+that is something you should generally
+generate in your application to make
+sure that there are no gaps because
+there's no guarantees whatsoever that a
+sequence in postgres will have no gaps
+right
+if you try to insert something and
+there's an error and you roll back
+you've skipped over that sequence number
+never goes back
+cool so now let's look at improper usage
+of postgres features
+character encoding SQL underscore ASCII
+it is not a database encoding that you
+should be using unless you know exactly
+what you're doing
+so things like
+storing text from the 1960s where there
+were no character sets other than ASCII
+when you specify that your database is
+coding encoding is SQL ASCII you are
+skipping all encoding conversion and all
+encoding validation so it will accept
+just anything and it will assume that if
+your character has a byte value from 0
+to 127 that it's ASCII and if it's over
+127 to 255 then it will not even try it
+will just store it and not interpret it
+as anything
+right so
+it doesn't behave the same way as a
+character set setting and it's very bad
+that this is the default uh fortunately
+most distributions the packages that
+Devin makes for distributions have utf-8
+as the default right so
+that's a safer choice
+also when you use sqlaski you can end up
+storing a mixture of encodings because
+it doesn't check and validate anything
+so once you've done that there's no
+going back there's no way to recover the
+original strings because you don't know
+which encoding they came from
+rules rules are a thing that predates
+SQL and postgres when it was just
+postgres not postgresql
+it's a very old thing that is
+has its specific purpose and its purpose
+is not to work like a trigger rules do
+not apply conditional logic
+they rewrite your queries
+to modify them or add extra queries on
+top of them
+so any rule that's non-trivial so any
+rule that's not like a select or an
+update into a view is going to have
+unintended consequences because it's
+going to execute the original query if
+it's an insert and then apply the rule
+and then generate another row
+potentially or change the value of the
+row you inserted so also as we said it's
+older than SQL in postgres and it's
+non-sql standard so
+unless you're using rules to create
+views that you can write to use a
+trigger instead that's what you want to
+use
+there's an exhaustive blog post by the
+pesh that you can read you will find the
+link in the slides afterwards
+table inheritance
+table inheritance is a relic of the time
+of
+object oriented databases if you
+remember up on our website we used to
+say that postgres is an object
+relational database maybe we still do
+okay but everything in postgres is an
+object fine
+but
+um that doesn't mean that table
+inheritance applies to tables
+because it seemed like a good idea
+before orms that you would have some
+sort of inheritance from a table type to
+another table type
+and the way you would write that was
+create table events let's say with an ID
+and some columns and then create the
+table meetings
+meetings are events right
+and they have a scheduled time but all
+the other characteristics of
+an event so why not create the table
+inherits the other table
+it's also used to implement partitioning
+in postgres before postgres 10.
+but is now incompatible with the new way
+of partitioning after postgres 10. so
+you cannot inherit from apart
+uh yes you cannot inherit from a
+partitions table and you cannot add
+inheritance to a table that's
+partitioned
+so if you've gathered in your database
+there is a way to undo it and I will
+just skim over it
+you can replace it with a foreign key
+relationship between the two tables and
+it works exactly the same way
+so
+create table
+new meetings like meetings
+table inheritance is scary
+I apologize
+um it's not for young guys so create
+table new meetings like meetings creates
+in exactly the same way
+alter the table to add another column to
+store the foreign key relationship
+so
+that should have been event ID excuse me
+anyway
+so you copy the data from the old table
+into the new table
+so insert into new meetings select
+everything from meetings including the
+ID you create the required constraints
+triggers
+Etc everything you need for the table
+new meetings
+and if you have a very large table you
+can apply a very dirty hack
+that says that because I know that the
+data in the other table is valid I don't
+need to validate it again
+so
+um I add to the constraint the foreign
+key constraint as not valid
+if you're doing this on a live system
+that needs to be online while you're
+making this change create a trigger so
+that changes coming into meetings can go
+into new meetings as well
+and the dirtiness of the hack comes in
+the fact that you should really not be
+touching PG catalog at all but if you do
+know that your constraint is valid
+because the data on your existing table
+is valid you just go ahead and update PG
+constraint set constraint validated
+equals true
+for that foreign key constraint we just
+created
+and then finally in order not to do
+lengthy locking when you're doing this
+beginner transaction in a code block an
+anonymous code block
+um
+you alter table meetings rename to Old
+meetings
+then you change new meetings that has
+exactly the same content Now with an
+additional column you rename it to
+meetings you drop the old table and then
+you commit be careful also create a
+trigger to insert update delete items
+and events
+as they get changed in meetings
+and that's about it you've gotten rid of
+your table inheritance
+another very confusing thing if you look
+at the postgres documentation
+it explains very well how to do this but
+this is probably not what you want to do
+so partitioning by multiple Keys is not
+partitioning on multiple levels right so
+let's say we create a table transactions
+and it has a location code and the
+timestamp
+among other columns and I want to
+partition it by timestamp and also
+location code because I want a separate
+table for each time period for each
+location code right
+so I create table transactions
+202302a for
+values from
+timestamp 2023 so the first of February
+to the 1st of March and for location
+codes AAA to baa
+then I create the second
+partition
+and
+202302b is a partition of transactions
+for values from the same time period but
+different locations
+okay
+so I'm using locations baa to b z
+error partition transactions 202302 B
+would overlap why is that
+because you're specifying limits for the
+keys within each
+uh partition
+so it will accept values that satisfy
+those keys
+but this is not sub partitioning what
+you do want is sub partition you want to
+Partition by one key and then partition
+those tables by another key that is the
+way to do it correctly so you create
+table transactions location type etc etc
+Partition by range of time stamp
+first okay because we want the first
+level of partitioning to be timestamp
+based then you create table partitions
+as transactions excuse me as a partition
+of transactions
+for values from the first of February to
+the first of March and we choose hash
+partitioning within those partitions for
+the location code and all that means
+over there
+is that
+when I create the first partition it's
+for values with modulus four remainder 0
+means just divided by four equal parts
+and that creates a partition a table
+that is partitioned by both things
+sub partitioned now let's talk a little
+bit about performance
+one thing we see
+people doing all the time is
+using many more connections than they
+should be accepting many more
+connections into their postgres server
+than they should be
+the default is very sensible it's at a
+hundred connections
+we see things like 5 000 Connections in
+production on a server with 32 CPUs
+a server with 32 CPUs there's no way on
+Earth it's going to do more than 32
+things at the same time right
+what's common sense okay you may accept
+up to a hundred things with 20 with 32
+CPUs and interleave and overlap that's
+fine or one of the connections may be
+idle and you take advantage of that to
+serve the other connections but 5000 is
+excessive and we'll see why because
+postgres
+is process based and for every new
+client connection it spawns a new
+process and the new process comes with
+inter-process communication through
+semaphores and shared memory
+and that has an overhead so every
+process you add to the system adds to
+that overhead and you run the risk of
+your CPU spending most of its time doing
+context switching between one process
+and the other
+also accessing the same objects from
+multiple connections may cause many
+lightweight locks to appear what are
+called latches in other databases and if
+you're trying to access the same objects
+from many client connections then that
+lock even if it's not explicit it
+becomes heavily contented and the other
+connections trying to access that object
+will slow each other down so instead of
+opening one connection that does 400
+times the work
+you open 400 connections that do 1 400
+the amount of work and that doesn't
+perform the same that performs worse
+because it's making your data hotter for
+no reason because they compete for
+access to that data and also there's no
+fair queuing it's more or less random so
+lightweight locks don't have queuing so
+you don't know who will get priority and
+there's no guaranteed quality of service
+now
+um
+mitigation strategy is um
+also you need to be aware that before
+postgres 13 there's the issue of uh
+snapshot contention
+so each transaction keeps an mvcc
+snapshot even if it's idle and so you
+can end up using uh server resources
+even for idle connections and slow
+everything else down
+so this is contention that is caused by
+too much concurrency so instead of
+opening 5000 connections just put a PG
+bouncer in front of your database or
+another connection Pooler
+and just allow fewer connections into
+the database while accepting the client
+connections from the connection Pooler
+that way you throttle or you introduce
+latency on the application side but
+that's not always bad because in some
+cases it can protect your service
+performance which is more important than
+making let's say a non-interactive
+client wait for a few milliseconds more
+it sounds counterintuitive but it leads
+to higher performance overall
+High transaction rates is also a problem
+when you're burning through transactions
+very quickly because
+there is a lot of detail here about the
+way transaction ideas work in postgres
+but the bottom line is that there's uh
+4.2 billion transaction IDs the future
+for you is 2.1 billion transactions in
+the future in the past is another 2.1
+billion transactions
+so if you are writing with a huge data
+rate uh with let's say an oltp workload
+that can go through 2.1 billion
+transactions in a week
+that will overrun the last transaction
+and you will no longer know whether that
+transaction is in the past or in the
+future and that's a problem postgres
+won't let you do that it will shut down
+to avoid doing that and the solution
+that we came up with is called freezing
+where you go through the table and you
+mark each row as that's yet you know to
+be old as Frozen and you know that that
+row is always in the past even if it has
+a transaction ID from another time
+so the problem is you need to make sure
+that freeze that postgres has the chance
+to freeze those rows before the wrap
+around so what can you do
+you can reduce the number of
+transactions you can use batching
+instead of committing a hundred things
+just batch them and or a thousand things
+and that automatically uses 1000
+transactions uh less sorry one
+thousandth the transaction rate that you
+would have
+and that helps
+also it helps to bump up the
+effectiveness of Auto vacuum and that
+takes care of freezing
+another favorite is people that turn off
+auto vacuum so the things that actually
+makes multi-view concurrency control
+work so don't turn it off
+its work is removing dead tuples
+freezing things among other things it
+does have overhead because it scan
+stables and indexes and acquires locks
+and gives them up voluntarily
+and that's why it has limited capacity
+by default but the defaults are not
+suitable for a production workload so if
+you're concerned about the overhead of
+Auto vacuum then uh turning get off is
+not the solution because the alternative
+is worse
+you can end you can risk shutting down
+your database or accumulating bloat
+because there's no way to avoid the
+vacuum and postgres yet
+and when you outrun vacuum by writing
+faster than your database can Auto
+vacuum it then you may come up with the
+bloat runaway that requires a vacuum
+full and that takes a total lock on the
+table and nobody can use it so instead
+of turning off of the vacuum actually
+make it work harder and you can find in
+the postgres documentation how to make
+it work harder in order to avoid bloat
+and transaction ID wrap around
+um there's some standard stuff here
+about explicit locking
+if you if your application needs to lock
+things to make sure that concurrency
+oops
+out of power
+uh can I
+can I use something else
+I have a copy
+foreign
+there were only like two or three slides
+if you're really interested into knowing
+them you can talk to Jimmy afterwards
+but you can ask now questions about what
+he already talked about so if we have
+like five minutes for questions so if
+you have a question please raise your
+hand and we are going to bring a
+microphone to you so you can ask
+questions there is a question there good
+thanks it's on the yeah it's on the
+website so
+hi great talk uh is there any difference
+on how
+is there any difference in our varkar
+and varkar and are stored on the disk
+sorry I didn't hear your question there
+is any difference in how varkar and
+varkar and and texts are so our store on
+disk no VAR car is exactly the same as
+text it's the same type okay so it
+doesn't matter like also for indexes
+like annoying my SQL no no it doesn't
+make a difference but varcar with a
+limit is a different type
+got it thank you
+thanks another question just wanna
+browser
+questions questions
+Jimmy I have a question so uh you were
+talking about money and
+why does money is actually implemented
+is it SQL standard or connected
+sorry what was the question if money is
+so bad as a data type why is it
+implemented in postgres because uh it
+was actually deprecated because of those
+bad things that we talked about
+twice
+and as Andreas pointed out this morning
+and people requested it so we reinstated
+it twice
+oops so people people wanted it okay
+people wants money so
+different kind of money exactly any
+other questions uh okay we have another
+question here
+a quick question about table inheritance
+so I know I've read the possible rest
+documentation about all its flaws and
+why you shouldn't use it especially now
+that there's partitioning but overall I
+think the the idea of having tables that
+have some common columns but then
+diverge on some others is an interesting
+idea there's other ways to solve it like
+in previous jobs I've implemented
+implemented one table that has all the
+the common columns and then one separate
+table for each variation but are there
+other solutions that you implement for
+those types of
+why not use orms to make as complicated
+the data model as you like but not store
+the complexity as inheritance
+relationships on the database but
+doesn't that create a like larger tables
+that's you'll have to read no matter if
+they're if the the data is sparked no
+you need to link them as a foreign key
+relationship so you're just storing an
+extra identifier I guess yeah yeah thank
+you
+okay here never mind so anyway before
+the last thing I wanted to tell you
+right it was the security slides they're
+important never use trust over TCP in
+your pghba conf that was the most
+important thing I had to say in the
+remainder of the slides do not trust
+anything coming from TCP always use a
+password
+md5 certificate scram authentication
+that was the last thing sorry I'll take
+your question now thanks
+I'm just curious as to why outer left
+join isn't implemented it's just a left
+join is that uh of course it's the same
+thing as using band to join you used
+earlier just cures why it isn't
+implemented it's the same thing uh outer
+left join is the same thing as left join
+and postgres yeah I know but what outer
+left join should be according to my old
+books in alvesql 89 or something uh just
+the anti-joint left side so you do not
+take the center part where the Rings
+meet uh the intersection you remove the
+intersection just take the left part
+right so yeah the way postgres
+implements it is it just enters null for
+the things that don't exist that don't
+don't correspond and the right join
+would put the nulls on the other side
+that's the difference
+it was another question here before uh
+okay
+so you mentioned about the date and the
+time uh handling
+um is there any way in person that
+doesn't involve an awful lot of hackery
+to deal with uh partial dates EG for
+example if I say that I'm going to take
+the train tomorrow morning or I'm going
+on holiday in August
+so you want to store like August
+well August 24th
+right so you can use a date with no
+context you can use a date that says
+August 24th well no not as in August 24
+as in August 2024
+okay so you can you can just use uh
+extract from that date or truncate and
+lose all the other context of that date
+and Only Store August 2024.
+thank you
+we have time for the very last question
+here somebody who already
+hi uh when you write V2 of this
+presentation what are the other don't
+Do's that you would add
+sorry I couldn't hear other like don't
+Do's to involve like I don't know like
+foreign data rappers or a while or I
+guess the more exotic parts of postgresa
+you would say yeah as I said this talk
+couldn't be all inclusive it was the the
+top things that we see people doing
+wrong every day
+fair enough
+right well thanks everybody for staying
+until the very last talk
+excellent and remember you can now get
+out here on the front because there are
+no more talks you can pick up your
+stickers here and once again thank you
+ajimi for your presentation cheers

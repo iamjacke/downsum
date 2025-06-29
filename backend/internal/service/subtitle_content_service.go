@@ -5,12 +5,12 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"log"
 	"net/http"
 	"net/url"
-	"os"
 	"os/exec"
 	"path/filepath"
 	"strings"
@@ -19,6 +19,7 @@ import (
 	"bufio"
 
 	"github.com/Jacke/downsum/internal/storage"
+	"github.com/Jacke/downsum/pkg/utils"
 	"go.uber.org/zap"
 )
 
@@ -66,21 +67,7 @@ func NewSubtitleContentService(storage storage.Storage, subSvc SubtitleServiceIn
 //   - error: Any error that occurred during retrieval
 func (s *SubtitleContentService) GetSubtitleContent(ctx context.Context, videoID string, filename string) ([]byte, error) {
 	path := filepath.Join(videoID, filename)
-	// Ждём появления файла до 15 секунд, проверяя раз в 200мс
-	fullPath := ""
-	if fs, ok := s.storage.(interface{ GetBasePath() string }); ok {
-		fullPath = filepath.Join(fs.GetBasePath(), path)
-	}
-	waited := 0
-	for waited < 15000 {
-		if fullPath != "" {
-			if _, err := os.Stat(fullPath); err == nil {
-				break
-			}
-		}
-		time.Sleep(200 * time.Millisecond)
-		waited += 200
-	}
+
 	log.Printf("Looking for subtitle file at path: %s", path)
 	content, err := s.storage.Get(ctx, path)
 	if err != nil {
@@ -128,111 +115,24 @@ func (s *SubtitleContentService) DeleteSubtitleContent(ctx context.Context, vide
 	return s.storage.Delete(ctx, videoID)
 }
 
-// DownloadAndSaveSubtitle downloads and saves a subtitle file.
-// It downloads the subtitle from YouTube and saves it to storage.
-//
-// Parameters:
-//   - ctx: The context for the operation
-//   - videoID: The YouTube video ID
-//   - format: The subtitle format (e.g., "srt", "txt")
-//
-// Returns:
-//   - []byte: The downloaded subtitle content
-//   - error: Any error that occurred during the operation
-func (s *SubtitleContentService) DownloadAndSaveSubtitle(ctx context.Context, videoID string, format string) ([]byte, error) {
-	// Download subtitle from YouTube
-	content, err := s.downloadSubtitle2(ctx, videoID, format)
+// GetSubtitlePyOutput получает PyOutput (title/token)
+func (s *SubtitleContentService) GetSubtitlePyOutput(ctx context.Context, videoID string) (*PyOutput, error) {
+	videoURL := fmt.Sprintf("https://www.youtube.com/watch?v=%s", videoID)
+	pythonBin, err := utils.GetPythonBin()
 	if err != nil {
-		return nil, fmt.Errorf("failed to download subtitle: %w", err)
-	}
-
-	// Save to storage
-	path := filepath.Join(videoID, fmt.Sprintf("subtitle.%s", format))
-	if err := s.storage.SaveFile(ctx, path, content); err != nil {
-		return nil, fmt.Errorf("failed to save subtitle: %w", err)
-	}
-
-	return content, nil
-}
-
-// downloadSubtitle downloads a subtitle from YouTube.
-//
-// Parameters:
-//   - ctx: The context for the operation
-//   - videoID: The YouTube video ID
-//   - format: The subtitle format (e.g., "srt", "txt")
-//
-// Returns:
-//   - []byte: The downloaded subtitle content
-//   - error: Any error that occurred during the operation
-func (s *SubtitleContentService) downloadSubtitle(ctx context.Context, videoID string, format string) ([]byte, error) {
-	// Get metadata to get title and token
-	sub, err := s.subSvc.GetSubtitle(ctx, videoID)
-	if err != nil {
-		return nil, fmt.Errorf("failed to get metadata: %w", err)
-	}
-	metadata := map[string]interface{}{"Title": sub.Title}
-
-	// Get token from txt file
-	txtContent, err := s.GetSubtitleContent(ctx, videoID, "subtitle.txt")
-	if err != nil {
-		return nil, fmt.Errorf("failed to get token: %w", err)
-	}
-
-	// Parse token from txt content
-	// Assuming the token is in the second line of the txt file
-	lines := strings.Split(string(txtContent), "\n")
-	if len(lines) < 2 {
-		return nil, fmt.Errorf("invalid txt content format")
-	}
-	token := strings.TrimSpace(lines[1])
-
-	baseURL := "https://download.subtitle.to/"
-	encodedTitle := strings.ReplaceAll(url.QueryEscape(metadata["Title"].(string)), "+", "%20")
-
-	downloadURL := fmt.Sprintf("%s?title=%s&url=%s&type=%s", baseURL, encodedTitle, token, format)
-	s.logger.Info("Downloading subtitle",
-		zap.String("format", format),
-		zap.String("url", downloadURL),
-	)
-
-	resp, err := httpGet(downloadURL)
-	if err != nil {
-		return nil, fmt.Errorf("download error: %w", err)
-	}
-	defer resp.Body.Close()
-
-	if resp.StatusCode != http.StatusOK {
-		return nil, fmt.Errorf("can't load subtitle: HTTP %d", resp.StatusCode)
-	}
-
-	content, err := io.ReadAll(resp.Body)
-	if err != nil {
-		return nil, fmt.Errorf("failed to read response body: %w", err)
-	}
-
-	return content, nil
-}
-
-// PyOutput описывает результат работы python-скрипта
-// (title и token для скачивания субтитров)
-type PyOutput struct {
-	Title string `json:"title"`
-	Token string `json:"token"`
-}
-
-// downloadSubtitle2 вызывает python-скрипт для получения title/token и скачивает субтитры
-func (s *SubtitleContentService) downloadSubtitle2(ctx context.Context, videoURL string, format string) ([]byte, error) {
-	// Определяем абсолютный путь к main.py относительно корня проекта
-	cwd, err := os.Getwd()
-	s.logger.Info("cwd", zap.String("cwd", cwd))
-	if err != nil {
-		s.logger.Error("ошибка при получении текущей директории", zap.Error(err))
+		s.logger.Error("python not found in .venv", zap.Error(err))
 		return nil, err
 	}
-	pythonScript := filepath.Join(cwd, "../../../main.py")
+	pythonScript, err := utils.GetMainPy()
+	if err != nil {
+		s.logger.Error("main.py not found", zap.Error(err))
+		return nil, err
+	}
 
-	cmd := execCommandContext(ctx, "python3", pythonScript, videoURL)
+	ctxTimeout, cancel := context.WithTimeout(ctx, 60*time.Second)
+	defer cancel()
+
+	cmd := execCommandContext(ctxTimeout, pythonBin, pythonScript, videoURL)
 
 	stdoutPipe, err := cmd.StdoutPipe()
 	if err != nil {
@@ -267,6 +167,10 @@ func (s *SubtitleContentService) downloadSubtitle2(ctx context.Context, videoURL
 	}()
 
 	if err := cmd.Wait(); err != nil {
+		if errors.Is(err, context.DeadlineExceeded) || ctxTimeout.Err() == context.DeadlineExceeded {
+			s.logger.Error("python script timeout", zap.Error(err))
+			return nil, fmt.Errorf("python script timeout: %w", err)
+		}
 		s.logger.Error("python завершился с ошибкой", zap.Error(err))
 		return nil, err
 	}
@@ -281,7 +185,13 @@ func (s *SubtitleContentService) downloadSubtitle2(ctx context.Context, videoURL
 		s.logger.Error("python не вернул title/token", zap.String("stdout", stdoutBuf.String()))
 		return nil, fmt.Errorf("python не вернул title/token: %s", stdoutBuf.String())
 	}
+	s.logger.Info("python вернул", zap.Any("pyOut", pyOut))
 
+	return &pyOut, nil
+}
+
+// DownloadAndSaveSubtitleWithPyOut скачивает и сохраняет файл по pyOut
+func (s *SubtitleContentService) DownloadAndSaveSubtitleWithPyOut(ctx context.Context, videoID string, format string, pyOut *PyOutput) ([]byte, error) {
 	baseURL := "https://download.subtitle.to/"
 	encodedTitle := strings.ReplaceAll(url.QueryEscape(pyOut.Title), "+", "%20")
 	downloadURL := fmt.Sprintf("%s?title=%s&url=%s&type=%s", baseURL, encodedTitle, pyOut.Token, format)
@@ -305,5 +215,33 @@ func (s *SubtitleContentService) downloadSubtitle2(ctx context.Context, videoURL
 		return nil, err
 	}
 
+	// Save to storage
+	path := filepath.Join(videoID, fmt.Sprintf("subtitle.%s", format))
+	if err := s.storage.SaveFile(ctx, path, content); err != nil {
+		return nil, fmt.Errorf("failed to save subtitle: %w", err)
+	}
+
 	return content, nil
+}
+
+// DownloadAndSaveSubtitle теперь вызывает новые методы для обратной совместимости
+func (s *SubtitleContentService) DownloadAndSaveSubtitle(ctx context.Context, videoID string, format string) ([]byte, error) {
+	pyOut, err := s.GetSubtitlePyOutput(ctx, videoID)
+	if err != nil {
+		return nil, fmt.Errorf("failed to get pyOut: %w", err)
+	}
+	return s.DownloadAndSaveSubtitleWithPyOut(ctx, videoID, format, pyOut)
+}
+
+// downloadSubtitle теперь вызывает новые методы для обратной совместимости
+func (s *SubtitleContentService) downloadSubtitle(ctx context.Context, videoID string, format string) ([]byte, error) {
+	return s.DownloadAndSaveSubtitle(ctx, videoID, format)
+}
+
+// GetAbsolutePath возвращает абсолютный путь к файлу, если storage — StorageService (локальный диск)
+func (s *SubtitleContentService) GetAbsolutePath(videoID, filename string) (string, bool) {
+	if svc, ok := s.storage.(*storage.StorageService); ok {
+		return filepath.Join(svc.StoragePath(), videoID, filename), true
+	}
+	return "", false
 }

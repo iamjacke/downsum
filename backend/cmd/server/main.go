@@ -13,15 +13,23 @@ import (
 	"time"
 
 	config "github.com/Jacke/downsum/config"
+	migrate "github.com/Jacke/downsum/db"
 	internalconfig "github.com/Jacke/downsum/internal/config"
 	db2 "github.com/Jacke/downsum/internal/db"
 	"github.com/Jacke/downsum/internal/handler"
 	"github.com/Jacke/downsum/internal/logger"
+	"github.com/Jacke/downsum/internal/middleware"
 	"github.com/Jacke/downsum/internal/repository"
 	"github.com/Jacke/downsum/internal/service"
 	"github.com/Jacke/downsum/internal/storage"
 	"github.com/Jacke/downsum/internal/worker"
 	"github.com/Jacke/downsum/internal/youtube"
+	"github.com/aws/aws-sdk-go-v2/aws"
+	awsconfig "github.com/aws/aws-sdk-go-v2/config"
+	"github.com/aws/aws-sdk-go-v2/credentials"
+	"github.com/aws/aws-sdk-go-v2/service/s3"
+	"github.com/aws/aws-sdk-go-v2/service/s3/types"
+	smithymiddleware "github.com/aws/smithy-go/middleware"
 	"github.com/go-chi/chi/v5"
 	chimiddleware "github.com/go-chi/chi/v5/middleware"
 	"github.com/go-chi/cors"
@@ -50,6 +58,71 @@ import (
 // @in header
 // @name Authorization
 // @description Type "Bearer" followed by a space and JWT token.
+
+func deleteS3Prefix(ctx context.Context, client *s3.Client, bucket, prefix string) error {
+	paginator := s3.NewListObjectsV2Paginator(client, &s3.ListObjectsV2Input{
+		Bucket: aws.String(bucket),
+		Prefix: aws.String(prefix),
+	})
+
+	for paginator.HasMorePages() {
+		page, err := paginator.NextPage(ctx)
+		if err != nil {
+			return err
+		}
+
+		if len(page.Contents) == 0 {
+			continue
+		}
+
+		var objects []types.ObjectIdentifier
+		for _, obj := range page.Contents {
+			objects = append(objects, types.ObjectIdentifier{Key: obj.Key})
+		}
+
+		_, err = client.DeleteObjects(ctx, &s3.DeleteObjectsInput{
+			Bucket: aws.String(bucket),
+			Delete: &types.Delete{
+				Objects: objects,
+				Quiet:   aws.Bool(true),
+			},
+		})
+		if err != nil {
+			return err
+		}
+	}
+
+	return nil
+}
+
+func removeDisableGzip(stack *smithymiddleware.Stack) error {
+	_, err := stack.Finalize.Remove("DisableAcceptEncodingGzip")
+	return err
+}
+
+func initS3Client() *s3.Client {
+	cfg, err := awsconfig.LoadDefaultConfig(context.Background(),
+		awsconfig.WithRegion("us-east-1"), // используйте регион, как AWS CLI
+		awsconfig.WithCredentialsProvider(credentials.StaticCredentialsProvider{
+			Value: aws.Credentials{
+				AccessKeyID:     "badd3fb306b5f5a7f1e04b39814d738d",
+				SecretAccessKey: "f3b2959514c6cf7cf2540e3a0d96d9ee08b830e17023bfccb63312b03fa8228a",
+			},
+		}),
+	)
+	if err != nil {
+		log.Fatalf("❌ Load config error: %v", err)
+	}
+	cfg.APIOptions = nil
+
+	client := s3.NewFromConfig(cfg, func(o *s3.Options) {
+		o.UsePathStyle = true
+		o.BaseEndpoint = aws.String("https://tdutwxpkdtjfmlxkapnx.supabase.co/storage/v1/s3")
+		o.ClientLogMode = aws.ClientLogMode(0)
+		o.APIOptions = append(o.APIOptions, removeDisableGzip)
+	})
+	return client
+}
 
 func main() {
 	// Load configuration
@@ -136,6 +209,14 @@ func main() {
 	// Initialize OpenAI client
 	openaiClient := openai.NewClient(cfg.OpenAI.APIKey)
 
+	// Initialize S3 client
+	s3Client := initS3Client()
+
+	// Включаем парсинг storage и импорт в базу
+	if err := Setup(s3Client, false, openaiClient, cfg); err != nil {
+		log.Fatalf("Setup failed: %v", err)
+	}
+
 	// Initialize database
 	db, err := db2.InitDB(db2.DatabaseConfig{
 		Path: cfg.Database.Path,
@@ -145,14 +226,20 @@ func main() {
 	}
 	defer db.Close()
 
+	migrate.RunMigrations(db)
+
 	// Initialize repositories
 	subtitleRepo := repository.NewSQLiteSubtitleRepository(db)
 	summaryRepo := repository.NewSummaryRepository(db)
 	promptRepo := repository.NewPromptTemplateRepository(db)
+	userRepo := repository.NewUserRepository(db)
+	userSettingsRepo := repository.NewUserSettingsRepository(db)
 
 	// Initialize services
 	storageSvc := storage.NewStorageService(logger)
 	statusSvc := service.NewStatusService(logger, storageSvc)
+	userService := service.NewUserService(logger, userRepo)
+	userSettingsService := service.NewUserSettingsService(logger, userSettingsRepo)
 
 	// Initialize YouTube service
 	youtubeSvc, err := youtube.NewService(internalCfg.YouTube.APIKey)
@@ -169,6 +256,7 @@ func main() {
 		service.NewYouTubeService(youtubeSvc),
 		internalCfg,
 		db,
+		storageSvc,
 	)
 
 	contentSvc := service.NewSubtitleContentService(storageSvc, subtitleSvc, logger)
@@ -229,6 +317,14 @@ func main() {
 	summaryHandler := handler.NewSummaryHandler(summarySvc, logger)
 	adminHandler := handler.NewAdminHandler(subtitleSvc, summarySvc, statusSvc, logger)
 	userSettingsHandler := handler.NewUserSettingsHandler(nil, logger)
+	authConfig := middleware.NewAuthConfig(
+		internalCfg.Auth.GoogleClientID,
+		internalCfg.Auth.GoogleClientSecret,
+		internalCfg.Auth.RedirectURL,
+		logger,
+		userService,
+	)
+	authHandler := handler.NewAuthHandler(authConfig, logger, userSettingsService)
 
 	// Initialize router
 	r := chi.NewRouter()
@@ -264,7 +360,10 @@ func main() {
 		// r.Get("/view/{videoID}/summary", subtitleHandler.ViewSummaryHandler)
 
 		r.Get("/fetch/{url}", subtitleHandler.FetchHandler)
-		r.Get("/list", listHandler.Handle)
+		r.Get("/list2", listHandler.Handle)
+		r.Get("/list", listHandler.HandleWithPagination)
+		r.Get("/search", listHandler.SearchHandler)
+		r.Get("/view/{videoID}", listHandler.GetByVideoIDHandler)
 		r.Get("/view/{videoID}/{filename}", subtitleHandler.ViewHandler)
 		r.Get("/view/{videoID}/summary", subtitleHandler.ViewSummaryHandler)
 		r.Get("/view/{videoID}/status", statusHandler.Handle)
@@ -272,7 +371,16 @@ func main() {
 		// Новые RESTful эндпоинты
 		r.Route("/subtitles", func(r chi.Router) {
 			r.Get("/", listHandler.Handle)
-			r.Post("/fetch", func(w http.ResponseWriter, req *http.Request) {
+			// Rate limit: параметры из конфига
+			cfgRL := config.AppConfig.RateLimit.SubtitlesFetch
+			limiter := middleware.RateLimitMiddleware(&middleware.RateLimiterConfig{
+				RequestsPerSecond: float64(cfgRL.Requests) / float64(cfgRL.PerSeconds),
+				BurstSize:         cfgRL.Burst,
+				IPBased:           true,
+				PathBased:         false,
+				CleanupInterval:   15 * time.Minute,
+			})
+			r.With(limiter).Post("/fetch", func(w http.ResponseWriter, req *http.Request) {
 				type fetchReq struct {
 					URL string `json:"url"`
 				}
@@ -294,10 +402,20 @@ func main() {
 		// subtitleHandler.RegisterRoutes(r)
 		// listHandler.RegisterRoutes(r)
 		// statusHandler.RegisterRoutes(r)
-		//summaryHandler.RegisterRoutes(r)
+		// summaryHandler.RegisterRoutes(r)
+		// adminHandler.RegisterRoutes(r)
+		// userSettingsHandler.RegisterRoutes(r)
+		authHandler.RegisterRoutes(r)
 		log.Printf("summaryHandler: %v", summaryHandler)
 		adminHandler.RegisterRoutes(r)
 		userSettingsHandler.RegisterRoutes(r)
+		r.Get("/pool", func(w http.ResponseWriter, r *http.Request) {
+			queue := pool.GetQueueSnapshot()
+			w.Header().Set("Content-Type", "application/json")
+			json.NewEncoder(w).Encode(map[string]interface{}{
+				"queue": queue,
+			})
+		})
 	})
 
 	// Start server

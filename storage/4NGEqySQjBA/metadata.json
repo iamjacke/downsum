@@ -1,10 +1,13 @@
 {
   "videoId": "4NGEqySQjBA",
   "title": "Why Indie Hacking WRECKS Software Engineers",
-  "files": [],
-  "added_at": "2025-06-08T12:42:14.361071Z",
+  "files": [
+    "subtitle.txt",
+    "subtitle.srt"
+  ],
+  "added_at": "2025-06-24T07:50:45.701589+03:00",
   "author": "Matt Sokola",
-  "author_url": "",
+  "author_url": "https://www.youtube.com/channel/UCUFQOY8NWzjkGgrZaH_ViKQ",
   "url": "https://www.youtube.com/watch?v=4NGEqySQjBA",
-  "thumbnail": "https://i.ytimg.com/vi/4NGEqySQjBA/hqdefault.jpg"
+  "thumbnail": "https://i.ytimg.com/vi/4NGEqySQjBA/default.jpg"
 }

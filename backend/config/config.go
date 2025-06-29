@@ -122,6 +122,16 @@ type Config struct {
 
 	// Debug mode
 	Debug bool `yaml:"debug" env:"DEBUG"`
+
+	// RateLimit settings
+	RateLimit struct {
+		SubtitlesFetch struct {
+			Requests   int `yaml:"requests"`
+			PerSeconds int `yaml:"per_seconds"`
+			Burst      int `yaml:"burst"`
+		} `yaml:"subtitles_fetch"`
+		// Можно добавить другие эндпоинты по аналогии
+	} `yaml:"rate_limit"`
 }
 
 // AppConfig is the global configuration instance
@@ -225,6 +235,11 @@ func loadFromEnv(cfg *Config) error {
 		cfg.Debug = debug == "true"
 	}
 
+	// RateLimit settings
+	cfg.RateLimit.SubtitlesFetch.Requests = getEnvInt("SUBTITLES_FETCH_REQUESTS", cfg.RateLimit.SubtitlesFetch.Requests)
+	cfg.RateLimit.SubtitlesFetch.PerSeconds = getEnvInt("SUBTITLES_FETCH_PER_SECONDS", cfg.RateLimit.SubtitlesFetch.PerSeconds)
+	cfg.RateLimit.SubtitlesFetch.Burst = getEnvInt("SUBTITLES_FETCH_BURST", cfg.RateLimit.SubtitlesFetch.Burst)
+
 	return nil
 }
 
@@ -261,6 +276,16 @@ func validateConfig(cfg *Config) error {
 func getEnv(key, defaultValue string) string {
 	if value, exists := os.LookupEnv(key); exists {
 		return value
+	}
+	return defaultValue
+}
+
+// getEnvInt gets an integer value from environment variable or returns the default value
+func getEnvInt(key string, defaultValue int) int {
+	if value, exists := os.LookupEnv(key); exists {
+		if i, err := strconv.Atoi(value); err == nil {
+			return i
+		}
 	}
 	return defaultValue
 }

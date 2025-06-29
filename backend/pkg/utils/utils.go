@@ -3,6 +3,7 @@ package utils
 import (
 	"bytes"
 	"database/sql"
+	"errors"
 	"fmt"
 	"io"
 	"log"
@@ -10,6 +11,7 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 )
 
@@ -108,4 +110,43 @@ func CleanAwsBody(body []byte) []byte {
 
 func NullStr(s string) sql.NullString {
 	return sql.NullString{String: s, Valid: s != ""}
+}
+
+// FindUpwards ищет файл target начиная с startDir и поднимаясь вверх по дереву
+func FindUpwards(startDir, target string) (string, error) {
+	dir := startDir
+	for i := 0; i < 6; i++ {
+		candidate := filepath.Join(dir, target)
+		if _, err := os.Stat(candidate); err == nil {
+			return candidate, nil
+		}
+		parent := filepath.Dir(dir)
+		if parent == dir {
+			break
+		}
+		dir = parent
+	}
+	return "", errors.New("not found: " + target)
+}
+
+// GetPythonBin возвращает путь к python из .venv (или из ENV)
+func GetPythonBin() (string, error) {
+	if val := os.Getenv("DOWNSUM_PYTHON_BIN"); val != "" {
+		return val, nil
+	}
+	start, _ := os.Getwd()
+	pyName := "python3"
+	if runtime.GOOS == "windows" {
+		pyName = "python.exe"
+	}
+	return FindUpwards(start, filepath.Join(".venv", "bin", pyName))
+}
+
+// GetMainPy возвращает путь к main.py (или из ENV)
+func GetMainPy() (string, error) {
+	if val := os.Getenv("DOWNSUM_PY_SCRIPT"); val != "" {
+		return val, nil
+	}
+	start, _ := os.Getwd()
+	return FindUpwards(start, "main.py")
 }

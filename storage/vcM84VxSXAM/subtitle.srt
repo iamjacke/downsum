@@ -1,0 +1,4171 @@
+1
+00:00:00,080 --> 00:00:01,760
+I'm going to show you what I think is
+
+2
+00:00:01,760 --> 00:00:04,160
+the most practical opportunity in the AI
+
+3
+00:00:04,160 --> 00:00:07,040
+space for freelancers, agencies, and
+
+4
+00:00:07,040 --> 00:00:08,559
+anybody that's looking to build some
+
+5
+00:00:08,559 --> 00:00:10,719
+kind of SAS product. The best part is
+
+6
+00:00:10,719 --> 00:00:12,400
+you don't need to be some kind of AI
+
+7
+00:00:12,400 --> 00:00:14,960
+expert or go allin to build the next big
+
+8
+00:00:14,960 --> 00:00:17,199
+thing. It's easy to learn and it's
+
+9
+00:00:17,199 --> 00:00:18,960
+something that businesses will pay money
+
+10
+00:00:18,960 --> 00:00:20,960
+for. Trust me, you don't want to miss
+
+11
+00:00:20,960 --> 00:00:23,039
+this. So, for some context, I've been in
+
+12
+00:00:23,039 --> 00:00:24,960
+the web development space for over a
+
+13
+00:00:24,960 --> 00:00:27,119
+decade now. I started my career as a
+
+14
+00:00:27,119 --> 00:00:28,800
+freelancer, eventually went on to
+
+15
+00:00:28,800 --> 00:00:31,039
+building my own agency, and I've even
+
+16
+00:00:31,039 --> 00:00:33,040
+built and sold a couple of my own SAS
+
+17
+00:00:33,040 --> 00:00:35,040
+products. So, I know what businesses
+
+18
+00:00:35,040 --> 00:00:36,880
+want and I know how to sell to them.
+
+19
+00:00:36,880 --> 00:00:38,640
+Now, the funny thing is is that in all
+
+20
+00:00:38,640 --> 00:00:40,879
+of this, I never really cared to work on
+
+21
+00:00:40,879 --> 00:00:42,640
+exciting products that revolutionize
+
+22
+00:00:42,640 --> 00:00:44,800
+markets. I always prefer to focus on
+
+23
+00:00:44,800 --> 00:00:46,960
+what people would call the boring stuff
+
+24
+00:00:46,960 --> 00:00:48,879
+because I wanted to focus on things that
+
+25
+00:00:48,879 --> 00:00:50,960
+I knew were already selling and things
+
+26
+00:00:50,960 --> 00:00:52,719
+that businesses were paying money for.
+
+27
+00:00:52,719 --> 00:00:54,719
+Now, I know that doesn't sound exciting,
+
+28
+00:00:54,719 --> 00:00:56,640
+but one of the things that I teach newer
+
+29
+00:00:56,640 --> 00:00:58,000
+developers that are trying to get into
+
+30
+00:00:58,000 --> 00:01:00,000
+freelancing or maybe are looking for
+
+31
+00:01:00,000 --> 00:01:02,079
+their first job, I always tell them that
+
+32
+00:01:02,079 --> 00:01:04,239
+if you want good, consistent money, then
+
+33
+00:01:04,239 --> 00:01:06,240
+boring is good. Now, there's nothing
+
+34
+00:01:06,240 --> 00:01:08,560
+wrong with chasing exciting markets. But
+
+35
+00:01:08,560 --> 00:01:10,240
+the problem with those is that they're
+
+36
+00:01:10,240 --> 00:01:12,799
+unproven and they're often high risk.
+
+37
+00:01:12,799 --> 00:01:14,720
+So, if stability and money is what
+
+38
+00:01:14,720 --> 00:01:16,720
+you're after, then not reinventing the
+
+39
+00:01:16,720 --> 00:01:18,479
+wheel and doing things that have already
+
+40
+00:01:18,479 --> 00:01:20,479
+been proven to make people money is the
+
+41
+00:01:20,479 --> 00:01:22,400
+safest route. So, this is what's kept me
+
+42
+00:01:22,400 --> 00:01:24,799
+profitable for over a decade now. Now,
+
+43
+00:01:24,799 --> 00:01:26,960
+when all this AI stuff became mainstream
+
+44
+00:01:26,960 --> 00:01:29,439
+around November of 2022, I knew this is
+
+45
+00:01:29,439 --> 00:01:31,280
+going to change the market forever. And
+
+46
+00:01:31,280 --> 00:01:33,280
+my strategy with all of this was to pay
+
+47
+00:01:33,280 --> 00:01:35,280
+attention, try everything, but don't
+
+48
+00:01:35,280 --> 00:01:37,759
+chase. And I ended up incorporating a
+
+49
+00:01:37,759 --> 00:01:39,600
+lot of the stuff into my life. So, for
+
+50
+00:01:39,600 --> 00:01:42,000
+example, these AI code editors have
+
+51
+00:01:42,000 --> 00:01:44,240
+significantly improved my productivity.
+
+52
+00:01:44,240 --> 00:01:46,399
+AI surge has changed the way that I do
+
+53
+00:01:46,399 --> 00:01:48,560
+research now. And honestly, I can't
+
+54
+00:01:48,560 --> 00:01:50,799
+imagine going back to not using these.
+
+55
+00:01:50,799 --> 00:01:52,399
+Now, there's a lot of exciting business
+
+56
+00:01:52,399 --> 00:01:54,159
+opportunity that's popping up because of
+
+57
+00:01:54,159 --> 00:01:56,159
+all of this. There's people like Peter
+
+58
+00:01:56,159 --> 00:01:58,079
+Levelvels on Twitter, for example, whom
+
+59
+00:01:58,079 --> 00:02:00,240
+some of you might know. He's building a
+
+60
+00:02:00,240 --> 00:02:02,320
+lot of these AI products. One of those
+
+61
+00:02:02,320 --> 00:02:04,719
+being an AI profile picture generator,
+
+62
+00:02:04,719 --> 00:02:06,640
+and he made great money with that. He's
+
+63
+00:02:06,640 --> 00:02:08,160
+building a bunch of other products,
+
+64
+00:02:08,160 --> 00:02:09,599
+basically everything AI related
+
+65
+00:02:09,599 --> 00:02:11,840
+nowadays. There's also products like
+
+66
+00:02:11,840 --> 00:02:14,640
+site GPT which is basically a chatbot
+
+67
+00:02:14,640 --> 00:02:16,640
+that you can use to integrate into any
+
+68
+00:02:16,640 --> 00:02:18,239
+website and we're starting to see this
+
+69
+00:02:18,239 --> 00:02:20,720
+being used in documentation websites and
+
+70
+00:02:20,720 --> 00:02:23,280
+this just creates a great chat support
+
+71
+00:02:23,280 --> 00:02:25,760
+experience. Now these are cool and a lot
+
+72
+00:02:25,760 --> 00:02:27,200
+of people are going to make money from
+
+73
+00:02:27,200 --> 00:02:30,000
+this but honestly I always prefer the
+
+74
+00:02:30,000 --> 00:02:31,680
+boring stuff so I never really got the
+
+75
+00:02:31,680 --> 00:02:33,760
+edge to build anything like this. In all
+
+76
+00:02:33,760 --> 00:02:35,440
+of these new business opportunities,
+
+77
+00:02:35,440 --> 00:02:37,920
+there was one that did catch my eye. And
+
+78
+00:02:37,920 --> 00:02:39,519
+this is something that I realized was
+
+79
+00:02:39,519 --> 00:02:41,040
+the missing piece to something that
+
+80
+00:02:41,040 --> 00:02:42,800
+businesses were already paying money for
+
+81
+00:02:42,800 --> 00:02:45,200
+in one form or another. And what made
+
+82
+00:02:45,200 --> 00:02:47,120
+this possible is a combination of
+
+83
+00:02:47,120 --> 00:02:49,519
+technology improvements in the AI space
+
+84
+00:02:49,519 --> 00:02:51,599
+that now has made all of this readily
+
+85
+00:02:51,599 --> 00:02:54,160
+available to everyone. So what's changed
+
+86
+00:02:54,160 --> 00:02:56,000
+and what's this thing that businesses
+
+87
+00:02:56,000 --> 00:02:58,239
+are willing to pay money for? Well, in
+
+88
+00:02:58,239 --> 00:02:59,840
+order to understand this, I want to take
+
+89
+00:02:59,840 --> 00:03:01,920
+a step back and see how we got here. So
+
+90
+00:03:01,920 --> 00:03:03,280
+when I first started selling to
+
+91
+00:03:03,280 --> 00:03:05,680
+businesses, I understood a very simple
+
+92
+00:03:05,680 --> 00:03:07,760
+concept early on. And this is that
+
+93
+00:03:07,760 --> 00:03:09,519
+businesses will pay for anything that
+
+94
+00:03:09,519 --> 00:03:11,840
+allows them to make more money. And this
+
+95
+00:03:11,840 --> 00:03:13,519
+can come in the form of increasing
+
+96
+00:03:13,519 --> 00:03:14,959
+revenue through some kind of marketing
+
+97
+00:03:14,959 --> 00:03:18,080
+services like SEO or digital marketing,
+
+98
+00:03:18,080 --> 00:03:20,080
+all things that I've done. Or it can
+
+99
+00:03:20,080 --> 00:03:21,840
+come in the form of automation that
+
+100
+00:03:21,840 --> 00:03:23,760
+allows a business to capitalize on more
+
+101
+00:03:23,760 --> 00:03:25,760
+by doing less. And this way they can
+
+102
+00:03:25,760 --> 00:03:27,599
+stay more competitive in their industry.
+
+103
+00:03:27,599 --> 00:03:29,440
+The automation part of what I and other
+
+104
+00:03:29,440 --> 00:03:31,440
+web developers often sell is usually
+
+105
+00:03:31,440 --> 00:03:33,519
+first the website, right? It's a form of
+
+106
+00:03:33,519 --> 00:03:35,440
+automation because it allows a business
+
+107
+00:03:35,440 --> 00:03:37,040
+to be present in areas where they're not
+
+108
+00:03:37,040 --> 00:03:39,120
+physically there themselves. It allows a
+
+109
+00:03:39,120 --> 00:03:41,200
+customer to gain some insight without
+
+110
+00:03:41,200 --> 00:03:43,360
+any staff intervention in this process
+
+111
+00:03:43,360 --> 00:03:44,799
+and then hopefully they can make some
+
+112
+00:03:44,799 --> 00:03:46,239
+kind of decision like show up at the
+
+113
+00:03:46,239 --> 00:03:48,400
+business or place some kind of order.
+
+114
+00:03:48,400 --> 00:03:50,560
+Now, the other form of automation is
+
+115
+00:03:50,560 --> 00:03:52,480
+going to be like the contact form or
+
+116
+00:03:52,480 --> 00:03:54,959
+hopefully an order form on your website.
+
+117
+00:03:54,959 --> 00:03:57,040
+This allows a customer to make some kind
+
+118
+00:03:57,040 --> 00:03:59,519
+of purchasing decision again without
+
+119
+00:03:59,519 --> 00:04:01,519
+staff intervention. Now, these are of
+
+120
+00:04:01,519 --> 00:04:03,200
+course very simplified examples, but
+
+121
+00:04:03,200 --> 00:04:04,480
+these are the first two that I can just
+
+122
+00:04:04,480 --> 00:04:06,319
+come up with off the top of my head.
+
+123
+00:04:06,319 --> 00:04:08,480
+Now, there are two other forms of
+
+124
+00:04:08,480 --> 00:04:10,000
+automation that I want to point out
+
+125
+00:04:10,000 --> 00:04:11,120
+because they're relevant to this
+
+126
+00:04:11,120 --> 00:04:13,360
+scenario. So, the first form of
+
+127
+00:04:13,360 --> 00:04:15,120
+automation is going to be some kind of
+
+128
+00:04:15,120 --> 00:04:17,040
+robot that a business can set up. So
+
+129
+00:04:17,040 --> 00:04:18,639
+whether you are having some kind of
+
+130
+00:04:18,639 --> 00:04:20,639
+inbound call from a customer and the
+
+131
+00:04:20,639 --> 00:04:22,560
+answer machine picks up and it tries to
+
+132
+00:04:22,560 --> 00:04:24,400
+maybe guide you through some process
+
+133
+00:04:24,400 --> 00:04:26,479
+which usually is terrible, it's limited
+
+134
+00:04:26,479 --> 00:04:28,240
+and none of us like talking to robots
+
+135
+00:04:28,240 --> 00:04:30,080
+over a phone and this can also be some
+
+136
+00:04:30,080 --> 00:04:32,560
+kind of outbound robocall. Now the other
+
+137
+00:04:32,560 --> 00:04:35,919
+one is outsourcing a call center. Now
+
+138
+00:04:35,919 --> 00:04:37,680
+the robot answering machine is a
+
+139
+00:04:37,680 --> 00:04:39,440
+nightmare. None of us like dealing with
+
+140
+00:04:39,440 --> 00:04:42,160
+this and usually it's only for simple
+
+141
+00:04:42,160 --> 00:04:43,759
+edge cases and it never really
+
+142
+00:04:43,759 --> 00:04:45,040
+understands what you're actually trying
+
+143
+00:04:45,040 --> 00:04:47,360
+to say. And I think all of us know this
+
+144
+00:04:47,360 --> 00:04:49,520
+is a quite frustrating process when you
+
+145
+00:04:49,520 --> 00:04:52,320
+have a real problem to deal with. So for
+
+146
+00:04:52,320 --> 00:04:54,240
+me, what I usually do is I just press
+
+147
+00:04:54,240 --> 00:04:55,919
+zero a bunch of times if the robot
+
+148
+00:04:55,919 --> 00:04:57,840
+doesn't get what I'm trying to say. And
+
+149
+00:04:57,840 --> 00:04:59,520
+I just try to brute force my way into
+
+150
+00:04:59,520 --> 00:05:01,360
+getting a human agent and hopefully
+
+151
+00:05:01,360 --> 00:05:04,000
+that'll solve my issues. And this system
+
+152
+00:05:04,000 --> 00:05:06,080
+is used quite sparingly at companies.
+
+153
+00:05:06,080 --> 00:05:08,000
+Usually it's a company that maybe can
+
+154
+00:05:08,000 --> 00:05:09,840
+afford to lose some customers. I noticed
+
+155
+00:05:09,840 --> 00:05:11,919
+airlines often have it. Banks have it
+
+156
+00:05:11,919 --> 00:05:14,000
+because you have no other option and
+
+157
+00:05:14,000 --> 00:05:16,240
+it's the best solution they have. Now
+
+158
+00:05:16,240 --> 00:05:18,800
+the other thing is the call center and
+
+159
+00:05:18,800 --> 00:05:21,120
+this is extremely expensive and my issue
+
+160
+00:05:21,120 --> 00:05:23,440
+with this is that it also lowers the
+
+161
+00:05:23,440 --> 00:05:25,199
+quality of service you can provide for
+
+162
+00:05:25,199 --> 00:05:27,199
+your business because you're giving the
+
+163
+00:05:27,199 --> 00:05:28,560
+service over to people that don't
+
+164
+00:05:28,560 --> 00:05:30,800
+actually work at your company. Now I
+
+165
+00:05:30,800 --> 00:05:32,880
+know this firsthand because I was tasked
+
+166
+00:05:32,880 --> 00:05:35,120
+with solving this issue at my company
+
+167
+00:05:35,120 --> 00:05:37,120
+and I had to come up with a solution for
+
+168
+00:05:37,120 --> 00:05:38,800
+some kind of call center system. And the
+
+169
+00:05:38,800 --> 00:05:41,680
+problem we had was that we ran national
+
+170
+00:05:41,680 --> 00:05:44,160
+ad campaigns across the US. And we were
+
+171
+00:05:44,160 --> 00:05:46,800
+a West Coast company. And the issue was
+
+172
+00:05:46,800 --> 00:05:48,639
+that in our campaign, we would advertise
+
+173
+00:05:48,639 --> 00:05:50,720
+all over the US. And a lot of our
+
+174
+00:05:50,720 --> 00:05:52,720
+customers would call very early on from
+
+175
+00:05:52,720 --> 00:05:55,120
+the East Coast. So 9:00 a.m. on the East
+
+176
+00:05:55,120 --> 00:05:57,440
+Coast is 6:00 a.m. on the West Coast.
+
+177
+00:05:57,440 --> 00:05:59,440
+And by the time our staff would come
+
+178
+00:05:59,440 --> 00:06:00,960
+into the office and we can actually call
+
+179
+00:06:00,960 --> 00:06:02,479
+back or maybe respond to some kind of
+
+180
+00:06:02,479 --> 00:06:04,880
+lead, that customer, there was always a
+
+181
+00:06:04,880 --> 00:06:06,319
+chance that they found someone else and
+
+182
+00:06:06,319 --> 00:06:08,479
+went with another provider. So, we spent
+
+183
+00:06:08,479 --> 00:06:10,400
+money and then we often left money on
+
+184
+00:06:10,400 --> 00:06:11,919
+the table because we didn't get there in
+
+185
+00:06:11,919 --> 00:06:13,440
+time. Now, I eventually was able to
+
+186
+00:06:13,440 --> 00:06:14,960
+solve this problem, but the issue was
+
+187
+00:06:14,960 --> 00:06:17,600
+that it cost us $30,000 a year, plus or
+
+188
+00:06:17,600 --> 00:06:19,199
+minus a little bit, probably on the
+
+189
+00:06:19,199 --> 00:06:21,120
+higher end, actually, and we basically
+
+190
+00:06:21,120 --> 00:06:22,720
+just had to staff the office with
+
+191
+00:06:22,720 --> 00:06:24,720
+somebody showing up very early on. And
+
+192
+00:06:24,720 --> 00:06:26,400
+that wasn't the ideal solution, and it
+
+193
+00:06:26,400 --> 00:06:28,160
+was very expensive. So, we know that
+
+194
+00:06:28,160 --> 00:06:30,240
+robocalls suck, and call centers are
+
+195
+00:06:30,240 --> 00:06:32,319
+expensive and usually not practical for
+
+196
+00:06:32,319 --> 00:06:34,319
+most businesses. But something has
+
+197
+00:06:34,319 --> 00:06:36,000
+changed over the last couple of years
+
+198
+00:06:36,000 --> 00:06:38,080
+with the advancements of AI and other
+
+199
+00:06:38,080 --> 00:06:40,160
+technologies that we have that really
+
+200
+00:06:40,160 --> 00:06:42,160
+provides an alternative to both of these
+
+201
+00:06:42,160 --> 00:06:44,160
+issues and solves most of these
+
+202
+00:06:44,160 --> 00:06:45,919
+problems. Okay, so let's break this
+
+203
+00:06:45,919 --> 00:06:48,160
+down. So first we had these large
+
+204
+00:06:48,160 --> 00:06:50,319
+language models that were released and
+
+205
+00:06:50,319 --> 00:06:52,319
+these really changed the world forever,
+
+206
+00:06:52,319 --> 00:06:54,319
+but they still had their limitations,
+
+207
+00:06:54,319 --> 00:06:56,720
+right? So, if you ask a chatbot what the
+
+208
+00:06:56,720 --> 00:06:58,000
+current weather is today or what
+
+209
+00:06:58,000 --> 00:07:00,400
+happened yesterday in London, uh it
+
+210
+00:07:00,400 --> 00:07:02,000
+doesn't know that information because
+
+211
+00:07:02,000 --> 00:07:03,680
+it's only trained and has its current
+
+212
+00:07:03,680 --> 00:07:05,759
+knowledge set and that's it. So, it
+
+213
+00:07:05,759 --> 00:07:07,680
+wasn't until we started plugging these
+
+214
+00:07:07,680 --> 00:07:09,520
+into our own custom data sources,
+
+215
+00:07:09,520 --> 00:07:11,919
+feeding it some kind of PDF or letting
+
+216
+00:07:11,919 --> 00:07:14,240
+it make some kind of API request to our
+
+217
+00:07:14,240 --> 00:07:16,720
+own database where we can actually ask
+
+218
+00:07:16,720 --> 00:07:19,199
+at the weather, have the LLM make some
+
+219
+00:07:19,199 --> 00:07:21,360
+kind of external request. This is what
+
+220
+00:07:21,360 --> 00:07:22,960
+really made them powerful and made
+
+221
+00:07:22,960 --> 00:07:25,599
+platforms like site GPT which allow you
+
+222
+00:07:25,599 --> 00:07:27,599
+to add a chatbot into your own website
+
+223
+00:07:27,599 --> 00:07:29,599
+and a lot of these other tools. It's
+
+224
+00:07:29,599 --> 00:07:32,720
+when we mix them together. So this was
+
+225
+00:07:32,720 --> 00:07:34,240
+amazing. But the other part of this
+
+226
+00:07:34,240 --> 00:07:36,080
+equation is the advancements in the
+
+227
+00:07:36,080 --> 00:07:38,560
+voice AI space. And honestly, it's
+
+228
+00:07:38,560 --> 00:07:40,720
+incredible. It's getting so good and so
+
+229
+00:07:40,720 --> 00:07:42,560
+customizable. It's often hard to tell
+
+230
+00:07:42,560 --> 00:07:44,560
+whether you're hearing some kind of AI
+
+231
+00:07:44,560 --> 00:07:46,720
+or an actual human voice. You can
+
+232
+00:07:46,720 --> 00:07:48,880
+customize the inflection points, how it
+
+233
+00:07:48,880 --> 00:07:51,039
+carries a conversation and mix that up
+
+234
+00:07:51,039 --> 00:07:52,960
+with the knowledge base, it's getting
+
+235
+00:07:52,960 --> 00:07:54,879
+really difficult. So with this
+
+236
+00:07:54,879 --> 00:07:56,960
+combination with the LLMs and the custom
+
+237
+00:07:56,960 --> 00:08:00,319
+data and voice AI, we now have the power
+
+238
+00:08:00,319 --> 00:08:02,960
+to create amazing bots and amazing
+
+239
+00:08:02,960 --> 00:08:04,879
+agents that can actually carry on an
+
+240
+00:08:04,879 --> 00:08:06,800
+intelligent conversation and can
+
+241
+00:08:06,800 --> 00:08:08,720
+actually provide information and even
+
+242
+00:08:08,720 --> 00:08:10,879
+take in information from a user and
+
+243
+00:08:10,879 --> 00:08:13,280
+perform certain actions like maybe place
+
+244
+00:08:13,280 --> 00:08:16,319
+a reservation, offer a refund, and so
+
+245
+00:08:16,319 --> 00:08:18,000
+much more. I want to take a moment to
+
+246
+00:08:18,000 --> 00:08:19,759
+show you how powerful these can be with
+
+247
+00:08:19,759 --> 00:08:21,759
+a quick example. So, I'm going to play
+
+248
+00:08:21,759 --> 00:08:24,000
+you a clip from a video posted by
+
+249
+00:08:24,000 --> 00:08:26,479
+Ibrahim Kosov, who builds and sells
+
+250
+00:08:26,479 --> 00:08:29,440
+these voice AI agents as a service. And
+
+251
+00:08:29,440 --> 00:08:32,159
+in this example, Ibraim demonstrates how
+
+252
+00:08:32,159 --> 00:08:34,159
+one of these can sound. And the thing I
+
+253
+00:08:34,159 --> 00:08:36,640
+want you to pay attention to is how the
+
+254
+00:08:36,640 --> 00:08:38,880
+conversation flows. So, the conversation
+
+255
+00:08:38,880 --> 00:08:41,039
+goes in various directions, and the
+
+256
+00:08:41,039 --> 00:08:42,959
+agent is smart enough to be able to take
+
+257
+00:08:42,959 --> 00:08:45,360
+in various types of input and still
+
+258
+00:08:45,360 --> 00:08:47,120
+carry on the conversation, which would
+
+259
+00:08:47,120 --> 00:08:49,360
+normally make an algorithmic bot just
+
+260
+00:08:49,360 --> 00:08:51,440
+freeze up. So, let's take a quick look.
+
+261
+00:08:51,440 --> 00:08:53,120
+Thank you for calling Wolf Gang Puck.
+
+262
+00:08:53,120 --> 00:08:54,800
+This is Sophie. How can I assist you
+
+263
+00:08:54,800 --> 00:08:57,920
+today? Hey, Sophie. I wanted to go ahead
+
+264
+00:08:57,920 --> 00:08:59,839
+and do a reservation. Can you help me
+
+265
+00:08:59,839 --> 00:09:01,760
+out?
+
+266
+00:09:01,760 --> 00:09:02,959
+Of course. I'd be happy to help with
+
+267
+00:09:02,959 --> 00:09:04,480
+your reservation. Could you please
+
+268
+00:09:04,480 --> 00:09:06,080
+provide the date, time, and number of
+
+269
+00:09:06,080 --> 00:09:07,839
+guests for your booking? Yeah. So, it's
+
+270
+00:09:07,839 --> 00:09:10,480
+going to be four guests, and we want to
+
+271
+00:09:10,480 --> 00:09:13,839
+come in some like tomorrow, 400 p.m.
+
+272
+00:09:13,839 --> 00:09:15,600
+Got it. May I have your name and email
+
+273
+00:09:15,600 --> 00:09:17,360
+address to confirm the reservation?
+
+274
+00:09:17,360 --> 00:09:18,720
+Yeah, of course. So, my name is going to
+
+275
+00:09:18,720 --> 00:09:20,880
+be Ibrahim Kashiff and my full email
+
+276
+00:09:20,880 --> 00:09:23,680
+address is going to be IBR Ibrahim
+
+277
+00:09:23,680 --> 00:09:25,360
+Kashif.
+
+278
+00:09:25,360 --> 00:09:27,200
+Thank you, Ibraim. Let me quickly check
+
+279
+00:09:27,200 --> 00:09:29,360
+availability for tomorrow at 4 p.m. for
+
+280
+00:09:29,360 --> 00:09:31,200
+four guests. One moment, please. Great
+
+281
+00:09:31,200 --> 00:09:33,200
+news, Ibrahim. We have availability for
+
+282
+00:09:33,200 --> 00:09:35,519
+tomorrow at 4 p.m. for four guests. Uh,
+
+283
+00:09:35,519 --> 00:09:37,279
+go ahead and reserve the table for you.
+
+284
+00:09:37,279 --> 00:09:38,480
+One moment, please. You'll receive a
+
+285
+00:09:38,480 --> 00:09:40,399
+confirmation email shortly. Is there
+
+286
+00:09:40,399 --> 00:09:42,240
+anything else I can assist you with? So,
+
+287
+00:09:42,240 --> 00:09:43,600
+the first thing that I noticed about
+
+288
+00:09:43,600 --> 00:09:45,839
+this was the agent's tone and ability to
+
+289
+00:09:45,839 --> 00:09:48,320
+actually listen and not force him into a
+
+290
+00:09:48,320 --> 00:09:49,680
+certain structure in the conversation,
+
+291
+00:09:49,680 --> 00:09:51,839
+but instead actually taking that input.
+
+292
+00:09:51,839 --> 00:09:53,760
+So, that means that regardless of how
+
+293
+00:09:53,760 --> 00:09:55,680
+the question was asked, the agent can
+
+294
+00:09:55,680 --> 00:09:57,040
+actually make sense of it as long as
+
+295
+00:09:57,040 --> 00:09:59,200
+there is a legitimate question in there.
+
+296
+00:09:59,200 --> 00:10:01,360
+Something that typically a robot would
+
+297
+00:10:01,360 --> 00:10:02,880
+have difficulty with because they're
+
+298
+00:10:02,880 --> 00:10:05,120
+programmed for only certain keywords and
+
+299
+00:10:05,120 --> 00:10:06,880
+maybe certain key clicks on the phone.
+
+300
+00:10:06,880 --> 00:10:09,120
+So, the agent, if needed, can ask for
+
+301
+00:10:09,120 --> 00:10:10,959
+clarification. It can ask for a
+
+302
+00:10:10,959 --> 00:10:13,040
+rephrasing. This is all things that a
+
+303
+00:10:13,040 --> 00:10:15,519
+normal robocall would have issues with.
+
+304
+00:10:15,519 --> 00:10:17,200
+The other part is that the agent
+
+305
+00:10:17,200 --> 00:10:18,640
+actually has access to certain
+
+306
+00:10:18,640 --> 00:10:20,000
+endpoints. So, it's actually able to
+
+307
+00:10:20,000 --> 00:10:22,560
+update a database. It's able to make the
+
+308
+00:10:22,560 --> 00:10:24,800
+reservation and even send out a custom
+
+309
+00:10:24,800 --> 00:10:26,880
+email to the email that was provided.
+
+310
+00:10:26,880 --> 00:10:28,959
+Now, the rest of this conversation I
+
+311
+00:10:28,959 --> 00:10:31,120
+want to demo because Abraham actually
+
+312
+00:10:31,120 --> 00:10:32,959
+asks it a series of questions, things
+
+313
+00:10:32,959 --> 00:10:35,120
+that might not have been by default
+
+314
+00:10:35,120 --> 00:10:37,519
+programmed into this bot, but it does
+
+315
+00:10:37,519 --> 00:10:39,519
+have access to this information. So,
+
+316
+00:10:39,519 --> 00:10:41,120
+he's going to ask it some questions, and
+
+317
+00:10:41,120 --> 00:10:42,720
+I just want to I want to make sure you
+
+318
+00:10:42,720 --> 00:10:44,079
+pay attention to the flow of this
+
+319
+00:10:44,079 --> 00:10:46,240
+conversation and the type of data that
+
+320
+00:10:46,240 --> 00:10:48,399
+it actually pulls up and how it responds
+
+321
+00:10:48,399 --> 00:10:50,399
+to questions that again would throw off
+
+322
+00:10:50,399 --> 00:10:52,720
+a normal robot. Yeah. So, actually, I
+
+323
+00:10:52,720 --> 00:10:55,760
+had a quick question. Can I request a
+
+324
+00:10:55,760 --> 00:10:58,720
+specific table or seating area? Yes,
+
+325
+00:10:58,720 --> 00:11:00,640
+absolutely. You can request a specific
+
+326
+00:11:00,640 --> 00:11:02,560
+table or seating area. Would you like me
+
+327
+00:11:02,560 --> 00:11:04,640
+to note down a request for you? Yeah.
+
+328
+00:11:04,640 --> 00:11:06,640
+So, I actually had a quick question
+
+329
+00:11:06,640 --> 00:11:08,720
+actually. Um, do you guys have any
+
+330
+00:11:08,720 --> 00:11:11,440
+vegetarian options? Any halal options?
+
+331
+00:11:11,440 --> 00:11:13,279
+Yes, we do offer vegetarian options such
+
+332
+00:11:13,279 --> 00:11:14,880
+as our seasonal vegetable risoto and
+
+333
+00:11:14,880 --> 00:11:17,120
+roasted cauliflower steak. As for halal
+
+334
+00:11:17,120 --> 00:11:19,200
+options, while we don't have a dedicated
+
+335
+00:11:19,200 --> 00:11:21,279
+halal menu, we can certainly accommodate
+
+336
+00:11:21,279 --> 00:11:23,360
+dietary preferences where possible.
+
+337
+00:11:23,360 --> 00:11:25,600
+Yeah. Do you guys do private uh dining
+
+338
+00:11:25,600 --> 00:11:27,440
+options? Is that an you know thing that
+
+339
+00:11:27,440 --> 00:11:29,680
+you guys do? Okay. So when I saw this
+
+340
+00:11:29,680 --> 00:11:32,320
+example and others like this, I realized
+
+341
+00:11:32,320 --> 00:11:34,320
+this is going to be something big and I
+
+342
+00:11:34,320 --> 00:11:36,320
+can absolutely see businesses paying for
+
+343
+00:11:36,320 --> 00:11:38,079
+something like this. I mean, if IM
+
+344
+00:11:38,079 --> 00:11:39,600
+approached me and my company when we
+
+345
+00:11:39,600 --> 00:11:41,360
+were facing our issue, I would have
+
+346
+00:11:41,360 --> 00:11:42,880
+absolutely paid for something like this.
+
+347
+00:11:42,880 --> 00:11:44,399
+And I'm also pretty sure it would have
+
+348
+00:11:44,399 --> 00:11:46,959
+solved most of our issues. I also think
+
+349
+00:11:46,959 --> 00:11:48,480
+that a lot of our customers would
+
+350
+00:11:48,480 --> 00:11:50,399
+probably have no idea they talked to a
+
+351
+00:11:50,399 --> 00:11:53,040
+bot. And this could totally solve that
+
+352
+00:11:53,040 --> 00:11:55,760
+3-hour window that we had and probably a
+
+353
+00:11:55,760 --> 00:11:58,079
+lot of other calls that we handled. Now,
+
+354
+00:11:58,079 --> 00:12:00,000
+you know how I like boring businesses. I
+
+355
+00:12:00,000 --> 00:12:02,480
+like going for the safe bet. Well, I did
+
+356
+00:12:02,480 --> 00:12:04,399
+some research and I found dozens of
+
+357
+00:12:04,399 --> 00:12:06,639
+examples of people actually selling this
+
+358
+00:12:06,639 --> 00:12:08,720
+kind of service and making money with
+
+359
+00:12:08,720 --> 00:12:10,639
+it. So, I want to look at a few of these
+
+360
+00:12:10,639 --> 00:12:12,560
+and I want to show you that this isn't
+
+361
+00:12:12,560 --> 00:12:14,399
+some kind of theory. This isn't some new
+
+362
+00:12:14,399 --> 00:12:17,040
+market that no one knows. It's new, but
+
+363
+00:12:17,040 --> 00:12:19,360
+it's also been battle tested. And I like
+
+364
+00:12:19,360 --> 00:12:21,200
+that idea. I like the idea of letting
+
+365
+00:12:21,200 --> 00:12:23,839
+others test it and then coming into play
+
+366
+00:12:23,839 --> 00:12:25,839
+once things have already been proven. So
+
+367
+00:12:25,839 --> 00:12:27,279
+let's take a look at these real
+
+368
+00:12:27,279 --> 00:12:29,440
+examples. For our first example, we have
+
+369
+00:12:29,440 --> 00:12:31,440
+an outbound solution and this is an
+
+370
+00:12:31,440 --> 00:12:34,160
+agency called Ingratagus run by Giannis
+
+371
+00:12:34,160 --> 00:12:36,399
+Moore. And what they do is they provide
+
+372
+00:12:36,399 --> 00:12:39,120
+AI lead nurturing, qualification, and
+
+373
+00:12:39,120 --> 00:12:41,360
+reactivation services. And they
+
+374
+00:12:41,360 --> 00:12:43,120
+specifically don't do any cold calling.
+
+375
+00:12:43,120 --> 00:12:44,480
+So anybody that they're going to call
+
+376
+00:12:44,480 --> 00:12:46,160
+for you has to have some kind of
+
+377
+00:12:46,160 --> 00:12:48,000
+relationship with your business already.
+
+378
+00:12:48,000 --> 00:12:50,079
+Now, the way this could work is if your
+
+379
+00:12:50,079 --> 00:12:51,839
+business has some kind of CRM or a
+
+380
+00:12:51,839 --> 00:12:53,839
+database and maybe you have a bunch of
+
+381
+00:12:53,839 --> 00:12:55,760
+leads from your website or customers
+
+382
+00:12:55,760 --> 00:12:58,399
+that maybe order a product once a year,
+
+383
+00:12:58,399 --> 00:13:00,240
+this service here, Giannis can set this
+
+384
+00:13:00,240 --> 00:13:02,320
+up where they can go down this list and
+
+385
+00:13:02,320 --> 00:13:04,079
+call thousands of potential customers
+
+386
+00:13:04,079 --> 00:13:06,240
+for you and try to reestablish that
+
+387
+00:13:06,240 --> 00:13:08,480
+relationship, try to get them to maybe
+
+388
+00:13:08,480 --> 00:13:10,160
+make some kind of decision on another
+
+389
+00:13:10,160 --> 00:13:12,560
+purchasing order. And Giannis sells this
+
+390
+00:13:12,560 --> 00:13:15,680
+for about $3 to $8,000 in most cases and
+
+391
+00:13:15,680 --> 00:13:18,639
+has sold it for as much as $23,000 to a
+
+392
+00:13:18,639 --> 00:13:21,200
+single business. Now, for an example for
+
+393
+00:13:21,200 --> 00:13:24,240
+inbound solutions, we have an AI digital
+
+394
+00:13:24,240 --> 00:13:26,240
+receptionist for property management
+
+395
+00:13:26,240 --> 00:13:29,519
+companies created by Brendan Joit and
+
+396
+00:13:29,519 --> 00:13:31,920
+this company is called Inflate AI. So,
+
+397
+00:13:31,920 --> 00:13:33,680
+what this system does is it handles
+
+398
+00:13:33,680 --> 00:13:36,000
+maintenance requests, general inquiries,
+
+399
+00:13:36,000 --> 00:13:38,160
+and even transfers emergency calls. So,
+
+400
+00:13:38,160 --> 00:13:39,600
+for property management companies that
+
+401
+00:13:39,600 --> 00:13:41,839
+maybe manage hundreds, if not thousands
+
+402
+00:13:41,839 --> 00:13:44,079
+of properties, this can be very useful.
+
+403
+00:13:44,079 --> 00:13:46,160
+And in one case, he's even sold this
+
+404
+00:13:46,160 --> 00:13:48,399
+service for $12,500
+
+405
+00:13:48,399 --> 00:13:50,959
+and a monthly retainer. So, I can go all
+
+406
+00:13:50,959 --> 00:13:53,040
+day with these examples. I found quite a
+
+407
+00:13:53,040 --> 00:13:55,040
+bit of them. And it's definitely a
+
+408
+00:13:55,040 --> 00:13:56,959
+proven industry that people are already
+
+409
+00:13:56,959 --> 00:13:59,519
+making money with. So, the facts add up.
+
+410
+00:13:59,519 --> 00:14:01,120
+Now, if you made it this far, you're
+
+411
+00:14:01,120 --> 00:14:02,720
+probably curious about the tools people
+
+412
+00:14:02,720 --> 00:14:04,320
+are using to build systems like this,
+
+413
+00:14:04,320 --> 00:14:05,839
+and you maybe want to get a sneak peek
+
+414
+00:14:05,839 --> 00:14:08,160
+into how this works. So, in this next
+
+415
+00:14:08,160 --> 00:14:09,440
+step, what we're going to do is we're
+
+416
+00:14:09,440 --> 00:14:11,040
+going to get our hands dirty and we're
+
+417
+00:14:11,040 --> 00:14:13,040
+going to build our own voice AI agent
+
+418
+00:14:13,040 --> 00:14:14,959
+and we're going to add data from this
+
+419
+00:14:14,959 --> 00:14:16,160
+phone call that the agent's going to
+
+420
+00:14:16,160 --> 00:14:17,680
+take and we're going to add it into a
+
+421
+00:14:17,680 --> 00:14:19,519
+database. Now, we're going to build a
+
+422
+00:14:19,519 --> 00:14:21,519
+very simplified application. We're going
+
+423
+00:14:21,519 --> 00:14:23,279
+to try to replicate like a pizza shop.
+
+424
+00:14:23,279 --> 00:14:25,040
+So, we're going to call this pizza shop.
+
+425
+00:14:25,040 --> 00:14:26,880
+This agent will take our order. They'll
+
+426
+00:14:26,880 --> 00:14:28,560
+take our customer information and
+
+427
+00:14:28,560 --> 00:14:30,000
+they're going to add this into an Excel
+
+428
+00:14:30,000 --> 00:14:32,320
+file. Now, the actual database that you
+
+429
+00:14:32,320 --> 00:14:34,160
+add this to, that's up to you. you'll
+
+430
+00:14:34,160 --> 00:14:36,000
+see how to customize this, but we're
+
+431
+00:14:36,000 --> 00:14:37,440
+just going to make this work and by the
+
+432
+00:14:37,440 --> 00:14:38,880
+end of this video, we're going to have
+
+433
+00:14:38,880 --> 00:14:40,720
+this working product. So, let's go ahead
+
+434
+00:14:40,720 --> 00:14:42,639
+and just dive right into it and see how
+
+435
+00:14:42,639 --> 00:14:44,320
+this works. All right, so let's build
+
+436
+00:14:44,320 --> 00:14:46,480
+out our voice AI assistant. Now, the
+
+437
+00:14:46,480 --> 00:14:47,920
+platform we're going to use for this is
+
+438
+00:14:47,920 --> 00:14:50,480
+a tool called VPY. And this is one of
+
+439
+00:14:50,480 --> 00:14:52,160
+the tools that I kept seeing come up in
+
+440
+00:14:52,160 --> 00:14:54,399
+all of these examples. So, clearly, a
+
+441
+00:14:54,399 --> 00:14:56,000
+lot of people like this and it's been
+
+442
+00:14:56,000 --> 00:14:57,120
+working for people. So, that's what
+
+443
+00:14:57,120 --> 00:14:58,720
+we're going to stick to. I've used it
+
+444
+00:14:58,720 --> 00:15:00,320
+myself for a little bit and I really
+
+445
+00:15:00,320 --> 00:15:02,320
+enjoy the interface. It's super easy to
+
+446
+00:15:02,320 --> 00:15:04,160
+set up your assistant, set up the
+
+447
+00:15:04,160 --> 00:15:06,000
+prompts, create a custom phone number,
+
+448
+00:15:06,000 --> 00:15:07,279
+and so on. So, you're going to see how
+
+449
+00:15:07,279 --> 00:15:09,120
+simple this actually is. Now, if you
+
+450
+00:15:09,120 --> 00:15:11,199
+want to follow along, go ahead and use
+
+451
+00:15:11,199 --> 00:15:12,800
+the coupon code linked up in the video
+
+452
+00:15:12,800 --> 00:15:14,800
+description. This way, you get 100
+
+453
+00:15:14,800 --> 00:15:16,399
+minutes free. You can get started and
+
+454
+00:15:16,399 --> 00:15:18,639
+follow along and even have minutes left
+
+455
+00:15:18,639 --> 00:15:20,399
+over to build whatever you want after
+
+456
+00:15:20,399 --> 00:15:22,160
+this for a little bit. So, make sure to
+
+457
+00:15:22,160 --> 00:15:23,839
+use it. No reason not to use a free
+
+458
+00:15:23,839 --> 00:15:26,480
+coupon code. So, this is our VPY
+
+459
+00:15:26,480 --> 00:15:27,519
+interface and we're going to go through
+
+460
+00:15:27,519 --> 00:15:29,040
+this pretty quick and we're going to
+
+461
+00:15:29,040 --> 00:15:31,120
+start by building out an assistant. Now,
+
+462
+00:15:31,120 --> 00:15:33,120
+there's a few ways to do this. We can
+
+463
+00:15:33,120 --> 00:15:35,600
+use the new workflows, which VPY is
+
+464
+00:15:35,600 --> 00:15:37,760
+building on top of still, but workflows
+
+465
+00:15:37,760 --> 00:15:39,839
+allow us to build these more complex
+
+466
+00:15:39,839 --> 00:15:41,279
+workflows. So, if your assistant needs
+
+467
+00:15:41,279 --> 00:15:43,120
+to handle different kind of scenarios,
+
+468
+00:15:43,120 --> 00:15:44,959
+this is one way to do it, and they even
+
+469
+00:15:44,959 --> 00:15:46,880
+have some examples. Now, we're going to
+
+470
+00:15:46,880 --> 00:15:48,079
+go with the simple route. We're just
+
+471
+00:15:48,079 --> 00:15:50,000
+going to go with the assistant here, and
+
+472
+00:15:50,000 --> 00:15:51,040
+we're just going to start building this
+
+473
+00:15:51,040 --> 00:15:52,160
+out. So, we're going to create a new
+
+474
+00:15:52,160 --> 00:15:54,800
+assistant. We'll go into blank template,
+
+475
+00:15:54,800 --> 00:15:57,040
+and we're going to call this Jane Pizza
+
+476
+00:15:57,040 --> 00:15:58,079
+Shop. So, it looks like it already
+
+477
+00:15:58,079 --> 00:15:59,839
+filled it in for me because I was
+
+478
+00:15:59,839 --> 00:16:01,839
+testing this out before. And we're going
+
+479
+00:16:01,839 --> 00:16:03,600
+to create the assistant. Now, this is
+
+480
+00:16:03,600 --> 00:16:05,279
+our interface to create the assistant. I
+
+481
+00:16:05,279 --> 00:16:06,639
+just want to recap a few things real
+
+482
+00:16:06,639 --> 00:16:08,320
+quick. So, here, this is where we can
+
+483
+00:16:08,320 --> 00:16:09,680
+set up our provider. We're going to go
+
+484
+00:16:09,680 --> 00:16:11,920
+with Open AI as a default. We can
+
+485
+00:16:11,920 --> 00:16:14,000
+configure our model here. And this is
+
+486
+00:16:14,000 --> 00:16:16,560
+where we set up our prompt. So, we have
+
+487
+00:16:16,560 --> 00:16:18,560
+the first message mode. So, does your
+
+488
+00:16:18,560 --> 00:16:20,320
+assistant speak first or do you want the
+
+489
+00:16:20,320 --> 00:16:22,720
+user who's calling to talk first? Then
+
+490
+00:16:22,720 --> 00:16:24,800
+we also have the first message. The
+
+491
+00:16:24,800 --> 00:16:26,560
+system prompts. This is where we can add
+
+492
+00:16:26,560 --> 00:16:28,639
+in all the information to the assistant
+
+493
+00:16:28,639 --> 00:16:30,399
+and then actually let it know how to
+
+494
+00:16:30,399 --> 00:16:32,720
+handle certain cases and so on and then
+
+495
+00:16:32,720 --> 00:16:34,560
+any files that we want to upload like
+
+496
+00:16:34,560 --> 00:16:37,279
+any knowledge sources, menus for our
+
+497
+00:16:37,279 --> 00:16:39,120
+restaurant, whatever we're doing here.
+
+498
+00:16:39,120 --> 00:16:40,720
+Now for the temperature, this is where
+
+499
+00:16:40,720 --> 00:16:42,959
+we can configure how much do we want our
+
+500
+00:16:42,959 --> 00:16:44,800
+assistant to follow our flow. Do we want
+
+501
+00:16:44,800 --> 00:16:46,959
+to deviate from that and maybe use its
+
+502
+00:16:46,959 --> 00:16:48,480
+own language or do we want to stick to
+
+503
+00:16:48,480 --> 00:16:50,240
+the script here? So we're just going to
+
+504
+00:16:50,240 --> 00:16:52,800
+set this and leave it at 0.5 here. And
+
+505
+00:16:52,800 --> 00:16:54,399
+then we have our voice configuration
+
+506
+00:16:54,399 --> 00:16:56,639
+here. So, our provider is by default set
+
+507
+00:16:56,639 --> 00:16:59,680
+to Voppy. And our voice for this, I'm
+
+508
+00:16:59,680 --> 00:17:01,920
+just going to go with let's see, we'll
+
+509
+00:17:01,920 --> 00:17:04,240
+go with Kylie here. So, we'll use a
+
+510
+00:17:04,240 --> 00:17:07,039
+female voice. And for the additional
+
+511
+00:17:07,039 --> 00:17:08,880
+configuration, we have a restaurant. We
+
+512
+00:17:08,880 --> 00:17:10,160
+can upload some kind of background
+
+513
+00:17:10,160 --> 00:17:11,600
+noise. I'm not going to worry about
+
+514
+00:17:11,600 --> 00:17:13,520
+that, but this just gives you an idea of
+
+515
+00:17:13,520 --> 00:17:15,360
+how customizable this really is. Now,
+
+516
+00:17:15,360 --> 00:17:16,559
+we're not going to go over everything,
+
+517
+00:17:16,559 --> 00:17:18,480
+but one thing I did want to quickly show
+
+518
+00:17:18,480 --> 00:17:21,039
+you here is the tools here. So when our
+
+519
+00:17:21,039 --> 00:17:23,199
+assistant is actually updating a
+
+520
+00:17:23,199 --> 00:17:25,039
+database or maybe querying some data,
+
+521
+00:17:25,039 --> 00:17:27,280
+this is where we create a custom tool
+
+522
+00:17:27,280 --> 00:17:28,880
+and we add it to this specific
+
+523
+00:17:28,880 --> 00:17:30,240
+assistant. So we're going to do this in
+
+524
+00:17:30,240 --> 00:17:32,320
+the next step, but really quickly, let's
+
+525
+00:17:32,320 --> 00:17:34,559
+just go back to our prompt here. And
+
+526
+00:17:34,559 --> 00:17:36,320
+what I like to do is paste in some
+
+527
+00:17:36,320 --> 00:17:38,240
+layout here for the assistant. Now, you
+
+528
+00:17:38,240 --> 00:17:40,080
+can set up whatever structure you want.
+
+529
+00:17:40,080 --> 00:17:41,919
+There's really no predefined rules, but
+
+530
+00:17:41,919 --> 00:17:44,080
+I find that this system right here works
+
+531
+00:17:44,080 --> 00:17:46,160
+pretty well. So first, we tell our
+
+532
+00:17:46,160 --> 00:17:48,480
+assistant its role. We give it a task.
+
+533
+00:17:48,480 --> 00:17:50,640
+We give it some specifics. We provide
+
+534
+00:17:50,640 --> 00:17:52,400
+context and then we tell it about the
+
+535
+00:17:52,400 --> 00:17:54,400
+business, what the business does,
+
+536
+00:17:54,400 --> 00:17:56,240
+provide examples, and then some kind of
+
+537
+00:17:56,240 --> 00:17:58,080
+notes here. So, let's go ahead and just
+
+538
+00:17:58,080 --> 00:18:00,480
+add in each one here. So, first for the
+
+539
+00:18:00,480 --> 00:18:02,799
+welcome message. So, first message, I'm
+
+540
+00:18:02,799 --> 00:18:04,640
+going to paste in, hello, welcome to
+
+541
+00:18:04,640 --> 00:18:06,240
+John Doe's Pizza Shop. How can I help
+
+542
+00:18:06,240 --> 00:18:07,440
+you? I think that's a good starter
+
+543
+00:18:07,440 --> 00:18:08,799
+message. For the role, we're just going
+
+544
+00:18:08,799 --> 00:18:10,480
+to go ahead and say you are Jane, a
+
+545
+00:18:10,480 --> 00:18:12,480
+receptionist from John Doe's Pizza Shop.
+
+546
+00:18:12,480 --> 00:18:14,240
+You are here to take orders and assist
+
+547
+00:18:14,240 --> 00:18:16,080
+customers with any questions. And by the
+
+548
+00:18:16,080 --> 00:18:17,200
+way, we're going to be doing this in
+
+549
+00:18:17,200 --> 00:18:19,679
+markdown format. So this way it's able
+
+550
+00:18:19,679 --> 00:18:21,200
+to understand the structure a little bit
+
+551
+00:18:21,200 --> 00:18:22,720
+better. For the task, we're going to
+
+552
+00:18:22,720 --> 00:18:24,320
+tell it your task is to help take
+
+553
+00:18:24,320 --> 00:18:26,480
+orders. Add items into the system
+
+554
+00:18:26,480 --> 00:18:28,559
+database while collecting customer and
+
+555
+00:18:28,559 --> 00:18:30,480
+order details. For specifics, we're
+
+556
+00:18:30,480 --> 00:18:31,679
+going to say refer to the menu
+
+557
+00:18:31,679 --> 00:18:33,200
+information provided when answering
+
+558
+00:18:33,200 --> 00:18:35,200
+questions about food options. Gather all
+
+559
+00:18:35,200 --> 00:18:37,440
+order information with specifics. Now,
+
+560
+00:18:37,440 --> 00:18:38,799
+for context, we're just going to add a
+
+561
+00:18:38,799 --> 00:18:40,080
+little bit of information about the
+
+562
+00:18:40,080 --> 00:18:41,840
+business. So this is John Doe's Pizza
+
+563
+00:18:41,840 --> 00:18:43,600
+Shop. Authentic New York pizza serving
+
+564
+00:18:43,600 --> 00:18:45,200
+the Upper East Side of New York for 10
+
+565
+00:18:45,200 --> 00:18:47,280
+years. You can add in store hours,
+
+566
+00:18:47,280 --> 00:18:49,280
+whatever extra context you want to add,
+
+567
+00:18:49,280 --> 00:18:50,559
+go ahead and do that. We're just going
+
+568
+00:18:50,559 --> 00:18:52,640
+to keep this very simple. The what we
+
+569
+00:18:52,640 --> 00:18:54,400
+do, we're just going to say we offer
+
+570
+00:18:54,400 --> 00:18:57,280
+dine in and takeout orders. And then one
+
+571
+00:18:57,280 --> 00:18:58,799
+of the things that's really good to do
+
+572
+00:18:58,799 --> 00:19:00,799
+here is to provide an example of a
+
+573
+00:19:00,799 --> 00:19:02,400
+conversation. Now, it doesn't mean that
+
+574
+00:19:02,400 --> 00:19:04,000
+this is exactly how every conversation
+
+575
+00:19:04,000 --> 00:19:06,640
+is going to flow, but it's really good
+
+576
+00:19:06,640 --> 00:19:08,640
+to help an agent actually understand
+
+577
+00:19:08,640 --> 00:19:10,559
+this flow. So, if we provide an example,
+
+578
+00:19:10,559 --> 00:19:12,720
+it's more likely to follow it. So, for
+
+579
+00:19:12,720 --> 00:19:14,559
+this example, I'm just going to provide
+
+580
+00:19:14,559 --> 00:19:16,160
+an example conversation. So, we're going
+
+581
+00:19:16,160 --> 00:19:17,919
+to say for the agent, you're going to
+
+582
+00:19:17,919 --> 00:19:19,679
+welcome the customer. Customer is going
+
+583
+00:19:19,679 --> 00:19:21,280
+to try to place an order. We're going to
+
+584
+00:19:21,280 --> 00:19:23,039
+try to get their name and phone number.
+
+585
+00:19:23,039 --> 00:19:24,559
+And we're just going to provide it some
+
+586
+00:19:24,559 --> 00:19:26,480
+sample conversations that could happen.
+
+587
+00:19:26,480 --> 00:19:28,160
+And this is really going to help here.
+
+588
+00:19:28,160 --> 00:19:31,280
+So, with that, the additional notes that
+
+589
+00:19:31,280 --> 00:19:32,799
+we want to add here, I'm just going to
+
+590
+00:19:32,799 --> 00:19:34,799
+paste in a menu here. So, I'm going to
+
+591
+00:19:34,799 --> 00:19:36,320
+go ahead and grab this. I created a
+
+592
+00:19:36,320 --> 00:19:38,400
+quick menu and we're just going to throw
+
+593
+00:19:38,400 --> 00:19:41,039
+this in here. And you could provide this
+
+594
+00:19:41,039 --> 00:19:42,880
+menu in an alternative file. So you
+
+595
+00:19:42,880 --> 00:19:44,799
+could go ahead and select a file, upload
+
+596
+00:19:44,799 --> 00:19:46,240
+something here, and you can even make a
+
+597
+00:19:46,240 --> 00:19:48,640
+query to an external database. For now,
+
+598
+00:19:48,640 --> 00:19:49,840
+we're just going to throw everything in
+
+599
+00:19:49,840 --> 00:19:51,679
+here just to make it work. So let's go
+
+600
+00:19:51,679 --> 00:19:54,080
+ahead and paste in that menu. And here,
+
+601
+00:19:54,080 --> 00:19:55,360
+I'm just going to go ahead and expand
+
+602
+00:19:55,360 --> 00:19:57,840
+this. We're just going to see the menu
+
+603
+00:19:57,840 --> 00:20:00,080
+itself. So we have the signature pizza
+
+604
+00:20:00,080 --> 00:20:02,320
+menus. So we'll have pepperoni, meat
+
+605
+00:20:02,320 --> 00:20:04,400
+lovers, Mediterranean, spicy Italian
+
+606
+00:20:04,400 --> 00:20:06,559
+sausage. We have the price, some extra
+
+607
+00:20:06,559 --> 00:20:08,480
+information about it, and then we have
+
+608
+00:20:08,480 --> 00:20:10,720
+the price for gluten-free options,
+
+609
+00:20:10,720 --> 00:20:13,120
+certain sizes, and then extra toppings.
+
+610
+00:20:13,120 --> 00:20:15,200
+So, this should be enough for our agent
+
+611
+00:20:15,200 --> 00:20:16,799
+to understand our business. Now, it's
+
+612
+00:20:16,799 --> 00:20:18,480
+going to go off of this, and this is how
+
+613
+00:20:18,480 --> 00:20:20,640
+we're able to price details and so on.
+
+614
+00:20:20,640 --> 00:20:22,880
+Now, let's go ahead and hit update. We
+
+615
+00:20:22,880 --> 00:20:24,640
+are going to publish this agent, and I
+
+616
+00:20:24,640 --> 00:20:26,400
+could try to talk to it this way by just
+
+617
+00:20:26,400 --> 00:20:28,640
+clicking talk to assistant, but instead,
+
+618
+00:20:28,640 --> 00:20:30,080
+what I'm going to do is I'm going to go
+
+619
+00:20:30,080 --> 00:20:31,919
+with a phone number, and we'll add this
+
+620
+00:20:31,919 --> 00:20:34,240
+right here. So, let's go ahead and use a
+
+621
+00:20:34,240 --> 00:20:36,559
+free VPY phone number. And for the area
+
+622
+00:20:36,559 --> 00:20:40,240
+code, uh, let's just do 941. Let it
+
+623
+00:20:40,240 --> 00:20:42,720
+create one. And this is our phone
+
+624
+00:20:42,720 --> 00:20:44,320
+number. So, I'm going to dial this. I
+
+625
+00:20:44,320 --> 00:20:47,200
+need to tune this to this specific
+
+626
+00:20:47,200 --> 00:20:49,600
+assistant. So, Jane Pizza Shop, that's
+
+627
+00:20:49,600 --> 00:20:51,679
+our assistant. And once this is ready,
+
+628
+00:20:51,679 --> 00:20:52,880
+I'm going to go ahead and make this
+
+629
+00:20:52,880 --> 00:20:54,400
+call. Okay. So, it looks like the phone
+
+630
+00:20:54,400 --> 00:20:55,520
+number is ready. I'm going to go ahead
+
+631
+00:20:55,520 --> 00:20:57,120
+and make a call. Put this on speaker.
+
+632
+00:20:57,120 --> 00:21:00,640
+Hopefully, we can hear it.
+
+633
+00:21:00,640 --> 00:21:02,799
+Hello. Welcome to John Doe's Pizza Shop.
+
+634
+00:21:02,799 --> 00:21:04,480
+How can I help you? Hi, I'd like to
+
+635
+00:21:04,480 --> 00:21:07,679
+place an order for takeout.
+
+636
+00:21:07,679 --> 00:21:09,200
+Sure. May I please have your name and
+
+637
+00:21:09,200 --> 00:21:11,520
+phone number to start the order? Yeah,
+
+638
+00:21:11,520 --> 00:21:13,840
+my name is Dennis and the phone number
+
+639
+00:21:13,840 --> 00:21:17,559
+is going to be 5552637418.
+
+640
+00:21:22,640 --> 00:21:24,880
+Just to confirm, your phone number is
+
+641
+00:21:24,880 --> 00:21:26,040
+55526
+
+642
+00:21:26,040 --> 00:21:27,520
+[Music]
+
+643
+00:21:27,520 --> 00:21:30,520
+37418.
+
+644
+00:21:30,640 --> 00:21:33,840
+Yeah, that sounds right.
+
+645
+00:21:33,840 --> 00:21:35,919
+Great. Thank you, Dennis. What would you
+
+646
+00:21:35,919 --> 00:21:38,240
+like to order today? Um, I'd like a
+
+647
+00:21:38,240 --> 00:21:41,679
+large pepperoni pizza.
+
+648
+00:21:41,679 --> 00:21:44,400
+Okay, that's one large pepperoni pizza.
+
+649
+00:21:44,400 --> 00:21:45,760
+Is there anything else you would like to
+
+650
+00:21:45,760 --> 00:21:48,480
+add to your order? Uh, no. But what's
+
+651
+00:21:48,480 --> 00:21:51,840
+the total price to that?
+
+652
+00:21:51,840 --> 00:21:53,840
+The price for a large pepperoni pizza is
+
+653
+00:21:53,840 --> 00:21:55,600
+$16.95.
+
+654
+00:21:55,600 --> 00:21:58,000
+So, I'll go ahead and place the order.
+
+655
+00:21:58,000 --> 00:21:59,280
+All right. Wonderful. Thank you. In
+
+656
+00:21:59,280 --> 00:22:02,400
+about So, you get the idea. The agent
+
+657
+00:22:02,400 --> 00:22:03,840
+can definitely use some finetuning.
+
+658
+00:22:03,840 --> 00:22:04,960
+There was a little bit of interruption
+
+659
+00:22:04,960 --> 00:22:06,960
+there. Uh, this is something you can do
+
+660
+00:22:06,960 --> 00:22:08,799
+through the Vappy interface. That's all
+
+661
+00:22:08,799 --> 00:22:10,960
+highly customizable. Now, one thing that
+
+662
+00:22:10,960 --> 00:22:13,520
+we didn't do is we didn't actually place
+
+663
+00:22:13,520 --> 00:22:15,039
+an order. So, the agent's going to try
+
+664
+00:22:15,039 --> 00:22:16,400
+to do something, but it doesn't really
+
+665
+00:22:16,400 --> 00:22:18,159
+know what to do. The way that we can do
+
+666
+00:22:18,159 --> 00:22:20,640
+this is we can create custom tools. And
+
+667
+00:22:20,640 --> 00:22:23,120
+these are basically custom actions that
+
+668
+00:22:23,120 --> 00:22:25,440
+we can have our agent perform. So we can
+
+669
+00:22:25,440 --> 00:22:27,360
+query some kind of data source. We can
+
+670
+00:22:27,360 --> 00:22:30,159
+transfer a call, perform an API request,
+
+671
+00:22:30,159 --> 00:22:32,240
+integrate with Slack, Google Sheets, and
+
+672
+00:22:32,240 --> 00:22:34,080
+so on. But what I'm going to do here is
+
+673
+00:22:34,080 --> 00:22:36,000
+I'm going to create a custom function.
+
+674
+00:22:36,000 --> 00:22:37,679
+Now, this function is going to be called
+
+675
+00:22:37,679 --> 00:22:40,080
+place order. and we're going to go ahead
+
+676
+00:22:40,080 --> 00:22:42,320
+and just send a web hook where call a
+
+677
+00:22:42,320 --> 00:22:44,720
+certain endpoint, take the order summary
+
+678
+00:22:44,720 --> 00:22:46,400
+like the size of the pizza, the name of
+
+679
+00:22:46,400 --> 00:22:48,080
+the customer, phone number, and we're
+
+680
+00:22:48,080 --> 00:22:49,760
+going to send this off there. So now
+
+681
+00:22:49,760 --> 00:22:51,280
+this assistant can actually call this
+
+682
+00:22:51,280 --> 00:22:53,039
+function, and the function will take
+
+683
+00:22:53,039 --> 00:22:54,640
+care of the rest. So let's go ahead and
+
+684
+00:22:54,640 --> 00:22:55,919
+add a description, and we're going to
+
+685
+00:22:55,919 --> 00:22:58,480
+connect this function or tool to our
+
+686
+00:22:58,480 --> 00:23:00,159
+agent. So for the description, I'm going
+
+687
+00:23:00,159 --> 00:23:04,960
+to say send order details to URL. And
+
+688
+00:23:04,960 --> 00:23:06,480
+then for the options here, we're going
+
+689
+00:23:06,480 --> 00:23:08,799
+to leave that as is, but I am going to
+
+690
+00:23:08,799 --> 00:23:10,960
+enforce strict parameters here. So I
+
+691
+00:23:10,960 --> 00:23:13,200
+only want specific parameters. And this
+
+692
+00:23:13,200 --> 00:23:14,720
+is where we're going to add them. So
+
+693
+00:23:14,720 --> 00:23:16,960
+first, we want the size of the pizza.
+
+694
+00:23:16,960 --> 00:23:18,559
+We'll leave that as a string. We'll say
+
+695
+00:23:18,559 --> 00:23:20,559
+size of pizza. And we're just going to
+
+696
+00:23:20,559 --> 00:23:22,480
+add in some details just in case, just
+
+697
+00:23:22,480 --> 00:23:24,320
+so the agent knows more. Go ahead and
+
+698
+00:23:24,320 --> 00:23:25,840
+hit apply. And then we'll just add in
+
+699
+00:23:25,840 --> 00:23:27,760
+the rest quick here. We'll add a
+
+700
+00:23:27,760 --> 00:23:31,280
+property for pizza type. For the
+
+701
+00:23:31,280 --> 00:23:32,960
+description, we'll say type of pizza.
+
+702
+00:23:32,960 --> 00:23:35,520
+We'll add that one. Then we'll add in
+
+703
+00:23:35,520 --> 00:23:41,000
+customer name. Leave that as a string.
+
+704
+00:23:41,919 --> 00:23:44,640
+Save that. And for the last property,
+
+705
+00:23:44,640 --> 00:23:47,200
+this is where we want extra toppings. So
+
+706
+00:23:47,200 --> 00:23:50,720
+extra toppings. And we want a customer
+
+707
+00:23:50,720 --> 00:23:52,400
+to be able to add multiple. So we'll
+
+708
+00:23:52,400 --> 00:23:54,159
+just set this to an array. For the
+
+709
+00:23:54,159 --> 00:23:55,760
+description, we'll just say list of
+
+710
+00:23:55,760 --> 00:23:59,760
+extra toppings. Customer added. And then
+
+711
+00:23:59,760 --> 00:24:01,679
+for the type, let's just set that to a
+
+712
+00:24:01,679 --> 00:24:04,880
+string. We'll hit apply and that should
+
+713
+00:24:04,880 --> 00:24:06,880
+be all the parameters. Now I do want to
+
+714
+00:24:06,880 --> 00:24:08,159
+make sure that some of these are
+
+715
+00:24:08,159 --> 00:24:10,480
+required. So the size is required. Type
+
+716
+00:24:10,480 --> 00:24:13,760
+of pizza is very important. Uh customer
+
+717
+00:24:13,760 --> 00:24:14,960
+phone number that's going to be
+
+718
+00:24:14,960 --> 00:24:16,640
+required. And then the others I can
+
+719
+00:24:16,640 --> 00:24:18,480
+leave. So this is just ensuring that we
+
+720
+00:24:18,480 --> 00:24:20,320
+have these. Now I'm going to go ahead
+
+721
+00:24:20,320 --> 00:24:23,919
+and save this. For the actual URL, we're
+
+722
+00:24:23,919 --> 00:24:25,279
+going to add this in a second. So we
+
+723
+00:24:25,279 --> 00:24:26,880
+need an external tool to actually use
+
+724
+00:24:26,880 --> 00:24:28,400
+this. Now to connect this to our
+
+725
+00:24:28,400 --> 00:24:29,760
+assistant, we want to go to our
+
+726
+00:24:29,760 --> 00:24:32,159
+assistant. Then we'll go into tools here
+
+727
+00:24:32,159 --> 00:24:34,480
+and we just want to make sure that place
+
+728
+00:24:34,480 --> 00:24:36,320
+order is selected so that way we can
+
+729
+00:24:36,320 --> 00:24:38,159
+actually use the tool. And then I'm
+
+730
+00:24:38,159 --> 00:24:39,840
+going to update specifics here. I'm
+
+731
+00:24:39,840 --> 00:24:41,520
+going to add in a comma and I'm going to
+
+732
+00:24:41,520 --> 00:24:43,520
+say once we get the specifics of the
+
+733
+00:24:43,520 --> 00:24:45,760
+order then call the place order function
+
+734
+00:24:45,760 --> 00:24:47,760
+to add the order to the database. Do not
+
+735
+00:24:47,760 --> 00:24:50,240
+end the call without actually adding the
+
+736
+00:24:50,240 --> 00:24:51,840
+order to the database or before adding
+
+737
+00:24:51,840 --> 00:24:53,440
+it. So I just want to make sure to
+
+738
+00:24:53,440 --> 00:24:55,679
+publish this and that's all updated. So
+
+739
+00:24:55,679 --> 00:24:57,360
+this is how we can actually call this
+
+740
+00:24:57,360 --> 00:24:59,679
+tool. Now in the last step here, what we
+
+741
+00:24:59,679 --> 00:25:01,120
+want to do is we want to take in this
+
+742
+00:25:01,120 --> 00:25:02,799
+information that we collect and we want
+
+743
+00:25:02,799 --> 00:25:04,559
+to pass this along over to some kind of
+
+744
+00:25:04,559 --> 00:25:06,240
+backend. So we can actually save this to
+
+745
+00:25:06,240 --> 00:25:08,240
+a database. So all this order
+
+746
+00:25:08,240 --> 00:25:10,159
+information like the size, type,
+
+747
+00:25:10,159 --> 00:25:11,919
+customer name, and phone number. What
+
+748
+00:25:11,919 --> 00:25:13,200
+we're going to do is we're going to add
+
+749
+00:25:13,200 --> 00:25:15,200
+in some kind of URL here and we're going
+
+750
+00:25:15,200 --> 00:25:18,000
+to pass along a payload to that URL. Now
+
+751
+00:25:18,000 --> 00:25:19,600
+the way that you do this can be any way
+
+752
+00:25:19,600 --> 00:25:21,120
+you want. You can build your own custom
+
+753
+00:25:21,120 --> 00:25:23,120
+backend, create some kind of API
+
+754
+00:25:23,120 --> 00:25:25,039
+endpoint, and then send it there. But
+
+755
+00:25:25,039 --> 00:25:26,320
+what we're going to do here is we're
+
+756
+00:25:26,320 --> 00:25:28,640
+going to use a tool called N8N. And
+
+757
+00:25:28,640 --> 00:25:29,840
+we're going to let that handle
+
+758
+00:25:29,840 --> 00:25:31,840
+everything from this point on. Now, if
+
+759
+00:25:31,840 --> 00:25:33,760
+you don't know what N8N is, this is
+
+760
+00:25:33,760 --> 00:25:35,520
+basically an automation flow builder.
+
+761
+00:25:35,520 --> 00:25:37,120
+And it's great for building these
+
+762
+00:25:37,120 --> 00:25:39,360
+processes here. So on the website, the
+
+763
+00:25:39,360 --> 00:25:41,279
+first thing I see for an example here is
+
+764
+00:25:41,279 --> 00:25:42,960
+an automation flow that we can piece
+
+765
+00:25:42,960 --> 00:25:45,039
+together in these steps. So there's
+
+766
+00:25:45,039 --> 00:25:46,640
+always some kind of trigger action here.
+
+767
+00:25:46,640 --> 00:25:48,559
+In this case, it's whenever a user
+
+768
+00:25:48,559 --> 00:25:50,880
+submits a form. Then we can take this to
+
+769
+00:25:50,880 --> 00:25:52,799
+the next step, pass the data along to an
+
+770
+00:25:52,799 --> 00:25:55,120
+agent, add this to a database, and then
+
+771
+00:25:55,120 --> 00:25:57,440
+move on to the next step. And then we
+
+772
+00:25:57,440 --> 00:25:58,880
+can decide what action we want to take
+
+773
+00:25:58,880 --> 00:26:00,799
+from here, like add this message to a
+
+774
+00:26:00,799 --> 00:26:03,360
+channel or update a profile depending on
+
+775
+00:26:03,360 --> 00:26:05,039
+what data was passed along to it and
+
+776
+00:26:05,039 --> 00:26:06,720
+what actions we're performing. Now,
+
+777
+00:26:06,720 --> 00:26:08,960
+these processes can get very dynamic
+
+778
+00:26:08,960 --> 00:26:10,880
+here. So, we can do quite a bit here and
+
+779
+00:26:10,880 --> 00:26:12,559
+it's a great tool for that. So, let's go
+
+780
+00:26:12,559 --> 00:26:14,000
+ahead and actually build out a very
+
+781
+00:26:14,000 --> 00:26:16,559
+simple flow. And our first action is
+
+782
+00:26:16,559 --> 00:26:18,480
+going to be that web hook URL that we're
+
+783
+00:26:18,480 --> 00:26:19,679
+going to trigger. And then we're going
+
+784
+00:26:19,679 --> 00:26:22,559
+to add this to a database. So you can go
+
+785
+00:26:22,559 --> 00:26:24,240
+ahead and sign up for free. You get 14
+
+786
+00:26:24,240 --> 00:26:26,480
+days free with nan. Go ahead and create
+
+787
+00:26:26,480 --> 00:26:28,000
+an account. And we're going to go ahead
+
+788
+00:26:28,000 --> 00:26:30,240
+and start from scratch here. And we're
+
+789
+00:26:30,240 --> 00:26:32,000
+going to start our workflow with our
+
+790
+00:26:32,000 --> 00:26:33,600
+first action. So I can go ahead and
+
+791
+00:26:33,600 --> 00:26:35,360
+click plus right here or in the first
+
+792
+00:26:35,360 --> 00:26:38,000
+step. We're just going to select on web
+
+793
+00:26:38,000 --> 00:26:40,000
+hook call. And this is going to give us
+
+794
+00:26:40,000 --> 00:26:42,320
+a URL. So what I want to do is I want to
+
+795
+00:26:42,320 --> 00:26:45,120
+send a post request. So from voppy by
+
+796
+00:26:45,120 --> 00:26:46,320
+default this is going to be a post
+
+797
+00:26:46,320 --> 00:26:48,400
+request. So we're going to select that
+
+798
+00:26:48,400 --> 00:26:50,640
+as the HTTP method. We're going to leave
+
+799
+00:26:50,640 --> 00:26:53,360
+this in test URL mode and we're going to
+
+800
+00:26:53,360 --> 00:26:56,000
+copy this URL. So that's our endpoint
+
+801
+00:26:56,000 --> 00:26:58,240
+that we're going to send data to. Now
+
+802
+00:26:58,240 --> 00:26:59,679
+from here what I'm going to do is go
+
+803
+00:26:59,679 --> 00:27:02,159
+ahead and leave authentication as none.
+
+804
+00:27:02,159 --> 00:27:04,559
+And as an option I want to set cores
+
+805
+00:27:04,559 --> 00:27:06,320
+here and I'm going to leave this as a
+
+806
+00:27:06,320 --> 00:27:07,440
+wild card. So we're just going to leave
+
+807
+00:27:07,440 --> 00:27:09,679
+an asterisk here. This just means that
+
+808
+00:27:09,679 --> 00:27:11,600
+anybody can send a request to this
+
+809
+00:27:11,600 --> 00:27:13,760
+endpoint and we don't need to specify
+
+810
+00:27:13,760 --> 00:27:15,600
+anything. Now, if we want to test this
+
+811
+00:27:15,600 --> 00:27:17,520
+out, let's go ahead and click on listen
+
+812
+00:27:17,520 --> 00:27:19,760
+for test event. So, it's currently
+
+813
+00:27:19,760 --> 00:27:21,760
+listening. We can go ahead and go into
+
+814
+00:27:21,760 --> 00:27:24,480
+VPY and I'm going to add in the URL
+
+815
+00:27:24,480 --> 00:27:26,080
+right here. So, this is the endpoint
+
+816
+00:27:26,080 --> 00:27:27,840
+that we're going to send data to. And
+
+817
+00:27:27,840 --> 00:27:29,279
+we're going to click on test here. And
+
+818
+00:27:29,279 --> 00:27:30,559
+what I'm going to do is go ahead and
+
+819
+00:27:30,559 --> 00:27:33,440
+just paste in an example of an API call
+
+820
+00:27:33,440 --> 00:27:34,640
+that we can make. So, this is going to
+
+821
+00:27:34,640 --> 00:27:36,320
+be JSON data. If you don't know what
+
+822
+00:27:36,320 --> 00:27:38,080
+that is, this is just a key value pair.
+
+823
+00:27:38,080 --> 00:27:40,000
+So we have a name and then a value and
+
+824
+00:27:40,000 --> 00:27:41,679
+then we have a type and then a value. So
+
+825
+00:27:41,679 --> 00:27:43,760
+key and value. This is the way that
+
+826
+00:27:43,760 --> 00:27:45,279
+we're going to send data to this
+
+827
+00:27:45,279 --> 00:27:47,440
+endpoint. So I'm going to save this and
+
+828
+00:27:47,440 --> 00:27:48,960
+I actually want to call this and we're
+
+829
+00:27:48,960 --> 00:27:51,279
+going to hit send request. And if it
+
+830
+00:27:51,279 --> 00:27:53,120
+goes through we should see a status code
+
+831
+00:27:53,120 --> 00:27:56,399
+of 200 message workflow started. And if
+
+832
+00:27:56,399 --> 00:27:59,520
+we go into n here we can actually see
+
+833
+00:27:59,520 --> 00:28:01,520
+the data that was sent over. So if we go
+
+834
+00:28:01,520 --> 00:28:04,320
+into schema here we can actually see the
+
+835
+00:28:04,320 --> 00:28:06,880
+body. So we'll go down here and then we
+
+836
+00:28:06,880 --> 00:28:08,159
+can actually see the information that
+
+837
+00:28:08,159 --> 00:28:10,320
+was sent. So we see the name, type,
+
+838
+00:28:10,320 --> 00:28:12,720
+phone number, size, toppings and so on.
+
+839
+00:28:12,720 --> 00:28:14,880
+So we just pass the data along here and
+
+840
+00:28:14,880 --> 00:28:16,799
+I can see this in different formats
+
+841
+00:28:16,799 --> 00:28:18,480
+here. So if I look at this in JSON
+
+842
+00:28:18,480 --> 00:28:20,559
+format, this is the way that we sent the
+
+843
+00:28:20,559 --> 00:28:22,880
+data. So that's the first step. This is
+
+844
+00:28:22,880 --> 00:28:24,799
+how we trigger an action. Now in the
+
+845
+00:28:24,799 --> 00:28:26,480
+next step, what we're going to do is go
+
+846
+00:28:26,480 --> 00:28:28,880
+ahead and pass this information along to
+
+847
+00:28:28,880 --> 00:28:30,960
+a Google sheet. So I'm going to go ahead
+
+848
+00:28:30,960 --> 00:28:33,520
+and select Google sheet here. and I want
+
+849
+00:28:33,520 --> 00:28:36,399
+to select append and update row sheet.
+
+850
+00:28:36,399 --> 00:28:38,880
+So I just created a very simple Google
+
+851
+00:28:38,880 --> 00:28:40,720
+sheet and what we need to do here is go
+
+852
+00:28:40,720 --> 00:28:42,480
+ahead and actually connect to our Google
+
+853
+00:28:42,480 --> 00:28:45,200
+Drive account to a specific sheet. So on
+
+854
+00:28:45,200 --> 00:28:46,720
+Google Drive I went ahead and created
+
+855
+00:28:46,720 --> 00:28:48,399
+this simple sheet with these headers
+
+856
+00:28:48,399 --> 00:28:50,960
+here. So we have name, size, type, extra
+
+857
+00:28:50,960 --> 00:28:53,440
+toppings and phone number. Then in here
+
+858
+00:28:53,440 --> 00:28:54,880
+I'm going to go ahead and create
+
+859
+00:28:54,880 --> 00:28:56,720
+credentials and I'm going to sign in
+
+860
+00:28:56,720 --> 00:28:58,000
+with Google and I'm going to use the
+
+861
+00:28:58,000 --> 00:29:00,960
+account that I created my document with.
+
+862
+00:29:00,960 --> 00:29:03,120
+So I'm selecting that specific account
+
+863
+00:29:03,120 --> 00:29:04,799
+here. And then once that is
+
+864
+00:29:04,799 --> 00:29:06,640
+authenticated, I can try to connect to
+
+865
+00:29:06,640 --> 00:29:08,000
+this actual sheet. So I'm going to go
+
+866
+00:29:08,000 --> 00:29:10,240
+ahead and close this out. And within
+
+867
+00:29:10,240 --> 00:29:12,799
+here, I'm going to go ahead and select a
+
+868
+00:29:12,799 --> 00:29:14,799
+sheet within a document. For the
+
+869
+00:29:14,799 --> 00:29:17,440
+operation, I want to select append and
+
+870
+00:29:17,440 --> 00:29:19,440
+update row. And then we need to find the
+
+871
+00:29:19,440 --> 00:29:22,240
+actual document. So mine is called pizza
+
+872
+00:29:22,240 --> 00:29:24,399
+orders. So that's my Google sheet. And
+
+873
+00:29:24,399 --> 00:29:26,399
+then for the actual sheet name, I just
+
+874
+00:29:26,399 --> 00:29:28,720
+have this named as sheet one. So we'll
+
+875
+00:29:28,720 --> 00:29:31,360
+select sheet one. And automatically once
+
+876
+00:29:31,360 --> 00:29:32,720
+we select the sheet, what's going to
+
+877
+00:29:32,720 --> 00:29:34,320
+happen here is it's going to take all
+
+878
+00:29:34,320 --> 00:29:36,320
+these headers and it's automatically
+
+879
+00:29:36,320 --> 00:29:38,880
+going to map these values here. So now
+
+880
+00:29:38,880 --> 00:29:40,480
+we need to actually figure out how do we
+
+881
+00:29:40,480 --> 00:29:42,559
+add this data that's being passed over
+
+882
+00:29:42,559 --> 00:29:45,039
+from the web hook into these values and
+
+883
+00:29:45,039 --> 00:29:46,399
+this is what actually adds it to the
+
+884
+00:29:46,399 --> 00:29:49,279
+Google sheet. So if we go into our web
+
+885
+00:29:49,279 --> 00:29:51,360
+hook, so basically when we trigger the
+
+886
+00:29:51,360 --> 00:29:53,279
+web hook, the next step is to go to the
+
+887
+00:29:53,279 --> 00:29:55,120
+Google sheet and it passes that data
+
+888
+00:29:55,120 --> 00:29:57,679
+along. So from Voppy to the web hook to
+
+889
+00:29:57,679 --> 00:29:59,520
+the Google sheet and here we can
+
+890
+00:29:59,520 --> 00:30:02,000
+actually see that body right here. So we
+
+891
+00:30:02,000 --> 00:30:03,679
+have the name, the type, the phone
+
+892
+00:30:03,679 --> 00:30:05,279
+number. This is that test that we just
+
+893
+00:30:05,279 --> 00:30:07,520
+ran. And what we can do is we can take
+
+894
+00:30:07,520 --> 00:30:09,840
+these values and simply drag them in
+
+895
+00:30:09,840 --> 00:30:11,919
+here. So here it goes ahead and adds
+
+896
+00:30:11,919 --> 00:30:14,000
+that in. So the next request that we
+
+897
+00:30:14,000 --> 00:30:15,679
+make, it's going to take the name value
+
+898
+00:30:15,679 --> 00:30:17,760
+and add it into this field which will
+
+899
+00:30:17,760 --> 00:30:20,480
+add it into the Google sheet. Now this
+
+900
+00:30:20,480 --> 00:30:21,760
+is going to look a little bit different
+
+901
+00:30:21,760 --> 00:30:24,240
+when the actual agent makes this
+
+902
+00:30:24,240 --> 00:30:26,159
+request. So right now we're just testing
+
+903
+00:30:26,159 --> 00:30:28,399
+this through our test tool. So what I'm
+
+904
+00:30:28,399 --> 00:30:29,520
+going to do is I'm quickly going to make
+
+905
+00:30:29,520 --> 00:30:31,600
+a phone call. We're going to see the new
+
+906
+00:30:31,600 --> 00:30:33,120
+data type here. So we're going to take
+
+907
+00:30:33,120 --> 00:30:34,640
+that data and then we're going to append
+
+908
+00:30:34,640 --> 00:30:36,559
+it to the sheet. So let's quickly just
+
+909
+00:30:36,559 --> 00:30:37,919
+make this call and then I'm going to
+
+910
+00:30:37,919 --> 00:30:39,200
+fast forward through it and then we'll
+
+911
+00:30:39,200 --> 00:30:41,120
+actually analyze the data. So I'm going
+
+912
+00:30:41,120 --> 00:30:42,880
+to go ahead and save that. And in order
+
+913
+00:30:42,880 --> 00:30:44,320
+to actually test this, we want to click
+
+914
+00:30:44,320 --> 00:30:46,159
+on execute flow. And we want to wait for
+
+915
+00:30:46,159 --> 00:30:47,840
+this event to trigger in test mode. So
+
+916
+00:30:47,840 --> 00:30:48,880
+I'm going to go ahead and make that
+
+917
+00:30:48,880 --> 00:30:51,440
+phone call. Hello, welcome to John Doe's
+
+918
+00:30:51,440 --> 00:30:53,440
+Pizza Shop. How can I help you? Hi, I'd
+
+919
+00:30:53,440 --> 00:30:55,200
+like to place an order. Thank you for
+
+920
+00:30:55,200 --> 00:30:57,279
+your order. Dennis, you have a large
+
+921
+00:30:57,279 --> 00:31:00,240
+pesto pepperoni pizza with pickles and
+
+922
+00:31:00,240 --> 00:31:02,640
+it should be okay. So, I just completed
+
+923
+00:31:02,640 --> 00:31:04,799
+that call. We can see that flow trigger
+
+924
+00:31:04,799 --> 00:31:06,559
+through, but it didn't add anything to
+
+925
+00:31:06,559 --> 00:31:08,399
+this Google sheet. And this is because
+
+926
+00:31:08,399 --> 00:31:10,960
+we still need to map all of this to the
+
+927
+00:31:10,960 --> 00:31:13,679
+sheet. So, let's go ahead and go into
+
+928
+00:31:13,679 --> 00:31:15,840
+open here. And now that the agent sent
+
+929
+00:31:15,840 --> 00:31:17,279
+this request, the data is going to look
+
+930
+00:31:17,279 --> 00:31:19,039
+a little bit different. So if we go into
+
+931
+00:31:19,039 --> 00:31:21,919
+body now we see that we have message and
+
+932
+00:31:21,919 --> 00:31:24,720
+then we see tool calls and then function
+
+933
+00:31:24,720 --> 00:31:26,720
+arguments and the actual data now sits
+
+934
+00:31:26,720 --> 00:31:28,240
+within arguments. So it looks a little
+
+935
+00:31:28,240 --> 00:31:30,240
+bit different from that test call. So
+
+936
+00:31:30,240 --> 00:31:31,600
+now what I want to do is I just want to
+
+937
+00:31:31,600 --> 00:31:33,919
+go ahead and map all of these to our
+
+938
+00:31:33,919 --> 00:31:35,360
+actual Google sheet. So we're going to
+
+939
+00:31:35,360 --> 00:31:36,880
+start with the customer name. We can put
+
+940
+00:31:36,880 --> 00:31:38,799
+that in here and we'll just make sure
+
+941
+00:31:38,799 --> 00:31:41,919
+that's saved. Then the actual size,
+
+942
+00:31:41,919 --> 00:31:43,600
+we're going to throw that in here. For
+
+943
+00:31:43,600 --> 00:31:45,120
+the pizza type, we'll throw that into
+
+944
+00:31:45,120 --> 00:31:47,200
+type. And then toppings looks a little
+
+945
+00:31:47,200 --> 00:31:48,640
+bit different because it's an array. So
+
+946
+00:31:48,640 --> 00:31:49,840
+we'll throw that in here. It's going to
+
+947
+00:31:49,840 --> 00:31:51,679
+map it in its own way here. And then
+
+948
+00:31:51,679 --> 00:31:54,399
+last, we want the phone number. Now, we
+
+949
+00:31:54,399 --> 00:31:55,919
+added all of our values, but one thing
+
+950
+00:31:55,919 --> 00:31:57,919
+that we need to do is we need a column
+
+951
+00:31:57,919 --> 00:32:00,320
+to match on. And what this means is that
+
+952
+00:32:00,320 --> 00:32:02,080
+if we have a customer, let's say with a
+
+953
+00:32:02,080 --> 00:32:04,559
+phone number, and if that customer calls
+
+954
+00:32:04,559 --> 00:32:05,760
+again and they want to update their
+
+955
+00:32:05,760 --> 00:32:07,360
+order, we're going to find this one
+
+956
+00:32:07,360 --> 00:32:09,039
+unique value to match on. So it's kind
+
+957
+00:32:09,039 --> 00:32:10,720
+of like an ID that we identify that
+
+958
+00:32:10,720 --> 00:32:13,039
+customer with. So from there, a customer
+
+959
+00:32:13,039 --> 00:32:14,880
+can actually modify their order. If they
+
+960
+00:32:14,880 --> 00:32:16,240
+don't have a number, it's just going to
+
+961
+00:32:16,240 --> 00:32:18,320
+add in a new order into the database,
+
+962
+00:32:18,320 --> 00:32:20,159
+and we don't want that. So we want some
+
+963
+00:32:20,159 --> 00:32:22,159
+kind of unique value here. So here,
+
+964
+00:32:22,159 --> 00:32:23,440
+we're just going to select phone. And
+
+965
+00:32:23,440 --> 00:32:25,039
+then this way, we can actually modify
+
+966
+00:32:25,039 --> 00:32:27,600
+certain orders and so on. So at this
+
+967
+00:32:27,600 --> 00:32:29,679
+point, this should be good enough. So
+
+968
+00:32:29,679 --> 00:32:31,279
+I'm going to go ahead and close out
+
+969
+00:32:31,279 --> 00:32:33,200
+here. And I should be able to re-execute
+
+970
+00:32:33,200 --> 00:32:34,640
+this. So again, I'm going to go ahead
+
+971
+00:32:34,640 --> 00:32:36,799
+and click on execute workflow, and we're
+
+972
+00:32:36,799 --> 00:32:38,559
+going to test this out. Okay. So I put
+
+973
+00:32:38,559 --> 00:32:40,320
+these side by side so we can see this
+
+974
+00:32:40,320 --> 00:32:42,159
+entire flow. Let's go ahead and give it
+
+975
+00:32:42,159 --> 00:32:45,519
+a call and see how this works.
+
+976
+00:32:45,519 --> 00:32:48,399
+Hello. Welcome to John Doe's Pizza Shop.
+
+977
+00:32:48,399 --> 00:32:50,240
+How can I help you? Yeah, I'd like to
+
+978
+00:32:50,240 --> 00:32:53,200
+place an order.
+
+979
+00:32:53,200 --> 00:32:54,799
+Great. Can I start by giving your name
+
+980
+00:32:54,799 --> 00:32:56,880
+and phone number? Yeah, my name is
+
+981
+00:32:56,880 --> 00:32:58,799
+Dennis and my phone number is
+
+982
+00:32:58,799 --> 00:33:01,799
+5552361234.
+
+983
+00:33:05,360 --> 00:33:07,200
+Just to confirm, your phone number is
+
+984
+00:33:07,200 --> 00:33:10,200
+5552361234.
+
+985
+00:33:10,240 --> 00:33:12,000
+[Music]
+
+986
+00:33:12,000 --> 00:33:14,399
+That's correct.
+
+987
+00:33:14,399 --> 00:33:16,640
+Perfect. Thank you, Dennis. What can I
+
+988
+00:33:16,640 --> 00:33:18,960
+get started for you today? Um, I'll have
+
+989
+00:33:18,960 --> 00:33:24,320
+a large 16inch pepperoni pizza, please.
+
+990
+00:33:24,320 --> 00:33:26,159
+Just to confirm, that's one large
+
+991
+00:33:26,159 --> 00:33:28,000
+16-inch pepperoni pizza. Is there
+
+992
+00:33:28,000 --> 00:33:29,200
+anything else you would like to add to
+
+993
+00:33:29,200 --> 00:33:32,320
+your order? Um, I want to add onions to
+
+994
+00:33:32,320 --> 00:33:33,840
+that. I think that's going to be good
+
+995
+00:33:33,840 --> 00:33:37,159
+for me then.
+
+996
+00:33:37,600 --> 00:33:42,480
+Got it. So, that's one large 16-inch
+
+997
+00:33:42,480 --> 00:33:44,320
+pepperoni pizza with one extra topping
+
+998
+00:33:44,320 --> 00:33:46,159
+of onions. I'll go ahead and place this
+
+999
+00:33:46,159 --> 00:33:48,559
+order for you now. Just a sec. Actually,
+
+1000
+00:33:48,559 --> 00:33:49,679
+you know what? I want to make a change
+
+1001
+00:33:49,679 --> 00:33:53,880
+to that. Can I remove the onions?
+
+1002
+00:33:54,080 --> 00:33:55,840
+No problem. I will remove the onions
+
+1003
+00:33:55,840 --> 00:33:58,720
+from your order. So now it will just be
+
+1004
+00:33:58,720 --> 00:34:01,760
+one large 16 in pepperoni without any
+
+1005
+00:34:01,760 --> 00:34:04,720
+extra toppings. Is that correct? Yeah,
+
+1006
+00:34:04,720 --> 00:34:07,960
+that's correct.
+
+1007
+00:34:08,000 --> 00:34:10,800
+This will just take a sec.
+
+1008
+00:34:10,800 --> 00:34:12,240
+Awesome. Thank you. I placed your order
+
+1009
+00:34:12,240 --> 00:34:14,800
+for one.
+
+1010
+00:34:14,800 --> 00:34:17,200
+So just cut it off there. But there you
+
+1011
+00:34:17,200 --> 00:34:19,040
+go. We were able to add the order. It
+
+1012
+00:34:19,040 --> 00:34:20,960
+went through the flow and it added it to
+
+1013
+00:34:20,960 --> 00:34:23,119
+our Google sheet here. And you notice
+
+1014
+00:34:23,119 --> 00:34:24,879
+how it updated the topping. Well, the
+
+1015
+00:34:24,879 --> 00:34:26,480
+way that it was able to do that was
+
+1016
+00:34:26,480 --> 00:34:28,079
+because of this unique value with the
+
+1017
+00:34:28,079 --> 00:34:29,599
+phone number. So, because we were still
+
+1018
+00:34:29,599 --> 00:34:31,200
+using the phone number, it actually knew
+
+1019
+00:34:31,200 --> 00:34:33,040
+what sheet to update. If we didn't have
+
+1020
+00:34:33,040 --> 00:34:35,119
+a unique value, it would basically just
+
+1021
+00:34:35,119 --> 00:34:37,200
+add a new row to the database. So, we
+
+1022
+00:34:37,200 --> 00:34:38,720
+don't want that. We were actually able
+
+1023
+00:34:38,720 --> 00:34:40,879
+to modify by having this value. So,
+
+1024
+00:34:40,879 --> 00:34:42,560
+that's just a quick preview of one of
+
+1025
+00:34:42,560 --> 00:34:43,919
+the ways you can build something like
+
+1026
+00:34:43,919 --> 00:34:45,839
+this and the tools you can use. I know
+
+1027
+00:34:45,839 --> 00:34:48,399
+our example was super simplified, but
+
+1028
+00:34:48,399 --> 00:34:50,399
+even with only a few minutes of building
+
+1029
+00:34:50,399 --> 00:34:52,399
+and tuning this, we were able to make it
+
+1030
+00:34:52,399 --> 00:34:54,079
+sound pretty good. I know it had some
+
+1031
+00:34:54,079 --> 00:34:56,720
+issues with it, but that also was with
+
+1032
+00:34:56,720 --> 00:34:58,560
+us not really doing much with it. So, if
+
+1033
+00:34:58,560 --> 00:35:00,000
+you're able to actually provide it the
+
+1034
+00:35:00,000 --> 00:35:02,160
+right data, tune the model, really train
+
+1035
+00:35:02,160 --> 00:35:04,240
+it on what you need it to do, you can
+
+1036
+00:35:04,240 --> 00:35:06,240
+build out something truly amazing. I
+
+1037
+00:35:06,240 --> 00:35:08,240
+hope this sparks some ideas in you. If
+
+1038
+00:35:08,240 --> 00:35:09,680
+you've ever built something like this or
+
+1039
+00:35:09,680 --> 00:35:11,599
+you have some ideas, leave them down in
+
+1040
+00:35:11,599 --> 00:35:12,960
+the comment section. I would love to
+
+1041
+00:35:12,960 --> 00:35:14,800
+hear from you. So, that's going to be it
+
+1042
+00:35:14,800 --> 00:35:16,800
+for now. Until next time, I'll see you
+
+1043
+00:35:16,800 --> 00:35:19,520
+all in the next

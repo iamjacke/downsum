@@ -1,0 +1,462 @@
+1
+00:00:00,480 --> 00:00:05,440
+﻿If you haven't had the chance to experiment 
+with LLMs, and explore the ways they can help you  
+
+2
+00:00:05,440 --> 00:00:12,640
+provide amazing features for your applications, 
+you are missing out. Adding AI powered features  
+
+3
+00:00:12,640 --> 00:00:18,400
+in your apps is becoming easier than ever.
+While Python is considered the de facto language  
+
+4
+00:00:18,400 --> 00:00:22,720
+of data, machine learning and artificial 
+intelligence, JavaScript and TypeScript  
+
+5
+00:00:22,720 --> 00:00:27,760
+are also great candidates for such tasks, thanks 
+to Deno and its Jupyter Notebook support.
+ 
+
+6
+00:00:27,760 --> 00:00:31,600
+You’ll see in the next few minutes that 
+we can leverage the “batteries included’  
+
+7
+00:00:31,600 --> 00:00:34,880
+approach Deno offers to really push our 
+developer experience with managing LLMs to  
+
+8
+00:00:34,880 --> 00:00:37,760
+the next level.
+Before jumping into the nitty gritty,  
+
+9
+00:00:37,760 --> 00:00:42,160
+there are a few concepts we should clarify.
+First, while you can connect to various LLM  
+
+10
+00:00:42,160 --> 00:00:46,720
+hosting environments via APIs, we are going 
+to use the Ollama framework for running  
+
+11
+00:00:46,720 --> 00:00:50,960
+language models on your local machine.
+Then, for the language model we will use a  
+
+12
+00:00:50,960 --> 00:00:54,080
+resized version of the DeepSeek 
+R1 that can run locally.
+ 
+
+13
+00:00:54,080 --> 00:00:58,560
+We’ll also use a Jupyter Notebook for 
+interactive code and text, and, of course,  
+
+14
+00:00:58,560 --> 00:01:02,560
+Deno as the kernel, which offers native 
+JavaScript and TypeScript support.
+ 
+
+15
+00:01:02,560 --> 00:01:07,520
+First let’s install Ollama followed by the 
+Deep Seek R1 8b parameter mo del. We can  
+
+16
+00:01:07,520 --> 00:01:11,760
+make sure that these are configured correctly 
+by running the “ollama list” command.
+ 
+
+17
+00:01:11,760 --> 00:01:15,760
+Then, in VS Code we’ll make sure the 
+Deno extension is installed, and then we  
+
+18
+00:01:15,760 --> 00:01:19,680
+can create a new Jupyter notebook.
+We will also use the LangChain library  
+
+19
+00:01:19,680 --> 00:01:23,920
+which provides a consistent interface for 
+interacting with large language models.
+ 
+
+20
+00:01:23,920 --> 00:01:26,880
+We’ll then create a ollama 
+model based on deepseek.
+ 
+
+21
+00:01:26,880 --> 00:01:30,480
+For convenience reasons, we’ll also 
+use zod to define the schema of the  
+
+22
+00:01:30,480 --> 00:01:34,480
+data we’ll exchange with the model.
+In our chain, any output is parsed and  
+
+23
+00:01:34,480 --> 00:01:38,400
+validated by zod, so your LLM’s JSON 
+must match the schema exactly.
+ 
+
+24
+00:01:38,400 --> 00:01:42,640
+Note that LangChain, Deno and Jupyter can 
+also document the flow visually.
+ 
+
+25
+00:01:42,640 --> 00:01:46,400
+Finally, to test things we can simply 
+send a question to the chain with the  
+
+26
+00:01:46,400 --> 00:01:56,080
+appropriate format instructions.
+With this foundation, let's go further  
+
+27
+00:01:56,080 --> 00:02:00,880
+and build an AI retrieval augmented 
+generation agent. RAG Agents are AI  
+
+28
+00:02:00,880 --> 00:02:05,360
+systems that combine retrieval based methods 
+with generative models to produce more accurate,  
+
+29
+00:02:05,360 --> 00:02:10,400
+contextually relevant responses to queries.
+RAG agents are useful for building AI chatbots  
+
+30
+00:02:10,400 --> 00:02:14,160
+with domain-specific knowledge, such 
+as handling documentation or retrieving  
+
+31
+00:02:14,160 --> 00:02:18,160
+private data like legal documents.
+For this example, the plan is simple:
+ 
+
+32
+00:02:18,160 --> 00:02:22,080
+We’ll first retrieve and prepare several 
+blog posts to be used by our AI agent.
+ 
+
+33
+00:02:22,080 --> 00:02:27,200
+Then, we’ll create an AI agent which has tools to 
+query the blog posts in the database, to grade if  
+
+34
+00:02:27,200 --> 00:02:31,920
+the documents are relevant to the query, and 
+to rewrite and improve the query if require
+ 
+
+35
+00:02:31,920 --> 00:02:35,840
+Finally we’ll generate a response to the query 
+based on our collection of information.
+ 
+
+36
+00:02:35,840 --> 00:02:38,880
+We’ll continue to use the Deepseek R1 with 
+8 billion parameters but we’ll add two more  
+
+37
+00:02:38,880 --> 00:02:45,120
+models. The first will help us transform text into 
+a form that is easier to search by AI systems.
+ 
+
+38
+00:02:45,120 --> 00:02:49,680
+Second, we’ll use a larger Llama model which 
+supports tooling. This allows the large language  
+
+39
+00:02:49,680 --> 00:02:52,800
+model to call out to tools/functions 
+that perform additional actions.
+ 
+
+40
+00:02:52,800 --> 00:02:57,200
+Let’s start by pulling these models locally.
+Next, let’s inform Deno how to best deal  
+
+41
+00:02:57,200 --> 00:03:02,240
+with npm dependencies that we’ll be importing 
+dynamically by adding this line in deno.json.
+ 
+
+42
+00:03:02,240 --> 00:03:06,720
+The first step is to gather and process the 
+documents for our agent. We will grab a handful  
+
+43
+00:03:06,720 --> 00:03:11,680
+of posts from the Deno blog, process them and 
+store them in an in-memory vector store, and
+ 
+
+44
+00:03:11,680 --> 00:03:14,320
+create a retriever which allows 
+access to that store.
+ 
+
+45
+00:03:14,320 --> 00:03:19,360
+To do this, we’ll use Cheerio to fetch and 
+parse the HTML content of the blog posts. Then,  
+
+46
+00:03:19,360 --> 00:03:24,000
+we'll apply a recursive text splitter to break 
+the posts into smaller chunks, making them easier  
+
+47
+00:03:24,000 --> 00:03:28,800
+for the agent to understand and work with.
+Finally, we'll convert these chunks into vector  
+
+48
+00:03:28,800 --> 00:03:33,600
+representations that can be indexed and searched 
+by the retrieval system. This structure gives our  
+
+49
+00:03:33,600 --> 00:03:38,400
+AI the ability to look through relevant content 
+quickly and return context-aware answers based on  
+
+50
+00:03:38,400 --> 00:03:43,200
+real data, not just hallucinated guesses.
+Now that we have our documents processed and  
+
+51
+00:03:43,200 --> 00:03:47,680
+stored, it’s time to talk about how the agent 
+actually makes decisions. You might have heard  
+
+52
+00:03:47,680 --> 00:03:52,240
+the term “graph” being thrown around in 
+AI discussions. In our case, a graph just  
+
+53
+00:03:52,240 --> 00:03:56,960
+means we’re structuring the way the agent thinks. 
+Think of a flowchart for its reasoning steps.
+ 
+
+54
+00:03:56,960 --> 00:04:02,240
+Each part of this flow ranging from retrieving 
+documents, to grading them, rewriting queries, or  
+
+55
+00:04:02,240 --> 00:04:07,280
+generating answers, is a node in the graph. We’ll 
+connect them with logic that says what to do next  
+
+56
+00:04:07,280 --> 00:04:12,080
+based on the results of the previous step.
+Let’s start by creating a simple “state” object.  
+
+57
+00:04:12,080 --> 00:04:15,920
+This state will hold the messages and data 
+that move through the graph. We’ll use that  
+
+58
+00:04:15,920 --> 00:04:19,680
+type throughout the workflow so that every 
+function knows what it’s working with.
+ 
+
+59
+00:04:19,680 --> 00:04:24,080
+We already have our retriever that searches 
+documents. Now we have to turn that into a tool,  
+
+60
+00:04:24,080 --> 00:04:27,920
+which is something the agent can actually use 
+when it decides it needs more context.
+ 
+
+61
+00:04:27,920 --> 00:04:32,240
+So we’ll define the different steps the agent 
+can take. These are all just regular functions,  
+
+62
+00:04:32,240 --> 00:04:36,160
+but each one handles a specific task.
+In shouldRetrieve(), we look at the last  
+
+63
+00:04:36,160 --> 00:04:40,400
+AI message. If the AI suggested using 
+a tool, we know it wants to retrieve  
+
+64
+00:04:40,400 --> 00:04:45,120
+documents. Otherwise, we end the chain.
+gradeDocuments() feeds the question and the  
+
+65
+00:04:45,120 --> 00:04:49,840
+retrieved content to a smaller language model 
+and asks for a simple relevance score: yes or  
+
+66
+00:04:49,840 --> 00:04:54,240
+no. This keeps things fast and cheap.
+Then checkRelevance() inspects the model’s  
+
+67
+00:04:54,240 --> 00:04:58,160
+answer. If it’s "yes", we move on 
+to generate a reply. If not, we try  
+
+68
+00:04:58,160 --> 00:05:02,560
+rewriting the question and start again.
+The agent() is the brain of our implementation,  
+
+69
+00:05:02,560 --> 00:05:07,680
+and it filters out internal messages while 
+invoking a model to decide what to do next.
+ 
+
+70
+00:05:07,680 --> 00:05:11,040
+rewrite() improves the original 
+query to help find more relevant  
+
+71
+00:05:11,040 --> 00:05:15,440
+results if the initial search failed.
+And, finally, generate() is the last step,  
+
+72
+00:05:15,440 --> 00:05:20,000
+where we grab the context and the question and 
+tell the model to give a concise answer, using  
+
+73
+00:05:20,000 --> 00:05:24,480
+only the information from the documents.
+Once we have all the pieces, we connect them in  
+
+74
+00:05:24,480 --> 00:05:29,200
+a graph. We then use StateGraph to define each 
+node, and then wire everything together.
+ 
+
+75
+00:05:29,200 --> 00:05:32,800
+The process starts at the agent.
+If the agent decides we need more data,  
+
+76
+00:05:32,800 --> 00:05:35,840
+we hit the retrieve node.
+Then we gradeDocuments.
+ 
+
+77
+00:05:35,840 --> 00:05:40,160
+If the grade is positive, we go to generate.
+If it’s not, we pass through rewrite,  
+
+78
+00:05:40,160 --> 00:05:44,560
+which loops us back to the agent to try again.
+The last step is compiling this graph into a  
+
+79
+00:05:44,560 --> 00:05:49,040
+runnable workflow. Note that if you're in 
+a Jupyter Notebook, Deno can even show a  
+
+80
+00:05:49,040 --> 00:05:52,640
+visual representation of it.
+Once everything is in place,  
+
+81
+00:05:52,640 --> 00:05:55,840
+it's time to actually use the agent.
+Let’s test it by sending a pretty  
+
+82
+00:05:55,840 --> 00:05:58,640
+easy question to the agent.
+We’ll wrap it into a HumanMessage,  
+
+83
+00:05:58,640 --> 00:06:03,600
+feed it to the workflow, and stream the results. 
+Then, the agent goes through the entire flow we  
+
+84
+00:06:03,600 --> 00:06:08,800
+just built. It decides what to do, maybe fetches 
+documents, maybe rewrites the query, and finally  
+
+85
+00:06:08,800 --> 00:06:12,320
+gives us a clean, informed answer.
+In the end, we print the response  
+
+86
+00:06:12,320 --> 00:06:15,680
+in Markdown, and we’re done.
+These demos should give you an idea  
+
+87
+00:06:15,680 --> 00:06:20,480
+about the seamless process of working with LLM 
+these days. Let us know in the comments if you  
+
+88
+00:06:20,480 --> 00:06:24,720
+are interested in exploring this topic further 
+and, until next time, thank you for watching!

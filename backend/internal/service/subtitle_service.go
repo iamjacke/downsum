@@ -3,11 +3,14 @@ package service
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
+	"path/filepath"
 
 	"github.com/Jacke/downsum/internal/config"
 	"github.com/Jacke/downsum/internal/model"
 	"github.com/Jacke/downsum/internal/repository"
+	"github.com/Jacke/downsum/internal/storage"
 	"github.com/jmoiron/sqlx"
 )
 
@@ -18,6 +21,7 @@ type SubtitleService struct {
 	youtubeSvc   *YouTubeService
 	cfg          *config.Config
 	db           *sqlx.DB
+	storage      storage.Storage
 }
 
 // NewSubtitleService creates a new instance of SubtitleService.
@@ -27,12 +31,14 @@ func NewSubtitleService(
 	youtubeSvc *YouTubeService,
 	cfg *config.Config,
 	db *sqlx.DB,
+	storage storage.Storage,
 ) *SubtitleService {
 	return &SubtitleService{
 		subtitleRepo: subtitleRepo,
 		youtubeSvc:   youtubeSvc,
 		cfg:          cfg,
 		db:           db,
+		storage:      storage,
 	}
 }
 
@@ -196,9 +202,24 @@ func (s *SubtitleService) GetSubtitleMetadata(ctx context.Context, videoID strin
 // FetchAndSaveMetadata fetches metadata from YouTube API and saves it to the database
 func (s *SubtitleService) FetchAndSaveMetadata(ctx context.Context, videoID string) (*model.SubtitleMetadata, error) {
 	// Get metadata from YouTube API
-	metadata, err := s.youtubeSvc.GetVideoMetadata(ctx, videoID)
+	metadataRaw, err := s.youtubeSvc.GetVideoMetadata(ctx, videoID, "auto")
 	if err != nil {
 		return nil, fmt.Errorf("failed to get video metadata: %w", err)
+	}
+	metadata := metadataRaw.Metadata
+
+	// Сохраняем metadata.json (raw если есть, иначе сериализуем metadata)
+	var dataToSave []byte
+	if len(metadataRaw.RawJSON) > 0 {
+		dataToSave = metadataRaw.RawJSON
+	} else {
+		dataToSave, err = json.MarshalIndent(metadata, "", "  ")
+		if err != nil {
+			return nil, fmt.Errorf("failed to marshal metadata: %w", err)
+		}
+	}
+	if err := s.storage.SaveFile(ctx, filepath.Join(videoID, "metadata.json"), dataToSave); err != nil {
+		return nil, fmt.Errorf("failed to save metadata.json: %w", err)
 	}
 
 	// Save metadata to database

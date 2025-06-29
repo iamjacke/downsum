@@ -8,6 +8,12 @@ import (
 	"github.com/jmoiron/sqlx"
 )
 
+// PyOutput описывает результат работы python-скрипта (title и token для скачивания субтитров)
+type PyOutput struct {
+	Title string `json:"title"`
+	Token string `json:"token"`
+}
+
 // SubtitleServiceInterface defines the interface for subtitle operations
 type SubtitleServiceInterface interface {
 	GetSubtitles(ctx context.Context) ([]*model.Subtitle, error)
@@ -28,6 +34,8 @@ type SubtitleContentServiceInterface interface {
 	GetSubtitleMetadata(ctx context.Context, videoID string) (map[string]interface{}, error)
 	DeleteSubtitleContent(ctx context.Context, videoID string) error
 	DownloadAndSaveSubtitle(ctx context.Context, videoID string, format string) ([]byte, error)
+	GetSubtitlePyOutput(ctx context.Context, videoID string) (*PyOutput, error)
+	DownloadAndSaveSubtitleWithPyOut(ctx context.Context, videoID string, format string, pyOut *PyOutput) ([]byte, error)
 }
 
 // StateManagerInterface defines the interface for state management

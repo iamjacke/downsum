@@ -1,0 +1,909 @@
+I came to Stanford because here scientists did
+something that no one could do before.
+They turned an abstract discussion of the future
+of AI into a concrete matrix of future
+professions.
+That is, they answered such questions as what
+tasks you can already give to AI, just
+give it and don't even focus your attention,
+what tasks will be automated in the future,
+what tasks and skills you should pay attention
+to, because you will directly compete with artificial
+intelligence, and what tasks will remain for you
+and only you, you will need to focus
+and become stronger.
+I came here because I want to talk
+to these scientists directly, and in this video
+I will tell you everything about this study,
+how to use this matrix for yourself.
+And honestly, I think that this video should
+be watched by everyone, because this is not
+about abstraction, but about specifics, where you can
+lay out your profession and look at the
+tasks that you should pay attention to.
+And for developers and entrepreneurs, you will see
+what people want to give AI and what
+is still not on the market.
+And for this, let's take a step back.
+Why did this study become so important in
+general?
+After all, they have been arguing about the
+future of working with AI for several years,
+but all the discussions usually led to two
+extremes.
+Either AI will take all the jobs in
+general, and people will just get some kind
+of passive income at home, or AI is
+a way to save business and earn even
+more.
+And almost no one asks the main question,
+do people themselves want AI to replace them
+or not?
+Here is a live example.
+When they learned to write texts and scripts,
+Hollywood producers immediately decided to replace a whole
+team of screenwriters with one person who knows
+how to use GPT chat.
+How did it end?
+Mass protests of screenwriters, which lasted for more
+than 5 months.
+And this can happen absolutely anywhere.
+With designers, with accountants, with lawyers.
+Because when people don't ask what they want
+to leave for themselves, but calmly pass it
+on to this machine, this leads to real
+social explosions.
+And here, researchers from Stanford did something very
+cool for the first time.
+They looked at the future of work not
+through the eyes of corporations, developers, but through
+the eyes of us, ordinary people.
+And now, for the first time, there is
+not an abstract theory, but a completely concrete
+picture of what our work will actually look
+like tomorrow.
+And most importantly, what should we do about
+it now?
+And here, in general, a whole detective.
+The first step.
+The researchers took a huge database of work
+tasks from the US Department of Labor.
+These are tens of thousands of detailed descriptions
+of what people really do every day.
+From an accountant to a programmer, to a
+designer, to an engineer.
+Then they narrowed this focus and chose only
+those tasks that can be done specifically on
+a computer.
+And as a result, out of tens of
+thousands of tasks, there are 844 specific tasks
+from 104 professions.
+But the next question arises.
+And how to understand what of this can
+be automated at all?
+And this is where the most interesting part
+begins.
+Scientists have created a new scale that shows
+how much a person needs in this task.
+And it is called the Human Agency Scale.
+Or simply, the Human Participation Scale.
+And here everything is very simple.
+Look, H1 is I.
+Everything is done by I.
+The person himself is not needed here.
+H5 is without the participation of a person
+at all.
+I is useless here.
+H2, H3, H4.
+This person and car need each other, but
+in different degrees.
+This scale, by the way, is a very
+important thing.
+It's like a common language for everyone who
+studies automation at all.
+Remember.
+And before they just said, either I will
+replace, or I will not replace.
+Now we can see the nuances where I
+completely replaces, and where it only helps a
+person.
+Now the second step.
+Here begins even more action.
+The researchers did not guess themselves.
+They just went and asked ordinary people.
+They took one and a half thousand employees
+from different professions, and they answered a simple
+question.
+What tasks are you personally ready to give
+them tomorrow?
+And what tasks do you want to leave
+to yourself?
+And they asked everyone to rate it on
+a scale from 1 to 5.
+At the same time, they showed the same
+scale to the experts on I.
+These were 52 people.
+Developers and scientists who really create these technologies,
+they understand the capabilities of I.
+And they can say for sure how strong
+I am, how strong I will be in
+the near future to perform this or that
+task.
+And this is where the main discovery happened.
+For the first time, we have a database
+that shows both the desires of employees and
+the real capabilities of artificial intelligence on specific
+tasks.
+And this database is called WorkBank.
+This is literally a treasure, because this has
+never happened before.
+And now we have a clear answer for
+each of the 844 tasks.
+Do people want to automate it or not?
+And can I do it already or not?
+For each.
+Well, now the most delicious results.
+What tasks do we want to pass on
+to I, and he copes with it?
+What tasks do we categorically not want to
+give away, but he copes with it better
+than a person?
+What tasks do we not want to pass
+on and do not cope?
+And what tasks do we want, but unfortunately
+do not cope?
+And the results, believe me, are very surprising
+here.
+This study gave us three very important discoveries,
+which I want to reveal to you in
+order.
+Discovery 1.
+What do people really want to give to
+I?
+Here are the top 20 tasks that employees
+would like to automate.
+You can make a screen, study a little
+later.
+Also, I will leave a link to the
+report itself and to the article in Habar,
+which I also wrote.
+And there are cool details, such as, for
+example, tax agents dream that I will appoint
+meetings myself.
+Apparently, they have it on the stream and
+get bored.
+And the desire rate is 5, i.e.
+the highest.
+Oil engineers, for example, want I to lead
+a drilling diary.
+And scientists want I to deal with the
+operating budget.
+Even scientists do not like Excel.
+And the main reason why people want to
+delegate these tasks is to free up time
+for more valuable work.
+That's what 70% of people said.
+But that's what really surprised me.
+When scientists compared this data with the real
+patterns of I's use, they found that at
+least 10 professions with the highest average automation
+desire made up only 1.26% of
+the total use of I's.
+That is, I's are now used for anything,
+but not for these simplest and most desirable
+tasks in automation.
+That is, I's can already do it, people
+want it.
+And automation does not happen simply because no
+one gave people a suitable tool.
+Or did not explain how to do it.
+This was what they can and want.
+Now, the top 20 tasks that workers least
+want to automate.
+The same screen on the screen.
+For example, it was a surprise for me
+that agents who sell tickets do not want
+I's to look for lost luggage.
+Although it would seem that this is very
+neurotic, but apparently this is a very creative
+and interesting task, almost detective.
+And it also turned out that people do
+not want I's to write texts, articles and
+stories for them.
+Why?
+Resistance, by the way, is not only due
+to the fear of losing a job, but
+also because people want to maintain control over
+important decisions, that is, the ability to create
+and the ability of human contact in the
+profession.
+Here is such a formulation.
+And now we come to the main diamond
+of this study.
+The matrix of desires and opportunities.
+Here the two views are combined.
+What do people want and what can I's
+right now.
+Here we have a grid.
+Vertically, from bottom to top, the desire of
+the workers to give the task to I's
+from 1 to 5.
+Horizontally, from left to right, the ability of
+I's to cope with tasks also from 1
+to 5, according to the experts.
+And we get 4 zones here.
+And all the tasks in each profession are
+shown in one of them.
+The green zone is a high desire plus
+a high opportunity.
+That is, these are ideal candidates for automation.
+People really want it and I's know how
+to do it.
+For example, lawyers have an appointment to meet
+clients, marketers have an analysis of advertising campaigns,
+templates and social network posts.
+Designers, for example, have a background removal from
+the image.
+Everything that gets into this green zone can
+be safely given to I's.
+And they already know how to do it
+and do it cool.
+Look for tools, they already exist.
+This will free up time for more valuable
+tasks.
+The yellow zone is a high desire plus
+a low opportunity.
+This is the hope zone.
+That is, I want to give this task
+very strongly, but I's are not pulling yet.
+For example, scientists may have an analysis of
+experimental data or a design setting of an
+experiment.
+Marketers have a brainstorming and a brand strategy.
+Teachers have a preparation of a lecture plan
+on a new topic.
+Here people do not necessarily want to automate
+it completely, but it would be cool if
+I's helped with this.
+Accordingly, what to do?
+Follow the development of technology, try all sorts
+of new updates, experiment with these tasks.
+Because as soon as I's learn, people will
+only be happy about it.
+They already want to automate it.
+Next, the most interesting anxiety zone.
+The red zone is a low desire, but
+a high opportunity.
+That is, I's already know how to do
+it and do it at the level of
+an average specialist, but people do not want
+to give these tasks.
+For example, writers have a writing of books,
+articles, stories.
+Marketers have the invention of unique slogans, creativity.
+Teachers have, for example, a test of creative
+tasks.
+What to do?
+First, developers need to understand that a straightforward
+replacement can cause protests, as in Hollywood scriptwriters.
+And for people, for us, this zone means
+that if you see your tasks in this
+zone, then this is a signal that this
+is where you need to direct the focus
+of your attention.
+I will tell you more about this specifically
+on examples, so that it is more understandable
+for you.
+Because this is exactly the zone where we
+have to pump up, because you will compete
+directly with I's.
+And there is also a white zone.
+The white zone is a low desire plus
+a low opportunity.
+These tasks are still outside the limits of
+automation.
+For example, meetings with key clients.
+Here you need empathy.
+Interviewing.
+Hand-drawn complex details.
+Individual work with students.
+Debates in the classroom of teachers of the
+same.
+This is the zone where the value of
+us, the value of human participation, is concentrated.
+All this I's cannot do.
+And people don't really want to give it
+away.
+This is the zone, I would say, of
+low priority.
+That is, this is such a core of
+professions that will not be taken away.
+But at least in the near future, a
+few years, it will definitely not be taken
+away.
+And now an important observation.
+When you look at this matrix, it becomes
+obvious that I's are already doing great with
+routines and analytical tasks, but it does not
+replace communicative organizational skills well.
+That is, where communication is important, where empathy
+and flexibility are important.
+And it is also interesting that I's are
+developing in separation from the desire of people.
+An analysis showed that 41% of investments
+in I's startups go to the automation of
+simply not those tasks.
+They go either to the red zone, where
+people directly resist.
+We don't want to give these tasks.
+Or in general, to the white zone, where
+I's can't and won't be able to do
+anything yet.
+And people won't use it.
+But in the green zone, where everything came
+together, people want it.
+And it may just not get the right
+attention.
+I see a paradox on the market now.
+The tools that could really get rid of
+people from the routine are not being developed.
+Or developed very slowly.
+But there are attempts to replace what is
+very important and expensive to people.
+And because of this, we have a tension
+and a feeling that it is not a
+helper, but a threat.
+How to use this matrix?
+In fact, this study is not only a
+very useful thing for developers.
+To understand what to create, where we have
+no competition yet.
+But it is insanely useful for each of
+us.
+In short, you need to distribute all your
+tasks in 4 zones.
+The tool that helped you do this, I
+will give you at the end of the
+video.
+But now you need to understand the logic
+of this tool.
+And everything that you will have in the
+green zone of your tasks.
+This is right now, feel free to look,
+transfer and hire developers.
+This is already possible.
+Even if you don't know about it, it
+doesn't mean that you can't automate.
+On the contrary.
+What you have will be in the yellow
+zone.
+Do not focus on it yet.
+But follow the updates.
+Subscribe to my channel.
+That is, this means that these services should
+appear soon.
+Because it can be automated.
+Just haven't got there yet.
+Everything that will be in the white zone.
+These are the tasks that will not be
+replaced in the near future.
+You shouldn't worry so much about it.
+But you should develop smoothly in these tasks.
+This is about empathy, this is about leadership.
+This is about management.
+This is about communicating with people.
+And now, considering the greatest attention.
+It is worth putting on the red zone.
+All your tasks that got here.
+They should be in constant focus.
+Namely, become experts in these tasks.
+So that you are not replaced by AI.
+Because he already replaces it cool.
+That is, become a super expert in these
+tasks.
+If for you it is really very important.
+And understand that if most of your tasks
+are your profession.
+It is located in the red zone.
+Then it is possible to re-qualify for
+white tasks.
+Of course, it is very important to say.
+That this whole matrix is not a panacea.
+Not a cure for everything.
+But just a way from the side.
+Look at your profession.
+To understand where to direct your attention.
+And now I will tell you about specific
+examples.
+What is the benefit.
+For example, let's imagine a specific marketer.
+And here, for example, is his matrix.
+He has a task.
+Which right now can already be easily delegated.
+This is an automatic generation of AB-heads
+for testing.
+Collecting statistics in tables.
+Analyzing the prices of competitors.
+That is, all this is the green zone.
+And he already knows how to do it.
+And he is happy to give it to
+him.
+He sets up the tools and uses them.
+Creative concepts of the company.
+Strategies for the year ahead.
+Our ingenious marketer.
+I would gladly delegate.
+At least partially.
+But AI is still weak.
+And this is the yellow zone.
+Where he should follow the news.
+And squeeze the tools.
+Because AI will cope with this in the
+near future.
+There is also an anxious red zone.
+This is, for example, for him.
+Writing emotional texts.
+Creative for advertising.
+In general, creativity.
+Many AI already know how to do this.
+But our marketer, as a person.
+He does not want to say goodbye to
+it.
+So he should now.
+Either become a master in this business.
+Accordingly, he will not compete with AI.
+Or slowly look in the direction of other
+tasks.
+That is, the average specialists.
+AI will definitely replace.
+And already replaces.
+As an example.
+We very easily replaced the designers of our
+covers.
+Because AI has already begun to cope with
+this.
+But of course there are designers.
+Who will not come up with what AI
+did.
+And if they become super top experts in
+this.
+Then more contracts.
+They are more expensive.
+They will be more appreciated.
+As an example.
+New York Times covers.
+This is all drawn by a person.
+Because there you need to think through.
+A lot of different interesting concepts.
+Therefore, if a marketer understands.
+That he does not want to become top
+in this task.
+He should pay attention to the white task.
+And become a specialist there.
+Which is not understood.
+For example.
+Pitching customer ideas.
+Negotiations.
+Where charisma and confidence are important.
+This is all the white zone.
+This is our human fortress.
+Accordingly.
+Our marketer has such a way out.
+He either produces a unique recognizable style.
+Writing advertising slogans.
+In what it will not replace.
+And focuses all his attention on this.
+If he wants to stick to it.
+Or develops communication skills.
+Or give another example.
+For example, a teacher.
+And here is his matrix.
+AI already does a great job.
+With checking texts.
+With schedule.
+With the creation of educational sheets.
+This is the green zone.
+Let it be calm.
+Absolutely gives.
+AI does not worry.
+There are already tools.
+And this is such a routine.
+But let's say.
+The development of VR lessons.
+Or individual trajectories for students.
+AI does not reach yet.
+But our teacher would be happy to pass
+it on.
+Then let him wait now.
+And watch.
+Follow the news.
+Because this is their near future.
+He can do.
+But.
+For example.
+Evaluation of creative works.
+Or lectures.
+Where the voice of the teacher is important.
+Submission.
+This is the red zone.
+Because the machine.
+It can evaluate creativity.
+And avatars.
+There is a video.
+And the voice mode.
+Now.
+Very realistic.
+But the teacher.
+Will not want to lose it.
+Because.
+This is the essence of teaching.
+And he must look at you.
+On the red zone.
+And he has a choice.
+Either you become.
+Really cool.
+A teacher.
+And you understand your topic.
+Best of all.
+Or.
+Be ready for change.
+Because.
+Average teacher.
+Average teacher.
+Easy to replace AI.
+Well.
+And of course.
+He also has a white zone.
+For example.
+Communication with students.
+Motivation.
+Conversations through the soul.
+Still.
+The teacher has.
+A clear understanding of this world.
+Application of these technologies.
+And in the real world.
+Knowledge.
+And here.
+AI is powerless.
+AI does not understand.
+Our world.
+At least.
+In the near future.
+He will not be able.
+So well understand.
+Our world.
+As we are his.
+And.
+Thank God.
+What is important to say.
+What is possible.
+When you build.
+Your matrix.
+Results can.
+You.
+Disappoint.
+Or vice versa.
+Upset.
+Or maybe.
+You will understand.
+That everything is fine.
+And your profession.
+In general.
+Will be in demand.
+For a very long time.
+And.
+As we have.
+There were subscribers.
+Who say that.
+My profession.
+No one will replace.
+I work.
+In a mental hospital.
+In general.
+In any case.
+Here.
+This matrix.
+Will be mad.
+Useful to you.
+And now.
+About the bot.
+Which we specially.
+For you.
+Created.
+In general.
+These.
+Researchers.
+Scientists.
+They are now.
+Just.
+Create.
+Here.
+This service.
+Where they.
+Will upload.
+All.
+Your.
+This.
+Unique.
+Base.
+And they.
+Will provide us.
+A link.
+To him.
+As soon as.
+They.
+Develop it.
+But.
+I wanted.
+That you.
+Already.
+Could.
+Test it.
+And.
+We.
+For you.
+Specially.
+Created a bot.
+Where.
+You.
+Will need.
+To answer.
+Questions.
+Only.
+Maximum.
+Seriously.
+If.
+Want.
+To get.
+Good.
+Results.
+And.
+Get.
+Your.
+Matrix.
+Tasks.
+Important.
+I will spend.
+My.
+Tokens.
+On it.
+I have a large audience.
+Therefore.
+This bot.
+Will be available.
+For a limited time.
+Because.
+I create it.
+Only.
+Here.
+Purely.
+For.
+To use.
+To try.
+I have no plans.
+To develop it.
+And make it a service.
+Therefore.
+If you.
+Watch this video.
+Unfortunately.
+In a few months.
+Probably.
+Then.
+This service.
+Will be unavailable.
+But.
+Perhaps.
+Within two months.
+Researchers.
+Will give us a link.
+To their service.
+I will also leave it.
+In the description.
+It is important.
+To say.
+A few words.
+That.
+Opportunities.
+In Russia.
+They change.
+They grow.
+Therefore.
+List.
+Which you will receive.
+And distribution.
+By zones.
+It.
+As if.
+Wears.
+Only.
+Assuming.
+Character.
+Because.
+Everything will change.
+Naturally.
+It is important.
+To say.
+Since.
+This is our bot.
+We do not have.
+Completely.
+All.
+Their knowledge base.
+We are waiting.
+This information.
+From them.
+Then.
+It will not be.
+Super.
+100%.
+But.
+It will be.
+A way.
+Already.
+Look.
+At.
+Profession.
+From the side.
+But.
+This is not all.
+The third.
+Discovery.
+Namely.
+Skills.
+Which will be valued.
+In the future.
+Researchers.
+Having.
+This unique database.
+Tried.
+To answer.
+On.
+Another.
+Very.
+Important.
+Question.
+And.
+What.
+Will become.
+Real.
+Prices.
+In the world.
+Where.
+She.
+Takes.
+More.
+Tasks.
+And.
+To.
+Understand.
+They.
+Made.
+Such.
+Cool.
+Comparison.
+They.
+Took.
+Each.
+Task.
+From.
+Their.
+Base.
+And.
+Connected.
+It.
+With.
+Specific.
+Professional.
+Skills.
+For example.
+Data analysis.
+Team coordination.
+Communication.
+With.
+Clients.
+And so on.
+And.
+Then.
+They.
+Looked.
+What.
+Skills.
+More often.
+Meet.
+In the task.
+Where.
+Human.
+Participation.
+Necessary.
+And.
+What.
+On the contrary.
+And.
+And.
+And.
+And.
+And.
+And.
+And.
+And.
+And.
+And.
+And.
+And.
+And.
+And.
+And.
+And.
+And.
+And.
+And.
+And.
+And.
+And.
+And.
+And.
+And.
+And.
+And.
+And.
+And.
+And.
+And.
+And.
+It is easier to give it to IA,
+which means that the demand for such skills
+will gradually decrease and, accordingly, the salary will
+decrease.
+But here the role of human soft skills,
+communication skills, the ability to coordinate other people,
+to distribute resources, to work in a team,
+grows.
+And all this, it most often remains in
+the zone where IA cannot cope without a
+person.
+Yes, while such skills are paid lower than
+those of analysts, but in the near future
+they can become key.
+And the third thing that this table gives
+us is that there is not a single
+universal skill.
+The most human tasks require a fairly wide
+set of the same skills.
+You don't need to be a narrow specialist
+in something, but rather a more flexible and
+adaptive person.
+Or if you are a narrow specialist, then
+be in it straight top 1 so that
+IA does not replace you.
+That is, the skills that were previously secondary,
+they will now come to the fore.
+And in order not to stay on board,
+you need not just to be afraid, but
+to simply develop those abilities in which the
+machine will not outplay us.
+And this is empathy, this is creativity, this
+is inspiration, this is leadership.
+In general, this is such a roadmap.
+Being in the Silicon Valley, I can see
+this trend.
+Where companies now, while they are still collecting
+developers, engineers to quickly train these technologies.
+Machine learning engineers, engineers.
+But as soon as it reaches a certain
+level, the need for a huge number of
+engineers will sharply decrease.
+Everything will be closed by several people.
+And here it just flows into those soft
+skills that will be necessary.
+In general, I hope you enjoyed this video.
+Recommend it to all your acquaintances so that
+they are not afraid, but on the contrary,
+understand how important human qualities are and how
+much they will be valued even more.
+All links to research, to a detailed article
+on the service are in the description.
+Watch, subscribe.
+See you in the next video.
+Bye!

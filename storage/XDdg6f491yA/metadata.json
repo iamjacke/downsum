@@ -1,10 +1,13 @@
 {
   "videoId": "XDdg6f491yA",
   "title": "В программисты в 40+ лет? Тут все что вы хотели узнать.",
-  "files": [],
-  "added_at": "2025-06-08T12:42:14.338204Z",
+  "files": [
+    "subtitle.txt",
+    "subtitle.srt"
+  ],
+  "added_at": "2025-06-22T13:56:15.171527Z",
   "author": "SHIFU",
-  "author_url": "",
+  "author_url": "https://www.youtube.com/@shifuio",
   "url": "https://www.youtube.com/watch?v=XDdg6f491yA",
   "thumbnail": "https://i.ytimg.com/vi/XDdg6f491yA/hqdefault.jpg"
 }

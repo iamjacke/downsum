@@ -1,10 +1,13 @@
 {
   "videoId": "LeCKu0HqGFQ",
   "title": "The case against toasts",
-  "files": [],
-  "added_at": "2025-06-08T12:42:14.324972Z",
+  "files": [
+    "subtitle.txt",
+    "subtitle.srt"
+  ],
+  "added_at": "2025-06-22T13:56:11.167897Z",
   "author": "Theo - t3․gg",
-  "author_url": "",
+  "author_url": "https://www.youtube.com/@t3dotgg",
   "url": "https://www.youtube.com/watch?v=LeCKu0HqGFQ",
   "thumbnail": "https://i.ytimg.com/vi/LeCKu0HqGFQ/hqdefault.jpg"
 }

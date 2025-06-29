@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"time"
 
@@ -57,6 +58,8 @@ func (h *ListHandler) Handle(w http.ResponseWriter, r *http.Request) {
 	h.logger.Info("Fetched subtitles from DB",
 		zap.Int("count", len(subtitles)),
 	)
+
+	w.Header().Set("X-Total-Count", strconv.Itoa(len(subtitles)))
 
 	response := make([]model.SubtitleInfo, len(subtitles))
 	for i, sub := range subtitles {
@@ -120,9 +123,171 @@ func scanSubtitleFiles(dir string) []string {
 	return files
 }
 
-// RegisterRoutes registers the list routes
+// SearchHandler обрабатывает поиск по подстроке в title
+func (h *ListHandler) SearchHandler(w http.ResponseWriter, r *http.Request) {
+	query := r.URL.Query().Get("query")
+	if query == "" {
+		http.Error(w, "Missing query parameter", http.StatusBadRequest)
+		return
+	}
+	page, limit := parsePageLimit(r)
+	offset := (page - 1) * limit
+
+	results, total, err := h.repo.SearchSubtitles(r.Context(), query, offset, limit)
+	if err != nil {
+		h.logger.Error("Failed to search subtitles", zap.Error(err))
+		http.Error(w, "Failed to search subtitles", http.StatusInternalServerError)
+		return
+	}
+
+	// Приводим к единому формату, как в /list
+	response := make([]map[string]interface{}, len(results))
+	for i, sub := range results {
+		status := h.statusSvc.GetSubtitleStatus(sub.VideoID)
+		files := scanSubtitleFiles(filepath.Join(h.config.Storage.Path, sub.VideoID))
+		addedAt, _ := time.Parse(time.RFC3339, sub.AddedAt)
+		response[i] = map[string]interface{}{
+			"videoId":    sub.VideoID,
+			"title":      sub.Title,
+			"files":      files,
+			"added_at":   addedAt,
+			"author":     sub.Author,
+			"author_url": sub.AuthorURL,
+			"url":        sub.URL,
+			"thumbnail":  sub.Thumbnail,
+			"status": map[string]interface{}{
+				"state":    string(status.Type),
+				"progress": int(status.Progress),
+			},
+		}
+	}
+
+	resp := map[string]interface{}{
+		"results": response,
+		"total":   total,
+		"page":    page,
+		"limit":   limit,
+	}
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(resp)
+}
+
+// HandleWithPagination возвращает список с поддержкой page/limit
+func (h *ListHandler) HandleWithPagination(w http.ResponseWriter, r *http.Request) {
+	page, limit := parsePageLimit(r)
+	offset := (page - 1) * limit
+
+	results, total, err := h.repo.ListSubtitlesPaginated(r.Context(), offset, limit)
+	if err != nil {
+		h.logger.Error("Failed to fetch subtitles", zap.Error(err))
+		http.Error(w, "Failed to fetch subtitles", http.StatusInternalServerError)
+		return
+	}
+
+	// Приводим к старому формату
+	response := make([]map[string]interface{}, len(results))
+	for i, sub := range results {
+		status := h.statusSvc.GetSubtitleStatus(sub.VideoID)
+		files := scanSubtitleFiles(filepath.Join(h.config.Storage.Path, sub.VideoID))
+		addedAt, _ := time.Parse(time.RFC3339, sub.AddedAt)
+		response[i] = map[string]interface{}{
+			"videoId":    sub.VideoID,
+			"title":      sub.Title,
+			"files":      files,
+			"added_at":   addedAt,
+			"author":     sub.Author,
+			"author_url": sub.AuthorURL,
+			"url":        sub.URL,
+			"thumbnail":  sub.Thumbnail,
+			"status": map[string]interface{}{
+				"state":    string(status.Type),
+				"progress": int(status.Progress),
+			},
+		}
+	}
+
+	resp := map[string]interface{}{
+		"results": response,
+		"total":   total,
+		"page":    page,
+		"limit":   limit,
+	}
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(resp)
+}
+
+func parsePageLimit(r *http.Request) (int, int) {
+	page := 1
+	limit := 100
+	if p := r.URL.Query().Get("page"); p != "" {
+		if v, err := strconv.Atoi(p); err == nil && v > 0 {
+			page = v
+		}
+	}
+	if l := r.URL.Query().Get("limit"); l != "" {
+		if v, err := strconv.Atoi(l); err == nil && v > 0 && v <= 100 {
+			limit = v
+		}
+	}
+	return page, limit
+}
+
+// RegisterRoutes registers the list and search routes
 func (h *ListHandler) RegisterRoutes(r chi.Router) {
 	r.Route("/list", func(r chi.Router) {
-		r.Get("/", h.Handle)
+		r.Get("/", h.HandleWithPagination)
 	})
+	r.Route("/search", func(r chi.Router) {
+		r.Get("/", h.SearchHandler)
+	})
+}
+
+// GetByVideoIDHandler возвращает один объект SubtitleInfo по videoID
+func (h *ListHandler) GetByVideoIDHandler(w http.ResponseWriter, r *http.Request) {
+	videoID := chi.URLParam(r, "videoID")
+	if videoID == "" {
+		h.logger.Warn("Missing videoID param")
+		http.Error(w, "Missing videoID", http.StatusBadRequest)
+		return
+	}
+
+	sub, err := h.repo.GetByVideoID(r.Context(), videoID)
+	if err != nil {
+		h.logger.Error("Failed to fetch subtitle by videoID", zap.Error(err))
+		http.Error(w, "Failed to fetch subtitle", http.StatusInternalServerError)
+		return
+	}
+	if sub == nil {
+		h.logger.Info("Subtitle not found", zap.String("videoID", videoID))
+		http.Error(w, "Subtitle not found", http.StatusNotFound)
+		return
+	}
+
+	status := h.statusSvc.GetSubtitleStatus(sub.VideoID)
+	files := scanSubtitleFiles(filepath.Join(h.config.Storage.Path, sub.VideoID))
+	addedAt, _ := time.Parse(time.RFC3339, sub.AddedAt)
+	var summary string
+	for _, file := range files {
+		if file == "summary_common.txt" {
+			summary = file
+			break
+		}
+	}
+	info := model.SubtitleInfo{
+		VideoID:   sub.VideoID,
+		Title:     sub.Title,
+		Files:     files,
+		AddedAt:   addedAt,
+		Author:    sub.Author,
+		AuthorURL: sub.AuthorURL,
+		URL:       sub.URL,
+		Thumbnail: sub.Thumbnail,
+		Status: &model.SubtitleStatus{
+			State:    string(status.Type),
+			Progress: int(status.Progress),
+		},
+		Summary: summary,
+	}
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(info)
 }
