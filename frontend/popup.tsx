@@ -38,8 +38,19 @@ import clsx from "clsx";
 
 const MAX_RETRIES = 1;
 const RETRY_DELAY_MS = 2000;
+const PAGE_SIZE = 20;
 
 let retryTimeout: NodeJS.Timeout;
+
+// Debounce hook
+function useDebouncedValue(value: string, delay: number) {
+  const [debounced, setDebounced] = useState(value);
+  useEffect(() => {
+    const handler = setTimeout(() => setDebounced(value), delay);
+    return () => clearTimeout(handler);
+  }, [value, delay]);
+  return debounced;
+}
 
 export const Popup = () => {
   const [errorMessage, setErrorMessage] = useState("");
@@ -75,6 +86,11 @@ export const Popup = () => {
     setTimeout(() => setCopied(false), 1200);
   }, []);
 
+  const [page, setPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const [totalResults, setTotalResults] = useState(0);
+  const debouncedSearch = useDebouncedValue(search, 1000);
+
   // Validate YouTube URL
   const isValidYoutubeURL = (value: string) =>
     /(?:https?:\/\/)?(?:www\.)?(?:youtube\.com\/(?:watch\?(.*&)?v=|v\/|embed\/|shorts\/|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/.test(
@@ -88,27 +104,37 @@ export const Popup = () => {
     let cancelled = false;
     let attempts = 0;
 
-    function fetchWithRetry() {
+    function fetchWithRetry(pageNum = 1, searchQuery = "") {
       setIsLoading(true);
-      console.log("Initial loading set to true");
-      console.log("Fetching subtitles...");
-      fetch(`${API_HOST}/api/v1/list`)
+      let url;
+      if (searchQuery.trim().length > 0) {
+        url = `${API_HOST}/api/v1/search?query=${encodeURIComponent(searchQuery)}&page=${pageNum}&limit=${PAGE_SIZE}`;
+      } else {
+        url = `${API_HOST}/api/v1/list?page=${pageNum}&limit=${PAGE_SIZE}`;
+      }
+      console.log("Fetching:", url);
+      fetch(url)
         .then((res) => {
           if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
           return res.json();
         })
-        .then((data: SubtitleData[]) => {
-          console.log("Subtitles fetched successfully");
-          if (!cancelled) setSubtitles(data);
+        .then((data) => {
+          // data: { results, page, limit, total, ... }
+          const { results, total, limit } = data;
+          if (!cancelled) setSubtitles(Array.isArray(results) ? results : []);
           if (!cancelled) setIsLoading(false);
-          if (!cancelled) setSubtitlesLoaded(true); // Mark as loaded
+          if (!cancelled) setSubtitlesLoaded(true);
+          if (!cancelled && total && limit) {
+            setTotalResults(total);
+            setTotalPages(Math.ceil(total / limit));
+          }
         })
         .catch(() => {
           console.log("Fetch failed, retrying...");
           if (!cancelled) setIsLoading(false);
           attempts++;
           if (attempts < MAX_RETRIES && !cancelled) {
-            setTimeout(fetchWithRetry, RETRY_DELAY_MS);
+            setTimeout(() => fetchWithRetry(pageNum, searchQuery), RETRY_DELAY_MS);
           } else if (!cancelled) {
             if (!cancelled) setIsLoading(false);
             setRetryCountdown(RETRY_INTERVAL);
@@ -118,7 +144,7 @@ export const Popup = () => {
                 if (prev <= 1) {
                   clearInterval(retryTimeout);
                   setIsRetrying(false);
-                  fetchWithRetry();
+                  fetchWithRetry(pageNum, searchQuery);
                   return RETRY_INTERVAL;
                 }
                 return prev - 1;
@@ -127,11 +153,16 @@ export const Popup = () => {
           }
         });
     }
-    fetchWithRetry();
+    fetchWithRetry(page, debouncedSearch);
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [page, API_HOST, debouncedSearch]);
+
+  // Сброс page на 1 при изменении search
+  useEffect(() => {
+    setPage(1);
+  }, [debouncedSearch]);
 
   const handlePaste = async () => {
     try {
@@ -177,6 +208,7 @@ export const Popup = () => {
       if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
       const data = await res.json();
       setSubtitles((prev) => [data, ...prev]);
+      setSearch("");
     } catch (error) {
       if ((error as any).name === "AbortError") {
         setErrorMessage("⏱️ Запрос прерван из-за превышения таймаута");
@@ -185,7 +217,6 @@ export const Popup = () => {
       }
     } finally {
       setIsLoading(false);
-      setSearch("");
     }
   };
 
@@ -223,8 +254,7 @@ export const Popup = () => {
           window.location.hash = `#sub-${video.videoId}-${format}`;
           if (!subtitlesLoaded) return;
           fetch(`${API_HOST}/api/v1/view/${video.videoId}/${format}`)
-            .then((res) => res.json())
-            .then((json) => json.content)
+            .then((res) => res.text())
             .then((text) => {
               setModalSubContent(text);
               setModalFormat(format);
@@ -236,8 +266,7 @@ export const Popup = () => {
         window.location.hash = `#sub-${video.videoId}-${format}`;
         if (!subtitlesLoaded) return;
         fetch(`${API_HOST}/api/v1/view/${video.videoId}/${format}`)
-          .then((res) => res.json())
-          .then((json) => json.content)
+          .then((res) => res.text())
           .then((text) => {
             setModalSubContent(text);
             setModalFormat(format);
@@ -260,8 +289,7 @@ export const Popup = () => {
           window.location.hash = `#sub-${video.videoId}-sum`;
           if (!subtitlesLoaded) return;
           fetch(`${API_HOST}/api/v1/view/${video.videoId}/summary`)
-            .then((res) => res.json())
-            .then((json) => json.summary)
+            .then((res) => res.text())
             .then((text) => {
               setModalSumContent(text);
               setModalFormat("sum");
@@ -273,8 +301,7 @@ export const Popup = () => {
         window.location.hash = `#sub-${video.videoId}-sum`;
         if (!subtitlesLoaded) return;
         fetch(`${API_HOST}/api/v1/view/${video.videoId}/summary`)
-          .then((res) => res.json())
-          .then((json) => json.summary)
+          .then((res) => res.text())
           .then((text) => {
             setModalSumContent(text);
             setModalFormat("sum");
@@ -357,6 +384,39 @@ export const Popup = () => {
     // eslint-disable-next-line
   }, [subtitlesLoaded, subtitles, openSubModal, openSumModal]);
 
+  // Пагинация UI
+  const renderPagination = () => {
+    if (totalPages <= 1) return null;
+    const pages = [];
+    for (let i = 1; i <= totalPages; ++i) {
+      pages.push(
+        <button
+          key={i}
+          onClick={() => setPage(i)}
+          style={{
+            margin: 2,
+            padding: '4px 10px',
+            borderRadius: 6,
+            border: i === page ? '2px solid #2563eb' : '1px solid #ddd',
+            background: i === page ? '#e0e7ff' : '#fff',
+            color: i === page ? '#2563eb' : '#222',
+            fontWeight: i === page ? 600 : 400,
+            cursor: 'pointer',
+            minWidth: 32,
+          }}
+          disabled={i === page}
+        >
+          {i}
+        </button>
+      );
+    }
+    return (
+      <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap', margin: '16px 0', justifyContent: 'center' }}>
+        {pages}
+      </div>
+    );
+  };
+
   console.log("rendered", this);
   return (
     <div className={clsx(popupUi.container)}>
@@ -370,13 +430,13 @@ export const Popup = () => {
         <div className={clsx(popupUi.scroll)}>
           <div className={clsx(popupUi.header)}>
             <div className={clsx(popupUi.headerTitleRow)}>
-              <h1 className="text-lg font-medium">YouTube Subtitles</h1>
+              <h1 className="text-lg font-medium">YouTube Summarizer</h1>
               {isChromeExtension() && (
                 <a
                   href={
                     apiHost === LOCAL_URL
                       ? "http://localhost:5173/"
-                      : "https://downsub-production.up.railway.app/"
+                      : "https://downsum-production.up.railway.app/"
                   }
                   target="_blank"
                   rel="noopener noreferrer"
@@ -443,28 +503,36 @@ export const Popup = () => {
                   )}
                 </div>
 
-                {isValidYoutubeURL(search) &&
-                  !subtitles.some(
-                    (s) => s.videoId === extractYouTubeVideoId(search)
-                  ) && (
-                    <Button
-                      onClick={handleSubmit}
-                      disabled={isLoading}
-                      className={popupUi.downloadButton}
-                    >
-                      {isLoading ? (
-                        <Loader2 className={popupUi.loaderIcon} />
-                      ) : (
-                        "Download"
-                      )}
-                    </Button>
-                  )}
+                <div style={{display:'flex',alignItems:'center',gap:8}}>
+                  {isValidYoutubeURL(search) &&
+                    !subtitles.some(
+                      (s) => s.videoId === extractYouTubeVideoId(search)
+                    ) && (
+                      <Button
+                        onClick={handleSubmit}
+                        disabled={isLoading}
+                        className={popupUi.downloadButton}
+                      >
+                        {isLoading ? (
+                          <Loader2 className={popupUi.loaderIcon} />
+                        ) : (
+                          "Download"
+                        )}
+                      </Button>
+                    )}
+                  {isValidYoutubeURL(search) &&
+                    subtitles.some(
+                      (s) => s.videoId === extractYouTubeVideoId(search)
+                    ) && (
+                      <span style={{ color: '#2563eb', fontWeight: 500 }}>Already downloaded</span>
+                    )}
+                </div>
               </div>
 
               <div className={clsx(popupUi.listSection)}>
                 <div className={clsx(popupUi.headerInfoRow)}>
                   {!errorMessage && sorted.length > 0 && (
-                    <span>Found: {sorted.length}</span>
+                    <span>Total: {totalResults || sorted.length}</span>
                   )}
                   <CSSTransition
                     in={!!errorMessage}
@@ -568,6 +636,8 @@ export const Popup = () => {
                     onStatusUpdate={handleStatusUpdate}
                   />
                 ))}
+                {/* Пагинация только если нет поиска и есть что пагинировать */}
+                {debouncedSearch.trim().length === 0 && totalPages > 1 && renderPagination()}
               </div>
             </>
           ) : (

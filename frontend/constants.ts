@@ -1,7 +1,7 @@
 export function getApiHost(): string {
   return localStorage.getItem("apiHost") || "http://localhost:8080";
 }
-export const PRODUCTION_URL = "https://downsub-production.up.railway.app";
+export const PRODUCTION_URL = "https://downsum-production.up.railway.app";
 export const LOCAL_URL = "http://localhost:8080";
 
 export const API_HOST = getApiHost();

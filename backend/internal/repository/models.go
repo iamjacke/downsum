@@ -17,4 +17,5 @@ type Subtitle struct {
 	AuthorUrl sql.NullString
 	Url       sql.NullString
 	Thumbnail sql.NullString
+	UserID    int64
 }

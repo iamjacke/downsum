@@ -1,0 +1,18 @@
+{
+  "templates": [
+    {
+      "id": 1,
+      "name": "summary_common",
+      "description": "Common summary template",
+      "prompt": "Summarize the following text in a concise way, highlighting the main points and key ideas:",
+      "language": "en"
+    },
+    {
+      "id": 2,
+      "name": "summary_detailed",
+      "description": "Detailed summary template",
+      "prompt": "Provide a detailed summary of the following text, including main points, supporting details, and key takeaways:",
+      "language": "en"
+    }
+  ]
+} 

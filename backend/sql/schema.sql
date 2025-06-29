@@ -1,0 +1,13 @@
+CREATE TABLE IF NOT EXISTS subtitles (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    video_id TEXT NOT NULL UNIQUE,
+    title TEXT NOT NULL,
+    added_at TIMESTAMP NOT NULL,
+    author TEXT,
+    author_url TEXT,
+    url TEXT NOT NULL,
+    thumbnail TEXT,
+    user_id TEXT,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+); 

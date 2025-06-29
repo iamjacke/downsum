@@ -1,3 +1,4 @@
+"use client";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { Button } from "./ui/button";
 import { BrainCircuit, FileType2, FileText, Trash } from "lucide-react";
@@ -8,6 +9,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { API_HOST } from "@/constants";
+import clsx from "clsx";
 
 // ========================
 // ПОЛЛИНГ СТАТУСА
@@ -22,6 +24,13 @@ type UseSubtitleStatusPollingProps = {
   pollInterval?: number;
   timeoutMs?: number;
   maxFails?: number;
+  enabled?: boolean;
+};
+
+// Тип для ответа статуса
+export type SubtitleStatusApiResponse = {
+  state: string;
+  progress: number;
 };
 
 export function useSubtitleStatusPolling({
@@ -31,6 +40,7 @@ export function useSubtitleStatusPolling({
   pollInterval = 2000,
   timeoutMs = 45000,
   maxFails = 50,
+  enabled = true,
 }: UseSubtitleStatusPollingProps) {
   const failCount = useRef(0);
   const stopped = useRef(false);
@@ -43,6 +53,7 @@ export function useSubtitleStatusPolling({
   const maxRepeats = 5;
 
   useEffect(() => {
+    if (!enabled) return;
     stopped.current = false;
     failCount.current = 0;
     iterationCount.current = 0;
@@ -84,7 +95,15 @@ export function useSubtitleStatusPolling({
         if (!res.ok) throw new Error("HTTP error " + res.status);
         const data = await res.json();
 
-        const status = data.status ?? { state: "error", progress: 0 };
+        // Валидация ответа
+        if (
+          typeof data !== "object" ||
+          typeof data.state !== "string" ||
+          typeof data.progress !== "number"
+        ) {
+          throw new Error("Invalid API response: " + JSON.stringify(data));
+        }
+        const status: SubtitleStatusApiResponse = data;
 
         // Проверка финального статуса
         if (["completed", "error", "unknown"].includes(status.state)) {
@@ -161,7 +180,7 @@ export function useSubtitleStatusPolling({
       console.log(`[poll] 🔁 Cleanup effect for videoId=${videoId}`);
       stop();
     };
-  }, [videoId, pollInterval, timeoutMs, maxFails, onStatusUpdate]);
+  }, [videoId, pollInterval, timeoutMs, maxFails, onStatusUpdate, enabled]);
 }
 
 // ========================
@@ -187,6 +206,7 @@ export const SubtitleCard = ({
   onStatusUpdate,
 }: Props) => {
   const [hovered, setHovered] = useState(false);
+  const [isThumbVisible, setThumbVisible] = useState(false);
 
   const memoizedStatusUpdate = useCallback(
     (status: SubtitleStatus, data?: Partial<SubtitleData>) => {
@@ -199,25 +219,39 @@ export const SubtitleCard = ({
   // Disabled overlay flag
   const isInactive = ["error", "unknown"].includes(subtitleStatus);
 
+  // Показывать thumbnail только при фокусе/hover
+  const handleMouseEnter = () => {
+    setHovered(true);
+    setThumbVisible(true);
+  };
+  const handleMouseLeave = () => {
+    setHovered(false);
+    setThumbVisible(false);
+  };
+  const handleFocus = () => setThumbVisible(true);
+  const handleBlur = () => setThumbVisible(false);
+
   // Поллинг только если не финальный статус
-  if (!["completed", "error", "unknown"].includes(subtitleStatus)) {
-    useSubtitleStatusPolling({
-      videoId: video.videoId,
-      status: video.status?.state || "unknown",
-      onStatusUpdate: memoizedStatusUpdate,
-      pollInterval: 2000,
-      timeoutMs: 9000,
-    });
-  }
+  useSubtitleStatusPolling({
+    videoId: video.videoId,
+    status: video.status?.state || "unknown",
+    onStatusUpdate: memoizedStatusUpdate,
+    pollInterval: 2000,
+    timeoutMs: 45000,
+    enabled: !["completed", "error", "unknown"].includes(subtitleStatus),
+  });
 
   return (
     <div
-      className={
-        "relative p-3 transition-all border rounded-md shadow-sm border-border bg-card hover:shadow-md" +
-        (isInactive ? " opacity-60 pointer-events-none" : "")
-      }
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
+      className={clsx(
+        "relative flex flex-col gap-2 p-3 border rounded-md bg-background transition-shadow",
+        hovered && "shadow-lg border-primary"
+      )}
+      tabIndex={0}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+      onFocus={handleFocus}
+      onBlur={handleBlur}
     >
       {/* Overlay for disabled state */}
       {isInactive && (
@@ -242,6 +276,7 @@ export const SubtitleCard = ({
               src={video.thumbnail}
               alt="Thumbnail"
               className="object-cover w-16 h-10 rounded"
+              loading="lazy"
             />
           </a>
         )}

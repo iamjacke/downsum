@@ -1,0 +1,12 @@
+- id: BadRequest
+  translation: Некорректный запрос
+- id: InternalError
+  translation: Внутренняя ошибка сервера
+- id: FileNotFound
+  translation: Файл не найден
+- id: FailedToListSubtitles
+  translation: Не удалось получить список субтитров
+- id: FailedToSubmitSummaryTask
+  translation: Не удалось отправить задачу на суммаризацию
+- id: TaskSubmitted
+  translation: Задача отправлена 
