@@ -1,10 +1,13 @@
 {
   "videoId": "7A7lGm9-kZc",
   "title": "I wasted my 20s ...",
-  "files": [],
-  "added_at": "2025-06-08T12:42:14.357852Z",
+  "files": [
+    "subtitle.txt",
+    "subtitle.srt"
+  ],
+  "added_at": "2025-06-24T07:50:47.908174+03:00",
   "author": "SHOW NEMOTO",
-  "author_url": "",
+  "author_url": "https://www.youtube.com/channel/UCDxfhA7xie-TafWwoAtq43A",
   "url": "https://www.youtube.com/watch?v=7A7lGm9-kZc",
-  "thumbnail": "https://i.ytimg.com/vi/7A7lGm9-kZc/hqdefault.jpg"
+  "thumbnail": "https://i.ytimg.com/vi/7A7lGm9-kZc/default.jpg"
 }

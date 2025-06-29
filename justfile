@@ -82,7 +82,7 @@ generate-swagger: ensure-swag
     cd {{BACKEND_DIR}} && swag init -g main.go -o docs
 
 dev-backend: ensure-yt-dlp
-    cd {{BACKEND_DIR}} && go run .
+    cd {{BACKEND_DIR}} && go run ./cmd/server
 
 watch-backend: ensure-air
     cd {{BACKEND_DIR}} && ENV=DEV air -c .air.toml

@@ -43,56 +43,90 @@ func NewYouTubeService(service *yt.Service) *YouTubeService {
 }
 
 // GetVideoMetadata retrieves metadata for a YouTube video using multiple sources.
-// It tries the following sources in order:
-// 1. YouTube Data API (if available)
-// 2. noembed.com API
-// 3. yt-dlp
-//
-// Parameters:
-//   - ctx: The context for the operation
-//   - videoID: The YouTube video ID
-//
-// Returns:
-//   - *model.SubtitleMetadata: The video metadata
-//   - error: Any error that occurred during the operation
-func (s *YouTubeService) GetVideoMetadata(ctx context.Context, videoID string) (*model.SubtitleMetadata, error) {
-	// Try YouTube API first
-	metadata, err := s.GetVideoMetadataByAPI(ctx, videoID)
-	if err == nil {
-		return metadata, nil
-	}
-
-	// Try noembed.com as fallback
-	info, err := s.fetchMetadataNoEmbed(videoID)
-	if err == nil {
-		return &model.SubtitleMetadata{
-			VideoID:   info.VideoID,
-			Title:     info.Title,
-			Author:    info.Author,
-			AuthorURL: info.AuthorURL,
-			Thumbnail: info.Thumbnail,
-			URL:       info.URL,
-			CreatedAt: time.Now(),
-			Files:     []model.SubtitleFile{},
+// source: "auto" (default) — fallback, "noembed" — только noembed, "ytdlp" — только yt-dlp
+func (s *YouTubeService) GetVideoMetadata(ctx context.Context, videoID string, source string) (*model.SubtitleMetadataRaw, error) {
+	switch source {
+	case "noembed":
+		info, raw, err := s.fetchMetadataNoEmbed(videoID)
+		if err != nil {
+			return nil, fmt.Errorf("noembed failed: %w", err)
+		}
+		return &model.SubtitleMetadataRaw{
+			Metadata: &model.SubtitleMetadata{
+				VideoID:   info.VideoID,
+				Title:     info.Title,
+				Author:    info.Author,
+				AuthorURL: info.AuthorURL,
+				Thumbnail: info.Thumbnail,
+				URL:       info.URL,
+				CreatedAt: time.Now(),
+				Files:     []model.SubtitleFile{},
+			},
+			RawJSON: raw,
+		}, nil
+	case "ytdlp":
+		info, raw, err := s.fetchMetadataYTDLP(videoID)
+		if err != nil {
+			return nil, fmt.Errorf("yt-dlp failed: %w", err)
+		}
+		return &model.SubtitleMetadataRaw{
+			Metadata: &model.SubtitleMetadata{
+				VideoID:   info.VideoID,
+				Title:     info.Title,
+				Author:    info.Author,
+				AuthorURL: info.AuthorURL,
+				Thumbnail: info.Thumbnail,
+				URL:       info.URL,
+				CreatedAt: time.Now(),
+				Files:     []model.SubtitleFile{},
+			},
+			RawJSON: raw,
+		}, nil
+	default: // "auto"
+		// Try YouTube API first
+		metadata, err := s.GetVideoMetadataByAPI(ctx, videoID)
+		if err == nil {
+			return &model.SubtitleMetadataRaw{
+				Metadata: metadata,
+				RawJSON:  nil,
+			}, nil
+		}
+		// Try noembed.com as fallback
+		info, raw, err := s.fetchMetadataNoEmbed(videoID)
+		if err == nil {
+			return &model.SubtitleMetadataRaw{
+				Metadata: &model.SubtitleMetadata{
+					VideoID:   info.VideoID,
+					Title:     info.Title,
+					Author:    info.Author,
+					AuthorURL: info.AuthorURL,
+					Thumbnail: info.Thumbnail,
+					URL:       info.URL,
+					CreatedAt: time.Now(),
+					Files:     []model.SubtitleFile{},
+				},
+				RawJSON: raw,
+			}, nil
+		}
+		// Try yt-dlp as last resort
+		info, raw, err = s.fetchMetadataYTDLP(videoID)
+		if err != nil {
+			return nil, fmt.Errorf("all metadata sources failed: %w", err)
+		}
+		return &model.SubtitleMetadataRaw{
+			Metadata: &model.SubtitleMetadata{
+				VideoID:   info.VideoID,
+				Title:     info.Title,
+				Author:    info.Author,
+				AuthorURL: info.AuthorURL,
+				Thumbnail: info.Thumbnail,
+				URL:       info.URL,
+				CreatedAt: time.Now(),
+				Files:     []model.SubtitleFile{},
+			},
+			RawJSON: raw,
 		}, nil
 	}
-
-	// Try yt-dlp as last resort
-	info, err = s.fetchMetadataYTDLP(videoID)
-	if err != nil {
-		return nil, fmt.Errorf("all metadata sources failed: %w", err)
-	}
-
-	return &model.SubtitleMetadata{
-		VideoID:   info.VideoID,
-		Title:     info.Title,
-		Author:    info.Author,
-		AuthorURL: info.AuthorURL,
-		Thumbnail: info.Thumbnail,
-		URL:       info.URL,
-		CreatedAt: time.Now(),
-		Files:     []model.SubtitleFile{},
-	}, nil
 }
 
 // GetVideoMetadataByAPI retrieves video metadata using the YouTube Data API.
@@ -128,42 +162,35 @@ func (s *YouTubeService) GetVideoMetadataByAPI(ctx context.Context, videoID stri
 	}, nil
 }
 
-// fetchMetadataNoEmbed retrieves video metadata using the noembed.com API.
-// This is used as a fallback when the YouTube API is not available.
-//
-// Parameters:
-//   - videoID: The YouTube video ID
-//
-// Returns:
-//   - model.SubtitleInfo: The video metadata
-//   - error: Any error that occurred during the operation
-func (s *YouTubeService) fetchMetadataNoEmbed(videoID string) (model.SubtitleInfo, error) {
+// .
+// fetchMetadataNoEmbed возвращает и распарсенные данные, и исходный json
+func (s *YouTubeService) fetchMetadataNoEmbed(videoID string) (model.SubtitleInfo, []byte, error) {
 	url := fmt.Sprintf("https://www.youtube.com/watch?v=%s", videoID)
 	apiURL := fmt.Sprintf("https://noembed.com/embed?url=%s", url)
 
 	client := &http.Client{Timeout: 10 * time.Second}
 	resp, err := client.Get(apiURL)
 	if err != nil {
-		return model.SubtitleInfo{}, fmt.Errorf("error requesting noembed: %v", err)
+		return model.SubtitleInfo{}, nil, fmt.Errorf("error requesting noembed: %v", err)
 	}
 	defer resp.Body.Close()
 
 	if resp.StatusCode != http.StatusOK {
-		return model.SubtitleInfo{}, fmt.Errorf("unexpected noembed response status: %s", resp.Status)
+		return model.SubtitleInfo{}, nil, fmt.Errorf("unexpected noembed response status: %s", resp.Status)
 	}
 
 	body, err := io.ReadAll(resp.Body)
 	if err != nil {
-		return model.SubtitleInfo{}, fmt.Errorf("error reading noembed response: %v", err)
+		return model.SubtitleInfo{}, nil, fmt.Errorf("error reading noembed response: %v", err)
 	}
 
 	var noembedResp model.NoEmbedResponse
 	if err := json.Unmarshal(body, &noembedResp); err != nil {
-		return model.SubtitleInfo{}, fmt.Errorf("error parsing noembed JSON: %v", err)
+		return model.SubtitleInfo{}, body, fmt.Errorf("error parsing noembed JSON: %v", err)
 	}
 
 	if noembedResp.Error != "" || noembedResp.Title == "" {
-		return model.SubtitleInfo{}, fmt.Errorf("noembed returned error or missing title")
+		return model.SubtitleInfo{}, body, fmt.Errorf("noembed returned error or missing title")
 	}
 
 	meta := model.SubtitleInfo{
@@ -177,33 +204,25 @@ func (s *YouTubeService) fetchMetadataNoEmbed(videoID string) (model.SubtitleInf
 		Files:     []string{},
 	}
 
-	return meta, nil
+	return meta, body, nil
 }
 
-// fetchMetadataYTDLP retrieves video metadata using the yt-dlp tool.
-// This is used as a last resort when both YouTube API and noembed.com are unavailable.
-//
-// Parameters:
-//   - videoID: The YouTube video ID
-//
-// Returns:
-//   - model.SubtitleInfo: The video metadata
-//   - error: Any error that occurred during the operation
-func (s *YouTubeService) fetchMetadataYTDLP(videoID string) (model.SubtitleInfo, error) {
+// fetchMetadataYTDLP возвращает и распарсенные данные, и исходный json
+func (s *YouTubeService) fetchMetadataYTDLP(videoID string) (model.SubtitleInfo, []byte, error) {
 	url := fmt.Sprintf("https://www.youtube.com/watch?v=%s", videoID)
-
+	// --cookies-from-browser
 	cmd := exec.Command("yt-dlp", "-j", url)
 	var out bytes.Buffer
 	cmd.Stdout = &out
 	cmd.Stderr = os.Stderr
 
 	if err := cmd.Run(); err != nil {
-		return model.SubtitleInfo{}, fmt.Errorf("error executing yt-dlp: %w", err)
+		return model.SubtitleInfo{}, nil, fmt.Errorf("error executing yt-dlp: %w", err)
 	}
 
 	var ytData map[string]interface{}
 	if err := json.Unmarshal(out.Bytes(), &ytData); err != nil {
-		return model.SubtitleInfo{}, fmt.Errorf("error parsing yt-dlp JSON: %w", err)
+		return model.SubtitleInfo{}, out.Bytes(), fmt.Errorf("error parsing yt-dlp JSON: %w", err)
 	}
 
 	title, _ := ytData["title"].(string)
@@ -222,5 +241,5 @@ func (s *YouTubeService) fetchMetadataYTDLP(videoID string) (model.SubtitleInfo,
 		Files:     []string{},
 	}
 
-	return subtitleInfo, nil
+	return subtitleInfo, out.Bytes(), nil
 }

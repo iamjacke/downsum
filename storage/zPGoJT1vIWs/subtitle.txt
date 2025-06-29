@@ -1,0 +1,353 @@
+Hello everyone and
+welcome. Software engineering is
+changing and by the end of 2025 it's
+going to look fundamentally different.
+In 2021 we announced our first model
+that we called codeex. This was the
+first time that we've really
+demonstrated what we would now call vibe
+coding. Just a couple weeks ago, we
+released Codex CLI, which is a local
+agent that runs on your laptop in your
+own terminal that you're able to pair
+with and interact with in a synchronous
+fashion. Today, we're going to take a
+step towards where we think software
+engineering is going. And we are
+releasing a new system, which is a
+remote software agent that can run many
+tasks in parallel. We call this system
+in the grand tradition of of OpenAI
+naming codecs.
+So, Open AI just launched Codeex, not to
+be confused with a Marvel villain or a
+2007 hacking movie. No, this Codeex is
+an AI coding teammate that never asks
+for coffee breaks, PTO, or stock
+options. And guess what? It writes code,
+fixes bugs, explains your spaghetti
+logic, and probably judges your naming
+conventions all from the cloud.
+Basically, it's that one teammate who
+never sleeps and never breaks anything.
+allegedly. Let's dive in and find out if
+Codeex is the savior of software
+development or just another Silicon
+Valley intern with a god
+complex. One, meet Codeex, the developer
+who doesn't complain on Slack. Open AAI
+has introduced Codeex, their shiniest
+new toy, a cloud-based AI coding agent
+that does everything but refactor your
+personality. It writes features, fixes
+bugs, runs tests, and even proposes pull
+requests like it actually knows what
+it's doing. Meanwhile, somewhere an
+actual junior dev is sobbing into their
+Jira ticket. And in the best part,
+Codeex never pushes broken code on
+Friday at 4:59 p.m. and then
+mysteriously goes offline. It doesn't
+ghost you during code reviews. It
+doesn't start every PR with small change
+lol. And it definitely doesn't hijack
+the team retro to rant about tabs versus
+spaces. It's the dream co-orker if your
+dream includes a tireless syntax perfect
+cloud-based overachiever who's slowly
+making you question your entire career.
+Codeex doesn't just write code. It
+commits emotionally. It reviews itself.
+It's like pair programming with Skynet.
+Imagine deploying your feature while
+Codeex does the documentation. Suddenly,
+you're a 10x developer by delegation.
+Need a teammate that doesn't miss
+standups because of life stuff? Codeex
+is here and it's never late, just
+compiling. It's your coworker who never
+takes lunch breaks, never forgets a
+semicolon, and never judges you out loud
+for that quote.
+Final_FILAL_V2_real_1.js quote file two.
+The engine under the hood, Codeex one,
+because codeex0 crashed too often.
+Codeex is powered by Codeex One, a
+tweaked 03 model that's apparently been
+trained on everything from Python and
+React to your worst coding habits. It
+generates cleaner code, respects
+instructions, and get this, it runs its
+own tests until the code passes. So
+basically, it's every CTO's dream, and
+every Stack Overflow answers worst
+nightmare. And don't worry, Codeex1
+isn't just another AI model with
+commitment issues. This one actually
+sticks to the brief. You ask it for a
+function, it gives you a function. Not a
+Shakespearean saliloquy wrapped in
+JavaScript. It's like GPT got tired of
+writing poems and said fine, I'll go be
+useful now. Finally, an AI that
+understands your vague comments like
+make it faster and doesn't respond with
+define fast. If codeex one had a Tinder
+bio, it would say likes long walks
+through git repos and fixing your bad
+decisions. It follows instructions
+better than your intern and doesn't
+pretend to understand your legacy code.
+It actually does. Codex running
+automated tests is like having a
+personal trainer who does the push-ups
+for you, but still makes you look ripped
+on GitHub. This isn't AI coding anymore.
+It's AI project management. What's next?
+Codeex giving HR feedback on your annual
+review. Three, Codeex in the cloud,
+where the magic and rate limits happen.
+Codeex runs in a sandboxed cloud
+environment far away from your local
+machine, which is great because let's
+face it, your local machine is where
+productivity goes to die. It lives in
+chat GPT's sidebar, waits patiently for
+your prompts, and executes tasks like a
+caffeinated robot minion with GitHub
+access. And yes, it's all happening in
+the cloud because nothing says
+cuttingedge tech like outsourcing your
+existential bugs to a virtual
+environment with better uptime than your
+dev team's morale. It's basically coding
+in a padded room. No distractions, no
+internet temptations, and no way for the
+AI to accidentally tweet your AWS keys.
+Just you, the code, and an emotionless
+entity that doesn't flinch when it sees
+your 1200 line monolith labeled quote
+util.js. Codeex is like your own cloud
+butler. Shall I lint your JavaScript,
+sir? Running in the cloud means it's
+immune to your cat walking across the
+keyboard or your cousin unplugging the
+router. GitHub integration. Codeex
+basically reads your repo and judges
+your folder structure harder than your
+last tech lead. It completes tasks in
+one to 30 minutes, which is 29 minutes
+faster than chat in
+DevOps. Four, new buttons. Same
+developer ego. Code and ask. Using
+codeex is simple. Click codes to make it
+do something. Click asks when you're
+confused and pretending you aren't. It
+cues tasks, tracks progress, and does
+everything except give you credit in the
+team meeting. And let's be honest, those
+buttons are doing emotional labor, too.
+Codes is for when you're pretending to
+be in control. And asks is for when
+you've been staring at the same bug for
+3 hours and finally admit defeat. It's
+the AI version of rubber duck debugging,
+except this duck actually talks back,
+solves your problem, and then quietly
+judges your logic like a disappointed
+math teacher. Codeex is the teammate who
+listens, executes, and doesn't mansplain
+recursion. Forget pair programming. This
+is dare programming. You dare it to
+debug your four-year-old code. And it
+actually does. Codeex is like Clippy. If
+Clippy got a PhD and stopped being
+annoying, mostly Josh Tobin calls Codeex
+a virtual teammate somewhere. A real
+teammate just lost their job to a
+function call. Five. Security. More like
+a fortified vault with AIO OCD. Codeex
+runs in a sandboxed airgapped bunker
+with zero internet access, no API calls,
+and enough guard rails to make OSHA
+blush. It's trained to refuse requests
+to write malware, even though you just
+wanted to reverse engineer Flappy Bird.
+And the best part, Codeex has stricter
+boundaries than your therapist. Try
+asking it to build something shady, and
+it shuts you down faster than HR at a
+company karaoke night. It doesn't peak
+at Stack Overflow, doesn't binge API
+calls, and wouldn't touch the dark web
+with a 10-ft fiber optic cable. It's
+basically the hall monitor of coding,
+except it writes Python and doesn't
+snitch unless you ask nicely. Trying to
+get Codeex to write a virus? Good luck.
+It's more morally upright than your
+compliance team. It won't access
+external APIs, websites, or even peak at
+Reddit. That's right. Codeex is a
+developer who doesn't waste time doom
+scrolling. This thing's more locked down
+than your boss's Wi-Fi password at the
+office. It won't build ransomware, but
+it will judge you for writing unscoped
+CSS. Six, the CLI gets buff. Codex Mini
+joins the party. Open AAI also beefed up
+the Codeex CLI. It's now powered by
+Codeex Mini, the fun-size version of the
+O4 model, optimized for terminal use and
+for developers who like to live
+dangerously in production. You can run
+it straight from your terminal. No API
+key fumbling required. Just log in and
+boom, you're a coding wizard with a
+sidekick named Codex. Codex Mini is like
+the pocket-size genius who lives in your
+terminal and makes you look smarter than
+you actually are. It's optimized for low
+latency, so it finishes your bash
+commands before you even finish typing
+npm run. Wait, what's the script name
+again? Basically, it's your command line
+co-pilot that doesn't roll its eyes when
+you typo get status for the fifth time
+this morning. Codeex Mini is like your
+coding buddy who lives in your terminal
+and doesn't judge your lack of comments.
+Think of it as chat GPT on caffeine, but
+for bash commands and
+package.json. It's optimized for speed,
+which means your terminal is now faster
+than your manager's approval process.
+Bonus, if you sign in, you get free API
+credits because nothing says developer
+love like $5 of cloud juice. Seven, the
+bigger picture.
+The developer Hunger Games. Everyone's
+racing toward the AI coded future.
+Microsoft and Google say 30% of their
+code is AI generated. Codeex is OpenAI's
+answer to why pay five engineers when
+one AI and a coffee machine will do.
+Cursors raking in $300 million a year.
+Open eye just acquired Windsurf and your
+favorite VS Code extension is probably
+sweating. And let's be real, this isn't
+just an arms race. It's the developer
+Hunger Games and your IDE is the arena.
+Startups are arming themselves with AI
+agents like it's the tech version of
+District 13. Meanwhile, freelance devs
+are out here wondering if their next gig
+will involve writing code or reviewing
+what Codeex already did better, faster,
+and without complaining about Jira
+tickets. May the merge conflicts be ever
+in your favor. This isn't just a tech
+trend. It's the startup version of the
+purge. Only instead of crime, it's just
+Python scripts. At this rate, by 2030,
+learning to code will mean learning to
+prompt the AI that codes. Companies are
+building faster, cheaper, and without
+asking how you feel about dark mode.
+Welcome to the era of AI pair
+programming. The AI types, you
+supervise, occasionally you cry. Eight.
+What could possibly go wrong? Of course,
+Codeex isn't perfect. It might break
+your build, rename your variables into
+existential riddles, or add bugs with
+quiet confidence. Microsoft's own study
+says even the best AI models make, let's
+call them spicies decisions. But hey, at
+least it won't argue on Slack. And when
+things do go wrong, which they
+absolutely will, Codeex won't panic,
+scream, or rage quit like your last
+intern. Instead, it'll confidently
+return a broken function wrapped in
+perfect indentation, complete with a
+cheerful comment that says, "Should
+work." Like a toddler with a crayon
+mural, it's proud of its work, even if
+it just turned your payment gateway into
+a crypto miner. Codeex might hallucinate
+functions the same way developers
+hallucinate deadlines. Debugging
+Codeex's mistakes will become the new
+DevOps hazing ritual. If you ever see a
+function named fix this, maybe later.
+Just know Codeex had a moment. It's not
+perfect, but neither are you. Remember
+when you deployed to prod on a Friday?
+Nine. What's next? Codeex everywhere all
+at once. Codeex is just getting started.
+Soon it'll integrate with GitHub, your
+terminal, your desktop app, your fridge,
+and maybe even your therapist's notes.
+OpenAI wants developers to guide AI mid
+task, assign work from issue trackers,
+and eventually have asynchronous
+conversations like it's a coding Slack
+channel with no typos. Soon, Codeex
+won't just live in your terminal or
+sidebar. It'll be whispering suggestions
+in your IDE, nudging tasks into your
+Trello board, and possibly judging your
+life choices through your smartwatch. At
+this rate, the only thing left is codecs
+popping up in your dreams like, "Hey,
+you forgot to close that loop in line
+128." It's not just integration, it's
+infiltration with unit tests. This isn't
+collaboration, it's delegation with
+benefits. Soon, you'll have three Codeex
+agents arguing over the best way to
+write a for loop while you sip your
+latte. Your IDE will turn into a
+co-working space for robots. Good luck.
+Don't be surprised if your AI starts
+leaving passive aggressive comments in
+your pull
+requests. 10 final thoughts. Codeex or
+how I learned to stop worrying and love
+the AI. Codeex isn't just a new product.
+It's a preview of what happens when
+software eats software development.
+Somewhere in a co-working space, a
+developer just realized their rubber
+duck has been replaced with a GPU
+cluster. So, will Codeex make us more
+productive or just more reliant? Either
+way, welcome to the age of coding with
+co-pilots. Just don't forget who's still
+flying the plane. Will Codeex change
+software forever? Probably. Will it
+clean your code base without silently
+judging you? Doubtful. Should you trust
+an AI that says, "Trust me. I ran the
+tests. Only if you're okay with shipping
+bugs in 4K." Don't worry, developers.
+Codeex won't replace you. But your next
+performance review might include a
+comparison.
+Closing thoughts. Codeex and the
+existential developer crisis. So, is
+Codeex the future of coding or just
+another highly skilled intern with
+boundary issues? You decide. One thing's
+for sure, if it ever starts submitting
+poll requests with emoji reactions, we
+riot. Drop your thoughts in the
+comments. Subscribe for more AI fueled
+commentary. And remember, if you ever
+feel like you're not good enough at your
+job, just know Codeex wrote five unit
+tests, fixed your backend, and explained
+your own code to you all before lunch.
+See you next time, human developers,
+while you still exist.

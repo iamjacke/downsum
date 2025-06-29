@@ -1,10 +1,13 @@
 {
   "videoId": "5TtKBynu9Vk",
   "title": "Зарплаты в IT в 2025 году: мифы, реалии и перспективы — Эксперты делятся прогнозами",
-  "files": [],
-  "added_at": "2025-06-08T12:42:14.345883Z",
+  "files": [
+    "subtitle.txt",
+    "subtitle.srt"
+  ],
+  "added_at": "2025-06-24T07:50:46.619848+03:00",
   "author": "AI4Dev — AI for development /Artezio",
-  "author_url": "",
+  "author_url": "https://www.youtube.com/channel/UCL1OpTumkZG0j6l1DED8ghg",
   "url": "https://www.youtube.com/watch?v=5TtKBynu9Vk",
-  "thumbnail": "https://i.ytimg.com/vi/5TtKBynu9Vk/hqdefault.jpg"
+  "thumbnail": "https://i.ytimg.com/vi/5TtKBynu9Vk/default.jpg"
 }

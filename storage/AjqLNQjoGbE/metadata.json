@@ -1,10 +1,13 @@
 {
   "videoId": "AjqLNQjoGbE",
   "title": "Deep Dive Into PostgreSQL Indexes",
-  "files": [],
-  "added_at": "2025-06-08T12:42:14.341793Z",
+  "files": [
+    "subtitle.txt",
+    "subtitle.srt"
+  ],
+  "added_at": "2025-06-24T07:50:50.408281+03:00",
   "author": "Postgres Conference",
-  "author_url": "",
+  "author_url": "https://www.youtube.com/channel/UCsJkVvxwoM7R9oRbzvUhbPQ",
   "url": "https://www.youtube.com/watch?v=AjqLNQjoGbE",
-  "thumbnail": "https://i.ytimg.com/vi/AjqLNQjoGbE/hqdefault.jpg"
+  "thumbnail": "https://i.ytimg.com/vi/AjqLNQjoGbE/default.jpg"
 }

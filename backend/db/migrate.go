@@ -1,36 +1,37 @@
 package db
 
 import (
-	"embed"
 	"log"
-	"strings"
+	"os"
 
 	"github.com/jmoiron/sqlx"
+	_ "github.com/mattn/go-sqlite3"
+	"github.com/pressly/goose/v3"
 )
 
-//go:embed migrations/*.sql
-var migrationFiles embed.FS
-
 func RunMigrations(db *sqlx.DB) {
-	files, err := migrationFiles.ReadDir("migrations")
+	// Получаем путь к миграциям относительно корня проекта
+	migrationsDir := "db/migrations"
+
+	dbGoose, err := goose.OpenDBWithDriver("sqlite3", getDSN(db))
 	if err != nil {
-		log.Fatalf("❌ Failed to read migrations: %v", err)
+		log.Fatalf("❌ Failed to open DB for goose: %v", err)
 	}
+	defer dbGoose.Close()
 
-	for _, file := range files {
-		if file.IsDir() || !strings.HasSuffix(file.Name(), ".sql") {
-			continue
-		}
-
-		content, err := migrationFiles.ReadFile("migrations/" + file.Name())
-		if err != nil {
-			log.Fatalf("❌ Failed to read migration %s: %v", file.Name(), err)
-		}
-
-		log.Printf("🧱 Running migration: %s", file.Name())
-		_, err = db.Exec(string(content))
-		if err != nil {
-			log.Fatalf("❌ Migration %s failed: %v", file.Name(), err)
-		}
+	if err := goose.Up(dbGoose, migrationsDir); err != nil {
+		log.Fatalf("❌ Goose migrations failed: %v", err)
 	}
+	log.Printf("✅ Goose migrations applied successfully")
+}
+
+// getDSN извлекает DSN из sqlx.DB для повторного подключения через goose
+func getDSN(db *sqlx.DB) string {
+	// Попытка получить DSN из переменной окружения или конфига
+	// (можно доработать под ваш способ хранения)
+	dsn := os.Getenv("DB_PATH")
+	if dsn == "" {
+		dsn = "data/subtitles.db"
+	}
+	return dsn
 }

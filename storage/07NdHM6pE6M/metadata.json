@@ -1,10 +1,13 @@
 {
   "videoId": "07NdHM6pE6M",
   "title": "How to Survive in Tech When Everything's Changing w/ 21-year Veteran Dev Joe Attardi [Podcast #174]",
-  "files": [],
-  "added_at": "2025-06-08T12:42:14.335814Z",
+  "files": [
+    "subtitle.txt",
+    "subtitle.srt"
+  ],
+  "added_at": "2025-06-24T07:50:34.676778+03:00",
   "author": "freeCodeCamp.org",
-  "author_url": "",
+  "author_url": "https://www.youtube.com/channel/UC8butISFwT-Wl7EV0hUK0BQ",
   "url": "https://www.youtube.com/watch?v=07NdHM6pE6M",
-  "thumbnail": "https://i.ytimg.com/vi/07NdHM6pE6M/hqdefault.jpg"
+  "thumbnail": "https://i.ytimg.com/vi/07NdHM6pE6M/default.jpg"
 }

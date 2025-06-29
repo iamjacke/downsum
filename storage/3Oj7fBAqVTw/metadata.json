@@ -1,10 +1,13 @@
 {
   "videoId": "3Oj7fBAqVTw",
   "title": "IO in PostgreSQL: Past, Present, Future (Andres Freund)",
-  "files": [],
-  "added_at": "2025-06-08T12:42:14.342671Z",
+  "files": [
+    "subtitle.txt",
+    "subtitle.srt"
+  ],
+  "added_at": "2025-06-24T07:50:36.625021+03:00",
   "author": "CMU Database Group",
-  "author_url": "",
+  "author_url": "https://www.youtube.com/channel/UCHnBsf2rH-K7pn09rb3qvkA",
   "url": "https://www.youtube.com/watch?v=3Oj7fBAqVTw",
-  "thumbnail": "https://i.ytimg.com/vi/3Oj7fBAqVTw/hqdefault.jpg"
+  "thumbnail": "https://i.ytimg.com/vi/3Oj7fBAqVTw/default.jpg"
 }

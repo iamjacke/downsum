@@ -1,10 +1,13 @@
 {
   "videoId": "CD_0u03EdcA",
   "title": "Conflict Free Replicated Data Types",
-  "files": [],
-  "added_at": "2025-06-08T12:42:14.35276Z",
+  "files": [
+    "subtitle.txt",
+    "subtitle.srt"
+  ],
+  "added_at": "2025-06-24T07:50:51.122404+03:00",
   "author": "CNCF [Cloud Native Computing Foundation]",
-  "author_url": "",
+  "author_url": "https://www.youtube.com/channel/UCvqbFHwN-nwalWPjPUKpvTA",
   "url": "https://www.youtube.com/watch?v=CD_0u03EdcA",
-  "thumbnail": "https://i.ytimg.com/vi/CD_0u03EdcA/hqdefault.jpg"
+  "thumbnail": "https://i.ytimg.com/vi/CD_0u03EdcA/default.jpg"
 }

@@ -1,10 +1,13 @@
 {
   "videoId": "ofe3NhjI4JE",
   "title": "You Haven’t Lived Until 40 – That’s When Real Life Truly Begins!",
-  "files": [],
-  "added_at": "2025-06-08T12:42:14.361707Z",
+  "files": [
+    "subtitle.txt",
+    "subtitle.srt"
+  ],
+  "added_at": "2025-06-22T13:56:11.484446Z",
   "author": "Dark Psy",
-  "author_url": "",
+  "author_url": "https://www.youtube.com/@DarkPsy-q8i",
   "url": "https://www.youtube.com/watch?v=ofe3NhjI4JE",
   "thumbnail": "https://i.ytimg.com/vi/ofe3NhjI4JE/hqdefault.jpg"
 }

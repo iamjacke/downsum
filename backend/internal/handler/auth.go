@@ -1,15 +1,22 @@
 package handler
 
 import (
+	"database/sql"
 	"encoding/json"
+	"errors"
 	"net/http"
+	"os"
 
 	"github.com/Jacke/downsum/internal/middleware"
 	"github.com/Jacke/downsum/internal/model"
+	"github.com/Jacke/downsum/internal/utils"
 	"github.com/go-chi/chi/v5"
 	"go.uber.org/zap"
 	"golang.org/x/oauth2"
 )
+
+var jwtSecret = os.Getenv("JWT_SECRET")
+var refreshTokenSecret = os.Getenv("REFRESH_TOKEN_SECRET")
 
 // AuthHandler handles authentication related requests
 type AuthHandler struct {
@@ -36,6 +43,7 @@ type LoginResponse struct {
 func (h *AuthHandler) Login(w http.ResponseWriter, r *http.Request) {
 	url := h.authConfig.GoogleOAuthConfig().AuthCodeURL("state", oauth2.AccessTypeOffline)
 	response := LoginResponse{URL: url}
+	h.logger.Info("Generated Google OAuth URL", zap.String("url", url))
 
 	w.Header().Set("Content-Type", "application/json")
 	if err := json.NewEncoder(w).Encode(response); err != nil {
@@ -43,6 +51,30 @@ func (h *AuthHandler) Login(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Internal server error", http.StatusInternalServerError)
 		return
 	}
+}
+
+// setAuthCookies устанавливает access и refresh токены в HttpOnly Secure Cookie
+func setAuthCookies(w http.ResponseWriter, accessToken, refreshToken string) {
+	cookieAccess := &http.Cookie{
+		Name:     "access_token",
+		Value:    accessToken,
+		Path:     "/",
+		HttpOnly: true,
+		Secure:   true,
+		SameSite: http.SameSiteStrictMode,
+		MaxAge:   15 * 60, // 15 минут
+	}
+	cookieRefresh := &http.Cookie{
+		Name:     "refresh_token",
+		Value:    refreshToken,
+		Path:     "/",
+		HttpOnly: true,
+		Secure:   true,
+		SameSite: http.SameSiteStrictMode,
+		MaxAge:   7 * 24 * 60 * 60, // 7 дней
+	}
+	http.SetCookie(w, cookieAccess)
+	http.SetCookie(w, cookieRefresh)
 }
 
 // Callback handles the OAuth2 callback
@@ -97,21 +129,98 @@ func (h *AuthHandler) Callback(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Return token and user info
-	response := struct {
-		Token string      `json:"token"`
-		User  interface{} `json:"user"`
-	}{
-		Token: token.AccessToken,
-		User:  user,
-	}
-
-	w.Header().Set("Content-Type", "application/json")
-	if err := json.NewEncoder(w).Encode(response); err != nil {
-		h.logger.Error("Failed to encode callback response", zap.Error(err))
-		http.Error(w, "Internal server error", http.StatusInternalServerError)
+	// Генерируем access и refresh токены
+	accessToken, err := utils.GenerateAccessToken(jwtSecret, user.ID, user.Email)
+	if err != nil {
+		h.logger.Error("Failed to generate access token", zap.Error(err))
+		http.Error(w, "Failed to generate access token", http.StatusInternalServerError)
 		return
 	}
+	refreshToken, err := utils.GenerateRefreshToken(refreshTokenSecret, user.ID, user.Email)
+	if err != nil {
+		h.logger.Error("Failed to generate refresh token", zap.Error(err))
+		http.Error(w, "Failed to generate refresh token", http.StatusInternalServerError)
+		return
+	}
+	// Сохраняем refresh токен в базе (шифруется в репозитории)
+	if err := h.authConfig.UserService.SetRefreshToken(user.ID, refreshToken); err != nil {
+		h.logger.Error("Failed to save refresh token", zap.Error(err))
+		http.Error(w, "Failed to save refresh token", http.StatusInternalServerError)
+		return
+	}
+	// Устанавливаем куки
+	setAuthCookies(w, accessToken, refreshToken)
+
+	w.Header().Set("Content-Type", "application/json")
+	_ = json.NewEncoder(w).Encode(map[string]interface{}{
+		"user": user,
+	})
+}
+
+// Refresh endpoint
+func (h *AuthHandler) Refresh(w http.ResponseWriter, r *http.Request) {
+	refreshCookie, err := r.Cookie("refresh_token")
+	if err != nil || refreshCookie.Value == "" {
+		http.Error(w, "No refresh token", http.StatusUnauthorized)
+		return
+	}
+	claims, err := utils.ValidateToken(refreshCookie.Value, refreshTokenSecret)
+	if err != nil {
+		http.Error(w, "Invalid refresh token", http.StatusUnauthorized)
+		return
+	}
+	user, err := h.authConfig.UserService.GetUserByID(claims.UserID)
+	if err != nil || user == nil {
+		http.Error(w, "User not found", http.StatusUnauthorized)
+		return
+	}
+	stored, err := h.authConfig.UserService.GetRefreshToken(user.ID)
+	if err != nil || stored == "" || stored != refreshCookie.Value {
+		http.Error(w, "Refresh token mismatch", http.StatusUnauthorized)
+		return
+	}
+	// Генерируем новые токены
+	accessToken, err := utils.GenerateAccessToken(jwtSecret, user.ID, user.Email)
+	if err != nil {
+		http.Error(w, "Failed to generate access token", http.StatusInternalServerError)
+		return
+	}
+	newRefreshToken, err := utils.GenerateRefreshToken(refreshTokenSecret, user.ID, user.Email)
+	if err != nil {
+		http.Error(w, "Failed to generate refresh token", http.StatusInternalServerError)
+		return
+	}
+	if err := h.authConfig.UserService.SetRefreshToken(user.ID, newRefreshToken); err != nil {
+		http.Error(w, "Failed to save refresh token", http.StatusInternalServerError)
+		return
+	}
+	setAuthCookies(w, accessToken, newRefreshToken)
+	w.WriteHeader(http.StatusOK)
+}
+
+// Logout endpoint
+func (h *AuthHandler) Logout(w http.ResponseWriter, r *http.Request) {
+	cookieAccess := &http.Cookie{
+		Name:     "access_token",
+		Value:    "",
+		Path:     "/",
+		HttpOnly: true,
+		Secure:   true,
+		SameSite: http.SameSiteStrictMode,
+		MaxAge:   -1,
+	}
+	cookieRefresh := &http.Cookie{
+		Name:     "refresh_token",
+		Value:    "",
+		Path:     "/",
+		HttpOnly: true,
+		Secure:   true,
+		SameSite: http.SameSiteStrictMode,
+		MaxAge:   -1,
+	}
+	http.SetCookie(w, cookieAccess)
+	http.SetCookie(w, cookieRefresh)
+	w.WriteHeader(http.StatusOK)
 }
 
 // Profile returns the current user's profile and settings
@@ -125,9 +234,13 @@ func (h *AuthHandler) Profile(w http.ResponseWriter, r *http.Request) {
 	// Получаем настройки пользователя
 	settings, err := h.userSettingsService.GetSettings(r.Context(), user.ID)
 	if err != nil {
-		h.logger.Error("Failed to get user settings", zap.Error(err))
-		http.Error(w, "Internal server error", http.StatusInternalServerError)
-		return
+		if errors.Is(err, sql.ErrNoRows) {
+			settings = nil // Нет настроек — это не ошибка
+		} else {
+			h.logger.Error("Failed to get user settings", zap.Error(err))
+			http.Error(w, "Internal server error", http.StatusInternalServerError)
+			return
+		}
 	}
 
 	response := struct {
@@ -151,6 +264,10 @@ func (h *AuthHandler) RegisterRoutes(r chi.Router) {
 	r.Route("/auth", func(r chi.Router) {
 		r.Get("/login", h.Login)
 		r.Get("/callback", h.Callback)
-		r.With(h.authConfig.RequireAuth()).Get("/profile", h.Profile)
+		r.Get("/profile", func(w http.ResponseWriter, r *http.Request) {
+			h.authConfig.AuthMiddleware()(h.authConfig.RequireAuth()(http.HandlerFunc(h.Profile))).ServeHTTP(w, r)
+		})
+		r.Post("/refresh", h.Refresh)
+		r.Post("/logout", h.Logout)
 	})
 }

@@ -132,8 +132,8 @@ func InitS3Client() *s3.Client {
 		awsconfig.WithRegion("us-east-1"), // используйте регион, как AWS CLI
 		awsconfig.WithCredentialsProvider(credentials.StaticCredentialsProvider{
 			Value: aws.Credentials{
-				AccessKeyID:     "629f5a4c022d2920a13548f798245084",
-				SecretAccessKey: "c80791acaecee6ba2acd02fbe845afc9e7404eef40b5897cd0cd537819413767",
+				AccessKeyID:     "***REMOVED***",
+				SecretAccessKey: "***REMOVED***",
 			},
 		}),
 	)

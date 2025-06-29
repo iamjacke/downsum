@@ -1,10 +1,13 @@
 {
   "videoId": "9Wjec3wh4p8",
   "title": "Pieter Levels — Indie Hacking is Dead. Now what?",
-  "files": [],
-  "added_at": "2025-06-08T12:42:14.359977Z",
+  "files": [
+    "subtitle.txt",
+    "subtitle.srt"
+  ],
+  "added_at": "2025-06-24T07:50:49.297811+03:00",
   "author": "Arvid Kahl — The Bootstrapped Founder",
-  "author_url": "",
+  "author_url": "https://www.youtube.com/channel/UCB6s-V1Ls4vc_mXEF-4Lz_Q",
   "url": "https://www.youtube.com/watch?v=9Wjec3wh4p8",
-  "thumbnail": "https://i.ytimg.com/vi/9Wjec3wh4p8/hqdefault.jpg"
+  "thumbnail": "https://i.ytimg.com/vi/9Wjec3wh4p8/default.jpg"
 }

@@ -2,16 +2,19 @@ package middleware
 
 import (
 	"context"
-	"encoding/json"
 	"net/http"
-	"strings"
+
+	"os"
 
 	"github.com/Jacke/downsum/config"
 	"github.com/Jacke/downsum/internal/model"
+	"github.com/Jacke/downsum/internal/utils"
 	"go.uber.org/zap"
 	"golang.org/x/oauth2"
 	"golang.org/x/oauth2/google"
 )
+
+var jwtSecret = os.Getenv("JWT_SECRET")
 
 // UserContextKey is the key used to store user in context
 type UserContextKey string
@@ -58,8 +61,9 @@ func (c *AuthConfig) GoogleOAuthConfig() *oauth2.Config {
 func (c *AuthConfig) AuthMiddleware() func(http.Handler) http.Handler {
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			c.Logger.Warn("AuthMiddleware: called", zap.String("path", r.URL.Path))
 			if config.IsDevelopment() {
-				// DEV mode: always inject admin user
+				c.Logger.Warn("AuthMiddleware: DEV mode, injecting admin user")
 				user := &model.User{
 					ID:    1,
 					Email: "iamjacke@gmail.com",
@@ -67,70 +71,31 @@ func (c *AuthConfig) AuthMiddleware() func(http.Handler) http.Handler {
 					Role:  "admin",
 				}
 				ctx := context.WithValue(r.Context(), UserContextKeyValue, user)
+				c.Logger.Warn("AuthMiddleware: set admin user in context", zap.Any("user", user))
 				next.ServeHTTP(w, r.WithContext(ctx))
 				return
 			}
-			// Get token from Authorization header
-			authHeader := r.Header.Get("Authorization")
-			if authHeader == "" {
+			// Получаем access_token из cookie
+			accessCookie, err := r.Cookie("access_token")
+			if err != nil || accessCookie.Value == "" {
+				c.Logger.Warn("AuthMiddleware: No access_token cookie, returning 401")
 				http.Error(w, "Unauthorized", http.StatusUnauthorized)
 				return
 			}
-
-			// Check if it's a Bearer token
-			parts := strings.Split(authHeader, " ")
-			if len(parts) != 2 || parts[0] != "Bearer" {
-				http.Error(w, "Invalid authorization header", http.StatusUnauthorized)
-				return
-			}
-
-			token := parts[1]
-
-			// Verify token with Google
-			client := c.GoogleOAuthConfig().Client(context.Background(), &oauth2.Token{AccessToken: token})
-			resp, err := client.Get("https://www.googleapis.com/oauth2/v2/userinfo")
+			claims, err := utils.ValidateToken(accessCookie.Value, jwtSecret)
 			if err != nil {
-				c.Logger.Error("Failed to get user info", zap.Error(err))
+				c.Logger.Warn("AuthMiddleware: Invalid JWT", zap.Error(err))
 				http.Error(w, "Invalid token", http.StatusUnauthorized)
 				return
 			}
-			defer resp.Body.Close()
-
-			if resp.StatusCode != http.StatusOK {
-				http.Error(w, "Invalid token", http.StatusUnauthorized)
+			user, err := c.UserService.GetUserByID(claims.UserID)
+			if err != nil || user == nil {
+				c.Logger.Warn("AuthMiddleware: User not found", zap.Error(err))
+				http.Error(w, "User not found", http.StatusUnauthorized)
 				return
 			}
-
-			// Parse user info
-			var userInfo struct {
-				ID            string `json:"id"`
-				Email         string `json:"email"`
-				VerifiedEmail bool   `json:"verified_email"`
-				Name          string `json:"name"`
-				Picture       string `json:"picture"`
-			}
-
-			if err := json.NewDecoder(resp.Body).Decode(&userInfo); err != nil {
-				c.Logger.Error("Failed to decode user info", zap.Error(err))
-				http.Error(w, "Invalid user info", http.StatusUnauthorized)
-				return
-			}
-
-			// Get or create user
-			user, err := c.UserService.GetOrCreateUser(
-				userInfo.Email,
-				userInfo.Name,
-				userInfo.Picture,
-				userInfo.ID,
-			)
-			if err != nil {
-				c.Logger.Error("Failed to get or create user", zap.Error(err))
-				http.Error(w, "Internal server error", http.StatusInternalServerError)
-				return
-			}
-
-			// Add user to context
 			ctx := context.WithValue(r.Context(), UserContextKeyValue, user)
+			c.Logger.Warn("AuthMiddleware: set user in context, calling next", zap.Any("user", user))
 			next.ServeHTTP(w, r.WithContext(ctx))
 		})
 	}
@@ -138,10 +103,13 @@ func (c *AuthConfig) AuthMiddleware() func(http.Handler) http.Handler {
 
 // GetUserFromContext gets the user from context
 func GetUserFromContext(ctx context.Context) *model.User {
-	if user, ok := ctx.Value(UserContextKeyValue).(*model.User); ok {
-		return user
+	user, ok := ctx.Value(UserContextKeyValue).(*model.User)
+	if !ok {
+		zap.L().Warn("GetUserFromContext: no user in context")
+		return nil
 	}
-	return nil
+	zap.L().Warn("GetUserFromContext: user found", zap.Any("user", user))
+	return user
 }
 
 // RequireAuth creates a middleware that requires authentication
@@ -149,6 +117,7 @@ func (c *AuthConfig) RequireAuth() func(http.Handler) http.Handler {
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			user := GetUserFromContext(r.Context())
+			zap.L().Warn("RequireAuth: called", zap.Any("user", user))
 			if user == nil {
 				http.Error(w, "Unauthorized", http.StatusUnauthorized)
 				return

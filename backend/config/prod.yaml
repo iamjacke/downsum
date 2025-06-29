@@ -40,4 +40,11 @@ cors:
     - https://downsum-frontend.up.railway.app
 
 # Debug mode
-debug: false 
+debug: false
+
+# Rate limit settings
+rate_limit:
+  subtitles_fetch:
+    requests: 5
+    per_seconds: 600
+    burst: 5 

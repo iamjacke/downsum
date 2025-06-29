@@ -1,0 +1,1443 @@
+1
+00:00:00,080 --> 00:00:01,439
+What if I told you that some of the
+
+2
+00:00:01,439 --> 00:00:03,840
+highest paying tech jobs of the next
+
+3
+00:00:03,840 --> 00:00:06,319
+decade are ones you've probably never
+
+4
+00:00:06,319 --> 00:00:08,400
+heard of? I mean, forget the usual
+
+5
+00:00:08,400 --> 00:00:11,519
+suspects like AI, development, jobs,
+
+6
+00:00:11,519 --> 00:00:13,840
+security. Today, we are going to dig
+
+7
+00:00:13,840 --> 00:00:16,720
+into 10 lesserk known but quickly
+
+8
+00:00:16,720 --> 00:00:18,640
+growing tech skills that are shaping the
+
+9
+00:00:18,640 --> 00:00:20,640
+future of work. I mean, each one pays
+
+10
+00:00:20,640 --> 00:00:24,000
+well, has real demand, and might just be
+
+11
+00:00:24,000 --> 00:00:26,240
+your next big opportunity. Let's dive
+
+12
+00:00:26,240 --> 00:00:28,080
+into it. Okay, but before we get into
+
+13
+00:00:28,080 --> 00:00:29,920
+the tech skills that could define the
+
+14
+00:00:29,920 --> 00:00:31,519
+next decade, I want to quickly talk to
+
+15
+00:00:31,519 --> 00:00:33,280
+you about something very simple. Your
+
+16
+00:00:33,280 --> 00:00:35,440
+keyboard. This is a Logitech MX
+
+17
+00:00:35,440 --> 00:00:37,200
+Mechanical. And if you spend most of
+
+18
+00:00:37,200 --> 00:00:39,600
+your day writing code, debugging,
+
+19
+00:00:39,600 --> 00:00:41,520
+building prototypes, or just
+
+20
+00:00:41,520 --> 00:00:43,680
+brainstorming, this is a kind of
+
+21
+00:00:43,680 --> 00:00:45,280
+hardware that makes a big difference.
+
+22
+00:00:45,280 --> 00:00:46,559
+Okay, so check this out. It's
+
+23
+00:00:46,559 --> 00:00:48,320
+mechanical, so the keys have that
+
+24
+00:00:48,320 --> 00:00:50,320
+precise, responsive feeling, but it's
+
+25
+00:00:50,320 --> 00:00:52,239
+also low profile, so it doesn't wreck
+
+26
+00:00:52,239 --> 00:00:53,920
+your wrists, which was a big thing for
+
+27
+00:00:53,920 --> 00:00:55,120
+me when looking for a mechanical
+
+28
+00:00:55,120 --> 00:00:56,640
+keyboard. Another thing I really like is
+
+29
+00:00:56,640 --> 00:00:58,559
+the smart backlight only turns on when
+
+30
+00:00:58,559 --> 00:01:00,879
+your hands are near. And yeah, it looks
+
+31
+00:01:00,879 --> 00:01:02,320
+really good on a desk. So, I've been
+
+32
+00:01:02,320 --> 00:01:04,000
+using it for a while and actually while
+
+33
+00:01:04,000 --> 00:01:05,199
+I was working on this video,
+
+34
+00:01:05,199 --> 00:01:07,119
+researching, writing, switching between
+
+35
+00:01:07,119 --> 00:01:09,200
+tasks, that is the keyboard I'd used. It
+
+36
+00:01:09,200 --> 00:01:10,640
+just helps me stay focused without
+
+37
+00:01:10,640 --> 00:01:12,400
+getting in the way. But here's what I've
+
+38
+00:01:12,400 --> 00:01:14,640
+really come to appreciate. The entire
+
+39
+00:01:14,640 --> 00:01:17,040
+Logitech MX ecosystem. I mean, you have
+
+40
+00:01:17,040 --> 00:01:18,640
+so many different options. If you like
+
+41
+00:01:18,640 --> 00:01:21,119
+that tactile mechanical feel, the MX
+
+42
+00:01:21,119 --> 00:01:22,720
+mechanical is great. But if you prefer a
+
+43
+00:01:22,720 --> 00:01:24,640
+quieter, smoother typing experience, the
+
+44
+00:01:24,640 --> 00:01:27,200
+MX Keys S combo comes with a sleek
+
+45
+00:01:27,200 --> 00:01:30,640
+keyboard and MXM 3S mount, a setup a lot
+
+46
+00:01:30,640 --> 00:01:32,880
+of people swear by for deep focus and
+
+47
+00:01:32,880 --> 00:01:34,720
+long hours. I mean, I have used the MX
+
+48
+00:01:34,720 --> 00:01:36,479
+ecosystem for years. You've probably
+
+49
+00:01:36,479 --> 00:01:38,240
+seen different versions of it on my desk
+
+50
+00:01:38,240 --> 00:01:40,079
+or in all of my videos, so I can
+
+51
+00:01:40,079 --> 00:01:41,840
+personally attest to how much I love it.
+
+52
+00:01:41,840 --> 00:01:43,600
+I mean, I'm actually using it right now.
+
+53
+00:01:43,600 --> 00:01:45,680
+Mechanical or not, the MX lineup is all
+
+54
+00:01:45,680 --> 00:01:47,840
+about helping you stay in the flow and
+
+55
+00:01:47,840 --> 00:01:48,960
+get through the day with fewer
+
+56
+00:01:48,960 --> 00:01:50,799
+interruptions. I've included both links
+
+57
+00:01:50,799 --> 00:01:52,399
+down below if you're curious. I've been
+
+58
+00:01:52,399 --> 00:01:54,560
+switching between keyboards depending on
+
+59
+00:01:54,560 --> 00:01:56,240
+what I am working on. All right, let's
+
+60
+00:01:56,240 --> 00:01:58,079
+get back into the tech skills that could
+
+61
+00:01:58,079 --> 00:02:01,040
+define the next decade. Number one is
+
+62
+00:02:01,040 --> 00:02:02,880
+one that I am super passionate about.
+
+63
+00:02:02,880 --> 00:02:04,240
+I'm sure you've heard me talk about it,
+
+64
+00:02:04,240 --> 00:02:06,479
+which is quantum computing. And I mean,
+
+65
+00:02:06,479 --> 00:02:08,640
+quantum computing really flips the rules
+
+66
+00:02:08,640 --> 00:02:10,160
+of traditional computing. Maybe that's
+
+67
+00:02:10,160 --> 00:02:11,680
+why I like it so much. Instead of using
+
+68
+00:02:11,680 --> 00:02:14,000
+bits that are either zero or one, it
+
+69
+00:02:14,000 --> 00:02:16,400
+uses cubits, which can be both at once.
+
+70
+00:02:16,400 --> 00:02:18,000
+It's like having a light switch that's
+
+71
+00:02:18,000 --> 00:02:20,560
+able to be on and off at the same time,
+
+72
+00:02:20,560 --> 00:02:22,480
+which is really wild. And this allows
+
+73
+00:02:22,480 --> 00:02:24,959
+quantum computers to explore tons of
+
+74
+00:02:24,959 --> 00:02:27,120
+possible solutions at the same time,
+
+75
+00:02:27,120 --> 00:02:29,120
+making them incredibly powerful for
+
+76
+00:02:29,120 --> 00:02:31,120
+certain problems. This matters in fields
+
+77
+00:02:31,120 --> 00:02:33,760
+like drug discovery, AI, logistics
+
+78
+00:02:33,760 --> 00:02:36,319
+optimization. I mean, the list goes on.
+
+79
+00:02:36,319 --> 00:02:38,640
+Here's an example. Volkswagen used a
+
+80
+00:02:38,640 --> 00:02:41,200
+quantum algorithm in Beijing to predict
+
+81
+00:02:41,200 --> 00:02:43,280
+traffic flow in real time during rush
+
+82
+00:02:43,280 --> 00:02:45,840
+hour. It processed millions of variables
+
+83
+00:02:45,840 --> 00:02:49,200
+like weather, traffic lights, and driver
+
+84
+00:02:49,200 --> 00:02:52,080
+behavior to recommend alternate routes.
+
+85
+00:02:52,080 --> 00:02:54,319
+Now, a classical computer just couldn't
+
+86
+00:02:54,319 --> 00:02:56,239
+scale like that. Now, there are so many
+
+87
+00:02:56,239 --> 00:02:58,080
+roles within this space. I mean, if you
+
+88
+00:02:58,080 --> 00:02:59,599
+want to do on the more technical side,
+
+89
+00:02:59,599 --> 00:03:00,720
+of course, you'll need to understand
+
+90
+00:03:00,720 --> 00:03:02,319
+more quantum programming, but there's
+
+91
+00:03:02,319 --> 00:03:04,480
+still so many business opportunities
+
+92
+00:03:04,480 --> 00:03:06,800
+within this space. Here are some tools
+
+93
+00:03:06,800 --> 00:03:08,959
+that are very commonly used, especially
+
+94
+00:03:08,959 --> 00:03:10,959
+within the quantum world. Second on the
+
+95
+00:03:10,959 --> 00:03:13,120
+list is geographic information systems
+
+96
+00:03:13,120 --> 00:03:16,319
+or GIS. GIS combines maps with data
+
+97
+00:03:16,319 --> 00:03:18,319
+analytics. It helps us understand
+
+98
+00:03:18,319 --> 00:03:20,560
+patterns based on location. Whether
+
+99
+00:03:20,560 --> 00:03:22,480
+that's tracking disease outbreaks,
+
+100
+00:03:22,480 --> 00:03:25,360
+managing wildfire risks, or planning
+
+101
+00:03:25,360 --> 00:03:28,080
+self-driving car routes. During CO 19,
+
+102
+00:03:28,080 --> 00:03:30,480
+John Hopkins built a global dashboard
+
+103
+00:03:30,480 --> 00:03:33,519
+using GIS tech. It mapped live data on
+
+104
+00:03:33,519 --> 00:03:35,680
+infections, recoveries, deaths from
+
+105
+00:03:35,680 --> 00:03:37,840
+nearly every country. I mean it became a
+
+106
+00:03:37,840 --> 00:03:39,760
+daily tool for journalists, policy
+
+107
+00:03:39,760 --> 00:03:42,879
+makers and even regular people trying to
+
+108
+00:03:42,879 --> 00:03:44,879
+understand what is going on. That is the
+
+109
+00:03:44,879 --> 00:03:46,799
+power of this tech. Now to get started
+
+110
+00:03:46,799 --> 00:03:49,680
+in learning about GIS, there are so many
+
+111
+00:03:49,680 --> 00:03:52,560
+courses for Python for spatial analysis
+
+112
+00:03:52,560 --> 00:03:54,799
+and how to work with spatial databases
+
+113
+00:03:54,799 --> 00:03:56,879
+are things that are really important in
+
+114
+00:03:56,879 --> 00:03:58,720
+this industry. There are some courses as
+
+115
+00:03:58,720 --> 00:04:00,400
+well that you can take online. I mean
+
+116
+00:04:00,400 --> 00:04:01,920
+nowadays there are courses for
+
+117
+00:04:01,920 --> 00:04:03,519
+everything you can take online which is
+
+118
+00:04:03,519 --> 00:04:05,040
+really great. So, make sure to check out
+
+119
+00:04:05,040 --> 00:04:06,720
+some of these courses as well to get
+
+120
+00:04:06,720 --> 00:04:09,599
+started or even learn more if you are
+
+121
+00:04:09,599 --> 00:04:12,000
+curious about these industries. Number
+
+122
+00:04:12,000 --> 00:04:14,480
+three is creative technology. This is a
+
+123
+00:04:14,480 --> 00:04:16,000
+real title, a real job. Creative
+
+124
+00:04:16,000 --> 00:04:17,759
+technologists live at the intersection
+
+125
+00:04:17,759 --> 00:04:20,079
+you can think of of art and code. They
+
+126
+00:04:20,079 --> 00:04:23,120
+use tools like Unity, Unreal Engine, and
+
+127
+00:04:23,120 --> 00:04:25,360
+Touch Designer to build immersive
+
+128
+00:04:25,360 --> 00:04:29,120
+installations, interactive theater, AR,
+
+129
+00:04:29,120 --> 00:04:31,360
+VR apps that don't just tell stories,
+
+130
+00:04:31,360 --> 00:04:33,759
+but make you feel like you are inside of
+
+131
+00:04:33,759 --> 00:04:35,840
+them. I mean, take the Museum of Future
+
+132
+00:04:35,840 --> 00:04:38,479
+in Dubai. One exhibit simulates a space
+
+133
+00:04:38,479 --> 00:04:40,880
+station orbiting Earth. Visitors walk
+
+134
+00:04:40,880 --> 00:04:42,880
+through dynamic visuals and spatial
+
+135
+00:04:42,880 --> 00:04:45,600
+sound systems that are triggered by
+
+136
+00:04:45,600 --> 00:04:47,040
+their movements. I mean, it's
+
+137
+00:04:47,040 --> 00:04:48,800
+storytelling you can physically walk
+
+138
+00:04:48,800 --> 00:04:51,600
+through built entirely with creative
+
+139
+00:04:51,600 --> 00:04:53,680
+tech tools. Now, in order to get into
+
+140
+00:04:53,680 --> 00:04:55,919
+this role, you'll want to pick up Unity,
+
+141
+00:04:55,919 --> 00:04:58,320
+Unreal, or some generative art
+
+142
+00:04:58,320 --> 00:04:59,919
+techniques. It's more of a technical
+
+143
+00:04:59,919 --> 00:05:02,080
+role, I would say, and frameworks like
+
+144
+00:05:02,080 --> 00:05:04,560
+the ones listed here. And but there good
+
+145
+00:05:04,560 --> 00:05:06,160
+thing is there are so many courses as
+
+146
+00:05:06,160 --> 00:05:08,320
+well that you can learn about creative
+
+147
+00:05:08,320 --> 00:05:10,240
+tech. And even if you're not a technical
+
+148
+00:05:10,240 --> 00:05:12,160
+person, you can be more on the product
+
+149
+00:05:12,160 --> 00:05:13,759
+management side of things, business side
+
+150
+00:05:13,759 --> 00:05:15,520
+of things for this as well. Now coming
+
+151
+00:05:15,520 --> 00:05:17,600
+in at number four is one that was really
+
+152
+00:05:17,600 --> 00:05:19,280
+hyped up for a while but it's not going
+
+153
+00:05:19,280 --> 00:05:21,600
+anywhere which is prompt engineering. I
+
+154
+00:05:21,600 --> 00:05:23,039
+mean this is still one of the newest
+
+155
+00:05:23,039 --> 00:05:25,039
+jobs in tech. Prompt engineers don't
+
+156
+00:05:25,039 --> 00:05:28,160
+build AI they guide it. Their job is to
+
+157
+00:05:28,160 --> 00:05:30,560
+write inputs in ways that get exactly
+
+158
+00:05:30,560 --> 00:05:33,120
+the right outputs from models like chat
+
+159
+00:05:33,120 --> 00:05:36,720
+GPT claude Gemini and it really is
+
+160
+00:05:36,720 --> 00:05:38,320
+science or there's a lot of technique to
+
+161
+00:05:38,320 --> 00:05:40,479
+it. You're learning how the model thinks
+
+162
+00:05:40,479 --> 00:05:42,880
+and how to communicate with it. Now, you
+
+163
+00:05:42,880 --> 00:05:44,560
+might be familiar with a fintech company
+
+164
+00:05:44,560 --> 00:05:46,960
+called CLA. It's a really cool company
+
+165
+00:05:46,960 --> 00:05:48,960
+if you haven't heard about it, who now
+
+166
+00:05:48,960 --> 00:05:50,960
+has full-time prompt engineers who
+
+167
+00:05:50,960 --> 00:05:53,360
+design AI conversations. They've cut
+
+168
+00:05:53,360 --> 00:05:55,600
+their average customer service time by
+
+169
+00:05:55,600 --> 00:05:58,880
+60% just by improving how the AI is
+
+170
+00:05:58,880 --> 00:06:00,639
+prompted, which is really wild. So,
+
+171
+00:06:00,639 --> 00:06:02,720
+they're seeing ROI on this role. You'll
+
+172
+00:06:02,720 --> 00:06:04,400
+need a strong understanding of how
+
+173
+00:06:04,400 --> 00:06:06,479
+language models works, plus pattern
+
+174
+00:06:06,479 --> 00:06:09,199
+recognition and lots of experimentation.
+
+175
+00:06:09,199 --> 00:06:10,880
+Now coming in at number five is
+
+176
+00:06:10,880 --> 00:06:13,919
+serviceoriented architecture or S SOA.
+
+177
+00:06:13,919 --> 00:06:16,160
+Modern software can't be one big app
+
+178
+00:06:16,160 --> 00:06:17,840
+anymore. It has to be flexible,
+
+179
+00:06:17,840 --> 00:06:21,039
+scalable, and easy to update. An S SOA
+
+180
+00:06:21,039 --> 00:06:23,360
+breaks apps into services, little
+
+181
+00:06:23,360 --> 00:06:25,759
+independent components that do one thing
+
+182
+00:06:25,759 --> 00:06:28,479
+well and talk to each other over APIs.
+
+183
+00:06:28,479 --> 00:06:30,639
+This lets companies deploy updates
+
+184
+00:06:30,639 --> 00:06:33,440
+without crashing the entire system. A
+
+185
+00:06:33,440 --> 00:06:35,120
+really good example of this is Netflix.
+
+186
+00:06:35,120 --> 00:06:37,039
+It runs this model. There are separate
+
+187
+00:06:37,039 --> 00:06:39,840
+services for streaming, recommendations,
+
+188
+00:06:39,840 --> 00:06:42,160
+billing. I mean, the list goes on. And
+
+189
+00:06:42,160 --> 00:06:45,120
+if one breaks, the other keeps going.
+
+190
+00:06:45,120 --> 00:06:46,880
+That's how they stay reliable for I
+
+191
+00:06:46,880 --> 00:06:48,240
+mean, at the time of this video, I think
+
+192
+00:06:48,240 --> 00:06:50,560
+it's like 200 million plus users
+
+193
+00:06:50,560 --> 00:06:52,720
+globally, probably more by the time it's
+
+194
+00:06:52,720 --> 00:06:54,960
+released. To build this way, you need to
+
+195
+00:06:54,960 --> 00:06:58,000
+learn API design, containerization with
+
+196
+00:06:58,000 --> 00:07:00,800
+Docker, orchestration with Kubernetes,
+
+197
+00:07:00,800 --> 00:07:03,280
+and service monitoring. Okay, coming in
+
+198
+00:07:03,280 --> 00:07:05,280
+at number six is facilities tech
+
+199
+00:07:05,280 --> 00:07:07,919
+integration. Now, this is really about
+
+200
+00:07:07,919 --> 00:07:09,840
+turning buildings into smart
+
+201
+00:07:09,840 --> 00:07:12,000
+selfoptimizing environments. We're
+
+202
+00:07:12,000 --> 00:07:14,160
+talking about systems that regulate air
+
+203
+00:07:14,160 --> 00:07:16,400
+quality, lighting, heating, and
+
+204
+00:07:16,400 --> 00:07:20,479
+maintenance all based on realtime data.
+
+205
+00:07:20,479 --> 00:07:22,000
+This is really cool. So, Google's Bay
+
+206
+00:07:22,000 --> 00:07:24,319
+View Campus is a perfect example that
+
+207
+00:07:24,319 --> 00:07:27,039
+does exactly this. It uses sensors, ML
+
+208
+00:07:27,039 --> 00:07:29,759
+models, and control systems to adjust
+
+209
+00:07:29,759 --> 00:07:32,319
+energy based on who is in the building,
+
+210
+00:07:32,319 --> 00:07:35,520
+the time of day, and even the weather.
+
+211
+00:07:35,520 --> 00:07:37,440
+And by doing this, it's actually cut
+
+212
+00:07:37,440 --> 00:07:40,880
+energy use by nearly 40%. To work in
+
+213
+00:07:40,880 --> 00:07:42,240
+this space, you'll need to understand
+
+214
+00:07:42,240 --> 00:07:45,280
+things such as IoT protocols, business
+
+215
+00:07:45,280 --> 00:07:47,919
+management, building management systems,
+
+216
+00:07:47,919 --> 00:07:50,720
+and ESG, or environmental, social,
+
+217
+00:07:50,720 --> 00:07:52,880
+governance, data reporting. Those are
+
+218
+00:07:52,880 --> 00:07:54,479
+all really key and you're making a
+
+219
+00:07:54,479 --> 00:07:56,879
+really big impact on people's lives and
+
+220
+00:07:56,879 --> 00:07:58,960
+how they operate in the office which is
+
+221
+00:07:58,960 --> 00:08:01,039
+a daily basis. Now coming in at number
+
+222
+00:08:01,039 --> 00:08:02,720
+seven might be a bit controversial
+
+223
+00:08:02,720 --> 00:08:04,960
+still. I know some people hate this but
+
+224
+00:08:04,960 --> 00:08:06,800
+it's not going anywhere which is low
+
+225
+00:08:06,800 --> 00:08:09,199
+code no code development. And this one
+
+226
+00:08:09,199 --> 00:08:11,199
+really comes down to speed. I mean low
+
+227
+00:08:11,199 --> 00:08:13,759
+code platforms really let you build apps
+
+228
+00:08:13,759 --> 00:08:15,759
+using drag and drop tools. You don't
+
+229
+00:08:15,759 --> 00:08:17,680
+need to write full lines of code but you
+
+230
+00:08:17,680 --> 00:08:19,520
+can customize it with code. And this is
+
+231
+00:08:19,520 --> 00:08:21,440
+ideal for people who know how apps work,
+
+232
+00:08:21,440 --> 00:08:23,440
+but maybe you don't want to build from
+
+233
+00:08:23,440 --> 00:08:24,800
+scratch every time. You want to build
+
+234
+00:08:24,800 --> 00:08:27,039
+with AI. You want to touch code
+
+235
+00:08:27,039 --> 00:08:28,560
+sometimes, but not all the time.
+
+236
+00:08:28,560 --> 00:08:30,560
+Domino's actually used low code tools to
+
+237
+00:08:30,560 --> 00:08:32,880
+build a real-time inventory tracker for
+
+238
+00:08:32,880 --> 00:08:34,800
+stores. And with a small team, they
+
+239
+00:08:34,800 --> 00:08:36,880
+launched it in just weeks. Something
+
+240
+00:08:36,880 --> 00:08:38,159
+they say that would have taken them
+
+241
+00:08:38,159 --> 00:08:39,760
+months with traditional development.
+
+242
+00:08:39,760 --> 00:08:41,120
+which is really cool when you start
+
+243
+00:08:41,120 --> 00:08:43,039
+thinking about all the possibilities
+
+244
+00:08:43,039 --> 00:08:45,519
+that low code can bring and the doors it
+
+245
+00:08:45,519 --> 00:08:47,120
+can open up for people who maybe are
+
+246
+00:08:47,120 --> 00:08:49,040
+just don't want to start everything from
+
+247
+00:08:49,040 --> 00:08:51,040
+scratch with code and now businesses are
+
+248
+00:08:51,040 --> 00:08:52,800
+saying you don't need to. Coming in at
+
+249
+00:08:52,800 --> 00:08:54,959
+number eight is digital twin technology.
+
+250
+00:08:54,959 --> 00:08:56,000
+This is another one I'm really
+
+251
+00:08:56,000 --> 00:08:58,320
+fascinated with. I mean imagine a living
+
+252
+00:08:58,320 --> 00:09:00,560
+breathing simulation of a real world
+
+253
+00:09:00,560 --> 00:09:03,440
+system updated in real time with live
+
+254
+00:09:03,440 --> 00:09:05,920
+data. That's essentially a digital twin.
+
+255
+00:09:05,920 --> 00:09:08,000
+You can have one for a building, a
+
+256
+00:09:08,000 --> 00:09:11,360
+factory, a wind turbine, or even a human
+
+257
+00:09:11,360 --> 00:09:13,040
+organ, which is really, really
+
+258
+00:09:13,040 --> 00:09:15,360
+fascinating. You tweak the simulation,
+
+259
+00:09:15,360 --> 00:09:17,600
+test different scenarios and see how the
+
+260
+00:09:17,600 --> 00:09:19,519
+real system might respond. Now, an
+
+261
+00:09:19,519 --> 00:09:21,279
+example of this is Seammens built a
+
+262
+00:09:21,279 --> 00:09:23,920
+digital twin of a manufacturing line.
+
+263
+00:09:23,920 --> 00:09:25,920
+So, before changing anything physically,
+
+264
+00:09:25,920 --> 00:09:28,240
+they simulated different layouts. And by
+
+265
+00:09:28,240 --> 00:09:30,320
+doing this, they reduced production
+
+266
+00:09:30,320 --> 00:09:34,080
+downtime by 30%. No physical trial and
+
+267
+00:09:34,080 --> 00:09:36,160
+error was needed. No money had to be
+
+268
+00:09:36,160 --> 00:09:37,600
+spent. Well, not the amount that would
+
+269
+00:09:37,600 --> 00:09:39,279
+have been spent anyways. Now, to work in
+
+270
+00:09:39,279 --> 00:09:41,040
+the space, you'll need 3D modeling,
+
+271
+00:09:41,040 --> 00:09:43,440
+things like Blender experience,
+
+272
+00:09:43,440 --> 00:09:45,839
+experience with IoT data streams, and
+
+273
+00:09:45,839 --> 00:09:48,240
+visualization patterns. Now, I always
+
+274
+00:09:48,240 --> 00:09:49,760
+say things you need to work in these
+
+275
+00:09:49,760 --> 00:09:51,920
+industries or these fields, but there
+
+276
+00:09:51,920 --> 00:09:54,480
+are so many roles within even this one
+
+277
+00:09:54,480 --> 00:09:55,760
+I'm talking about, within all of them
+
+278
+00:09:55,760 --> 00:09:57,440
+I'm speaking about that don't require
+
+279
+00:09:57,440 --> 00:09:59,200
+technical skills, but more of that
+
+280
+00:09:59,200 --> 00:10:00,640
+business side. So if it's still of
+
+281
+00:10:00,640 --> 00:10:01,920
+interest to you and you're not a
+
+282
+00:10:01,920 --> 00:10:04,080
+technical person, you can still go in
+
+283
+00:10:04,080 --> 00:10:05,920
+these fields. Now coming in at number
+
+284
+00:10:05,920 --> 00:10:07,920
+nine is edge computing. This is a really
+
+285
+00:10:07,920 --> 00:10:09,519
+trendy term right now. Now edge
+
+286
+00:10:09,519 --> 00:10:12,080
+computing essentially brings the cloud
+
+287
+00:10:12,080 --> 00:10:14,320
+to the edge. So let me explain here.
+
+288
+00:10:14,320 --> 00:10:16,160
+Instead of sending all your data to a
+
+289
+00:10:16,160 --> 00:10:19,040
+distant data center, edge computing lets
+
+290
+00:10:19,040 --> 00:10:21,519
+devices process data locally, which
+
+291
+00:10:21,519 --> 00:10:24,640
+means it's faster and lower latency. I
+
+292
+00:10:24,640 --> 00:10:26,880
+mean, take Tesla as an example. Its cars
+
+293
+00:10:26,880 --> 00:10:28,160
+don't rely on the cloud to make
+
+294
+00:10:28,160 --> 00:10:30,560
+decisions. That would be be very scary.
+
+295
+00:10:30,560 --> 00:10:32,160
+It would take a while even, you know,
+
+296
+00:10:32,160 --> 00:10:33,839
+seconds instead of milliseconds. They
+
+297
+00:10:33,839 --> 00:10:36,000
+process camera and sensor data right on
+
+298
+00:10:36,000 --> 00:10:38,399
+the vehicle. So, they can break, steer,
+
+299
+00:10:38,399 --> 00:10:40,880
+or accelerate instantaneously without
+
+300
+00:10:40,880 --> 00:10:43,200
+waiting for a server to respond. And
+
+301
+00:10:43,200 --> 00:10:44,959
+you'll need to understand in this role
+
+302
+00:10:44,959 --> 00:10:47,279
+for edge computing things like edge
+
+303
+00:10:47,279 --> 00:10:50,240
+networks, embedded systems, and how to
+
+304
+00:10:50,240 --> 00:10:53,040
+process data in real time. And there's
+
+305
+00:10:53,040 --> 00:10:55,519
+tons of courses online that go through
+
+306
+00:10:55,519 --> 00:10:57,200
+edge computing. And because it's so
+
+307
+00:10:57,200 --> 00:10:58,640
+trendy right now, there's a lot of
+
+308
+00:10:58,640 --> 00:11:01,120
+reading resources as well. Coming in at
+
+309
+00:11:01,120 --> 00:11:03,600
+number 10 is ethical hacking. Yes,
+
+310
+00:11:03,600 --> 00:11:06,079
+hacking can be a job, an illegal one.
+
+311
+00:11:06,079 --> 00:11:08,399
+Ethical hackers are security pros who
+
+312
+00:11:08,399 --> 00:11:10,880
+find flaws before the criminals do. They
+
+313
+00:11:10,880 --> 00:11:13,440
+test systems, find back doors, and
+
+314
+00:11:13,440 --> 00:11:16,399
+report issues to prevent real damage.
+
+315
+00:11:16,399 --> 00:11:18,320
+Apple, for example, offers up to, I
+
+316
+00:11:18,320 --> 00:11:21,360
+think it's $1 million. It is $1 million
+
+317
+00:11:21,360 --> 00:11:23,760
+for critical bugs. One researcher found
+
+318
+00:11:23,760 --> 00:11:26,560
+a lock screen flaw in iOS that let
+
+319
+00:11:26,560 --> 00:11:29,120
+someone bypass all security protections
+
+320
+00:11:29,120 --> 00:11:31,600
+and walked away with a five figure
+
+321
+00:11:31,600 --> 00:11:33,279
+payout, which is pretty cool. Now, to
+
+322
+00:11:33,279 --> 00:11:35,040
+become an ethical hacker, you'll need to
+
+323
+00:11:35,040 --> 00:11:37,040
+know things such as penetration testing
+
+324
+00:11:37,040 --> 00:11:40,079
+tools and study some security
+
+325
+00:11:40,079 --> 00:11:42,240
+certifications as well. Typically, this
+
+326
+00:11:42,240 --> 00:11:44,320
+is a really cool job. It's basically
+
+327
+00:11:44,320 --> 00:11:48,959
+like being a good hacker, but thinking
+
+328
+00:11:48,959 --> 00:11:50,880
+like how the criminals do. It's kind of
+
+329
+00:11:50,880 --> 00:11:52,720
+like a criminal mind. I don't know, it's
+
+330
+00:11:52,720 --> 00:11:54,560
+a really cool job and to understand how
+
+331
+00:11:54,560 --> 00:11:56,560
+the tech really works and then reverse
+
+332
+00:11:56,560 --> 00:11:57,839
+engineering it. I think it's going to be
+
+333
+00:11:57,839 --> 00:12:00,000
+a skill that's very in demand in the
+
+334
+00:12:00,000 --> 00:12:02,959
+next 5 years, 10 years, especially as AI
+
+335
+00:12:02,959 --> 00:12:05,200
+continues to take over so many different
+
+336
+00:12:05,200 --> 00:12:07,760
+platforms and become so integrated in
+
+337
+00:12:07,760 --> 00:12:10,720
+our daily lives. Okay, those are the top
+
+338
+00:12:10,720 --> 00:12:12,880
+10 skills that are going to be in demand
+
+339
+00:12:12,880 --> 00:12:15,440
+for the next 10 years. And there are so
+
+340
+00:12:15,440 --> 00:12:17,120
+many others we could list on this chart
+
+341
+00:12:17,120 --> 00:12:19,680
+too or this this video as well too. But
+
+342
+00:12:19,680 --> 00:12:21,120
+I picked those because I really wanted
+
+343
+00:12:21,120 --> 00:12:23,360
+to focus on very specific ones, ones
+
+344
+00:12:23,360 --> 00:12:25,279
+that you may have not heard of or might
+
+345
+00:12:25,279 --> 00:12:26,639
+not be as familiar with that you can
+
+346
+00:12:26,639 --> 00:12:28,720
+learn. Once you leave this video, take
+
+347
+00:12:28,720 --> 00:12:30,320
+one or two of these that kind of sparked
+
+348
+00:12:30,320 --> 00:12:32,399
+your interest. Start doing some research
+
+349
+00:12:32,399 --> 00:12:34,240
+on them. Maybe take one of the courses
+
+350
+00:12:34,240 --> 00:12:35,839
+that were popping up throughout this
+
+351
+00:12:35,839 --> 00:12:38,160
+video and you can learn more about it
+
+352
+00:12:38,160 --> 00:12:40,240
+that way. You don't need to necessarily
+
+353
+00:12:40,240 --> 00:12:42,880
+commit to switching into a different
+
+354
+00:12:42,880 --> 00:12:44,800
+field right away or industry right away,
+
+355
+00:12:44,800 --> 00:12:46,560
+but just stay curious and know what is
+
+356
+00:12:46,560 --> 00:12:48,000
+out there. All right, thank you for
+
+357
+00:12:48,000 --> 00:12:49,440
+watching this video. Make sure to hit
+
+358
+00:12:49,440 --> 00:12:51,120
+that subscribe button, leave in the
+
+359
+00:12:51,120 --> 00:12:52,639
+comments what other topics you want me
+
+360
+00:12:52,639 --> 00:12:57,079
+to cover, and I'll see you soon.
+
+361
+00:13:03,240 --> 00:13:06,299
+[Music]
