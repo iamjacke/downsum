@@ -1,0 +1,1411 @@
+1
+00:00:00,399 --> 00:00:02,440
+thanks to Matt X for sponsoring today's
+
+2
+00:00:02,440 --> 00:00:04,839
+video it's fairly common to say that
+
+3
+00:00:04,839 --> 00:00:07,759
+mathematics is unreasonably effective at
+
+4
+00:00:07,759 --> 00:00:10,759
+describing the natural world well I
+
+5
+00:00:10,759 --> 00:00:13,719
+posit that within mathematics linear
+
+6
+00:00:13,719 --> 00:00:17,119
+algebra is unreasonably effective at
+
+7
+00:00:17,119 --> 00:00:19,600
+studying the rest of mathematics and
+
+8
+00:00:19,600 --> 00:00:21,400
+that's well what we'd like to look at
+
+9
+00:00:21,400 --> 00:00:25,519
+today and that is how we can explore
+
+10
+00:00:25,519 --> 00:00:27,920
+some ideas that don't seem connected to
+
+11
+00:00:27,920 --> 00:00:31,560
+linear algebra via linear your algebra
+
+12
+00:00:31,560 --> 00:00:34,399
+so what's the big idea here well you
+
+13
+00:00:34,399 --> 00:00:36,480
+want to start with a mathematical
+
+14
+00:00:36,480 --> 00:00:38,600
+structure you know maybe that's going to
+
+15
+00:00:38,600 --> 00:00:40,800
+be a group or maybe that's going to be
+
+16
+00:00:40,800 --> 00:00:42,760
+some sort of algebraic structure or
+
+17
+00:00:42,760 --> 00:00:44,480
+maybe that's going to be the derivative
+
+18
+00:00:44,480 --> 00:00:46,800
+or something and then you want to
+
+19
+00:00:46,800 --> 00:00:49,199
+translate that mathematical structure
+
+20
+00:00:49,199 --> 00:00:52,600
+into the language of linear algebra and
+
+21
+00:00:52,600 --> 00:00:54,960
+once you're in this linear algebraic
+
+22
+00:00:54,960 --> 00:00:58,079
+setting you can study this setup with
+
+23
+00:00:58,079 --> 00:01:02,280
+the powerful tools of of linear algebra
+
+24
+00:01:02,280 --> 00:01:04,080
+and so there are many many powerful
+
+25
+00:01:04,080 --> 00:01:05,799
+tools of linear algebra we'll see some
+
+26
+00:01:05,799 --> 00:01:10,479
+of them and while studying inside of
+
+27
+00:01:10,479 --> 00:01:13,119
+this linear algebra framework you get
+
+28
+00:01:13,119 --> 00:01:16,280
+more deep understanding of the original
+
+29
+00:01:16,280 --> 00:01:17,600
+mathematical
+
+30
+00:01:17,600 --> 00:01:20,200
+structure okay so now that we have an
+
+31
+00:01:20,200 --> 00:01:22,119
+overview of what we want to do today
+
+32
+00:01:22,119 --> 00:01:24,280
+let's jump into our first example I'm
+
+33
+00:01:24,280 --> 00:01:25,759
+really excited to tell you about the
+
+34
+00:01:25,759 --> 00:01:28,119
+sponsor for today's video instead of
+
+35
+00:01:28,119 --> 00:01:31,400
+like normal when videos are sponsored by
+
+36
+00:01:31,400 --> 00:01:33,680
+companies that want to sell you things
+
+37
+00:01:33,680 --> 00:01:37,159
+this company wants to hire you for a job
+
+38
+00:01:37,159 --> 00:01:40,240
+so our video was sponsored by mattx Matt
+
+39
+00:01:40,240 --> 00:01:42,399
+X is a company developing chips for
+
+40
+00:01:42,399 --> 00:01:45,320
+large language models by investing all
+
+41
+00:01:45,320 --> 00:01:47,640
+of their silicon in this specialized
+
+42
+00:01:47,640 --> 00:01:49,960
+application their chip can perform much
+
+43
+00:01:49,960 --> 00:01:52,640
+better than gpus and they're hiring
+
+44
+00:01:52,640 --> 00:01:55,520
+software compiler machine learning and
+
+45
+00:01:55,520 --> 00:01:59,039
+silicon engineering roles and I think
+
+46
+00:01:59,039 --> 00:02:00,960
+probably there are are many many people
+
+47
+00:02:00,960 --> 00:02:03,000
+out there in the audience that would be
+
+48
+00:02:03,000 --> 00:02:05,880
+perfect for this type of position so
+
+49
+00:02:05,880 --> 00:02:09,039
+head over to mx.com jobs for more
+
+50
+00:02:09,039 --> 00:02:11,000
+information and to apply if you're
+
+51
+00:02:11,000 --> 00:02:13,520
+interested thanks once again to Matt X
+
+52
+00:02:13,520 --> 00:02:16,360
+for sponsoring today's video so for our
+
+53
+00:02:16,360 --> 00:02:18,640
+first setup let's consider a
+
+54
+00:02:18,640 --> 00:02:21,080
+four-dimensional real Vector space I'll
+
+55
+00:02:21,080 --> 00:02:24,560
+call it V and I'm going to span it by
+
+56
+00:02:24,560 --> 00:02:27,920
+the following four functions so let's
+
+57
+00:02:27,920 --> 00:02:30,280
+recall the space of smooth fun functions
+
+58
+00:02:30,280 --> 00:02:33,040
+makes a vector space and this is simply
+
+59
+00:02:33,040 --> 00:02:36,160
+a Subspace of that larger Vector space
+
+60
+00:02:36,160 --> 00:02:41,120
+so my four functions are x * sin x x *
+
+61
+00:02:41,120 --> 00:02:46,000
+cosine of x sin x and cosine of x but
+
+62
+00:02:46,000 --> 00:02:48,080
+since this is four-dimensional it has
+
+63
+00:02:48,080 --> 00:02:50,720
+four basis vectors that means it's
+
+64
+00:02:50,720 --> 00:02:53,519
+isomorphic to R4 where we think of that
+
+65
+00:02:53,519 --> 00:02:57,239
+that as just four entry column
+
+66
+00:02:57,239 --> 00:03:00,120
+vectors and that isomorphism can be
+
+67
+00:03:00,120 --> 00:03:02,760
+given by the following rule that this is
+
+68
+00:03:02,760 --> 00:03:06,480
+how we want to think about it so X sinx
+
+69
+00:03:06,480 --> 00:03:08,879
+is assigned to well sometimes that's
+
+70
+00:03:08,879 --> 00:03:13,360
+called the vector E1 so it's 1 0 0 0
+
+71
+00:03:13,360 --> 00:03:16,879
+then x cosine of x is the next standard
+
+72
+00:03:16,879 --> 00:03:21,239
+basis Vector 0 1 0 0 sinx will assign to
+
+73
+00:03:21,239 --> 00:03:24,959
+0 0 1 0 and finally cine X will assign
+
+74
+00:03:24,959 --> 00:03:27,360
+to 0000
+
+75
+00:03:27,360 --> 00:03:30,439
+01 and what we want to do here well
+
+76
+00:03:30,439 --> 00:03:32,400
+there are a number of things we could do
+
+77
+00:03:32,400 --> 00:03:35,000
+but let's just see what the derivative
+
+78
+00:03:35,000 --> 00:03:38,599
+does to our space V and if we can turn
+
+79
+00:03:38,599 --> 00:03:41,360
+that into a more familiar linear
+
+80
+00:03:41,360 --> 00:03:44,760
+algebraic setup which might involve a
+
+81
+00:03:44,760 --> 00:03:47,799
+matrix okay so let's maybe make a
+
+82
+00:03:47,799 --> 00:03:50,239
+diagram first let's say we've got this
+
+83
+00:03:50,239 --> 00:03:53,920
+map from V to V which is given by simply
+
+84
+00:03:53,920 --> 00:03:56,640
+taking the taking the derivative and
+
+85
+00:03:56,640 --> 00:03:59,959
+then we've got this assignment of V to
+
+86
+00:03:59,959 --> 00:04:02,920
+R4 going down each of the
+
+87
+00:04:02,920 --> 00:04:05,879
+sides and then over here we've got
+
+88
+00:04:05,879 --> 00:04:07,879
+something that I'll call Capital D which
+
+89
+00:04:07,879 --> 00:04:11,360
+we'll see will be a 4x4 Matrix and we
+
+90
+00:04:11,360 --> 00:04:14,000
+want to choose this capital D so that
+
+91
+00:04:14,000 --> 00:04:17,079
+this is a so-called commutative diagram
+
+92
+00:04:17,079 --> 00:04:20,359
+which means we can start over here in
+
+93
+00:04:20,359 --> 00:04:24,120
+capital V and take any path we want to
+
+94
+00:04:24,120 --> 00:04:27,479
+R4 down here and we'll get the same
+
+95
+00:04:27,479 --> 00:04:30,840
+result that means that in this setup
+
+96
+00:04:30,840 --> 00:04:32,960
+capital D will be a
+
+97
+00:04:32,960 --> 00:04:36,000
+representation of our
+
+98
+00:04:36,000 --> 00:04:38,479
+derivative okay but let's recall to get
+
+99
+00:04:38,479 --> 00:04:41,080
+a matrix representation of any linear
+
+100
+00:04:41,080 --> 00:04:43,400
+transformation you really only need to
+
+101
+00:04:43,400 --> 00:04:45,440
+know what it's doing to the basis
+
+102
+00:04:45,440 --> 00:04:49,280
+vectors so let's see that so we've got
+
+103
+00:04:49,280 --> 00:04:54,320
+the derivative with respect to X of x
+
+104
+00:04:54,320 --> 00:04:58,080
+sinx equals what well that's pretty easy
+
+105
+00:04:58,080 --> 00:05:01,840
+with the product rule we'll have x *
+
+106
+00:05:01,840 --> 00:05:04,960
+cine of X and then
+
+107
+00:05:04,960 --> 00:05:07,600
+plus sin of
+
+108
+00:05:07,600 --> 00:05:10,840
+X but then Translating that into what we
+
+109
+00:05:10,840 --> 00:05:13,479
+want this Matrix to do that means this
+
+110
+00:05:13,479 --> 00:05:18,120
+Matrix D should multiply into our Vector
+
+111
+00:05:18,120 --> 00:05:24,400
+1 0 0 0 and give us the vector 0 1 1
+
+112
+00:05:24,400 --> 00:05:28,360
+0 that's because that's the vector of X
+
+113
+00:05:28,360 --> 00:05:31,720
+sin x and then the Vector of X cos X+
+
+114
+00:05:31,720 --> 00:05:35,960
+sin of X okay good so this is giving us
+
+115
+00:05:35,960 --> 00:05:38,319
+one idea of what's going on here with
+
+116
+00:05:38,319 --> 00:05:40,919
+our Matrix representation now let's look
+
+117
+00:05:40,919 --> 00:05:43,880
+at another idea so if we take the
+
+118
+00:05:43,880 --> 00:05:47,080
+derivative with respect to X of x *
+
+119
+00:05:47,080 --> 00:05:50,639
+cosine of x again we can use the product
+
+120
+00:05:50,639 --> 00:05:57,440
+rule to give us - x * sin x + cosine of
+
+121
+00:05:57,440 --> 00:06:00,720
+x but if we turn this into Matrix Vector
+
+122
+00:06:00,720 --> 00:06:04,160
+setup that means D should multiply into
+
+123
+00:06:04,160 --> 00:06:07,880
+our Vector E2 the second standard basis
+
+124
+00:06:07,880 --> 00:06:14,639
+vector and give us - 1 0 0 1 okay nice
+
+125
+00:06:14,639 --> 00:06:16,680
+now let's see what happens to the
+
+126
+00:06:16,680 --> 00:06:20,240
+remaining two vectors so if we take the
+
+127
+00:06:20,240 --> 00:06:22,919
+derivative with respect to X of sinine
+
+128
+00:06:22,919 --> 00:06:26,800
+of X we simply get cosine of x but that
+
+129
+00:06:26,800 --> 00:06:30,520
+means D on the vector 00 1 0 should give
+
+130
+00:06:30,520 --> 00:06:34,160
+us 0 0 0 1 just given the assignment
+
+131
+00:06:34,160 --> 00:06:36,319
+that we're making throughout here uh you
+
+132
+00:06:36,319 --> 00:06:38,039
+know with the magenta
+
+133
+00:06:38,039 --> 00:06:39,960
+underlines and then finally the
+
+134
+00:06:39,960 --> 00:06:43,319
+derivative with respect to X of cos x is
+
+135
+00:06:43,319 --> 00:06:47,599
+negative s of X but that means D on 0 0
+
+136
+00:06:47,599 --> 00:06:51,479
+01 should be 0 0 1
+
+137
+00:06:51,479 --> 00:06:55,160
+0 okay great so there we've got
+
+138
+00:06:55,160 --> 00:06:58,840
+everything we need we have D acting on
+
+139
+00:06:58,840 --> 00:07:02,680
+all of of the standard basis vectors but
+
+140
+00:07:02,680 --> 00:07:06,639
+that gives us the shape of D so we can
+
+141
+00:07:06,639 --> 00:07:11,720
+just read this off so D will be 0 1 1 0
+
+142
+00:07:11,720 --> 00:07:13,680
+so I'm reading this column
+
+143
+00:07:13,680 --> 00:07:22,039
+wise and then 1 0 0 1 and then 0 0 0 1
+
+144
+00:07:22,039 --> 00:07:25,400
+and finally 0 0 -1
+
+145
+00:07:25,400 --> 00:07:29,479
+0 okay so there we have it now as an
+
+146
+00:07:29,479 --> 00:07:32,240
+application I'd like to take its inverse
+
+147
+00:07:32,240 --> 00:07:34,840
+and think about well what's the inverse
+
+148
+00:07:34,840 --> 00:07:36,240
+of the derivative well it's the
+
+149
+00:07:36,240 --> 00:07:38,759
+anti-derivative or the indefinite
+
+150
+00:07:38,759 --> 00:07:41,400
+integral and well I won't go through the
+
+151
+00:07:41,400 --> 00:07:44,159
+details here but D inverse can fairly
+
+152
+00:07:44,159 --> 00:07:46,840
+easily be calculated to
+
+153
+00:07:46,840 --> 00:07:52,960
+be 0 -1 1 0 that's our first column and
+
+154
+00:07:52,960 --> 00:07:57,879
+then 1 0 0 1 that's our second column
+
+155
+00:07:57,879 --> 00:08:04,639
+and then 0 0 0 -1 and then finally 0 0 1
+
+156
+00:08:04,639 --> 00:08:08,039
+0 great so that means if we wanted to do
+
+157
+00:08:08,039 --> 00:08:10,479
+something that would generally be kind
+
+158
+00:08:10,479 --> 00:08:13,159
+of tricky in fact involve integration by
+
+159
+00:08:13,159 --> 00:08:18,520
+parts like the integral of x sin of X DX
+
+160
+00:08:18,520 --> 00:08:21,840
+we can instead think of this happening
+
+161
+00:08:21,840 --> 00:08:25,360
+within the Matrix Vector world so this
+
+162
+00:08:25,360 --> 00:08:30,440
+should be D inverse of 1 0 0
+
+163
+00:08:30,440 --> 00:08:32,880
+where D invers is well the Matrix that I
+
+164
+00:08:32,880 --> 00:08:35,640
+have up there so you can do the matrix
+
+165
+00:08:35,640 --> 00:08:38,519
+multiplication and you'll see that this
+
+166
+00:08:38,519 --> 00:08:44,120
+is equal to 0 -1 1 0 but then putting
+
+167
+00:08:44,120 --> 00:08:47,480
+that back into terms of our sin x cosine
+
+168
+00:08:47,480 --> 00:08:50,440
+x x sin x and so on and so forth we'll
+
+169
+00:08:50,440 --> 00:08:55,360
+see that we get min - x cos x plus sin
+
+170
+00:08:55,360 --> 00:08:56,160
+of
+
+171
+00:08:56,160 --> 00:08:58,720
+X which of course we're missing the plus
+
+172
+00:08:58,720 --> 00:09:00,959
+a con constant but that's because that's
+
+173
+00:09:00,959 --> 00:09:04,800
+not encoded into this linear algebra
+
+174
+00:09:04,800 --> 00:09:08,000
+setup here but that is in fact the
+
+175
+00:09:08,000 --> 00:09:09,760
+anti-derivative that you would get by
+
+176
+00:09:09,760 --> 00:09:13,440
+doing the integration by parts here okay
+
+177
+00:09:13,440 --> 00:09:15,399
+so let's look at another example so for
+
+178
+00:09:15,399 --> 00:09:18,320
+our next example I'll do an example of
+
+179
+00:09:18,320 --> 00:09:21,920
+how a group may be represented in linear
+
+180
+00:09:21,920 --> 00:09:24,880
+algebra via a matrix and the group that
+
+181
+00:09:24,880 --> 00:09:28,440
+we'll work with here is ZN which is the
+
+182
+00:09:28,440 --> 00:09:31,600
+set of a equivalence classes modulo n
+
+183
+00:09:31,600 --> 00:09:33,200
+but we can really think about it just as
+
+184
+00:09:33,200 --> 00:09:35,880
+the numbers 0 1 2 all the way up to n
+
+185
+00:09:35,880 --> 00:09:39,200
+minus one where addition is done modulo
+
+186
+00:09:39,200 --> 00:09:42,640
+n which means we take the normal sum of
+
+187
+00:09:42,640 --> 00:09:45,160
+two numbers but then divide by n and
+
+188
+00:09:45,160 --> 00:09:47,320
+keep the remainder in other words we
+
+189
+00:09:47,320 --> 00:09:50,760
+reduce mod n so for example so that
+
+190
+00:09:50,760 --> 00:09:54,200
+we're all on the same page inside of Z8
+
+191
+00:09:54,200 --> 00:09:57,560
+we have 3 + 7 you might think that
+
+192
+00:09:57,560 --> 00:09:59,760
+that's equal to 10
+
+193
+00:09:59,760 --> 00:10:02,480
+but if we divide by eight and keep the
+
+194
+00:10:02,480 --> 00:10:05,079
+remainder we get the number two that's
+
+195
+00:10:05,079 --> 00:10:06,640
+because the quotient would be one and
+
+196
+00:10:06,640 --> 00:10:08,079
+then the remainder would
+
+197
+00:10:08,079 --> 00:10:13,519
+be2 and then similarly 6 + 5 that looks
+
+198
+00:10:13,519 --> 00:10:18,120
+like 11 but mod 8 is three and then
+
+199
+00:10:18,120 --> 00:10:21,160
+finally if we look at something like 4 +
+
+200
+00:10:21,160 --> 00:10:23,480
+4 well that's going to be 8 but that's
+
+201
+00:10:23,480 --> 00:10:27,600
+equal 0 mod 8 because it's a multiple of
+
+202
+00:10:27,600 --> 00:10:31,000
+8 but now what we'd like to do is
+
+203
+00:10:31,000 --> 00:10:34,600
+somehow take elements of ZN and write
+
+204
+00:10:34,600 --> 00:10:36,519
+them as matrices and here's how we can
+
+205
+00:10:36,519 --> 00:10:39,519
+do it so we can in fact write these as
+
+206
+00:10:39,519 --> 00:10:42,880
+2x two matrices with real
+
+207
+00:10:42,880 --> 00:10:46,800
+entries and the assignment goes like
+
+208
+00:10:46,800 --> 00:10:50,079
+this so we'll take the number M and
+
+209
+00:10:50,079 --> 00:10:53,360
+we'll assign it to the following 2x two
+
+210
+00:10:53,360 --> 00:11:00,079
+Matrix so it'll be cine of 2 piun m/ n n
+
+211
+00:11:00,079 --> 00:11:05,040
+and then minus s of 2 piun m / n and
+
+212
+00:11:05,040 --> 00:11:09,120
+then down here we'll have sin of 2 pi m
+
+213
+00:11:09,120 --> 00:11:13,279
+/ n and then here we'll have cine of 2
+
+214
+00:11:13,279 --> 00:11:15,120
+pi m /
+
+215
+00:11:15,120 --> 00:11:20,240
+n and let's maybe see why this works and
+
+216
+00:11:20,240 --> 00:11:22,639
+it all comes down to the fact that this
+
+217
+00:11:22,639 --> 00:11:25,839
+really looks like a rotation Matrix and
+
+218
+00:11:25,839 --> 00:11:28,079
+in fact we've got this more general
+
+219
+00:11:28,079 --> 00:11:31,560
+formula that if we have a cosine Alpha a
+
+220
+00:11:31,560 --> 00:11:35,600
+minus sin Alpha a sin Alpha and a cosine
+
+221
+00:11:35,600 --> 00:11:39,920
+Alpha Matrix and then a similar cosine
+
+222
+00:11:39,920 --> 00:11:44,760
+beta minus sin beta and then sin beta
+
+223
+00:11:44,760 --> 00:11:48,680
+and cosine beta Matrix if we multiply
+
+224
+00:11:48,680 --> 00:11:49,959
+these two
+
+225
+00:11:49,959 --> 00:11:53,320
+matrices well I won't write it out long
+
+226
+00:11:53,320 --> 00:11:55,519
+ways but what you'll see is that the
+
+227
+00:11:55,519 --> 00:11:59,519
+entries look suspiciously like the sum
+
+228
+00:11:59,519 --> 00:12:02,720
+angle formulas for S and cosine and that
+
+229
+00:12:02,720 --> 00:12:05,200
+gives us the following Matrix cosine of
+
+230
+00:12:05,200 --> 00:12:10,160
+alpha plus beta minus s of alpha + beta
+
+231
+00:12:10,160 --> 00:12:13,000
+and then here we have S of alpha plus
+
+232
+00:12:13,000 --> 00:12:17,839
+beta and cine of alpha plus beta so in
+
+233
+00:12:17,839 --> 00:12:19,880
+fact we've turned
+
+234
+00:12:19,880 --> 00:12:23,160
+addition into matrix
+
+235
+00:12:23,160 --> 00:12:27,639
+multiplication so let's see if we have L
+
+236
+00:12:27,639 --> 00:12:31,560
++ m happening inside of
+
+237
+00:12:31,560 --> 00:12:35,959
+ZN well that should look like well this
+
+238
+00:12:35,959 --> 00:12:39,120
+matrix multiplication with inside of m2x
+
+239
+00:12:39,120 --> 00:12:41,199
+2R so let's check that it
+
+240
+00:12:41,199 --> 00:12:43,519
+works so I'm just going to copy these
+
+241
+00:12:43,519 --> 00:12:46,240
+things down okay so there's copying Down
+
+242
+00:12:46,240 --> 00:12:48,079
+The Matrix Associated to L and the
+
+243
+00:12:48,079 --> 00:12:51,360
+Matrix Associated to M but then by this
+
+244
+00:12:51,360 --> 00:12:54,480
+sum rule that we had for the cosine and
+
+245
+00:12:54,480 --> 00:12:56,920
+S function that's going to give us in
+
+246
+00:12:56,920 --> 00:13:01,600
+this top entry the co s of 2 piun and
+
+247
+00:13:01,600 --> 00:13:06,160
+then L + m / n and then here we'll have
+
+248
+00:13:06,160 --> 00:13:11,959
+minus s of 2 pi and then L + m over n
+
+249
+00:13:11,959 --> 00:13:14,040
+and then I'll just put stars down here
+
+250
+00:13:14,040 --> 00:13:18,240
+for similar entries in the lower bit but
+
+251
+00:13:18,240 --> 00:13:21,000
+let's notice that s and cosine are both
+
+252
+00:13:21,000 --> 00:13:25,720
+2 pi periodic so that 2 pi periodicity
+
+253
+00:13:25,720 --> 00:13:29,320
+here means that this addition is really
+
+254
+00:13:29,320 --> 00:13:33,560
+working modulo n because we could divide
+
+255
+00:13:33,560 --> 00:13:37,040
+by n and we'll simply get a multiple of
+
+256
+00:13:37,040 --> 00:13:41,120
+2 pi out of this right here but you know
+
+257
+00:13:41,120 --> 00:13:43,839
+like I said that's exactly the same as
+
+258
+00:13:43,839 --> 00:13:47,399
+doing addition modulo in within this
+
+259
+00:13:47,399 --> 00:13:50,079
+cosine function and so that's allowed us
+
+260
+00:13:50,079 --> 00:13:54,199
+to represent this addition modulo in as
+
+261
+00:13:54,199 --> 00:13:57,399
+matrix multiplication in this you know
+
+262
+00:13:57,399 --> 00:14:00,680
+set of matrices with entries in the real
+
+263
+00:14:00,680 --> 00:14:03,800
+numbers so just as a broader take this
+
+264
+00:14:03,800 --> 00:14:06,000
+is an example of a group
+
+265
+00:14:06,000 --> 00:14:08,800
+representation and the representation of
+
+266
+00:14:08,800 --> 00:14:12,120
+groups is like a really important way to
+
+267
+00:14:12,120 --> 00:14:15,360
+study you know groups in general okay so
+
+268
+00:14:15,360 --> 00:14:17,920
+let's end with one more kind of hint
+
+269
+00:14:17,920 --> 00:14:20,240
+towards an application here's another
+
+270
+00:14:20,240 --> 00:14:23,759
+brief glimpse into how linear algebra is
+
+271
+00:14:23,759 --> 00:14:26,199
+used in kind of the modern world of data
+
+272
+00:14:26,199 --> 00:14:30,160
+science and machine learning so broadly
+
+273
+00:14:30,160 --> 00:14:32,480
+we want to think about ways to encode
+
+274
+00:14:32,480 --> 00:14:35,040
+data into matrices and then once that
+
+275
+00:14:35,040 --> 00:14:36,959
+data is encoded into
+
+276
+00:14:36,959 --> 00:14:39,440
+matrices well you might do a number of
+
+277
+00:14:39,440 --> 00:14:41,079
+things with it perhaps you would do a
+
+278
+00:14:41,079 --> 00:14:43,360
+so-called singular value
+
+279
+00:14:43,360 --> 00:14:45,839
+decomposition or maybe you do some sort
+
+280
+00:14:45,839 --> 00:14:49,880
+of other Matrix factorization Rule and
+
+281
+00:14:49,880 --> 00:14:52,720
+which one you choose will depend on
+
+282
+00:14:52,720 --> 00:14:55,399
+exactly what parts of the data you'd
+
+283
+00:14:55,399 --> 00:14:58,480
+like to highlight so this is like really
+
+284
+00:14:58,480 --> 00:15:01,160
+kind kind of a big subject at the moment
+
+285
+00:15:01,160 --> 00:15:03,680
+so I'm not going to really go into it
+
+286
+00:15:03,680 --> 00:15:05,440
+that deeply it would take many many
+
+287
+00:15:05,440 --> 00:15:08,320
+hours but just really briefly you could
+
+288
+00:15:08,320 --> 00:15:10,800
+like take a picture like this wonderful
+
+289
+00:15:10,800 --> 00:15:13,360
+picture that I've drawn and you could
+
+290
+00:15:13,360 --> 00:15:18,519
+encode each pixel of this picture into a
+
+291
+00:15:18,519 --> 00:15:21,800
+matrix via its color so in other words
+
+292
+00:15:21,800 --> 00:15:24,000
+we've got this Matrix over here and the
+
+293
+00:15:24,000 --> 00:15:26,480
+size of the Matrix is well it depends on
+
+294
+00:15:26,480 --> 00:15:28,839
+the number of pixels kind of in the
+
+295
+00:15:28,839 --> 00:15:31,040
+horizontal and vertical direction of
+
+296
+00:15:31,040 --> 00:15:34,120
+this picture and you go to a certain
+
+297
+00:15:34,120 --> 00:15:36,120
+entry of this Matrix and there's going
+
+298
+00:15:36,120 --> 00:15:38,399
+to be a number in there and that number
+
+299
+00:15:38,399 --> 00:15:41,319
+is going to depend on the color of the
+
+300
+00:15:41,319 --> 00:15:44,319
+pixel like I said and so that'll encode
+
+301
+00:15:44,319 --> 00:15:48,040
+this picture into you know an array or a
+
+302
+00:15:48,040 --> 00:15:49,440
+matrix if you want to think about it
+
+303
+00:15:49,440 --> 00:15:51,199
+using linear algebra
+
+304
+00:15:51,199 --> 00:15:53,240
+terminology another thing you could look
+
+305
+00:15:53,240 --> 00:15:57,720
+at is a network or a graph and so in a
+
+306
+00:15:57,720 --> 00:15:59,639
+graph you've got so called vertices or
+
+307
+00:15:59,639 --> 00:16:02,240
+nodes and you have edges which are
+
+308
+00:16:02,240 --> 00:16:04,800
+connections between the vertices or
+
+309
+00:16:04,800 --> 00:16:08,639
+nodes and so graph Theory or maybe the
+
+310
+00:16:08,639 --> 00:16:11,160
+study of these networks are kind of one
+
+311
+00:16:11,160 --> 00:16:14,560
+and the same and they have a lot of like
+
+312
+00:16:14,560 --> 00:16:16,959
+really interesting applications into how
+
+313
+00:16:16,959 --> 00:16:19,800
+the web works at the moment so here's a
+
+314
+00:16:19,800 --> 00:16:22,759
+really simple example so we've got a
+
+315
+00:16:22,759 --> 00:16:27,600
+graph with five vertices so 1 2 3 4 five
+
+316
+00:16:27,600 --> 00:16:30,800
+is how I've labeled them and we could
+
+317
+00:16:30,800 --> 00:16:33,160
+encode this graph into something called
+
+318
+00:16:33,160 --> 00:16:37,000
+an adjacency Matrix and in an adjacency
+
+319
+00:16:37,000 --> 00:16:40,319
+Matrix you get zeros if nodes are not
+
+320
+00:16:40,319 --> 00:16:43,160
+connected or you get ones if nodes are
+
+321
+00:16:43,160 --> 00:16:45,959
+connected so let's notice that one has
+
+322
+00:16:45,959 --> 00:16:48,880
+an edge from itself to itself and an
+
+323
+00:16:48,880 --> 00:16:50,680
+edge to five so that means one is
+
+324
+00:16:50,680 --> 00:16:53,720
+connected to itself and to five so that
+
+325
+00:16:53,720 --> 00:16:55,920
+means in this First Column which is the
+
+326
+00:16:55,920 --> 00:17:00,199
+column representing this first node one
+
+327
+00:17:00,199 --> 00:17:02,199
+you've got a one in the first entry and
+
+328
+00:17:02,199 --> 00:17:04,000
+one in the fifth entry but Zer
+
+329
+00:17:04,000 --> 00:17:06,520
+everywhere else's so that represents the
+
+330
+00:17:06,520 --> 00:17:09,640
+connection to itself and to five and
+
+331
+00:17:09,640 --> 00:17:12,000
+then for all of the other nodes you have
+
+332
+00:17:12,000 --> 00:17:15,360
+similar ways of building those columns
+
+333
+00:17:15,360 --> 00:17:18,240
+so for example the fourth node is
+
+334
+00:17:18,240 --> 00:17:20,880
+connected to the second the third and
+
+335
+00:17:20,880 --> 00:17:23,039
+itself so if you go over here to this
+
+336
+00:17:23,039 --> 00:17:25,319
+fourth column you see that you have
+
+337
+00:17:25,319 --> 00:17:27,199
+zeros in the first and the fifth entry
+
+338
+00:17:27,199 --> 00:17:29,000
+but one everywhere else
+
+339
+00:17:29,000 --> 00:17:31,520
+okay so there you have it three examples
+
+340
+00:17:31,520 --> 00:17:34,360
+of how linear algebra is super useful in
+
+341
+00:17:34,360 --> 00:17:37,200
+studying ideas from mathematics and in
+
+342
+00:17:37,200 --> 00:17:39,480
+fact these areas of mathematics that
+
+343
+00:17:39,480 --> 00:17:42,080
+we've looked at you know differential
+
+344
+00:17:42,080 --> 00:17:44,600
+calculus and then group Theory and then
+
+345
+00:17:44,600 --> 00:17:47,160
+you know maybe data science seem to be
+
+346
+00:17:47,160 --> 00:17:49,080
+pretty disconnected in their own right
+
+347
+00:17:49,080 --> 00:17:51,200
+so I think it's nice that linear algebra
+
+348
+00:17:51,200 --> 00:17:54,039
+forms kind of a certain universal
+
+349
+00:17:54,039 --> 00:17:56,760
+language for studying all of them so
+
+350
+00:17:56,760 --> 00:17:58,799
+maybe Post in the comments your favorite
+
+351
+00:17:58,799 --> 00:18:00,840
+application of linear algebra and thanks
+
+352
+00:18:00,840 --> 00:18:02,559
+for sticking around that's a good place
+
+353
+00:18:02,559 --> 00:18:05,159
+to stop
