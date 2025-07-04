@@ -1,0 +1,2843 @@
+1
+00:00:00,080 --> 00:00:01,920
+Okay, so it's been a long time since
+
+2
+00:00:01,920 --> 00:00:04,160
+I've uploaded and I feel like there's
+
+3
+00:00:04,160 --> 00:00:05,600
+been a lot of stuff in my life that's
+
+4
+00:00:05,600 --> 00:00:07,919
+changed recently and most notably it's
+
+5
+00:00:07,919 --> 00:00:09,440
+the fact that I decided to leave my
+
+6
+00:00:09,440 --> 00:00:11,679
+software engineering job at Google and I
+
+7
+00:00:11,679 --> 00:00:15,040
+want to talk about that today. So, just
+
+8
+00:00:15,040 --> 00:00:16,480
+to be clear, I feel like this is
+
+9
+00:00:16,480 --> 00:00:17,920
+probably going to be a pretty rambly
+
+10
+00:00:17,920 --> 00:00:20,560
+video. Uh, just sort of like all the
+
+11
+00:00:20,560 --> 00:00:21,760
+things that are floating around in my
+
+12
+00:00:21,760 --> 00:00:24,720
+brain. And so if you're wondering why I
+
+13
+00:00:24,720 --> 00:00:26,720
+left in like 10 seconds, I'm probably
+
+14
+00:00:26,720 --> 00:00:27,920
+just going to put it on the screen and
+
+15
+00:00:27,920 --> 00:00:29,119
+you could pause and look at those
+
+16
+00:00:29,119 --> 00:00:32,880
+reasons. But for those of you who don't
+
+17
+00:00:32,880 --> 00:00:34,960
+know, for the last four or so years, I
+
+18
+00:00:34,960 --> 00:00:36,559
+worked as a software engineer working at
+
+19
+00:00:36,559 --> 00:00:40,559
+Google. And throughout my entire time in
+
+20
+00:00:40,559 --> 00:00:42,800
+tech, which has basically been about
+
+21
+00:00:42,800 --> 00:00:45,600
+eight years working full-time now, I had
+
+22
+00:00:45,600 --> 00:00:48,160
+always wanted to work at a company like
+
+23
+00:00:48,160 --> 00:00:50,719
+Google and pretty specifically Google.
+
+24
+00:00:50,719 --> 00:00:53,199
+And I feel very I guess like happy and
+
+25
+00:00:53,199 --> 00:00:55,920
+thankful that I was able to achieve that
+
+26
+00:00:55,920 --> 00:00:57,920
+dream of mine. But at the same time,
+
+27
+00:00:57,920 --> 00:00:59,840
+it's weird that it's really not all that
+
+28
+00:00:59,840 --> 00:01:03,680
+it's chalk up chocked up to be. And I
+
+29
+00:01:03,680 --> 00:01:04,720
+don't know, I kind of just wanted to
+
+30
+00:01:04,720 --> 00:01:06,240
+talk about the reasons why I decided to
+
+31
+00:01:06,240 --> 00:01:09,200
+leave that job because especially from
+
+32
+00:01:09,200 --> 00:01:11,840
+the outside, literally nothing was
+
+33
+00:01:11,840 --> 00:01:15,280
+wrong, but I still really didn't want to
+
+34
+00:01:15,280 --> 00:01:17,680
+keep doing what I was doing. And I kind
+
+35
+00:01:17,680 --> 00:01:19,360
+of wanted to talk about like the four or
+
+36
+00:01:19,360 --> 00:01:22,479
+five reasons why I decided to leave and
+
+37
+00:01:22,479 --> 00:01:23,840
+maybe even a little bit about what I'm
+
+38
+00:01:23,840 --> 00:01:26,000
+doing now, but really mostly just why I
+
+39
+00:01:26,000 --> 00:01:28,000
+decided to leave uh my engineering job
+
+40
+00:01:28,000 --> 00:01:32,479
+there. So the first reason is just kind
+
+41
+00:01:32,479 --> 00:01:33,920
+of very simple, but that was really
+
+42
+00:01:33,920 --> 00:01:37,040
+always my plan. I actually have have a
+
+43
+00:01:37,040 --> 00:01:39,119
+video on my channel talking about when I
+
+44
+00:01:39,119 --> 00:01:43,200
+first got my offer from Google and how I
+
+45
+00:01:43,200 --> 00:01:45,759
+talked about and I should say in that
+
+46
+00:01:45,759 --> 00:01:48,079
+video I talked about why I decided to go
+
+47
+00:01:48,079 --> 00:01:49,600
+to Google and again that was sort of
+
+48
+00:01:49,600 --> 00:01:52,000
+because it was always my goal but also I
+
+49
+00:01:52,000 --> 00:01:54,560
+felt that I knew I wanted to work for
+
+50
+00:01:54,560 --> 00:01:57,119
+myself and that had been a dream of mine
+
+51
+00:01:57,119 --> 00:01:59,040
+and sort of like the end goal truly the
+
+52
+00:01:59,040 --> 00:02:01,840
+end goal like the endgame of my tech
+
+53
+00:02:01,840 --> 00:02:04,799
+career I wanted to work for myself And
+
+54
+00:02:04,799 --> 00:02:06,640
+even when I got my offer, I talked about
+
+55
+00:02:06,640 --> 00:02:08,399
+that because I had multiple offers four
+
+56
+00:02:08,399 --> 00:02:10,399
+years ago. And I talked about one of the
+
+57
+00:02:10,399 --> 00:02:11,760
+reasons why I wanted to go to Google
+
+58
+00:02:11,760 --> 00:02:14,319
+specifically was because since that was
+
+59
+00:02:14,319 --> 00:02:16,480
+my goal, I weirdly felt like if I didn't
+
+60
+00:02:16,480 --> 00:02:19,280
+take the offer then, I would probably go
+
+61
+00:02:19,280 --> 00:02:21,280
+to a different company and then want to
+
+62
+00:02:21,280 --> 00:02:23,360
+go to Google first before I then ended
+
+63
+00:02:23,360 --> 00:02:25,200
+up working for myself. So I sort of saw
+
+64
+00:02:25,200 --> 00:02:26,800
+it as a way to like short circuit and to
+
+65
+00:02:26,800 --> 00:02:28,879
+take the direct path or the fastest
+
+66
+00:02:28,879 --> 00:02:30,400
+possible path to getting to work for
+
+67
+00:02:30,400 --> 00:02:32,080
+myself. And so I just want to call that
+
+68
+00:02:32,080 --> 00:02:33,599
+out. Initially, that was always my goal.
+
+69
+00:02:33,599 --> 00:02:35,920
+I always planned to work there. I always
+
+70
+00:02:35,920 --> 00:02:37,760
+wanted to or sorry, I should say I
+
+71
+00:02:37,760 --> 00:02:39,680
+always wanted to work for myself. That
+
+72
+00:02:39,680 --> 00:02:41,200
+was always my end goal. So even though I
+
+73
+00:02:41,200 --> 00:02:42,480
+knew I was going to go to Google, I knew
+
+74
+00:02:42,480 --> 00:02:43,840
+it was only a matter of time until I was
+
+75
+00:02:43,840 --> 00:02:45,680
+going to quit because really the end
+
+76
+00:02:45,680 --> 00:02:47,360
+state was I wanted to be my own boss,
+
+77
+00:02:47,360 --> 00:02:49,040
+decide what I wanted to do every day,
+
+78
+00:02:49,040 --> 00:02:50,640
+decide what I wanted to work on, who I
+
+79
+00:02:50,640 --> 00:02:51,760
+wanted to work with, and where I wanted
+
+80
+00:02:51,760 --> 00:02:54,080
+to work. So that's sort of the first
+
+81
+00:02:54,080 --> 00:02:55,760
+reason. It was always my plan. I always
+
+82
+00:02:55,760 --> 00:02:58,560
+knew I was going to do that thing.
+
+83
+00:02:58,560 --> 00:03:01,519
+The second reason is, I think, a pretty
+
+84
+00:03:01,519 --> 00:03:04,879
+common thing that that happens in tech
+
+85
+00:03:04,879 --> 00:03:07,200
+with people, which is that a job really
+
+86
+00:03:07,200 --> 00:03:09,280
+is just a job. You know, my dad used to
+
+87
+00:03:09,280 --> 00:03:10,959
+say that work is a four-letter word, and
+
+88
+00:03:10,959 --> 00:03:13,280
+that's really kind of what it came down
+
+89
+00:03:13,280 --> 00:03:15,519
+to. Uh, I didn't really feel a lot of
+
+90
+00:03:15,519 --> 00:03:17,519
+passion for the things that I was doing.
+
+91
+00:03:17,519 --> 00:03:21,120
+And that is true at Google and basically
+
+92
+00:03:21,120 --> 00:03:23,599
+every other company that I've worked at
+
+93
+00:03:23,599 --> 00:03:25,200
+in the past. And I don't think this is
+
+94
+00:03:25,200 --> 00:03:26,640
+unique to me. I think this is a thing
+
+95
+00:03:26,640 --> 00:03:29,120
+that a lot of people experience in tech
+
+96
+00:03:29,120 --> 00:03:31,519
+or at least you know some percentage of
+
+97
+00:03:31,519 --> 00:03:33,920
+people. Um I've known people who can
+
+98
+00:03:33,920 --> 00:03:35,680
+kind of just get really interested and
+
+99
+00:03:35,680 --> 00:03:37,280
+passionate about working with a specific
+
+100
+00:03:37,280 --> 00:03:39,280
+technology or within a certain product
+
+101
+00:03:39,280 --> 00:03:42,400
+area. That really has never been my case
+
+102
+00:03:42,400 --> 00:03:46,080
+from my first job to my last job that I
+
+103
+00:03:46,080 --> 00:03:49,440
+just quit. I have always felt like I
+
+104
+00:03:49,440 --> 00:03:52,640
+have lacked passion for the thing that I
+
+105
+00:03:52,640 --> 00:03:55,440
+was doing. And I remember early in my
+
+106
+00:03:55,440 --> 00:03:57,840
+career, I really felt like this is
+
+107
+00:03:57,840 --> 00:03:59,280
+probably because I'm not working at a
+
+108
+00:03:59,280 --> 00:04:00,799
+certain company or this is because I'm
+
+109
+00:04:00,799 --> 00:04:02,480
+not making a certain amount of money or
+
+110
+00:04:02,480 --> 00:04:04,480
+it's because I'm not where I want to be
+
+111
+00:04:04,480 --> 00:04:07,439
+yet. Um, but throughout the last eight
+
+112
+00:04:07,439 --> 00:04:09,760
+years, I've kind of realized that I
+
+113
+00:04:09,760 --> 00:04:11,519
+think this is just sort of par for the
+
+114
+00:04:11,519 --> 00:04:13,200
+course. Regardless of where I work and
+
+115
+00:04:13,200 --> 00:04:15,040
+what I work on and how how much I get
+
+116
+00:04:15,040 --> 00:04:18,000
+paid, it all sort of just feels the
+
+117
+00:04:18,000 --> 00:04:21,280
+same. I don't feel a strong passion for
+
+118
+00:04:21,280 --> 00:04:23,120
+the things that I work on unless it's
+
+119
+00:04:23,120 --> 00:04:26,000
+something that I own. And that is
+
+120
+00:04:26,000 --> 00:04:28,960
+something that I I kind of knew earlier
+
+121
+00:04:28,960 --> 00:04:31,040
+in my career, but I really brushed it
+
+122
+00:04:31,040 --> 00:04:33,440
+off because I just told myself, "Yeah,
+
+123
+00:04:33,440 --> 00:04:34,880
+it's probably because I'm not working at
+
+124
+00:04:34,880 --> 00:04:36,240
+the company I want to work at yet or
+
+125
+00:04:36,240 --> 00:04:37,919
+because I don't know enough yet or it's
+
+126
+00:04:37,919 --> 00:04:40,720
+too early to know." And I think that's a
+
+127
+00:04:40,720 --> 00:04:45,040
+hard balance to draw and to understand
+
+128
+00:04:45,040 --> 00:04:48,160
+because I couldn't discern, you know, if
+
+129
+00:04:48,160 --> 00:04:50,560
+I had two jobs, does that then make it
+
+130
+00:04:50,560 --> 00:04:52,560
+true? Or if I had three jobs, is it then
+
+131
+00:04:52,560 --> 00:04:55,280
+true or am I just sort of
+
+132
+00:04:55,280 --> 00:04:57,360
+being shortsighted and maybe I will find
+
+133
+00:04:57,360 --> 00:04:59,440
+something that I really like? But now I
+
+134
+00:04:59,440 --> 00:05:00,960
+feel pretty confident that that's not
+
+135
+00:05:00,960 --> 00:05:03,040
+just the case. I think in some ways
+
+136
+00:05:03,040 --> 00:05:06,160
+working for someone else or a company or
+
+137
+00:05:06,160 --> 00:05:08,639
+a thing that truly isn't mine or that
+
+138
+00:05:08,639 --> 00:05:11,919
+I'm deciding to work on just feels like
+
+139
+00:05:11,919 --> 00:05:14,080
+there's a capacity there's a cap for how
+
+140
+00:05:14,080 --> 00:05:15,520
+much I can care and maybe that's really
+
+141
+00:05:15,520 --> 00:05:17,199
+obvious like some people in the comments
+
+142
+00:05:17,199 --> 00:05:19,520
+might say like of course Kevin you know
+
+143
+00:05:19,520 --> 00:05:21,520
+a job is a job and not everyone's going
+
+144
+00:05:21,520 --> 00:05:23,520
+to feel passionate about it but I don't
+
+145
+00:05:23,520 --> 00:05:25,440
+know that really bugged me and so the
+
+146
+00:05:25,440 --> 00:05:27,440
+longer that I stayed at Google the more
+
+147
+00:05:27,440 --> 00:05:30,479
+I just felt like you know the things I
+
+148
+00:05:30,479 --> 00:05:33,759
+had to do were pretty simple. I wasn't
+
+149
+00:05:33,759 --> 00:05:35,600
+feeling that interested or challenged in
+
+150
+00:05:35,600 --> 00:05:37,919
+what I was doing and I just didn't
+
+151
+00:05:37,919 --> 00:05:40,320
+really care to
+
+152
+00:05:40,320 --> 00:05:43,360
+like put in my full potential or effort.
+
+153
+00:05:43,360 --> 00:05:44,800
+And I think that's really kind of
+
+154
+00:05:44,800 --> 00:05:48,160
+annoying. like I I like working really
+
+155
+00:05:48,160 --> 00:05:49,680
+hard and I like doing things that are
+
+156
+00:05:49,680 --> 00:05:52,800
+interesting to me and it just felt
+
+157
+00:05:52,800 --> 00:05:55,680
+really strange not having to work hard
+
+158
+00:05:55,680 --> 00:05:59,280
+and like living within this weird like
+
+159
+00:05:59,280 --> 00:06:01,280
+arbitrary cap of what I feel like is my
+
+160
+00:06:01,280 --> 00:06:03,520
+potential but also my interest, right?
+
+161
+00:06:03,520 --> 00:06:05,600
+So like if I took
+
+162
+00:06:05,600 --> 00:06:08,000
+whatever the talents that I have and
+
+163
+00:06:08,000 --> 00:06:09,840
+stuff and I applied myself fully to
+
+164
+00:06:09,840 --> 00:06:11,919
+something that I really cared about, I
+
+165
+00:06:11,919 --> 00:06:13,199
+think it'd be totally different what I
+
+166
+00:06:13,199 --> 00:06:14,400
+could accomplish and what I could do and
+
+167
+00:06:14,400 --> 00:06:16,880
+how I could feel every day as opposed
+
+168
+00:06:16,880 --> 00:06:19,280
+to, you know, being in a nineto-ive job,
+
+169
+00:06:19,280 --> 00:06:20,880
+working for some company, doing things
+
+170
+00:06:20,880 --> 00:06:22,720
+that I just honestly don't feel that
+
+171
+00:06:22,720 --> 00:06:24,720
+interested in. So that's something I
+
+172
+00:06:24,720 --> 00:06:26,960
+thought about a ton and that was one of
+
+173
+00:06:26,960 --> 00:06:28,240
+the reasons why I also wanted to leave.
+
+174
+00:06:28,240 --> 00:06:29,680
+I just didn't really feel any kind of
+
+175
+00:06:29,680 --> 00:06:31,840
+passion in the job. And something I
+
+176
+00:06:31,840 --> 00:06:33,520
+would tell people is that you should be
+
+177
+00:06:33,520 --> 00:06:36,000
+really careful about
+
+178
+00:06:36,000 --> 00:06:38,560
+um you know deciding to be happy when
+
+179
+00:06:38,560 --> 00:06:39,919
+you know and that's sort of what I felt
+
+180
+00:06:39,919 --> 00:06:42,080
+like I did earlier in my career. I kept
+
+181
+00:06:42,080 --> 00:06:44,240
+telling myself when I work at a certain
+
+182
+00:06:44,240 --> 00:06:46,479
+company or when I make a certain amount
+
+183
+00:06:46,479 --> 00:06:48,160
+then I'll be happy or then I'll enjoy
+
+184
+00:06:48,160 --> 00:06:49,840
+the work or then I'll be passionate or
+
+185
+00:06:49,840 --> 00:06:51,840
+then I'll have more opportunity or
+
+186
+00:06:51,840 --> 00:06:53,360
+whatever the things were. And I think
+
+187
+00:06:53,360 --> 00:06:54,960
+that's really not a good way to live
+
+188
+00:06:54,960 --> 00:06:57,759
+because one, I think you could decide to
+
+189
+00:06:57,759 --> 00:07:00,080
+be happy now. And I think in a lot of
+
+190
+00:07:00,080 --> 00:07:01,680
+ways you have the power to do that,
+
+191
+00:07:01,680 --> 00:07:02,720
+especially if you're watching this
+
+192
+00:07:02,720 --> 00:07:04,080
+video, especially if you have internet.
+
+193
+00:07:04,080 --> 00:07:05,440
+I think, you know, there's a million
+
+194
+00:07:05,440 --> 00:07:07,280
+ways why I'm super lucky in life. But I
+
+195
+00:07:07,280 --> 00:07:09,280
+think that's something that's pretty
+
+196
+00:07:09,280 --> 00:07:10,479
+true for a lot of people who could
+
+197
+00:07:10,479 --> 00:07:11,840
+probably watch this video right now.
+
+198
+00:07:11,840 --> 00:07:13,599
+like you shouldn't move the goalpost
+
+199
+00:07:13,599 --> 00:07:15,599
+further in life and you shouldn't delay
+
+200
+00:07:15,599 --> 00:07:17,120
+your happiness and delay the things you
+
+201
+00:07:17,120 --> 00:07:18,880
+want to do until later because the
+
+202
+00:07:18,880 --> 00:07:20,319
+chances are you could actually be pretty
+
+203
+00:07:20,319 --> 00:07:22,880
+happy or figure out how to be pretty
+
+204
+00:07:22,880 --> 00:07:24,000
+happy now. And that was one of the
+
+205
+00:07:24,000 --> 00:07:25,440
+things I did. I pushed off all of that
+
+206
+00:07:25,440 --> 00:07:27,520
+until I got to a certain point. And the
+
+207
+00:07:27,520 --> 00:07:29,039
+second part of that is that I realized
+
+208
+00:07:29,039 --> 00:07:30,639
+that
+
+209
+00:07:30,639 --> 00:07:33,199
+95% of the time once you get to that
+
+210
+00:07:33,199 --> 00:07:34,319
+point where you say you're going to be
+
+211
+00:07:34,319 --> 00:07:35,599
+happy or you say you're going to have
+
+212
+00:07:35,599 --> 00:07:37,280
+the things you want where you'll be
+
+213
+00:07:37,280 --> 00:07:39,039
+satisfied, you actually end up just
+
+214
+00:07:39,039 --> 00:07:42,240
+moving the goalpost again. So once you
+
+215
+00:07:42,240 --> 00:07:43,759
+realize those two things, that you can
+
+216
+00:07:43,759 --> 00:07:45,039
+be happy now and that you're probably
+
+217
+00:07:45,039 --> 00:07:47,680
+going to move the goalpost anyways, you
+
+218
+00:07:47,680 --> 00:07:49,599
+should really focus on enjoying the
+
+219
+00:07:49,599 --> 00:07:51,199
+current moment instead of pushing it off
+
+220
+00:07:51,199 --> 00:07:53,360
+into some random day in the future where
+
+221
+00:07:53,360 --> 00:07:54,560
+again you'll probably just push it
+
+222
+00:07:54,560 --> 00:07:57,919
+further into the future. So I just
+
+223
+00:07:57,919 --> 00:08:00,000
+didn't feel passion in my job and I knew
+
+224
+00:08:00,000 --> 00:08:01,520
+that I didn't want to stay there for
+
+225
+00:08:01,520 --> 00:08:03,919
+some arbitrary amount of time or or at
+
+226
+00:08:03,919 --> 00:08:05,440
+the very least like imagining the idea
+
+227
+00:08:05,440 --> 00:08:06,960
+of working there for 40 years. Again,
+
+228
+00:08:06,960 --> 00:08:08,400
+not because there's anything inherently
+
+229
+00:08:08,400 --> 00:08:09,759
+wrong with the company. I actually
+
+230
+00:08:09,759 --> 00:08:12,160
+really enjoyed it as much as I could,
+
+231
+00:08:12,160 --> 00:08:13,520
+but that was the problem. There was just
+
+232
+00:08:13,520 --> 00:08:16,160
+a cap for how much I cared versus how
+
+233
+00:08:16,160 --> 00:08:18,080
+much I could care. And that really
+
+234
+00:08:18,080 --> 00:08:20,560
+started to bug me. Uh, the third thing
+
+235
+00:08:20,560 --> 00:08:22,560
+that I really thought about a lot, and
+
+236
+00:08:22,560 --> 00:08:24,560
+I've talked about it on my channel, but
+
+237
+00:08:24,560 --> 00:08:26,800
+you know, I lost my dad passed away
+
+238
+00:08:26,800 --> 00:08:29,440
+almost three years ago now, and ever
+
+239
+00:08:29,440 --> 00:08:31,520
+since he passed away, I've really tried
+
+240
+00:08:31,520 --> 00:08:34,399
+to think very, very critically about
+
+241
+00:08:34,399 --> 00:08:36,959
+what I'm doing and how I'm spending my
+
+242
+00:08:36,959 --> 00:08:40,159
+time. And I think those two things are
+
+243
+00:08:40,159 --> 00:08:42,080
+super super crucial and I continue to
+
+244
+00:08:42,080 --> 00:08:43,200
+think about them pretty much every
+
+245
+00:08:43,200 --> 00:08:46,160
+single day because our time is finite.
+
+246
+00:08:46,160 --> 00:08:48,160
+We don't know how much time we have. And
+
+247
+00:08:48,160 --> 00:08:49,839
+I know it sounds super cheesy but like
+
+248
+00:08:49,839 --> 00:08:51,120
+you have to do the things that you love
+
+249
+00:08:51,120 --> 00:08:52,640
+and you have to enjoy the time that you
+
+250
+00:08:52,640 --> 00:08:55,120
+have. And so
+
+251
+00:08:55,120 --> 00:08:57,519
+I have really thought very long and hard
+
+252
+00:08:57,519 --> 00:09:01,200
+and I continue to do that uh because I
+
+253
+00:09:01,200 --> 00:09:04,160
+don't want to look back or just you know
+
+254
+00:09:04,160 --> 00:09:05,600
+get to the end and not do the things
+
+255
+00:09:05,600 --> 00:09:07,680
+that I really wanted to do or not at
+
+256
+00:09:07,680 --> 00:09:09,120
+least try the things that I really
+
+257
+00:09:09,120 --> 00:09:12,720
+wanted to try. And so I knew that as I
+
+258
+00:09:12,720 --> 00:09:16,800
+worked at Google and other companies,
+
+259
+00:09:16,800 --> 00:09:18,880
+I mean, thankfully like the reasons to
+
+260
+00:09:18,880 --> 00:09:20,480
+stay at those companies or those
+
+261
+00:09:20,480 --> 00:09:22,000
+opportunities really just didn't hold
+
+262
+00:09:22,000 --> 00:09:23,680
+weight anymore. I didn't really have
+
+263
+00:09:23,680 --> 00:09:25,200
+like a financial burden that I had to
+
+264
+00:09:25,200 --> 00:09:26,800
+bear. I wasn't worried about paying my
+
+265
+00:09:26,800 --> 00:09:29,120
+rent. And these are all like very lucky
+
+266
+00:09:29,120 --> 00:09:31,040
+things and I totally acknowledge that.
+
+267
+00:09:31,040 --> 00:09:32,240
+But that's just the truth. I'm just
+
+268
+00:09:32,240 --> 00:09:33,839
+trying to be honest here where like
+
+269
+00:09:33,839 --> 00:09:35,519
+every year that I stayed at companies
+
+270
+00:09:35,519 --> 00:09:37,680
+like this, I had less and less of an
+
+271
+00:09:37,680 --> 00:09:39,200
+actual reason to stay. And I think when
+
+272
+00:09:39,200 --> 00:09:41,760
+I first joined, I could tell myself or
+
+273
+00:09:41,760 --> 00:09:43,040
+even just earlier in my career, I could
+
+274
+00:09:43,040 --> 00:09:44,240
+tell myself like, "This is the right
+
+275
+00:09:44,240 --> 00:09:45,839
+financial decision. This is a smart
+
+276
+00:09:45,839 --> 00:09:47,360
+thing to do. This is what I should be
+
+277
+00:09:47,360 --> 00:09:49,440
+doing. I should max my 401k. I should
+
+278
+00:09:49,440 --> 00:09:51,600
+have healthcare. I should put my bonus
+
+279
+00:09:51,600 --> 00:09:54,000
+into the stock market." Like all this
+
+280
+00:09:54,000 --> 00:09:57,040
+stuff. But as the years rolled on, all
+
+281
+00:09:57,040 --> 00:09:58,720
+those things just while they're still
+
+282
+00:09:58,720 --> 00:10:00,720
+inherently true or maybe are good things
+
+283
+00:10:00,720 --> 00:10:03,839
+to do, the opportunity costs of staying
+
+284
+00:10:03,839 --> 00:10:05,760
+in the benefits of staying really
+
+285
+00:10:05,760 --> 00:10:07,680
+started to not outweigh the idea of
+
+286
+00:10:07,680 --> 00:10:09,839
+going doing my own thing. And especially
+
+287
+00:10:09,839 --> 00:10:12,480
+again like losing my dad and having that
+
+288
+00:10:12,480 --> 00:10:15,360
+sort of really strong reminder that this
+
+289
+00:10:15,360 --> 00:10:18,800
+is going to end one day. I've really
+
+290
+00:10:18,800 --> 00:10:22,480
+been trying to be super conscious about
+
+291
+00:10:22,480 --> 00:10:25,839
+why I do what I do and the things I am
+
+292
+00:10:25,839 --> 00:10:27,360
+doing and if I want to be doing them.
+
+293
+00:10:27,360 --> 00:10:30,000
+And just bluntly like I knew that I
+
+294
+00:10:30,000 --> 00:10:31,279
+didn't want to be doing those things at
+
+295
+00:10:31,279 --> 00:10:35,040
+at Google anymore. It wasn't really um
+
+296
+00:10:35,040 --> 00:10:37,200
+the most interesting thing that for how
+
+297
+00:10:37,200 --> 00:10:38,640
+I could be spending my time. It's not
+
+298
+00:10:38,640 --> 00:10:40,800
+what I wanted to be doing. And I think
+
+299
+00:10:40,800 --> 00:10:42,240
+honestly a lot of the reasons why I
+
+300
+00:10:42,240 --> 00:10:43,760
+ended up staying was just because it was
+
+301
+00:10:43,760 --> 00:10:47,680
+a safer option. And that's not really
+
+302
+00:10:47,680 --> 00:10:49,200
+the way that you should live your life.
+
+303
+00:10:49,200 --> 00:10:51,120
+I think I I've been trying to It's kind
+
+304
+00:10:51,120 --> 00:10:52,160
+of funny. I've been trying to live my
+
+305
+00:10:52,160 --> 00:10:54,640
+life in a way where within reason, you
+
+306
+00:10:54,640 --> 00:10:56,399
+know, I think your life is a movie and
+
+307
+00:10:56,399 --> 00:10:58,320
+you should try to make decisions that
+
+308
+00:10:58,320 --> 00:11:01,040
+make the movie more interesting. And
+
+309
+00:11:01,040 --> 00:11:02,720
+that's not to say that you should go to
+
+310
+00:11:02,720 --> 00:11:05,040
+Vegas and put it all in red, but within
+
+311
+00:11:05,040 --> 00:11:06,640
+reason, I think it's a good thing to
+
+312
+00:11:06,640 --> 00:11:07,920
+take risks. And it's a good thing to
+
+313
+00:11:07,920 --> 00:11:09,680
+take calculated risks, especially
+
+314
+00:11:09,680 --> 00:11:11,440
+earlier in your life. Because if you
+
+315
+00:11:11,440 --> 00:11:13,519
+take smart calculated risks, you could
+
+316
+00:11:13,519 --> 00:11:17,120
+see the payoff of that. And the earlier
+
+317
+00:11:17,120 --> 00:11:19,200
+you learn that, the the more you learn
+
+318
+00:11:19,200 --> 00:11:20,880
+how to wield that and how to take
+
+319
+00:11:20,880 --> 00:11:22,720
+calculated risks and seeing maybe the
+
+320
+00:11:22,720 --> 00:11:24,560
+outsized return that those risks can
+
+321
+00:11:24,560 --> 00:11:28,640
+give you. So, I don't know. I just I
+
+322
+00:11:28,640 --> 00:11:32,640
+knew very honestly that I didn't want to
+
+323
+00:11:32,640 --> 00:11:34,800
+be doing the things I was doing. And
+
+324
+00:11:34,800 --> 00:11:36,720
+when I kept thinking about the idea of
+
+325
+00:11:36,720 --> 00:11:39,120
+just continuously spending my time doing
+
+326
+00:11:39,120 --> 00:11:41,680
+the things I don't want to do,
+
+327
+00:11:41,680 --> 00:11:44,079
+that was kind of really upsetting. And I
+
+328
+00:11:44,079 --> 00:11:45,600
+knew that I had to make a plan to get
+
+329
+00:11:45,600 --> 00:11:48,320
+out. And I guess it took me a little bit
+
+330
+00:11:48,320 --> 00:11:50,880
+since my dad has passed to know the best
+
+331
+00:11:50,880 --> 00:11:53,120
+way to do that. But still, I feel proud
+
+332
+00:11:53,120 --> 00:11:54,800
+that I'm I'm taking that step and I'm
+
+333
+00:11:54,800 --> 00:11:56,720
+going to try and do the things that I
+
+334
+00:11:56,720 --> 00:11:58,880
+want to do. And even if it doesn't work,
+
+335
+00:11:58,880 --> 00:12:01,120
+I'm not going to regret it not working.
+
+336
+00:12:01,120 --> 00:12:02,720
+And I even did kind of an interesting
+
+337
+00:12:02,720 --> 00:12:04,480
+thought experiment where I told myself
+
+338
+00:12:04,480 --> 00:12:07,040
+like if my goal is to work for myself,
+
+339
+00:12:07,040 --> 00:12:09,839
+if I had to pay a magic genie some sum
+
+340
+00:12:09,839 --> 00:12:12,720
+of money and that genie could tell me
+
+341
+00:12:12,720 --> 00:12:14,160
+right then and there if working for
+
+342
+00:12:14,160 --> 00:12:16,800
+myself would be successful or not. I
+
+343
+00:12:16,800 --> 00:12:18,800
+realized that I would pay kind of like
+
+344
+00:12:18,800 --> 00:12:20,800
+an astronomical amount of money to know
+
+345
+00:12:20,800 --> 00:12:23,360
+that answer. And to me that really meant
+
+346
+00:12:23,360 --> 00:12:27,040
+that if that answer was at least as
+
+347
+00:12:27,040 --> 00:12:29,360
+high, which it was, as how much money I
+
+348
+00:12:29,360 --> 00:12:31,440
+was making at Google, then to me that
+
+349
+00:12:31,440 --> 00:12:33,680
+was at least an indication that I should
+
+350
+00:12:33,680 --> 00:12:35,760
+consider taking that full year's amount
+
+351
+00:12:35,760 --> 00:12:37,920
+of pay and paying that genie and going
+
+352
+00:12:37,920 --> 00:12:39,279
+and finding out. And the reality is that
+
+353
+00:12:39,279 --> 00:12:40,639
+going and finding out is what I needed
+
+354
+00:12:40,639 --> 00:12:42,320
+to do, right? I had to quit my job. I
+
+355
+00:12:42,320 --> 00:12:44,160
+had to go try and do stuff on my own.
+
+356
+00:12:44,160 --> 00:12:45,920
+And even if it doesn't work, I always
+
+357
+00:12:45,920 --> 00:12:47,360
+talk about how this is like a two-way
+
+358
+00:12:47,360 --> 00:12:50,000
+door decision. The reality is that I
+
+359
+00:12:50,000 --> 00:12:51,920
+think software engineers have pretty
+
+360
+00:12:51,920 --> 00:12:53,519
+lucrative skills. People might argue
+
+361
+00:12:53,519 --> 00:12:55,440
+based on the the tech market right now,
+
+362
+00:12:55,440 --> 00:12:56,959
+but the reality is that I could go get a
+
+363
+00:12:56,959 --> 00:12:58,480
+job. I feel very confident that if
+
+364
+00:12:58,480 --> 00:13:00,560
+whatever I do on my own doesn't work out
+
+365
+00:13:00,560 --> 00:13:02,720
+and I have to go get a job to pay my
+
+366
+00:13:02,720 --> 00:13:07,279
+bills, I feel very lucky and very
+
+367
+00:13:07,279 --> 00:13:09,120
+confident that I could go and do that.
+
+368
+00:13:09,120 --> 00:13:10,880
+It might not be my favorite job. I might
+
+369
+00:13:10,880 --> 00:13:12,880
+not make as much money as before. I
+
+370
+00:13:12,880 --> 00:13:14,720
+might not be doing the things that I
+
+371
+00:13:14,720 --> 00:13:16,320
+want to be doing or I might be less
+
+372
+00:13:16,320 --> 00:13:18,720
+happy. Uh, but worst case scenario, I
+
+373
+00:13:18,720 --> 00:13:20,320
+could walk back through the door, right,
+
+374
+00:13:20,320 --> 00:13:22,320
+and reverse the decision and go back and
+
+375
+00:13:22,320 --> 00:13:23,760
+be exactly where I was. So, when I
+
+376
+00:13:23,760 --> 00:13:26,000
+thought about it from that perspective,
+
+377
+00:13:26,000 --> 00:13:27,519
+there's a safety net kind of, but the
+
+378
+00:13:27,519 --> 00:13:29,519
+safety net isn't 100 feet below me. It's
+
+379
+00:13:29,519 --> 00:13:31,360
+really 10 feet below me. So, even if
+
+380
+00:13:31,360 --> 00:13:32,720
+things don't work out, I'm not going to
+
+381
+00:13:32,720 --> 00:13:34,560
+fall that far. I can kind of get back on
+
+382
+00:13:34,560 --> 00:13:38,480
+the traditional path and figure out how
+
+383
+00:13:38,480 --> 00:13:41,040
+or where to go from there.
+
+384
+00:13:41,040 --> 00:13:42,639
+Um,
+
+385
+00:13:42,639 --> 00:13:44,160
+the next thing that I thought a lot
+
+386
+00:13:44,160 --> 00:13:45,920
+about
+
+387
+00:13:45,920 --> 00:13:48,240
+is the fact that when you work for these
+
+388
+00:13:48,240 --> 00:13:50,639
+kinds of companies specifically, what
+
+389
+00:13:50,639 --> 00:13:55,519
+you can do outside of work is very, very
+
+390
+00:13:55,519 --> 00:13:58,320
+small. And the reason why I say that is
+
+391
+00:13:58,320 --> 00:14:01,040
+because these companies are very tuned
+
+392
+00:14:01,040 --> 00:14:03,519
+into the kinds of stuff that you'll do.
+
+393
+00:14:03,519 --> 00:14:05,120
+And as an example of this, I think I've
+
+394
+00:14:05,120 --> 00:14:06,399
+talked about this in a previous video,
+
+395
+00:14:06,399 --> 00:14:07,920
+but like when I signed my Amazon
+
+396
+00:14:07,920 --> 00:14:10,160
+contract, Amazon had a clause in their
+
+397
+00:14:10,160 --> 00:14:12,079
+contract that talked about how you
+
+398
+00:14:12,079 --> 00:14:13,839
+acknowledge that Amazon is a global
+
+399
+00:14:13,839 --> 00:14:17,120
+company and that basically Amazon has
+
+400
+00:14:17,120 --> 00:14:19,040
+their hands in every single kinds of
+
+401
+00:14:19,040 --> 00:14:21,279
+things that you might want to do. Uh,
+
+402
+00:14:21,279 --> 00:14:23,600
+and that could sort of, you know, count
+
+403
+00:14:23,600 --> 00:14:27,199
+as a as violating like a non-compete
+
+404
+00:14:27,199 --> 00:14:29,040
+clause, for example. Whether or not they
+
+405
+00:14:29,040 --> 00:14:30,399
+would like actually take you to court is
+
+406
+00:14:30,399 --> 00:14:31,519
+one thing, right? I feel like people
+
+407
+00:14:31,519 --> 00:14:32,959
+think immediately of the social network
+
+408
+00:14:32,959 --> 00:14:35,040
+and they think that their their startup
+
+409
+00:14:35,040 --> 00:14:36,560
+idea is like a billion dollar idea, but
+
+410
+00:14:36,560 --> 00:14:37,519
+that's not even what I'm saying. It's
+
+411
+00:14:37,519 --> 00:14:38,880
+just that they'll monitor the kinds of
+
+412
+00:14:38,880 --> 00:14:40,639
+things that you do outside of work and
+
+413
+00:14:40,639 --> 00:14:42,240
+that you you have to acknowledge that
+
+414
+00:14:42,240 --> 00:14:43,600
+they basically do everything, right?
+
+415
+00:14:43,600 --> 00:14:46,160
+Amazon is a I don't even know how much
+
+416
+00:14:46,160 --> 00:14:47,920
+money they make, some astronomical
+
+417
+00:14:47,920 --> 00:14:50,079
+amount of money and they have, you know,
+
+418
+00:14:50,079 --> 00:14:51,920
+so many products that are in basically
+
+419
+00:14:51,920 --> 00:14:54,000
+every possible vertical. And so anything
+
+420
+00:14:54,000 --> 00:14:55,600
+that you decide to do on your own, even
+
+421
+00:14:55,600 --> 00:14:57,360
+if it's outside of their hours, even if
+
+422
+00:14:57,360 --> 00:14:59,760
+it's on your own hardware, that could be
+
+423
+00:14:59,760 --> 00:15:01,199
+considered, you know, a breach of a
+
+424
+00:15:01,199 --> 00:15:02,720
+non-compete contract or can be
+
+425
+00:15:02,720 --> 00:15:03,920
+considered at least a conflict of
+
+426
+00:15:03,920 --> 00:15:06,560
+interest. And so I like to do things
+
+427
+00:15:06,560 --> 00:15:08,240
+outside of work. I've always liked to do
+
+428
+00:15:08,240 --> 00:15:09,360
+things outside of work. I've always
+
+429
+00:15:09,360 --> 00:15:10,639
+liked to build things. I've always liked
+
+430
+00:15:10,639 --> 00:15:12,320
+to have platforms online and make
+
+431
+00:15:12,320 --> 00:15:13,600
+content. And I've been doing that for
+
+432
+00:15:13,600 --> 00:15:15,600
+like the last seven or so years or
+
+433
+00:15:15,600 --> 00:15:18,079
+something like that. And so to me, it
+
+434
+00:15:18,079 --> 00:15:20,720
+really bothered me knowing that the
+
+435
+00:15:20,720 --> 00:15:22,800
+things that I want to do, I can't
+
+436
+00:15:22,800 --> 00:15:24,320
+necessarily do. I sort of have to sit on
+
+437
+00:15:24,320 --> 00:15:26,320
+my hands and not do the things that I
+
+438
+00:15:26,320 --> 00:15:27,839
+really want to do and that I'm really
+
+439
+00:15:27,839 --> 00:15:29,519
+interested in and passionate about
+
+440
+00:15:29,519 --> 00:15:31,440
+outside of work simply because my
+
+441
+00:15:31,440 --> 00:15:33,360
+employer says I can't. And so that's
+
+442
+00:15:33,360 --> 00:15:34,959
+something that I think people will deal
+
+443
+00:15:34,959 --> 00:15:36,560
+with at larger companies. And that was
+
+444
+00:15:36,560 --> 00:15:38,480
+definitely a problem that I ran into and
+
+445
+00:15:38,480 --> 00:15:41,279
+buted heads with Google about. So,
+
+446
+00:15:41,279 --> 00:15:42,800
+without going into too much detail,
+
+447
+00:15:42,800 --> 00:15:44,480
+there's basically been times where like
+
+448
+00:15:44,480 --> 00:15:46,240
+Google has reached out to me and told me
+
+449
+00:15:46,240 --> 00:15:47,760
+that I'm not allowed to do certain
+
+450
+00:15:47,760 --> 00:15:50,000
+things and that I have to take certain
+
+451
+00:15:50,000 --> 00:15:51,680
+things down or that I have to delete
+
+452
+00:15:51,680 --> 00:15:53,440
+certain things or that doing a specific
+
+453
+00:15:53,440 --> 00:15:55,360
+thing is a conflict of interest, even if
+
+454
+00:15:55,360 --> 00:15:57,680
+I had created that thing prior to
+
+455
+00:15:57,680 --> 00:15:59,519
+beginning my career at Google, even if I
+
+456
+00:15:59,519 --> 00:16:01,120
+had built the entire platform or
+
+457
+00:16:01,120 --> 00:16:03,360
+application before I even set foot or
+
+458
+00:16:03,360 --> 00:16:05,040
+signed my Google offer and it was
+
+459
+00:16:05,040 --> 00:16:06,480
+mentioned on my inventions list when
+
+460
+00:16:06,480 --> 00:16:09,440
+signing the contract. So that really
+
+461
+00:16:09,440 --> 00:16:11,199
+bothered me. And in the same way of not
+
+462
+00:16:11,199 --> 00:16:13,360
+having passion, right, of like having
+
+463
+00:16:13,360 --> 00:16:15,680
+maybe this amount of talent or capacity
+
+464
+00:16:15,680 --> 00:16:18,079
+or ability to work hard, but then having
+
+465
+00:16:18,079 --> 00:16:20,880
+it like arbitrarily nerfed
+
+466
+00:16:20,880 --> 00:16:23,040
+by someone saying you can't do those
+
+467
+00:16:23,040 --> 00:16:25,440
+things. I felt like I was living within
+
+468
+00:16:25,440 --> 00:16:27,680
+this box that I really didn't like where
+
+469
+00:16:27,680 --> 00:16:29,040
+like there were all these things I
+
+470
+00:16:29,040 --> 00:16:30,720
+wanted to do, but what I was allowed to
+
+471
+00:16:30,720 --> 00:16:34,000
+do was this. And doing anything outside
+
+472
+00:16:34,000 --> 00:16:37,360
+of that range was like basically a
+
+473
+00:16:37,360 --> 00:16:39,680
+problem. And I didn't like that. I
+
+474
+00:16:39,680 --> 00:16:41,680
+really hated that. I hated having
+
+475
+00:16:41,680 --> 00:16:43,279
+lawyers sit me down and tell me the
+
+476
+00:16:43,279 --> 00:16:44,959
+things I I was allowed or not allowed to
+
+477
+00:16:44,959 --> 00:16:47,279
+do. I hated HR telling me the things
+
+478
+00:16:47,279 --> 00:16:49,199
+that I could and couldn't do. And again,
+
+479
+00:16:49,199 --> 00:16:52,160
+this is not a problem with like anything
+
+480
+00:16:52,160 --> 00:16:54,720
+within
+
+481
+00:16:54,720 --> 00:16:56,560
+working there. I enjoyed working there
+
+482
+00:16:56,560 --> 00:16:58,240
+as much as I could. I just don't think
+
+483
+00:16:58,240 --> 00:16:59,920
+it's for me and the kinds of things that
+
+484
+00:16:59,920 --> 00:17:02,480
+I like to do. I think in some ways just
+
+485
+00:17:02,480 --> 00:17:06,240
+isn't uh conducive to Google doing what
+
+486
+00:17:06,240 --> 00:17:08,079
+they need to do or other large companies
+
+487
+00:17:08,079 --> 00:17:09,600
+doing what what they need to do or what
+
+488
+00:17:09,600 --> 00:17:11,679
+they believe is best for them. So I
+
+489
+00:17:11,679 --> 00:17:13,679
+really hated that. I felt like I you
+
+490
+00:17:13,679 --> 00:17:15,679
+know sort of had big brothers so to
+
+491
+00:17:15,679 --> 00:17:17,280
+speak like watching me and looking over
+
+492
+00:17:17,280 --> 00:17:19,039
+me and even telling me that I need to
+
+493
+00:17:19,039 --> 00:17:22,319
+give away equity in a startup. Um, so to
+
+494
+00:17:22,319 --> 00:17:26,880
+me that really wasn't great. And again,
+
+495
+00:17:26,880 --> 00:17:28,640
+it just feels like I'm arbitrarily
+
+496
+00:17:28,640 --> 00:17:31,520
+nerfing myself. Uh, or at the very least
+
+497
+00:17:31,520 --> 00:17:33,200
+not being allowed to do the stuff that I
+
+498
+00:17:33,200 --> 00:17:36,000
+want to do. And I got to the point where
+
+499
+00:17:36,000 --> 00:17:38,000
+I'm just like, I want to do these other
+
+500
+00:17:38,000 --> 00:17:40,480
+things. And these two seemingly can't
+
+501
+00:17:40,480 --> 00:17:43,520
+coexist, so I need to go off and do
+
+502
+00:17:43,520 --> 00:17:45,600
+something on my own.
+
+503
+00:17:45,600 --> 00:17:48,960
+Um, and even following that train of
+
+504
+00:17:48,960 --> 00:17:51,200
+thought, I described this in like a
+
+505
+00:17:51,200 --> 00:17:53,120
+newsletter I wrote a little while ago.
+
+506
+00:17:53,120 --> 00:17:54,240
+If you guys want to check it out, maybe
+
+507
+00:17:54,240 --> 00:17:55,440
+I'll link in the description. But
+
+508
+00:17:55,440 --> 00:17:57,840
+basically, in my newsletter, I talked
+
+509
+00:17:57,840 --> 00:18:01,039
+about having the line or the path that
+
+510
+00:18:01,039 --> 00:18:02,960
+you're on and this is just like a
+
+511
+00:18:02,960 --> 00:18:05,600
+straight line going forwards and then
+
+512
+00:18:05,600 --> 00:18:08,000
+over here like is what you actually want
+
+513
+00:18:08,000 --> 00:18:09,760
+to be doing. And I felt like I was here.
+
+514
+00:18:09,760 --> 00:18:11,360
+I felt like this is just the path that I
+
+515
+00:18:11,360 --> 00:18:13,520
+was going on and this is what I had to
+
+516
+00:18:13,520 --> 00:18:14,880
+do and this is what I was responsible
+
+517
+00:18:14,880 --> 00:18:16,240
+for and this is like actually what my
+
+518
+00:18:16,240 --> 00:18:18,480
+career was. But the reality is that the
+
+519
+00:18:18,480 --> 00:18:20,320
+things that I want to do are over here
+
+520
+00:18:20,320 --> 00:18:22,799
+and basically the the gist is that these
+
+521
+00:18:22,799 --> 00:18:24,240
+two lines are parallel. They'll never
+
+522
+00:18:24,240 --> 00:18:26,000
+intersect. I could stay at Google for 40
+
+523
+00:18:26,000 --> 00:18:27,360
+years and that would just mean that I
+
+524
+00:18:27,360 --> 00:18:28,640
+never actually do the things that I want
+
+525
+00:18:28,640 --> 00:18:31,200
+to do. And unless somehow I could bend
+
+526
+00:18:31,200 --> 00:18:33,200
+this line such that those two lines
+
+527
+00:18:33,200 --> 00:18:35,600
+intersect at some point, I'll never
+
+528
+00:18:35,600 --> 00:18:36,960
+actually be doing the stuff I want. And
+
+529
+00:18:36,960 --> 00:18:38,960
+so that was a pretty big realization I
+
+530
+00:18:38,960 --> 00:18:40,400
+had where I realized that no matter how
+
+531
+00:18:40,400 --> 00:18:42,000
+long I stay on this train that is
+
+532
+00:18:42,000 --> 00:18:44,240
+working at Google, I'm not actually
+
+533
+00:18:44,240 --> 00:18:46,720
+going to get to where I want to be, so
+
+534
+00:18:46,720 --> 00:18:48,480
+to speak. So I knew I had to do
+
+535
+00:18:48,480 --> 00:18:51,039
+something. And now what I'm trying to do
+
+536
+00:18:51,039 --> 00:18:53,200
+is I'm basically bending that line. I'm
+
+537
+00:18:53,200 --> 00:18:54,720
+trying to find the path for where I want
+
+538
+00:18:54,720 --> 00:18:56,080
+to be. And that's one of the reasons why
+
+539
+00:18:56,080 --> 00:18:57,760
+I quit because I knew those lines would
+
+540
+00:18:57,760 --> 00:19:00,559
+never intersect. And the final reason I
+
+541
+00:19:00,559 --> 00:19:03,440
+think that I left is just that the kinds
+
+542
+00:19:03,440 --> 00:19:05,360
+of stuff that I want to be able to do in
+
+543
+00:19:05,360 --> 00:19:07,840
+life and the kind of life that I think I
+
+544
+00:19:07,840 --> 00:19:10,640
+want to be able to live, I don't think
+
+545
+00:19:10,640 --> 00:19:13,600
+really lends itself to working at a
+
+546
+00:19:13,600 --> 00:19:15,280
+place like Google. And I think that
+
+547
+00:19:15,280 --> 00:19:17,600
+there's like very specific instances
+
+548
+00:19:17,600 --> 00:19:19,840
+where people can become uber successful
+
+549
+00:19:19,840 --> 00:19:21,360
+working at specific companies. But I
+
+550
+00:19:21,360 --> 00:19:24,240
+think the way that you really
+
+551
+00:19:24,240 --> 00:19:26,720
+become like ultra successful, I guess,
+
+552
+00:19:26,720 --> 00:19:28,480
+in terms of like a monetary sense
+
+553
+00:19:28,480 --> 00:19:29,679
+because that's the easiest way to
+
+554
+00:19:29,679 --> 00:19:32,880
+describe this is that you have to you
+
+555
+00:19:32,880 --> 00:19:34,160
+tend to have to go out and do something
+
+556
+00:19:34,160 --> 00:19:35,760
+on your own, right? Or you have to be
+
+557
+00:19:35,760 --> 00:19:37,919
+like a very very early employee at a
+
+558
+00:19:37,919 --> 00:19:39,679
+company and then maybe your stock or
+
+559
+00:19:39,679 --> 00:19:41,760
+your equity is meaningful. But again,
+
+560
+00:19:41,760 --> 00:19:43,440
+those kinds of people I think are few
+
+561
+00:19:43,440 --> 00:19:44,960
+and far between. And I'm not saying like
+
+562
+00:19:44,960 --> 00:19:46,480
+going and making a startup will be
+
+563
+00:19:46,480 --> 00:19:48,000
+easier or going and making a company
+
+564
+00:19:48,000 --> 00:19:49,919
+that sells for a bunch of money will be
+
+565
+00:19:49,919 --> 00:19:53,520
+object objectively easier. But what I do
+
+566
+00:19:53,520 --> 00:19:55,440
+believe is that
+
+567
+00:19:55,440 --> 00:19:57,919
+that is more in line with the kind of
+
+568
+00:19:57,919 --> 00:20:00,320
+life that I want to be able to live both
+
+569
+00:20:00,320 --> 00:20:03,520
+from a monetary perspective but also
+
+570
+00:20:03,520 --> 00:20:06,240
+from like a fulfillment or an enjoyment
+
+571
+00:20:06,240 --> 00:20:08,000
+perspective. I think if I choose every
+
+572
+00:20:08,000 --> 00:20:10,320
+day what I get to work hard on and what
+
+573
+00:20:10,320 --> 00:20:12,720
+I get to work really really hard on will
+
+574
+00:20:12,720 --> 00:20:14,960
+make my days infinitely better in a way
+
+575
+00:20:14,960 --> 00:20:18,320
+that is hard to quantify. And so I don't
+
+576
+00:20:18,320 --> 00:20:20,080
+care about working hard at all. I want
+
+577
+00:20:20,080 --> 00:20:21,520
+to work really hard. I just want to work
+
+578
+00:20:21,520 --> 00:20:22,960
+really hard at the things that I care
+
+579
+00:20:22,960 --> 00:20:24,400
+about and the things that I own and
+
+580
+00:20:24,400 --> 00:20:26,320
+things that I build. And I didn't feel
+
+581
+00:20:26,320 --> 00:20:29,520
+like I could really do that at Google.
+
+582
+00:20:29,520 --> 00:20:32,000
+So if I ever want those lines to
+
+583
+00:20:32,000 --> 00:20:34,400
+intersect for what I want to be doing
+
+584
+00:20:34,400 --> 00:20:36,799
+and if I want to live a specific kind of
+
+585
+00:20:36,799 --> 00:20:39,679
+life where
+
+586
+00:20:39,679 --> 00:20:42,559
+basically the stuff that like the
+
+587
+00:20:42,559 --> 00:20:45,520
+rewards that I reap from that work can
+
+588
+00:20:45,520 --> 00:20:47,039
+provide that life. I think I have to
+
+589
+00:20:47,039 --> 00:20:48,720
+move over into this other camp of doing
+
+590
+00:20:48,720 --> 00:20:50,720
+something on my own. And they the truth
+
+591
+00:20:50,720 --> 00:20:52,080
+is I have no idea if this is going to
+
+592
+00:20:52,080 --> 00:20:54,080
+work. But the mentality that I've had
+
+593
+00:20:54,080 --> 00:20:55,440
+with most of the things that I do in my
+
+594
+00:20:55,440 --> 00:20:57,360
+life is that if I work hard enough and
+
+595
+00:20:57,360 --> 00:20:58,960
+if I have enough time, like enough
+
+596
+00:20:58,960 --> 00:21:01,520
+runway, most things have worked out. And
+
+597
+00:21:01,520 --> 00:21:03,039
+that has also given me confidence to
+
+598
+00:21:03,039 --> 00:21:04,480
+quit where like every single thing that
+
+599
+00:21:04,480 --> 00:21:08,320
+I've tried while working full-time to
+
+600
+00:21:08,320 --> 00:21:10,640
+some degree has worked. And I guess some
+
+601
+00:21:10,640 --> 00:21:12,480
+things have failed. But what I'm trying
+
+602
+00:21:12,480 --> 00:21:15,120
+to say is that some things have worked
+
+603
+00:21:15,120 --> 00:21:17,120
+to a degree that I have different
+
+604
+00:21:17,120 --> 00:21:18,640
+platforms and I've made money online
+
+605
+00:21:18,640 --> 00:21:20,400
+doing many different things. And that
+
+606
+00:21:20,400 --> 00:21:22,000
+has given me confidence that if I take
+
+607
+00:21:22,000 --> 00:21:23,840
+this and do it full-time, and this is
+
+608
+00:21:23,840 --> 00:21:26,080
+sort of the only thing that I focus on,
+
+609
+00:21:26,080 --> 00:21:27,679
+I believe that it will at least do
+
+610
+00:21:27,679 --> 00:21:29,200
+better than it is while I work
+
+611
+00:21:29,200 --> 00:21:31,760
+full-time. And the opportunity cost of
+
+612
+00:21:31,760 --> 00:21:33,440
+like not working on those things, I
+
+613
+00:21:33,440 --> 00:21:35,039
+think is slowly becoming higher and
+
+614
+00:21:35,039 --> 00:21:37,120
+higher as I see more potential for the
+
+615
+00:21:37,120 --> 00:21:39,919
+stuff that I can do. And so far, you
+
+616
+00:21:39,919 --> 00:21:41,840
+know, it's only been like 30-ish days.
+
+617
+00:21:41,840 --> 00:21:43,360
+Like this is the middle of June now. My
+
+618
+00:21:43,360 --> 00:21:45,600
+last day was May 1st. But so far, even
+
+619
+00:21:45,600 --> 00:21:47,280
+from a financial perspective, this has
+
+620
+00:21:47,280 --> 00:21:49,840
+been a very good decision on my part.
+
+621
+00:21:49,840 --> 00:21:51,600
+And it's funny, and I wrote about this
+
+622
+00:21:51,600 --> 00:21:53,200
+in one of my other newsletters recently,
+
+623
+00:21:53,200 --> 00:21:55,039
+but the idea is crazy that it took me
+
+624
+00:21:55,039 --> 00:21:56,960
+eight years to finally take this leap
+
+625
+00:21:56,960 --> 00:21:59,039
+that I sort of always knew deep down was
+
+626
+00:21:59,039 --> 00:22:00,400
+the path that I was going to want to
+
+627
+00:22:00,400 --> 00:22:02,080
+follow. And I'm not saying I should have
+
+628
+00:22:02,080 --> 00:22:03,440
+jumped ship eight years ago, but it's
+
+629
+00:22:03,440 --> 00:22:04,880
+just it's interesting to think about the
+
+630
+00:22:04,880 --> 00:22:06,960
+fact that it took me eight years to
+
+631
+00:22:06,960 --> 00:22:09,760
+really go after the stuff that I think I
+
+632
+00:22:09,760 --> 00:22:13,360
+want to be doing. And within 30 days of
+
+633
+00:22:13,360 --> 00:22:16,559
+taking that leap and starting to figure
+
+634
+00:22:16,559 --> 00:22:19,200
+this other path out, I already feel very
+
+635
+00:22:19,200 --> 00:22:20,640
+convinced that this is the path that I
+
+636
+00:22:20,640 --> 00:22:22,799
+want to follow. So, I don't know if it
+
+637
+00:22:22,799 --> 00:22:24,480
+will work in the end. Like, who knows?
+
+638
+00:22:24,480 --> 00:22:25,679
+We'll see what happens. And I think
+
+639
+00:22:25,679 --> 00:22:26,799
+that's one of the cool things about
+
+640
+00:22:26,799 --> 00:22:28,400
+making videos. I can always go back and
+
+641
+00:22:28,400 --> 00:22:30,240
+watch this. It's sort of like a diary
+
+642
+00:22:30,240 --> 00:22:32,880
+for my life. But if it doesn't work,
+
+643
+00:22:32,880 --> 00:22:35,520
+I'll go back and get a job. Um, but what
+
+644
+00:22:35,520 --> 00:22:37,280
+I what I will regret is never actually
+
+645
+00:22:37,280 --> 00:22:38,960
+trying that thing. is like living my
+
+646
+00:22:38,960 --> 00:22:40,720
+life in a way that is not really the way
+
+647
+00:22:40,720 --> 00:22:42,640
+I want to be living and knowing that and
+
+648
+00:22:42,640 --> 00:22:45,120
+not taking that risk not because there's
+
+649
+00:22:45,120 --> 00:22:48,720
+like true speed bumps or impediments to
+
+650
+00:22:48,720 --> 00:22:50,559
+taking that risk but just because I'm
+
+651
+00:22:50,559 --> 00:22:53,039
+too afraid. Uh and I think there's like
+
+652
+00:22:53,039 --> 00:22:55,280
+a kind of kind of cool quote. It's like
+
+653
+00:22:55,280 --> 00:22:56,559
+you know you have to go out on a limb
+
+654
+00:22:56,559 --> 00:22:57,919
+because that's where the fruit is,
+
+655
+00:22:57,919 --> 00:22:59,039
+right? And so I think that's really
+
+656
+00:22:59,039 --> 00:23:03,039
+true. Like you don't get outstanding or
+
+657
+00:23:03,039 --> 00:23:05,280
+outsized returns by doing very normal or
+
+658
+00:23:05,280 --> 00:23:06,799
+average things. And so the reality is
+
+659
+00:23:06,799 --> 00:23:09,520
+that if I do want to
+
+660
+00:23:09,520 --> 00:23:11,840
+go off on this other path that is
+
+661
+00:23:11,840 --> 00:23:13,760
+riskier
+
+662
+00:23:13,760 --> 00:23:15,760
+that I guess I'm taking more risk, but
+
+663
+00:23:15,760 --> 00:23:17,440
+the reality is that I think the upside
+
+664
+00:23:17,440 --> 00:23:20,000
+also is a lot higher or can be a lot
+
+665
+00:23:20,000 --> 00:23:21,520
+higher. And that's sort of the thing I
+
+666
+00:23:21,520 --> 00:23:23,840
+want to explore. And I think taking this
+
+667
+00:23:23,840 --> 00:23:25,280
+calculated risk will be interesting to
+
+668
+00:23:25,280 --> 00:23:27,200
+see what happens. I don't know what's
+
+669
+00:23:27,200 --> 00:23:28,559
+going to happen. So far it's been good.
+
+670
+00:23:28,559 --> 00:23:29,679
+Hopefully it continues. And I think
+
+671
+00:23:29,679 --> 00:23:30,880
+that's something that I'll have to
+
+672
+00:23:30,880 --> 00:23:32,400
+acclimate to. I'm sure there'll be ups
+
+673
+00:23:32,400 --> 00:23:34,080
+and downs and good months and bad months
+
+674
+00:23:34,080 --> 00:23:36,080
+and whatever. But I believe that if I
+
+675
+00:23:36,080 --> 00:23:38,480
+stick to this long enough,
+
+676
+00:23:38,480 --> 00:23:40,240
+it will work out somehow. I I believe
+
+677
+00:23:40,240 --> 00:23:41,760
+that I'll make it so I think I'll figure
+
+678
+00:23:41,760 --> 00:23:44,720
+out how to have the plane take off with
+
+679
+00:23:44,720 --> 00:23:46,240
+the runway that I have, so to speak, or
+
+680
+00:23:46,240 --> 00:23:48,799
+at least like add more runway as I go.
+
+681
+00:23:48,799 --> 00:23:50,400
+And I believe it's going to work out
+
+682
+00:23:50,400 --> 00:23:52,159
+okay. And that was one of the other
+
+683
+00:23:52,159 --> 00:23:53,360
+reasons why I wanted to make this video,
+
+684
+00:23:53,360 --> 00:23:54,559
+too, because I think there there's
+
+685
+00:23:54,559 --> 00:23:57,520
+probably other people out there who are
+
+686
+00:23:57,520 --> 00:23:59,200
+in some way, shape, or form in a similar
+
+687
+00:23:59,200 --> 00:24:00,559
+position to me. And I think that this
+
+688
+00:24:00,559 --> 00:24:02,080
+could maybe help someone else or at
+
+689
+00:24:02,080 --> 00:24:03,600
+least tell them the stuff that I was
+
+690
+00:24:03,600 --> 00:24:04,720
+thinking about when I went through and
+
+691
+00:24:04,720 --> 00:24:07,520
+made all these different decisions. So
+
+692
+00:24:07,520 --> 00:24:09,200
+hopefully this does help someone at the
+
+693
+00:24:09,200 --> 00:24:10,159
+very least. Maybe it's just going to be
+
+694
+00:24:10,159 --> 00:24:11,600
+a thing that I look back on like a
+
+695
+00:24:11,600 --> 00:24:14,000
+journal entry and you know I'll remember
+
+696
+00:24:14,000 --> 00:24:15,919
+how I was feeling in this point which I
+
+697
+00:24:15,919 --> 00:24:17,200
+think is really helpful and I like to
+
+698
+00:24:17,200 --> 00:24:20,640
+document all that too. So
+
+699
+00:24:20,640 --> 00:24:22,240
+that's it. I I don't know. I have no
+
+700
+00:24:22,240 --> 00:24:23,760
+idea if this is going to work. I guess
+
+701
+00:24:23,760 --> 00:24:26,320
+we'll see. Um and yeah, I'll probably
+
+702
+00:24:26,320 --> 00:24:27,440
+make some more videos. I'm not going to
+
+703
+00:24:27,440 --> 00:24:28,720
+promise when because who knows? It's
+
+704
+00:24:28,720 --> 00:24:30,080
+been a long time time since I last
+
+705
+00:24:30,080 --> 00:24:33,520
+uploaded. Um, but yeah, I I think this
+
+706
+00:24:33,520 --> 00:24:35,039
+will be a fun journey no matter what.
+
+707
+00:24:35,039 --> 00:24:36,480
+And even if it doesn't work out, I'll
+
+708
+00:24:36,480 --> 00:24:39,679
+never regret uh trying. I will always
+
+709
+00:24:39,679 --> 00:24:42,640
+regret the idea of not having tried. So,
+
+710
+00:24:42,640 --> 00:24:45,200
+let's see how far and high this rocket
+
+711
+00:24:45,200 --> 00:24:47,360
+can

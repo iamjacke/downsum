@@ -1,3 +1,5 @@
+const API_HOST = process.env.API_HOST || "https://downsum-production.up.railway.app";
+
 export async function GET() {
   let urls: string[] = [];
   try {

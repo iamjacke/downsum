@@ -1,0 +1,2304 @@
+1
+00:00:00,000 --> 00:00:01,120
+Here's how you can reach more recruiters
+
+2
+00:00:01,120 --> 00:00:02,560
+with your resume. Well, I have a hack to
+
+3
+00:00:02,560 --> 00:00:04,480
+help you get past the ATS system.
+Three
+
+4
+00:00:04,480 --> 00:00:05,520
+ways to make sure your resume gets past
+
+5
+00:00:05,520 --> 00:00:07,600
+the ATS, aka the applicant tracking.
+
+6
+00:00:07,600 --> 00:00:09,840
+Picture this. You're scrolling LinkedIn
+
+7
+00:00:09,840 --> 00:00:12,160
+and you find a role that feels like a
+
+8
+00:00:12,160 --> 00:00:14,960
+perfect match.
+I'm a LinkedIn guy.
+So,
+
+9
+00:00:14,960 --> 00:00:17,119
+you tailor your resume. You rewrite your
+
+10
+00:00:17,119 --> 00:00:19,680
+bullet points and hit submit. 10 minutes
+
+11
+00:00:19,680 --> 00:00:22,320
+later, automated rejection. No
+
+12
+00:00:22,320 --> 00:00:25,600
+explanation, no feedback, just silence.
+
+13
+00:00:25,600 --> 00:00:28,160
+And then it was like crickets. So, you
+
+14
+00:00:28,160 --> 00:00:30,160
+start asking yourself the usual
+
+15
+00:00:30,160 --> 00:00:32,719
+questions. Why am I not hearing back? Is
+
+16
+00:00:32,719 --> 00:00:35,280
+the ATS rejecting me? What's so wrong
+
+17
+00:00:35,280 --> 00:00:38,079
+with my resume? How do I get interviews
+
+18
+00:00:38,079 --> 00:00:40,399
+at the companies I actually want to work
+
+19
+00:00:40,399 --> 00:00:43,920
+for? And naturally, you blame the ATS,
+
+20
+00:00:43,920 --> 00:00:46,160
+which is the applicant tracking system
+
+21
+00:00:46,160 --> 00:00:49,039
+that supposedly filters out anyone
+
+22
+00:00:49,039 --> 00:00:50,559
+without the right keywords in their
+
+23
+00:00:50,559 --> 00:00:53,360
+resume. But here's the thing, that's not
+
+24
+00:00:53,360 --> 00:00:55,199
+what's happening. And the longer that
+
+25
+00:00:55,199 --> 00:00:57,360
+you believe this, the more time you're
+
+26
+00:00:57,360 --> 00:00:58,800
+going to waste solving the wrong
+
+27
+00:00:58,800 --> 00:01:01,440
+problem. So, in this video, I'm going to
+
+28
+00:01:01,440 --> 00:01:03,920
+break down the five biggest ATS myths
+
+29
+00:01:03,920 --> 00:01:06,320
+that are wasting your time, show you
+
+30
+00:01:06,320 --> 00:01:08,799
+where these fake metrics, like 80% match
+
+31
+00:01:08,799 --> 00:01:10,960
+score even come from, and give you the
+
+32
+00:01:10,960 --> 00:01:13,040
+exact framework that actually gets
+
+33
+00:01:13,040 --> 00:01:15,200
+résumés noticed. Because the problem
+
+34
+00:01:15,200 --> 00:01:18,560
+isn't rejection, it's invisibility.
+
+35
+00:01:18,560 --> 00:01:20,560
+We'll start by explaining how ATS
+
+36
+00:01:20,560 --> 00:01:22,960
+parsing really works. the actual tech
+
+37
+00:01:22,960 --> 00:01:24,560
+behind what gets read and what gets
+
+38
+00:01:24,560 --> 00:01:26,640
+ignored. Then I'll reveal what
+
+39
+00:01:26,640 --> 00:01:29,280
+recruiters see in ATS's and why most
+
+40
+00:01:29,280 --> 00:01:31,439
+résumés never even get noticed. And then
+
+41
+00:01:31,439 --> 00:01:34,400
+next, I'll debunk the five worst rés
+
+42
+00:01:34,400 --> 00:01:36,400
+myths that are costing you opportunities
+
+43
+00:01:36,400 --> 00:01:38,240
+and show you how to fix them. And
+
+44
+00:01:38,240 --> 00:01:40,000
+finally, I'll share a recruiter approved
+
+45
+00:01:40,000 --> 00:01:42,079
+framework to make sure your resume gets
+
+46
+00:01:42,079 --> 00:01:44,400
+seen and read. And once you understand
+
+47
+00:01:44,400 --> 00:01:47,119
+that, everything changes. You're not
+
+48
+00:01:47,119 --> 00:01:48,960
+going to see guesses in this video.
+
+49
+00:01:48,960 --> 00:01:50,799
+You're going to see how the system
+
+50
+00:01:50,799 --> 00:01:53,360
+actually works. And just so you know
+
+51
+00:01:53,360 --> 00:01:55,119
+where this is coming from, this isn't
+
+52
+00:01:55,119 --> 00:01:57,759
+just recruiter advice. I've literally
+
+53
+00:01:57,759 --> 00:02:00,079
+written the kind of software code that
+
+54
+00:02:00,079 --> 00:02:02,240
+tells machines how to read resumes. Let
+
+55
+00:02:02,240 --> 00:02:04,399
+me show you how I got there. My dad
+
+56
+00:02:04,399 --> 00:02:06,079
+spent his career building the early
+
+57
+00:02:06,079 --> 00:02:07,759
+technology that helped machines read
+
+58
+00:02:07,759 --> 00:02:10,879
+text off of paper. It's called OCR, also
+
+59
+00:02:10,879 --> 00:02:13,360
+known as optical character recognition
+
+60
+00:02:13,360 --> 00:02:15,680
+technology. And it works like this. A
+
+61
+00:02:15,680 --> 00:02:18,319
+computer scans a document and turns what
+
+62
+00:02:18,319 --> 00:02:21,520
+it sees into searchable text, like
+
+63
+00:02:21,520 --> 00:02:23,680
+pulling an address off of a letter or
+
+64
+00:02:23,680 --> 00:02:25,840
+reading a name off of a resume. One of
+
+65
+00:02:25,840 --> 00:02:27,760
+his biggest projects was with the US
+
+66
+00:02:27,760 --> 00:02:30,239
+Postal Service, where his software
+
+67
+00:02:30,239 --> 00:02:32,720
+actually helped scan and sort millions
+
+68
+00:02:32,720 --> 00:02:35,519
+of envelopes, packages, newspapers, and
+
+69
+00:02:35,519 --> 00:02:38,160
+magazines by reading the address and
+
+70
+00:02:38,160 --> 00:02:40,480
+routing each piece of mail fast and
+
+71
+00:02:40,480 --> 00:02:42,319
+automatically. And I started learning
+
+72
+00:02:42,319 --> 00:02:44,080
+about this stuff when I was a kid. And
+
+73
+00:02:44,080 --> 00:02:45,519
+during college when I majored in
+
+74
+00:02:45,519 --> 00:02:47,519
+computer science, I actually interned
+
+75
+00:02:47,519 --> 00:02:50,480
+with my dad at Seammens where I helped
+
+76
+00:02:50,480 --> 00:02:52,720
+him write some of these algorithms for
+
+77
+00:02:52,720 --> 00:02:54,560
+machine readable search strings, which
+
+78
+00:02:54,560 --> 00:02:57,120
+is code that basically tells a system
+
+79
+00:02:57,120 --> 00:02:59,599
+how to find exactly what it's looking
+
+80
+00:02:59,599 --> 00:03:02,080
+for in a wall of scanned text. So when I
+
+81
+00:03:02,080 --> 00:03:04,080
+moved into recruiting, screening over
+
+82
+00:03:04,080 --> 00:03:06,720
+100,000 résumés at Google, Uber, and Tik
+
+83
+00:03:06,720 --> 00:03:09,599
+Tok, I wasn't just using these systems.
+
+84
+00:03:09,599 --> 00:03:12,000
+I understood how they were built and
+
+85
+00:03:12,000 --> 00:03:14,159
+what they could and couldn't do. That's
+
+86
+00:03:14,159 --> 00:03:17,200
+why when I see job seekers wasting time
+
+87
+00:03:17,200 --> 00:03:20,080
+trying to beat the ATS, it's personal
+
+88
+00:03:20,080 --> 00:03:22,239
+because I know exactly what happens
+
+89
+00:03:22,239 --> 00:03:24,800
+after you hit submit. And this isn't
+
+90
+00:03:24,800 --> 00:03:27,040
+theory. It's how the system pulls your
+
+91
+00:03:27,040 --> 00:03:29,920
+resume apart and what actually makes it
+
+92
+00:03:29,920 --> 00:03:31,519
+readable to the system and the people
+
+93
+00:03:31,519 --> 00:03:33,519
+who matter. Now, let's do a gut check
+
+94
+00:03:33,519 --> 00:03:36,720
+here. If ATS systems really were powered
+
+95
+00:03:36,720 --> 00:03:39,120
+by AI that automatically rejects
+
+96
+00:03:39,120 --> 00:03:41,840
+candidates, you'd be getting responses
+
+97
+00:03:41,840 --> 00:03:45,840
+100% of the time.
+Do you want to know
+
+98
+00:03:45,840 --> 00:03:50,480
+what it is?
+Yes or no. But you're not
+
+99
+00:03:50,480 --> 00:03:52,640
+getting those responses. Instead, you're
+
+100
+00:03:52,640 --> 00:03:55,120
+getting silence. That silence isn't
+
+101
+00:03:55,120 --> 00:03:58,080
+judgment. It's proof that no human even
+
+102
+00:03:58,080 --> 00:04:00,319
+opened your application. Because if you
+
+103
+00:04:00,319 --> 00:04:02,799
+keep believing these myths, you'll waste
+
+104
+00:04:02,799 --> 00:04:05,120
+months tweaking templates, chasing
+
+105
+00:04:05,120 --> 00:04:06,879
+keywords, and buying the next resume
+
+106
+00:04:06,879 --> 00:04:08,799
+hack that shows up in your feed.
+
+107
+00:04:08,799 --> 00:04:11,200
+Meanwhile, your applications are just
+
+108
+00:04:11,200 --> 00:04:13,519
+sitting there unopened. Not because a
+
+109
+00:04:13,519 --> 00:04:15,840
+robot rejected you, but because no human
+
+110
+00:04:15,840 --> 00:04:19,600
+ever saw them. Now, look, the T in ATS
+
+111
+00:04:19,600 --> 00:04:23,360
+stands for tracking, not terminator.
+
+112
+00:04:23,360 --> 00:04:26,400
+I'll be back.
+This isn't some AI
+
+113
+00:04:26,400 --> 00:04:28,240
+scanning your resume with red glowing
+
+114
+00:04:28,240 --> 00:04:31,440
+eyes. It's a database that stores files,
+
+115
+00:04:31,440 --> 00:04:33,919
+lets recruiters post jobs to job boards,
+
+116
+00:04:33,919 --> 00:04:35,600
+tracks candidates through the interview
+
+117
+00:04:35,600 --> 00:04:37,360
+process, and helps search through
+
+118
+00:04:37,360 --> 00:04:39,840
+applications. That's it. Saying you want
+
+119
+00:04:39,840 --> 00:04:41,680
+to beat the ATS is like saying you want
+
+120
+00:04:41,680 --> 00:04:45,080
+to beat Excel.
+
+121
+00:04:46,080 --> 00:04:48,080
+So, you're still not sure what that
+
+122
+00:04:48,080 --> 00:04:50,240
+actually looks like? Here's what an ATS
+
+123
+00:04:50,240 --> 00:04:54,000
+system really is. No robots, no AI
+
+124
+00:04:54,000 --> 00:04:57,280
+overlords, just a glorified spreadsheet
+
+125
+00:04:57,280 --> 00:04:59,600
+with some filters. Watch this clip from
+
+126
+00:04:59,600 --> 00:05:02,080
+Samstrom where he walks you through what
+
+127
+00:05:02,080 --> 00:05:04,400
+recruiters actually see on the back end
+
+128
+00:05:04,400 --> 00:05:08,000
+of an ATS called Lever. Now, I don't
+
+129
+00:05:08,000 --> 00:05:10,000
+have access to any ATS systems right now
+
+130
+00:05:10,000 --> 00:05:11,840
+because I'm not an active recruiter.
+
+131
+00:05:11,840 --> 00:05:14,080
+However, Sam is and he can show you in
+
+132
+00:05:14,080 --> 00:05:15,759
+this video.
+In this video, I'm going to
+
+133
+00:05:15,759 --> 00:05:16,880
+show you the inside of an applicant
+
+134
+00:05:16,880 --> 00:05:18,639
+tracking system and address a common lie
+
+135
+00:05:18,639 --> 00:05:20,560
+that is told to job seekers. In front of
+
+136
+00:05:20,560 --> 00:05:22,160
+me here is Lever ATS. It's one of the
+
+137
+00:05:22,160 --> 00:05:23,840
+top ATS's in the tech worlds and my
+
+138
+00:05:23,840 --> 00:05:25,759
+personal favorite. On the left hand side
+
+139
+00:05:25,759 --> 00:05:27,360
+here, as you can see, I've selected the
+
+140
+00:05:27,360 --> 00:05:29,600
+account executive under my open jobs. On
+
+141
+00:05:29,600 --> 00:05:31,199
+the right hand side is the list of
+
+142
+00:05:31,199 --> 00:05:33,039
+applicants. And this is typically how
+
+143
+00:05:33,039 --> 00:05:35,039
+ATS will show applicants. Usually by
+
+144
+00:05:35,039 --> 00:05:36,720
+date of application. Sometimes it'll be
+
+145
+00:05:36,720 --> 00:05:38,080
+the most recent or it'll be the oldest
+
+146
+00:05:38,080 --> 00:05:39,520
+candidate that applied up top. So it's
+
+147
+00:05:39,520 --> 00:05:41,520
+not about when to apply. Just apply when
+
+148
+00:05:41,520 --> 00:05:44,240
+you can. Now on the uh candidate side of
+
+149
+00:05:44,240 --> 00:05:45,919
+things when you apply for a job
+
+150
+00:05:45,919 --> 00:05:48,400
+externally and you hit apply and when
+
+151
+00:05:48,400 --> 00:05:50,400
+you upload or attach your resume what
+
+152
+00:05:50,400 --> 00:05:52,240
+happens is when it says analyzing resume
+
+153
+00:05:52,240 --> 00:05:54,080
+the applicant tracking system is parsing
+
+154
+00:05:54,080 --> 00:05:55,759
+for contact information so it can build
+
+155
+00:05:55,759 --> 00:05:57,840
+and populate a profile in the ATS. What
+
+156
+00:05:57,840 --> 00:06:01,440
+it is not doing is autorejecting or auto
+
+157
+00:06:01,440 --> 00:06:03,759
+filtering by keywords. That's not how
+
+158
+00:06:03,759 --> 00:06:05,360
+applicant tracking systems work. They do
+
+159
+00:06:05,360 --> 00:06:08,160
+not withhold candidates um from
+
+160
+00:06:08,160 --> 00:06:11,039
+recruiters despite what sites like job
+
+161
+00:06:11,039 --> 00:06:12,240
+scan which are just designed to take
+
+162
+00:06:12,240 --> 00:06:15,280
+your money um say this here. After
+
+163
+00:06:15,280 --> 00:06:16,720
+scanning your resume, the ATS scores
+
+164
+00:06:16,720 --> 00:06:18,479
+your resume on a one to 100% scale. A
+
+165
+00:06:18,479 --> 00:06:20,240
+score of 80% or higher moves you onto a
+
+166
+00:06:20,240 --> 00:06:21,759
+human recruiter who may contact you.
+
+167
+00:06:21,759 --> 00:06:24,720
+This is a downright lie. This job site
+
+168
+00:06:24,720 --> 00:06:26,560
+is trying to take your money. Do not
+
+169
+00:06:26,560 --> 00:06:28,560
+listen to this advice. Again, applicant
+
+170
+00:06:28,560 --> 00:06:30,479
+tracking systems don't auto filter and
+
+171
+00:06:30,479 --> 00:06:32,560
+reject solely based on keywords. If
+
+172
+00:06:32,560 --> 00:06:34,000
+anyone wants to show me a system via
+
+173
+00:06:34,000 --> 00:06:35,520
+Loom, that would be great. How it
+
+174
+00:06:35,520 --> 00:06:37,120
+typically works is when you apply, you
+
+175
+00:06:37,120 --> 00:06:39,280
+just fall into a pool of applicants. And
+
+176
+00:06:39,280 --> 00:06:41,759
+as you can see, Sam is now the in the
+
+177
+00:06:41,759 --> 00:06:44,319
+system here. Yes, some rating systems
+
+178
+00:06:44,319 --> 00:06:46,479
+exist in applicant tracking systems. But
+
+179
+00:06:46,479 --> 00:06:48,319
+these are not the default view. And I've
+
+180
+00:06:48,319 --> 00:06:50,000
+not met a single recruiter who actively
+
+181
+00:06:50,000 --> 00:06:51,680
+uses these because most of the times
+
+182
+00:06:51,680 --> 00:06:53,039
+this feature is just a gimmick that
+
+183
+00:06:53,039 --> 00:06:54,400
+doesn't actually produce results.
+
+184
+00:06:54,400 --> 00:06:56,160
+Recruiters are screening your resumes.
+
+185
+00:06:56,160 --> 00:06:57,919
+And once you understand that the real
+
+186
+00:06:57,919 --> 00:06:59,360
+problem isn't rejection, it's
+
+187
+00:06:59,360 --> 00:07:00,880
+invisibility.
+
+188
+00:07:00,880 --> 00:07:02,880
+everything you need to do becomes
+
+189
+00:07:02,880 --> 00:07:05,440
+crystal clear. So, let's start with myth
+
+190
+00:07:05,440 --> 00:07:07,680
+number one. The ATS automatically
+
+191
+00:07:07,680 --> 00:07:10,000
+rejects your resume if you don't have
+
+192
+00:07:10,000 --> 00:07:12,319
+the right keywords. So, here's the myth.
+
+193
+00:07:12,319 --> 00:07:13,919
+You apply for a job, you don't hear
+
+194
+00:07:13,919 --> 00:07:15,680
+back, and you assume that the system
+
+195
+00:07:15,680 --> 00:07:17,280
+filtered you out because you didn't
+
+196
+00:07:17,280 --> 00:07:19,520
+include the right keywords. Maybe you
+
+197
+00:07:19,520 --> 00:07:21,440
+forgot to say crossf functional or
+
+198
+00:07:21,440 --> 00:07:23,680
+stakeholder alignment. So, the ATS
+
+199
+00:07:23,680 --> 00:07:26,160
+tosses out your resume into the trash.
+
+200
+00:07:26,160 --> 00:07:28,000
+It sounds technical. It sounds
+
+201
+00:07:28,000 --> 00:07:30,560
+plausible, but it's wrong. Here's why
+
+202
+00:07:30,560 --> 00:07:33,120
+it's wrong. There is no hidden rejection
+
+203
+00:07:33,120 --> 00:07:34,960
+algorithm scanning your resume for a
+
+204
+00:07:34,960 --> 00:07:38,000
+checklist. The ATS doesn't ding you for
+
+205
+00:07:38,000 --> 00:07:40,160
+a missing word, and it doesn't operate
+
+206
+00:07:40,160 --> 00:07:42,880
+on a scoring system. In fact, it doesn't
+
+207
+00:07:42,880 --> 00:07:45,680
+reject candidates at all. Applicant
+
+208
+00:07:45,680 --> 00:07:49,120
+tracking systems store résumés. They
+
+209
+00:07:49,120 --> 00:07:50,880
+help recruiters manage applications,
+
+210
+00:07:50,880 --> 00:07:53,759
+post jobs, and if they want, search by
+
+211
+00:07:53,759 --> 00:07:56,080
+keyword. But most recruiters don't use
+
+212
+00:07:56,080 --> 00:07:58,080
+those filters. They're clunky. They're
+
+213
+00:07:58,080 --> 00:08:00,639
+outdated and often surface the wrong
+
+214
+00:08:00,639 --> 00:08:02,879
+candidates entirely. So, if you didn't
+
+215
+00:08:02,879 --> 00:08:04,879
+get a call back, it's not because you
+
+216
+00:08:04,879 --> 00:08:07,039
+missed a phrase. It's because your
+
+217
+00:08:07,039 --> 00:08:08,720
+resume didn't make your value
+
+218
+00:08:08,720 --> 00:08:11,120
+immediately clear, if anyone read it at
+
+219
+00:08:11,120 --> 00:08:13,120
+all. By the way, I'm sure some of you
+
+220
+00:08:13,120 --> 00:08:15,599
+go, "Well, Farah, see, it does have the
+
+221
+00:08:15,599 --> 00:08:17,840
+capability to actually filter you out."
+
+222
+00:08:17,840 --> 00:08:22,319
+Listen, all it is is CtrlF, like find on
+
+223
+00:08:22,319 --> 00:08:24,479
+your keyboard. That's the functionality.
+
+224
+00:08:24,479 --> 00:08:26,000
+It's pretty much it. Here's what it
+
+225
+00:08:26,000 --> 00:08:28,160
+means for you. Chasing keywords is like
+
+226
+00:08:28,160 --> 00:08:30,160
+writing for a robot that's not even in
+
+227
+00:08:30,160 --> 00:08:32,800
+the room.
+Dear
+
+228
+00:08:32,800 --> 00:08:34,479
+Mr.
+
+229
+00:08:34,479 --> 00:08:36,000
+Royal
+
+230
+00:08:36,000 --> 00:08:39,120
+Hampton,
+you dilute your message trying
+
+231
+00:08:39,120 --> 00:08:41,360
+to impress a system that is not
+
+232
+00:08:41,360 --> 00:08:44,320
+filtering you out and in the process you
+
+233
+00:08:44,320 --> 00:08:46,000
+end up burying the parts of your
+
+234
+00:08:46,000 --> 00:08:47,440
+experience that actually make you
+
+235
+00:08:47,440 --> 00:08:49,200
+competitive. So here's what you should
+
+236
+00:08:49,200 --> 00:08:52,480
+do instead. Don't optimize for density.
+
+237
+00:08:52,480 --> 00:08:55,839
+Optimize for clarity. Use the job title
+
+238
+00:08:55,839 --> 00:08:58,080
+and core skills from the posting and
+
+239
+00:08:58,080 --> 00:09:00,160
+embed them naturally into your
+
+240
+00:09:00,160 --> 00:09:02,000
+achievements and your bullet points.
+
+241
+00:09:02,000 --> 00:09:04,320
+Don't just say project management.
+
+242
+00:09:04,320 --> 00:09:06,480
+Instead, you can say led a cross
+
+243
+00:09:06,480 --> 00:09:08,959
+functional team of eight plus delivering
+
+244
+00:09:08,959 --> 00:09:10,880
+new product features 2 weeks ahead of
+
+245
+00:09:10,880 --> 00:09:13,120
+schedule because you're not trying to
+
+246
+00:09:13,120 --> 00:09:15,600
+game a system. You're trying to stop a
+
+247
+00:09:15,600 --> 00:09:18,560
+human from scrolling. Myth number two,
+
+248
+00:09:18,560 --> 00:09:21,040
+you need an ATS compliant resume. The
+
+249
+00:09:21,040 --> 00:09:23,680
+myth. RSé scoring tools claim to tell
+
+250
+00:09:23,680 --> 00:09:26,080
+you how ATS compliant your resume is.
+
+251
+00:09:26,080 --> 00:09:29,519
+They assign a percentage like 67% 82%
+
+252
+00:09:29,519 --> 00:09:32,640
+93% and make it feel like you're just
+
+253
+00:09:32,640 --> 00:09:34,880
+one adjustment away from getting through
+
+254
+00:09:34,880 --> 00:09:38,080
+the system. But here's the truth. Those
+
+255
+00:09:38,080 --> 00:09:40,880
+scores aren't based on anything real.
+
+256
+00:09:40,880 --> 00:09:42,880
+Here's why it's wrong. They're not
+
+257
+00:09:42,880 --> 00:09:44,720
+coming from an ATS. Those numbers are
+
+258
+00:09:44,720 --> 00:09:46,800
+not coming from an ATS at all. They're
+
+259
+00:09:46,800 --> 00:09:49,839
+not used by recruiters. They're created
+
+260
+00:09:49,839 --> 00:09:52,640
+by third-party companies like JobCan who
+
+261
+00:09:52,640 --> 00:09:55,440
+are trying to sell resumeé audits. These
+
+262
+00:09:55,440 --> 00:09:58,320
+tools invented a metric, attach it to
+
+263
+00:09:58,320 --> 00:10:00,560
+your resume, and frame it as a barrier
+
+264
+00:10:00,560 --> 00:10:03,040
+so they can sell you their solution.
+
+265
+00:10:03,040 --> 00:10:05,200
+Once you believe that that score
+
+266
+00:10:05,200 --> 00:10:07,200
+matters, you stop writing your resume
+
+267
+00:10:07,200 --> 00:10:09,360
+for people and you start rewriting it
+
+268
+00:10:09,360 --> 00:10:12,000
+for some fake algorithm, which ends up
+
+269
+00:10:12,000 --> 00:10:14,640
+watering down your strengths. So, you
+
+270
+00:10:14,640 --> 00:10:16,959
+start chasing match percentages instead
+
+271
+00:10:16,959 --> 00:10:20,480
+of leading with what makes you hirable.
+
+272
+00:10:20,480 --> 00:10:22,720
+And the worst part, no one on the hiring
+
+273
+00:10:22,720 --> 00:10:24,640
+team will ever see that number. Here's
+
+274
+00:10:24,640 --> 00:10:26,480
+what it means for you. Optimizing your
+
+275
+00:10:26,480 --> 00:10:28,720
+resume for a fake score doesn't just
+
+276
+00:10:28,720 --> 00:10:31,760
+waste your time, it makes your resume
+
+277
+00:10:31,760 --> 00:10:34,240
+worse. You start removing the parts that
+
+278
+00:10:34,240 --> 00:10:36,399
+make you credible. All in the name of
+
+279
+00:10:36,399 --> 00:10:37,920
+chasing a number that never even
+
+280
+00:10:37,920 --> 00:10:40,959
+mattered. You don't need a higher score.
+
+281
+00:10:40,959 --> 00:10:43,200
+You need a clearer message. Here's what
+
+282
+00:10:43,200 --> 00:10:45,760
+to do instead. Again, there is no such
+
+283
+00:10:45,760 --> 00:10:48,640
+thing as an ATS compliant resume. What
+
+284
+00:10:48,640 --> 00:10:52,320
+you need is a reader compliant resume.
+
+285
+00:10:52,320 --> 00:10:54,640
+Something that a human can skim in 5
+
+286
+00:10:54,640 --> 00:10:57,279
+seconds and immediately understand why
+
+287
+00:10:57,279 --> 00:10:59,680
+you're qualified. And all you need is a
+
+288
+00:10:59,680 --> 00:11:02,240
+clean layout. Stick to standard fonts.
+
+289
+00:11:02,240 --> 00:11:03,760
+Avoid templates with graphics or
+
+290
+00:11:03,760 --> 00:11:05,839
+gimmicks. and make sure that your
+
+291
+00:11:05,839 --> 00:11:08,560
+strongest achievements show up where the
+
+292
+00:11:08,560 --> 00:11:11,760
+eye lands first because clarity gets
+
+293
+00:11:11,760 --> 00:11:14,640
+interviews. Scores don't. If you're
+
+294
+00:11:14,640 --> 00:11:16,399
+finding this video helpful, feel free to
+
+295
+00:11:16,399 --> 00:11:18,560
+subscribe. Myth number three, the white
+
+296
+00:11:18,560 --> 00:11:21,200
+font trick works. Oh god. So, here's the
+
+297
+00:11:21,200 --> 00:11:24,959
+myth. This is the zombie of ré advice.
+
+298
+00:11:24,959 --> 00:11:26,959
+And no matter how many times it gets
+
+299
+00:11:26,959 --> 00:11:30,000
+debunked, it keeps coming back. The idea
+
+300
+00:11:30,000 --> 00:11:32,560
+is this. If you hide the job description
+
+301
+00:11:32,560 --> 00:11:34,800
+or keywords in white font at the bottom
+
+302
+00:11:34,800 --> 00:11:37,519
+of your resume, the ATS will scan and
+
+303
+00:11:37,519 --> 00:11:40,800
+see them, but human recruiters won't.
+
+304
+00:11:40,800 --> 00:11:43,200
+So, it gets pitched as this like clever
+
+305
+00:11:43,200 --> 00:11:46,240
+workaround. But it's not clever and it
+
+306
+00:11:46,240 --> 00:11:49,120
+doesn't work. Here's why it's wrong. As
+
+307
+00:11:49,120 --> 00:11:51,200
+a recruiter, I've seen what happens when
+
+308
+00:11:51,200 --> 00:11:53,680
+someone tries this. So you submit your
+
+309
+00:11:53,680 --> 00:11:56,399
+resume, it goes into the ATS and
+
+310
+00:11:56,399 --> 00:11:59,040
+everything, including the white font
+
+311
+00:11:59,040 --> 00:12:01,920
+gets extracted into plain text. That
+
+312
+00:12:01,920 --> 00:12:04,560
+invisible block of key words are now
+
+313
+00:12:04,560 --> 00:12:07,040
+part of your application record. If a
+
+314
+00:12:07,040 --> 00:12:09,040
+recruiter copies and pastes your resume
+
+315
+00:12:09,040 --> 00:12:11,279
+to send it to a hiring manager, that
+
+316
+00:12:11,279 --> 00:12:15,200
+hidden section shows up in full. And in
+
+317
+00:12:15,200 --> 00:12:17,440
+that moment, you've gone from being a
+
+318
+00:12:17,440 --> 00:12:19,680
+potential fit to someone who's trying to
+
+319
+00:12:19,680 --> 00:12:22,639
+game the system. Also, don't write words
+
+320
+00:12:22,639 --> 00:12:24,639
+like hire me in white font thinking that
+
+321
+00:12:24,639 --> 00:12:26,079
+a recruiter is putting your resume into
+
+322
+00:12:26,079 --> 00:12:28,560
+chat GBT asking if it should hire you.
+
+323
+00:12:28,560 --> 00:12:31,200
+That is silly. That is ridiculous. But
+
+324
+00:12:31,200 --> 00:12:33,600
+sadly, thanks to people on platforms
+
+325
+00:12:33,600 --> 00:12:35,920
+like Tik Tok who are just chasing views,
+
+326
+00:12:35,920 --> 00:12:37,680
+this has become a problem. Here's what
+
+327
+00:12:37,680 --> 00:12:39,440
+it means for you. Now, you think you're
+
+328
+00:12:39,440 --> 00:12:41,120
+improving your odds, but what you're
+
+329
+00:12:41,120 --> 00:12:43,440
+really doing is signaling that you don't
+
+330
+00:12:43,440 --> 00:12:46,000
+trust your own experience to speak for
+
+331
+00:12:46,000 --> 00:12:48,480
+itself. The white font trick doesn't
+
+332
+00:12:48,480 --> 00:12:50,480
+make you look techsavvy. It makes you
+
+333
+00:12:50,480 --> 00:12:53,600
+look insecure and a risk. Here's what to
+
+334
+00:12:53,600 --> 00:12:55,600
+do instead. If the job calls for a
+
+335
+00:12:55,600 --> 00:12:59,040
+specific skill, don't hide it, highlight
+
+336
+00:12:59,040 --> 00:13:02,160
+it. Instead of burying the phrase data
+
+337
+00:13:02,160 --> 00:13:05,440
+analysis 10 times in invisible text,
+
+338
+00:13:05,440 --> 00:13:07,680
+write a line that shows that you've done
+
+339
+00:13:07,680 --> 00:13:09,440
+it. So, for example, you could say,
+
+340
+00:13:09,440 --> 00:13:11,519
+"Perform data analysis on customer
+
+341
+00:13:11,519 --> 00:13:13,839
+retention leading to a 15% increase in
+
+342
+00:13:13,839 --> 00:13:16,079
+engagement." That's how you show
+
+343
+00:13:16,079 --> 00:13:18,880
+alignment and that's how you get
+
+344
+00:13:18,880 --> 00:13:21,839
+noticed. Not by tricking a system, but
+
+345
+00:13:21,839 --> 00:13:25,120
+by making your fit undeniable. Myth
+
+346
+00:13:25,120 --> 00:13:27,600
+number four. ATS systems use AI to
+
+347
+00:13:27,600 --> 00:13:29,680
+screen candidates. Here's the myth.
+
+348
+00:13:29,680 --> 00:13:32,560
+There is a super persistent belief that
+
+349
+00:13:32,560 --> 00:13:34,720
+modern ATS platforms use AI to
+
+350
+00:13:34,720 --> 00:13:36,399
+automatically evaluate and reject
+
+351
+00:13:36,399 --> 00:13:38,560
+candidates. That the system somehow
+
+352
+00:13:38,560 --> 00:13:40,639
+scans your resume, scores it, ranks you,
+
+353
+00:13:40,639 --> 00:13:43,279
+and filters you out before a human ever
+
+354
+00:13:43,279 --> 00:13:45,519
+gets involved. It sounds high-tech. It
+
+355
+00:13:45,519 --> 00:13:47,600
+sounds efficient. But that is not how
+
+356
+00:13:47,600 --> 00:13:50,000
+hiring works. Here's why it's wrong.
+
+357
+00:13:50,000 --> 00:13:52,480
+Most ATS platforms aren't powered by
+
+358
+00:13:52,480 --> 00:13:55,600
+advanced AI. They're old legacy systems
+
+359
+00:13:55,600 --> 00:13:59,040
+that are like 20, 30 years old, and
+
+360
+00:13:59,040 --> 00:14:00,800
+they're basically patched together with
+
+361
+00:14:00,800 --> 00:14:03,199
+like duct tape. They were built to
+
+362
+00:14:03,199 --> 00:14:06,639
+track, not to judge. You can't plug
+
+363
+00:14:06,639 --> 00:14:08,880
+machine learning into a 20-year-old
+
+364
+00:14:08,880 --> 00:14:11,120
+workflow and expect it to make hiring
+
+365
+00:14:11,120 --> 00:14:13,760
+decisions. And legally, companies are
+
+366
+00:14:13,760 --> 00:14:16,399
+not allowed to use AI in that way. Not
+
+367
+00:14:16,399 --> 00:14:17,920
+without running into some serious
+
+368
+00:14:17,920 --> 00:14:20,320
+compliance issues. Right now, there are
+
+369
+00:14:20,320 --> 00:14:22,000
+lawsuits against platforms that are
+
+370
+00:14:22,000 --> 00:14:24,959
+suspected of doing exactly that.
+No.
+
+371
+00:14:24,959 --> 00:14:28,800
+God, please. No. No.
+The risk is too
+
+372
+00:14:28,800 --> 00:14:32,560
+high. The systems aren't that smart. And
+
+373
+00:14:32,560 --> 00:14:34,399
+recruiters aren't outsourcing judgment
+
+374
+00:14:34,399 --> 00:14:36,240
+to an algorithm. Here's what it means
+
+375
+00:14:36,240 --> 00:14:38,320
+for you. If you're spending hours trying
+
+376
+00:14:38,320 --> 00:14:40,800
+to beat the AI, you're solving for a
+
+377
+00:14:40,800 --> 00:14:42,800
+problem that doesn't exist. There's no
+
+378
+00:14:42,800 --> 00:14:45,120
+machine making hiring decisions. But
+
+379
+00:14:45,120 --> 00:14:46,959
+there is a recruiter that's skimming
+
+380
+00:14:46,959 --> 00:14:50,079
+your resume in real time under pressure
+
+381
+00:14:50,079 --> 00:14:52,160
+and deciding in seconds whether to keep
+
+382
+00:14:52,160 --> 00:14:54,560
+reading or to reject you. So here's what
+
+383
+00:14:54,560 --> 00:14:56,560
+you should do instead. Write for a
+
+384
+00:14:56,560 --> 00:14:59,440
+person, not a platform. That means
+
+385
+00:14:59,440 --> 00:15:01,600
+structuring your resume so a human can
+
+386
+00:15:01,600 --> 00:15:03,760
+immediately grasp your relevance and
+
+387
+00:15:03,760 --> 00:15:06,880
+results. Lead with impact. Use language
+
+388
+00:15:06,880 --> 00:15:09,920
+that's easy to skim. Make it obvious
+
+389
+00:15:09,920 --> 00:15:12,720
+where you've made a difference because
+
+390
+00:15:12,720 --> 00:15:15,040
+no one's scanning for perfection, but
+
+391
+00:15:15,040 --> 00:15:17,199
+they are scanning for clarity. Myth
+
+392
+00:15:17,199 --> 00:15:19,199
+number five, getting rejected means the
+
+393
+00:15:19,199 --> 00:15:20,800
+system filtered you out. Here's the
+
+394
+00:15:20,800 --> 00:15:23,199
+myth. You apply, you hear nothing, and
+
+395
+00:15:23,199 --> 00:15:25,440
+you assume the ATS rejected you. That
+
+396
+00:15:25,440 --> 00:15:27,279
+some hidden algorithm scanned your
+
+397
+00:15:27,279 --> 00:15:29,279
+resume, decided you weren't qualified,
+
+398
+00:15:29,279 --> 00:15:32,160
+and filtered you out before a human even
+
+399
+00:15:32,160 --> 00:15:35,680
+looked. This is chocolate. Chocolate was
+
+400
+00:15:35,680 --> 00:15:38,320
+my dad's cat and when he gets mosquito
+
+401
+00:15:38,320 --> 00:15:40,639
+bites on his nose and gets a little
+
+402
+00:15:40,639 --> 00:15:43,279
+inflamed and we love him. He's the best
+
+403
+00:15:43,279 --> 00:15:45,600
+kitty in the world.
+And now back to your
+
+404
+00:15:45,600 --> 00:15:47,680
+regularly scheduled program.
+It feels
+
+405
+00:15:47,680 --> 00:15:49,440
+like there's this invisible wall between
+
+406
+00:15:49,440 --> 00:15:51,680
+you and a job and that's not what's
+
+407
+00:15:51,680 --> 00:15:54,000
+happening. Here's why it's wrong. This
+
+408
+00:15:54,000 --> 00:15:56,160
+belief that some system filtered you out
+
+409
+00:15:56,160 --> 00:15:58,079
+automatically is one of the biggest
+
+410
+00:15:58,079 --> 00:15:59,920
+distractions in the entire job search
+
+411
+00:15:59,920 --> 00:16:02,399
+process. And here's the truth. Even if
+
+412
+00:16:02,399 --> 00:16:04,320
+that kind of filtering existed, it
+
+413
+00:16:04,320 --> 00:16:07,279
+wouldn't solve your actual problem.
+
+414
+00:16:07,279 --> 00:16:10,480
+Because the real issue here is volume.
+
+415
+00:16:10,480 --> 00:16:12,639
+Hundreds and thousands of people apply
+
+416
+00:16:12,639 --> 00:16:16,480
+to jobs every day. Many are qualified
+
+417
+00:16:16,480 --> 00:16:19,279
+and a lot more are unqualified. So even
+
+418
+00:16:19,279 --> 00:16:21,600
+if you optimize your resume perfectly
+
+419
+00:16:21,600 --> 00:16:23,920
+for some imaginary score, you're just
+
+420
+00:16:23,920 --> 00:16:25,680
+landing in a bigger pile of other people
+
+421
+00:16:25,680 --> 00:16:27,759
+who did the same thing. Now, let me try
+
+422
+00:16:27,759 --> 00:16:29,759
+to frame this differently. People talk
+
+423
+00:16:29,759 --> 00:16:31,680
+about hacking the YouTube algorithm in
+
+424
+00:16:31,680 --> 00:16:33,600
+the same way. It's as if there's some
+
+425
+00:16:33,600 --> 00:16:35,519
+secret formula that you can unlock to go
+
+426
+00:16:35,519 --> 00:16:38,320
+viral, but anyone who's created content
+
+427
+00:16:38,320 --> 00:16:41,040
+seriously knows the truth. The algorithm
+
+428
+00:16:41,040 --> 00:16:44,639
+is the audience. Same with your resume.
+
+429
+00:16:44,639 --> 00:16:46,480
+There's no secret algorithm scoring your
+
+430
+00:16:46,480 --> 00:16:49,040
+application. The algorithm is the
+
+431
+00:16:49,040 --> 00:16:51,759
+recruiter. The algorithm is the hiring
+
+432
+00:16:51,759 --> 00:16:55,360
+manager, the actual humans viewing your
+
+433
+00:16:55,360 --> 00:16:57,360
+resume. And if they don't immediately
+
+434
+00:16:57,360 --> 00:16:58,959
+see something that makes them stop
+
+435
+00:16:58,959 --> 00:17:01,519
+scrolling, you're gone. It's also worth
+
+436
+00:17:01,519 --> 00:17:03,680
+stating that most people don't know, but
+
+437
+00:17:03,680 --> 00:17:07,199
+federal rules like OFCCP and EEOC
+
+438
+00:17:07,199 --> 00:17:09,360
+explicitly prohibit using automated
+
+439
+00:17:09,360 --> 00:17:11,439
+tools to make hiring decisions. Every
+
+440
+00:17:11,439 --> 00:17:13,679
+resume is supposed to be reviewed by
+
+441
+00:17:13,679 --> 00:17:16,480
+human eyes. That's not optional and it's
+
+442
+00:17:16,480 --> 00:17:19,760
+required by law. So, this idea of AI or
+
+443
+00:17:19,760 --> 00:17:21,600
+bots rejecting you before anyone reads
+
+444
+00:17:21,600 --> 00:17:24,160
+your resume, it's not just wrong, it's
+
+445
+00:17:24,160 --> 00:17:26,000
+impossible. Here's what it means for
+
+446
+00:17:26,000 --> 00:17:27,919
+you. You're not getting filtered out by
+
+447
+00:17:27,919 --> 00:17:30,080
+a robot. You're just getting overlooked
+
+448
+00:17:30,080 --> 00:17:32,320
+by a person who has too many resumes and
+
+449
+00:17:32,320 --> 00:17:34,080
+too little time. If you want to get
+
+450
+00:17:34,080 --> 00:17:36,160
+picked, stop worrying about systems and
+
+451
+00:17:36,160 --> 00:17:38,880
+start thinking about story selling your
+
+452
+00:17:38,880 --> 00:17:41,919
+skills and when you apply to jobs.
+
+453
+00:17:41,919 --> 00:17:44,480
+Timing is much more important. Here's
+
+454
+00:17:44,480 --> 00:17:46,240
+what to do instead. Optimize for
+
+455
+00:17:46,240 --> 00:17:48,880
+attention, not for software. Make your
+
+456
+00:17:48,880 --> 00:17:51,840
+value clear in the first few lines by
+
+457
+00:17:51,840 --> 00:17:54,240
+leading with results. Use formatting
+
+458
+00:17:54,240 --> 00:17:56,080
+that supports quick scanning, not
+
+459
+00:17:56,080 --> 00:17:58,320
+keyword stuffing. Because your resume
+
+460
+00:17:58,320 --> 00:18:00,320
+isn't being judged by a system, it's
+
+461
+00:18:00,320 --> 00:18:02,480
+being skimmed by a human. And humans
+
+462
+00:18:02,480 --> 00:18:04,480
+don't respond to scores. They respond to
+
+463
+00:18:04,480 --> 00:18:06,640
+clarity. Now, let's talk about what
+
+464
+00:18:06,640 --> 00:18:09,600
+actually works. So, let's set aside the
+
+465
+00:18:09,600 --> 00:18:12,000
+algorithm myths. Okay, we talked enough
+
+466
+00:18:12,000 --> 00:18:13,840
+about them. Because once your resume is
+
+467
+00:18:13,840 --> 00:18:16,400
+submitted, the real question isn't did
+
+468
+00:18:16,400 --> 00:18:18,559
+the system understand it. It's did a
+
+469
+00:18:18,559 --> 00:18:20,720
+human care enough to keep reading.
+
+470
+00:18:20,720 --> 00:18:23,679
+That's the game. Not automation, not
+
+471
+00:18:23,679 --> 00:18:26,320
+trickery. Clarity. Here's what
+
+472
+00:18:26,320 --> 00:18:27,919
+successful candidates actually do
+
+473
+00:18:27,919 --> 00:18:30,320
+consistently. One, they write for the
+
+474
+00:18:30,320 --> 00:18:33,120
+reader, not the system. Recruiters skim
+
+475
+00:18:33,120 --> 00:18:35,600
+fast. They're juggling multiple roles,
+
+476
+00:18:35,600 --> 00:18:37,120
+hundreds of résumés, and tight
+
+477
+00:18:37,120 --> 00:18:39,520
+deadlines. If your resume opens with a
+
+478
+00:18:39,520 --> 00:18:41,440
+dense block of text, or generic job
+
+479
+00:18:41,440 --> 00:18:43,280
+duties, you've already made their job
+
+480
+00:18:43,280 --> 00:18:46,480
+harder. The resume that gets noticed are
+
+481
+00:18:46,480 --> 00:18:48,640
+scannable and are instantly clear. They
+
+482
+00:18:48,640 --> 00:18:51,039
+don't bury the good stuff. Instead, they
+
+483
+00:18:51,039 --> 00:18:53,440
+lead with it. Here's what to do. Make
+
+484
+00:18:53,440 --> 00:18:56,080
+your most recent job title immediately
+
+485
+00:18:56,080 --> 00:18:58,480
+obvious. That way, you frontload your
+
+486
+00:18:58,480 --> 00:19:00,720
+best accomplishments. Use a layout that
+
+487
+00:19:00,720 --> 00:19:03,200
+works on any screen. Number two, they
+
+488
+00:19:03,200 --> 00:19:05,520
+show business impact, not job activity.
+
+489
+00:19:05,520 --> 00:19:07,039
+If your bullet points sound like a job
+
+490
+00:19:07,039 --> 00:19:08,880
+description, like managed weekly
+
+491
+00:19:08,880 --> 00:19:12,000
+standups or oversaw internal comms,
+
+492
+00:19:12,000 --> 00:19:14,320
+you're describing your job duties. What
+
+493
+00:19:14,320 --> 00:19:17,039
+recruiters want to see is momentum,
+
+494
+00:19:17,039 --> 00:19:19,600
+impact. What changed because you were
+
+495
+00:19:19,600 --> 00:19:21,840
+there? Here's what to do. Highlight
+
+496
+00:19:21,840 --> 00:19:24,320
+outcomes with specific numbers like
+
+497
+00:19:24,320 --> 00:19:27,440
+reduce churn by 14%, cut onboarding time
+
+498
+00:19:27,440 --> 00:19:29,520
+by 3 weeks, increase pipeline
+
+499
+00:19:29,520 --> 00:19:31,919
+conversions by 22%. These are the
+
+500
+00:19:31,919 --> 00:19:34,240
+results that tell a story that moves the
+
+501
+00:19:34,240 --> 00:19:36,559
+reader forward. Number three, they
+
+502
+00:19:36,559 --> 00:19:38,640
+bridge the title gap before someone
+
+503
+00:19:38,640 --> 00:19:40,559
+disqualifies them. Here's what most
+
+504
+00:19:40,559 --> 00:19:42,799
+people miss. If your current title
+
+505
+00:19:42,799 --> 00:19:44,320
+doesn't match the role you're applying
+
+506
+00:19:44,320 --> 00:19:46,880
+for, even if your experience is perfect,
+
+507
+00:19:46,880 --> 00:19:48,720
+you may get skipped. Not because you're
+
+508
+00:19:48,720 --> 00:19:50,720
+unqualified, but because your title
+
+509
+00:19:50,720 --> 00:19:52,640
+doesn't translate. Here's what to do
+
+510
+00:19:52,640 --> 00:19:55,600
+instead. Add context. Use parenthesis
+
+511
+00:19:55,600 --> 00:19:58,960
+and add a clarifier. Lead with a oneline
+
+512
+00:19:58,960 --> 00:20:01,520
+summary that connects the dots, like
+
+513
+00:20:01,520 --> 00:20:03,840
+product manager open parenthesis.
+
+514
+00:20:03,840 --> 00:20:05,600
+Functionally leading road map without
+
+515
+00:20:05,600 --> 00:20:08,080
+formal title close parenthesis. If they
+
+516
+00:20:08,080 --> 00:20:11,200
+can't see your fit within a few seconds,
+
+517
+00:20:11,200 --> 00:20:12,960
+they're not going to keep reading. So,
+
+518
+00:20:12,960 --> 00:20:15,360
+the bottom line here is instead of
+
+519
+00:20:15,360 --> 00:20:18,000
+asking, "Did I get enough keywords?"
+
+520
+00:20:18,000 --> 00:20:20,559
+Start by asking, "Does this make sense
+
+521
+00:20:20,559 --> 00:20:22,960
+to a human if they're skimming it in 5
+
+522
+00:20:22,960 --> 00:20:24,880
+seconds?" Because the recruiter isn't
+
+523
+00:20:24,880 --> 00:20:27,280
+your enemy. The ATS isn't your
+
+524
+00:20:27,280 --> 00:20:29,760
+gatekeeper. Your real challenge is
+
+525
+00:20:29,760 --> 00:20:32,240
+simple. Get seen, get read, and get
+
+526
+00:20:32,240 --> 00:20:34,159
+remembered. And that starts with
+
+527
+00:20:34,159 --> 00:20:36,480
+clarity. One other bonus tip that I want
+
+528
+00:20:36,480 --> 00:20:38,720
+to point out to you is this. Some people
+
+529
+00:20:38,720 --> 00:20:40,720
+will say, "Well, Farah, within a few
+
+530
+00:20:40,720 --> 00:20:42,720
+seconds, I'm getting rejected by the
+
+531
+00:20:42,720 --> 00:20:44,720
+applicant tracking system." And that
+
+532
+00:20:44,720 --> 00:20:46,960
+might be true, but it's not because the
+
+533
+00:20:46,960 --> 00:20:49,679
+applicant tracking system is using any
+
+534
+00:20:49,679 --> 00:20:52,080
+type of automation to reject you.
+
+535
+00:20:52,080 --> 00:20:54,880
+Instead, what usually is happening is
+
+536
+00:20:54,880 --> 00:20:56,960
+when you apply to a job, they may ask
+
+537
+00:20:56,960 --> 00:20:59,520
+you a couple of questions to determine
+
+538
+00:20:59,520 --> 00:21:01,360
+whether or not you're somebody that they
+
+539
+00:21:01,360 --> 00:21:03,120
+want to hire. Some of those questions
+
+540
+00:21:03,120 --> 00:21:06,159
+could be, are you over 18 years of age?
+
+541
+00:21:06,159 --> 00:21:08,320
+Do you require sponsorship, like visa
+
+542
+00:21:08,320 --> 00:21:10,320
+sponsorship? Some companies don't
+
+543
+00:21:10,320 --> 00:21:12,720
+sponsor visas, and some companies have
+
+544
+00:21:12,720 --> 00:21:14,559
+an age limit of who they're able to
+
+545
+00:21:14,559 --> 00:21:17,360
+hire. We call those knockout questions.
+
+546
+00:21:17,360 --> 00:21:19,600
+So, knockout questions are the ones that
+
+547
+00:21:19,600 --> 00:21:22,080
+can automatically reject you. But those
+
+548
+00:21:22,080 --> 00:21:24,880
+questions were set up by the recruiter
+
+549
+00:21:24,880 --> 00:21:27,280
+in order to filter people out at the
+
+550
+00:21:27,280 --> 00:21:29,440
+very beginning. But that's not the core
+
+551
+00:21:29,440 --> 00:21:31,280
+of what those applications and what
+
+552
+00:21:31,280 --> 00:21:33,760
+those systems are uh are designed to do.
+
+553
+00:21:33,760 --> 00:21:35,200
+So if you've been wondering why your
+
+554
+00:21:35,200 --> 00:21:37,200
+applications go silent, why you're not
+
+555
+00:21:37,200 --> 00:21:38,640
+hearing back, or what's wrong with your
+
+556
+00:21:38,640 --> 00:21:40,799
+resume, it's not because of some hidden
+
+557
+00:21:40,799 --> 00:21:42,960
+algorithm. It's because you were solving
+
+558
+00:21:42,960 --> 00:21:45,280
+the wrong problem. Now that you know how
+
+559
+00:21:45,280 --> 00:21:46,880
+these systems actually work, you can
+
+560
+00:21:46,880 --> 00:21:48,880
+stop optimizing for filters that don't
+
+561
+00:21:48,880 --> 00:21:51,919
+exist and start focusing on what does.
+
+562
+00:21:51,919 --> 00:21:54,159
+writing a resume that makes your value
+
+563
+00:21:54,159 --> 00:21:56,480
+from a business perspective clear to the
+
+564
+00:21:56,480 --> 00:21:58,559
+people who make the decisions. Because
+
+565
+00:21:58,559 --> 00:22:00,480
+when you stop guessing and start
+
+566
+00:22:00,480 --> 00:22:02,559
+targeting the right things, you're not
+
+567
+00:22:02,559 --> 00:22:04,400
+just tweaking your resume, you're giving
+
+568
+00:22:04,400 --> 00:22:06,159
+yourself a real shot at landing
+
+569
+00:22:06,159 --> 00:22:07,840
+interviews for the jobs that you
+
+570
+00:22:07,840 --> 00:22:09,919
+actually want. Watch this next because
+
+571
+00:22:09,919 --> 00:22:11,679
+it builds on everything that we just
+
+572
+00:22:11,679 --> 00:22:14,679
+covered.
+
+573
+00:22:16,400 --> 00:22:52,839
+[Music]

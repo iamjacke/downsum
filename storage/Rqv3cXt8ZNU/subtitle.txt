@@ -1,0 +1,353 @@
+thanks to Matt X for sponsoring today's
+video it's fairly common to say that
+mathematics is unreasonably effective at
+describing the natural world well I
+posit that within mathematics linear
+algebra is unreasonably effective at
+studying the rest of mathematics and
+that's well what we'd like to look at
+today and that is how we can explore
+some ideas that don't seem connected to
+linear algebra via linear your algebra
+so what's the big idea here well you
+want to start with a mathematical
+structure you know maybe that's going to
+be a group or maybe that's going to be
+some sort of algebraic structure or
+maybe that's going to be the derivative
+or something and then you want to
+translate that mathematical structure
+into the language of linear algebra and
+once you're in this linear algebraic
+setting you can study this setup with
+the powerful tools of of linear algebra
+and so there are many many powerful
+tools of linear algebra we'll see some
+of them and while studying inside of
+this linear algebra framework you get
+more deep understanding of the original
+mathematical
+structure okay so now that we have an
+overview of what we want to do today
+let's jump into our first example I'm
+really excited to tell you about the
+sponsor for today's video instead of
+like normal when videos are sponsored by
+companies that want to sell you things
+this company wants to hire you for a job
+so our video was sponsored by mattx Matt
+X is a company developing chips for
+large language models by investing all
+of their silicon in this specialized
+application their chip can perform much
+better than gpus and they're hiring
+software compiler machine learning and
+silicon engineering roles and I think
+probably there are are many many people
+out there in the audience that would be
+perfect for this type of position so
+head over to mx.com jobs for more
+information and to apply if you're
+interested thanks once again to Matt X
+for sponsoring today's video so for our
+first setup let's consider a
+four-dimensional real Vector space I'll
+call it V and I'm going to span it by
+the following four functions so let's
+recall the space of smooth fun functions
+makes a vector space and this is simply
+a Subspace of that larger Vector space
+so my four functions are x * sin x x *
+cosine of x sin x and cosine of x but
+since this is four-dimensional it has
+four basis vectors that means it's
+isomorphic to R4 where we think of that
+that as just four entry column
+vectors and that isomorphism can be
+given by the following rule that this is
+how we want to think about it so X sinx
+is assigned to well sometimes that's
+called the vector E1 so it's 1 0 0 0
+then x cosine of x is the next standard
+basis Vector 0 1 0 0 sinx will assign to
+0 0 1 0 and finally cine X will assign
+to 0000
+01 and what we want to do here well
+there are a number of things we could do
+but let's just see what the derivative
+does to our space V and if we can turn
+that into a more familiar linear
+algebraic setup which might involve a
+matrix okay so let's maybe make a
+diagram first let's say we've got this
+map from V to V which is given by simply
+taking the taking the derivative and
+then we've got this assignment of V to
+R4 going down each of the
+sides and then over here we've got
+something that I'll call Capital D which
+we'll see will be a 4x4 Matrix and we
+want to choose this capital D so that
+this is a so-called commutative diagram
+which means we can start over here in
+capital V and take any path we want to
+R4 down here and we'll get the same
+result that means that in this setup
+capital D will be a
+representation of our
+derivative okay but let's recall to get
+a matrix representation of any linear
+transformation you really only need to
+know what it's doing to the basis
+vectors so let's see that so we've got
+the derivative with respect to X of x
+sinx equals what well that's pretty easy
+with the product rule we'll have x *
+cine of X and then
+plus sin of
+X but then Translating that into what we
+want this Matrix to do that means this
+Matrix D should multiply into our Vector
+1 0 0 0 and give us the vector 0 1 1
+0 that's because that's the vector of X
+sin x and then the Vector of X cos X+
+sin of X okay good so this is giving us
+one idea of what's going on here with
+our Matrix representation now let's look
+at another idea so if we take the
+derivative with respect to X of x *
+cosine of x again we can use the product
+rule to give us - x * sin x + cosine of
+x but if we turn this into Matrix Vector
+setup that means D should multiply into
+our Vector E2 the second standard basis
+vector and give us - 1 0 0 1 okay nice
+now let's see what happens to the
+remaining two vectors so if we take the
+derivative with respect to X of sinine
+of X we simply get cosine of x but that
+means D on the vector 00 1 0 should give
+us 0 0 0 1 just given the assignment
+that we're making throughout here uh you
+know with the magenta
+underlines and then finally the
+derivative with respect to X of cos x is
+negative s of X but that means D on 0 0
+01 should be 0 0 1
+0 okay great so there we've got
+everything we need we have D acting on
+all of of the standard basis vectors but
+that gives us the shape of D so we can
+just read this off so D will be 0 1 1 0
+so I'm reading this column
+wise and then 1 0 0 1 and then 0 0 0 1
+and finally 0 0 -1
+0 okay so there we have it now as an
+application I'd like to take its inverse
+and think about well what's the inverse
+of the derivative well it's the
+anti-derivative or the indefinite
+integral and well I won't go through the
+details here but D inverse can fairly
+easily be calculated to
+be 0 -1 1 0 that's our first column and
+then 1 0 0 1 that's our second column
+and then 0 0 0 -1 and then finally 0 0 1
+0 great so that means if we wanted to do
+something that would generally be kind
+of tricky in fact involve integration by
+parts like the integral of x sin of X DX
+we can instead think of this happening
+within the Matrix Vector world so this
+should be D inverse of 1 0 0
+where D invers is well the Matrix that I
+have up there so you can do the matrix
+multiplication and you'll see that this
+is equal to 0 -1 1 0 but then putting
+that back into terms of our sin x cosine
+x x sin x and so on and so forth we'll
+see that we get min - x cos x plus sin
+of
+X which of course we're missing the plus
+a con constant but that's because that's
+not encoded into this linear algebra
+setup here but that is in fact the
+anti-derivative that you would get by
+doing the integration by parts here okay
+so let's look at another example so for
+our next example I'll do an example of
+how a group may be represented in linear
+algebra via a matrix and the group that
+we'll work with here is ZN which is the
+set of a equivalence classes modulo n
+but we can really think about it just as
+the numbers 0 1 2 all the way up to n
+minus one where addition is done modulo
+n which means we take the normal sum of
+two numbers but then divide by n and
+keep the remainder in other words we
+reduce mod n so for example so that
+we're all on the same page inside of Z8
+we have 3 + 7 you might think that
+that's equal to 10
+but if we divide by eight and keep the
+remainder we get the number two that's
+because the quotient would be one and
+then the remainder would
+be2 and then similarly 6 + 5 that looks
+like 11 but mod 8 is three and then
+finally if we look at something like 4 +
+4 well that's going to be 8 but that's
+equal 0 mod 8 because it's a multiple of
+8 but now what we'd like to do is
+somehow take elements of ZN and write
+them as matrices and here's how we can
+do it so we can in fact write these as
+2x two matrices with real
+entries and the assignment goes like
+this so we'll take the number M and
+we'll assign it to the following 2x two
+Matrix so it'll be cine of 2 piun m/ n n
+and then minus s of 2 piun m / n and
+then down here we'll have sin of 2 pi m
+/ n and then here we'll have cine of 2
+pi m /
+n and let's maybe see why this works and
+it all comes down to the fact that this
+really looks like a rotation Matrix and
+in fact we've got this more general
+formula that if we have a cosine Alpha a
+minus sin Alpha a sin Alpha and a cosine
+Alpha Matrix and then a similar cosine
+beta minus sin beta and then sin beta
+and cosine beta Matrix if we multiply
+these two
+matrices well I won't write it out long
+ways but what you'll see is that the
+entries look suspiciously like the sum
+angle formulas for S and cosine and that
+gives us the following Matrix cosine of
+alpha plus beta minus s of alpha + beta
+and then here we have S of alpha plus
+beta and cine of alpha plus beta so in
+fact we've turned
+addition into matrix
+multiplication so let's see if we have L
++ m happening inside of
+ZN well that should look like well this
+matrix multiplication with inside of m2x
+2R so let's check that it
+works so I'm just going to copy these
+things down okay so there's copying Down
+The Matrix Associated to L and the
+Matrix Associated to M but then by this
+sum rule that we had for the cosine and
+S function that's going to give us in
+this top entry the co s of 2 piun and
+then L + m / n and then here we'll have
+minus s of 2 pi and then L + m over n
+and then I'll just put stars down here
+for similar entries in the lower bit but
+let's notice that s and cosine are both
+2 pi periodic so that 2 pi periodicity
+here means that this addition is really
+working modulo n because we could divide
+by n and we'll simply get a multiple of
+2 pi out of this right here but you know
+like I said that's exactly the same as
+doing addition modulo in within this
+cosine function and so that's allowed us
+to represent this addition modulo in as
+matrix multiplication in this you know
+set of matrices with entries in the real
+numbers so just as a broader take this
+is an example of a group
+representation and the representation of
+groups is like a really important way to
+study you know groups in general okay so
+let's end with one more kind of hint
+towards an application here's another
+brief glimpse into how linear algebra is
+used in kind of the modern world of data
+science and machine learning so broadly
+we want to think about ways to encode
+data into matrices and then once that
+data is encoded into
+matrices well you might do a number of
+things with it perhaps you would do a
+so-called singular value
+decomposition or maybe you do some sort
+of other Matrix factorization Rule and
+which one you choose will depend on
+exactly what parts of the data you'd
+like to highlight so this is like really
+kind kind of a big subject at the moment
+so I'm not going to really go into it
+that deeply it would take many many
+hours but just really briefly you could
+like take a picture like this wonderful
+picture that I've drawn and you could
+encode each pixel of this picture into a
+matrix via its color so in other words
+we've got this Matrix over here and the
+size of the Matrix is well it depends on
+the number of pixels kind of in the
+horizontal and vertical direction of
+this picture and you go to a certain
+entry of this Matrix and there's going
+to be a number in there and that number
+is going to depend on the color of the
+pixel like I said and so that'll encode
+this picture into you know an array or a
+matrix if you want to think about it
+using linear algebra
+terminology another thing you could look
+at is a network or a graph and so in a
+graph you've got so called vertices or
+nodes and you have edges which are
+connections between the vertices or
+nodes and so graph Theory or maybe the
+study of these networks are kind of one
+and the same and they have a lot of like
+really interesting applications into how
+the web works at the moment so here's a
+really simple example so we've got a
+graph with five vertices so 1 2 3 4 five
+is how I've labeled them and we could
+encode this graph into something called
+an adjacency Matrix and in an adjacency
+Matrix you get zeros if nodes are not
+connected or you get ones if nodes are
+connected so let's notice that one has
+an edge from itself to itself and an
+edge to five so that means one is
+connected to itself and to five so that
+means in this First Column which is the
+column representing this first node one
+you've got a one in the first entry and
+one in the fifth entry but Zer
+everywhere else's so that represents the
+connection to itself and to five and
+then for all of the other nodes you have
+similar ways of building those columns
+so for example the fourth node is
+connected to the second the third and
+itself so if you go over here to this
+fourth column you see that you have
+zeros in the first and the fifth entry
+but one everywhere else
+okay so there you have it three examples
+of how linear algebra is super useful in
+studying ideas from mathematics and in
+fact these areas of mathematics that
+we've looked at you know differential
+calculus and then group Theory and then
+you know maybe data science seem to be
+pretty disconnected in their own right
+so I think it's nice that linear algebra
+forms kind of a certain universal
+language for studying all of them so
+maybe Post in the comments your favorite
+application of linear algebra and thanks
+for sticking around that's a good place
+to stop

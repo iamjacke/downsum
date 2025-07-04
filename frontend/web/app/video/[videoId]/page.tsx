@@ -53,7 +53,7 @@ function getYoutubeEmbedUrl(videoId: string) {
   return `https://www.youtube.com/embed/${videoId}?enablejsapi=1`;
 }
 
-export default async function Page({ params }: { params: { videoId: string } } | { params: Promise<{ videoId: string }> }) {
+export default async function Page({ params }: { params: Promise<{ videoId: string }> }) {
   const { videoId } = await params;
   const video = await getVideo(videoId);
   if (!video) return (

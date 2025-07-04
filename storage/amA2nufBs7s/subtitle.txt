@@ -1,0 +1,526 @@
+So today I'm very excited to show you
+all of the Windows games testing that
+I've been doing on my Mac thanks to the
+new version of Gameporting Toolkit 3.0.
+And not only do we have a bunch of games
+that previously never worked on a Mac,
+for example, Star Wars Outlaws, Horizon
+Forbidden West, Starfield, we also have
+fixes for games which had graphical
+issues or stability issues. For example,
+Final Fantasy 7 Rebirth, Dragon Age
+Veilgard, and Red Dead Redemption 2. So
+today I'm going to be testing out 10 new
+Windows games that now work a hell of a
+lot better on a Mac. And we're also
+going to be testing out some of the new
+features, including DLSS. So within
+Gameporting Toolkit 3.0, we now have the
+ability to run Metal FX upscaling and
+frame generation on virtually any game
+that already supports Nvidia's DLSS
+using a specific hook. And the first
+half of this video is going to be all
+about how to get all of this working
+through Crossover. But before we get
+into that, have you ever been
+overwhelmed by all of the different AI
+tools out there? With so many AI models
+specializing in different tasks,
+choosing the right one can be tricky.
+Chat LLM has all of the top AI tools
+like Chat GPT, Cloud, Gemini, Grock,
+DeepSeek, and more in a single platform.
+And to make it super easy, they have
+route LLM, which routes your request to
+the best AI model for your prompt. But
+it's not just about language models.
+Chat Alm also supports image and video
+generation using multiple models. I
+personally use it to create thumbnails.
+Just describe what you have in mind and
+watch as Chat Alm makes your idea
+happen. And thanks to its many features,
+it also makes working with documents way
+easier. You can create documents, chat
+with PDFs, ask questions, summarize,
+create notes or quizzes. And if you're a
+developer, Chat LLM has you covered,
+too. It offers features like codebased
+Q&A and Code LLM, a VS Codebased editor
+included at no extra cost. And the
+humanized feature rewrites AI generated
+content to sound way more natural and
+pass most AI detectors. And the most
+powerful feature of them all, deep agent
+can help you complete any complex task.
+Create PowerPoint slideshows, websites,
+apps, custom AI chatbots, and do way,
+way more. All of this starts at just $10
+per user per month, giving you access to
+multiple top tier AI models, often for
+less than the price of just one
+elsewhere. Visit chatlm.abocus.ai
+AI or click the link in the description
+to get started today. So, if you want to
+make use of the new game porting toolkit
+3.0, Crossover, one of the best tools to
+get Windows games working on Mac, can
+now actually support game porting
+toolkit 3.0 if we copy and paste a few
+files. So, that's what I'm going to show
+you how to do today. And the best way to
+do this is to use something called
+Crossover Preview. And in order to use
+Crossover Preview, you can't be on a
+trial. You have to have an active paid
+license. And there's never been a better
+time to buy Crossover right now because
+there's a 30% discount only for the next
+week. So if you go ahead and click the
+link at the top of this video
+description, you're going to get this
+discount automatically applied. Make
+sure to buy a copy of Crossover Plus. So
+just remember this is not a
+subscription. You're going to get every
+single version of Crossover released
+over the next year absolutely included
+in that license and you get to use it
+forever. And if a new version of
+Crossover comes out, for example,
+Crossover 26, then you're going to get
+to keep that forever as well. So, make
+sure to click on the link in the
+description to take advantage of this
+offer. If you do happen to miss this
+particular deal, then you can use the
+discount code Apple Gaming Wiki New,
+which is going to give you an evergreen
+20% off discount. So, don't worry too
+much if you missed it. My discount code
+here is going to be eligible far into
+the future. So, make sure to use that
+one instead if you missed this
+particular sale. Also, just be aware
+that you need to be using Mac OS Tahoe
+if you want to take advantage of Metal
+FX on DLSS. Check out the link in the
+description for my tutorial on dual
+booting operating systems or you can
+directly download the developer beta of
+Mac OS Tahoe. Check out the Mr.
+Macintosh website for the installer. So
+once you've installed Mac OS Tahoe and
+you have a Crossover Plus license, then
+we're going to download Crossover
+Preview. Then we're going to go to the
+Codere Weaver's website and then
+download Crossover Preview. So the
+preview version is the latest kind of
+nightly builds which are slightly more
+stable. And what we're going to do is
+download Crossover Preview. We're going
+to download the mech version and we're
+going to be using 0507. So this came out
+on the 7th of May 2025. So this is the
+latest at the time of recording. So
+we're going to make sure we download
+this and then we're going to go to our
+downloads folder. So next we're going to
+double click on crossover preview to
+extract it if it hasn't done so already.
+And then drag and drop this to the
+applications folder. And then within
+applications just scroll until we find
+crossover preview. So double click and
+then we're going to open this for the
+first time. Press open. And now we are
+logged in. And so what we want to do is
+to install a steam bottle. So we need a
+bottle set up already so that we can
+make some changes to enable DLSS. So I'm
+just going to install the default
+version of Steam. It's going to create
+the Steam bottle and then install all
+the dependencies that we need, including
+fonts and Visual C++ and everything
+else. So if a popup comes up, we just
+need to press yes. Here we have the font
+popup. Press yes here. Here it's
+installing fonts in the background. Here
+we have to go through the Visual C++
+install. Just press yes and then close.
+More fonts are being downloaded. Then
+we're going to install this version of
+C++ 64-bit. And now the Windows Steam
+install is coming up. We're going to
+press next. Install into its default
+location. Press finish. So that's going
+to download the Windows client now. And
+then we just have to wait a few moments.
+And now the Steam Windows login windows
+appeared. And then we're going to scan a
+QR code or login with your username and
+password. And then it's going to log in.
+So now we've come up to the Windows
+version of Steam. And simply at this
+stage, we're going to go ahead and exit
+and then quit out of this entirely. And
+then what I do recommend is just
+switching the graphics to D3D Metal if
+we're going to play an intensive games
+and changing the synchronization to
+MS-ync. Click on reboot bottle. So
+anyway, what we're going to do is now
+quit crossover entirely. And because
+we've opened Crossover and gone through
+the gateway, then we can now make
+modifications to Crossover preview. But
+to make those modifications, we actually
+need the game porting toolkit files. And
+I'll leave a link in the description for
+the game porting toolkit. This is on the
+Apple developer website. So, just click
+on download game porting to Toolkit 3
+and then we're going to sign in to our
+Apple account. So, if you haven't
+registered as an Apple developer before,
+I'll leave a link to this in the
+description. It's actually free to get
+Apple developer access. You basically
+get access to certain developer tools.
+You don't have to pay any money or $99 a
+month, etc. You probably will have
+needed to have done this if you are
+accessing my Quest Tahoe right now. But
+basically, sign in with your Apple ID
+and then you're going to get access to
+the next page I'm going to show you now.
+So, now that we've authenticated, we're
+going to download the game porting
+toolkit 3.0 beta 1, which is the latest
+at the time of recording. So, now we're
+going to do is close this and then I'm
+going to go to Finder and then we're
+going to go to downloads and then find
+the game porting toolkit DMG, which
+we're going to double click to mount.
+And all this stuff here, we're not
+really that interested in. We only want
+this evaluation environment DMG which
+we're going to double click again. Click
+agree. Now it's opening. And then what
+we're going to do is to find the files
+that we want. So the redistribution file
+and the lib file here and then the wine
+and the external folders here. So
+basically the instructions for this are
+hidden in the readme file. We basically
+want to copy the lib external and also
+the wine folders into the crossover
+preview application or crossover
+application. And we also need to make a
+couple of changes in order to enable
+DLSS. So I'm just going to show you how
+to do that now. So first thing I
+recommend doing is just making a copy of
+the lib onto your desktop. So we don't
+have to keep accessing the game porting
+toolkit folders. And then we have our
+lib folder here. So this is actually on
+my desktop. And then we have certain
+wine folders and external folders here.
+We also need to make a couple of
+changes. We're going to change the nvngx
+on metal. And we're just going to click
+on this twice. And then we're going to
+rename this file so that we don't have
+that suffix at the end. So NGX.So.
+Then we do the same thing for this DL
+file. So click on it once and then click
+on it again after a few seconds. And
+then we're going to remove this so that
+we have the DL files here. Now this wine
+part is ready and this external part is
+ready. We're ready to move on to modify
+crossover preview. So we're going to go
+back into our applications folder and
+we're going to modify crossover preview.
+So control-click on here and then click
+show package contents. So click on that.
+And actually what we're going to do is
+to pull this tab out so that we have
+these things side by side. I'm going to
+drag this to the left here. So we have
+our folders from game porting toolkit
+here. So then we're going to expand
+contents. Then we want to expand shared
+support. And then expand crossover. And
+then we have lib 64. We're going to
+expand this. And then we have Apple
+GPTK. And these are the basic folders
+that we want to make modifications to.
+So what I recommend that you do is you
+double click on Apple GPTK and then we
+double click here on lib and then
+basically I'll select these two folders
+here. Controllclick and then copy and
+then we're going to go ahead and
+controlclick and then paste here. So
+when you do this you'll actually replace
+all the folders within here which is
+going to be appropriate in this case.
+And basically it's going to overwrite
+the original folders here. It's going to
+add all of the game porting toolkit D3D
+Metal 3.01 beta goodness into Crossover.
+So, we're going to go ahead and replace
+this. And all of those files have now
+been copied over into Crossover. The
+last thing I'm going to do is to make
+these changes to the bottle. So, we're
+going to enable D3D enable metal effects
+and then Rosetta to advertise AVX. The
+next I'm going to do is to enable metal
+effects to DLSS in the bottle settings
+of Crossover. So, I want to go to
+Finder, click on go, and then hold down
+the option key to go to library, and
+then we're going to double click on
+application support. Then, we're going
+to go to crossover, and then we're going
+to expand this to find our steam bottle,
+and then we're going to find the CX
+bottle cf. Control-click, then open with
+text edit. So, I'm just going to make
+this larger. And basically, you want to
+scroll down until we get to
+environmental variables. So you'll see
+here we have the environmental variables
+that we enabled like wine msync and just
+below this we're going to go ahead and
+copy and paste this term here which
+we're going to use straight brackets
+equals 1 and then we're also going to
+enable AVX. So this is going to help
+like a lot of games which require AVX
+support. We're going to put straight
+quotes here equals one. So use straight
+quotes. Make sure to click file save.
+Then we're going to quit out of this and
+quit out of this. And last thing we also
+need to do in the bottle is copy those
+two DL files that we renamed into the
+system 32 file of our bottle. So we need
+to copy these two files here, the
+NVNGX.dll
+and the NVAPI64.dll.
+So just make sure to go ahead and click
+edit and copy. And then back inside
+Crossover application support folder.
+We're going to go into drive C, expand
+this, go into Windows, and then find the
+system 32 folder and then double click
+on this and then click edit and then
+paste two items. And if you scroll down,
+you can confirm those two files have now
+been added. So just before we open, it
+might be handy to go to the terminal
+here and we're just going to enable the
+metal HUD. So this is going to help us
+see whether game policing toolkit 3.0 O
+is actually enabled. Make sure to do
+that before you open up Crossover
+Preview again. So here we're going to
+open up Crossover Preview from the
+applications folder. Then we can go to
+Steam here and then everything should be
+ready for us to actually get the
+importing Toolkit 3 working. So here
+we're going to test out the Windows
+version of Cyberpunk 2077 and then we're
+going to launch this and we should see
+with the metal HUD enabled that game
+porting toolkit 3 is going to be
+enabled. On the top right hand side you
+can see that game porting tool kit has
+loaded up 3.0 beta 1. So that means that
+everything is working correctly and you
+can confirm that the metal effects is
+working with DLSS. Just go to graphics
+and then we can see here we can toggle
+on DLSS frame generation. We also have
+the option to use DLSS super resolution.
+So that option is not available normally
+if you run this through normal
+crossover. We normally only have AMD
+FSR. DLSS super resolution is an option
+here. Just be aware that it's probably a
+really good idea to set the DLSS on
+first and then restart the game
+entirely. Otherwise, Metal Effects and
+DLSS doesn't necessarily work properly.
+So, no, we're going to continue now and
+test out some games. So, I'm aware that
+Cyberpunk 2077 is supposed to be coming
+out natively on Mac in the very near
+future. However, because it makes use of
+new features from Metal 4, the new
+graphics API update, and this is only
+supported on Mac OS Tahoe, that it's
+extremely likely that Cyberpunk natively
+is only going to come out on Mac
+sometime in around September 2025.
+However, for now, you can actually run
+the Windows version of the game. Now,
+making use of Metal FX upscaling hooked
+into virtually any game that already
+supports DLSS. Here, with frame gen
+turned on, we're basically getting about
+80 fps on high at 1080p on my M3 Max
+MacBook Pro. And I think that the future
+native port of this game is going to
+perform even better. Next, we're going
+to take a quick look at the changes with
+Red Dead Redemption 2. So, this has
+progressed quite a lot over the last few
+months, especially with added support
+for D3D12, which gives excellent frame
+rates even on lower-end Macs. So, ignore
+the fact that I'm comparing the base M4
+with my M3 Max chip. The actual big
+change here is the fact that shadows
+have been fixed. So, on certain specific
+levels, we used to have major
+artifacting, but now this appears to be
+fixed using the new version of Game Boy
+until 3.0. Overall, this has been pretty
+great to see as this is one of the most
+requested games to be run on a Mac.
+Another game whose graphical issues have
+also been fixed is Dragon Age Veilg
+Guard. And this game used to be able to
+run on D3D Metal, but it had major
+issues rendering faces properly.
+Basically, every model which was run
+through a certain type of shader
+wouldn't actually render correctly under
+Game 14 toolkit 2, but is actually
+working on Game 14 toolkit 3. So, I know
+that this entry in the series is not the
+most popular. However, it's really good
+news to see that Apple are actively
+going ahead and fixing live games. So,
+next we're looking at Final Fantasy 7
+Rebirth. So, this doesn't require any
+kind of fixes now to in order to get it
+to run. With prior changes to Game 14
+toolkit, we no longer require any kind
+of F-16 C patch, and the graphical
+flickering is much improved. However, it
+still exists on the testing that I've
+done, although it is far less frequent
+than it was before. So, next we're
+looking at games which never used to
+work until we had game 14 Toolkit 3. So,
+here we have one of the most requested
+games that I've been asked to test in
+the past, which is Jurassic World
+Evolution 2. This is that Jurassic sim
+management game based on the Jurassic
+World series. And we can actually get
+this running on a Mac now through
+Crossover and Gameboarding Toolkit 3.0.
+So, here we're playing nicely on my
+MacBook Pro and 3 Max chip running in an
+early part of the game at over 60 fps,
+which isn't too bad. So, next we have
+another very highly requested game,
+Starfield. And it looks like with game
+14, we can actually run this pretty damn
+well. So, this is running at 60 fps at
+the medium graphics preset at 1080p on
+my N3 Max. I know that this game hasn't
+exactly panned out as well as Bethesda
+maybe wanted it to. It has a lower
+player base than something like Skyrim,
+which is really old game. Now, I guess
+one of the questions that I have is, you
+know, why is Apple going around fixing
+these games? Surely they've done lots of
+testing through Steam and running all of
+these Bethesda titles and previously
+unplayable titles. What's the motivation
+for getting, you know, even these
+slightly older AAA titles working on a
+Mac, especially with performance so
+good? I mean, 1080p at 60 plus FPS isn't
+too bad considering all of these
+translation layers. And next, we're
+looking at another AAA game which didn't
+quite meet expectations, and that is
+Star Wars Outlaws from Ubersoft. So,
+this ambitious open world Star Wars game
+really follows the mold of other similar
+open world Ubisoft titles. It was
+released in quite a buggy state, so even
+if you played this on a Windows
+computer, you weren't getting the best
+experience. It wasn't as polished as
+people wanted. However, we are capable
+of getting good frame rates on the Mac
+here running at 1080p low with DLSS
+turned on to quality mode. So, it is
+being upscaled and we are running
+between 30 and 60 plus FPS. And another
+title in the Ubisoft franchise, which
+wasn't played very much, is the movie
+time game Avatar Frontiers of Pandora.
+So, just be warned, it can take quite a
+while for the shaders to compile in this
+game being run through crossover, but
+it's really encouraging to see because
+this game wouldn't really boot before
+game porting tool code 3. Here at the
+beginning section of the game, we're
+running at 1080p low settings with FSR
+set to performance mode. For some
+reason, I couldn't get DLSS to work, but
+if you do manage to get it work, let me
+know in the comments. Lastly, we're
+looking at the Horizon game. So, this is
+Horizon Forbidden West, which used to
+boot on Apple Silicon Mac using an F-16C
+patch. However, after a minute or two,
+it would always hard crash out. But it
+looks like we can actually play this
+game for extended periods now. We don't
+need any kind of patcher. It's all
+supported within those crossover
+settings. Really cool to see as this is
+a relatively recently released AAA
+title, and it's also a similar deal with
+Horizon Zero Dawn Remastered. So, we've
+been able to run the original game on a
+Mac for a little bit of time now.
+However, the remastered version uses the
+same engine as Horizon Forbidden West,
+and we had issues running the game with
+all of its remastered graphics, but this
+is now running pretty much out of the
+box using Crossover. No tweaking of the
+CPU required, no F-16 C patch.
+Everything's handled through the new
+versions of Rosetta 2. And it's really
+good to see that this is working quite
+well. Anyway, I hope you enjoyed looking
+at all the new games that now run on
+Game 14 Tour 3. If you find any more
+that are interesting, then please make
+sure to leave a comment. I'm definitely
+on the lookout for more Windows titles
+to test on the Mac. Anyway, I hope you
+found this video interesting. Thanks for
+watching and I'll see you in the next
+one.

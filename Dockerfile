@@ -30,7 +30,7 @@ COPY justfile ./
 # Build backend
 WORKDIR /app/backend
 RUN go mod tidy
-RUN go build -o app .
+RUN go build -o app ./cmd/server
 
 # ==== Final runtime image ====
 FROM alpine:latest
