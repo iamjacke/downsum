@@ -28,8 +28,7 @@ COPY storage/ ./storage/
 COPY justfile ./
 COPY backend/config/prod.yaml ./backend/config/
 COPY backend/config/dev.yaml ./backend/config/
-COPY --from=builder /app/backend/config ./config
-COPY backend/config.yaml ./backend/ 
+COPY backend/config.yaml ./backend/
 
 # Build backend
 WORKDIR /app/backend
