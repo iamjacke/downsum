@@ -26,6 +26,10 @@ WORKDIR /app
 COPY backend/ ./backend/
 COPY storage/ ./storage/
 COPY justfile ./
+COPY backend/config/prod.yaml ./backend/config/
+COPY backend/config/dev.yaml ./backend/config/
+COPY --from=builder /app/backend/config ./config
+COPY backend/config.yaml ./backend/ 
 
 # Build backend
 WORKDIR /app/backend
@@ -46,6 +50,7 @@ COPY --from=nodebuilder /app/frontend/dist ./frontend/dist
 COPY --from=builder /app/storage ./storage
 COPY --from=builder /app/justfile ./
 #COPY --from=builder /app/backend/.env .env
+
 
 EXPOSE 8080
 
