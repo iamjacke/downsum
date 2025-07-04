@@ -49,7 +49,7 @@ COPY --from=nodebuilder /app/frontend/dist ./frontend/dist
 COPY --from=builder /app/storage ./storage
 COPY --from=builder /app/justfile ./
 #COPY --from=builder /app/backend/.env .env
-COPY --from=builder /app/config.yml .
+COPY --from=builder /app/backend/config.yaml .
 
 EXPOSE 8080
 
