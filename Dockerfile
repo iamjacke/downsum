@@ -50,6 +50,7 @@ COPY --from=builder /app/storage ./storage
 COPY --from=builder /app/justfile ./
 #COPY --from=builder /app/backend/.env .env
 COPY --from=builder /app/backend/config.yaml .
+COPY --from=builder /app/backend/data/storage ./data/storage
 
 EXPOSE 8080
 
