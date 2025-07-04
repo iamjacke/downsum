@@ -13,6 +13,7 @@ RUN npm run build
 FROM golang:1.23-alpine as builder
 
 RUN apk add --no-cache git python3 py3-pip curl bash
+RUN apk add --no-cache sqlite-libs
 
 # Install just (universal command runner)
 RUN curl -sSL https://just.systems/install.sh | bash -s -- --to /usr/local/bin
