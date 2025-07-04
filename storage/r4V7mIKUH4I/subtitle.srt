@@ -1,0 +1,639 @@
+1
+00:00:00,080 --> 00:00:01,600
+You've come up with an app idea and
+
+2
+00:00:01,600 --> 00:00:03,840
+you've done your keyword research.
+
+3
+00:00:03,840 --> 00:00:05,440
+You've done your keyword research,
+
+4
+00:00:05,440 --> 00:00:07,120
+right? But before you spend months
+
+5
+00:00:07,120 --> 00:00:10,800
+building it, let me ask you, is anyone
+
+6
+00:00:10,800 --> 00:00:13,040
+even prepared to pay for this app?
+
+7
+00:00:13,040 --> 00:00:14,880
+Keyword research is a great way for
+
+8
+00:00:14,880 --> 00:00:17,520
+spotting demand, but if no one's paying,
+
+9
+00:00:17,520 --> 00:00:19,920
+is it even worth building? You can do
+
+10
+00:00:19,920 --> 00:00:22,080
+what I did and waste years of your life
+
+11
+00:00:22,080 --> 00:00:25,039
+testing random app ideas and hoping one
+
+12
+00:00:25,039 --> 00:00:27,439
+hits, or you can do the smart thing and
+
+13
+00:00:27,439 --> 00:00:29,679
+work out what ones will actually be
+
+14
+00:00:29,679 --> 00:00:31,679
+profitable. In this video, I'll show you
+
+15
+00:00:31,679 --> 00:00:34,000
+how to spy on your competitors. See
+
+16
+00:00:34,000 --> 00:00:36,320
+exactly how much their apps are making,
+
+17
+00:00:36,320 --> 00:00:38,399
+how many people are downloading them,
+
+18
+00:00:38,399 --> 00:00:41,200
+and if their target demographic is even
+
+19
+00:00:41,200 --> 00:00:43,440
+prepared to pay. Anyway, I'm going to
+
+20
+00:00:43,440 --> 00:00:45,360
+break this video down into three
+
+21
+00:00:45,360 --> 00:00:48,239
+sections. spying on your competition,
+
+22
+00:00:48,239 --> 00:00:50,320
+assessing app store volume, and
+
+23
+00:00:50,320 --> 00:00:53,360
+analyzing target demographic to work out
+
+24
+00:00:53,360 --> 00:00:56,000
+if they're broke. Let's get stuck into
+
+25
+00:00:56,000 --> 00:00:58,480
+it. First, we're going to be a bit
+
+26
+00:00:58,480 --> 00:01:00,640
+sneaky, and we're going to look at the
+
+27
+00:01:00,640 --> 00:01:03,920
+competitor's app to see how much revenue
+
+28
+00:01:03,920 --> 00:01:06,080
+they're actually generating. Check out
+
+29
+00:01:06,080 --> 00:01:08,320
+this shortcut. It shows you how much
+
+30
+00:01:08,320 --> 00:01:10,159
+revenue your competitor generated last
+
+31
+00:01:10,159 --> 00:01:12,479
+month, and it's handy for assessing how
+
+32
+00:01:12,479 --> 00:01:14,960
+much money an app in this niche can
+
+33
+00:01:14,960 --> 00:01:17,360
+make. It will report on apps generating
+
+34
+00:01:17,360 --> 00:01:20,720
+over $5,000 in the last month. Simply do
+
+35
+00:01:20,720 --> 00:01:22,560
+a search for the keywords you're
+
+36
+00:01:22,560 --> 00:01:24,640
+targeting and have a look at the top
+
+37
+00:01:24,640 --> 00:01:26,560
+ranking apps. Have a look to see how
+
+38
+00:01:26,560 --> 00:01:29,439
+much revenue those apps are generating.
+
+39
+00:01:29,439 --> 00:01:31,360
+And if all the apps are generating under
+
+40
+00:01:31,360 --> 00:01:34,159
+$5,000, then it's a good indication that
+
+41
+00:01:34,159 --> 00:01:36,720
+the niche is probably not the money
+
+42
+00:01:36,720 --> 00:01:38,560
+spinner that you're hoping for. Jake
+
+43
+00:01:38,560 --> 00:01:41,680
+Moore, the CEO of Superw Wall, shared
+
+44
+00:01:41,680 --> 00:01:44,479
+this shortcut last year, and it's become
+
+45
+00:01:44,479 --> 00:01:47,360
+my go-to tool to quickly discover the
+
+46
+00:01:47,360 --> 00:01:49,200
+number of downloads and revenue of any
+
+47
+00:01:49,200 --> 00:01:51,759
+app in the App Store. Open the link in
+
+48
+00:01:51,759 --> 00:01:54,640
+Safari and tap add shortcut, and it
+
+49
+00:01:54,640 --> 00:01:57,600
+creates an app stats shortcut to your
+
+50
+00:01:57,600 --> 00:01:59,600
+share sheet. Then it connects to the
+
+51
+00:01:59,600 --> 00:02:01,920
+Sensor Tower API and returns the number
+
+52
+00:02:01,920 --> 00:02:04,000
+of downloads and the total revenue
+
+53
+00:02:04,000 --> 00:02:06,159
+generated in the past month. But how
+
+54
+00:02:06,159 --> 00:02:08,160
+accurate is it? This tool reports my
+
+55
+00:02:08,160 --> 00:02:10,479
+app, iMike Bluetooth speaker, as
+
+56
+00:02:10,479 --> 00:02:12,720
+generating under 5,000 downloads in the
+
+57
+00:02:12,720 --> 00:02:16,640
+last month. The actual number, 6,830.
+
+58
+00:02:16,640 --> 00:02:19,680
+And this app that generated over $47,000
+
+59
+00:02:19,680 --> 00:02:21,920
+last month is reported as only
+
+60
+00:02:21,920 --> 00:02:24,800
+generating 20,000. Close enough, I
+
+61
+00:02:24,800 --> 00:02:27,120
+guess. I mean, it's pretty accurate. Not
+
+62
+00:02:27,120 --> 00:02:29,520
+spoton, but pretty good. It seems to be
+
+63
+00:02:29,520 --> 00:02:32,640
+off by around about 30 to 50%. It's good
+
+64
+00:02:32,640 --> 00:02:34,879
+for a ballpark figure, but I wouldn't be
+
+65
+00:02:34,879 --> 00:02:36,800
+using the tool in any sort of due
+
+66
+00:02:36,800 --> 00:02:38,879
+diligence capacity. In that case, just
+
+67
+00:02:38,879 --> 00:02:40,480
+go straight to the source and get
+
+68
+00:02:40,480 --> 00:02:43,360
+accurate figures. Don't just rely on
+
+69
+00:02:43,360 --> 00:02:46,239
+keyword research alone. The stats can be
+
+70
+00:02:46,239 --> 00:02:48,959
+wrong at times. The tool I use for
+
+71
+00:02:48,959 --> 00:02:51,680
+keyword research is Astro. No, it's not
+
+72
+00:02:51,680 --> 00:02:53,680
+a sponsor of my channel, and I don't get
+
+73
+00:02:53,680 --> 00:02:56,160
+a kickback for mentioning it so often.
+
+74
+00:02:56,160 --> 00:02:58,480
+It's just a really good product built by
+
+75
+00:02:58,480 --> 00:03:01,040
+an indie developer, and it gets the job
+
+76
+00:03:01,040 --> 00:03:03,120
+done. You've seen my previous videos, so
+
+77
+00:03:03,120 --> 00:03:05,760
+you know how I look for keywords with a
+
+78
+00:03:05,760 --> 00:03:08,480
+high popularity, more than 40, and low
+
+79
+00:03:08,480 --> 00:03:11,200
+competition under 60. But it doesn't
+
+80
+00:03:11,200 --> 00:03:14,480
+stop there. Then I check the apps
+
+81
+00:03:14,480 --> 00:03:16,800
+already ranking for that keyword and
+
+82
+00:03:16,800 --> 00:03:19,680
+analyze how many are an exact match
+
+83
+00:03:19,680 --> 00:03:22,239
+keyword. Then I pay close attention to
+
+84
+00:03:22,239 --> 00:03:25,200
+the top ranking exact match keywords and
+
+85
+00:03:25,200 --> 00:03:28,159
+look at the number of reviews. Here's a
+
+86
+00:03:28,159 --> 00:03:31,120
+keyword I'm targeting, learn piano. The
+
+87
+00:03:31,120 --> 00:03:33,840
+top ranked result has over 700,000
+
+88
+00:03:33,840 --> 00:03:37,360
+reviews and the next 57,000 reviews.
+
+89
+00:03:37,360 --> 00:03:39,280
+This tells me the keyword is very
+
+90
+00:03:39,280 --> 00:03:41,440
+popular indeed. But it's worth noting
+
+91
+00:03:41,440 --> 00:03:44,080
+the number of reviews isn't necessarily
+
+92
+00:03:44,080 --> 00:03:46,319
+a direct correlation to the number of
+
+93
+00:03:46,319 --> 00:03:48,319
+downloads. There's just a bunch of other
+
+94
+00:03:48,319 --> 00:03:50,640
+factors that are going into here. Like
+
+95
+00:03:50,640 --> 00:03:53,440
+does the app prompt the user for a
+
+96
+00:03:53,440 --> 00:03:56,080
+review? Oh, look, there's mine ranking
+
+97
+00:03:56,080 --> 00:03:58,319
+24 and growing. But the reviews
+
+98
+00:03:58,319 --> 00:04:01,200
+themselves don't tell the full story.
+
+99
+00:04:01,200 --> 00:04:02,720
+For all we know, the downloads are
+
+100
+00:04:02,720 --> 00:04:04,480
+coming from external sources like Tik
+
+101
+00:04:04,480 --> 00:04:08,080
+Tok and not from organic keywords from
+
+102
+00:04:08,080 --> 00:04:10,480
+the app store. But it's a good guide to
+
+103
+00:04:10,480 --> 00:04:12,239
+gauge how many people are actually
+
+104
+00:04:12,239 --> 00:04:14,319
+interacting with the app. Next, we want
+
+105
+00:04:14,319 --> 00:04:17,519
+to ask the tough question. Is the target
+
+106
+00:04:17,519 --> 00:04:20,720
+demographic for this app too broke to
+
+107
+00:04:20,720 --> 00:04:23,040
+pay for a subscription? You've done the
+
+108
+00:04:23,040 --> 00:04:24,800
+keyword research. You've checked the
+
+109
+00:04:24,800 --> 00:04:26,720
+volume of the reviews and all the
+
+110
+00:04:26,720 --> 00:04:29,120
+metrics are showing that this app will
+
+111
+00:04:29,120 --> 00:04:31,759
+get downloads. People will use it, but
+
+112
+00:04:31,759 --> 00:04:33,919
+then you release it and nobody's
+
+113
+00:04:33,919 --> 00:04:36,320
+converting from that trial to a paid
+
+114
+00:04:36,320 --> 00:04:38,720
+subscription. What's going on? Maybe
+
+115
+00:04:38,720 --> 00:04:41,520
+your target demographic is broke. I
+
+116
+00:04:41,520 --> 00:04:43,840
+learned this lesson pretty early on when
+
+117
+00:04:43,840 --> 00:04:46,080
+I was broke. One of the techniques I
+
+118
+00:04:46,080 --> 00:04:48,560
+used to pay down my debts was called the
+
+119
+00:04:48,560 --> 00:04:50,479
+debt snowball method. You list your
+
+120
+00:04:50,479 --> 00:04:52,639
+debts and you sort them by smallest to
+
+121
+00:04:52,639 --> 00:04:54,960
+largest. Then you start aggressively
+
+122
+00:04:54,960 --> 00:04:57,280
+paying down the smaller debts first,
+
+123
+00:04:57,280 --> 00:04:58,960
+making your way to the bigger debts
+
+124
+00:04:58,960 --> 00:05:01,360
+later. It gave me momentum and also
+
+125
+00:05:01,360 --> 00:05:04,080
+reduced the number of debt collectors me
+
+126
+00:05:04,080 --> 00:05:06,160
+pretty quickly. And I wanted to turn
+
+127
+00:05:06,160 --> 00:05:09,199
+that idea and that process into an app.
+
+128
+00:05:09,199 --> 00:05:11,840
+And the keyword looks promising. Debt
+
+129
+00:05:11,840 --> 00:05:14,240
+Snowball has a popularity of 16 and a
+
+130
+00:05:14,240 --> 00:05:16,080
+difficulty of 50. But I'm pretty sure
+
+131
+00:05:16,080 --> 00:05:18,800
+the difficulty was much less a few years
+
+132
+00:05:18,800 --> 00:05:20,400
+ago when I was looking at it. But I
+
+133
+00:05:20,400 --> 00:05:22,320
+realized the reason why I wanted to
+
+134
+00:05:22,320 --> 00:05:24,160
+build this app in the first place is
+
+135
+00:05:24,160 --> 00:05:26,479
+because I didn't have the cash to pay
+
+136
+00:05:26,479 --> 00:05:28,800
+for one that already existed. So I was
+
+137
+00:05:28,800 --> 00:05:30,800
+just going to make my own. Yeah. Okay.
+
+138
+00:05:30,800 --> 00:05:33,120
+So that's kind of reflective of the
+
+139
+00:05:33,120 --> 00:05:35,840
+headsp space of the demographic. So I
+
+140
+00:05:35,840 --> 00:05:37,759
+abandoned it. And it highlights the
+
+141
+00:05:37,759 --> 00:05:40,000
+importance to just critically assess
+
+142
+00:05:40,000 --> 00:05:42,639
+your target market. Are they students?
+
+143
+00:05:42,639 --> 00:05:44,400
+Are they children who need their parents
+
+144
+00:05:44,400 --> 00:05:46,880
+to make a purchase? Are they in debt? Do
+
+145
+00:05:46,880 --> 00:05:48,880
+they actually have the expendable cash
+
+146
+00:05:48,880 --> 00:05:51,440
+to pay for a weekly subscription? And if
+
+147
+00:05:51,440 --> 00:05:53,759
+they don't, you get a bunch of one-star
+
+148
+00:05:53,759 --> 00:05:55,680
+reviews complaining that they have to
+
+149
+00:05:55,680 --> 00:05:58,800
+actually pay for the app. So, to recap,
+
+150
+00:05:58,800 --> 00:06:01,600
+research your competitors, see how much
+
+151
+00:06:01,600 --> 00:06:03,919
+revenue they are actually generating.
+
+152
+00:06:03,919 --> 00:06:06,479
+Look at the search volumes, not just the
+
+153
+00:06:06,479 --> 00:06:08,639
+popularity of the keyword, but also
+
+154
+00:06:08,639 --> 00:06:11,199
+paying close attention to the number of
+
+155
+00:06:11,199 --> 00:06:13,840
+reviews. And finally, ask yourself the
+
+156
+00:06:13,840 --> 00:06:15,919
+tough question, does my target
+
+157
+00:06:15,919 --> 00:06:18,319
+demographic have any money anyway? If
+
+158
+00:06:18,319 --> 00:06:20,479
+there's any other steps I've missed, let
+
+159
+00:06:20,479 --> 00:06:22,560
+me know in the comments below and let me
+
+160
+00:06:22,560 --> 00:06:26,880
+know what has worked well for you.
