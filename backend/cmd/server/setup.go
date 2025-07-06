@@ -41,6 +41,7 @@ var (
 func Setup(s3Client *s3.Client, forceUpdate bool, openaiClient *openai.Client, cfg *config.Config) error {
 	bucket := cfg.S3.Bucket
 	log.Printf("📦 Running metadata migration... %s", bucket)
+	log.Printf("sqlite %s", cfg.Database.Path)
 
 	localDirs := scanLocalStorage(cfg)
 	existingObjects := fetchS3Objects(s3Client, bucket)
