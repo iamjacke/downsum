@@ -1,0 +1,2959 @@
+1
+00:00:00,160 --> 00:00:02,000
+Good morning.
+
+2
+00:00:02,000 --> 00:00:04,480
+It's uh great to be back in in London. I
+
+3
+00:00:04,480 --> 00:00:05,759
+I was supposed to be here five years
+
+4
+00:00:05,759 --> 00:00:07,440
+ago, but finally we made it happen.
+
+5
+00:00:07,440 --> 00:00:09,679
+These days when when I look around, AI
+
+6
+00:00:09,679 --> 00:00:11,360
+is all across the headlines. I just
+
+7
+00:00:11,360 --> 00:00:12,639
+collected a few of the things when I
+
+8
+00:00:12,639 --> 00:00:14,719
+search for
+
+9
+00:00:14,719 --> 00:00:16,320
+you know what is going on and some of
+
+10
+00:00:16,320 --> 00:00:18,400
+that honestly just kind of triggered me.
+
+11
+00:00:18,400 --> 00:00:21,680
+So here's this one from Microsoft CEO
+
+12
+00:00:21,680 --> 00:00:25,039
+saying that 30% of all code is written
+
+13
+00:00:25,039 --> 00:00:26,800
+by AI. And at that point, you I was
+
+14
+00:00:26,800 --> 00:00:27,920
+talking with people like what does that
+
+15
+00:00:27,920 --> 00:00:30,720
+even mean? like is is this big or or
+
+16
+00:00:30,720 --> 00:00:32,719
+anyway it's it's a CEO clearly talking
+
+17
+00:00:32,719 --> 00:00:34,719
+up their their own product right like
+
+18
+00:00:34,719 --> 00:00:36,719
+Microsoft is interested in in in selling
+
+19
+00:00:36,719 --> 00:00:38,559
+then we have a few months ago Antropic
+
+20
+00:00:38,559 --> 00:00:41,440
+CEO saying all code will be generated in
+
+21
+00:00:41,440 --> 00:00:43,760
+in a year or he also said things like in
+
+22
+00:00:43,760 --> 00:00:46,079
+six to three to six months 90% of all
+
+23
+00:00:46,079 --> 00:00:48,719
+code will be written by AI again is an
+
+24
+00:00:48,719 --> 00:00:51,360
+AI company founder very much interested
+
+25
+00:00:51,360 --> 00:00:53,520
+in in in this and then we also had Jeff
+
+26
+00:00:53,520 --> 00:00:55,840
+Dean uh an engineer actually a chief
+
+27
+00:00:55,840 --> 00:00:58,719
+scientist at at uh Google saying that AI
+
+28
+00:00:58,719 --> 00:01:00,399
+could be at the level of junior coder in
+
+29
+00:01:00,399 --> 00:01:02,160
+a year. And again, all these headlines
+
+30
+00:01:02,160 --> 00:01:05,680
+are from executives at large companies.
+
+31
+00:01:05,680 --> 00:01:07,920
+But on the other hand, when I look at
+
+32
+00:01:07,920 --> 00:01:09,280
+the ground reality, there are some
+
+33
+00:01:09,280 --> 00:01:10,720
+things that don't really match these
+
+34
+00:01:10,720 --> 00:01:14,080
+really positive and really enthusiastic
+
+35
+00:01:14,080 --> 00:01:16,320
+predictions. For example, this is from
+
+36
+00:01:16,320 --> 00:01:18,240
+January. This is a software engineer at
+
+37
+00:01:18,240 --> 00:01:20,960
+a startup saying that they use this tool
+
+38
+00:01:20,960 --> 00:01:23,840
+called Devon which costs $500 a month
+
+39
+00:01:23,840 --> 00:01:26,640
+autonomous AI agent and added a bug and
+
+40
+00:01:26,640 --> 00:01:29,040
+it cost them $700 extra dollars because
+
+41
+00:01:29,040 --> 00:01:31,040
+of all the 6 million poss events. So
+
+42
+00:01:31,040 --> 00:01:34,400
+clearly you know like AI is not we know
+
+43
+00:01:34,400 --> 00:01:36,079
+this by the way right like the bugs will
+
+44
+00:01:36,079 --> 00:01:37,200
+will make it through but this is just a
+
+45
+00:01:37,200 --> 00:01:39,680
+good example of yes it's it's it's not
+
+46
+00:01:39,680 --> 00:01:41,520
+that great. And then there was this
+
+47
+00:01:41,520 --> 00:01:44,079
+Reddit thread that went absolutely viral
+
+48
+00:01:44,079 --> 00:01:45,920
+after Microsoft's build conference. Some
+
+49
+00:01:45,920 --> 00:01:48,240
+of you are laughing. You read this.
+
+50
+00:01:48,240 --> 00:01:50,079
+After Microsoft's build conference,
+
+51
+00:01:50,079 --> 00:01:51,680
+Microsoft
+
+52
+00:01:51,680 --> 00:01:54,320
+showed how they released the copilot
+
+53
+00:01:54,320 --> 00:01:57,200
+agents in the .NET codebase. And
+
+54
+00:01:57,200 --> 00:01:59,840
+Microsoft engineers were really trying
+
+55
+00:01:59,840 --> 00:02:02,799
+too hard to help this agent land a fix
+
+56
+00:02:02,799 --> 00:02:04,159
+in a production and really complex
+
+57
+00:02:04,159 --> 00:02:06,320
+codebase, a .NET codebase, and they
+
+58
+00:02:06,320 --> 00:02:08,160
+failed spectacularly. So, for example,
+
+59
+00:02:08,160 --> 00:02:11,039
+the agent would add tests that break uh
+
+60
+00:02:11,039 --> 00:02:12,640
+engineers would prompt them to to break
+
+61
+00:02:12,640 --> 00:02:15,040
+it. And there's a lot of laughing going
+
+62
+00:02:15,040 --> 00:02:16,400
+around. Now on on one hand, I do
+
+63
+00:02:16,400 --> 00:02:17,760
+appreciate that Microsoft was really
+
+64
+00:02:17,760 --> 00:02:19,599
+transparent about this. No other startup
+
+65
+00:02:19,599 --> 00:02:22,160
+has shown their agents do like this. But
+
+66
+00:02:22,160 --> 00:02:23,760
+again, we see that this thing is just
+
+67
+00:02:23,760 --> 00:02:25,920
+really limited. So there's a big
+
+68
+00:02:25,920 --> 00:02:28,480
+disconnect. We have the executives
+
+69
+00:02:28,480 --> 00:02:30,640
+talking uh about one thing and the
+
+70
+00:02:30,640 --> 00:02:32,720
+other. But then I look back to my
+
+71
+00:02:32,720 --> 00:02:34,879
+thinking and and writing and and
+
+72
+00:02:34,879 --> 00:02:37,280
+research and in the last just month or
+
+73
+00:02:37,280 --> 00:02:38,879
+or two months, the last couple of deep
+
+74
+00:02:38,879 --> 00:02:40,480
+dives on the pragmatic engineer have all
+
+75
+00:02:40,480 --> 00:02:42,560
+been related to AI. I just realized on
+
+76
+00:02:42,560 --> 00:02:45,040
+how cursor was built on what VIP coding
+
+77
+00:02:45,040 --> 00:02:46,319
+means for us professional software
+
+78
+00:02:46,319 --> 00:02:48,480
+engineers how these Microsoft tools work
+
+79
+00:02:48,480 --> 00:02:51,360
+or don't work how chat GPC images was
+
+80
+00:02:51,360 --> 00:02:54,319
+was built and and scaled
+
+81
+00:02:54,319 --> 00:02:57,200
+and I would I just for for this event I
+
+82
+00:02:57,200 --> 00:02:58,560
+just want to pause a little bit and just
+
+83
+00:02:58,560 --> 00:03:00,080
+get a temperature check of what is
+
+84
+00:03:00,080 --> 00:03:01,920
+really happening like there's extremes
+
+85
+00:03:01,920 --> 00:03:04,319
+here with CEOs there's other extremes
+
+86
+00:03:04,319 --> 00:03:06,480
+where like it doesn't work at all and
+
+87
+00:03:06,480 --> 00:03:08,080
+you know what what is really happening
+
+88
+00:03:08,080 --> 00:03:10,239
+so I happen to talk to a lot of software
+
+89
+00:03:10,239 --> 00:03:11,840
+engineers like this is the the perk of
+
+90
+00:03:11,840 --> 00:03:13,760
+of being and seeing a software engineer.
+
+91
+00:03:13,760 --> 00:03:15,599
+I mean I I do write a lot about it but I
+
+92
+00:03:15,599 --> 00:03:17,519
+I try to stay close to the ground. So I
+
+93
+00:03:17,519 --> 00:03:20,640
+just asked them how are you using AI
+
+94
+00:03:20,640 --> 00:03:24,800
+tools at your company and I asked for
+
+95
+00:03:24,800 --> 00:03:26,400
+different types of of kind of companies
+
+96
+00:03:26,400 --> 00:03:29,720
+and categories.
+
+97
+00:03:29,760 --> 00:03:31,440
+I asked this from a couple of AI dev
+
+98
+00:03:31,440 --> 00:03:33,040
+tools startups who are you know selling
+
+99
+00:03:33,040 --> 00:03:34,480
+this thing. So you would expect that
+
+100
+00:03:34,480 --> 00:03:36,799
+they are really all in. I asked some of
+
+101
+00:03:36,799 --> 00:03:39,440
+big tech companies, some AI startups
+
+102
+00:03:39,440 --> 00:03:41,120
+that are not selling AI tools, but
+
+103
+00:03:41,120 --> 00:03:42,640
+they're they're they're building AI
+
+104
+00:03:42,640 --> 00:03:43,920
+tools and some independent software
+
+105
+00:03:43,920 --> 00:03:47,120
+engineers. So, let's start with the AI
+
+106
+00:03:47,120 --> 00:03:49,519
+dev tool startups. First, I talked with
+
+107
+00:03:49,519 --> 00:03:52,239
+the team at Entropic. Um, I just did it
+
+108
+00:03:52,239 --> 00:03:54,000
+over the last week and I asked them,
+
+109
+00:03:54,000 --> 00:03:55,280
+hey, what are you what are you seeing?
+
+110
+00:03:55,280 --> 00:03:56,560
+Like, again, let's keep in mind, they
+
+111
+00:03:56,560 --> 00:03:58,480
+will be biased necessarily, right? But
+
+112
+00:03:58,480 --> 00:04:00,000
+this is what they told me. When we gave
+
+113
+00:04:00,000 --> 00:04:01,760
+cloud code access to our engineers, they
+
+114
+00:04:01,760 --> 00:04:03,280
+all started using it every day, which is
+
+115
+00:04:03,280 --> 00:04:04,640
+pretty surprising. Now, this was months
+
+116
+00:04:04,640 --> 00:04:06,400
+and months ago. Cloud code was released
+
+117
+00:04:06,400 --> 00:04:08,400
+in public one month ago, but this was
+
+118
+00:04:08,400 --> 00:04:10,480
+internally. But they said they saw a
+
+119
+00:04:10,480 --> 00:04:12,400
+really big poll immediately. Cloud code
+
+120
+00:04:12,400 --> 00:04:14,080
+is a command command line interface.
+
+121
+00:04:14,080 --> 00:04:17,759
+It's not an IDE. It works in a terminal.
+
+122
+00:04:17,759 --> 00:04:20,720
+And they also told me that 90% of cloud
+
+123
+00:04:20,720 --> 00:04:22,639
+code the product is written with cloud
+
+124
+00:04:22,639 --> 00:04:25,440
+code, which seems obscenely high. You
+
+125
+00:04:25,440 --> 00:04:26,400
+would think this is kind of an
+
+126
+00:04:26,400 --> 00:04:28,080
+advertisement, but again, I did talk
+
+127
+00:04:28,080 --> 00:04:30,240
+with engineers, and engineers aren't
+
+128
+00:04:30,240 --> 00:04:33,199
+exactly the ones who make things up.
+
+129
+00:04:33,199 --> 00:04:34,560
+Now, on traffic also told me something
+
+130
+00:04:34,560 --> 00:04:36,000
+interesting. They launched cloud code
+
+131
+00:04:36,000 --> 00:04:37,759
+less than a month ago. I think May 22nd,
+
+132
+00:04:37,759 --> 00:04:39,520
+so like 3 weeks ago, and they said on
+
+133
+00:04:39,520 --> 00:04:42,240
+day one, they had 40% increase uh in
+
+134
+00:04:42,240 --> 00:04:43,919
+usage. And since the launch in less than
+
+135
+00:04:43,919 --> 00:04:45,840
+a month, there's been 160% increase.
+
+136
+00:04:45,840 --> 00:04:47,280
+This just means they they're seeing a
+
+137
+00:04:47,280 --> 00:04:48,880
+poll for this product for whatever
+
+138
+00:04:48,880 --> 00:04:51,199
+reason. Now, one more thing that
+
+139
+00:04:51,199 --> 00:04:53,759
+Entrophic is has started actually this
+
+140
+00:04:53,759 --> 00:04:55,360
+thing called MCP, the model context
+
+141
+00:04:55,360 --> 00:04:57,199
+protocol. I won't go into all the
+
+142
+00:04:57,199 --> 00:04:58,960
+details. I I have a deep dive on it and
+
+143
+00:04:58,960 --> 00:05:00,720
+you can find a lot of articles but the
+
+144
+00:05:00,720 --> 00:05:03,360
+idea is that you can have MCP clients
+
+145
+00:05:03,360 --> 00:05:05,440
+that can be your IDE or agents and you
+
+146
+00:05:05,440 --> 00:05:07,039
+have a protocol and you can kind of
+
+147
+00:05:07,039 --> 00:05:08,720
+connect things like your database like
+
+148
+00:05:08,720 --> 00:05:10,960
+GitHub, Google Drive, Puppety or
+
+149
+00:05:10,960 --> 00:05:12,720
+whatever you want to. I actually used it
+
+150
+00:05:12,720 --> 00:05:14,800
+to connect it to my database. So one of
+
+151
+00:05:14,800 --> 00:05:16,639
+my APIs and I can now chat with it. I
+
+152
+00:05:16,639 --> 00:05:18,080
+say like hey you know how many people
+
+153
+00:05:18,080 --> 00:05:20,080
+have have uh claimed this pro promo code
+
+154
+00:05:20,080 --> 00:05:21,600
+that I have an API for and it kind of
+
+155
+00:05:21,600 --> 00:05:24,000
+creates SQL. It's it's pretty neat. It
+
+156
+00:05:24,000 --> 00:05:25,840
+is a fun way of an interesting way of
+
+157
+00:05:25,840 --> 00:05:27,600
+doing it. And then trophic was telling
+
+158
+00:05:27,600 --> 00:05:30,000
+me that they open sourced this protocol
+
+159
+00:05:30,000 --> 00:05:32,240
+in November. In December and February, a
+
+160
+00:05:32,240 --> 00:05:34,080
+few smaller companies and scaleups
+
+161
+00:05:34,080 --> 00:05:36,080
+adopted it. In March and April, the big
+
+162
+00:05:36,080 --> 00:05:38,240
+guns, OpenAI, Google, Microsoft all
+
+163
+00:05:38,240 --> 00:05:39,680
+added support. And today, they're
+
+164
+00:05:39,680 --> 00:05:41,440
+estimating there's thousands of MCP
+
+165
+00:05:41,440 --> 00:05:43,039
+servers happening. And we'll we'll see a
+
+166
+00:05:43,039 --> 00:05:44,240
+little bit later on why this is
+
+167
+00:05:44,240 --> 00:05:45,680
+relevant. Now, I also talked with
+
+168
+00:05:45,680 --> 00:05:48,880
+Windinsurf, another AI uh ID editor. Um,
+
+169
+00:05:48,880 --> 00:05:52,160
+and I I I was asking their their uh team
+
+170
+00:05:52,160 --> 00:05:53,520
+what they're seeing and they said they
+
+171
+00:05:53,520 --> 00:05:55,919
+see 95% of their code is being used
+
+172
+00:05:55,919 --> 00:05:57,759
+written using wind surf. So either their
+
+173
+00:05:57,759 --> 00:06:00,320
+agent or their passive tabbing. Now I
+
+174
+00:06:00,320 --> 00:06:02,240
+mean this this sounds awfully high and
+
+175
+00:06:02,240 --> 00:06:04,240
+I'm I'm a bit surprised but again uh
+
+176
+00:06:04,240 --> 00:06:05,600
+this is what they're they're seeing in
+
+177
+00:06:05,600 --> 00:06:06,560
+again don't forget they're going to eat
+
+178
+00:06:06,560 --> 00:06:07,759
+their they're going to be dog fooding
+
+179
+00:06:07,759 --> 00:06:09,520
+these companies. I finally I reached out
+
+180
+00:06:09,520 --> 00:06:12,000
+to cursor and they told me that about 50
+
+181
+00:06:12,000 --> 00:06:13,840
+40 or 50% they didn't have as exact but
+
+182
+00:06:13,840 --> 00:06:15,199
+they're like h that's kind of roughly
+
+183
+00:06:15,199 --> 00:06:17,360
+what it feels you know they're a bunch
+
+184
+00:06:17,360 --> 00:06:19,680
+of it it works but a bunch of it doesn't
+
+185
+00:06:19,680 --> 00:06:21,919
+again these are the companies that that
+
+186
+00:06:21,919 --> 00:06:23,520
+want to get to 100% because that's what
+
+187
+00:06:23,520 --> 00:06:26,319
+they're selling right so okay not too
+
+188
+00:06:26,319 --> 00:06:28,800
+surprising that it's it's as high as is
+
+189
+00:06:28,800 --> 00:06:30,479
+I do appreciate the honesty from cursor
+
+190
+00:06:30,479 --> 00:06:35,440
+by the way so um now on to to big tech
+
+191
+00:06:35,440 --> 00:06:37,680
+here I talk with people anonymously so
+
+192
+00:06:37,680 --> 00:06:39,440
+at Google I talk with about five
+
+193
+00:06:39,440 --> 00:06:42,319
+different uh engineers and so first
+
+194
+00:06:42,319 --> 00:06:43,840
+thing that we need to know about Google
+
+195
+00:06:43,840 --> 00:06:45,840
+is everything is custom there. They
+
+196
+00:06:45,840 --> 00:06:47,440
+don't use Kubernetes they open
+
+197
+00:06:47,440 --> 00:06:48,400
+Kubernetes but they have something
+
+198
+00:06:48,400 --> 00:06:51,360
+called Borg. They they don't use uh
+
+199
+00:06:51,360 --> 00:06:53,680
+GitHub they have their own repository.
+
+200
+00:06:53,680 --> 00:06:55,680
+They don't use they they have their own
+
+201
+00:06:55,680 --> 00:06:57,919
+critique uh code review tool and so on
+
+202
+00:06:57,919 --> 00:07:00,639
+and their ID is called cider which which
+
+203
+00:07:00,639 --> 00:07:03,199
+has which is an acronym for something
+
+204
+00:07:03,199 --> 00:07:04,800
+integrated development environment and
+
+205
+00:07:04,800 --> 00:07:08,000
+repository. uh it's a cloud integrated
+
+206
+00:07:08,000 --> 00:07:10,160
+development environment repository. It
+
+207
+00:07:10,160 --> 00:07:11,840
+used to be a web tool. Today it's a VS
+
+208
+00:07:11,840 --> 00:07:14,000
+code fork and it is integrated across
+
+209
+00:07:14,000 --> 00:07:15,440
+all the Google stacks. All their
+
+210
+00:07:15,440 --> 00:07:16,960
+internal services are integrated. It
+
+211
+00:07:16,960 --> 00:07:18,880
+works really really nicely inside of
+
+212
+00:07:18,880 --> 00:07:22,479
+Google. Now engineers told me that AI is
+
+213
+00:07:22,479 --> 00:07:23,840
+just everywhere. LMS have been
+
+214
+00:07:23,840 --> 00:07:26,400
+integrated into Cider the ID the VS code
+
+215
+00:07:26,400 --> 00:07:28,160
+fork that they use the web version
+
+216
+00:07:28,160 --> 00:07:30,639
+called Cider V. They have autocomplete.
+
+217
+00:07:30,639 --> 00:07:32,479
+They have a chatbased ID. They said it
+
+218
+00:07:32,479 --> 00:07:34,000
+works pretty good. Maybe not as good as
+
+219
+00:07:34,000 --> 00:07:35,520
+let's say cursor, but it's it's it's
+
+220
+00:07:35,520 --> 00:07:37,919
+pretty good. Critique their AI review
+
+221
+00:07:37,919 --> 00:07:40,960
+tool. It gives you feedback and they
+
+222
+00:07:40,960 --> 00:07:42,720
+said it's just it's sensible. It it
+
+223
+00:07:42,720 --> 00:07:45,360
+works. Code search, something that's
+
+224
+00:07:45,360 --> 00:07:46,720
+apparently amazing inside Google. And
+
+225
+00:07:46,720 --> 00:07:48,319
+again, it has LLM support. You can ask
+
+226
+00:07:48,319 --> 00:07:50,400
+about stuff and it spits out parts of
+
+227
+00:07:50,400 --> 00:07:52,960
+the codebase. And I've heard there's
+
+228
+00:07:52,960 --> 00:07:55,280
+been a lot of progress. So, a a former
+
+229
+00:07:55,280 --> 00:07:57,520
+Googler who who left Google about 6
+
+230
+00:07:57,520 --> 00:07:59,199
+months ago said that about a year ago,
+
+231
+00:07:59,199 --> 00:08:01,840
+it it was just weird how all of this was
+
+232
+00:08:01,840 --> 00:08:03,919
+not really used inside of Google, but
+
+233
+00:08:03,919 --> 00:08:06,720
+now it is. So, things have just evolved
+
+234
+00:08:06,720 --> 00:08:08,879
+pretty quickly. And a current software
+
+235
+00:08:08,879 --> 00:08:10,720
+engineer told me that they think Google
+
+236
+00:08:10,720 --> 00:08:13,120
+internally has this really slow approach
+
+237
+00:08:13,120 --> 00:08:14,400
+where they're taking a cautious
+
+238
+00:08:14,400 --> 00:08:16,319
+approach. They want to get things right
+
+239
+00:08:16,319 --> 00:08:18,319
+so that engineers stick with it, that
+
+240
+00:08:18,319 --> 00:08:21,039
+they they don't mistrust it. Uh also
+
+241
+00:08:21,039 --> 00:08:22,639
+Google has a bunch of other tools that
+
+242
+00:08:22,639 --> 00:08:23,919
+again these are coming from engineers.
+
+243
+00:08:23,919 --> 00:08:26,319
+Notebook LM this is a product we can all
+
+244
+00:08:26,319 --> 00:08:29,199
+use uh uh as well. You can just put docs
+
+245
+00:08:29,199 --> 00:08:31,520
+and chat with them. LM prompt playground
+
+246
+00:08:31,520 --> 00:08:33,519
+which is like open playground but Google
+
+247
+00:08:33,519 --> 00:08:35,039
+apparently built it internally before
+
+248
+00:08:35,039 --> 00:08:36,880
+open released it. They have this thing
+
+249
+00:08:36,880 --> 00:08:38,240
+called the MoMA search engine a
+
+250
+00:08:38,240 --> 00:08:40,000
+knowledge base using LMS and engineers
+
+251
+00:08:40,000 --> 00:08:42,080
+are using it all the time and a lot more
+
+252
+00:08:42,080 --> 00:08:43,599
+are being built. Now, this is a quote
+
+253
+00:08:43,599 --> 00:08:45,519
+from a Googler who will definitely not
+
+254
+00:08:45,519 --> 00:08:47,120
+be on on the record with their name, but
+
+255
+00:08:47,120 --> 00:08:49,279
+they say there's an orc specific genai
+
+256
+00:08:49,279 --> 00:08:50,399
+tooling happening everywhere because
+
+257
+00:08:50,399 --> 00:08:52,240
+that's what leadership likes to see. And
+
+258
+00:08:52,240 --> 00:08:53,600
+honestly, that's how you get more
+
+259
+00:08:53,600 --> 00:08:56,240
+funding these days. Now, you know, if
+
+260
+00:08:56,240 --> 00:08:57,279
+you work in a large organization, you
+
+261
+00:08:57,279 --> 00:08:58,320
+can see this is true, but this is
+
+262
+00:08:58,320 --> 00:08:59,920
+probably also deliberate. Like, this is
+
+263
+00:08:59,920 --> 00:09:02,000
+how tools like notebook LM have been
+
+264
+00:09:02,000 --> 00:09:03,920
+built inside of Google. A team just
+
+265
+00:09:03,920 --> 00:09:05,440
+funding it and building it. So, that's
+
+266
+00:09:05,440 --> 00:09:08,880
+Google. And one really interesting thing
+
+267
+00:09:08,880 --> 00:09:10,800
+that really got my attention, this is
+
+268
+00:09:10,800 --> 00:09:13,200
+from a former SR who is really good
+
+269
+00:09:13,200 --> 00:09:15,600
+friends with a bunch of Google S people.
+
+270
+00:09:15,600 --> 00:09:17,200
+They said, "What I'm hearing from my SR
+
+271
+00:09:17,200 --> 00:09:18,880
+friends at Google is they are prepared
+
+272
+00:09:18,880 --> 00:09:21,200
+for 10 times the lines of code making
+
+273
+00:09:21,200 --> 00:09:23,120
+their way into production. So they're
+
+274
+00:09:23,120 --> 00:09:24,959
+beefing up their infra, their deployment
+
+275
+00:09:24,959 --> 00:09:27,519
+pipelines, their code review tooling, uh
+
+276
+00:09:27,519 --> 00:09:29,839
+feature flagging, all of these things.
+
+277
+00:09:29,839 --> 00:09:31,760
+This was really, really interesting.
+
+278
+00:09:31,760 --> 00:09:33,680
+What is Google seeing that we might not
+
+279
+00:09:33,680 --> 00:09:36,720
+be aware of?" Amazon. I also talked with
+
+280
+00:09:36,720 --> 00:09:38,880
+with engineers here and Amazon is not
+
+281
+00:09:38,880 --> 00:09:41,120
+really known as well for for AI but
+
+282
+00:09:41,120 --> 00:09:43,839
+apparently internally almost all devs
+
+283
+00:09:43,839 --> 00:09:45,600
+are using this tool called Amazon Q
+
+284
+00:09:45,600 --> 00:09:48,080
+developer pro. Uh it's really good for
+
+285
+00:09:48,080 --> 00:09:50,880
+AWS related coding. In fact the Amazon
+
+286
+00:09:50,880 --> 00:09:52,320
+devs that talked to me said they're
+
+287
+00:09:52,320 --> 00:09:53,839
+really surprised that people outside of
+
+288
+00:09:53,839 --> 00:09:55,440
+Amazon don't really know about it. So
+
+289
+00:09:55,440 --> 00:09:57,040
+apparently if you're doing anything with
+
+290
+00:09:57,040 --> 00:09:58,959
+AWS it's it's really good with the with
+
+291
+00:09:58,959 --> 00:10:01,600
+the context and they just like it. Uh
+
+292
+00:10:01,600 --> 00:10:03,279
+again six months ago when I talk with
+
+293
+00:10:03,279 --> 00:10:04,880
+people they were not that enthusiastic
+
+294
+00:10:04,880 --> 00:10:06,320
+and a year ago they're like h it doesn't
+
+295
+00:10:06,320 --> 00:10:09,120
+really work that well Q but now it does
+
+296
+00:10:09,120 --> 00:10:11,200
+and engineers also told me they use
+
+297
+00:10:11,200 --> 00:10:12,720
+cloth for everything. This engineer was
+
+298
+00:10:12,720 --> 00:10:14,320
+telling me how when they have to write a
+
+299
+00:10:14,320 --> 00:10:17,519
+PR fact which is Amazon six pager uh or
+
+300
+00:10:17,519 --> 00:10:19,519
+or or kind of press release they use it
+
+301
+00:10:19,519 --> 00:10:22,079
+a lot for it. Perf season apparently has
+
+302
+00:10:22,079 --> 00:10:23,839
+this engineer did a a lot of it with
+
+303
+00:10:23,839 --> 00:10:25,600
+with that and just with a lot of writing
+
+304
+00:10:25,600 --> 00:10:28,079
+tasks. Uh Amazon has a relationship with
+
+305
+00:10:28,079 --> 00:10:30,000
+with with Entropics. So they have an
+
+306
+00:10:30,000 --> 00:10:32,160
+internal cloud
+
+307
+00:10:32,160 --> 00:10:35,519
+and one interest the with Amazon the
+
+308
+00:10:35,519 --> 00:10:37,200
+most interesting thing with MCP servers
+
+309
+00:10:37,200 --> 00:10:38,800
+we we mentioned how entropic came up
+
+310
+00:10:38,800 --> 00:10:41,519
+with MCP servers. Now let me take just a
+
+311
+00:10:41,519 --> 00:10:44,320
+little bit of detour about how Amazon is
+
+312
+00:10:44,320 --> 00:10:48,880
+this massive API company in 2022 based
+
+313
+00:10:48,880 --> 00:10:51,040
+on this is how Steve Yaggi and former
+
+314
+00:10:51,040 --> 00:10:53,760
+Amazon engineer and and and well-known
+
+315
+00:10:53,760 --> 00:10:55,680
+uh person in the industry summarized
+
+316
+00:10:55,680 --> 00:10:57,440
+what happened there. Jeff Bezos had this
+
+317
+00:10:57,440 --> 00:10:59,360
+big mandate. It went along these lines.
+
+318
+00:10:59,360 --> 00:11:01,440
+One, all teams will expose their data
+
+319
+00:11:01,440 --> 00:11:02,640
+and functionality through service
+
+320
+00:11:02,640 --> 00:11:05,440
+interfaces aka APIs. Two, teams must
+
+321
+00:11:05,440 --> 00:11:06,720
+communicate with each other through
+
+322
+00:11:06,720 --> 00:11:08,720
+these interfaces. Three, there will be
+
+323
+00:11:08,720 --> 00:11:10,320
+no forward or forward interprocess
+
+324
+00:11:10,320 --> 00:11:12,240
+connection allowed. And I think four was
+
+325
+00:11:12,240 --> 00:11:13,680
+something like if you do don't do this,
+
+326
+00:11:13,680 --> 00:11:16,560
+you're fired. Uh but Amazon has done
+
+327
+00:11:16,560 --> 00:11:19,360
+this and internally this is how AWS was
+
+328
+00:11:19,360 --> 00:11:21,360
+partially b born as well. All all their
+
+329
+00:11:21,360 --> 00:11:22,640
+services that they use internally, they
+
+330
+00:11:22,640 --> 00:11:23,839
+can expose externally because they have
+
+331
+00:11:23,839 --> 00:11:24,959
+all these APIs. They've been doing this
+
+332
+00:11:24,959 --> 00:11:28,480
+for more than 20 years. And if you have
+
+333
+00:11:28,480 --> 00:11:31,200
+a service with an API, it is trivial to
+
+334
+00:11:31,200 --> 00:11:34,959
+to bolt on an MCP server so your ID or
+
+335
+00:11:34,959 --> 00:11:37,600
+your AI agents can use it. And this is
+
+336
+00:11:37,600 --> 00:11:39,360
+Amazon. What is this doing? This is I
+
+337
+00:11:39,360 --> 00:11:40,720
+I've never heard this before and I'll
+
+338
+00:11:40,720 --> 00:11:41,760
+talk with this person and you're
+
+339
+00:11:41,760 --> 00:11:43,279
+probably the first one to hear this, but
+
+340
+00:11:43,279 --> 00:11:45,120
+most internal tools and website inside
+
+341
+00:11:45,120 --> 00:11:47,600
+Amazon already have MCP support.
+
+342
+00:11:47,600 --> 00:11:50,079
+Automation is happening everywhere. So
+
+343
+00:11:50,079 --> 00:11:51,120
+people were telling me, devs were
+
+344
+00:11:51,120 --> 00:11:51,760
+telling me that they're they're
+
+345
+00:11:51,760 --> 00:11:53,279
+automating ticketing system, emails,
+
+346
+00:11:53,279 --> 00:11:55,040
+internal systems, and devs are loving
+
+347
+00:11:55,040 --> 00:11:56,560
+it. Some some of them are automating a
+
+348
+00:11:56,560 --> 00:11:58,480
+good a huge part of their workflow.
+
+349
+00:11:58,480 --> 00:11:59,600
+Again, no one's talking about it, but
+
+350
+00:11:59,600 --> 00:12:02,480
+it's happening. So I I wonder if Amazon
+
+351
+00:12:02,480 --> 00:12:04,480
+by being API first since actually that
+
+352
+00:12:04,480 --> 00:12:06,399
+that's 2002. Apologies for the typo,
+
+353
+00:12:06,399 --> 00:12:08,399
+they might be MCP first starting in
+
+354
+00:12:08,399 --> 00:12:10,880
+2025.
+
+355
+00:12:10,880 --> 00:12:12,880
+With big out of the way, I I wanted to
+
+356
+00:12:12,880 --> 00:12:14,959
+talk to some some smaller startups that
+
+357
+00:12:14,959 --> 00:12:18,480
+are are have no real pull for the AI dev
+
+358
+00:12:18,480 --> 00:12:19,760
+tools themselves. they do have a pool
+
+359
+00:12:19,760 --> 00:12:22,399
+for AI and I talk with uh a startup
+
+360
+00:12:22,399 --> 00:12:23,680
+called incident.io Oh, they didn't start
+
+361
+00:12:23,680 --> 00:12:25,920
+as an AI startup. They started as on as
+
+362
+00:12:25,920 --> 00:12:28,000
+as on call platform, but with AI, it's
+
+363
+00:12:28,000 --> 00:12:30,160
+kind of an obvious place to to integrate
+
+364
+00:12:30,160 --> 00:12:31,920
+and and have resolution all that. So now
+
+365
+00:12:31,920 --> 00:12:33,440
+they're they're turning it to pretty
+
+366
+00:12:33,440 --> 00:12:35,279
+much AI first and and I talked with
+
+367
+00:12:35,279 --> 00:12:36,880
+Lawrence Jones who will later be doing a
+
+368
+00:12:36,880 --> 00:12:40,320
+talk at at uh uh at LDX3 and he said
+
+369
+00:12:40,320 --> 00:12:42,320
+that our team is massively using AI to
+
+370
+00:12:42,320 --> 00:12:44,959
+accelerate them and they share tips and
+
+371
+00:12:44,959 --> 00:12:47,440
+tricks in the Slack and he just generous
+
+372
+00:12:47,440 --> 00:12:49,360
+to share a few of these with me. So one
+
+373
+00:12:49,360 --> 00:12:50,959
+of them is an engineer saying, "Hey, I
+
+374
+00:12:50,959 --> 00:12:52,639
+just used another MCP server for the
+
+375
+00:12:52,639 --> 00:12:54,480
+first time and it works really well for
+
+376
+00:12:54,480 --> 00:12:55,600
+well- definfined tickets." So this
+
+377
+00:12:55,600 --> 00:12:57,200
+engineer realize, "Oh, if you have a
+
+378
+00:12:57,200 --> 00:12:58,800
+really well- definfined ticket, you can
+
+379
+00:12:58,800 --> 00:13:01,279
+pass it to an agent and they can come up
+
+380
+00:13:01,279 --> 00:13:02,959
+with a first pass." And sometimes it's
+
+381
+00:13:02,959 --> 00:13:04,399
+pretty good and they just share this to
+
+382
+00:13:04,399 --> 00:13:05,680
+the chat saying, "Hey, this works for
+
+383
+00:13:05,680 --> 00:13:07,440
+me. Why don't you try it? See what you
+
+384
+00:13:07,440 --> 00:13:09,279
+think?" And there's a lot of chatter and
+
+385
+00:13:09,279 --> 00:13:10,320
+you know, they're sharing all these
+
+386
+00:13:10,320 --> 00:13:13,120
+things. A second example is another
+
+387
+00:13:13,120 --> 00:13:14,560
+engineer saying that their new favorite
+
+388
+00:13:14,560 --> 00:13:16,959
+trick is is prompting to ask for
+
+389
+00:13:16,959 --> 00:13:18,959
+options. For example, can you give me
+
+390
+00:13:18,959 --> 00:13:20,639
+options for writing a code that does
+
+391
+00:13:20,639 --> 00:13:22,639
+this and this that I need to do? What do
+
+392
+00:13:22,639 --> 00:13:24,000
+you think you're I'm seeing this error?
+
+393
+00:13:24,000 --> 00:13:25,360
+Can can you give me explanations? How
+
+394
+00:13:25,360 --> 00:13:29,920
+would you train Zapont? And so on.
+
+395
+00:13:29,920 --> 00:13:31,680
+And what I really love about this is is
+
+396
+00:13:31,680 --> 00:13:33,200
+inside of the company they're they're
+
+397
+00:13:33,200 --> 00:13:34,800
+experimenting. They're seeing this is it
+
+398
+00:13:34,800 --> 00:13:36,240
+works for me. Do you think it works for
+
+399
+00:13:36,240 --> 00:13:37,760
+you? And you can see the you know the
+
+400
+00:13:37,760 --> 00:13:39,440
+reaction discussions etc. There's
+
+401
+00:13:39,440 --> 00:13:41,519
+there's a lot more examples but they're
+
+402
+00:13:41,519 --> 00:13:42,639
+they're really coming around to it. And
+
+403
+00:13:42,639 --> 00:13:44,720
+and Lawrence closed with this. They said
+
+404
+00:13:44,720 --> 00:13:46,639
+the biggest change has been from cloud
+
+405
+00:13:46,639 --> 00:13:48,160
+code just released again three weeks
+
+406
+00:13:48,160 --> 00:13:50,160
+ago. I just checked yesterday. So this
+
+407
+00:13:50,160 --> 00:13:52,079
+was this was uh on Sunday and and their
+
+408
+00:13:52,079 --> 00:13:54,399
+entire team are regular users. Again
+
+409
+00:13:54,399 --> 00:13:56,000
+this is no affiliation with with with
+
+410
+00:13:56,000 --> 00:13:57,440
+any of the vendors but they're they're
+
+411
+00:13:57,440 --> 00:13:59,600
+starting to use startups. Now I also
+
+412
+00:13:59,600 --> 00:14:01,360
+talked with a biotech AI startup who
+
+413
+00:14:01,360 --> 00:14:02,800
+asked not to be named and I I'll tell
+
+414
+00:14:02,800 --> 00:14:05,279
+you why in a second. Uh they do really
+
+415
+00:14:05,279 --> 00:14:07,199
+cool stuff. They use AI and ML models to
+
+416
+00:14:07,199 --> 00:14:08,639
+design proteins. They've been founded
+
+417
+00:14:08,639 --> 00:14:10,560
+three years ago. Uh they have a team of
+
+418
+00:14:10,560 --> 00:14:12,639
+about 50 to 100 people. They have a lot
+
+419
+00:14:12,639 --> 00:14:14,560
+of automated numerical pipelines built
+
+420
+00:14:14,560 --> 00:14:16,240
+on Kubernetes. They're using Python,
+
+421
+00:14:16,240 --> 00:14:18,959
+Huns, and so on. And an engineer told me
+
+422
+00:14:18,959 --> 00:14:20,959
+this. We've experimented with several
+
+423
+00:14:20,959 --> 00:14:23,680
+LLMs, but none of it has really stuck.
+
+424
+00:14:23,680 --> 00:14:25,199
+It's still faster for us to write the
+
+425
+00:14:25,199 --> 00:14:26,880
+correct code than to review the LM code
+
+426
+00:14:26,880 --> 00:14:28,720
+that that will and have fixed all those
+
+427
+00:14:28,720 --> 00:14:30,480
+problems. And even this is even using
+
+428
+00:14:30,480 --> 00:14:33,040
+the latest models, even using like Solid
+
+429
+00:14:33,040 --> 00:14:35,839
+3.7 or or maybe even Solomon 4. Given
+
+430
+00:14:35,839 --> 00:14:38,240
+the hyperlms, I think we might just be
+
+431
+00:14:38,240 --> 00:14:40,160
+in a weird niche. And this is why this
+
+432
+00:14:40,160 --> 00:14:42,079
+engine didn't want to give their name to
+
+433
+00:14:42,079 --> 00:14:43,680
+to this. They're like, I I we we don't
+
+434
+00:14:43,680 --> 00:14:45,040
+want to be the AI skeptic. But it's
+
+435
+00:14:45,040 --> 00:14:47,279
+true. There are really, you know,
+
+436
+00:14:47,279 --> 00:14:49,199
+fastmoving startups that are
+
+437
+00:14:49,199 --> 00:14:50,720
+experimenting, but it's it's it's just
+
+438
+00:14:50,720 --> 00:14:52,079
+not working for them. Like it they're
+
+439
+00:14:52,079 --> 00:14:53,519
+trying it. It doesn't work. They move
+
+440
+00:14:53,519 --> 00:14:55,360
+on. Again, they they tried AI code
+
+441
+00:14:55,360 --> 00:14:57,519
+review tools, uh, and they're kind of
+
+442
+00:14:57,519 --> 00:14:58,959
+using it on and off, but it's just it's
+
+443
+00:14:58,959 --> 00:15:00,240
+just not a thing for them. Again, don't
+
+444
+00:15:00,240 --> 00:15:01,440
+forget they're they're building novel
+
+445
+00:15:01,440 --> 00:15:02,800
+software, right? Like this has never
+
+446
+00:15:02,800 --> 00:15:04,480
+been built before. So, just just keep
+
+447
+00:15:04,480 --> 00:15:07,440
+that in mind. So having gone through the
+
+448
+00:15:07,440 --> 00:15:09,199
+startups, I I just wanted to turn to a
+
+449
+00:15:09,199 --> 00:15:10,639
+few independent software engineers,
+
+450
+00:15:10,639 --> 00:15:12,639
+people who have been accomplished before
+
+451
+00:15:12,639 --> 00:15:14,480
+AI. They've done a bunch of cool stuff
+
+452
+00:15:14,480 --> 00:15:16,959
+and they love coding. Like it just you
+
+453
+00:15:16,959 --> 00:15:20,240
+you can they love the craft. So first I
+
+454
+00:15:20,240 --> 00:15:22,800
+I turn to Armen Ronacher who is the
+
+455
+00:15:22,800 --> 00:15:24,959
+creator of the Flask framework at at at
+
+456
+00:15:24,959 --> 00:15:27,199
+uh Python. Uh he was a founding engineer
+
+457
+00:15:27,199 --> 00:15:30,160
+at at Sentry. Uh and he just recently
+
+458
+00:15:30,160 --> 00:15:32,880
+left Sentry to to just maybe do do a
+
+459
+00:15:32,880 --> 00:15:35,120
+startup. He's been coding for 17 years.
+
+460
+00:15:35,120 --> 00:15:36,800
+a really nice coder and he got really
+
+461
+00:15:36,800 --> 00:15:38,720
+excited about AI development recently.
+
+462
+00:15:38,720 --> 00:15:42,720
+So I he published this article u just uh
+
+463
+00:15:42,720 --> 00:15:44,240
+a few weeks ago saying AI changes
+
+464
+00:15:44,240 --> 00:15:46,560
+everything in and he wrote I I'm quoting
+
+465
+00:15:46,560 --> 00:15:48,320
+the the highlighted text if you would
+
+466
+00:15:48,320 --> 00:15:50,240
+have told me even six months ago that I
+
+467
+00:15:50,240 --> 00:15:52,160
+prefer being an engineering lead to a
+
+468
+00:15:52,160 --> 00:15:54,720
+virtual programmer intern aka an agent I
+
+469
+00:15:54,720 --> 00:15:56,959
+would have not believed it and so I
+
+470
+00:15:56,959 --> 00:15:58,639
+asked him like what's changed like you
+
+471
+00:15:58,639 --> 00:16:00,399
+love coding like why are you into this
+
+472
+00:16:00,399 --> 00:16:02,240
+whole agent stuff and he told me a few
+
+473
+00:16:02,240 --> 00:16:05,120
+things first cloud code got really good
+
+474
+00:16:05,120 --> 00:16:06,399
+I don't know if you're seeing a trend
+
+475
+00:16:06,399 --> 00:16:08,480
+here by the way there's zero affiliate
+
+476
+00:16:08,480 --> 00:16:10,240
+iliation here and this is this is not
+
+477
+00:16:10,240 --> 00:16:12,720
+any sort of advert for anything. He also
+
+478
+00:16:12,720 --> 00:16:14,720
+said by using alums extensively he got
+
+479
+00:16:14,720 --> 00:16:16,639
+through this hurdle of not accepting it
+
+480
+00:16:16,639 --> 00:16:18,240
+and most importantly he said that the
+
+481
+00:16:18,240 --> 00:16:20,560
+faults of the model hallucination are
+
+482
+00:16:20,560 --> 00:16:22,480
+avoided because the tool just runs
+
+483
+00:16:22,480 --> 00:16:24,399
+itself and sees the results and and it
+
+484
+00:16:24,399 --> 00:16:26,399
+gets feedback. So I like okay that's
+
+485
+00:16:26,399 --> 00:16:28,240
+interesting. Let me talk with Peter
+
+486
+00:16:28,240 --> 00:16:29,759
+Seinberger. He is the creator of
+
+487
+00:16:29,759 --> 00:16:32,560
+PSPDFKit. He is an iOS junkie. He loves
+
+488
+00:16:32,560 --> 00:16:35,360
+he is inside iOS internals. He has
+
+489
+00:16:35,360 --> 00:16:37,360
+strong opinions about the API changes.
+
+490
+00:16:37,360 --> 00:16:41,360
+He's PSP PDF kit was uh one of the I I
+
+491
+00:16:41,360 --> 00:16:42,399
+think it's still the most popular like
+
+492
+00:16:42,399 --> 00:16:44,880
+kind of PDF related iOS uh tool and he
+
+493
+00:16:44,880 --> 00:16:46,959
+sold his startup I think one or two a
+
+494
+00:16:46,959 --> 00:16:48,320
+year and a half ago or so and he's been
+
+495
+00:16:48,320 --> 00:16:50,639
+tinkering on his side and he didn't
+
+496
+00:16:50,639 --> 00:16:52,399
+really do much and then again he
+
+497
+00:16:52,399 --> 00:16:54,000
+published an article that caught my mind
+
+498
+00:16:54,000 --> 00:16:55,839
+and and in it he said the spark returns
+
+499
+00:16:55,839 --> 00:16:57,920
+I haven't been this excited astounded
+
+500
+00:16:57,920 --> 00:17:00,000
+and amazed by technology in a very long
+
+501
+00:17:00,000 --> 00:17:02,000
+time. So I reached out to him and I
+
+502
+00:17:02,000 --> 00:17:04,319
+said, "Hey, hey Pete, what has changed?"
+
+503
+00:17:04,319 --> 00:17:06,000
+And he told me he feels there's some
+
+504
+00:17:06,000 --> 00:17:09,120
+inflection point where it just works as
+
+505
+00:17:09,120 --> 00:17:12,000
+an iOS junkie. He's who loves Objective
+
+506
+00:17:12,000 --> 00:17:13,679
+C and and SEXA and Swift. He told me
+
+507
+00:17:13,679 --> 00:17:14,959
+that languages and frameworks just
+
+508
+00:17:14,959 --> 00:17:16,799
+matter less because it's so easy to
+
+509
+00:17:16,799 --> 00:17:18,640
+switch. He's now coding in I don't know
+
+510
+00:17:18,640 --> 00:17:20,160
+the TypeScript and other languages. I
+
+511
+00:17:20,160 --> 00:17:21,120
+don't think he would have touched
+
+512
+00:17:21,120 --> 00:17:22,720
+because of of these tools. And he's
+
+513
+00:17:22,720 --> 00:17:24,079
+saying that a keepable engineering can
+
+514
+00:17:24,079 --> 00:17:26,400
+just have a lot more output.
+
+515
+00:17:26,400 --> 00:17:28,880
+and and then he he posted this on on
+
+516
+00:17:28,880 --> 00:17:30,320
+social media actually sent this over to
+
+517
+00:17:30,320 --> 00:17:32,160
+me. He's saying that his all his tech
+
+518
+00:17:32,160 --> 00:17:34,240
+friends are just and often have trouble
+
+519
+00:17:34,240 --> 00:17:35,600
+going to sleep and it's such a
+
+520
+00:17:35,600 --> 00:17:36,960
+mind-blowing technology. And it's kind
+
+521
+00:17:36,960 --> 00:17:38,320
+of ironic because we exchanged messages
+
+522
+00:17:38,320 --> 00:17:39,760
+with him at 5:00 a.m. when I was already
+
+523
+00:17:39,760 --> 00:17:41,200
+awake for some other reason and he was
+
+524
+00:17:41,200 --> 00:17:44,160
+awake coding. And another engineer uh
+
+525
+00:17:44,160 --> 00:17:45,919
+said that he's seeing a lot of burntout
+
+526
+00:17:45,919 --> 00:17:47,760
+developers come back into the field to
+
+527
+00:17:47,760 --> 00:17:49,919
+create stuff.
+
+528
+00:17:49,919 --> 00:17:52,799
+So I I I I I now shout out to Bri
+
+529
+00:17:52,799 --> 00:17:55,840
+Brigita who uh is also doing a talk here
+
+530
+00:17:55,840 --> 00:17:57,679
+at LDX3. She's a distinguished engineer
+
+531
+00:17:57,679 --> 00:17:59,120
+at Thoughtworks and she's been very
+
+532
+00:17:59,120 --> 00:18:02,799
+thoughtful about exploring understanding
+
+533
+00:18:02,799 --> 00:18:04,960
+what works and what doesn't in in AI.
+
+534
+00:18:04,960 --> 00:18:06,480
+She's methodological. I love her
+
+535
+00:18:06,480 --> 00:18:08,240
+article. She she does a bunch of them.
+
+536
+00:18:08,240 --> 00:18:10,080
+Uh you should check them out. And I
+
+537
+00:18:10,080 --> 00:18:12,080
+asked her to her take and she said that
+
+538
+00:18:12,080 --> 00:18:16,000
+she feels that LMS are this tool that we
+
+539
+00:18:16,000 --> 00:18:17,600
+can use it in any abstraction level. And
+
+540
+00:18:17,600 --> 00:18:18,960
+this is the difference. we can now
+
+541
+00:18:18,960 --> 00:18:21,600
+create low code like assembly highle
+
+542
+00:18:21,600 --> 00:18:23,520
+languages or or you know even even human
+
+543
+00:18:23,520 --> 00:18:25,039
+language if we want to it thinks that
+
+544
+00:18:25,039 --> 00:18:26,480
+this is like a lateral move like it's
+
+545
+00:18:26,480 --> 00:18:28,720
+it's not just a new layer on top of it
+
+546
+00:18:28,720 --> 00:18:30,480
+it's like across the stack and this is
+
+547
+00:18:30,480 --> 00:18:32,640
+what makes LMS really exciting again
+
+548
+00:18:32,640 --> 00:18:33,840
+this is someone who's been thinking
+
+549
+00:18:33,840 --> 00:18:36,640
+about LMS for quite a while and very
+
+550
+00:18:36,640 --> 00:18:39,840
+accomplished engineer before LMS finally
+
+551
+00:18:39,840 --> 00:18:41,840
+I turn to Simon Willis he is the creator
+
+552
+00:18:41,840 --> 00:18:43,280
+of Django at independent software
+
+553
+00:18:43,280 --> 00:18:44,559
+engineer and he's been blogging on the
+
+554
+00:18:44,559 --> 00:18:46,960
+side for like 23 years karpathy
+
+555
+00:18:46,960 --> 00:18:49,760
+co-founder of OpenAI posted this just a
+
+556
+00:18:49,760 --> 00:18:52,000
+few days ago saying he loves his blog
+
+557
+00:18:52,000 --> 00:18:54,080
+and reads almost everything and Simon's
+
+558
+00:18:54,080 --> 00:18:56,080
+blog is known as the LLM blog because
+
+559
+00:18:56,080 --> 00:18:57,760
+he's been tinkering with since every
+
+560
+00:18:57,760 --> 00:18:59,520
+Chad GPT came out on what works and what
+
+561
+00:18:59,520 --> 00:19:01,280
+doesn't again really good writing. So I
+
+562
+00:19:01,280 --> 00:19:03,360
+asked Simon, how would you summarize the
+
+563
+00:19:03,360 --> 00:19:04,799
+state of Genaii tool? And again, Simon
+
+564
+00:19:04,799 --> 00:19:06,400
+is as independent as can be. Like he has
+
+565
+00:19:06,400 --> 00:19:08,000
+an open source project. He he makes
+
+566
+00:19:08,000 --> 00:19:09,360
+enough from that and from donations of
+
+567
+00:19:09,360 --> 00:19:11,039
+the blog like that's his is his income
+
+568
+00:19:11,039 --> 00:19:12,559
+stream. And this is what Simon told me.
+
+569
+00:19:12,559 --> 00:19:15,440
+He said coding agents actually work. You
+
+570
+00:19:15,440 --> 00:19:17,440
+can run in a loop do compilers and all
+
+571
+00:19:17,440 --> 00:19:19,600
+that stuff. And the model improvements
+
+572
+00:19:19,600 --> 00:19:21,440
+in the last 6 months have been some sort
+
+573
+00:19:21,440 --> 00:19:23,280
+of tipping point and and now it's
+
+574
+00:19:23,280 --> 00:19:26,600
+becoming useful.
+
+575
+00:19:27,840 --> 00:19:29,520
+So to sum it up, this is roughly what
+
+576
+00:19:29,520 --> 00:19:31,600
+I've heard. AI dev tool startups do
+
+577
+00:19:31,600 --> 00:19:33,120
+heavy usage, not too surprising. Big
+
+578
+00:19:33,120 --> 00:19:34,960
+tech is very heavy investment and
+
+579
+00:19:34,960 --> 00:19:37,200
+growing usage. AI startups, you know,
+
+580
+00:19:37,200 --> 00:19:39,120
+maybe a hit or miss. Some are using it,
+
+581
+00:19:39,120 --> 00:19:40,640
+some are not. Independent software
+
+582
+00:19:40,640 --> 00:19:41,520
+engineers, they're a lot more
+
+583
+00:19:41,520 --> 00:19:43,200
+enthusiastic than before. This is
+
+584
+00:19:43,200 --> 00:19:44,799
+interesting.
+
+585
+00:19:44,799 --> 00:19:46,559
+But there are still a bunch of questions
+
+586
+00:19:46,559 --> 00:19:48,480
+left. As as I was looking through like
+
+587
+00:19:48,480 --> 00:19:50,000
+it it doesn't feel to me like the slam
+
+588
+00:19:50,000 --> 00:19:51,360
+dunk of, oh, you know, the future is
+
+589
+00:19:51,360 --> 00:19:53,360
+here. Not at all. And I'm going to give
+
+590
+00:19:53,360 --> 00:19:56,480
+you four of my questions. Number one,
+
+591
+00:19:56,480 --> 00:19:58,799
+why is it that founders and CEOs are far
+
+592
+00:19:58,799 --> 00:20:00,400
+more excited than engineers? Now, some
+
+593
+00:20:00,400 --> 00:20:02,000
+of the engineers that we've seen who are
+
+594
+00:20:02,000 --> 00:20:03,840
+excited like Armen and and Peter, they
+
+595
+00:20:03,840 --> 00:20:05,760
+will probably be founders themselves.
+
+596
+00:20:05,760 --> 00:20:08,000
+And here is an example of of Zack Lloyd
+
+597
+00:20:08,000 --> 00:20:10,000
+who is the founder of Warp. Uh this is
+
+598
+00:20:10,000 --> 00:20:12,000
+an AI terminal, so kind of an AI dev
+
+599
+00:20:12,000 --> 00:20:13,280
+tool if you will. and he's saying anyone
+
+600
+00:20:13,280 --> 00:20:14,559
+else having a hard time that their most
+
+601
+00:20:14,559 --> 00:20:17,360
+senior engineers are are not really
+
+602
+00:20:17,360 --> 00:20:19,280
+using AI and the most enthusiastic
+
+603
+00:20:19,280 --> 00:20:22,960
+adopters are the the founder the PM and
+
+604
+00:20:22,960 --> 00:20:25,760
+and this is from an AI tooling company.
+
+605
+00:20:25,760 --> 00:20:27,280
+It it is an interesting question. I see
+
+606
+00:20:27,280 --> 00:20:28,960
+this all the time and also if you
+
+607
+00:20:28,960 --> 00:20:30,559
+remember the headlines from CEOs from
+
+608
+00:20:30,559 --> 00:20:32,400
+public CEOs they're super enthusiastic
+
+609
+00:20:32,400 --> 00:20:35,280
+about it. Why is that? I don't know.
+
+610
+00:20:35,280 --> 00:20:39,280
+Number two is how mainstream or niche is
+
+611
+00:20:39,280 --> 00:20:41,520
+AI usage across devs? Hands up if you're
+
+612
+00:20:41,520 --> 00:20:43,600
+use if you're using any AI tools for for
+
+613
+00:20:43,600 --> 00:20:45,360
+coding or software engineering for at
+
+614
+00:20:45,360 --> 00:20:48,320
+least once a week.
+
+615
+00:20:48,320 --> 00:20:50,400
+So I'm I'm kind of seeing roughly like
+
+616
+00:20:50,400 --> 00:20:53,360
+60 70% of of the room go up. And this is
+
+617
+00:20:53,360 --> 00:20:55,200
+data that I've gotten from DX who ran a
+
+618
+00:20:55,200 --> 00:20:57,520
+survey of 38,000
+
+619
+00:20:57,520 --> 00:21:00,159
+uh devs recently. They're seeing that
+
+620
+00:21:00,159 --> 00:21:02,880
+the median organization has about 50%.
+
+621
+00:21:02,880 --> 00:21:04,880
+Five out of 10 use it on a weekly basis.
+
+622
+00:21:04,880 --> 00:21:07,200
+And not daily. This is this is weekly.
+
+623
+00:21:07,200 --> 00:21:09,440
+And the very top companies have six out
+
+624
+00:21:09,440 --> 00:21:11,360
+of 10. So on on one end I mean this is
+
+625
+00:21:11,360 --> 00:21:12,799
+amazing it given that this technology
+
+626
+00:21:12,799 --> 00:21:15,039
+didn't exist 3 years ago but it's not
+
+627
+00:21:15,039 --> 00:21:16,960
+really the story that I've told you
+
+628
+00:21:16,960 --> 00:21:18,960
+right so most of the stories you've just
+
+629
+00:21:18,960 --> 00:21:20,799
+heard they are all above the median
+
+630
+00:21:20,799 --> 00:21:23,520
+except for maybe that uh unnamed uh AI
+
+631
+00:21:23,520 --> 00:21:25,760
+biotech startup so just keep that in
+
+632
+00:21:25,760 --> 00:21:28,000
+mind you know the reality is and and
+
+633
+00:21:28,000 --> 00:21:29,760
+maybe there's a selection bias maybe the
+
+634
+00:21:29,760 --> 00:21:31,360
+ones who are using it are more willing
+
+635
+00:21:31,360 --> 00:21:34,559
+to talk about it number three how much
+
+636
+00:21:34,559 --> 00:21:37,679
+time do we save so you know Peter uh or
+
+637
+00:21:37,679 --> 00:21:39,760
+Pete told me that he thinks output is 10
+
+638
+00:21:39,760 --> 00:21:43,039
+to 20x more. But then DX did the survey
+
+639
+00:21:43,039 --> 00:21:46,000
+and they found that on a weekly basis,
+
+640
+00:21:46,000 --> 00:21:49,120
+uh, estimations are maybe 3 to 5 hours,
+
+641
+00:21:49,120 --> 00:21:51,440
+maybe 4 hours. I mean, okay, 4 hours
+
+642
+00:21:51,440 --> 00:21:53,039
+saved is pretty good, but that's not
+
+643
+00:21:53,039 --> 00:21:55,039
+10x, you know, even on a 40hour work
+
+644
+00:21:55,039 --> 00:21:56,720
+week. And what do we do with that time?
+
+645
+00:21:56,720 --> 00:21:58,480
+Like, do do we produce anything more? I
+
+646
+00:21:58,480 --> 00:22:00,159
+don't know.
+
+647
+00:22:00,159 --> 00:22:02,640
+Finally, why does it work so much better
+
+648
+00:22:02,640 --> 00:22:04,880
+for individuals and teams? Uh, we we see
+
+649
+00:22:04,880 --> 00:22:06,480
+this all the time. And Laura Tasha from
+
+650
+00:22:06,480 --> 00:22:08,159
+DX told me the same thing. These tools
+
+651
+00:22:08,159 --> 00:22:10,080
+are great for individual developers but
+
+652
+00:22:10,080 --> 00:22:12,960
+not yet good at the org level. So in
+
+653
+00:22:12,960 --> 00:22:15,200
+summary, I'm not really surprised to see
+
+654
+00:22:15,200 --> 00:22:17,200
+the CEOs and founders especially for AI
+
+655
+00:22:17,200 --> 00:22:18,799
+related companies to be so enthusiastic.
+
+656
+00:22:18,799 --> 00:22:20,000
+It's kind of like you know their their
+
+657
+00:22:20,000 --> 00:22:21,760
+financials are the line. Big tech
+
+658
+00:22:21,760 --> 00:22:23,760
+investing into AI kind of makes sense
+
+659
+00:22:23,760 --> 00:22:25,520
+starts experimenting with AI tools also
+
+660
+00:22:25,520 --> 00:22:27,679
+makes sense. But what makes me pay the
+
+661
+00:22:27,679 --> 00:22:30,720
+most attention is the exper experienced
+
+662
+00:22:30,720 --> 00:22:32,640
+engineers who have been around for a
+
+663
+00:22:32,640 --> 00:22:34,880
+long time. They find a lot more success
+
+664
+00:22:34,880 --> 00:22:38,080
+and they want to use them more.
+
+665
+00:22:38,080 --> 00:22:40,320
+My sense is that we are seeing some sort
+
+666
+00:22:40,320 --> 00:22:41,919
+of step change happen in how we build
+
+667
+00:22:41,919 --> 00:22:44,720
+software looking ahead and I reached out
+
+668
+00:22:44,720 --> 00:22:47,440
+to Martin Fowler and asked his take on
+
+669
+00:22:47,440 --> 00:22:50,400
+this on a on on a piece that were uh he
+
+670
+00:22:50,400 --> 00:22:51,840
+reviewed and this is what he said. These
+
+671
+00:22:51,840 --> 00:22:54,880
+are his words. He said I think the
+
+672
+00:22:54,880 --> 00:22:56,159
+appearance of elements will change
+
+673
+00:22:56,159 --> 00:22:58,320
+software development to similar assembly
+
+674
+00:22:58,320 --> 00:22:59,760
+similar level to when we went from the
+
+675
+00:22:59,760 --> 00:23:01,360
+assembler to high level programming
+
+676
+00:23:01,360 --> 00:23:04,320
+languages. after the high level
+
+677
+00:23:04,320 --> 00:23:06,400
+programming languages the newer ones
+
+678
+00:23:06,400 --> 00:23:07,760
+didn't really add a step change of
+
+679
+00:23:07,760 --> 00:23:09,919
+productivity compared to assembler but
+
+680
+00:23:09,919 --> 00:23:12,960
+he's saying that he thinks that LMS will
+
+681
+00:23:12,960 --> 00:23:14,400
+give us the same kind of productivity
+
+682
+00:23:14,400 --> 00:23:16,240
+boost and going from assembly to highle
+
+683
+00:23:16,240 --> 00:23:19,600
+languages did except these things are
+
+684
+00:23:19,600 --> 00:23:21,440
+non-deterministic for the first time in
+
+685
+00:23:21,440 --> 00:23:24,640
+computing and this is a big difference
+
+686
+00:23:24,640 --> 00:23:27,840
+and so I turned to a veteran software
+
+687
+00:23:27,840 --> 00:23:29,760
+engineer who is still alive in coding
+
+688
+00:23:29,760 --> 00:23:31,600
+and is doing it for doing it for 52
+
+689
+00:23:31,600 --> 00:23:34,799
+years Ken Beck. Uh we we have a long
+
+690
+00:23:34,799 --> 00:23:37,039
+conversation on on on the podcast and
+
+691
+00:23:37,039 --> 00:23:38,640
+Ken told me this really interesting
+
+692
+00:23:38,640 --> 00:23:39,760
+statement that I had a hard time
+
+693
+00:23:39,760 --> 00:23:41,120
+believing. He said, "I'm having more fun
+
+694
+00:23:41,120 --> 00:23:42,720
+programming than I ever had in 52
+
+695
+00:23:42,720 --> 00:23:44,080
+years." My first question was like,
+
+696
+00:23:44,080 --> 00:23:45,840
+"Ken, is someone telling you to say this
+
+697
+00:23:45,840 --> 00:23:48,080
+or someone like he's like, "No, like
+
+698
+00:23:48,080 --> 00:23:51,360
+he's just doing his side projects and
+
+699
+00:23:51,360 --> 00:23:54,640
+he's having more fun because he got a
+
+700
+00:23:54,640 --> 00:23:56,240
+bit tired of of learning new
+
+701
+00:23:56,240 --> 00:23:58,320
+technologies again and again and moving
+
+702
+00:23:58,320 --> 00:23:59,919
+and migrating to new frameworks." and he
+
+703
+00:23:59,919 --> 00:24:02,080
+said that the LMS really help him just
+
+704
+00:24:02,080 --> 00:24:04,000
+be really ambitious and he's now
+
+705
+00:24:04,000 --> 00:24:05,520
+building a small talk server that he's
+
+706
+00:24:05,520 --> 00:24:06,880
+always wanted to do that's going to run
+
+707
+00:24:06,880 --> 00:24:08,960
+a bunch of parallel stuff and and do
+
+708
+00:24:08,960 --> 00:24:10,880
+bunch of virtual computing he's doing a
+
+709
+00:24:10,880 --> 00:24:13,360
+small talk a language server to
+
+710
+00:24:13,360 --> 00:24:16,400
+integrate in into all these things and I
+
+711
+00:24:16,400 --> 00:24:18,640
+asked Kent how do you compare LMS to all
+
+712
+00:24:18,640 --> 00:24:20,080
+the technologies changes through your
+
+713
+00:24:20,080 --> 00:24:22,080
+lifetime and he said I've seen something
+
+714
+00:24:22,080 --> 00:24:24,080
+like this before in fact a few things
+
+715
+00:24:24,080 --> 00:24:25,760
+one was microprocessors going from
+
+716
+00:24:25,760 --> 00:24:28,240
+mainframes to to smaller computing which
+
+717
+00:24:28,240 --> 00:24:29,840
+was a huge shift apparently developers
+
+718
+00:24:29,840 --> 00:24:30,960
+had a hard time putting their heads
+
+719
+00:24:30,960 --> 00:24:33,039
+around it. Number two was the internet,
+
+720
+00:24:33,039 --> 00:24:34,720
+which I think we can all agree it's it
+
+721
+00:24:34,720 --> 00:24:36,640
+changed the economy. And then the
+
+722
+00:24:36,640 --> 00:24:38,720
+smartphones, they just changed how you
+
+723
+00:24:38,720 --> 00:24:40,080
+can have live location and people spend
+
+724
+00:24:40,080 --> 00:24:41,760
+a lot more online. And he's comparing it
+
+725
+00:24:41,760 --> 00:24:44,000
+to to these things. And this is what he
+
+726
+00:24:44,000 --> 00:24:45,279
+closed. He said the whole landscape of
+
+727
+00:24:45,279 --> 00:24:46,720
+what is cheap and what's expensive has
+
+728
+00:24:46,720 --> 00:24:48,559
+just shifted. Things that we didn't do
+
+729
+00:24:48,559 --> 00:24:50,320
+because we assumed we're were going to
+
+730
+00:24:50,320 --> 00:24:52,559
+expensive or hard just got ridiculously
+
+731
+00:24:52,559 --> 00:24:54,720
+cheap. So we need to be trying things.
+
+732
+00:24:54,720 --> 00:24:56,720
+So my takeaway is things are changing
+
+733
+00:24:56,720 --> 00:24:58,240
+and we need to experiment more. I think
+
+734
+00:24:58,240 --> 00:24:59,600
+we need to do more of what the startups
+
+735
+00:24:59,600 --> 00:25:01,200
+are doing. Try out what works, what
+
+736
+00:25:01,200 --> 00:25:02,640
+doesn't. Understand what is cheap, what
+
+737
+00:25:02,640 --> 00:25:04,559
+is expensive. And I'm I'm leaving you
+
+738
+00:25:04,559 --> 00:25:07,760
+with this message. Thank you very much
+
+739
+00:25:07,760 --> 00:25:11,480
+and see you around the conference.
+
+740
+00:25:12,620 --> 00:25:18,559
+[Music]

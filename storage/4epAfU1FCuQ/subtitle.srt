@@ -1,0 +1,5425 @@
+1
+00:00:00,160 --> 00:00:02,800
+All right. Hi everyone. I so I did
+
+2
+00:00:02,800 --> 00:00:04,480
+complain that this talk is probably
+
+3
+00:00:04,480 --> 00:00:07,279
+mistracked in the business of AI. Uh
+
+4
+00:00:07,279 --> 00:00:09,280
+while we are venture funded, we're very
+
+5
+00:00:09,280 --> 00:00:12,080
+much a research effort. So it will be a
+
+6
+00:00:12,080 --> 00:00:13,519
+little more technical than maybe some of
+
+7
+00:00:13,519 --> 00:00:16,320
+the other talks here. Uh and now I know
+
+8
+00:00:16,320 --> 00:00:17,600
+there's a little bit of an impression
+
+9
+00:00:17,600 --> 00:00:19,760
+that Keen Technologies has been a little
+
+10
+00:00:19,760 --> 00:00:21,439
+bit secretive since it's been announced
+
+11
+00:00:21,439 --> 00:00:23,920
+a couple years ago. And it's not really
+
+12
+00:00:23,920 --> 00:00:25,359
+because we're intentionally being
+
+13
+00:00:25,359 --> 00:00:27,119
+secretive. It's just we're not raising
+
+14
+00:00:27,119 --> 00:00:28,960
+money. We're not selling a product. So,
+
+15
+00:00:28,960 --> 00:00:30,560
+we've just been kind of heads down
+
+16
+00:00:30,560 --> 00:00:33,120
+working, but I am happy to finally start
+
+17
+00:00:33,120 --> 00:00:34,559
+talking about a little bit about some of
+
+18
+00:00:34,559 --> 00:00:37,440
+our directions here. So, uh, and also I
+
+19
+00:00:37,440 --> 00:00:39,760
+have managed to go 35 years in my career
+
+20
+00:00:39,760 --> 00:00:41,680
+without making a slide deck. This is my
+
+21
+00:00:41,680 --> 00:00:44,000
+very first one. So, apologies if it
+
+22
+00:00:44,000 --> 00:00:48,120
+looks like a middle school project.
+
+23
+00:00:48,160 --> 00:00:50,640
+So, uh, backgroundwise, uh, I started
+
+24
+00:00:50,640 --> 00:00:52,640
+out in the early 90s founding ID
+
+25
+00:00:52,640 --> 00:00:54,480
+Software, where we made a lot of
+
+26
+00:00:54,480 --> 00:00:56,160
+foundational video games, kind of
+
+27
+00:00:56,160 --> 00:00:58,399
+defined the first-person shooter genre.
+
+28
+00:00:58,399 --> 00:01:00,719
+But relevant here, uh, the original
+
+29
+00:01:00,719 --> 00:01:03,440
+Quake or its GL Quake variant was kind
+
+30
+00:01:03,440 --> 00:01:05,040
+of the prime driver for the early
+
+31
+00:01:05,040 --> 00:01:07,360
+adoption of GPUs. And a couple books on
+
+32
+00:01:07,360 --> 00:01:09,439
+Nvidia recently have kind of called that
+
+33
+00:01:09,439 --> 00:01:11,760
+point out pretty specifically, and I
+
+34
+00:01:11,760 --> 00:01:13,200
+feel quite good about that. It's kind of
+
+35
+00:01:13,200 --> 00:01:15,280
+led to the the AI world that we're in
+
+36
+00:01:15,280 --> 00:01:17,360
+now. And then a little bit later on,
+
+37
+00:01:17,360 --> 00:01:19,600
+some of the games like Quake 3 Arena was
+
+38
+00:01:19,600 --> 00:01:21,920
+used for the the Deep Mind Lab. Uh
+
+39
+00:01:21,920 --> 00:01:23,759
+although sanitized of all the kind of
+
+40
+00:01:23,759 --> 00:01:25,759
+action and violence for generic task
+
+41
+00:01:25,759 --> 00:01:28,320
+work there, but another little AI tiein
+
+42
+00:01:28,320 --> 00:01:31,840
+there. Uh kind of con uh the latter half
+
+43
+00:01:31,840 --> 00:01:33,920
+of that. I also spent some of my time
+
+44
+00:01:33,920 --> 00:01:35,759
+doing Armadillo Aerospace building
+
+45
+00:01:35,759 --> 00:01:37,439
+vertical takeoff and landing rocket
+
+46
+00:01:37,439 --> 00:01:39,439
+ships. Interestingly, it was founded
+
+47
+00:01:39,439 --> 00:01:41,759
+basically the same year that SpaceX was
+
+48
+00:01:41,759 --> 00:01:44,720
+to substantially less general success.
+
+49
+00:01:44,720 --> 00:01:46,159
+uh but there's some lessons in there
+
+50
+00:01:46,159 --> 00:01:48,320
+that I enjoy talking about. You can grab
+
+51
+00:01:48,320 --> 00:01:49,920
+me sometime after the talk if you want
+
+52
+00:01:49,920 --> 00:01:53,439
+to hear more. But then after that uh I
+
+53
+00:01:53,439 --> 00:01:55,040
+laid down most of the current
+
+54
+00:01:55,040 --> 00:01:57,360
+foundational technologies for the modern
+
+55
+00:01:57,360 --> 00:01:59,840
+era of virtual reality uh for Oculus.
+
+56
+00:01:59,840 --> 00:02:01,680
+And this was a big systems engineering
+
+57
+00:02:01,680 --> 00:02:04,079
+task around uh kind of minimizing
+
+58
+00:02:04,079 --> 00:02:05,520
+latencies through everything and
+
+59
+00:02:05,520 --> 00:02:06,640
+figuring out how to make things
+
+60
+00:02:06,640 --> 00:02:08,879
+cost-effective enough to work on mobile
+
+61
+00:02:08,879 --> 00:02:11,200
+systems. And the current Oculus Quest
+
+62
+00:02:11,200 --> 00:02:13,040
+I'm very proud of. I'm proud of what we
+
+63
+00:02:13,040 --> 00:02:15,599
+accomplished there.
+
+64
+00:02:15,599 --> 00:02:18,080
+But I did wind up parting ways with uh
+
+65
+00:02:18,080 --> 00:02:21,520
+with Meta eventually largely because
+
+66
+00:02:21,520 --> 00:02:24,400
+while I was there, the OpenAI founders,
+
+67
+00:02:24,400 --> 00:02:27,200
+Sam, Greg, and Ilia tried to recruit me.
+
+68
+00:02:27,200 --> 00:02:29,520
+And I was pretty flattered by that
+
+69
+00:02:29,520 --> 00:02:32,560
+because I'm not an AI guy at the time. I
+
+70
+00:02:32,560 --> 00:02:35,440
+was a video games maybe a perception and
+
+71
+00:02:35,440 --> 00:02:38,800
+I'm kind of analysis sort of person but
+
+72
+00:02:38,800 --> 00:02:40,879
+I had largely not paid that much
+
+73
+00:02:40,879 --> 00:02:42,640
+attention to all the exciting things
+
+74
+00:02:42,640 --> 00:02:45,760
+that had been happening in AI but once
+
+75
+00:02:45,760 --> 00:02:48,160
+they kind of prodded me about that I sat
+
+76
+00:02:48,160 --> 00:02:51,200
+down and I started doing the reading
+
+77
+00:02:51,200 --> 00:02:53,840
+seeing what the state of things were
+
+78
+00:02:53,840 --> 00:02:56,720
+possibly fit into it and it was really
+
+79
+00:02:56,720 --> 00:02:58,560
+exciting. It was to the point where I
+
+80
+00:02:58,560 --> 00:03:00,319
+looked at this and thought this is
+
+81
+00:03:00,319 --> 00:03:02,720
+actually the most exciting thing anybody
+
+82
+00:03:02,720 --> 00:03:04,879
+could be working on right now. And
+
+83
+00:03:04,879 --> 00:03:07,360
+someone in my position uh deep technical
+
+84
+00:03:07,360 --> 00:03:09,599
+background, the freedom to do whatever I
+
+85
+00:03:09,599 --> 00:03:12,640
+want, I it was clear to me that this is
+
+86
+00:03:12,640 --> 00:03:15,200
+actually what I wanted to work on. Now,
+
+87
+00:03:15,200 --> 00:03:18,720
+I had started off um in sort of what I
+
+88
+00:03:18,720 --> 00:03:20,720
+called it Victorian gentleman scientist
+
+89
+00:03:20,720 --> 00:03:22,640
+mode. you know, the idea that I'm a
+
+90
+00:03:22,640 --> 00:03:24,959
+wealthy enough person. I can go do
+
+91
+00:03:24,959 --> 00:03:27,840
+science by myself and research the
+
+92
+00:03:27,840 --> 00:03:29,599
+different things. But I had a number of
+
+93
+00:03:29,599 --> 00:03:31,040
+people that kept pushing me. It's like,
+
+94
+00:03:31,040 --> 00:03:32,879
+no, you should spin up a company. We
+
+95
+00:03:32,879 --> 00:03:34,560
+should get some resources to you. You
+
+96
+00:03:34,560 --> 00:03:36,959
+should hire more people. And eventually
+
+97
+00:03:36,959 --> 00:03:39,920
+I gave in on that. Um, and we did take
+
+98
+00:03:39,920 --> 00:03:42,319
+some venture money. And we now have six
+
+99
+00:03:42,319 --> 00:03:44,959
+researchers working at the company. And
+
+100
+00:03:44,959 --> 00:03:47,440
+it's been um, you know, it's been a
+
+101
+00:03:47,440 --> 00:03:48,959
+great journey for me. One of the real
+
+102
+00:03:48,959 --> 00:03:51,200
+kind of surprises was joining up with
+
+103
+00:03:51,200 --> 00:03:53,680
+Richard Sutton where part of my doing
+
+104
+00:03:53,680 --> 00:03:55,840
+the reading and the research phase of I
+
+105
+00:03:55,840 --> 00:03:57,840
+call the laral phase of getting into any
+
+106
+00:03:57,840 --> 00:04:01,120
+new technology was reading his textbook
+
+107
+00:04:01,120 --> 00:04:02,799
+you know twice and going through that
+
+108
+00:04:02,799 --> 00:04:05,519
+and then finding out a year or two later
+
+109
+00:04:05,519 --> 00:04:07,360
+that he actually wants to work with me
+
+110
+00:04:07,360 --> 00:04:09,920
+on this project and there's a lot of
+
+111
+00:04:09,920 --> 00:04:11,840
+strong alignment between the Alberta
+
+112
+00:04:11,840 --> 00:04:14,239
+plan and the way I think about things.
+
+113
+00:04:14,239 --> 00:04:18,479
+um you know the the general hotness you
+
+114
+00:04:18,479 --> 00:04:21,120
+know where we had LLMs being everything
+
+115
+00:04:21,120 --> 00:04:23,040
+everybody like all the cool kids are
+
+116
+00:04:23,040 --> 00:04:25,600
+doing an LLM startup and raising huge
+
+117
+00:04:25,600 --> 00:04:28,400
+amounts of money to do things and I am
+
+118
+00:04:28,400 --> 00:04:30,320
+you know I am amazed and excited about
+
+119
+00:04:30,320 --> 00:04:31,759
+all the things that are happening there
+
+120
+00:04:31,759 --> 00:04:33,520
+I'm a daily user of many of these
+
+121
+00:04:33,520 --> 00:04:36,000
+technologies but I do still look at this
+
+122
+00:04:36,000 --> 00:04:39,280
+fundamentally is that LLMs can't be the
+
+123
+00:04:39,280 --> 00:04:41,280
+whole answer you know these uh
+
+124
+00:04:41,280 --> 00:04:43,759
+transformer-based models it's not the
+
+125
+00:04:43,759 --> 00:04:46,560
+way a human brain works and what they do
+
+126
+00:04:46,560 --> 00:04:49,840
+as magical as it is is not handling so
+
+127
+00:04:49,840 --> 00:04:51,840
+many of the fundamental things that you
+
+128
+00:04:51,840 --> 00:04:54,080
+know cats and dogs do let alone small
+
+129
+00:04:54,080 --> 00:04:57,759
+children where a lot of people don't you
+
+130
+00:04:57,759 --> 00:05:00,000
+know they imagine that these LLMs are
+
+131
+00:05:00,000 --> 00:05:01,680
+reading all of these books reading the
+
+132
+00:05:01,680 --> 00:05:03,280
+whole internet and they don't understand
+
+133
+00:05:03,280 --> 00:05:05,040
+that no it's taking all of human
+
+134
+00:05:05,040 --> 00:05:07,360
+knowledge putting it in a giant blender
+
+135
+00:05:07,360 --> 00:05:10,000
+and then training from there and it's
+
+136
+00:05:10,000 --> 00:05:12,880
+magical it works really well but when
+
+137
+00:05:12,880 --> 00:05:15,600
+you're put into a situation where you
+
+138
+00:05:15,600 --> 00:05:18,160
+have to learn something new. There are
+
+139
+00:05:18,160 --> 00:05:20,479
+fundamental things that so many of the
+
+140
+00:05:20,479 --> 00:05:22,880
+researchers here are working on that are
+
+141
+00:05:22,880 --> 00:05:24,960
+just not understood yet. We do not have
+
+142
+00:05:24,960 --> 00:05:27,440
+even a line of sight to an answer for
+
+143
+00:05:27,440 --> 00:05:30,560
+these things. And this was the change
+
+144
+00:05:30,560 --> 00:05:32,240
+for me where everything that I've done
+
+145
+00:05:32,240 --> 00:05:34,479
+before has been some kind of engineering
+
+146
+00:05:34,479 --> 00:05:36,240
+where even if I'm doing something newer
+
+147
+00:05:36,240 --> 00:05:39,039
+or better than had been done before, I
+
+148
+00:05:39,039 --> 00:05:40,880
+had the line of sight. I knew what the
+
+149
+00:05:40,880 --> 00:05:42,560
+end point was and I had a pretty clear
+
+150
+00:05:42,560 --> 00:05:45,680
+idea of what I had to do where this is
+
+151
+00:05:45,680 --> 00:05:48,400
+doing science and this is trying to find
+
+152
+00:05:48,400 --> 00:05:50,960
+knowledge that nobody has right now but
+
+153
+00:05:50,960 --> 00:05:53,440
+it does feel like it's the time of all
+
+154
+00:05:53,440 --> 00:05:55,360
+the happenings where the next few years
+
+155
+00:05:55,360 --> 00:05:57,120
+is where things are really going to
+
+156
+00:05:57,120 --> 00:05:59,280
+happen and so I had an obvious
+
+157
+00:05:59,280 --> 00:06:01,120
+background in virtual environments and
+
+158
+00:06:01,120 --> 00:06:04,319
+games so this idea of simulation and
+
+159
+00:06:04,319 --> 00:06:06,400
+working with games I just kind of
+
+160
+00:06:06,400 --> 00:06:08,800
+naturally flowed from what I was doing
+
+161
+00:06:08,800 --> 00:06:10,080
+and I think that
+
+162
+00:06:10,080 --> 00:06:12,720
+uh that's still a very valid direction.
+
+163
+00:06:12,720 --> 00:06:14,639
+There is this other side of touching
+
+164
+00:06:14,639 --> 00:06:16,160
+reality and finding the things that are
+
+165
+00:06:16,160 --> 00:06:18,560
+the limits of simulation that I you know
+
+166
+00:06:18,560 --> 00:06:21,360
+that we'll get back to. But at the time
+
+167
+00:06:21,360 --> 00:06:24,400
+I thought that video understanding was
+
+168
+00:06:24,400 --> 00:06:26,160
+going to be one of the necessary steps
+
+169
+00:06:26,160 --> 00:06:28,240
+to tie with all of these problems with
+
+170
+00:06:28,240 --> 00:06:30,560
+game playing and reinforcement learning.
+
+171
+00:06:30,560 --> 00:06:33,360
+Uh so I kind of imagined this uh
+
+172
+00:06:33,360 --> 00:06:35,039
+infinite video wall that was
+
+173
+00:06:35,039 --> 00:06:38,160
+interspersed with regular TV content and
+
+174
+00:06:38,160 --> 00:06:39,680
+interactive games. And I was going to
+
+175
+00:06:39,680 --> 00:06:42,000
+set out to have my agent learn how to
+
+176
+00:06:42,000 --> 00:06:44,080
+play multiple games in a continuous
+
+177
+00:06:44,080 --> 00:06:46,479
+environment with intrinsic rewards and
+
+178
+00:06:46,479 --> 00:06:48,400
+all of these standard goals, but
+
+179
+00:06:48,400 --> 00:06:50,319
+interspersed so that it also had the
+
+180
+00:06:50,319 --> 00:06:52,160
+ability to learn from static video
+
+181
+00:06:52,160 --> 00:06:54,800
+feeds, you know, like human beings do as
+
+182
+00:06:54,800 --> 00:06:57,600
+infants.
+
+183
+00:06:57,600 --> 00:06:59,919
+As it turns out, I kind of think I made
+
+184
+00:06:59,919 --> 00:07:01,840
+a few missteps that were somewhat
+
+185
+00:07:01,840 --> 00:07:04,240
+predictable in some ways here where I
+
+186
+00:07:04,240 --> 00:07:06,560
+started out as Mr. Lowle. you know, I'm
+
+187
+00:07:06,560 --> 00:07:08,400
+the guy that writes assembly code or
+
+188
+00:07:08,400 --> 00:07:10,800
+CUDA kernels and does all of this and
+
+189
+00:07:10,800 --> 00:07:12,720
+that was kind of looked at as one of my
+
+190
+00:07:12,720 --> 00:07:15,440
+core strengths. When I started doing AI
+
+191
+00:07:15,440 --> 00:07:17,759
+research, my first several sets of
+
+192
+00:07:17,759 --> 00:07:19,680
+programs were built from that
+
+193
+00:07:19,680 --> 00:07:22,560
+standpoint. And there is great value in
+
+194
+00:07:22,560 --> 00:07:24,560
+kind of learning the very nuts and bolts
+
+195
+00:07:24,560 --> 00:07:26,240
+and knowing exactly how something is
+
+196
+00:07:26,240 --> 00:07:27,840
+implemented and how something might be
+
+197
+00:07:27,840 --> 00:07:30,720
+done differently. But in hindsight, I
+
+198
+00:07:30,720 --> 00:07:32,560
+look back at as a mistake. I can look at
+
+199
+00:07:32,560 --> 00:07:35,440
+how I migrated up from custom CUDA
+
+200
+00:07:35,440 --> 00:07:38,160
+kernels to using coup blast to using
+
+201
+00:07:38,160 --> 00:07:40,560
+coupnn to using libtor torch to
+
+202
+00:07:40,560 --> 00:07:41,919
+eventually I'm in pietorch like
+
+203
+00:07:41,919 --> 00:07:44,319
+everybody else and it's you know and
+
+204
+00:07:44,319 --> 00:07:47,599
+it's a good thing I also probably
+
+205
+00:07:47,599 --> 00:07:50,319
+avoided some largecale cloud utilization
+
+206
+00:07:50,319 --> 00:07:52,800
+longer than I should where I again had a
+
+207
+00:07:52,800 --> 00:07:54,400
+little bit of a bias towards physical
+
+208
+00:07:54,400 --> 00:07:56,800
+hardware you know I I like the idea of
+
+209
+00:07:56,800 --> 00:07:58,560
+running something on a GPU that I could
+
+210
+00:07:58,560 --> 00:08:00,560
+put my hand on and hear the fan worring
+
+211
+00:08:00,560 --> 00:08:03,199
+on. I spent too much time kind of like
+
+212
+00:08:03,199 --> 00:08:05,360
+working in notebooks before eventually
+
+213
+00:08:05,360 --> 00:08:07,520
+migrating towards spinning up cloud
+
+214
+00:08:07,520 --> 00:08:10,000
+instances using Visual Studio Code on
+
+215
+00:08:10,000 --> 00:08:12,080
+remote systems and kind of working
+
+216
+00:08:12,080 --> 00:08:15,039
+there. Another thing was just to sort of
+
+217
+00:08:15,039 --> 00:08:17,840
+be contrarian. I had started off working
+
+218
+00:08:17,840 --> 00:08:20,479
+with Sega Master System as my kind of
+
+219
+00:08:20,479 --> 00:08:22,479
+gaming of choice which nobody had worked
+
+220
+00:08:22,479 --> 00:08:24,319
+with and I thought well this will be
+
+221
+00:08:24,319 --> 00:08:26,400
+interesting sort of untrod territory.
+
+222
+00:08:26,400 --> 00:08:27,759
+It's a little bit of a step up from
+
+223
+00:08:27,759 --> 00:08:30,879
+Atari in terms of complexity, but not
+
+224
+00:08:30,879 --> 00:08:32,800
+having any baselines of anything else to
+
+225
+00:08:32,800 --> 00:08:36,719
+compare against was uh was a mistake.
+
+226
+00:08:36,719 --> 00:08:39,039
+And then I also decided that the video
+
+227
+00:08:39,039 --> 00:08:41,200
+understanding really can wait. That so
+
+228
+00:08:41,200 --> 00:08:43,039
+many of these core problems that I look
+
+229
+00:08:43,039 --> 00:08:45,839
+at as the unsolved science right now can
+
+230
+00:08:45,839 --> 00:08:48,640
+be handled with just sets of games. you
+
+231
+00:08:48,640 --> 00:08:50,160
+know, not necessarily a single game
+
+232
+00:08:50,160 --> 00:08:52,480
+learning, but we can build a rich
+
+233
+00:08:52,480 --> 00:08:54,399
+environment out of sets of different
+
+234
+00:08:54,399 --> 00:08:56,160
+games and address these kind of
+
+235
+00:08:56,160 --> 00:08:59,519
+challenging science problems. So, we did
+
+236
+00:08:59,519 --> 00:09:02,000
+perhaps boringly decide to settle in
+
+237
+00:09:02,000 --> 00:09:04,160
+with Atari and you know the Atari
+
+238
+00:09:04,160 --> 00:09:06,480
+learning environment is uh you know it's
+
+239
+00:09:06,480 --> 00:09:08,640
+born in Alberta and it underpins so much
+
+240
+00:09:08,640 --> 00:09:10,240
+of what happened in dynamic
+
+241
+00:09:10,240 --> 00:09:12,560
+reinforcement learning and there is a
+
+242
+00:09:12,560 --> 00:09:15,200
+little bit of this sense that uh maybe
+
+243
+00:09:15,200 --> 00:09:17,440
+it's played out now. is this not the
+
+244
+00:09:17,440 --> 00:09:19,040
+where the hot research should be going
+
+245
+00:09:19,040 --> 00:09:21,440
+on that there are other things that that
+
+246
+00:09:21,440 --> 00:09:23,920
+might be better but I do really think
+
+247
+00:09:23,920 --> 00:09:26,399
+that it's got all the necessary things
+
+248
+00:09:26,399 --> 00:09:28,800
+and some of the critical aspects are uh
+
+249
+00:09:28,800 --> 00:09:30,880
+you know the diversity of having 100
+
+250
+00:09:30,880 --> 00:09:33,600
+plus different options there is valuable
+
+251
+00:09:33,600 --> 00:09:37,200
+being unbiased by researchers is I think
+
+252
+00:09:37,200 --> 00:09:40,640
+undervalued where anytime a researcher
+
+253
+00:09:40,640 --> 00:09:42,800
+builds their own benchmark builds their
+
+254
+00:09:42,800 --> 00:09:45,519
+own uh kind of environment to play in it
+
+255
+00:09:45,519 --> 00:09:48,240
+is unavoidable able to have a bias to
+
+256
+00:09:48,240 --> 00:09:49,920
+not do the things that you think are
+
+257
+00:09:49,920 --> 00:09:51,440
+going to be hard for your algorithm.
+
+258
+00:09:51,440 --> 00:09:52,880
+You've got your problem you're trying to
+
+259
+00:09:52,880 --> 00:09:55,040
+solve, but there's always a whole host
+
+260
+00:09:55,040 --> 00:09:58,320
+of other side effects for things. And if
+
+261
+00:09:58,320 --> 00:09:59,920
+you build it yourself, you're going to
+
+262
+00:09:59,920 --> 00:10:02,000
+build something that's not going to do
+
+263
+00:10:02,000 --> 00:10:03,680
+horrible things to your algorithm.
+
+264
+00:10:03,680 --> 00:10:05,920
+That's just the nature of humanity.
+
+265
+00:10:05,920 --> 00:10:08,320
+While the Atari games were built for
+
+266
+00:10:08,320 --> 00:10:10,080
+humans to play, they were built before
+
+267
+00:10:10,080 --> 00:10:12,800
+any of this research even existed. So
+
+268
+00:10:12,800 --> 00:10:15,440
+they exist there as an unbiased sample
+
+269
+00:10:15,440 --> 00:10:18,240
+of challenges for us to undertake and
+
+270
+00:10:18,240 --> 00:10:20,160
+there are huge challenges where you
+
+271
+00:10:20,160 --> 00:10:21,839
+might get spectacular performance
+
+272
+00:10:21,839 --> 00:10:24,720
+playing one game make a change and it's
+
+273
+00:10:24,720 --> 00:10:26,240
+better there but then it's worse in
+
+274
+00:10:26,240 --> 00:10:29,920
+another one and this richness I think is
+
+275
+00:10:29,920 --> 00:10:31,600
+uh is sufficient for a lot of these
+
+276
+00:10:31,600 --> 00:10:34,320
+things that we want to do now the
+
+277
+00:10:34,320 --> 00:10:38,000
+standard Atari games the way since DQN
+
+278
+00:10:38,000 --> 00:10:40,480
+12 years ago or whatever have been
+
+279
+00:10:40,480 --> 00:10:42,800
+tested in this regime where you take one
+
+280
+00:10:42,800 --> 00:10:45,519
+agent, you train it for 200 million
+
+281
+00:10:45,519 --> 00:10:48,079
+frames, and that's a lot of play time.
+
+282
+00:10:48,079 --> 00:10:51,279
+It's like a solid month of play time,
+
+283
+00:10:51,279 --> 00:10:55,279
+um, just 247 running a game like that.
+
+284
+00:10:55,279 --> 00:10:58,240
+And as far as scores go, the very latest
+
+285
+00:10:58,240 --> 00:11:01,120
+agents, things like Musli and meme, they
+
+286
+00:11:01,120 --> 00:11:04,320
+are generating highly superhuman scores
+
+287
+00:11:04,320 --> 00:11:06,880
+on almost all of the games. So it can
+
+288
+00:11:06,880 --> 00:11:09,519
+look like it's solved like okay we can
+
+289
+00:11:09,519 --> 00:11:11,360
+destroy these games better than any
+
+290
+00:11:11,360 --> 00:11:13,600
+human can but there's a lot of other
+
+291
+00:11:13,600 --> 00:11:17,040
+aspects to it where uh learning quickly
+
+292
+00:11:17,040 --> 00:11:19,600
+is a good thing and I understand it's
+
+293
+00:11:19,600 --> 00:11:22,160
+not a well-loved benchmark but the Atari
+
+294
+00:11:22,160 --> 00:11:24,240
+100K benchmark that people have been
+
+295
+00:11:24,240 --> 00:11:26,480
+doing for the last few years I think is
+
+296
+00:11:26,480 --> 00:11:28,000
+a really good way of addressing that
+
+297
+00:11:28,000 --> 00:11:30,160
+where saying you've only got essentially
+
+298
+00:11:30,160 --> 00:11:32,640
+two hours of game play to learn how to
+
+299
+00:11:32,640 --> 00:11:35,839
+play a game that uh that makes it much
+
+300
+00:11:35,839 --> 00:11:37,279
+more challenging and you could take
+
+301
+00:11:37,279 --> 00:11:39,680
+these very great worldbeating agents and
+
+302
+00:11:39,680 --> 00:11:42,640
+say you've got two hours and they don't
+
+303
+00:11:42,640 --> 00:11:44,959
+look nearly as impressive. You know, all
+
+304
+00:11:44,959 --> 00:11:46,880
+of these games start off looking
+
+305
+00:11:46,880 --> 00:11:48,480
+terrible
+
+306
+00:11:48,480 --> 00:11:50,560
+and it takes a while for them to get up
+
+307
+00:11:50,560 --> 00:11:51,519
+to the point where they're doing
+
+308
+00:11:51,519 --> 00:11:52,880
+something interesting, let alone
+
+309
+00:11:52,880 --> 00:11:55,040
+something superhuman. So, I think
+
+310
+00:11:55,040 --> 00:11:57,279
+there's still a lot of good value here.
+
+311
+00:11:57,279 --> 00:11:59,200
+Now the spectrum of choices for
+
+312
+00:11:59,200 --> 00:12:01,279
+environments on the one hand you can
+
+313
+00:12:01,279 --> 00:12:02,720
+start with something like grid worlds
+
+314
+00:12:02,720 --> 00:12:04,399
+where you've got these synthetic
+
+315
+00:12:04,399 --> 00:12:06,560
+academic environments where you test a
+
+316
+00:12:06,560 --> 00:12:09,680
+very focused and specific thing but
+
+317
+00:12:09,680 --> 00:12:12,000
+obviously that's really limited and on
+
+318
+00:12:12,000 --> 00:12:14,079
+the other end you can have sophisticated
+
+319
+00:12:14,079 --> 00:12:16,160
+real world interactions like I mean
+
+320
+00:12:16,160 --> 00:12:19,600
+self-driving cars is is a crucable of
+
+321
+00:12:19,600 --> 00:12:21,920
+all the problems of real world tied to
+
+322
+00:12:21,920 --> 00:12:23,200
+reinforcement learning or not
+
+323
+00:12:23,200 --> 00:12:24,880
+reinforcement learning exactly but
+
+324
+00:12:24,880 --> 00:12:27,200
+machine learning in general But in
+
+325
+00:12:27,200 --> 00:12:28,800
+between there's a spectrum of games
+
+326
+00:12:28,800 --> 00:12:31,279
+where Atari was sort of the grandfather
+
+327
+00:12:31,279 --> 00:12:33,519
+of all these games and they're simple
+
+328
+00:12:33,519 --> 00:12:36,240
+generally scene-based games. Uh common
+
+329
+00:12:36,240 --> 00:12:37,839
+question is well why not something
+
+330
+00:12:37,839 --> 00:12:39,600
+modern something that people play today
+
+331
+00:12:39,600 --> 00:12:42,079
+like Pokemon or Minecraft.
+
+332
+00:12:42,079 --> 00:12:44,880
+And uh I know it's the same argument
+
+333
+00:12:44,880 --> 00:12:46,720
+that pushes people towards grid worlds
+
+334
+00:12:46,720 --> 00:12:48,560
+but if you can solve a problem or if you
+
+335
+00:12:48,560 --> 00:12:50,320
+can grapple with a problem in a simpler
+
+336
+00:12:50,320 --> 00:12:52,560
+environment you probably should uh
+
+337
+00:12:52,560 --> 00:12:54,320
+rather than having unnecessary
+
+338
+00:12:54,320 --> 00:12:56,240
+complexity on top of it. So it's still
+
+339
+00:12:56,240 --> 00:12:58,800
+kind of a judgment call there. But also
+
+340
+00:12:58,800 --> 00:13:01,440
+when people undertake working in these
+
+341
+00:13:01,440 --> 00:13:04,320
+modern games, the temptation is so great
+
+342
+00:13:04,320 --> 00:13:06,959
+to look beyond the pixels and look at
+
+343
+00:13:06,959 --> 00:13:09,200
+internal data structures. And honestly,
+
+344
+00:13:09,200 --> 00:13:10,720
+I still just look at that as cheating.
+
+345
+00:13:10,720 --> 00:13:12,079
+You know, it's a way to get your your
+
+346
+00:13:12,079 --> 00:13:14,560
+your agent to do something that looks
+
+347
+00:13:14,560 --> 00:13:16,480
+interesting in a relatively reasonable
+
+348
+00:13:16,480 --> 00:13:18,639
+amount of time, but you're bypassing
+
+349
+00:13:18,639 --> 00:13:20,320
+most of the hard problems. if you're
+
+350
+00:13:20,320 --> 00:13:22,880
+checking on inventories or positions or
+
+351
+00:13:22,880 --> 00:13:24,639
+something, you're not worrying about
+
+352
+00:13:24,639 --> 00:13:26,880
+maintaining your track through, you
+
+353
+00:13:26,880 --> 00:13:28,959
+know, through a history of experience.
+
+354
+00:13:28,959 --> 00:13:32,160
+So, I Atari is a long ways from being
+
+355
+00:13:32,160 --> 00:13:35,279
+solved for all of these hard problems.
+
+356
+00:13:35,279 --> 00:13:37,120
+One of the big points I want to push on
+
+357
+00:13:37,120 --> 00:13:39,040
+the the broader community of people that
+
+358
+00:13:39,040 --> 00:13:40,720
+are playing a bit with Atari in the
+
+359
+00:13:40,720 --> 00:13:43,040
+research community is this that reality
+
+360
+00:13:43,040 --> 00:13:45,680
+is not a turnbased game where the
+
+361
+00:13:45,680 --> 00:13:48,000
+classic RL system right now is a
+
+362
+00:13:48,000 --> 00:13:50,480
+simulation environment where you've got
+
+363
+00:13:50,480 --> 00:13:52,079
+your agent, you call off to the
+
+364
+00:13:52,079 --> 00:13:54,079
+environment and say, "Here's what I did.
+
+365
+00:13:54,079 --> 00:13:55,920
+Tell me what happened as a result of my
+
+366
+00:13:55,920 --> 00:13:58,399
+action." And it pushes back a new
+
+367
+00:13:58,399 --> 00:14:01,120
+observation and a reward to you. And
+
+368
+00:14:01,120 --> 00:14:03,120
+that is very much like what a board game
+
+369
+00:14:03,120 --> 00:14:06,320
+is like chess or go and and RL has done
+
+370
+00:14:06,320 --> 00:14:09,040
+really spectacularly there. It's not
+
+371
+00:14:09,040 --> 00:14:11,440
+like most real world interactions. And
+
+372
+00:14:11,440 --> 00:14:13,199
+now it's true that things like the the
+
+373
+00:14:13,199 --> 00:14:15,600
+cheetah and hopper and I those kind of
+
+374
+00:14:15,600 --> 00:14:18,720
+continuous RL tasks do have many more of
+
+375
+00:14:18,720 --> 00:14:22,320
+those um those kind of complications but
+
+376
+00:14:22,320 --> 00:14:24,160
+they're also then tuned towards these
+
+377
+00:14:24,160 --> 00:14:26,240
+are research toy problems and don't have
+
+378
+00:14:26,240 --> 00:14:29,279
+some of the other richness there. Uh, so
+
+379
+00:14:29,279 --> 00:14:32,639
+I I do push for this for the Atari work,
+
+380
+00:14:32,639 --> 00:14:34,160
+anybody that's working on that to sort
+
+381
+00:14:34,160 --> 00:14:37,040
+of invert the RL environment where think
+
+382
+00:14:37,040 --> 00:14:39,680
+about the environment calls the agent.
+
+383
+00:14:39,680 --> 00:14:41,279
+You know, the agent just gets called.
+
+384
+00:14:41,279 --> 00:14:42,959
+The environment probably keeps going,
+
+385
+00:14:42,959 --> 00:14:44,880
+keeps on doing its business. If you take
+
+386
+00:14:44,880 --> 00:14:46,720
+a really long time to come up with the
+
+387
+00:14:46,720 --> 00:14:48,720
+next action, it will have gone and done
+
+388
+00:14:48,720 --> 00:14:51,519
+many things after that. And and then if
+
+389
+00:14:51,519 --> 00:14:53,360
+you're actually working in real real
+
+390
+00:14:53,360 --> 00:14:55,519
+time, you have the issues of you just
+
+391
+00:14:55,519 --> 00:14:57,600
+can't spend all of this time. Like some
+
+392
+00:14:57,600 --> 00:14:59,760
+of the the really spectacular results
+
+393
+00:14:59,760 --> 00:15:01,440
+that have happened in the last few years
+
+394
+00:15:01,440 --> 00:15:03,920
+come from like replay ratios of eight,
+
+395
+00:15:03,920 --> 00:15:05,920
+you know, training eight times as many
+
+396
+00:15:05,920 --> 00:15:07,839
+times as you're actually making an
+
+397
+00:15:07,839 --> 00:15:10,240
+action and these take much longer times
+
+398
+00:15:10,240 --> 00:15:12,320
+or building diffusion models or other
+
+399
+00:15:12,320 --> 00:15:14,720
+things that take days to run to generate
+
+400
+00:15:14,720 --> 00:15:17,040
+hours of gameplay. These are interesting
+
+401
+00:15:17,040 --> 00:15:18,720
+from a technical level, but they're
+
+402
+00:15:18,720 --> 00:15:20,959
+quite far from this solve a problem of
+
+403
+00:15:20,959 --> 00:15:23,519
+acting in the real world.
+
+404
+00:15:23,519 --> 00:15:26,160
+And the latency in particular is a
+
+405
+00:15:26,160 --> 00:15:27,920
+killer for many of these algorithms
+
+406
+00:15:27,920 --> 00:15:30,079
+because many of these algorithms
+
+407
+00:15:30,079 --> 00:15:32,480
+condition on the action that's taken.
+
+408
+00:15:32,480 --> 00:15:34,880
+They say, I'm building a world model or
+
+409
+00:15:34,880 --> 00:15:36,399
+I'm building a self-predictive
+
+410
+00:15:36,399 --> 00:15:38,639
+representation and it's conditioned on
+
+411
+00:15:38,639 --> 00:15:40,079
+this action that I'm telling the
+
+412
+00:15:40,079 --> 00:15:42,480
+environment. And that works great. It
+
+413
+00:15:42,480 --> 00:15:44,959
+delivers these fantastic abilities on a
+
+414
+00:15:44,959 --> 00:15:47,120
+simulator where it's waiting for you.
+
+415
+00:15:47,120 --> 00:15:48,959
+You get your observation, you make your
+
+416
+00:15:48,959 --> 00:15:50,880
+action, it processes it, gives you your
+
+417
+00:15:50,880 --> 00:15:53,600
+reward and next observation. But if that
+
+418
+00:15:53,600 --> 00:15:55,920
+action is going to take a dozen frames
+
+419
+00:15:55,920 --> 00:15:58,399
+or more to actually have an effect, this
+
+420
+00:15:58,399 --> 00:16:00,560
+simple conditioning on next reward
+
+421
+00:16:00,560 --> 00:16:02,480
+doesn't work at all. It's just going to
+
+422
+00:16:02,480 --> 00:16:04,880
+be random noise. And these spectacular
+
+423
+00:16:04,880 --> 00:16:07,680
+algorithms then pretty much fall apart.
+
+424
+00:16:07,680 --> 00:16:08,880
+But then there's the other questions
+
+425
+00:16:08,880 --> 00:16:11,519
+like how else might sensing from reality
+
+426
+00:16:11,519 --> 00:16:14,720
+differ and we did this kind of as a
+
+427
+00:16:14,720 --> 00:16:17,440
+stunt but it's been a pretty valuable
+
+428
+00:16:17,440 --> 00:16:19,440
+learning experience for us in a few
+
+429
+00:16:19,440 --> 00:16:22,079
+different ways but this idea of like
+
+430
+00:16:22,079 --> 00:16:24,000
+what would it take to actually play a
+
+431
+00:16:24,000 --> 00:16:26,160
+game like a human plays a game not in
+
+432
+00:16:26,160 --> 00:16:28,160
+simulation and one of the things that
+
+433
+00:16:28,160 --> 00:16:29,680
+I've been telling people that are kind
+
+434
+00:16:29,680 --> 00:16:32,240
+of like oh the you know the singularity
+
+435
+00:16:32,240 --> 00:16:34,079
+is near in a couple years robots are
+
+436
+00:16:34,079 --> 00:16:35,440
+going to be doing everything it's like
+
+437
+00:16:35,440 --> 00:16:37,360
+take your next dancing robot demonst
+
+438
+00:16:37,360 --> 00:16:39,600
+ration and ask it to pick up a joystick
+
+439
+00:16:39,600 --> 00:16:41,759
+and learn how to play a video game that
+
+440
+00:16:41,759 --> 00:16:43,759
+it's never seen before. These are
+
+441
+00:16:43,759 --> 00:16:46,320
+capabilities that are nowhere close to
+
+442
+00:16:46,320 --> 00:16:49,040
+happening in these types of systems. You
+
+443
+00:16:49,040 --> 00:16:50,639
+know, not only does it not have
+
+444
+00:16:50,639 --> 00:16:52,880
+necessarily the dexterity and latency on
+
+445
+00:16:52,880 --> 00:16:54,959
+the loop to kind of do that effectively,
+
+446
+00:16:54,959 --> 00:16:56,959
+but the fundamental problem of learning
+
+447
+00:16:56,959 --> 00:16:59,519
+some of these things is still hard. and
+
+448
+00:16:59,519 --> 00:17:01,600
+then learning it in an environment with
+
+449
+00:17:01,600 --> 00:17:03,279
+all of the other things going on around
+
+450
+00:17:03,279 --> 00:17:05,679
+it instead of just being fed exactly
+
+451
+00:17:05,679 --> 00:17:07,520
+what you need for this. These are
+
+452
+00:17:07,520 --> 00:17:11,120
+challenges. So, um, this, you know, this
+
+453
+00:17:11,120 --> 00:17:13,039
+pitch and we've got it in the the demo
+
+454
+00:17:13,039 --> 00:17:15,280
+like over there by the curtains and
+
+455
+00:17:15,280 --> 00:17:17,039
+everyone should go look at it. This is a
+
+456
+00:17:17,039 --> 00:17:19,760
+setup where we have a camera, a little
+
+457
+00:17:19,760 --> 00:17:22,559
+robotic servo, joystick stuffed in there
+
+458
+00:17:22,559 --> 00:17:24,640
+and it's running, you know, not
+
+459
+00:17:24,640 --> 00:17:27,120
+particularly exciting RL agent, but it
+
+460
+00:17:27,120 --> 00:17:29,120
+started learning this morning. uh you
+
+461
+00:17:29,120 --> 00:17:31,120
+know and it's up to a kind of
+
+462
+00:17:31,120 --> 00:17:33,440
+mediocreish performance now. If we let
+
+463
+00:17:33,440 --> 00:17:34,960
+it run for a couple days, it'll get to
+
+464
+00:17:34,960 --> 00:17:36,880
+better and better performance. But this
+
+465
+00:17:36,880 --> 00:17:38,960
+was just a test of what do you need to
+
+466
+00:17:38,960 --> 00:17:41,840
+do to make RL agents that work fine in
+
+467
+00:17:41,840 --> 00:17:44,400
+simulation behave okay in the real
+
+468
+00:17:44,400 --> 00:17:46,640
+world. And we will be open sourcing this
+
+469
+00:17:46,640 --> 00:17:48,559
+work, both the uh the physical aspects
+
+470
+00:17:48,559 --> 00:17:50,720
+of it, the 3D printer files for the the
+
+471
+00:17:50,720 --> 00:17:53,280
+joystick controllers and our frameworks
+
+472
+00:17:53,280 --> 00:17:55,200
+and the the RL agent and all that stuff
+
+473
+00:17:55,200 --> 00:17:57,039
+in there. Uh, we learned enough just
+
+474
+00:17:57,039 --> 00:17:58,640
+from setting this up in public here
+
+475
+00:17:58,640 --> 00:18:00,160
+yesterday that we're going to do a
+
+476
+00:18:00,160 --> 00:18:01,919
+couple more iterations before we wind up
+
+477
+00:18:01,919 --> 00:18:04,080
+making it public, but it'll all get out
+
+478
+00:18:04,080 --> 00:18:05,760
+there eventually.
+
+479
+00:18:05,760 --> 00:18:07,440
+So, some interesting design system
+
+480
+00:18:07,440 --> 00:18:11,200
+design choices on this. Most Atari games
+
+481
+00:18:11,200 --> 00:18:13,039
+are set up so that you have to reach up
+
+482
+00:18:13,039 --> 00:18:15,120
+to the console and pull a little reset
+
+483
+00:18:15,120 --> 00:18:17,520
+lever to restart it, but there's at
+
+484
+00:18:17,520 --> 00:18:18,960
+least a number of them that you can
+
+485
+00:18:18,960 --> 00:18:20,720
+restart just by pressing fire on the
+
+486
+00:18:20,720 --> 00:18:22,880
+joystick after you've died. So, we
+
+487
+00:18:22,880 --> 00:18:25,200
+picked I there was a dozen or so games
+
+488
+00:18:25,200 --> 00:18:27,360
+that we found that could work like that
+
+489
+00:18:27,360 --> 00:18:28,799
+where you could play it just with the
+
+490
+00:18:28,799 --> 00:18:30,559
+joystick and restarting there. So, we
+
+491
+00:18:30,559 --> 00:18:32,320
+didn't have to add another servo up on
+
+492
+00:18:32,320 --> 00:18:34,960
+the the console itself. So, we've got
+
+493
+00:18:34,960 --> 00:18:36,880
+Centipede, Up and Down, Cubert,
+
+494
+00:18:36,880 --> 00:18:40,000
+Defender, Miss Pac-Man, Crawl, Atlantis,
+
+495
+00:18:40,000 --> 00:18:42,640
+and Battle Zone. Now, we had a couple
+
+496
+00:18:42,640 --> 00:18:44,880
+other ones that also worked here that we
+
+497
+00:18:44,880 --> 00:18:46,640
+had to disqualify for some other
+
+498
+00:18:46,640 --> 00:18:49,039
+interesting reasons related to the score
+
+499
+00:18:49,039 --> 00:18:51,280
+availability.
+
+500
+00:18:51,280 --> 00:18:53,039
+Uh the compute we're running on right
+
+501
+00:18:53,039 --> 00:18:55,840
+now is just a gamer laptop. Uh it's
+
+502
+00:18:55,840 --> 00:18:57,760
+laptops are a little bit frustrating. We
+
+503
+00:18:57,760 --> 00:18:59,120
+were pulling our hair out a little bit
+
+504
+00:18:59,120 --> 00:19:01,200
+last night. Why performance was down
+
+505
+00:19:01,200 --> 00:19:02,799
+because it wasn't fully charged and it
+
+506
+00:19:02,799 --> 00:19:04,720
+was in a power saving mode throttling
+
+507
+00:19:04,720 --> 00:19:07,360
+the GPU, all the miserable things
+
+508
+00:19:07,360 --> 00:19:09,520
+dealing with uh with that type of stuff.
+
+509
+00:19:09,520 --> 00:19:12,799
+But you can get a 16 GB 4090 equivalent
+
+510
+00:19:12,799 --> 00:19:15,679
+GPU in a laptop and that is enough to
+
+511
+00:19:15,679 --> 00:19:18,640
+run sort of most classic deep RL
+
+512
+00:19:18,640 --> 00:19:21,840
+algorithms at a frame skip 4 level. Uh
+
+513
+00:19:21,840 --> 00:19:23,760
+the compute is you know there's lots of
+
+514
+00:19:23,760 --> 00:19:26,480
+fun optimization stuff to do and I'm I
+
+515
+00:19:26,480 --> 00:19:28,720
+always pull it I feel the draw of rabbit
+
+516
+00:19:28,720 --> 00:19:30,799
+holeing down an optimization both in
+
+517
+00:19:30,799 --> 00:19:33,679
+compute and latency end to end. Uh but
+
+518
+00:19:33,679 --> 00:19:35,360
+just a couple quick things. It's like I
+
+519
+00:19:35,360 --> 00:19:38,000
+am a big fan of CUDA graphs where the
+
+520
+00:19:38,000 --> 00:19:40,080
+entire thing that's running there is one
+
+521
+00:19:40,080 --> 00:19:42,720
+CUDA call to the graph and it does
+
+522
+00:19:42,720 --> 00:19:44,799
+everything. It does the the policy
+
+523
+00:19:44,799 --> 00:19:47,520
+evaluation. It early outs to let the
+
+524
+00:19:47,520 --> 00:19:49,440
+rest of the the real world go on while
+
+525
+00:19:49,440 --> 00:19:51,120
+it's doing training for the next set of
+
+526
+00:19:51,120 --> 00:19:52,640
+things and that's been a pretty
+
+527
+00:19:52,640 --> 00:19:54,880
+efficient way to do things.
+
+528
+00:19:54,880 --> 00:19:56,960
+Uh we've got fairly standard uh kind of
+
+529
+00:19:56,960 --> 00:19:59,280
+live streaming camera setup, but there
+
+530
+00:19:59,280 --> 00:20:00,799
+are some things to watch out for in
+
+531
+00:20:00,799 --> 00:20:03,760
+cameras where uh some of them don't have
+
+532
+00:20:03,760 --> 00:20:06,160
+full 60 frames per second or they do
+
+533
+00:20:06,160 --> 00:20:08,880
+JPEG compression where you really want a
+
+534
+00:20:08,880 --> 00:20:12,160
+low latency uncompressed stream. It does
+
+535
+00:20:12,160 --> 00:20:14,480
+1080 natively, but you don't need that
+
+536
+00:20:14,480 --> 00:20:17,200
+for Atari. Atari screens are only 160 by
+
+537
+00:20:17,200 --> 00:20:19,840
+210. They're very low resolution, but
+
+538
+00:20:19,840 --> 00:20:21,600
+there may be some reasons that you want
+
+539
+00:20:21,600 --> 00:20:23,360
+to run higher resolutions for things
+
+540
+00:20:23,360 --> 00:20:25,840
+like identifying tags around the screen,
+
+541
+00:20:25,840 --> 00:20:28,320
+scorebox, and various things like that.
+
+542
+00:20:28,320 --> 00:20:29,919
+60 frames per second was fairly
+
+543
+00:20:29,919 --> 00:20:32,720
+important. Uh I had hoped initially that
+
+544
+00:20:32,720 --> 00:20:34,559
+we could just use the laptop webcam,
+
+545
+00:20:34,559 --> 00:20:36,640
+just open up the laptop, point it at the
+
+546
+00:20:36,640 --> 00:20:38,960
+screen, and have it look uh have it work
+
+547
+00:20:38,960 --> 00:20:40,720
+there. But that was only 30 frames per
+
+548
+00:20:40,720 --> 00:20:43,919
+second. Not acceptable there. Now, we
+
+549
+00:20:43,919 --> 00:20:46,559
+expected some set of problems with scan
+
+550
+00:20:46,559 --> 00:20:48,320
+out. Anybody that works with cameras and
+
+551
+00:20:48,320 --> 00:20:50,159
+displays knows you've always got the gen
+
+552
+00:20:50,159 --> 00:20:52,400
+lock problem about uh you know your
+
+553
+00:20:52,400 --> 00:20:54,400
+screen is refreshing maybe theoretically
+
+554
+00:20:54,400 --> 00:20:56,559
+at 60 while your camera's at 60 but
+
+555
+00:20:56,559 --> 00:20:58,159
+they're not in phase and they're always
+
+556
+00:20:58,159 --> 00:21:00,720
+slightly drifting. So it's probably more
+
+557
+00:21:00,720 --> 00:21:03,919
+of a problem for uh kind of scrolling
+
+558
+00:21:03,919 --> 00:21:06,159
+games that have full field motion. But
+
+559
+00:21:06,159 --> 00:21:07,600
+the only thing that caused us trouble
+
+560
+00:21:07,600 --> 00:21:10,640
+for in Atari was the big thing that I'll
+
+561
+00:21:10,640 --> 00:21:12,480
+get to again which is this scorebox
+
+562
+00:21:12,480 --> 00:21:14,400
+identification. Sometimes we're looking
+
+563
+00:21:14,400 --> 00:21:16,240
+at a score to tell what the reward's
+
+564
+00:21:16,240 --> 00:21:19,039
+going to be and it'll be split in half
+
+565
+00:21:19,039 --> 00:21:21,520
+and it'll mess up the digit kind of
+
+566
+00:21:21,520 --> 00:21:24,159
+recognizer for it.
+
+567
+00:21:24,159 --> 00:21:26,480
+So the rectification of looking at the
+
+568
+00:21:26,480 --> 00:21:28,320
+screen, this was an interesting thing.
+
+569
+00:21:28,320 --> 00:21:30,720
+Uh we started off not doing anything.
+
+570
+00:21:30,720 --> 00:21:33,280
+You just point a stick a webcam down,
+
+571
+00:21:33,280 --> 00:21:35,039
+look at a screen, it's got all sorts of
+
+572
+00:21:35,039 --> 00:21:37,600
+other stuff in the background, nothing
+
+573
+00:21:37,600 --> 00:21:40,799
+uh kind of uh routed out and it still
+
+574
+00:21:40,799 --> 00:21:43,520
+learns fine. basic connetss are really
+
+575
+00:21:43,520 --> 00:21:46,080
+surprisingly uh resilient to learning
+
+576
+00:21:46,080 --> 00:21:48,400
+whatever random distortions you might
+
+577
+00:21:48,400 --> 00:21:51,760
+have there. But I if you hope to be able
+
+578
+00:21:51,760 --> 00:21:53,679
+to take this and then reuse it in a
+
+579
+00:21:53,679 --> 00:21:56,320
+different place, uh you need to have be
+
+580
+00:21:56,320 --> 00:21:57,919
+able to just like pull out exactly what
+
+581
+00:21:57,919 --> 00:22:00,080
+you want from the screen. So we went
+
+582
+00:22:00,080 --> 00:22:01,520
+through uh a number of different
+
+583
+00:22:01,520 --> 00:22:03,280
+experiments. You know, we put in uh
+
+584
+00:22:03,280 --> 00:22:04,720
+they're called April tags, these little
+
+585
+00:22:04,720 --> 00:22:07,520
+fidials that robotics people use a lot
+
+586
+00:22:07,520 --> 00:22:09,840
+uh to identify things. and we just kind
+
+587
+00:22:09,840 --> 00:22:12,559
+of stickered those onto a screen around
+
+588
+00:22:12,559 --> 00:22:14,559
+the uh around the game field that we
+
+589
+00:22:14,559 --> 00:22:16,720
+cared about. We could identify those and
+
+590
+00:22:16,720 --> 00:22:18,320
+then we can pull out a nice rectified
+
+591
+00:22:18,320 --> 00:22:20,480
+image of the screen. And that worked
+
+592
+00:22:20,480 --> 00:22:22,080
+really nicely. You could move the camera
+
+593
+00:22:22,080 --> 00:22:23,600
+around. It kept track of the screen
+
+594
+00:22:23,600 --> 00:22:25,280
+everywhere. And that's sort of what you
+
+595
+00:22:25,280 --> 00:22:26,880
+would imagine your humanoid robot
+
+596
+00:22:26,880 --> 00:22:29,760
+leaning around playing a game would wind
+
+597
+00:22:29,760 --> 00:22:32,640
+up using. But we had miserable problems
+
+598
+00:22:32,640 --> 00:22:34,559
+with a sticker is a reflective thing.
+
+599
+00:22:34,559 --> 00:22:37,039
+the screen is an emissive thing and
+
+600
+00:22:37,039 --> 00:22:39,200
+lighting conditions changed made that
+
+601
+00:22:39,200 --> 00:22:42,080
+fairly unstable and kind of difficult to
+
+602
+00:22:42,080 --> 00:22:44,159
+use. It also kind of wanted higher
+
+603
+00:22:44,159 --> 00:22:46,480
+resolution for that. Uh but at 1080 it
+
+604
+00:22:46,480 --> 00:22:51,039
+worked okay. Um the what we what we want
+
+605
+00:22:51,039 --> 00:22:52,480
+to do and what we're probably going to
+
+606
+00:22:52,480 --> 00:22:54,240
+go back and do after we get back from
+
+607
+00:22:54,240 --> 00:22:55,760
+the conference here is do some more
+
+608
+00:22:55,760 --> 00:22:58,400
+generalized screen detection where it
+
+609
+00:22:58,400 --> 00:23:00,240
+knows what the background field of this
+
+610
+00:23:00,240 --> 00:23:01,919
+game looks like. It should be able to
+
+611
+00:23:01,919 --> 00:23:03,919
+just identify that, rectify everything
+
+612
+00:23:03,919 --> 00:23:05,760
+from that, just point it at a screen. It
+
+613
+00:23:05,760 --> 00:23:08,080
+figures it's a figures everything out.
+
+614
+00:23:08,080 --> 00:23:09,440
+But that's going to be a little bit more
+
+615
+00:23:09,440 --> 00:23:12,480
+work. On the output side, the first
+
+616
+00:23:12,480 --> 00:23:14,640
+thing to try is just wiring up a little
+
+617
+00:23:14,640 --> 00:23:18,080
+digital IO. All of these RL agents, they
+
+618
+00:23:18,080 --> 00:23:20,720
+just spit out here's your action from,
+
+619
+00:23:20,720 --> 00:23:22,799
+you know, 18 different possibilities,
+
+620
+00:23:22,799 --> 00:23:24,880
+nine different joysticks, button up or
+
+621
+00:23:24,880 --> 00:23:27,520
+down. And the Atari joystick is a nice
+
+622
+00:23:27,520 --> 00:23:28,960
+simple thing. It's not like a modern
+
+623
+00:23:28,960 --> 00:23:31,280
+controller that's sort of a USB spec.
+
+624
+00:23:31,280 --> 00:23:33,200
+It's just pull these lines down to
+
+625
+00:23:33,200 --> 00:23:35,440
+ground and that's what your uh what your
+
+626
+00:23:35,440 --> 00:23:37,600
+joystick does. So, that was pretty
+
+627
+00:23:37,600 --> 00:23:39,120
+straightforward, but again, it's not
+
+628
+00:23:39,120 --> 00:23:41,280
+really real. It's kind of talking to the
+
+629
+00:23:41,280 --> 00:23:43,280
+computer on a computer level rather than
+
+630
+00:23:43,280 --> 00:23:46,159
+a physical level. So, what we've got now
+
+631
+00:23:46,159 --> 00:23:48,320
+is what we call the rootroller, which is
+
+632
+00:23:48,320 --> 00:23:49,919
+a little robotic thing that you
+
+633
+00:23:49,919 --> 00:23:52,000
+literally stick an Atari joystick in.
+
+634
+00:23:52,000 --> 00:23:54,559
+And it's got three servos for two axes
+
+635
+00:23:54,559 --> 00:23:57,760
+and a fire button. And this does add
+
+636
+00:23:57,760 --> 00:23:59,840
+some additional latency uh which is
+
+637
+00:23:59,840 --> 00:24:02,559
+expected. But the the somewhat
+
+638
+00:24:02,559 --> 00:24:04,000
+surprising thing that we didn't think
+
+639
+00:24:04,000 --> 00:24:06,640
+about is there is a problem with
+
+640
+00:24:06,640 --> 00:24:08,720
+physical things when you move from say
+
+641
+00:24:08,720 --> 00:24:11,039
+like one diagonal axes to another
+
+642
+00:24:11,039 --> 00:24:13,200
+diagonal. There will be intermediate
+
+643
+00:24:13,200 --> 00:24:16,080
+steps along it. Uh that will there will
+
+644
+00:24:16,080 --> 00:24:18,799
+be phantom actions and then the fire
+
+645
+00:24:18,799 --> 00:24:21,360
+button is independent of the the other
+
+646
+00:24:21,360 --> 00:24:24,640
+two axes. So, we've got problems where a
+
+647
+00:24:24,640 --> 00:24:26,400
+game like Atlantis where you're kind of
+
+648
+00:24:26,400 --> 00:24:27,840
+shooting from these turrets on the side
+
+649
+00:24:27,840 --> 00:24:29,279
+of the screen. You push the joystick
+
+650
+00:24:29,279 --> 00:24:31,279
+over and press the fire button. The
+
+651
+00:24:31,279 --> 00:24:33,279
+agents just say, "I want to be firing
+
+652
+00:24:33,279 --> 00:24:35,760
+from this side." And they kind of shoot
+
+653
+00:24:35,760 --> 00:24:37,200
+the shot up that way, but then you run
+
+654
+00:24:37,200 --> 00:24:39,039
+it on the physical system and the
+
+655
+00:24:39,039 --> 00:24:40,720
+joystick is trying to go over, but it
+
+656
+00:24:40,720 --> 00:24:42,640
+hit fire before the joystick got all the
+
+657
+00:24:42,640 --> 00:24:45,520
+way over and it just does terrible. Now,
+
+658
+00:24:45,520 --> 00:24:47,520
+this is one of those cases where the
+
+659
+00:24:47,520 --> 00:24:50,720
+standard the way people do Atari is uh
+
+660
+00:24:50,720 --> 00:24:53,039
+you just feed in an observation, but
+
+661
+00:24:53,039 --> 00:24:54,559
+this is an example of where you need to
+
+662
+00:24:54,559 --> 00:24:56,640
+be feeding in the reward as well. I
+
+663
+00:24:56,640 --> 00:24:58,080
+mean, not the reward, but the uh the
+
+664
+00:24:58,080 --> 00:24:59,840
+action. It needs to know what you tried
+
+665
+00:24:59,840 --> 00:25:01,919
+to do in the past. So, here it needs to
+
+666
+00:25:01,919 --> 00:25:04,320
+learn don't press fire until a couple
+
+667
+00:25:04,320 --> 00:25:06,320
+frames have gone by after you asked it
+
+668
+00:25:06,320 --> 00:25:08,080
+to go ahead and push over to the right
+
+669
+00:25:08,080 --> 00:25:10,799
+side. And another example I I mention a
+
+670
+00:25:10,799 --> 00:25:13,279
+lot on that is like the old Konami code
+
+671
+00:25:13,279 --> 00:25:14,960
+for old-timers when you remember you're
+
+672
+00:25:14,960 --> 00:25:17,279
+going up up down down left right uh
+
+673
+00:25:17,279 --> 00:25:19,440
+buttons to get cheat code access to some
+
+674
+00:25:19,440 --> 00:25:21,760
+old Nintendo games. That's the type of
+
+675
+00:25:21,760 --> 00:25:23,520
+thing that the standard Atari interface
+
+676
+00:25:23,520 --> 00:25:25,600
+that people use is never going to be
+
+677
+00:25:25,600 --> 00:25:28,000
+able to to actually issue because it
+
+678
+00:25:28,000 --> 00:25:29,679
+doesn't know exactly which buttons it's
+
+679
+00:25:29,679 --> 00:25:31,600
+pressed. It's part of the unobservable
+
+680
+00:25:31,600 --> 00:25:33,520
+state because it makes no impact on the
+
+681
+00:25:33,520 --> 00:25:36,080
+observations.
+
+682
+00:25:36,080 --> 00:25:38,960
+So, robustness issues. We have worn out
+
+683
+00:25:38,960 --> 00:25:41,760
+servos and a joystick so far with this
+
+684
+00:25:41,760 --> 00:25:43,279
+when you just let these things sit and
+
+685
+00:25:43,279 --> 00:25:45,360
+churn overnight pushing the joystick all
+
+686
+00:25:45,360 --> 00:25:47,600
+over, especially in the kind of
+
+687
+00:25:47,600 --> 00:25:49,600
+way that RL agents early in training
+
+688
+00:25:49,600 --> 00:25:51,360
+tend to play. Lots of kind of vibrating
+
+689
+00:25:51,360 --> 00:25:53,760
+back and forth. So, figuring out did
+
+690
+00:25:53,760 --> 00:25:56,720
+your uh you know, did your RL algorithm
+
+691
+00:25:56,720 --> 00:25:58,320
+just fail because the score is terrible
+
+692
+00:25:58,320 --> 00:26:00,080
+or did you actually wear out one of the
+
+693
+00:26:00,080 --> 00:26:01,760
+buttons on your joystick was another
+
+694
+00:26:01,760 --> 00:26:03,440
+point.
+
+695
+00:26:03,440 --> 00:26:06,240
+So, uh, Kurum did some, uh, really nice
+
+696
+00:26:06,240 --> 00:26:07,919
+timings here looking at the actual
+
+697
+00:26:07,919 --> 00:26:10,799
+latencies, and these seem shockingly
+
+698
+00:26:10,799 --> 00:26:13,039
+high for people that, uh, you know, that
+
+699
+00:26:13,039 --> 00:26:14,880
+are used to thinking in smaller numbers,
+
+700
+00:26:14,880 --> 00:26:17,679
+but with the robot controller, we're
+
+701
+00:26:17,679 --> 00:26:21,039
+looking at 180ish milliseconds end toend
+
+702
+00:26:21,039 --> 00:26:23,039
+latency of having it move from one side
+
+703
+00:26:23,039 --> 00:26:25,600
+to the other. And there can be even more
+
+704
+00:26:25,600 --> 00:26:28,799
+latency in the systems with the camera,
+
+705
+00:26:28,799 --> 00:26:31,520
+and the actual processing. We know that
+
+706
+00:26:31,520 --> 00:26:33,600
+the the processing is going on at this
+
+707
+00:26:33,600 --> 00:26:35,840
+15 hertz rate where it's definitely not
+
+708
+00:26:35,840 --> 00:26:38,000
+taking more than 60 milliseconds to
+
+709
+00:26:38,000 --> 00:26:40,640
+process. But this whole chain of things
+
+710
+00:26:40,640 --> 00:26:43,279
+that go on after that and before that
+
+711
+00:26:43,279 --> 00:26:45,600
+add up. And it looks like quite a lot.
+
+712
+00:26:45,600 --> 00:26:47,120
+Now, of course, this is what I did in
+
+713
+00:26:47,120 --> 00:26:49,279
+virtual reality was fighting the good
+
+714
+00:26:49,279 --> 00:26:51,120
+fight and bringing all that down so that
+
+715
+00:26:51,120 --> 00:26:53,440
+the motion to photons latency was only
+
+716
+00:26:53,440 --> 00:26:55,440
+20 milliseconds, which was kind of the
+
+717
+00:26:55,440 --> 00:26:57,360
+the limit for not causing people to be
+
+718
+00:26:57,360 --> 00:26:58,880
+sick moving their head around and
+
+719
+00:26:58,880 --> 00:27:00,880
+things. And we could have fought that
+
+720
+00:27:00,880 --> 00:27:02,640
+here and tried to get really far down.
+
+721
+00:27:02,640 --> 00:27:04,640
+Like an interesting thing is we're using
+
+722
+00:27:04,640 --> 00:27:07,279
+this modern system called an Atari 2600
+
+723
+00:27:07,279 --> 00:27:09,760
+plus and inside it's just got like a
+
+724
+00:27:09,760 --> 00:27:12,000
+little Raspberry Pi running Stella. It
+
+725
+00:27:12,000 --> 00:27:14,240
+is not like a rebuilding of the original
+
+726
+00:27:14,240 --> 00:27:16,640
+Atari system. So just that system adds
+
+727
+00:27:16,640 --> 00:27:19,440
+50 milliseconds over versus if I dusted
+
+728
+00:27:19,440 --> 00:27:21,760
+off my actual Atari 2600 and we plugged
+
+729
+00:27:21,760 --> 00:27:25,520
+it into a CRT monitor on channel 3.
+
+730
+00:27:25,520 --> 00:27:27,440
+But the point is these are numbers that
+
+731
+00:27:27,440 --> 00:27:29,600
+are roughly humanlike. If you've never
+
+732
+00:27:29,600 --> 00:27:31,279
+done this, you should do search on like
+
+733
+00:27:31,279 --> 00:27:33,440
+human latency testing or click latency
+
+734
+00:27:33,440 --> 00:27:35,679
+testing. Go to a little website and
+
+735
+00:27:35,679 --> 00:27:37,360
+they'll just like flash a color and
+
+736
+00:27:37,360 --> 00:27:39,360
+click as fast as you can. And while
+
+737
+00:27:39,360 --> 00:27:41,120
+there actually are latencies in their
+
+738
+00:27:41,120 --> 00:27:43,279
+test bed that are worth noting, you get
+
+739
+00:27:43,279 --> 00:27:46,799
+numbers like 150 to 200 milliseconds. So
+
+740
+00:27:46,799 --> 00:27:49,919
+these are not crazy numbers uh to be
+
+741
+00:27:49,919 --> 00:27:53,039
+learning with. Now, surprisingly, the
+
+742
+00:27:53,039 --> 00:27:55,360
+thing that turned out to be by far the
+
+743
+00:27:55,360 --> 00:27:58,159
+most problematic aspect of this project
+
+744
+00:27:58,159 --> 00:28:00,640
+was reinforcement learning algorithms
+
+745
+00:28:00,640 --> 00:28:02,559
+need a reward. They need a reward to
+
+746
+00:28:02,559 --> 00:28:06,399
+chase. So, normally these come from uh
+
+747
+00:28:06,399 --> 00:28:08,720
+like the AL looking at internal memory
+
+748
+00:28:08,720 --> 00:28:10,559
+locations and saying your score went up.
+
+749
+00:28:10,559 --> 00:28:13,360
+I'm going to give you a reward here. Uh
+
+750
+00:28:13,360 --> 00:28:15,520
+but in our situation, we had to look at
+
+751
+00:28:15,520 --> 00:28:17,600
+the screen and figure out what the score
+
+752
+00:28:17,600 --> 00:28:20,559
+was to give a reward for that. And that
+
+753
+00:28:20,559 --> 00:28:22,880
+seems simple, like immnest, haven't we
+
+754
+00:28:22,880 --> 00:28:24,399
+been doing this forever? Isn't this what
+
+755
+00:28:24,399 --> 00:28:27,760
+AI just does? And uh you can take a
+
+756
+00:28:27,760 --> 00:28:29,679
+screenshot. You can ask chatgpt what's
+
+757
+00:28:29,679 --> 00:28:31,600
+the score on this screen? And it'll just
+
+758
+00:28:31,600 --> 00:28:34,559
+tell you. But it turns out doing this
+
+759
+00:28:34,559 --> 00:28:37,679
+with relatively uh little data to sample
+
+760
+00:28:37,679 --> 00:28:40,640
+from in terms of different locations uh
+
+761
+00:28:40,640 --> 00:28:42,960
+and across different games is actually
+
+762
+00:28:42,960 --> 00:28:44,720
+kind of tough. And while this isn't
+
+763
+00:28:44,720 --> 00:28:47,600
+hardcore ML engineering, it's systems
+
+764
+00:28:47,600 --> 00:28:49,360
+engineering that we really aren't quite
+
+765
+00:28:49,360 --> 00:28:51,120
+through. We're still kind of messing
+
+766
+00:28:51,120 --> 00:28:54,080
+around with issues here. Uh we identify
+
+767
+00:28:54,080 --> 00:28:56,480
+a little box of score and run models to
+
+768
+00:28:56,480 --> 00:28:58,159
+find out the digits. But this morning,
+
+769
+00:28:58,159 --> 00:29:00,320
+we were finding that the tablecloth on
+
+770
+00:29:00,320 --> 00:29:02,159
+the demo table over there was shifting
+
+771
+00:29:02,159 --> 00:29:03,840
+slightly and it was like moving right
+
+772
+00:29:03,840 --> 00:29:05,919
+out of our little score box. Didn't
+
+773
+00:29:05,919 --> 00:29:07,840
+affect the the convolutional net running
+
+774
+00:29:07,840 --> 00:29:10,000
+the model, but our score detector was
+
+775
+00:29:10,000 --> 00:29:12,960
+having problems with this. So, uh, it
+
+776
+00:29:12,960 --> 00:29:15,039
+was it's frustrating that that's still
+
+777
+00:29:15,039 --> 00:29:17,200
+not super great. So, one of the things
+
+778
+00:29:17,200 --> 00:29:18,399
+that we've done that's a little bit
+
+779
+00:29:18,399 --> 00:29:21,360
+halfway is made a custom little dev box.
+
+780
+00:29:21,360 --> 00:29:23,200
+So, it's not an actual Atari, but it's
+
+781
+00:29:23,200 --> 00:29:26,320
+got an Atari joystick port and it can go
+
+782
+00:29:26,320 --> 00:29:28,240
+ahead and throw up these extra fidials
+
+783
+00:29:28,240 --> 00:29:29,760
+on the screen so that you can still have
+
+784
+00:29:29,760 --> 00:29:31,840
+a camera. You still have all the the
+
+785
+00:29:31,840 --> 00:29:33,440
+challenges of dealing with real world
+
+786
+00:29:33,440 --> 00:29:35,840
+lighting and everything, but you it
+
+787
+00:29:35,840 --> 00:29:37,200
+makes the score problem a little bit
+
+788
+00:29:37,200 --> 00:29:39,520
+easier. So, it's it's not as cool as
+
+789
+00:29:39,520 --> 00:29:41,440
+actually running on real hardware, but
+
+790
+00:29:41,440 --> 00:29:43,520
+it lets us kind of grapple with some of
+
+791
+00:29:43,520 --> 00:29:46,480
+those issues. So, uh what we've learned
+
+792
+00:29:46,480 --> 00:29:48,159
+from this aspect, and this was never
+
+793
+00:29:48,159 --> 00:29:50,399
+like a major goal. few months ago we
+
+794
+00:29:50,399 --> 00:29:51,919
+just kind of decided it's like oh can we
+
+795
+00:29:51,919 --> 00:29:53,600
+put something kind of fun together
+
+796
+00:29:53,600 --> 00:29:56,080
+before upper bound and it's been a
+
+797
+00:29:56,080 --> 00:29:57,760
+worthwhile effort and bringing everybody
+
+798
+00:29:57,760 --> 00:30:00,960
+together feeling like a product push but
+
+799
+00:30:00,960 --> 00:30:03,600
+I you know the connets basically work
+
+800
+00:30:03,600 --> 00:30:06,880
+fine for real world uh issues as far as
+
+801
+00:30:06,880 --> 00:30:08,480
+looking at different amounts of glare
+
+802
+00:30:08,480 --> 00:30:10,880
+different screens learning in place
+
+803
+00:30:10,880 --> 00:30:13,360
+works great we have not necessarily
+
+804
+00:30:13,360 --> 00:30:15,520
+demonstrated transferring to different
+
+805
+00:30:15,520 --> 00:30:17,600
+locations and I expect that there's
+
+806
+00:30:17,600 --> 00:30:19,360
+still a set of interesting little
+
+807
+00:30:19,360 --> 00:30:21,919
+challenges for us to do to say what is
+
+808
+00:30:21,919 --> 00:30:24,480
+the uh invariant representation
+
+809
+00:30:24,480 --> 00:30:26,880
+internally that's not going to care what
+
+810
+00:30:26,880 --> 00:30:28,720
+your uh you know what your lighting
+
+811
+00:30:28,720 --> 00:30:31,279
+conditions and what your monitor uh kind
+
+812
+00:30:31,279 --> 00:30:33,840
+of curvature or anything like that is.
+
+813
+00:30:33,840 --> 00:30:36,559
+Um the standard TD learning algorithms
+
+814
+00:30:36,559 --> 00:30:38,799
+work fine with extra latency. Uh it
+
+815
+00:30:38,799 --> 00:30:40,640
+varies by game where some games like
+
+816
+00:30:40,640 --> 00:30:43,039
+Breakout with fast balls zipping down at
+
+817
+00:30:43,039 --> 00:30:45,039
+you, they're very sensitive to it and
+
+818
+00:30:45,039 --> 00:30:47,600
+scores drop reasonably precipitously
+
+819
+00:30:47,600 --> 00:30:50,080
+with adding stuff, but uh many other
+
+820
+00:30:50,080 --> 00:30:52,399
+games, Miss Pac-Man's not very latency
+
+821
+00:30:52,399 --> 00:30:53,760
+sensitive. You know, the way a human
+
+822
+00:30:53,760 --> 00:30:55,600
+plays, you push the joystick over well
+
+823
+00:30:55,600 --> 00:30:58,240
+before you're making a decision. But
+
+824
+00:30:58,240 --> 00:31:00,559
+when we've taken uh BBF, the bigger,
+
+825
+00:31:00,559 --> 00:31:03,760
+better, faster Atari 100k kind of uh top
+
+826
+00:31:03,760 --> 00:31:06,240
+dog, it generates really really
+
+827
+00:31:06,240 --> 00:31:08,799
+impressive learning scores in 100k
+
+828
+00:31:08,799 --> 00:31:12,000
+frames. But if we just add a few frames
+
+829
+00:31:12,000 --> 00:31:15,200
+of latency in there, it falls apart. So
+
+830
+00:31:15,200 --> 00:31:17,120
+like our our agent, which again is
+
+831
+00:31:17,120 --> 00:31:19,360
+nothing particularly special here, it's
+
+832
+00:31:19,360 --> 00:31:22,159
+uh you know, it learns much faster than
+
+833
+00:31:22,159 --> 00:31:25,120
+Rainbow, but not as fast as BBF. But add
+
+834
+00:31:25,120 --> 00:31:27,200
+a few frames of latency to BBF and then
+
+835
+00:31:27,200 --> 00:31:30,240
+it's well below that. And I don't want
+
+836
+00:31:30,240 --> 00:31:32,240
+anybody to I want every researcher to
+
+837
+00:31:32,240 --> 00:31:34,559
+add a delay Q into your uh right before
+
+838
+00:31:34,559 --> 00:31:36,080
+your environment. Just put a little
+
+839
+00:31:36,080 --> 00:31:38,480
+flexible delay Q where you can tune in
+
+840
+00:31:38,480 --> 00:31:40,799
+up and down how many frames you delay.
+
+841
+00:31:40,799 --> 00:31:42,960
+Uh but please nobody solve this by just
+
+842
+00:31:42,960 --> 00:31:45,279
+adding a matching delay Q somewhere else
+
+843
+00:31:45,279 --> 00:31:46,480
+before you get to your action
+
+844
+00:31:46,480 --> 00:31:48,399
+conditioning. you know, we want a better
+
+845
+00:31:48,399 --> 00:31:50,720
+solution like feeding all of your uh
+
+846
+00:31:50,720 --> 00:31:52,240
+your actions in as part of the
+
+847
+00:31:52,240 --> 00:31:54,640
+observation and let it figure out as uh
+
+848
+00:31:54,640 --> 00:31:56,720
+you know, as different things change.
+
+849
+00:31:56,720 --> 00:32:00,080
+So, um the action path problem of like
+
+850
+00:32:00,080 --> 00:32:01,919
+phantom actions in the middle or not
+
+851
+00:32:01,919 --> 00:32:04,480
+having the different uh the different
+
+852
+00:32:04,480 --> 00:32:07,200
+reward axi or the different action axes
+
+853
+00:32:07,200 --> 00:32:08,960
+synchronized, that's a little bit
+
+854
+00:32:08,960 --> 00:32:12,000
+interesting issue. And then uh you know
+
+855
+00:32:12,000 --> 00:32:13,919
+it's still it does decent learning. So
+
+856
+00:32:13,919 --> 00:32:16,640
+the demo over there uh one of them was
+
+857
+00:32:16,640 --> 00:32:18,880
+restarted uh this morning. One of them
+
+858
+00:32:18,880 --> 00:32:22,000
+was running overnight but we had our
+
+859
+00:32:22,000 --> 00:32:23,919
+little issue with the tablecloth moving
+
+860
+00:32:23,919 --> 00:32:25,919
+the score there. But this is small
+
+861
+00:32:25,919 --> 00:32:28,240
+integer number of hours and it's playing
+
+862
+00:32:28,240 --> 00:32:30,640
+reasonably well. Uh you know it's not
+
+863
+00:32:30,640 --> 00:32:32,640
+human level scores there but if you let
+
+864
+00:32:32,640 --> 00:32:34,640
+them play for days then they do get up
+
+865
+00:32:34,640 --> 00:32:36,960
+there. So the basic idea of the classic
+
+866
+00:32:36,960 --> 00:32:40,480
+RL algorithms do work uh in a robotics
+
+867
+00:32:40,480 --> 00:32:44,640
+environment for for this stuff but and
+
+868
+00:32:44,640 --> 00:32:45,760
+it does look like human level
+
+869
+00:32:45,760 --> 00:32:48,799
+performance is probably feasible but now
+
+870
+00:32:48,799 --> 00:32:50,640
+uh the real thing that we're working on
+
+871
+00:32:50,640 --> 00:32:53,200
+are all of these major RL tasks the
+
+872
+00:32:53,200 --> 00:32:54,880
+things that several of these other to
+
+873
+00:32:54,880 --> 00:32:56,480
+talk talks have talked about the same
+
+874
+00:32:56,480 --> 00:32:58,080
+basic things because these are
+
+875
+00:32:58,080 --> 00:33:00,320
+fundamental problems that are unsolved
+
+876
+00:33:00,320 --> 00:33:02,240
+we're taking our good stab at it and
+
+877
+00:33:02,240 --> 00:33:03,919
+it's going to be in the context of
+
+878
+00:33:03,919 --> 00:33:07,120
+suites of Atari games. So, the uh
+
+879
+00:33:07,120 --> 00:33:10,399
+sequential multitask learning uh when
+
+880
+00:33:10,399 --> 00:33:12,640
+people first heard about Atari games
+
+881
+00:33:12,640 --> 00:33:14,080
+being played, you know, you hear this
+
+882
+00:33:14,080 --> 00:33:17,039
+model plays 57 Atari games and it plays
+
+883
+00:33:17,039 --> 00:33:18,720
+them all well. Some people didn't
+
+884
+00:33:18,720 --> 00:33:20,640
+initially realize that no, each one is
+
+885
+00:33:20,640 --> 00:33:22,480
+trained. You can make a model that plays
+
+886
+00:33:22,480 --> 00:33:23,840
+Breakout, you can make a model that
+
+887
+00:33:23,840 --> 00:33:25,519
+plays Pong. Even though they're very
+
+888
+00:33:25,519 --> 00:33:27,760
+similar games, they don't play the other
+
+889
+00:33:27,760 --> 00:33:30,720
+games well at all. And interestingly, if
+
+890
+00:33:30,720 --> 00:33:32,799
+you just try to learn in sequence, you
+
+891
+00:33:32,799 --> 00:33:35,519
+learn Breakout for five hours and then
+
+892
+00:33:35,519 --> 00:33:37,200
+you try to you learn Pong for five
+
+893
+00:33:37,200 --> 00:33:39,919
+hours, you go back to Breakout and it's
+
+894
+00:33:39,919 --> 00:33:42,320
+largely destroyed. Uh it picks back up a
+
+895
+00:33:42,320 --> 00:33:44,399
+little faster. Not everything's gone,
+
+896
+00:33:44,399 --> 00:33:47,120
+but it is very much not a human-like
+
+897
+00:33:47,120 --> 00:33:49,840
+system. And people have solved this
+
+898
+00:33:49,840 --> 00:33:51,840
+where if you train them all at the same
+
+899
+00:33:51,840 --> 00:33:54,720
+time altogether, that works out okay.
+
+900
+00:33:54,720 --> 00:33:56,159
+You can make that work as long as you
+
+901
+00:33:56,159 --> 00:33:58,240
+normalize the scores in a certain way.
+
+902
+00:33:58,240 --> 00:34:00,080
+But again, not how humans work. There's
+
+903
+00:34:00,080 --> 00:34:01,760
+real problems that we have that we don't
+
+904
+00:34:01,760 --> 00:34:03,919
+know how to solve. It's also, in my
+
+905
+00:34:03,919 --> 00:34:06,399
+view, cheating to have a task ID passed
+
+906
+00:34:06,399 --> 00:34:08,079
+in to let the model know. It's like,
+
+907
+00:34:08,079 --> 00:34:10,320
+hey, this is a new task. You should swap
+
+908
+00:34:10,320 --> 00:34:12,240
+out weights, you know, change out layers
+
+909
+00:34:12,240 --> 00:34:14,320
+of your model or whatever. It needs to
+
+910
+00:34:14,320 --> 00:34:17,040
+be a model that just takes what it's
+
+911
+00:34:17,040 --> 00:34:18,480
+given because there's no moral
+
+912
+00:34:18,480 --> 00:34:20,159
+difference between going to a brand new
+
+913
+00:34:20,159 --> 00:34:22,480
+level on a game and going to a brand new
+
+914
+00:34:22,480 --> 00:34:24,079
+game. There's still challenges in the
+
+915
+00:34:24,079 --> 00:34:25,359
+continuous learning that you need to
+
+916
+00:34:25,359 --> 00:34:28,079
+work with. um it is one of the things
+
+917
+00:34:28,079 --> 00:34:30,159
+that I think even many researchers don't
+
+918
+00:34:30,159 --> 00:34:32,720
+fully appreciate is the damage that
+
+919
+00:34:32,720 --> 00:34:35,520
+happens in every update uh to a model
+
+920
+00:34:35,520 --> 00:34:37,280
+that makes continuous learning like this
+
+921
+00:34:37,280 --> 00:34:40,159
+so challenging where the idea that you
+
+922
+00:34:40,159 --> 00:34:42,159
+might train a game for hundreds of
+
+923
+00:34:42,159 --> 00:34:44,480
+millions or billions of frames but every
+
+924
+00:34:44,480 --> 00:34:47,520
+optimizer step you do changes
+
+925
+00:34:47,520 --> 00:34:49,280
+essentially every weight you know if
+
+926
+00:34:49,280 --> 00:34:50,960
+you've got a feed forward ReLU network
+
+927
+00:34:50,960 --> 00:34:52,399
+they're ch one quarter of the weights
+
+928
+00:34:52,399 --> 00:34:54,159
+are changing but with convolutions and
+
+929
+00:34:54,159 --> 00:34:56,560
+batches every weight is changing which
+
+930
+00:34:56,560 --> 00:34:58,240
+means every response to every
+
+931
+00:34:58,240 --> 00:35:00,640
+observation is changing and you hope
+
+932
+00:35:00,640 --> 00:35:02,320
+that you've done something based on your
+
+933
+00:35:02,320 --> 00:35:03,760
+little mini batch you're improving
+
+934
+00:35:03,760 --> 00:35:05,920
+performance there but you're affecting
+
+935
+00:35:05,920 --> 00:35:08,720
+everything else. Now ideally there would
+
+936
+00:35:08,720 --> 00:35:10,640
+be some positive transfer learning where
+
+937
+00:35:10,640 --> 00:35:12,560
+this is actually helping everything else
+
+938
+00:35:12,560 --> 00:35:15,119
+or maybe at worst it's a random walk but
+
+939
+00:35:15,119 --> 00:35:17,119
+even a random walk takes you into
+
+940
+00:35:17,119 --> 00:35:18,800
+meaninglessness after hundreds of
+
+941
+00:35:18,800 --> 00:35:21,280
+millions of frames. And this is one of
+
+942
+00:35:21,280 --> 00:35:23,200
+the you know this one of the points that
+
+943
+00:35:23,200 --> 00:35:25,680
+like I I argue with rich a little bit
+
+944
+00:35:25,680 --> 00:35:28,640
+about the the virtues of uh replay
+
+945
+00:35:28,640 --> 00:35:30,880
+buffers. You know it's like does a giant
+
+946
+00:35:30,880 --> 00:35:33,200
+replay buffer solve it for us where we
+
+947
+00:35:33,200 --> 00:35:35,359
+have tons of memory. We got 28 terabytes
+
+948
+00:35:35,359 --> 00:35:37,760
+of NVMe data and storage that we could
+
+949
+00:35:37,760 --> 00:35:40,160
+put things on. Does that just solve it?
+
+950
+00:35:40,160 --> 00:35:41,119
+You know, we're going to run that
+
+951
+00:35:41,119 --> 00:35:42,640
+experiment here within the next few
+
+952
+00:35:42,640 --> 00:35:45,520
+weeks. I see if that works. But there
+
+953
+00:35:45,520 --> 00:35:47,440
+are smarter things that we have to be
+
+954
+00:35:47,440 --> 00:35:50,079
+doing about that. Um, and another
+
+955
+00:35:50,079 --> 00:35:52,079
+challenge of that is if you've got
+
+956
+00:35:52,079 --> 00:35:54,960
+things that you you learned a year ago
+
+957
+00:35:54,960 --> 00:35:58,480
+in sort of subjective agent time, if
+
+958
+00:35:58,480 --> 00:36:00,240
+you're still churning on that and you're
+
+959
+00:36:00,240 --> 00:36:01,839
+learning from that, you're in sort of an
+
+960
+00:36:01,839 --> 00:36:05,599
+offline RL problem. And offline RL is
+
+961
+00:36:05,599 --> 00:36:07,200
+much harder because you're not testing
+
+962
+00:36:07,200 --> 00:36:09,040
+what you're changing. And you can have
+
+963
+00:36:09,040 --> 00:36:11,280
+this kind of coherent fantasy where,
+
+964
+00:36:11,280 --> 00:36:13,040
+wow, I've bootstrapped this into a
+
+965
+00:36:13,040 --> 00:36:15,359
+spectacular thing. Maybe next month when
+
+966
+00:36:15,359 --> 00:36:17,119
+I actually come back and play this, it's
+
+967
+00:36:17,119 --> 00:36:19,200
+going to be good, but more likely it's
+
+968
+00:36:19,200 --> 00:36:21,200
+going to be terrible. So there's some
+
+969
+00:36:21,200 --> 00:36:23,599
+other challenges with that.
+
+970
+00:36:23,599 --> 00:36:25,520
+And then uh related to that is the
+
+971
+00:36:25,520 --> 00:36:28,800
+transfer learning where all of these RL
+
+972
+00:36:28,800 --> 00:36:31,280
+agents if you just start them up they
+
+973
+00:36:31,280 --> 00:36:33,440
+look like idiots you know like what are
+
+974
+00:36:33,440 --> 00:36:34,800
+you doing you know you can walk over
+
+975
+00:36:34,800 --> 00:36:36,160
+there and look at it playing Miss
+
+976
+00:36:36,160 --> 00:36:38,880
+Pac-Man and even after several hours of
+
+977
+00:36:38,880 --> 00:36:40,560
+training you're like why did you just
+
+978
+00:36:40,560 --> 00:36:42,480
+run into the ghost you know why did you
+
+979
+00:36:42,480 --> 00:36:44,400
+just move back and forth there for no
+
+980
+00:36:44,400 --> 00:36:47,760
+good reason and the model is that these
+
+981
+00:36:47,760 --> 00:36:49,920
+are like an infant opening its eyes for
+
+982
+00:36:49,920 --> 00:36:52,960
+the first time and that's actually then
+
+983
+00:36:52,960 --> 00:36:54,560
+kind of impressive that in a small
+
+984
+00:36:54,560 --> 00:36:56,640
+number of hours it's like the fawn
+
+985
+00:36:56,640 --> 00:36:59,359
+getting up and starting to run with no
+
+986
+00:36:59,359 --> 00:37:03,520
+you know no extra training behind it.
+
+987
+00:37:03,520 --> 00:37:06,480
+But if you have played 10 games for a
+
+988
+00:37:06,480 --> 00:37:08,640
+month each and you get to a new game,
+
+989
+00:37:08,640 --> 00:37:11,520
+you should be able to play it decently.
+
+990
+00:37:11,520 --> 00:37:13,040
+You should be able to like understand
+
+991
+00:37:13,040 --> 00:37:15,040
+how games work and what you need to do
+
+992
+00:37:15,040 --> 00:37:17,599
+to make progress, not randomly bumble
+
+993
+00:37:17,599 --> 00:37:20,240
+around with the joystick. Uh but this
+
+994
+00:37:20,240 --> 00:37:22,560
+has been almost completely failed for
+
+995
+00:37:22,560 --> 00:37:25,119
+everything. Uh just as I was kind of
+
+996
+00:37:25,119 --> 00:37:27,680
+starting with this or I found OpenAI had
+
+997
+00:37:27,680 --> 00:37:29,839
+done this challenge with uh got to learn
+
+998
+00:37:29,839 --> 00:37:32,079
+fast which was a challenge using Sonic
+
+999
+00:37:32,079 --> 00:37:34,000
+the Hedgehog game kind of a somewhat
+
+1000
+00:37:34,000 --> 00:37:36,560
+more modern game than Atari and the idea
+
+1001
+00:37:36,560 --> 00:37:38,560
+was they let you train on all the
+
+1002
+00:37:38,560 --> 00:37:39,920
+existing games and then they were going
+
+1003
+00:37:39,920 --> 00:37:42,560
+to test you on uh a a brand new
+
+1004
+00:37:42,560 --> 00:37:44,800
+never-beforeseen map. It's like great,
+
+1005
+00:37:44,800 --> 00:37:47,440
+this seems like a really excellent test.
+
+1006
+00:37:47,440 --> 00:37:50,000
+And nobody demonstrated any transfer
+
+1007
+00:37:50,000 --> 00:37:53,359
+learning. The winners just ran rainbow
+
+1008
+00:37:53,359 --> 00:37:55,200
+and had reasonable tuning just to learn
+
+1009
+00:37:55,200 --> 00:37:58,480
+in those 1 million steps. And then uh it
+
+1010
+00:37:58,480 --> 00:38:00,400
+seemed exciting where the the gateau
+
+1011
+00:38:00,400 --> 00:38:02,800
+agent, the the transformer-based learn
+
+1012
+00:38:02,800 --> 00:38:04,800
+to play all the Atari games. First of
+
+1013
+00:38:04,800 --> 00:38:06,240
+all, it didn't actually learn to play
+
+1014
+00:38:06,240 --> 00:38:07,599
+them, but it learned to mimic
+
+1015
+00:38:07,599 --> 00:38:10,400
+pre-trained uh outputs of another agent.
+
+1016
+00:38:10,400 --> 00:38:12,480
+But they demonstrated negative transfer
+
+1017
+00:38:12,480 --> 00:38:14,880
+learning where if you took a game a
+
+1018
+00:38:14,880 --> 00:38:17,280
+model trained on a dozen agents and then
+
+1019
+00:38:17,280 --> 00:38:19,200
+you said okay I want to learn a new game
+
+1020
+00:38:19,200 --> 00:38:21,440
+through fine-tuning it was harder to do
+
+1021
+00:38:21,440 --> 00:38:23,040
+that than to train completely from
+
+1022
+00:38:23,040 --> 00:38:25,839
+scratch. So clearly we've got something
+
+1023
+00:38:25,839 --> 00:38:28,560
+that we just do not understand. You know
+
+1024
+00:38:28,560 --> 00:38:30,560
+this is a a problem. And this is a
+
+1025
+00:38:30,560 --> 00:38:32,880
+little bit distinct from the continuous
+
+1026
+00:38:32,880 --> 00:38:35,040
+forgetting because even if you were
+
+1027
+00:38:35,040 --> 00:38:36,480
+forgetting the old models that you
+
+1028
+00:38:36,480 --> 00:38:37,920
+learned you should still learn the new
+
+1029
+00:38:37,920 --> 00:38:39,680
+ones faster. They're kind of tied
+
+1030
+00:38:39,680 --> 00:38:41,359
+together, but they're they're a little
+
+1031
+00:38:41,359 --> 00:38:44,720
+bit separate problems. So, I'm hoping to
+
+1032
+00:38:44,720 --> 00:38:46,400
+get some traction behind getting the
+
+1033
+00:38:46,400 --> 00:38:48,400
+research community to agree on a new
+
+1034
+00:38:48,400 --> 00:38:51,680
+benchmark based on Atari games that
+
+1035
+00:38:51,680 --> 00:38:55,200
+sequences through them sequentially and
+
+1036
+00:38:55,200 --> 00:38:57,599
+then tests on like the last cycle of
+
+1037
+00:38:57,599 --> 00:39:00,240
+them. And a problem with a lot of
+
+1038
+00:39:00,240 --> 00:39:02,880
+benchmarking in in ML, it's it's driven
+
+1039
+00:39:02,880 --> 00:39:04,800
+almost all of the advances really
+
+1040
+00:39:04,800 --> 00:39:08,000
+chasing number go up. But in most cases,
+
+1041
+00:39:08,000 --> 00:39:10,079
+these have been kind of ad hoc specified
+
+1042
+00:39:10,079 --> 00:39:11,920
+benchmarks like all the reports for
+
+1043
+00:39:11,920 --> 00:39:13,760
+Atari numbers. It's like well somebody
+
+1044
+00:39:13,760 --> 00:39:15,680
+makes their own training framework and
+
+1045
+00:39:15,680 --> 00:39:17,359
+they work on Atari for a while. They
+
+1046
+00:39:17,359 --> 00:39:19,359
+post numbers and there's all of these
+
+1047
+00:39:19,359 --> 00:39:21,920
+important little details that I that are
+
+1048
+00:39:21,920 --> 00:39:23,599
+often elided even from the research
+
+1049
+00:39:23,599 --> 00:39:26,079
+papers or are not reproducible. I think
+
+1050
+00:39:26,079 --> 00:39:28,560
+there's a value to making a harness that
+
+1051
+00:39:28,560 --> 00:39:30,720
+calls your agent through this extremely
+
+1052
+00:39:30,720 --> 00:39:33,119
+simple interface that is just like okay
+
+1053
+00:39:33,119 --> 00:39:34,800
+agent you have been told here is your
+
+1054
+00:39:34,800 --> 00:39:36,960
+observation here is your reward give me
+
+1055
+00:39:36,960 --> 00:39:39,200
+your action and the environment goes on
+
+1056
+00:39:39,200 --> 00:39:41,359
+with no control that you've got over it
+
+1057
+00:39:41,359 --> 00:39:43,920
+I think that is the right way to kind of
+
+1058
+00:39:43,920 --> 00:39:46,480
+address these problems going forward and
+
+1059
+00:39:46,480 --> 00:39:48,400
+then all the details about it should
+
+1060
+00:39:48,400 --> 00:39:50,000
+have sticky action so it's not a
+
+1061
+00:39:50,000 --> 00:39:51,599
+deterministic thing it should use the
+
+1062
+00:39:51,599 --> 00:39:53,359
+full action set so you can go between
+
+1063
+00:39:53,359 --> 00:39:54,640
+all the different different
+
+1064
+00:39:54,640 --> 00:39:56,400
+possibilities ities and we're going to
+
+1065
+00:39:56,400 --> 00:39:58,240
+do a bunch of these experiments uh kind
+
+1066
+00:39:58,240 --> 00:40:00,720
+of in the you know the coming months but
+
+1067
+00:40:00,720 --> 00:40:02,800
+I'm hoping that we can actually get some
+
+1068
+00:40:02,800 --> 00:40:04,400
+community buy in and draft some more
+
+1069
+00:40:04,400 --> 00:40:06,480
+people to be kind of benchecking us
+
+1070
+00:40:06,480 --> 00:40:08,640
+against other things.
+
+1071
+00:40:08,640 --> 00:40:10,800
+Sparse rewards is one of the other major
+
+1072
+00:40:10,800 --> 00:40:12,960
+things where in real life almost never
+
+1073
+00:40:12,960 --> 00:40:15,040
+do we have the density of rewards of a
+
+1074
+00:40:15,040 --> 00:40:16,960
+video game where it's saying score go up
+
+1075
+00:40:16,960 --> 00:40:19,520
+score go up sometimes multiple times a
+
+1076
+00:40:19,520 --> 00:40:22,400
+second and classically the Atari games
+
+1077
+00:40:22,400 --> 00:40:23,760
+that everybody had the most problems
+
+1078
+00:40:23,760 --> 00:40:24,960
+with they called them the hard
+
+1079
+00:40:24,960 --> 00:40:26,880
+exploration games like Pitfall and
+
+1080
+00:40:26,880 --> 00:40:29,119
+Monzuma's Revenge and those were games
+
+1081
+00:40:29,119 --> 00:40:31,040
+where you might play for minutes without
+
+1082
+00:40:31,040 --> 00:40:33,040
+getting any reward signal and if all
+
+1083
+00:40:33,040 --> 00:40:34,560
+your agent's doing is bumbling around
+
+1084
+00:40:34,560 --> 00:40:36,320
+until it gets it that's how you got some
+
+1085
+00:40:36,320 --> 00:40:38,560
+of those runs that required 20 billion
+
+1086
+00:40:38,560 --> 00:40:40,880
+frames to start delivering really good
+
+1087
+00:40:40,880 --> 00:40:43,119
+scores. So, there's something important
+
+1088
+00:40:43,119 --> 00:40:45,680
+that needs to be done there. And it's
+
+1089
+00:40:45,680 --> 00:40:47,920
+noteworthy that even on a video game,
+
+1090
+00:40:47,920 --> 00:40:49,680
+humans usually aren't looking at the
+
+1091
+00:40:49,680 --> 00:40:51,760
+score nearly as much as an RL agent
+
+1092
+00:40:51,760 --> 00:40:54,640
+does. If you actually play games when
+
+1093
+00:40:54,640 --> 00:40:56,240
+you die, you look at your score. You
+
+1094
+00:40:56,240 --> 00:40:57,599
+know, when it's game over, you look at
+
+1095
+00:40:57,599 --> 00:40:59,440
+your score to see how you did. Maybe if
+
+1096
+00:40:59,440 --> 00:41:01,760
+something unusual happened, but usually
+
+1097
+00:41:01,760 --> 00:41:03,520
+you're concentrating on the action. The
+
+1098
+00:41:03,520 --> 00:41:05,200
+score is something that's going up there
+
+1099
+00:41:05,200 --> 00:41:07,760
+kind of off in the corner. And
+
+1100
+00:41:07,760 --> 00:41:10,000
+historically, it's interesting where uh
+
+1101
+00:41:10,000 --> 00:41:12,560
+my old video game Doom was the first
+
+1102
+00:41:12,560 --> 00:41:14,640
+major game that actually action game
+
+1103
+00:41:14,640 --> 00:41:16,560
+that didn't have a score. Up through
+
+1104
+00:41:16,560 --> 00:41:18,240
+there, all of our previous games, the
+
+1105
+00:41:18,240 --> 00:41:20,560
+Commander Kees and Wolfenstein, we were
+
+1106
+00:41:20,560 --> 00:41:22,560
+arcade people. So, we had lives and
+
+1107
+00:41:22,560 --> 00:41:24,240
+scores. You know, you ran out of lives.
+
+1108
+00:41:24,240 --> 00:41:25,520
+It's like you had to put another quarter
+
+1109
+00:41:25,520 --> 00:41:27,040
+in. And it was kind of funny that it
+
+1110
+00:41:27,040 --> 00:41:29,200
+took that long to realize that these
+
+1111
+00:41:29,200 --> 00:41:31,440
+games at home I you know you own the
+
+1112
+00:41:31,440 --> 00:41:33,119
+game and maybe that's not the best way
+
+1113
+00:41:33,119 --> 00:41:35,280
+to direct play but modern games
+
+1114
+00:41:35,280 --> 00:41:37,119
+generally don't have scores like that.
+
+1115
+00:41:37,119 --> 00:41:39,200
+So we need to get more towards these
+
+1116
+00:41:39,200 --> 00:41:41,520
+intrinsic rewards and curiosity and
+
+1117
+00:41:41,520 --> 00:41:43,599
+letting the game or letting the agent
+
+1118
+00:41:43,599 --> 00:41:45,440
+figure out exactly what it's trying to
+
+1119
+00:41:45,440 --> 00:41:47,440
+pursue.
+
+1120
+00:41:47,440 --> 00:41:50,000
+So uh exploration is another one where
+
+1121
+00:41:50,000 --> 00:41:52,880
+the classic DQN approach is epsilon
+
+1122
+00:41:52,880 --> 00:41:55,440
+greedy like every hundred actions pick a
+
+1123
+00:41:55,440 --> 00:41:57,440
+random action. You know this is clearly
+
+1124
+00:41:57,440 --> 00:42:00,480
+not the way any human works. Now policy
+
+1125
+00:42:00,480 --> 00:42:03,200
+based action uh policy based models work
+
+1126
+00:42:03,200 --> 00:42:04,880
+a little bit better where you can avoid
+
+1127
+00:42:04,880 --> 00:42:06,560
+doing some of the tragic things like
+
+1128
+00:42:06,560 --> 00:42:08,480
+falling off the side on cubert where
+
+1129
+00:42:08,480 --> 00:42:10,160
+sometimes actions are super super
+
+1130
+00:42:10,160 --> 00:42:11,920
+important. every time you're sitting on
+
+1131
+00:42:11,920 --> 00:42:13,839
+the edge of a cubert level, you hit the
+
+1132
+00:42:13,839 --> 00:42:16,400
+wrong action, you die. As opposed to
+
+1133
+00:42:16,400 --> 00:42:18,480
+Pong, where you're moving up and down in
+
+1134
+00:42:18,480 --> 00:42:20,079
+a kind of continuous way and it doesn't
+
+1135
+00:42:20,079 --> 00:42:23,359
+matter that much. But, uh, modern game
+
+1136
+00:42:23,359 --> 00:42:25,040
+controllers, like picture of an Xbox
+
+1137
+00:42:25,040 --> 00:42:27,599
+controller there, Atari gets by okay
+
+1138
+00:42:27,599 --> 00:42:30,880
+with a discrete action space of 18. It's
+
+1139
+00:42:30,880 --> 00:42:32,960
+got nine directions for the joystick,
+
+1140
+00:42:32,960 --> 00:42:35,359
+one button. Every button you add doubles
+
+1141
+00:42:35,359 --> 00:42:37,440
+the number of actions there. Every new
+
+1142
+00:42:37,440 --> 00:42:40,240
+joystick you add multiplies it by nine.
+
+1143
+00:42:40,240 --> 00:42:42,240
+So even disregarding the fact that some
+
+1144
+00:42:42,240 --> 00:42:44,480
+of these are analog inputs. A modern
+
+1145
+00:42:44,480 --> 00:42:46,400
+Xbox controller has over a million
+
+1146
+00:42:46,400 --> 00:42:48,960
+actions possible. Clearly that's not
+
+1147
+00:42:48,960 --> 00:42:50,800
+going to be a discrete action space and
+
+1148
+00:42:50,800 --> 00:42:52,400
+you're not going to be modeling it that
+
+1149
+00:42:52,400 --> 00:42:54,960
+way. So we've done experiments with
+
+1150
+00:42:54,960 --> 00:42:57,440
+factorizing the actions into like each
+
+1151
+00:42:57,440 --> 00:42:59,760
+axis which kind of addresses the issue
+
+1152
+00:42:59,760 --> 00:43:01,680
+with uh the robo troller of different
+
+1153
+00:43:01,680 --> 00:43:03,680
+different latencies for that but it's an
+
+1154
+00:43:03,680 --> 00:43:05,760
+interesting thing. But then time scales
+
+1155
+00:43:05,760 --> 00:43:08,560
+are another interesting thing where
+
+1156
+00:43:08,560 --> 00:43:10,560
+traditionally Atari games work in this
+
+1157
+00:43:10,560 --> 00:43:13,359
+frame skip four regime where you make
+
+1158
+00:43:13,359 --> 00:43:15,520
+one action you repeat it four times and
+
+1159
+00:43:15,520 --> 00:43:17,440
+this causes the characteristic buzzing
+
+1160
+00:43:17,440 --> 00:43:19,520
+of the reinforcement act learning agents
+
+1161
+00:43:19,520 --> 00:43:20,640
+where they're just kind of moving back
+
+1162
+00:43:20,640 --> 00:43:23,200
+and forth. Humans obviously have more
+
+1163
+00:43:23,200 --> 00:43:24,800
+directed goals like I want to get to
+
+1164
+00:43:24,800 --> 00:43:26,480
+that edge of the level. I want to go
+
+1165
+00:43:26,480 --> 00:43:30,000
+grab that item. And uh this seems to be
+
+1166
+00:43:30,000 --> 00:43:33,440
+where options in RL research apply, but
+
+1167
+00:43:33,440 --> 00:43:35,520
+I've yet to see uh a useful application
+
+1168
+00:43:35,520 --> 00:43:37,359
+of that to Atari games. You know, we're
+
+1169
+00:43:37,359 --> 00:43:39,839
+going to we're going to try.
+
+1170
+00:43:39,839 --> 00:43:41,680
+Uh one thing that Atari is unfortunately
+
+1171
+00:43:41,680 --> 00:43:43,920
+not good at is we need to have
+
+1172
+00:43:43,920 --> 00:43:46,000
+recurrence in our models. You know, the
+
+1173
+00:43:46,000 --> 00:43:48,000
+brain is a recurrent neural network. We
+
+1174
+00:43:48,000 --> 00:43:50,640
+digest prior information into a a more
+
+1175
+00:43:50,640 --> 00:43:52,480
+limited state that we kind of maintain
+
+1176
+00:43:52,480 --> 00:43:55,119
+and do continual updates on. Uh, but for
+
+1177
+00:43:55,119 --> 00:43:57,040
+Atari, since they're mostly play fields,
+
+1178
+00:43:57,040 --> 00:43:58,720
+the standard practice of taking a
+
+1179
+00:43:58,720 --> 00:44:00,800
+handful of frames and just providing
+
+1180
+00:44:00,800 --> 00:44:03,119
+that history works well enough. We're
+
+1181
+00:44:03,119 --> 00:44:05,920
+still not seeing any real benefit from
+
+1182
+00:44:05,920 --> 00:44:07,520
+introducing recurrence. We're probably
+
+1183
+00:44:07,520 --> 00:44:08,800
+going to have to find some some
+
+1184
+00:44:08,800 --> 00:44:11,440
+different tasks for that.
+
+1185
+00:44:11,440 --> 00:44:14,000
+Uh, I'm almost I'm pretty much out of
+
+1186
+00:44:14,000 --> 00:44:15,440
+time here. I've got all these things
+
+1187
+00:44:15,440 --> 00:44:17,200
+that are actually nitty-gritty technical
+
+1188
+00:44:17,200 --> 00:44:19,520
+details that uh I will probably wind up
+
+1189
+00:44:19,520 --> 00:44:21,440
+posting these and maybe talking over it
+
+1190
+00:44:21,440 --> 00:44:24,240
+uh sometime later, but uh we can
+
+1191
+00:44:24,240 --> 00:44:26,319
+actually go to questions and let that
+
+1192
+00:44:26,319 --> 00:44:28,480
+direct now as the timer ticks down to
+
+1193
+00:44:28,480 --> 00:44:31,110
+zero. So,
+
+1194
+00:44:31,110 --> 00:44:42,360
+[Applause]
+
+1195
+00:44:44,640 --> 00:44:49,480
+So, do we have a microphone out?
+
+1196
+00:44:55,040 --> 00:44:58,319
+Hi, John. Thanks for the talk.
+Um, I'm
+
+1197
+00:44:58,319 --> 00:45:00,880
+wondering about the benchmark that you
+
+1198
+00:45:00,880 --> 00:45:02,960
+proposed because one thing that I have
+
+1199
+00:45:02,960 --> 00:45:06,079
+been very critic about the Atari 100K is
+
+1200
+00:45:06,079 --> 00:45:07,760
+the fact that people start to optimize
+
+1201
+00:45:07,760 --> 00:45:09,920
+for the length of the training process,
+
+1202
+00:45:09,920 --> 00:45:12,800
+right? like I can crank up my step size
+
+1203
+00:45:12,800 --> 00:45:14,800
+and if I crank up the step size I know
+
+1204
+00:45:14,800 --> 00:45:18,079
+that I will hit a good thing by 100k but
+
+1205
+00:45:18,079 --> 00:45:19,920
+it doesn't mean that if I train for 200k
+
+1206
+00:45:19,920 --> 00:45:22,640
+this is going to work and I really like
+
+1207
+00:45:22,640 --> 00:45:25,280
+the vision that you laid out here but it
+
+1208
+00:45:25,280 --> 00:45:26,800
+seems that this benchmark when you start
+
+1209
+00:45:26,800 --> 00:45:28,640
+thinking about doing the sweeps and then
+
+1210
+00:45:28,640 --> 00:45:30,319
+you have this very short time period
+
+1211
+00:45:30,319 --> 00:45:33,280
+focusing on learning fast aren't you
+
+1212
+00:45:33,280 --> 00:45:35,680
+opening up yourself to this type of
+
+1213
+00:45:35,680 --> 00:45:37,359
+overoptimization that you've been so
+
+1214
+00:45:37,359 --> 00:45:39,359
+careful to lay out the places where
+
+1215
+00:45:39,359 --> 00:45:41,280
+people to cheat. And this has been
+
+1216
+00:45:41,280 --> 00:45:43,200
+always my complaint about the Atar 100K.
+
+1217
+00:45:43,200 --> 00:45:45,119
+It feels that a little bit too easy to
+
+1218
+00:45:45,119 --> 00:45:47,440
+cheat. And it also ties a little bit to
+
+1219
+00:45:47,440 --> 00:45:49,359
+exploration, right? Like because then in
+
+1220
+00:45:49,359 --> 00:45:51,440
+the short time frame, it ends up being
+
+1221
+00:45:51,440 --> 00:45:53,520
+much more a matter of luck on whether
+
+1222
+00:45:53,520 --> 00:45:55,760
+you hit the the the bullseye within that
+
+1223
+00:45:55,760 --> 00:45:57,119
+time frame or not. So you're also
+
+1224
+00:45:57,119 --> 00:45:58,720
+opening up yourself to the variance of
+
+1225
+00:45:58,720 --> 00:46:00,160
+this performance. Yeah.
+So I would love
+
+1226
+00:46:00,160 --> 00:46:01,599
+to hear your thoughts about this type of
+
+1227
+00:46:01,599 --> 00:46:03,119
+stuff.
+
+1228
+00:46:03,119 --> 00:46:06,240
+Yeah. So those are very real issues and
+
+1229
+00:46:06,240 --> 00:46:09,359
+I and these are these are things that I
+
+1230
+00:46:09,359 --> 00:46:10,720
+want to have discussion with everybody
+
+1231
+00:46:10,720 --> 00:46:13,200
+about because normally the variance is
+
+1232
+00:46:13,200 --> 00:46:14,880
+huge on there and we would like to say
+
+1233
+00:46:14,880 --> 00:46:16,800
+like train for longer times but it still
+
+1234
+00:46:16,800 --> 00:46:18,079
+needs to be something that the
+
+1235
+00:46:18,079 --> 00:46:19,920
+experiment velocity needs to be fast
+
+1236
+00:46:19,920 --> 00:46:21,839
+enough where you need to actually be
+
+1237
+00:46:21,839 --> 00:46:23,359
+able to do experiments. You can't have
+
+1238
+00:46:23,359 --> 00:46:24,960
+something where it takes a month to tell
+
+1239
+00:46:24,960 --> 00:46:28,240
+whether your your idea is good. So, this
+
+1240
+00:46:28,240 --> 00:46:30,480
+idea of maybe eight games, three cycles.
+
+1241
+00:46:30,480 --> 00:46:32,400
+It's roughly the compute of running one
+
+1242
+00:46:32,400 --> 00:46:35,440
+Atari 100K. I'm open to people saying,
+
+1243
+00:46:35,440 --> 00:46:37,359
+"No, we can handle more than that." But
+
+1244
+00:46:37,359 --> 00:46:38,960
+I suspect a bunch of people working on
+
+1245
+00:46:38,960 --> 00:46:40,319
+things are like, "That's already a
+
+1246
+00:46:40,319 --> 00:46:41,599
+little bit of a stretch to tie up
+
+1247
+00:46:41,599 --> 00:46:43,520
+resources because, as you know, you need
+
+1248
+00:46:43,520 --> 00:46:45,359
+to do like 20 different seeds just to
+
+1249
+00:46:45,359 --> 00:46:47,040
+have some statistical certainty about
+
+1250
+00:46:47,040 --> 00:46:49,280
+it. Your single run can have wild
+
+1251
+00:46:49,280 --> 00:46:51,680
+variance in the different numbers." And
+
+1252
+00:46:51,680 --> 00:46:54,240
+as far as the actual things like I, you
+
+1253
+00:46:54,240 --> 00:46:56,079
+know, like I don't love BBF's model
+
+1254
+00:46:56,079 --> 00:46:58,240
+resets every 20k uh because your
+
+1255
+00:46:58,240 --> 00:46:59,920
+performance plummets at that point
+
+1256
+00:46:59,920 --> 00:47:02,160
+there. One thing that I want to have is
+
+1257
+00:47:02,160 --> 00:47:05,440
+no explicit evaluation phase. I like I
+
+1258
+00:47:05,440 --> 00:47:07,200
+do think in the in the big benchmarking
+
+1259
+00:47:07,200 --> 00:47:09,119
+I think Mui did it right where there was
+
+1260
+00:47:09,119 --> 00:47:10,720
+there were full action set sticky
+
+1261
+00:47:10,720 --> 00:47:12,640
+actions and it was not a dedicated
+
+1262
+00:47:12,640 --> 00:47:14,960
+evaluation. It was like the last 200
+
+1263
+00:47:14,960 --> 00:47:17,839
+episodes in the training. So thinking
+
+1264
+00:47:17,839 --> 00:47:19,440
+something like that where it's the last
+
+1265
+00:47:19,440 --> 00:47:20,800
+set of episodes. So if you're doing
+
+1266
+00:47:20,800 --> 00:47:22,240
+model resets, you're going to get some
+
+1267
+00:47:22,240 --> 00:47:24,240
+zero scores kind of thrown into your
+
+1268
+00:47:24,240 --> 00:47:26,800
+average to at least partially penalize
+
+1269
+00:47:26,800 --> 00:47:29,599
+that. Um, and as far as the exact
+
+1270
+00:47:29,599 --> 00:47:31,760
+switching,
+
+1271
+00:47:31,760 --> 00:47:33,280
+no, there's like a question of do you
+
+1272
+00:47:33,280 --> 00:47:35,119
+switch exactly at episode boundaries or
+
+1273
+00:47:35,119 --> 00:47:36,640
+do you truncate? Because an interesting
+
+1274
+00:47:36,640 --> 00:47:38,400
+an interesting thing happens. If you
+
+1275
+00:47:38,400 --> 00:47:40,720
+just truncate randomly and you don't
+
+1276
+00:47:40,720 --> 00:47:43,040
+specifically handle that, the agent will
+
+1277
+00:47:43,040 --> 00:47:44,880
+it will seem to the agent like a bolt of
+
+1278
+00:47:44,880 --> 00:47:46,480
+thunder from the blue just destroyed
+
+1279
+00:47:46,480 --> 00:47:48,400
+them. And you we saw some significant
+
+1280
+00:47:48,400 --> 00:47:50,319
+negative training uh when we were doing
+
+1281
+00:47:50,319 --> 00:47:52,400
+that, but you can pass in an explicit
+
+1282
+00:47:52,400 --> 00:47:56,319
+termination signal. So I don't know the
+
+1283
+00:47:56,319 --> 00:47:58,560
+question of I would think letting it
+
+1284
+00:47:58,560 --> 00:48:00,240
+train complete episodes so they're not
+
+1285
+00:48:00,240 --> 00:48:03,040
+aligned with say ch changing every 100k
+
+1286
+00:48:03,040 --> 00:48:06,240
+steps is probably better. But I am open
+
+1287
+00:48:06,240 --> 00:48:08,079
+to this. But I do think even a bad
+
+1288
+00:48:08,079 --> 00:48:09,920
+benchmark is better than no benchmark.
+
+1289
+00:48:09,920 --> 00:48:11,760
+You know, you got to measure something.
+
+1290
+00:48:11,760 --> 00:48:14,720
+If it's just random conclusions and and
+
+1291
+00:48:14,720 --> 00:48:16,480
+abstracts on things, if it's not
+
+1292
+00:48:16,480 --> 00:48:18,480
+measured against something else, I think
+
+1293
+00:48:18,480 --> 00:48:22,000
+a lot it's too easy to have miragages of
+
+1294
+00:48:22,000 --> 00:48:24,319
+uh of value. So, I'd rather have people
+
+1295
+00:48:24,319 --> 00:48:26,000
+gaming the benchmark than not running
+
+1296
+00:48:26,000 --> 00:48:28,000
+the benchmark at all. So, buyin is more
+
+1297
+00:48:28,000 --> 00:48:29,680
+important to me than making it sort of
+
+1298
+00:48:29,680 --> 00:48:31,440
+cheat proof. And then you just use
+
+1299
+00:48:31,440 --> 00:48:33,040
+community appribation. It's like, well,
+
+1300
+00:48:33,040 --> 00:48:34,400
+that's totally a cheat. Nobody should
+
+1301
+00:48:34,400 --> 00:48:38,040
+pay attention to it.
+
+1302
+00:48:40,319 --> 00:48:41,680
+Uh yeah, thank you for pulling the
+
+1303
+00:48:41,680 --> 00:48:43,680
+curtains back a little bit. You you
+
+1304
+00:48:43,680 --> 00:48:45,680
+talked about uh the difference between
+
+1305
+00:48:45,680 --> 00:48:47,839
+like explicit scores versus intrinsic
+
+1306
+00:48:47,839 --> 00:48:49,920
+reward. You have a lot of experience
+
+1307
+00:48:49,920 --> 00:48:51,680
+building interactive systems that engage
+
+1308
+00:48:51,680 --> 00:48:53,440
+humans intrinsic rewards, things that we
+
+1309
+00:48:53,440 --> 00:48:55,200
+would play without even looking at the
+
+1310
+00:48:55,200 --> 00:48:57,599
+score. I'm curious if you have thoughts
+
+1311
+00:48:57,599 --> 00:49:01,440
+on like differences between designing
+
+1312
+00:49:01,440 --> 00:49:03,359
+machine intrinsic rewards versus what
+
+1313
+00:49:03,359 --> 00:49:05,280
+engages humans. Are there things that we
+
+1314
+00:49:05,280 --> 00:49:06,559
+shouldn't transport from human
+
+1315
+00:49:06,559 --> 00:49:08,319
+curiosity?
+
+1316
+00:49:08,319 --> 00:49:10,480
+So that's a very interesting question
+
+1317
+00:49:10,480 --> 00:49:13,040
+because I mean humanity is our existence
+
+1318
+00:49:13,040 --> 00:49:14,559
+proof of the intelligence that we're
+
+1319
+00:49:14,559 --> 00:49:16,400
+trying to mimic. So the question of how
+
+1320
+00:49:16,400 --> 00:49:18,800
+many of humanity's quirks do we emulate
+
+1321
+00:49:18,800 --> 00:49:22,000
+to try to show that and I think there's
+
+1322
+00:49:22,000 --> 00:49:23,920
+some obvious ones that you do mimic like
+
+1323
+00:49:23,920 --> 00:49:26,640
+this idea of you you reward agency on
+
+1324
+00:49:26,640 --> 00:49:28,000
+some level. I mean knowing that you're
+
+1325
+00:49:28,000 --> 00:49:29,440
+controlling something and you're making
+
+1326
+00:49:29,440 --> 00:49:31,280
+something happen. And there's something
+
+1327
+00:49:31,280 --> 00:49:33,200
+about visual field effects like the
+
+1328
+00:49:33,200 --> 00:49:34,559
+most, you know, the more things that
+
+1329
+00:49:34,559 --> 00:49:36,559
+happen, the little pixel twiddling is
+
+1330
+00:49:36,559 --> 00:49:38,160
+less rewarding than the gigantic
+
+1331
+00:49:38,160 --> 00:49:40,480
+explosion over the whole screen. But
+
+1332
+00:49:40,480 --> 00:49:42,079
+when you get down to some of the
+
+1333
+00:49:42,079 --> 00:49:44,640
+specifics, it's less clear. Like there
+
+1334
+00:49:44,640 --> 00:49:46,400
+are sort of, you know, people reward
+
+1335
+00:49:46,400 --> 00:49:48,160
+hack the human being, the human mind,
+
+1336
+00:49:48,160 --> 00:49:50,079
+and things like online gambling and the
+
+1337
+00:49:50,079 --> 00:49:51,599
+different things where you can sort of
+
+1338
+00:49:51,599 --> 00:49:54,079
+work out your reinforcement schedules to
+
+1339
+00:49:54,079 --> 00:49:56,480
+maximize that. You know, that's probably
+
+1340
+00:49:56,480 --> 00:50:00,800
+not ideal. I think it's probably best to
+
+1341
+00:50:00,800 --> 00:50:03,119
+let the final score be the main driver
+
+1342
+00:50:03,119 --> 00:50:05,359
+where say it's a good intrinsic reward
+
+1343
+00:50:05,359 --> 00:50:07,839
+if it improves the final score. And if
+
+1344
+00:50:07,839 --> 00:50:10,480
+we're in this, you know, if we make it
+
+1345
+00:50:10,480 --> 00:50:12,400
+all sparse rewards, if you don't give
+
+1346
+00:50:12,400 --> 00:50:14,480
+any any rewards there, it might learn
+
+1347
+00:50:14,480 --> 00:50:16,160
+how to read the score and decide score
+
+1348
+00:50:16,160 --> 00:50:17,839
+going up is a good thing. And I'd be
+
+1349
+00:50:17,839 --> 00:50:19,599
+perfectly happy with that if the model
+
+1350
+00:50:19,599 --> 00:50:21,359
+found that out or if it hadn't found
+
+1351
+00:50:21,359 --> 00:50:24,880
+some other way. But score in the end is
+
+1352
+00:50:24,880 --> 00:50:26,720
+probably the right metric for us to be
+
+1353
+00:50:26,720 --> 00:50:28,960
+looking at. And if it doesn't improve
+
+1354
+00:50:28,960 --> 00:50:30,480
+score, maybe it's interesting
+
+1355
+00:50:30,480 --> 00:50:32,720
+theoretically, but it's probably not uh
+
+1356
+00:50:32,720 --> 00:50:37,079
+an actual good reward for it.

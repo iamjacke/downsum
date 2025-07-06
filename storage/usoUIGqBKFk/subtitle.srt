@@ -1,0 +1,671 @@
+1
+00:00:00,300 --> 00:00:02,409
+[Music]
+
+2
+00:00:04,880 --> 00:00:07,040
+Hi, I'm David Gerard and this is Pivot
+
+3
+00:00:07,040 --> 00:00:09,840
+toAI coming to you daily. Today, the
+
+4
+00:00:09,840 --> 00:00:12,880
+fabulous market opportunities in people
+
+5
+00:00:12,880 --> 00:00:15,360
+just not paying for their chat bots.
+
+6
+00:00:15,360 --> 00:00:17,440
+Menlo Ventures is a venture capital
+
+7
+00:00:17,440 --> 00:00:19,439
+firm. They've released what purports to
+
+8
+00:00:19,439 --> 00:00:23,359
+be a survey 2025 the state of consumer
+
+9
+00:00:23,359 --> 00:00:27,760
+AI. When they say AI, they mean large
+
+10
+00:00:27,760 --> 00:00:30,240
+language models, chatbots. The subtitle
+
+11
+00:00:30,240 --> 00:00:33,280
+is AI's consumer tipping point has
+
+12
+00:00:33,280 --> 00:00:37,280
+arrived. So that's a hopeful statement.
+
+13
+00:00:37,280 --> 00:00:38,960
+It's not one these numbers actually
+
+14
+00:00:38,960 --> 00:00:41,760
+show. The writeup is a pile of naked
+
+15
+00:00:41,760 --> 00:00:44,480
+promotional hype. But here's the
+
+16
+00:00:44,480 --> 00:00:46,320
+takeaways.
+
+17
+00:00:46,320 --> 00:00:49,440
+There are actually a ton of ordinary US
+
+18
+00:00:49,440 --> 00:00:51,520
+consumers who have used the chatbot at
+
+19
+00:00:51,520 --> 00:00:54,800
+least once in the past 6 months. 20% of
+
+20
+00:00:54,800 --> 00:00:57,760
+them use it daily. This is because the
+
+21
+00:00:57,760 --> 00:01:00,399
+chatbots are free and convenient.
+
+22
+00:01:00,399 --> 00:01:02,480
+Consumers use chat bots for casual
+
+23
+00:01:02,480 --> 00:01:06,240
+things. They're toys. Only 3% of chatbot
+
+24
+00:01:06,240 --> 00:01:10,799
+users pay anything. Though that number
+
+25
+00:01:10,799 --> 00:01:13,280
+is a bit weird, as we'll get to. They
+
+26
+00:01:13,280 --> 00:01:16,159
+didn't actually ask if people paid for
+
+27
+00:01:16,159 --> 00:01:19,520
+their chat bots. Then they talk about
+
+28
+00:01:19,520 --> 00:01:22,640
+the paying percentage a whole lot.
+
+29
+00:01:22,640 --> 00:01:25,759
+Menllo engaged Morning Consult to survey
+
+30
+00:01:25,759 --> 00:01:29,520
+5,031 Americans. Morning Consult is a
+
+31
+00:01:29,520 --> 00:01:31,119
+real market research firm. It's been
+
+32
+00:01:31,119 --> 00:01:33,439
+around a while, though the front page of
+
+33
+00:01:33,439 --> 00:01:36,240
+their website is now a chatbot prompt.
+
+34
+00:01:36,240 --> 00:01:38,159
+Morning Consult corrected the results
+
+35
+00:01:38,159 --> 00:01:40,400
+for demographics, but that's normal and
+
+36
+00:01:40,400 --> 00:01:43,280
+probably fine. Now, let's take the
+
+37
+00:01:43,280 --> 00:01:45,680
+numbers seriously, probably more
+
+38
+00:01:45,680 --> 00:01:48,159
+seriously than Menllo did. Let's assume
+
+39
+00:01:48,159 --> 00:01:50,880
+the sample is a good fair sample and
+
+40
+00:01:50,880 --> 00:01:53,360
+that this actually reflects how the
+
+41
+00:01:53,360 --> 00:01:56,720
+American populace uses chatbots.
+
+42
+00:01:56,720 --> 00:02:00,479
+So, quote, "More than half of American
+
+43
+00:02:00,479 --> 00:02:04,479
+adults, 61% have used AI in the past 6
+
+44
+00:02:04,479 --> 00:02:07,439
+months, and nearly one in five rely on
+
+45
+00:02:07,439 --> 00:02:10,319
+it every day.
+
+46
+00:02:10,319 --> 00:02:12,959
+That's pretty significant. But Menllo
+
+47
+00:02:12,959 --> 00:02:15,040
+says that only 3% of those are willing
+
+48
+00:02:15,040 --> 00:02:18,080
+to pay for it. That would be 15% of the
+
+49
+00:02:18,080 --> 00:02:21,520
+daily users. Why do ordinary users use
+
+50
+00:02:21,520 --> 00:02:23,840
+chat bots? They're convenient. They're
+
+51
+00:02:23,840 --> 00:02:26,480
+just there. Google has chosen to just
+
+52
+00:02:26,480 --> 00:02:29,040
+not work as a search engine anymore.
+
+53
+00:02:29,040 --> 00:02:31,760
+Gemini is free and it's there. Google is
+
+54
+00:02:31,760 --> 00:02:34,000
+shoving in your face. There's a few
+
+55
+00:02:34,000 --> 00:02:36,400
+little details. The people they asked
+
+56
+00:02:36,400 --> 00:02:38,480
+can't tell the large language model chat
+
+57
+00:02:38,480 --> 00:02:41,280
+bots like Chat GPT or Gemini from the
+
+58
+00:02:41,280 --> 00:02:43,920
+old keyword bot assistants like Alexa
+
+59
+00:02:43,920 --> 00:02:47,440
+and Siri. The people call all of these
+
+60
+00:02:47,440 --> 00:02:50,879
+AI. But dig this logical leap from
+
+61
+00:02:50,879 --> 00:02:54,319
+Menllo. Quote, "This is no longer
+
+62
+00:02:54,319 --> 00:02:55,840
+experimentation.
+
+63
+00:02:55,840 --> 00:02:59,120
+It's habit formation at an unprecedented
+
+64
+00:02:59,120 --> 00:03:01,920
+scale." Unquote.
+
+65
+00:03:01,920 --> 00:03:05,040
+Maybe. Or maybe it's a toy and they use
+
+66
+00:03:05,040 --> 00:03:08,000
+it cuz it's free. Then Menllo takes
+
+67
+00:03:08,000 --> 00:03:12,080
+these US numbers and multiplies them by
+
+68
+00:03:12,080 --> 00:03:15,920
+the whole population of the earth as if
+
+69
+00:03:15,920 --> 00:03:19,200
+everyone else on Earth is a variety of
+
+70
+00:03:19,200 --> 00:03:20,879
+American
+
+71
+00:03:20,879 --> 00:03:24,239
+quote scaled globally that translates to
+
+72
+00:03:24,239 --> 00:03:28,239
+1.7 to 1.8 billion people who've used AI
+
+73
+00:03:28,239 --> 00:03:32,400
+tools with 500 to 600 million engaging
+
+74
+00:03:32,400 --> 00:03:34,879
+daily.
+
+75
+00:03:34,879 --> 00:03:37,280
+So that's just unjustified. You can't
+
+76
+00:03:37,280 --> 00:03:40,319
+actually do that with this number. But
+
+77
+00:03:40,319 --> 00:03:43,040
+that big number, not the US totals they
+
+78
+00:03:43,040 --> 00:03:46,000
+actually measured, is a number Menllo
+
+79
+00:03:46,000 --> 00:03:50,000
+proceeds to speculate on wildly.
+
+80
+00:03:50,000 --> 00:03:53,120
+Quote, 1.8 billion users at an average
+
+81
+00:03:53,120 --> 00:03:55,599
+monthly subscription cost of $20 per
+
+82
+00:03:55,599 --> 00:03:59,280
+month equals $432 billion a year.
+
+83
+00:03:59,280 --> 00:04:01,599
+Today's $12 billion market indicates
+
+84
+00:04:01,599 --> 00:04:04,720
+that only about 3% pay for premium
+
+85
+00:04:04,720 --> 00:04:07,599
+services. A strikingly low conversion
+
+86
+00:04:07,599 --> 00:04:10,879
+rate and one of the largest and fastest
+
+87
+00:04:10,879 --> 00:04:14,080
+emerging monetization gaps in recent
+
+88
+00:04:14,080 --> 00:04:16,799
+consumer tech history.
+
+89
+00:04:16,799 --> 00:04:19,680
+So what they just did there was even the
+
+90
+00:04:19,680 --> 00:04:23,199
+3% number is a bit of a funny number.
+
+91
+00:04:23,199 --> 00:04:25,759
+Menllo did not ask in the survey if
+
+92
+00:04:25,759 --> 00:04:27,759
+people were paying customers. They just
+
+93
+00:04:27,759 --> 00:04:30,320
+surmised the number after the fact.
+
+94
+00:04:30,320 --> 00:04:33,040
+That's very weird. If this is Menllo's
+
+95
+00:04:33,040 --> 00:04:35,600
+big number, why didn't they even ask if
+
+96
+00:04:35,600 --> 00:04:38,080
+people were subscribers? It's like they
+
+97
+00:04:38,080 --> 00:04:40,800
+were desperately trying after the fact
+
+98
+00:04:40,800 --> 00:04:44,320
+to make up some positive spin. If you're
+
+99
+00:04:44,320 --> 00:04:46,720
+wondering about the writing style here,
+
+100
+00:04:46,720 --> 00:04:49,280
+Claude Sonnet 4 is listed as one of the
+
+101
+00:04:49,280 --> 00:04:52,400
+authors. That phrase, largest and
+
+102
+00:04:52,400 --> 00:04:55,600
+fastest emerging monetization gap, is
+
+103
+00:04:55,600 --> 00:04:59,040
+what Menllo's blog post is about. That's
+
+104
+00:04:59,040 --> 00:05:02,400
+the takeaway. Menllo puts all its effort
+
+105
+00:05:02,400 --> 00:05:04,960
+into making out that AI's massive
+
+106
+00:05:04,960 --> 00:05:07,440
+failure to sell to ordinary people for
+
+107
+00:05:07,440 --> 00:05:10,800
+money is just a market opportunity and
+
+108
+00:05:10,800 --> 00:05:13,360
+not evidence that the market of paying
+
+109
+00:05:13,360 --> 00:05:15,360
+customers doesn't want to buy yet
+
+110
+00:05:15,360 --> 00:05:17,120
+another monthly subscription for a
+
+111
+00:05:17,120 --> 00:05:19,440
+casual toy.
+
+112
+00:05:19,440 --> 00:05:22,720
+Menllo puts generative AI at a $12
+
+113
+00:05:22,720 --> 00:05:27,120
+billion paying market so far. But
+
+114
+00:05:27,120 --> 00:05:29,440
+compare that to the investment into
+
+115
+00:05:29,440 --> 00:05:32,800
+generative AI on total on the order of
+
+116
+00:05:32,800 --> 00:05:35,280
+half a trillion dollar so far that was
+
+117
+00:05:35,280 --> 00:05:38,240
+just set on fire. For comparison, Ed
+
+118
+00:05:38,240 --> 00:05:40,479
+Zitron figures the total stated revenue
+
+119
+00:05:40,479 --> 00:05:44,080
+for all of Generative AI 8 billion if
+
+120
+00:05:44,080 --> 00:05:46,000
+you don't count what OpenAI spends at
+
+121
+00:05:46,000 --> 00:05:49,440
+Azour. And that's with a stated $327
+
+122
+00:05:49,440 --> 00:05:52,960
+billion spent. So Menllo's figures seem
+
+123
+00:05:52,960 --> 00:05:56,160
+to be of the right magnitude. So the big
+
+124
+00:05:56,160 --> 00:05:58,400
+thing Menllo is pushing here is that
+
+125
+00:05:58,400 --> 00:06:00,479
+there are market opportunities for their
+
+126
+00:06:00,479 --> 00:06:02,880
+portfolio companies. How can they get
+
+127
+00:06:02,880 --> 00:06:06,960
+this alleged 97% of casual chatbot users
+
+128
+00:06:06,960 --> 00:06:10,639
+to cough up yet another monthly fee?
+
+129
+00:06:10,639 --> 00:06:13,520
+Well, maybe they can't. Generative AI is
+
+130
+00:06:13,520 --> 00:06:16,319
+a toy and it's only free because venture
+
+131
+00:06:16,319 --> 00:06:19,039
+capital firms like Menllo subsidize it
+
+132
+00:06:19,039 --> 00:06:22,000
+so heavily. What happens when the
+
+133
+00:06:22,000 --> 00:06:24,319
+venture subsidy stops flowing and the
+
+134
+00:06:24,319 --> 00:06:27,360
+chatbots suddenly have to pay their way?
+
+135
+00:06:27,360 --> 00:06:29,680
+What happens when the prices multiply by
+
+136
+00:06:29,680 --> 00:06:31,840
+five times to 10 times and there's no
+
+137
+00:06:31,840 --> 00:06:33,840
+free tier? Are you going to casually
+
+138
+00:06:33,840 --> 00:06:36,080
+muck about with a chatbot at $200 a
+
+139
+00:06:36,080 --> 00:06:39,120
+month? Probably not. Menllo has an
+
+140
+00:06:39,120 --> 00:06:40,800
+answer for that. They look forward to
+
+141
+00:06:40,800 --> 00:06:44,000
+turning chatbots into a sea of spam.
+
+142
+00:06:44,000 --> 00:06:46,639
+Quote, "We expect rapid adoption of
+
+143
+00:06:46,639 --> 00:06:48,960
+advertising models, transaction fees,
+
+144
+00:06:48,960 --> 00:06:51,280
+affiliate revenue, and marketplace
+
+145
+00:06:51,280 --> 00:06:54,160
+models."
+
+146
+00:06:54,160 --> 00:06:56,319
+If you have to cajol employees into
+
+147
+00:06:56,319 --> 00:06:58,960
+using the AI at work, then you need to
+
+148
+00:06:58,960 --> 00:07:01,680
+consider maybe chat bots won't work well
+
+149
+00:07:01,680 --> 00:07:04,000
+enough that people will use them at home
+
+150
+00:07:04,000 --> 00:07:07,199
+for casual stuff if they have to pay.
+
+151
+00:07:07,199 --> 00:07:09,759
+and that the 97%
+
+152
+00:07:09,759 --> 00:07:12,240
+free users are not in fact likely to
+
+153
+00:07:12,240 --> 00:07:14,800
+convert to paying customers and that you
+
+154
+00:07:14,800 --> 00:07:17,280
+did in fact just set all that venture
+
+155
+00:07:17,280 --> 00:07:21,360
+money on fire and it's not coming back.
+
+156
+00:07:21,360 --> 00:07:23,520
+Thanks for tuning in to Pivot toAI.
+
+157
+00:07:23,520 --> 00:07:25,919
+Please do forward this episode to the
+
+158
+00:07:25,919 --> 00:07:28,880
+most enthusiastic chatbot fan you know
+
+159
+00:07:28,880 --> 00:07:31,759
+and the least enthusiastic one. Hit like
+
+160
+00:07:31,759 --> 00:07:34,720
+and subscribe. Leave a podcast review
+
+161
+00:07:34,720 --> 00:07:38,080
+and consider supporting Pivot toAI. Just
+
+162
+00:07:38,080 --> 00:07:40,720
+$5 into the Patreon linked in the show
+
+163
+00:07:40,720 --> 00:07:43,840
+notes helps us keep doing this. Thank
+
+164
+00:07:43,840 --> 00:07:46,720
+you all. See you tomorrow and bye for
+
+165
+00:07:46,720 --> 00:07:48,280
+now.
+
+166
+00:07:48,280 --> 00:07:51,690
+[Music]
+
+167
+00:07:51,770 --> 00:07:53,450
+[Applause]
+
+168
+00:07:53,450 --> 00:08:00,910
+[Music]

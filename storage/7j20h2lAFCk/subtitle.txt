@@ -1,0 +1,346 @@
+[Music]
+welcome
+everyone I'm Julie I'm a senior ux
+researcher and my pronouns are she her
+I'm a white woman with blonde hair
+wearing a BL blue Windows XP holiday
+sweater and in my background is a bed
+and some
+pictures hey everyone I'm Grace I'm a
+principal researcher here at GitHub my
+pronouns are she her and I'm a white
+woman with brown hair and glasses and
+I'm wearing a GitHub holiday sweater and
+in my background is a neon octocat sign
+that is not working right now Grace and
+I are going to talk today about how to
+evaluate not
+validate and I'm going to talk about two
+companies you're probably familiar with
+Kodak and Blockbuster for those of you
+not familiar Kodak was a leading camera
+manufacture and Blockbuster was a
+national DVD and VHS rental
+chain and why are we talking about these
+two companies specifically well let's
+talk a little bit about what they had in
+common back in the 90s and early
+2000s first they were both reigning
+Market leaders in their
+Industries and they both invested in
+emerging Technologies Kodak created the
+first digital camera way back in 1975
+and continued producing them into the
+early 2000s similarly Blockbuster was
+also ahead of their time and actually
+created an on demand video service in
+2000 and as you probably know these
+companies both later went bankrupt so
+what happened it sounds like they were
+doing everything right why didn't they
+succeed Kodak and Blockbuster both
+continued to believe that their initial
+value prop was enough to keep their
+customers instead of investing more in
+digital cameras with the rise of camera
+phones and social media Kodak
+prioritized their traditional camera and
+work on photo prints similarly
+Blockbuster doubled down on physical
+store locations and divested in on
+demand video or streaming
+services this gave companies who pivoted
+as customer needs changed the Leading
+Edge other camera companies focused on
+digital cameras and phone makers
+integrated digital cameras into phones
+companies like Netflix whose primary
+business model was mailing DVDs to
+customers homes pivoted to streaming
+and these weren't always easy pivots to
+make or Ender Netflix specifically had
+originally wanted to create a Netflix
+box that customers could use to download
+movies overnight to watch the next day
+and in 2005 Netflix was ready to launch
+this product however at the same time
+YouTube had just launched the folks at
+Netflix noticed people were willing to
+trade video Fidelity for convenience and
+speed this caused Netflix to actually
+stop their launch and pivot to a service
+that would allow customers to stream
+movies remotely instead of downloading
+them which over time became wildly
+successful the fact that Kodak and
+Blockbuster stuck with continuing to
+improve their products instead of
+pivoting shows they likely weren't
+evaluating the landscape Trends or their
+competitors and even if they were doing
+these things they doubled down on their
+initial value props instead of allowing
+new data and changing Landscapes to
+affect their
+map Grace and I proposed that Kodak and
+Blockbuster were victims
+of confirmation bias confirmation bias
+is the tendency to confirm what we
+already believe to be true we're going
+to talk more about how confirmation bias
+can interfere with conducting quality
+research and how you can avoid fallowing
+in falling into this very common
+trap a critical step is recognizing your
+bias
+first it's important to to remember that
+you are not your user we all have
+different preferences experiences
+expertise and other factors that greatly
+affect how we use and understand
+products and
+technology in order to accurately
+understand our customers needs we need
+to actually talk to other
+people we also need to recognize that
+the questions we ask throughout our
+research can be biased and need to be
+framed neutrally
+instead of asking what customers love
+about GitHub we can dive into what they
+like dislike or find frustrating or
+confusing we can also ask customers how
+they are currently solving their
+problems and how GitHub compares to
+other
+Solutions we want to get as objective of
+answers as we can about GitHub and our
+products to do this we need to be
+open-minded about our products designs
+prototypes and Custom
+customers even when giving a prompt to
+an AI like chat gbt confirmation bias
+can creepen let's take the agile debate
+of tabs versus spaces here we have a
+prompt for J chat gbt if I phrase a
+question to chat gbt asking it to
+explain why Tabs are better it will give
+me a lot of great reasons but if I
+phrase it as what are the advantages and
+disadvantages of using spaces versus
+tabs and coding it will give a much more
+nuanced answer
+I'm going to hand it off to Grace to
+dive into some specific tips on avoiding
+confirmation bias and how to effectively
+conduct evaluative
+research thanks Julie uh so now that you
+know more about different types of
+biases and how to recognize them let's
+talk about how we can transition into a
+more evaluative
+mindset so to help you get into this
+unbiased mindset it's important that you
+frame your research goals and questions
+in a way that optimizes for learning
+over confirmation of pre-existing
+beliefs or
+assumptions and one really simple way to
+do this is just to seek to evaluate
+rather than validate your research
+questions when your goal is evaluating a
+hypothesis this mindset actually
+trickles down to the questions that you
+ask participants and it helps you to ask
+those non-leading
+questions so I don't know if you all
+remember statistics that you may have
+taken in high school or college but uh
+if you do maybe you remember hypothesis
+testing so in hypothesis testing you
+start with a null hypothesis which
+states that there's no difference
+between two groups for instance and you
+also have an alternative hypothesis
+which is typically that the what the
+research is trying to find support for
+but even when the null hypothesis is
+rejected we don't say that our
+alternative hypothesis is true instead
+we say that we fail to reject the null
+hypothesis which is actually a triple
+negative and this is because the
+evidence doesn't prove that the null
+hypothesis is true it just shows that
+there's not enough evidence against it
+similarly in user research we want to
+stay open to Alternative explanations
+for our
+findings and one way to make sure you're
+in this evaluative mindset is to write
+hypotheses that are
+testable and part of making a testable
+hypothesis is defining measurable
+outcomes and thinking through the
+objective criteria that is either going
+to support or refute your
+hypothesis so let's go back to the tabs
+versus spaces coding example that Julie
+mentioned if you were to create a
+hypothesis around this comparing the two
+and you said spaces are better than tabs
+for coding that is not a testable
+hypothesis because how do we Define
+better it's too ambiguous and it's it's
+open for interpretation but if you were
+to say using spaces for coding
+indentation leads to fewer syntax errors
+compared to tabs you can actually
+imagine how you might go out and measure
+that criteria by say counting syntax
+errors another way to help us stay open
+to Alternative explanations is to
+attempt to invalidate our hypothesis
+this makes your research more rigorous
+because it forces you to go deeper and
+consider other factors for example
+example if you're trying to invalidate
+your hypothesis you might look for
+alternative reasons for your findings
+for instance maybe you only spoke to one
+type of customer or maybe all of the
+participants lived in the US and other
+cultures weren't represented whatever it
+may be seeking to invalidate your
+assumptions makes you think more
+critically here's an example I love that
+illustrates this concept uh some of you
+might remember this example before uh so
+let's say I gave you a three number SE
+sequence and I said I have a rule in
+mind for these three numbers and I want
+you to try and figure out what that rule
+is you can propose your own set of three
+numbers and I'll tell you if it either
+follows my rule or it doesn't follow my
+rule most people when they see these
+numbers propose sequences like 3 612 or
+4816 and I'll say that their numbers do
+follow my rule which just kind of
+reinforces their idea of what they think
+the rule is but if they ask ask if the
+rule is doubling numbers they would be
+wrong it's only when people start
+proposing numbers that break their own
+mental model of what they think the rule
+is for instance
+321 that they start to get closer to the
+truth I'll say that doesn't fit my rule
+and eventually they'll figure out that
+the rule is just sequential
+numbers this is once again an example of
+confirmation bias that Julie mentioned
+earlier and so you can see why
+attempting to invalidate your hypothesis
+can be so powerful in helping you get
+closer to the truth in user
+research so now that you're in the right
+evaluative mindset I want to give you a
+few practical tips and tricks for your
+next research
+study the first one is to write out your
+assumptions and hypothesis before you
+conduct the research this includes
+listing not only what you suspect is
+true about customers their behaviors
+their motivations but also what you
+believe might not be true
+so you could be exhaustive and write out
+both positive and negative
+hypotheses and doing this helps us avoid
+hindsight bias which is when after
+conducting research we feel like we
+already knew that Insight
+beforehand then after you conduct your
+research you can revisit those
+hypotheses and assess whether it was
+validated or not validated this also
+helps us Keeps Us honest and stay true
+to our original research
+goals next we want to avoid
+cherry-picking research findings uh one
+way to do this is to include other
+people in your research your peers for
+instance they usually have a fresh
+perspective and a view on the
+observations and after each research
+session you can debrief with those folks
+and reflect on what you just learned
+with the other observers you can sense
+make with each other and make sure that
+you all have the same understanding of
+what you just heard and you're not
+cherry-picking the
+findings another tip is to triangulate
+different research methods so data from
+a variety of sources makes our findings
+much stronger and less susceptible to
+confirmation bias for example you can
+use interviews surveys Telemetry data
+all in conjunction to investigate your
+research
+question another tip is to test your
+ideas and your hypothesis early we tend
+to be really attached to specific design
+ideas if it's early in the uh Le sorry
+less attached to specific design ideas
+if it's early in the process whereas if
+it's later you may have already invested
+a lot of time and effort into
+it and we have one last tip for you um
+even when you're getting data early you
+still want to look for evidence that
+might contradict your
+hypothesis when looking at Telemetry
+data for instance you could still easily
+fall into the Trap of only searching for
+data that validates your initial
+assumptions so to break out of this
+consider conducting research on extremes
+for example if you're working on GitHub
+repos you could gather data from
+customers who have thousands of repos
+and then data from customers who have
+very few repos looking at data in this
+way helps us to be more exhaustive and
+to consider different user scenarios and
+different use
+cases so to wrap up uh we want to
+mention that all research will have some
+type of bias it's impossible to
+eliminate it completely
+but we can conduct highquality research
+by recognizing our biases and by Framing
+our research goals in a way that sets us
+up to be
+open-minded so like we discussed this
+includes seeking evaluative seeking to
+evaluate rather than validate and also
+to consider alternative explanations to
+findings and if you're looking for more
+help or resources from the customer
+research team please check out our
+customer research slack Channel we also
+hold office hours multiple times per
+week and we have a lot of self-served
+resources in the customer research repo
+which includes a lot of templates um in
+particular we have big Jam templates one
+of which is our alignment exercise which
+actually uh helps you with writing out
+those assumptions your hypotheses and
+your research
+questions thanks again for
+[Music]
+listening
+[Music]

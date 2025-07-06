@@ -3,7 +3,6 @@ package youtube
 import (
 	"context"
 	"fmt"
-	"strings"
 	"time"
 
 	"google.golang.org/api/option"
@@ -79,42 +78,6 @@ func (s *Service) GetVideoInfo(ctx context.Context, videoID string) (*youtube.Vi
 	}
 
 	return response.Items[0], nil
-}
-
-// ExtractVideoID extracts the video ID from a YouTube URL
-func ExtractVideoID(url string) (string, error) {
-	if url == "" {
-		return "", fmt.Errorf("URL is required")
-	}
-
-	// Handle youtu.be URLs
-	if strings.Contains(url, "youtu.be/") {
-		parts := strings.Split(url, "/")
-		if len(parts) < 2 {
-			return "", fmt.Errorf("invalid youtu.be URL format")
-		}
-		return parts[len(parts)-1], nil
-	}
-
-	// Handle youtube.com URLs
-	if strings.Contains(url, "youtube.com/watch") {
-		parts := strings.Split(url, "v=")
-		if len(parts) < 2 {
-			return "", fmt.Errorf("invalid youtube.com URL format")
-		}
-		videoID := strings.Split(parts[1], "&")[0]
-		if videoID == "" {
-			return "", fmt.Errorf("video ID not found in URL")
-		}
-		return videoID, nil
-	}
-
-	// If it's not a URL, assume it's a video ID
-	if len(url) == 11 {
-		return url, nil
-	}
-
-	return "", fmt.Errorf("invalid YouTube URL or video ID format")
 }
 
 // GetClient returns the YouTube client
