@@ -194,8 +194,8 @@ func (h *SubtitleHandler) FetchHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	// Get video ID from URL
-	videoID := utils.ExtractVideoID(url)
-	if videoID == "" {
+	videoID, err := utils.ExtractVideoID(url)
+	if err != nil {
 		http.Error(w, "Invalid YouTube URL", http.StatusBadRequest)
 		return
 	}

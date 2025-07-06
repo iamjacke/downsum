@@ -1,0 +1,375 @@
+(Host)
+The nine people
+on stage are shaping global artificial intelligence policy.
+Representatives from America, the European Union,
+global tech giants.
+A year ago,
+the question was how to make AI safely work for people.
+Now America's answer is clear —
+that's optional.
+(JD Vance)
+The AI future is not going to be won
+by handwringing about safety.
+(Sarah Myers West)
+I was in the room
+during JD Vance’s speech,
+and it did really feel like a shift
+in the entire space around AI regulation.
+(Host)
+Right now, AI systems are deciding who gets medical care,
+loans, job interviews,
+often illegally.
+And no one's watching.
+Which is exactly what the tech industry wants.
+Now, the most powerful companies
+in the world are mounting
+an unprecedented
+lobbying push to make sure it stays that way.
+(News Clip)
+State lawmakers could soon be barred
+from regulating artificial intelligence for the next decade.
+(Brian Merchant)
+I guess ‘shocked’ is the wrong word.
+More ‘horrified’, right?
+(Host)
+And they're calling it a favor.
+(Sundar Pichai)
+The biggest risk could be missing out.
+(Host)
+But here's what the executives don't want you to know —
+why the rush?
+Why buy influence at every level of government?
+Why risk dismantling legal protections
+that took decades to build?
+Because behind the promise of a golden age for humanity,
+they're hiding something much more cynical.
+About six years ago,
+a health insurer worked with hospitals to use
+AI to determine patient care.
+The algorithm saw less money spent on Black
+and poor patients, and concluded they needed less care.
+This wasn't a lab experiment,
+but something deployed across 200 million Americans.
+We have laws that make this illegal.
+In fact,
+we have a whole bunch of rules
+to protect people from all sorts of abuse.
+Antitrust laws to keep powerful businesses in check,
+protections for consumers
+and children,
+rules that keep your medical records private,
+civil rights, labor protections,
+equal opportunity,
+intellectual property,
+and resting on top
+this imperfect foundation is us, society.
+But right now, companies are using
+AI in ways that break these laws.
+And most of the time, nobody
+knows until the damage is done.
+(Sarah)
+Much of what we know is the product of,
+you know,
+whistleblowing, or investigative journalism
+or independent research,
+rather than companies doing
+their due diligence and making
+sure that, in the first place,
+they're complying with the laws that we already have.
+(Eric)
+That's Sarah Myers West.
+She previously advised the Federal Trade
+Commission on artificial intelligence.
+(Sarah)
+The way that AI’s opacity works is that it
+makes it harder for us to seek accountability.
+(Eric)
+Artificial intelligence executives tend
+not to talk about this.
+Instead, we hear stuff like this —
+We can cure all disease.
+We can travel to the stars.
+We have like unlimited power.
+(Eric)
+To be clear,
+there are some really promising applications of AI,
+but the biggest ones are in the future.
+Here's what we know is happening right now.
+Amazon hoarding recordings
+of your kids indefinitely.
+Your biometric data being harvested and sold
+to police departments.
+Companies rejecting
+job applicants based off of facial analysis.
+Health insurers are accused of using
+AI to mass reject medical claims.
+Landlords may use it to collude around rent prices.
+There's probably more.
+We don't know, because there's no federal laws
+that require companies to tell us what's actually going on.
+So that's where the states stepped in.
+(Brian Merchant)
+Right now,
+states like California, Colorado
+and some others are considering bills
+that sort of address AI.
+(Eric)
+Brian Merchant covers technology.
+He's been watching Silicon Valley's
+AI push from the beginning.
+These bills? According to Brian, it's basic stuff.
+Follow the law,
+be transparent about AI use,
+common sense
+guardrails to ensure AI is subject to the same rules
+as everything else.
+Then in May, something changed.
+Buried deep in Trump's
+"big, beautiful" budget bill was a provision.
+(News Clip)
+Now, the tax bill bans states from regulating
+AI for a decade.
+(Brian)
+I guess shocked is the wrong word.
+More horrified, right?
+It’s pretty clear that the end game, if they're successful,
+is just no rules, no meaningful regulations around
+AI at all.
+(Eric)
+After week of negotiations,
+Republicans ultimately dropped the ban.
+(Brian)
+Just the fact that the Republicans and Silicon Valley
+are willing to sort of team up to try to do this,
+I think, is worrying enough,
+and it's sort of a sign of what's to come.
+(Eric)
+How does an industry manage to exert
+so much power that it could make it
+illegal for state and local governments
+to govern them at all?
+For a decade?
+Follow the money,
+and that's really all you have to do.
+(Eric)
+That's Rumman Chowdhury,
+former AI envoy for the State Department,
+used to run Twitter's ethical AI team.
+Past tense, because Elon Musk fired her.
+Since ChatGPT
+triggered the current AI gold rush,
+five major tech companies have poured over $100 million
+into lobbying the federal government.
+But there's more to it.
+We talk a lot about lobbying — there are also other ways
+in which companies influence
+what happens in the policy space.
+(Eric)
+Major tech companies bankroll academic research,
+steering the whole field.
+(Rumman)
+This was not necessarily maliciously done, right?
+This comes from the fact
+that these companies have so much more money
+than academic institutions.
+(Eric)
+In some ways, they're richer than the government.
+(Theodora Skeadas)
+Foundations within this community have funded
+interns or full time staff in Senate
+and congressional House offices around the U.S.
+as public interest technologists.
+(Eric)
+Theodora Skeadas worked with Rumman at Twitter.
+She was also a victim of Musk.
+But it goes a lot deeper than paying
+for congressional staffers to advise politicians.
+It's the actual bureaucracy itself.
+(Theodora)
+The U.S. AI Safety Institute,
+housed in the National Institute for Standards
+and Technology
+under the Department
+of Commerce, in the executive branch, increasingly
+has absorbed more individuals from this ecosystem.
+(Eric)
+All of this influence —
+the lobbying, the academic funding,
+the staffing pipeline —
+it's having exactly the effect they want.
+I started this reporting focused on Texas.
+Policy experts told me that Republicans
+there were working on a fantastic AI bill.
+We’re setting the tone, and it’s being
+used as a model in other states,
+to say, “Hey, this is data, it’s important, let’s protect it.”
+(Eric)
+I called, emailed.
+None of the sponsors would talk to me about it.
+Then a few weeks later, this happened.
+(News Clip)
+Representative Giovanni Capriglione
+is celebrating the success
+of his omnibus
+artificial intelligence bill.
+(Eric)
+But the bill was completely rewritten.
+Gutted.
+A former FTC
+lawyer told me that it gave the industry
+exactly what they wanted.
+Politicians are falling in line.
+But the public? People want more
+AI regulation, not less, by almost 3 to 1.
+And when you've spent that much money
+and people still think you're full of shit,
+there's only one move left.
+We’re in a race with China,
+and my view is if they’re gonna be killer robots,
+I’d rather they be American killer robots than Chinese.
+(Sarah)
+There's for a long time
+been this discourse that emerges at moments
+where AI is very close to being more stringently regulated
+around there being an arms
+race between the U.S. and China.
+Be afraid. Be afraid.
+Pure evil exists, okay? It does exist.
+Okay, and these people, they plan on dominating us
+in AI, in chips.
+(Eric)
+Industry voices argue that
+if we subject AI to all the usual rules,
+it will slow down AI development
+and cause the U.S. to lose the AI race to China.
+There's just one potential problem with their argument.
+(Rumman)
+China actually has a very developed, responsible
+AI framework.
+(Theodora)
+They are one of the best regulated
+AI environments in the world.
+I'm concerned that
+this kind of competitive language
+is a Trojan horse for deregulation,
+and where regulation is warranted.
+(Eric)
+Even accepting the China threat at face value,
+there's no reason to deregulate, because China isn't.
+In that case, what's the ultimate goal of AI companies?
+I asked everyone I spoke with.
+Consolidation of power.
+Maximize profits.
+Power.
+Profit.
+(Eric)
+And this is the dirty little secret of the industry.
+(Sarah)
+So the AI industry has actually been in some ways
+in real financial trouble.
+I'm standing here outside a Meta data center.
+Investors have been pouring money
+into AI infrastructure projects.
+This one has cost about $700 million.
+Overall, it's tough to give an exact amount
+on the industry's investment
+because all of this money is private.
+But everyone more or less guesses
+it's at about $200 billion.
+(Brian)
+There is no clear path to profitability.
+(Sarah)
+The original idea was that
+AI was going to be sold to businesses,
+but that has failed to materialize
+for all of the reasons that AI just isn't working
+all that well in the first place.
+(Brian)
+These systems require the use of immense amounts
+of resources, compute.
+They assume that if they get enough
+people to use a product
+like ChatGPT, if it's popular enough, then there just has to be a way.
+(Eric)
+In February, a hedge fund did some back envelope math.
+If you strip out investments in data centers and training,
+how much money was actually spent on buying actual
+AI products and services?
+About $16 billion, maybe less.
+To actually turn a reasonable profit?
+They need to raise that number to about $200 billion.
+Industry revenue is growing,
+but the money behind it is getting nervous.
+Exact estimates vary, but the general thesis has been
+backed by major venture capitalists and investment banks.
+And there's one thing that potentially complicates
+business cases for these systems —
+our existing laws.
+(Brian)
+If there are any road bumps into how
+they can do that,
+then selling enterprise AI software suddenly becomes
+less appealing, both to them and to the clients.
+(Eric)
+These road bumps are society's foundations.
+Fair credit reporting violations —
+when AI denies loans without proper disclosures.
+Fraud statutes —
+when AI systems hallucinate
+financial results and deceive investors.
+Equal employment violations —
+when you weed out candidates from women's colleges.
+Civil rights violations — when a biased data set doesn't
+suggest medical care to poor or Black people.
+And these protections are exactly
+what deregulation is trying to undo.
+(Sarah)
+I don't see how that's good for anybody,
+except for the few firms
+that are making a ton of profit off of it.
+(Eric)
+But here's the thing about companies
+that spend
+hundreds of billions of dollars
+on products with no clear path to profitability —
+they try to create their own reality.
+(Rumman)
+So a lot of terms are being thrown around by CEOs
+that sound incredibly impressive.
+Artificial general intelligence is one.
+(News Clip)
+That’s a theoretical type of AI
+that possesses human intelligence and can perform any intellectual task a person can.
+We said from the very beginning we were going to go after AGI.
+(Eric)
+I'm sure you've heard it before.
+How long before we’re literally dealing with a god?
+It used to be that like AGI was this very binary moment.
+OpenAI has had a definition
+of AGI in its charter, and I quote from its charter,
+“Highly autonomous systems that outperform humans
+at most economically valuable work.”
+(Eric)
+Microsoft and OpenAI have an investment deal
+that further defines AGI.
+In the contract language, specifically,
+that they would consider a system AGI
+once it had generated $100 billion in profits.
+Let that sink in.
+Artificial general intelligence isn't about curing cancer
+or American dominance.
+It's about whatever makes them $100 billion, and suddenly
+everything clicks.
+The state preemption bills, the lobbying,
+the policy capture, the China scare tactics,
+all of it designed to eliminate
+any regulation that might slow their path to power
+and profit.
+So, just keep that in mind
+whenever you hear of, you know, OpenAI
+talking about how it's going to cure cancer
+or build a technology that's going to benefit
+all of humanity — this is the aim.
+It's to build
+the most potentially profitable, the most business-friendly,
+the most worker-crushing technology in history.

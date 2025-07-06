@@ -1,0 +1,327 @@
+90% of startups fail. Yeah, that's not
+exactly something you'd want to hear
+right now, but that's the cold hard
+reality, but that's not what you should
+really be worried about. What you need
+to know is that most of these failures
+aren't because they ran out of money.
+They fail because they built something
+nobody actually wanted. Meanwhile, some
+of the biggest companies you use every
+day, Instagram, YouTube, Slack, all
+started as complete disasters. Instagram
+was a confusing check-in app called
+Bourbon. YouTube was a video dating site
+that literally nobody used. Slack was
+supposed to be a whimsical online game.
+So, what's the difference between the
+companies that die and the ones that
+become billiondoll success stories? They
+learned how to fail strategically. This
+guy is Kevin Cystrom. And back in 2010,
+he thought he had it all figured out.
+He'd built this app called Bourbon, a
+complex location-based app where people
+could check in at places, make plans,
+earn points for hanging out with
+friends. Oh, and they could also share
+some photos. He was convinced this was
+the next big thing. Then reality hit.
+The app launched and well, it didn't
+actually take off. But something weird
+was happening. While Kevin was watching
+his complicated check-in features get
+ignored, his users were doing something
+he never expected. They were going
+absolutely crazy for one tiny part of
+the app, the photo sharing. They didn't
+care about checking in or earning
+points. They just wanted to share
+photos. So Kevin did something that felt
+like giving up. He stripped away
+everything except photos, comments, and
+likes. added some filters, changed the
+name, that new name, Instagram. Today,
+it has over two billion users just
+because they knew when to completely
+change directions, even when it felt
+like admitting you were wrong. Because
+the truth is, the biggest enemy of any
+startup is not admitting you screwed up.
+Eric Reese, who basically wrote a book
+on this stuff called the lean startup,
+has a term for what Kevin Cystrom did.
+He calls it a pivot, a structured course
+correction designed to test a new
+fundamental hypothesis about your
+product. It's not tweaking a feature or
+changing your marketing. It's
+fundamentally rethinking what you're
+building and why you're building it.
+Crazy thing is some of the biggest names
+in tech have pivot stories that sound
+almost identical. They all start the
+same way. Smart people building
+something they're convinced the world
+needs. Then users show up and completely
+ignore what they built. The successful
+companies pay attention to this. The
+failed ones don't. Meet Stuart
+Butterfield. This guy had the same dream
+twice and both times it nearly destroyed
+him financially. Butterfield was
+obsessed with creating online games. Not
+your typical shoot them up stuff, but
+these weird creative experiences where
+people could play forever without
+actually winning or losing. His first
+attempt was called Game Never Ending
+back in 2002. It was this quirky virtual
+world where players could explore and
+leave notes for each other. Basically,
+just hang out in digital space. The game
+had some passionate fans, but passionate
+fans don't always pay the bills. The
+company was bleeding money, but
+something interesting was happening
+while they built the game. The team had
+created this side feature, a tool that
+let players upload and share photos.
+People were using this photo thing way
+more than they were actually playing the
+game. Way more. So, Butterfield made a
+decision that probably seemed crazy to
+those around him. Scrap the game
+entirely. Focus on that little photo
+sharing feature. That decision created
+Flickr. In 2004, when most people were
+still figuring out digital cameras,
+Flickr became the place where
+photographers and regular people went to
+share their images. Yahoo bought it for
+somewhere between 22 and $25 million.
+And back then, that was huge money.
+Butterfield story doesn't end there.
+After a few years at Yahoo, he left and
+decided to try that dream game again.
+This time, he called it Glitch. He spent
+years creating this beautiful,
+imaginative world where players could
+explore and collaborate. The game was
+gorgeous. The storytelling was
+incredible. The few people who played it
+absolutely loved it. But then again,
+love doesn't pay server costs. By 2012,
+Glitch was burning through money without
+attracting enough players to make it
+work. Butterfield found himself in the
+exact same position he'd been in a
+decade earlier. Great product,
+passionate users, but not a viable
+business. And once again, he noticed
+something. While building Glitch, his
+distributed team had created their own
+internal communication system. Email was
+too clunky. Existing chat tools sucked.
+So, they built something with channels
+for different topics like file sharing
+and included functionality like search.
+It integrated with all of their other
+work tools. Other people started asking
+what communication software they were
+using. That's when Butterfield realized
+they might be sitting on something much
+more bigger than the game. And he made
+the painful decision to shut down Glitch
+and bet everything on this internal
+tool. He called it Slack. Since
+launching in 2013, it's grown to serve
+millions of users and completely changed
+how companies communicate. Salesforce
+bought Slack in 2021 for $27.7
+billion.
+27 billion, guys. Meanwhile, three guys
+named Chad Hurley, Steve Chen, and John
+Kareem were convinced date solved online
+dating. Everyone was using photos and
+text profiles, but video was so much
+better. You could see the person, hear
+their voice, get a sense of their
+personality. So, they built a video
+dating website called TuneIn Hookup.
+They were so confident this would work
+that they offered to pay women $20 just
+to upload a video themselves. $20 for a
+simple video profile. Nobody came, not
+one person, zero users. But then 2004
+happened. Janet Jackson had her wardrobe
+malfunction during the Super Bowl and
+everyone was talking about it. But
+finding videos of what actually happened
+was nearly impossible. Around the same
+time, the Indian Ocean tsunami hit and
+suddenly there was this citizen footage
+from the disaster, but no good way to
+share it. Chen and his co-founders
+realized they were thinking about this
+completely wrong. People didn't want
+video dating. They just wanted a simple
+way to upload and share any kind of
+video. So, they stripped away all of the
+dating stuff and opened the platform for
+general use. That platform became
+YouTube. Google bought it for $1.65
+billion in 2006, just a year and a half
+after launch. See, sometimes the most
+valuable thing you build isn't what you
+set out to create. It's what you build
+along the way. Toby Luca and Scott Lake
+learned this when they decided to start
+an online snowboard store called
+Snowevil. They were excited about
+building a business in the snowboarding
+world that they loved, but they
+immediately hit a wall. The e-commerce
+software available to them was terrible.
+It was clunky, expensive, and flexible.
+Luca was a programmer, so he got
+frustrated enough to build his own
+platform from scratch just to run their
+snowboard store. Once Snowvilevil
+launched, other online merchants started
+to reach out. They wanted to know what
+software was powering that entire store.
+could they also use it? That's when Luca
+and Lake realized something. The
+software they'd built to sell products
+was actually more valuable than the
+products themselves. They pivoted from
+being retailers to being a platform that
+helps other people become retailers.
+That platform is Shopify. It now powers
+millions of online stores worldwide, and
+it's worth tens of billions of dollars.
+So, how do you know when it's time to
+make a dramatic change? How do you
+recognize when your current path isn't
+working even after you've invested
+months or years? There's this book, Lean
+Analytics, that breaks down some key
+warning signs every entrepreneur should
+watch for. First, your metrics are
+screaming at you. Your user growth is
+flat, or worse, your unit economics are
+broken. It costs more to acquire a
+customer than that customer will ever
+spend with you. That's not a marketing
+problem. That's a fundamental business
+problem. Second, customer feedback is
+warm. You launch new features and nobody
+cares. You ask for feedback and get
+polite but unenthusiastic responses.
+Here's the thing. Indifference is
+actually worse than hate. If people hate
+your product, at least they care enough
+to have strong feelings. Indifference
+means you're not solving a problem that
+matters. Third, and this is huge, your
+customers are using your product in ways
+you never intended. Instagram's Kevin
+Cystrom saw this when Bourbon users
+completely ignored check-in features and
+obsessed over photo sharing. Flickers
+Steuart Butterfield saw it when game
+Neverending players spent more time
+uploading photos than actually playing
+the game. When your users are telling
+you through their behavior that they
+want something different, listen,
+they're not being difficult. They're
+showing you what the market actually
+needs. Fourth, external forces sometimes
+make your model obsolete overnight. Nick
+Builtin writes about this in Hatching
+Twitter, describing how the podcasting
+platform ODO was doing okay until Apple
+announced iTunes would integrate podcast
+directly. Suddenly, Odo's business model
+was under threat from one of the biggest
+companies in the world. That external
+pressure forced Odo to pivot into
+something completely different, a micro
+blogging platform that became Twitter.
+So, let's say you've recognized the
+warning signs and you've decided you
+need to change direction. How do you
+actually execute a pivot without
+destroying everything you've built? Eric
+Reese's build, Measure, Lean Framework
+is probably the best guide here. First,
+analyze what assets you actually have
+that are valuable. For Shopify, it was
+their e-commerce technology. For Slack,
+it was their internal communication
+system. For Instagram, it was that photo
+sharing feature users loved. Next, go
+back to your data with fresh eyes. Look
+at customer feedback, usage, analytics,
+user behavior patterns. Where's the one
+bright spot in an otherwise struggling
+product? What are people actually doing
+versus what you thought they would do?
+Then formulate a new hypothesis, not
+just a guess, a testable statement about
+what you believe users want. Instagram's
+hypothesis was something like users
+prefer a simple photo sharing app over a
+complex check-in service. Slacks was
+teams will pay for a communication tool
+that centralizes conversations and
+integrates with other software. The key
+is building what's called a minimum
+viable product or MVP. Don't build your
+entire new vision right away. Build the
+smallest, fastest version possible and
+let that test whether your new
+hypothesis is correct. Finally, test and
+validate. Get your MVP in front of real
+users as quickly as possible. Are they
+excited? Is it growing organically? Are
+people recommending it to their friends?
+That organic growth and genuine
+enthusiasm is what you need before going
+allin on that new direction. It's not
+easy. I'm not saying that for a founder
+especially, it can feel like admitting
+your baby was a failure. There's that
+sunk cost fallacy. You feel like you
+can't give up because you've already
+invested so much time and money. But
+pivoting isn't about quitting. It's
+about learning faster than your
+competition. Instagram, Slack, and
+YouTube all pivoted away from their
+original ideas. Not because they failed,
+but because they saw what users actually
+wanted. You don't always win at first,
+but you can always be flexible, listen
+to feedback, and have the courage to
+change. Because sometimes what you never
+meant to build is exactly what the world
+needs. Thank you guys so much for
+watching this video. I sincerely hope it
+was useful and applicable to your own
+businesses and startups. As a founder
+myself, these are steps that I go
+through every single day. So, I
+sincerely hope that it helps you and
+guides you as you go through your
+entrepreneurial journey as well. If
+you'd like to stay connected with me
+online, you can reach out and find me at
+operationske. You can connect with me on
+Instagram and X. Drop a comment down
+below and I'll be sure to respond and
+provide my thoughts as quickly as I can.
+Thank you guys so much for watching and
+we'll see you next time. Peace.

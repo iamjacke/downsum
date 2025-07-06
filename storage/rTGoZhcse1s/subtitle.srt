@@ -1,0 +1,3757 @@
+1
+00:00:00,080 --> 00:00:02,080
+Hey, welcome back to the Starter Story
+
+2
+00:00:02,080 --> 00:00:05,279
+podcast. This is a brand new format that
+
+3
+00:00:05,279 --> 00:00:07,200
+we're trying out today. We have our
+
+4
+00:00:07,200 --> 00:00:09,280
+first guest on the show. His name is
+
+5
+00:00:09,280 --> 00:00:11,840
+Joshua and he built an app called
+
+6
+00:00:11,840 --> 00:00:14,719
+Postal. Postal is a tool that helps you
+
+7
+00:00:14,719 --> 00:00:16,960
+post better content on Twitter. And I
+
+8
+00:00:16,960 --> 00:00:18,320
+wanted to bring him on to the channel
+
+9
+00:00:18,320 --> 00:00:20,960
+because Joshua actually just quit his
+
+10
+00:00:20,960 --> 00:00:23,199
+job like two weeks ago to go allin on
+
+11
+00:00:23,199 --> 00:00:24,880
+this app. I've been following him for
+
+12
+00:00:24,880 --> 00:00:26,560
+like I don't know six, seven months or
+
+13
+00:00:26,560 --> 00:00:28,560
+so since he started building this and
+
+14
+00:00:28,560 --> 00:00:30,880
+his story is just awesome. If you're
+
+15
+00:00:30,880 --> 00:00:33,120
+early on in your building journey,
+
+16
+00:00:33,120 --> 00:00:34,719
+looking for inspiration from somebody
+
+17
+00:00:34,719 --> 00:00:36,480
+still in the early stages of starting
+
+18
+00:00:36,480 --> 00:00:38,640
+their business, I think this episode is
+
+19
+00:00:38,640 --> 00:00:40,399
+going to be really interesting for you.
+
+20
+00:00:40,399 --> 00:00:42,320
+So, leave a comment about what you think
+
+21
+00:00:42,320 --> 00:00:43,920
+about this format. Thanks for being
+
+22
+00:00:43,920 --> 00:00:45,280
+here. Welcome to the Starter Story
+
+23
+00:00:45,280 --> 00:00:47,520
+podcast. Let's go. So, this is Joshua.
+
+24
+00:00:47,520 --> 00:00:49,200
+Joshua, welcome to the Starter Story
+
+25
+00:00:49,200 --> 00:00:51,440
+podcast. Appreciate you taking the time.
+
+26
+00:00:51,440 --> 00:00:54,719
+I know you're in Germany. 700 p.m. on a
+
+27
+00:00:54,719 --> 00:00:56,640
+Friday night. Wouldn't want to spend it
+
+28
+00:00:56,640 --> 00:00:58,719
+any other way, I'm sure. Before we jump
+
+29
+00:00:58,719 --> 00:01:00,239
+in, we're going to learn a lot about
+
+30
+00:01:00,239 --> 00:01:02,000
+your story and who you are and stuff
+
+31
+00:01:02,000 --> 00:01:03,520
+today. I first just wanted to say like
+
+32
+00:01:03,520 --> 00:01:05,680
+how I first learned about you. So,
+
+33
+00:01:05,680 --> 00:01:07,520
+obviously, I work for Starter Story and
+
+34
+00:01:07,520 --> 00:01:09,680
+Starry has a Slack channel for all the
+
+35
+00:01:09,680 --> 00:01:11,280
+people in our community. And this was
+
+36
+00:01:11,280 --> 00:01:13,360
+like my first introduction to you, which
+
+37
+00:01:13,360 --> 00:01:14,640
+I think is pretty awesome. So, let me
+
+38
+00:01:14,640 --> 00:01:16,240
+share my screen and then I'll I'll come
+
+39
+00:01:16,240 --> 00:01:18,400
+back. This post here and it was like,
+
+40
+00:01:18,400 --> 00:01:19,840
+and let me just kind of minimize all
+
+41
+00:01:19,840 --> 00:01:22,000
+this stuff. You were like, "Hey, in
+
+42
+00:01:22,000 --> 00:01:24,000
+April, I launched the MVP of our SAS
+
+43
+00:01:24,000 --> 00:01:27,360
+three weeks ago, 200 MR,
+
+44
+00:01:27,360 --> 00:01:29,360
+17 users, blah blah blah." And I was
+
+45
+00:01:29,360 --> 00:01:30,479
+like, "Hey, this is like pretty
+
+46
+00:01:30,479 --> 00:01:32,320
+awesome." You know, write engaging
+
+47
+00:01:32,320 --> 00:01:34,159
+content. You were showing some stats and
+
+48
+00:01:34,159 --> 00:01:35,920
+whatnot. I think we might have even
+
+49
+00:01:35,920 --> 00:01:38,000
+written about you in one of our like
+
+50
+00:01:38,000 --> 00:01:40,479
+emails or something like that. But we
+
+51
+00:01:40,479 --> 00:01:43,040
+always love seeing people that are
+
+52
+00:01:43,040 --> 00:01:45,280
+actually launching stuff and and
+
+53
+00:01:45,280 --> 00:01:46,720
+building, especially inside Starter
+
+54
+00:01:46,720 --> 00:01:48,560
+Story. So that was my first introduction
+
+55
+00:01:48,560 --> 00:01:51,280
+to you. So maybe yeah, obviously we're
+
+56
+00:01:51,280 --> 00:01:52,640
+already starting this, but tell us a
+
+57
+00:01:52,640 --> 00:01:54,240
+little bit more about yourself, who you
+
+58
+00:01:54,240 --> 00:01:56,960
+are. Let's start there.
+Yeah, like first
+
+59
+00:01:56,960 --> 00:01:58,640
+of all, thanks for having me on. This is
+
+60
+00:01:58,640 --> 00:02:01,200
+super exciting for me. I'm Joshua, 24
+
+61
+00:02:01,200 --> 00:02:03,759
+years old from Germany, and I just quit
+
+62
+00:02:03,759 --> 00:02:06,719
+my job 15 days ago to go all in on this
+
+63
+00:02:06,719 --> 00:02:08,160
+thing I'm building together with two
+
+64
+00:02:08,160 --> 00:02:10,239
+friends. I've met on Twitter, actually,
+
+65
+00:02:10,239 --> 00:02:12,480
+eight months ago, and I've met these two
+
+66
+00:02:12,480 --> 00:02:16,160
+guys uh I think two times in person. So
+
+67
+00:02:16,160 --> 00:02:18,319
+uh I've never seen them before. It
+
+68
+00:02:18,319 --> 00:02:20,959
+totally clicked. I connected with them,
+
+69
+00:02:20,959 --> 00:02:22,800
+veered a bit in public space on Twitter,
+
+70
+00:02:22,800 --> 00:02:24,800
+which is really big, right? And we
+
+71
+00:02:24,800 --> 00:02:27,120
+hopped on a few calls and we started
+
+72
+00:02:27,120 --> 00:02:30,400
+like building this idea right away. And
+
+73
+00:02:30,400 --> 00:02:31,840
+we are working on poster, which is
+
+74
+00:02:31,840 --> 00:02:34,640
+basically a content creation tool
+right
+
+75
+00:02:34,640 --> 00:02:37,120
+now only focused for like creators on X
+
+76
+00:02:37,120 --> 00:02:40,080
+or Twitter. And it lets you basically
+
+77
+00:02:40,080 --> 00:02:42,319
+create value content really fast. Like
+
+78
+00:02:42,319 --> 00:02:45,200
+you can add
+creators that you like and
+
+79
+00:02:45,200 --> 00:02:47,440
+write like them and reference like
+
+80
+00:02:47,440 --> 00:02:49,920
+YouTube videos, podcasts,
+
+81
+00:02:49,920 --> 00:02:53,280
+Instagram res and uh any blog article to
+
+82
+00:02:53,280 --> 00:02:56,400
+create like
+I think uh a thousand
+
+83
+00:02:56,400 --> 00:02:58,319
+content angles that you can play around
+
+84
+00:02:58,319 --> 00:03:01,120
+with. And we have been now
+I think
+
+85
+00:03:01,120 --> 00:03:06,800
+launching uh one like 117 days ago
+and
+
+86
+00:03:06,800 --> 00:03:09,760
+I've been like a long time uh actually
+
+87
+00:03:09,760 --> 00:03:12,159
+reader and watcher of the starter story
+
+88
+00:03:12,159 --> 00:03:15,599
+like universe which is great
+because I
+
+89
+00:03:15,599 --> 00:03:17,920
+found out about the Slack community like
+
+90
+00:03:17,920 --> 00:03:20,400
+I think uh 3 weeks after we have been
+
+91
+00:03:20,400 --> 00:03:22,480
+launching. I thought like dude I've
+
+92
+00:03:22,480 --> 00:03:23,760
+actually got something going on right
+
+93
+00:03:23,760 --> 00:03:26,159
+now. I might share and
+Yeah.
+Yeah.
+
+94
+00:03:26,159 --> 00:03:27,360
+That's cool. Well, why don't you show
+
+95
+00:03:27,360 --> 00:03:28,640
+off the app a little bit if you're open
+
+96
+00:03:28,640 --> 00:03:30,560
+to it? You can share your screen and
+
+97
+00:03:30,560 --> 00:03:32,480
+just kind of show us a little bit how it
+
+98
+00:03:32,480 --> 00:03:33,760
+works. I'm I'm curious to learn a little
+
+99
+00:03:33,760 --> 00:03:35,280
+bit more about how it works, too.
+So,
+
+100
+00:03:35,280 --> 00:03:37,120
+basically, when you go into through the
+
+101
+00:03:37,120 --> 00:03:38,720
+onboarding, you will connect your X
+
+102
+00:03:38,720 --> 00:03:40,799
+account and we will analyze everything
+
+103
+00:03:40,799 --> 00:03:43,680
+about you to create a voice and you will
+
+104
+00:03:43,680 --> 00:03:45,760
+see that here. You have also the ability
+
+105
+00:03:45,760 --> 00:03:48,799
+to add any creators that you like as
+
+106
+00:03:48,799 --> 00:03:51,599
+writing style. And then you can go into
+
+107
+00:03:51,599 --> 00:03:53,360
+this view where you can create posts. So
+
+108
+00:03:53,360 --> 00:03:55,920
+you can spin up random post ideas,
+
+109
+00:03:55,920 --> 00:03:58,159
+select like a topic from your knowledge
+
+110
+00:03:58,159 --> 00:03:59,840
+base where you can add any kind of
+
+111
+00:03:59,840 --> 00:04:02,080
+information or you can add like YouTube
+
+112
+00:04:02,080 --> 00:04:04,720
+videos and select the writing style. So
+
+113
+00:04:04,720 --> 00:04:06,640
+if I feel like okay for this post I have
+
+114
+00:04:06,640 --> 00:04:08,640
+in mind a writing style like Naval would
+
+115
+00:04:08,640 --> 00:04:11,120
+fit this. I can select that one and he
+
+116
+00:04:11,120 --> 00:04:13,200
+would depending on the post I will
+
+117
+00:04:13,200 --> 00:04:15,519
+select here. I can cook up like six
+
+118
+00:04:15,519 --> 00:04:17,359
+threats and you will get like six thread
+
+119
+00:04:17,359 --> 00:04:19,600
+starts. I don't have a YouTube on hand.
+
+120
+00:04:19,600 --> 00:04:22,479
+We could take take like a YouTube videos
+
+121
+00:04:22,479 --> 00:04:24,639
+a YouTube video from start a story.
+
+122
+00:04:24,639 --> 00:04:26,479
+Sure. Yeah. Go ahead. This is pretty
+
+123
+00:04:26,479 --> 00:04:29,199
+cool. So, it's like a way to help people
+
+124
+00:04:29,199 --> 00:04:33,199
+who want to post on X come up with ideas
+
+125
+00:04:33,199 --> 00:04:35,759
+kind of generate ideas or inspiration
+
+126
+00:04:35,759 --> 00:04:37,680
+from other people they follow. You know
+
+127
+00:04:37,680 --> 00:04:40,800
+what's funny is I had and this is you
+
+128
+00:04:40,800 --> 00:04:42,320
+probably hear this all the time, but I
+
+129
+00:04:42,320 --> 00:04:43,520
+had thought about something like this
+
+130
+00:04:43,520 --> 00:04:45,040
+for a while back and I was like it'd be
+
+131
+00:04:45,040 --> 00:04:47,600
+able to kind of generate ideas based on
+
+132
+00:04:47,600 --> 00:04:50,320
+other people's voices or styles and this
+
+133
+00:04:50,320 --> 00:04:51,680
+is kind of exactly what I was looking
+
+134
+00:04:51,680 --> 00:04:53,440
+for. That's so that's pretty awesome.
+
+135
+00:04:53,440 --> 00:04:55,600
+Yeah, right now I'm taking like I've
+
+136
+00:04:55,600 --> 00:04:57,040
+just added like the YouTube video,
+
+137
+00:04:57,040 --> 00:04:59,680
+right?
+And it's going to reference the
+
+138
+00:04:59,680 --> 00:05:01,759
+content of the video as context
+
+139
+00:05:01,759 --> 00:05:03,759
+basically. Now I can say for example,
+
+140
+00:05:03,759 --> 00:05:06,639
+hey create a value based with the key
+
+141
+00:05:06,639 --> 00:05:09,840
+insights from the video. Start the post
+
+142
+00:05:09,840 --> 00:05:12,880
+a fiveword hook and follow up with
+
+143
+00:05:12,880 --> 00:05:14,960
+starter story YouTube channel is
+
+144
+00:05:14,960 --> 00:05:16,960
+amazing. It's amazing. So that should be
+
+145
+00:05:16,960 --> 00:05:20,080
+enough. Now I can select say let's go
+
+146
+00:05:20,080 --> 00:05:21,840
+with Greg Eisenberg for this one. And
+
+147
+00:05:21,840 --> 00:05:23,600
+now it's cooking up the threat starts
+
+148
+00:05:23,600 --> 00:05:25,360
+and then from there on I can select like
+
+149
+00:05:25,360 --> 00:05:27,280
+the one I like the most and go to the
+
+150
+00:05:27,280 --> 00:05:29,520
+editor and do like the final touches.
+
+151
+00:05:29,520 --> 00:05:31,039
+And then I can post it either directly
+
+152
+00:05:31,039 --> 00:05:33,440
+to X or schedule it out. It's like a
+
+153
+00:05:33,440 --> 00:05:36,240
+really simple way basically to go from
+
+154
+00:05:36,240 --> 00:05:38,320
+like end to end, right? I need to post
+
+155
+00:05:38,320 --> 00:05:41,440
+something to keep active on X and like
+
+156
+00:05:41,440 --> 00:05:43,680
+grow my audience there
+to just having
+
+157
+00:05:43,680 --> 00:05:45,440
+the post finish and send it out. Yeah,
+
+158
+00:05:45,440 --> 00:05:46,960
+this one is good because it mentions
+
+159
+00:05:46,960 --> 00:05:49,840
+Lucas.
+Yeah, we just posted that video.
+
+160
+00:05:49,840 --> 00:05:51,280
+That's awesome. So, it's like it's
+
+161
+00:05:51,280 --> 00:05:54,080
+loading it up into a thread. Okay.
+Yeah.
+
+162
+00:05:54,080 --> 00:05:56,000
+Then from there on we can go into the
+
+163
+00:05:56,000 --> 00:05:57,520
+editor and you will see it's already
+
+164
+00:05:57,520 --> 00:06:00,479
+splitted like in the usual like threat
+
+165
+00:06:00,479 --> 00:06:03,440
+structure right
+I could add images or
+
+166
+00:06:03,440 --> 00:06:05,600
+like just just directly schedule it out
+
+167
+00:06:05,600 --> 00:06:08,240
+and that's it basically
+and we are just
+
+168
+00:06:08,240 --> 00:06:09,919
+we are like super early as I mentioned
+
+169
+00:06:09,919 --> 00:06:12,560
+like 3 months in we think that just by
+
+170
+00:06:12,560 --> 00:06:14,240
+everything we saw so far there's
+
+171
+00:06:14,240 --> 00:06:17,199
+something bigger behind this idea
+which
+
+172
+00:06:17,199 --> 00:06:19,919
+is just basically every I mean you are
+
+173
+00:06:19,919 --> 00:06:21,919
+the content guy you can tell me if I'm
+
+174
+00:06:21,919 --> 00:06:24,560
+wrong for me after have like after
+
+175
+00:06:24,560 --> 00:06:26,639
+starting on X and getting more and more
+
+176
+00:06:26,639 --> 00:06:29,360
+into content, every content piece is
+
+177
+00:06:29,360 --> 00:06:31,919
+basically downstream from writing.
+For
+
+178
+00:06:31,919 --> 00:06:33,199
+YouTube, you need like the script,
+
+179
+00:06:33,199 --> 00:06:35,039
+right? Depending on your YouTube video,
+
+180
+00:06:35,039 --> 00:06:36,720
+even for Tik Toks like short form
+
+181
+00:06:36,720 --> 00:06:39,600
+videos, you need scripts.
+X, Facebook,
+
+182
+00:06:39,600 --> 00:06:41,919
+LinkedIn is also downstream from writing
+
+183
+00:06:41,919 --> 00:06:44,319
+and I think if we pivot like that's the
+
+184
+00:06:44,319 --> 00:06:46,080
+big vision here. If we add those
+
+185
+00:06:46,080 --> 00:06:48,720
+possibilities and then go back to this
+
+186
+00:06:48,720 --> 00:06:50,560
+kind of view, we are going to create
+
+187
+00:06:50,560 --> 00:06:53,120
+something like imagine lovable just for
+
+188
+00:06:53,120 --> 00:06:55,919
+textbased content writing.
+That's cool.
+
+189
+00:06:55,919 --> 00:06:58,400
+That's that's the big vision here. Or is
+
+190
+00:06:58,400 --> 00:07:00,160
+as I as I mentioned, we are like super
+
+191
+00:07:00,160 --> 00:07:02,960
+early.
+Yeah.
+But that's that's what
+
+192
+00:07:02,960 --> 00:07:04,400
+we're working for.
+Yeah, that's awesome.
+
+193
+00:07:04,400 --> 00:07:05,680
+Yeah. And I yeah I think that does
+
+194
+00:07:05,680 --> 00:07:07,840
+resonate because yeah I do a lot of
+
+195
+00:07:07,840 --> 00:07:09,759
+content for starter story on Twitter and
+
+196
+00:07:09,759 --> 00:07:11,840
+LinkedIn and Instagram and YouTube
+
+197
+00:07:11,840 --> 00:07:14,080
+obviously and all of our kind of written
+
+198
+00:07:14,080 --> 00:07:17,199
+content on X and LinkedIn for example is
+
+199
+00:07:17,199 --> 00:07:19,360
+downstream of some bigger piece of
+
+200
+00:07:19,360 --> 00:07:21,039
+content whether that's something we
+
+201
+00:07:21,039 --> 00:07:23,120
+wrote something we published something
+
+202
+00:07:23,120 --> 00:07:25,759
+like that
+and so yeah even as I was
+
+203
+00:07:25,759 --> 00:07:28,160
+watching you use that tool I was like oh
+
+204
+00:07:28,160 --> 00:07:30,479
+like I could see you know that being
+
+205
+00:07:30,479 --> 00:07:33,199
+really beneficial for us
+you know to be
+
+206
+00:07:33,199 --> 00:07:35,360
+able to like to give it a lot context to
+
+207
+00:07:35,360 --> 00:07:37,680
+give it specific context and have it
+
+208
+00:07:37,680 --> 00:07:40,479
+already understand. For example, I run
+
+209
+00:07:40,479 --> 00:07:42,560
+the Star Twitter account.
+Yeah.
+To have
+
+210
+00:07:42,560 --> 00:07:44,639
+it understand the voice and that way we
+
+211
+00:07:44,639 --> 00:07:46,080
+can kind of just produce content a
+
+212
+00:07:46,080 --> 00:07:47,680
+little cleaner, a little faster.
+Yeah,
+
+213
+00:07:47,680 --> 00:07:50,400
+that's that's exactly what we're going
+
+214
+00:07:50,400 --> 00:07:52,880
+for. Yeah.
+Cool. Cool. Okay, let's let's
+
+215
+00:07:52,880 --> 00:07:55,039
+just do one step back. So, obviously
+
+216
+00:07:55,039 --> 00:07:57,680
+like this is an awesome tool and has all
+
+217
+00:07:57,680 --> 00:07:59,599
+these functionalities.
+
+218
+00:07:59,599 --> 00:08:02,080
+What like were you doing before this?
+
+219
+00:08:02,080 --> 00:08:03,759
+Like what's kind of your background? I'm
+
+220
+00:08:03,759 --> 00:08:05,520
+assuming you had some programming
+
+221
+00:08:05,520 --> 00:08:08,639
+experience or
+Yeah, maybe just tell us a
+
+222
+00:08:08,639 --> 00:08:10,400
+little bit more about that.
+So, I was
+
+223
+00:08:10,400 --> 00:08:12,400
+actually sadly I was studying business
+
+224
+00:08:12,400 --> 00:08:14,879
+admin 3 years ago.
+How how old are you
+
+225
+00:08:14,879 --> 00:08:17,199
+by the way?
+I'm 24. Yeah.
+Okay, nice.
+
+226
+00:08:17,199 --> 00:08:19,680
+Pretty young. Cool.
+And I Yeah, I've
+
+227
+00:08:19,680 --> 00:08:21,360
+been studying business admin and kind of
+
+228
+00:08:21,360 --> 00:08:23,199
+towards the end I kind of realized way
+
+229
+00:08:23,199 --> 00:08:25,599
+too late when I was far too deep into it
+
+230
+00:08:25,599 --> 00:08:27,599
+to just say, "Okay, I'm going going to
+
+231
+00:08:27,599 --> 00:08:29,360
+quit." I realized, okay, I will not
+
+232
+00:08:29,360 --> 00:08:31,520
+spend my career on this. And then by
+
+233
+00:08:31,520 --> 00:08:34,640
+just a happy accident, I got into data
+
+234
+00:08:34,640 --> 00:08:36,560
+science and that led me into going into
+
+235
+00:08:36,560 --> 00:08:38,479
+a data science job where I was doing
+
+236
+00:08:38,479 --> 00:08:40,399
+like business intelligence engineering.
+
+237
+00:08:40,399 --> 00:08:43,039
+But I quickly got like ever since I've
+
+238
+00:08:43,039 --> 00:08:44,959
+been to honest like ever since I've been
+
+239
+00:08:44,959 --> 00:08:46,959
+really young. I didn't see myself like
+
+240
+00:08:46,959 --> 00:08:49,519
+working the normal corporate job, just
+
+241
+00:08:49,519 --> 00:08:51,120
+not something that's fitting me. I think
+
+242
+00:08:51,120 --> 00:08:53,120
+after two years I got really
+
+243
+00:08:53,120 --> 00:08:54,880
+uncomfortable in that day job and I was
+
+244
+00:08:54,880 --> 00:08:57,519
+so fed up that I started like doing
+
+245
+00:08:57,519 --> 00:08:59,440
+small side projects again like in high
+
+246
+00:08:59,440 --> 00:09:02,720
+school and then my first side project
+
+247
+00:09:02,720 --> 00:09:05,519
+got like viral on Reddit and because I
+
+248
+00:09:05,519 --> 00:09:07,440
+wanted to share that I started an ex
+
+249
+00:09:07,440 --> 00:09:10,640
+account like last year September I think
+
+250
+00:09:10,640 --> 00:09:12,399
+on the 1st September I made my first ex
+
+251
+00:09:12,399 --> 00:09:14,560
+post.
+Oh so like not not even a year
+
+252
+00:09:14,560 --> 00:09:16,800
+ago.
+Yeah. and never had a social media
+
+253
+00:09:16,800 --> 00:09:18,000
+or something like that and I just
+
+254
+00:09:18,000 --> 00:09:20,240
+started to share what happened to me
+
+255
+00:09:20,240 --> 00:09:22,399
+basically after that Reddit post blew up
+
+256
+00:09:22,399 --> 00:09:24,720
+and that got me into like the tech
+
+257
+00:09:24,720 --> 00:09:27,680
+startup scene on Twitter and I started
+
+258
+00:09:27,680 --> 00:09:31,440
+to just kind of bid in public and yeah
+
+259
+00:09:31,440 --> 00:09:34,160
+then I think it's now 9 months later I'm
+
+260
+00:09:34,160 --> 00:09:36,320
+here I quit my job I said okay let's go
+
+261
+00:09:36,320 --> 00:09:39,519
+for like all in into this project
+so I'm
+
+262
+00:09:39,519 --> 00:09:42,720
+a first-time founder and I met like I
+
+263
+00:09:42,720 --> 00:09:45,519
+met my two co co-founders on Twitter
+
+264
+00:09:45,519 --> 00:09:48,480
+I have way more startup experience but I
+
+265
+00:09:48,480 --> 00:09:50,240
+kind of bring the let's say domain
+
+266
+00:09:50,240 --> 00:09:53,519
+expertise like
+sure
+I think I grew a bit
+
+267
+00:09:53,519 --> 00:09:55,600
+fast on like faster than average on
+
+268
+00:09:55,600 --> 00:09:57,440
+Twitter just by doing that and actually
+
+269
+00:09:57,440 --> 00:10:00,399
+documenting that in public I attracted
+
+270
+00:10:00,399 --> 00:10:02,080
+while still having a day job I attracted
+
+271
+00:10:02,080 --> 00:10:03,519
+a lot of freelance clients for
+
+272
+00:10:03,519 --> 00:10:05,360
+ghostwriting. So people were asking me
+
+273
+00:10:05,360 --> 00:10:07,839
+to like manage and write posts for them
+
+274
+00:10:07,839 --> 00:10:10,080
+on Twitter and at some point that got so
+
+275
+00:10:10,080 --> 00:10:12,480
+much actually that I had to come up with
+
+276
+00:10:12,480 --> 00:10:16,959
+a hacky workflow like using chatbt and
+
+277
+00:10:16,959 --> 00:10:19,279
+at the same time like during that time I
+
+278
+00:10:19,279 --> 00:10:21,279
+met Robin my my co-founder one of my
+
+279
+00:10:21,279 --> 00:10:23,360
+co-founders and then after talking for a
+
+280
+00:10:23,360 --> 00:10:25,680
+bit we decided to basically productize
+
+281
+00:10:25,680 --> 00:10:27,920
+that hacky workflow I had for myself and
+
+282
+00:10:27,920 --> 00:10:29,279
+that's
+Yeah. So were you just kind of
+
+283
+00:10:29,279 --> 00:10:30,959
+like copying and pasting stuff into chat
+
+284
+00:10:30,959 --> 00:10:32,560
+GPT and kind of having it write stuff
+
+285
+00:10:32,560 --> 00:10:34,560
+for you? Yeah, I had like a big really
+
+286
+00:10:34,560 --> 00:10:36,880
+big prompt and I was scraping post by
+
+287
+00:10:36,880 --> 00:10:39,120
+really big accounts in the niche of my
+
+288
+00:10:39,120 --> 00:10:41,279
+clients. That was like made it really
+
+289
+00:10:41,279 --> 00:10:43,360
+made it kind of easy to go and try out
+
+290
+00:10:43,360 --> 00:10:45,120
+this idea. Yeah.
+Okay. So, you're kind
+
+291
+00:10:45,120 --> 00:10:47,680
+of you're ghost writing a little bit.
+
+292
+00:10:47,680 --> 00:10:49,760
+You're you're hacking it together. I I
+
+293
+00:10:49,760 --> 00:10:51,519
+understand that. I've done some writing
+
+294
+00:10:51,519 --> 00:10:53,600
+obviously for Starry and others and I
+
+295
+00:10:53,600 --> 00:10:54,800
+did a lot of that where I'm just like
+
+296
+00:10:54,800 --> 00:10:56,880
+copying and pasting big prompts and kind
+
+297
+00:10:56,880 --> 00:10:58,720
+of trying to make it sound good after
+
+298
+00:10:58,720 --> 00:11:00,399
+the fact.
+So, then you meet your
+
+299
+00:11:00,399 --> 00:11:02,079
+co-founders on Twitter. Tell us about
+
+300
+00:11:02,079 --> 00:11:03,680
+that. like what was that like? Was it
+
+301
+00:11:03,680 --> 00:11:05,519
+just like a DM? Was it kind of
+
+302
+00:11:05,519 --> 00:11:07,600
+commenting or how did that work?
+Yeah,
+
+303
+00:11:07,600 --> 00:11:10,160
+actually my co-founder, he ran like a
+
+304
+00:11:10,160 --> 00:11:12,160
+community just for builders, just for
+
+305
+00:11:12,160 --> 00:11:14,880
+fun to connect with other ones and like
+
+306
+00:11:14,880 --> 00:11:16,800
+multiple people from that community that
+
+307
+00:11:16,800 --> 00:11:18,399
+were like reaching out to me and I've
+
+308
+00:11:18,399 --> 00:11:21,519
+just I didn't I'm not the big community
+
+309
+00:11:21,519 --> 00:11:24,240
+guy. So, I kind of ghosted them for them
+
+310
+00:11:24,240 --> 00:11:27,440
+for a bit after he he contacted me and I
+
+311
+00:11:27,440 --> 00:11:28,800
+was like, "Hey, dude. I'm also from
+
+312
+00:11:28,800 --> 00:11:30,880
+Germany. Let's hop on a call, just
+
+313
+00:11:30,880 --> 00:11:32,160
+connect." And then we had like three
+
+314
+00:11:32,160 --> 00:11:34,480
+courts and it made really like I was
+
+315
+00:11:34,480 --> 00:11:36,880
+looking for builder friends all my life
+
+316
+00:11:36,880 --> 00:11:39,200
+because I come from like not a big city
+
+317
+00:11:39,200 --> 00:11:41,760
+in Germany. I have nobody that is into
+
+318
+00:11:41,760 --> 00:11:44,720
+this space. So meeting people like that
+
+319
+00:11:44,720 --> 00:11:47,120
+was really nice. And then we connected
+
+320
+00:11:47,120 --> 00:11:48,800
+really good and like I think in the
+
+321
+00:11:48,800 --> 00:11:50,720
+third call it was like hey what are you
+
+322
+00:11:50,720 --> 00:11:52,640
+actually going to work on for your next
+
+323
+00:11:52,640 --> 00:11:54,640
+project? And we discovered hey we want
+
+324
+00:11:54,640 --> 00:11:56,800
+to work on the exact same problem. So
+
+325
+00:11:56,800 --> 00:11:59,040
+let's team up. And the next day we got
+
+326
+00:11:59,040 --> 00:12:01,040
+like the GitHub repo. Yeah.
+
+327
+00:12:01,040 --> 00:12:03,920
+created it and then we started to work
+
+328
+00:12:03,920 --> 00:12:05,920
+and that's I think that's 8 months ago
+
+329
+00:12:05,920 --> 00:12:08,079
+and since then I've only met them two
+
+330
+00:12:08,079 --> 00:12:10,000
+times in real life Berlin and we are
+
+331
+00:12:10,000 --> 00:12:14,480
+like working 20 24/7 in cos actually
+
+332
+00:12:14,480 --> 00:12:16,560
+from the moment we wake up we are like
+
+333
+00:12:16,560 --> 00:12:19,680
+working remotely together
+yeah cool
+
+334
+00:12:19,680 --> 00:12:22,720
+that's awesome so tell us about I want
+
+335
+00:12:22,720 --> 00:12:24,240
+to know a little bit more about like
+
+336
+00:12:24,240 --> 00:12:26,160
+building it you know maybe not the
+
+337
+00:12:26,160 --> 00:12:28,000
+technical aspects but like give us some
+
+338
+00:12:28,000 --> 00:12:30,160
+of the logistics right like so you met
+
+339
+00:12:30,160 --> 00:12:32,000
+your co-founder, you start talking about
+
+340
+00:12:32,000 --> 00:12:34,000
+like, okay, let's do this thing from
+
+341
+00:12:34,000 --> 00:12:36,959
+that inception point to like a viable
+
+342
+00:12:36,959 --> 00:12:38,880
+MVP. What does that look like?
+
+343
+00:12:38,880 --> 00:12:41,360
+Especially working remotely and kind of
+
+344
+00:12:41,360 --> 00:12:43,680
+Yeah,
+we basically had to figure out a
+
+345
+00:12:43,680 --> 00:12:46,720
+way to productize what I've got going on
+
+346
+00:12:46,720 --> 00:12:48,800
+for myself, right? And there there's a
+
+347
+00:12:48,800 --> 00:12:51,279
+lot that comes with that and we decided
+
+348
+00:12:51,279 --> 00:12:53,120
+to go with a boiler plate, basically a
+
+349
+00:12:53,120 --> 00:12:55,680
+starter kit to build like a web app. So
+
+350
+00:12:55,680 --> 00:12:57,600
+we don't have to start from scratch with
+
+351
+00:12:57,600 --> 00:12:59,360
+all the user authentication and stuff
+
+352
+00:12:59,360 --> 00:13:01,200
+like that. That one got us off the
+
+353
+00:13:01,200 --> 00:13:03,279
+ground really quickly. And the first
+
+354
+00:13:03,279 --> 00:13:06,079
+version was just super basic. Like we
+
+355
+00:13:06,079 --> 00:13:07,600
+couldn't charge for that. The first
+
+356
+00:13:07,600 --> 00:13:09,680
+version was just what you saw a minute
+
+357
+00:13:09,680 --> 00:13:11,839
+ago but just for tweet ideas. So you
+
+358
+00:13:11,839 --> 00:13:14,240
+would get random tweet ideas
+and we were
+
+359
+00:13:14,240 --> 00:13:16,320
+like okay let's get this into the hands
+
+360
+00:13:16,320 --> 00:13:19,040
+of our builder friends and that are also
+
+361
+00:13:19,040 --> 00:13:21,200
+posting on X, right? let's see if this
+
+362
+00:13:21,200 --> 00:13:23,279
+is actually something people want
+
+363
+00:13:23,279 --> 00:13:25,839
+because it's like looking back it's
+
+364
+00:13:25,839 --> 00:13:28,079
+really hard to do three things at once
+
+365
+00:13:28,079 --> 00:13:29,839
+really good instead of one thing. So it
+
+366
+00:13:29,839 --> 00:13:31,920
+would really like we would have moved
+
+367
+00:13:31,920 --> 00:13:33,760
+way faster I think if we have just
+
+368
+00:13:33,760 --> 00:13:35,600
+concentrated on Twitter or just
+
+369
+00:13:35,600 --> 00:13:37,920
+concentrated on Reddit and by doing
+
+370
+00:13:37,920 --> 00:13:39,600
+everything we also had problems to
+
+371
+00:13:39,600 --> 00:13:41,519
+market it because it's really hard to
+
+372
+00:13:41,519 --> 00:13:43,680
+define like which kind of person
+
+373
+00:13:43,680 --> 00:13:45,760
+actually has a use case for all three of
+
+374
+00:13:45,760 --> 00:13:47,600
+those platforms right
+that's interesting
+
+375
+00:13:47,600 --> 00:13:50,000
+yeah
+and yeah we got like the first
+
+376
+00:13:50,000 --> 00:13:52,560
+version done which was super scrappy so
+
+377
+00:13:52,560 --> 00:13:54,720
+we hit up like all our builder friends
+
+378
+00:13:54,720 --> 00:13:56,560
+that were also on Twitter and posting it
+
+379
+00:13:56,560 --> 00:13:58,160
+and we're asking them hey can you test
+
+380
+00:13:58,160 --> 00:14:00,800
+this out for we just need feedback and
+
+381
+00:14:00,800 --> 00:14:03,120
+then we got super harsh feedback and we
+
+382
+00:14:03,120 --> 00:14:05,680
+improved the product a lot and then I
+
+383
+00:14:05,680 --> 00:14:07,920
+think a couple weeks later we just said
+
+384
+00:14:07,920 --> 00:14:09,920
+okay this is enough now we're going to
+
+385
+00:14:09,920 --> 00:14:12,800
+launch this and
+that's how that process
+
+386
+00:14:12,800 --> 00:14:15,760
+went so we just took my workflow and
+
+387
+00:14:15,760 --> 00:14:17,279
+asked ourselves okay how can we make
+
+388
+00:14:17,279 --> 00:14:19,920
+this accessible for everybody so
+
+389
+00:14:19,920 --> 00:14:22,560
+basically building a good UI for it
+I
+
+390
+00:14:22,560 --> 00:14:24,240
+want to go into if you're if you're open
+
+391
+00:14:24,240 --> 00:14:27,120
+to it like those all those DMs you sent
+
+392
+00:14:27,120 --> 00:14:28,560
+like the the people you were trying to
+
+393
+00:14:28,560 --> 00:14:30,800
+get to use the product at the beginning.
+
+394
+00:14:30,800 --> 00:14:32,720
+So just this is probably more for me
+
+395
+00:14:32,720 --> 00:14:34,160
+like you know I know we follow each
+
+396
+00:14:34,160 --> 00:14:35,360
+other on Twitter and I've I've been in
+
+397
+00:14:35,360 --> 00:14:36,720
+the process of trying to build my first
+
+398
+00:14:36,720 --> 00:14:39,279
+thing which is almost ready and now I'm
+
+399
+00:14:39,279 --> 00:14:41,519
+at a point where I'm like damn now I got
+
+400
+00:14:41,519 --> 00:14:43,839
+people have to see this.
+Yeah,
+you know
+
+401
+00:14:43,839 --> 00:14:45,199
+I have to actually share it with
+
+402
+00:14:45,199 --> 00:14:48,720
+somebody and I feel like a mental block
+
+403
+00:14:48,720 --> 00:14:51,279
+of like it sucks you know I know it
+
+404
+00:14:51,279 --> 00:14:53,839
+sucks but I have to share it. So, I
+
+405
+00:14:53,839 --> 00:14:54,880
+don't know if I'm looking for advice,
+
+406
+00:14:54,880 --> 00:14:56,880
+but just like what was bring bring us
+
+407
+00:14:56,880 --> 00:14:59,279
+into that like how many people did you
+
+408
+00:14:59,279 --> 00:15:01,199
+DM and it's probably hard to like
+
+409
+00:15:01,199 --> 00:15:02,880
+remember the exact numbers, but let's
+
+410
+00:15:02,880 --> 00:15:04,480
+just say out of 100, how many people
+
+411
+00:15:04,480 --> 00:15:06,480
+responded and what was some of that
+
+412
+00:15:06,480 --> 00:15:09,120
+feedback and how did that like feel?
+I
+
+413
+00:15:09,120 --> 00:15:11,040
+think like because those were our
+
+414
+00:15:11,040 --> 00:15:12,800
+friends. I'm not going into that like
+
+415
+00:15:12,800 --> 00:15:14,800
+they were down to test anything. When it
+
+416
+00:15:14,800 --> 00:15:16,880
+comes to like strangers and we had the
+
+417
+00:15:16,880 --> 00:15:19,360
+first version out and we did the real
+
+418
+00:15:19,360 --> 00:15:20,720
+launch, so people were actually paying
+
+419
+00:15:20,720 --> 00:15:22,720
+for the product. We made like a post
+
+420
+00:15:22,720 --> 00:15:25,199
+saying, "Hey, this is really like we
+
+421
+00:15:25,199 --> 00:15:26,800
+made a no-brainer offer basically
+
+422
+00:15:26,800 --> 00:15:29,040
+launching and we said you can get access
+
+423
+00:15:29,040 --> 00:15:31,680
+for a year for I think let I think it
+
+424
+00:15:31,680 --> 00:15:34,399
+was like 50 bucks." So, it's not even
+
+425
+00:15:34,399 --> 00:15:36,800
+like roughly $4 a month. A no-brainer,
+
+426
+00:15:36,800 --> 00:15:38,880
+right? So, what's the risk?
+And that's
+
+427
+00:15:38,880 --> 00:15:41,279
+what we got like the first 10 paying
+
+428
+00:15:41,279 --> 00:15:44,000
+users the same day
+and then we just did
+
+429
+00:15:44,000 --> 00:15:47,199
+two posts.
+So, that's kind of a lucky
+
+430
+00:15:47,199 --> 00:15:50,000
+shot. Maybe the real work started after
+
+431
+00:15:50,000 --> 00:15:52,880
+that like the next users that those were
+
+432
+00:15:52,880 --> 00:15:56,959
+the real pain and I started to do stuff
+
+433
+00:15:56,959 --> 00:15:59,120
+that like as they say that doesn't
+
+434
+00:15:59,120 --> 00:16:01,680
+scale. So I actually I had I was
+
+435
+00:16:01,680 --> 00:16:03,759
+manually researching accounts where I
+
+436
+00:16:03,759 --> 00:16:05,600
+thought okay these guys are really
+
+437
+00:16:05,600 --> 00:16:08,079
+active on Twitter they might need help
+
+438
+00:16:08,079 --> 00:16:10,320
+with content. So, I prepared a Loom
+
+439
+00:16:10,320 --> 00:16:12,240
+video for every single one, highly
+
+440
+00:16:12,240 --> 00:16:14,560
+personalized, where I actually shared
+
+441
+00:16:14,560 --> 00:16:17,040
+myself being on their Twitter page and
+
+442
+00:16:17,040 --> 00:16:18,959
+being like, "Hey, I saw that you do this
+
+443
+00:16:18,959 --> 00:16:20,560
+and this and you need like Twitter to
+
+444
+00:16:20,560 --> 00:16:23,120
+grow your agency. Maybe this is how you
+
+445
+00:16:23,120 --> 00:16:25,120
+can create content with Puzzle." And I
+
+446
+00:16:25,120 --> 00:16:28,079
+did I did this I think just one weekend.
+
+447
+00:16:28,079 --> 00:16:30,560
+I did it over 100 times. I think like a
+
+448
+00:16:30,560 --> 00:16:32,959
+longer weekend. And that was a painful
+
+449
+00:16:32,959 --> 00:16:34,720
+process because most of them didn't get
+
+450
+00:16:34,720 --> 00:16:36,639
+back to me. But I actually could see
+
+451
+00:16:36,639 --> 00:16:38,560
+something which was really important.
+
+452
+00:16:38,560 --> 00:16:40,320
+They wouldn't answer, but they still
+
+453
+00:16:40,320 --> 00:16:42,000
+signed up. That's something that made me
+
+454
+00:16:42,000 --> 00:16:43,920
+go, "Hey, wait, maybe I don't even need
+
+455
+00:16:43,920 --> 00:16:46,560
+the answers. I just need need to get the
+
+456
+00:16:46,560 --> 00:16:50,079
+link to our app into me as many hands as
+
+457
+00:16:50,079 --> 00:16:52,399
+possible." And it's up to them because I
+
+458
+00:16:52,399 --> 00:16:53,759
+think the friction to sign up for
+
+459
+00:16:53,759 --> 00:16:55,360
+something or the friction to actually
+
+460
+00:16:55,360 --> 00:16:57,279
+get into the conversation with somebody,
+
+461
+00:16:57,279 --> 00:16:59,759
+those are like different frictions.
+
+462
+00:16:59,759 --> 00:17:02,160
+Yeah. And like to get feedback, it was
+
+463
+00:17:02,160 --> 00:17:04,400
+far easier to contact like the the
+
+464
+00:17:04,400 --> 00:17:06,640
+already paying users and we got into
+
+465
+00:17:06,640 --> 00:17:09,120
+like we had many video calls. So I would
+
+466
+00:17:09,120 --> 00:17:11,919
+advise like do a lot of posts and ask
+
+467
+00:17:11,919 --> 00:17:14,880
+like just ask directly, hey, I need some
+
+468
+00:17:14,880 --> 00:17:16,480
+feedback from people that would see
+
+469
+00:17:16,480 --> 00:17:19,439
+themselves using this app super early
+
+470
+00:17:19,439 --> 00:17:22,799
+and maybe do like once like one post of
+
+471
+00:17:22,799 --> 00:17:25,120
+these types every second day and then
+
+472
+00:17:25,120 --> 00:17:27,280
+spin up the concept like sometimes just
+
+473
+00:17:27,280 --> 00:17:29,440
+a screenshot sometimes a loom video
+
+474
+00:17:29,440 --> 00:17:31,840
+explaining it sometimes maybe a POV
+
+475
+00:17:31,840 --> 00:17:34,160
+video of yourself using it to show the
+
+476
+00:17:34,160 --> 00:17:36,400
+use case and then I would do like I
+
+477
+00:17:36,400 --> 00:17:38,640
+would go into code dumps and That's one
+
+478
+00:17:38,640 --> 00:17:40,799
+that one is really painful because you
+
+479
+00:17:40,799 --> 00:17:42,480
+can expect like depending on the how
+
+480
+00:17:42,480 --> 00:17:45,200
+good the code DM is like I would say 5%
+
+481
+00:17:45,200 --> 00:17:48,559
+answers for that mean means five people
+
+482
+00:17:48,559 --> 00:17:51,440
+maybe answer from 100 and I think the
+
+483
+00:17:51,440 --> 00:17:54,400
+more if you're looking for like say
+
+484
+00:17:54,400 --> 00:17:56,480
+systemized growth thing you want to get
+
+485
+00:17:56,480 --> 00:17:58,880
+from those code DMs is actually more the
+
+486
+00:17:58,880 --> 00:18:01,200
+feedback seeing which code DM script is
+
+487
+00:18:01,200 --> 00:18:02,720
+working and then later on you can
+
+488
+00:18:02,720 --> 00:18:04,880
+systemize that and send out automated
+
+489
+00:18:04,880 --> 00:18:07,120
+DM. So that's that's that was the big
+
+490
+00:18:07,120 --> 00:18:09,440
+learning just seeing okay targeting
+
+491
+00:18:09,440 --> 00:18:11,520
+different people seeing how they respond
+
+492
+00:18:11,520 --> 00:18:14,240
+and then seeing that they actually
+
+493
+00:18:14,240 --> 00:18:16,080
+didn't that they sign up but they don't
+
+494
+00:18:16,080 --> 00:18:18,320
+answer. So getting them to sign up is
+
+495
+00:18:18,320 --> 00:18:20,240
+easier to get it than getting them on a
+
+496
+00:18:20,240 --> 00:18:22,320
+talk or video call to to get like
+
+497
+00:18:22,320 --> 00:18:24,960
+feedback, right?
+And we honest we wanted
+
+498
+00:18:24,960 --> 00:18:27,360
+harsh feedback. That's the thing we we
+
+499
+00:18:27,360 --> 00:18:29,600
+are looking for. Like every time people
+
+500
+00:18:29,600 --> 00:18:31,440
+reach out to us and say like hey I'm
+
+501
+00:18:31,440 --> 00:18:33,600
+super sorry actually I found this bug.
+
+502
+00:18:33,600 --> 00:18:35,200
+I'm always like, "Dude, you want to make
+
+503
+00:18:35,200 --> 00:18:37,039
+this thing amazing?" Like, "Never be
+
+504
+00:18:37,039 --> 00:18:39,039
+afraid to hit me up." Like every sign
+
+505
+00:18:39,039 --> 00:18:41,600
+up, I like research them manually on Hex
+
+506
+00:18:41,600 --> 00:18:43,919
+and I write them a code in case saying,
+
+507
+00:18:43,919 --> 00:18:45,360
+"Hey, I just saw you signed up for
+
+508
+00:18:45,360 --> 00:18:47,679
+poster. We're super happy. Our mission
+
+509
+00:18:47,679 --> 00:18:49,280
+is to make this like the best content
+
+510
+00:18:49,280 --> 00:18:51,200
+creation tool for Twitter and later on
+
+511
+00:18:51,200 --> 00:18:53,280
+other platforms. If you have anything
+
+512
+00:18:53,280 --> 00:18:54,960
+that's not working right, if you need
+
+513
+00:18:54,960 --> 00:18:56,960
+help with anything, always free, feel
+
+514
+00:18:56,960 --> 00:18:58,640
+free to hit me up." And those are like
+
+515
+00:18:58,640 --> 00:19:00,240
+the little things that really don't
+
+516
+00:19:00,240 --> 00:19:03,760
+scale, but they give like I've gotten a
+
+517
+00:19:03,760 --> 00:19:06,559
+100% positive response rate on those
+
+518
+00:19:06,559 --> 00:19:08,320
+things.
+Yeah, that's cool. And that's
+
+519
+00:19:08,320 --> 00:19:10,559
+great. I mean, that's like it goes to
+
+520
+00:19:10,559 --> 00:19:13,919
+show just how much I don't want to say
+
+521
+00:19:13,919 --> 00:19:15,840
+manual, but maybe that is like manual
+
+522
+00:19:15,840 --> 00:19:17,679
+work at the beginning you're doing,
+
+523
+00:19:17,679 --> 00:19:20,160
+right? You're
+researching individuals,
+
+524
+00:19:20,160 --> 00:19:22,320
+you're sending individual looms, you're
+
+525
+00:19:22,320 --> 00:19:24,559
+sending individual DMs, getting
+
+526
+00:19:24,559 --> 00:19:26,559
+individual feedback. And uh I don't
+
+527
+00:19:26,559 --> 00:19:28,160
+know. I think that's what like separates
+
+528
+00:19:28,160 --> 00:19:30,480
+people, right? Is like it's cool to
+
+529
+00:19:30,480 --> 00:19:31,679
+build something and that's kind of where
+
+530
+00:19:31,679 --> 00:19:34,160
+I feel like I am
+and then it's another
+
+531
+00:19:34,160 --> 00:19:36,400
+level to be like let me go just like
+
+532
+00:19:36,400 --> 00:19:37,919
+kind of do all this stuff that doesn't
+
+533
+00:19:37,919 --> 00:19:39,760
+scale. And I think that's that's pretty
+
+534
+00:19:39,760 --> 00:19:41,760
+cool and I think it's like really good
+
+535
+00:19:41,760 --> 00:19:44,480
+tactical advice I think.
+Okay. So you
+
+536
+00:19:44,480 --> 00:19:46,240
+you do all these DMs, you get all this
+
+537
+00:19:46,240 --> 00:19:48,160
+feedback, you start making you obviously
+
+538
+00:19:48,160 --> 00:19:49,520
+make a few sales in the first day is
+
+539
+00:19:49,520 --> 00:19:51,440
+what you said. Maybe just briefly touch
+
+540
+00:19:51,440 --> 00:19:53,520
+on if you can like how did you know like
+
+541
+00:19:53,520 --> 00:19:55,200
+you should keep going? So you're getting
+
+542
+00:19:55,200 --> 00:19:57,520
+this feedback and people are people are
+
+543
+00:19:57,520 --> 00:19:59,120
+saying oh this sucks or this works or
+
+544
+00:19:59,120 --> 00:20:00,880
+whatever. Did you have anything that
+
+545
+00:20:00,880 --> 00:20:03,760
+made you seem say like okay there's this
+
+546
+00:20:03,760 --> 00:20:06,000
+is feedback this is harsh but I think
+
+547
+00:20:06,000 --> 00:20:08,080
+this can still work.
+There are a couple
+
+548
+00:20:08,080 --> 00:20:10,320
+things but in the early stages like 2
+
+549
+00:20:10,320 --> 00:20:12,640
+weeks after launch we still had like a
+
+550
+00:20:12,640 --> 00:20:14,880
+really basic MVP. We reached out to
+
+551
+00:20:14,880 --> 00:20:16,960
+every user asking for like a quick video
+
+552
+00:20:16,960 --> 00:20:19,440
+call telling basically we on the user
+
+553
+00:20:19,440 --> 00:20:21,520
+call by offering value first. We said,
+
+554
+00:20:21,520 --> 00:20:23,840
+"Hey, we grew our accounts to this size
+
+555
+00:20:23,840 --> 00:20:26,000
+in this time. Let's do like a profile
+
+556
+00:20:26,000 --> 00:20:27,600
+audit." And that's how we got them on a
+
+557
+00:20:27,600 --> 00:20:30,320
+call and the la like the last 30% of the
+
+558
+00:20:30,320 --> 00:20:32,320
+call were like, "Hey, let tell us like
+
+559
+00:20:32,320 --> 00:20:33,760
+some feedback please about that. What
+
+560
+00:20:33,760 --> 00:20:36,159
+can we improve?" Right? So, one of those
+
+561
+00:20:36,159 --> 00:20:38,240
+guys that got got like the lifetime deal
+
+562
+00:20:38,240 --> 00:20:39,919
+basically, which was really heavily
+
+563
+00:20:39,919 --> 00:20:42,640
+discounted. And we he told us that this
+
+564
+00:20:42,640 --> 00:20:45,360
+stage he's using it daily to come up
+
+565
+00:20:45,360 --> 00:20:47,760
+with post ideas. So he runs like a
+
+566
+00:20:47,760 --> 00:20:49,760
+design agency and he had more followers
+
+567
+00:20:49,760 --> 00:20:52,960
+at that stage than both of us and he was
+
+568
+00:20:52,960 --> 00:20:55,200
+relying on he told us in the call he's
+
+569
+00:20:55,200 --> 00:20:58,720
+relying on the post to attract clients.
+
+570
+00:20:58,720 --> 00:21:00,480
+So that's really good. That's a really
+
+571
+00:21:00,480 --> 00:21:02,320
+good sign because for us it means we
+
+572
+00:21:02,320 --> 00:21:05,360
+need content to to get like a business
+
+573
+00:21:05,360 --> 00:21:07,919
+return on invest. So yeah
+that's that's
+
+574
+00:21:07,919 --> 00:21:09,520
+usually the better type of problem to
+
+575
+00:21:09,520 --> 00:21:12,640
+solve like a not a that's a painkiller
+
+576
+00:21:12,640 --> 00:21:14,400
+problem basically and not a vitamin
+
+577
+00:21:14,400 --> 00:21:17,120
+problem. and him telling us he uses he
+
+578
+00:21:17,120 --> 00:21:19,679
+uses the product every day. That was the
+
+579
+00:21:19,679 --> 00:21:22,000
+big aha moment. Then we got the same
+
+580
+00:21:22,000 --> 00:21:23,760
+like not everybody falls into that
+
+581
+00:21:23,760 --> 00:21:26,240
+category like you have some like the
+
+582
+00:21:26,240 --> 00:21:29,039
+user activity just ranges from user user
+
+583
+00:21:29,039 --> 00:21:31,520
+to user but we got more and more people
+
+584
+00:21:31,520 --> 00:21:35,280
+like that and some power users actually.
+
+585
+00:21:35,280 --> 00:21:37,760
+Then later on we use switch to post hog
+
+586
+00:21:37,760 --> 00:21:40,240
+for analytics and we could see how long
+
+587
+00:21:40,240 --> 00:21:42,480
+they actually spent in the app. That
+
+588
+00:21:42,480 --> 00:21:44,960
+thing was actually the moment I saw that
+
+589
+00:21:44,960 --> 00:21:46,720
+one of the paying users spent like one
+
+590
+00:21:46,720 --> 00:21:48,720
+and a half hours on average creating
+
+591
+00:21:48,720 --> 00:21:50,960
+content and I was like, "Hey, this is
+
+592
+00:21:50,960 --> 00:21:53,039
+actually crazy." And that was one of the
+
+593
+00:21:53,039 --> 00:21:55,200
+final things also that made me go, okay,
+
+594
+00:21:55,200 --> 00:21:57,600
+I actually have I'm in the best position
+
+595
+00:21:57,600 --> 00:22:00,000
+to quit my job and to go full-time on
+
+596
+00:22:00,000 --> 00:22:02,720
+this and try out to see, hey, maybe I
+
+597
+00:22:02,720 --> 00:22:04,159
+can make this big together with my
+
+598
+00:22:04,159 --> 00:22:06,320
+friends.
+Yeah,
+there might be something
+
+599
+00:22:06,320 --> 00:22:09,679
+here.
+Yeah,
+this is like in the early
+
+600
+00:22:09,679 --> 00:22:12,000
+stages. I think you're rather looking
+
+601
+00:22:12,000 --> 00:22:14,080
+for signs to validate that you're
+
+602
+00:22:14,080 --> 00:22:16,640
+solving a painful problem and not signs
+
+603
+00:22:16,640 --> 00:22:19,679
+to validate your solution because rarely
+
+604
+00:22:19,679 --> 00:22:22,559
+do you build the the final solution.
+
+605
+00:22:22,559 --> 00:22:24,240
+Yeah, that's cool. Cool. Okay, that's
+
+606
+00:22:24,240 --> 00:22:27,200
+perfect transition to quitting your job.
+
+607
+00:22:27,200 --> 00:22:30,159
+So, you were I was I wanted to pull this
+
+608
+00:22:30,159 --> 00:22:31,919
+pull up this tweet. You kind of had like
+
+609
+00:22:31,919 --> 00:22:33,919
+a countdown going, I think, right? Like,
+
+610
+00:22:33,919 --> 00:22:37,679
+hey, ever x days until I quit my job.
+
+611
+00:22:37,679 --> 00:22:39,520
+Here's how I feel. next day. So, day
+
+612
+00:22:39,520 --> 00:22:42,320
+one, day two, and you know, this one was
+
+613
+00:22:42,320 --> 00:22:44,480
+just a couple weeks ago, day one of
+
+614
+00:22:44,480 --> 00:22:46,080
+freedom. I quit my job, blah blah blah
+
+615
+00:22:46,080 --> 00:22:47,840
+blah blah. This is awesome, you know,
+
+616
+00:22:47,840 --> 00:22:49,440
+like so cool to see. And I thought it
+
+617
+00:22:49,440 --> 00:22:51,200
+was cool to wish I could could have
+
+618
+00:22:51,200 --> 00:22:52,640
+found more of them. And I sure I'm sure
+
+619
+00:22:52,640 --> 00:22:55,120
+I could if I like kept looking, but the
+
+620
+00:22:55,120 --> 00:22:57,600
+the days leading up to it. So, maybe
+
+621
+00:22:57,600 --> 00:22:59,520
+just talk us a little bit about I want
+
+622
+00:22:59,520 --> 00:23:02,159
+to know about what was it like to have
+
+623
+00:23:02,159 --> 00:23:04,159
+that countdown going. Start here
+
+624
+00:23:04,159 --> 00:23:06,000
+actually. How did you know like this was
+
+625
+00:23:06,000 --> 00:23:08,000
+viable enough to quit your job? Was it
+
+626
+00:23:08,000 --> 00:23:09,679
+like certain amount that was growing
+
+627
+00:23:09,679 --> 00:23:12,240
+every day or every month? Or was there a
+
+628
+00:23:12,240 --> 00:23:13,440
+number you had in your head that was
+
+629
+00:23:13,440 --> 00:23:15,840
+like, "Okay, if we hit this,
+there isn't
+
+630
+00:23:15,840 --> 00:23:18,720
+like this one point where you're 100%
+
+631
+00:23:18,720 --> 00:23:21,679
+sure, but wanted to quit for a long time
+
+632
+00:23:21,679 --> 00:23:23,520
+and go fulltime on something. I just
+
+633
+00:23:23,520 --> 00:23:26,400
+needed a mission and a clear goal and
+
+634
+00:23:26,400 --> 00:23:28,240
+something that is already kind of
+
+635
+00:23:28,240 --> 00:23:30,960
+working. I knew if I go full focus on
+
+636
+00:23:30,960 --> 00:23:33,520
+it, I can take it to that point. It
+
+637
+00:23:33,520 --> 00:23:35,520
+covers like living costs." And we are we
+
+638
+00:23:35,520 --> 00:23:37,679
+are in that moment where we grow this
+
+639
+00:23:37,679 --> 00:23:40,720
+thing postal to that point. I think on
+
+640
+00:23:40,720 --> 00:23:44,400
+average we grow like 11 to 15% like week
+
+641
+00:23:44,400 --> 00:23:46,720
+to week. Meaning we keep up that average
+
+642
+00:23:46,720 --> 00:23:49,679
+growth rate we will hit like 10k MR the
+
+643
+00:23:49,679 --> 00:23:51,760
+end of the year.
+That's a bit
+
+644
+00:23:51,760 --> 00:23:53,600
+overoptimistic because of course it gets
+
+645
+00:23:53,600 --> 00:23:55,600
+harder the longer you keep going right
+
+646
+00:23:55,600 --> 00:23:57,679
+seeing that very clearly and seeing that
+
+647
+00:23:57,679 --> 00:23:59,840
+people actually there were a couple
+
+648
+00:23:59,840 --> 00:24:02,080
+things happening made me go okay let's
+
+649
+00:24:02,080 --> 00:24:06,720
+let's try it out. like I'm 70% 80% sure
+
+650
+00:24:06,720 --> 00:24:08,799
+there is something here and I want to
+
+651
+00:24:08,799 --> 00:24:11,600
+see like I'm ready to risk it to see if
+
+652
+00:24:11,600 --> 00:24:13,679
+it might actually work out. And one of
+
+653
+00:24:13,679 --> 00:24:16,559
+those things were like four weeks after
+
+654
+00:24:16,559 --> 00:24:20,080
+the launch, somebody sent us via post
+
+655
+00:24:20,080 --> 00:24:22,240
+talk like, "Hey, I want to send you some
+
+656
+00:24:22,240 --> 00:24:24,720
+feedback. Here's my email. Contact me."
+
+657
+00:24:24,720 --> 00:24:26,720
+I was like, "Weird. Why don't you send
+
+658
+00:24:26,720 --> 00:24:28,960
+like directly the the feature, right?"
+
+659
+00:24:28,960 --> 00:24:31,760
+So, I sent him an email anyway and was
+
+660
+00:24:31,760 --> 00:24:33,679
+like happy that I reached out and he
+
+661
+00:24:33,679 --> 00:24:35,440
+sent me a Loom video back going through
+
+662
+00:24:35,440 --> 00:24:37,440
+the app and he was like, "Dude, add
+
+663
+00:24:37,440 --> 00:24:39,200
+this. I would love to have this. I love
+
+664
+00:24:39,200 --> 00:24:40,880
+the direction you're going with this."
+
+665
+00:24:40,880 --> 00:24:42,640
+At the very end, he said something that
+
+666
+00:24:42,640 --> 00:24:44,720
+blew me away. And also like my two
+
+667
+00:24:44,720 --> 00:24:46,799
+co-founders, he was like, "I love the
+
+668
+00:24:46,799 --> 00:24:48,240
+product. I love the direction you're
+
+669
+00:24:48,240 --> 00:24:49,760
+going with this. I would love to own a
+
+670
+00:24:49,760 --> 00:24:51,520
+part of it." It's like four weeks in
+
+671
+00:24:51,520 --> 00:24:54,320
+after the launch.
+Yeah.
+And then we kept
+
+672
+00:24:54,320 --> 00:24:57,600
+getting like two other people like say I
+
+673
+00:24:57,600 --> 00:24:59,120
+would say they were serious about this.
+
+674
+00:24:59,120 --> 00:25:01,600
+They were like, "Hey, let's show me we
+
+675
+00:25:01,600 --> 00:25:04,080
+can beat this one like a big competitor
+
+676
+00:25:04,080 --> 00:25:06,559
+kind of and be down to show this my
+
+677
+00:25:06,559 --> 00:25:09,440
+angel round. See if we can like do an
+
+678
+00:25:09,440 --> 00:25:12,880
+investment." we that we attracted this
+
+679
+00:25:12,880 --> 00:25:15,360
+type of attention from these people so
+
+680
+00:25:15,360 --> 00:25:17,200
+early on and that we got users that
+
+681
+00:25:17,200 --> 00:25:19,120
+spend so much time and that we already
+
+682
+00:25:19,120 --> 00:25:21,120
+got like revenue because it's super hard
+
+683
+00:25:21,120 --> 00:25:23,200
+actually like many startups they never
+
+684
+00:25:23,200 --> 00:25:25,760
+do revenue never do any kind of revenue
+
+685
+00:25:25,760 --> 00:25:27,919
+or profit we're already here and it made
+
+686
+00:25:27,919 --> 00:25:29,840
+me go okay you know what I'm going to
+
+687
+00:25:29,840 --> 00:25:32,400
+quit and has been already in the works
+
+688
+00:25:32,400 --> 00:25:34,080
+like I've been saving up I've been
+
+689
+00:25:34,080 --> 00:25:37,440
+living very very frugally the last three
+
+690
+00:25:37,440 --> 00:25:39,360
+years ever since I started working I've
+
+691
+00:25:39,360 --> 00:25:41,279
+been saving Now I've got enough cash
+
+692
+00:25:41,279 --> 00:25:43,440
+runway for at least 24 months and I'm
+
+693
+00:25:43,440 --> 00:25:46,159
+going to leave actually Germany to live
+
+694
+00:25:46,159 --> 00:25:48,320
+in Southeast Asia. Just expand on that
+
+695
+00:25:48,320 --> 00:25:50,080
+runway and I'm going to give basically
+
+696
+00:25:50,080 --> 00:25:51,600
+sell everything I own, give up
+
+697
+00:25:51,600 --> 00:25:53,600
+everything I own here and then I'm going
+
+698
+00:25:53,600 --> 00:25:55,840
+to move there, make it happen. That's
+
+699
+00:25:55,840 --> 00:25:57,840
+that's the plan at least on paper. Yeah,
+
+700
+00:25:57,840 --> 00:26:00,000
+that's cool, dude. That that is super
+
+701
+00:26:00,000 --> 00:26:01,679
+awesome. I love kind of hearing a little
+
+702
+00:26:01,679 --> 00:26:03,600
+bit of that. And then I want to know
+
+703
+00:26:03,600 --> 00:26:05,200
+just like what was that day like when
+
+704
+00:26:05,200 --> 00:26:08,159
+you quit your job, you walk out
+
+705
+00:26:08,159 --> 00:26:09,520
+presumably at the end of the day or
+
+706
+00:26:09,520 --> 00:26:11,039
+maybe you walked out at 12:00 p.m. I
+
+707
+00:26:11,039 --> 00:26:12,960
+don't know. Just just p personally what
+
+708
+00:26:12,960 --> 00:26:14,400
+what did that feel like? What were your
+
+709
+00:26:14,400 --> 00:26:17,120
+thinking? Like just bring us into that
+
+710
+00:26:17,120 --> 00:26:19,840
+kind of moment.
+Took me actually like I
+
+711
+00:26:19,840 --> 00:26:22,720
+made the post like the I think I made
+
+712
+00:26:22,720 --> 00:26:25,039
+the post on Twitter like last time
+
+713
+00:26:25,039 --> 00:26:26,880
+clocking out or something.
+Yeah. Yeah.
+
+714
+00:26:26,880 --> 00:26:28,320
+Something like that. Yeah. this that's
+
+715
+00:26:28,320 --> 00:26:30,480
+the moment where I was like okay now
+
+716
+00:26:30,480 --> 00:26:33,279
+it's getting real and it was weird I
+
+717
+00:26:33,279 --> 00:26:35,919
+felt like very relieved
+
+718
+00:26:35,919 --> 00:26:37,440
+if you're building we have been building
+
+719
+00:26:37,440 --> 00:26:39,919
+this like since the last year I think we
+
+720
+00:26:39,919 --> 00:26:42,880
+started to work on this and if you're
+
+721
+00:26:42,880 --> 00:26:45,120
+juggling like a day job and then a
+
+722
+00:26:45,120 --> 00:26:48,000
+startup this or a side project whatever
+
+723
+00:26:48,000 --> 00:26:50,720
+stage you want to call it right very
+
+724
+00:26:50,720 --> 00:26:53,360
+mentally you're so split up like you're
+
+725
+00:26:53,360 --> 00:26:55,840
+worrying about the work and then about
+
+726
+00:26:55,840 --> 00:26:57,600
+everything else that you got going on in
+
+727
+00:26:57,600 --> 00:26:58,799
+your life and then at the same time
+
+728
+00:26:58,799 --> 00:27:00,880
+about the thing you were building.
+The
+
+729
+00:27:00,880 --> 00:27:02,960
+moment I clocked out I gained so much
+
+730
+00:27:02,960 --> 00:27:06,720
+free space
+mentally. I was putting a lot
+
+731
+00:27:06,720 --> 00:27:09,039
+of pressure away. All the pressure is
+
+732
+00:27:09,039 --> 00:27:11,520
+just basically doing what I love. Like I
+
+733
+00:27:11,520 --> 00:27:13,760
+from this day it didn't even take me
+
+734
+00:27:13,760 --> 00:27:15,840
+like 2 hours I think after I clocked out
+
+735
+00:27:15,840 --> 00:27:18,000
+I started to work on poster again.
+Yeah.
+
+736
+00:27:18,000 --> 00:27:19,919
+Till till 1:00 a.m.
+So you're like back
+
+737
+00:27:19,919 --> 00:27:23,200
+to work.
+Yeah. Now like I so many people
+
+738
+00:27:23,200 --> 00:27:24,880
+are doing it. I don't know if you have
+
+739
+00:27:24,880 --> 00:27:26,880
+seen that like the Tik Tok daily founder
+
+740
+00:27:26,880 --> 00:27:28,720
+series.
+Yeah, I've seen that. Yeah, it's
+
+741
+00:27:28,720 --> 00:27:29,840
+kind of taken off a little bit. I've
+
+742
+00:27:29,840 --> 00:27:32,080
+seen you I've seen you post about the
+
+743
+00:27:32,080 --> 00:27:34,240
+those Tik Toks. Yeah.
+Yeah. And I
+Let's
+
+744
+00:27:34,240 --> 00:27:35,600
+see if I could pull one up as you're
+
+745
+00:27:35,600 --> 00:27:38,159
+talking. Go ahead.
+I started to like I'm
+
+746
+00:27:38,159 --> 00:27:40,240
+super camera shy actually. Like I'm not
+
+747
+00:27:40,240 --> 00:27:41,760
+person to be like in front of the
+
+748
+00:27:41,760 --> 00:27:44,400
+camera. I thought, hey, I quit my job.
+
+749
+00:27:44,400 --> 00:27:46,880
+One would make me actually go like out
+
+750
+00:27:46,880 --> 00:27:49,200
+of my comfort zone.
+Yeah. Like so like
+
+751
+00:27:49,200 --> 00:27:51,200
+this little series here.
+Yeah. Yeah.
+
+752
+00:27:51,200 --> 00:27:54,559
+Right. And I had like it's now day 16.
+
+753
+00:27:54,559 --> 00:27:56,159
+So I started on the first day where I
+
+754
+00:27:56,159 --> 00:27:58,799
+was actually jobless kind of and that's
+
+755
+00:27:58,799 --> 00:28:01,360
+a nice like nice moment to start
+
+756
+00:28:01,360 --> 00:28:03,360
+something like this just for fun
+to get
+
+757
+00:28:03,360 --> 00:28:05,679
+a bit more used to speak in front to the
+
+758
+00:28:05,679 --> 00:28:09,279
+camera and those like having the freedom
+
+759
+00:28:09,279 --> 00:28:11,440
+to do stuff like that makes you go damn
+
+760
+00:28:11,440 --> 00:28:14,159
+I actually
+I'm actually free right now
+
+761
+00:28:14,159 --> 00:28:16,000
+to do whatever I want and that's coming
+
+762
+00:28:16,000 --> 00:28:18,159
+more and more like the more time
+
+763
+00:28:18,159 --> 00:28:19,760
+progresses from the moment I quit
+
+764
+00:28:19,760 --> 00:28:22,000
+actually. Yeah.
+Yeah. That's awesome.
+
+765
+00:28:22,000 --> 00:28:24,799
+Cool. And then uh if anything here, but
+
+766
+00:28:24,799 --> 00:28:26,559
+like what did your friends or family say
+
+767
+00:28:26,559 --> 00:28:28,559
+as you're like building this thing? And
+
+768
+00:28:28,559 --> 00:28:30,159
+I don't know, may maybe they don't know.
+
+769
+00:28:30,159 --> 00:28:31,760
+That's that's cool, too. Just I'm
+
+770
+00:28:31,760 --> 00:28:34,480
+curious like that like
+they think that
+
+771
+00:28:34,480 --> 00:28:36,960
+I'm batshit crazy to
+Yeah. They're like
+
+772
+00:28:36,960 --> 00:28:38,880
+you're making an app for Twitter. They
+
+773
+00:28:38,880 --> 00:28:42,080
+call it now X. Yeah.
+Germany is like not
+
+774
+00:28:42,080 --> 00:28:45,360
+well known actually. Yes. So when I told
+
+775
+00:28:45,360 --> 00:28:48,159
+my was actually uncomfortable when when
+
+776
+00:28:48,159 --> 00:28:50,240
+I left on the last day like all the
+
+777
+00:28:50,240 --> 00:28:52,080
+people were asking hey where are you
+
+778
+00:28:52,080 --> 00:28:54,720
+going to work next I was like odd anyway
+
+779
+00:28:54,720 --> 00:28:56,799
+I can tell them the truth and so I told
+
+780
+00:28:56,799 --> 00:28:58,720
+them I was like hey I'm I'm building
+
+781
+00:28:58,720 --> 00:29:00,640
+this thing with two friends I've met on
+
+782
+00:29:00,640 --> 00:29:02,880
+Twitter months ago and I'm going
+
+783
+00:29:02,880 --> 00:29:05,679
+fulltime on this and they were like what
+
+784
+00:29:05,679 --> 00:29:07,919
+you're crazy man you have a you have a
+
+785
+00:29:07,919 --> 00:29:10,399
+salary you have a benefits
+
+786
+00:29:10,399 --> 00:29:13,039
+security
+right so it's like some people
+
+787
+00:29:13,039 --> 00:29:14,559
+were like really supportive and the
+
+788
+00:29:14,559 --> 00:29:17,679
+other ones were like I get it. Right.
+
+789
+00:29:17,679 --> 00:29:21,279
+Sure.
+And I had the same stuff. I
+
+790
+00:29:21,279 --> 00:29:22,720
+thinking about quitting a long time,
+
+791
+00:29:22,720 --> 00:29:24,960
+right? And I already told like my
+
+792
+00:29:24,960 --> 00:29:26,960
+friends family and girlfriend two months
+
+793
+00:29:26,960 --> 00:29:29,200
+ago. They know about my Twitter stuff
+
+794
+00:29:29,200 --> 00:29:31,039
+and the stuff I'm building on the site
+
+795
+00:29:31,039 --> 00:29:32,559
+that stage and they were like, "Hey,
+
+796
+00:29:32,559 --> 00:29:35,520
+yeah, yeah, let's just keep going on."
+
+797
+00:29:35,520 --> 00:29:37,760
+And then like some point I noticed I'm
+
+798
+00:29:37,760 --> 00:29:39,919
+getting serious. And it took a bit of
+
+799
+00:29:39,919 --> 00:29:42,240
+convincing after like in the end they
+
+800
+00:29:42,240 --> 00:29:43,679
+were like want you to succeed and I will
+
+801
+00:29:43,679 --> 00:29:46,399
+support you this path. Everybody in my
+
+802
+00:29:46,399 --> 00:29:48,240
+close circle was like if you do like
+
+803
+00:29:48,240 --> 00:29:51,039
+really do it focus your best. I think if
+
+804
+00:29:51,039 --> 00:29:53,440
+it doesn't work out in two years I will
+
+805
+00:29:53,440 --> 00:29:55,919
+be still able to get a job anywhere to
+
+806
+00:29:55,919 --> 00:29:57,200
+be honest I would just start from
+
+807
+00:29:57,200 --> 00:29:59,600
+scratch like save up again and then at
+
+808
+00:29:59,600 --> 00:30:01,440
+some point to go all in on something
+
+809
+00:30:01,440 --> 00:30:03,760
+again.
+Yeah.
+That's cool. I I love
+
+810
+00:30:03,760 --> 00:30:05,840
+hearing that cuz I feel like this is
+
+811
+00:30:05,840 --> 00:30:07,360
+just me personally but I'm sure someone
+
+812
+00:30:07,360 --> 00:30:09,200
+can relate. Some people will look at you
+
+813
+00:30:09,200 --> 00:30:11,120
+and be like, "What are you doing?" Like
+
+814
+00:30:11,120 --> 00:30:14,240
+that's
+get a stay in a real job. But
+
+815
+00:30:14,240 --> 00:30:15,600
+like you just said, there are also
+
+816
+00:30:15,600 --> 00:30:17,360
+people that'll say seem to really like
+
+817
+00:30:17,360 --> 00:30:18,799
+this and you should do it and if you're
+
+818
+00:30:18,799 --> 00:30:21,279
+going to do it, go for it. And I'm sure
+
+819
+00:30:21,279 --> 00:30:24,240
+that felt just so empowering and so just
+
+820
+00:30:24,240 --> 00:30:26,320
+like, "Okay, I guess I got this." And
+
+821
+00:30:26,320 --> 00:30:28,880
+who cares what co-orker says or this
+
+822
+00:30:28,880 --> 00:30:30,960
+person I kind of know says,
+my friends
+
+823
+00:30:30,960 --> 00:30:33,200
+and family are like, "Go for it." Like,
+
+824
+00:30:33,200 --> 00:30:34,399
+and you're right, you can always come
+
+825
+00:30:34,399 --> 00:30:35,840
+back to another job. And like you said,
+
+826
+00:30:35,840 --> 00:30:37,440
+you you have the playbook a little bit.
+
+827
+00:30:37,440 --> 00:30:40,159
+save up, ready to go, and then take the
+
+828
+00:30:40,159 --> 00:30:42,000
+leap again. I love that. Cool. All
+
+829
+00:30:42,000 --> 00:30:43,760
+right, my last question for you, Joshua,
+
+830
+00:30:43,760 --> 00:30:46,240
+is just like um there's people watching,
+
+831
+00:30:46,240 --> 00:30:48,399
+kind of hearing your story, and you've
+
+832
+00:30:48,399 --> 00:30:49,919
+shared a lot of cool advice, and I think
+
+833
+00:30:49,919 --> 00:30:52,159
+that's awesome. But what would you maybe
+
+834
+00:30:52,159 --> 00:30:53,919
+say to yourself, you know, if you think
+
+835
+00:30:53,919 --> 00:30:55,919
+back postal started what, like months
+
+836
+00:30:55,919 --> 00:30:58,080
+ago, less than a year ago? Would you say
+
+837
+00:30:58,080 --> 00:31:00,240
+to yourself back then? piece of advice
+
+838
+00:31:00,240 --> 00:31:02,320
+or one piece of advice you would sort of
+
+839
+00:31:02,320 --> 00:31:05,039
+leave yourself
+right before you started
+
+840
+00:31:05,039 --> 00:31:08,159
+postal
+actually say that just move
+
+841
+00:31:08,159 --> 00:31:11,120
+faster and more be more focused and what
+
+842
+00:31:11,120 --> 00:31:14,000
+that looks like is for starting to work
+
+843
+00:31:14,000 --> 00:31:17,279
+on a solution for anything I wished we
+
+844
+00:31:17,279 --> 00:31:20,399
+have would have the idea or prototype of
+
+845
+00:31:20,399 --> 00:31:22,080
+it you haven't even built it and you
+
+846
+00:31:22,080 --> 00:31:25,039
+just do like a trapdo test where you
+you
+
+847
+00:31:25,039 --> 00:31:27,120
+basically launch or do like a weightless
+
+848
+00:31:27,120 --> 00:31:29,039
+launch to see okay how much attention
+
+849
+00:31:29,039 --> 00:31:31,120
+does sketch, right? This one can save
+
+850
+00:31:31,120 --> 00:31:33,520
+you a lot of time you if you're not
+
+851
+00:31:33,520 --> 00:31:36,000
+really sure what to work on. And to be
+
+852
+00:31:36,000 --> 00:31:38,480
+honest, I would wish we had Yeah. just
+
+853
+00:31:38,480 --> 00:31:41,200
+talk to more more users and get like be
+
+854
+00:31:41,200 --> 00:31:44,159
+really close to the users so you're sure
+
+855
+00:31:44,159 --> 00:31:45,840
+you're solving something actually
+
+856
+00:31:45,840 --> 00:31:48,320
+painful to them and a problem for them
+
+857
+00:31:48,320 --> 00:31:51,679
+and then build fast like like get so
+
+858
+00:31:51,679 --> 00:31:54,080
+many like as I said earlier right you're
+
+859
+00:31:54,080 --> 00:31:56,080
+not building first thing you will build
+
+860
+00:31:56,080 --> 00:31:58,080
+is going to be so far away from the
+
+861
+00:31:58,080 --> 00:32:00,320
+final solution that's going to look like
+
+862
+00:32:00,320 --> 00:32:04,320
+product market fit in my opinion and get
+
+863
+00:32:04,320 --> 00:32:06,880
+like go faster through this process like
+
+864
+00:32:06,880 --> 00:32:09,519
+through all these iter erations and then
+
+865
+00:32:09,519 --> 00:32:11,279
+build systems around how you capture
+
+866
+00:32:11,279 --> 00:32:13,679
+like user feedback. How you basically
+
+867
+00:32:13,679 --> 00:32:16,799
+take a like a single piece or unit of
+
+868
+00:32:16,799 --> 00:32:18,720
+user feedback and spin up a feature
+
+869
+00:32:18,720 --> 00:32:20,559
+around that and then get that into the
+
+870
+00:32:20,559 --> 00:32:22,240
+hands of new users to get feedback for
+
+871
+00:32:22,240 --> 00:32:26,000
+us and then based on that. Same goes for
+
+872
+00:32:26,000 --> 00:32:27,360
+studying anything, read hitting
+
+873
+00:32:27,360 --> 00:32:29,679
+anything, figure out a way how to get it
+
+874
+00:32:29,679 --> 00:32:31,519
+into the hands of the users because you
+
+875
+00:32:31,519 --> 00:32:34,640
+might end up like having bit invested a
+
+876
+00:32:34,640 --> 00:32:36,880
+lot of time into something no idea where
+
+877
+00:32:36,880 --> 00:32:38,880
+your users are and how to reach them and
+
+878
+00:32:38,880 --> 00:32:40,880
+that's going to make things really hard
+
+879
+00:32:40,880 --> 00:32:43,279
+for us. What it was was easy because we
+
+880
+00:32:43,279 --> 00:32:45,600
+could just launch and all our followers
+
+881
+00:32:45,600 --> 00:32:47,679
+right we had at that point with a really
+
+882
+00:32:47,679 --> 00:32:50,640
+modest following like also posting on X
+
+883
+00:32:50,640 --> 00:32:52,159
+and they're like hey let's give this a
+
+884
+00:32:52,159 --> 00:32:54,559
+shot. We had like a free trial so no
+
+885
+00:32:54,559 --> 00:32:57,519
+risk and that was a great way like we
+
+886
+00:32:57,519 --> 00:33:00,000
+could easily get in touch with our users
+
+887
+00:33:00,000 --> 00:33:02,720
+and that's key I think also talk to
+
+888
+00:33:02,720 --> 00:33:05,600
+users
+really tried but there's a reason
+
+889
+00:33:05,600 --> 00:33:08,559
+it gets repeated by many many founders
+
+890
+00:33:08,559 --> 00:33:12,320
+often
+I feel like I've butcher the same
+
+891
+00:33:12,320 --> 00:33:14,880
+like the simple advice is like simple
+
+892
+00:33:14,880 --> 00:33:16,720
+for a reason or obvious advice is
+
+893
+00:33:16,720 --> 00:33:19,120
+obvious for a reason
+and that's kind of
+
+894
+00:33:19,120 --> 00:33:21,440
+exactly what you just said like
+talk to
+
+895
+00:33:21,440 --> 00:33:23,519
+users is move fast. Like it sounds
+
+896
+00:33:23,519 --> 00:33:26,240
+simple, but you know that's like what
+
+897
+00:33:26,240 --> 00:33:28,480
+matters or seems like what has mattered
+
+898
+00:33:28,480 --> 00:33:30,080
+for your business at the at the end of
+
+899
+00:33:30,080 --> 00:33:32,640
+the day. So really cool, dude. Well,
+
+900
+00:33:32,640 --> 00:33:34,320
+thanks so much. This was a really
+
+901
+00:33:34,320 --> 00:33:36,240
+awesome conversation. Appreciate you
+
+902
+00:33:36,240 --> 00:33:37,519
+taking the time out of your Friday night
+
+903
+00:33:37,519 --> 00:33:39,919
+to talk to me and talk to our audience
+
+904
+00:33:39,919 --> 00:33:42,240
+and congrats on all the success and grow
+
+905
+00:33:42,240 --> 00:33:44,080
+bigger. Maybe we'll kind of do a full
+
+906
+00:33:44,080 --> 00:33:46,240
+feature on you on our main channel. So
+
+907
+00:33:46,240 --> 00:33:48,480
+we we'll keep following you along and uh
+
+908
+00:33:48,480 --> 00:33:50,159
+for you and thanks for coming on.
+
+909
+00:33:50,159 --> 00:33:51,919
+Appreciate it. Dude, thanks for having
+
+910
+00:33:51,919 --> 00:33:54,240
+me. It's I think two years and I'll be
+
+911
+00:33:54,240 --> 00:33:56,799
+on the main channel.
+So, Friday or June
+
+912
+00:33:56,799 --> 00:33:59,279
+27th, 2027.
+
+913
+00:33:59,279 --> 00:34:04,279
+See you there. All right. See you.
+Bye.

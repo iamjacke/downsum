@@ -1,0 +1,763 @@
+1
+00:00:00,000 --> 00:00:02,340
+you're probably thinking gorgeous C plus
+
+2
+00:00:02,340 --> 00:00:05,580
+plus that's not even possible and
+
+3
+00:00:05,580 --> 00:00:08,460
+surprisingly Google agrees with you as
+
+4
+00:00:08,460 --> 00:00:10,679
+every C plus programmer knows the
+
+5
+00:00:10,679 --> 00:00:13,080
+language has many powerful features but
+
+6
+00:00:13,080 --> 00:00:15,000
+this power brings with the complexity
+
+7
+00:00:15,000 --> 00:00:17,279
+which in turn can make the code more
+
+8
+00:00:17,279 --> 00:00:19,260
+bug-prone and harder to read and
+
+9
+00:00:19,260 --> 00:00:22,080
+maintain to address this Google has a c
+
+10
+00:00:22,080 --> 00:00:24,539
+plus style guide that not only addresses
+
+11
+00:00:24,539 --> 00:00:27,180
+the style of their code but their use of
+
+12
+00:00:27,180 --> 00:00:29,580
+particular C plus features that are
+
+13
+00:00:29,580 --> 00:00:31,199
+known in the industry for being
+
+14
+00:00:31,199 --> 00:00:33,300
+problematic in terms of code readability
+
+15
+00:00:33,300 --> 00:00:35,460
+in this video we will talk about Google
+
+16
+00:00:35,460 --> 00:00:37,920
+C plus style guide as it applies to the
+
+17
+00:00:37,920 --> 00:00:39,899
+style of their code like tabs versus
+
+18
+00:00:39,899 --> 00:00:42,899
+spaces but also their opinion on the use
+
+19
+00:00:42,899 --> 00:00:45,059
+of certainty plus plus features one of
+
+20
+00:00:45,059 --> 00:00:46,620
+the notable ones being inheritance
+
+21
+00:00:46,620 --> 00:00:49,440
+without further Ado let's dive into it
+
+22
+00:00:49,440 --> 00:00:50,760
+starting off with one that's
+
+23
+00:00:50,760 --> 00:00:53,399
+particularly controversial tabs versus
+
+24
+00:00:53,399 --> 00:00:57,120
+spaces use only spaces and indent two
+
+25
+00:00:57,120 --> 00:00:59,820
+spaces at a time we use spaces for
+
+26
+00:00:59,820 --> 00:01:02,940
+indentation do not use tabs in your code
+
+27
+00:01:02,940 --> 00:01:04,799
+while this rule may come off as
+
+28
+00:01:04,799 --> 00:01:06,840
+Draconian and extremely pedantic
+
+29
+00:01:06,840 --> 00:01:08,880
+remember that Google's style guide is
+
+30
+00:01:08,880 --> 00:01:11,280
+built with thousands of engineers in
+
+31
+00:01:11,280 --> 00:01:13,860
+mind the reason that this matters for a
+
+32
+00:01:13,860 --> 00:01:15,180
+code base that's reaching that many
+
+33
+00:01:15,180 --> 00:01:18,060
+people is not everyone has the same
+
+34
+00:01:18,060 --> 00:01:20,520
+configuration in their editors because
+
+35
+00:01:20,520 --> 00:01:23,159
+of this the tab width of a single tab
+
+36
+00:01:23,159 --> 00:01:25,259
+character may be different from one
+
+37
+00:01:25,259 --> 00:01:27,780
+engineer to another in place of this by
+
+38
+00:01:27,780 --> 00:01:29,939
+using spaces with a set two space
+
+39
+00:01:29,939 --> 00:01:32,340
+indentation requirement it makes it so
+
+40
+00:01:32,340 --> 00:01:34,680
+that the code is more likely to look the
+
+41
+00:01:34,680 --> 00:01:37,979
+same between editor a and editor B and
+
+42
+00:01:37,979 --> 00:01:40,320
+no you don't have to be that person that
+
+43
+00:01:40,320 --> 00:01:42,960
+slams their spacebar key instead you can
+
+44
+00:01:42,960 --> 00:01:44,880
+configure your tab key in a lot of
+
+45
+00:01:44,880 --> 00:01:47,939
+editors to emit multiple spaces in place
+
+46
+00:01:47,939 --> 00:01:49,740
+of a tab character
+
+47
+00:01:49,740 --> 00:01:52,439
+next type deduction use of the auto
+
+48
+00:01:52,439 --> 00:01:55,079
+keyword C plus plus has a keyword called
+
+49
+00:01:55,079 --> 00:01:57,600
+Auto that will Auto populate at compile
+
+50
+00:01:57,600 --> 00:02:00,420
+time the type of a variable
+
+51
+00:02:00,420 --> 00:02:02,759
+use type deduction only if it makes the
+
+52
+00:02:02,759 --> 00:02:04,439
+code clearer to readers who aren't
+
+53
+00:02:04,439 --> 00:02:06,600
+familiar with the project or if it makes
+
+54
+00:02:06,600 --> 00:02:09,239
+the code safer do not use it to merely
+
+55
+00:02:09,239 --> 00:02:11,700
+avoid the inconvenience of writing an
+
+56
+00:02:11,700 --> 00:02:14,580
+explicit type consider the example make
+
+57
+00:02:14,580 --> 00:02:16,560
+unique Foo which is a function that
+
+58
+00:02:16,560 --> 00:02:18,599
+returns a generic type the
+
+59
+00:02:18,599 --> 00:02:20,580
+implementation for make unique of the
+
+60
+00:02:20,580 --> 00:02:23,819
+Foo class obviously returns a type Foo
+
+61
+00:02:23,819 --> 00:02:25,980
+and therefore the auto feature is
+
+62
+00:02:25,980 --> 00:02:28,500
+allowed to be used in this instance but
+
+63
+00:02:28,500 --> 00:02:30,420
+instead if I have a function called my
+
+64
+00:02:30,420 --> 00:02:32,760
+widget Factory that is not generic the
+
+65
+00:02:32,760 --> 00:02:34,920
+type that that variable returns is
+
+66
+00:02:34,920 --> 00:02:37,560
+opaque and if I use the auto keyword the
+
+67
+00:02:37,560 --> 00:02:39,480
+compiler will figure out what type is
+
+68
+00:02:39,480 --> 00:02:41,760
+returned by looking into the code of my
+
+69
+00:02:41,760 --> 00:02:43,860
+widget Factory but if someone who's not
+
+70
+00:02:43,860 --> 00:02:45,959
+on my team needs to audit that code they
+
+71
+00:02:45,959 --> 00:02:47,819
+will have a very hard time understanding
+
+72
+00:02:47,819 --> 00:02:49,680
+what type comes from that function
+
+73
+00:02:49,680 --> 00:02:52,500
+therefore in this case Auto is not
+
+74
+00:02:52,500 --> 00:02:53,700
+allowed
+
+75
+00:02:53,700 --> 00:02:56,760
+next ownership and smart pointers
+
+76
+00:02:56,760 --> 00:02:59,280
+in code that uses dynamic memory such as
+
+77
+00:02:59,280 --> 00:03:01,800
+the new operator or the Heap bugs can
+
+78
+00:03:01,800 --> 00:03:04,080
+easily arise when the dynamic memory is
+
+79
+00:03:04,080 --> 00:03:06,780
+not properly accounted for these bugs
+
+80
+00:03:06,780 --> 00:03:08,700
+manifest in the form of memory leaks and
+
+81
+00:03:08,700 --> 00:03:11,220
+use after freeze only to name a few
+
+82
+00:03:11,220 --> 00:03:13,560
+to fix this modern features of C plus
+
+83
+00:03:13,560 --> 00:03:16,080
+and rust Implement a concept referred to
+
+84
+00:03:16,080 --> 00:03:18,840
+as ownership to Define who is able to
+
+85
+00:03:18,840 --> 00:03:21,360
+use and ultimately responsible for the
+
+86
+00:03:21,360 --> 00:03:23,700
+use and freeing of the dynamically
+
+87
+00:03:23,700 --> 00:03:25,500
+allocated memory
+
+88
+00:03:25,500 --> 00:03:27,900
+similar to NASA's principles of data
+
+89
+00:03:27,900 --> 00:03:29,819
+hiding Google recommends limiting the
+
+90
+00:03:29,819 --> 00:03:32,099
+use of dynamically allocated memory to
+
+91
+00:03:32,099 --> 00:03:34,680
+the lowest point possible using it only
+
+92
+00:03:34,680 --> 00:03:37,860
+in the class that it was allocated by
+
+93
+00:03:37,860 --> 00:03:40,500
+if two classes need to use the data use
+
+94
+00:03:40,500 --> 00:03:42,840
+a Smart pointer to explicitly pass
+
+95
+00:03:42,840 --> 00:03:45,180
+ownership of the data from one class to
+
+96
+00:03:45,180 --> 00:03:46,019
+another
+
+97
+00:03:46,019 --> 00:03:49,140
+for example a foo Factory will return a
+
+98
+00:03:49,140 --> 00:03:51,360
+smart pointer to a dynamically allocated
+
+99
+00:03:51,360 --> 00:03:54,540
+Foo if another class needs to use Foo
+
+100
+00:03:54,540 --> 00:03:56,580
+you must consume it via the smart
+
+101
+00:03:56,580 --> 00:03:57,659
+pointer
+
+102
+00:03:57,659 --> 00:04:00,659
+next exceptions Google does not use
+
+103
+00:04:00,659 --> 00:04:03,000
+exceptions the try catch statement at
+
+104
+00:04:03,000 --> 00:04:03,720
+all
+
+105
+00:04:03,720 --> 00:04:05,760
+on their face the benefits of using
+
+106
+00:04:05,760 --> 00:04:07,980
+exceptions outweigh the costs especially
+
+107
+00:04:07,980 --> 00:04:10,680
+in new projects however for existing
+
+108
+00:04:10,680 --> 00:04:12,599
+code the introduction of exceptions has
+
+109
+00:04:12,599 --> 00:04:15,599
+implications on all dependent code if
+
+110
+00:04:15,599 --> 00:04:17,519
+exceptions can be propagated Beyond a
+
+111
+00:04:17,519 --> 00:04:19,859
+new project it also becomes problematic
+
+112
+00:04:19,859 --> 00:04:21,720
+to integrate the new project into
+
+113
+00:04:21,720 --> 00:04:24,120
+existing exception free code
+
+114
+00:04:24,120 --> 00:04:27,600
+for example consider three functions f g
+
+115
+00:04:27,600 --> 00:04:31,560
+and H F calls function G and G calls
+
+116
+00:04:31,560 --> 00:04:34,620
+function H if H throws an exception that
+
+117
+00:04:34,620 --> 00:04:37,259
+F catches G has to be careful in the
+
+118
+00:04:37,259 --> 00:04:38,880
+middle to make sure that it handles the
+
+119
+00:04:38,880 --> 00:04:41,100
+exception properly such that F can
+
+120
+00:04:41,100 --> 00:04:43,620
+safely return also more generally
+
+121
+00:04:43,620 --> 00:04:45,960
+functions may return in places that you
+
+122
+00:04:45,960 --> 00:04:48,720
+don't expect when you use exceptions now
+
+123
+00:04:48,720 --> 00:04:50,699
+you can minimize this by implementing
+
+124
+00:04:50,699 --> 00:04:52,860
+some rules on your team on how and where
+
+125
+00:04:52,860 --> 00:04:55,440
+exceptions can be used but at the cost
+
+126
+00:04:55,440 --> 00:04:57,180
+of more and more knowledge that a
+
+127
+00:04:57,180 --> 00:04:58,680
+developer needs to know about the code
+
+128
+00:04:58,680 --> 00:05:00,000
+base
+
+129
+00:05:00,000 --> 00:05:02,540
+finally and arguably most importantly
+
+130
+00:05:02,540 --> 00:05:05,040
+inheritance in an object-oriented
+
+131
+00:05:05,040 --> 00:05:07,680
+language such as C plus plus a structure
+
+132
+00:05:07,680 --> 00:05:10,800
+called a class exists a class has
+
+133
+00:05:10,800 --> 00:05:13,500
+variables and methods for example a
+
+134
+00:05:13,500 --> 00:05:16,979
+string name and a uint age a class can
+
+135
+00:05:16,979 --> 00:05:19,440
+also have a parent class where it
+
+136
+00:05:19,440 --> 00:05:21,840
+derives some of its features the
+
+137
+00:05:21,840 --> 00:05:24,000
+variables and the methods are inherited
+
+138
+00:05:24,000 --> 00:05:26,400
+from the parent class into the child
+
+139
+00:05:26,400 --> 00:05:27,479
+class
+
+140
+00:05:27,479 --> 00:05:29,759
+for example consider a parent class
+
+141
+00:05:29,759 --> 00:05:32,759
+person which is inherited by two child
+
+142
+00:05:32,759 --> 00:05:35,880
+classes mother and father
+
+143
+00:05:35,880 --> 00:05:38,400
+a problem specifically referred to as
+
+144
+00:05:38,400 --> 00:05:40,979
+the diamond problem arises in C plus
+
+145
+00:05:40,979 --> 00:05:43,320
+plus with multiple inheritance
+
+146
+00:05:43,320 --> 00:05:46,680
+consider now a class named child that is
+
+147
+00:05:46,680 --> 00:05:49,259
+derived from two classes mother and
+
+148
+00:05:49,259 --> 00:05:51,960
+father the structure of its inheritance
+
+149
+00:05:51,960 --> 00:05:54,600
+properties now creates a diamond
+
+150
+00:05:54,600 --> 00:05:56,280
+this is problematic from the perspective
+
+151
+00:05:56,280 --> 00:05:58,259
+of code maintenance because it is
+
+152
+00:05:58,259 --> 00:06:01,020
+ambiguous where child inherited its
+
+153
+00:06:01,020 --> 00:06:03,539
+methods from when child is created The
+
+154
+00:06:03,539 --> 00:06:05,220
+Constructor for person will be called
+
+155
+00:06:05,220 --> 00:06:08,639
+twice once in mother Once In Father this
+
+156
+00:06:08,639 --> 00:06:10,740
+creates ambiguity that is hard to
+
+157
+00:06:10,740 --> 00:06:12,960
+comprehend to prevent code designs like
+
+158
+00:06:12,960 --> 00:06:15,840
+this Google has very explicit rules as
+
+159
+00:06:15,840 --> 00:06:17,820
+it applies to C plus plus inheritance
+
+160
+00:06:17,820 --> 00:06:20,340
+limit the use of implementation
+
+161
+00:06:20,340 --> 00:06:22,800
+inheritance and instead use only
+
+162
+00:06:22,800 --> 00:06:24,960
+interface inheritance interface
+
+163
+00:06:24,960 --> 00:06:26,940
+inheritance is the inheritance of
+
+164
+00:06:26,940 --> 00:06:29,340
+properties from an explicitly abstract
+
+165
+00:06:29,340 --> 00:06:32,460
+class A Class who does not have any
+
+166
+00:06:32,460 --> 00:06:35,039
+defined variables or methods on its own
+
+167
+00:06:35,039 --> 00:06:38,880
+for example consider the class animal an
+
+168
+00:06:38,880 --> 00:06:41,520
+animal in nature does not exist as only
+
+169
+00:06:41,520 --> 00:06:44,580
+an animal an animal has to be an actual
+
+170
+00:06:44,580 --> 00:06:47,759
+animal for example a dog a giraffe a
+
+171
+00:06:47,759 --> 00:06:50,460
+tiger therefore the animal class can be
+
+172
+00:06:50,460 --> 00:06:52,500
+thought of as an abstract class having
+
+173
+00:06:52,500 --> 00:06:54,960
+no properties of its own only the
+
+174
+00:06:54,960 --> 00:06:57,720
+scaffolding for a child class
+
+175
+00:06:57,720 --> 00:06:59,819
+in instances where you cannot use
+
+176
+00:06:59,819 --> 00:07:01,979
+interface inheritance and have to use
+
+177
+00:07:01,979 --> 00:07:04,740
+implementation inheritance consider your
+
+178
+00:07:04,740 --> 00:07:06,479
+design and instead try to use
+
+179
+00:07:06,479 --> 00:07:09,240
+composition composition is the inclusion
+
+180
+00:07:09,240 --> 00:07:11,880
+of a class as an object inside of
+
+181
+00:07:11,880 --> 00:07:14,400
+another class consider the case of a car
+
+182
+00:07:14,400 --> 00:07:16,919
+where the car class is not derived from
+
+183
+00:07:16,919 --> 00:07:19,800
+the engine it contains the engine by
+
+184
+00:07:19,800 --> 00:07:22,139
+composing a class of smaller subclasses
+
+185
+00:07:22,139 --> 00:07:24,780
+we reduce the ambiguity of which methods
+
+186
+00:07:24,780 --> 00:07:26,940
+were chosen at compile time to execute
+
+187
+00:07:26,940 --> 00:07:29,160
+certain functions well that's it guys
+
+188
+00:07:29,160 --> 00:07:30,599
+thanks for watching now before you go
+
+189
+00:07:30,599 --> 00:07:32,400
+and write your next piece of gorgeous C
+
+190
+00:07:32,400 --> 00:07:34,259
+plus plus go and watch this video that I
+
+191
+00:07:34,259 --> 00:07:37,520
+think you'll enjoy just as much
