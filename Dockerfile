@@ -12,6 +12,7 @@ RUN npm run build
 # ==== Golang build stage (backend + copy frontend dist) ====
 FROM golang:1.23-alpine as builder
 
+RUN apk add --no-cache gcc musl-dev
 RUN apk add --no-cache git python3 py3-pip curl bash
 RUN apk add --no-cache sqlite-libs
 
@@ -34,11 +35,12 @@ COPY backend/config.yaml ./backend/
 # Build backend
 WORKDIR /app/backend
 RUN go mod tidy
-RUN go build -o app ./cmd/server
+RUN CGO_ENABLED=1 go build -o app ./cmd/server
 
 # ==== Final runtime image ====
 FROM alpine:latest
 
+RUN apk add --no-cache sqlite-libs
 RUN apk add --no-cache python3 py3-pip curl bash
 RUN curl -sSL https://just.systems/install.sh | bash -s -- --to /usr/local/bin
 RUN python3 -m venv /venv
