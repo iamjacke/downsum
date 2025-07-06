@@ -31,6 +31,7 @@ COPY justfile ./
 COPY backend/config/prod.yaml ./backend/config/
 COPY backend/config/dev.yaml ./backend/config/
 COPY backend/config.yaml ./backend/
+COPY backend/db/ ./backend/db/
 
 # Build backend
 WORKDIR /app/backend
@@ -55,6 +56,7 @@ COPY --from=builder /app/justfile ./
 COPY --from=builder /app/backend/config.yaml .
 COPY --from=builder /app/backend/data/storage ./data/storage
 COPY --from=builder /app/storage ./data/storage
+COPY --from=builder /app/backend/db/ ./db/
 
 EXPOSE 8080
 
