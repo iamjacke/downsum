@@ -1,0 +1,2749 @@
+1
+00:00:00,240 --> 00:00:03,439
+So, I got fired. No cause, just vibes.
+
+2
+00:00:03,439 --> 00:00:07,279
+And when I was like, why
+
+3
+00:00:07,279 --> 00:00:09,599
+why is this happening? They were like,
+
+4
+00:00:09,599 --> 00:00:13,280
+well, it just seems like you're not
+
+5
+00:00:13,280 --> 00:00:14,880
+really invested long term. Like, it
+
+6
+00:00:14,880 --> 00:00:16,960
+seems like you really don't like your
+
+7
+00:00:16,960 --> 00:00:20,000
+job. And I was like,
+
+8
+00:00:20,000 --> 00:00:23,119
+yeah, of course I don't like my job.
+
+9
+00:00:23,119 --> 00:00:24,800
+What? Since when are we sorry, since
+
+10
+00:00:24,800 --> 00:00:27,199
+when are we supposed to like our jobs? I
+
+11
+00:00:27,199 --> 00:00:30,640
+thought I thought you just bootstraps it
+
+12
+00:00:30,640 --> 00:00:33,200
+and just muscle through the day like my
+
+13
+00:00:33,200 --> 00:00:36,800
+Republican dad told me.
+
+14
+00:00:36,800 --> 00:00:38,800
+What?
+
+15
+00:00:38,800 --> 00:00:41,120
+God, corporate America is just getting
+
+16
+00:00:41,120 --> 00:00:43,680
+out of control. The job market is really
+
+17
+00:00:43,680 --> 00:00:46,399
+bad. Tech companies are firing
+
+18
+00:00:46,399 --> 00:00:48,800
+everybody. IBM is firing people because
+
+19
+00:00:48,800 --> 00:00:51,120
+AI is so good. Microsoft is laying off
+
+20
+00:00:51,120 --> 00:00:53,440
+thousands of people. I mean, seems like
+
+21
+00:00:53,440 --> 00:00:56,000
+layoffs, like the word layoff, is in
+
+22
+00:00:56,000 --> 00:00:58,719
+everyone's mouths these days. The job
+
+23
+00:00:58,719 --> 00:01:00,160
+market is really bad. This guy is
+
+24
+00:01:00,160 --> 00:01:02,399
+currently a product technical analyst
+
+25
+00:01:02,399 --> 00:01:05,439
+for the company he works for. And uh due
+
+26
+00:01:05,439 --> 00:01:07,520
+to lack of spots promotion, making it
+
+27
+00:01:07,520 --> 00:01:08,799
+near impossible to go to another
+
+28
+00:01:08,799 --> 00:01:10,000
+department, he would like to find
+
+29
+00:01:10,000 --> 00:01:11,760
+another job. Trying to find a better
+
+30
+00:01:11,760 --> 00:01:16,240
+paying job, but um can't. It's hard.
+
+31
+00:01:16,240 --> 00:01:17,759
+Cost of living has been so high. is
+
+32
+00:01:17,759 --> 00:01:19,920
+living paycheck to paycheck, which most
+
+33
+00:01:19,920 --> 00:01:22,880
+Americans are, 61% of Americans are
+
+34
+00:01:22,880 --> 00:01:24,400
+basically financially stressed right
+
+35
+00:01:24,400 --> 00:01:26,560
+now. Not great at all. And the job
+
+36
+00:01:26,560 --> 00:01:28,880
+market is complete garbage right now.
+
+37
+00:01:28,880 --> 00:01:30,560
+You know, a lot of job seekers from
+
+38
+00:01:30,560 --> 00:01:32,479
+fresh college grads to people with a
+
+39
+00:01:32,479 --> 00:01:34,320
+decade of experience all are fighting
+
+40
+00:01:34,320 --> 00:01:36,960
+themselves either taking a couple specs,
+
+41
+00:01:36,960 --> 00:01:38,640
+a couple steps backwards in their
+
+42
+00:01:38,640 --> 00:01:40,799
+careers or just not finding a job
+
+43
+00:01:40,799 --> 00:01:42,640
+altogether. You know, there's people
+
+44
+00:01:42,640 --> 00:01:46,000
+online, they say they make 300K at Meta,
+
+45
+00:01:46,000 --> 00:01:48,159
+they got fired, and now they're making
+
+46
+00:01:48,159 --> 00:01:51,520
+130K at some little startup. That's not
+
+47
+00:01:51,520 --> 00:01:53,920
+fun at all. All right. Job market is
+
+48
+00:01:53,920 --> 00:01:56,079
+terrible. Many people are starting to
+
+49
+00:01:56,079 --> 00:01:58,560
+notice that they simply can't climb up
+
+50
+00:01:58,560 --> 00:02:02,000
+any further. There's less promotions,
+
+51
+00:02:02,000 --> 00:02:05,040
+tinier bonuses, and especially for
+
+52
+00:02:05,040 --> 00:02:07,280
+recent college grads, you're lucky if
+
+53
+00:02:07,280 --> 00:02:10,640
+you ever get a job, a job that uses your
+
+54
+00:02:10,640 --> 00:02:12,720
+degree. And I know people are like, "Why
+
+55
+00:02:12,720 --> 00:02:14,239
+not just do engineering? Why not do
+
+56
+00:02:14,239 --> 00:02:15,840
+STEM? Those are like the really safe
+
+57
+00:02:15,840 --> 00:02:18,160
+majors, right?" Yes, STEM and
+
+58
+00:02:18,160 --> 00:02:19,520
+engineering, for example, they're very,
+
+59
+00:02:19,520 --> 00:02:21,760
+very safe majors, right? Science,
+
+60
+00:02:21,760 --> 00:02:24,959
+technology, all that stuff. But everyone
+
+61
+00:02:24,959 --> 00:02:27,040
+is doing it. There's not that many job
+
+62
+00:02:27,040 --> 00:02:29,040
+spots left. Most companies aren't
+
+63
+00:02:29,040 --> 00:02:31,360
+expanding their workforce. AI is so
+
+64
+00:02:31,360 --> 00:02:33,840
+powerful, it's firing everybody. It's
+
+65
+00:02:33,840 --> 00:02:35,440
+not fun at all in the job market. And
+
+66
+00:02:35,440 --> 00:02:37,200
+the job market, in my personal opinion,
+
+67
+00:02:37,200 --> 00:02:39,360
+is kind of getting worse and worse.
+
+68
+00:02:39,360 --> 00:02:42,400
+Check out some of these videos.
+
+69
+00:02:42,400 --> 00:02:44,000
+Please tell me I'm not the only new
+
+70
+00:02:44,000 --> 00:02:46,160
+grant nurse that graduated last summer
+
+71
+00:02:46,160 --> 00:02:49,200
+and still haven't found a job. Anyways,
+
+72
+00:02:49,200 --> 00:02:50,959
+I just wanted to come here because I'm
+
+73
+00:02:50,959 --> 00:02:55,440
+frustrated. Um, yeah. Anyways,
+
+74
+00:02:55,440 --> 00:02:57,840
+I graduated in May of last year, took my
+
+75
+00:02:57,840 --> 00:03:01,760
+ENLEX in July of last year and um didn't
+
+76
+00:03:01,760 --> 00:03:03,440
+start looking for a job like a lot of my
+
+77
+00:03:03,440 --> 00:03:06,080
+classmates after I passed ENLEX um
+
+78
+00:03:06,080 --> 00:03:09,519
+because I was not emotionally
+
+79
+00:03:09,519 --> 00:03:12,080
+ready. As you know or may not know, my
+
+80
+00:03:12,080 --> 00:03:14,959
+mom passed away in July, actually the
+
+81
+00:03:14,959 --> 00:03:17,360
+same day I took my ENLEX. So, it really
+
+82
+00:03:17,360 --> 00:03:21,280
+took a big toll on me and I spent 32 or
+
+83
+00:03:21,280 --> 00:03:23,680
+more days at the hospital and I just
+
+84
+00:03:23,680 --> 00:03:26,400
+kind of wanted to take some time to
+
+85
+00:03:26,400 --> 00:03:28,879
+really separate my feelings about
+
+86
+00:03:28,879 --> 00:03:31,599
+hospitals and from being a patient's
+
+87
+00:03:31,599 --> 00:03:34,080
+daughter to now possibly being an
+
+88
+00:03:34,080 --> 00:03:36,239
+employee of a hospital
+
+89
+00:03:36,239 --> 00:03:40,080
+and really grieve the loss of my mother.
+
+90
+00:03:40,080 --> 00:03:42,400
+Um, she is my
+
+91
+00:03:42,400 --> 00:03:46,640
+was my last living parent. So anyways,
+
+92
+00:03:46,640 --> 00:03:48,560
+I
+
+93
+00:03:48,560 --> 00:03:50,080
+didn't look for a job like a lot of my
+
+94
+00:03:50,080 --> 00:03:51,920
+friends, but even my friends who did
+
+95
+00:03:51,920 --> 00:03:54,080
+look for a job after they've passed
+
+96
+00:03:54,080 --> 00:03:55,760
+ENLEX were having a really difficult
+
+97
+00:03:55,760 --> 00:03:57,680
+time. And I know that a lot of them just
+
+98
+00:03:57,680 --> 00:04:00,560
+kind of quote unquote
+
+99
+00:04:00,560 --> 00:04:03,760
+settled for whatever came along and are
+
+100
+00:04:03,760 --> 00:04:05,599
+struggling. Some even quit their jobs
+
+101
+00:04:05,599 --> 00:04:07,120
+because they felt like their license
+
+102
+00:04:07,120 --> 00:04:09,040
+were being compromised at these
+
+103
+00:04:09,040 --> 00:04:12,799
+hospitals and that's very discouraging
+
+104
+00:04:12,799 --> 00:04:14,720
+for me. um I don't want to just take a
+
+105
+00:04:14,720 --> 00:04:19,359
+job where I don't feel safe at um or my
+
+106
+00:04:19,359 --> 00:04:25,600
+license are being compromised. Anyways,
+
+107
+00:04:25,600 --> 00:04:27,120
+I didn't fully look for a job until
+
+108
+00:04:27,120 --> 00:04:29,440
+about Jul October, I'm sorry, October of
+
+109
+00:04:29,440 --> 00:04:33,199
+last year. And I was very fortunate to
+
+110
+00:04:33,199 --> 00:04:35,520
+land an interview with the top hospital
+
+111
+00:04:35,520 --> 00:04:38,320
+for the new grad program and through a
+
+112
+00:04:38,320 --> 00:04:40,720
+friend of mine for a unit that I really
+
+113
+00:04:40,720 --> 00:04:42,400
+didn't want to be in, but I was willing
+
+114
+00:04:42,400 --> 00:04:45,440
+to do it um because I respect this
+
+115
+00:04:45,440 --> 00:04:47,360
+hospital. But anyways, I thought the
+
+116
+00:04:47,360 --> 00:04:49,120
+interview went really well, but I guess
+
+117
+00:04:49,120 --> 00:04:51,520
+it didn't in
+
+118
+00:04:51,520 --> 00:04:54,240
+because I didn't get the job. Anyway, so
+
+119
+00:04:54,240 --> 00:04:58,400
+that left me very discouraged. Um, so
+
+120
+00:04:58,400 --> 00:05:00,240
+I kind of took the time to apply for
+
+121
+00:05:00,240 --> 00:05:02,880
+other jobs. Now I'm just apply for new
+
+122
+00:05:02,880 --> 00:05:05,360
+grad positions cuz there was no new grad
+
+123
+00:05:05,360 --> 00:05:07,680
+residency program opened. And I really
+
+124
+00:05:07,680 --> 00:05:09,360
+wanted to get into new grad residency
+
+125
+00:05:09,360 --> 00:05:13,680
+program because I felt like that was
+
+126
+00:05:13,680 --> 00:05:15,600
+the best start for a new grad. Somewhere
+
+127
+00:05:15,600 --> 00:05:19,039
+that they are transitioning into a new
+
+128
+00:05:19,039 --> 00:05:21,039
+grant nurse um instead of just kind of
+
+129
+00:05:21,039 --> 00:05:23,840
+thrown in there. Um somewhere they can
+
+130
+00:05:23,840 --> 00:05:25,840
+build more confidence as a new grad
+
+131
+00:05:25,840 --> 00:05:29,840
+nurse. Anyway, so I applied for a lot in
+
+132
+00:05:29,840 --> 00:05:33,360
+the last couple months and yeah, it's a
+
+133
+00:05:33,360 --> 00:05:35,440
+lot of
+
+134
+00:05:35,440 --> 00:05:38,479
+crickets in my emails. So, I was very
+
+135
+00:05:38,479 --> 00:05:41,680
+fortunate that I got two lined up this
+
+136
+00:05:41,680 --> 00:05:43,919
+week, of course, through friends cuz I
+
+137
+00:05:43,919 --> 00:05:46,000
+feel like networking is the only way
+
+138
+00:05:46,000 --> 00:05:47,440
+that you can really get your
+
+139
+00:05:47,440 --> 00:05:50,639
+applications to stand out. And um yes,
+
+140
+00:05:50,639 --> 00:05:52,639
+I'm going to take advantage of the
+
+141
+00:05:52,639 --> 00:05:56,160
+resources and network that I have. Um
+
+142
+00:05:56,160 --> 00:05:59,919
+and yeah, so I'm finger crossed that one
+
+143
+00:05:59,919 --> 00:06:02,400
+of them will land because they are both
+
+144
+00:06:02,400 --> 00:06:05,600
+in units that I
+
+145
+00:06:05,600 --> 00:06:07,759
+um want to be in um that I'm very
+
+146
+00:06:07,759 --> 00:06:11,120
+passionate about. So yeah, so fingers
+
+147
+00:06:11,120 --> 00:06:13,520
+crossed, but other than that, it's so
+
+148
+00:06:13,520 --> 00:06:15,600
+difficult as a new grad nurse. Um, I'm
+
+149
+00:06:15,600 --> 00:06:17,199
+not trying to discourage anyone to be a
+
+150
+00:06:17,199 --> 00:06:19,440
+nurse, but you know, there's a lot of
+
+151
+00:06:19,440 --> 00:06:20,560
+things that I would do differently
+
+152
+00:06:20,560 --> 00:06:22,639
+during nursing school. Like, one, I'd
+
+153
+00:06:22,639 --> 00:06:24,000
+probably started working at a hospital
+
+154
+00:06:24,000 --> 00:06:26,400
+already in the unit that I want to be in
+
+155
+00:06:26,400 --> 00:06:28,560
+and hope to get absorbed into their new
+
+156
+00:06:28,560 --> 00:06:31,600
+grad program versus having to apply from
+
+157
+00:06:31,600 --> 00:06:34,800
+the outsider. So, if you're a nursing
+
+158
+00:06:34,800 --> 00:06:37,280
+student and you want to get into units
+
+159
+00:06:37,280 --> 00:06:40,000
+that are specialized,
+
+160
+00:06:40,000 --> 00:06:43,600
+start getting into those units now as a
+
+161
+00:06:43,600 --> 00:06:46,560
+CNA, a tech, secretary, whatever
+
+162
+00:06:46,560 --> 00:06:48,240
+position you can get. Just get yourself
+
+163
+00:06:48,240 --> 00:06:50,319
+in the hospital. So, that would be the
+
+164
+00:06:50,319 --> 00:06:52,160
+advice I would give myself two years
+
+165
+00:06:52,160 --> 00:06:56,160
+ago. So, I'm done with my vent. Fingers
+
+166
+00:06:56,160 --> 00:06:57,360
+crossed.
+
+167
+00:06:57,360 --> 00:06:58,800
+And you know, it's really frustrating
+
+168
+00:06:58,800 --> 00:07:00,880
+applying to entry-level roles and then
+
+169
+00:07:00,880 --> 00:07:02,080
+you get to the interview and they're
+
+170
+00:07:02,080 --> 00:07:03,680
+like, "Do you have experience in this,
+
+171
+00:07:03,680 --> 00:07:04,880
+this, this, and this?" And I don't know
+
+172
+00:07:04,880 --> 00:07:06,479
+what half those [ __ ] words mean
+
+173
+00:07:06,479 --> 00:07:08,319
+because now we both look dumb. Because
+
+174
+00:07:08,319 --> 00:07:10,400
+why would you pick my resume? And why
+
+175
+00:07:10,400 --> 00:07:11,840
+would you pick me to interview whenever
+
+176
+00:07:11,840 --> 00:07:13,199
+you know there's 100 other applicants
+
+177
+00:07:13,199 --> 00:07:14,720
+that are better fit for the role?
+
+178
+00:07:14,720 --> 00:07:16,639
+Whenever you saw my resume, you saw I
+
+179
+00:07:16,639 --> 00:07:18,000
+didn't have experience and that you saw
+
+180
+00:07:18,000 --> 00:07:21,199
+I'm a recent graduate.
+
+181
+00:07:21,199 --> 00:07:22,800
+It's just really hard out here because
+
+182
+00:07:22,800 --> 00:07:24,080
+these [ __ ] are wasting my
+
+183
+00:07:24,080 --> 00:07:26,000
+[ __ ] time. It's like, why won't
+
+184
+00:07:26,000 --> 00:07:28,319
+you even [ __ ] look at the resume?
+
+185
+00:07:28,319 --> 00:07:31,280
+Anyways, um
+
+186
+00:07:31,280 --> 00:07:33,840
+if anybody's hiring, let me know.
+If
+
+187
+00:07:33,840 --> 00:07:35,599
+you're a first year teacher and you
+
+188
+00:07:35,599 --> 00:07:37,360
+still haven't found a teaching position
+
+189
+00:07:37,360 --> 00:07:38,960
+yet, I'm just here to give you some
+
+190
+00:07:38,960 --> 00:07:40,960
+words of encouragement and tell you to
+
+191
+00:07:40,960 --> 00:07:43,840
+not give up. So many things change over
+
+192
+00:07:43,840 --> 00:07:46,000
+the summer and schools will be hiring
+
+193
+00:07:46,000 --> 00:07:49,199
+into July and August. So, keep checking
+
+194
+00:07:49,199 --> 00:07:51,199
+the job postings, keep applying, and
+
+195
+00:07:51,199 --> 00:07:53,280
+just like hang in there and don't give
+
+196
+00:07:53,280 --> 00:07:55,599
+up. I have two bachelor's degrees, but
+
+197
+00:07:55,599 --> 00:07:57,919
+I'm currently unemployed and I'm trying
+
+198
+00:07:57,919 --> 00:07:59,840
+to find a job and I'm not able to find a
+
+199
+00:07:59,840 --> 00:08:01,199
+job. I feel like if you are not
+
+200
+00:08:01,199 --> 00:08:02,879
+currently looking for a job right now in
+
+201
+00:08:02,879 --> 00:08:04,879
+today's job market, then you will not
+
+202
+00:08:04,879 --> 00:08:07,199
+understand how actually hard it is to
+
+203
+00:08:07,199 --> 00:08:11,360
+find a decent paying job. Even if you
+
+204
+00:08:11,360 --> 00:08:13,039
+have all the credentials, I have two
+
+205
+00:08:13,039 --> 00:08:15,280
+degrees, I have experience, I have a
+
+206
+00:08:15,280 --> 00:08:17,599
+good resume, I have it all. And I'm
+
+207
+00:08:17,599 --> 00:08:20,000
+still not able to find anything. And
+
+208
+00:08:20,000 --> 00:08:22,319
+people ask me like, "What do you want to
+
+209
+00:08:22,319 --> 00:08:24,639
+do? like what's your like dream career?
+
+210
+00:08:24,639 --> 00:08:27,840
+What's your dream job? And honestly, I
+
+211
+00:08:27,840 --> 00:08:30,240
+don't have one. I don't dream of
+
+212
+00:08:30,240 --> 00:08:33,120
+working. I don't want to work. There's
+
+213
+00:08:33,120 --> 00:08:35,760
+no career or job that I can think of
+
+214
+00:08:35,760 --> 00:08:37,200
+that I would be like, "Yeah, I would
+
+215
+00:08:37,200 --> 00:08:38,640
+love to do that every single day and
+
+216
+00:08:38,640 --> 00:08:41,440
+spend more of my time there than in my
+
+217
+00:08:41,440 --> 00:08:42,959
+home that I pay a crap ton of money
+
+218
+00:08:42,959 --> 00:08:45,360
+for." Like,
+
+219
+00:08:45,360 --> 00:08:48,800
+no. I don't dream of working. My dream
+
+220
+00:08:48,800 --> 00:08:52,640
+life, my dream day is to wake up by the
+
+221
+00:08:52,640 --> 00:08:54,800
+beach or some body of water and drink my
+
+222
+00:08:54,800 --> 00:08:56,880
+coffee and read my book, then take an
+
+223
+00:08:56,880 --> 00:08:58,560
+afternoon nap and then read my book
+
+224
+00:08:58,560 --> 00:09:01,200
+inside and then have a nice dinner.
+
+225
+00:09:01,200 --> 00:09:04,000
+That's my dream daily life. But I know
+
+226
+00:09:04,000 --> 00:09:06,000
+in order to get there, I need some kind
+
+227
+00:09:06,000 --> 00:09:09,120
+of money and monopoly money won't work.
+
+228
+00:09:09,120 --> 00:09:10,640
+So that means I have to get a good
+
+229
+00:09:10,640 --> 00:09:13,440
+paying job. But those are not available.
+
+230
+00:09:13,440 --> 00:09:15,839
+I just graduated from MIT. I've applied
+
+231
+00:09:15,839 --> 00:09:18,640
+to like 250 jobs. I have no full-time
+
+232
+00:09:18,640 --> 00:09:21,279
+position. How do I get a job? It's not
+
+233
+00:09:21,279 --> 00:09:23,279
+like I'm a dumb student either. I have a
+
+234
+00:09:23,279 --> 00:09:26,800
+4.8 GPA. I'm an engineering major and I
+
+235
+00:09:26,800 --> 00:09:28,800
+still can't get a job. Like, it's
+
+236
+00:09:28,800 --> 00:09:30,320
+becoming a problem. I'm about to move
+
+237
+00:09:30,320 --> 00:09:32,240
+home and I don't really know what to do.
+
+238
+00:09:32,240 --> 00:09:33,600
+And I'm not coming on here to like get
+
+239
+00:09:33,600 --> 00:09:35,200
+people to worry about me because I'm not
+
+240
+00:09:35,200 --> 00:09:37,120
+struggling financially. I work on
+
+241
+00:09:37,120 --> 00:09:38,959
+campus, make a little money there. I do
+
+242
+00:09:38,959 --> 00:09:41,200
+a little side hustle. I claim class
+
+243
+00:09:41,200 --> 00:09:43,040
+action lawsuits that don't like require
+
+244
+00:09:43,040 --> 00:09:45,200
+your receipt. And I make a couple
+
+245
+00:09:45,200 --> 00:09:46,959
+hundred to thousand dollars a month.
+
+246
+00:09:46,959 --> 00:09:48,560
+Usually the way you can find them and
+
+247
+00:09:48,560 --> 00:09:50,399
+know if they need a receipt is you can
+
+248
+00:09:50,399 --> 00:09:52,959
+use apps like claim and it lists all the
+
+249
+00:09:52,959 --> 00:09:54,640
+class action lawsuits and you can see
+
+250
+00:09:54,640 --> 00:09:56,720
+which ones require it and which ones
+
+251
+00:09:56,720 --> 00:09:58,640
+even you are able to apply to just by
+
+252
+00:09:58,640 --> 00:10:00,560
+like what you selected and stuff. But
+
+253
+00:10:00,560 --> 00:10:03,279
+again, I am like needing a job. So like
+
+254
+00:10:03,279 --> 00:10:05,360
+if you guys have any advice for me, let
+
+255
+00:10:05,360 --> 00:10:07,200
+me know. I'm going to keep filing these
+
+256
+00:10:07,200 --> 00:10:09,600
+and like working a little bit.
+
+257
+00:10:09,600 --> 00:10:12,480
+I'm just reeling. Still
+
+258
+00:10:12,480 --> 00:10:16,079
+go into a meeting expecting to be I
+
+259
+00:10:16,079 --> 00:10:18,000
+don't know. I never understand why I'm
+
+260
+00:10:18,000 --> 00:10:20,320
+going into meetings. I never really know
+
+261
+00:10:20,320 --> 00:10:22,000
+what is expected of me, which makes
+
+262
+00:10:22,000 --> 00:10:25,600
+sense why I got fired, doesn't it? But 3
+
+263
+00:10:25,600 --> 00:10:27,839
+minutes later, I don't have a job and
+
+264
+00:10:27,839 --> 00:10:31,200
+I'm logged out of that computer.
+
+265
+00:10:31,200 --> 00:10:35,600
+So, I was fired today and
+
+266
+00:10:35,600 --> 00:10:38,320
+wanted to come on because I feel like
+
+267
+00:10:38,320 --> 00:10:41,279
+Number
+
+268
+00:10:41,279 --> 00:10:43,440
+one, this happens to a lot of people.
+
+269
+00:10:43,440 --> 00:10:47,360
+Um, and I was really
+
+270
+00:10:47,360 --> 00:10:50,800
+blindsided by it. Um,
+
+271
+00:10:50,800 --> 00:10:52,240
+the reason I wanted to come on number
+
+272
+00:10:52,240 --> 00:10:54,640
+one is
+
+273
+00:10:54,640 --> 00:10:56,800
+because I feel like this happens to a
+
+274
+00:10:56,800 --> 00:11:00,160
+lot of people and
+
+275
+00:11:00,160 --> 00:11:05,800
+it's like shocking and a lot to process.
+
+276
+00:11:06,800 --> 00:11:08,560
+Um,
+
+277
+00:11:08,560 --> 00:11:11,440
+you know, you work for a company with
+
+278
+00:11:11,440 --> 00:11:16,720
+people for a long time and then to like
+
+279
+00:11:16,720 --> 00:11:20,000
+just get a Zoom or like this was like a
+
+280
+00:11:20,000 --> 00:11:22,160
+random meeting put on my calendar and it
+
+281
+00:11:22,160 --> 00:11:25,440
+only showed like my manager on it. I
+
+282
+00:11:25,440 --> 00:11:27,040
+didn't know like the HR person was going
+
+283
+00:11:27,040 --> 00:11:30,000
+to be on too and then they just like
+
+284
+00:11:30,000 --> 00:11:34,160
+said it very um
+
+285
+00:11:34,160 --> 00:11:36,240
+kind of coldly
+
+286
+00:11:36,240 --> 00:11:39,200
+and then they just read out like the
+
+287
+00:11:39,200 --> 00:11:42,480
+severance stuff and just said like
+
+288
+00:11:42,480 --> 00:11:44,800
+you know it's your last day effective
+
+289
+00:11:44,800 --> 00:11:46,880
+immediately and then just like log off
+
+290
+00:11:46,880 --> 00:11:49,760
+and you're just kind of like what is
+
+291
+00:11:49,760 --> 00:11:53,760
+happening? Um,
+
+292
+00:11:53,760 --> 00:11:55,440
+and
+
+293
+00:11:55,440 --> 00:11:58,000
+I think the problem for me is so they
+
+294
+00:11:58,000 --> 00:11:59,519
+said it was because of a conflict of
+
+295
+00:11:59,519 --> 00:12:01,920
+interest and essentially
+
+296
+00:12:01,920 --> 00:12:05,440
+at the start of the year my husband who
+
+297
+00:12:05,440 --> 00:12:07,519
+worked at the same company as me at the
+
+298
+00:12:07,519 --> 00:12:10,160
+time he he quit because he didn't you
+
+299
+00:12:10,160 --> 00:12:12,800
+know he wanted to pursue other things
+
+300
+00:12:12,800 --> 00:12:14,320
+and
+
+301
+00:12:14,320 --> 00:12:17,839
+at the time Hi guys I know it's been a
+
+302
+00:12:17,839 --> 00:12:22,000
+while um I started started a new job 2
+
+303
+00:12:22,000 --> 00:12:24,720
+months ago and I have been literally
+
+304
+00:12:24,720 --> 00:12:28,399
+working like 50 hours a week, sometimes
+
+305
+00:12:28,399 --> 00:12:30,480
+longer, like working on the weekends. It
+
+306
+00:12:30,480 --> 00:12:34,800
+was an events was keyword was. Um, and I
+
+307
+00:12:34,800 --> 00:12:38,560
+just got fired. I just got let go. So,
+
+308
+00:12:38,560 --> 00:12:42,079
+um, I'm back on my [ __ ]
+
+309
+00:12:42,079 --> 00:12:45,839
+Let's [ __ ] go. Well,
+
+310
+00:12:45,839 --> 00:12:48,160
+I got fired again.
+
+311
+00:12:48,160 --> 00:12:51,040
+So, I had to pull myself together cuz
+
+312
+00:12:51,040 --> 00:12:53,600
+this doesn't deserve a cry. But I don't
+
+313
+00:12:53,600 --> 00:12:54,880
+know if you follow me back in January,
+
+314
+00:12:54,880 --> 00:12:58,399
+but I was a recruiter and I lost my job
+
+315
+00:12:58,399 --> 00:13:00,000
+and I also do like social media
+
+316
+00:13:00,000 --> 00:13:02,800
+marketing and I ended up losing that job
+
+317
+00:13:02,800 --> 00:13:04,639
+on the same day and I got pretty much
+
+318
+00:13:04,639 --> 00:13:08,240
+fired twice in one day in January. The
+
+319
+00:13:08,240 --> 00:13:09,839
+social media, everything like like the
+
+320
+00:13:09,839 --> 00:13:11,440
+recruiting that was just, you know,
+
+321
+00:13:11,440 --> 00:13:12,480
+layoffs and stuff like that. And then
+
+322
+00:13:12,480 --> 00:13:13,839
+the social media, they just obviously
+
+323
+00:13:13,839 --> 00:13:15,200
+couldn't afford a budget for marketing,
+
+324
+00:13:15,200 --> 00:13:16,560
+which totally made sense. But it was
+
+325
+00:13:16,560 --> 00:13:18,480
+just kind of hilarious like did I just
+
+326
+00:13:18,480 --> 00:13:20,800
+get fired twice in one day? So yeah,
+
+327
+00:13:20,800 --> 00:13:23,519
+then I got this new job and I started
+
+328
+00:13:23,519 --> 00:13:28,560
+and today I got fired again. So um I
+
+329
+00:13:28,560 --> 00:13:30,639
+would come on here. So with my platform,
+
+330
+00:13:30,639 --> 00:13:32,160
+I just like tell people everything and
+
+331
+00:13:32,160 --> 00:13:33,440
+just express everything. But I never
+
+332
+00:13:33,440 --> 00:13:34,560
+talk bad about anything. I would never
+
+333
+00:13:34,560 --> 00:13:36,800
+talk bad about a company. I would never
+
+334
+00:13:36,800 --> 00:13:38,560
+talk bad about any situation or anything
+
+335
+00:13:38,560 --> 00:13:39,760
+like that. I just make light of
+
+336
+00:13:39,760 --> 00:13:42,720
+situations. So supposedly I get a call
+
+337
+00:13:42,720 --> 00:13:43,920
+today and they're like, "We've seen your
+
+338
+00:13:43,920 --> 00:13:45,920
+TikTok and today's going to be your last
+
+339
+00:13:45,920 --> 00:13:49,600
+day." And I was like, "Okay."
+
+340
+00:13:49,600 --> 00:13:51,839
+And um some videos that they said there
+
+341
+00:13:51,839 --> 00:13:54,000
+one where um talking about training. I
+
+342
+00:13:54,000 --> 00:13:55,920
+was like, "Oh my god." Like they go
+
+343
+00:13:55,920 --> 00:13:57,600
+training and they learn all this stuff
+
+344
+00:13:57,600 --> 00:13:59,360
+and like wait, what did I learn? I
+
+345
+00:13:59,360 --> 00:14:01,839
+learned so much. So they got about that.
+
+346
+00:14:01,839 --> 00:14:04,079
+And then another video um I was on here.
+
+347
+00:14:04,079 --> 00:14:06,000
+I was like I'm like confus I was like in
+
+348
+00:14:06,000 --> 00:14:07,279
+a really depressed. I was like, do you
+
+349
+00:14:07,279 --> 00:14:09,040
+ever have this where it's like you're
+
+350
+00:14:09,040 --> 00:14:10,399
+not passionate about your job or you're
+
+351
+00:14:10,399 --> 00:14:11,680
+like, oh, this is a job I'm going to do
+
+352
+00:14:11,680 --> 00:14:14,000
+forever, but then you're just sad. It
+
+353
+00:14:14,000 --> 00:14:16,560
+wasn't bashing the job. It's just like I
+
+354
+00:14:16,560 --> 00:14:18,320
+want this like confusing state like is
+
+355
+00:14:18,320 --> 00:14:19,360
+this what I want to do or is this not
+
+356
+00:14:19,360 --> 00:14:21,839
+what I want to do because like I just
+
+357
+00:14:21,839 --> 00:14:23,920
+I'm turning and it was like having that
+
+358
+00:14:23,920 --> 00:14:25,360
+breakdown and I just come here and just,
+
+359
+00:14:25,360 --> 00:14:26,959
+you know, express how I'm feeling and
+
+360
+00:14:26,959 --> 00:14:28,800
+seeing if anyone else feels that way.
+
+361
+00:14:28,800 --> 00:14:30,800
+Then another one I did like a joke being
+
+362
+00:14:30,800 --> 00:14:34,000
+like um like calling a client um I think
+
+363
+00:14:34,000 --> 00:14:35,440
+it was just like a voicemail and of just
+
+364
+00:14:35,440 --> 00:14:37,279
+like be quiet. So they call you back,
+
+365
+00:14:37,279 --> 00:14:38,639
+you know, just making a joke because I
+
+366
+00:14:38,639 --> 00:14:40,320
+did I did get a lot of people, clients
+
+367
+00:14:40,320 --> 00:14:42,959
+and recruiters on this platform from my
+
+368
+00:14:42,959 --> 00:14:45,120
+first video that about recruiting. So I
+
+369
+00:14:45,120 --> 00:14:46,399
+always try to weave some things in there
+
+370
+00:14:46,399 --> 00:14:48,000
+to see if I can make any connection that
+
+371
+00:14:48,000 --> 00:14:49,440
+way. So I like try light of the
+
+372
+00:14:49,440 --> 00:14:50,959
+situation sorry of the situation. I
+
+373
+00:14:50,959 --> 00:14:53,360
+think that cut off but um yeah and so
+
+374
+00:14:53,360 --> 00:14:55,440
+I'm like I find it kind of bad that they
+
+375
+00:14:55,440 --> 00:14:57,680
+didn't a warning like been like hey like
+
+376
+00:14:57,680 --> 00:15:00,320
+we saw this like we don't want you
+
+377
+00:15:00,320 --> 00:15:02,240
+talking about work at all. Um and I
+
+378
+00:15:02,240 --> 00:15:03,920
+would be like okay so sorry. And I could
+
+379
+00:15:03,920 --> 00:15:05,199
+that decision being like I'll take it
+
+380
+00:15:05,199 --> 00:15:09,040
+down or oh I love doing Tik Toks and
+
+381
+00:15:09,040 --> 00:15:12,079
+like been made this for myself that I
+
+382
+00:15:12,079 --> 00:15:14,000
+want to continue so that means like job
+
+383
+00:15:14,000 --> 00:15:15,839
+isn't for me. And they also were like we
+
+384
+00:15:15,839 --> 00:15:17,839
+that you're posting during work hours
+
+385
+00:15:17,839 --> 00:15:21,279
+and I'm like I I I'm like well I always
+
+386
+00:15:21,279 --> 00:15:23,040
+post in I post three things in the
+
+387
+00:15:23,040 --> 00:15:25,040
+morning. I have it up so it sets and
+
+388
+00:15:25,040 --> 00:15:27,519
+does it and I'm just like and also I'm
+
+389
+00:15:27,519 --> 00:15:29,519
+like am I back in the industry where I
+
+390
+00:15:29,519 --> 00:15:31,360
+can't just go for four seconds post
+
+391
+00:15:31,360 --> 00:15:32,959
+something? I'm a little confused. I
+
+392
+00:15:32,959 --> 00:15:34,079
+think I'm gonna have to do a part two
+
+393
+00:15:34,079 --> 00:15:36,079
+because this is a long story. So, stay
+
+394
+00:15:36,079 --> 00:15:38,320
+tuned.
+So, I just got fired from my new
+
+395
+00:15:38,320 --> 00:15:39,839
+job after just three days of working
+
+396
+00:15:39,839 --> 00:15:41,360
+there. I honestly didn't want to share
+
+397
+00:15:41,360 --> 00:15:43,279
+this because I felt so ashamed by
+
+398
+00:15:43,279 --> 00:15:44,560
+everything that happened and I
+
+399
+00:15:44,560 --> 00:15:46,000
+practically only told like my parents
+
+400
+00:15:46,000 --> 00:15:47,760
+and maybe two people in my life. Like, I
+
+401
+00:15:47,760 --> 00:15:49,279
+kept it hush hush. But the few people
+
+402
+00:15:49,279 --> 00:15:50,720
+that I did speak to about this said how
+
+403
+00:15:50,720 --> 00:15:52,480
+it was a very situation on the clinic's
+
+404
+00:15:52,480 --> 00:15:53,759
+end and it would be important to shed
+
+405
+00:15:53,759 --> 00:15:55,680
+light onto this. So, long story short, I
+
+406
+00:15:55,680 --> 00:15:57,199
+had this new position at this clinic and
+
+407
+00:15:57,199 --> 00:15:59,680
+I was super excited. The pay was okay.
+
+408
+00:15:59,680 --> 00:16:01,120
+Right off the bat, I kind of noticed a
+
+409
+00:16:01,120 --> 00:16:02,720
+lot of red flags with this place, but I
+
+410
+00:16:02,720 --> 00:16:03,759
+was trying to give like the benefit of
+
+411
+00:16:03,759 --> 00:16:05,199
+the doubt, like, oh, this is just like a
+
+412
+00:16:05,199 --> 00:16:06,800
+new working environment. Like, we're
+
+413
+00:16:06,800 --> 00:16:08,720
+still trying to like reorganize and
+
+414
+00:16:08,720 --> 00:16:10,560
+restructure, but there were just like so
+
+415
+00:16:10,560 --> 00:16:12,800
+many things that told me to run, like
+
+416
+00:16:12,800 --> 00:16:14,880
+the employee turnover rate, the anxiety
+
+417
+00:16:14,880 --> 00:16:16,880
+attacks that my co-workers would get. My
+
+418
+00:16:16,880 --> 00:16:18,720
+co-workers would literally like cry in
+
+419
+00:16:18,720 --> 00:16:20,480
+their cars on their lunch breaks. Like
+
+420
+00:16:20,480 --> 00:16:22,000
+one of the days we had just opened and
+
+421
+00:16:22,000 --> 00:16:24,160
+my co-orker was literally shaking with
+
+422
+00:16:24,160 --> 00:16:26,160
+anxiety and because she was fearful of
+
+423
+00:16:26,160 --> 00:16:29,279
+our boss. So, like just not good vibes
+
+424
+00:16:29,279 --> 00:16:31,519
+in that type of environment. You feel?
+
+425
+00:16:31,519 --> 00:16:32,800
+And like I was the one that was kind of
+
+426
+00:16:32,800 --> 00:16:33,839
+telling everybody like just give
+
+427
+00:16:33,839 --> 00:16:35,360
+yourselves grace. Like it's only like
+
+428
+00:16:35,360 --> 00:16:36,880
+the first week. Like we're going to be
+
+429
+00:16:36,880 --> 00:16:38,880
+fine. We just got to work out the kinks.
+
+430
+00:16:38,880 --> 00:16:41,279
+Yeah, [ __ ] I was wrong. It literally
+
+431
+00:16:41,279 --> 00:16:42,959
+took one and only interaction with my
+
+432
+00:16:42,959 --> 00:16:44,800
+boss to learn that I was not going to be
+
+433
+00:16:44,800 --> 00:16:46,240
+able to grow. I was not going to be able
+
+434
+00:16:46,240 --> 00:16:47,839
+to learn and I was not going to be able
+
+435
+00:16:47,839 --> 00:16:49,759
+to think outside of the box with my
+
+436
+00:16:49,759 --> 00:16:52,079
+creative skills. And I was working
+
+437
+00:16:52,079 --> 00:16:53,600
+social media and marketing for this
+
+438
+00:16:53,600 --> 00:16:56,880
+place. So creativity is very integral
+
+439
+00:16:56,880 --> 00:16:58,880
+with my position. Basically, I was being
+
+440
+00:16:58,880 --> 00:17:00,880
+paid to just use templates, stock
+
+441
+00:17:00,880 --> 00:17:04,240
+images, and some really ugly ass fonts.
+
+442
+00:17:04,240 --> 00:17:06,319
+And look, the pay was not terrible. So,
+
+443
+00:17:06,319 --> 00:17:07,679
+I mean, if you want to pay me to do
+
+444
+00:17:07,679 --> 00:17:10,079
+that, then great, fine, whatever. What I
+
+445
+00:17:10,079 --> 00:17:12,559
+will not stand for is disrespect. I'm
+
+446
+00:17:12,559 --> 00:17:13,839
+not going to go into all the details of
+
+447
+00:17:13,839 --> 00:17:15,039
+the conversation that I had with my
+
+448
+00:17:15,039 --> 00:17:17,839
+boss, but I will mention that I tried to
+
+449
+00:17:17,839 --> 00:17:19,600
+respectfully request for me to go
+
+450
+00:17:19,600 --> 00:17:21,199
+outside and take a breather because I
+
+451
+00:17:21,199 --> 00:17:23,520
+was literally stressed out and I wasn't
+
+452
+00:17:23,520 --> 00:17:24,880
+going to keep myself in a situation
+
+453
+00:17:24,880 --> 00:17:26,559
+where I was being talked down upon. So,
+
+454
+00:17:26,559 --> 00:17:27,919
+I wanted to go outside to take a
+
+455
+00:17:27,919 --> 00:17:29,280
+breather for a quick second. I told her
+
+456
+00:17:29,280 --> 00:17:30,880
+that I would be back. She insisted on
+
+457
+00:17:30,880 --> 00:17:32,559
+wanting to speak. I insisted on wanting
+
+458
+00:17:32,559 --> 00:17:34,080
+to keep that boundary. And that's
+
+459
+00:17:34,080 --> 00:17:36,640
+whenever my boss did this to me, not
+
+460
+00:17:36,640 --> 00:17:39,520
+once, but twice. And in that moment, I
+
+461
+00:17:39,520 --> 00:17:41,919
+had to remind a grownass adult that I
+
+462
+00:17:41,919 --> 00:17:44,160
+am, too, a grown ass adult. Now, I
+
+463
+00:17:44,160 --> 00:17:45,679
+totally understand that you can't really
+
+464
+00:17:45,679 --> 00:17:47,520
+avoid conflict in a working environment,
+
+465
+00:17:47,520 --> 00:17:49,039
+and you're not always going to see eye
+
+466
+00:17:49,039 --> 00:17:50,720
+to eye with your boss. Like, that's
+
+467
+00:17:50,720 --> 00:17:52,240
+definitely going to be normal. But to
+
+468
+00:17:52,240 --> 00:17:55,600
+literally do this to a grown ass adult
+
+469
+00:17:55,600 --> 00:17:58,000
+while they're trying to express their
+
+470
+00:17:58,000 --> 00:18:00,480
+feelings or set boundaries, that's
+
+471
+00:18:00,480 --> 00:18:02,880
+[ __ ] disrespectful. Then, after that
+
+472
+00:18:02,880 --> 00:18:04,400
+moment, I was told that I was not going
+
+473
+00:18:04,400 --> 00:18:05,679
+to be a good fit. It wasn't going to
+
+474
+00:18:05,679 --> 00:18:07,440
+work out. And I honestly took that as a
+
+475
+00:18:07,440 --> 00:18:09,360
+blessing in disguise. No matter what job
+
+476
+00:18:09,360 --> 00:18:10,880
+you're in, no matter how much somebody
+
+477
+00:18:10,880 --> 00:18:13,679
+is paying you as an employee, you do not
+
+478
+00:18:13,679 --> 00:18:15,520
+deserve to be placed in a situation
+
+479
+00:18:15,520 --> 00:18:16,720
+where you are constantly being
+
+480
+00:18:16,720 --> 00:18:19,360
+disrespected, talked down upon, and
+
+481
+00:18:19,360 --> 00:18:21,760
+shushed. Anyways, I have been applying
+
+482
+00:18:21,760 --> 00:18:23,840
+for many, many jobs after that whole
+
+483
+00:18:23,840 --> 00:18:25,520
+ordeal happened. And I'm not going to
+
+484
+00:18:25,520 --> 00:18:27,280
+lie, this whole situation has placed me
+
+485
+00:18:27,280 --> 00:18:29,360
+in a very financially and mentally
+
+486
+00:18:29,360 --> 00:18:31,360
+stressful situation. I found myself in a
+
+487
+00:18:31,360 --> 00:18:32,640
+really dark place yesterday kind of
+
+488
+00:18:32,640 --> 00:18:34,000
+beating myself up, kind of telling
+
+489
+00:18:34,000 --> 00:18:35,600
+myself that I literally just hit rock
+
+490
+00:18:35,600 --> 00:18:38,240
+bottom. I didn't have a job. My finances
+
+491
+00:18:38,240 --> 00:18:40,080
+are basically [ __ ] I felt like I didn't
+
+492
+00:18:40,080 --> 00:18:41,600
+really have anybody to talk to. So, of
+
+493
+00:18:41,600 --> 00:18:43,120
+course, I felt isolated. Of course, I
+
+494
+00:18:43,120 --> 00:18:45,039
+felt literally have nothing going for me
+
+495
+00:18:45,039 --> 00:18:47,039
+anymore. I allowed myself to feel I
+
+496
+00:18:47,039 --> 00:18:48,640
+allowed myself to cry it all out and to
+
+497
+00:18:48,640 --> 00:18:50,799
+have a pity party and woe is me. And
+
+498
+00:18:50,799 --> 00:18:52,480
+then the entire day today, I kind of
+
+499
+00:18:52,480 --> 00:18:55,280
+just spent it just going ham with job
+
+500
+00:18:55,280 --> 00:18:57,360
+applications. So, the moral of the story
+
+501
+00:18:57,360 --> 00:18:59,760
+is when one door closes, another door is
+
+502
+00:18:59,760 --> 00:19:01,919
+going to open. I don't know when, I
+
+503
+00:19:01,919 --> 00:19:04,000
+don't know how, but it will. And when
+
+504
+00:19:04,000 --> 00:19:06,160
+God removes, it is literally going to be
+
+505
+00:19:06,160 --> 00:19:08,160
+the biggest blessing in disguise, which
+
+506
+00:19:08,160 --> 00:19:10,160
+it may not look like that now, but trust
+
+507
+00:19:10,160 --> 00:19:12,720
+me, it will. I really feel like I'm
+
+508
+00:19:12,720 --> 00:19:14,640
+never going to get a job again. Like,
+
+509
+00:19:14,640 --> 00:19:16,799
+I'm so scared because like I have been
+
+510
+00:19:16,799 --> 00:19:18,960
+unemployed for 3 months. I'm not
+
+511
+00:19:18,960 --> 00:19:21,120
+eligible for unemployment because I just
+
+512
+00:19:21,120 --> 00:19:25,679
+moved here. Um, I am so stressed out.
+
+513
+00:19:25,679 --> 00:19:27,039
+Like, this has never happened to me
+
+514
+00:19:27,039 --> 00:19:29,039
+before. Like, I've always had a job.
+
+515
+00:19:29,039 --> 00:19:31,760
+Like, I was an honor student, like third
+
+516
+00:19:31,760 --> 00:19:34,480
+in my class, so successful in high
+
+517
+00:19:34,480 --> 00:19:36,799
+school and college. I have a bachelor's
+
+518
+00:19:36,799 --> 00:19:39,039
+degree in polyai. I have two years of
+
+519
+00:19:39,039 --> 00:19:40,880
+experience in mental health. I'm a great
+
+520
+00:19:40,880 --> 00:19:43,600
+worker. I'm so organized, but nobody
+
+521
+00:19:43,600 --> 00:19:45,840
+will even give me an interview. And I
+
+522
+00:19:45,840 --> 00:19:47,120
+was literally I was crying on the phone
+
+523
+00:19:47,120 --> 00:19:48,799
+with my mom because I was like, what if
+
+524
+00:19:48,799 --> 00:19:51,200
+I literally can't find a job? Like I'm
+
+525
+00:19:51,200 --> 00:19:53,120
+I've been applying for months. Like I
+
+526
+00:19:53,120 --> 00:19:54,559
+literally can't find anything. Like what
+
+527
+00:19:54,559 --> 00:19:56,720
+am I going to do? Like am I just going
+
+528
+00:19:56,720 --> 00:19:58,400
+to live with my parents for the rest of
+
+529
+00:19:58,400 --> 00:20:00,400
+my life because like I'm not kidding
+
+530
+00:20:00,400 --> 00:20:02,880
+you. I literally cannot get an interview
+
+531
+00:20:02,880 --> 00:20:05,679
+anywhere. Anywhere. And I have applied
+
+532
+00:20:05,679 --> 00:20:08,559
+to hundreds if not thousands of jobs in
+
+533
+00:20:08,559 --> 00:20:10,799
+the past few months. I literally don't
+
+534
+00:20:10,799 --> 00:20:13,200
+know what to do. Like I am genuinely I'm
+
+535
+00:20:13,200 --> 00:20:15,679
+genuinely so scared. Like I really am
+
+536
+00:20:15,679 --> 00:20:17,600
+terrified. Like I don't know what is
+
+537
+00:20:17,600 --> 00:20:19,360
+happening in the world right now. But
+
+538
+00:20:19,360 --> 00:20:22,080
+like I am a good candidate. I don't I
+
+539
+00:20:22,080 --> 00:20:24,240
+don't know what's happening.
+Canadians
+
+540
+00:20:24,240 --> 00:20:26,400
+are struggling to find jobs all across
+
+541
+00:20:26,400 --> 00:20:29,120
+Canada. As someone who has over 5 years
+
+542
+00:20:29,120 --> 00:20:31,280
+experience in customer service, whether
+
+543
+00:20:31,280 --> 00:20:33,200
+it's in fast food or being a sales
+
+544
+00:20:33,200 --> 00:20:35,840
+associate, I myself cannot find a job.
+
+545
+00:20:35,840 --> 00:20:37,840
+So I cannot imagine what it's like for
+
+546
+00:20:37,840 --> 00:20:40,000
+younger people going into the workforce.
+
+547
+00:20:40,000 --> 00:20:42,080
+Companies like McDonald's and Tim Horns
+
+548
+00:20:42,080 --> 00:20:44,159
+aren't even hiring. Like they are
+
+549
+00:20:44,159 --> 00:20:46,000
+hiring, but I've had applications
+
+550
+00:20:46,000 --> 00:20:48,480
+rejected, not once, but twice. even
+
+551
+00:20:48,480 --> 00:20:51,200
+though I'm overqualified for the job. I
+
+552
+00:20:51,200 --> 00:20:52,720
+honestly don't know how Canadians are
+
+553
+00:20:52,720 --> 00:20:55,039
+making a living. Why is there such a job
+
+554
+00:20:55,039 --> 00:20:57,200
+shortage and why can't we get hired?
+
+555
+00:20:57,200 --> 00:20:59,919
+There is no reason that fast food
+
+556
+00:20:59,919 --> 00:21:02,000
+companies cannot hire people my age or
+
+557
+00:21:02,000 --> 00:21:03,679
+younger. And this is happening all
+
+558
+00:21:03,679 --> 00:21:05,440
+across Canada. Like, what are we
+
+559
+00:21:05,440 --> 00:21:07,679
+supposed to do? Jobs want experience yet
+
+560
+00:21:07,679 --> 00:21:09,600
+won't give it to us. So, are we just
+
+561
+00:21:09,600 --> 00:21:11,360
+supposed to sit at home all day? It's
+
+562
+00:21:11,360 --> 00:21:13,200
+also ironic because it's the same people
+
+563
+00:21:13,200 --> 00:21:15,280
+that say Gen Z and the younger
+
+564
+00:21:15,280 --> 00:21:17,120
+generation don't want to work. Yet, you
+
+565
+00:21:17,120 --> 00:21:19,120
+guys are the one hiring us and we need
+
+566
+00:21:19,120 --> 00:21:21,120
+like 10 plus years of experience and a
+
+567
+00:21:21,120 --> 00:21:22,960
+degree just to work at your shitty
+
+568
+00:21:22,960 --> 00:21:25,039
+part-time job. So, make it make sense.
+
+569
+00:21:25,039 --> 00:21:27,919
+What's on the go? I can't find any job
+
+570
+00:21:27,919 --> 00:21:30,159
+it feels like that wants to pay me
+
+571
+00:21:30,159 --> 00:21:33,440
+enough to live. Okay, update. I'm still
+
+572
+00:21:33,440 --> 00:21:34,960
+unemployed.
+
+573
+00:21:34,960 --> 00:21:38,240
+Woo! I love that. I actually hate it.
+
+574
+00:21:38,240 --> 00:21:42,240
+Um, I've applied to over 50 jobs, which
+
+575
+00:21:42,240 --> 00:21:44,240
+I'm not unique. I've seen so many videos
+
+576
+00:21:44,240 --> 00:21:46,159
+recently of people in the exact same
+
+577
+00:21:46,159 --> 00:21:47,919
+position as I am, and they've even
+
+578
+00:21:47,919 --> 00:21:50,320
+applied to like a million more jobs than
+
+579
+00:21:50,320 --> 00:21:53,520
+I have. So, me having applied to 50 jobs
+
+580
+00:21:53,520 --> 00:21:56,080
+and over 50 jobs and still not having a
+
+581
+00:21:56,080 --> 00:21:59,280
+job, like so not unique. But that's the
+
+582
+00:21:59,280 --> 00:22:02,159
+situation. Still can't find a job even
+
+583
+00:22:02,159 --> 00:22:04,080
+though I'm applying out the wazoo. I'm
+
+584
+00:22:04,080 --> 00:22:06,240
+using all my resources like calling on
+
+585
+00:22:06,240 --> 00:22:09,200
+previous employers, but whatever. I'm at
+
+586
+00:22:09,200 --> 00:22:12,000
+a job fair today. I brought three copies
+
+587
+00:22:12,000 --> 00:22:13,919
+of my resume. I'm not going to show you
+
+588
+00:22:13,919 --> 00:22:16,720
+guys my resume or any of that. Uh but
+
+589
+00:22:16,720 --> 00:22:19,200
+resume and transcripts from both
+
+590
+00:22:19,200 --> 00:22:22,400
+undergrad and grad school. So, wish me
+
+591
+00:22:22,400 --> 00:22:25,120
+luck.
+
+592
+00:22:25,120 --> 00:22:26,799
+Yes, it's a lot right now. If you're
+
+593
+00:22:26,799 --> 00:22:28,480
+trying to get a job in this job market,
+
+594
+00:22:28,480 --> 00:22:30,080
+it's the toughest it's been in years.
+
+595
+00:22:30,080 --> 00:22:31,679
+even just compared to last year, it's
+
+596
+00:22:31,679 --> 00:22:33,120
+way more difficult to just get an
+
+597
+00:22:33,120 --> 00:22:35,039
+interview. And unfortunately, a lot of
+
+598
+00:22:35,039 --> 00:22:36,799
+this stuff is out of your control. Like,
+
+599
+00:22:36,799 --> 00:22:38,240
+you have no control over the fact that
+
+600
+00:22:38,240 --> 00:22:39,520
+you're competing with more people
+
+601
+00:22:39,520 --> 00:22:41,520
+because there's been a ton of layoffs or
+
+602
+00:22:41,520 --> 00:22:43,520
+that more companies are using AI as part
+
+603
+00:22:43,520 --> 00:22:44,799
+of the hiring process and that
+
+604
+00:22:44,799 --> 00:22:46,799
+complicates things. But you do have
+
+605
+00:22:46,799 --> 00:22:48,880
+control over your approach because your
+
+606
+00:22:48,880 --> 00:22:51,200
+approach can be better than like 95% of
+
+607
+00:22:51,200 --> 00:22:52,400
+the other people that are trying to
+
+608
+00:22:52,400 --> 00:22:54,480
+apply for jobs right now. So, what you
+
+609
+00:22:54,480 --> 00:22:56,159
+can do is be more effective and you can
+
+610
+00:22:56,159 --> 00:22:58,159
+be more consistent. So, you can do
+
+611
+00:22:58,159 --> 00:22:59,679
+things differently. Like don't just
+
+612
+00:22:59,679 --> 00:23:01,280
+apply on the big job sites. Find
+
+613
+00:23:01,280 --> 00:23:03,600
+specific job boards for your industry or
+
+614
+00:23:03,600 --> 00:23:04,960
+your roles. You'll have a better chance
+
+615
+00:23:04,960 --> 00:23:06,080
+there because there'll be fewer
+
+616
+00:23:06,080 --> 00:23:08,640
+applicants. So another thing like don't
+
+617
+00:23:08,640 --> 00:23:10,320
+just have one version of your resume or
+
+618
+00:23:10,320 --> 00:23:12,559
+even just two versions. Take the extra 5
+
+619
+00:23:12,559 --> 00:23:14,240
+10 minutes to tailor your resume to
+
+620
+00:23:14,240 --> 00:23:16,480
+every job application. It makes a huge
+
+621
+00:23:16,480 --> 00:23:19,280
+difference. And consistency is key. Have
+
+622
+00:23:19,280 --> 00:23:21,280
+a focused goal every single day of how
+
+623
+00:23:21,280 --> 00:23:22,559
+many applications you're going to send
+
+624
+00:23:22,559 --> 00:23:24,799
+out. Set yourself a timer, maybe 50
+
+625
+00:23:24,799 --> 00:23:26,640
+minutes of applications, 10 minutes
+
+626
+00:23:26,640 --> 00:23:28,880
+break, and do that several times a day.
+
+627
+00:23:28,880 --> 00:23:30,240
+Just having that goal and that
+
+628
+00:23:30,240 --> 00:23:32,080
+consistency is going to put you ahead of
+
+629
+00:23:32,080 --> 00:23:34,080
+most other people.
+Why is finding a job
+
+630
+00:23:34,080 --> 00:23:35,679
+the most difficult thing in the world?
+
+631
+00:23:35,679 --> 00:23:37,200
+It's harder than school. It's harder
+
+632
+00:23:37,200 --> 00:23:38,720
+than anything I've ever done. I just
+
+633
+00:23:38,720 --> 00:23:40,159
+graduated college. Can't find a job
+
+634
+00:23:40,159 --> 00:23:41,919
+anywhere. Everyone says that I need
+
+635
+00:23:41,919 --> 00:23:42,960
+experience. Well, how do I get
+
+636
+00:23:42,960 --> 00:23:45,280
+experience if nobody hires you without
+
+637
+00:23:45,280 --> 00:23:46,400
+experience? Like, or they want to give
+
+638
+00:23:46,400 --> 00:23:47,919
+you the experience. Like, sorry that I
+
+639
+00:23:47,919 --> 00:23:49,360
+don't have enough experience. I was busy
+
+640
+00:23:49,360 --> 00:23:51,919
+getting a degree that you require. Was
+
+641
+00:23:51,919 --> 00:23:53,600
+that not enough still? Is my degree that
+
+642
+00:23:53,600 --> 00:23:55,840
+I studied for for four years not enough?
+
+643
+00:23:55,840 --> 00:23:59,200
+I'm so I'm so confused.
+I hate that I'm
+
+644
+00:23:59,200 --> 00:24:01,840
+using TikTok to rant, but I just have to
+
+645
+00:24:01,840 --> 00:24:04,400
+do it. As a Canadian,
+
+646
+00:24:04,400 --> 00:24:07,120
+I just want to know why it is so hard to
+
+647
+00:24:07,120 --> 00:24:09,600
+find a freaking job. Even when it comes
+
+648
+00:24:09,600 --> 00:24:12,640
+to applying for jobs, I've applied to
+
+649
+00:24:12,640 --> 00:24:16,159
+like maybe like 20, 25, 30 jobs and I
+
+650
+00:24:16,159 --> 00:24:18,400
+haven't even gotten a reply back. People
+
+651
+00:24:18,400 --> 00:24:20,400
+have been telling me that it's literally
+
+652
+00:24:20,400 --> 00:24:22,880
+just a Canadian thing that they oh they
+
+653
+00:24:22,880 --> 00:24:24,559
+just like don't reply or whatever. I
+
+654
+00:24:24,559 --> 00:24:27,279
+would really rather just get rejected
+
+655
+00:24:27,279 --> 00:24:30,720
+than not hear from a company at all. And
+
+656
+00:24:30,720 --> 00:24:32,880
+it's to the extent where I'm literally
+
+657
+00:24:32,880 --> 00:24:35,360
+emailing companies to see if they're
+
+658
+00:24:35,360 --> 00:24:36,720
+hiring or if they have any job
+
+659
+00:24:36,720 --> 00:24:39,360
+opportunities. I need a summer job in
+
+660
+00:24:39,360 --> 00:24:41,679
+like an aviation industry kind of like
+
+661
+00:24:41,679 --> 00:24:45,520
+position and it is impossible to find.
+
+662
+00:24:45,520 --> 00:24:46,960
+I'm not even looking for like something
+
+663
+00:24:46,960 --> 00:24:48,720
+specific. I will literally do an entry-
+
+664
+00:24:48,720 --> 00:24:51,360
+level position and it's so it's just so
+
+665
+00:24:51,360 --> 00:24:53,919
+annoying.
+Is anyone else looking for a
+
+666
+00:24:53,919 --> 00:24:57,840
+job right now in Ontario?
+
+667
+00:24:57,840 --> 00:24:59,360
+I don't know if anyone else feels this
+
+668
+00:24:59,360 --> 00:25:02,000
+way, but like I've been in between jobs
+
+669
+00:25:02,000 --> 00:25:04,960
+before and I found jobs or gotten
+
+670
+00:25:04,960 --> 00:25:07,919
+interviews pretty quickly.
+
+671
+00:25:07,919 --> 00:25:10,000
+still took, you know, some time and lots
+
+672
+00:25:10,000 --> 00:25:12,480
+of applying, but I've been applying to
+
+673
+00:25:12,480 --> 00:25:14,559
+mostly like
+
+674
+00:25:14,559 --> 00:25:15,919
+everything that's out there related to
+
+675
+00:25:15,919 --> 00:25:18,720
+my field and even outside of my field
+
+676
+00:25:18,720 --> 00:25:20,480
+and even in general just getting like
+
+677
+00:25:20,480 --> 00:25:23,679
+the job notifications daily. There just
+
+678
+00:25:23,679 --> 00:25:25,440
+isn't that many jobs out there, it
+
+679
+00:25:25,440 --> 00:25:27,760
+seems. Like, and the jobs that are out
+
+680
+00:25:27,760 --> 00:25:29,440
+there are all like contracts, like
+
+681
+00:25:29,440 --> 00:25:32,159
+12-month contracts, things like that.
+
+682
+00:25:32,159 --> 00:25:34,799
+Even then I didn't get the job you know
+
+683
+00:25:34,799 --> 00:25:36,159
+and I'd interview for some of these
+
+684
+00:25:36,159 --> 00:25:37,600
+contract positions and it's like yeah
+
+685
+00:25:37,600 --> 00:25:39,120
+you don't get any vacation you don't get
+
+686
+00:25:39,120 --> 00:25:41,600
+any benefits.
