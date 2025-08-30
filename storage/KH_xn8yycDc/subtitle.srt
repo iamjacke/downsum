@@ -1,0 +1,2443 @@
+1
+00:00:00,320 --> 00:00:02,879
+Hello community. So great that you are
+
+2
+00:00:02,879 --> 00:00:04,799
+back. Yes, today we talk about graph
+
+3
+00:00:04,799 --> 00:00:06,480
+neural network. How we combine them with
+
+4
+00:00:06,480 --> 00:00:09,200
+a specialized graph rag engine and we
+
+5
+00:00:09,200 --> 00:00:11,280
+map this on a knowledge graph and we
+
+6
+00:00:11,280 --> 00:00:14,240
+want to optimize our agents. Well, easy.
+
+7
+00:00:14,240 --> 00:00:16,880
+This is the latest in AI research and we
+
+8
+00:00:16,880 --> 00:00:18,400
+want systems with enhanced
+
+9
+00:00:18,400 --> 00:00:20,080
+personalization.
+
+10
+00:00:20,080 --> 00:00:22,160
+So what do we do? We use elements like a
+
+11
+00:00:22,160 --> 00:00:24,160
+graph rack system, a knowledge graph, a
+
+12
+00:00:24,160 --> 00:00:26,240
+graph neural network. We have a special
+
+13
+00:00:26,240 --> 00:00:28,240
+LLM fine-tuning and we have a new
+
+14
+00:00:28,240 --> 00:00:31,119
+research paper and this will be an
+
+15
+00:00:31,119 --> 00:00:34,399
+absolutely brilliant video because we
+
+16
+00:00:34,399 --> 00:00:37,040
+need smart recommener systems especially
+
+17
+00:00:37,040 --> 00:00:38,960
+AI systems. Just think about the
+
+18
+00:00:38,960 --> 00:00:40,800
+simplest example you want to recommend
+
+19
+00:00:40,800 --> 00:00:43,040
+to that somebody recommends a movie to
+
+20
+00:00:43,040 --> 00:00:44,640
+you.
+
+21
+00:00:44,640 --> 00:00:47,440
+If you ask Alama 3.1 you know this is a
+
+22
+00:00:47,440 --> 00:00:49,920
+broad knowledge but it is not deep. It
+
+23
+00:00:49,920 --> 00:00:51,840
+has no knowledge about you what you
+
+24
+00:00:51,840 --> 00:00:54,160
+prefer and so on. So we have to
+
+25
+00:00:54,160 --> 00:00:58,239
+integrate all of this simple example we
+
+26
+00:00:58,239 --> 00:01:00,800
+have here a knowledge graph. No in this
+
+27
+00:01:00,800 --> 00:01:02,480
+knowledge graph are all the movies all
+
+28
+00:01:02,480 --> 00:01:04,640
+the attributes all the name of the of
+
+29
+00:01:04,640 --> 00:01:07,040
+the movies all the directors all the
+
+30
+00:01:07,040 --> 00:01:09,600
+names on the genres all the writers
+
+31
+00:01:09,600 --> 00:01:11,600
+whatever the complete information is
+
+32
+00:01:11,600 --> 00:01:14,320
+there and then we have an operator that
+
+33
+00:01:14,320 --> 00:01:16,320
+works on this knowledge graph and this
+
+34
+00:01:16,320 --> 00:01:18,560
+operator is a graph neural network but
+
+35
+00:01:18,560 --> 00:01:22,159
+not any GNN. Now we have here a message
+
+36
+00:01:22,159 --> 00:01:25,360
+passing GNN with a graph attention
+
+37
+00:01:25,360 --> 00:01:28,080
+network we call it get which utilizes
+
+38
+00:01:28,080 --> 00:01:29,439
+here the attention mechanism that you
+
+39
+00:01:29,439 --> 00:01:31,840
+know here from our GPT systems to learn
+
+40
+00:01:31,840 --> 00:01:33,600
+the connection that are preferred on an
+
+41
+00:01:33,600 --> 00:01:35,840
+individual level and we are talking here
+
+42
+00:01:35,840 --> 00:01:39,400
+about the individual
+
+43
+00:01:41,600 --> 00:01:43,040
+network on a knowledge graph the
+
+44
+00:01:43,040 --> 00:01:44,960
+expected output is a vector
+
+45
+00:01:44,960 --> 00:01:46,240
+representation or what you call a
+
+46
+00:01:46,240 --> 00:01:48,640
+feature vector embedding you for the
+
+47
+00:01:48,640 --> 00:01:50,720
+nodes and maybe possibly for the edges
+
+48
+00:01:50,720 --> 00:01:52,880
+here in a new mathematically constructed
+
+49
+00:01:52,880 --> 00:01:56,000
+vector space. Now we have very dedicated
+
+50
+00:01:56,000 --> 00:01:58,560
+graph neural networks relational graph
+
+51
+00:01:58,560 --> 00:02:00,560
+convolutional network or composition
+
+52
+00:02:00,560 --> 00:02:03,680
+based GCN because all those uh knowledge
+
+53
+00:02:03,680 --> 00:02:07,759
+graph are very multi- relational graphs.
+
+54
+00:02:07,759 --> 00:02:10,479
+Now you know the classical formula for a
+
+55
+00:02:10,479 --> 00:02:13,280
+GCN but what about the attention? What
+
+56
+00:02:13,280 --> 00:02:15,120
+about GAT? What's different? What is
+
+57
+00:02:15,120 --> 00:02:18,800
+special about a graph attention network?
+
+58
+00:02:18,800 --> 00:02:20,480
+Now if you want to see here the full
+
+59
+00:02:20,480 --> 00:02:22,640
+story this is my video I did two years
+
+60
+00:02:22,640 --> 00:02:24,640
+ago exactly on the potential measures
+
+61
+00:02:24,640 --> 00:02:28,800
+passing here on GCN and GAT. So great
+
+62
+00:02:28,800 --> 00:02:30,640
+but in general you can say in the
+
+63
+00:02:30,640 --> 00:02:32,959
+standard graph neural network the node
+
+64
+00:02:32,959 --> 00:02:35,200
+feature aggregation from neighbors is
+
+65
+00:02:35,200 --> 00:02:37,599
+uniform or predefined with normalized
+
+66
+00:02:37,599 --> 00:02:40,800
+adjacency matrix but in get in get we
+
+67
+00:02:40,800 --> 00:02:43,680
+replace this with a learned adaptive
+
+68
+00:02:43,680 --> 00:02:46,480
+attention mechanism that now dynamically
+
+69
+00:02:46,480 --> 00:02:48,560
+weight here each and every single
+
+70
+00:02:48,560 --> 00:02:51,760
+neighbor during the aggregation.
+
+71
+00:02:51,760 --> 00:02:53,599
+So we really learn here the attention
+
+72
+00:02:53,599 --> 00:02:56,080
+mechanism here for context specific
+
+73
+00:02:56,080 --> 00:02:58,640
+importance scores regarding each
+
+74
+00:02:58,640 --> 00:03:00,800
+neighbor in the knowledge graph where we
+
+75
+00:03:00,800 --> 00:03:02,400
+have the message passing as our
+
+76
+00:03:02,400 --> 00:03:04,879
+algorithm and these are the formula that
+
+77
+00:03:04,879 --> 00:03:07,360
+define get for conceptualized node
+
+78
+00:03:07,360 --> 00:03:09,040
+embeddings.
+
+79
+00:03:09,040 --> 00:03:12,159
+Now we have to go a little bit higher we
+
+80
+00:03:12,159 --> 00:03:14,000
+have to go with relational graph
+
+81
+00:03:14,000 --> 00:03:16,319
+attention network because I told you our
+
+82
+00:03:16,319 --> 00:03:18,879
+knowledge graph are multi- relational.
+
+83
+00:03:18,879 --> 00:03:20,959
+So we have a separate attention
+
+84
+00:03:20,959 --> 00:03:23,280
+mechanism that is now learned per
+
+85
+00:03:23,280 --> 00:03:25,920
+relation type and the relation
+
+86
+00:03:25,920 --> 00:03:28,800
+embeddings are subig
+
+87
+00:03:28,800 --> 00:03:30,159
+now in this particular attention
+
+88
+00:03:30,159 --> 00:03:32,319
+computation and you see here the formula
+
+89
+00:03:32,319 --> 00:03:34,959
+where I used here the concatenation
+
+90
+00:03:34,959 --> 00:03:37,760
+symbol this this lets the model
+
+91
+00:03:37,760 --> 00:03:40,799
+contextualize now the attention using
+
+92
+00:03:40,799 --> 00:03:43,120
+here the specific semantic type of the
+
+93
+00:03:43,120 --> 00:03:46,000
+edge or if you want the relation between
+
+94
+00:03:46,000 --> 00:03:48,400
+the nodes.
+
+95
+00:03:48,400 --> 00:03:52,000
+Now the learned alpha EG weights offer
+
+96
+00:03:52,000 --> 00:03:54,239
+now what we are looking for a
+
+97
+00:03:54,239 --> 00:03:57,599
+probabilistic interpretable view of what
+
+98
+00:03:57,599 --> 00:04:01,280
+of what entities influence others. So
+
+99
+00:04:01,280 --> 00:04:04,080
+which is useful for the knowledge graph
+
+100
+00:04:04,080 --> 00:04:07,640
+reasoning process
+
+101
+00:04:07,680 --> 00:04:10,319
+sensitive to the relation type and for
+
+102
+00:04:10,319 --> 00:04:13,920
+each neighbor J of a node connected via
+
+103
+00:04:13,920 --> 00:04:16,799
+relation or compute how important J is
+
+104
+00:04:16,799 --> 00:04:18,560
+in contribution to the next layer
+
+105
+00:04:18,560 --> 00:04:20,880
+representation not just based on their
+
+106
+00:04:20,880 --> 00:04:22,560
+feature but also take in account what
+
+107
+00:04:22,560 --> 00:04:25,120
+kind of edge what kind of relation
+
+108
+00:04:25,120 --> 00:04:27,600
+connects to them. So we have very fine
+
+109
+00:04:27,600 --> 00:04:30,320
+grained analysis of the connectivity in
+
+110
+00:04:30,320 --> 00:04:32,160
+a knowledge graph. And what is the
+
+111
+00:04:32,160 --> 00:04:35,360
+output of get? Now we have two kind of
+
+112
+00:04:35,360 --> 00:04:37,120
+outputs. Now we have an embedding map
+
+113
+00:04:37,120 --> 00:04:40,479
+for each and every node. It has now a
+
+114
+00:04:40,479 --> 00:04:43,199
+beautiful vector representation. We
+
+115
+00:04:43,199 --> 00:04:45,199
+mapped here the node position in a
+
+116
+00:04:45,199 --> 00:04:47,199
+knowledge graph with its complexity with
+
+117
+00:04:47,199 --> 00:04:49,120
+its conto
+
+118
+00:04:49,120 --> 00:04:51,280
+vector representation.
+
+119
+00:04:51,280 --> 00:04:53,600
+And as I showed you, we have an
+
+120
+00:04:53,600 --> 00:04:56,400
+attention map because we used get here
+
+121
+00:04:56,400 --> 00:04:58,880
+especially to learn the attention scores
+
+122
+00:04:58,880 --> 00:05:02,240
+for every edge in the graph. And this in
+
+123
+00:05:02,240 --> 00:05:04,400
+the simplest way just tells us, hey, how
+
+124
+00:05:04,400 --> 00:05:07,600
+important does get think the link
+
+125
+00:05:07,600 --> 00:05:10,000
+between two nodes like the matrix and
+
+126
+00:05:10,000 --> 00:05:12,240
+the director or the writer or whatever
+
+127
+00:05:12,240 --> 00:05:15,440
+of this movie is. So how important our
+
+128
+00:05:15,440 --> 00:05:18,880
+particular links and types?
+
+129
+00:05:18,880 --> 00:05:24,400
+Now we have our get ready train set go.
+
+130
+00:05:24,400 --> 00:05:26,560
+Now if we look now at the operational
+
+131
+00:05:26,560 --> 00:05:28,240
+mode we have our beautiful knowledge
+
+132
+00:05:28,240 --> 00:05:30,880
+graph. I showed you get I hope you know
+
+133
+00:05:30,880 --> 00:05:33,600
+the graph convolution network and now we
+
+134
+00:05:33,600 --> 00:05:36,639
+start in parallel the two operator the
+
+135
+00:05:36,639 --> 00:05:39,120
+two graph neural networks that they
+
+136
+00:05:39,120 --> 00:05:41,120
+should analyze here the knowledge graph
+
+137
+00:05:41,120 --> 00:05:42,960
+of all the movies and all the actors and
+
+138
+00:05:42,960 --> 00:05:47,560
+all the directors in the world.
+
+139
+00:05:47,600 --> 00:05:49,919
+Having this information, we will then
+
+140
+00:05:49,919 --> 00:05:53,440
+design a very particular prompt and this
+
+141
+00:05:53,440 --> 00:05:55,680
+prompt will go what a surprise in
+
+142
+00:05:55,680 --> 00:05:58,720
+context learning to an LLM. But we will
+
+143
+00:05:58,720 --> 00:06:01,280
+train this LLM in particular with a
+
+144
+00:06:01,280 --> 00:06:04,960
+Laura adapter. So we have a perfect
+
+145
+00:06:04,960 --> 00:06:07,360
+recommener system that achieves here the
+
+146
+00:06:07,360 --> 00:06:09,600
+highest performance.
+
+147
+00:06:09,600 --> 00:06:11,840
+Sounds interesting then let's start.
+
+148
+00:06:11,840 --> 00:06:14,639
+Okay. So first thing you know graph
+
+149
+00:06:14,639 --> 00:06:18,479
+let's look at get in detail.
+
+150
+00:06:18,479 --> 00:06:20,720
+pre-trained model get takes the Alex
+
+151
+00:06:20,720 --> 00:06:22,880
+liked item as an input and through its
+
+152
+00:06:22,880 --> 00:06:25,440
+cing mechanism remember alpha times the
+
+153
+00:06:25,440 --> 00:06:27,440
+dot product output here the single most
+
+154
+00:06:27,440 --> 00:06:30,400
+relevant knowledge graph triplet and
+
+155
+00:06:30,400 --> 00:06:32,720
+Alex here likes the movie the matrix
+
+156
+00:06:32,720 --> 00:06:35,120
+because it's also from the director with
+
+157
+00:06:35,120 --> 00:06:37,520
+this particular name and then get
+
+158
+00:06:37,520 --> 00:06:40,319
+computes here you know our e our raw
+
+159
+00:06:40,319 --> 00:06:43,199
+unnormalized attention score and if we
+
+160
+00:06:43,199 --> 00:06:45,280
+do the normalization and the softmax
+
+161
+00:06:45,280 --> 00:06:47,520
+function we get our attention weights
+
+162
+00:06:47,520 --> 00:06:50,240
+alpha in the classical way. Now imagine
+
+163
+00:06:50,240 --> 00:06:53,039
+we have here the matrix and the matrix
+
+164
+00:06:53,039 --> 00:06:55,759
+has here more or less just two edges. We
+
+165
+00:06:55,759 --> 00:06:58,000
+have here the director and we have the
+
+166
+00:06:58,000 --> 00:07:00,800
+genre. So let's say the row score here
+
+167
+00:07:00,800 --> 00:07:03,919
+is 7.3 here for the director of the
+
+168
+00:07:03,919 --> 00:07:06,240
+matrix. And this becomes now because
+
+169
+00:07:06,240 --> 00:07:09,440
+this is really important for Alex here
+
+170
+00:07:09,440 --> 00:07:12,080
+uh attention weight of alpha that is
+
+171
+00:07:12,080 --> 00:07:15,360
+quite high dot 65
+
+172
+00:07:15,360 --> 00:07:18,160
+and for the genre sci-fi that is also
+
+173
+00:07:18,160 --> 00:07:20,720
+connected to the node matrix here the
+
+174
+00:07:20,720 --> 00:07:22,880
+attention weight becomes now let's say
+
+175
+00:07:22,880 --> 00:07:24,560
+we only have two neighbors here for
+
+176
+00:07:24,560 --> 00:07:27,120
+simplicity and we have our softmax
+
+177
+00:07:27,120 --> 00:07:29,759
+function to one so the difference from
+
+178
+00:07:29,759 --> 00:07:33,599
+65 to 1 is 35 so this has now an alpha
+
+179
+00:07:33,599 --> 00:07:37,360
+weight of 35. So you see our alphas
+
+180
+00:07:37,360 --> 00:07:39,120
+represent here the percentage if you
+
+181
+00:07:39,120 --> 00:07:42,000
+want of attention the matrix should pay
+
+182
+00:07:42,000 --> 00:07:45,199
+to the director when updating its own
+
+183
+00:07:45,199 --> 00:07:47,199
+embedding given that this is a
+
+184
+00:07:47,199 --> 00:07:50,960
+preference of our user Alex and I will
+
+185
+00:07:50,960 --> 00:07:53,039
+talk a lot about why this is so specific
+
+186
+00:07:53,039 --> 00:07:55,520
+for the personalization.
+
+187
+00:07:55,520 --> 00:07:58,639
+So when the authors now of the paper not
+
+188
+00:07:58,639 --> 00:08:00,160
+the authors of the movie when the
+
+189
+00:08:00,160 --> 00:08:01,840
+authors of the new research paper use
+
+190
+00:08:01,840 --> 00:08:04,080
+our alphas now in their final scoring
+
+191
+00:08:04,080 --> 00:08:06,479
+formula to select the best triplets I
+
+192
+00:08:06,479 --> 00:08:08,800
+will explain this in 5 minutes they are
+
+193
+00:08:08,800 --> 00:08:11,360
+using here the final computed detention
+
+194
+00:08:11,360 --> 00:08:13,520
+weight. So the trick that they use is
+
+195
+00:08:13,520 --> 00:08:16,879
+here they reuse here the alphas from our
+
+196
+00:08:16,879 --> 00:08:19,680
+gets because those are the learned
+
+197
+00:08:19,680 --> 00:08:22,400
+importance distribution as kind of a
+
+198
+00:08:22,400 --> 00:08:24,400
+multiplier to boost now the relevance
+
+199
+00:08:24,400 --> 00:08:27,680
+scores of structurally important links
+
+200
+00:08:27,680 --> 00:08:30,639
+in our knowledge graph.
+
+201
+00:08:30,639 --> 00:08:32,959
+If you want to see this again, simple
+
+202
+00:08:32,959 --> 00:08:36,240
+summary sheet for you. Get instead of a
+
+203
+00:08:36,240 --> 00:08:38,240
+simply averaging the neighbors
+
+204
+00:08:38,240 --> 00:08:41,360
+embedding, it performs here a weighted
+
+205
+00:08:41,360 --> 00:08:43,919
+average function. So it really learns
+
+206
+00:08:43,919 --> 00:08:46,080
+which connections are more important
+
+207
+00:08:46,080 --> 00:08:48,560
+given here all the notes and we start
+
+208
+00:08:48,560 --> 00:08:51,360
+with a raw attention score and then we
+
+209
+00:08:51,360 --> 00:08:54,480
+have with our normalization and softmax
+
+210
+00:08:54,480 --> 00:08:58,640
+our normalized attention weights. Great.
+
+211
+00:08:58,640 --> 00:09:00,640
+So let's have a look now at the second
+
+212
+00:09:00,640 --> 00:09:02,880
+operation that we perform in parallel
+
+213
+00:09:02,880 --> 00:09:05,600
+with get. This is your graph convolution
+
+214
+00:09:05,600 --> 00:09:08,480
+network. Now this is rather easy because
+
+215
+00:09:08,480 --> 00:09:10,399
+this is just looking here at Alex
+
+216
+00:09:10,399 --> 00:09:13,360
+personal profile and it is looking here
+
+217
+00:09:13,360 --> 00:09:15,519
+at the let's say movie database or
+
+218
+00:09:15,519 --> 00:09:17,839
+whatever where we have the movies and
+
+219
+00:09:17,839 --> 00:09:20,800
+then we also have which viewers liked
+
+220
+00:09:20,800 --> 00:09:23,920
+what movie and how do we know what are
+
+221
+00:09:23,920 --> 00:09:26,959
+the characteristic of specific users or
+
+222
+00:09:26,959 --> 00:09:30,560
+viewers. So here is just with a GCN we
+
+223
+00:09:30,560 --> 00:09:34,080
+just have a very simple query. Hey, what
+
+224
+00:09:34,080 --> 00:09:36,480
+are other viewers that are similar to
+
+225
+00:09:36,480 --> 00:09:39,600
+Alex? Maybe it is gender, maybe it's the
+
+226
+00:09:39,600 --> 00:09:41,680
+age, maybe it's the location, maybe it's
+
+227
+00:09:41,680 --> 00:09:45,279
+the education, maybe it's preferences
+
+228
+00:09:45,279 --> 00:09:47,040
+here in directors, maybe it's
+
+229
+00:09:47,040 --> 00:09:49,600
+preferences in cinematography, maybe
+
+230
+00:09:49,600 --> 00:09:52,240
+somebody prefers soft uh black and white
+
+231
+00:09:52,240 --> 00:09:55,360
+or whatever, you get the idea.
+
+232
+00:09:55,360 --> 00:09:57,360
+If you want to learn more about super
+
+233
+00:09:57,360 --> 00:10:00,399
+graph rack or beyond graph rack or you
+
+234
+00:10:00,399 --> 00:10:02,560
+want to see light rack and prag the
+
+235
+00:10:02,560 --> 00:10:05,040
+videos are there. But now we go here to
+
+236
+00:10:05,040 --> 00:10:07,279
+the next step here in this new process
+
+237
+00:10:07,279 --> 00:10:10,160
+and this is here prompt engineering. But
+
+238
+00:10:10,160 --> 00:10:12,320
+hey prompt engineering this is wrong. No
+
+239
+00:10:12,320 --> 00:10:14,959
+we here context engineering because look
+
+240
+00:10:14,959 --> 00:10:17,519
+at what we have to do. We integrate here
+
+241
+00:10:17,519 --> 00:10:20,240
+not just a prompt here for ICL but we
+
+242
+00:10:20,240 --> 00:10:22,079
+have a knowledge graph. On the knowledge
+
+243
+00:10:22,079 --> 00:10:24,480
+graph we have two operator that provide
+
+244
+00:10:24,480 --> 00:10:27,200
+here if you want the rag input now to
+
+245
+00:10:27,200 --> 00:10:28,880
+the prompt but the prompt has to be
+
+246
+00:10:28,880 --> 00:10:31,120
+structured in a certain way that is
+
+247
+00:10:31,120 --> 00:10:33,519
+coherent with the Laura training that
+
+248
+00:10:33,519 --> 00:10:35,760
+I'm going to show you in 5 minutes time.
+
+249
+00:10:35,760 --> 00:10:38,399
+So my goodness in the memor optimization
+
+250
+00:10:38,399 --> 00:10:41,279
+so you see context engineering here is
+
+251
+00:10:41,279 --> 00:10:43,440
+really taking place here but we were
+
+252
+00:10:43,440 --> 00:10:44,959
+with the prompt. So a little part of
+
+253
+00:10:44,959 --> 00:10:46,640
+context engineering is prompt
+
+254
+00:10:46,640 --> 00:10:50,399
+engineering. Let's talk about it
+
+255
+00:10:50,399 --> 00:10:52,480
+now. Now the funny thing that your
+
+256
+00:10:52,480 --> 00:10:54,160
+chosen and this is a very particular
+
+257
+00:10:54,160 --> 00:10:55,920
+choice but let's follow here the
+
+258
+00:10:55,920 --> 00:10:58,399
+publication is we have a deterministic
+
+259
+00:10:58,399 --> 00:11:01,440
+recipe we have here if you want here a
+
+260
+00:11:01,440 --> 00:11:03,920
+very clearly structured s code for the
+
+261
+00:11:03,920 --> 00:11:06,640
+prompt construction no so what we have
+
+262
+00:11:06,640 --> 00:11:08,800
+we have the fixed text now we say hey if
+
+263
+00:11:08,800 --> 00:11:10,880
+you want hey you are movie recommener
+
+264
+00:11:10,880 --> 00:11:12,560
+system your task is to rank your given
+
+265
+00:11:12,560 --> 00:11:14,800
+list of candidate movies based on given
+
+266
+00:11:14,800 --> 00:11:18,000
+user preferences and top return the top
+
+267
+00:11:18,000 --> 00:11:20,480
+five recommendations
+
+268
+00:11:20,480 --> 00:11:22,640
+Then we fill in the user data, the data
+
+269
+00:11:22,640 --> 00:11:25,440
+from Alex, let's say, the liked movies,
+
+270
+00:11:25,440 --> 00:11:28,320
+the disliked movies. And then we have
+
+271
+00:11:28,320 --> 00:11:30,800
+here everything that comes in here from
+
+272
+00:11:30,800 --> 00:11:33,920
+our graph convolutional network analysis
+
+273
+00:11:33,920 --> 00:11:36,399
+on the knowledge graph of all the movies
+
+274
+00:11:36,399 --> 00:11:40,160
+plus all the results from our get. Now
+
+275
+00:11:40,160 --> 00:11:43,120
+the tribles that were extracted by get
+
+276
+00:11:43,120 --> 00:11:45,279
+from the knowledge graph for the
+
+277
+00:11:45,279 --> 00:11:47,680
+preference of Alex.
+
+278
+00:11:47,680 --> 00:11:50,240
+Then the final question is of course hey
+
+279
+00:11:50,240 --> 00:11:51,920
+how would the user rank the candidate
+
+280
+00:11:51,920 --> 00:11:56,000
+list here of this is here the other user
+
+281
+00:11:56,000 --> 00:11:58,320
+here in the same category. Then you
+
+282
+00:11:58,320 --> 00:12:00,800
+combine all the parts here into one
+
+283
+00:12:00,800 --> 00:12:03,200
+final prompt string to concatenate
+
+284
+00:12:03,200 --> 00:12:04,480
+everything together and you have your
+
+285
+00:12:04,480 --> 00:12:08,880
+final prompt. Simple done easy.
+
+286
+00:12:08,880 --> 00:12:11,600
+So if you want a fixed text template of
+
+287
+00:12:11,600 --> 00:12:13,120
+course we can improve on this but we go
+
+288
+00:12:13,120 --> 00:12:16,720
+here with the with the publication
+
+289
+00:12:16,720 --> 00:12:20,959
+and then easiest part we take our LLM or
+
+290
+00:12:20,959 --> 00:12:22,800
+if you want build an agent build
+
+291
+00:12:22,800 --> 00:12:24,959
+multiple agent but we stay here with a
+
+292
+00:12:24,959 --> 00:12:28,240
+simple LLM and we go with a llama 3.1
+
+293
+00:12:28,240 --> 00:12:30,399
+and this we have not a prompt for the
+
+294
+00:12:30,399 --> 00:12:33,040
+llama 3.1 so let's do it let's have the
+
+295
+00:12:33,040 --> 00:12:34,639
+output
+
+296
+00:12:34,639 --> 00:12:37,440
+not so fast my friend because the order
+
+297
+00:12:37,440 --> 00:12:41,200
+said hey Wait a minute. No, llama 3.1 is
+
+298
+00:12:41,200 --> 00:12:43,680
+not really dedicated and especially not
+
+299
+00:12:43,680 --> 00:12:46,000
+at all trained for this particular job.
+
+300
+00:12:46,000 --> 00:12:48,000
+So what we do, we're not going to
+
+301
+00:12:48,000 --> 00:12:50,160
+fine-tune here the complete llama, but
+
+302
+00:12:50,160 --> 00:12:52,000
+we're going to do an adapter fine
+
+303
+00:12:52,000 --> 00:12:54,079
+tuning. And we go here with a low rank
+
+304
+00:12:54,079 --> 00:12:57,200
+adaptation, a Lara adapter tuning. You
+
+305
+00:12:57,200 --> 00:12:59,040
+find about 10 videos on this on my
+
+306
+00:12:59,040 --> 00:13:02,079
+channel. And then we have a final output
+
+307
+00:13:02,079 --> 00:13:04,639
+with a fine-tuned llamas with Laura. And
+
+308
+00:13:04,639 --> 00:13:07,279
+then we have it done. The end.
+
+309
+00:13:07,279 --> 00:13:11,120
+Congratulation. That's it.
+
+310
+00:13:11,120 --> 00:13:13,279
+Now you may ask, hey, wait a minute.
+
+311
+00:13:13,279 --> 00:13:15,200
+Wait a minute. You say the Laura
+
+312
+00:13:15,200 --> 00:13:18,320
+fine-tuning, but where do we get the
+
+313
+00:13:18,320 --> 00:13:21,360
+data sets, the training data sets for
+
+314
+00:13:21,360 --> 00:13:24,560
+this particular Laura layer fine-tuning
+
+315
+00:13:24,560 --> 00:13:26,880
+that we put on top of our classical
+
+316
+00:13:26,880 --> 00:13:29,360
+Llama 3.1?
+
+317
+00:13:29,360 --> 00:13:32,240
+I am so glad you asked. Laura
+
+318
+00:13:32,240 --> 00:13:34,240
+fine-tuning. And this is kind of a
+
+319
+00:13:34,240 --> 00:13:36,240
+genius move now by the authors of this
+
+320
+00:13:36,240 --> 00:13:38,480
+new research paper. They say, you know
+
+321
+00:13:38,480 --> 00:13:42,480
+what, we just define a complete flow.
+
+322
+00:13:42,480 --> 00:13:45,279
+You know what? For the finetuning, we
+
+323
+00:13:45,279 --> 00:13:47,600
+create a data set that runs through this
+
+324
+00:13:47,600 --> 00:13:51,279
+extreme flow that we just defined. And
+
+325
+00:13:51,279 --> 00:13:52,959
+the only difference is in the training
+
+326
+00:13:52,959 --> 00:13:57,279
+data set, we know the end result. So we
+
+327
+00:13:57,279 --> 00:14:00,880
+have the golden truth.
+
+328
+00:14:00,880 --> 00:14:04,079
+So therefore this is here supervised
+
+329
+00:14:04,079 --> 00:14:07,519
+fine-tuning just lets the model train on
+
+330
+00:14:07,519 --> 00:14:10,720
+this preferences.
+
+331
+00:14:10,720 --> 00:14:14,000
+So what we need for fine-tuning Laura we
+
+332
+00:14:14,000 --> 00:14:15,920
+need thousands of example prompts and
+
+333
+00:14:15,920 --> 00:14:18,000
+the correct outcomes.
+
+334
+00:14:18,000 --> 00:14:20,320
+So this example prompt as I just showed
+
+335
+00:14:20,320 --> 00:14:22,480
+you is a template prompt. So it has a
+
+336
+00:14:22,480 --> 00:14:25,519
+very clearly structured sequence of
+
+337
+00:14:25,519 --> 00:14:28,480
+patterns. LLM pattern recognition
+
+338
+00:14:28,480 --> 00:14:30,880
+pattern duplication beautifully
+
+339
+00:14:30,880 --> 00:14:32,639
+beautiful
+
+340
+00:14:32,639 --> 00:14:36,000
+so the LLM learns now the user likes and
+
+341
+00:14:36,000 --> 00:14:38,560
+dislikes what movies does Alex like what
+
+342
+00:14:38,560 --> 00:14:40,880
+movies does Alex not like then
+
+343
+00:14:40,880 --> 00:14:42,560
+everything from the knowledge graph
+
+344
+00:14:42,560 --> 00:14:44,320
+analysis here what they call hint one
+
+345
+00:14:44,320 --> 00:14:46,639
+and hint two and then all this
+
+346
+00:14:46,639 --> 00:14:48,800
+information together and create a
+
+347
+00:14:48,800 --> 00:14:51,279
+superior wellreasoned ranking given the
+
+348
+00:14:51,279 --> 00:14:54,000
+known end result and the system should
+
+349
+00:14:54,000 --> 00:14:56,320
+just go and learn it's a training data
+
+350
+00:14:56,320 --> 00:14:58,639
+that
+
+351
+00:14:58,639 --> 00:15:01,839
+now we need data. So here we have for
+
+352
+00:15:01,839 --> 00:15:05,360
+example Movie Lens. Here you have 32
+
+353
+00:15:05,360 --> 00:15:08,800
+million movie ratings. We have movies
+
+354
+00:15:08,800 --> 00:15:13,040
+rated by 200,000 users. So you have a
+
+355
+00:15:13,040 --> 00:15:16,000
+lot of insight what kind of people like
+
+356
+00:15:16,000 --> 00:15:19,120
+what kind of movies and let's lose use
+
+357
+00:15:19,120 --> 00:15:22,000
+this. So the data generation engine for
+
+358
+00:15:22,000 --> 00:15:25,199
+the Laura training data set generation.
+
+359
+00:15:25,199 --> 00:15:28,320
+Let's start. So we pick here a known
+
+360
+00:15:28,320 --> 00:15:30,079
+user and the history. No, we start with
+
+361
+00:15:30,079 --> 00:15:32,959
+the user Alex. And we know Alex like
+
+362
+00:15:32,959 --> 00:15:35,600
+here the Matrix and it he dislikes here
+
+363
+00:15:35,600 --> 00:15:38,959
+the movie Speed Racer. Although both
+
+364
+00:15:38,959 --> 00:15:41,839
+were from the same director. You see the
+
+365
+00:15:41,839 --> 00:15:45,760
+director cannot be the common element
+
+366
+00:15:45,760 --> 00:15:48,079
+that is the preference edge in the
+
+367
+00:15:48,079 --> 00:15:49,680
+knowledge graph for this particular
+
+368
+00:15:49,680 --> 00:15:51,759
+case. No.
+
+369
+00:15:51,759 --> 00:15:56,160
+And then we run here on the specialist
+
+370
+00:15:56,160 --> 00:15:59,120
+pipeline here on get and gcn we run it
+
+371
+00:15:59,120 --> 00:16:02,079
+to generate now the prompt x. How we do
+
+372
+00:16:02,079 --> 00:16:05,120
+this? Well, we have historical data
+
+373
+00:16:05,120 --> 00:16:08,320
+points. So we do exactly the same as we
+
+374
+00:16:08,320 --> 00:16:10,880
+just went through. We have our get
+
+375
+00:16:10,880 --> 00:16:13,040
+powered retrieval
+
+376
+00:16:13,040 --> 00:16:16,639
+and we have our GCN hint. We assemble
+
+377
+00:16:16,639 --> 00:16:19,440
+everything in a prompt. We taken
+
+378
+00:16:19,440 --> 00:16:22,800
+together all the pieces plus we know now
+
+379
+00:16:22,800 --> 00:16:24,800
+the correct answer. So we have a perfect
+
+380
+00:16:24,800 --> 00:16:27,199
+training data set. We have the ground
+
+381
+00:16:27,199 --> 00:16:30,000
+truth ranking Y. So this means we have
+
+382
+00:16:30,000 --> 00:16:32,880
+now one complete training data set X
+
+383
+00:16:32,880 --> 00:16:35,680
+here the beautiful prompt that has all
+
+384
+00:16:35,680 --> 00:16:37,199
+the data from the knowledge graph and
+
+385
+00:16:37,199 --> 00:16:39,680
+from GAT and the graph uh convolution
+
+386
+00:16:39,680 --> 00:16:42,079
+network in it and the result that we
+
+387
+00:16:42,079 --> 00:16:43,759
+want.
+
+388
+00:16:43,759 --> 00:16:46,480
+And now the beauty is we don't have a
+
+389
+00:16:46,480 --> 00:16:48,880
+standard data set where we just have hey
+
+390
+00:16:48,880 --> 00:16:52,240
+user Alex likes this or dislikes this.
+
+391
+00:16:52,240 --> 00:16:55,680
+We have now a very particular data set
+
+392
+00:16:55,680 --> 00:16:58,800
+with particular training pairs that look
+
+393
+00:16:58,800 --> 00:17:01,199
+exactly like the template in the prop
+
+394
+00:17:01,199 --> 00:17:04,319
+generation that we will use here in the
+
+395
+00:17:04,319 --> 00:17:08,160
+interference run because the very exact
+
+396
+00:17:08,160 --> 00:17:10,480
+structural form of the template we used
+
+397
+00:17:10,480 --> 00:17:13,280
+here to generate our training data set
+
+398
+00:17:13,280 --> 00:17:16,319
+for the finetuning of the Laura adapters
+
+399
+00:17:16,319 --> 00:17:20,640
+on our LLM. You see absolute structural
+
+400
+00:17:20,640 --> 00:17:23,360
+coherence in the training data and in
+
+401
+00:17:23,360 --> 00:17:26,160
+the query data for the inference run
+
+402
+00:17:26,160 --> 00:17:29,120
+enable now here that we can build out of
+
+403
+00:17:29,120 --> 00:17:32,000
+this methodology here a data generation
+
+404
+00:17:32,000 --> 00:17:34,000
+machine
+
+405
+00:17:34,000 --> 00:17:35,760
+this data generation engine runs here
+
+406
+00:17:35,760 --> 00:17:38,000
+the get over the entire data set of all
+
+407
+00:17:38,000 --> 00:17:40,799
+these what it was 200,000 users and
+
+408
+00:17:40,799 --> 00:17:43,919
+let's say in this and I thought but wait
+
+409
+00:17:43,919 --> 00:17:46,559
+how is it possible that it now finds
+
+410
+00:17:46,559 --> 00:17:50,559
+here particular edges where somebody is
+
+411
+00:17:50,559 --> 00:17:53,120
+a fan of the particular person of the
+
+412
+00:17:53,120 --> 00:17:57,039
+director. No. So let's say a user loves
+
+413
+00:17:57,039 --> 00:18:01,360
+del Toro because of this director. And
+
+414
+00:18:01,360 --> 00:18:03,200
+so if you look now in the knowledge
+
+415
+00:18:03,200 --> 00:18:06,240
+graph, the name with this node is now a
+
+416
+00:18:06,240 --> 00:18:08,960
+hub where a little community know
+
+417
+00:18:08,960 --> 00:18:11,120
+connecting all small but very tightly
+
+418
+00:18:11,120 --> 00:18:14,240
+knit communities of the users liked item
+
+419
+00:18:14,240 --> 00:18:16,080
+of all the other movies by this
+
+420
+00:18:16,080 --> 00:18:18,720
+particular director. Yeah. So the get
+
+421
+00:18:18,720 --> 00:18:21,120
+attention mechanism detects here this
+
+422
+00:18:21,120 --> 00:18:23,520
+strong structural pattern in the
+
+423
+00:18:23,520 --> 00:18:26,080
+knowledge graph and simply learns that
+
+424
+00:18:26,080 --> 00:18:28,400
+for this particular user history of this
+
+425
+00:18:28,400 --> 00:18:31,360
+particular name of the user the direct
+
+426
+00:18:31,360 --> 00:18:34,000
+link of this community
+
+427
+00:18:34,000 --> 00:18:36,160
+is the most significant clue and it
+
+428
+00:18:36,160 --> 00:18:39,360
+knows okay I rate here as a preference
+
+429
+00:18:39,360 --> 00:18:43,280
+why user likes movie the director higher
+
+430
+00:18:43,280 --> 00:18:46,480
+as any other characteristics or another
+
+431
+00:18:46,480 --> 00:18:47,360
+example
+
+432
+00:18:47,360 --> 00:18:50,480
+You have this cinematography fan. No.
+
+433
+00:18:50,480 --> 00:18:53,039
+Yeah. The visual style of movies shot by
+
+434
+00:18:53,039 --> 00:18:56,000
+Roger Deakons. This is it. It must be in
+
+435
+00:18:56,000 --> 00:18:58,799
+this visual style. All the movies are
+
+436
+00:18:58,799 --> 00:19:01,280
+there conglomerated in a clustered if
+
+437
+00:19:01,280 --> 00:19:03,600
+you want here around here the node of
+
+438
+00:19:03,600 --> 00:19:07,280
+Roger Deakons. And therefore notice here
+
+439
+00:19:07,280 --> 00:19:09,440
+this hub if you want of user
+
+440
+00:19:09,440 --> 00:19:12,160
+preferences. The GAT understands
+
+441
+00:19:12,160 --> 00:19:15,280
+immediately that this particular link of
+
+442
+00:19:15,280 --> 00:19:18,160
+the cinematographer style is now the
+
+443
+00:19:18,160 --> 00:19:20,480
+most important. So you see those
+
+444
+00:19:20,480 --> 00:19:23,200
+characteristics are now the single most
+
+445
+00:19:23,200 --> 00:19:27,280
+determining factor why particular people
+
+446
+00:19:27,280 --> 00:19:30,400
+like particular movies and there's a
+
+447
+00:19:30,400 --> 00:19:33,679
+huge set of preferences. But if we have
+
+448
+00:19:33,679 --> 00:19:36,000
+200,000 people, we can say okay, we will
+
+449
+00:19:36,000 --> 00:19:39,840
+learn quite a lot, maybe 80, maybe 90%
+
+450
+00:19:39,840 --> 00:19:41,919
+of all the possible preferences that
+
+451
+00:19:41,919 --> 00:19:43,919
+people have why they like particular
+
+452
+00:19:43,919 --> 00:19:47,679
+movies. Or maybe it's a combination.
+
+453
+00:19:47,679 --> 00:19:50,160
+So here is the paper of today. This is
+
+454
+00:19:50,160 --> 00:19:53,760
+the publication July 8, 2025,
+
+455
+00:19:53,760 --> 00:19:58,320
+University of Glasgow, UK. Beautiful.
+
+456
+00:19:58,320 --> 00:20:02,000
+What a nice model. What a combination
+
+457
+00:20:02,000 --> 00:20:05,200
+of everything from new advanced
+
+458
+00:20:05,200 --> 00:20:07,919
+component for graph rack to knowledge
+
+459
+00:20:07,919 --> 00:20:11,200
+graph to lm optimization to template
+
+460
+00:20:11,200 --> 00:20:13,760
+structuring to graph neural network to
+
+461
+00:20:13,760 --> 00:20:16,880
+attention formula in graph network.
+
+462
+00:20:16,880 --> 00:20:19,600
+Absolutely beautiful. So they design
+
+463
+00:20:19,600 --> 00:20:22,880
+here with carak retrieval here a novel
+
+464
+00:20:22,880 --> 00:20:25,280
+graph rack component and a new knowledge
+
+465
+00:20:25,280 --> 00:20:28,400
+graph enhanced instruction tuning method
+
+466
+00:20:28,400 --> 00:20:30,880
+to integrate here the external knowledge
+
+467
+00:20:30,880 --> 00:20:32,960
+let's call it simply rack from a
+
+468
+00:20:32,960 --> 00:20:35,919
+knowledge graph into the LLM prompts
+
+469
+00:20:35,919 --> 00:20:38,320
+let's call it context engineering
+
+470
+00:20:38,320 --> 00:20:40,480
+thereby enhancing here the LLM reasoning
+
+471
+00:20:40,480 --> 00:20:43,679
+in the top ger implementation task
+
+472
+00:20:43,679 --> 00:20:46,720
+so isn't this beautiful everything is
+
+473
+00:20:46,720 --> 00:20:50,159
+included from graph RRA, new rag,
+
+474
+00:20:50,159 --> 00:20:53,200
+advanced rag methodologies,
+
+475
+00:20:53,200 --> 00:20:56,080
+instruction tuning methodologies, how we
+
+476
+00:20:56,080 --> 00:20:58,159
+build prompts, complete prompt
+
+477
+00:20:58,159 --> 00:21:00,400
+engineering, maybe I talk about a little
+
+478
+00:21:00,400 --> 00:21:02,880
+bit memory optimization,
+
+479
+00:21:02,880 --> 00:21:06,159
+about the structural coherence within
+
+480
+00:21:06,159 --> 00:21:08,960
+everything from the training period over
+
+481
+00:21:08,960 --> 00:21:14,280
+the inference run. So beautiful
+
+482
+00:21:14,400 --> 00:21:17,039
+here all the elements that we integrate
+
+483
+00:21:17,039 --> 00:21:19,360
+this.
+
+484
+00:21:19,360 --> 00:21:21,600
+Now if you're not familiar with GCN's
+
+485
+00:21:21,600 --> 00:21:23,440
+just here this is the paper I would
+
+486
+00:21:23,440 --> 00:21:25,039
+recommend if you're interested to learn
+
+487
+00:21:25,039 --> 00:21:27,760
+more about this but here now you have
+
+488
+00:21:27,760 --> 00:21:30,960
+here from University of Glasgow this is
+
+489
+00:21:30,960 --> 00:21:34,480
+their explanation of their model car and
+
+490
+00:21:34,480 --> 00:21:36,880
+I looked at this and some parts were
+
+491
+00:21:36,880 --> 00:21:39,200
+familiar and some parts were new. Yeah,
+
+492
+00:21:39,200 --> 00:21:41,520
+the new elements in graph rack. So
+
+493
+00:21:41,520 --> 00:21:44,320
+therefore looking at this I decided
+
+494
+00:21:44,320 --> 00:21:47,200
+maybe it is helpful for you if I do a
+
+495
+00:21:47,200 --> 00:21:49,840
+kind of an introduction that you
+
+496
+00:21:49,840 --> 00:21:52,240
+understand immediately beforehand all
+
+497
+00:21:52,240 --> 00:21:54,240
+the elements that come out together
+
+498
+00:21:54,240 --> 00:21:56,880
+because I think this is a very dense
+
+499
+00:21:56,880 --> 00:21:59,679
+very short notation here of this
+
+500
+00:21:59,679 --> 00:22:02,400
+beautiful new methodology
+
+501
+00:22:02,400 --> 00:22:04,320
+especially how your trainer Delora
+
+502
+00:22:04,320 --> 00:22:06,880
+adapters end and then is kind of missing
+
+503
+00:22:06,880 --> 00:22:08,799
+here.
+
+504
+00:22:08,799 --> 00:22:11,360
+But let's talk about performance. We
+
+505
+00:22:11,360 --> 00:22:12,960
+have a new method. We have a new
+
+506
+00:22:12,960 --> 00:22:16,559
+methodology. Is it any good? Let's have
+
+507
+00:22:16,559 --> 00:22:18,640
+a look at this. The authors tell us,
+
+508
+00:22:18,640 --> 00:22:21,360
+hey, we evaluate here the if you want
+
+509
+00:22:21,360 --> 00:22:23,120
+the sentences here on the triple
+
+510
+00:22:23,120 --> 00:22:25,679
+representation of the car recommendation
+
+511
+00:22:25,679 --> 00:22:29,360
+systems in comparison with four distinct
+
+512
+00:22:29,360 --> 00:22:30,880
+recommendation approaches that we
+
+513
+00:22:30,880 --> 00:22:33,360
+already have established methodologies.
+
+514
+00:22:33,360 --> 00:22:36,159
+So we have filtering models, we have
+
+515
+00:22:36,159 --> 00:22:38,880
+sequential models like bird for rack. We
+
+516
+00:22:38,880 --> 00:22:41,120
+have knowledge graph models and we have
+
+517
+00:22:41,120 --> 00:22:44,400
+LLM based dedicated models like rack
+
+518
+00:22:44,400 --> 00:22:47,039
+ranker. So if you compare this new
+
+519
+00:22:47,039 --> 00:22:49,840
+methodology to those four established,
+
+520
+00:22:49,840 --> 00:22:52,720
+how does it perform?
+
+521
+00:22:52,720 --> 00:22:54,799
+Here you have it. And of course here in
+
+522
+00:22:54,799 --> 00:22:57,520
+the last two lines here and in bold you
+
+523
+00:22:57,520 --> 00:23:01,120
+have this new methodology.
+
+524
+00:23:01,120 --> 00:23:03,520
+Now you might see that everywhere you
+
+525
+00:23:03,520 --> 00:23:05,440
+have a little asterisk and this asterisk
+
+526
+00:23:05,440 --> 00:23:07,200
+a superscript here indicates the result
+
+527
+00:23:07,200 --> 00:23:08,960
+is significant different from the car
+
+528
+00:23:08,960 --> 00:23:12,000
+results using here. Okay, just ignore
+
+529
+00:23:12,000 --> 00:23:14,000
+this for a moment. Just get a feeling
+
+530
+00:23:14,000 --> 00:23:16,000
+what it tells us or just look at the
+
+531
+00:23:16,000 --> 00:23:18,000
+last line. The improvement the orers
+
+532
+00:23:18,000 --> 00:23:20,480
+tell us here the best case improvement
+
+533
+00:23:20,480 --> 00:23:22,400
+for all the different benchmark that I
+
+534
+00:23:22,400 --> 00:23:27,280
+run plus 8% plus 11% plus 10% plus
+
+535
+00:23:27,280 --> 00:23:30,720
+almost 12% hey plus 14.9%.
+
+536
+00:23:30,720 --> 00:23:33,039
+So you see yes there is an improvement
+
+537
+00:23:33,039 --> 00:23:35,600
+because we do a lot of work we do a lot
+
+538
+00:23:35,600 --> 00:23:37,760
+of optimization we do a lot of filtering
+
+539
+00:23:37,760 --> 00:23:41,120
+we do a lot of reranking here for our
+
+540
+00:23:41,120 --> 00:23:44,080
+graph rack optimization so yeah it
+
+541
+00:23:44,080 --> 00:23:48,000
+better be good yeah okay yeah I told you
+
+542
+00:23:48,000 --> 00:23:50,480
+we have here this for the knowledge
+
+543
+00:23:50,480 --> 00:23:52,960
+graph triple format information or the
+
+544
+00:23:52,960 --> 00:23:55,440
+sentence format information and it seems
+
+545
+00:23:55,440 --> 00:23:57,919
+that this particular version seems to
+
+546
+00:23:57,919 --> 00:24:00,400
+like here the simplicity of a triple
+
+547
+00:24:00,400 --> 00:24:02,799
+format information but there's one other
+
+548
+00:24:02,799 --> 00:24:06,720
+fact I have to tell you soon rack raker
+
+549
+00:24:06,720 --> 00:24:09,280
+if you're not familiar with this here
+
+550
+00:24:09,280 --> 00:24:11,440
+this is the publication I would
+
+551
+00:24:11,440 --> 00:24:13,360
+recommend this paper for you if you're
+
+552
+00:24:13,360 --> 00:24:15,919
+interested in rack ranker tailored for
+
+553
+00:24:15,919 --> 00:24:18,480
+instruction tuning LLMs to serve as the
+
+554
+00:24:18,480 --> 00:24:21,760
+ranker for top kai recommendations
+
+555
+00:24:21,760 --> 00:24:24,400
+and they did some beautiful studies
+
+556
+00:24:24,400 --> 00:24:26,720
+ablation studies and said you know what
+
+557
+00:24:26,720 --> 00:24:29,760
+what happens if I do not integrate did
+
+558
+00:24:29,760 --> 00:24:32,000
+some of the steps I showed you since the
+
+559
+00:24:32,000 --> 00:24:34,480
+beginning of this video. So they said,
+
+560
+00:24:34,480 --> 00:24:36,720
+"Okay, what happens? I have my Carrick
+
+561
+00:24:36,720 --> 00:24:40,720
+retriever without a llama 3. What if I
+
+562
+00:24:40,720 --> 00:24:43,200
+go with a llama 2?"
+
+563
+00:24:43,200 --> 00:24:45,919
+Well, guess what? Yeah, llama 2 is not
+
+564
+00:24:45,919 --> 00:24:49,039
+as good in the reasoning task. So yeah,
+
+565
+00:24:49,039 --> 00:24:51,760
+if you go from a llama 3 to a llama 2 as
+
+566
+00:24:51,760 --> 00:24:53,600
+the LLM that you train with a Laura
+
+567
+00:24:53,600 --> 00:24:56,960
+adapter, yes, your performance
+
+568
+00:24:56,960 --> 00:25:01,520
+suffers, decreases. Yeah, valg also
+
+569
+00:25:01,520 --> 00:25:04,080
+important the instruction tuning if you
+
+570
+00:25:04,080 --> 00:25:06,400
+want important particular selection and
+
+571
+00:25:06,400 --> 00:25:09,360
+ranking. Yeah. So I would say this was
+
+572
+00:25:09,360 --> 00:25:12,720
+to be expected. No, what was not to be
+
+573
+00:25:12,720 --> 00:25:15,120
+expected is here this and this is
+
+574
+00:25:15,120 --> 00:25:16,880
+absolutely fascinating. And they said,
+
+575
+00:25:16,880 --> 00:25:19,520
+"Hey, should we go here with a zero shot
+
+576
+00:25:19,520 --> 00:25:23,600
+or a few shot ICL? How many triples
+
+577
+00:25:23,600 --> 00:25:26,960
+should we provide here to provide here
+
+578
+00:25:26,960 --> 00:25:29,600
+sufficient relational knowledge to
+
+579
+00:25:29,600 --> 00:25:31,440
+enhance here the LLM reasoning
+
+580
+00:25:31,440 --> 00:25:33,919
+capabilities?" And you know what? They
+
+581
+00:25:33,919 --> 00:25:36,880
+run the test and they found one and
+
+582
+00:25:36,880 --> 00:25:40,720
+really one knowledge graph triplet is
+
+583
+00:25:40,720 --> 00:25:44,159
+absolutely enough. two already reduced
+
+584
+00:25:44,159 --> 00:25:48,720
+the performance almost to zero shot.
+
+585
+00:25:48,720 --> 00:25:51,679
+Never seen this before that a single
+
+586
+00:25:51,679 --> 00:25:55,200
+triplet is here. The maximum performance
+
+587
+00:25:55,200 --> 00:25:58,799
+jump and if you go to two you you lose
+
+588
+00:25:58,799 --> 00:26:00,000
+all the performance that you just
+
+589
+00:26:00,000 --> 00:26:03,520
+gained. Unbelievable the sensitivity. I
+
+590
+00:26:03,520 --> 00:26:05,840
+don't really understand. If you have
+
+591
+00:26:05,840 --> 00:26:08,080
+some idea where I say yes of course I
+
+592
+00:26:08,080 --> 00:26:09,919
+see that this is clear, please leave a
+
+593
+00:26:09,919 --> 00:26:12,159
+comment on this video. But otherwise I
+
+594
+00:26:12,159 --> 00:26:14,799
+think an absolute fascinating phenomenon
+
+595
+00:26:14,799 --> 00:26:18,320
+only a single triplet for the
+
+596
+00:26:18,320 --> 00:26:20,000
+improvement of the capabilities of the
+
+597
+00:26:20,000 --> 00:26:23,039
+LLMs. So you see the interplay between a
+
+598
+00:26:23,039 --> 00:26:25,360
+graph neural network a graph rack system
+
+599
+00:26:25,360 --> 00:26:27,840
+a knowledge graph and the LLM that we
+
+600
+00:26:27,840 --> 00:26:30,159
+fine-tune or an agent that we fine-tune
+
+601
+00:26:30,159 --> 00:26:33,200
+on a particular domain data given a
+
+602
+00:26:33,200 --> 00:26:35,919
+complete structural coherence now to
+
+603
+00:26:35,919 --> 00:26:38,320
+perform this fine-tuning.
+
+604
+00:26:38,320 --> 00:26:41,279
+My goodness, the complexity that we have
+
+605
+00:26:41,279 --> 00:26:44,320
+because a normal LLM is not able to
+
+606
+00:26:44,320 --> 00:26:47,679
+solve this task all by itself. Look at
+
+607
+00:26:47,679 --> 00:26:50,400
+the construct that we have to build, to
+
+608
+00:26:50,400 --> 00:26:54,640
+integrate, to interconnect, to optimize.
+
+609
+00:26:54,640 --> 00:26:57,840
+AI is simply amazing. And if you want to
+
+610
+00:26:57,840 --> 00:26:59,760
+see more videos like this, hey, why not
+
+611
+00:26:59,760 --> 00:27:02,320
+subscribe?

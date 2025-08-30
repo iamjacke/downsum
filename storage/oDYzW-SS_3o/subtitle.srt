@@ -1,0 +1,1311 @@
+1
+00:00:00,720 --> 00:00:18,240
+[Music]
+
+2
+00:00:18,240 --> 00:00:19,840
+So a couple years ago, I became a
+
+3
+00:00:19,840 --> 00:00:22,480
+software engineer at the age of 32. I
+
+4
+00:00:22,480 --> 00:00:25,039
+had zero technical experience, no
+
+5
+00:00:25,039 --> 00:00:26,560
+technical background, no computer
+
+6
+00:00:26,560 --> 00:00:28,320
+science degree and I learned most of it
+
+7
+00:00:28,320 --> 00:00:30,880
+for free online of YouTube and I did
+
+8
+00:00:30,880 --> 00:00:33,520
+this whilst I had a full-time job. So I
+
+9
+00:00:33,520 --> 00:00:35,040
+lived this like double life because I
+
+10
+00:00:35,040 --> 00:00:36,399
+was working in marketing in this
+
+11
+00:00:36,399 --> 00:00:38,800
+corporate office in the daytime. Then at
+
+12
+00:00:38,800 --> 00:00:41,760
+night and at weekends I'd go home and I
+
+13
+00:00:41,760 --> 00:00:43,520
+just shut myself off in the world and
+
+14
+00:00:43,520 --> 00:00:44,879
+learn to code. Didn't really have much
+
+15
+00:00:44,879 --> 00:00:46,960
+of a social life but at the end of it I
+
+16
+00:00:46,960 --> 00:00:49,360
+got a job as a software engineer. My
+
+17
+00:00:49,360 --> 00:00:52,559
+career up until this was a show. So
+
+18
+00:00:52,559 --> 00:00:56,000
+I got a law degree, never used it. Did
+
+19
+00:00:56,000 --> 00:00:57,920
+sales recruitment, was an English
+
+20
+00:00:57,920 --> 00:01:00,559
+teacher, worked as a milkman, worked in
+
+21
+00:01:00,559 --> 00:01:03,680
+bars, call centers, a health clinic,
+
+22
+00:01:03,680 --> 00:01:05,760
+worked in marketing. And I remember I I
+
+23
+00:01:05,760 --> 00:01:08,000
+turned 30 and I was just feeling like so
+
+24
+00:01:08,000 --> 00:01:10,799
+behind and like lost in my career
+
+25
+00:01:10,799 --> 00:01:12,720
+because I prioritized traveling and had
+
+26
+00:01:12,720 --> 00:01:14,799
+like a blast. went all over the world.
+
+27
+00:01:14,799 --> 00:01:17,360
+But my career was like the one thing I
+
+28
+00:01:17,360 --> 00:01:18,960
+could just never get a grip on it. And I
+
+29
+00:01:18,960 --> 00:01:20,320
+wanted something that was interesting,
+
+30
+00:01:20,320 --> 00:01:22,720
+like challenging intellectually, and I
+
+31
+00:01:22,720 --> 00:01:24,400
+really wanted to become a digital nomad.
+
+32
+00:01:24,400 --> 00:01:26,720
+And I read that tech is the best way you
+
+33
+00:01:26,720 --> 00:01:28,799
+can do that. So I looked into tech and
+
+34
+00:01:28,799 --> 00:01:31,040
+looked into coding. Coding I thought
+
+35
+00:01:31,040 --> 00:01:32,960
+would be really dry. It just sounded
+
+36
+00:01:32,960 --> 00:01:34,880
+like really boring. And the idea of just
+
+37
+00:01:34,880 --> 00:01:37,200
+staring at a screen all day sounded not
+
+38
+00:01:37,200 --> 00:01:39,600
+attractive to me. But everyone wanted
+
+39
+00:01:39,600 --> 00:01:41,360
+this skill. and I was like, "Okay, let's
+
+40
+00:01:41,360 --> 00:01:43,040
+just try it out and see what it's like."
+
+41
+00:01:43,040 --> 00:01:45,439
+So went on to YouTube and I did this
+
+42
+00:01:45,439 --> 00:01:48,560
+HTML course. So I went down this rabbit
+
+43
+00:01:48,560 --> 00:01:50,320
+hole and I've not come up since because
+
+44
+00:01:50,320 --> 00:01:52,560
+I just fell in love with it. But it was
+
+45
+00:01:52,560 --> 00:01:55,200
+not easy. Like I took fairly big pay
+
+46
+00:01:55,200 --> 00:01:57,280
+cut. I've been managed by people younger
+
+47
+00:01:57,280 --> 00:01:59,360
+than me. Like learning to code in your
+
+48
+00:01:59,360 --> 00:02:02,320
+30s. You're just tested to your maximum
+
+49
+00:02:02,320 --> 00:02:04,320
+and learning like really technical
+
+50
+00:02:04,320 --> 00:02:07,439
+skills is difficult. This page and this
+
+51
+00:02:07,439 --> 00:02:09,200
+video is for anyone who's in a similar
+
+52
+00:02:09,200 --> 00:02:10,560
+boat. Maybe you're looking to change
+
+53
+00:02:10,560 --> 00:02:12,319
+careers into tech or you're just a
+
+54
+00:02:12,319 --> 00:02:14,480
+computer science student or graduate
+
+55
+00:02:14,480 --> 00:02:16,879
+looking for your first role. And yeah,
+
+56
+00:02:16,879 --> 00:02:20,239
+just general advice and a road map from
+
+57
+00:02:20,239 --> 00:02:21,680
+someone who's a little bit further down
+
+58
+00:02:21,680 --> 00:02:22,879
+the road and has been through this
+
+59
+00:02:22,879 --> 00:02:25,040
+process. One of the first bits of advice
+
+60
+00:02:25,040 --> 00:02:27,040
+I'd give you is, and I kind of skip
+
+61
+00:02:27,040 --> 00:02:29,200
+this, I would spend some time getting a
+
+62
+00:02:29,200 --> 00:02:31,440
+really high level overview of everything
+
+63
+00:02:31,440 --> 00:02:33,200
+in tech, like all the different areas
+
+64
+00:02:33,200 --> 00:02:35,280
+that you can work in. So you can like
+
+65
+00:02:35,280 --> 00:02:37,280
+look at all these different areas,
+
+66
+00:02:37,280 --> 00:02:39,120
+understand them, understand the tasks
+
+67
+00:02:39,120 --> 00:02:41,519
+that you do. So you can pick which of
+
+68
+00:02:41,519 --> 00:02:43,680
+these jobs is best suited to you. So you
+
+69
+00:02:43,680 --> 00:02:46,640
+got like UX, you got cloud, which is a
+
+70
+00:02:46,640 --> 00:02:48,640
+lot of processes. Do you like seeing
+
+71
+00:02:48,640 --> 00:02:49,920
+where things are hosted? All that kind
+
+72
+00:02:49,920 --> 00:02:52,080
+of stuff. You got AI, which a bit more
+
+73
+00:02:52,080 --> 00:02:54,400
+mathematical. You got being a developer,
+
+74
+00:02:54,400 --> 00:02:55,760
+a programmer, so you're actually
+
+75
+00:02:55,760 --> 00:02:57,599
+building things and creating things. Or
+
+76
+00:02:57,599 --> 00:02:59,760
+you got like things like sales and more
+
+77
+00:02:59,760 --> 00:03:01,599
+like nontechnical roles. So yeah, you
+
+78
+00:03:01,599 --> 00:03:03,599
+can understand at a high level all the
+
+79
+00:03:03,599 --> 00:03:05,599
+different areas of tech and this will
+
+80
+00:03:05,599 --> 00:03:07,280
+just help you in the job because you can
+
+81
+00:03:07,280 --> 00:03:08,560
+understand all the different like moving
+
+82
+00:03:08,560 --> 00:03:10,720
+parts, but you can see which of these
+
+83
+00:03:10,720 --> 00:03:13,519
+jobs is the best suited to you and what
+
+84
+00:03:13,519 --> 00:03:15,360
+tech stack you need to learn. All right,
+
+85
+00:03:15,360 --> 00:03:17,120
+thank you to monday.com for sponsoring
+
+86
+00:03:17,120 --> 00:03:18,640
+this part of the video. So recently,
+
+87
+00:03:18,640 --> 00:03:20,239
+I've been trying to build an app. So,
+
+88
+00:03:20,239 --> 00:03:22,560
+it's been me, what it started off as me,
+
+89
+00:03:22,560 --> 00:03:24,400
+a load of highlighter pens, a load of
+
+90
+00:03:24,400 --> 00:03:26,239
+like sticky notes, and it was a bit
+
+91
+00:03:26,239 --> 00:03:28,080
+chaotic where I'm trying to work out
+
+92
+00:03:28,080 --> 00:03:29,920
+what I need to build, what I built
+
+93
+00:03:29,920 --> 00:03:32,319
+already, and what I'm putting off. And I
+
+94
+00:03:32,319 --> 00:03:33,519
+think a lot of people do this. They
+
+95
+00:03:33,519 --> 00:03:34,959
+start building an app, and then it
+
+96
+00:03:34,959 --> 00:03:36,159
+becomes this beast, and you've got to
+
+97
+00:03:36,159 --> 00:03:37,519
+like organize it. So, I've been using
+
+98
+00:03:37,519 --> 00:03:40,000
+monday.com, and I set up a board where I
+
+99
+00:03:40,000 --> 00:03:43,200
+can track features, bugs, ideas, like
+
+100
+00:03:43,200 --> 00:03:44,959
+whatever. And it's really flexible and
+
+101
+00:03:44,959 --> 00:03:47,519
+I've made it to fit exactly how I like
+
+102
+00:03:47,519 --> 00:03:49,280
+to work. But it's the automations where
+
+103
+00:03:49,280 --> 00:03:51,040
+I get the most value out of it. For
+
+104
+00:03:51,040 --> 00:03:53,599
+example, if I move a task to in
+
+105
+00:03:53,599 --> 00:03:56,319
+progress, it updates a status, sends a
+
+106
+00:03:56,319 --> 00:03:57,920
+reminder if I haven't touched it in a
+
+107
+00:03:57,920 --> 00:03:59,519
+few days. So, it's just little stuff
+
+108
+00:03:59,519 --> 00:04:01,280
+like that that keeps things moving
+
+109
+00:04:01,280 --> 00:04:02,959
+without me having to think about it. And
+
+110
+00:04:02,959 --> 00:04:04,560
+I'm a visual person as well. So, having
+
+111
+00:04:04,560 --> 00:04:06,560
+like a visual timeline of stuff is just
+
+112
+00:04:06,560 --> 00:04:08,159
+really helpful because I can see what's
+
+113
+00:04:08,159 --> 00:04:09,680
+coming up without having to like
+
+114
+00:04:09,680 --> 00:04:11,439
+scramble at last minute for features.
+
+115
+00:04:11,439 --> 00:04:12,879
+So, if you're building an app or you
+
+116
+00:04:12,879 --> 00:04:14,319
+just got a project and you want to stay
+
+117
+00:04:14,319 --> 00:04:16,079
+more organized without making it like a
+
+118
+00:04:16,079 --> 00:04:17,680
+big thing, then if you're watching this,
+
+119
+00:04:17,680 --> 00:04:19,680
+you can try monday.com for free. There's
+
+120
+00:04:19,680 --> 00:04:21,440
+a link in the description. And if you do
+
+121
+00:04:21,440 --> 00:04:22,800
+check it out, hope you enjoy it. And
+
+122
+00:04:22,800 --> 00:04:25,680
+advice number two is to get really clear
+
+123
+00:04:25,680 --> 00:04:28,240
+on your why. Like, why are you doing
+
+124
+00:04:28,240 --> 00:04:29,919
+this? Why are you switching careers into
+
+125
+00:04:29,919 --> 00:04:33,360
+tech? You know, what is your fuel? All
+
+126
+00:04:33,360 --> 00:04:35,600
+right? Because the why is your fuel. So,
+
+127
+00:04:35,600 --> 00:04:37,840
+what what motivates you? And the reason
+
+128
+00:04:37,840 --> 00:04:39,600
+you need to do this, I had so many
+
+129
+00:04:39,600 --> 00:04:42,560
+nights where it'd be Tuesday night, it's
+
+130
+00:04:42,560 --> 00:04:44,639
+8:00 p.m. I used to go to this library
+
+131
+00:04:44,639 --> 00:04:46,960
+and I remember once I was learning and
+
+132
+00:04:46,960 --> 00:04:48,479
+I'm like I was just doing this. My eyes
+
+133
+00:04:48,479 --> 00:04:50,320
+were just like noting off. But I was so
+
+134
+00:04:50,320 --> 00:04:53,360
+motivated. I was still there. So when
+
+135
+00:04:53,360 --> 00:04:54,560
+you don't feel like doing it, when
+
+136
+00:04:54,560 --> 00:04:56,639
+you're tired, that motivation is like
+
+137
+00:04:56,639 --> 00:04:58,479
+fuel. Advice number three, you want to
+
+138
+00:04:58,479 --> 00:05:01,120
+find a road map and get really clear of
+
+139
+00:05:01,120 --> 00:05:03,280
+exactly what you need to learn. Road
+
+140
+00:05:03,280 --> 00:05:04,880
+mapaps.sh
+
+141
+00:05:04,880 --> 00:05:06,160
+I think it is is really good for this.
+
+142
+00:05:06,160 --> 00:05:08,560
+And I I would advise not to spend any
+
+143
+00:05:08,560 --> 00:05:10,560
+money at this point. So all you want to
+
+144
+00:05:10,560 --> 00:05:13,440
+do is just see how you like it. Just see
+
+145
+00:05:13,440 --> 00:05:15,520
+how you vibe with it because like the
+
+146
+00:05:15,520 --> 00:05:17,520
+worst case scenario is you change
+
+147
+00:05:17,520 --> 00:05:19,360
+careers into something you hate. So you
+
+148
+00:05:19,360 --> 00:05:21,199
+want to find out if you enjoy this. The
+
+149
+00:05:21,199 --> 00:05:23,039
+good thing about tech is that you can do
+
+150
+00:05:23,039 --> 00:05:25,280
+it from a computer and you can see the
+
+151
+00:05:25,280 --> 00:05:27,199
+job. You can see if you like the job
+
+152
+00:05:27,199 --> 00:05:28,800
+before you do it. Okay. Next, you want
+
+153
+00:05:28,800 --> 00:05:30,880
+to figure out how you want to learn and
+
+154
+00:05:30,880 --> 00:05:32,720
+you got three options. Option number one
+
+155
+00:05:32,720 --> 00:05:35,360
+is to do a boot camp. Okay. Option
+
+156
+00:05:35,360 --> 00:05:37,360
+number two is to go back to college or
+
+157
+00:05:37,360 --> 00:05:39,360
+university. Option number three is to do
+
+158
+00:05:39,360 --> 00:05:41,520
+what I did and just do it selftaught. So
+
+159
+00:05:41,520 --> 00:05:44,080
+which one you choose obviously is
+
+160
+00:05:44,080 --> 00:05:46,320
+dependent on if you can afford it, if
+
+161
+00:05:46,320 --> 00:05:47,919
+you can afford a boot camp. It depends
+
+162
+00:05:47,919 --> 00:05:49,520
+on what your career aspirations are.
+
+163
+00:05:49,520 --> 00:05:50,880
+Like if you want to go into AI for
+
+164
+00:05:50,880 --> 00:05:53,360
+example, then masters is a really good
+
+165
+00:05:53,360 --> 00:05:55,680
+idea for AI. Also like discipline and
+
+166
+00:05:55,680 --> 00:05:58,000
+how how motivated you are and how much
+
+167
+00:05:58,000 --> 00:06:00,400
+structure do you need? Me personally, I
+
+168
+00:06:00,400 --> 00:06:03,440
+needed no motivation. I didn't need
+
+169
+00:06:03,440 --> 00:06:05,520
+structure. I knew what I wanted to do
+
+170
+00:06:05,520 --> 00:06:07,600
+and I was going to do it like hooker by
+
+171
+00:06:07,600 --> 00:06:10,000
+crook. So what I did was I went onto a
+
+172
+00:06:10,000 --> 00:06:11,840
+boot camp. So I downloaded their
+
+173
+00:06:11,840 --> 00:06:14,400
+curriculum and I just did it. I did my
+
+174
+00:06:14,400 --> 00:06:16,400
+own curriculum off YouTube. And if you
+
+175
+00:06:16,400 --> 00:06:18,319
+want to do what I did, obviously the big
+
+176
+00:06:18,319 --> 00:06:20,319
+pro of that is that it's very cheap. So
+
+177
+00:06:20,319 --> 00:06:22,000
+you got there's loads of courses that
+
+178
+00:06:22,000 --> 00:06:23,520
+you can do now. You can do like Udemy,
+
+179
+00:06:23,520 --> 00:06:26,240
+YouTube courses. I really like Zero to
+
+180
+00:06:26,240 --> 00:06:28,240
+Mastery. So I'll link them down below in
+
+181
+00:06:28,240 --> 00:06:30,080
+the description. Really good. It's like
+
+182
+00:06:30,080 --> 00:06:31,680
+a cheaper version of a boot camp. Loads
+
+183
+00:06:31,680 --> 00:06:33,199
+of courses. figure out what you need to
+
+184
+00:06:33,199 --> 00:06:34,880
+learn and you just do it in your own
+
+185
+00:06:34,880 --> 00:06:37,280
+pace. But all of these have pros and
+
+186
+00:06:37,280 --> 00:06:39,759
+cons. So the big con with that is that
+
+187
+00:06:39,759 --> 00:06:41,440
+maybe you need structure, maybe you're
+
+188
+00:06:41,440 --> 00:06:43,840
+just not motivated. And also like
+
+189
+00:06:43,840 --> 00:06:45,680
+learning on your own is kind of lonely.
+
+190
+00:06:45,680 --> 00:06:47,280
+Like a good thing about a boot camp,
+
+191
+00:06:47,280 --> 00:06:48,160
+you're going to learn with loads of
+
+192
+00:06:48,160 --> 00:06:50,720
+people. The chances of you quitting is a
+
+193
+00:06:50,720 --> 00:06:52,800
+lot lower. Some boot camps cost like
+
+194
+00:06:52,800 --> 00:06:54,479
+$10,000.
+
+195
+00:06:54,479 --> 00:06:56,479
+That could be worth a that could be a
+
+196
+00:06:56,479 --> 00:06:57,759
+great investment for you if you get the
+
+197
+00:06:57,759 --> 00:06:59,120
+career you want. So, you've just got to
+
+198
+00:06:59,120 --> 00:07:00,720
+figure out, you got to do a big pro and
+
+199
+00:07:00,720 --> 00:07:02,800
+con list and figure it out. Choose an
+
+200
+00:07:02,800 --> 00:07:04,880
+option, then go with it. What you could
+
+201
+00:07:04,880 --> 00:07:07,599
+do is just try it self-taught and just
+
+202
+00:07:07,599 --> 00:07:09,120
+see how that goes. Okay. Next, you want
+
+203
+00:07:09,120 --> 00:07:11,599
+to get a clear schedule and sacrifice.
+
+204
+00:07:11,599 --> 00:07:13,840
+All right. So, by clear schedule, I mean
+
+205
+00:07:13,840 --> 00:07:16,240
+set a realistic program for yourself of
+
+206
+00:07:16,240 --> 00:07:17,840
+when you can sit down at a computer
+
+207
+00:07:17,840 --> 00:07:19,840
+every week and learn. Like, particularly
+
+208
+00:07:19,840 --> 00:07:21,759
+if you have a full-time job like I did,
+
+209
+00:07:21,759 --> 00:07:23,680
+you got to be really strict with this.
+
+210
+00:07:23,680 --> 00:07:27,039
+And by sacrifice, basically, this is not
+
+211
+00:07:27,039 --> 00:07:28,479
+going to be forever. and you have to
+
+212
+00:07:28,479 --> 00:07:30,000
+maybe sacrifice at this point in your
+
+213
+00:07:30,000 --> 00:07:32,000
+life. So yeah, for me personally, I'm
+
+214
+00:07:32,000 --> 00:07:35,039
+not even joking, I went all in. Weekends
+
+215
+00:07:35,039 --> 00:07:38,560
+I was doing like 8 to 10 hours a day and
+
+216
+00:07:38,560 --> 00:07:40,240
+every week now I was learning and I did
+
+217
+00:07:40,240 --> 00:07:42,639
+this for like a year and a half. So I I
+
+218
+00:07:42,639 --> 00:07:45,520
+went all in. I am so thankful for the
+
+219
+00:07:45,520 --> 00:07:47,440
+sacrifices that I made a couple years
+
+220
+00:07:47,440 --> 00:07:49,199
+ago because now I'm like reaping the
+
+221
+00:07:49,199 --> 00:07:50,720
+rewards of it. So yeah, this is not
+
+222
+00:07:50,720 --> 00:07:52,880
+going to be forever, but you might have
+
+223
+00:07:52,880 --> 00:07:55,280
+a 50-year career, so a year or two is
+
+224
+00:07:55,280 --> 00:07:56,879
+probably worth it in the long run. Also,
+
+225
+00:07:56,879 --> 00:07:59,039
+what helped me as well was tracking it,
+
+226
+00:07:59,039 --> 00:08:00,639
+tracking all the learning I was doing
+
+227
+00:08:00,639 --> 00:08:02,720
+and also like immersing myself in the
+
+228
+00:08:02,720 --> 00:08:04,240
+technology. So, for example, with
+
+229
+00:08:04,240 --> 00:08:05,440
+tracking it, there's loads of these
+
+230
+00:08:05,440 --> 00:08:07,039
+different apps you can use like the
+
+231
+00:08:07,039 --> 00:08:09,120
+Pomodoro apps. There's a ton of them
+
+232
+00:08:09,120 --> 00:08:10,639
+where you're just every time you sit
+
+233
+00:08:10,639 --> 00:08:13,120
+down and you're learning, you click this
+
+234
+00:08:13,120 --> 00:08:14,720
+button and it will just track how much
+
+235
+00:08:14,720 --> 00:08:16,240
+you're learning. At the end of every
+
+236
+00:08:16,240 --> 00:08:18,080
+week, you can then look at it and assess
+
+237
+00:08:18,080 --> 00:08:19,919
+how you're getting on, how how do you do
+
+238
+00:08:19,919 --> 00:08:22,080
+that week? And in terms of immersing
+
+239
+00:08:22,080 --> 00:08:23,919
+yourself into it, just listen to
+
+240
+00:08:23,919 --> 00:08:26,240
+podcasts, watch loads of YouTube videos,
+
+241
+00:08:26,240 --> 00:08:28,000
+just whatever technology you're working
+
+242
+00:08:28,000 --> 00:08:29,680
+for, like if you're learning the cloud,
+
+243
+00:08:29,680 --> 00:08:31,440
+if you're learning software engineering,
+
+244
+00:08:31,440 --> 00:08:33,919
+AI, just really immerse yourself in the
+
+245
+00:08:33,919 --> 00:08:35,760
+area because it will help you learn the
+
+246
+00:08:35,760 --> 00:08:37,200
+lingo and then when you get to
+
+247
+00:08:37,200 --> 00:08:38,800
+interviews, you'll just be a lot more
+
+248
+00:08:38,800 --> 00:08:39,760
+comfortable with knowing what you're
+
+249
+00:08:39,760 --> 00:08:41,760
+talking about. Next, whatever you're
+
+250
+00:08:41,760 --> 00:08:43,360
+learning, you want to do project-based
+
+251
+00:08:43,360 --> 00:08:45,760
+learning and avoid tutorial hell. So, if
+
+252
+00:08:45,760 --> 00:08:47,760
+you don't know what that is, it's where
+
+253
+00:08:47,760 --> 00:08:49,600
+you just get so comfortable watching
+
+254
+00:08:49,600 --> 00:08:52,160
+someone else at a computer type away and
+
+255
+00:08:52,160 --> 00:08:53,680
+you're just copying them. You will not
+
+256
+00:08:53,680 --> 00:08:55,440
+learn and that approach will slow you
+
+257
+00:08:55,440 --> 00:08:58,000
+down. You want to get comfortable with
+
+258
+00:08:58,000 --> 00:09:00,399
+feeling uncomfortable and how you you're
+
+259
+00:09:00,399 --> 00:09:01,839
+basically learning to become a problem
+
+260
+00:09:01,839 --> 00:09:04,000
+solver. Pick a project which makes you
+
+261
+00:09:04,000 --> 00:09:06,160
+excited to want to sit down in front of
+
+262
+00:09:06,160 --> 00:09:08,160
+this thing and you want to build
+
+263
+00:09:08,160 --> 00:09:10,080
+something. You'll just be a lot more
+
+264
+00:09:10,080 --> 00:09:11,360
+motivated. You know, for example, if
+
+265
+00:09:11,360 --> 00:09:12,640
+you're a software engineer, I say to
+
+266
+00:09:12,640 --> 00:09:14,480
+software engineers, pick a SAS, like try
+
+267
+00:09:14,480 --> 00:09:16,560
+and build a SAS. Worst case scenario,
+
+268
+00:09:16,560 --> 00:09:18,000
+you've got a really good project in your
+
+269
+00:09:18,000 --> 00:09:20,080
+portfolio. Best case scenario, you've
+
+270
+00:09:20,080 --> 00:09:21,600
+got a business. So, yeah, you don't want
+
+271
+00:09:21,600 --> 00:09:23,680
+to coast and you want to feel as if your
+
+272
+00:09:23,680 --> 00:09:25,360
+brain is actually hurting cuz you're
+
+273
+00:09:25,360 --> 00:09:26,959
+pushing yourself and you're learning to
+
+274
+00:09:26,959 --> 00:09:28,959
+become a problem solver. And like if
+
+275
+00:09:28,959 --> 00:09:30,640
+you, for example, if you're coding, a
+
+276
+00:09:30,640 --> 00:09:32,320
+really good website for project- based
+
+277
+00:09:32,320 --> 00:09:34,320
+learning is the Olden Project because
+
+278
+00:09:34,320 --> 00:09:36,080
+it's all project- based learning. Don't
+
+279
+00:09:36,080 --> 00:09:37,920
+watch too many tutorials and do
+
+280
+00:09:37,920 --> 00:09:40,240
+projects. Okay. Next, you will never
+
+281
+00:09:40,240 --> 00:09:42,399
+know when you're good enough. All right?
+
+282
+00:09:42,399 --> 00:09:43,600
+So, for example, if you're getting
+
+283
+00:09:43,600 --> 00:09:45,040
+really good, you feel you're progressing
+
+284
+00:09:45,040 --> 00:09:46,880
+a lot and you're like, "How do I know
+
+285
+00:09:46,880 --> 00:09:48,959
+when I should start applying for jobs?"
+
+286
+00:09:48,959 --> 00:09:50,480
+You're never going to know. There's not
+
+287
+00:09:50,480 --> 00:09:51,760
+like a finish line that you cross over
+
+288
+00:09:51,760 --> 00:09:53,519
+and you're like, "Great." You apply to a
+
+289
+00:09:53,519 --> 00:09:55,120
+job, you get an interview. It doesn't
+
+290
+00:09:55,120 --> 00:09:57,360
+really work that way. What I did, and
+
+291
+00:09:57,360 --> 00:09:59,279
+what you probably should do, is when you
+
+292
+00:09:59,279 --> 00:10:00,640
+feel that you're at a stage where you
+
+293
+00:10:00,640 --> 00:10:02,560
+can build relatively decent things,
+
+294
+00:10:02,560 --> 00:10:04,160
+start applying because you can get
+
+295
+00:10:04,160 --> 00:10:06,240
+feedback on what your strengths and
+
+296
+00:10:06,240 --> 00:10:08,320
+weaknesses are. And in terms of applying
+
+297
+00:10:08,320 --> 00:10:10,560
+and interviews, like when I started,
+
+298
+00:10:10,560 --> 00:10:12,480
+it's a lot harder now. Nowadays, it's
+
+299
+00:10:12,480 --> 00:10:14,959
+just harder to get in. So, I used to
+
+300
+00:10:14,959 --> 00:10:16,640
+work as a recruiter. And one thing I
+
+301
+00:10:16,640 --> 00:10:18,880
+always saw in successful candidates,
+
+302
+00:10:18,880 --> 00:10:20,480
+particularly juniors, you you're either
+
+303
+00:10:20,480 --> 00:10:22,720
+a CV or you're a person. So, you want to
+
+304
+00:10:22,720 --> 00:10:24,560
+find ways to become a person rather than
+
+305
+00:10:24,560 --> 00:10:26,959
+just a random CV in someone's inbox. And
+
+306
+00:10:26,959 --> 00:10:28,399
+how you do that is like having a
+
+307
+00:10:28,399 --> 00:10:30,480
+personal brand. It's a really good idea.
+
+308
+00:10:30,480 --> 00:10:32,160
+Like looking for referrals and just
+
+309
+00:10:32,160 --> 00:10:34,079
+networking. So any way that you you're
+
+310
+00:10:34,079 --> 00:10:36,480
+not just a CV in an inbox, you're a real
+
+311
+00:10:36,480 --> 00:10:38,640
+person and you have that connection,
+
+312
+00:10:38,640 --> 00:10:40,160
+you're much likely to get a job that.
+
+313
+00:10:40,160 --> 00:10:41,760
+And what I see is that a lot of people
+
+314
+00:10:41,760 --> 00:10:43,760
+just obsess over the technical side of
+
+315
+00:10:43,760 --> 00:10:45,680
+it. They think if I get good
+
+316
+00:10:45,680 --> 00:10:47,519
+technically, then I'll get a job. But
+
+317
+00:10:47,519 --> 00:10:49,200
+it's a lot of it is about a numbers
+
+318
+00:10:49,200 --> 00:10:52,320
+game. Get get as many CVs out there and
+
+319
+00:10:52,320 --> 00:10:54,560
+start building your soft skills up and
+
+320
+00:10:54,560 --> 00:10:56,000
+network as much as you can. And that is
+
+321
+00:10:56,000 --> 00:10:57,920
+it. If you got value out of this, if you
+
+322
+00:10:57,920 --> 00:10:59,519
+like the video, like it. Subscribe if
+
+323
+00:10:59,519 --> 00:11:00,959
+you want. If you're learning this stuff
+
+324
+00:11:00,959 --> 00:11:02,079
+for the first time, if you're just
+
+325
+00:11:02,079 --> 00:11:04,160
+getting into tech, tell me your story. I
+
+326
+00:11:04,160 --> 00:11:05,760
+want to hear like what you're doing and
+
+327
+00:11:05,760 --> 00:11:07,360
+why you watch this video. I'll see you
+
+328
+00:11:07,360 --> 00:11:10,640
+in the next one. Happy coding.

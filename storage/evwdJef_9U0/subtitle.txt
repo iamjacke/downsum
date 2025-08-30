@@ -1,0 +1,505 @@
+Hello community. So great to you back.
+We have a brand new study about DPO. So
+if you use DPO here in reinforcement
+learning, careful. Let me explain why.
+Brand new paper here from Princeton
+University and University of Illinois.
+And they have here July 10th, 2025. A
+brand new paper is your language model a
+poor implicit reward model. Now there's
+something special about this paper and
+if you have a look you will see it is a
+beautiful paper but it is not easy. I
+have my problems understanding here the
+deeper configuration that they are going
+to approve. So it be prepared if you
+have a look here at the pages it is not
+the easiest. Now it is today the first
+day that it was published. So I can give
+you here if you want my main insight and
+maybe it help you if you read the paper
+that you already have here a start. Now
+imagine you're tuning here your language
+model GPT model and you want it more
+helpful more aligned to your values more
+in line with your corporate strategy
+whatever what we do you know could go
+with a supervised fine tuning but now we
+have a reward model for reinforcement
+learning great so what we do we take
+here a pre-trained LLM we have here a
+reward model that we train on our values
+with our data set and this is an
+explicit reward model here and then we
+use both here we use this reward model
+here it provides the reward and then we
+have a fine-tuned LLM that includes here
+our values our edeicals whatever you
+want but you know we have a second
+option and of course the simplest one is
+DPO now DPO is simple a breakthrough it
+is an implicit reward model and its
+reward function is defined directly by
+the lock probab capabilities it assigned
+to a response relative to a reference
+model. So you see we do not need another
+LLM as here an RM and this was beautiful
+but now now we discover oh my goodness
+it has some major disadvantages.
+Now you know it started all again here
+with reinforcement learning here by
+openi and then here this is the original
+DPO paper. If you have not seen my
+videos I have multiple videos on this
+but what they are doing is almost
+identical. They are trained on the same
+data on the same loss function on the
+same language model pi subta and they
+differ only in one minimum thing and
+this is how the reward is computed based
+on the policy.
+Could this be it?
+Because if we look at this, we say okay,
+so we have my prompt X. I have the
+system response Y. I have my language
+model PI subta. And then the explicit
+reward model, this classical open, you
+know, reinforcement learning by human
+feedback. We just add here another layer
+on our transform architecture. We have a
+linear head over the hidden
+representation. So we can combine here
+the latest hidden representation vectors
+here with a matrix to get a scolar. In
+the implicit reward model things are
+different. We don't have this reference.
+We don't have here another architectural
+chains. We have a reference model that
+we are referring to. And normally this
+reference model is just our pre-trained
+model without any fine-tuning.
+And yes this is really different.
+So let's say you have your prompt X.
+respond y language model backbone piece
+updata. Now the explicit reward model
+computes the reward by looking at the
+meaning of the entire response
+encapsulated really in its final hidden
+layer representation where everything is
+already calculated.
+However, in the implicit reward model,
+this is central to the DPO mechanism and
+all the other DPO derivatives. It is
+defining here in a simplistic version
+the reward based on how much the
+finetuned policy prefers the response Y
+compared to a fixed reference policy
+model PI reference usually the original
+pre-trained model.
+So we do have really two models but it
+is just in different stages of let's say
+development of evolvement.
+So let's go even closer. Let's say this
+explicit reward model now processes now
+my human prompt and generates a prompt
+to produce here the final state vector.
+This is H for the hidden state vector.
+Then we apply here as I showed you a new
+trainable linear head. we call it U is
+applied here to this vector
+representation that we extract from the
+final hidden layer state vectors and we
+want to produce this color reward. So
+easy now you know this formula simple
+multiplication now in the implicit case
+it is more complicated now we don't use
+here a architectural change that's why
+it's so simple now but if you want the
+analog to the additional head is now the
+model's own log probability calculation
+that goes with the standard formula of
+dpo
+now everything was final till this paper
+emerged and this is here all roads leads
+to likelihood the value of reinforcement
+learning and fine-tuning and what they
+showed us here among other papers this
+is just the reference I personally
+recommend and they say despite the vast
+similarity of the explicit and implicit
+reward models we found here with pra
+works that the implicit reward model
+tend to generalize worse especially out
+of distribution
+so careful this is now talking about out
+of distribution data and the
+generalization to new unseen data to new
+scientific terms to new financial
+technical terms to new macroolecular
+names of compounds. So whatever is new
+your implicit
+tends to have here less accuracy in
+ranking here the candidate response and
+they say this exists of a generalization
+gap here between IM and explicit is
+puzzling. Why would such a tiny little
+difference how the reward is calculated
+have such a massive effect here in the
+end result?
+Now I think you should know three
+things. The first is if you have a
+sequence model pi theta it assigns a
+probability to a sequence an output
+sequence y y1 to yt given here
+particular input x by the chain rule of
+probability we can write this in a very
+nice format where in a transformer-based
+llm we have it its position t the model
+computes here the hidden state this is
+projected to the logic for the
+vocabulary via an un an embedding matrix
+u I showed you this with the head and
+then we simply have a softmax operation
+over the larger to yield to the
+probability distribution.
+The second thing you must know is the
+Bradley terror model. This here is if
+you want for the pair-wise competition
+and it is a beautiful simplification.
+So what we have we have a pair wise
+probability we are given a pair of
+answer and let's say we have a good
+answer this is y plus and we have a not
+so preferred answer this is y minus and
+we can now define if you want the
+probability that y plus is preferred in
+a very simple equation we can then have
+a look at the loss function. So we take
+the negatively log likelihood, we
+minimize the loss function and this
+simply pushes here the reward for the
+positive answer that we are looking to
+enhance and it reduces uh or we move
+away on the gradient on the hyper plane
+here from an answer that we do not
+prefer. So over the side of the label
+preferences we have now a form here of a
+very specific this is the Bradley Terry
+form of the loss function in a
+simplified model.
+Now we will use this because the next
+step is of course because R is
+parameterized by some weights data of
+the models. We can now compute the
+gradients. This is here our gradient
+computation here of our loss function as
+you have it here. So therefore yes a
+little bit here of mathematics and then
+in a gradient descent update we get a
+relatively simple version here. So you
+see if we upweight here the parameter
+influencing here the reward function on
+the positive answer by a factor of this
+and we downweight here those influencing
+here of the negative component by this
+factor. Great.
+Now you know because R is here a
+differentiable neural network the
+gradients of L refers back to its
+parameter flow back and adjusts so that
+the average cross across many pairs that
+the preferred response get higher scores
+and the disprefer Y minus gets lower
+scores easy just let me give an example
+you have a prompt X and I ask in my
+machine hey explain why the sky is blue
+and my preferred answer would be my rein
+reinforcement learning by human
+preferences. Y plus because molecules
+scatter short wave length sunline more
+than the long wavelength and Y minus
+because it's painted blue by nature. So
+what we do or what is the the mechanism
+that we look at the reward model might
+now after training assign now here
+different rewards scholars RC here to my
+answer. So here the reward for Y plus
+the what I like is 1.2 two and the
+reward here for y minus the answer that
+I do not prefer is much lower. So
+therefore if I calculate now the
+probability here of my preferred answer
+the sigma here is about 69.
+Then if I do calculate here with the
+Bradley formula here the loss it is
+about 37. So therefore if we have now
+our gradient steps we now increase two
+words here the positive answer with the
+reward and we will decrease here the
+negative answer.
+Now knowing this basic tools we can now
+look at the generalization gap that we
+encountered here. Let's have a look. So
+as I told you almost identical training
+between here the implicit reward models
+and the explicit reward models. We see
+here Especially here under the token
+level shift paraphrasing translation
+that the implicit models underperform
+the explicit models. How is this
+possible?
+Well, if you use DPO your implicit model
+here and it is failing in some crazy
+ways. Now this paper now gives you here
+a primary suspect because it explains to
+you in detail that what you're doing in
+the training the DPO tuned models is
+simply overfitting your model to
+superficial token patterns in your
+preference data but your DPO model is
+not learning what you want the model to
+learn. So there is an inherent training
+regime difference that is massive. How
+is this possible? Now the beauty of the
+or of the approach by the orus is yes
+there's a complete theory. I just zoom
+in on the most important part that if
+you look here at a single gradient step
+the delta r.
+How does it change the reward for a new
+pair xar y bar?
+Now in the explicit reward model update
+they show you that this is here the
+mathematical form and you see here the
+dependence in this formula is simply
+only on the hidden representation h
+here.
+However if we do the same now for the
+implicit the authors tell us after some
+pages of a little bit of mathematics
+that this would be the expression. And
+now have a look at this. There is now
+this absolutely fascinating term. We
+have to have a closer look because if
+you want to understand what this term
+is, you will find this here is defined
+here in this particular way. Now look at
+this. You see you do not have here a
+dependence only on the semantics on the
+hidden representation age. But suddenly
+you have on an exact token matches
+between the new answer and the other
+answers
+and you say why the hell suddenly you
+have an exact token match in this term.
+I will explain it in two to three
+minutes but just to tell you this was
+the idea single gradient tab calculated
+here explicit implicit find out explicit
+goes only here for the semantic
+complexity beautiful implicit oh we have
+here exact token matches and this is
+never a good idea in any system.
+So if the token here of the unseen
+response Y bar is the exact same as the
+token in the good response Y+ then our
+row is positive. Great. But if it is
+different although it might be
+semantically similar this term can
+become negative and this is if what we
+call a catastrophic implication
+because now the implicit reward model is
+biased to a reward token overlap
+function and you don't want this. So
+here this implicit reward model
+struggles massively to generalize to
+semantically similar responses if they
+use only different words and now you see
+the sensitivity just comes in by the
+training data.
+Let's have this again. So the authors
+now show and this is if you want the
+summary of the complete paper. If you
+have the explicit reward model strained
+here by gradient descent behave like a
+logistic regression on the semantic
+features here of the hidden layers and
+provable generalized to any unseen token
+that aligns well in the representation
+space. So this model here this
+reinforcement learning by human feedback
+is doing great. It learns your new
+technical terms. It generalizes here to
+more complex structures. it simply works
+better.
+However, in the implicit model, suddenly
+we have with this term that I showed you
+in the single reward update, we have now
+this overlap that will crush here the
+performance in our training.
+So this reliance here of the implicit
+reward models on the exact token makes
+them extreme brittle to some surface
+changes. While here the explicit reward
+model can go with a deeper semantic
+structure and explore here the meaning
+of your new training data. Let me give
+you an example very easy. So let's say
+in your training pair there was some
+knowledge some information let's say UI
+plus was the cat sat on the mat
+beautiful highly intelligent I know and
+then to generalize this to unseen data
+we need now a new query this is why bar
+and now instead of cat I use the term
+feline and instead of matt I use the
+term rug and instead of the term sat on
+I say now rested upon. So you see as a
+human you immediately understand the
+semantic context is identical but the
+tokens for the AI are completely
+different. The tokenizers assign
+completely different tokens to this and
+this has consequences because no token
+in Y bar matches now any token in Y+
+exactly. So this means if we have here
+an implicit model, this implicit model
+never learns to reward this paraphrase
+here.
+And now we understand the difference
+between implicit and explicit reward
+models. If you want to see this on a
+deeper mathematical level, again here we
+have our row formulas here. And you see
+here the very first term is already what
+is the the critical factor if you want.
+This is one if the tokens are exactly
+identical. Can you imagine this AI
+system is now really going into its
+tokeniz and really checking here the
+exact token.
+So if this leading term here the
+indicator if they're not equal the
+indicator is zero and the remaining
+terms tend to cancel out or be very
+small. So if we have an exact match case
+though if it's really here on your
+pre-trained data you have no other word
+no new scientific term no new innovative
+term no new marketing term if everything
+is staying absolutely 100% in your
+vocabulary.
+Okay, then it will contribute here in
+the training with a nonzero gradient
+term. Then it will have here an effect
+if you train your model on reinforcement
+learning.
+But if you do not have that the tokens
+absolutely align in exact match cases,
+this terms becomes more or less zero and
+the cor the corrective probabilities
+that come later here nearly cancel out.
+So there is no contribution at all. So
+there's no learning happening. So again
+now in more details what we just
+discussed already because the gradient
+in this particular case only activates
+when the tokens line up perfectly with
+those tokens seen during the training
+then so if you paraphrase Y plus so that
+none of the words match literally
+this row becomes zero and the update
+here in the rewards step is essentially
+zero. error. No learning happening, no
+reinforcement learning. DPO is dead.
+What a beautiful insight in this paper.
+But I have to tell you the paper is
+mathematically not trivial that you say
+I just read it here walking a little
+bit. So take your time, cup of coffee,
+find a nice nook, take two, three hours
+time and have a look at the paper. Yeah.
+And they show us here this explicit
+reward model update here has of course
+this form. And you see here this is the
+inner product here of continuous
+vectors. We are operating here into a
+vector space. So this means here that it
+is still learning the semantic
+similarity of similar hidden states
+states. Therefore the model will still
+learn an appropriate reward even if we
+have new technical terms, new innovative
+terms, new marketing terms. If you want
+to see this here in my very dedicated
+visual interpretation,
+we're in a vector space. We have a
+vector to here this point that is cat
+and you see in an epsilon environment
+very close by because we're in a vector
+space we have everything from fine kitty
+pussycat whatever you call your cat
+maybe all the different names so
+whatever you use now in a new technical
+term a new marketing term it is all here
+already in the similarity close by and
+the system has no problem to understand
+ah those are almost exchangeable terms.
+So I can use here this update here of
+the single rewards step
+and if it's nothing here maybe it's just
+looking okay there's a kind of a
+similarity with dog whatever so this
+explicit reinforcement learning of
+reinforcement learning by human feedback
+works
+they collected the orers a lot of
+experimental data please have a look I
+have to refer you to the paper I just
+tell you the
+Whenever there are token level shifts,
+so whenever you use the word car or you
+use the technical term automobile, you
+will have a significant difference in
+the performance of the system.
+On token level shifts, whenever they
+happen in this AI system, the explicit
+reward model consistently and massively
+outperforms all other implicit reward
+models. And we just went through why
+this is the case.
+And if this model is faced with
+paraphrased or translated responses,
+even this the implicit reward model
+plummet here in the performance
+sometimes to near random chance. So it
+becomes unworkable.
+While on the other hand, our explicit
+reward model reinforcement learning by
+human feedback is still robust. And this
+experimental data, have a look at the
+paper, confirms the theory. Love it.
+Prime summary, explicit semantic
+representation. It works. Check.
+Implicit heavily biased towards
+superficial token lava overlap. Not
+recommended.
+If you use DPU, be really really aware
+that you might just be overfitting here
+to a very specific vocabulary of your
+preference data set and you're not
+learning new stuff and you're not
+realigning your model to your training
+data. The resulting model might be not
+what you expect. So yeah, EI can fall if
+you're not careful and you understand
+and have read this beautiful new paper
+here that DPO is not as perfect as we
+thought. We discovered there are some
+massive implications if you use DPO. You
+have to be extra careful. And
+interestingly, the old models, the old
+reinforcement learning by human feedback
+still work. What an amazing world. If
+you want to see more, subscribe. I see
+you.

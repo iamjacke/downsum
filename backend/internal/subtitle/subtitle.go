@@ -10,7 +10,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/Jacke/downsum/internal/storage"
+	"github.com/Jacke/downsum/pkg/utils"
 )
 
 var SubtitleTypes = []string{"txt", "srt"}
@@ -37,7 +37,7 @@ func DownloadSubtitle(title, token, videoID string) (map[string]string, error) {
 		}
 
 		// Create directory for storing subtitles
-		dirPath := filepath.Join(storage.GetStoragePath(), videoID)
+		dirPath := filepath.Join(utils.GetStoragePath(), videoID)
 		if err := os.MkdirAll(dirPath, os.ModePerm); err != nil {
 			log.Printf("❌ Dir create error: %v", err)
 			continue
