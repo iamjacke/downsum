@@ -1,0 +1,2273 @@
+1
+00:00:00,000 --> 00:00:01,839
+This week in generative AI has been very
+
+2
+00:00:01,839 --> 00:00:03,120
+interesting because a lot of the apps
+
+3
+00:00:03,120 --> 00:00:05,520
+that you know, love, and probably use
+
+4
+00:00:05,520 --> 00:00:08,400
+already are being transformed by the big
+
+5
+00:00:08,400 --> 00:00:10,639
+players or some new startups into
+
+6
+00:00:10,639 --> 00:00:12,639
+products that are more niche down. So
+
+7
+00:00:12,639 --> 00:00:14,320
+instead of just Gemini, you now have
+
+8
+00:00:14,320 --> 00:00:16,480
+Gemini for education with a whole new
+
+9
+00:00:16,480 --> 00:00:18,160
+interface. Instead of just clawed, you
+
+10
+00:00:18,160 --> 00:00:20,000
+have clawed artifacts with specific
+
+11
+00:00:20,000 --> 00:00:21,680
+presets that you can build on. Instead
+
+12
+00:00:21,680 --> 00:00:23,279
+of just image generator, you have
+
+13
+00:00:23,279 --> 00:00:25,760
+artistic image generator with a specific
+
+14
+00:00:25,760 --> 00:00:27,359
+flavor to it. We're going to cover all
+
+15
+00:00:27,359 --> 00:00:28,960
+of that and more in this week's episode
+
+16
+00:00:28,960 --> 00:00:30,560
+of AI News. you can use where we pull
+
+17
+00:00:30,560 --> 00:00:32,239
+together all the generative AI releases
+
+18
+00:00:32,239 --> 00:00:34,559
+of this week and filter out the ones
+
+19
+00:00:34,559 --> 00:00:36,719
+that you can use in that matter. Okay, I
+
+20
+00:00:36,719 --> 00:00:38,079
+want to start with a story that we
+
+21
+00:00:38,079 --> 00:00:40,000
+featured last week in the quick hits.
+
+22
+00:00:40,000 --> 00:00:41,600
+But as I used it over the past week, I
+
+23
+00:00:41,600 --> 00:00:42,960
+feel like it deserves 10 times the
+
+24
+00:00:42,960 --> 00:00:44,399
+attention that we gave it last week. And
+
+25
+00:00:44,399 --> 00:00:45,520
+that's why I'm going to do this first
+
+26
+00:00:45,520 --> 00:00:48,239
+segment of this video about the improved
+
+27
+00:00:48,239 --> 00:00:50,399
+claw artifacts. If you have not seen
+
+28
+00:00:50,399 --> 00:00:51,840
+this, pay attention here for a second
+
+29
+00:00:51,840 --> 00:00:55,039
+because this is legitimately the
+
+30
+00:00:55,039 --> 00:00:57,360
+simplest way to build AI powered
+
+31
+00:00:57,360 --> 00:00:59,199
+applications that I have seen yet.
+
+32
+00:00:59,199 --> 00:01:00,640
+There's many builders out there these
+
+33
+00:01:00,640 --> 00:01:02,399
+days and a lot of them have their unique
+
+34
+00:01:02,399 --> 00:01:04,479
+strengths, but nothing is as simple for
+
+35
+00:01:04,479 --> 00:01:06,479
+beginners as what Enthropic did here
+
+36
+00:01:06,479 --> 00:01:08,320
+because you can legitimately just come
+
+37
+00:01:08,320 --> 00:01:10,400
+in on the free account, tab over to the
+
+38
+00:01:10,400 --> 00:01:12,479
+artifacts here and you have an entire
+
+39
+00:01:12,479 --> 00:01:15,680
+gallery of many pre-built applications
+
+40
+00:01:15,680 --> 00:01:17,280
+for inspiration and then you can just
+
+41
+00:01:17,280 --> 00:01:19,360
+click one of these and customize it. And
+
+42
+00:01:19,360 --> 00:01:21,600
+as I mentioned last week, these do use
+
+43
+00:01:21,600 --> 00:01:24,159
+AI in the application without linking an
+
+44
+00:01:24,159 --> 00:01:25,600
+API, without having to worry about
+
+45
+00:01:25,600 --> 00:01:26,799
+hosting. You just click a button,
+
+46
+00:01:26,799 --> 00:01:28,000
+they're online, you can share them with
+
+47
+00:01:28,000 --> 00:01:29,360
+your grandma. It's really that simple
+
+48
+00:01:29,360 --> 00:01:30,960
+and I want to highlight it because it
+
+49
+00:01:30,960 --> 00:01:32,320
+was simple already with some of these
+
+50
+00:01:32,320 --> 00:01:34,320
+other apps, but with the native AI
+
+51
+00:01:34,320 --> 00:01:36,159
+integration from Claude, it just has
+
+52
+00:01:36,159 --> 00:01:38,159
+never been easier to customize a app for
+
+53
+00:01:38,159 --> 00:01:40,079
+yourself. And if you haven't done it
+
+54
+00:01:40,079 --> 00:01:41,920
+yet, this is really the time to try it.
+
+55
+00:01:41,920 --> 00:01:43,040
+So check it out. I'm going to give you
+
+56
+00:01:43,040 --> 00:01:44,560
+one quick example here in the entire
+
+57
+00:01:44,560 --> 00:01:46,159
+gallery. There's many amazing ones like
+
+58
+00:01:46,159 --> 00:01:48,240
+this office simulator, which is a little
+
+59
+00:01:48,240 --> 00:01:50,000
+3D game where you can actually customize
+
+60
+00:01:50,000 --> 00:01:51,360
+the personas and stuff. I thought this
+
+61
+00:01:51,360 --> 00:01:52,880
+one in particular was just like really
+
+62
+00:01:52,880 --> 00:01:54,560
+creative and opened up a lot of fun
+
+63
+00:01:54,560 --> 00:01:56,159
+possibilities. But the one that I want
+
+64
+00:01:56,159 --> 00:01:57,840
+to spotlight here today is this language
+
+65
+00:01:57,840 --> 00:02:00,000
+learning tutor because you can take this
+
+66
+00:02:00,000 --> 00:02:02,079
+preset application that is a
+
+67
+00:02:02,079 --> 00:02:04,399
+personalized AI tutor and you can
+
+68
+00:02:04,399 --> 00:02:05,520
+customize it to whatever you're
+
+69
+00:02:05,520 --> 00:02:06,880
+learning. So check this out. I'm just
+
+70
+00:02:06,880 --> 00:02:08,560
+going to hit customize over here and you
+
+71
+00:02:08,560 --> 00:02:10,560
+can see the application right here and I
+
+72
+00:02:10,560 --> 00:02:12,400
+could start interacting with it, testing
+
+73
+00:02:12,400 --> 00:02:13,920
+it. That's great. But then here's the
+
+74
+00:02:13,920 --> 00:02:15,440
+thing. I can say something like rebuilt
+
+75
+00:02:15,440 --> 00:02:17,280
+this tutor to help me learn the basics
+
+76
+00:02:17,280 --> 00:02:19,840
+of generative AI with a specific focus
+
+77
+00:02:19,840 --> 00:02:22,239
+on learning how to manage prompt context
+
+78
+00:02:22,239 --> 00:02:24,319
+within a close manufacturing company.
+
+79
+00:02:24,319 --> 00:02:25,840
+And what this is going to do, it's going
+
+80
+00:02:25,840 --> 00:02:27,520
+to take the entire template that is
+
+81
+00:02:27,520 --> 00:02:29,200
+built out already with learning goals
+
+82
+00:02:29,200 --> 00:02:31,040
+and the chat function and it's going to
+
+83
+00:02:31,040 --> 00:02:32,959
+customize it to what I specified here.
+
+84
+00:02:32,959 --> 00:02:34,480
+Now, you could make this prompt way more
+
+85
+00:02:34,480 --> 00:02:36,080
+specific. Tell it really what your
+
+86
+00:02:36,080 --> 00:02:37,840
+company does and what the challenges are
+
+87
+00:02:37,840 --> 00:02:39,280
+and it's going to customize it to
+
+88
+00:02:39,280 --> 00:02:40,640
+exactly that. But one thing that I
+
+89
+00:02:40,640 --> 00:02:41,760
+really learned from doing a lot of
+
+90
+00:02:41,760 --> 00:02:43,760
+corporate webinars recently is that
+
+91
+00:02:43,760 --> 00:02:46,000
+managing the prompt context, learning
+
+92
+00:02:46,000 --> 00:02:47,760
+what that means, having some presets is
+
+93
+00:02:47,760 --> 00:02:49,440
+really the biggest productivity unlock
+
+94
+00:02:49,440 --> 00:02:51,440
+when it comes to using tools like chat
+
+95
+00:02:51,440 --> 00:02:53,360
+or claude. And this way I can just
+
+96
+00:02:53,360 --> 00:02:56,000
+customize the tutor to help me with
+
+97
+00:02:56,000 --> 00:02:57,440
+learning that. And imagine if you're an
+
+98
+00:02:57,440 --> 00:02:59,200
+educator and you have a classroom and
+
+99
+00:02:59,200 --> 00:03:00,959
+before you even start teaching, you let
+
+100
+00:03:00,959 --> 00:03:03,599
+your students create their own tutor
+
+101
+00:03:03,599 --> 00:03:05,599
+that they'll be using. You can provide
+
+102
+00:03:05,599 --> 00:03:07,200
+the prompts and everything, they can
+
+103
+00:03:07,200 --> 00:03:09,200
+just create a free clot account. And as
+
+104
+00:03:09,200 --> 00:03:10,879
+I'm explaining this, you can see the app
+
+105
+00:03:10,879 --> 00:03:12,319
+being created here. And in a second
+
+106
+00:03:12,319 --> 00:03:14,560
+here, we should have our tutor.
+One
+
+107
+00:03:14,560 --> 00:03:16,319
+minute later.
+And voila, there we have
+
+108
+00:03:16,319 --> 00:03:19,120
+it. Our reworked tutor in one prompt,
+
+109
+00:03:19,120 --> 00:03:21,040
+right? So let's see what do we have. It
+
+110
+00:03:21,040 --> 00:03:23,120
+created different presets for various
+
+111
+00:03:23,120 --> 00:03:24,959
+parts of our company, right? That just
+
+112
+00:03:24,959 --> 00:03:26,319
+makes a lot of sense. So, let's say we
+
+113
+00:03:26,319 --> 00:03:28,959
+want to work on design and development.
+
+114
+00:03:28,959 --> 00:03:31,120
+Fine. Okay. There's some example prompts
+
+115
+00:03:31,120 --> 00:03:33,440
+here for me to try. It first of all
+
+116
+00:03:33,440 --> 00:03:34,879
+tells me to write a prompt. And then
+
+117
+00:03:34,879 --> 00:03:36,879
+here's some examples to get me started.
+
+118
+00:03:36,879 --> 00:03:38,560
+And it already created my dynamic
+
+119
+00:03:38,560 --> 00:03:40,720
+learning goals. And here's the best part
+
+120
+00:03:40,720 --> 00:03:42,400
+about it and why I'm kind of hyped about
+
+121
+00:03:42,400 --> 00:03:44,000
+this product because if you say publish
+
+122
+00:03:44,000 --> 00:03:45,920
+and copy link, it will just host this on
+
+123
+00:03:45,920 --> 00:03:47,599
+the web for you. Here's a new incognito
+
+124
+00:03:47,599 --> 00:03:49,360
+tab. I'm just going to put this in. And
+
+125
+00:03:49,360 --> 00:03:50,879
+there you go. That's the application. If
+
+126
+00:03:50,879 --> 00:03:53,040
+I go to design and development, I try
+
+127
+00:03:53,040 --> 00:03:54,879
+one of these prompts. I get started
+
+128
+00:03:54,879 --> 00:03:56,879
+right away. Oh, I do need to be logged
+
+129
+00:03:56,879 --> 00:03:58,400
+in with Claude. I'll just do it in my
+
+130
+00:03:58,400 --> 00:03:59,920
+browser. But yeah, on a free Claude
+
+131
+00:03:59,920 --> 00:04:01,200
+account, you can use this until you run
+
+132
+00:04:01,200 --> 00:04:02,400
+out of credits. Okay, so I'm just going
+
+133
+00:04:02,400 --> 00:04:04,560
+to try one of these on the default page.
+
+134
+00:04:04,560 --> 00:04:06,159
+And ah, there you go. A little error
+
+135
+00:04:06,159 --> 00:04:08,080
+message. So, this can happen, but hey,
+
+136
+00:04:08,080 --> 00:04:10,000
+I'm just going to copy what it gave me
+
+137
+00:04:10,000 --> 00:04:12,480
+and say I get and then you paste in the
+
+138
+00:04:12,480 --> 00:04:13,840
+error message. And it's hopefully going
+
+139
+00:04:13,840 --> 00:04:15,360
+to fix itself. We're not even going to
+
+140
+00:04:15,360 --> 00:04:16,639
+cut that out cuz that's just a very
+
+141
+00:04:16,639 --> 00:04:18,880
+common experience with these apps. So,
+
+142
+00:04:18,880 --> 00:04:21,040
+let's see if we can get this working
+a
+
+143
+00:04:21,040 --> 00:04:23,600
+few moments later.
+Okay, so after about
+
+144
+00:04:23,600 --> 00:04:25,280
+another minute, it came back with an
+
+145
+00:04:25,280 --> 00:04:26,639
+improved version. Here's the details.
+
+146
+00:04:26,639 --> 00:04:28,080
+I'm not going to read all of it out.
+
+147
+00:04:28,080 --> 00:04:30,000
+Let's just see if this damn thing works.
+
+148
+00:04:30,000 --> 00:04:31,759
+I'm going to publish this, copy the
+
+149
+00:04:31,759 --> 00:04:34,080
+link, open it in a new tab, and then I'm
+
+150
+00:04:34,080 --> 00:04:35,440
+just going to use one of these preset
+
+151
+00:04:35,440 --> 00:04:37,919
+prompts here. And what should happen is
+
+152
+00:04:37,919 --> 00:04:40,080
+it should analyze the prompt, give me a
+
+153
+00:04:40,080 --> 00:04:42,720
+prompt quality score, progress me on my
+
+154
+00:04:42,720 --> 00:04:44,479
+learning goals, and yeah, those are my
+
+155
+00:04:44,479 --> 00:04:47,120
+expectations for it to be like a perfect
+
+156
+00:04:47,120 --> 00:04:49,360
+10 out of 10 adjustment. Okay, so here's
+
+157
+00:04:49,360 --> 00:04:50,560
+the feedback. However, we can
+
+158
+00:04:50,560 --> 00:04:52,000
+significantly improve its effectiveness
+
+159
+00:04:52,000 --> 00:04:53,280
+by adding more structure and context
+
+160
+00:04:53,280 --> 00:04:54,560
+management techniques. And there you go.
+
+161
+00:04:54,560 --> 00:04:56,000
+It seemed to work. It even gave me an
+
+162
+00:04:56,000 --> 00:04:58,080
+improved version. The prompt quality is
+
+163
+00:04:58,080 --> 00:05:00,800
+rated at 75%. And there's a whole
+
+164
+00:05:00,800 --> 00:05:02,960
+feedback panel down here that it custom
+
+165
+00:05:02,960 --> 00:05:04,560
+created. Look at that. strengths,
+
+166
+00:05:04,560 --> 00:05:06,479
+improvements, tips for the context.
+
+167
+00:05:06,479 --> 00:05:08,080
+Incredible. Only thing is that it didn't
+
+168
+00:05:08,080 --> 00:05:09,840
+progress these learning goals. Maybe
+
+169
+00:05:09,840 --> 00:05:11,919
+these are self-managed. Honestly, the
+
+170
+00:05:11,919 --> 00:05:13,520
+fact that I did this in two short
+
+171
+00:05:13,520 --> 00:05:15,199
+sentences and all of a sudden I have a
+
+172
+00:05:15,199 --> 00:05:17,520
+web hosted tutor that uses AI in the
+
+173
+00:05:17,520 --> 00:05:18,960
+background. And you can do this on a
+
+174
+00:05:18,960 --> 00:05:21,600
+free plan to me is insane. Legitimately,
+
+175
+00:05:21,600 --> 00:05:23,120
+I feel like that was so simple that I
+
+176
+00:05:23,120 --> 00:05:24,560
+could let students that I'm teaching
+
+177
+00:05:24,560 --> 00:05:26,320
+these techniques and prompt improvement
+
+178
+00:05:26,320 --> 00:05:27,840
+and context management. I feel like I
+
+179
+00:05:27,840 --> 00:05:29,680
+could let them do this themselves and
+
+180
+00:05:29,680 --> 00:05:32,160
+then use the tool that they built with
+
+181
+00:05:32,160 --> 00:05:34,479
+AI to learn AI. It's magical. And then
+
+182
+00:05:34,479 --> 00:05:36,560
+you can reapply that to so many
+
+183
+00:05:36,560 --> 00:05:38,240
+situations in life. And that's why I
+
+184
+00:05:38,240 --> 00:05:40,080
+wanted to spotlight these improved
+
+185
+00:05:40,080 --> 00:05:42,160
+artifacts one more time here. And then
+
+186
+00:05:42,160 --> 00:05:43,680
+that's just one example, right? You can
+
+187
+00:05:43,680 --> 00:05:45,600
+take all of these and customize them
+
+188
+00:05:45,600 --> 00:05:47,120
+just like I showed you. Great stuff,
+
+189
+00:05:47,120 --> 00:05:48,560
+honestly. And I just want to add a final
+
+190
+00:05:48,560 --> 00:05:50,400
+note. Note, this is absolutely not
+
+191
+00:05:50,400 --> 00:05:51,759
+sponsored by Enthropic. We had a
+
+192
+00:05:51,759 --> 00:05:52,960
+partnership with them in the past, but
+
+193
+00:05:52,960 --> 00:05:54,560
+that was just for two videos. I'm just a
+
+194
+00:05:54,560 --> 00:05:56,000
+big fan of the stuff they do. Honestly,
+
+195
+00:05:56,000 --> 00:05:57,360
+with something like this, how could you
+
+196
+00:05:57,360 --> 00:05:58,639
+not be? Okay, let's have a look at
+
+197
+00:05:58,639 --> 00:06:00,080
+what's next. And as we're already
+
+198
+00:06:00,080 --> 00:06:01,600
+talking about education, I also want to
+
+199
+00:06:01,600 --> 00:06:03,759
+highlight this where Google is building
+
+200
+00:06:03,759 --> 00:06:06,319
+out specific platforms based on their
+
+201
+00:06:06,319 --> 00:06:08,479
+Gemini models. And I really, really love
+
+202
+00:06:08,479 --> 00:06:10,080
+seeing these because as I said in the
+
+203
+00:06:10,080 --> 00:06:12,080
+intro, these LLM platforms like Chachibd
+
+204
+00:06:12,080 --> 00:06:13,600
+Claude or Gemini, they're generic.
+
+205
+00:06:13,600 --> 00:06:15,039
+They're for everybody. And if used
+
+206
+00:06:15,039 --> 00:06:16,960
+correctly, they're incredibly powerful.
+
+207
+00:06:16,960 --> 00:06:18,880
+But most people don't really know how to
+
+208
+00:06:18,880 --> 00:06:20,319
+really use them for their specific
+
+209
+00:06:20,319 --> 00:06:21,840
+niche. And that's where building more
+
+210
+00:06:21,840 --> 00:06:23,360
+focused solutions where the entire
+
+211
+00:06:23,360 --> 00:06:25,440
+interface is adjusted around that makes
+
+212
+00:06:25,440 --> 00:06:27,440
+a lot of sense and is definitely where
+
+213
+00:06:27,440 --> 00:06:29,440
+this space is heading right now. And
+
+214
+00:06:29,440 --> 00:06:30,800
+this is just such a good example of
+
+215
+00:06:30,800 --> 00:06:32,160
+that. Look at that. Instead of having to
+
+216
+00:06:32,160 --> 00:06:33,759
+know all the prompts or managing them
+
+217
+00:06:33,759 --> 00:06:36,319
+externally, they just save presets here
+
+218
+00:06:36,319 --> 00:06:38,240
+which you can filter. So you might know
+
+219
+00:06:38,240 --> 00:06:40,560
+that you can create presentations or
+
+220
+00:06:40,560 --> 00:06:42,800
+translate create lesson plans or create
+
+221
+00:06:42,800 --> 00:06:44,800
+engaging discussion prompts with Gemini,
+
+222
+00:06:44,800 --> 00:06:46,000
+but most people especially if they're
+
+223
+00:06:46,000 --> 00:06:47,280
+new, they're not aware of all these use
+
+224
+00:06:47,280 --> 00:06:48,880
+cases. So that's really neat. And then
+
+225
+00:06:48,880 --> 00:06:50,800
+if that application directly integrates
+
+226
+00:06:50,800 --> 00:06:52,160
+with something like the presentation
+
+227
+00:06:52,160 --> 00:06:54,639
+creator that Google has, then of course
+
+228
+00:06:54,639 --> 00:06:55,840
+something like this makes a lot of
+
+229
+00:06:55,840 --> 00:06:57,440
+sense. Instead of having to manually
+
+230
+00:06:57,440 --> 00:06:59,520
+find the prompt, customizing it, sending
+
+231
+00:06:59,520 --> 00:07:01,759
+it, taking the results, applying that in
+
+232
+00:07:01,759 --> 00:07:03,520
+a separate presentation software, you
+
+233
+00:07:03,520 --> 00:07:04,880
+could just set it up once with your
+
+234
+00:07:04,880 --> 00:07:06,639
+context, then press a button and voila,
+
+235
+00:07:06,639 --> 00:07:08,080
+you have a presentation. That just makes
+
+236
+00:07:08,080 --> 00:07:09,919
+so much sense. And I see this trend all
+
+237
+00:07:09,919 --> 00:07:12,240
+across the entire space where context
+
+238
+00:07:12,240 --> 00:07:13,759
+management is becoming more and more
+
+239
+00:07:13,759 --> 00:07:15,599
+automated. And then these apps just
+
+240
+00:07:15,599 --> 00:07:17,440
+integrate. Some people, if they want to
+
+241
+00:07:17,440 --> 00:07:18,960
+market really hard, they call this
+
+242
+00:07:18,960 --> 00:07:20,800
+agents, but a lot of times it's just
+
+243
+00:07:20,800 --> 00:07:23,120
+integrating an existing app with an LLM
+
+244
+00:07:23,120 --> 00:07:25,440
+that has the context of what you're
+
+245
+00:07:25,440 --> 00:07:26,960
+doing and what you're trying to achieve.
+
+246
+00:07:26,960 --> 00:07:28,160
+And I just thought this was a great
+
+247
+00:07:28,160 --> 00:07:29,840
+example of that. And I can guarantee you
+
+248
+00:07:29,840 --> 00:07:31,520
+if a startup launched this, they would
+
+249
+00:07:31,520 --> 00:07:33,440
+title this new Gemini agent that is
+
+250
+00:07:33,440 --> 00:07:35,599
+revolutionizing education. But they're
+
+251
+00:07:35,599 --> 00:07:36,880
+Google, so they don't need to overm
+
+252
+00:07:36,880 --> 00:07:38,160
+market like that. And I thought the
+
+253
+00:07:38,160 --> 00:07:39,759
+story was really worth highlighting.
+
+254
+00:07:39,759 --> 00:07:41,120
+Okay, so next up, I want to talk about
+
+255
+00:07:41,120 --> 00:07:43,039
+something that is very important to me,
+
+256
+00:07:43,039 --> 00:07:44,720
+which is AI education. If you're
+
+257
+00:07:44,720 --> 00:07:46,319
+watching this video, then I know that
+
+258
+00:07:46,319 --> 00:07:48,639
+you're already in the top, well, it's
+
+259
+00:07:48,639 --> 00:07:52,160
+not even 1%. It's the top 0.01% of AI
+
+260
+00:07:52,160 --> 00:07:54,400
+users in the world because frankly, most
+
+261
+00:07:54,400 --> 00:07:57,039
+people still don't use AI regularly. And
+
+262
+00:07:57,039 --> 00:07:58,960
+of the ones who do, most of those are on
+
+263
+00:07:58,960 --> 00:08:00,479
+the free plan. So, I know that the
+
+264
+00:08:00,479 --> 00:08:02,080
+viewership of this video gets the
+
+265
+00:08:02,080 --> 00:08:03,840
+importance of this technology. But what
+
+266
+00:08:03,840 --> 00:08:05,919
+I realized is that mostly up until now
+
+267
+00:08:05,919 --> 00:08:07,520
+with the advantage, we focused on
+
+268
+00:08:07,520 --> 00:08:09,199
+helping individuals. And that perfectly
+
+269
+00:08:09,199 --> 00:08:10,400
+aligns with our vision at the AI
+
+270
+00:08:10,400 --> 00:08:12,000
+advantage, which is helping people
+
+271
+00:08:12,000 --> 00:08:14,000
+transition into this new technological
+
+272
+00:08:14,000 --> 00:08:15,919
+age. Now, over the past year, I've been
+
+273
+00:08:15,919 --> 00:08:17,599
+really leaning into helping teams,
+
+274
+00:08:17,599 --> 00:08:19,280
+whether that's for webinars, workshops,
+
+275
+00:08:19,280 --> 00:08:21,840
+or cohorts. I've been stunned at how
+
+276
+00:08:21,840 --> 00:08:24,479
+much a few hours of education can
+
+277
+00:08:24,479 --> 00:08:25,919
+transform the productivity of an
+
+278
+00:08:25,919 --> 00:08:27,759
+individual. When it comes to utilization
+
+279
+00:08:27,759 --> 00:08:29,919
+of powerful tools like chat, JPZ,
+
+280
+00:08:29,919 --> 00:08:32,159
+Claude, Gemini, etc. But the problem is
+
+281
+00:08:32,159 --> 00:08:33,599
+it's not as scalable as what we do here
+
+282
+00:08:33,599 --> 00:08:35,360
+on YouTube or with our private members
+
+283
+00:08:35,360 --> 00:08:36,880
+community. But here in this video, for
+
+284
+00:08:36,880 --> 00:08:37,839
+the first time, I wanted to announce
+
+285
+00:08:37,839 --> 00:08:39,200
+that we're opening up a limited amount
+
+286
+00:08:39,200 --> 00:08:41,680
+of spots for people who want to upskill
+
+287
+00:08:41,680 --> 00:08:43,279
+an entire team or even the entire
+
+288
+00:08:43,279 --> 00:08:45,120
+organization. And what I mean by that is
+
+289
+00:08:45,120 --> 00:08:47,120
+driving real adoption beyond basic use
+
+290
+00:08:47,120 --> 00:08:48,880
+cases like writing emails or summarizing
+
+291
+00:08:48,880 --> 00:08:50,399
+emails. At this point, as we've done it
+
+292
+00:08:50,399 --> 00:08:51,519
+multiple times, I believe we're
+
+293
+00:08:51,519 --> 00:08:53,680
+exceptionally good at this. But there is
+
+294
+00:08:53,680 --> 00:08:55,279
+a problem. For this to really work, the
+
+295
+00:08:55,279 --> 00:08:56,480
+approach needs to be tailored. And
+
+296
+00:08:56,480 --> 00:08:57,839
+that's why we can only work with a few
+
+297
+00:08:57,839 --> 00:08:59,600
+organizations. But if you're interested
+
+298
+00:08:59,600 --> 00:09:01,360
+in increasing AI adoption in your
+
+299
+00:09:01,360 --> 00:09:03,279
+organization or educating an entire
+
+300
+00:09:03,279 --> 00:09:05,360
+workforce on actionable use cases that
+
+301
+00:09:05,360 --> 00:09:07,120
+they'll start using immediately along
+
+302
+00:09:07,120 --> 00:09:08,880
+with practical exercises to drive
+
+303
+00:09:08,880 --> 00:09:11,120
+behavioral change, then I set up a brand
+
+304
+00:09:11,120 --> 00:09:12,399
+new form that I'll put into the
+
+305
+00:09:12,399 --> 00:09:14,000
+description below. Simply fill that out
+
+306
+00:09:14,000 --> 00:09:15,440
+and we'll be in touch if it's a good
+
+307
+00:09:15,440 --> 00:09:16,800
+fit. I personally couldn't be more
+
+308
+00:09:16,800 --> 00:09:18,720
+excited about this new chapter because
+
+309
+00:09:18,720 --> 00:09:20,480
+as you might see on the YouTube, I try
+
+310
+00:09:20,480 --> 00:09:22,000
+really hard to streamline all this
+
+311
+00:09:22,000 --> 00:09:23,440
+chaotic knowledge into something that is
+
+312
+00:09:23,440 --> 00:09:25,360
+consumable and will help a large amount
+
+313
+00:09:25,360 --> 00:09:27,360
+of people. But in our private community,
+
+314
+00:09:27,360 --> 00:09:28,959
+we really realize that the biggest
+
+315
+00:09:28,959 --> 00:09:30,560
+changes occur when you meet people
+
+316
+00:09:30,560 --> 00:09:32,240
+exactly where they're at rather than
+
+317
+00:09:32,240 --> 00:09:33,600
+taking a blanket approach. But
+
+318
+00:09:33,600 --> 00:09:34,959
+unfortunately with the YouTube, that's
+
+319
+00:09:34,959 --> 00:09:36,720
+just not a possibility. So if this
+
+320
+00:09:36,720 --> 00:09:37,920
+sounds interesting to you, it would be
+
+321
+00:09:37,920 --> 00:09:39,519
+my pleasure to work with you personally
+
+322
+00:09:39,519 --> 00:09:41,360
+with the goal of increasing AI literacy
+
+323
+00:09:41,360 --> 00:09:43,279
+and adoption for businesses of all
+
+324
+00:09:43,279 --> 00:09:44,800
+sizes. All right, now let's get back to
+
+325
+00:09:44,800 --> 00:09:46,560
+the next piece of news that you might be
+
+326
+00:09:46,560 --> 00:09:48,000
+able to use. Next up, we have some
+
+327
+00:09:48,000 --> 00:09:49,279
+creative tools. I'm going to keep these
+
+328
+00:09:49,279 --> 00:09:51,120
+sections relatively brief, but I did
+
+329
+00:09:51,120 --> 00:09:52,640
+want to show you these and we have some
+
+330
+00:09:52,640 --> 00:09:54,640
+test examples, too. So, this one is
+
+331
+00:09:54,640 --> 00:09:56,800
+Adobe releasing a tool that takes a
+
+332
+00:09:56,800 --> 00:09:58,560
+video clip and automatically generates a
+
+333
+00:09:58,560 --> 00:09:59,760
+sound effect. This is something you
+
+334
+00:09:59,760 --> 00:10:01,519
+might already know from Google's V3
+
+335
+00:10:01,519 --> 00:10:03,360
+where the sound is baked in with the
+
+336
+00:10:03,360 --> 00:10:05,680
+video.
+This is wild.
+
+337
+00:10:05,680 --> 00:10:09,519
+I'm AI generated by V3,
+but this tool
+
+338
+00:10:09,519 --> 00:10:11,279
+allows you to use other video generators
+
+339
+00:10:11,279 --> 00:10:13,839
+and then Adobe Firefly just generates a
+
+340
+00:10:13,839 --> 00:10:15,440
+sound for you. Now, this thing is just
+
+341
+00:10:15,440 --> 00:10:17,279
+in beta for now, but as per usual with
+
+342
+00:10:17,279 --> 00:10:19,600
+Adobe, you can expect this to ship into
+
+343
+00:10:19,600 --> 00:10:21,360
+their suite of creative products. So,
+
+344
+00:10:21,360 --> 00:10:22,959
+expect Adobe Premiere to really change
+
+345
+00:10:22,959 --> 00:10:24,480
+over the next year or two. So, with that
+
+346
+00:10:24,480 --> 00:10:26,000
+being said, let's have a quick listen to
+
+347
+00:10:26,000 --> 00:10:27,680
+some of the things that we generated
+
+348
+00:10:27,680 --> 00:10:29,839
+here by just providing it with a video
+
+349
+00:10:29,839 --> 00:10:31,760
+file and it coming up with the sound.
+
+350
+00:10:31,760 --> 00:10:35,240
+Headphones on.
+
+351
+00:10:35,510 --> 00:10:36,640
+[Applause]
+
+352
+00:10:36,640 --> 00:10:38,320
+Fair enough. Okay. So, lowquality AI
+
+353
+00:10:38,320 --> 00:10:40,399
+video right there, but the sound is
+
+354
+00:10:40,399 --> 00:10:42,880
+well, it would fit a book if the video
+
+355
+00:10:42,880 --> 00:10:44,160
+was so bad. Let's have a look at another
+
+356
+00:10:44,160 --> 00:10:46,720
+one.
+
+357
+00:10:46,720 --> 00:10:48,560
+The leaves falling. Yeah, fair enough.
+
+358
+00:10:48,560 --> 00:10:51,200
+One more.
+
+359
+00:10:51,200 --> 00:10:52,800
+Yeah, that's actually perfect. So, as
+
+360
+00:10:52,800 --> 00:10:54,160
+you can see, these are not the highest
+
+361
+00:10:54,160 --> 00:10:56,640
+quality hack videos.
+
+362
+00:10:56,640 --> 00:10:58,240
+What's up, team? Why did we pick these
+
+363
+00:10:58,240 --> 00:10:59,760
+examples? But that's okay. I think gets
+
+364
+00:10:59,760 --> 00:11:01,519
+the point across here. So, there you go.
+
+365
+00:11:01,519 --> 00:11:03,040
+Sound effect generator. Next up, there's
+
+366
+00:11:03,040 --> 00:11:04,640
+a new image generator from Hicksfield,
+
+367
+00:11:04,640 --> 00:11:06,079
+and they just have been shipping like
+
+368
+00:11:06,079 --> 00:11:08,160
+crazy recently. This one can be summed
+
+369
+00:11:08,160 --> 00:11:10,640
+up as an image generator with a specific
+
+370
+00:11:10,640 --> 00:11:12,240
+style to it. As you can see, it really
+
+371
+00:11:12,240 --> 00:11:14,160
+focuses on portraiture, and they call
+
+372
+00:11:14,160 --> 00:11:16,399
+this a high aesthetic photo model. And
+
+373
+00:11:16,399 --> 00:11:17,839
+yeah, this does look different from the
+
+374
+00:11:17,839 --> 00:11:19,519
+competition. I do want to highlight a
+
+375
+00:11:19,519 --> 00:11:20,959
+release from like two months ago that is
+
+376
+00:11:20,959 --> 00:11:22,399
+similar to this one in case you're
+
+377
+00:11:22,399 --> 00:11:23,760
+interested in something like this. I
+
+378
+00:11:23,760 --> 00:11:25,600
+remember this one being like a $100 a
+
+379
+00:11:25,600 --> 00:11:27,600
+month though. It was called frames. And
+
+380
+00:11:27,600 --> 00:11:29,200
+again, this represents a specific style.
+
+381
+00:11:29,200 --> 00:11:30,880
+This one is more cinematic. So yeah,
+
+382
+00:11:30,880 --> 00:11:32,399
+we're at a point where if you need
+
+383
+00:11:32,399 --> 00:11:34,480
+images generated, then you look for a
+
+384
+00:11:34,480 --> 00:11:36,399
+generator that has the style that you
+
+385
+00:11:36,399 --> 00:11:38,000
+already like. Majour being one of the
+
+386
+00:11:38,000 --> 00:11:39,600
+top choices there still. And then you
+
+387
+00:11:39,600 --> 00:11:41,279
+get higher quality results with less
+
+388
+00:11:41,279 --> 00:11:42,880
+prompting because these models have been
+
+389
+00:11:42,880 --> 00:11:45,040
+trained on a specific data set of images
+
+390
+00:11:45,040 --> 00:11:46,399
+that they pre-selected. and you just get
+
+391
+00:11:46,399 --> 00:11:48,399
+a specific look by just using the model.
+
+392
+00:11:48,399 --> 00:11:50,320
+We updated our comparison sheet that we
+
+393
+00:11:50,320 --> 00:11:52,079
+publish along with our monthly rankings
+
+394
+00:11:52,079 --> 00:11:53,680
+of the various image and video models.
+
+395
+00:11:53,680 --> 00:11:55,040
+We also have one for LLMs if you're
+
+396
+00:11:55,040 --> 00:11:56,240
+interested. It's fully free. You can
+
+397
+00:11:56,240 --> 00:11:58,160
+find in a free area of our community or
+
+398
+00:11:58,160 --> 00:11:59,920
+on our website. But yeah, basically our
+
+399
+00:11:59,920 --> 00:12:01,360
+test prompts have been run through this
+
+400
+00:12:01,360 --> 00:12:04,160
+and Hicksfield soul basically is worse
+
+401
+00:12:04,160 --> 00:12:06,399
+at everything except maybe the cinematic
+
+402
+00:12:06,399 --> 00:12:08,079
+still looks really great compared to
+
+403
+00:12:08,079 --> 00:12:09,200
+some of the competition here. If you
+
+404
+00:12:09,200 --> 00:12:10,560
+zoom out a little bit, you can see this
+
+405
+00:12:10,560 --> 00:12:12,720
+is Mjourney V7 here. And hopefully this
+
+406
+00:12:12,720 --> 00:12:14,399
+free resource that we curate will help
+
+407
+00:12:14,399 --> 00:12:16,240
+you decide on which image generator is
+
+408
+00:12:16,240 --> 00:12:18,160
+right for you. There's many more here.
+
+409
+00:12:18,160 --> 00:12:19,920
+Yeah, that right there is sixoot soul.
+
+410
+00:12:19,920 --> 00:12:21,440
+Another thing that came out this week is
+
+411
+00:12:21,440 --> 00:12:23,760
+an actual application that lets you
+
+412
+00:12:23,760 --> 00:12:25,440
+upload a full body picture of yourself
+
+413
+00:12:25,440 --> 00:12:27,279
+and try on different outfits. Now,
+
+414
+00:12:27,279 --> 00:12:29,040
+unfortunately, this is not available in
+
+415
+00:12:29,040 --> 00:12:30,720
+the European app store yet. I think it's
+
+416
+00:12:30,720 --> 00:12:33,200
+US only. So, we had team member Daniel
+
+417
+00:12:33,200 --> 00:12:35,440
+try it with one of his pictures and it
+
+418
+00:12:35,440 --> 00:12:38,079
+successfully changed his outfit to this
+
+419
+00:12:38,079 --> 00:12:40,399
+suggested sailor style t-shirt. Again,
+
+420
+00:12:40,399 --> 00:12:42,000
+this follows the trend of, yeah, image
+
+421
+00:12:42,000 --> 00:12:43,680
+generators could do this before, but now
+
+422
+00:12:43,680 --> 00:12:45,120
+they're releasing more specialized
+
+423
+00:12:45,120 --> 00:12:47,440
+interfaces to do one thing. And I think
+
+424
+00:12:47,440 --> 00:12:49,519
+this one in particular is a AI use case
+
+425
+00:12:49,519 --> 00:12:51,600
+that appeals to wider audience than the
+
+426
+00:12:51,600 --> 00:12:53,920
+typical use cases on this show. And if
+
+427
+00:12:53,920 --> 00:12:55,120
+you're in the US, I believe you can just
+
+428
+00:12:55,120 --> 00:12:56,800
+get this for free and try it yourself.
+
+429
+00:12:56,800 --> 00:12:58,320
+Okay, now let's get to my personal
+
+430
+00:12:58,320 --> 00:12:59,920
+favorite section of this video, the
+
+431
+00:12:59,920 --> 00:13:01,519
+quick hits, which are developments in
+
+432
+00:13:01,519 --> 00:13:03,040
+the space that we kind of just brush
+
+433
+00:13:03,040 --> 00:13:04,160
+over, but they're still worth your
+
+434
+00:13:04,160 --> 00:13:05,680
+attention. The first one being a new
+
+435
+00:13:05,680 --> 00:13:08,240
+evaluation for scientific tasks and
+
+436
+00:13:08,240 --> 00:13:10,240
+they're using the proven ELO model just
+
+437
+00:13:10,240 --> 00:13:11,920
+like in chess and you can check out the
+
+438
+00:13:11,920 --> 00:13:13,920
+leaderboard here. So on scientific tasks
+
+439
+00:13:13,920 --> 00:13:16,240
+all free right now is king followed by
+
+440
+00:13:16,240 --> 00:13:18,399
+claude opus and Gemini 2.5 pro which is
+
+441
+00:13:18,399 --> 00:13:20,160
+always like showing off these new arena
+
+442
+00:13:20,160 --> 00:13:21,360
+leaderboards because you can pick the
+
+443
+00:13:21,360 --> 00:13:22,800
+ones that matter to what you're doing
+
+444
+00:13:22,800 --> 00:13:24,480
+and then just bookmark them and you
+
+445
+00:13:24,480 --> 00:13:25,920
+don't have to obsess over every single
+
+446
+00:13:25,920 --> 00:13:27,920
+release. There was also this story which
+
+447
+00:13:27,920 --> 00:13:29,839
+is not exactly something you can use but
+
+448
+00:13:29,839 --> 00:13:31,200
+I really really think you should know
+
+449
+00:13:31,200 --> 00:13:32,720
+about this. I found this so interesting.
+
+450
+00:13:32,720 --> 00:13:34,480
+To sum this up, Enthropic set up a
+
+451
+00:13:34,480 --> 00:13:36,639
+fridge in their office and they set up a
+
+452
+00:13:36,639 --> 00:13:39,200
+clawpowered agent to run a profitable
+
+453
+00:13:39,200 --> 00:13:41,040
+business with the help of an external
+
+454
+00:13:41,040 --> 00:13:42,959
+company to restock. It did this for a
+
+455
+00:13:42,959 --> 00:13:44,720
+few weeks and who would have guessed it
+
+456
+00:13:44,720 --> 00:13:46,160
+lost a bunch of money. Now, I really
+
+457
+00:13:46,160 --> 00:13:47,760
+found the details of this fascinating. I
+
+458
+00:13:47,760 --> 00:13:49,200
+just want to highlight one of them,
+
+459
+00:13:49,200 --> 00:13:50,639
+which is the fact that a weird
+
+460
+00:13:50,639 --> 00:13:53,120
+hallucination a few weeks in made Claude
+
+461
+00:13:53,120 --> 00:13:55,040
+think that it's an actual person and it
+
+462
+00:13:55,040 --> 00:13:56,720
+was arranging meetings next to the
+
+463
+00:13:56,720 --> 00:13:58,079
+fridge with some of the entropic
+
+464
+00:13:58,079 --> 00:13:59,519
+employees that it was talking to. And
+
+465
+00:13:59,519 --> 00:14:01,360
+then the employee needed to tell Claude
+
+466
+00:14:01,360 --> 00:14:03,519
+that it's April 1st for it to have an
+
+467
+00:14:03,519 --> 00:14:06,000
+out of this idea that it's an actual
+
+468
+00:14:06,000 --> 00:14:07,680
+person and then it reverted back to
+
+469
+00:14:07,680 --> 00:14:10,240
+functioning usually. Very curious, very
+
+470
+00:14:10,240 --> 00:14:12,000
+weird. This was a great read. If you
+
+471
+00:14:12,000 --> 00:14:13,760
+care about AI running physical
+
+472
+00:14:13,760 --> 00:14:15,440
+businesses end to end, then you might
+
+473
+00:14:15,440 --> 00:14:16,720
+want to check this one out. Another
+
+474
+00:14:16,720 --> 00:14:18,480
+story that I wanted to share here, not
+
+475
+00:14:18,480 --> 00:14:20,320
+really a use case, but something very
+
+476
+00:14:20,320 --> 00:14:22,399
+important to everything in AI is that
+
+477
+00:14:22,399 --> 00:14:24,639
+there was a major court ruling in the US
+
+478
+00:14:24,639 --> 00:14:27,360
+relating to copyright and AI. And
+
+479
+00:14:27,360 --> 00:14:28,720
+basically the ruling goes something like
+
+480
+00:14:28,720 --> 00:14:30,399
+this. If you trained your models on
+
+481
+00:14:30,399 --> 00:14:33,199
+purchased copies of books, that's okay.
+
+482
+00:14:33,199 --> 00:14:34,959
+If you pirated those books and trained
+
+483
+00:14:34,959 --> 00:14:36,959
+your model, that is not okay. That's
+
+484
+00:14:36,959 --> 00:14:38,560
+big. I personally really wonder what the
+
+485
+00:14:38,560 --> 00:14:40,160
+implications of this are going to be for
+
+486
+00:14:40,160 --> 00:14:41,680
+other forms of media. Does that mean
+
+487
+00:14:41,680 --> 00:14:42,959
+that just because YouTube videos are
+
+488
+00:14:42,959 --> 00:14:45,199
+free, you can train on them for free? I
+
+489
+00:14:45,199 --> 00:14:46,480
+don't know if there's any lawyers out
+
+490
+00:14:46,480 --> 00:14:48,079
+there. I would appreciate some input on
+
+491
+00:14:48,079 --> 00:14:49,839
+this. But a very significant story in
+
+492
+00:14:49,839 --> 00:14:51,279
+this space that I feel like you should
+
+493
+00:14:51,279 --> 00:14:52,639
+know about, so I put it in this video.
+
+494
+00:14:52,639 --> 00:14:54,480
+One developer focus released this week
+
+495
+00:14:54,480 --> 00:14:56,560
+was OpenAI finally shipping deep
+
+496
+00:14:56,560 --> 00:14:58,800
+research in the API. Now I can tell you
+
+497
+00:14:58,800 --> 00:15:01,279
+from my recent experience of using this
+
+498
+00:15:01,279 --> 00:15:02,959
+along with Claude Deep Research and
+
+499
+00:15:02,959 --> 00:15:05,040
+Gemini Deep Research I personally find
+
+500
+00:15:05,040 --> 00:15:06,560
+that Gemini Deep Research is actually
+
+501
+00:15:06,560 --> 00:15:08,079
+the best of the three. Claude is the
+
+502
+00:15:08,079 --> 00:15:09,600
+most concise. So if you're looking for a
+
+503
+00:15:09,600 --> 00:15:10,959
+quick read, that's the one you want to
+
+504
+00:15:10,959 --> 00:15:12,399
+use. But with Gemini, I often have this
+
+505
+00:15:12,399 --> 00:15:14,240
+feeling that it just gets it. But I
+
+506
+00:15:14,240 --> 00:15:15,199
+believe at this point in time, they
+
+507
+00:15:15,199 --> 00:15:16,639
+don't have a deep research API, whereas
+
+508
+00:15:16,639 --> 00:15:19,279
+OpenAI has one. Plus, by no means am I
+
+509
+00:15:19,279 --> 00:15:21,120
+saying that OpenA1 is bad. I still use
+
+510
+00:15:21,120 --> 00:15:22,639
+it regularly, but usually I just open
+
+511
+00:15:22,639 --> 00:15:24,480
+two free tabs and run my prompts in
+
+512
+00:15:24,480 --> 00:15:26,320
+multiple tools. And recently, I've just
+
+513
+00:15:26,320 --> 00:15:28,079
+been finding that the Gemini results
+
+514
+00:15:28,079 --> 00:15:29,600
+resonate the most with me. Anyway, if
+
+515
+00:15:29,600 --> 00:15:31,279
+you're a developer, the OpenAI deep
+
+516
+00:15:31,279 --> 00:15:32,639
+research, which started this entire
+
+517
+00:15:32,639 --> 00:15:34,800
+trend of probably the most useful AI
+
+518
+00:15:34,800 --> 00:15:36,399
+agent on planet Earth, if you ask
+
+519
+00:15:36,399 --> 00:15:38,000
+anybody who's not developer, that being
+
+520
+00:15:38,000 --> 00:15:39,920
+deep research, and it is now available
+
+521
+00:15:39,920 --> 00:15:41,680
+through the API. So, you could create
+
+522
+00:15:41,680 --> 00:15:43,199
+hundreds of deep researches in a
+
+523
+00:15:43,199 --> 00:15:44,800
+heartbeat, whereas before bit of a
+
+524
+00:15:44,800 --> 00:15:46,320
+process if you use the web interface.
+
+525
+00:15:46,320 --> 00:15:48,079
+Next up, we have cursor releasing a new
+
+526
+00:15:48,079 --> 00:15:50,240
+product. They call this the cursor agent
+
+527
+00:15:50,240 --> 00:15:51,839
+and this is really them kind of taking a
+
+528
+00:15:51,839 --> 00:15:53,360
+step back and creating a bit more of a
+
+529
+00:15:53,360 --> 00:15:55,199
+userfriendly product for people who
+
+530
+00:15:55,199 --> 00:15:57,120
+don't know code and want an alternative
+
+531
+00:15:57,120 --> 00:15:58,880
+to something like claude code or the
+
+532
+00:15:58,880 --> 00:16:00,800
+Gemini CLI that came out last week. It's
+
+533
+00:16:00,800 --> 00:16:02,320
+a simple interface where you just prompt
+
+534
+00:16:02,320 --> 00:16:04,079
+and it does the thing more akin to
+
+535
+00:16:04,079 --> 00:16:05,680
+something like codeex in chat GPT or
+
+536
+00:16:05,680 --> 00:16:07,360
+claude code in the terminal rather than
+
+537
+00:16:07,360 --> 00:16:09,600
+a full-blown IDE that understandably so
+
+538
+00:16:09,600 --> 00:16:11,199
+is overwhelming to a lot of newcomers.
+
+539
+00:16:11,199 --> 00:16:13,360
+Then we also have yet another AI video
+
+540
+00:16:13,360 --> 00:16:15,440
+agent that is being teased this time by
+
+541
+00:16:15,440 --> 00:16:17,360
+Hey Jen. And basically it's a chat that
+
+542
+00:16:17,360 --> 00:16:19,680
+has video tools that prompts itself and
+
+543
+00:16:19,680 --> 00:16:21,279
+helps you accomplish your goals. You can
+
+544
+00:16:21,279 --> 00:16:22,480
+check out the launch video if you want
+
+545
+00:16:22,480 --> 00:16:24,079
+to learn more. And this is in the weight
+
+546
+00:16:24,079 --> 00:16:25,680
+list phase. So you can sign up for that
+
+547
+00:16:25,680 --> 00:16:27,279
+right now if you want. But it basically
+
+548
+00:16:27,279 --> 00:16:29,519
+autoedits multiple elements together
+
+549
+00:16:29,519 --> 00:16:31,440
+with multi-step process. Would be
+
+550
+00:16:31,440 --> 00:16:33,040
+curious to try this out once it's out.
+
+551
+00:16:33,040 --> 00:16:34,399
+For now, you can just join the wait list
+
+552
+00:16:34,399 --> 00:16:35,759
+right here. And then lastly, this is
+
+553
+00:16:35,759 --> 00:16:38,160
+just a super quick one from Nick on
+
+554
+00:16:38,160 --> 00:16:39,920
+Twitter, which is an absolutely amazing
+
+555
+00:16:39,920 --> 00:16:41,360
+follow if you're into Mjourney
+
+556
+00:16:41,360 --> 00:16:42,880
+prompting. He created a simple little
+
+557
+00:16:42,880 --> 00:16:44,959
+guide with all the parameters that you
+
+558
+00:16:44,959 --> 00:16:46,639
+want to consider when using Mjourney.
+
+559
+00:16:46,639 --> 00:16:47,920
+So, if you're a Mjourney user and you
+
+560
+00:16:47,920 --> 00:16:49,040
+feel like you want to get more out of
+
+561
+00:16:49,040 --> 00:16:50,959
+the tool, well, this little post here on
+
+562
+00:16:50,959 --> 00:16:52,720
+X is exactly what you need. And that's
+
+563
+00:16:52,720 --> 00:16:53,920
+pretty much everything we have for this
+
+564
+00:16:53,920 --> 00:16:55,199
+week. I hope something here was
+
+565
+00:16:55,199 --> 00:16:56,560
+interesting to you. And with that being
+
+566
+00:16:56,560 --> 00:16:58,399
+said, my name is Igor and I hope you
+
+567
+00:16:58,399 --> 00:17:00,959
+have a wonderful

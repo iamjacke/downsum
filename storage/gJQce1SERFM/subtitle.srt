@@ -1,0 +1,2483 @@
+1
+00:00:00,160 --> 00:00:03,120
+Yeah, I spent $2,000 a month on AI
+
+2
+00:00:03,120 --> 00:00:04,960
+tools. But luckily, you don't have to
+
+3
+00:00:04,960 --> 00:00:06,560
+because after hundreds of hours of
+
+4
+00:00:06,560 --> 00:00:08,160
+testing, I can confidently tell you
+
+5
+00:00:08,160 --> 00:00:10,080
+which AI tools are the best for coding,
+
+6
+00:00:10,080 --> 00:00:12,000
+automation, context engineering, and so
+
+7
+00:00:12,000 --> 00:00:14,400
+much more. And no, it's not CHPD.
+
+8
+00:00:14,400 --> 00:00:16,240
+Starting with Olama. This is perhaps the
+
+9
+00:00:16,240 --> 00:00:18,240
+easiest way to run local AI models,
+
+10
+00:00:18,240 --> 00:00:20,480
+whether it's Deepseek, Gemma, Quen. You
+
+11
+00:00:20,480 --> 00:00:21,920
+literally just open your terminal,
+
+12
+00:00:21,920 --> 00:00:25,760
+Olama, run Gemma 327B. Boom. And
+
+13
+00:00:25,760 --> 00:00:27,199
+actually I've used this on a plane. But
+
+14
+00:00:27,199 --> 00:00:29,119
+the power of using local LMS is that
+
+15
+00:00:29,119 --> 00:00:30,800
+number one completely private. Number
+
+16
+00:00:30,800 --> 00:00:32,160
+two it's open source. So you can
+
+17
+00:00:32,160 --> 00:00:33,760
+fine-tune these models and number three
+
+18
+00:00:33,760 --> 00:00:35,520
+you can use them offline. Now if you
+
+19
+00:00:35,520 --> 00:00:36,960
+don't like the terminal there's tools
+
+20
+00:00:36,960 --> 00:00:38,399
+like anything LLM where you can chat
+
+21
+00:00:38,399 --> 00:00:40,559
+with these models in a nice UI just like
+
+22
+00:00:40,559 --> 00:00:42,640
+you would inside of CHBT. So local
+
+23
+00:00:42,640 --> 00:00:44,239
+models are absolutely a thing and you
+
+24
+00:00:44,239 --> 00:00:45,920
+should absolutely be using them. And
+
+25
+00:00:45,920 --> 00:00:47,440
+this is even possible on your phone.
+
+26
+00:00:47,440 --> 00:00:49,120
+There are apps like Apollo where you can
+
+27
+00:00:49,120 --> 00:00:51,360
+select an AI model such as Deepc1
+
+28
+00:00:51,360 --> 00:00:54,320
+Distilled, Lama 3.2, 2, Quen 2.5, among
+
+29
+00:00:54,320 --> 00:00:56,559
+many other AI models. The fact that you
+
+30
+00:00:56,559 --> 00:00:59,039
+can run open-source AI models on your
+
+31
+00:00:59,039 --> 00:01:01,039
+phone is pretty damn amazing. However,
+
+32
+00:01:01,039 --> 00:01:02,800
+we're just getting started. Later in the
+
+33
+00:01:02,800 --> 00:01:04,479
+video, I'll show you which AI tools are
+
+34
+00:01:04,479 --> 00:01:06,320
+the best for coding and context
+
+35
+00:01:06,320 --> 00:01:07,920
+engineering. And in terms of costs,
+
+36
+00:01:07,920 --> 00:01:09,600
+these are some of the cheapest tools on
+
+37
+00:01:09,600 --> 00:01:11,520
+the list because Olama is free, same
+
+38
+00:01:11,520 --> 00:01:14,560
+with anything LLM, and Apollo is onetime
+
+39
+00:01:14,560 --> 00:01:17,040
+$6 payment. The next category is voice
+
+40
+00:01:17,040 --> 00:01:19,600
+AI tools. So on my computer I use Super
+
+41
+00:01:19,600 --> 00:01:21,119
+Whisper which easily allows you to
+
+42
+00:01:21,119 --> 00:01:22,720
+switch between different modes. But my
+
+43
+00:01:22,720 --> 00:01:24,960
+favorite feature is the vocabulary where
+
+44
+00:01:24,960 --> 00:01:26,880
+you can add custom words that you say
+
+45
+00:01:26,880 --> 00:01:28,880
+often such as vectal. And of course
+
+46
+00:01:28,880 --> 00:01:30,720
+Super Whisper lets you set any keyboard
+
+47
+00:01:30,720 --> 00:01:32,880
+shortcut. So I use option tab. Now in
+
+48
+00:01:32,880 --> 00:01:35,040
+terms of cost, Super Whisper is costing
+
+49
+00:01:35,040 --> 00:01:37,920
+me $85 a month which is nothing compared
+
+50
+00:01:37,920 --> 00:01:39,600
+to tools later in the list. Another
+
+51
+00:01:39,600 --> 00:01:40,880
+great voice tool that all of you should
+
+52
+00:01:40,880 --> 00:01:42,880
+use is Chat GBD voice. And by the way on
+
+53
+00:01:42,880 --> 00:01:44,320
+the mobile app you can also click this
+
+54
+00:01:44,320 --> 00:01:46,479
+button right here share video. And this
+
+55
+00:01:46,479 --> 00:01:47,759
+is great when like you're in a foreign
+
+56
+00:01:47,759 --> 00:01:49,600
+country right now in Morocco. A lot of
+
+57
+00:01:49,600 --> 00:01:52,159
+it is in either Arabic or French which
+
+58
+00:01:52,159 --> 00:01:54,399
+you know with Fron and No, I need to
+
+59
+00:01:54,399 --> 00:01:56,479
+translate it. So this video tool with
+
+60
+00:01:56,479 --> 00:01:59,119
+CHD voice is really OP. However, I am
+
+61
+00:01:59,119 --> 00:02:01,280
+paying for the CH GBT pro subscription
+
+62
+00:02:01,280 --> 00:02:03,520
+which is $200 a month and the reason for
+
+63
+00:02:03,520 --> 00:02:05,040
+that is going to be obvious later in the
+
+64
+00:02:05,040 --> 00:02:06,799
+video. The next category is context
+
+65
+00:02:06,799 --> 00:02:09,119
+engineering and for this I use repo
+
+66
+00:02:09,119 --> 00:02:11,039
+prompt which looks like this. So what it
+
+67
+00:02:11,039 --> 00:02:13,040
+allows you to do is open a folder and it
+
+68
+00:02:13,040 --> 00:02:15,360
+allows you to easily craft your context.
+
+69
+00:02:15,360 --> 00:02:17,360
+Right? So, for example, in the back end,
+
+70
+00:02:17,360 --> 00:02:19,680
+I want to load up all of my AI agents.
+
+71
+00:02:19,680 --> 00:02:21,200
+So, I just select the entire folder.
+
+72
+00:02:21,200 --> 00:02:23,680
+Boom. It loads up all of the files and I
+
+73
+00:02:23,680 --> 00:02:26,480
+can add help me understand how we
+
+74
+00:02:26,480 --> 00:02:29,520
+structure our AI agents. Then the next
+
+75
+00:02:29,520 --> 00:02:31,520
+step is I can copy the prompt right
+
+76
+00:02:31,520 --> 00:02:33,200
+here. And this is especially useful with
+
+77
+00:02:33,200 --> 00:02:35,599
+tools like 03 Pro and then I can paste
+
+78
+00:02:35,599 --> 00:02:37,760
+in the entire prompt. Boom. Look how
+
+79
+00:02:37,760 --> 00:02:39,280
+long this is, right? And it's structured
+
+80
+00:02:39,280 --> 00:02:40,959
+with XML tags wrap. But what's even
+
+81
+00:02:40,959 --> 00:02:42,640
+better is that if you don't know which
+
+82
+00:02:42,640 --> 00:02:44,480
+files to select in the context builder,
+
+83
+00:02:44,480 --> 00:02:46,560
+you can select a model such as cloth for
+
+84
+00:02:46,560 --> 00:02:48,720
+thinking and you can have it AI generate
+
+85
+00:02:48,720 --> 00:02:50,560
+which files should go into the context
+
+86
+00:02:50,560 --> 00:02:52,000
+based on a prompt. Right? And there it
+
+87
+00:02:52,000 --> 00:02:53,840
+is. It took like 20 seconds and now it
+
+88
+00:02:53,840 --> 00:02:56,480
+selected these 12 files and yeah, repo
+
+89
+00:02:56,480 --> 00:02:58,239
+prompt just makes context engineering
+
+90
+00:02:58,239 --> 00:03:00,080
+stupidly easy. In terms of pricing,
+
+91
+00:03:00,080 --> 00:03:02,640
+repop is costing me $15 a month. Now,
+
+92
+00:03:02,640 --> 00:03:04,959
+Repo prompt is cool, but there is one AI
+
+93
+00:03:04,959 --> 00:03:07,120
+tool which I forced everyone on my team
+
+94
+00:03:07,120 --> 00:03:09,040
+to use, but more on that later. The next
+
+95
+00:03:09,040 --> 00:03:11,040
+category is productivity and here of
+
+96
+00:03:11,040 --> 00:03:12,879
+course I use vectal and not only because
+
+97
+00:03:12,879 --> 00:03:14,720
+I built it but because there's simply
+
+98
+00:03:14,720 --> 00:03:16,720
+nothing better. Let me show you. So on
+
+99
+00:03:16,720 --> 00:03:18,319
+the left you have project. So let's say
+
+100
+00:03:18,319 --> 00:03:20,080
+I go into my front-end project. I open
+
+101
+00:03:20,080 --> 00:03:22,000
+it up and you can see I have a custom
+
+102
+00:03:22,000 --> 00:03:24,000
+system prompt optimized for front- end
+
+103
+00:03:24,000 --> 00:03:25,440
+web development. Which means that
+
+104
+00:03:25,440 --> 00:03:27,440
+anytime I have this project open and I'm
+
+105
+00:03:27,440 --> 00:03:29,440
+chatting with vectal agent, it knows
+
+106
+00:03:29,440 --> 00:03:30,879
+that right now I'm working on a front
+
+107
+00:03:30,879 --> 00:03:33,120
+end and it optimizes for that. Another
+
+108
+00:03:33,120 --> 00:03:34,640
+great thing about Vectal is these
+
+109
+00:03:34,640 --> 00:03:36,640
+one-click AI features. For example, for
+
+110
+00:03:36,640 --> 00:03:38,799
+ideas we have idea cleanup. This feature
+
+111
+00:03:38,799 --> 00:03:40,799
+saves me time every single day and all
+
+112
+00:03:40,799 --> 00:03:42,560
+of that time saved just compounds.
+
+113
+00:03:42,560 --> 00:03:44,159
+People who use Vectal clearly love it
+
+114
+00:03:44,159 --> 00:03:45,680
+and let me just show you a few reviews
+
+115
+00:03:45,680 --> 00:03:47,760
+on screen as I'm saying it. Our users
+
+116
+00:03:47,760 --> 00:03:49,200
+love the product. So if you still aren't
+
+117
+00:03:49,200 --> 00:03:51,280
+using Vectal, just go to vectoral.ai.
+
+118
+00:03:51,280 --> 00:03:52,720
+You can get started completely for free.
+
+119
+00:03:52,720 --> 00:03:54,959
+The next category is automation. So
+
+120
+00:03:54,959 --> 00:03:57,120
+first off, obviously I use NA10 and as
+
+121
+00:03:57,120 --> 00:03:59,200
+you can see we have a lot of different
+
+122
+00:03:59,200 --> 00:04:01,280
+workflows inside of NA10. Let me just
+
+123
+00:04:01,280 --> 00:04:02,560
+show you the latest one, right? So this
+
+124
+00:04:02,560 --> 00:04:04,640
+one tracks my work ethic. So this runs
+
+125
+00:04:04,640 --> 00:04:06,640
+once a day, checks my Google calendar,
+
+126
+00:04:06,640 --> 00:04:07,920
+goes through all the events. By the way,
+
+127
+00:04:07,920 --> 00:04:09,920
+I track my time every 15 minutes. It's
+
+128
+00:04:09,920 --> 00:04:11,120
+actually super easy once you get into
+
+129
+00:04:11,120 --> 00:04:12,560
+the habit. Like the first two weeks are
+
+130
+00:04:12,560 --> 00:04:14,400
+hard. Then it's just second nature. Then
+
+131
+00:04:14,400 --> 00:04:16,239
+it parses that data, filters it down,
+
+132
+00:04:16,239 --> 00:04:18,639
+goes into AI agent. Super simple and an
+
+133
+00:04:18,639 --> 00:04:20,079
+automation. But something like this is
+
+134
+00:04:20,079 --> 00:04:22,320
+saving me time every single day. Now you
+
+135
+00:04:22,320 --> 00:04:24,240
+might be thinking, "But David, how do I
+
+136
+00:04:24,240 --> 00:04:26,400
+choose what to automate?" So first off,
+
+137
+00:04:26,400 --> 00:04:29,199
+look at the lowleverage/repetitive
+
+138
+00:04:29,199 --> 00:04:30,960
+tasks you're doing like checking your
+
+139
+00:04:30,960 --> 00:04:33,440
+email or collecting invoices. And if you
+
+140
+00:04:33,440 --> 00:04:34,880
+have a team, you should absolutely ask
+
+141
+00:04:34,880 --> 00:04:37,600
+them what are the most repetitive tasks
+
+142
+00:04:37,600 --> 00:04:39,520
+in your vectoral task list. Right now,
+
+143
+00:04:39,520 --> 00:04:41,360
+in terms of costs, I actually don't use
+
+144
+00:04:41,360 --> 00:04:43,520
+the NA10 cloud. I use Hostinger, which
+
+145
+00:04:43,520 --> 00:04:45,919
+is super cheap for like $5 a month. So,
+
+146
+00:04:45,919 --> 00:04:47,280
+yeah, NA10 is actually one of the
+
+147
+00:04:47,280 --> 00:04:49,280
+cheapest tools in my AI stack. Another
+
+148
+00:04:49,280 --> 00:04:51,120
+AI automation tool that I use is
+
+149
+00:04:51,120 --> 00:04:52,800
+actually Lindy. So, this is basically
+
+150
+00:04:52,800 --> 00:04:54,800
+NA10, but a lot simpler. The reason for
+
+151
+00:04:54,800 --> 00:04:56,960
+that is that Lindy comes with hundreds
+
+152
+00:04:56,960 --> 00:04:58,800
+of pre-built templates that you can
+
+153
+00:04:58,800 --> 00:05:00,960
+literally copy paste into your life and
+
+154
+00:05:00,960 --> 00:05:02,720
+business. In terms of pricing, Lindy
+
+155
+00:05:02,720 --> 00:05:05,040
+goes for $50 a month, which if you think
+
+156
+00:05:05,040 --> 00:05:07,039
+that's expensive, you have no idea
+
+157
+00:05:07,039 --> 00:05:09,039
+what's coming. The next category of AI
+
+158
+00:05:09,039 --> 00:05:11,440
+tools is web search. So obviously the
+
+159
+00:05:11,440 --> 00:05:14,160
+code is perplexity. This is uh perhaps
+
+160
+00:05:14,160 --> 00:05:16,160
+the fastest and most photo way to browse
+
+161
+00:05:16,160 --> 00:05:18,320
+the web. So you can say what is the
+
+162
+00:05:18,320 --> 00:05:21,919
+Nvidia stock ad now? And it will check
+
+163
+00:05:21,919 --> 00:05:24,000
+10 to 20. Oh, how that was so fast.
+
+164
+00:05:24,000 --> 00:05:25,840
+Amazing. So it will check 10 to 20
+
+165
+00:05:25,840 --> 00:05:27,440
+sources within a matter of a few
+
+166
+00:05:27,440 --> 00:05:28,639
+seconds. And it will give you an
+
+167
+00:05:28,639 --> 00:05:30,560
+accurate answer. This is much better
+
+168
+00:05:30,560 --> 00:05:32,720
+than Chad GBT, the default search, which
+
+169
+00:05:32,720 --> 00:05:34,479
+only checks like three to five sources
+
+170
+00:05:34,479 --> 00:05:36,880
+and infinitely better than using Google.
+
+171
+00:05:36,880 --> 00:05:39,039
+Another great perplexity feature is the
+
+172
+00:05:39,039 --> 00:05:40,560
+deep research right here. This will
+
+173
+00:05:40,560 --> 00:05:43,120
+check between 50 and 100 different
+
+174
+00:05:43,120 --> 00:05:45,680
+sources. Now, it usually takes like 30
+
+175
+00:05:45,680 --> 00:05:47,759
+60 seconds to run, but it's a much
+
+176
+00:05:47,759 --> 00:05:50,240
+deeper version of a research, and it's
+
+177
+00:05:50,240 --> 00:05:52,479
+much faster than the Chad GBD research,
+
+178
+00:05:52,479 --> 00:05:54,639
+which takes like 10 to 15 minutes. This
+
+179
+00:05:54,639 --> 00:05:56,479
+one takes like 1 minute usually. Now,
+
+180
+00:05:56,479 --> 00:05:58,320
+this is interesting. In terms of cost,
+
+181
+00:05:58,320 --> 00:05:59,919
+I'm actually playing for the pro plan,
+
+182
+00:05:59,919 --> 00:06:01,919
+which is just $20 a month. There's also
+
+183
+00:06:01,919 --> 00:06:03,840
+the max plan, but honestly, I never hit
+
+184
+00:06:03,840 --> 00:06:05,440
+the limits. So, just stick with the pro
+
+185
+00:06:05,440 --> 00:06:07,280
+plan. Now, the next category is actually
+
+186
+00:06:07,280 --> 00:06:08,880
+personal questions, right? This could be
+
+187
+00:06:08,880 --> 00:06:11,280
+life advice, health, fitness. Now, for
+
+188
+00:06:11,280 --> 00:06:14,160
+this, I use GPD4.5 because it has really
+
+189
+00:06:14,160 --> 00:06:16,080
+deep world knowledge. So, while this
+
+190
+00:06:16,080 --> 00:06:18,960
+model is not as powerful as 03 Pro or
+
+191
+00:06:18,960 --> 00:06:21,280
+close for Opus, it is by far the most
+
+192
+00:06:21,280 --> 00:06:23,199
+human model. So, what I do is I just
+
+193
+00:06:23,199 --> 00:06:26,160
+switch veil to chat and I select GBD4.5.
+
+194
+00:06:26,160 --> 00:06:28,240
+use it as a somebody to bounce ideas
+
+195
+00:06:28,240 --> 00:06:29,919
+back and forth. And there are no real
+
+196
+00:06:29,919 --> 00:06:31,840
+benchmarks that show it. It's purely the
+
+197
+00:06:31,840 --> 00:06:34,080
+vibes. Now, a big reason for this is
+
+198
+00:06:34,080 --> 00:06:37,120
+that GPD 4.5 is estimated to have around
+
+199
+00:06:37,120 --> 00:06:39,520
+12 trillion parameters, which makes it
+
+200
+00:06:39,520 --> 00:06:41,600
+significantly larger than all the other
+
+201
+00:06:41,600 --> 00:06:44,160
+AI models out there. And as Samman, the
+
+202
+00:06:44,160 --> 00:06:47,199
+CEO of OpenAI, said, GBD4.5 is really
+
+203
+00:06:47,199 --> 00:06:49,600
+appreciated by the high taste testers.
+
+204
+00:06:49,600 --> 00:06:51,759
+Now, in terms of costs, this is where it
+
+205
+00:06:51,759 --> 00:06:53,520
+starts to get crazy. 1 million input
+
+206
+00:06:53,520 --> 00:06:57,199
+tokens costs $75 and 1 million output
+
+207
+00:06:57,199 --> 00:07:00,240
+tokens costs a whopping $150. Just to
+
+208
+00:07:00,240 --> 00:07:02,479
+put this into perspective, Gemini 2.5
+
+209
+00:07:02,479 --> 00:07:04,800
+Pro, which is another excellent model,
+
+210
+00:07:04,800 --> 00:07:08,400
+costs roughly $125 for a million input
+
+211
+00:07:08,400 --> 00:07:11,120
+tokens and $10 for a million output
+
+212
+00:07:11,120 --> 00:07:13,599
+tokens. Yeah, you can see the
+
+213
+00:07:13,599 --> 00:07:15,520
+difference. Another AI tool which I use
+
+214
+00:07:15,520 --> 00:07:18,800
+in the personal category is Claw.AI, AI,
+
+215
+00:07:18,800 --> 00:07:20,560
+especially with the new cloud for models
+
+216
+00:07:20,560 --> 00:07:23,440
+such as Opus 4 or Sonet 4. These are
+
+217
+00:07:23,440 --> 00:07:25,360
+really great because if you're like need
+
+218
+00:07:25,360 --> 00:07:27,199
+to write a quick email or something,
+
+219
+00:07:27,199 --> 00:07:29,039
+most people do not recognize it's been
+
+220
+00:07:29,039 --> 00:07:31,120
+written by AI. Why? Because at this
+
+221
+00:07:31,120 --> 00:07:32,560
+point, you know, it's been like what two
+
+222
+00:07:32,560 --> 00:07:34,960
+and a half years since CH GB released. A
+
+223
+00:07:34,960 --> 00:07:36,960
+lot of people can recognize the GBT
+
+224
+00:07:36,960 --> 00:07:39,919
+writing style of text. However, a lot of
+
+225
+00:07:39,919 --> 00:07:42,240
+people still cannot recognize the type
+
+226
+00:07:42,240 --> 00:07:45,360
+of text, the type of wording that cloth
+
+227
+00:07:45,360 --> 00:07:47,360
+models use. So this makes it really good
+
+228
+00:07:47,360 --> 00:07:49,120
+for you know copywriting, writing
+
+229
+00:07:49,120 --> 00:07:50,960
+emails, responding stuff like that.
+
+230
+00:07:50,960 --> 00:07:53,360
+However, and this is a big however,
+
+231
+00:07:53,360 --> 00:07:55,840
+cloth is one of the most biased models
+
+232
+00:07:55,840 --> 00:07:58,479
+out there. So it's very very bad when it
+
+233
+00:07:58,479 --> 00:07:59,840
+comes to controversial topics or
+
+234
+00:07:59,840 --> 00:08:01,840
+anything even remotely politically
+
+235
+00:08:01,840 --> 00:08:04,160
+incorrect. For that either use Grock
+
+236
+00:08:04,160 --> 00:08:07,599
+free or GBD4.5 because claude cloth is
+
+237
+00:08:07,599 --> 00:08:09,520
+just like insanely woke. In terms of
+
+238
+00:08:09,520 --> 00:08:12,319
+pricing, cloud.ai AI can either go for
+
+239
+00:08:12,319 --> 00:08:14,240
+$20 a month to get access to the clothes
+
+240
+00:08:14,240 --> 00:08:16,800
+for models or of course you know me, I'm
+
+241
+00:08:16,800 --> 00:08:19,280
+paying for the max plan, but actually
+
+242
+00:08:19,280 --> 00:08:22,400
+this is not the max max plan. The full
+
+243
+00:08:22,400 --> 00:08:25,280
+max plan cost $200 a month. And the
+
+244
+00:08:25,280 --> 00:08:27,440
+difference is that the $100 a month plan
+
+245
+00:08:27,440 --> 00:08:30,879
+gives you 5x the limits, but the $200 a
+
+246
+00:08:30,879 --> 00:08:33,039
+month plan gives you 20x the limits,
+
+247
+00:08:33,039 --> 00:08:34,479
+which is going to be very, very
+
+248
+00:08:34,479 --> 00:08:36,320
+important when we get to cloth code.
+
+249
+00:08:36,320 --> 00:08:37,839
+Now, this is what a lot of you have been
+
+250
+00:08:37,839 --> 00:08:40,479
+waiting for, the coding category. So of
+
+251
+00:08:40,479 --> 00:08:42,880
+course first I use cursor for many
+
+252
+00:08:42,880 --> 00:08:44,399
+different reasons right the cursor agent
+
+253
+00:08:44,399 --> 00:08:46,160
+is great you can chat with it now with
+
+254
+00:08:46,160 --> 00:08:47,519
+the latest update you can also cue
+
+255
+00:08:47,519 --> 00:08:49,040
+messages it has index your entire
+
+256
+00:08:49,040 --> 00:08:51,360
+codebase it's a great IDE right you need
+
+257
+00:08:51,360 --> 00:08:52,959
+a development environment if you're
+
+258
+00:08:52,959 --> 00:08:54,480
+serious if you're building an AI startup
+
+259
+00:08:54,480 --> 00:08:56,800
+like myself you need an IDE to use and
+
+260
+00:08:56,800 --> 00:08:58,560
+cursor is built on top of VS Code which
+
+261
+00:08:58,560 --> 00:09:00,240
+means it has all of the great features
+
+262
+00:09:00,240 --> 00:09:02,800
+that VS Code has plus all of the cutting
+
+263
+00:09:02,800 --> 00:09:05,279
+edge AI features such as the background
+
+264
+00:09:05,279 --> 00:09:06,880
+agents right this is a new feature
+
+265
+00:09:06,880 --> 00:09:08,399
+relatively new like they've been testing
+
+266
+00:09:08,399 --> 00:09:09,920
+internally for months but like it has
+
+267
+00:09:09,920 --> 00:09:11,839
+been out for around a month and
+
+268
+00:09:11,839 --> 00:09:13,839
+basically this is like their version of
+
+269
+00:09:13,839 --> 00:09:16,160
+Codex which we'll get to in a bit. This
+
+270
+00:09:16,160 --> 00:09:17,680
+is great right because you can use any
+
+271
+00:09:17,680 --> 00:09:19,360
+model right here. So obviously the issue
+
+272
+00:09:19,360 --> 00:09:20,880
+with like codex you can only use OPI
+
+273
+00:09:20,880 --> 00:09:22,640
+models. Issue with cloud code you can
+
+274
+00:09:22,640 --> 00:09:24,399
+only use anropic models. Issue with
+
+275
+00:09:24,399 --> 00:09:26,399
+Gemini you can only use Google models
+
+276
+00:09:26,399 --> 00:09:28,959
+but with cursor background agents you
+
+277
+00:09:28,959 --> 00:09:31,839
+can use 03 pro clo for opus 03 Gemini
+
+278
+00:09:31,839 --> 00:09:33,600
+whatever model you want. It's up to you
+
+279
+00:09:33,600 --> 00:09:35,760
+right and it's a fully asynchronous so
+
+280
+00:09:35,760 --> 00:09:36,880
+you can actually pull this up on your
+
+281
+00:09:36,880 --> 00:09:40,000
+phone and launch these asynchronous
+
+282
+00:09:40,000 --> 00:09:42,160
+cloud-based AI agents from the comfort
+
+283
+00:09:42,160 --> 00:09:43,600
+of your phone. This is kind of crazy.
+
+284
+00:09:43,600 --> 00:09:46,640
+You can work on your repository from a
+
+285
+00:09:46,640 --> 00:09:48,720
+smartphone. Like guys, 2025 is only
+
+286
+00:09:48,720 --> 00:09:50,480
+halfway through and I already feel like
+
+287
+00:09:50,480 --> 00:09:51,920
+we're living in the future. Another
+
+288
+00:09:51,920 --> 00:09:54,240
+amazing thing about cursor is the bug
+
+289
+00:09:54,240 --> 00:09:55,600
+bot. So, a lot of you actually are not
+
+290
+00:09:55,600 --> 00:09:57,440
+aware of this, but if you do pull
+
+291
+00:09:57,440 --> 00:09:59,200
+requests, the bug bot will automatically
+
+292
+00:09:59,200 --> 00:10:00,959
+run or if you type in bug bot run, it
+
+293
+00:10:00,959 --> 00:10:03,279
+will be triggered and it will spot bugs
+
+294
+00:10:03,279 --> 00:10:05,839
+in your code. Right now, it is hit or
+
+295
+00:10:05,839 --> 00:10:07,920
+miss. Roughly 50% of the time, it will
+
+296
+00:10:07,920 --> 00:10:09,680
+suggest something that's not even worth
+
+297
+00:10:09,680 --> 00:10:11,360
+fixing or something that isn't even a
+
+298
+00:10:11,360 --> 00:10:14,160
+bug. But in the other 50% of the times,
+
+299
+00:10:14,160 --> 00:10:16,240
+it will actually spot bugs that are
+
+300
+00:10:16,240 --> 00:10:18,079
+useful. So in this case, I thumbs it
+
+301
+00:10:18,079 --> 00:10:19,760
+down. But I'm telling you, like half of
+
+302
+00:10:19,760 --> 00:10:22,079
+the time, it actually spots an real bug
+
+303
+00:10:22,079 --> 00:10:24,240
+that we should fix. And in that case, it
+
+304
+00:10:24,240 --> 00:10:25,600
+really makes you feel like, wow, if it
+
+305
+00:10:25,600 --> 00:10:27,279
+wasn't for a simple feature, which by
+
+306
+00:10:27,279 --> 00:10:28,800
+the way runs automatically on all of
+
+307
+00:10:28,800 --> 00:10:30,240
+your pull requests, I would have had a
+
+308
+00:10:30,240 --> 00:10:31,839
+bug in our codebase that either I would
+
+309
+00:10:31,839 --> 00:10:33,120
+have to find or some users would have to
+
+310
+00:10:33,120 --> 00:10:34,880
+find. Yeah, the bug bot is really
+
+311
+00:10:34,880 --> 00:10:36,959
+amazing. Now, in terms of pricing,
+
+312
+00:10:36,959 --> 00:10:38,720
+cursor, luckily, I have unlimited
+
+313
+00:10:38,720 --> 00:10:40,880
+cursor. Shout out to the cursor team.
+
+314
+00:10:40,880 --> 00:10:42,880
+Thanks for hooking me up. But with the
+
+315
+00:10:42,880 --> 00:10:45,279
+way I use cursor, I I definitely have to
+
+316
+00:10:45,279 --> 00:10:47,760
+put it uh $200 a month because uh yeah,
+
+317
+00:10:47,760 --> 00:10:50,079
+I use cursor all day, every day, and
+
+318
+00:10:50,079 --> 00:10:51,839
+there is no way the $20 a month plan
+
+319
+00:10:51,839 --> 00:10:53,680
+would suit me. Actually, before on the
+
+320
+00:10:53,680 --> 00:10:56,480
+old pricing, I was on the maxed out $100
+
+321
+00:10:56,480 --> 00:10:58,480
+a month plan, and I was about to max
+
+322
+00:10:58,480 --> 00:11:00,560
+that out as well. So, yeah, cursor, if I
+
+323
+00:11:00,560 --> 00:11:02,000
+didn't have unlimited, I would
+
+324
+00:11:02,000 --> 00:11:03,920
+definitely be paying $200 a month for
+
+325
+00:11:03,920 --> 00:11:05,440
+the ultra plan, and I would be paying
+
+326
+00:11:05,440 --> 00:11:07,680
+that very, very happily. Another amazing
+
+327
+00:11:07,680 --> 00:11:10,000
+AI tool in the coding category is, of
+
+328
+00:11:10,000 --> 00:11:13,600
+course, Codex. This is the most advanced
+
+329
+00:11:13,600 --> 00:11:15,440
+autonomous cloud-based AI agent,
+
+330
+00:11:15,440 --> 00:11:17,600
+obviously made by OpenAI. And the
+
+331
+00:11:17,600 --> 00:11:19,040
+amazing thing that you can run four
+
+332
+00:11:19,040 --> 00:11:20,399
+different versions, right? None of the
+
+333
+00:11:20,399 --> 00:11:21,920
+other AI agents have this. You can
+
+334
+00:11:21,920 --> 00:11:23,760
+literally send a prompt and have CEX
+
+335
+00:11:23,760 --> 00:11:26,320
+generate four different versions of the
+
+336
+00:11:26,320 --> 00:11:28,480
+implementation, which is definitely
+
+337
+00:11:28,480 --> 00:11:30,640
+losing OpenAI millions of dollars like
+
+338
+00:11:30,640 --> 00:11:32,720
+per month easily. But I think they're
+
+339
+00:11:32,720 --> 00:11:34,399
+just doing it to adopt the usage. And
+
+340
+00:11:34,399 --> 00:11:36,160
+actually on screen, I will show
+
+341
+00:11:36,160 --> 00:11:38,399
+statistics from a previous video. Codex
+
+342
+00:11:38,399 --> 00:11:40,480
+right now has the highest pull request
+
+343
+00:11:40,480 --> 00:11:42,720
+acceptance rate which means basically
+
+344
+00:11:42,720 --> 00:11:45,519
+it's the best most reliable coding agent
+
+345
+00:11:45,519 --> 00:11:47,440
+out there. Now the way to use Codex is
+
+346
+00:11:47,440 --> 00:11:49,680
+to just spam it with everything. Any
+
+347
+00:11:49,680 --> 00:11:51,600
+small idea that you have that you want
+
+348
+00:11:51,600 --> 00:11:53,200
+to implement something that you want to
+
+349
+00:11:53,200 --> 00:11:55,200
+tweak about your code small UI change
+
+350
+00:11:55,200 --> 00:11:57,839
+you want to do bug fix anything just
+
+351
+00:11:57,839 --> 00:12:00,000
+send it to Codex and let it do it.
+
+352
+00:12:00,000 --> 00:12:01,680
+Sometimes it will fail, but a lot of the
+
+353
+00:12:01,680 --> 00:12:03,920
+times it will do like 80 to 90%. And
+
+354
+00:12:03,920 --> 00:12:05,600
+then all you have to do is merge the
+
+355
+00:12:05,600 --> 00:12:07,680
+pull request, jump into cursor, and
+
+356
+00:12:07,680 --> 00:12:09,839
+finish the last 10% yourself. Codex has
+
+357
+00:12:09,839 --> 00:12:11,680
+really changed the game. It is the first
+
+358
+00:12:11,680 --> 00:12:13,680
+autonomous asynchronous AI agent out
+
+359
+00:12:13,680 --> 00:12:15,839
+there. And if you aren't using it,
+
+360
+00:12:15,839 --> 00:12:17,360
+you're falling behind. And actually,
+
+361
+00:12:17,360 --> 00:12:18,800
+this is the feature that I mentioned
+
+362
+00:12:18,800 --> 00:12:20,560
+earlier in the video where I said that I
+
+363
+00:12:20,560 --> 00:12:22,560
+forced everyone on my team to use it.
+
+364
+00:12:22,560 --> 00:12:24,320
+And I actually did that in a very simple
+
+365
+00:12:24,320 --> 00:12:26,959
+way. I just upgraded to CIGBD Teams on
+
+366
+00:12:26,959 --> 00:12:29,200
+top of already paying for CIGBD Pro. So,
+
+367
+00:12:29,200 --> 00:12:31,440
+I have a CHBD teams for nine people
+
+368
+00:12:31,440 --> 00:12:33,760
+right now, which is $270 a month plus
+
+369
+00:12:33,760 --> 00:12:36,720
+$200 a month for CHBD Pro, which is like
+
+370
+00:12:36,720 --> 00:12:39,600
+$470 just to OpenAI. And we're not even
+
+371
+00:12:39,600 --> 00:12:41,519
+talking about API cost, by the way. But
+
+372
+00:12:41,519 --> 00:12:44,160
+this gives everyone on my team access to
+
+373
+00:12:44,160 --> 00:12:46,959
+Codex. And the best part is right now I
+
+374
+00:12:46,959 --> 00:12:48,639
+don't think there are any limits or at
+
+375
+00:12:48,639 --> 00:12:50,639
+least the limits are so high that you're
+
+376
+00:12:50,639 --> 00:12:52,160
+not going to hit them, which is just
+
+377
+00:12:52,160 --> 00:12:54,240
+crazy. And I really don't think OpenAI
+
+378
+00:12:54,240 --> 00:12:55,920
+is going to keep it like this forever.
+
+379
+00:12:55,920 --> 00:12:57,600
+So if you don't have Codex, if you're
+
+380
+00:12:57,600 --> 00:12:59,360
+not using it for some reason, lock in
+
+381
+00:12:59,360 --> 00:13:00,639
+because right now the opportunity is
+
+382
+00:13:00,639 --> 00:13:02,480
+kind of crazy. You can literally send it
+
+383
+00:13:02,480 --> 00:13:05,040
+dozens of tasks per day and massively
+
+384
+00:13:05,040 --> 00:13:07,200
+massively boost your coding productivity
+
+385
+00:13:07,200 --> 00:13:08,880
+which by the way I've made an entire
+
+386
+00:13:08,880 --> 00:13:10,800
+training for in the new sari. So when
+
+387
+00:13:10,800 --> 00:13:12,160
+you go into the classroom, we have this
+
+388
+00:13:12,160 --> 00:13:14,959
+code with AI training which goes step by
+
+389
+00:13:14,959 --> 00:13:17,360
+step through how to use codex and cloud
+
+390
+00:13:17,360 --> 00:13:19,120
+code which will teach you step by step
+
+391
+00:13:19,120 --> 00:13:20,880
+how to use codex, how to set it up, the
+
+392
+00:13:20,880 --> 00:13:22,079
+GitHub fundamentals, you have to
+
+393
+00:13:22,079 --> 00:13:24,160
+understand my own codex workflow, the
+
+394
+00:13:24,160 --> 00:13:25,360
+different variations, you know, the
+
+395
+00:13:25,360 --> 00:13:26,959
+forex versions and how to do pull
+
+396
+00:13:26,959 --> 00:13:28,560
+request review, how to give Codex
+
+397
+00:13:28,560 --> 00:13:30,639
+internet access and so much more. So if
+
+398
+00:13:30,639 --> 00:13:32,320
+you really want to understand how me and
+
+399
+00:13:32,320 --> 00:13:34,720
+my team use Codex to massively boost our
+
+400
+00:13:34,720 --> 00:13:36,320
+productivity, which allows us to ship
+
+401
+00:13:36,320 --> 00:13:38,000
+new features literally every day, then
+
+402
+00:13:38,000 --> 00:13:39,519
+make sure to join the new society. is
+
+403
+00:13:39,519 --> 00:13:40,720
+going to be the first link below the
+
+404
+00:13:40,720 --> 00:13:42,959
+video. Another expense in the coding
+
+405
+00:13:42,959 --> 00:13:46,079
+category is API cost. So on open router
+
+406
+00:13:46,079 --> 00:13:48,320
+alone, I spent over $1,000 a month. I
+
+407
+00:13:48,320 --> 00:13:49,839
+also spent significant amounts on
+
+408
+00:13:49,839 --> 00:13:52,160
+enthropic API and OpenAI API. For
+
+409
+00:13:52,160 --> 00:13:54,959
+example, if you want to use the CLA
+
+410
+00:13:54,959 --> 00:13:57,839
+GitHub action to have Claude review your
+
+411
+00:13:57,839 --> 00:14:00,240
+pull requests, just like the cursor bug
+
+412
+00:14:00,240 --> 00:14:02,240
+bot, right? For example, here Claude uh
+
+413
+00:14:02,240 --> 00:14:04,560
+reviewed my task even more in detail
+
+414
+00:14:04,560 --> 00:14:06,399
+than debug bot which sometimes can be
+
+415
+00:14:06,399 --> 00:14:08,320
+annoying but you can customize the
+
+416
+00:14:08,320 --> 00:14:10,320
+system from by the way. And this again
+
+417
+00:14:10,320 --> 00:14:12,639
+is automatic. So claude you can have
+
+418
+00:14:12,639 --> 00:14:14,399
+cloth code run automatically on all of
+
+419
+00:14:14,399 --> 00:14:16,560
+your pull requests to spot bugs to rate
+
+420
+00:14:16,560 --> 00:14:18,560
+them. This is very thorough review. Look
+
+421
+00:14:18,560 --> 00:14:21,199
+at this. This is like wow. It's pretty
+
+422
+00:14:21,199 --> 00:14:23,360
+impressive, right? But this alone having
+
+423
+00:14:23,360 --> 00:14:25,440
+the cloth GitHub action is costing me
+
+424
+00:14:25,440 --> 00:14:28,399
+like$100 to $150 a month through the
+
+425
+00:14:28,399 --> 00:14:31,360
+anthropic API. So yeah, API costs are
+
+426
+00:14:31,360 --> 00:14:33,839
+perhaps the biggest expense on my AI
+
+427
+00:14:33,839 --> 00:14:36,800
+stack and I only expect it to grow. And
+
+428
+00:14:36,800 --> 00:14:39,040
+last but definitely not least is Cloud
+
+429
+00:14:39,040 --> 00:14:41,199
+Code. And this is the AI tool that, as I
+
+430
+00:14:41,199 --> 00:14:42,959
+said, if I was completely broke, I would
+
+431
+00:14:42,959 --> 00:14:45,360
+still be paying for because it's worth
+
+432
+00:14:45,360 --> 00:14:48,000
+its weight in gold or its weight in API
+
+433
+00:14:48,000 --> 00:14:49,600
+tokens, however you want to put it.
+
+434
+00:14:49,600 --> 00:14:51,680
+Basically, all you need to do is type in
+
+435
+00:14:51,680 --> 00:14:53,440
+this command into your terminal. And
+
+436
+00:14:53,440 --> 00:14:55,360
+then every morning I just wake up and
+
+437
+00:14:55,360 --> 00:14:57,680
+type cloth update to make sure I have
+
+438
+00:14:57,680 --> 00:14:59,440
+the latest and greatest version of cloth
+
+439
+00:14:59,440 --> 00:15:01,680
+code. Then I jump into cursor and my
+
+440
+00:15:01,680 --> 00:15:03,440
+workflow literally looks like this. Left
+
+441
+00:15:03,440 --> 00:15:06,160
+side of the screen cloth code and right
+
+442
+00:15:06,160 --> 00:15:08,000
+side of the screen second cloth code.
+
+443
+00:15:08,000 --> 00:15:09,600
+Usually one of them is on plan mode and
+
+444
+00:15:09,600 --> 00:15:12,000
+one of them is on auto accept mode. But
+
+445
+00:15:12,000 --> 00:15:14,160
+uh yeah this is how I work. Cloud code
+
+446
+00:15:14,160 --> 00:15:17,120
+is amazing and it is right now the best
+
+447
+00:15:17,120 --> 00:15:19,360
+AI agent for productivity because the
+
+448
+00:15:19,360 --> 00:15:20,959
+issue with these asynchronous ones is
+
+449
+00:15:20,959 --> 00:15:23,199
+that they encourage multitasking. Right?
+
+450
+00:15:23,199 --> 00:15:24,880
+And the use case is very different. You
+
+451
+00:15:24,880 --> 00:15:27,040
+just give all your tasks to codex or
+
+452
+00:15:27,040 --> 00:15:29,040
+cursor background agents and then you
+
+453
+00:15:29,040 --> 00:15:31,120
+focus on one with cloth code and you
+
+454
+00:15:31,120 --> 00:15:32,480
+really make it right. Now let me give
+
+455
+00:15:32,480 --> 00:15:34,079
+you a little sneak peek of how I might
+
+456
+00:15:34,079 --> 00:15:36,399
+use clot code in my typical day-to-day.
+
+457
+00:15:36,399 --> 00:15:38,880
+So I'm going to say run get pull just to
+
+458
+00:15:38,880 --> 00:15:40,079
+make sure we have the latest version of
+
+459
+00:15:40,079 --> 00:15:42,800
+my branch. And then I'm going to say
+
+460
+00:15:42,800 --> 00:15:46,880
+let's reset this branch to fully match
+
+461
+00:15:46,880 --> 00:15:48,880
+dev. Okay. Yes. So this is a risky
+
+462
+00:15:48,880 --> 00:15:50,399
+command. So I need to approve it. Yes.
+
+463
+00:15:50,399 --> 00:15:51,600
+So basically it's going to fetch the
+
+464
+00:15:51,600 --> 00:15:52,880
+list state of the dev branch and then
+
+465
+00:15:52,880 --> 00:15:55,360
+reset uh my David branch to match def.
+
+466
+00:15:55,360 --> 00:15:57,279
+And I'm going to need to do force push.
+
+467
+00:15:57,279 --> 00:15:59,040
+Now tell me I already know how to do
+
+468
+00:15:59,040 --> 00:16:00,720
+this but for the sake of this video you
+
+469
+00:16:00,720 --> 00:16:02,000
+know I'm going to show you how you can
+
+470
+00:16:02,000 --> 00:16:04,560
+use close codes to build software even
+
+471
+00:16:04,560 --> 00:16:05,440
+when you're not a professional
+
+472
+00:16:05,440 --> 00:16:07,680
+developer. So now tell me how to do a
+
+473
+00:16:07,680 --> 00:16:09,839
+force push to GitHub. So I'm going to
+
+474
+00:16:09,839 --> 00:16:11,600
+open the terminal to do this. Now I
+
+475
+00:16:11,600 --> 00:16:12,800
+disabled this command because it's
+
+476
+00:16:12,800 --> 00:16:14,720
+risky. So this one cloth code cannot
+
+477
+00:16:14,720 --> 00:16:15,920
+run. And by the way, if you want to know
+
+478
+00:16:15,920 --> 00:16:17,600
+how to do all of that, this is also
+
+479
+00:16:17,600 --> 00:16:19,920
+available in the new society alongside
+
+480
+00:16:19,920 --> 00:16:21,759
+the ultimate codeexite. I released the
+
+481
+00:16:21,759 --> 00:16:23,839
+cloth code mastery workshop which will
+
+482
+00:16:23,839 --> 00:16:25,519
+take you step by step from a complete
+
+483
+00:16:25,519 --> 00:16:27,839
+beginner to someone who can save dozens
+
+484
+00:16:27,839 --> 00:16:29,519
+of hours per week with cloth code. I
+
+485
+00:16:29,519 --> 00:16:31,199
+mean this tool is crazy. It can
+
+486
+00:16:31,199 --> 00:16:32,720
+literally 10x your programming speed.
+
+487
+00:16:32,720 --> 00:16:34,079
+And I'm not saying that lightly. So
+
+488
+00:16:34,079 --> 00:16:35,440
+again, this is available in the new
+
+489
+00:16:35,440 --> 00:16:36,800
+site. Click the link below. But let's
+
+490
+00:16:36,800 --> 00:16:38,399
+jump back into cloud code and let's
+
+491
+00:16:38,399 --> 00:16:40,800
+reset my branch. Boom. So now we're
+
+492
+00:16:40,800 --> 00:16:43,279
+going to force push it to GitHub. And I
+
+493
+00:16:43,279 --> 00:16:44,880
+can do /cle. This is one of the most
+
+494
+00:16:44,880 --> 00:16:46,160
+common commands to clear the context
+
+495
+00:16:46,160 --> 00:16:50,079
+window. I'll say now help me update the
+
+496
+00:16:50,079 --> 00:16:53,440
+UI of the project
+
+497
+00:16:53,440 --> 00:16:57,120
+model. Make it look more like the new
+
+498
+00:16:57,120 --> 00:17:00,959
+idea creation model. Do not change
+
+499
+00:17:00,959 --> 00:17:03,759
+anything else. Just improve the UI.
+
+500
+00:17:03,759 --> 00:17:05,039
+Okay. when you click on a project,
+
+501
+00:17:05,039 --> 00:17:06,240
+right, for example, this front end.
+
+502
+00:17:06,240 --> 00:17:08,000
+Boom. And you want to adjust the model
+
+503
+00:17:08,000 --> 00:17:09,679
+right here. I would like to improve this
+
+504
+00:17:09,679 --> 00:17:11,199
+UI. I mean, it's pretty decent, you
+
+505
+00:17:11,199 --> 00:17:12,959
+know, it's not bad, but we can make it
+
+506
+00:17:12,959 --> 00:17:15,520
+look better. So, let's see. Close quote.
+
+507
+00:17:15,520 --> 00:17:17,520
+Now, I can have a second one. I can say,
+
+508
+00:17:17,520 --> 00:17:20,640
+how can we improve the design of and I'm
+
+509
+00:17:20,640 --> 00:17:22,799
+going to say projects
+
+510
+00:17:22,799 --> 00:17:25,679
+model maybe project creation model.
+
+511
+00:17:25,679 --> 00:17:27,600
+Project creation model. Yeah, there it
+
+512
+00:17:27,600 --> 00:17:30,400
+is. Give me
+
+513
+00:17:30,400 --> 00:17:32,640
+five concrete. Actually, why am I typing
+
+514
+00:17:32,640 --> 00:17:33,760
+this manually? Let's just use super
+
+515
+00:17:33,760 --> 00:17:35,520
+whisper. Give me five concrete
+
+516
+00:17:35,520 --> 00:17:37,679
+suggestions like a worldclass front- end
+
+517
+00:17:37,679 --> 00:17:40,320
+engineer would answer in short. Do not
+
+518
+00:17:40,320 --> 00:17:42,240
+do anything yet. Okay. Boom. So I have
+
+519
+00:17:42,240 --> 00:17:43,520
+my second cloth code running. So this
+
+520
+00:17:43,520 --> 00:17:44,960
+one I'm going to be consulting with and
+
+521
+00:17:44,960 --> 00:17:46,559
+this one is implementing. So let's see
+
+522
+00:17:46,559 --> 00:17:48,720
+what the left one did. Seven tool uses
+
+523
+00:17:48,720 --> 00:17:51,600
+26,000 tokens already. This is why clo
+
+524
+00:17:51,600 --> 00:17:53,840
+is expensive. Anyways, this one already
+
+525
+00:17:53,840 --> 00:17:56,000
+um responded. Extract form fields
+
+526
+00:17:56,000 --> 00:17:57,679
+components. Okay. Move color pickle to
+
+527
+00:17:57,679 --> 00:18:01,760
+separate component. Um, I was asking how
+
+528
+00:18:01,760 --> 00:18:05,520
+to make the UI UX look better, not how
+
+529
+00:18:05,520 --> 00:18:08,799
+to refactor it. Answer in short. Okay,
+
+530
+00:18:08,799 --> 00:18:10,080
+on the left one actually started
+
+531
+00:18:10,080 --> 00:18:13,120
+cooking. So, it found the idea creation
+
+532
+00:18:13,120 --> 00:18:14,400
+model. Okay, it found the file and
+
+533
+00:18:14,400 --> 00:18:16,080
+notice that I didn't even tell it the
+
+534
+00:18:16,080 --> 00:18:18,320
+files. I didn't even tag right here. I
+
+535
+00:18:18,320 --> 00:18:20,240
+just mentioned which model and by itself
+
+536
+00:18:20,240 --> 00:18:22,160
+it analyzed the entire codebase. It
+
+537
+00:18:22,160 --> 00:18:23,679
+found the right file which I was
+
+538
+00:18:23,679 --> 00:18:25,520
+referencing. Bunch of reasoning, bunch
+
+539
+00:18:25,520 --> 00:18:26,880
+of thinking later, bunch of analyzing
+
+540
+00:18:26,880 --> 00:18:28,720
+other files. Then it found the project
+
+541
+00:18:28,720 --> 00:18:30,640
+model and now it's refactoring the UI to
+
+542
+00:18:30,640 --> 00:18:32,320
+look more like the project's model.
+
+543
+00:18:32,320 --> 00:18:34,240
+Okay, so obviously this is still work in
+
+544
+00:18:34,240 --> 00:18:35,840
+progress. Let's see if it fixes that.
+
+545
+00:18:35,840 --> 00:18:36,880
+This doesn't look the best because
+
+546
+00:18:36,880 --> 00:18:39,039
+there's no padding. I'll update the form
+
+547
+00:18:39,039 --> 00:18:40,720
+styling and layout to match the clean
+
+548
+00:18:40,720 --> 00:18:42,080
+style. And by the way, it's been running
+
+549
+00:18:42,080 --> 00:18:45,360
+for 133 seconds. Now the real way to use
+
+550
+00:18:45,360 --> 00:18:47,679
+cloud code is for these like quick
+
+551
+00:18:47,679 --> 00:18:49,840
+updates because if you're tweaking UI
+
+552
+00:18:49,840 --> 00:18:51,280
+you can literally do five different
+
+553
+00:18:51,280 --> 00:18:53,360
+tweaks per minute which you absolutely
+
+554
+00:18:53,360 --> 00:18:55,440
+cannot do with you know codeex or other
+
+555
+00:18:55,440 --> 00:18:57,600
+asynchronous agent. Cloud code just
+
+556
+00:18:57,600 --> 00:18:59,120
+allows you to work and test and
+
+557
+00:18:59,120 --> 00:19:01,200
+experiment so incredibly fast. It should
+
+558
+00:19:01,200 --> 00:19:03,039
+honestly be illegal. So you can see as
+
+559
+00:19:03,039 --> 00:19:04,480
+this cloud code is generating thousands
+
+560
+00:19:04,480 --> 00:19:06,480
+of tokens. This one is telling me what
+
+561
+00:19:06,480 --> 00:19:08,240
+to update. You know we could add focus
+
+562
+00:19:08,240 --> 00:19:10,080
+states. We could improve the spacing,
+
+563
+00:19:10,080 --> 00:19:12,320
+loading skeleton, better color picker,
+
+564
+00:19:12,320 --> 00:19:14,000
+enhance button states. Okay, so let's
+
+565
+00:19:14,000 --> 00:19:16,559
+see. Okay, already the Wow, the model
+
+566
+00:19:16,559 --> 00:19:17,840
+has been improved. Definitely better
+
+567
+00:19:17,840 --> 00:19:19,360
+than the previous version. Bigger
+
+568
+00:19:19,360 --> 00:19:21,360
+colors, nice switching animation. Look
+
+569
+00:19:21,360 --> 00:19:24,400
+at this. This is nicer. This is
+
+570
+00:19:24,400 --> 00:19:28,880
+expandable now. Nice. That's good UI.
+
+571
+00:19:28,880 --> 00:19:31,200
+Not bad at all, man. Not bad at all. So,
+
+572
+00:19:31,200 --> 00:19:33,440
+yeah, this is the power of cloth code.
+
+573
+00:19:33,440 --> 00:19:35,280
+Unfortunately, this is also one of the
+
+574
+00:19:35,280 --> 00:19:37,600
+most expensive tools on my list. As I
+
+575
+00:19:37,600 --> 00:19:40,720
+said earlier, I pay Cloud Max, the Max
+
+576
+00:19:40,720 --> 00:19:43,919
+Max plan, which is $200 a month. And I
+
+577
+00:19:43,919 --> 00:19:45,679
+also have purchased it for two of my
+
+578
+00:19:45,679 --> 00:19:48,160
+other developers. So, I'm paying $600 a
+
+579
+00:19:48,160 --> 00:19:50,960
+month for the Cloud Code plans. But the
+
+580
+00:19:50,960 --> 00:19:53,039
+rest of my team has my API key, my
+
+581
+00:19:53,039 --> 00:19:55,039
+anthropic API key. So, inside of Cloud
+
+582
+00:19:55,039 --> 00:19:58,720
+Code, you can actually do SLOG to sign
+
+583
+00:19:58,720 --> 00:20:01,120
+in either through an API key or through
+
+584
+00:20:01,120 --> 00:20:03,280
+your Cloud account. So for those people
+
+585
+00:20:03,280 --> 00:20:05,919
+who are not consuming $200 a month in
+
+586
+00:20:05,919 --> 00:20:08,480
+tokens, I just gave them my API key. So
+
+587
+00:20:08,480 --> 00:20:10,480
+yeah, right now I'm spending easily like
+
+588
+00:20:10,480 --> 00:20:13,360
+$700 to $900 a month just on cloth code
+
+589
+00:20:13,360 --> 00:20:15,200
+alone. So when I say that this AI agent
+
+590
+00:20:15,200 --> 00:20:17,120
+can make you 10 times more productive,
+
+591
+00:20:17,120 --> 00:20:18,799
+you better believe it because otherwise
+
+592
+00:20:18,799 --> 00:20:20,799
+I wouldn't been spending so much money
+
+593
+00:20:20,799 --> 00:20:22,799
+on it like I'm spending now. Oh, and a
+
+594
+00:20:22,799 --> 00:20:24,080
+quick tip. If you want to save money on
+
+595
+00:20:24,080 --> 00:20:26,080
+cloth code, just type in model and
+
+596
+00:20:26,080 --> 00:20:28,880
+switch to set because uh Opus is
+
+597
+00:20:28,880 --> 00:20:30,559
+significantly more expensive. So if you
+
+598
+00:20:30,559 --> 00:20:32,640
+stick to Sonet, hopefully you won't have
+
+599
+00:20:32,640 --> 00:20:35,120
+to pay as much as I do. But still, cloth
+
+600
+00:20:35,120 --> 00:20:37,440
+code can get real expensive real fast.
+
+601
+00:20:37,440 --> 00:20:39,600
+But as I said before, this AI tool I
+
+602
+00:20:39,600 --> 00:20:41,840
+would pay for even if I was homeless
+
+603
+00:20:41,840 --> 00:20:43,440
+because it unlocks so much productivity
+
+604
+00:20:43,440 --> 00:20:44,880
+and so much potential. It's actually
+
+605
+00:20:44,880 --> 00:20:46,480
+crazy. So again, if you want to dive
+
+606
+00:20:46,480 --> 00:20:48,480
+deeper into cloud code, I made an entire
+
+607
+00:20:48,480 --> 00:20:50,080
+step-by-step workshop in the new
+
+608
+00:20:50,080 --> 00:20:52,159
+society, which by the way includes my
+
+609
+00:20:52,159 --> 00:20:54,720
+cloud. MD file plus the
+
+610
+00:20:54,720 --> 00:20:56,880
+settings.loc.json JSON file with the
+
+611
+00:20:56,880 --> 00:20:58,400
+allowed commands that cloud code can
+
+612
+00:20:58,400 --> 00:21:00,240
+automatically execute plus the commands
+
+613
+00:21:00,240 --> 00:21:02,159
+that is prohibited from running. So if
+
+614
+00:21:02,159 --> 00:21:03,039
+you're just going to take these
+
+615
+00:21:03,039 --> 00:21:05,360
+resources and copy paste them into your
+
+616
+00:21:05,360 --> 00:21:07,200
+own workflow, just take them. All of it
+
+617
+00:21:07,200 --> 00:21:08,880
+is available in the new society which is
+
+618
+00:21:08,880 --> 00:21:10,400
+going to be linked below the video. With
+
+619
+00:21:10,400 --> 00:21:11,679
+that being said, thank you guys for
+
+620
+00:21:11,679 --> 00:21:13,200
+watching and have a wonderful productive
+
+621
+00:21:13,200 --> 00:21:16,080
+week. See you.

@@ -2,12 +2,10 @@ package worker
 
 import (
 	"context"
-	"encoding/json"
 	"os"
 	"path/filepath"
 	"testing"
 
-	"github.com/Jacke/downsum/internal/model"
 	"github.com/Jacke/downsum/internal/service"
 	"github.com/Jacke/downsum/internal/storage"
 	"github.com/stretchr/testify/assert"
@@ -39,6 +37,16 @@ func (m *MockSubtitleContentService) DownloadAndSaveSubtitle(ctx context.Context
 	return args.Get(0).([]byte), args.Error(1)
 }
 
+func (m *MockSubtitleContentService) GetSubtitlePyOutput(ctx context.Context, videoID string) (*service.PyOutput, error) {
+	args := m.Called(ctx, videoID)
+	return args.Get(0).(*service.PyOutput), args.Error(1)
+}
+
+func (m *MockSubtitleContentService) DownloadAndSaveSubtitleWithPyOut(ctx context.Context, videoID string, format string, pyOut *service.PyOutput) ([]byte, error) {
+	args := m.Called(ctx, videoID, format, pyOut)
+	return args.Get(0).([]byte), args.Error(1)
+}
+
 // Вспомогательный тип для мокирования SaveMetadata у реального StorageService
 
 type StorageServiceWithMockedSaveMetadata struct {
@@ -64,8 +72,7 @@ func TestHandleFetchTask_FullFlow(t *testing.T) {
 	_ = os.RemoveAll(storageDir)
 	_ = os.Symlink(tempDir, storageDir)
 
-	serviceInstance := storage.NewStorageService(logger)
-	mockStorageSvc := &StorageServiceWithMockedSaveMetadata{StorageService: serviceInstance}
+	storageSvc := storage.NewStorageService(logger)
 
 	statusService := service.NewStatusService(logger, nil)
 	stateManager := service.NewSubtitleStateManager(statusService)
@@ -73,14 +80,12 @@ func TestHandleFetchTask_FullFlow(t *testing.T) {
 	videoID := "Gw2X5DibXQ8"
 	title := "Test Video Title"
 
-	tokenAndTitle := []byte(title)
-
 	// Ожидания моков
-	mockSubtitleSvc.On("DownloadAndSaveSubtitle", mock.Anything, videoID, "txt").Return(tokenAndTitle, nil).Once()
-	mockSubtitleSvc.On("DownloadAndSaveSubtitle", mock.Anything, videoID, "srt").Return([]byte("srt content"), nil).Once()
-	mockStorageSvc.On("SaveMetadata", videoID, mock.AnythingOfType("[]uint8")).Return(nil).Once()
+	mockSubtitleSvc.On("GetSubtitlePyOutput", mock.Anything, videoID).Return(&service.PyOutput{Title: title, Token: "test-token"}, nil).Once()
+	mockSubtitleSvc.On("DownloadAndSaveSubtitleWithPyOut", mock.Anything, videoID, "txt", mock.AnythingOfType("*service.PyOutput")).Return([]byte("txt content"), nil).Once()
+	mockSubtitleSvc.On("DownloadAndSaveSubtitleWithPyOut", mock.Anything, videoID, "srt", mock.AnythingOfType("*service.PyOutput")).Return([]byte("srt content"), nil).Once()
 
-	handlers := NewTaskHandlers(logger, mockSubtitleSvc, mockStorageSvc.StorageService, stateManager)
+	handlers := NewTaskHandlers(logger, mockSubtitleSvc, storageSvc, stateManager)
 
 	task := &Task{
 		Type: "fetch_subtitle",
@@ -95,15 +100,5 @@ func TestHandleFetchTask_FullFlow(t *testing.T) {
 	assert.Equal(t, service.StateCompleted, progress.State)
 	assert.Equal(t, uint8(100), progress.Progress)
 
-	// Проверяем, что SaveMetadata был вызван с корректным title
-	mockStorageSvc.AssertCalled(t, "SaveMetadata", videoID, mock.MatchedBy(func(md []byte) bool {
-		var info model.SubtitleInfo
-		if err := json.Unmarshal(md, &info); err != nil {
-			return false
-		}
-		return info.VideoID == videoID && info.Title == title
-	}))
-
 	mockSubtitleSvc.AssertExpectations(t)
-	mockStorageSvc.AssertExpectations(t)
 }

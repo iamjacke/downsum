@@ -1,0 +1,1587 @@
+1
+00:00:00,160 --> 00:00:02,240
+My name is Josh and I built a $6 million
+
+2
+00:00:02,240 --> 00:00:04,080
+app without knowing how to code.
+
+3
+00:00:04,080 --> 00:00:06,960
+This is Josh and he quit his fancy tech
+
+4
+00:00:06,960 --> 00:00:09,040
+job to build apps online.
+
+5
+00:00:09,040 --> 00:00:10,960
+I left my job in tech to build apps
+
+6
+00:00:10,960 --> 00:00:13,280
+because I was ready to go out on my own.
+
+7
+00:00:13,280 --> 00:00:13,840
+And
+
+8
+00:00:13,840 --> 00:00:17,119
+but the crazy part, he had zero coding
+
+9
+00:00:17,119 --> 00:00:17,920
+experience.
+
+10
+00:00:17,920 --> 00:00:19,920
+I asked Chat GBT to help me build
+
+11
+00:00:19,920 --> 00:00:20,800
+everything.
+
+12
+00:00:20,800 --> 00:00:23,439
+So one day he opened up Chat GBT and
+
+13
+00:00:23,439 --> 00:00:25,760
+started typing. In a few weeks he had a
+
+14
+00:00:25,760 --> 00:00:28,080
+working app. A few months later he had
+
+15
+00:00:28,080 --> 00:00:30,320
+some users. and now he's making
+
+16
+00:00:30,320 --> 00:00:31,119
+millions.
+
+17
+00:00:31,119 --> 00:00:33,600
+My process for building with AI is
+
+18
+00:00:33,600 --> 00:00:35,520
+I had Josh come onto the channel and in
+
+19
+00:00:35,520 --> 00:00:37,680
+this video we'll dive into how to use
+
+20
+00:00:37,680 --> 00:00:40,239
+chat GBT and AI to teach you how to
+
+21
+00:00:40,239 --> 00:00:42,320
+build apps, his advice for people who
+
+22
+00:00:42,320 --> 00:00:44,559
+want to quit their job and the secret
+
+23
+00:00:44,559 --> 00:00:46,960
+that's hiding in plain sight on how to
+
+24
+00:00:46,960 --> 00:00:49,680
+make millions with AI apps. All right,
+
+25
+00:00:49,680 --> 00:00:52,000
+let's get into it. I'm Pat Walls and
+
+26
+00:00:52,000 --> 00:00:56,199
+this is Starter Story.
+
+27
+00:00:56,960 --> 00:00:59,120
+Welcome Josh to Starter Story. Tell me
+
+28
+00:00:59,120 --> 00:01:01,120
+about what you built, who you are, and
+
+29
+00:01:01,120 --> 00:01:02,320
+what's your story.
+
+30
+00:01:02,320 --> 00:01:05,280
+My name is Josh Moer. I built Wave AI
+
+31
+00:01:05,280 --> 00:01:07,920
+Noteaker app, which now makes between
+
+32
+00:01:07,920 --> 00:01:10,400
+$400 and $500,000 a month. And I built
+
+33
+00:01:10,400 --> 00:01:11,920
+it without knowing how to code.
+
+34
+00:01:11,920 --> 00:01:13,840
+All right. So, as I understand, you were
+
+35
+00:01:13,840 --> 00:01:16,400
+not a software engineer or a developer.
+
+36
+00:01:16,400 --> 00:01:18,080
+Uh, you taught yourself how to build
+
+37
+00:01:18,080 --> 00:01:20,320
+this app with AI tools. Can you tell me
+
+38
+00:01:20,320 --> 00:01:23,040
+more about that? So, I had a bunch of
+
+39
+00:01:23,040 --> 00:01:25,200
+startup roles over the years, always on
+
+40
+00:01:25,200 --> 00:01:26,960
+the business side. I had an operating
+
+41
+00:01:26,960 --> 00:01:29,040
+role that I was at for about 18 months.
+
+42
+00:01:29,040 --> 00:01:31,680
+I quit that job in November of 2022. And
+
+43
+00:01:31,680 --> 00:01:33,600
+then a couple weeks later, Chat GBT
+
+44
+00:01:33,600 --> 00:01:36,320
+rolled out. My first instinct was to use
+
+45
+00:01:36,320 --> 00:01:38,320
+it to see if it could help me make an
+
+46
+00:01:38,320 --> 00:01:40,159
+app and it was able to do that. And so,
+
+47
+00:01:40,159 --> 00:01:42,640
+I made a couple of very basic apps and
+
+48
+00:01:42,640 --> 00:01:45,439
+websites. I felt like Chachi BT's most
+
+49
+00:01:45,439 --> 00:01:47,920
+amazing feature was summarization. was
+
+50
+00:01:47,920 --> 00:01:49,840
+taking a lot of text and making it into
+
+51
+00:01:49,840 --> 00:01:51,840
+a smaller amount of text. I had this
+
+52
+00:01:51,840 --> 00:01:54,159
+idea where you could a very basic thing
+
+53
+00:01:54,159 --> 00:01:57,040
+just record audio, transcribe it into
+
+54
+00:01:57,040 --> 00:01:59,119
+text and then summarize that text. And
+
+55
+00:01:59,119 --> 00:02:01,360
+so I made a very early version of it.
+
+56
+00:02:01,360 --> 00:02:03,759
+Chatbt helped me make kind of a
+
+57
+00:02:03,759 --> 00:02:06,240
+one-sreen app where all the activity was
+
+58
+00:02:06,240 --> 00:02:08,160
+sort of happening on the device. What
+
+59
+00:02:08,160 --> 00:02:10,800
+would become wave was the one that kind
+
+60
+00:02:10,800 --> 00:02:11,760
+of stuck.
+
+61
+00:02:11,760 --> 00:02:13,920
+Cool. Now looking back, I mean you built
+
+62
+00:02:13,920 --> 00:02:15,120
+a bunch of different apps. You you
+
+63
+00:02:15,120 --> 00:02:16,959
+taught yourself to code with AI. What is
+
+64
+00:02:16,959 --> 00:02:18,959
+your sort of framework for building with
+
+65
+00:02:18,959 --> 00:02:21,120
+AI? How do you build with AI? And what
+
+66
+00:02:21,120 --> 00:02:21,840
+did you learn?
+
+67
+00:02:21,840 --> 00:02:24,080
+In the beginning, it was a chat GBT
+
+68
+00:02:24,080 --> 00:02:25,920
+window on one side of my screen and the
+
+69
+00:02:25,920 --> 00:02:28,000
+IDE on the other. It wasn't integrated
+
+70
+00:02:28,000 --> 00:02:29,760
+and the models weren't that good. And
+
+71
+00:02:29,760 --> 00:02:32,080
+so, it was sort of me asking it like it
+
+72
+00:02:32,080 --> 00:02:34,000
+was a human. How do you do this? How
+
+73
+00:02:34,000 --> 00:02:35,440
+does this work? We're going to load all
+
+74
+00:02:35,440 --> 00:02:37,360
+this data into the app. How does that
+
+75
+00:02:37,360 --> 00:02:40,080
+work? I find that the best process for
+
+76
+00:02:40,080 --> 00:02:43,280
+me is to never let it do things that I
+
+77
+00:02:43,280 --> 00:02:44,720
+don't understand. And so that's sort of
+
+78
+00:02:44,720 --> 00:02:46,480
+how I approach software development with
+
+79
+00:02:46,480 --> 00:02:49,840
+AI because if you go too far, it gets
+
+80
+00:02:49,840 --> 00:02:51,360
+complicated. It makes assumptions that
+
+81
+00:02:51,360 --> 00:02:53,440
+maybe you don't want. So I try to make
+
+82
+00:02:53,440 --> 00:02:55,840
+the steps I take small. All right. Well,
+
+83
+00:02:55,840 --> 00:02:57,599
+let's take a step back. Let's talk about
+
+84
+00:02:57,599 --> 00:02:59,360
+your background. I mean, you went from
+
+85
+00:02:59,360 --> 00:03:01,440
+working in tech and working more
+
+86
+00:03:01,440 --> 00:03:03,760
+operations roles to actually building
+
+87
+00:03:03,760 --> 00:03:05,599
+real apps used by hundreds of thousands
+
+88
+00:03:05,599 --> 00:03:07,440
+of people. Can you break down that
+
+89
+00:03:07,440 --> 00:03:08,959
+background and take us through how you
+
+90
+00:03:08,959 --> 00:03:09,760
+get here?
+
+91
+00:03:09,760 --> 00:03:12,720
+So, you know, I grew up in the '9s. I,
+
+92
+00:03:12,720 --> 00:03:14,800
+you know, was a computer nerd from as
+
+93
+00:03:14,800 --> 00:03:17,200
+soon as I got one. In the late 90s, I
+
+94
+00:03:17,200 --> 00:03:18,800
+taught myself how to sell things on
+
+95
+00:03:18,800 --> 00:03:20,720
+eBay. I would sort of sell anything I
+
+96
+00:03:20,720 --> 00:03:22,640
+can get my hands on. I was able to make
+
+97
+00:03:22,640 --> 00:03:24,879
+HTML in the listing so that they look
+
+98
+00:03:24,879 --> 00:03:26,720
+nice. I had kind of the right mix of
+
+99
+00:03:26,720 --> 00:03:29,200
+business and tech. Notably, in 2012, I
+
+100
+00:03:29,200 --> 00:03:31,840
+joined Uber as the first GM of New York.
+
+101
+00:03:31,840 --> 00:03:33,920
+That was a marketing and ops role for
+
+102
+00:03:33,920 --> 00:03:35,599
+the first few years and a government
+
+103
+00:03:35,599 --> 00:03:37,920
+affairs and PR role for the latter
+
+104
+00:03:37,920 --> 00:03:39,599
+years. Through all these things, I'm
+
+105
+00:03:39,599 --> 00:03:41,200
+working with engineers. I'm getting
+
+106
+00:03:41,200 --> 00:03:42,799
+along with them. I'm kind of speaking
+
+107
+00:03:42,799 --> 00:03:44,720
+their language, but I'm not one. And I
+
+108
+00:03:44,720 --> 00:03:47,040
+developed a sort of envy of like, you
+
+109
+00:03:47,040 --> 00:03:48,879
+know, you guys are actually making the
+
+110
+00:03:48,879 --> 00:03:51,760
+thing. And so after Uber, I did what a
+
+111
+00:03:51,760 --> 00:03:53,599
+lot of successful operators do and
+
+112
+00:03:53,599 --> 00:03:57,120
+became a VC. I also started series A
+
+113
+00:03:57,120 --> 00:03:58,319
+venture firm. But in all those
+
+114
+00:03:58,319 --> 00:04:00,319
+iterations, I sort of found like it
+
+115
+00:04:00,319 --> 00:04:01,840
+wasn't for me. I wasn't particularly
+
+116
+00:04:01,840 --> 00:04:03,680
+good at it. Didn't particularly like it.
+
+117
+00:04:03,680 --> 00:04:06,400
+So I joined Levelvels, which is a health
+
+118
+00:04:06,400 --> 00:04:08,560
+tech startup, as head of operations
+
+119
+00:04:08,560 --> 00:04:10,959
+there. I was at that job for a little
+
+120
+00:04:10,959 --> 00:04:13,120
+more than a year and a half and decided
+
+121
+00:04:13,120 --> 00:04:15,920
+to leave and sort of go out on my own.
+
+122
+00:04:15,920 --> 00:04:17,280
+All right. So over the course of many
+
+123
+00:04:17,280 --> 00:04:18,880
+years you went from worker, you're
+
+124
+00:04:18,880 --> 00:04:20,799
+working in lots of jobs, working in tech
+
+125
+00:04:20,799 --> 00:04:23,120
+to builder. What was your motivation at
+
+126
+00:04:23,120 --> 00:04:25,199
+the time? Take me back to that point.
+
+127
+00:04:25,199 --> 00:04:26,320
+How are you feeling?
+
+128
+00:04:26,320 --> 00:04:28,960
+Entrepreneurship has sort of been a
+
+129
+00:04:28,960 --> 00:04:30,400
+common thread for me since the
+
+130
+00:04:30,400 --> 00:04:32,080
+beginning. So it's always been like
+
+131
+00:04:32,080 --> 00:04:34,639
+employee but with an entrepreneurial
+
+132
+00:04:34,639 --> 00:04:36,720
+bent. I would often find that over time
+
+133
+00:04:36,720 --> 00:04:38,960
+I would sort of as it got bigger I would
+
+134
+00:04:38,960 --> 00:04:40,720
+feel frustrated that I wasn't really
+
+135
+00:04:40,720 --> 00:04:42,800
+running the place and I think I learned
+
+136
+00:04:42,800 --> 00:04:44,720
+over many years that in a lot of ways
+
+137
+00:04:44,720 --> 00:04:47,120
+I'm unemployable and I think founders
+
+138
+00:04:47,120 --> 00:04:48,000
+often are.
+
+139
+00:04:48,000 --> 00:04:49,280
+I think a lot of people watching can
+
+140
+00:04:49,280 --> 00:04:51,120
+relate to that. I mean I had many
+
+141
+00:04:51,120 --> 00:04:52,720
+full-time jobs and and I can relate to
+
+142
+00:04:52,720 --> 00:04:54,240
+that as well. What would be your advice
+
+143
+00:04:54,240 --> 00:04:56,479
+to someone who is in a full-time role or
+
+144
+00:04:56,479 --> 00:04:58,320
+in a career looking to become a builder?
+
+145
+00:04:58,320 --> 00:05:00,240
+What would be your advice for quitting
+
+146
+00:05:00,240 --> 00:05:03,040
+your job? Yeah. So, like my unfair
+
+147
+00:05:03,040 --> 00:05:05,120
+advantage is that I was approaching all
+
+148
+00:05:05,120 --> 00:05:08,000
+of this after a big success at Uber.
+
+149
+00:05:08,000 --> 00:05:10,080
+It's easy to say just quit and build,
+
+150
+00:05:10,080 --> 00:05:12,160
+but the reality is you got to pay the
+
+151
+00:05:12,160 --> 00:05:14,960
+bills. In tech and in this moment, it is
+
+152
+00:05:14,960 --> 00:05:16,240
+easier than ever to put something out
+
+153
+00:05:16,240 --> 00:05:18,080
+into the world. So, I think it's hard to
+
+154
+00:05:18,080 --> 00:05:20,160
+do this, but if you can make it a side
+
+155
+00:05:20,160 --> 00:05:22,639
+project to start and get it to a point
+
+156
+00:05:22,639 --> 00:05:24,800
+where you're confident to some degree
+
+157
+00:05:24,800 --> 00:05:26,960
+that it can sustain you, that's probably
+
+158
+00:05:26,960 --> 00:05:29,199
+the way to do it. the leverage you can
+
+159
+00:05:29,199 --> 00:05:31,680
+get with AI has made it easier than ever
+
+160
+00:05:31,680 --> 00:05:33,360
+to put something out into the world and
+
+161
+00:05:33,360 --> 00:05:35,600
+so you can get validation really fast.
+
+162
+00:05:35,600 --> 00:05:37,440
+Depending on one's financial situation,
+
+163
+00:05:37,440 --> 00:05:38,560
+you know, you don't want to ruin
+
+164
+00:05:38,560 --> 00:05:40,160
+yourself. It'd be a good idea to get
+
+165
+00:05:40,160 --> 00:05:41,600
+some validation out there in the world
+
+166
+00:05:41,600 --> 00:05:42,720
+before you jump.
+
+167
+00:05:42,720 --> 00:05:44,960
+Before we finish Josh's story, I want to
+
+168
+00:05:44,960 --> 00:05:46,639
+talk to the solo founders that are
+
+169
+00:05:46,639 --> 00:05:49,280
+watching this. Going solo doesn't mean
+
+170
+00:05:49,280 --> 00:05:51,199
+staying small. If you plan to hit a
+
+171
+00:05:51,199 --> 00:05:53,199
+million ARR, you're probably going to
+
+172
+00:05:53,199 --> 00:05:55,120
+have some enterprise customers. But
+
+173
+00:05:55,120 --> 00:05:57,120
+those customers won't just ask, "What
+
+174
+00:05:57,120 --> 00:05:58,880
+does your product do?" They want to know
+
+175
+00:05:58,880 --> 00:06:01,919
+if you're compliant. Terms like Sock 2,
+
+176
+00:06:01,919 --> 00:06:05,440
+HIPPA, and ISO 2701 can be hard to
+
+177
+00:06:05,440 --> 00:06:07,199
+understand, and if you're not up to date
+
+178
+00:06:07,199 --> 00:06:09,039
+with your compliance, the deal will
+
+179
+00:06:09,039 --> 00:06:11,120
+probably die before it starts. That's
+
+180
+00:06:11,120 --> 00:06:13,360
+why we partnered with Vanta on this
+
+181
+00:06:13,360 --> 00:06:15,440
+video. Vanta is a platform that
+
+182
+00:06:15,440 --> 00:06:17,520
+automates the hard stuff around security
+
+183
+00:06:17,520 --> 00:06:20,000
+and compliance so you can focus on your
+
+184
+00:06:20,000 --> 00:06:22,479
+product. It hooks into your stack, runs
+
+185
+00:06:22,479 --> 00:06:24,400
+continuous checks, and keeps the
+
+186
+00:06:24,400 --> 00:06:26,639
+evidence all clean for the auditors so
+
+187
+00:06:26,639 --> 00:06:28,880
+you can stay in build mode while Vanta
+
+188
+00:06:28,880 --> 00:06:31,039
+handles the paperwork. Thousands of fast
+
+189
+00:06:31,039 --> 00:06:33,840
+growing companies like Ramp, Atlassian,
+
+190
+00:06:33,840 --> 00:06:36,880
+Langchain, and Curser already use Vanta
+
+191
+00:06:36,880 --> 00:06:39,520
+to prove security in real time. And if
+
+192
+00:06:39,520 --> 00:06:41,360
+you're just getting started, Vanta put
+
+193
+00:06:41,360 --> 00:06:43,120
+together this free compliance for
+
+194
+00:06:43,120 --> 00:06:46,000
+startups bundle. It has checklists, case
+
+195
+00:06:46,000 --> 00:06:48,240
+studies, and step-by-step breakdowns to
+
+196
+00:06:48,240 --> 00:06:50,400
+help you get compliant before you lose a
+
+197
+00:06:50,400 --> 00:06:52,560
+deal. Just click the first link in the
+
+198
+00:06:52,560 --> 00:06:54,560
+description to download it for free.
+
+199
+00:06:54,560 --> 00:06:56,560
+Huge thanks to Vanta for supporting the
+
+200
+00:06:56,560 --> 00:06:58,400
+channel. All right, let's get back to
+
+201
+00:06:58,400 --> 00:07:00,960
+Josh. Let's talk about this amazing app
+
+202
+00:07:00,960 --> 00:07:02,400
+you built, which makes millions of
+
+203
+00:07:02,400 --> 00:07:03,759
+dollars a year and has hundreds of
+
+204
+00:07:03,759 --> 00:07:05,440
+thousands of users. What did you build
+
+205
+00:07:05,440 --> 00:07:07,199
+and how did you come up with this idea?
+
+206
+00:07:07,199 --> 00:07:09,919
+So when Chachi PT rolled out, I was
+
+207
+00:07:09,919 --> 00:07:12,080
+like, "Oh, you know, now even though I
+
+208
+00:07:12,080 --> 00:07:14,080
+don't really know how to do this, I have
+
+209
+00:07:14,080 --> 00:07:16,160
+a tool that can help me get that rest of
+
+210
+00:07:16,160 --> 00:07:18,400
+the way." So I built a couple of ideas.
+
+211
+00:07:18,400 --> 00:07:20,160
+One of them was like at lunch with
+
+212
+00:07:20,160 --> 00:07:21,759
+friends, I always feel like I'd want to
+
+213
+00:07:21,759 --> 00:07:23,199
+take notes. Like people would say
+
+214
+00:07:23,199 --> 00:07:24,880
+something interesting or bring up a
+
+215
+00:07:24,880 --> 00:07:26,720
+certain thing and you'd want to kind of
+
+216
+00:07:26,720 --> 00:07:28,319
+record that. And I built that as one
+
+217
+00:07:28,319 --> 00:07:30,400
+thing. And I got very positive feedback
+
+218
+00:07:30,400 --> 00:07:32,319
+from some people. I found a couple of
+
+219
+00:07:32,319 --> 00:07:34,000
+areas where it was like really magic.
+
+220
+00:07:34,000 --> 00:07:35,520
+computer can take a bunch of text and
+
+221
+00:07:35,520 --> 00:07:37,199
+summarize like that is a killer app of
+
+222
+00:07:37,199 --> 00:07:39,440
+AI. I felt like I got enough validation.
+
+223
+00:07:39,440 --> 00:07:40,880
+I you know put it in the app store
+
+224
+00:07:40,880 --> 00:07:43,759
+probably summer of 23 started getting
+
+225
+00:07:43,759 --> 00:07:46,080
+sales once every few days and then once
+
+226
+00:07:46,080 --> 00:07:48,400
+every day and then a couple a day. Just
+
+227
+00:07:48,400 --> 00:07:51,039
+being sort of there at the right time
+
+228
+00:07:51,039 --> 00:07:52,880
+helped it grow pretty fast during that
+
+229
+00:07:52,880 --> 00:07:53,840
+first year.
+
+230
+00:07:53,840 --> 00:07:55,440
+Cool. All right. If you could just give
+
+231
+00:07:55,440 --> 00:07:57,919
+us a step by step on how you built it.
+
+232
+00:07:57,919 --> 00:07:59,440
+What was the first feature that you
+
+233
+00:07:59,440 --> 00:08:00,879
+built and you know walk us through the
+
+234
+00:08:00,879 --> 00:08:03,919
+MVP? So the very first version of it I
+
+235
+00:08:03,919 --> 00:08:06,720
+did in in Swift, a one-screen app on the
+
+236
+00:08:06,720 --> 00:08:09,039
+device that records audio, transcribes
+
+237
+00:08:09,039 --> 00:08:11,520
+it through an API, and then summarize it
+
+238
+00:08:11,520 --> 00:08:13,520
+through a different API. Really, every
+
+239
+00:08:13,520 --> 00:08:15,440
+single thing after that was like, huh,
+
+240
+00:08:15,440 --> 00:08:17,680
+it'd be great if a push notification
+
+241
+00:08:17,680 --> 00:08:19,360
+would come at the end of the process so
+
+242
+00:08:19,360 --> 00:08:20,639
+that the person knows to go back and
+
+243
+00:08:20,639 --> 00:08:22,240
+look, I figure out how to do that. Every
+
+244
+00:08:22,240 --> 00:08:23,840
+step of the way was like, oh, it it
+
+245
+00:08:23,840 --> 00:08:26,080
+would be cool if how do I do that? And a
+
+246
+00:08:26,080 --> 00:08:28,720
+lot of it was just asking the AI how to
+
+247
+00:08:28,720 --> 00:08:30,319
+do that because at this point it's still
+
+248
+00:08:30,319 --> 00:08:32,159
+not integrated in the IDE. There's no
+
+249
+00:08:32,159 --> 00:08:33,919
+wind surf or things like this. This was
+
+250
+00:08:33,919 --> 00:08:36,719
+a grind. This was like full day every
+
+251
+00:08:36,719 --> 00:08:39,440
+day, highly disciplined for years. Like
+
+252
+00:08:39,440 --> 00:08:40,800
+that's really what it took.
+
+253
+00:08:40,800 --> 00:08:41,839
+All right. So you built this business
+
+254
+00:08:41,839 --> 00:08:43,680
+over the course of a few years and it's
+
+255
+00:08:43,680 --> 00:08:45,920
+grown into something pretty big. Can you
+
+256
+00:08:45,920 --> 00:08:48,399
+give me some of the numbers behind Wave?
+
+257
+00:08:48,399 --> 00:08:51,360
+So most notably people now use it to
+
+258
+00:08:51,360 --> 00:08:54,240
+record about 8,000 hours a day of of
+
+259
+00:08:54,240 --> 00:08:56,560
+audio. We have 30,000 subscribers.
+
+260
+00:08:56,560 --> 00:08:58,399
+Anyone can open the app and use it for
+
+261
+00:08:58,399 --> 00:09:00,800
+free for 30 minutes per month, but for
+
+262
+00:09:00,800 --> 00:09:03,040
+unlimited you subscribe. There are about
+
+263
+00:09:03,040 --> 00:09:05,360
+10,000 daily active users. We're doing
+
+264
+00:09:05,360 --> 00:09:08,480
+between 400 and $500,000 topline per
+
+265
+00:09:08,480 --> 00:09:10,240
+month, mostly through the app store, but
+
+266
+00:09:10,240 --> 00:09:12,080
+also on Android, and then also through
+
+267
+00:09:12,080 --> 00:09:13,440
+Stripe on the web.
+
+268
+00:09:13,440 --> 00:09:15,600
+Cool. How does this go from those first
+
+269
+00:09:15,600 --> 00:09:18,160
+100 users to doing 6 million per year as
+
+270
+00:09:18,160 --> 00:09:19,360
+a soloreneur?
+
+271
+00:09:19,360 --> 00:09:21,360
+At first, I did post on LinkedIn. The
+
+272
+00:09:21,360 --> 00:09:22,959
+LinkedIn audience was more interested in
+
+273
+00:09:22,959 --> 00:09:24,720
+this than anywhere else. I think I
+
+274
+00:09:24,720 --> 00:09:27,680
+benefited from getting search in the app
+
+275
+00:09:27,680 --> 00:09:29,519
+store. So there was a bunch of organic.
+
+276
+00:09:29,519 --> 00:09:32,959
+Once it hit 5 to 10k monthly, I started
+
+277
+00:09:32,959 --> 00:09:35,200
+meta ads. I hit that at exactly the
+
+278
+00:09:35,200 --> 00:09:36,959
+right time. Just sort of straightforward
+
+279
+00:09:36,959 --> 00:09:38,959
+ads like this is what it does. There was
+
+280
+00:09:38,959 --> 00:09:40,720
+also strong word of mouth effect with
+
+281
+00:09:40,720 --> 00:09:43,040
+any good tech that's new. People are
+
+282
+00:09:43,040 --> 00:09:44,240
+excited to share with their friends
+
+283
+00:09:44,240 --> 00:09:46,160
+because it reflects positively on them.
+
+284
+00:09:46,160 --> 00:09:48,880
+And I've also made sure to try to
+
+285
+00:09:48,880 --> 00:09:50,480
+differentiate through like
+
+286
+00:09:50,480 --> 00:09:52,640
+perfectionism. I do all the support. It
+
+287
+00:09:52,640 --> 00:09:54,560
+does a couple of things. One is it
+
+288
+00:09:54,560 --> 00:09:56,399
+signals that the app developer is doing
+
+289
+00:09:56,399 --> 00:09:58,240
+the support. That's not a normal
+
+290
+00:09:58,240 --> 00:10:00,160
+experience that people tend to have. It
+
+291
+00:10:00,160 --> 00:10:01,680
+also has been a great way to get user
+
+292
+00:10:01,680 --> 00:10:03,279
+feedback from real people who are using
+
+293
+00:10:03,279 --> 00:10:04,800
+the app. Not sort of what I think I
+
+294
+00:10:04,800 --> 00:10:06,080
+should do next, but what they think I
+
+295
+00:10:06,080 --> 00:10:07,760
+should do next. That's sort of like been
+
+296
+00:10:07,760 --> 00:10:08,720
+the approach.
+
+297
+00:10:08,720 --> 00:10:11,279
+Let's go to tech stack. I mean, you went
+
+298
+00:10:11,279 --> 00:10:13,040
+from not really knowing how to build
+
+299
+00:10:13,040 --> 00:10:14,959
+apps to now you probably have a bunch of
+
+300
+00:10:14,959 --> 00:10:16,320
+different tech that you used and you
+
+301
+00:10:16,320 --> 00:10:17,519
+know your stack that you built this
+
+302
+00:10:17,519 --> 00:10:19,200
+with. Can you just tell me what this is
+
+303
+00:10:19,200 --> 00:10:20,880
+built in and and how you work?
+
+304
+00:10:20,880 --> 00:10:23,760
+Sure. So, the app is React Native. I use
+
+305
+00:10:23,760 --> 00:10:26,320
+Expo to kind of manage that. The website
+
+306
+00:10:26,320 --> 00:10:29,920
+is Nex.js. The back end is Firebase for
+
+307
+00:10:29,920 --> 00:10:32,160
+things like authorization and database.
+
+308
+00:10:32,160 --> 00:10:33,600
+I really do Google for almost
+
+309
+00:10:33,600 --> 00:10:36,000
+everything. For development itself, at
+
+310
+00:10:36,000 --> 00:10:37,680
+the time of this recording, I'm using
+
+311
+00:10:37,680 --> 00:10:40,079
+Windsurf. I use the anthropic models
+
+312
+00:10:40,079 --> 00:10:44,240
+Opus 4 and I use Windsurf AI as my IDE.
+
+313
+00:10:44,240 --> 00:10:47,839
+For transcription, I use Assembly AI.
+
+314
+00:10:47,839 --> 00:10:49,519
+They're very reliable. And then for
+
+315
+00:10:49,519 --> 00:10:53,279
+summarization, I use GPT 4.1, which is
+
+316
+00:10:53,279 --> 00:10:56,320
+the current OpenAI flagship model. Net
+
+317
+00:10:56,320 --> 00:10:58,800
+income on this ends up at about 50%,
+
+318
+00:10:58,800 --> 00:11:00,640
+mostly because I don't have any I don't
+
+319
+00:11:00,640 --> 00:11:01,760
+really have a team.
+
+320
+00:11:01,760 --> 00:11:03,839
+On a more personal note, I just love to
+
+321
+00:11:03,839 --> 00:11:05,360
+hear about, you know, what a day in the
+
+322
+00:11:05,360 --> 00:11:07,200
+life is like for someone like you
+
+323
+00:11:07,200 --> 00:11:09,120
+running a solarreneur business that
+
+324
+00:11:09,120 --> 00:11:10,480
+makes millions of dollars per year.
+
+325
+00:11:10,480 --> 00:11:13,920
+I have a wife and two kids. We drop them
+
+326
+00:11:13,920 --> 00:11:16,160
+off at school at about 8:30, so the
+
+327
+00:11:16,160 --> 00:11:17,519
+morning is focused on getting them out
+
+328
+00:11:17,519 --> 00:11:20,480
+the door. I run every morning in Central
+
+329
+00:11:20,480 --> 00:11:22,320
+Park and I spend most of the day here
+
+330
+00:11:22,320 --> 00:11:24,560
+from about 10:00 and I'm typically here
+
+331
+00:11:24,560 --> 00:11:27,680
+till about 6:00. My schedule tends to be
+
+332
+00:11:27,680 --> 00:11:30,079
+open. I don't like meetings. I just
+
+333
+00:11:30,079 --> 00:11:32,720
+prefer schedule open so that I can make
+
+334
+00:11:32,720 --> 00:11:35,440
+new parts of the app. I tend to start
+
+335
+00:11:35,440 --> 00:11:37,120
+the day with a little bit of support
+
+336
+00:11:37,120 --> 00:11:39,200
+just to make sure that anyone who has an
+
+337
+00:11:39,200 --> 00:11:42,240
+urgent issue gets fixed. I multitask a
+
+338
+00:11:42,240 --> 00:11:44,880
+lot cuz I'm fairly ADHD. At any one
+
+339
+00:11:44,880 --> 00:11:46,560
+time, I'm doing several things at once.
+
+340
+00:11:46,560 --> 00:11:48,640
+I enjoy that style. And then on
+
+341
+00:11:48,640 --> 00:11:50,240
+weekends, you know, I try to make
+
+342
+00:11:50,240 --> 00:11:52,640
+Saturday completely no computer. It's
+
+343
+00:11:52,640 --> 00:11:54,399
+beneficial that the app tends to be
+
+344
+00:11:54,399 --> 00:11:56,640
+underused on the weekends. So, it's sort
+
+345
+00:11:56,640 --> 00:11:58,720
+of like okay to not do support or any
+
+346
+00:11:58,720 --> 00:12:00,720
+work on Saturdays. I'll tend to dip back
+
+347
+00:12:00,720 --> 00:12:02,320
+in a little bit on Sundays.
+
+348
+00:12:02,320 --> 00:12:03,760
+All right. Well, last question that we
+
+349
+00:12:03,760 --> 00:12:05,200
+ask everyone who comes on the channel.
+
+350
+00:12:05,200 --> 00:12:07,040
+If you could go back in time and stand
+
+351
+00:12:07,040 --> 00:12:08,959
+on Josh's shoulder, what would your
+
+352
+00:12:08,959 --> 00:12:09,920
+advice be?
+
+353
+00:12:09,920 --> 00:12:13,440
+For so long, I was the one to end guy.
+
+354
+00:12:13,440 --> 00:12:15,040
+Wasn't the zero to one guy. I was the
+
+355
+00:12:15,040 --> 00:12:18,320
+one to end guy. I'd come in early but
+
+356
+00:12:18,320 --> 00:12:20,240
+after the thing was established and it
+
+357
+00:12:20,240 --> 00:12:22,320
+almost sort of defined myself as someone
+
+358
+00:12:22,320 --> 00:12:23,920
+who couldn't do 0ero to one. And I just
+
+359
+00:12:23,920 --> 00:12:26,160
+had a lot of stories that I told myself
+
+360
+00:12:26,160 --> 00:12:28,720
+about that. Turns out I can do 0ero to
+
+361
+00:12:28,720 --> 00:12:30,320
+one too. And I think it was easier than
+
+362
+00:12:30,320 --> 00:12:32,079
+I realized. And so if I could go back
+
+363
+00:12:32,079 --> 00:12:33,519
+and tell myself something, it would be
+
+364
+00:12:33,519 --> 00:12:35,839
+maybe start something sooner. Like I'm
+
+365
+00:12:35,839 --> 00:12:39,120
+43 right now. Guess I started this at 40
+
+366
+00:12:39,120 --> 00:12:41,760
+or 41. Like I I probably should have
+
+367
+00:12:41,760 --> 00:12:42,800
+done that sooner.
+
+368
+00:12:42,800 --> 00:12:44,240
+All right. Well, thank you Josh for
+
+369
+00:12:44,240 --> 00:12:45,600
+coming on. I think what you built is
+
+370
+00:12:45,600 --> 00:12:47,440
+amazing and uh it's just an awesome
+
+371
+00:12:47,440 --> 00:12:49,519
+story of going from working for the man
+
+372
+00:12:49,519 --> 00:12:51,519
+to building your own stuff and having
+
+373
+00:12:51,519 --> 00:12:52,959
+this awesome life. So, thank you for
+
+374
+00:12:52,959 --> 00:12:54,480
+coming on and hope to have you back
+
+375
+00:12:54,480 --> 00:12:54,959
+soon.
+
+376
+00:12:54,959 --> 00:12:56,800
+My pleasure, Pat. Thanks for having me.
+
+377
+00:12:56,800 --> 00:12:58,399
+Thank you, Josh, for coming on to the
+
+378
+00:12:58,399 --> 00:13:00,480
+channel. I personally love Josh's story,
+
+379
+00:13:00,480 --> 00:13:02,880
+even though he had this background in VC
+
+380
+00:13:02,880 --> 00:13:04,720
+and working in tech. He decided to go
+
+381
+00:13:04,720 --> 00:13:06,560
+the solarreneur route because building
+
+382
+00:13:06,560 --> 00:13:08,480
+for him was exploring his curiosities
+
+383
+00:13:08,480 --> 00:13:10,079
+and seeing if he could actually build
+
+384
+00:13:10,079 --> 00:13:11,600
+something and put it out into the world.
+
+385
+00:13:11,600 --> 00:13:13,120
+If you're also excited about the
+
+386
+00:13:13,120 --> 00:13:14,639
+possibility of building something like
+
+387
+00:13:14,639 --> 00:13:17,440
+an app, actually seeing it in the real
+
+388
+00:13:17,440 --> 00:13:19,680
+world, customers using it, making money,
+
+389
+00:13:19,680 --> 00:13:21,200
+then you should check out Starter Story
+
+390
+00:13:21,200 --> 00:13:22,959
+Build. It's our program where in the
+
+391
+00:13:22,959 --> 00:13:24,560
+course of 2 weeks, you'll come up with
+
+392
+00:13:24,560 --> 00:13:26,880
+an idea, build it with AI tools, and
+
+393
+00:13:26,880 --> 00:13:28,800
+launch it into the real world. If you
+
+394
+00:13:28,800 --> 00:13:30,160
+want to learn more, just check out the
+
+395
+00:13:30,160 --> 00:13:31,760
+link in the description. I think it's
+
+396
+00:13:31,760 --> 00:13:33,440
+awesome. Otherwise, I'll see you guys in
+
+397
+00:13:33,440 --> 00:13:37,000
+the next one. Peace.

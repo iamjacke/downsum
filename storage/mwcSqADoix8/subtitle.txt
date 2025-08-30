@@ -1,0 +1,1116 @@
+[Music]
+Microsoft had already cut 6,000 jobs in
+May. So when the US tech company
+announced that it was planning to lay
+off a further 9,000 workers, many
+claimed that this was the result of AI
+replacing our jobs. But it was argued
+that not only did this have nothing to
+do with AI, but that artificial
+intelligence is a long way off from
+replacing us in the workplace. So,
+what's the truth? Is AI already hitting
+the job market? And if not, when and
+whose jobs will be the first to go?
+Hello and welcome to Beyond the Valley.
+I'm Arjun Karple and I'm so excited to
+introduce my new co-host, Steve Kovac.
+Steve, uh, welcome to Beyond the Valley.
+Hey there, Arjun. It's good to be
+working with you and um I'm really
+excited. I'm CNBC's tech correspondent
+over here in the United States. I'm
+based in New York City. So, I'm glad
+we're uh bringing a global element to
+Beyond the Valley. I'm really excited to
+join you.
+Steve, you've been covering tech for for
+a long time. Just give us a a quick
+background on you.
+Yeah. So, um I've been uh CNBC here. I I
+just hit my sevenyear mark, believe it
+or not. And uh congratulations. Thank
+you. Yeah. And I've I've been covering
+tech pretty much my entire professional
+career. Um, specifically here at CNBC, I
+focus on Apple, a little company maybe
+you've heard of. Um, and Microsoft is my
+other big beat company. And then I also
+kind of uh dabble in some other things.
+Uh, when I was kind of putting together
+my thesis for my coverage here on CNBC,
+I thought, you know, video games, people
+don't realize how big video games are
+and what a big business that is. So, I
+added gaming to my beat element, too.
+So, I cover, you know, companies like
+Take 2 Interactive and the Xbox division
+over at Microsoft and and all those cool
+companies doing interesting things in
+entertainment as well.
+I feel like, you know, any of our
+current listeners and any new listeners
+we pick up on the along the way, they're
+going to hear a lot about gaming. You
+and I both love our bits of gaming. So,
+I already have a Nintendo Switch 2 at
+home. That's my weekend plan. Yeah.
+I just opened a new game yesterday, so
+we're on the right path.
+Just two grown men talking about toys.
+It's going to be great.
+And and look, Steve, you you we're going
+to be talking about AI today and I think
+you know that chat GPT moment we had a
+couple of years back now was such a big
+moment. Um you cover like you said
+Apple, Microsoft, so many of these big
+companies as well. What's your sense at
+the moment of of kind of what the big
+themes are amongst the big tech giants
+when it comes to AI? Yeah, I've been
+kind of toying around with this because
+I focus so much on Apple and they aren't
+exactly at the forefront of AI, but what
+I've been kind of thinking a lot about
+Arjun is like this build versus partner
+or build on top of. So, and this is kind
+of emerging out of Apple. Obviously, we
+saw this year they were going to put out
+that new super version of Siri. It was
+going to be personal. It's going to use
+the data on your iPhone. It's going to
+be chat GBT but with an Apple twist,
+right? And that was what everyone got
+excited about and they failed to deliver
+on it. And it was the first time
+probably the worst time I've seen Apple
+go through as far as promising a major
+product and then failing to deliver. You
+can argue things like the air power
+power charger thing or or you know
+little things like that. But as far as
+something coming out and saying we're
+going to take part in this AI revolution
+and then failing to do it. And then now
+we hear these reports Arjun that they
+might put that to the side and partner
+just like they do in search with Google.
+They might start partnering with OpenAI
+or Enthropic to kind of power the
+foundation of this new version of Siri
+and then move on from there. We're
+seeing that with Samsung. I was just at
+the Samsung event this week. We're
+recording this the week of July 10th.
+But and it was so interesting to see
+them. They're not building their own AI.
+They're using Google Gemini and
+Perplexity, one of the hottest companies
+right now in the startup world. They're
+not building their own LLMs. They're
+building a layer on top of the existing
+thing. So, I'm kind of looking at it
+from that perspective now and seeing as
+these companies are spending enormous
+amounts of money building all those data
+centers, as they're spending so much
+money trying to achieve artificial
+general intelligence and the the talent
+wars that we're going to get into in a
+little bit. Where is all that money
+going? who's building cool products on
+top of it. It's not necessarily the LLM
+makers right now. It's going to be, you
+know, there's this idea now. It's going
+to be someone building on top of that.
+So, that's the theme I've been watching.
+Yeah, those are some great themes there.
+Um, Stephen, you look, we're going to
+dig into those in some future episodes,
+no doubt. But, let's get in to what
+we're talking about today on the
+podcast. We're talking about AI and
+whether the threat to the job market is
+real and happening right now or maybe it
+has been overhyped or maybe it's a bit
+of both. U to help us explore all of
+this and more uh I have a very special
+guest joining us uh today Mkhal Lev who
+is a contributing editor at Fortune and
+also a CNBC contributor as well. Mikall
+thanks so much for joining us.
+Thank you guys for having me. It's great
+to to be here and we've got quite the
+global footprint between the three of
+us.
+Yeah, absolutely. We've got the East
+Coast, we got the West Coast and we're
+here in Europe. Uh Mik, look, we we we
+introduced this podcast talking about
+the layoffs. uh we saw at Microsoft, you
+know, the companies argued that it was
+nothing to do uh with AI. Uh what's your
+view? Is it to do with what we're seeing
+in terms of the efficiency gains of AI,
+the productivity gains of AI, or is
+there something else going on here?
+Yeah, I I think my my sense um is that
+it absolutely has to do with AI, but not
+in the way that everybody thinks or is
+scared of. I think that what we're
+seeing is not uh you know engineers or
+or other workers losing their jobs as a
+direct uh consequence of AI overtaking
+jobs. I think we're we're pretty far
+from that at this point. I personally
+don't know a single software engineer
+who has lost their job to AI, been
+replaced by AI quite yet. Not saying it
+won't happen in the future, but I what I
+do think is going on and the reason it
+is directly related to AI is that
+companies like Microsoft obviously we
+will see others as well um are sort of
+you know restructuring repprioritizing
+reorganizing which you know is a nice
+way to saying say laying people off
+ultimately in order to meet the demands
+of this new era of this technological
+transformation. So, it is it is related.
+It is indirectly a cause of AI, but I
+don't think we're seeing people losing
+jobs because AI agents are taking them
+over
+because I don't know if you caught
+yesterday, again, we're recording this
+in July 10th, so for people want to go
+back and look, Bloomberg had an
+interesting story yesterday talking kind
+of the fallout from those layoffs that
+we heard about last week. And one of
+them was uh the executives telling
+staff, we've been able to save $500
+million through like AI, you know,
+productivity benefits or or what have
+you. And you know more talk about how
+much code is being written by AI at
+Microsoft. You know I look at this with
+a much more cynical or skeptical view
+probably than a lot of people. You know
+my first question is how do they even
+quantify that? I mean I you know I
+talked to so many CTOs about using you
+know adopting these tools and they have
+a hard time you know quantifying this
+kind of stuff. What was your take on
+that when you heard that $500 million
+number, which by the way is nothing to
+Microsoft that like Yeah,
+true. Drop in the bucket. Totally. Yeah.
+I mean, look, I definitely hear from
+from people out here in the valley who
+are absolutely vibe coding. Like, I
+think that that move movement, that
+trend is real, but you know, to what
+point and also what's all of the other
+work that's involved? And so, a CEO can
+get out there, a tech CEO, and say, you
+know, these are our savings or 20 to 30%
+of our lines of code are now being
+written by AI. But then what's all of
+the other work that's involved? And you
+know, you've got to test it. You've got
+to check it. There's so much other you
+know, there are other aspects of the job
+of an engineer. And so how how how good
+is it at what it's doing? You know, I
+don't think we're measuring that. Um and
+I agree with you. I think measuring just
+in general the savings part, the dollars
+part especially is is tricky because
+maybe it's writing all this code, but
+then it's requiring more tests after the
+fact, right? I don't think that we're
+clear on on exactly what the, you know,
+what the numbers are are telling us and
+what the numbers are quite yet, but
+again, I I do think that it's happening.
+I mean, I do hear, you know, from people
+that they're doing it. they're they're
+they're they're vibe coding, you know.
+Um, so I I think I think we're we're
+very early, though.
+I I've not talked to a single programmer
+or coder who says they don't use an LLM
+of some sort to to help them out. Uh,
+what do you think about entry level jobs
+though? Because I I was talking to a
+colleague of mine here and his son is a
+computer science major going into this
+world soon to graduate and there's this
+kind of idea that his level of entry
+level computer engineers are kind of
+being it's tougher to get those jobs.
+Have you been hearing that out there?
+Not quite yet. I mean honestly what I
+hear more of is still concern maybe this
+is a surprise but still concerns of
+losing jobs to offshoring. You know
+that's much more prevalent. Um and and
+and I do think that that's um you know
+that's much more prevalent among entry
+level jobs, right? Um but but again
+where where like where things are going
+the trajectory, yes, I'd be very
+concerned. Um you know, we've got meta
+poaching people for hundreds of millions
+of dollars, which I know we'll get to.
+But then on the other end of the
+spectrum, like those people had to start
+somewhere. Maybe not their PhDs. they
+came out of school with, you know, these
+accolades, but um but but a lot of other
+people do have to start somewhere. So So
+how do you get ahead? Because we're
+seeing this like, you know, huge market,
+uh huge demand for top talent, but top
+talent has to start somewhere. So I I I
+do think that that's a risk and that's
+something that, you know, pipeline-wise,
+companies are really going to have to
+think through cuz how do how do you
+cultivate that talent that you're going
+to need at some point? Mikall, just
+before we get into that talent
+conversation, because it a fascinating
+one, are there areas at the moment you
+were seeing more disruption to to the
+job market in as a result of AI than
+others? And by the way, vibe coding is
+probably one of the best jargony words
+to to come out of tech in a while. It's
+quite fun. Um, but yeah, know are there
+other areas you're seeing because I know
+there's a lot of talk about, you know,
+customer services and call centers and
+these kind of areas, but yeah, just give
+us a sense of what you're seeing.
+Yeah, I I haven't seen numbers on uh
+impact to customer service. I I
+definitely think that that's going to be
+a a big one that's impacted and uh we've
+we've seen that kind of play out over
+time. It's not an entirely new
+phenomenon of course and and again with
+that one there was a lot of offshoring
+and I think that you know there's there
+still is obviously but but but at this
+point yes there's there's risk to those
+offshore jobs by American companies and
+and other companies um you know losing
+jobs to AI. Um I I I think that in a in
+a lot of um a lot of areas probably the
+real risk um longer term is have we have
+we reached kind of peak employment you
+know and that's a really interesting
+trend in my view. I I I just think it's
+a bit early to see. You know, there are
+certain jobs where it makes sense
+absolutely that we'll see more real
+losses.
+But but the real shift that like that I
+want to be watching is, you know, it
+used to be the fact that especially
+among tech companies, but other
+companies as well when they grew their
+business, they grew their workforce. And
+I wonder if like the 2021 2022, you
+know, crazy boom that we saw in hiring
+as these businesses had to expand
+because of demand, which was great for
+them, if that was a peak and like we'll
+never we'll never get back to it.
+Can I just clarify peak employment
+you're talking about in the tech
+industry? So
+yes,
+max employment. Wow. Yeah, that's such a
+fascinating idea. Yeah, I mean if you
+look at the numbers over time and and
+you know and employment includes their
+you know there I mean some of them of
+course outsource this but but it's it's
+across the board right it is it is
+customer service it's it's all sorts of
+areas it's not just engineers um if you
+look at the at the trends you know over
+the the decades um for some of the the
+bigger tech companies um every time the
+business grew every time there were
+these inflection points the workforce
+grew they needed more people, right? And
+then there are, you know, these little
+tiny dips where there have been layoffs
+um when, you know, the economy is bad,
+whatever is going on, right? Or they're
+restructuring. But ultimately, it's been
+like this crazy crazy growth curve over
+the years. And in 2021, 2022 for some
+companies, we saw a a significant peak.
+We saw it grow significantly and then
+it's dipped off a bit since. And I guess
+my question is, you know, was that kind
+of like the last big huge growth curve?
+Because if what some of these CEOs are
+saying is true, um, you know, maybe for
+future growth, including what we're
+seeing now, yeah, they need to add AI
+talent, but I don't know if they need to
+add in the same kind of numbers that
+we've seen in the past. That's all
+I have. I don't know if either of you
+two have interacted with an AI chatbot
+customer service thing, but it is a
+nightmare. Remember those old phone
+trees? You call a customer service line
+and you have to like slam on this zero
+button in order to get a human being to
+talk to you. There's no zero button with
+these. It's like you cannot get what you
+want. Long story short, I was stuck in
+like a chatbot death loop of like trying
+to get it to do what I want. Eventually,
+I had to, you know what, pick up a phone
+and call a human being to get to done
+what I wanted to do. I had another hotel
+thing do the same thing. Couldn't change
+my reservation. So, I think we're a
+little bit of way off. I know we're
+going to get to this in a second, but
+like this is Mark Beni off's whole
+pitch, right? That we're going to be
+doing customer service via chat bots,
+but in my experience, it kind of stinks.
+Maybe you'll pay a premium to talk to a
+human. You know, I could totally see
+that happening. I I would do it.
+Supposedly, people are nicer to when
+they're interacting with bots than when
+they're interacting with humans, though,
+which I think is really interesting. It
+doesn't sound like you were, but
+No. No. I was like, I was swearing at
+this thing. And when they become
+sentient and try to kill us, I'll be the
+first on the mark uh to to get it.
+Yeah. You're on the list, Steve. You're
+I regularly find myself saying, "Get me
+a human. Can you get me a human, please?
+Can I speak to a human?"
+They don't know what's going on.
+The digital version of pressing zero on
+your on your keypad. Yeah. beyond the
+value.
+Let's let's move on to another key part
+of this conversation and we've we've
+spoken briefly about it earlier on. It's
+talent, right? We're hearing all these
+stories about Meta offering hundreds of
+million dollars for um for for talent of
+top talent to come in to work on their
+super intelligence. There's a big almost
+talent land grab going on right now
+amongst big tech companies um as well.
+um how how do you see this playing out?
+I mean this this is so intense and I've
+spoken to kind of people here in Europe
+who are sort of seeing a similar thing
+as well uh big tech grabbing talent here
+in Europe. One because there's a lot of
+it uh two because it's cheaper uh as
+well. But how do you see this kind of
+land grab for talent playing out Mikuel?
+Yeah, I mean I think uh it's not
+entirely new and we've seen speaking of
+of of uh you know overseas uh in in
+London like we we've seen a lot of
+people poached from DeepMind you know
+which is a huge huge hub of incredible
+talent. Europe's got incredible talent
+overall. Um lots of un you know people
+coming out of universities there. Um
+what we're seeing now out out here as
+well um in the valley I think is super
+interesting because it's a phenomenon
+that I and Steve I don't know about you
+I I have not seen before not in this
+kind of you know at this scale these
+kinds of of figures being thrown around.
+Oh my god it's it's insane. No not for
+regular talent. Usually they buy the
+company for that money but not this.
+Yeah
+exactly. Exactly. Um and and so you know
+I think first of all just the fact that
+it's so unprecedented and that like you
+know I've heard and seen memes about
+this that like the nerds are finally as
+hot and as like in demand as like you
+know sports as athletes right that it's
+like open trading period but but with AI
+scientists. Um and so there's there's
+that just as a phenomenon which is
+really unprecedented. But I think what's
+also interesting about what's going on,
+it's clear what the motivation is. You
+know, a company like Meta especially uh
+is trying to figure out what its
+strategy is and trying to to compete
+here. That's, you know, that's I think
+that part is obvious. But but but the
+other aspect here is that they're not
+just um getting talent inhouse and in a
+way that, you know, they see, you know,
+as as as an as an open avenue for them,
+but they're also at the same time, I
+think, denting their competitors, right?
+they're they're damaging their
+competitors and that's also super
+fascinating as a strategy, as a tactic
+and it's quite ruthless, but I think
+we're going to see more and more of that
+happening. Um, it's it's just incredible
+to watch.
+Is your impression I so we have um our
+CNBC events team, we hold these dinners
+with tech executives and it's Chhattam
+House rules, so I'm not allowed to say
+who said this, but it was an executive
+who said this in the no in Silicon
+Valley etc. and he's a quantum guy and
+said, you know, when you look at quantum
+talent, there are only like a few
+hundred people in the world who are like
+really capable of doing this kind of
+stuff. When you move into AI, it gets
+bigger, but it's only like 8,000 and and
+you know, these top talent of the it's
+literally the people capable of building
+this stuff and working on this stuff and
+who have researched this stuff. Um, is
+that your impression as well that there
+might just the reason these enormous,
+you know, we hear these stories uh just
+this week that, you know, Meta poached
+Apple exec and for a package worth $200
+million? That's insane. Usually you buy
+a company, not a person for that. So, is
+it just a der of talent that that's
+causing these prices to go up?
+I I absolutely think so. I also think
+that, you know, to your point, usually
+you buy a company for that amount of
+money because the AI valuations have
+been so insane and so hot and so over
+the top. Um, you know, you can't go and
+and buy you can't easily, I should say,
+not very many companies can go out there
+and buy an open AI or an anthropic or
+whatever, right? Um, and so what you can
+do is spend, you know, several hundred
+million dollars and um, and get this top
+talent to come, you know, walk through
+your door happily. Um, I I was really
+surprised about the Apple uh, poaching.
+I think that's probably like I don't
+think we're going to see a lot of people
+being poached from Apple cuz, you know,
+they have no one.
+Exactly. Um, I I think it should be the
+other way around, but we'll see what
+Apple ends up doing here. Um, but yeah,
+I you know, there was a a a LinkedIn uh
+survey from just a little while back
+that was looking at and you know,
+granted it's it's using LinkedIn data
+and so it's what people are putting on
+their profiles, but they basically
+looked at where are the top
+concentrations of AI talent and the uh
+the the top concentration was in Israel
+actually um and then Singapore and then
+it was kind of smattering across Europe,
+different European countries Um, you
+know, that said,
+these are really small numbers still.
+Um, and so I I do think that I mean the
+concentration, I think for Israel was
+like 1.98%
+of workers in the workforce, something
+like that. It was under 2% have, you
+know, AI skills. Um I do think the
+concentration of really high level like
+you know AI scientists, PhD level uh the
+kind of people you really need in your
+door um is still quite small and it
+takes time to build up that kind of
+talent. Um but there are also you know
+there there are other jobs uh across
+companies where AI is a part of it and
+you know of course we all know that at
+this point it's like the most important
+thing you should do whatever job you're
+going for is to be like you know AI
+fluent and all of that. So I think also
+the way that we look at AI skills is
+probably going to change and it's very
+different if you look at different parts
+of the you know the the spectrum in a in
+a corporation. Right.
+Right. But for the top talent, yes,
+there's there is we wouldn't see these
+kind of numbers if there was if there
+were a lot of people.
+Exactly. Supply and demand of the
+talent. Well, it's a good thing uh here
+in America, Arjun, uh the kids are more
+focused on becoming uh influencers on
+Tik Tok as opposed to uh AI PhDs or
+whatever. So, you know,
+we got the same problem. We got that
+going for us, which is whereas in China,
+you know, they're learning all this
+stuff at age four or whatever. So, yeah.
+Yeah. Yeah. Absolutely. I mean like
+China has has been pretty uh agging
+were adding sort of these AI courses
+into kind of lower school um classes. So
+you know China's very focused on this of
+course um necessarily because also the
+amount of restrictions there are on
+China in terms of access to technology
+etc. They want that next generation to
+be able to come up with innovations that
+can put them back on the map when it
+comes to some of these foundational
+technologies. You know, there's a loads
+of restrictions on chips and that's
+hampering perhaps some of the
+development that is possible out in
+China and so they've laser focused on on
+all of these and they play a long game
+in China. We know that they're very long
+game. They think long term. What I I
+wanted to also maybe give the European
+perspective a little bit as well because
+uh Mkhall you mentioned London as well
+and some of these companies like
+DeepMind of course owned by Google. Um
+what we're seeing a lot of here in
+Europe in the UK and elsewhere on the
+continent is um a lot of these people
+who were working at either companies
+like DeepMind or other large US tech
+companies in particular, they're leaving
+and are beginning to to start up their
+own AI stuff here. and and there's been
+some success stories you think of uh
+there's a foundational model company in
+France called Mistral. They were also
+like former um deep mind execs etc. Um
+there's H company which raised a massive
+seed round last year. So you are
+starting to see a lot of that happening
+here in Europe. Um a lot of these uh
+European um founders are coming from US
+big tech which I think is a really
+interesting dynamic uh because Europe
+you know lost out on the last internet
+age more or less. there were no major
+European players and there's this real
+kind of fervor here in Europe that
+actually we need European champions, we
+need a European equivalent to open AI,
+we need the infrastructure players. So
+that's a big uh one I think just uh
+naturally these people coming out of
+these companies but two there is kind of
+this political will to some extent in
+certain countries like France for
+example is that in terms of the the the
+big companies the new startups coming
+out in the US is that a similar kind of
+thing they're coming out from these
+established players and trying to set up
+their own stuff.
+I think we're starting to see that. I
+mean I and I and I think we'll see a lot
+more of that. I mean Anthropic is an
+example right? um we've we've certainly
+seen quite an exodus from open AI in
+particular and so with Mera Maratti and
+others um going out and and creating
+their own um AI companies. I don't think
+that all of them are trying to create
+the kind of foundational models, you
+know, from from scratch. Um there's all
+sorts of, you know, other um products
+that that and layers to AI that people
+are are looking at. Um but yeah,
+absolutely. And and by the way, one of
+the interesting phenomenons and I I
+don't know how big this will get. I
+don't know what you guys think, but um
+but you know, Sam Alman's whole vision
+for like we're going to see one one
+person billion dollar companies in the
+future because they're aided by AI
+because you can grow a company to be
+quite, you know, successful, big,
+whatever.
+Doesn't he have a bet going on with his
+friends like when that's going to happen
+or something? Didn't he say that like
+when the first unicorn single human
+being company happens?
+I wonder how much money they're putting
+on this. I don't even want to know,
+right? Um if they're if they're betting
+on it, that's hilarious. But but so we
+have not seen a billion dollar company
+created, but um there was just just
+recently an acquisition of an Israeli
+company, Base 44, which is basically a
+solo shop sold for 80 million to another
+company um after just 6 months. And it's
+basically it's a vibe coding company.
+Um, and it's basically like one dude.
+And so I think that I I don't think that
+that works for a, you know, all kinds of
+products. Um, you don't you don't build
+the next Microsoft with one person.
+That's, you know, even if we've reached
+peak employment, that's never going to
+happen. But for some products, it might
+be an option. And so that's also going
+to be interesting if we have people
+leave existing AI companies and go on to
+just, hey, I'm going to just grow this,
+you know, sell it, see what happens, and
+not hire a whole mess of people.
+You also got to be aware too of like the
+the uh the charlatans out there. Uh and
+this this is like prime uh environment
+for such a thing where you know it's
+very easy to raise money. You mentioned
+Mera Marotti, the former CTO of Open EI.
+She raised what? One and a half billion
+at a 10 billion valuation, something
+like that. Um, no product,
+no team, like literally nothing other
+than she used to work at OpenAI and be
+the CTO. Um, and then I'm totally blank.
+This was a European company, Arj. I'm
+totally blanking on their name, but they
+were like a no code AI company and they
+just went belly up. I'm completely
+blanking on that startup's name, but um,
+this just happened a couple days ago.
+And but there are a number of examples
+you know like I mean we saw this in web
+2.0 in the mobile era you know lofty
+promises and and underd delivering too.
+So I guess I guess my question because
+you know we hear Mark Zuckerberg hiring
+all these people the how much they're
+paying and so forth and then they and
+then Mark Zuckerberg comes out and
+announces this super intelligence group
+and they're going to do something. What
+is that something like? What do do you
+have any sense of what you know it's
+just like like we're gonna build AGI
+okay and then what like what does that
+mean like there's no product there so
+what what what do you think the product
+is
+you know what I I'm with you I it is not
+clear to me what other than the need to
+jump on the bandwagon and and you know
+be a part of this new technological
+transformation what the real strategy is
+um you know we've seen we've seen
+Meta acquire their way to growth, right?
+And this is a different iteration of
+that. Like we said, it's not acquiring a
+company, but it's acquiring talent. I
+have no idea. I mean, I I know he likes
+to talk about AI friends. I don't think
+that's a business strategy. Um, I mean
+it's it's very fraught for a number of
+reasons, including like what does it say
+about humanity if that's the direction
+we're going, but I also I just don't
+know what the appetite for it and the
+business model is. So, you know, that
+said, like don't count them out. um
+they've again they've managed to sort of
+acquire their way to to growth and so
+maybe they go down this route of
+building out their own technology, their
+own platforms,
+you know, maybe maybe maybe it's a
+platform play and developers figure out
+something creative to do with it. Um, or
+maybe they they realize down the road,
+you know what? We actually need to
+acquire X company that's like I don't
+mean X, but I mean just a company
+that's uh I mean maybe it could be X.
+Um,
+I don't think they want to actually got
+a product. No, I don't not. Yes.
+After Grock turn after Grock turned into
+what it called itself Mecca Hitler. I
+think uh that's out of the conversation.
+Agreed. Agreed. Beyond the valley.
+Um Steve, when we were planning for this
+episode, you were bringing out some
+interesting examples as we were just
+throwing some thoughts around around
+executives, right, and what they've been
+saying about um how they see AI
+impacting jobs or the kind of jobs they
+can do. And we were discussing kind of
+um how a few years ago it wasn't really
+cool to come out and say, "Hey, AI can
+do all of this." It was always no, you
+know, AI is coming, but you're always
+going to have a human in the loop and AI
+is going to help you. And it was this
+very kind of utopian narrative around
+how we would work with these uh
+wonderful AI systems. But that's
+changed, right?
+Yeah. And there's a actually this is why
+I wanted MicoL to come on this podcast
+with us episode with us because she and
+I discussed this very thing on Squawkbox
+a couple days ago last week. And it it's
+so fascinating here just to hear the
+change in tone. The Journal did a really
+good story even among non- tech CEOs and
+you know my cynical view again here is
+you're going to see even just non- tech
+companies they use Ford as an example in
+that Wall Street Journal story uh using
+this as an excuse just to trim the fat
+from middle management because they
+overhired and so many of these companies
+Intel is another one where if you're a
+middle manager like a VP level type of
+person your KPI or a key performance
+indicator for your your bosses is if
+whether you get a bonus or a raise or
+whatever is how many people have you
+hired underneath you and that becomes
+like a whole thing and the organizations
+get bloated and we went through this
+coming out of the pandemic and they
+didn't need to use AI as an excuse and
+those Microsoft layoffs we started the
+show talking about that those were
+mostly getting rid of the middle manager
+types and this idea like we have become
+too bloated and I and I can see this
+happening at so many other companies uh
+you know these kind of MBArained uh
+executives who, you know, they need to
+cut costs and they see what's going on
+with the tariff picture and the
+uncertainty ahead in the economy here in
+the United States. Um, and they need to
+uh inoculate themselves from that. And
+if AI is the excuse, fine. But now
+they're being rewarded for it because AI
+is the hot thing. Um, and it's it's okay
+to say that now. We're doing this
+because of AI, even if you're not.
+Yeah. I mean, I I I do think that we've
+we've seen this movie play out before. I
+think that that's absolutely part of
+what's going on and especially some of
+the the non- tech companies um where
+this is kind of the latest like crutch
+to to lean on where you're explaining
+your layoffs and you're trimming the fat
+and we see this happen uh you know every
+once in a while
+companies that are doing well also by
+the way I mean you cannot argue with
+Microsoft's numbers this isn't a an
+example of a company that's struggling
+and like oh we need to cut costs you
+know this is this is an opportunity to
+cut costs but I do think that with some
+of the companies, Microsoft included,
+um, you know, it's also it's a it's a it
+is a a a rep prioritization, right? And
+and and if you look at Meta, you know,
+if they're spending these hundreds of
+millions of dollars on this top top
+talent, well, I think probably down the
+road, like either you don't spend as
+much on other talent or you cut, you
+know, um, just strategically. Um, so,
+uh, it's a it's a reallocation re, you
+know, I'm using these words. I know
+these I like feel sick because these
+companies use these words and it just
+means layoffs. We're cutting people, but
+but there is this big technological
+transformation happening. Um, so, so I
+think it makes sense and it's again,
+it's not because we can have AI do all
+these jobs. We are not there. It's
+because we need to prioritize and
+reorient around AI. And so if you're
+like, you know, there are some cuts in
+Europe of people who are working on
+Candy Crush, like, okay, it's probably
+time to cut a few people there. You
+know, that's not that's not the cash
+cow.
+Sorry if you guys are big Candy Crush
+fans. I I don't know.
+I play only free Candy Crush. I've made
+it to like level like 500 something.
+Yeah, 500 something uh without spending
+a nickel on it. So, I'm proud of myself
+for that.
+That's brilliant. Um the the the other
+part of the equation here I I was at a
+tech conference in in Paris, an AI
+conference in Paris this week and one
+conversation I had with a founder, he
+said, "Oh, I I think large organization,
+large sways of organization are going to
+be fully automated in 3 years." And a
+large part of course of these kind of
+very bullish uh predictions are this
+idea that the tech industry keep talking
+about this agentic AI AI agents the
+these these uh AIs with the ability to
+kind of carry out tasks on our behalf
+and things like that. And you you you
+were speaking earlier about this idea of
+the kind of one-person company again
+that appears to be predicated on this
+technology developing to that kind of
+capability and scale as well. Um, are
+are these AI agents the future in your
+view, Mikall? Are we going to be working
+for or or with some of these agents?
+I think there's going to be a lot of
+resistance to working for AI agents. I
+know I've read like these quirky little
+stories here and there of like your AI
+boss. I I think there are probably going
+to be some really experimental, you
+know, startups uh just kind of playing
+around with this kind of stuff. Um, but
+I do not think that this is going to,
+you know, I I don't know about you guys.
+I I just I think there's going to be
+massive resistance to it. And, uh,
+there's a company out here that does
+kind of AI, you know, uh, based, uh, HR
+software, um, using a lot of AI to
+automate and kind of optimize, you know,
+some some some basic HR functions. and
+they released a product that basically
+provided like onboarding HR onboarding
+uh processes for AI for AI agents and
+just the the the I know it's ridiculous
+um it's really funny and it's very like
+it's very forward thinking but there was
+so much backlash just to that like we
+are not ready for this um and and so I I
+really I think we'll be working
+alongside AI we'll be utilizing it in
+more and more jobs, including us, you
+know, um, in the future. But I
+personally do not think we're going to
+be working for AI. I think people don't
+people don't want that.
+Yeah. And I know you bring this up
+because we talked about this on
+Squawkbox last week. Uh, and I was
+talking to It just so happens my I was
+visiting my sister down in Texas and one
+of her neighbors works in HR for a major
+tech company. I shouldn't say cuz we
+were talking just like over beers. Um,
+and but he was telling me at this major
+tech company that works on LLMs and is
+building this technology and you all
+this kind of stuff. They're talking in
+his role as an HR person. How do they
+train their workforce for a future when
+what you said we hope doesn't happen
+happens? An AI agent is your boss and
+feeding you those what your performance
+review is and making sure you hit your
+numbers if you're in sales or or what
+have you. what what that what that looks
+like. And I I was I panicked. I was just
+like I can't believe you guys are
+already talking about that.
+I I'm I'm shocked. I'm really like I I'm
+going to file that under it's not really
+going to happen.
+Yeah. I mean maybe they're just
+preparing like what if this happens?
+What do we do? But yeah, they might not
+know.
+I mean, you know, the whole thing here
+is like we're supposed to be in control,
+right? And so if employees don't want
+this, I don't think it's going to
+happen. And I just can't see a world
+again anytime soon, I guess, where this
+is something that employees feel
+comfortable with. You know, that's
+that's my sense.
+Mikall, we uh covered so much ground.
+Thank you for for joining us on this
+episode. It was a pleasure having you.
+Thank you guys so much. It was a
+pleasure speaking with you. Love all the
+the global insights. And um just please
+don't put an AI bot over me, okay? I
+don't want to be reviewed by any AI
+agent overlord. We'll try not to.
+Thanks so much.
+Bye.
+Beyond the valley.
+So Steve, Mikall was talking there. She
+was saying, "Please don't put any AI
+over me." I think that brings us to a
+very pertinent point here about our own
+careers and our own jobs,
+right? Like this is if I think about
+some of the stuff that these AI bots can
+do these days, it's quite advanced. I
+mean I've put through I've asked some of
+these bots before about research for
+example you know obviously thoroughly
+check whatever it comes out with but you
+know I've asked it just as experiments
+to bring up some research and it does a
+very very good job some of these things
+and then you've also got things like um
+these these companies that are able to
+create avatars of you speak and sound
+like you and I'm just thinking is
+nothing sacred. I mean, oh, Google
+Google literally has a fake podcast bot
+product. Like, it it'll literally you
+feed it the data and it'll make a
+podcast, it'll like do little fake
+laughs and jokes and it sounds a little
+contrived and it's more of an
+experiment, but yeah, it's I'm less
+worried about that though to be honest.
+I mean, until these things have a
+personality and can think, you know,
+like I I just don't think we're close to
+that yet. And I think um you know, maybe
+I'm being a little protective of myself
+here. Um I don't think people at least
+when they're watching news or reading
+news or the media, they want a human
+they feel like they can trust and talk
+to and understand. Uh more than that,
+now writing is a different thing. And I
+think um you and I both are writers as
+well as, you know, on air on TV. I've
+been a writer most of my career, an
+editor most of my career before I
+started doing TV full-time and I can
+totally see AI having a bigger role in
+let's just say you know a company
+announces a thing and you know it's like
+you know you're just rewriting an
+announcement basically I can see AI
+taking a heavier role in something like
+that but an AI can't go out there and
+meet with anonymous sources and get a
+scoop on what a company's doing or a
+politician is doing and things like
+that. So there are just some things that
+are just never that are very valuable
+that uh we do as journalists that I
+don't think is going to be replaceable
+but a good tool. I use it for research
+all the time. I use it more than Google.
+Yeah. And I think a lot of what we what
+we do do is it involves humans and
+involves a a sense of human not
+humanness. Not to get too kind of
+philosophical about it but I was
+thinking a lot about this about you know
+in a world where there is an increasing
+amount of AI around us. What does it
+mean to be human? How do we th those
+human connections that are so
+fundamental to what we do as a career,
+but also just life in general? Surely
+those become more amplified almost.
+Yeah. And it's kind of it's also kind of
+on you too, like you, the royal you. Um,
+you know, if you're a writer, don't use
+chat to help you write. Like I mean, you
+should be able to do that on your own.
+Um, you should be able to write an email
+at least uh to a source or something.
+And um if you're writing a story like I
+never like as much as I use chat GBT for
+research and just general as like just a
+Google replacement, right? I never used
+it to help me in a significant or in any
+way to write period. I've never said
+write me a script about, you know, Apple
+earnings or something. I've never done
+that. I have uploaded huge like S1
+filings or something to it and ask for
+summaries. That's super helpful, but I
+would never ask it to just do my job for
+me cuz I don't I I feel like just the
+creativity goes away.
+Yeah, absolutely. Yeah, that's a great p
+point to end on, Steve. I felt like we
+gave this first episode together a real
+good run.
+This is going to be good. This is going
+to be good. I can't wait for the Pokemon
+episode. We're going to go full We're
+going to do one hour
+on on Pokemon. It's going to be great.
+Yeah,
+it's going to be a whole series. We got
+to do a series. 10 episodes, an hour
+each. just going to be
+when we were having Zoom calls about
+this and you started drinking from a
+Pikachu uh mug. I was like, "Here we go.
+We we're we're in." Yeah, let's go.
+Oh, well, Steve, look. Loved all the
+insight. Thank you so much. Uh and
+really looking forward to what comes
+next. Thank you so much, Steve.
+Yeah, more to come. Thanks, Arjun.
+We'll be back for another episode of
+Beyond the Valley. Goodbye.
+Beyond the Valley.

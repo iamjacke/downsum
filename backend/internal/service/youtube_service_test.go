@@ -81,7 +81,7 @@ func TestGetVideoMetadata(t *testing.T) {
 	service := setupTestYouTubeService(t)
 
 	// Test with a known video ID
-	metaRaw, err := service.GetVideoMetadata(context.Background(), "dQw4w9WgXcQ")
+	metaRaw, err := service.GetVideoMetadata(context.Background(), "dQw4w9WgXcQ", "noembed")
 	require.NoError(t, err)
 	assert.NotNil(t, metaRaw)
 	meta := metaRaw.Metadata
@@ -93,7 +93,7 @@ func TestGetVideoMetadata(t *testing.T) {
 	assert.NotNil(t, metaRaw.RawJSON)
 
 	// Test with invalid video ID
-	_, err = service.GetVideoMetadata(context.Background(), "invalid_id")
+	_, err = service.GetVideoMetadata(context.Background(), "invalid_id", "noembed")
 	assert.Error(t, err)
 }
 
@@ -104,7 +104,7 @@ func TestGetVideoMetadataFallback(t *testing.T) {
 	}
 
 	// Test fallback to noembed
-	metaRaw, err := service.GetVideoMetadata(context.Background(), "dQw4w9WgXcQ")
+	metaRaw, err := service.GetVideoMetadata(context.Background(), "dQw4w9WgXcQ", "noembed")
 	require.NoError(t, err)
 	assert.NotNil(t, metaRaw)
 	meta := metaRaw.Metadata
