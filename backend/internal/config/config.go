@@ -90,7 +90,10 @@ type PromptConfig struct {
 
 // YouTubeConfig represents YouTube API configuration
 type YouTubeConfig struct {
-	APIKey string `yaml:"api_key"`
+	APIKey       string `yaml:"api_key"`
+	MaxRetries   int    `yaml:"max_retries"`
+	BaseTimeout  int    `yaml:"base_timeout"`
+	RetryBackoff int    `yaml:"retry_backoff"`
 }
 
 // GoogleOAuth2Config represents Google OAuth2 configuration

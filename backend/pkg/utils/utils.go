@@ -150,3 +150,12 @@ func GetMainPy() (string, error) {
 	start, _ := os.Getwd()
 	return FindUpwards(start, "main.py")
 }
+
+// GetGoBin возвращает путь к short_en_bin (или из ENV)
+func GetGoBin() (string, error) {
+	if val := os.Getenv("DOWNSUM_GO_BIN"); val != "" {
+		return val, nil
+	}
+	start, _ := os.Getwd()
+	return FindUpwards(start, "short_en_bin")
+}

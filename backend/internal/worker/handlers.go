@@ -51,8 +51,9 @@ func (h *TaskHandlers) HandleFetchTask(ctx context.Context, task *Task) error {
 	// Update state
 	h.stateManager.SetState(videoID, service.StateDownloading, 10, nil)
 
-	// Получаем pyOut один раз
-	pyOut, err := h.subtitleSvc.GetSubtitlePyOutput(ctx, videoID)
+	// Получаем pyOut с повторными попытками для сетевых ошибок
+	// Используем Go бинарник вместо Python для лучшей производительности
+	pyOut, err := h.subtitleSvc.GetSubtitleGoOutputWithRetry(ctx, videoID, 3)
 	if err != nil {
 		h.stateManager.SetState(videoID, service.StateError, 0, err)
 		return err

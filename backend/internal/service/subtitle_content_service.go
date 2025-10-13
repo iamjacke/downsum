@@ -2,30 +2,25 @@
 package service
 
 import (
-	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
-	"io"
 	"log"
-	"net/http"
 	"net/url"
-	"os/exec"
 	"path/filepath"
 	"strings"
 	"time"
 
-	"bufio"
-
+	"github.com/Jacke/downsum/internal/downsub"
 	"github.com/Jacke/downsum/internal/storage"
-	"github.com/Jacke/downsum/pkg/utils"
 	"go.uber.org/zap"
 )
 
-// Для тестируемости: подменяемые функции
-var httpGet = http.Get
-var execCommandContext = exec.CommandContext
+var (
+	downsubFetch    = downsub.Fetch
+	downsubDownload = downsub.Download
+)
 
 // SubtitleContentService handles the storage and retrieval of subtitle content files.
 // It provides functionality to manage subtitle files in different formats,
@@ -115,79 +110,163 @@ func (s *SubtitleContentService) DeleteSubtitleContent(ctx context.Context, vide
 	return s.storage.Delete(ctx, videoID)
 }
 
-// GetSubtitlePyOutput получает PyOutput (title/token)
-func (s *SubtitleContentService) GetSubtitlePyOutput(ctx context.Context, videoID string) (*PyOutput, error) {
+// GetSubtitleGoOutput получает PyOutput используя встроенную реализацию short_en
+func (s *SubtitleContentService) GetSubtitleGoOutput(ctx context.Context, videoID string) (*PyOutput, error) {
 	videoURL := fmt.Sprintf("https://www.youtube.com/watch?v=%s", videoID)
-	pythonBin, err := utils.GetPythonBin()
-	if err != nil {
-		s.logger.Error("python not found in .venv", zap.Error(err))
-		return nil, err
-	}
-	pythonScript, err := utils.GetMainPy()
-	if err != nil {
-		s.logger.Error("main.py not found", zap.Error(err))
-		return nil, err
-	}
-
 	ctxTimeout, cancel := context.WithTimeout(ctx, 60*time.Second)
 	defer cancel()
 
-	cmd := execCommandContext(ctxTimeout, pythonBin, pythonScript, videoURL)
-
-	stdoutPipe, err := cmd.StdoutPipe()
+	result, err := downsubFetch(ctxTimeout, videoURL)
 	if err != nil {
-		s.logger.Error("ошибка при получении stdout", zap.Error(err))
-		return nil, err
-	}
-	stderrPipe, err := cmd.StderrPipe()
-	if err != nil {
-		s.logger.Error("ошибка при получении stderr", zap.Error(err))
-		return nil, err
-	}
-
-	if err := cmd.Start(); err != nil {
-		s.logger.Error("ошибка при запуске python", zap.Error(err))
-		return nil, err
-	}
-
-	var stdoutBuf bytes.Buffer
-	stdoutScanner := bufio.NewScanner(stdoutPipe)
-	go func() {
-		for stdoutScanner.Scan() {
-			line := stdoutScanner.Text()
-			stdoutBuf.WriteString(line)
+		if errors.Is(err, downsub.ErrNoSubtitleToken) {
+			s.logger.Error("downsub не вернул token", zap.String("videoID", videoID), zap.Error(err))
+			return nil, fmt.Errorf("downsub не вернул title/token: %w", err)
 		}
-	}()
-
-	stderrScanner := bufio.NewScanner(stderrPipe)
-	go func() {
-		for stderrScanner.Scan() {
-			s.logger.Error("stderr python", zap.String("stderr", stderrScanner.Text()))
-		}
-	}()
-
-	if err := cmd.Wait(); err != nil {
-		if errors.Is(err, context.DeadlineExceeded) || ctxTimeout.Err() == context.DeadlineExceeded {
-			s.logger.Error("python script timeout", zap.Error(err))
-			return nil, fmt.Errorf("python script timeout: %w", err)
-		}
-		s.logger.Error("python завершился с ошибкой", zap.Error(err))
+		s.logger.Error("ошибка при запросе downsub", zap.String("videoID", videoID), zap.Error(err))
 		return nil, err
 	}
 
-	var pyOut PyOutput
-	if err := json.Unmarshal(stdoutBuf.Bytes(), &pyOut); err != nil {
-		s.logger.Error("ошибка при разборе JSON", zap.Error(err), zap.String("stdout", stdoutBuf.String()))
-		return nil, err
+	if result == nil || result.Token == "" || result.Title == "" {
+		s.logger.Error("downsub вернул пустой результат", zap.String("videoID", videoID))
+		return nil, fmt.Errorf("downsub не вернул title/token")
 	}
 
-	if pyOut.Token == "" || pyOut.Title == "" {
-		s.logger.Error("python не вернул title/token", zap.String("stdout", stdoutBuf.String()))
-		return nil, fmt.Errorf("python не вернул title/token: %s", stdoutBuf.String())
+	pyOut := &PyOutput{
+		Title: result.Title,
+		Token: result.Token,
 	}
-	s.logger.Info("python вернул", zap.Any("pyOut", pyOut))
+	s.logger.Info("downsub вернул", zap.Any("pyOut", pyOut))
 
-	return &pyOut, nil
+	return pyOut, nil
+}
+
+// GetSubtitlePyOutput получает PyOutput (title/token) - DEPRECATED: используйте GetSubtitleGoOutput
+func (s *SubtitleContentService) GetSubtitlePyOutput(ctx context.Context, videoID string) (*PyOutput, error) {
+	return s.GetSubtitleGoOutput(ctx, videoID)
+}
+
+// GetSubtitleGoOutputWithRetry получает pyOut с повторными попытками для сетевых ошибок, используя встроенный клиент DownSub
+func (s *SubtitleContentService) GetSubtitleGoOutputWithRetry(ctx context.Context, videoID string, maxRetries int) (*PyOutput, error) {
+	var lastErr error
+
+	for attempt := 0; attempt <= maxRetries; attempt++ {
+		if attempt > 0 {
+			s.logger.Info("повторная попытка получения pyOut (downsub)",
+				zap.String("videoID", videoID),
+				zap.Int("attempt", attempt),
+				zap.Error(lastErr),
+			)
+			// Экспоненциальная задержка: 30с, 60с, 90с
+			delay := time.Duration(30*attempt) * time.Second
+			time.Sleep(delay)
+		}
+
+		pyOut, err := s.GetSubtitleGoOutput(ctx, videoID)
+		if err == nil {
+			if attempt > 0 {
+				s.logger.Info("pyOut успешно получен после повторной попытки (downsub)",
+					zap.String("videoID", videoID),
+					zap.Int("attempts", attempt+1),
+				)
+			}
+			return pyOut, nil
+		}
+
+		lastErr = err
+
+		// Проверяем, стоит ли повторять попытку
+		if !s.shouldRetryError(err) {
+			s.logger.Info("ошибка не является сетевой, прекращаем повторы (downsub)",
+				zap.String("videoID", videoID),
+				zap.Error(err),
+			)
+			return nil, err
+		}
+	}
+
+	s.logger.Error("не удалось получить pyOut после всех попыток (downsub)",
+		zap.String("videoID", videoID),
+		zap.Int("maxRetries", maxRetries),
+		zap.Error(lastErr),
+	)
+	return nil, fmt.Errorf("failed after %d retries: %w", maxRetries, lastErr)
+}
+
+// GetSubtitlePyOutputWithRetry получает pyOut с повторными попытками для сетевых ошибок
+func (s *SubtitleContentService) GetSubtitlePyOutputWithRetry(ctx context.Context, videoID string, maxRetries int) (*PyOutput, error) {
+	var lastErr error
+
+	for attempt := 0; attempt <= maxRetries; attempt++ {
+		if attempt > 0 {
+			s.logger.Info("повторная попытка получения pyOut",
+				zap.String("videoID", videoID),
+				zap.Int("attempt", attempt),
+				zap.Error(lastErr))
+
+			// Увеличиваем таймаут с каждой попыткой
+			backoff := time.Duration(30*attempt) * time.Second
+			select {
+			case <-ctx.Done():
+				return nil, ctx.Err()
+			case <-time.After(backoff):
+			}
+		}
+
+		pyOut, err := s.GetSubtitlePyOutput(ctx, videoID)
+		if err == nil {
+			if attempt > 0 {
+				s.logger.Info("pyOut успешно получен после повторной попытки",
+					zap.String("videoID", videoID),
+					zap.Int("attempts", attempt+1))
+			}
+			return pyOut, nil
+		}
+
+		lastErr = err
+
+		// Проверяем, стоит ли повторять попытку
+		if !s.shouldRetryError(err) {
+			s.logger.Info("ошибка не подходит для повторной попытки",
+				zap.String("videoID", videoID),
+				zap.Error(err))
+			break
+		}
+
+		if attempt == maxRetries {
+			s.logger.Error("превышено максимальное количество попыток",
+				zap.String("videoID", videoID),
+				zap.Int("maxRetries", maxRetries),
+				zap.Error(lastErr))
+			break
+		}
+	}
+
+	return nil, fmt.Errorf("failed after %d attempts, last error: %w", maxRetries+1, lastErr)
+}
+
+// shouldRetryError определяет, стоит ли повторять попытку для данной ошибки
+func (s *SubtitleContentService) shouldRetryError(err error) bool {
+	errStr := err.Error()
+
+	// Повторяем для сетевых ошибок и таймаутов
+	retryableErrors := []string{
+		"Read timed out",
+		"timeout",
+		"connection refused",
+		"network is unreachable",
+		"no route to host",
+		"connection reset",
+		"broken pipe",
+		"context deadline exceeded",
+	}
+
+	for _, retryable := range retryableErrors {
+		if strings.Contains(strings.ToLower(errStr), strings.ToLower(retryable)) {
+			return true
+		}
+	}
+
+	return false
 }
 
 // DownloadAndSaveSubtitleWithPyOut скачивает и сохраняет файл по pyOut
@@ -195,23 +274,14 @@ func (s *SubtitleContentService) DownloadAndSaveSubtitleWithPyOut(ctx context.Co
 	baseURL := "https://download.subtitle.to/"
 	encodedTitle := strings.ReplaceAll(url.QueryEscape(pyOut.Title), "+", "%20")
 	downloadURL := fmt.Sprintf("%s?title=%s&url=%s&type=%s", baseURL, encodedTitle, pyOut.Token, format)
-	s.logger.Info("Downloading subtitle (py)", zap.String("format", format), zap.String("url", downloadURL))
+	s.logger.Info("Downloading subtitle (go)", zap.String("format", format), zap.String("url", downloadURL))
 
-	resp, err := httpGet(downloadURL)
+	content, err := downsubDownload(ctx, &downsub.Result{
+		Title: pyOut.Title,
+		Token: pyOut.Token,
+	}, format)
 	if err != nil {
 		s.logger.Error("download error", zap.Error(err), zap.String("url", downloadURL))
-		return nil, err
-	}
-	defer resp.Body.Close()
-
-	if resp.StatusCode != http.StatusOK {
-		s.logger.Error("can't load subtitle", zap.Int("status", resp.StatusCode), zap.String("url", downloadURL))
-		return nil, fmt.Errorf("can't load subtitle: HTTP %d", resp.StatusCode)
-	}
-
-	content, err := io.ReadAll(resp.Body)
-	if err != nil {
-		s.logger.Error("failed to read response body", zap.Error(err))
 		return nil, err
 	}
 

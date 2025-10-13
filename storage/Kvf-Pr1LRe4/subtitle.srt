@@ -1,0 +1,2183 @@
+1
+00:00:00,080 --> 00:00:01,360
+all right guys super excited to share
+
+2
+00:00:01,360 --> 00:00:03,040
+this new rag system with you today it
+
+3
+00:00:03,040 --> 00:00:05,600
+uses a combination of n8n superbase and
+
+4
+00:00:05,600 --> 00:00:07,520
+postgress for memory and it is the best
+
+5
+00:00:07,520 --> 00:00:09,719
+one that I've shown yet on this channel
+
+6
+00:00:09,719 --> 00:00:10,920
+so it's going to be watching a Google
+
+7
+00:00:10,920 --> 00:00:12,400
+drive folder and then when you upload a
+
+8
+00:00:12,400 --> 00:00:14,000
+file it's automatically going to figure
+
+9
+00:00:14,000 --> 00:00:15,360
+out what type of file it is the
+
+10
+00:00:15,360 --> 00:00:16,760
+respective logic is going to take place
+
+11
+00:00:16,760 --> 00:00:18,320
+for that type of file it's going to put
+
+12
+00:00:18,320 --> 00:00:19,840
+it into your vector database with
+
+13
+00:00:19,840 --> 00:00:23,000
+relevant metadata like file ID the name
+
+14
+00:00:23,000 --> 00:00:24,400
+when it was created when it was last
+
+15
+00:00:24,400 --> 00:00:26,320
+modified stuff like that then we have
+
+16
+00:00:26,320 --> 00:00:27,599
+another workflow that's watching those
+
+17
+00:00:27,599 --> 00:00:29,359
+files for updates if they're updated
+
+18
+00:00:29,359 --> 00:00:30,759
+it's going to delete the original record
+
+19
+00:00:30,759 --> 00:00:32,640
+from superbase it's going to change the
+
+20
+00:00:32,640 --> 00:00:35,840
+version history from V1 to V2 to V3 and
+
+21
+00:00:35,840 --> 00:00:37,680
+then it's going to reupert them into
+
+22
+00:00:37,680 --> 00:00:40,160
+super base with the relevant metadata if
+
+23
+00:00:40,160 --> 00:00:41,480
+you enjoy this type of content please
+
+24
+00:00:41,480 --> 00:00:42,559
+consider giving it a like it really
+
+25
+00:00:42,559 --> 00:00:44,280
+helps me out but without further Ado
+
+26
+00:00:44,280 --> 00:00:45,800
+let's get into the video okay this is
+
+27
+00:00:45,800 --> 00:00:46,760
+the workflow we're going to be getting
+
+28
+00:00:46,760 --> 00:00:48,840
+into today we have three main parts so
+
+29
+00:00:48,840 --> 00:00:50,440
+up here in the yellow we have the rag
+
+30
+00:00:50,440 --> 00:00:51,719
+agent we're not going to spend too much
+
+31
+00:00:51,719 --> 00:00:53,160
+time here if you want to learn how to
+
+32
+00:00:53,160 --> 00:00:54,719
+set this up step by step as far as the
+
+33
+00:00:54,719 --> 00:00:56,640
+postgress and the super base go check
+
+34
+00:00:56,640 --> 00:00:58,320
+out a previous video I'll link it up top
+
+35
+00:00:58,320 --> 00:01:00,079
+right now and that one will walk through
+
+36
+00:01:00,079 --> 00:01:01,399
+that kind of stuff so we've got the
+
+37
+00:01:01,399 --> 00:01:03,640
+agent that we'll be talking to for rag
+
+38
+00:01:03,640 --> 00:01:05,439
+then we have this green section which is
+
+39
+00:01:05,439 --> 00:01:06,960
+watching for files that are created
+
+40
+00:01:06,960 --> 00:01:08,600
+within the folder we have a trigger here
+
+41
+00:01:08,600 --> 00:01:10,320
+it's going to Loop through download
+
+42
+00:01:10,320 --> 00:01:12,040
+those files figure out what type of file
+
+43
+00:01:12,040 --> 00:01:13,840
+they are it'll go through respective
+
+44
+00:01:13,840 --> 00:01:16,360
+logic to extract the text um you know
+
+45
+00:01:16,360 --> 00:01:18,560
+optimally for that type of file and then
+
+46
+00:01:18,560 --> 00:01:20,079
+finally it'll put into superbase and
+
+47
+00:01:20,079 --> 00:01:21,439
+then when we're loading the information
+
+48
+00:01:21,439 --> 00:01:23,159
+we're going to load up all all different
+
+49
+00:01:23,159 --> 00:01:25,400
+types of metadata we'll get into that um
+
+50
+00:01:25,400 --> 00:01:26,960
+when we're walking through an example
+
+51
+00:01:26,960 --> 00:01:29,479
+and then finally we have in the blue the
+
+52
+00:01:29,479 --> 00:01:30,799
+same fold folder but we're watching for
+
+53
+00:01:30,799 --> 00:01:33,399
+files updated rather than created so
+
+54
+00:01:33,399 --> 00:01:35,360
+this is going to obviously it's going to
+
+55
+00:01:35,360 --> 00:01:37,079
+grab that file ID so it can delete the
+
+56
+00:01:37,079 --> 00:01:39,280
+original record that we just uploaded in
+
+57
+00:01:39,280 --> 00:01:41,320
+the previous workflow it's then going to
+
+58
+00:01:41,320 --> 00:01:43,280
+set the version so in the metadata we'll
+
+59
+00:01:43,280 --> 00:01:45,079
+have version one version two version
+
+60
+00:01:45,079 --> 00:01:47,200
+three and so on and so forth and then
+
+61
+00:01:47,200 --> 00:01:49,399
+same exact logic of going through figure
+
+62
+00:01:49,399 --> 00:01:50,880
+out what type of file it is putting it
+
+63
+00:01:50,880 --> 00:01:53,680
+into superbase with our metadata if you
+
+64
+00:01:53,680 --> 00:01:54,960
+guys want to download this workflow go
+
+65
+00:01:54,960 --> 00:01:56,320
+to the free school Community Linked In
+
+66
+00:01:56,320 --> 00:01:57,799
+the description click on YouTube
+
+67
+00:01:57,799 --> 00:01:59,360
+resources and then go to the Post
+
+68
+00:01:59,360 --> 00:02:00,759
+associated with the video you'll be able
+
+69
+00:02:00,759 --> 00:02:02,320
+to download the workflows right away
+
+70
+00:02:02,320 --> 00:02:03,079
+then if you're looking to take your
+
+71
+00:02:03,079 --> 00:02:04,320
+learning A little bit farther check out
+
+72
+00:02:04,320 --> 00:02:05,719
+the paid Community also linked in the
+
+73
+00:02:05,719 --> 00:02:07,439
+description we've got a great classroom
+
+74
+00:02:07,439 --> 00:02:08,759
+here with with deep dive topics I'm
+
+75
+00:02:08,759 --> 00:02:10,160
+doing one about Vector databases right
+
+76
+00:02:10,160 --> 00:02:12,040
+now this resource library is going to be
+
+77
+00:02:12,040 --> 00:02:14,080
+continuously updated every week we've
+
+78
+00:02:14,080 --> 00:02:15,519
+got a really great community in here all
+
+79
+00:02:15,519 --> 00:02:16,760
+your questions are guaranteed to get
+
+80
+00:02:16,760 --> 00:02:18,599
+answered we also are doing about five
+
+81
+00:02:18,599 --> 00:02:20,760
+live calls per week um so I'd love to
+
+82
+00:02:20,760 --> 00:02:22,239
+see you guys in here finally if you're
+
+83
+00:02:22,239 --> 00:02:23,440
+interested in me building out this type
+
+84
+00:02:23,440 --> 00:02:24,640
+of stuff for your business or you're
+
+85
+00:02:24,640 --> 00:02:26,280
+interested in AI Consulting then check
+
+86
+00:02:26,280 --> 00:02:28,040
+out my website link down below and book
+
+87
+00:02:28,040 --> 00:02:29,920
+in a call okay anyways back to the video
+
+88
+00:02:29,920 --> 00:02:30,959
+real quick just wanted to give a shout
+
+89
+00:02:30,959 --> 00:02:32,519
+out to Victor from the free school
+
+90
+00:02:32,519 --> 00:02:33,879
+Community he helped me out with this one
+
+91
+00:02:33,879 --> 00:02:35,599
+so really appreciate that Victor but
+
+92
+00:02:35,599 --> 00:02:37,760
+let's get into this actual build so we
+
+93
+00:02:37,760 --> 00:02:40,560
+have our agent we have our super base um
+
+94
+00:02:40,560 --> 00:02:42,280
+table which is just called documents in
+
+95
+00:02:42,280 --> 00:02:44,000
+this case and real quick we're just
+
+96
+00:02:44,000 --> 00:02:47,519
+going to chat with this guy ask um what
+
+97
+00:02:47,519 --> 00:02:50,840
+projects do we have in the database and
+
+98
+00:02:50,840 --> 00:02:52,560
+this is basically going to say we have
+
+99
+00:02:52,560 --> 00:02:54,159
+nothing so this is kind of just proving
+
+100
+00:02:54,159 --> 00:02:55,080
+that there's nothing in there we're
+
+101
+00:02:55,080 --> 00:02:57,480
+going to upload a project brief and then
+
+102
+00:02:57,480 --> 00:02:58,640
+we will be able to chat with it so
+
+103
+00:02:58,640 --> 00:03:00,680
+there's no projects in there now let's
+
+104
+00:03:00,680 --> 00:03:02,680
+add something so um looking at this
+
+105
+00:03:02,680 --> 00:03:04,040
+first logic as you can see we have two
+
+106
+00:03:04,040 --> 00:03:05,879
+triggers this one's deactivated because
+
+107
+00:03:05,879 --> 00:03:07,040
+when there's two triggers in the same
+
+108
+00:03:07,040 --> 00:03:09,000
+workflow and you hit test workflow they
+
+109
+00:03:09,000 --> 00:03:10,400
+can get confused so we're just
+
+110
+00:03:10,400 --> 00:03:13,959
+deactivating that bottom one for now um
+
+111
+00:03:13,959 --> 00:03:16,280
+okay so I've got project brief for
+
+112
+00:03:16,280 --> 00:03:17,680
+project wheel it's just got some
+
+113
+00:03:17,680 --> 00:03:19,720
+information in here we are going to take
+
+114
+00:03:19,720 --> 00:03:21,920
+project wheel drag it into our folder
+
+115
+00:03:21,920 --> 00:03:23,920
+called projects and that is the one that
+
+116
+00:03:23,920 --> 00:03:25,760
+is being watched for right here as you
+
+117
+00:03:25,760 --> 00:03:27,040
+can see it's called projects we'll hit
+
+118
+00:03:27,040 --> 00:03:28,480
+fetch test event to make sure that we're
+
+119
+00:03:28,480 --> 00:03:30,120
+getting the right project back and we
+
+120
+00:03:30,120 --> 00:03:33,040
+should see the name of it over here
+
+121
+00:03:33,040 --> 00:03:35,200
+right there project brief project wheel
+
+122
+00:03:35,200 --> 00:03:37,000
+okay so let's hit test workflow and
+
+123
+00:03:37,000 --> 00:03:38,120
+watch this stuff happen so it's going to
+
+124
+00:03:38,120 --> 00:03:39,400
+download the file right now and then
+
+125
+00:03:39,400 --> 00:03:40,519
+it's going to figure out okay this is a
+
+126
+00:03:40,519 --> 00:03:43,120
+Google doc from Google doc we turned it
+
+127
+00:03:43,120 --> 00:03:45,400
+into um a text file we did that right
+
+128
+00:03:45,400 --> 00:03:47,480
+here we extracted the text put it into
+
+129
+00:03:47,480 --> 00:03:49,480
+super base so let's walk through what
+
+130
+00:03:49,480 --> 00:03:52,760
+just happened um okay so first thing
+
+131
+00:03:52,760 --> 00:03:54,720
+we're do we're doing is just setting our
+
+132
+00:03:54,720 --> 00:03:56,760
+file ID and our file type so it's easier
+
+133
+00:03:56,760 --> 00:03:59,360
+to reference um for later so file ID is
+
+134
+00:03:59,360 --> 00:04:03,879
+the actual ID of the um Google doc so we
+
+135
+00:04:03,879 --> 00:04:07,120
+see this one is it ends in wol and we
+
+136
+00:04:07,120 --> 00:04:09,319
+come into here and we can see that right
+
+137
+00:04:09,319 --> 00:04:10,920
+here or actually you guys can't see it
+
+138
+00:04:10,920 --> 00:04:14,040
+it's in the URL but this file ends in WL
+
+139
+00:04:14,040 --> 00:04:15,200
+so that's just the file of the Google
+
+140
+00:04:15,200 --> 00:04:17,199
+Doc that we're looking for um and then
+
+141
+00:04:17,199 --> 00:04:18,600
+we're setting the file type which as you
+
+142
+00:04:18,600 --> 00:04:21,079
+can see was basically a Google doc so
+
+143
+00:04:21,079 --> 00:04:23,080
+from there we're feeding in the file ID
+
+144
+00:04:23,080 --> 00:04:26,440
+right here so that the Google download
+
+145
+00:04:26,440 --> 00:04:28,320
+or Google Drive download node can
+
+146
+00:04:28,320 --> 00:04:29,720
+actually download the correct file it's
+
+147
+00:04:29,720 --> 00:04:32,000
+going to be dynamic obviously and here's
+
+148
+00:04:32,000 --> 00:04:32,960
+one thing that we're doing that's kind
+
+149
+00:04:32,960 --> 00:04:35,000
+of important so within here we're
+
+150
+00:04:35,000 --> 00:04:37,199
+setting the options of you know
+
+151
+00:04:37,199 --> 00:04:38,600
+configuring this node and we're
+
+152
+00:04:38,600 --> 00:04:39,840
+basically saying okay if anything comes
+
+153
+00:04:39,840 --> 00:04:41,400
+back here that's a Google doc turn it
+
+154
+00:04:41,400 --> 00:04:43,160
+into a text file if it's a drawing turn
+
+155
+00:04:43,160 --> 00:04:45,520
+it into a JPEG slides turn it into
+
+156
+00:04:45,520 --> 00:04:47,199
+Microsoft PowerPoint and then sheets for
+
+157
+00:04:47,199 --> 00:04:49,520
+CSV and so now instead of getting back
+
+158
+00:04:49,520 --> 00:04:51,880
+that Google doc we're getting a text
+
+159
+00:04:51,880 --> 00:04:53,320
+file so we can view it right here and
+
+160
+00:04:53,320 --> 00:04:54,800
+it's just the plain text and it's being
+
+161
+00:04:54,800 --> 00:04:57,280
+stored as binary so from there we feed
+
+162
+00:04:57,280 --> 00:04:58,759
+it into the switch node which obviously
+
+163
+00:04:58,759 --> 00:05:00,199
+we have different options
+
+164
+00:05:00,199 --> 00:05:02,280
+um we're basically setting the routing
+
+165
+00:05:02,280 --> 00:05:04,280
+rules so if the file ID is this it's
+
+166
+00:05:04,280 --> 00:05:06,520
+going to go that and that way for PDF um
+
+167
+00:05:06,520 --> 00:05:07,759
+and then all these other options of
+
+168
+00:05:07,759 --> 00:05:09,720
+course um and if you want to take a look
+
+169
+00:05:09,720 --> 00:05:11,080
+for this I know I'm going to go kind of
+
+170
+00:05:11,080 --> 00:05:12,960
+fast through these examples but the
+
+171
+00:05:12,960 --> 00:05:14,600
+workflow will be available for download
+
+172
+00:05:14,600 --> 00:05:16,479
+in the free school Community um link for
+
+173
+00:05:16,479 --> 00:05:18,759
+that will be down in the description um
+
+174
+00:05:18,759 --> 00:05:20,160
+so you'll be able to just grab that plug
+
+175
+00:05:20,160 --> 00:05:23,080
+and play and then you will be able
+
+176
+00:05:23,080 --> 00:05:25,440
+to then you'll be able to just look at
+
+177
+00:05:25,440 --> 00:05:27,520
+what's going on within each node so
+
+178
+00:05:27,520 --> 00:05:29,400
+anyways from there it goes down this
+
+179
+00:05:29,400 --> 00:05:31,440
+path because it's a text file we can see
+
+180
+00:05:31,440 --> 00:05:33,160
+that when we're doing a text file all
+
+181
+00:05:33,160 --> 00:05:34,880
+we're going to do is extract from text
+
+182
+00:05:34,880 --> 00:05:36,759
+PDF extract from PDF and then Excel
+
+183
+00:05:36,759 --> 00:05:38,720
+we're doing some aggregation summarizing
+
+184
+00:05:38,720 --> 00:05:40,919
+and then for word docs and sort of
+
+185
+00:05:40,919 --> 00:05:43,240
+Windows docs we are um going to convert
+
+186
+00:05:43,240 --> 00:05:46,240
+them so from there we are uploading that
+
+187
+00:05:46,240 --> 00:05:48,840
+into our Vector database the only thing
+
+188
+00:05:48,840 --> 00:05:50,639
+really that's fancy going on here is
+
+189
+00:05:50,639 --> 00:05:55,720
+that we are um setting the metadata so
+
+190
+00:05:55,720 --> 00:05:57,720
+as you can see we have all this kind of
+
+191
+00:05:57,720 --> 00:05:59,120
+stuff coming through so the first one is
+
+192
+00:05:59,120 --> 00:06:01,120
+the file ID of course this is important
+
+193
+00:06:01,120 --> 00:06:03,919
+so that later we can feed the file ID
+
+194
+00:06:03,919 --> 00:06:06,319
+into superbase so we can delete the doc
+
+195
+00:06:06,319 --> 00:06:07,880
+and then upload something else in its
+
+196
+00:06:07,880 --> 00:06:10,240
+place um we have the version like I said
+
+197
+00:06:10,240 --> 00:06:12,120
+this later will change we have the
+
+198
+00:06:12,120 --> 00:06:15,080
+Creator created at last modified we have
+
+199
+00:06:15,080 --> 00:06:17,400
+the folder path hardcoded in there and
+
+200
+00:06:17,400 --> 00:06:19,280
+then um file name and file extension so
+
+201
+00:06:19,280 --> 00:06:23,039
+that's what's going on within the um
+
+202
+00:06:23,039 --> 00:06:25,840
+metadata so as you can see this output
+
+203
+00:06:25,840 --> 00:06:27,560
+two items so we should have two vectors
+
+204
+00:06:27,560 --> 00:06:30,080
+in our super base if we go into check
+
+205
+00:06:30,080 --> 00:06:32,280
+here we can see there we go they just
+
+206
+00:06:32,280 --> 00:06:33,960
+popped up so we have project brief
+
+207
+00:06:33,960 --> 00:06:36,080
+project wheel we'll click into here and
+
+208
+00:06:36,080 --> 00:06:38,080
+we can see some metadata so what we're
+
+209
+00:06:38,080 --> 00:06:40,759
+looking at is um the Creator obviously
+
+210
+00:06:40,759 --> 00:06:43,319
+the file ID we see the version and then
+
+211
+00:06:43,319 --> 00:06:45,319
+oops and then other stuff that we
+
+212
+00:06:45,319 --> 00:06:47,800
+obviously configured in there right so
+
+213
+00:06:47,800 --> 00:06:48,560
+that's all that's going on in the
+
+214
+00:06:48,560 --> 00:06:50,680
+metadata and now what we're going to do
+
+215
+00:06:50,680 --> 00:06:53,919
+is since we have that information we are
+
+216
+00:06:53,919 --> 00:06:55,400
+going to first of all chat with our
+
+217
+00:06:55,400 --> 00:06:56,639
+agent to make sure that it's getting it
+
+218
+00:06:56,639 --> 00:06:58,960
+right so in Project wheel let's just ask
+
+219
+00:06:58,960 --> 00:07:03,000
+for some key features of this project
+
+220
+00:07:03,000 --> 00:07:07,879
+so what are some key features of project
+
+221
+00:07:07,879 --> 00:07:09,800
+wheel while this is loading off I'll
+
+222
+00:07:09,800 --> 00:07:11,840
+just say um we're going to be going even
+
+223
+00:07:11,840 --> 00:07:13,720
+deeper with this sort of rag system I'm
+
+224
+00:07:13,720 --> 00:07:15,120
+doing a deep dive right now in my paid
+
+225
+00:07:15,120 --> 00:07:17,080
+Community about about Vector databases
+
+226
+00:07:17,080 --> 00:07:18,840
+and rag so but anyways here's some
+
+227
+00:07:18,840 --> 00:07:20,000
+features of project wheel data
+
+228
+00:07:20,000 --> 00:07:21,879
+integration automated syncing
+
+229
+00:07:21,879 --> 00:07:23,720
+customizable dashboards and data
+
+230
+00:07:23,720 --> 00:07:26,160
+cleaning and as you can see it got that
+
+231
+00:07:26,160 --> 00:07:29,240
+all right so that's perfect um one more
+
+232
+00:07:29,240 --> 00:07:30,440
+thing I'll I'll show is that we have our
+
+233
+00:07:30,440 --> 00:07:31,960
+chat history this is the postgress that
+
+234
+00:07:31,960 --> 00:07:35,479
+we're using if we go down here to um
+
+235
+00:07:35,479 --> 00:07:37,919
+this most recent entry we have some key
+
+236
+00:07:37,919 --> 00:07:39,039
+features so this is what the AI
+
+237
+00:07:39,039 --> 00:07:40,280
+responded with let me actually just make
+
+238
+00:07:40,280 --> 00:07:41,879
+this a little bit bigger so here's the
+
+239
+00:07:41,879 --> 00:07:43,240
+key features the AI just responded with
+
+240
+00:07:43,240 --> 00:07:45,120
+and then here's what we just asked which
+
+241
+00:07:45,120 --> 00:07:47,159
+was what are some key features of
+
+242
+00:07:47,159 --> 00:07:49,080
+project wheel so that's sort of how all
+
+243
+00:07:49,080 --> 00:07:50,599
+this memory is being stored in postgress
+
+244
+00:07:50,599 --> 00:07:51,879
+rather than if you're using a Windows
+
+245
+00:07:51,879 --> 00:07:54,400
+chat buffer memory all that all this
+
+246
+00:07:54,400 --> 00:07:56,360
+kind of stuff is going to be stored in
+
+247
+00:07:56,360 --> 00:07:58,360
+naden so that's kind of how the
+
+248
+00:07:58,360 --> 00:08:01,000
+postgress and super base work in
+
+249
+00:08:01,000 --> 00:08:03,520
+conjunction okay so from there let's
+
+250
+00:08:03,520 --> 00:08:06,039
+test out this workflow and let me make
+
+251
+00:08:06,039 --> 00:08:07,919
+this a little bigger so it fully
+
+252
+00:08:07,919 --> 00:08:10,759
+captures everything okay perfect that
+
+253
+00:08:10,759 --> 00:08:14,120
+was going to bother me if not okay so
+
+254
+00:08:14,120 --> 00:08:16,680
+let's deactivate that node and turn this
+
+255
+00:08:16,680 --> 00:08:19,280
+one on and now all we have to do is come
+
+256
+00:08:19,280 --> 00:08:21,639
+into project wheel we will change
+
+257
+00:08:21,639 --> 00:08:23,599
+something real quick so let's just
+
+258
+00:08:23,599 --> 00:08:25,800
+change um let's just change the name
+
+259
+00:08:25,800 --> 00:08:27,680
+keep it real simple
+
+260
+00:08:27,680 --> 00:08:30,039
+project um
+
+261
+00:08:30,039 --> 00:08:31,360
+butter I don't know why butter is the
+
+262
+00:08:31,360 --> 00:08:32,800
+first thing that just came to mind
+
+263
+00:08:32,800 --> 00:08:35,200
+that's probably not good anyways Project
+
+264
+00:08:35,200 --> 00:08:38,880
+Butter um we'll go back into the folder
+
+265
+00:08:38,880 --> 00:08:40,519
+and make sure that it gets modified okay
+
+266
+00:08:40,519 --> 00:08:43,159
+so 312 um that means that we just
+
+267
+00:08:43,159 --> 00:08:45,800
+modified it and it has seen this change
+
+268
+00:08:45,800 --> 00:08:49,200
+so we'll come into the um file updated
+
+269
+00:08:49,200 --> 00:08:51,800
+node we'll hit fetch test
+
+270
+00:08:51,800 --> 00:08:55,160
+event and you know hopefully this one
+
+271
+00:08:55,160 --> 00:08:57,080
+actually registers that that was an
+
+272
+00:08:57,080 --> 00:08:59,480
+updated file so we'll test this workl
+
+273
+00:08:59,480 --> 00:09:02,040
+flow we'll see everything happen um so
+
+274
+00:09:02,040 --> 00:09:04,560
+right now these record IDs were okay so
+
+275
+00:09:04,560 --> 00:09:06,240
+it just got deleted as you can see it
+
+276
+00:09:06,240 --> 00:09:08,160
+got deleted in here we're setting the
+
+277
+00:09:08,160 --> 00:09:10,680
+version so the previous version on this
+
+278
+00:09:10,680 --> 00:09:12,440
+side as you can see was V1 and now
+
+279
+00:09:12,440 --> 00:09:15,440
+coming out is V2 um downloads the file
+
+280
+00:09:15,440 --> 00:09:17,200
+it's still a Google doc does the same
+
+281
+00:09:17,200 --> 00:09:19,240
+thing with text and then we're uploading
+
+282
+00:09:19,240 --> 00:09:21,760
+the metadata over here which as you can
+
+283
+00:09:21,760 --> 00:09:24,000
+see right here the version now is V2 so
+
+284
+00:09:24,000 --> 00:09:25,000
+let's hop
+
+285
+00:09:25,000 --> 00:09:27,360
+into subbase is this going to
+
+286
+00:09:27,360 --> 00:09:28,640
+automatically refresh or do I have to
+
+287
+00:09:28,640 --> 00:09:31,519
+refresh okay I'm going to refresh we
+
+288
+00:09:31,519 --> 00:09:33,680
+will see we have only two so it didn't
+
+289
+00:09:33,680 --> 00:09:35,640
+duplicate them it didn't just delete
+
+290
+00:09:35,640 --> 00:09:37,240
+them it deleted them and then put in the
+
+291
+00:09:37,240 --> 00:09:38,560
+new information which as you can see
+
+292
+00:09:38,560 --> 00:09:41,000
+right here Project Butter perfect and
+
+293
+00:09:41,000 --> 00:09:44,160
+then in here we should see V2 so we have
+
+294
+00:09:44,160 --> 00:09:44,839
+the
+
+295
+00:09:44,839 --> 00:09:46,880
+version um also what's cool to see is
+
+296
+00:09:46,880 --> 00:09:48,560
+that we see that it was originally
+
+297
+00:09:48,560 --> 00:09:51,600
+created at this time um I'm having
+
+298
+00:09:51,600 --> 00:09:53,279
+trouble understanding what's going on
+
+299
+00:09:53,279 --> 00:09:54,920
+here
+
+300
+00:09:54,920 --> 00:09:58,440
+2202 and then 2212 so as you can see
+
+301
+00:09:58,440 --> 00:10:00,040
+it's changing it know that it originally
+
+302
+00:10:00,040 --> 00:10:01,959
+was created at that time and now we've
+
+303
+00:10:01,959 --> 00:10:03,800
+modified it at this time it's still
+
+304
+00:10:03,800 --> 00:10:04,880
+keeping everything else pretty much
+
+305
+00:10:04,880 --> 00:10:07,279
+consistent but that's how that works
+
+306
+00:10:07,279 --> 00:10:10,320
+so um if I was to come
+
+307
+00:10:10,320 --> 00:10:14,079
+into this guy and now we ask about
+
+308
+00:10:14,079 --> 00:10:15,920
+Project
+
+309
+00:10:15,920 --> 00:10:20,760
+Butter what are some no I'll just say
+
+310
+00:10:20,760 --> 00:10:24,560
+what's our budget for project butter and
+
+311
+00:10:24,560 --> 00:10:26,839
+hopefully that works because um I
+
+312
+00:10:26,839 --> 00:10:28,480
+changed the name of Project Butter but
+
+313
+00:10:28,480 --> 00:10:29,880
+also within this
+
+314
+00:10:29,880 --> 00:10:32,120
+project wheel okay so that's what I was
+
+315
+00:10:32,120 --> 00:10:35,000
+worried about so we only changed it here
+
+316
+00:10:35,000 --> 00:10:36,680
+but other places it's it's known as
+
+317
+00:10:36,680 --> 00:10:38,079
+project wheel and up here it's known as
+
+318
+00:10:38,079 --> 00:10:41,120
+project wheel so maybe it wasn't the
+
+319
+00:10:41,120 --> 00:10:42,839
+best example I probably should have
+
+320
+00:10:42,839 --> 00:10:44,320
+changed some actual information that
+
+321
+00:10:44,320 --> 00:10:46,959
+came through here but that's not really
+
+322
+00:10:46,959 --> 00:10:48,399
+the point of the video as you can see it
+
+323
+00:10:48,399 --> 00:10:51,720
+got updated here so
+
+324
+00:10:51,720 --> 00:10:54,480
+um yeah it worked as it should I just
+
+325
+00:10:54,480 --> 00:10:55,720
+didn't really think through the what I
+
+326
+00:10:55,720 --> 00:10:56,839
+wanted to change because right here it's
+
+327
+00:10:56,839 --> 00:10:59,720
+still known as project wheel so I guess
+
+328
+00:10:59,720 --> 00:11:01,200
+we'll just do one more thing real quick
+
+329
+00:11:01,200 --> 00:11:03,760
+so previously we're saying that this
+
+330
+00:11:03,760 --> 00:11:06,360
+kickoff meeting is December 1st um let's
+
+331
+00:11:06,360 --> 00:11:07,959
+change this to
+
+332
+00:11:07,959 --> 00:11:10,720
+December 15th okay so our kickoff
+
+333
+00:11:10,720 --> 00:11:13,160
+meeting is now December 15th going to
+
+334
+00:11:13,160 --> 00:11:15,320
+our Drive okay this just got updated it
+
+335
+00:11:15,320 --> 00:11:17,639
+knows that we modified it let's go back
+
+336
+00:11:17,639 --> 00:11:20,320
+into our agent and run this again so we
+
+337
+00:11:20,320 --> 00:11:21,920
+will see now it we'll go to version
+
+338
+00:11:21,920 --> 00:11:24,959
+three so we'll hit fetch test event I
+
+339
+00:11:24,959 --> 00:11:25,800
+don't really need to do this I could
+
+340
+00:11:25,800 --> 00:11:26,839
+have just triggered the workflow we'll
+
+341
+00:11:26,839 --> 00:11:27,680
+test the
+
+342
+00:11:27,680 --> 00:11:30,680
+workflow we'll watch it delete um the
+
+343
+00:11:30,680 --> 00:11:32,079
+reason I'm limiting I'll show you guys
+
+344
+00:11:32,079 --> 00:11:34,279
+in a sec also um once we just make sure
+
+345
+00:11:34,279 --> 00:11:37,600
+that this is working so we should have
+
+346
+00:11:37,600 --> 00:11:41,480
+IDs 56 and 57 in here
+
+347
+00:11:41,480 --> 00:11:43,519
+now oh I guess it already did it too
+
+348
+00:11:43,519 --> 00:11:44,800
+quick for me okay yeah it did it too
+
+349
+00:11:44,800 --> 00:11:47,200
+quick for me so V3 as you can see and
+
+350
+00:11:47,200 --> 00:11:49,320
+now we can come back into our agent and
+
+351
+00:11:49,320 --> 00:11:50,600
+ask about
+
+352
+00:11:50,600 --> 00:11:55,360
+the um timeline of project
+
+353
+00:11:57,320 --> 00:11:59,440
+wheel okay what is the timeline for Pro
+
+354
+00:11:59,440 --> 00:12:01,079
+wheel it should understand that and we
+
+355
+00:12:01,079 --> 00:12:04,399
+should be getting back um December 15th
+
+356
+00:12:04,399 --> 00:12:06,040
+is the kickoff like we did so December
+
+357
+00:12:06,040 --> 00:12:08,680
+15th December 18th and January 12th okay
+
+358
+00:12:08,680 --> 00:12:10,000
+so now that we see how that's working
+
+359
+00:12:10,000 --> 00:12:11,680
+and we see that um you know we're
+
+360
+00:12:11,680 --> 00:12:13,000
+getting the version changed and the
+
+361
+00:12:13,000 --> 00:12:16,800
+modification date changed let us look at
+
+362
+00:12:16,800 --> 00:12:17,959
+what's going on okay this is the
+
+363
+00:12:17,959 --> 00:12:20,519
+execution of the V3 um project wheel
+
+364
+00:12:20,519 --> 00:12:22,079
+that we just did so we're downloading
+
+365
+00:12:22,079 --> 00:12:24,600
+the file um we're grabbing the file ID
+
+366
+00:12:24,600 --> 00:12:26,360
+that we set here of course so we set the
+
+367
+00:12:26,360 --> 00:12:28,600
+file ID the file type and then within
+
+368
+00:12:28,600 --> 00:12:30,720
+sub base we had to do sort of a little
+
+369
+00:12:30,720 --> 00:12:33,000
+filter to make sure that we're deleting
+
+370
+00:12:33,000 --> 00:12:36,519
+the correct item so as you can see the
+
+371
+00:12:36,519 --> 00:12:38,040
+operation is delete we're deleting a row
+
+372
+00:12:38,040 --> 00:12:39,920
+within our table called documents and
+
+373
+00:12:39,920 --> 00:12:41,360
+then we're selecting a string and this
+
+374
+00:12:41,360 --> 00:12:42,639
+is kind of the filter we're doing so
+
+375
+00:12:42,639 --> 00:12:45,920
+it's metadata um and then the dash with
+
+376
+00:12:45,920 --> 00:12:47,560
+two greater than signs kind of just
+
+377
+00:12:47,560 --> 00:12:49,519
+signifying okay within the metadata what
+
+378
+00:12:49,519 --> 00:12:52,120
+are we looking for which is a file ID so
+
+379
+00:12:52,120 --> 00:12:54,040
+back in here this is our metadata right
+
+380
+00:12:54,040 --> 00:12:55,600
+and then within the metadata we have we
+
+381
+00:12:55,600 --> 00:12:57,360
+have right here file ID and then we have
+
+382
+00:12:57,360 --> 00:12:59,240
+the file ID
+
+383
+00:12:59,240 --> 00:13:02,160
+so we're just defining file ID equals
+
+384
+00:13:02,160 --> 00:13:06,279
+like Dot and then within two um asteris
+
+385
+00:13:06,279 --> 00:13:08,760
+we're doing the actual file ID of course
+
+386
+00:13:08,760 --> 00:13:10,120
+and so then once we do that what we get
+
+387
+00:13:10,120 --> 00:13:13,040
+back is two items because there were two
+
+388
+00:13:13,040 --> 00:13:16,279
+vectors right so in this case it was
+
+389
+00:13:16,279 --> 00:13:17,560
+only two vectors if it was a longer
+
+390
+00:13:17,560 --> 00:13:19,320
+document and maybe depends on the way we
+
+391
+00:13:19,320 --> 00:13:20,959
+were splitting it and you know chunking
+
+392
+00:13:20,959 --> 00:13:23,639
+it obviously but it's likely going to be
+
+393
+00:13:23,639 --> 00:13:24,880
+more than just one vector that's
+
+394
+00:13:24,880 --> 00:13:26,959
+associated with a single file so in that
+
+395
+00:13:26,959 --> 00:13:29,920
+case it would return like maybe 15 items
+
+396
+00:13:29,920 --> 00:13:31,040
+and if you did that then it's going to
+
+397
+00:13:31,040 --> 00:13:32,480
+send like 15 items through the rest of
+
+398
+00:13:32,480 --> 00:13:34,560
+this logic so that's why we just limited
+
+399
+00:13:34,560 --> 00:13:35,959
+it to one so no matter what it's going
+
+400
+00:13:35,959 --> 00:13:37,440
+to grab the first one which always is
+
+401
+00:13:37,440 --> 00:13:40,519
+going to have the previous version the
+
+402
+00:13:40,519 --> 00:13:42,079
+previous file ID all that kind of stuff
+
+403
+00:13:42,079 --> 00:13:44,600
+so we're fine with that from there we
+
+404
+00:13:44,600 --> 00:13:46,519
+want to set the version and so my first
+
+405
+00:13:46,519 --> 00:13:48,800
+thought was okay let's do a code node
+
+406
+00:13:48,800 --> 00:13:50,240
+just so every time it's going to iterate
+
+407
+00:13:50,240 --> 00:13:51,320
+through it's going to increase the
+
+408
+00:13:51,320 --> 00:13:54,639
+version by one and when I tried that as
+
+409
+00:13:54,639 --> 00:13:56,959
+you can see on this left hand side
+
+410
+00:13:56,959 --> 00:13:59,079
+version is a string so you can tell
+
+411
+00:13:59,079 --> 00:14:00,920
+obviously right here there's an A so it
+
+412
+00:14:00,920 --> 00:14:03,320
+means it's a string which is just a word
+
+413
+00:14:03,320 --> 00:14:06,120
+um but if you look up here like lines is
+
+414
+00:14:06,120 --> 00:14:08,920
+40 and one and there's a little hashtag
+
+415
+00:14:08,920 --> 00:14:10,759
+meaning that this is a number so just a
+
+416
+00:14:10,759 --> 00:14:12,959
+different variable type variable type so
+
+417
+00:14:12,959 --> 00:14:14,639
+when I tried to do it with a code node
+
+418
+00:14:14,639 --> 00:14:16,079
+it wasn't updating the version
+
+419
+00:14:16,079 --> 00:14:17,199
+accurately
+
+420
+00:14:17,199 --> 00:14:20,240
+because you can't do math on a word
+
+421
+00:14:20,240 --> 00:14:22,560
+right so I realized okay well maybe I
+
+422
+00:14:22,560 --> 00:14:24,120
+could try to in the code node convert
+
+423
+00:14:24,120 --> 00:14:25,079
+this
+
+424
+00:14:25,079 --> 00:14:28,199
+to a number variable type and then it
+
+425
+00:14:28,199 --> 00:14:29,440
+could do it but I was like okay well we
+
+426
+00:14:29,440 --> 00:14:30,920
+might as well just grab a 40 mini or you
+
+427
+00:14:30,920 --> 00:14:33,199
+could probably even use like um even
+
+428
+00:14:33,199 --> 00:14:34,160
+even
+
+429
+00:14:34,160 --> 00:14:36,959
+a cheaper model 40 mini is pretty cheap
+
+430
+00:14:36,959 --> 00:14:38,199
+but then I just basically said your goal
+
+431
+00:14:38,199 --> 00:14:39,480
+is to take the incoming version number
+
+432
+00:14:39,480 --> 00:14:41,079
+and add one to it because it's going to
+
+433
+00:14:41,079 --> 00:14:42,199
+be able to understand what's coming
+
+434
+00:14:42,199 --> 00:14:44,480
+through so the example if you get V1
+
+435
+00:14:44,480 --> 00:14:46,000
+you're going to get V2 if you get V4
+
+436
+00:14:46,000 --> 00:14:48,839
+you're going to give out V4 or V5 and I
+
+437
+00:14:48,839 --> 00:14:50,600
+said always output it in a field called
+
+438
+00:14:50,600 --> 00:14:52,240
+version just so when we're referencing
+
+439
+00:14:52,240 --> 00:14:54,199
+it later for the metadata it's
+
+440
+00:14:54,199 --> 00:14:56,800
+consistent um and then I just gave it
+
+441
+00:14:56,800 --> 00:14:58,160
+the incoming version number down here so
+
+442
+00:14:58,160 --> 00:14:59,720
+I just drag that in there
+
+443
+00:14:59,720 --> 00:15:02,360
+and that's all I did within this node so
+
+444
+00:15:02,360 --> 00:15:05,279
+once we have the version um and we still
+
+445
+00:15:05,279 --> 00:15:07,839
+have the original file ID right so we're
+
+446
+00:15:07,839 --> 00:15:09,680
+getting this kind of stuff but then we
+
+447
+00:15:09,680 --> 00:15:12,120
+can reference the file ID from back here
+
+448
+00:15:12,120 --> 00:15:13,560
+sorry it keeps jumping around when we're
+
+449
+00:15:13,560 --> 00:15:16,639
+in the execute or yeah execution um then
+
+450
+00:15:16,639 --> 00:15:17,920
+we just do the same exact thing of
+
+451
+00:15:17,920 --> 00:15:20,079
+downloading the file we're going through
+
+452
+00:15:20,079 --> 00:15:21,800
+the route of course and then we're
+
+453
+00:15:21,800 --> 00:15:23,440
+inserting it into superbase and then
+
+454
+00:15:23,440 --> 00:15:26,959
+within this superbase um or sorry not
+
+455
+00:15:26,959 --> 00:15:28,560
+superbase within the the document
+
+456
+00:15:28,560 --> 00:15:29,959
+default
+
+457
+00:15:29,959 --> 00:15:32,959
+within the data default loader um we're
+
+458
+00:15:32,959 --> 00:15:34,240
+setting the metadata and everything's
+
+459
+00:15:34,240 --> 00:15:35,279
+the same the only thing we changed
+
+460
+00:15:35,279 --> 00:15:37,040
+obviously is that the the version we
+
+461
+00:15:37,040 --> 00:15:39,279
+wanted to reference um whatever we got
+
+462
+00:15:39,279 --> 00:15:41,079
+from that open AI node that's called set
+
+463
+00:15:41,079 --> 00:15:43,839
+version we're just grabbing the message
+
+464
+00:15:43,839 --> 00:15:45,920
+content called version and so then
+
+465
+00:15:45,920 --> 00:15:49,000
+here's what's getting put into our um
+
+466
+00:15:49,000 --> 00:15:50,360
+super base as you can see the version
+
+467
+00:15:50,360 --> 00:15:52,399
+has been updated to V3 and then that's
+
+468
+00:15:52,399 --> 00:15:53,600
+basically
+
+469
+00:15:53,600 --> 00:15:56,800
+it okay sweet so
+
+470
+00:15:56,800 --> 00:15:59,480
+now real quick let's just activate this
+
+471
+00:15:59,480 --> 00:16:01,040
+one and turn this one back on and we'll
+
+472
+00:16:01,040 --> 00:16:03,920
+just show like a PDF running through so
+
+473
+00:16:03,920 --> 00:16:05,519
+I'm going to go to our Google doc which
+
+474
+00:16:05,519 --> 00:16:07,199
+was Project
+
+475
+00:16:07,199 --> 00:16:11,639
+wheel going to download this guy as a
+
+476
+00:16:11,639 --> 00:16:13,680
+PDF and then we're just going to drag
+
+477
+00:16:13,680 --> 00:16:15,720
+this into our
+
+478
+00:16:15,720 --> 00:16:18,519
+projects so we got that in here we are
+
+479
+00:16:18,519 --> 00:16:19,720
+now going
+
+480
+00:16:19,720 --> 00:16:22,720
+to just test the workflow and we should
+
+481
+00:16:22,720 --> 00:16:24,160
+see that it's being downloaded obviously
+
+482
+00:16:24,160 --> 00:16:25,519
+it's a PDF and as you can see now it
+
+483
+00:16:25,519 --> 00:16:28,160
+went to the router of a PDF we extracted
+
+484
+00:16:28,160 --> 00:16:30,440
+the text from this binary and we got the
+
+485
+00:16:30,440 --> 00:16:32,440
+same exact information back and now that
+
+486
+00:16:32,440 --> 00:16:34,040
+should also be in super base as you can
+
+487
+00:16:34,040 --> 00:16:35,680
+see it just pop through and this is
+
+488
+00:16:35,680 --> 00:16:38,440
+Project Butter and this was a um a
+
+489
+00:16:38,440 --> 00:16:39,800
+version one because it was a new thing
+
+490
+00:16:39,800 --> 00:16:41,399
+that we created right so as you can see
+
+491
+00:16:41,399 --> 00:16:43,839
+it's also the file extension PDF whereas
+
+492
+00:16:43,839 --> 00:16:45,839
+the first time we did Project Butter it
+
+493
+00:16:45,839 --> 00:16:48,920
+was an application Google doc
+
+494
+00:16:48,920 --> 00:16:51,399
+so yeah awesome that's how that works um
+
+495
+00:16:51,399 --> 00:16:52,680
+I didn't want this one to go too long I
+
+496
+00:16:52,680 --> 00:16:54,480
+kind of just wanted to give over give a
+
+497
+00:16:54,480 --> 00:16:56,720
+brief overview of what's going on here
+
+498
+00:16:56,720 --> 00:16:59,639
+um now expanding off of this right so so
+
+499
+00:16:59,639 --> 00:17:00,839
+like I said in my paid Community I'll
+
+500
+00:17:00,839 --> 00:17:02,120
+probably be building off of this and
+
+501
+00:17:02,120 --> 00:17:03,759
+talking about um making things a little
+
+502
+00:17:03,759 --> 00:17:06,799
+more production ready and one thing that
+
+503
+00:17:06,799 --> 00:17:09,240
+I'm starting to play around with is how
+
+504
+00:17:09,240 --> 00:17:11,439
+would you let's say we came in here and
+
+505
+00:17:11,439 --> 00:17:13,520
+we deleted this right we deleted this
+
+506
+00:17:13,520 --> 00:17:16,079
+file we no longer want this project
+
+507
+00:17:16,079 --> 00:17:17,199
+nothing's going to happen it's going to
+
+508
+00:17:17,199 --> 00:17:18,799
+stay within our super base because we
+
+509
+00:17:18,799 --> 00:17:20,919
+haven't set up any logic to handle
+
+510
+00:17:20,919 --> 00:17:22,880
+deleting stuff and right now it's no big
+
+511
+00:17:22,880 --> 00:17:24,640
+deal right because we know these two
+
+512
+00:17:24,640 --> 00:17:26,559
+were the PDFs from this path and we can
+
+513
+00:17:26,559 --> 00:17:29,080
+just delete them but when you get to the
+
+514
+00:17:29,080 --> 00:17:31,520
+point where you have multiple documents
+
+515
+00:17:31,520 --> 00:17:34,240
+and a document has 10 or 15 vectors
+
+516
+00:17:34,240 --> 00:17:36,440
+rather than just two you can't be doing
+
+517
+00:17:36,440 --> 00:17:39,000
+that so um basically the logic that
+
+518
+00:17:39,000 --> 00:17:41,320
+we're going to be going through is we're
+
+519
+00:17:41,320 --> 00:17:43,200
+going to be running one one flow that's
+
+520
+00:17:43,200 --> 00:17:45,799
+going to grab all of the file IDs right
+
+521
+00:17:45,799 --> 00:17:46,960
+it's going to grab all the file IDs that
+
+522
+00:17:46,960 --> 00:17:48,679
+are in your super base and then we're
+
+523
+00:17:48,679 --> 00:17:49,520
+going to have another one that's
+
+524
+00:17:49,520 --> 00:17:51,520
+grabbing all of the file file IDs that
+
+525
+00:17:51,520 --> 00:17:53,600
+are within this drive and then you're
+
+526
+00:17:53,600 --> 00:17:54,840
+basically going to merge those together
+
+527
+00:17:54,840 --> 00:17:57,720
+and check which ones don't have matches
+
+528
+00:17:57,720 --> 00:17:58,919
+and then any of them that don't have
+
+529
+00:17:58,919 --> 00:18:02,600
+have that can't join we will feed into a
+
+530
+00:18:02,600 --> 00:18:05,440
+delete superbas node and we'll feed
+
+531
+00:18:05,440 --> 00:18:07,640
+those file IDs into there and this would
+
+532
+00:18:07,640 --> 00:18:09,480
+be some sort of scheduled trigger it
+
+533
+00:18:09,480 --> 00:18:11,000
+could run once a day it could run every
+
+534
+00:18:11,000 --> 00:18:13,280
+few hours just to check it's basically
+
+535
+00:18:13,280 --> 00:18:15,919
+just comparing right um and yeah so that
+
+536
+00:18:15,919 --> 00:18:18,320
+would be a really cool way to pretty
+
+537
+00:18:18,320 --> 00:18:19,760
+much really make this thing automated
+
+538
+00:18:19,760 --> 00:18:22,000
+but for now that's all I've got um like
+
+539
+00:18:22,000 --> 00:18:23,480
+I said if you guys appreciated this
+
+540
+00:18:23,480 --> 00:18:24,799
+video please give it a like it really
+
+541
+00:18:24,799 --> 00:18:26,559
+helps me out the link to download it
+
+542
+00:18:26,559 --> 00:18:27,919
+will be in the free school Community
+
+543
+00:18:27,919 --> 00:18:30,080
+down below and um that's going to be it
+
+544
+00:18:30,080 --> 00:18:31,760
+for today so really appreciate you guys
+
+545
+00:18:31,760 --> 00:18:34,120
+making it the end of this video um I'll
+
+546
+00:18:34,120 --> 00:18:37,880
+see you guys in the next one thanks

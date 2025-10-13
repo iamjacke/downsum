@@ -2,10 +2,12 @@ package service
 
 import (
 	"context"
+	"fmt"
 	"strings"
 	"testing"
 
 	"github.com/Jacke/downsum/internal/config"
+	"github.com/Jacke/downsum/internal/downsub"
 	"github.com/Jacke/downsum/internal/model"
 	"github.com/jmoiron/sqlx"
 	"github.com/stretchr/testify/assert"
@@ -67,43 +69,78 @@ type mockSubtitleService struct{ mock.Mock }
 
 func TestDownloadSubtitle2_Success(t *testing.T) {
 	logger, _ := zap.NewDevelopment()
-	service := &SubtitleContentService{logger: logger}
-	videoID := "bgXS91nXYkE"
+	storageMock := new(mockStorage)
+	testContent := []byte("fake subtitle content")
+	storageMock.On("SaveFile", mock.Anything, mock.Anything, testContent).Return(nil).Once()
+
+	origFetch := downsubFetch
+	origDownload := downsubDownload
+	downsubFetch = func(ctx context.Context, videoURL string) (*downsub.Result, error) {
+		return &downsub.Result{Title: "Test Title", Token: "test-token", Status: "200"}, nil
+	}
+	downsubDownload = func(ctx context.Context, res *downsub.Result, format string) ([]byte, error) {
+		return testContent, nil
+	}
+	t.Cleanup(func() {
+		downsubFetch = origFetch
+		downsubDownload = origDownload
+	})
+
+	service := &SubtitleContentService{
+		logger:  logger,
+		storage: storageMock,
+	}
+	videoID := "gGJ8kR0pSzU"
 
 	content, err := service.downloadSubtitle(context.Background(), videoID, "txt")
 	assert.NoError(t, err)
 	assert.NotEmpty(t, content)
 	logger.Info("content", zap.Int("content length", int(len(content))))
-	assert.Greater(t, len(content), 100, "Контент слишком маленький, возможно скачивание не удалось")
-	assert.Equal(t, len(content), 22782)
+	assert.Equal(t, testContent, content)
 	assert.NotContains(t, strings.ToLower(string(content)), "404", "В ответе не должно быть 404")
 	assert.NotContains(t, strings.ToLower(string(content)), "not found", "В ответе не должно быть 'not found'")
+	storageMock.AssertExpectations(t)
 }
 
 func TestDownloadSubtitle2_BadJSON(t *testing.T) {
 	logger, _ := zap.NewDevelopment()
-	service := &SubtitleContentService{logger: logger}
-	// Передаём некорректный videoID, чтобы python-скрипт вывел невалидный JSON
+	service := &SubtitleContentService{logger: logger, storage: new(mockStorage)}
+	origFetch := downsubFetch
+	downsubFetch = func(ctx context.Context, videoURL string) (*downsub.Result, error) {
+		return nil, downsub.ErrNoSubtitleToken
+	}
+	t.Cleanup(func() { downsubFetch = origFetch })
+	// Передаём некорректный videoID, чтобы downsub не смог вернуть корректный token
 	_, err := service.downloadSubtitle(context.Background(), "invalid", "srt")
 	assert.Error(t, err)
-	assert.Contains(t, err.Error(), "python не вернул title/token")
+	assert.Contains(t, err.Error(), "downsub не вернул title/token")
 }
 
 func TestDownloadSubtitle2_EmptyToken(t *testing.T) {
 	logger, _ := zap.NewDevelopment()
-	service := &SubtitleContentService{logger: logger}
+	service := &SubtitleContentService{logger: logger, storage: new(mockStorage)}
+	origFetch := downsubFetch
+	downsubFetch = func(ctx context.Context, videoURL string) (*downsub.Result, error) {
+		return &downsub.Result{Title: "", Token: ""}, nil
+	}
+	t.Cleanup(func() { downsubFetch = origFetch })
 	// Передаём videoID, который гарантированно не вернёт token (например, несуществующее видео)
 	_, err := service.downloadSubtitle(context.Background(), "notarealvideoid", "srt")
 	assert.Error(t, err)
-	assert.Contains(t, err.Error(), "python не вернул title/token")
+	assert.Contains(t, err.Error(), "downsub не вернул title/token")
 }
 
-func TestDownloadSubtitle2_PythonError(t *testing.T) {
+func TestDownloadSubtitle2_DownsubError(t *testing.T) {
 	logger, _ := zap.NewDevelopment()
-	service := &SubtitleContentService{logger: logger}
+	service := &SubtitleContentService{logger: logger, storage: new(mockStorage)}
+	origFetch := downsubFetch
+	downsubFetch = func(ctx context.Context, videoURL string) (*downsub.Result, error) {
+		return nil, fmt.Errorf("request failed")
+	}
+	t.Cleanup(func() { downsubFetch = origFetch })
 	// Передаём несуществующий videoID, чтобы получить ошибку запуска
 	badID := "not_a_url"
 	_, err := service.downloadSubtitle(context.Background(), badID, "srt")
 	assert.Error(t, err)
-	assert.Contains(t, err.Error(), "unexpected end of JSON input")
+	assert.Contains(t, err.Error(), "request failed")
 }
