@@ -37,9 +37,24 @@ func (m *MockSubtitleContentService) DownloadAndSaveSubtitle(ctx context.Context
 	return args.Get(0).([]byte), args.Error(1)
 }
 
+func (m *MockSubtitleContentService) GetSubtitleGoOutput(ctx context.Context, videoID string) (*service.PyOutput, error) {
+	args := m.Called(ctx, videoID)
+	return args.Get(0).(*service.PyOutput), args.Error(1)
+}
+
+func (m *MockSubtitleContentService) GetSubtitleGoOutputWithRetry(ctx context.Context, videoID string, maxRetries int) (*service.PyOutput, error) {
+	args := m.Called(ctx, videoID, maxRetries)
+	return args.Get(0).(*service.PyOutput), args.Error(1)
+}
+
 func (m *MockSubtitleContentService) GetSubtitlePyOutput(ctx context.Context, videoID string) (*service.PyOutput, error) {
 	args := m.Called(ctx, videoID)
 	return args.Get(0).(*service.PyOutput), args.Error(1)
+}
+
+// Satisfy updated interface by delegating retry to the existing expectation
+func (m *MockSubtitleContentService) GetSubtitlePyOutputWithRetry(ctx context.Context, videoID string, maxRetries int) (*service.PyOutput, error) {
+	return m.GetSubtitlePyOutput(ctx, videoID)
 }
 
 func (m *MockSubtitleContentService) DownloadAndSaveSubtitleWithPyOut(ctx context.Context, videoID string, format string, pyOut *service.PyOutput) ([]byte, error) {
@@ -81,7 +96,7 @@ func TestHandleFetchTask_FullFlow(t *testing.T) {
 	title := "Test Video Title"
 
 	// Ожидания моков
-	mockSubtitleSvc.On("GetSubtitlePyOutput", mock.Anything, videoID).Return(&service.PyOutput{Title: title, Token: "test-token"}, nil).Once()
+	mockSubtitleSvc.On("GetSubtitleGoOutputWithRetry", mock.Anything, videoID, 3).Return(&service.PyOutput{Title: title, Token: "test-token"}, nil).Once()
 	mockSubtitleSvc.On("DownloadAndSaveSubtitleWithPyOut", mock.Anything, videoID, "txt", mock.AnythingOfType("*service.PyOutput")).Return([]byte("txt content"), nil).Once()
 	mockSubtitleSvc.On("DownloadAndSaveSubtitleWithPyOut", mock.Anything, videoID, "srt", mock.AnythingOfType("*service.PyOutput")).Return([]byte("srt content"), nil).Once()
 

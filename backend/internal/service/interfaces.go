@@ -8,7 +8,7 @@ import (
 	"github.com/jmoiron/sqlx"
 )
 
-// PyOutput описывает результат работы python-скрипта (title и token для скачивания субтитров)
+// PyOutput описывает результат работы downsub-клиента (title и token для скачивания субтитров)
 type PyOutput struct {
 	Title string `json:"title"`
 	Token string `json:"token"`
@@ -35,6 +35,9 @@ type SubtitleContentServiceInterface interface {
 	DeleteSubtitleContent(ctx context.Context, videoID string) error
 	DownloadAndSaveSubtitle(ctx context.Context, videoID string, format string) ([]byte, error)
 	GetSubtitlePyOutput(ctx context.Context, videoID string) (*PyOutput, error)
+	GetSubtitleGoOutput(ctx context.Context, videoID string) (*PyOutput, error)
+	GetSubtitlePyOutputWithRetry(ctx context.Context, videoID string, maxRetries int) (*PyOutput, error)
+	GetSubtitleGoOutputWithRetry(ctx context.Context, videoID string, maxRetries int) (*PyOutput, error)
 	DownloadAndSaveSubtitleWithPyOut(ctx context.Context, videoID string, format string, pyOut *PyOutput) ([]byte, error)
 }
 

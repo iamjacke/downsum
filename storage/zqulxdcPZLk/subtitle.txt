@@ -1,0 +1,1209 @@
+What is up? What's up everybody?
+>> Welcome. Welcome.
+>> Good morning, good afternoon, good
+evening, wherever you are.
+>> Yeah. So, we got a good one for you guys
+today. Uh we're going to be talking
+about some intro to agent stuff. So,
+start building AI agents, core concepts
+for devs. Let's go. My name is Chris. Uh
+I'm a product research engineer at
+NVIDIA and I'm joined by
+>> Oh, hi. Hi everyone, my name is Anu.
+Chris is my new friend. Um, we are
+really excited to do this live Q&A. Um,
+I joined Nvidia a few months ago. I um
+actually do uh developer marketing for
+our um large open-source AI model um
+models that launch. You know, we we
+co-arket with everyone. So, we're going
+to be talking a lot about Neotron today,
+but we're going to demo um different
+models that you might be excited about
+like GPOSS, which we just worked with
+OpenAI with. Uh we've also got Quen on
+our platform. So, um you know, if
+there's something that you want to see,
+like let us know. Let us know in the
+chat.
+>> Yes.
+>> Let me know if my mic is working well.
+>> You sound great now. You sound
+absolutely great now. Yes.
+>> A live stream without, you know, like a
+last minute halaloo.
+Yeah, we we got some we got a few slides
+talking about how you can get engaged,
+how you can stay engaged. Uh so, first
+things first, we're going to talk about
+this a little bit more in depth, but
+we've got build.invidia.com.
+This is the platform where you can see
+all of our models. You can try them out.
+You can play with them before you uh
+before you download them and and and run
+them yourself. Uh we'll move to the next
+slide.
+hugging face. Of course, this is where
+all of our models go. So, uh if you have
+any questions about the models or data
+sets or technical reports or blogs that
+we write on this platform, use the the
+community features there like uh you
+know on the model itself. You can leave
+comments in the discussion uh forum. Uh
+we're we're monitoring those to make
+sure we're we're capturing your guys'
+feedback and and understanding how
+you're using these models and and
+everything like that. We'll go to the
+next slide.
+And of course, you can join us at
+Discord, discord.gg/invidia
+developers. So, this is a a discord
+filled with uh invidians and and you
+guys uh we love interacting with you.
+Come in, leave a chat, uh say hello, you
+know, whatever you want. We're we're
+always happy to uh we're always happy to
+to to chat basically. Yeah.
+And uh you can email directly at
+developer community.com.
+Pretty self-explanatory for that one. If
+you want to if you want to drop a drop a
+message, there's your place to do it. I
+believe we have another one.
+We might not have another one, but I'm
+going to let you tell them about what
+we've got coming up at the end of
+October.
+>> Yeah. Yeah. So, we have GTC DC coming up
+at the end of October. So, this will be
+um one of our GTC satellite events in
+Washington DC here on the East Coast. I
+live in New York, so I'm always pro
+things being on the the East Coast. Um
+there's going to be a lot of great
+content for developers as well as, you
+know, everyone across the board. Um a
+lot of exciting updates since the last
+GTC um early earlier this year.
+>> Let's go. And with that, we're gonna get
+into the event.
+>> Woohoo.
+Anu, take us away.
+>> Okay, great. Let's start with agents.
+So, what are agents? Um, if you are on
+LinkedIn or any other thing, you've
+probably been seeing a lot of different
+posts about how this is going to disrupt
+the whole world. Um, but let's talk
+about what Asians actually are. So, I
+have one diagram that Chris and I both
+like that we can um show while we talk
+about this.
+So I like to think about agents as like
+it's a form of automation. It's the next
+level of automation that we have. So
+it's not like inventing fire, but it's
+like inventing a turbocharged fireplace.
+So most um applications with or without
+AI are reactive to human input. agents
+use the reasoning capabilities of AI
+models to be able to decide and keep
+state and um trigger uh background tasks
+that can be more complex can interact
+with other tools um to you know make
+sure that you're you're running in real
+time um not necessarily with human
+input.
+>> What do you think Chris?
+>> Yeah, I mean that's exactly right. It
+it's you know agents have uh a lot of
+capacity to do things that don't
+necessarily require the level of human
+in the loop uh supervision that a lot of
+traditional programs have. Uh they also
+don't require as firm you know
+instructions or specific scaffolding to
+to really you know uh let us do cool
+things basically you know to simplify a
+little bit. Yeah, routing, right? Like
+these are what the Asian frameworks
+provide, right? It's easier to route,
+you know, the different paths of your
+application versus like if we were
+building a traditional application,
+right? Like Chris and I would be like
+making very, you know, um detail
+oriented uh architecture diagrams,
+right? Like this you can kind of go a
+little uh a little bit higher level of
+abstraction in my opinion.
+>> No, for sure. I mean, it's it's true as
+well to to to talk about the fact that
+like you don't have to be as explicit,
+right? It's not these these extremely
+concrete if thens with with, you know,
+building an agent. It gives you a lot of
+flexibility. It gives the application a
+lot of flexibility. uh and it doesn't
+require you to preset every single
+condition that might arise during uh the
+the course of uh uh the course of work
+right so it's uh
+>> yeah I think the two important things
+right that we're talking about right
+like what we're what we were just
+talking about is orchestration right
+like it's the routing um from you know
+task to task right so that is like that
+is easier than it was in the past the
+important thing that's that's I feel
+like the key difference between like an
+agentic application versus a regular
+application is state. Um so like
+normally as we said earlier like you
+change state based on human input. Um
+this is you know smarter state that
+could be actually anything that your
+application is tracking.
+>> Yeah. And it's this idea of like state
+slashmemory that I I think is uh
+something that lets our agents be like
+useful. Right. So if we if we had done
+this presentation let's say in uh in 20
+you know 23 or whatever uh like I don't
+think this would have been as forward in
+a key component right the fact that like
+the agent should have some idea of what
+has or will or could happen and I think
+you know things like memory and state
+have allowed us to really push forward
+and they've become just a mandatory
+piece of the agent puzzle even when
+we're first getting started And as we'll
+see, like memory and state doesn't have
+to be fancy or complex, right? Uh but
+but we but it should exist in some
+capacity. Yeah, absolutely.
+>> Well, you know what, Chris? Okay, I see
+that someone asked in the chat. Um I
+love agents improving my life. Can I
+make my espresso? So, actually, I think
+that's a use case that we should
+investigate. Um here is what's left of
+my iced coffee. If we did have a really
+great agentic application, like you
+know, it would see that I'm in trouble
+off screen. make a make a fresh espresso
+for me.
+>> So true. I mean, they have the they
+already have the coffee making robots
+and SFO. All we need to do is is set a
+trigger action for when when they see
+the
+>> This is a perfect example, right? Like
+to use one of those robots. I need to go
+up and be like, "Okay, you know, it's
+it's still summer. Give me an iced
+coffee." But like an agent application
+would be like, "Yeah, she wants a cold
+brew right now."
+>> That's right. That's right. And and part
+of part of what we're talking about as
+well is like something like that robot
+that is uh able to do some function and
+likely we can interact with it through
+some API, right? That's an extension of
+the agent to allow it to interact with
+the world in that tool fashion, right?
+And you're going to see that these
+whenever we're talking about agents,
+it's just a we're it's like, you know, t
+tminus three minutes until we're talking
+about tools. And I think that's
+something that we we haven't really in
+traditional programming, right? We we
+manually wire these tools up. Whereas
+with agents, we can just tell them they
+exist, tell them how to use them, and
+then the agent's going to be able to
+dynamically decide when and where to use
+them, which is again such a impactful
+piece of of this puzzle of building
+systems that that do useful things in
+the world or on the world. Yeah, and
+Chris is going to show this in our
+sample code um later today. You can
+actually see how like the routing code,
+you know, it's almost subtle, but it is
+different the way that you um you know,
+define the different steps and the
+methods that you have. So, that'll
+that's something I think is really
+interesting.
+>> Heck yeah.
+>> Cool. So, should we get into some
+>> I think so.
+>> Demos. Okay, we're going to go to
+build.envidia.com. So, this is one of my
+favorite things that we have here at
+Nvidia. Um actually let me zoom in. Um
+so this is what we call our our API
+catalog. So um a lot of these open
+models that we work with um other
+partners with other collaborators as
+well as our own are here and they're
+available for you to try out and like a
+sandbox capability. Um so we're going to
+talk about Neotron. So actually I'll
+demo Neotron first. Um and then we can
+do some of the other ones that you might
+have also like heard in the news
+recently. So let's do should I do nano?
+Yeah. Okay. So um this is one of our
+neatron models. Uh we have some sample
+prompts. Um you can also enable things
+like reasoning if it's a reasoning
+model. Um you can change different
+parameters that um you would you know
+these would be the configuration
+parameters in your API call. Um I'm
+going to do a sample uh just simple text
+one right now.
+Okay. Okay, so strawberry contains three
+Rs. Here's the breakdown. Um, let me
+know if you can see this. I can zoom in
+even more. Um, since this is a reasoning
+model, let's actually like kick the
+tires of the reasoning. So, I I asked a
+different uh model to give me a sample
+question that would show off like
+multi-step reasoning.
+Um, in the UI, this is where you can see
+the reasoning tokens. Actually, this is
+a pretty good one. Um you can see that
+there are multiple steps uh that the the
+model is going through to give us the
+the answer to our question. Uh this is
+kind of like you know when you're doing
+a math test so showing your work. Um
+it's actually best practice to you know
+you can use this for debugging and
+logging and making sure that your
+application is working as intended. But
+like this is really for on the developer
+the metadata side. It's not best
+practice to show this to the user. So
+like think of this tool as is good for
+like prototyping and learning um you
+know in a fast way. So this is an
+example that I have not tested before. I
+am curious to see how it works. But it's
+a it's a multi-step racing pro model uh
+problem. So a store sells three items.
+Item A costs $10, item B cost $15, and
+item C cost 25. A customer buys five
+units of um item A, three units of item
+B, a total of two units of item C, and
+another unspecified item. The customer's
+total bill is $155. So, what is the
+price of the unspecified item? Let's see
+what happens.
+And one thing while this is thinking
+just because it's probably going to
+think for a little bit uh a new actually
+on the parameters side you can see that
+we have a number of different parameters
+and one of the parameters that we have
+with this uh Neotron nano v2 is actually
+called the max thinking tokens. So this
+max thinking tokens is a new feature to
+this model which is like a reasoning
+budget right. So instead of just saying,
+"Hey model, think right like uh we we we
+we'd love for you to think a little
+bit." You can say like really think this
+like really think this one through or
+like you know what this one doesn't
+require as much thought so we're keeping
+budget low. Uh just just one of the
+things that you can do through through
+build and through through these models.
+It's one thing that like it's fun to
+play around with but like when you are
+building an application right and like
+if you are doing this in production and
+you have um you know you're budgeting
+for your resources like you might want
+to play around with this. I personally
+find like when I'm using LLMs, right? I
+often get like too much um back um
+especially with like these are very
+complex models if you want to you know
+manage your cost like make sure you play
+with these and like I would actually set
+these like conservatively um depending
+on what you're working on. So yeah, so
+these are the um
+thinking thinking budget as well, but
+here are some of the parameters that
+should look familiar with to you if you
+have used these models before, right?
+Like max tokens just a great way to cut
+off truncate how much of the output that
+you're giving getting. Um temperature I
+sometimes like call this like the
+kookiness factor. So you can um you know
+slide it up or down with how creative
+you want your your model to be. Um you
+can also play around with the sampling
+which also affects you know um how on
+target or um you know exempering is your
+your response can be. Um so this is our
+our demo of uh Neotron. But what I love
+about um every model available on the
+API catalog is that here you can
+actually get um the code all the
+boilerplate to pop this into your own
+application or if you wanted to try this
+out you know on a standalone script on
+on your own um on your own machine. So
+um for this one we have Python. Um we're
+using the OpenAI library which is pretty
+standard across you know um most of
+these platforms. Um
+like I said the parameters here this is
+how they show up and it gives you the
+code. This is like where you might uh if
+you're doing this you know from scratch
+you might run into a few uh issues but
+you can just pop this out. Uh and it'll
+update with um what you put into the UI
+which is also really helpful if you're
+doing a long long text prompt. So this
+is Python. Um for JavaScript developers,
+we've got Node. Looks pretty similar.
+And then again, if you just want to try
+this on your um in your in your
+terminal, like you can just pop out um
+the the batch.
+>> Cool. So
+>> yes,
+>> let's look at just very very quickly
+because I I think I ended up talking
+longer on that than I meant to. Um I'll
+show you just some of the other models
+that we have available for you to try
+out. Uh we recently worked with OpenAI
+to launch GPTO OSS. So this UI looks
+pretty similar. Um you can try it out
+here.
+Yeah. So um you can search for all of
+these. We also have vision and audio
+model. We have multimodal models on this
+on this platform. So you can upload your
+own images if you want to do image
+recognition. um you can do you know
+transcription and other multimodal um
+tasks for for different models.
+>> Yes, excellent stuff. Before we move to
+the next section, we're actually going
+to take a little pause to answer some of
+your guys' questions. Uh thanks for
+keeping the chat popping. Uh definitely
+keep leaving questions and comments.
+Love reading all of it. Uh so we'll have
+the first question up on the old screen
+arena here uh to to see. Agents are
+amazing. I've used them to build my own
+version of Jarvis for home life. I am
+curious though, how do you handle
+establishing privilege access
+management? Excellent question. Uh so I
+mean the way that I would think about
+agents in uh 2025 is very similar to the
+way that I think about uh you know
+junior devs and developers in 2025,
+right? Which is that we should be
+including these uh you know let if we're
+in some kind of AWS-l like system,
+right? We should be making sure that
+they're treated as though they are
+developers. We should give them the same
+access restrictions, making sure they're
+using uh you know, worker accounts or
+worker roles that uh that that have very
+strict and uh set permissions. uh the
+the best way that I have seen today to
+do this is again just treat those uh
+those autonomous systems as if they are
+uh people in your org that are very new
+and and potentially uh very very risky a
+new any comments to add there
+>> no exactly like service accounts
+different roles because if you think of
+an agent application it has different
+components but these are the same
+components that you're probably already
+working with if you're working in an
+application right so I'll go back to uh
+this diagram, right? So like let's say
+I'm working with databases like make
+sure you have using principles of lease
+privilege, right? Like give the agent
+the minimum amount of access that it
+needs uh to complete its tasks. So this
+these are the same principles you use
+for um you know security and privacy.
+Just apply it to your your application.
+>> Excellent. We'll take one more right now
+and then we'll move into the next demo.
+So if we want to flash the next question
+up on the old screen here. Uh so will I
+need to use a distilled version for nano
+edge device purposes? So nano uh FP8 is
+on the way. Uh this is uh going to be
+our uh you know recommendation if you're
+using those uh those uh smaller memory
+capacity GPUs. Uh in essence, the answer
+to your question is quantized
+definitely. Uh distilled version. Uh
+spoiler alert, all of the nano uh 9B
+series is distilled. In fact, we
+originally built a 12 billion parameter
+model and distilled it down to 9 uh in
+order to improve its friendliness for
+smaller capacity GPUs. Uh so you
+shouldn't need to distill it more but we
+will provide additional levels of
+quantization so you can run it on
+smaller devices. Absolutely true
+>> question I I feel like it's hard to give
+a yes or no. It it depends on your
+resource the resources that you have.
+These are pretty small models to begin
+with. So I wouldn't start with
+distillation. See how it works out of
+the box that can fit within your
+capacity. uh and then look into you know
+hopefully lightweight
+uh quantization optimization techniques.
+>> FP8 is on the way though so uh you can
+you can uh yeah that's right James
+aggressive quantization rock and roll.
+All right so what we're going to do now
+is uh before getting to more questions
+we're actually going to look at a little
+bit of code uh and and kind of build our
+first agent. Uh we're going to use uh
+one of the models uh you know from
+buildonvide.com to do this. Uh so if I
+could have my screen thrown up there uh
+you know perfect thank you. Okay so we
+have the uh the basics here which is
+that this is the uh you know anatomy of
+an agent. So this is what we're talking
+about when we're talking about the
+different components of an agent. We've
+got the model that's that brain right we
+we discussed uh some options of how we
+can look at build.envidia.com to even
+find one. We've got some tools classic.
+You need the agent to be able to do
+stuff. Memory and state as you can as
+you're going to see this doesn't have to
+be complex, right? And then routing,
+which is uh the LM's got to be able to
+be able to make the decision on where to
+go next, right? Uh and so this is what
+we're going to look at. So the first
+thing we're going to do is look at
+agents the hard way. Uh basically what
+this is uh this is like this is just the
+open AI client. We're not, you know,
+we're gonna we're gonna go straight for
+it. We're not going to use something
+like uh, you know, lang chain to make
+our lives easier or langraph to make our
+lives easier. Uh, we're just going to go
+for it. Uh, so the first thing we're
+going to do is set up a call llm uh,
+helper function. And you'll see a couple
+things. Number one, uh, you know, we
+we're going to care about this tool
+list, right? Uh number two, we're going
+to care about the results dependent on
+if there is any tool calls necessary. Uh
+recall that while we're saying the word
+tool, what we mean is some kind of
+either remote or local executable code
+that we're going to call with the
+model's response. So the model has to
+know a few things. It has to know what
+that looks like. It has to know how to
+call the tool, right? or else it's got
+no hope of calling the tool. And
+secondly, it has to be able to uh get
+the response from that tool as its next
+input. So, uh this this helper function
+helps us do all of that. The basic idea,
+>> go ahead.
+>> Some examples of like what a tool call
+like might actually be, right? So, if
+you look on buildvide.com, we have
+sample ones built into models that have
+tool calling. So, there's one for like
+get weather if you want to call out to
+an external API. uh there could be one
+where you need to access you know maybe
+an external database uh that sort of
+thing.
+>> Yeah, absolutely true. So when we look
+at something like our uh our models you
+know we we know that they can call tools
+uh we just have to be sure of how to do
+that. And so what what new is letting us
+know is that you can actually see some
+examples on build of how this is set up.
+Uh what we're going to do is we're going
+to want to use the Neotatron Super V1.5
+model. And as Anu already told us, we
+can just click this view code button and
+then we can actually get the model
+address right from our uh
+build.envidia.com UI. So we don't we
+there's no worrying about or stressing
+about setting things up and we can just
+pass that into our model name here in
+our uh in our uh brev launchable which
+is this this this whole thing uh behind
+the scenes right is a brev launchable.
+So this is actually something that you
+you will be able to launch yourself uh
+using some uh brev credits and it's you
+you'll be able to build the whole uh the
+whole pipeline that we're that we're
+talking about here. So we have our go
+ahead
+>> like we should say here so you can you
+we're showing the NVIDIA NIM because
+it's a fully managed service it's easy
+to deploy right like you're showing
+really only a couple lines to pull down
+the model. Um that being said though
+these models like these NVIDIA Neotron
+models are available on Hugging Phase.
+If for some reason you're using um you
+know another framework or you need to
+edit the weight uh for your own
+customization you can pull them down
+from hugging face as well. So we're just
+giving you different options on how much
+of a a managed service or DIY uh you
+want to go with.
+>> Yeah, absolutely true. So while the
+launchable is like Anu said kind of the
+on rails version, if you want the
+off-rails version, we've got every uh
+you know imaginable variation of that
+thanks to hugging face. Uh so once we've
+kind of selected our our model, right,
+the brain for our uh for our agent, we
+can set up our open AI client. Uh and
+then we can add a tool. Now you're going
+to notice that this tool is not very uh
+advanced. You know, it's not very uh
+>> a tool.
+>> It is a tool though.
+>> It is a tool.
+>> LLMs can't add very good. That is that
+is true. Even reasoning LLM struggle
+with with simple math and so we'll let
+Python handle it. But what you'll notice
+is that while we care about this, right,
+this is this is our tool. this is this
+is what we want to call this is this is
+what we want to be executed on our side
+right uh we need to describe that tool
+to our LLM a little bit uh more indepth
+right and so we use this uh this this uh
+you know shape of JSON to describe the
+tool to the LLM right tell it that it's
+a function tell the name of the function
+the description of the function and this
+isn't just for us right this is for the
+LLM so it can make decisions about when
+to call this tool and then describe
+exactly what parameters are, what they
+should be uh and what they're called and
+then we can define what is required. So
+we know that our our function ad needs a
+and b right. So we need to ensure that
+when our LLM produces a a JSON payload
+to call this function that both of the
+required arguments are there or else
+we'll run into some some errors, right?
+Uh so that's this is under the hood how
+we talk to the model about tools. And
+then of course the next piece we have is
+memory. Now
+like I said before memory doesn't have
+to be complicated. Okay in this case
+memory is simply a list of all of the
+messages so far right which is memory.
+That is what has happened in the eyes of
+the LLM. Right? Uh you can get much more
+uh complex than this. You can very
+easily imagine making this uh this whole
+thing a little bit more uh involved but
+for right now I mean it just needs to
+remember what has happened so far. Uh
+and so we
+>> this is what it knows. This is what it
+it's reading on on when to trigger.
+>> That's right. And this is it whole
+world, right? The LLM doesn't know
+anything before or after the call. And
+so because it's not persisting that
+interaction, we have to persist it on
+our side so that we can have an evolving
+uh uh you know uh workflow like like
+with something like build.envidia.com on
+video.com when you use the same chat
+window over again or chatgbt when you
+use the same chat window over again,
+right? Having that longer conversation
+changes the responses you may get as the
+conversation, you know, uh goes forward.
+The LLM itself doesn't have that state.
+So, we have to manage it, keep track of
+it, and make sure we keep letting the
+agent know. You know, it's got like a
+10-second memory. We have to keep
+refreshing it as to what what it just
+saw.
+>> Yeah. for these like demos. We're
+showing this truly in memory, right?
+We're within a notebook. But you can
+imagine if you're building a full scale
+application like this is where you're
+going to have to do some some software
+design and architecture to uh to manage
+this because it can explode um you know
+your storage uh capacity. So you might
+have to look at you know different
+different types of storage solutions to
+integrate into your application. So this
+is where I think like the art really is.
+>> Exactly. and and some something else on
+that point, right, is that not only do
+we have to me manage our memory, which
+is important, but we also have to manage
+the LLM's quote unquote uh you know,
+limits in this case, like it's context
+window, right? We have to make sure that
+our memory doesn't go so huge that it
+can no longer fit. Uh
+>> oh, I see Muhammad wants to ask a
+question. Um, yeah, question
+>> like we're we're we're reading this.
+>> Yes.
+Uh finally, we can call the LLM uh with
+our our tools. Uh we can get the
+response that says that it should use a
+tool. Uh and so we get that tool. We're
+then going to go ahead and call the tool
+uh just just from here, which is which
+is, you know, pretty straightforward.
+>> And yes, you will have access to the
+recording uh which will be posted to our
+YouTube channel.
+>> It it's it's it's recorded right now.
+Even you can go back in time and watch
+from the beginning if you really wanted
+to. Uh you'll see though when we make
+the tool call, we do it here in the in
+the in local environment. Right? This
+doesn't have to be true. You can you
+know you can have it the tool executed
+wherever it lives and is executable. But
+for this case and often we're going to
+actually call the tool just on whatever
+the LLM told us to call it on, right?
+And and that's that's really what it
+comes down to. we have a some kind of
+Python function, you know, we want it
+called. Uh the LLM gives us like a JSON
+blob we can call the function with.
+Finally, we can create a tool result
+message blob. And this tool result
+message is going to be how we can tell
+the LLM with the memory that we already
+have what the result of the tool uh tool
+call was. And you can see here, of
+course, uh that uh we recall the LLM
+again. Now with our next set of steps in
+memory uh and then we get the the final
+response and it says think okay the user
+asked what is 3+ 12 I need to use the
+function provided let me check the
+parameters the function requires two
+energies uh we get the response and then
+we say finally after thinking the result
+of 3+ 12 is 15 very good it did the job
+it did it right we love to see it uh and
+that is the end this this launchable
+okay though goes into a lot more det
+detail. So, I'm just going to click
+through these tabs a little bit. The
+idea is that it's got a whole guided
+workflow of how to not just build this
+simple on rails agent, but also of
+course a full report generation agent
+that uh acts in a similar way to some of
+the uh you know research applications
+that you've you've seen out in the wild.
+uh of course a little bit uh simplified
+and that's actually all done through I I
+hate to blind you guys with a bunch of
+of random code but uh through our you
+know langraph so we we move away from
+just having to write everything
+>> directly
+>> by the same lang chain people to um you
+know help with the the orchestration for
+these models actually let's talk a
+little bit more about this demo so
+report generation is something that's
+existed as you know a a type of workflow
+that you would need in in an enterprise
+for a very long time. So what would be a
+case where you know an agentic report
+generator could really um you know shine
+why you need an agent for this like I
+can think of one in my own life. So I
+you know it it might be common that for
+your team you need to do a report every
+month. Um I work on model launches. So,
+uh, if all of a sudden we're tracking,
+you know, sentiment on the internet, we
+see a new model drop, um, that would be
+something that's not reactive to a human
+that would say, hey, we're seeing a lot
+of chatter about, you know, insert model
+here, generate a report about what
+people are seeing.
+>> Yeah. And all of BA basically, right, we
+we have to think of of a couple things
+when it comes to uh when it comes to
+these these agents. I think a new you've
+really hit on exactly which is like our
+LLM is it's like its brain is old right
+like it it doesn't know about what
+happened today certainly it doesn't know
+what's going to happen uh you know once
+tomorrow rolls over and so something
+that is useful is these agentic systems
+allow us to actually fetch information
+that's new and novel and they allow us
+to search like you know like we're used
+to searching. So uh for instance you
+know I instead of just searching one
+source we can search many sources or
+maybe we can find sources based on our
+initial round of sources and ask
+follow-up questions right the to to get
+to get deeper and closer to the uh you
+know to to to where we want to be. This
+is something that you can do with uh you
+know with the the agentic system uh and
+these reports that are super I mean
+everyone's got to make reports from time
+to time of course it's never like the
+most fun part of the day usually uh and
+these systems can help make that that
+process a lot uh a lot cleaner a lot
+more straightforward. Yeah.
+>> Yeah. Yeah. So, actually I'm going to
+flip around what you just said, right?
+So, again, like you're doing use AI to
+automate the things that you don't want
+to do that are not like the core part of
+your job, right? Like I my personal
+phrase for this is like AI accelerates.
+It doesn't replace, you know, us. Um but
+like to flip around what you said
+earlier, don't build an agent just for
+the sake of building an agent. like make
+sure you fully vet um you know the
+problem that you have, what you're
+solving, making sure it really makes
+sense for an agent because just be
+mindful that these are very expensive
+systems. Um so you you don't want to you
+you really don't want an agent going
+rogue um charging a bunch of very
+expensive LLM calls unless you're you're
+really sure um that this is something
+that's gonna gonna help your your team.
+>> 100%. agents are like, uh, once you
+can't do it with the single LLM, once
+you can't do it with a simple retrieval
+system, then start thinking about your
+agents. Uh, guys, we're going to take
+some questions before we wrap up, I
+believe. Uh, so if we can get some
+questions flying up, we'll we'll we'll
+answer them. Uh, we just had one pop up
+from B. Yes. In those cases, is human in
+the loop the way how does Nemo guard
+rails integrate in this workflow? So a
+human in the loop is something we're
+certainly not moving away from uh or or
+certainly not something we want to move
+away from very quickly. Even if you use
+something like deep research on chat
+GPT, right? Uh it's still human in the
+loop. You give your request and then it
+comes back with clarifying questions.
+Right? As for Nemo Guard Rails and how
+it integrates into the workflow, Nemo
+Guardrails helps make sure that our
+application stays on the track that
+we've set for it. uh tries to prevent
+things uh that uh you know that are
+critical for our our agent uh that uh it
+may it may have a chance to fail at
+right so uh like a guardrail for PII
+redaction we don't want personally
+identifiable information to get into the
+LLM or agent system and we don't want it
+to come out and so guardrails can just
+make sure that that's happening in a way
+that's more robust than just like a
+prompt or just a a reax Right. So that
+that's how we can integrate these
+things.
+>> Who human the loop really sits side by
+side by this. They're two separate
+things. So like let's t let's talk about
+like that report generation system,
+right? Like we could build out that
+whole um report creation flow. But then
+you still might want, you know, don't
+fully automate mailing out your report
+to your whole department. You still
+might want, you know, a human in the
+loop step where I come in and say like
+yes mail, don't mail. Right? So these
+things sit side by side. They're not
+replacing one another. These are just
+the different components that you'd have
+in a in a comp complex system.
+>> 100% agree with that. That's great.
+That's great stuff. We'll go to the next
+question.
+Uh let's say if we create a chatbot, my
+question is how can we custom train that
+model in the fastest way? Oh,
+>> all right. Let me tell you about uh
+Nvidia Nemo.
+Uh we have a data flywheel blueprint
+that does exactly this uh in in a way
+that uh that is quite fast and quite
+effective. I'm going to grab the link so
+our team can drop it. Uh
+>> it depends on your your specific use
+case, right? Like if you're doing
+something that you could get away with
+um using rag, right? Like that's a
+customization technique where you you
+don't need to completely retrain, you
+know, all of the weights, right? But
+like it could be that you need to do
+something a bit more um ingrained. So
+you do need to use like a different
+algorithm. You're going to have to
+experiment with your specific use case,
+which is why which is why this is so
+hard, right? There's so many different
+options. Um but yeah, we can we can post
+the uh the blueprint that does this um
+for you to get started and let us know
+if it it works for you.
+>> It's also interesting, right, because it
+says in the fastest way, and in the
+fastest way can mean a lot of different
+things. So it's uh you know once you
+figure out what fastest uh is best for
+you I I think at that point you can uh
+you can dive a little bit deeper and and
+determine the best set of tools. We do
+offer tools of course uh but uh you know
+keep keep a keep an eye on what you mean
+by fastest I think is is something that
+that's important. Uh let's go to another
+question.
+Can you show us a learning path on
+getting expertise on building agents
+using Invidia? Oh man, can we ever? Yes.
+Uh we have uh some DLI courses on this
+which is our deep learning institute. Uh
+this is courses that we've put together
+that are getting into this. Uh but we
+also are in the process of building
+exactly this resource uh for you guys.
+uh which is the you know the the
+learning path through this whole field.
+We know it's uh you know it's a lot of
+brush that you've got to hack through on
+your own. Uh so we're gonna we're going
+to create some guides that that help you
+through the you know the forest and and
+get you to uh to your
+>> examples on the blueprint site already
+of of agents. Uh there's actually
+another demo on our NVIDIA generative AI
+examples GitHub repository and we can
+mail this out uh where my colleague Jay
+built a really cool agent that uses um a
+Google health API. It uses Google Gemma
+which is an open source model, a small
+one, so it's really easy to work with um
+and uses cloud run to build an agentic
+healthcare application.
+And and I think like something that's
+really interesting about this field and
+new I don't know if you feel the same
+just just to maybe maybe to get you know
+pick your brain for a minute like do you
+do you how much of this learning path do
+you think is like generalizable across
+domain versus what you're talking about
+a little bit or or alluding to a little
+bit which is like you know this more
+specialized path for for different
+verticals and different industries like
+how much do you think of the core of
+agent uh is is transferable across these
+many varied many wide ranging uh topics
+we deal with.
+>> Yeah. Okay. I feel like that's a leading
+question, right? So like the whole
+concept of figuring out what generative
+AI examples pertain for you and like
+what your use case like that is um kind
+of
+orthogonal sorry to use the word
+orthogonal orthogonal to to agents. So
+it's two different things like when
+we're talking about agents like we are
+very specifically talking about um how
+we do this orchestration the tool
+calling that you showed earlier with
+lang chain and langraph. So it's it's
+both. Um so if you are investigating
+this like you need to figure out if you
+do have aentic use cases or you think
+you might have an agentic use cases
+learn the tooling um lang chang lang
+graph we also have um an agentic toolkit
+um as part of Nvidia's open source
+offering and then you can frame okay do
+I have a strong use case to build an
+agent.
+>> Absolutely. We'll go to the next
+question.
+How is Neotron different from Chat GPT?
+Uh, this is a great question. I mean,
+the technology itself is is is pretty
+similar, right? They're both
+>> all transformers all the way down.
+>> Yeah, they're both transformers. We we
+can guess at what we think chatbt is.
+>> It's close source. So, like I I don't
+know. Um,
+>> you don't know.
+>> I don't know what the architecture is.
+Um, but Neotron um is specifically open
+source. So you can go investigate it
+yourself. Um, and there are a few
+different Neotrons. Um, something to um,
+think about with Neotron is that number
+one, it's open source. Um, we have
+different sizes. They tend to be
+significantly smaller, so they fit on
+more devices and, um, are easier to
+customize. Uh, and
+Neotron, their reasoning model. So
+actually we forgot to show earlier but
+you can go on artificial analysis to see
+and this link is is definitely getting
+posted um to see how it stacks up
+against um other reasoning or reasoning
+models.
+>> Yeah. And I think what something that's
+interesting right is that so the the big
+difference other than that they're open
+is that uh we're with our Neotron series
+we're making some architectural changes.
+So like nano v2 for instance is a hybrid
+uh mamba transformer architecture. Uh
+all of these words basically means like
+it's faster uh quite a bit faster than
+other uh similar models. Uh and not just
+that but it's like open not in terms of
+weights but in terms of the data sets in
+terms of how we trained it in terms of
+the steps you need to take to train it.
+uh you know from pre-training data all
+the way to uh model final model artifact
+artifact we we've open sourced the whole
+stat yeah which is super fun super fun
+next question
+can you talk about Nvidia Nemo
+customizer for LM fine-tuning
+we we can definitely talk about it for a
+second uh it's good at fine-tuning uh
+you know if you have an LM LM that's
+part of the supported uh models
+customizer is going to help you uh
+effectively you know fine-tune it, train
+it uh and then package it up in a uh
+NVIDIA NIM so that you can have you know
+uh great inference performance out of
+the box. Uh customizer is built to help
+you uh kind of abstract away some of the
+nittygritty of
+>> and fully open source. So actually if
+you want to get started with Nemo
+customer you can check the documentation
+but it is fully open source so like you
+know go to that that GitHub repo and
+there's a lot of guides to get started.
+>> It's all open source all the way down.
+We love it. Next question. We'll take a
+couple more guys before we've got a jet
+to uh to the next one.
+Yes. What are your agent? How can it
+prove personal life or work?
+That's a great question. A new
+>> Yeah. Um, as we said earlier, it really
+depends. So, you know, think about the
+biggest problems or like the biggest
+friction points you have, the biggest
+problems that you're trying to address.
+We talked about some earlier today,
+right? The example in the launchable is
+a report generator. Um, which is it's to
+be honest like it's a dummy example. Um,
+but it's good to to see how you could uh
+use an agent to more fully automate a
+data problem that you might have. We
+jokingly at the top started talking
+about like could I make a coffee agent?
+So, um that would be, you know, a
+problem that I need to solve. Maybe like
+how to order coffee if I'm I'm low on
+coffee and I had some way of like
+digitally um seeing what's in my pantry.
+Uh so again, it it really depends to
+you. It's not a one-sizefits-all.
+Otherwise, like AI would not be as
+interesting as it is right now.
+>> Yeah. Yeah, I mean in terms of just like
+personally the way that agents, you
+know, help me and like what I would
+consider my favorite agent that exists
+is something like uh Claude Code, right?
+It really helps me uh, you know, when
+I'm I'm working on like weekend projects
+and I want to do something cool, but I
+don't have the most time or I still want
+to like see my family from time to time,
+right? It really helps. it really helps
+uh you know keep that that that fun of
+of coding alive and keep that
+application development uh muscle you
+know strong uh and so that's an example
+of an agent uh of now a very
+sophisticated agent to be clear but uh
+it it it improves a lot just by by
+working right so this is the kind of uh
+this is the kind of idea that these
+agents can be like a new set extremely
+personalized uh they can be extremely uh
+niche to help you or help you do the
+things that you like to do uh but with
+uh you know junior dev in your pocket in
+my case.
+>> All right, let's do two more two more
+questions and then we'll wrap her up.
+What are the limits of agents? Yeah, you
+know the thing like I am very excited
+about agents but then like I do also
+have you know reasonable concern right
+like if you build an overaggressive
+agent you can quickly eat up a lot of
+your resources or end up charging um a
+lot more than you intend to. So again
+with every sort of programming
+especially with AI um be careful for for
+what constraints you have. Um you really
+need to make sure you get the routing
+right. So as with all programming start
+small and then build up.
+Um so those are the same concerns you
+know of any sort of application building
+that you should you know think of.
+>> Yeah. And I I think like it's 2025
+right? So it's uh it's we you know at
+the beginning of this year which is a
+long time ago I'm aware uh you know we
+kind of said like this is the year of
+agents right? This was like the the meme
+in the community. And I think what it
+realistically became is the the the
+start of agents, right? And so we
+there's a ton of limitations. We we
+could do another six, seven hours just
+on limitations of agents. We're just
+getting started uh building these very
+sophisticated uh systems that that have
+uh the LLM's intelligence baked in. And
+uh you know right now I think the wi
+wisdom to to those getting started is
+keep it very simple, keep it very
+focused. Uh and like Anu has said a
+couple times, super good advice. Make
+sure you need an agent to do the thing
+that you're trying to do before you just
+decide ah I'm going to slap an agent on
+this bad boy. Uh guys, we've had a lot
+of fun today. I know I'm speaking for
+myself. Uh but I but I think a new as
+well. Uh Anu, close us out. take us
+home. Uh it's been a lot of fun, guys.
+Thank you so much for your time.
+>> Yeah. Uh well, I hope the session was
+helpful and when the the recording goes
+up, like we would really like to hear,
+you know, your thoughts on the
+launchable that we walked through
+earlier. Um did you have enough credits
+on brev to run it and experiment? Um let
+us know, you know, what sort of bugs
+that you're hitting and especially on u
+Neotron specifically, let us know your
+experiences working with this model and
+especially customizing it.
+Keep up, you know, keep up in the
+Discord, on the forums, send us an
+email, guys. Keep in touch. We love
+hearing from you. We love talking to you
+guys. And uh we'll we'll see you in the
+next one.
+>> Let's uh let's go. Let's go.
+Thank you,

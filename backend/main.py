@@ -78,7 +78,7 @@ def download_subtitle(title: str, token: str, video_id: str):
     for ext in ["txt", "srt"]:
         download_url = f"{base_url}?title={encoded_title}&url={token}&type={ext}"
         logger.info(f"Downloading {ext.upper()} from: {download_url}")
-        response = requests.get(download_url)
+        response = requests.get(download_url, timeout=30)
         if response.status_code == 200:
             path = save_subtitle_file(video_id, ext, response.text)
             results[ext] = path
@@ -101,7 +101,7 @@ def execute_downsub_request(url: str, output_type: str = None):
 
     logger.info("Sending request to https://get.downsub.com")
     with log_duration("POST request to downsub", logger):
-        response = requests.post('https://get.downsub.com', headers=headers, json=payload)
+        response = requests.post('https://get.downsub.com', headers=headers, json=payload, timeout=30)
 
     with log_duration("Parsing response JSON", logger):
         try:
