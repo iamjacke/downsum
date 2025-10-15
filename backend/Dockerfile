@@ -1,45 +1,54 @@
 # ==== Golang build stage ====
-FROM golang:1.23-alpine as builder
+FROM golang:1.23-alpine AS builder
 
-RUN apk add --no-cache gcc musl-dev
-RUN apk add --no-cache git python3 py3-pip curl bash
-RUN apk add --no-cache sqlite-libs
-
-# Install just (universal command runner)
-RUN curl -sSL https://just.systems/install.sh | bash -s -- --to /usr/local/bin
-
-# Install yt-dlp
-RUN python3 -m venv /venv
-RUN /venv/bin/pip install --upgrade pip && /venv/bin/pip install yt-dlp
+# Install build dependencies
+RUN apk add --no-cache \
+    gcc \
+    musl-dev \
+    sqlite-libs \
+    git
 
 WORKDIR /app
 
+# Copy Go modules for dependency caching
 COPY go.mod go.sum ./
 RUN go mod download
 
+# Copy source code
 COPY . .
 
-RUN go mod tidy
-RUN CGO_ENABLED=1 go build -o app ./cmd/server
+# Build the application
+RUN CGO_ENABLED=1 GOOS=linux go build -o app ./cmd/server
 
 # ==== Final runtime image ====
 FROM alpine:latest
 
-RUN apk add --no-cache sqlite-libs
-RUN apk add --no-cache python3 py3-pip curl bash
-RUN curl -sSL https://just.systems/install.sh | bash -s -- --to /usr/local/bin
-RUN python3 -m venv /venv
-RUN /venv/bin/pip install --upgrade pip && /venv/bin/pip install yt-dlp
+# Install runtime dependencies
+RUN apk add --no-cache \
+    sqlite-libs \
+    ca-certificates \
+    tzdata
 
 WORKDIR /app
+
+# Copy binary from builder
 COPY --from=builder /app/app .
+
+# Copy configuration and database migrations
 COPY --from=builder /app/config ./config
-COPY --from=builder /app/config.yaml .
-COPY --from=builder /app/data ./data
-COPY --from=builder /app/storage ./storage
 COPY --from=builder /app/db ./db
-COPY --from=builder /app/justfile ./justfile
+COPY --from=builder /app/storage ./storage
+
+# Create directories for runtime data
+RUN mkdir -p data
 
 EXPOSE 8080
+
+# Run as non-root user for security
+RUN addgroup -g 1000 appuser && \
+    adduser -D -u 1000 -G appuser appuser && \
+    chown -R appuser:appuser /app
+
+USER appuser
 
 CMD ["./app"]

@@ -1,7 +1,8 @@
 {
   "build": {
     "builder": "DOCKERFILE",
-    "dockerfilePath": "./backend/Dockerfile"
+    "dockerfilePath": "backend/Dockerfile",
+    "dockerContext": "backend"
   },
   "env": {
     "GO_ENV": "production"
