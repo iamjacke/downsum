@@ -1,0 +1,29 @@
+# Git
+.git
+.gitignore
+
+# Development
+.venv
+__pycache__
+*.pyc
+.vscode
+.cursor
+.DS_Store
+.lock
+.air.toml
+
+# Build artifacts
+bin/
+
+# Local data (will be created in container)
+data/*.db
+data/*.db-shm
+data/*.db-wal
+# storage/
+
+# Documentation
+*.md
+docs/
+
+# Tests
+*_test.go
