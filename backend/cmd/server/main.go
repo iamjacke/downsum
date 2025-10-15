@@ -125,8 +125,14 @@ func initS3Client() *s3.Client {
 }
 
 func main() {
-	// Load configuration
-	cfg, err := config.LoadConfig("config.yaml")
+	// Load configuration based on environment
+	env := os.Getenv("APP_ENV")
+	if env == "" {
+		env = "dev" // default to dev
+	}
+
+	configPath := fmt.Sprintf("config/%s.yaml", env)
+	cfg, err := config.LoadConfig(configPath)
 	if err != nil {
 		log.Fatalf("Failed to load config: %v", err)
 	}
