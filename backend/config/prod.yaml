@@ -22,6 +22,35 @@ storage:
     capacity: 1000
     max_size_mb: 100
 
+# S3 settings (Supabase)
+s3:
+  region: us-east-1
+  bucket: subtitles
+  endpoint: https://***REMOVED***/storage/v1/s3
+  access_key_id: "${S3_ACCESS_KEY_ID}"
+  secret_key: "${S3_SECRET_KEY}"
+
+# OpenAI settings
+openai:
+  api_key: "${OPENAI_API_KEY}"
+
+# YouTube settings
+youtube:
+  api_key: "${YOUTUBE_API_KEY}"
+  max_retries: 3
+  base_timeout: 30
+  retry_backoff: 30
+
+# Worker settings
+worker:
+  pool_size: 5
+  max_retries: 3
+
+# Prompt settings
+prompt:
+  templates_path: "prompts"
+  default_template: "default"
+
 # Google OAuth2 settings
 google_oauth2:
   client_id: ***REMOVED***
