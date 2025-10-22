@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"os"
 
+	"github.com/Jacke/downsum/config"
 	"github.com/Jacke/downsum/internal/middleware"
 	"github.com/Jacke/downsum/internal/model"
 	"github.com/Jacke/downsum/internal/utils"
@@ -55,12 +56,15 @@ func (h *AuthHandler) Login(w http.ResponseWriter, r *http.Request) {
 
 // setAuthCookies устанавливает access и refresh токены в HttpOnly Secure Cookie
 func setAuthCookies(w http.ResponseWriter, accessToken, refreshToken string) {
+	// В development используем Secure: false, в production - true
+	isSecure := !config.IsDevelopment()
+
 	cookieAccess := &http.Cookie{
 		Name:     "access_token",
 		Value:    accessToken,
 		Path:     "/",
 		HttpOnly: true,
-		Secure:   true,
+		Secure:   isSecure,
 		SameSite: http.SameSiteStrictMode,
 		MaxAge:   15 * 60, // 15 минут
 	}
@@ -69,7 +73,7 @@ func setAuthCookies(w http.ResponseWriter, accessToken, refreshToken string) {
 		Value:    refreshToken,
 		Path:     "/",
 		HttpOnly: true,
-		Secure:   true,
+		Secure:   isSecure,
 		SameSite: http.SameSiteStrictMode,
 		MaxAge:   7 * 24 * 60 * 60, // 7 дней
 	}
@@ -200,12 +204,15 @@ func (h *AuthHandler) Refresh(w http.ResponseWriter, r *http.Request) {
 
 // Logout endpoint
 func (h *AuthHandler) Logout(w http.ResponseWriter, r *http.Request) {
+	// В development используем Secure: false, в production - true
+	isSecure := !config.IsDevelopment()
+
 	cookieAccess := &http.Cookie{
 		Name:     "access_token",
 		Value:    "",
 		Path:     "/",
 		HttpOnly: true,
-		Secure:   true,
+		Secure:   isSecure,
 		SameSite: http.SameSiteStrictMode,
 		MaxAge:   -1,
 	}
@@ -214,7 +221,7 @@ func (h *AuthHandler) Logout(w http.ResponseWriter, r *http.Request) {
 		Value:    "",
 		Path:     "/",
 		HttpOnly: true,
-		Secure:   true,
+		Secure:   isSecure,
 		SameSite: http.SameSiteStrictMode,
 		MaxAge:   -1,
 	}
