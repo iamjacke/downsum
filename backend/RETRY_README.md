@@ -1,51 +1,28 @@
 # Система повторных попыток для DownSum
 
-Этот документ описывает улучшения, внесенные в систему для обработки сетевых ошибок и таймаутов.
+Этот документ описывает систему обработки сетевых ошибок и таймаутов при загрузке субтитров.
 
 ## Проблема
 
-Исходная система сталкивалась с ошибками таймаута при выполнении Python скрипта:
+Система может сталкиваться с сетевыми ошибками при загрузке субтитров:
 ```
-requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='get.downsub.com', port=443): Read timed out. (read timeout=30)
+Read timed out
+Connection refused
+Network is unreachable
 ```
 
 ## Решение
 
-### 1. Улучшенный Python скрипт (`short-en-retry.py`)
+### Go-клиент с встроенной логикой повторных попыток
 
-Новый скрипт включает:
-- Логику повторных попыток с экспоненциальным backoff
-- Увеличение таймаута с каждой попыткой
-- Логирование попыток в stderr
-- Обработку различных типов сетевых ошибок
+#### Основные методы:
 
-#### Использование:
-```bash
-# Базовое использование
-python3 short-en-retry.py 7Oi5h2RNa0Q
-
-# С настройкой количества повторных попыток
-python3 short-en-retry.py 7Oi5h2RNa0Q --retries 5
-
-# С кастомным ключом шифрования
-python3 short-en-retry.py 7Oi5h2RNa0Q --key "custom_key"
-```
-
-#### Особенности:
-- **Экспоненциальный backoff**: 1с, 2с, 4с между попытками
-- **Увеличение таймаута**: 30с, 60с, 120с для каждой попытки
-- **Логирование**: Все попытки логируются в stderr
-- **JSON вывод**: Результат выводится в формате JSON для Go сервиса
-
-### 2. Улучшенный Go сервис
-
-#### Новые методы:
-
-##### `GetSubtitlePyOutputWithRetry`
+##### `GetSubtitleGoOutputWithRetry`
 ```go
-func (s *SubtitleContentService) GetSubtitlePyOutputWithRetry(ctx context.Context, videoID string, maxRetries int) (*PyOutput, error)
+func (s *SubtitleContentService) GetSubtitleGoOutputWithRetry(ctx context.Context, videoID string, maxRetries int) (*PyOutput, error)
 ```
 
+- Использует встроенный Go-клиент downsub
 - Автоматически повторяет попытки для сетевых ошибок
 - Увеличивает задержку между попытками (30с, 60с, 90с)
 - Логирует все попытки и результаты
@@ -65,13 +42,13 @@ func (s *SubtitleContentService) shouldRetryError(err error) bool
 - `broken pipe`
 - `context deadline exceeded`
 
-### 3. Обновленный Worker
+### 2. Обновленный Worker
 
-Worker теперь использует `GetSubtitlePyOutputWithRetry` вместо `GetSubtitlePyOutput`:
+Worker использует `GetSubtitleGoOutputWithRetry` для надежной загрузки:
 
 ```go
 // Получаем pyOut с повторными попытками для сетевых ошибок
-pyOut, err := h.subtitleSvc.GetSubtitlePyOutputWithRetry(ctx, videoID, 3)
+pyOut, err := h.subtitleSvc.GetSubtitleGoOutputWithRetry(ctx, videoID, 3)
 ```
 
 ## Конфигурация
@@ -87,30 +64,22 @@ youtube:
 
 ## Тестирование
 
-### Запуск тестов Python скрипта:
+### Запуск тестов Go сервиса:
 ```bash
-python3 test-retry.py
+cd backend && go test ./internal/service -v -run TestGetSubtitleGoOutputWithRetry
 ```
 
 ### Тесты проверяют:
 1. **Базовый случай**: Работа с валидным video ID
-2. **Настройка повторных попыток**: Работа с кастомным количеством попыток
+2. **Повторные попытки**: Автоматическое восстановление после сетевых ошибок
 3. **Обработка ошибок**: Корректная обработка невалидных данных
 
 ## Мониторинг
 
 ### Логи Go сервиса:
 ```
-INFO    повторная попытка получения pyOut    {"videoID": "7Oi5h2RNa0Q", "attempt": 1, "error": "Read timed out"}
-INFO    pyOut успешно получен после повторной попытки    {"videoID": "7Oi5h2RNa0Q", "attempts": 2}
-```
-
-### Логи Python скрипта (stderr):
-```
-[ℹ️] Попытка 1/3, таймаут: 30с
-[⚠️] Таймаут на попытке 1: Read timed out
-[⏳] Ожидание 1с перед следующей попыткой...
-[ℹ️] Попытка 2/3, таймаут: 60с
+INFO    повторная попытка получения pyOut (downsub)    {"videoID": "7Oi5h2RNa0Q", "attempt": 1, "error": "Read timed out"}
+INFO    pyOut успешно получен после повторной попытки (downsub)    {"videoID": "7Oi5h2RNa0Q", "attempts": 2}
 ```
 
 ## Преимущества
@@ -118,15 +87,17 @@ INFO    pyOut успешно получен после повторной поп
 1. **Надежность**: Автоматическое восстановление после временных сетевых проблем
 2. **Мониторинг**: Детальное логирование всех попыток
 3. **Гибкость**: Настраиваемое количество попыток и задержки
-4. **Обратная совместимость**: Старые методы продолжают работать
+4. **Нативная реализация**: Полностью на Go, без внешних зависимостей
 5. **Умная логика**: Повторяются только сетевые ошибки, не логические
 
-## Миграция
+## Использование
 
-### Для существующих пользователей:
-1. Заменить вызовы `GetSubtitlePyOutput` на `GetSubtitlePyOutputWithRetry`
-2. Обновить Python скрипт на `short-en-retry.py`
-3. Настроить конфигурацию в `dev.yaml`
+### Рекомендуемый подход:
+Всегда используйте `GetSubtitleGoOutputWithRetry` вместо `GetSubtitleGoOutput` для лучшей надежности:
 
-### Для новых проектов:
-Использовать новые методы по умолчанию для лучшей надежности.
+```go
+pyOut, err := subtitleSvc.GetSubtitleGoOutputWithRetry(ctx, videoID, 3)
+if err != nil {
+    return fmt.Errorf("failed to fetch subtitle: %w", err)
+}
+```

@@ -101,12 +101,29 @@ func removeDisableGzip(stack *smithymiddleware.Stack) error {
 }
 
 func initS3Client() *s3.Client {
+	// Получаем S3 credentials из переменных окружения
+	accessKeyID := os.Getenv("S3_ACCESS_KEY_ID")
+	secretAccessKey := os.Getenv("S3_SECRET_ACCESS_KEY")
+	region := os.Getenv("S3_REGION")
+	endpoint := os.Getenv("S3_ENDPOINT")
+	
+	// Валидация обязательных переменных
+	if accessKeyID == "" || secretAccessKey == "" {
+		log.Fatal("❌ S3 credentials not provided. Set S3_ACCESS_KEY_ID and S3_SECRET_ACCESS_KEY environment variables")
+	}
+	if region == "" {
+		region = "us-east-1" // default region
+	}
+	if endpoint == "" {
+		endpoint = "https://***REMOVED***/storage/v1/s3" // default endpoint
+	}
+
 	cfg, err := awsconfig.LoadDefaultConfig(context.Background(),
-		awsconfig.WithRegion("us-east-1"), // используйте регион, как AWS CLI
+		awsconfig.WithRegion(region),
 		awsconfig.WithCredentialsProvider(credentials.StaticCredentialsProvider{
 			Value: aws.Credentials{
-				AccessKeyID:     "***REMOVED***",
-				SecretAccessKey: "***REMOVED***",
+				AccessKeyID:     accessKeyID,
+				SecretAccessKey: secretAccessKey,
 			},
 		}),
 	)
@@ -117,7 +134,7 @@ func initS3Client() *s3.Client {
 
 	client := s3.NewFromConfig(cfg, func(o *s3.Options) {
 		o.UsePathStyle = true
-		o.BaseEndpoint = aws.String("https://***REMOVED***/storage/v1/s3")
+		o.BaseEndpoint = aws.String(endpoint)
 		o.ClientLogMode = aws.ClientLogMode(0)
 		o.APIOptions = append(o.APIOptions, removeDisableGzip)
 	})
@@ -167,7 +184,7 @@ func main() {
 			}(cfg.Storage.Cache),
 		},
 		Auth: internalconfig.AuthConfig{
-			SecretKey:          "your-secret-key",
+			SecretKey:          os.Getenv("JWT_SECRET"),
 			TokenTTL:           3600,
 			GoogleClientID:     cfg.Google.ClientID,
 			GoogleClientSecret: cfg.Google.ClientSecret,
@@ -203,6 +220,14 @@ func main() {
 			ClientSecret: cfg.Google.ClientSecret,
 			RedirectURL:  cfg.Google.RedirectURL,
 		},
+	}
+
+	// Валидация критических секретов
+	if internalCfg.Auth.SecretKey == "" {
+		log.Fatal("❌ JWT_SECRET environment variable is required")
+	}
+	if len(internalCfg.Auth.SecretKey) < 32 {
+		log.Fatal("❌ JWT_SECRET must be at least 32 characters long for security")
 	}
 
 	// Initialize logger
