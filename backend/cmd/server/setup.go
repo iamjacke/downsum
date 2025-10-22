@@ -35,12 +35,17 @@ var (
 
 // Setup runs the migration logic:
 // 1. Scans local storage folders
-// 2. Lists all S3 objects and groups them by videoID
-// 3. Downloads missing or outdated local files from S3
+// 2. Lists all S3 objects and groups them by videoID (if S3 available)
+// 3. Downloads missing or outdated local files from S3 (if S3 available)
 // 4. Updates local metadata and saves to SQLite
 func Setup(s3Client *s3.Client, forceUpdate bool, openaiClient *openai.Client, cfg *config.Config) error {
 	bucket := cfg.S3.Bucket
-	log.Printf("📦 Running metadata migration... %s", bucket)
+	log.Printf("📦 Running metadata migration...")
+	if s3Client != nil {
+		log.Printf("📦 S3 bucket: %s", bucket)
+	} else {
+		log.Printf("📦 Running in local-only mode (S3 not available)")
+	}
 	log.Printf("sqlite %s", cfg.Database.Path)
 
 	localDirs := scanLocalStorage(cfg)
@@ -75,9 +80,14 @@ func Setup(s3Client *s3.Client, forceUpdate bool, openaiClient *openai.Client, c
 	ctx, cancel := context.WithTimeout(context.Background(), cfg.Timeouts.Storage)
 	defer cancel()
 
-	// Download missing videos from S3
-	if err := downloadMissingVideos(s3Client, bucket, videoMap, localDirs, forceUpdate, cfg); err != nil {
-		return fmt.Errorf("failed to download videos: %w", err)
+	// Download missing videos from S3 (if S3 available)
+	if s3Client != nil {
+		if err := downloadMissingVideos(s3Client, bucket, videoMap, localDirs, forceUpdate, cfg); err != nil {
+			log.Printf("⚠️ Failed to download videos from S3: %v", err)
+			// Не прерываем выполнение, продолжаем с локальными данными
+		}
+	} else {
+		log.Printf("📦 Skipping S3 download (S3 not available)")
 	}
 
 	///////////////////////////////////////////////////////////////////////////////////////
@@ -86,9 +96,13 @@ func Setup(s3Client *s3.Client, forceUpdate bool, openaiClient *openai.Client, c
 	// updateAllMetadataJSONInS3(ctx, cfg, s3Client, bucket, metadataSvc)
 	///////////////////////////////////////////////////////////////////////////////////////
 
-	// Sync metadata
-	if err := syncMetadata(ctx, subtitleRepo, metadataSvc, subtitleContentSvc, storageSvc, false); err != nil {
-		log.Printf("❌ Ошибка при синхронизации метаданных: %v", err)
+	// Sync metadata only if S3 is available
+	if s3Client != nil {
+		if err := syncMetadata(ctx, subtitleRepo, metadataSvc, subtitleContentSvc, storageSvc, false); err != nil {
+			log.Printf("❌ Ошибка при синхронизации метаданных: %v", err)
+		}
+	} else {
+		log.Printf("📦 Skipping metadata sync (S3 not available)")
 	}
 
 	// Run summarization in background with error handling
@@ -175,6 +189,10 @@ func downloadMissingVideos(
 	forceUpdate bool,
 	cfg *config.Config,
 ) error {
+	if s3Client == nil {
+		log.Printf("📦 S3 client is nil, skipping download")
+		return nil
+	}
 	const maxWorkers = 8 // ограничиваем количество параллельных задач
 	sem := make(chan struct{}, maxWorkers)
 	var wg sync.WaitGroup

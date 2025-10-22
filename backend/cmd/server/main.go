@@ -106,10 +106,11 @@ func initS3Client() *s3.Client {
 	secretAccessKey := os.Getenv("S3_SECRET_ACCESS_KEY")
 	region := os.Getenv("S3_REGION")
 	endpoint := os.Getenv("S3_ENDPOINT")
-	
-	// Валидация обязательных переменных
+
+	// Валидация обязательных переменных - теперь S3 опционально
 	if accessKeyID == "" || secretAccessKey == "" {
-		log.Fatal("❌ S3 credentials not provided. Set S3_ACCESS_KEY_ID and S3_SECRET_ACCESS_KEY environment variables")
+		log.Println("⚠️ S3 credentials not provided. Running in local-only mode. Set S3_ACCESS_KEY_ID and S3_SECRET_ACCESS_KEY to enable S3 sync")
+		return nil
 	}
 	if region == "" {
 		region = "us-east-1" // default region
@@ -128,7 +129,8 @@ func initS3Client() *s3.Client {
 		}),
 	)
 	if err != nil {
-		log.Fatalf("❌ Load config error: %v", err)
+		log.Printf("❌ Failed to load S3 config: %v. Running in local-only mode", err)
+		return nil
 	}
 	cfg.APIOptions = nil
 
@@ -138,17 +140,22 @@ func initS3Client() *s3.Client {
 		o.ClientLogMode = aws.ClientLogMode(0)
 		o.APIOptions = append(o.APIOptions, removeDisableGzip)
 	})
+
+	log.Println("✅ S3 client initialized successfully")
 	return client
 }
 
 func main() {
 	// Load configuration based on environment
-	env := os.Getenv("APP_ENV")
-	if env == "" {
-		env = "dev" // default to dev
+	configPath := os.Getenv("CONFIG_PATH")
+	if configPath == "" {
+		env := os.Getenv("APP_ENV")
+		if env == "" {
+			env = "dev" // default to dev
+		}
+		configPath = fmt.Sprintf("config/%s.yaml", env)
 	}
 
-	configPath := fmt.Sprintf("config/%s.yaml", env)
 	cfg, err := config.LoadConfig(configPath)
 	if err != nil {
 		log.Fatalf("Failed to load config: %v", err)
@@ -242,6 +249,16 @@ func main() {
 
 	// Initialize S3 client
 	s3Client := initS3Client()
+
+	// Log S3 status
+	if s3Client != nil {
+		logger.Info("S3 storage enabled",
+			zap.String("bucket", cfg.S3.Bucket),
+			zap.String("endpoint", cfg.S3.Endpoint))
+	} else {
+		logger.Warn("S3 storage disabled - running in local-only mode",
+			zap.String("reason", "S3 credentials not provided or invalid"))
+	}
 
 	// Включаем парсинг storage и импорт в базу
 	if err := Setup(s3Client, false, openaiClient, cfg); err != nil {

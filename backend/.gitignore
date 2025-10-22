@@ -1,2 +1,130 @@
-# Created by venv; see https://docs.python.org/3/library/venv.html
-./lib
+# Binaries for programs and plugins
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+main
+downsum
+app
+
+# Test binary, built with `go test -c`
+*.test
+
+# Output of the go coverage tool, specifically when used with LiteIDE
+*.out
+
+# Dependency directories (remove the comment below to include it)
+# vendor/
+
+# Go workspace file
+go.work
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Configuration files with secrets
+config.yaml
+config/*.yaml
+!config/dev.yaml.example
+!config/prod.yaml.example
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+data/
+storage/
+
+# Log files
+*.log
+logs/
+
+# Temporary files
+tmp/
+temp/
+.tmp/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Python virtual environment (if any)
+bin/
+lib/
+include/
+pyvenv.cfg
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Test files and debug artifacts
+test.log
+short_en.go
+short_en_bin
+debug_bin*
+
+# Build artifacts
+build/
+dist/
+
+# Coverage reports
+coverage.out
+coverage.html
+
+# Air live reload
+tmp/
+
+# Railway
+.railway/
+
+# Docker
+.dockerignore
+
+# Backup files
+*.bak
+*.backup
+*.old
+
+# Security sensitive files
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# Local development files
+local/
+dev/
