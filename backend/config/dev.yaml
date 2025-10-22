@@ -5,8 +5,8 @@ app:
 server:
   host: "localhost"
   port: 8080
-  read_timeout: 5
-  write_timeout: 10
+  read_timeout: 5s
+  write_timeout: 10s
   shutdown_timeout: 15s
 
 # Database settings
@@ -51,6 +51,29 @@ rate_limit:
 
 # YouTube settings
 youtube:
+  api_key: ""
   max_retries: 3
   base_timeout: 30
-  retry_backoff: 30 
+  retry_backoff: 30
+
+# Worker settings
+worker:
+  pool_size: 5
+  max_retries: 3
+
+# S3 settings (not used in dev, but required by config validation)
+s3:
+  region: us-east-1
+  bucket: local
+  endpoint: ""
+  access_key_id: ""
+  secret_key: ""
+
+# OpenAI settings
+openai:
+  api_key: "${OPENAI_API_KEY}"
+
+# Prompt settings
+prompt:
+  templates_path: "prompts"
+  default_template: "default" 
