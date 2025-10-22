@@ -261,12 +261,18 @@ func validateConfig(cfg *Config) error {
 		return errors.NewValidationError("invalid worker pool size", nil)
 	}
 
+	// S3 validation only for production or when storage type is s3
+	// Check for storage type in the config if available
 	if cfg.S3.Region == "" || cfg.S3.Bucket == "" {
-		return errors.NewValidationError("S3 region and bucket are required", nil)
+		// Only fail if not in development mode
+		if !IsDevelopment() {
+			return errors.NewValidationError("S3 region and bucket are required in production", nil)
+		}
 	}
 
-	if cfg.OpenAI.APIKey == "" {
-		return errors.NewValidationError("OpenAI API key is required", nil)
+	// OpenAI API key is optional for development
+	if cfg.OpenAI.APIKey == "" && !IsDevelopment() {
+		return errors.NewValidationError("OpenAI API key is required in production", nil)
 	}
 
 	return nil
