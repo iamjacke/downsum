@@ -2,6 +2,7 @@ package config
 
 import (
 	"os"
+	"regexp"
 	"strconv"
 	"time"
 
@@ -64,6 +65,13 @@ type Config struct {
 		} `yaml:"cache"`
 	} `yaml:"storage"`
 
+	// Auth settings
+	Auth struct {
+		SecretKey     string `yaml:"secret_key" env:"JWT_SECRET"`
+		RefreshSecret string `yaml:"refresh_secret" env:"REFRESH_TOKEN_SECRET"`
+		TokenTTL      int    `yaml:"token_ttl" env:"TOKEN_TTL"`
+	} `yaml:"auth"`
+
 	// Worker settings
 	Worker struct {
 		PoolSize   int `yaml:"pool_size" env:"WORKER_POOL_SIZE"`
@@ -93,7 +101,10 @@ type Config struct {
 
 	// YouTube settings
 	YouTube struct {
-		APIKey string `yaml:"api_key" env:"YOUTUBE_API_KEY"`
+		APIKey       string        `yaml:"api_key" env:"YOUTUBE_API_KEY"`
+		MaxRetries   int           `yaml:"max_retries" env:"YOUTUBE_MAX_RETRIES"`
+		BaseTimeout  time.Duration `yaml:"base_timeout" env:"YOUTUBE_BASE_TIMEOUT"`
+		RetryBackoff time.Duration `yaml:"retry_backoff" env:"YOUTUBE_RETRY_BACKOFF"`
 	} `yaml:"youtube"`
 
 	// LLM settings
@@ -145,6 +156,9 @@ func LoadConfig(path string) (*Config, error) {
 		return nil, errors.NewStorageError("failed to read config file", err)
 	}
 
+	// Replace environment variables in YAML content
+	data = []byte(expandEnvVars(string(data)))
+
 	// Parse YAML
 	if err := yaml.Unmarshal(data, AppConfig); err != nil {
 		return nil, errors.NewValidationError("failed to parse config file", err)
@@ -189,6 +203,15 @@ func loadFromEnv(cfg *Config) error {
 		}
 	}
 
+	// Auth settings
+	cfg.Auth.SecretKey = getEnv("JWT_SECRET", cfg.Auth.SecretKey)
+	cfg.Auth.RefreshSecret = getEnv("REFRESH_TOKEN_SECRET", cfg.Auth.RefreshSecret)
+	if ttl := os.Getenv("TOKEN_TTL"); ttl != "" {
+		if t, err := strconv.Atoi(ttl); err == nil {
+			cfg.Auth.TokenTTL = t
+		}
+	}
+
 	// Worker settings
 	if size := os.Getenv("WORKER_POOL_SIZE"); size != "" {
 		if s, err := strconv.Atoi(size); err == nil {
@@ -218,6 +241,21 @@ func loadFromEnv(cfg *Config) error {
 
 	// YouTube settings
 	cfg.YouTube.APIKey = getEnv("YOUTUBE_API_KEY", cfg.YouTube.APIKey)
+	if retries := os.Getenv("YOUTUBE_MAX_RETRIES"); retries != "" {
+		if r, err := strconv.Atoi(retries); err == nil {
+			cfg.YouTube.MaxRetries = r
+		}
+	}
+	if timeout := os.Getenv("YOUTUBE_BASE_TIMEOUT"); timeout != "" {
+		if d, err := time.ParseDuration(timeout); err == nil {
+			cfg.YouTube.BaseTimeout = d
+		}
+	}
+	if backoff := os.Getenv("YOUTUBE_RETRY_BACKOFF"); backoff != "" {
+		if d, err := time.ParseDuration(backoff); err == nil {
+			cfg.YouTube.RetryBackoff = d
+		}
+	}
 
 	// LLM settings
 	if tokens := os.Getenv("MAX_TOKENS_PER_CHUNK"); tokens != "" {
@@ -294,4 +332,18 @@ func getEnvInt(key string, defaultValue int) int {
 		}
 	}
 	return defaultValue
+}
+
+// expandEnvVars replaces ${VAR} patterns with environment variable values
+func expandEnvVars(content string) string {
+	re := regexp.MustCompile(`\$\{([^}]+)\}`)
+	return re.ReplaceAllStringFunc(content, func(match string) string {
+		// Extract variable name from ${VAR}
+		varName := match[2 : len(match)-1]
+		if value, exists := os.LookupEnv(varName); exists {
+			return value
+		}
+		// Return original match if environment variable not found
+		return match
+	})
 }
