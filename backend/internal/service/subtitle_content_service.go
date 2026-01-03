@@ -6,7 +6,6 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"log"
 	"net/url"
 	"path/filepath"
 	"strings"
@@ -15,6 +14,17 @@ import (
 	"github.com/Jacke/downsum/internal/downsub"
 	"github.com/Jacke/downsum/internal/storage"
 	"go.uber.org/zap"
+)
+
+const (
+	// DefaultDownloadTimeout is the default timeout for subtitle downloads
+	DefaultDownloadTimeout = 60 * time.Second
+
+	// DefaultMaxRetries is the default maximum number of retry attempts
+	DefaultMaxRetries = 3
+
+	// RetryBackoffMultiplier is the multiplier for exponential backoff (in seconds)
+	RetryBackoffMultiplier = 30
 )
 
 var (
@@ -63,10 +73,16 @@ func NewSubtitleContentService(storage storage.Storage, subSvc SubtitleServiceIn
 func (s *SubtitleContentService) GetSubtitleContent(ctx context.Context, videoID string, filename string) ([]byte, error) {
 	path := filepath.Join(videoID, filename)
 
-	log.Printf("Looking for subtitle file at path: %s", path)
+	s.logger.Debug("looking for subtitle file",
+		zap.String("path", path),
+		zap.String("videoID", videoID),
+		zap.String("filename", filename))
+
 	content, err := s.storage.Get(ctx, path)
 	if err != nil {
-		log.Printf("Error getting subtitle content: %v", err)
+		s.logger.Error("error getting subtitle content",
+			zap.String("path", path),
+			zap.Error(err))
 		return nil, fmt.Errorf("subtitle not found: %w", err)
 	}
 	return content, nil
@@ -110,32 +126,39 @@ func (s *SubtitleContentService) DeleteSubtitleContent(ctx context.Context, vide
 	return s.storage.Delete(ctx, videoID)
 }
 
-// GetSubtitleGoOutput получает PyOutput используя встроенную реализацию short_en
+// GetSubtitleGoOutput retrieves subtitle metadata using the built-in downsub client
 func (s *SubtitleContentService) GetSubtitleGoOutput(ctx context.Context, videoID string) (*PyOutput, error) {
 	videoURL := fmt.Sprintf("https://www.youtube.com/watch?v=%s", videoID)
-	ctxTimeout, cancel := context.WithTimeout(ctx, 60*time.Second)
+	ctxTimeout, cancel := context.WithTimeout(ctx, DefaultDownloadTimeout)
 	defer cancel()
 
 	result, err := downsubFetch(ctxTimeout, videoURL)
 	if err != nil {
 		if errors.Is(err, downsub.ErrNoSubtitleToken) {
-			s.logger.Error("downsub не вернул token", zap.String("videoID", videoID), zap.Error(err))
-			return nil, fmt.Errorf("downsub не вернул title/token: %w", err)
+			s.logger.Error("downsub did not return token",
+				zap.String("videoID", videoID),
+				zap.Error(err))
+			return nil, fmt.Errorf("downsub did not return title/token: %w", err)
 		}
-		s.logger.Error("ошибка при запросе downsub", zap.String("videoID", videoID), zap.Error(err))
+		s.logger.Error("error fetching from downsub",
+			zap.String("videoID", videoID),
+			zap.Error(err))
 		return nil, err
 	}
 
 	if result == nil || result.Token == "" || result.Title == "" {
-		s.logger.Error("downsub вернул пустой результат", zap.String("videoID", videoID))
-		return nil, fmt.Errorf("downsub не вернул title/token")
+		s.logger.Error("downsub returned empty result",
+			zap.String("videoID", videoID))
+		return nil, fmt.Errorf("downsub did not return title/token")
 	}
 
 	pyOut := &PyOutput{
 		Title: result.Title,
 		Token: result.Token,
 	}
-	s.logger.Info("downsub вернул", zap.Any("pyOut", pyOut))
+	s.logger.Info("downsub fetch successful",
+		zap.String("videoID", videoID),
+		zap.String("title", pyOut.Title))
 
 	return pyOut, nil
 }
@@ -145,77 +168,25 @@ func (s *SubtitleContentService) GetSubtitlePyOutput(ctx context.Context, videoI
 	return s.GetSubtitleGoOutput(ctx, videoID)
 }
 
-// GetSubtitleGoOutputWithRetry получает pyOut с повторными попытками для сетевых ошибок, используя встроенный клиент DownSub
+// GetSubtitleGoOutputWithRetry retrieves subtitle metadata with retry logic for network errors
 func (s *SubtitleContentService) GetSubtitleGoOutputWithRetry(ctx context.Context, videoID string, maxRetries int) (*PyOutput, error) {
 	var lastErr error
 
 	for attempt := 0; attempt <= maxRetries; attempt++ {
 		if attempt > 0 {
-			s.logger.Info("повторная попытка получения pyOut (downsub)",
+			s.logger.Info("retrying subtitle fetch",
 				zap.String("videoID", videoID),
 				zap.Int("attempt", attempt),
-				zap.Error(lastErr),
-			)
-			// Экспоненциальная задержка: 30с, 60с, 90с
-			delay := time.Duration(30*attempt) * time.Second
+				zap.Error(lastErr))
+
+			delay := time.Duration(RetryBackoffMultiplier*attempt) * time.Second
 			time.Sleep(delay)
 		}
 
 		pyOut, err := s.GetSubtitleGoOutput(ctx, videoID)
 		if err == nil {
 			if attempt > 0 {
-				s.logger.Info("pyOut успешно получен после повторной попытки (downsub)",
-					zap.String("videoID", videoID),
-					zap.Int("attempts", attempt+1),
-				)
-			}
-			return pyOut, nil
-		}
-
-		lastErr = err
-
-		// Проверяем, стоит ли повторять попытку
-		if !s.shouldRetryError(err) {
-			s.logger.Info("ошибка не является сетевой, прекращаем повторы (downsub)",
-				zap.String("videoID", videoID),
-				zap.Error(err),
-			)
-			return nil, err
-		}
-	}
-
-	s.logger.Error("не удалось получить pyOut после всех попыток (downsub)",
-		zap.String("videoID", videoID),
-		zap.Int("maxRetries", maxRetries),
-		zap.Error(lastErr),
-	)
-	return nil, fmt.Errorf("failed after %d retries: %w", maxRetries, lastErr)
-}
-
-// GetSubtitlePyOutputWithRetry получает pyOut с повторными попытками для сетевых ошибок
-func (s *SubtitleContentService) GetSubtitlePyOutputWithRetry(ctx context.Context, videoID string, maxRetries int) (*PyOutput, error) {
-	var lastErr error
-
-	for attempt := 0; attempt <= maxRetries; attempt++ {
-		if attempt > 0 {
-			s.logger.Info("повторная попытка получения pyOut",
-				zap.String("videoID", videoID),
-				zap.Int("attempt", attempt),
-				zap.Error(lastErr))
-
-			// Увеличиваем таймаут с каждой попыткой
-			backoff := time.Duration(30*attempt) * time.Second
-			select {
-			case <-ctx.Done():
-				return nil, ctx.Err()
-			case <-time.After(backoff):
-			}
-		}
-
-		pyOut, err := s.GetSubtitlePyOutput(ctx, videoID)
-		if err == nil {
-			if attempt > 0 {
-				s.logger.Info("pyOut успешно получен после повторной попытки",
+				s.logger.Info("subtitle fetch succeeded after retry",
 					zap.String("videoID", videoID),
 					zap.Int("attempts", attempt+1))
 			}
@@ -224,33 +195,32 @@ func (s *SubtitleContentService) GetSubtitlePyOutputWithRetry(ctx context.Contex
 
 		lastErr = err
 
-		// Проверяем, стоит ли повторять попытку
 		if !s.shouldRetryError(err) {
-			s.logger.Info("ошибка не подходит для повторной попытки",
+			s.logger.Info("error is not retryable, aborting",
 				zap.String("videoID", videoID),
 				zap.Error(err))
-			break
-		}
-
-		if attempt == maxRetries {
-			s.logger.Error("превышено максимальное количество попыток",
-				zap.String("videoID", videoID),
-				zap.Int("maxRetries", maxRetries),
-				zap.Error(lastErr))
-			break
+			return nil, err
 		}
 	}
 
-	return nil, fmt.Errorf("failed after %d attempts, last error: %w", maxRetries+1, lastErr)
+	s.logger.Error("failed to fetch subtitle after all retries",
+		zap.String("videoID", videoID),
+		zap.Int("maxRetries", maxRetries),
+		zap.Error(lastErr))
+	return nil, fmt.Errorf("failed after %d retries: %w", maxRetries, lastErr)
 }
 
-// shouldRetryError определяет, стоит ли повторять попытку для данной ошибки
-func (s *SubtitleContentService) shouldRetryError(err error) bool {
-	errStr := err.Error()
+// GetSubtitlePyOutputWithRetry is deprecated, use GetSubtitleGoOutputWithRetry instead
+func (s *SubtitleContentService) GetSubtitlePyOutputWithRetry(ctx context.Context, videoID string, maxRetries int) (*PyOutput, error) {
+	return s.GetSubtitleGoOutputWithRetry(ctx, videoID, maxRetries)
+}
 
-	// Повторяем для сетевых ошибок и таймаутов
+// shouldRetryError determines if an error is retryable (network-related)
+func (s *SubtitleContentService) shouldRetryError(err error) bool {
+	errStr := strings.ToLower(err.Error())
+
 	retryableErrors := []string{
-		"Read timed out",
+		"read timed out",
 		"timeout",
 		"connection refused",
 		"network is unreachable",
@@ -261,7 +231,7 @@ func (s *SubtitleContentService) shouldRetryError(err error) bool {
 	}
 
 	for _, retryable := range retryableErrors {
-		if strings.Contains(strings.ToLower(errStr), strings.ToLower(retryable)) {
+		if strings.Contains(errStr, retryable) {
 			return true
 		}
 	}
@@ -269,23 +239,29 @@ func (s *SubtitleContentService) shouldRetryError(err error) bool {
 	return false
 }
 
-// DownloadAndSaveSubtitleWithPyOut скачивает и сохраняет файл по pyOut
+// DownloadAndSaveSubtitleWithPyOut downloads and saves subtitle file using downsub metadata
 func (s *SubtitleContentService) DownloadAndSaveSubtitleWithPyOut(ctx context.Context, videoID string, format string, pyOut *PyOutput) ([]byte, error) {
 	baseURL := "https://download.subtitle.to/"
 	encodedTitle := strings.ReplaceAll(url.QueryEscape(pyOut.Title), "+", "%20")
 	downloadURL := fmt.Sprintf("%s?title=%s&url=%s&type=%s", baseURL, encodedTitle, pyOut.Token, format)
-	s.logger.Info("Downloading subtitle (go)", zap.String("format", format), zap.String("url", downloadURL))
+
+	s.logger.Info("downloading subtitle",
+		zap.String("videoID", videoID),
+		zap.String("format", format),
+		zap.String("url", downloadURL))
 
 	content, err := downsubDownload(ctx, &downsub.Result{
 		Title: pyOut.Title,
 		Token: pyOut.Token,
 	}, format)
 	if err != nil {
-		s.logger.Error("download error", zap.Error(err), zap.String("url", downloadURL))
+		s.logger.Error("subtitle download failed",
+			zap.Error(err),
+			zap.String("videoID", videoID),
+			zap.String("format", format))
 		return nil, err
 	}
 
-	// Save to storage
 	path := filepath.Join(videoID, fmt.Sprintf("subtitle.%s", format))
 	if err := s.storage.SaveFile(ctx, path, content); err != nil {
 		return nil, fmt.Errorf("failed to save subtitle: %w", err)
@@ -294,21 +270,21 @@ func (s *SubtitleContentService) DownloadAndSaveSubtitleWithPyOut(ctx context.Co
 	return content, nil
 }
 
-// DownloadAndSaveSubtitle теперь вызывает новые методы для обратной совместимости
+// DownloadAndSaveSubtitle downloads and saves a subtitle file
 func (s *SubtitleContentService) DownloadAndSaveSubtitle(ctx context.Context, videoID string, format string) ([]byte, error) {
-	pyOut, err := s.GetSubtitlePyOutput(ctx, videoID)
+	pyOut, err := s.GetSubtitleGoOutput(ctx, videoID)
 	if err != nil {
-		return nil, fmt.Errorf("failed to get pyOut: %w", err)
+		return nil, fmt.Errorf("failed to get subtitle metadata: %w", err)
 	}
 	return s.DownloadAndSaveSubtitleWithPyOut(ctx, videoID, format, pyOut)
 }
 
-// downloadSubtitle теперь вызывает новые методы для обратной совместимости
+// downloadSubtitle is deprecated, use DownloadAndSaveSubtitle instead
 func (s *SubtitleContentService) downloadSubtitle(ctx context.Context, videoID string, format string) ([]byte, error) {
 	return s.DownloadAndSaveSubtitle(ctx, videoID, format)
 }
 
-// GetAbsolutePath возвращает абсолютный путь к файлу, если storage — StorageService (локальный диск)
+// GetAbsolutePath returns the absolute file path if storage is local (StorageService)
 func (s *SubtitleContentService) GetAbsolutePath(videoID, filename string) (string, bool) {
 	if svc, ok := s.storage.(*storage.StorageService); ok {
 		return filepath.Join(svc.StoragePath(), videoID, filename), true

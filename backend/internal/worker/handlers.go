@@ -51,50 +51,55 @@ func (h *TaskHandlers) HandleFetchTask(ctx context.Context, task *Task) error {
 	// Update state
 	h.stateManager.SetState(videoID, service.StateDownloading, 10, nil)
 
-	// Получаем pyOut с повторными попытками для сетевых ошибок
-	// Используем Go бинарник вместо Python для лучшей производительности
-	pyOut, err := h.subtitleSvc.GetSubtitleGoOutputWithRetry(ctx, videoID, 3)
+	// Fetch subtitle metadata with retry logic for network errors
+	pyOut, err := h.subtitleSvc.GetSubtitleGoOutputWithRetry(ctx, videoID, DefaultMaxRetries)
 	if err != nil {
 		h.stateManager.SetState(videoID, service.StateError, 0, err)
 		return err
 	}
 
 	formats := []string{"txt", "srt"}
-	errCh := make(chan struct {
+
+	type downloadResult struct {
 		format  string
 		err     error
 		content []byte
-	}, len(formats))
+	}
 
+	resultCh := make(chan downloadResult, len(formats))
 	var wg sync.WaitGroup
-	wg.Add(len(formats))
+
+	// Download all formats concurrently
 	for _, format := range formats {
-		f := format
-		go func() {
+		wg.Add(1)
+		go func(f string) {
 			defer wg.Done()
 			content, err := h.subtitleSvc.DownloadAndSaveSubtitleWithPyOut(ctx, videoID, f, pyOut)
-			errCh <- struct {
-				format  string
-				err     error
-				content []byte
-			}{f, err, content}
-		}()
+			resultCh <- downloadResult{format: f, err: err, content: content}
+		}(format)
 	}
-	wg.Wait()
-	close(errCh)
 
+	// Wait for all downloads to complete
+	wg.Wait()
+	close(resultCh)
+
+	// Collect errors from all download attempts
 	var errs []error
-	for res := range errCh {
+	for res := range resultCh {
 		if res.err != nil {
-			h.logger.Error("subtitle download failed", zap.String("format", res.format), zap.Error(res.err))
+			h.logger.Error("subtitle download failed",
+				zap.String("videoID", videoID),
+				zap.String("format", res.format),
+				zap.Error(res.err))
 			errs = append(errs, fmt.Errorf("%s: %w", res.format, res.err))
 		}
 	}
 
+	// If any downloads failed, return joined error
 	if len(errs) > 0 {
-		joined := errors.Join(errs...)
-		h.stateManager.SetState(videoID, service.StateError, 0, joined)
-		return joined
+		joinedErr := errors.Join(errs...)
+		h.stateManager.SetState(videoID, service.StateError, 0, joinedErr)
+		return joinedErr
 	}
 
 	// Save metadata
@@ -161,12 +166,4 @@ func (h *TaskHandlers) HandleDeleteTask(ctx context.Context, task *Task) error {
 	}
 
 	return nil
-}
-
-func (h *TaskHandlers) handleSubtitleContent(ctx context.Context, videoID string, format string) ([]byte, error) {
-	return h.subtitleSvc.GetSubtitleContent(ctx, videoID, format)
-}
-
-func (h *TaskHandlers) handleDeleteSubtitleContent(ctx context.Context, videoID string) error {
-	return h.subtitleSvc.DeleteSubtitleContent(ctx, videoID)
 }
