@@ -1,7 +1,6 @@
 package handler
 
 import (
-	"crypto/sha256"
 	"database/sql"
 	"encoding/json"
 	"errors"
@@ -19,15 +18,6 @@ import (
 
 var jwtSecret = os.Getenv("JWT_SECRET")
 var refreshTokenSecret = os.Getenv("REFRESH_TOKEN_SECRET")
-
-func getRefreshTokenKey() []byte {
-	secret := os.Getenv("REFRESH_TOKEN_SECRET")
-	if secret == "" {
-		secret = "default-refresh-token-secret-key-at-least-32-chars-long"
-	}
-	hash := sha256.Sum256([]byte(secret))
-	return hash[:] // Возвращаем первые 32 байта для AES-256
-}
 
 // AuthHandler handles authentication related requests
 type AuthHandler struct {
@@ -69,9 +59,9 @@ func (h *AuthHandler) Login(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-// setAuthCookies устанавливает access и refresh токены в HttpOnly Secure Cookie
+// setAuthCookies sets access and refresh tokens as HttpOnly Secure cookies
 func setAuthCookies(w http.ResponseWriter, accessToken, refreshToken string) {
-	// В development используем Secure: false, в production - true
+	// Use Secure: false in development, true in production
 	isSecure := !config.IsDevelopment()
 
 	cookieAccess := &http.Cookie{
@@ -81,7 +71,7 @@ func setAuthCookies(w http.ResponseWriter, accessToken, refreshToken string) {
 		HttpOnly: true,
 		Secure:   isSecure,
 		SameSite: http.SameSiteStrictMode,
-		MaxAge:   15 * 60, // 15 минут
+		MaxAge:   15 * 60, // 15 minutes
 	}
 	cookieRefresh := &http.Cookie{
 		Name:     "refresh_token",
@@ -90,7 +80,7 @@ func setAuthCookies(w http.ResponseWriter, accessToken, refreshToken string) {
 		HttpOnly: true,
 		Secure:   isSecure,
 		SameSite: http.SameSiteStrictMode,
-		MaxAge:   7 * 24 * 60 * 60, // 7 дней
+		MaxAge:   7 * 24 * 60 * 60, // 7 days
 	}
 	http.SetCookie(w, cookieAccess)
 	http.SetCookie(w, cookieRefresh)
@@ -158,7 +148,7 @@ func (h *AuthHandler) Callback(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Генерируем access и refresh токены
+	// Generate access and refresh tokens
 	accessToken, err := utils.GenerateAccessToken(jwtSecret, user.ID, user.Email)
 	if err != nil {
 		h.logger.Error("Failed to generate access token", zap.Error(err))
@@ -171,13 +161,13 @@ func (h *AuthHandler) Callback(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Failed to generate refresh token", http.StatusInternalServerError)
 		return
 	}
-	// Сохраняем refresh токен в базе (шифруется в репозитории)
+	// Save refresh token to database (encrypted in repository)
 	if err := h.authConfig.UserService.SetRefreshToken(user.ID, refreshToken); err != nil {
 		h.logger.Error("Failed to save refresh token", zap.Error(err))
 		http.Error(w, "Failed to save refresh token", http.StatusInternalServerError)
 		return
 	}
-	// Устанавливаем куки
+	// Set cookies
 	setAuthCookies(w, accessToken, refreshToken)
 
 	w.Header().Set("Content-Type", "application/json")
@@ -229,7 +219,7 @@ func (h *AuthHandler) Refresh(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Refresh token mismatch", http.StatusUnauthorized)
 		return
 	}
-	// Генерируем новые токены
+	// Generate new tokens
 	accessToken, err := utils.GenerateAccessToken(jwtSecret, user.ID, user.Email)
 	if err != nil {
 		http.Error(w, "Failed to generate access token", http.StatusInternalServerError)
@@ -257,10 +247,12 @@ func (h *AuthHandler) Refresh(w http.ResponseWriter, r *http.Request) {
 // @Router /auth/logout [post]
 // Logout endpoint
 func (h *AuthHandler) Logout(w http.ResponseWriter, r *http.Request) {
-	// В development используем Secure: false, в production - true
-	isSecure := !config.IsDevelopment()
+	// Clear cookies by setting empty values with negative MaxAge
+	setAuthCookies(w, "", "")
 
-	cookieAccess := &http.Cookie{
+	// Override MaxAge to immediately expire cookies
+	isSecure := !config.IsDevelopment()
+	http.SetCookie(w, &http.Cookie{
 		Name:     "access_token",
 		Value:    "",
 		Path:     "/",
@@ -268,8 +260,8 @@ func (h *AuthHandler) Logout(w http.ResponseWriter, r *http.Request) {
 		Secure:   isSecure,
 		SameSite: http.SameSiteStrictMode,
 		MaxAge:   -1,
-	}
-	cookieRefresh := &http.Cookie{
+	})
+	http.SetCookie(w, &http.Cookie{
 		Name:     "refresh_token",
 		Value:    "",
 		Path:     "/",
@@ -277,9 +269,7 @@ func (h *AuthHandler) Logout(w http.ResponseWriter, r *http.Request) {
 		Secure:   isSecure,
 		SameSite: http.SameSiteStrictMode,
 		MaxAge:   -1,
-	}
-	http.SetCookie(w, cookieAccess)
-	http.SetCookie(w, cookieRefresh)
+	})
 	w.WriteHeader(http.StatusOK)
 }
 
@@ -301,11 +291,11 @@ func (h *AuthHandler) Profile(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Получаем настройки пользователя
+	// Get user settings
 	settings, err := h.userSettingsService.GetSettings(r.Context(), user.ID)
 	if err != nil {
 		if errors.Is(err, sql.ErrNoRows) {
-			settings = nil // Нет настроек — это не ошибка
+			settings = nil // No settings is not an error
 		} else {
 			h.logger.Error("Failed to get user settings", zap.Error(err))
 			http.Error(w, "Internal server error", http.StatusInternalServerError)

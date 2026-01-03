@@ -5,14 +5,14 @@ import (
 	"errors"
 )
 
-// ErrUserIDNotFound возвращается когда user_id отсутствует в контексте.
+// ErrUserIDNotFound is returned when user_id is not found in context.
 var ErrUserIDNotFound = errors.New("user_id not found in context")
 
-// ErrInvalidUserID возвращается когда user_id имеет неправильный тип.
+// ErrInvalidUserID is returned when user_id has an invalid type.
 var ErrInvalidUserID = errors.New("user_id has invalid type")
 
-// GetUserIDFromContext безопасно извлекает user_id из контекста.
-// Возвращает ошибку если user_id отсутствует или имеет неправильный тип.
+// GetUserIDFromContext safely extracts user_id from context.
+// Returns an error if user_id is missing or has an invalid type.
 func GetUserIDFromContext(ctx context.Context) (int64, error) {
 	value := ctx.Value("user_id")
 	if value == nil {
