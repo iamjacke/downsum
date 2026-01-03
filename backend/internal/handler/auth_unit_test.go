@@ -2,6 +2,7 @@ package handler
 
 import (
 	"context"
+	"database/sql"
 	"encoding/json"
 	"errors"
 	"net/http"
@@ -444,7 +445,7 @@ func TestAuthHandler_Profile(t *testing.T) {
 				return context.WithValue(ctx, middleware.UserContextKeyValue, testUser)
 			},
 			setupMocks: func(m *mocks.UserSettingsService) {
-				m.On("GetSettings", mock.Anything, testUser.ID).Return(nil, errors.New("sql: no rows in result set"))
+				m.On("GetSettings", mock.Anything, testUser.ID).Return(nil, sql.ErrNoRows)
 			},
 			expectedStatusCode: http.StatusOK,
 			validateResponse: func(t *testing.T, w *httptest.ResponseRecorder) {
