@@ -18,3 +18,16 @@ type StatusResponse struct {
 	State    string  `json:"state"`
 	Progress float64 `json:"progress"`
 }
+
+// LoginResponse represents the response for login
+// @Description Login response containing OAuth URL
+type LoginResponse struct {
+	URL string `json:"url"`
+}
+
+// ProfileResponse represents the response for user profile
+// @Description User profile response containing user info and settings
+type ProfileResponse struct {
+	User     interface{} `json:"user"`
+	Settings interface{} `json:"settings"`
+}

@@ -12,7 +12,7 @@ Make sure you have installed:
 
 - Python 3.8+  
 - Node.js (v18+) & npm  
-- Go 1.20+  
+- Go 1.24+  
 - (macOS) [brew](https://brew.sh/) or (Linux) apt  
 - [just](https://github.com/casey/just) (command runner, recommended)
 
@@ -21,6 +21,7 @@ Make sure you have installed:
 ```sh
 git clone https://github.com/your-org/downsum.git
 cd downsum
+```
 
 ### 3. Running with Just
 

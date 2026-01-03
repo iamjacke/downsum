@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    volumes:
+      - .:/app
+    working_dir: /app
+    command: >
+      sh -c "
+        echo '🔄 Generating Swagger docs...' &&
+        swag init -g cmd/server/main.go &&
+        echo '🚀 Starting server...' &&
+        go run cmd/server/main.go cmd/server/setup.go
+      "
+    environment:
+      - GO_ENV=development
+
+  swagger-watcher:
+    image: alpine:latest
+    volumes:
+      - .:/app
+    working_dir: /app
+    command: >
+      sh -c "
+        apk add --no-cache inotify-tools &&
+        while inotifywait -e modify -r cmd/ internal/; do
+          echo '🔄 Regenerating Swagger docs...' &&
+          swag init -g cmd/server/main.go
+        done
+      "

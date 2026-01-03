@@ -1,0 +1,152 @@
+{
+  "$schema": "https://aka.ms/codetour-schema",
+  "title": "Authentication System",
+  "description": "Complete walkthrough of Google OAuth2 authentication with JWT tokens and secure cookie-based session management",
+  "steps": [
+    {
+      "file": "backend/cmd/server/main.go",
+      "description": "## 🔐 Authentication Overview\n\nDownSum использует **Google OAuth2** для аутентификации:\n\n**Компоненты**:\n1. Google OAuth2 flow\n2. JWT access tokens (15 минут)\n3. Refresh tokens (7 дней)\n4. HttpOnly Secure cookies\n5. Middleware для защиты endpoints\n\n**Секреты** (из `.env`):\n- `JWT_SECRET` - для подписи access tokens\n- `REFRESH_TOKEN_SECRET` - для refresh tokens\n- `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` - OAuth credentials",
+      "line": 231,
+      "selection": {
+        "start": {
+          "line": 231,
+          "character": 1
+        },
+        "end": {
+          "line": 246,
+          "character": 3
+        }
+      }
+    },
+    {
+      "file": "backend/internal/handler/auth.go",
+      "description": "## 🚀 Step 1: Login - Initiate OAuth\n\n**Endpoint**: `GET /api/v1/auth/login`\n\nКлиент запрашивает URL для Google OAuth:\n\n```json\n{\n  \"url\": \"https://accounts.google.com/o/oauth2/auth?...\"\n}\n```\n\nПользователь переходит по этому URL и авторизуется через Google.\n\n**Scopes**:\n- `userinfo.email`\n- `userinfo.profile`",
+      "line": 59,
+      "selection": {
+        "start": {
+          "line": 59,
+          "character": 1
+        },
+        "end": {
+          "line": 70,
+          "character": 2
+        }
+      }
+    },
+    {
+      "file": "backend/internal/middleware/auth.go",
+      "description": "## ⚙️ OAuth Configuration\n\nGoogle OAuth2 конфигурация:\n\n```go\nClientID:     \"your-google-client-id\"\nClientSecret: \"your-google-client-secret\"\nRedirectURL:  \"http://localhost:8080/api/v1/auth/callback\"\nScopes:       [\"userinfo.email\", \"userinfo.profile\"]\nEndpoint:     google.Endpoint\n```\n\n**Важно**: `RedirectURL` должен совпадать с настройками в Google Cloud Console!",
+      "line": 46,
+      "selection": {
+        "start": {
+          "line": 46,
+          "character": 1
+        },
+        "end": {
+          "line": 58,
+          "character": 3
+        }
+      }
+    },
+    {
+      "file": "backend/internal/handler/auth.go",
+      "description": "## 📥 Step 2: Callback - Exchange Code\n\n**Endpoint**: `GET /api/v1/auth/callback?code=xxx`\n\nПосле авторизации в Google, пользователь редиректится сюда с authorization code.\n\n**Процесс**:\n1. Получаем `code` из query параметров (строка 111)\n2. Обмениваем code на OAuth token (строка 117)\n3. Получаем user info от Google API (строка 126)\n4. Создаем или находим пользователя в БД\n5. Генерируем JWT tokens\n6. Сохраняем в cookies",
+      "line": 110,
+      "selection": {
+        "start": {
+          "line": 110,
+          "character": 1
+        },
+        "end": {
+          "line": 146,
+          "character": 3
+        }
+      }
+    },
+    {
+      "file": "backend/internal/handler/auth.go",
+      "description": "## 👤 Step 3: Get or Create User\n\nПолучаем user info от Google:\n\n```json\n{\n  \"id\": \"google-user-id\",\n  \"email\": \"user@gmail.com\",\n  \"verified_email\": true,\n  \"name\": \"John Doe\",\n  \"picture\": \"https://...\"\n}\n```\n\nЗатем создаем или обновляем пользователя в нашей БД.\n\nЕсли пользователь новый - создается запись в таблице `users`.",
+      "line": 148,
+      "selection": {
+        "start": {
+          "line": 148,
+          "character": 1
+        },
+        "end": {
+          "line": 159,
+          "character": 3
+        }
+      }
+    },
+    {
+      "file": "backend/internal/handler/auth.go",
+      "description": "## 🎟️ Step 4: Generate JWT Tokens\n\nГенерируются **два токена**:\n\n**Access Token** (15 минут):\n```go\nutils.GenerateAccessToken(secret, userID, email)\n```\n- Для API запросов\n- Короткий срок жизни\n- Валидируется middleware\n\n**Refresh Token** (7 дней):\n```go\nutils.GenerateRefreshToken(secret, userID, email)\n```\n- Для обновления access token\n- Хранится в БД (зашифрован)\n- Может быть отозван",
+      "line": 161,
+      "selection": {
+        "start": {
+          "line": 161,
+          "character": 1
+        },
+        "end": {
+          "line": 179,
+          "character": 3
+        }
+      }
+    },
+    {
+      "file": "backend/internal/handler/auth.go",
+      "description": "## 🍪 Step 5: Set Cookies\n\nТокены сохраняются в **HttpOnly Secure** cookies:\n\n**access_token cookie**:\n- `HttpOnly: true` - не доступна из JS\n- `Secure: true` - только HTTPS (в prod)\n- `SameSite: Strict` - защита от CSRF\n- `MaxAge: 15 минут`\n\n**refresh_token cookie**:\n- Те же флаги безопасности\n- `MaxAge: 7 дней`\n\nЭто защищает от XSS и CSRF атак!",
+      "line": 72,
+      "selection": {
+        "start": {
+          "line": 72,
+          "character": 1
+        },
+        "end": {
+          "line": 97,
+          "character": 2
+        }
+      }
+    },
+    {
+      "file": "backend/internal/middleware/auth.go",
+      "description": "## 🛡️ Auth Middleware\n\nMiddleware проверяет аутентификацию для защищенных endpoints:\n\n**Процесс**:\n1. **Dev mode** (строка 65) - автоматически логиним админа\n2. **Prod mode**:\n   - Читаем `access_token` из cookie (строка 79)\n   - Валидируем JWT (строка 85)\n   - Загружаем user из БД (строка 91)\n   - Сохраняем user в context (строка 97)\n\nЕсли токен невалидный → `401 Unauthorized`",
+      "line": 60,
+      "selection": {
+        "start": {
+          "line": 60,
+          "character": 1
+        },
+        "end": {
+          "line": 100,
+          "character": 4
+        }
+      }
+    },
+    {
+      "file": "backend/internal/utils/jwt.go",
+      "description": "## 🔑 JWT Token Generation\n\nУтилиты для работы с JWT:\n\n**GenerateAccessToken**:\n- Срок: 15 минут\n- Claims: `user_id`, `email`, `exp`, `iat`\n- Алгоритм: HS256\n- Секрет: `JWT_SECRET`\n\n**GenerateRefreshToken**:\n- Срок: 7 дней\n- Claims: `user_id`, `email`, `exp`, `iat`\n- Секрет: `REFRESH_TOKEN_SECRET`\n\n**ValidateToken**:\n- Проверяет подпись\n- Проверяет срок действия\n- Возвращает claims",
+      "line": 1
+    },
+    {
+      "file": "backend/internal/repository/user_repository.go",
+      "description": "## 💾 User Repository\n\nРабота с пользователями в БД:\n\n**Основные методы**:\n- `GetUserByID(id)` - по ID\n- `GetUserByEmail(email)` - по email\n- `CreateUser(...)` - создать нового\n- `SetRefreshToken(...)` - сохранить refresh token\n- `GetRefreshToken(...)` - получить refresh token\n- `RevokeRefreshToken(...)` - отозвать токен\n\n**Важно**: Refresh token хранится **зашифрованным** в БД!\n\nИспользуется AES-256 для шифрования.",
+      "line": 1
+    },
+    {
+      "file": "backend/internal/handler/auth.go",
+      "description": "## 🔄 Token Refresh Flow\n\n**Endpoint**: `POST /api/v1/auth/refresh`\n\nКогда access token истекает (через 15 минут):\n\n1. Клиент отправляет запрос с `refresh_token` в cookie\n2. Валидируем refresh token\n3. Проверяем, что он не отозван (БД)\n4. Генерируем новый access token\n5. (Опционально) Rotate refresh token\n6. Обновляем cookies\n\nЭто позволяет пользователю оставаться залогиненным 7 дней без переавторизации!",
+      "line": 193
+    },
+    {
+      "file": "backend/AUTH_SETUP.md",
+      "description": "## 📚 Authentication Documentation\n\nПолная документация по настройке аутентификации:\n\n**Что здесь**:\n- Настройка Google OAuth Console\n- Переменные окружения\n- Тестирование flow\n- Примеры запросов\n- Troubleshooting\n\n**Секреты для `.env`**:\n```bash\nJWT_SECRET=your-secret-at-least-32-chars\nREFRESH_TOKEN_SECRET=another-secret-32-chars\nGOOGLE_CLIENT_ID=xxx.apps.googleusercontent.com\nGOOGLE_CLIENT_SECRET=xxx\nGOOGLE_REDIRECT_URL=http://localhost:8080/api/v1/auth/callback\n```",
+      "line": 1
+    },
+    {
+      "file": "backend/db/migrations/000009_create_users_table.sql",
+      "description": "## 🗄️ Users Table Schema\n\nСтруктура таблицы пользователей:\n\n```sql\nCREATE TABLE users (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  email TEXT UNIQUE NOT NULL,\n  name TEXT,\n  picture TEXT,\n  google_id TEXT UNIQUE,\n  role TEXT DEFAULT 'user',\n  refresh_token TEXT,  -- зашифрован!\n  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,\n  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP\n);\n```\n\n**Индексы** на `email` и `google_id` для быстрого поиска.",
+      "line": 1
+    }
+  ]
+}

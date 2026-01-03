@@ -1,0 +1,112 @@
+{
+  "$schema": "https://aka.ms/codetour-schema",
+  "title": "Frontend & Extension Structure",
+  "description": "Explore the three frontend implementations - Vite React app, Next.js web app, and Chrome Extension integration",
+  "steps": [
+    {
+      "file": "CLAUDE.md",
+      "description": "## 🎨 Frontend Overview\n\nDownSum имеет **три frontend реализации**:\n\n1. **Vite + React** (`frontend/`) - Development UI\n   - React 18 + TypeScript + Tailwind CSS\n   - shadcn/ui компоненты\n   - Используется для разработки и как основа для Extension\n\n2. **Next.js Web** (`frontend/web/`) - Production web app\n   - Next.js 14 с App Router\n   - Deployed в продакшен\n\n3. **Chrome Extension** (`extension/`) - Manifest V3\n   - Popup UI для быстрого доступа к субтитрам\n   - Билдится из Vite frontend\n\nВсе три используют общий backend API.",
+      "line": 41
+    },
+    {
+      "file": "frontend/popup.tsx",
+      "description": "## 🚀 Main Entry: Popup Component\n\nЭто главный компонент UI для Vite app и Chrome Extension.\n\n**Основной функционал**:\n- Загрузка и отображение списка субтитров\n- Поиск и фильтрация\n- Сортировка (по дате / по алфавиту)\n- Модальное окно для просмотра\n- Копирование в разных форматах (SRT, TXT, JSON)\n\n**State Management**:\n- React hooks (useState, useEffect)\n- Локальный state, без Redux/Zustand\n- Pagination для больших списков",
+      "line": 55,
+      "selection": {
+        "start": {
+          "line": 55,
+          "character": 1
+        },
+        "end": {
+          "line": 80,
+          "character": 2
+        }
+      }
+    },
+    {
+      "file": "frontend/popup.tsx",
+      "description": "## 📡 API Integration\n\nИспользуются константы из `@/constants`:\n\n```typescript\nconst API_HOST = \"http://localhost:8080\"\nconst FETCH_TIMEOUT_MS = 5000\n```\n\n**Основные endpoints**:\n- `GET /api/v1/list` - список субтитров\n- `GET /api/v1/fetch/{url}` - загрузить новый\n- `GET /api/v1/view/{videoID}` - получить субтитры\n- `GET /api/v1/view/{videoID}/status` - проверить статус\n\n**Polling**: Для отслеживания прогресса загрузки используется polling каждые 2-3 секунды.",
+      "line": 25
+    },
+    {
+      "file": "frontend/components/SubtitleCard.tsx",
+      "description": "## 🎴 SubtitleCard Component\n\nКарточка одного субтитра в списке.\n\n**Отображает**:\n- Название видео (title)\n- Video ID\n- Статус загрузки (pending/processing/completed/error)\n- Кнопки действий (просмотр, копирование, удаление)\n\n**Интерактивность**:\n- Клик открывает модальное окно\n- Hover показывает дополнительные действия\n- Индикатор загрузки для processing статуса",
+      "line": 1
+    },
+    {
+      "file": "frontend/components/SubtitleModal.tsx",
+      "description": "## 🪟 SubtitleModal Component\n\nМодальное окно для просмотра и работы с субтитрами.\n\n**Функции**:\n- Отображение текста субтитров\n- Переключение форматов (TXT, SRT, JSON)\n- Копирование в clipboard\n- Экспорт файла\n- Просмотр AI summary\n\n**UI/UX**:\n- Fullscreen overlay\n- Syntax highlighting для JSON\n- Smooth transitions\n- Keyboard shortcuts (ESC для закрытия)",
+      "line": 1
+    },
+    {
+      "file": "frontend/lib/utils.ts",
+      "description": "## 🛠️ Utility Functions\n\nВспомогательные функции:\n\n**extractYouTubeVideoId(url)**:\n- Извлекает video ID из различных форматов YouTube URL\n- Поддерживает: `youtube.com/watch?v=`, `youtu.be/`, `youtube.com/embed/`\n\n**fetchWithTimeout(url, timeout)**:\n- Fetch с автоматическим timeout\n- Используется для предотвращения зависания\n\n**isChromeExtension()**:\n- Определяет, запущено ли в Chrome Extension context\n\n**cn(...classes)**:\n- Utility для объединения CSS классов (clsx + tailwind-merge)",
+      "line": 1
+    },
+    {
+      "file": "frontend/vite.config.ts",
+      "description": "## ⚙️ Vite Configuration\n\nКонфигурация Vite dev server:\n\n```typescript\nplugins: [react()]\nresolve: {\n  alias: { '@': path.resolve(__dirname, './') }\n}\nbuild: {\n  outDir: 'dist',\n  emptyOutDir: true\n}\n```\n\n**Важно**:\n- `@/` alias указывает на корень `frontend/`\n- Build output: `frontend/dist/`\n- Для production используется отдельный config: `vite.extension.config.ts`",
+      "line": 1,
+      "selection": {
+        "start": {
+          "line": 6,
+          "character": 1
+        },
+        "end": {
+          "line": 16,
+          "character": 3
+        }
+      }
+    },
+    {
+      "file": "extension/manifest.json",
+      "description": "## 🧩 Chrome Extension Manifest\n\n**Manifest V3** конфигурация:\n\n```json\n{\n  \"name\": \"YouTube Summarizer Viewer\",\n  \"version\": \"1.0\",\n  \"manifest_version\": 3,\n  \"action\": { \"default_popup\": \"popup.html\" },\n  \"permissions\": [\"activeTab\", \"clipboardRead\", \"scripting\"],\n  \"host_permissions\": [\"http://localhost:8080/\"]\n}\n```\n\n**Permissions**:\n- `activeTab` - доступ к текущей вкладке\n- `clipboardRead` - чтение из clipboard\n- `scripting` - выполнение скриптов\n- Host permission для локального backend",
+      "line": 1,
+      "selection": {
+        "start": {
+          "line": 1,
+          "character": 1
+        },
+        "end": {
+          "line": 21,
+          "character": 2
+        }
+      }
+    },
+    {
+      "file": "justfile",
+      "description": "## 🔨 Build Extension Command\n\n**Команда**: `just build-extension`\n\nПроцесс сборки:\n1. Запускает `npm run build-ext` в `frontend/`\n2. Использует `vite.extension.config.ts`\n3. Копирует built assets из `frontend/dist/` в `extension/`\n4. Extension готов для загрузки в Chrome\n\n**Watch mode**: `just watch-extension` для live reload\n\n**Загрузка в Chrome**:\n1. Откройте `chrome://extensions/`\n2. Enable Developer mode\n3. \"Load unpacked\" → выберите папку `extension/`",
+      "line": 1
+    },
+    {
+      "file": "frontend/components/ui/button.tsx",
+      "description": "## 🎨 UI Components - shadcn/ui\n\nИспользуются компоненты из **shadcn/ui**:\n\n**Основные компоненты**:\n- `Button` - кнопки с вариантами (default, outline, ghost)\n- `Input` - текстовые поля\n- `Modal` / `Dialog` - модальные окна\n- `Dropdown` - выпадающие меню\n- `Tooltip` - подсказки\n- `Loading` - индикаторы загрузки\n\n**Стилизация**:\n- Tailwind CSS для utility classes\n- CSS variables для темизации\n- `cn()` utility для conditional classes",
+      "line": 1
+    },
+    {
+      "file": "frontend/types/index.ts",
+      "description": "## 📝 TypeScript Types\n\nОбщие типы для frontend:\n\n```typescript\ninterface SubtitleData {\n  id: string;\n  videoID: string;\n  title: string;\n  status: SubtitleStatus;\n  formats: string[];\n  createdAt: string;\n}\n\ntype SubtitleStatus = \n  | \"pending\" \n  | \"downloading\" \n  | \"completed\" \n  | \"error\";\n\ntype ContentFormat = \"txt\" | \"srt\" | \"json\" | \"summary\";\n```\n\nЭто обеспечивает type safety при работе с API.",
+      "line": 1
+    },
+    {
+      "file": "frontend/styles/uiClasses.ts",
+      "description": "## 🎨 UI Style Classes\n\nЦентрализованные стили для UI:\n\n```typescript\nexport const popupUi = {\n  container: \"w-[600px] h-[800px] p-4\",\n  header: \"flex items-center justify-between mb-4\",\n  searchInput: \"w-full mb-4\",\n  subtitleList: \"space-y-2 overflow-y-auto\",\n  card: \"p-4 border rounded-lg hover:shadow-md\",\n  // ...\n}\n```\n\nИспользуется для консистентности стилей между компонентами.",
+      "line": 1
+    },
+    {
+      "file": "frontend/web/app/page.tsx",
+      "description": "## 🌐 Next.js Web App\n\nAlternative production web app:\n\n**Отличия от Vite app**:\n- Server-side rendering (SSR)\n- Next.js App Router\n- Better SEO\n- Production optimization\n- API routes integration\n\n**Запуск**:\n```bash\ncd frontend/web\nnpm run dev\n```\n\n**Deploy**: Может быть задеплоен на Vercel/Netlify\n\nФункционал аналогичен Vite app, но с SSR преимуществами.",
+      "line": 1
+    },
+    {
+      "file": "frontend/constants.ts",
+      "description": "## ⚙️ Frontend Constants\n\nГлобальные константы:\n\n```typescript\nexport const API_HOST = \n  process.env.API_HOST || \"http://localhost:8080\";\n\nexport const PRODUCTION_URL = \"https://downsum.app\";\nexport const LOCAL_URL = \"http://localhost:8080\";\n\nexport const FETCH_TIMEOUT_MS = 5000;\nexport const RETRY_INTERVAL = 30;\nexport const PAGE_SIZE = 20;\n```\n\n**Environment variables**:\n- `API_HOST` - можно переопределить через .env\n- Автоматически определяет dev/prod окружение",
+      "line": 1
+    },
+    {
+      "file": "justfile",
+      "description": "## 🎯 Frontend Development Commands\n\n**Основные команды**:\n\n```bash\n# Vite dev server\njust dev-frontend\n\n# Build Vite app\njust build-frontend\n\n# Build Chrome Extension\njust build-extension\n\n# Watch extension (live reload)\njust watch-extension\n\n# Next.js web app\ncd frontend/web && npm run dev\n\n# Full dev environment (backend + frontend)\njust dev\n```\n\n**Структура**:\n- `frontend/` - Vite + React (dev UI + extension source)\n- `frontend/web/` - Next.js (production web)\n- `extension/` - Chrome Extension (built artifacts)",
+      "line": 1
+    }
+  ]
+}

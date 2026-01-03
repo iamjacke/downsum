@@ -1,0 +1,162 @@
+{
+  "$schema": "https://aka.ms/codetour-schema",
+  "title": "Backend Architecture Overview",
+  "description": "Guided walkthrough of the Go backend architecture - dependency injection, layered design, and key components",
+  "steps": [
+    {
+      "file": "backend/cmd/server/main.go",
+      "description": "## 🚀 Entry Point - main.go\n\nЭто точка входа в приложение. Здесь происходит:\n\n1. **Загрузка конфигурации** (строки 148-161) - из `dev.yaml` или `prod.yaml` в зависимости от `APP_ENV`\n2. **Инициализация зависимостей** - логгер, БД, S3 клиент, OpenAI\n3. **Dependency Injection** - создание всех слоев архитектуры\n4. **Запуск HTTP сервера** - Chi router с middleware\n\nОбратите внимание на паттерн: конфигурация → зависимости → сервисы → хендлеры → роутинг",
+      "line": 147
+    },
+    {
+      "file": "backend/cmd/server/main.go",
+      "description": "## 🔧 Configuration Loading\n\nКонфигурация загружается из YAML файлов:\n- `config/dev.yaml` - для разработки (local storage)\n- `config/prod.yaml` - для продакшена (S3 storage)\n\nПеременная окружения `APP_ENV` определяет, какой конфиг использовать.",
+      "line": 148,
+      "selection": {
+        "start": {
+          "line": 148,
+          "character": 1
+        },
+        "end": {
+          "line": 161,
+          "character": 3
+        }
+      }
+    },
+    {
+      "file": "backend/cmd/server/main.go",
+      "description": "## 🗄️ Database Initialization\n\nИспользуется SQLite с автоматическими миграциями:\n1. Открывается соединение с БД\n2. Запускаются миграции из `backend/db/migrations/`\n3. Создаются repositories (data access layer)",
+      "line": 276,
+      "selection": {
+        "start": {
+          "line": 276,
+          "character": 1
+        },
+        "end": {
+          "line": 292,
+          "character": 3
+        }
+      }
+    },
+    {
+      "file": "backend/cmd/server/main.go",
+      "description": "## 📦 Repository Layer\n\nRepository Pattern - абстракция над базой данных:\n- `subtitleRepo` - работа с субтитрами\n- `summaryRepo` - AI-генерированные саммари\n- `promptRepo` - шаблоны промптов\n- `userRepo` - пользователи (OAuth)\n- `userSettingsRepo` - настройки пользователей\n\nВсе запросы генерируются через sqlc для type-safety.",
+      "line": 287,
+      "selection": {
+        "start": {
+          "line": 287,
+          "character": 1
+        },
+        "end": {
+          "line": 292,
+          "character": 3
+        }
+      }
+    },
+    {
+      "file": "backend/cmd/server/main.go",
+      "description": "## 🎯 Service Layer\n\nБизнес-логика приложения:\n- `storageSvc` - абстракция над storage (local/S3)\n- `statusSvc` - управление состоянием задач\n- `subtitleSvc` - работа с субтитрами\n- `summarySvc` - генерация AI-саммари\n- `userService` - управление пользователями\n\nСервисы используют repositories и содержат всю бизнес-логику.",
+      "line": 294,
+      "selection": {
+        "start": {
+          "line": 294,
+          "character": 1
+        },
+        "end": {
+          "line": 338,
+          "character": 3
+        }
+      }
+    },
+    {
+      "file": "backend/cmd/server/main.go",
+      "description": "## 👷 Worker Pool\n\nАсинхронная обработка задач:\n1. Создается пул воркеров (строка 341)\n2. Регистрируются обработчики задач (строка 352)\n3. Пул запускается в горутине (строка 354)\n\nЗадачи добавляются в очередь и обрабатываются параллельно. Например, загрузка субтитров происходит через worker pool.",
+      "line": 340,
+      "selection": {
+        "start": {
+          "line": 340,
+          "character": 1
+        },
+        "end": {
+          "line": 354,
+          "character": 3
+        }
+      }
+    },
+    {
+      "file": "backend/cmd/server/main.go",
+      "description": "## 🌐 Handler Layer\n\nHTTP handlers обрабатывают входящие запросы:\n- `subtitleHandler` - операции с субтитрами\n- `listHandler` - листинг и поиск\n- `statusHandler` - статус задач\n- `summaryHandler` - AI саммари\n- `authHandler` - Google OAuth\n- `adminHandler` - административные функции\n\nHandlers принимают зависимости через конструктор (DI).",
+      "line": 356,
+      "selection": {
+        "start": {
+          "line": 356,
+          "character": 1
+        },
+        "end": {
+          "line": 383,
+          "character": 3
+        }
+      }
+    },
+    {
+      "file": "backend/cmd/server/main.go",
+      "description": "## 🛣️ Routing\n\nИспользуется Chi router:\n- Middleware (CORS, Logger, Recoverer)\n- RESTful API endpoints под `/api/v1`\n- Rate limiting для критичных endpoint'ов\n- Swagger UI на `/swagger/*`\n\nОсновные эндпоинты:\n- `GET /fetch/{url}` - загрузка субтитров\n- `GET /list` - список всех субтитров\n- `GET /view/{videoID}` - просмотр субтитров\n- `GET /pool` - статус worker pool",
+      "line": 385,
+      "selection": {
+        "start": {
+          "line": 385,
+          "character": 1
+        },
+        "end": {
+          "line": 475,
+          "character": 3
+        }
+      }
+    },
+    {
+      "file": "backend/internal/service/interfaces.go",
+      "description": "## 📋 Service Interfaces\n\nВсе сервисы определены через интерфейсы для:\n- **Тестируемости** - легко создавать моки\n- **Гибкости** - можно заменять реализации\n- **Понятности** - явный контракт\n\nОсновные интерфейсы:\n- `SubtitleServiceInterface` - работа с субтитрами\n- `SubtitleContentServiceInterface` - контент субтитров\n- `StateManagerInterface` - управление состоянием\n- `SummaryServiceInterface` - AI саммари",
+      "line": 1
+    },
+    {
+      "file": "backend/internal/worker/pool.go",
+      "description": "## 🔄 Worker Pool System\n\nАсинхронная обработка задач с:\n- **Приоритетами** - `PriorityLow`, `PriorityNormal`, `PriorityHigh`\n- **Retry логикой** - экспоненциальная задержка (строки 193-209)\n- **Мониторингом** - Prometheus метрики\n- **Graceful shutdown** - корректное завершение\n\nЗадачи обрабатываются параллельно в N горутинах.",
+      "line": 36
+    },
+    {
+      "file": "backend/internal/worker/pool.go",
+      "description": "## 📊 Task Structure\n\nКаждая задача содержит:\n- `ID` - уникальный идентификатор\n- `Type` - тип задачи (например, \"fetch\")\n- `Data` - данные задачи (любой тип)\n- `Priority` - приоритет выполнения\n- `Retries` / `MaxRetries` - логика повторов\n\nЗадачи добавляются через `SubmitTask()` и обрабатываются воркерами.",
+      "line": 23,
+      "selection": {
+        "start": {
+          "line": 23,
+          "character": 1
+        },
+        "end": {
+          "line": 31,
+          "character": 2
+        }
+      }
+    },
+    {
+      "file": "backend/internal/worker/pool.go",
+      "description": "## ⚙️ Task Processing\n\nОбработка задачи:\n1. Находится handler по типу задачи (строка 186)\n2. Выполняется с retry логикой (строки 194-206)\n3. При ошибке - экспоненциальная задержка: 2s, 4s, 8s...\n4. Логируются метрики и результат\n\nЭто обеспечивает надежность при сетевых сбоях.",
+      "line": 184,
+      "selection": {
+        "start": {
+          "line": 184,
+          "character": 1
+        },
+        "end": {
+          "line": 209,
+          "character": 2
+        }
+      }
+    },
+    {
+      "file": "backend/config/config.go",
+      "description": "## ⚙️ Configuration System\n\nКонфигурация приложения загружается из YAML файлов:\n- `dev.yaml` - для разработки\n- `prod.yaml` - для продакшена\n\nОсновные секции:\n- `server` - настройки HTTP сервера\n- `database` - путь к SQLite\n- `storage` - local или S3\n- `auth` - JWT и OAuth настройки\n- `worker` - размер пула воркеров\n- `rate_limit` - лимиты для API",
+      "line": 1
+    }
+  ]
+}

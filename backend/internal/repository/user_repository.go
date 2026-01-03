@@ -2,15 +2,11 @@ package repository
 
 import (
 	"database/sql"
-	"os"
 	"time"
 
 	"github.com/Jacke/downsum/internal/model"
-	"github.com/Jacke/downsum/internal/utils"
 	"github.com/jmoiron/sqlx"
 )
-
-var refreshTokenKey = []byte(os.Getenv("REFRESH_TOKEN_SECRET"))
 
 // UserRepository implements model.UserRepository
 type UserRepository struct {
@@ -118,11 +114,8 @@ func (r *UserRepository) Delete(id int64) error {
 
 // SetRefreshToken сохраняет refresh токен пользователя
 func (r *UserRepository) SetRefreshToken(userID int64, token string) error {
-	enc, err := utils.EncryptAES(refreshTokenKey, token)
-	if err != nil {
-		return err
-	}
-	_, err = r.db.Exec("UPDATE users SET refresh_token = ?, updated_at = ? WHERE id = ?", enc, time.Now(), userID)
+	// Сохраняем токен без шифрования для упрощения отладки
+	_, err := r.db.Exec("UPDATE users SET refresh_token = ?, updated_at = ? WHERE id = ?", token, time.Now(), userID)
 	return err
 }
 
@@ -136,9 +129,5 @@ func (r *UserRepository) GetRefreshToken(userID int64) (string, error) {
 	if !token.Valid {
 		return "", nil
 	}
-	plain, err := utils.DecryptAES(refreshTokenKey, token.String)
-	if err != nil {
-		return "", err
-	}
-	return plain, nil
+	return token.String, nil
 }

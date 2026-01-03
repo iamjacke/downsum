@@ -65,14 +65,14 @@ type Summary struct {
 }
 
 type User struct {
-	ID        int64          `json:"id"`
-	Email     string         `json:"email"`
-	Name      string         `json:"name"`
-	Picture   sql.NullString `json:"picture"`
-	GoogleID  string         `json:"google_id"`
-	Role      string         `json:"role"`
-	CreatedAt time.Time      `json:"created_at"`
-	UpdatedAt time.Time      `json:"updated_at"`
+	ID           int64          `json:"id"`
+	Email        string         `json:"email"`
+	Name         string         `json:"name"`
+	Picture      sql.NullString `json:"picture"`
+	GoogleID     string         `json:"google_id"`
+	Role         string         `json:"role"`
+	CreatedAt    time.Time      `json:"created_at"`
+	UpdatedAt    time.Time      `json:"updated_at"`
 	RefreshToken sql.NullString `json:"refresh_token"`
 }
 

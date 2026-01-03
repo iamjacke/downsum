@@ -8,6 +8,7 @@ import (
 	"path/filepath"
 
 	"github.com/Jacke/downsum/internal/config"
+	apperrors "github.com/Jacke/downsum/internal/errors"
 	"github.com/Jacke/downsum/internal/model"
 	"github.com/Jacke/downsum/internal/repository"
 	"github.com/Jacke/downsum/internal/service"
@@ -94,7 +95,8 @@ func (h *SubtitleHandler) Handle(w http.ResponseWriter, r *http.Request) {
 			zap.String("filename", filename),
 			zap.String("path", path),
 		)
-		http.Error(w, "Subtitle not found", http.StatusNotFound)
+		statusCode := apperrors.GetHTTPStatusCode(err)
+		http.Error(w, http.StatusText(statusCode), statusCode)
 		return
 	}
 
@@ -120,12 +122,8 @@ func (h *SubtitleHandler) GetSubtitle(w http.ResponseWriter, r *http.Request) {
 			zap.String("video_id", videoID),
 			zap.Error(err),
 		)
-		http.Error(w, "Failed to get subtitle", http.StatusInternalServerError)
-		return
-	}
-
-	if subtitle == nil {
-		http.Error(w, "Subtitle not found", http.StatusNotFound)
+		statusCode := apperrors.GetHTTPStatusCode(err)
+		http.Error(w, http.StatusText(statusCode), statusCode)
 		return
 	}
 
@@ -277,7 +275,8 @@ func (h *SubtitleHandler) ViewSummaryHandler(w http.ResponseWriter, r *http.Requ
 		h.logger.Error("failed to get summary content",
 			zap.String("video_id", videoID),
 			zap.Error(err))
-		http.Error(w, "Failed to get summary content", http.StatusInternalServerError)
+		statusCode := apperrors.GetHTTPStatusCode(err)
+		http.Error(w, http.StatusText(statusCode), statusCode)
 		return
 	}
 
@@ -325,7 +324,8 @@ func (h *SubtitleHandler) ViewHandler(w http.ResponseWriter, r *http.Request) {
 			zap.String("video_id", videoID),
 			zap.String("filename", filename),
 			zap.Error(err))
-		http.Error(w, "Failed to get content", http.StatusInternalServerError)
+		statusCode := apperrors.GetHTTPStatusCode(err)
+		http.Error(w, http.StatusText(statusCode), statusCode)
 		return
 	}
 

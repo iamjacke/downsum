@@ -1,0 +1,39 @@
+name: Swagger Documentation
+
+on:
+  push:
+    branches: [ main, develop ]
+    paths:
+      - 'cmd/**'
+      - 'internal/**'
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  generate-swagger:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Set up Go
+      uses: actions/setup-go@v4
+      with:
+        go-version: '1.23'
+    
+    - name: Install Swag
+      run: go install github.com/swaggo/swag/cmd/swag@latest
+    
+    - name: Generate Swagger docs
+      run: swag init -g cmd/server/main.go
+    
+    - name: Check for changes
+      run: |
+        if [ -n "$(git status --porcelain docs/)" ]; then
+          echo "Swagger documentation has changed"
+          git add docs/
+          git commit -m "docs: update swagger documentation [skip ci]"
+          git push
+        else
+          echo "No changes in Swagger documentation"
+        fi

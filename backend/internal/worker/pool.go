@@ -35,6 +35,8 @@ type HandlerFunc func(ctx context.Context, task *Task) error
 
 // Pool представляет пул воркеров для обработки задач
 type Pool struct {
+	ctx        context.Context        // Контекст для управления жизненным циклом
+	cancel     context.CancelFunc     // Функция отмены контекста
 	logger     *zap.Logger            // Логгер для записи событий
 	workers    int                    // Количество воркеров
 	tasks      chan *Task             // Канал для задач
@@ -43,8 +45,8 @@ type Pool struct {
 	handlersMu sync.RWMutex           // Мьютекс для доступа к обработчикам
 	stop       chan struct{}          // Канал для остановки пула
 
-	queue   []*Task    // Очередь задач для мониторинга
-	queueMu sync.Mutex // Мьютекс для очереди
+	queue   map[string]*Task // Очередь задач для мониторинга (key = task.ID)
+	queueMu sync.RWMutex     // Мьютекс для очереди
 }
 
 // TaskInfo описывает задачу для мониторинга
@@ -59,12 +61,16 @@ type TaskInfo struct {
 // logger - логгер для записи событий
 // workers - количество воркеров
 func NewPool(logger *zap.Logger, workers int) *Pool {
+	ctx, cancel := context.WithCancel(context.Background())
 	return &Pool{
+		ctx:      ctx,
+		cancel:   cancel,
 		logger:   logger,
 		workers:  workers,
-		tasks:    make(chan *Task, workers*2),
+		tasks:    make(chan *Task, workers*DefaultTaskBufferMultiplier),
 		handlers: make(map[string]HandlerFunc),
 		stop:     make(chan struct{}),
+		queue:    make(map[string]*Task),
 	}
 }
 
@@ -80,6 +86,20 @@ func (p *Pool) RegisterHandler(taskType string, handler HandlerFunc) {
 // SubmitTask отправляет задачу в пул
 // task - задача для выполнения
 func (p *Pool) SubmitTask(task *Task) error {
+	// Валидация задачи
+	if task == nil {
+		return errors.New("task cannot be nil")
+	}
+	if task.Type == "" {
+		return errors.New("task type cannot be empty")
+	}
+	if task.ID == "" {
+		return errors.New("task ID cannot be empty")
+	}
+	if task.MaxRetries <= 0 {
+		task.MaxRetries = 3 // значение по умолчанию
+	}
+
 	select {
 	case <-p.stop:
 		return ErrPoolStopped
@@ -88,7 +108,11 @@ func (p *Pool) SubmitTask(task *Task) error {
 
 	defer func() {
 		if r := recover(); r != nil {
-			// Канал закрыт, возвращаем ошибку
+			p.logger.Error("panic in SubmitTask",
+				zap.String("task_id", task.ID),
+				zap.String("task_type", task.Type),
+				zap.Any("panic", r),
+				zap.Stack("stack"))
 		}
 	}()
 
@@ -112,6 +136,7 @@ func (p *Pool) Start() {
 
 // Stop останавливает пул воркеров
 func (p *Pool) Stop() {
+	p.cancel() // Отменяем контекст для всех задач
 	close(p.stop)
 	p.wg.Wait()
 	close(p.tasks)
@@ -121,30 +146,34 @@ func (p *Pool) Stop() {
 // Ожидает завершения текущих задач
 func (p *Pool) GracefulStop() {
 	p.logger.Info("starting graceful shutdown")
+
+	// Останавливаем прием новых задач
 	close(p.stop)
+
+	// Отменяем контекст для всех задач
+	p.cancel()
 
 	// Ждем завершения всех воркеров
 	p.wg.Wait()
 
-	// Очищаем оставшиеся задачи
-	remaining := len(p.tasks)
-	if remaining > 0 {
-		p.logger.Info("waiting for remaining tasks", zap.Int("count", remaining))
-		for task := range p.tasks {
-			p.logger.Info("skipping task", zap.String("id", task.ID), zap.String("type", task.Type))
-		}
-	}
-
+	// Теперь безопасно закрыть канал задач
 	close(p.tasks)
+
 	p.logger.Info("pool stopped gracefully")
 }
 
 // worker обрабатывает задачи из очереди
 // id - идентификатор воркера
 func (p *Pool) worker(id int) {
+	// Логгер с ID воркера для лучшей трассировки
+	logger := p.logger.With(zap.Int("worker_id", id))
+
 	defer p.wg.Done()
 	metrics.ActiveWorkers.Inc()
 	defer metrics.ActiveWorkers.Dec()
+
+	logger.Info("worker started")
+	defer logger.Info("worker stopped")
 
 	for {
 		select {
@@ -154,6 +183,11 @@ func (p *Pool) worker(id int) {
 			}
 			metrics.QueueSize.Dec()
 
+			logger.Info("processing task",
+				zap.String("task_id", task.ID),
+				zap.String("task_type", task.Type),
+				zap.Int("priority", int(task.Priority)))
+
 			start := time.Now()
 			err := p.processTask(task)
 			duration := time.Since(start).Seconds()
@@ -161,11 +195,15 @@ func (p *Pool) worker(id int) {
 			status := "success"
 			if err != nil {
 				status = "error"
-				p.logger.Error("task processing failed",
+				logger.Error("task processing failed",
 					zap.String("id", task.ID),
 					zap.String("type", task.Type),
 					zap.Error(err),
 				)
+			} else {
+				logger.Info("task completed successfully",
+					zap.String("task_id", task.ID),
+					zap.Duration("duration", time.Since(start)))
 			}
 
 			metrics.TaskDuration.WithLabelValues(task.Type, status).Observe(duration)
@@ -192,16 +230,46 @@ func (p *Pool) processTask(task *Task) error {
 
 	var err error
 	for task.Retries < task.MaxRetries {
-		err = handler(context.Background(), task)
+		// Создаем контекст с таймаутом для каждой попытки
+		ctx, cancel := context.WithTimeout(p.ctx, 5*time.Minute)
+
+		err = handler(ctx, task)
+		cancel() // Всегда отменяем контекст после выполнения
+
 		if err == nil {
 			return nil
 		}
 
+		// Проверяем, не отменен ли главный контекст
+		select {
+		case <-p.ctx.Done():
+			return fmt.Errorf("task cancelled due to pool shutdown: %w", p.ctx.Err())
+		default:
+		}
+
 		task.Retries++
 		if task.Retries < task.MaxRetries {
-			// Экспоненциальная задержка между попытками
-			backoff := time.Duration(1<<uint(task.Retries)) * time.Second
-			time.Sleep(backoff)
+			// Экспоненциальная задержка между попытками с максимальным ограничением
+			backoff := time.Duration(1<<uint(task.Retries)) * MinRetryBackoff
+			if backoff > MaxRetryBackoff {
+				backoff = MaxRetryBackoff
+			}
+
+			p.logger.Info("retrying task",
+				zap.String("task_id", task.ID),
+				zap.Int("retry", task.Retries),
+				zap.Duration("backoff", backoff),
+				zap.Error(err))
+
+			// Используем таймер вместо sleep для возможности отмены
+			timer := time.NewTimer(backoff)
+			select {
+			case <-timer.C:
+				// Продолжаем после задержки
+			case <-p.ctx.Done():
+				timer.Stop()
+				return fmt.Errorf("task cancelled during retry backoff: %w", p.ctx.Err())
+			}
 		}
 	}
 
@@ -212,25 +280,20 @@ func (p *Pool) processTask(task *Task) error {
 func (p *Pool) AddToQueue(task *Task) {
 	p.queueMu.Lock()
 	defer p.queueMu.Unlock()
-	p.queue = append(p.queue, task)
+	p.queue[task.ID] = task // O(1) операция вместо O(n)
 }
 
 // RemoveFromQueue удаляет задачу из мониторинговой очереди по ID
 func (p *Pool) RemoveFromQueue(taskID string) {
 	p.queueMu.Lock()
 	defer p.queueMu.Unlock()
-	for i, t := range p.queue {
-		if t.ID == taskID {
-			p.queue = append(p.queue[:i], p.queue[i+1:]...)
-			break
-		}
-	}
+	delete(p.queue, taskID) // O(1) операция вместо O(n)
 }
 
 // GetQueueSnapshot возвращает срез TaskInfo для мониторинга
 func (p *Pool) GetQueueSnapshot() []TaskInfo {
-	p.queueMu.Lock()
-	defer p.queueMu.Unlock()
+	p.queueMu.RLock()
+	defer p.queueMu.RUnlock()
 	res := make([]TaskInfo, 0, len(p.queue))
 	for _, t := range p.queue {
 		res = append(res, TaskInfo{
@@ -241,6 +304,28 @@ func (p *Pool) GetQueueSnapshot() []TaskInfo {
 		})
 	}
 	return res
+}
+
+// PoolStats содержит статистику пула для мониторинга
+type PoolStats struct {
+	ActiveWorkers  int `json:"active_workers"`  // Количество активных воркеров
+	QueuedTasks    int `json:"queued_tasks"`    // Количество задач в очереди
+	BufferCapacity int `json:"buffer_capacity"` // Емкость буфера канала
+	BufferUsed     int `json:"buffer_used"`     // Используемая емкость буфера
+}
+
+// Stats возвращает текущую статистику пула
+func (p *Pool) Stats() PoolStats {
+	p.queueMu.RLock()
+	queuedTasks := len(p.queue)
+	p.queueMu.RUnlock()
+
+	return PoolStats{
+		ActiveWorkers:  p.workers,
+		QueuedTasks:    queuedTasks,
+		BufferCapacity: cap(p.tasks),
+		BufferUsed:     len(p.tasks),
+	}
 }
 
 // Errors
