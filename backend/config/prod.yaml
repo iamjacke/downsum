@@ -33,6 +33,10 @@ s3:
 # OpenAI settings
 openai:
   api_key: "${OPENAI_API_KEY}"
+  model: "gpt-3.5-turbo"
+  temperature: 0.7
+  max_tokens: 2000
+  api_url: "https://api.openai.com/v1/chat/completions"
 
 # YouTube settings
 youtube:
@@ -45,6 +49,7 @@ youtube:
 worker:
   pool_size: 5
   max_retries: 3
+  task_timeout: 5m
 
 # Prompt settings
 prompt:
@@ -77,4 +82,10 @@ rate_limit:
   subtitles_fetch:
     requests: 5
     per_seconds: 600
-    burst: 5 
+    burst: 5
+
+# Timeouts
+timeouts:
+  http_client: 30s
+  storage: 60s
+  download: 5m 

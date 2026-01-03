@@ -1,0 +1,127 @@
+{
+  "$schema": "https://aka.ms/codetour-schema",
+  "title": "Subtitle Processing Flow",
+  "description": "Deep dive into how subtitles are downloaded, processed, and stored - from API request to final storage",
+  "steps": [
+    {
+      "file": "backend/cmd/server/main.go",
+      "description": "## 🎬 Entry Point: Fetch Endpoint\n\nПользователь делает запрос:\n```\nGET /api/v1/fetch/{url}\n```\n\nГде `{url}` - это YouTube URL (например, `https://www.youtube.com/watch?v=dQw4w9WgXcQ`)\n\nЗапрос попадает в `subtitleHandler.FetchHandler`, который:\n1. Извлекает video ID из URL\n2. Проверяет, нет ли уже субтитров\n3. Создает задачу в Worker Pool",
+      "line": 418
+    },
+    {
+      "file": "backend/internal/handler/subtitle_handler.go",
+      "description": "## 📥 Subtitle Handler\n\nHandler принимает запрос и:\n1. Извлекает video ID из URL\n2. Проверяет кэш и базу данных\n3. Создает задачу типа `TaskTypeFetch`\n4. Отправляет задачу в Worker Pool\n5. Возвращает статус \"processing\"\n\nПользователь может проверить статус через `/api/v1/view/{videoID}/status`",
+      "line": 1
+    },
+    {
+      "file": "backend/internal/worker/handlers.go",
+      "description": "## 🔧 Worker Handler: HandleFetchTask\n\nЭто сердце обработки субтитров. Процесс:\n\n1. **Извлекаем video ID** из данных задачи (строка 49)\n2. **Обновляем статус** → `downloading` (строка 52)\n3. **Загружаем субтитры** через Go downsub client (строка 56)\n4. **Параллельная обработка** форматов (txt, srt) (строки 62-84)\n5. **Сохраняем результат** в storage\n6. **Финальный статус** → `completed` (строка 101)\n\nОбратите внимание на retry логику и параллельную обработку!",
+      "line": 39,
+      "selection": {
+        "start": {
+          "line": 39,
+          "character": 1
+        },
+        "end": {
+          "line": 103,
+          "character": 2
+        }
+      }
+    },
+    {
+      "file": "backend/internal/worker/handlers.go",
+      "description": "## 📡 Downloading Subtitle\n\nИспользуется Go downsub client с автоматическими повторными попытками:\n\n```go\npyOut, err := h.subtitleSvc.GetSubtitleGoOutputWithRetry(ctx, videoID, 3)\n```\n\n**Retry логика**:\n- Максимум 3 попытки\n- Задержки: 30s, 60s, 90s\n- Только для сетевых ошибок\n- При ошибке статус → `error`\n\n**Результат**: `{Title, Token}` - Title видео и токен для скачивания контента",
+      "line": 54,
+      "selection": {
+        "start": {
+          "line": 54,
+          "character": 1
+        },
+        "end": {
+          "line": 60,
+          "character": 3
+        }
+      }
+    },
+    {
+      "file": "backend/internal/worker/handlers.go",
+      "description": "## ⚡ Parallel Format Processing\n\nФорматы обрабатываются **параллельно** для скорости:\n\n1. Создаются горутины для каждого формата (txt, srt)\n2. `WaitGroup` ждет завершения всех\n3. Результаты собираются через канал\n4. Если хоть один формат упал - вся задача падает\n\nЭто ускоряет обработку в 2+ раза!",
+      "line": 62,
+      "selection": {
+        "start": {
+          "line": 62,
+          "character": 1
+        },
+        "end": {
+          "line": 92,
+          "character": 3
+        }
+      }
+    },
+    {
+      "file": "backend/internal/service/state.go",
+      "description": "## 📊 State Management\n\n`SubtitleStateManager` отслеживает состояние каждого видео:\n\n**Состояния**:\n- `unknown` - начальное\n- `downloading` - загружаем субтитры\n- `summarizing` - генерируем AI саммари\n- `completed` - готово\n- `error` - ошибка\n\n**Прогресс**: 0-100%\n\nПользователь может проверить статус через API.",
+      "line": 11,
+      "selection": {
+        "start": {
+          "line": 11,
+          "character": 1
+        },
+        "end": {
+          "line": 26,
+          "character": 2
+        }
+      }
+    },
+    {
+      "file": "backend/internal/service/state.go",
+      "description": "## 🔄 SetState Function\n\nОбновление состояния:\n\n```go\nm.SetState(videoID, StateDownloading, 10, nil)\n```\n\nПараметры:\n- `videoID` - ID YouTube видео\n- `state` - новое состояние\n- `progress` - прогресс 0-100%\n- `err` - ошибка (если есть)\n\nЛогируется каждое изменение для мониторинга.",
+      "line": 65,
+      "selection": {
+        "start": {
+          "line": 65,
+          "character": 1
+        },
+        "end": {
+          "line": 77,
+          "character": 2
+        }
+      }
+    },
+    {
+      "file": "backend/internal/storage/storage.go",
+      "description": "## 💾 Storage Layer\n\nАбстракция над хранилищем:\n- **Local** - файловая система (dev)\n- **S3** - Supabase/AWS (prod)\n- **LRU Cache** - для горячих данных\n\nФайлы хранятся как:\n```\nstorage/{videoID}/subtitle.{srt,txt,json}\n```\n\nS3 синхронизируется автоматически после сохранения локально.",
+      "line": 1
+    },
+    {
+      "file": "backend/internal/downsub/client.go",
+      "description": "## 🔽 Downsub Go Client\n\nНативный Go клиент для загрузки субтитров:\n\n**Основные функции**:\n- `Fetch(videoURL)` - получить Title и Token\n- `Download(token, lang)` - скачать контент субтитров\n\n**Преимущества**:\n- Никаких внешних зависимостей\n- Встроенная retry логика\n- Быстрее Python версии\n- Поддержка множества форматов\n\n**Результат**: Raw subtitle content в нужном формате",
+      "line": 1
+    },
+    {
+      "file": "backend/cmd/server/main.go",
+      "description": "## 🔍 Monitoring Endpoint\n\nМониторинг Worker Pool:\n\n```\nGET /api/v1/pool\n```\n\nВозвращает:\n```json\n{\n  \"queue\": [\n    {\n      \"id\": \"task-123\",\n      \"type\": \"fetch\",\n      \"retries\": 0,\n      \"priority\": 1\n    }\n  ]\n}\n```\n\nПолезно для отладки и мониторинга нагрузки.",
+      "line": 468,
+      "selection": {
+        "start": {
+          "line": 468,
+          "character": 1
+        },
+        "end": {
+          "line": 474,
+          "character": 4
+        }
+      }
+    },
+    {
+      "file": "backend/internal/service/subtitle_content_service.go",
+      "description": "## 📦 Content Service\n\n`SubtitleContentService` - фасад для работы с контентом:\n\n**Основные методы**:\n- `GetSubtitleContent()` - получить контент\n- `DownloadAndSaveSubtitle()` - скачать и сохранить\n- `GetSubtitleGoOutputWithRetry()` - с повторами\n- `DeleteSubtitleContent()` - удалить\n\nЗдесь вся логика взаимодействия с downsub client и storage.",
+      "line": 1
+    },
+    {
+      "file": "backend/RETRY_README.md",
+      "description": "## 🔁 Retry Strategy\n\nДокументация по retry логике:\n\n**Сетевые ошибки**:\n- 3 попытки\n- Задержки: 30s → 60s → 90s\n- Только для network errors\n\n**Worker Pool**:\n- Экспоненциальная задержка\n- 2s → 4s → 8s → 16s\n- Для всех типов ошибок\n\n**YouTube API**:\n- Встроенные retry в downsub client\n- Обработка rate limits\n\nПодробности в этом файле!",
+      "line": 1
+    }
+  ]
+}

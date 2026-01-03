@@ -5,39 +5,9 @@ set dotenv-load := true
 SRC_DIR := "frontend"
 EXT_DIR := "extension"
 BACKEND_DIR := "backend"
-VENV_DIR := ".venv"
-PY := ".venv/bin/python"
-UV := ".venv/bin/uv"
-
-# ==== PYTHON & UV ====
-
-init-venv:
-    python3 -m venv {{VENV_DIR}}
-    {{PY}} -m pip install --upgrade pip
-    {{PY}} -m pip install uv
-    echo "✅ Virtual environment and uv installed."
-
-install-python-deps:
-    {{UV}} pip install pycryptodome requests youtube-transcript-api
-    echo "🐍 Python dependencies installed via uv."
-
-activate-venv:
-    echo "Run this to activate the venv:"
-    echo "source {{VENV_DIR}}/bin/activate"
-
-# ==== DEPENDENCIES ====
-
-ensure-yt-dlp:
-    if ! command -v yt-dlp >/dev/null 2>&1; then \
-      echo "yt-dlp not found, installing..."; \
-      {{UV}} -m pip install --user -U yt-dlp || brew install yt-dlp || sudo apt install yt-dlp -y || apt install yt-dlp -y; \
-      echo "✅ yt-dlp installed."; \
-    else \
-      echo "✅ yt-dlp already installed."; \
-    fi
 
 # ==== FRONTEND ====
-build-frontend: ensure-yt-dlp
+build-frontend:
     cd {{SRC_DIR}} && npm cache clean --force && npm install && npm run build
     echo "✅ Frontend built successfully."
 
@@ -63,6 +33,9 @@ watch-extension:
 backend-test: 
     cd {{BACKEND_DIR}} && go test ./...
 
+fmt-backend:
+    cd {{BACKEND_DIR}} && gofmt -w $(find . -name '*.go' -type f)
+
 ensure-air:
     if ! command -v air >/dev/null 2>&1; then \
       echo "air not found, installing..."; \
@@ -84,7 +57,7 @@ ensure-swag:
 generate-swagger: ensure-swag
     cd {{BACKEND_DIR}} && swag init -g main.go -o docs
 
-dev-backend: ensure-yt-dlp
+dev-backend:
     cd {{BACKEND_DIR}} && go run ./cmd/server
 
 watch-backend: ensure-air
@@ -92,7 +65,7 @@ watch-backend: ensure-air
 
 # ==== COMBINED DEV ====
 
-dev: ensure-yt-dlp
+dev:
     echo "🚀 Starting local Go server + frontend watcher..."
     just watch-backend &
     just dev-frontend

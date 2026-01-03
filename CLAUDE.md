@@ -12,28 +12,22 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 4. **Vite Frontend** (`frontend/`) - Vite + React 18 dev interface with Tailwind CSS
 5. **Chrome Extension** (`extension/`) - Manifest V3 browser extension for quick subtitle access
 
-The system downloads YouTube subtitles via yt-dlp, stores them locally or in S3, and generates AI-powered summaries using OpenAI.
+The system downloads YouTube subtitles using the built-in Go downsub client, stores them locally or in S3, and generates AI-powered summaries using OpenAI.
 
 **Module Path**: All Go imports use `github.com/Jacke/downsum`
 
 ## Development Commands
 
 ### Prerequisites
-- Python 3.8+ with venv
 - Node.js v18+
-- Go 1.23+
+- Go 1.24+
 - [just](https://github.com/casey/just) (command runner)
-- yt-dlp (auto-installed via justfile)
 - [air](https://github.com/air-verse/air) (optional, for hot-reload)
 - [swag](https://github.com/swaggo/swag) (optional, for Swagger docs)
 
 ### Essential Commands
 
 ```bash
-# Initial setup
-just init-venv            # Create Python venv
-just install-python-deps  # Install Python dependencies via uv
-
 # Start full dev environment (backend + frontend)
 just dev                  # Starts watch-backend + dev-frontend
 
@@ -101,14 +95,14 @@ cd backend && go test ./internal/tests/benchmarks -bench=. -benchmem
 - **Subtitle Processing Flow**:
   1. Client requests subtitle via `/api/v1/fetch/{url}`
   2. Task submitted to worker pool
-  3. Worker executes Python script (`short-en-retry.py`) to download subtitles via yt-dlp
+  3. Worker executes Go downsub client to download subtitles
   4. Results stored in SQLite + local storage/S3
   5. Status tracked via `StateManager` (backend/internal/service/state.go:59)
 
 - **Retry System** (see backend/RETRY_README.md)
   - Network errors automatically retried with exponential backoff
-  - Python script has built-in retry logic (30s, 60s, 120s timeouts)
-  - Always use `GetSubtitlePyOutputWithRetry` instead of `GetSubtitlePyOutput`
+  - Go downsub client has built-in retry logic (30s, 60s, 90s delays)
+  - Use `GetSubtitleGoOutputWithRetry` for automatic retries on network errors
 
 - **Storage Abstraction** (backend/internal/storage/)
   - Supports local filesystem and S3 (Supabase)
@@ -195,7 +189,7 @@ The project has **three frontend implementations**:
 
 ## API Endpoints
 
-**Base URL**: `http://localhost:8080/api/v1`
+**Base URL**: `http://localhost:8666/api/v1` (dev) or `http://localhost:8080/api/v1` (production)
 
 Key endpoints:
 - `GET /fetch/{url}` - Download subtitle from YouTube URL
@@ -238,16 +232,15 @@ goose -dir db/migrations sqlite3 ../storage/subtitles.db up
 cd backend && sqlc generate
 ```
 
-### Python Script Integration
+### Subtitle Download Integration
 
-The system uses Python scripts for subtitle downloading:
-- **Main script**: backend/short-en-retry.py (with retry logic)
-- **Legacy**: backend/short-en.py (deprecated, do not use)
-- Returns JSON: `{"title": "...", "token": "..."}`
-- Token is encrypted download URL for subtitle content
-- Uses yt-dlp under the hood
+The system uses a native Go client (downsub) for subtitle downloading:
+- **Package**: `backend/internal/downsub/`
+- **Main functions**: `downsub.Fetch()` and `downsub.Download()`
+- Returns: `{Title, Token}` - Token is encrypted download URL for subtitle content
+- No external dependencies required
 
-**Important**: Always use `GetSubtitlePyOutputWithRetry` instead of `GetSubtitlePyOutput` for network reliability.
+**Important**: Use `GetSubtitleGoOutputWithRetry` for automatic retries on network errors.
 
 ## Rate Limiting
 
@@ -278,24 +271,135 @@ Applied via backend/internal/middleware/ratelimit.go
 3. **OAuth**: Google OAuth requires correct `redirect_url` in config matching OAuth console settings
    - Tokens stored in HttpOnly Secure cookies, not returned in JSON responses
 
-4. **Python Scripts**: Must be executable and accessible from Go process working directory
-   - Requires Python venv with dependencies: `just init-venv && just install-python-deps`
-
-5. **Database**: Uses sqlc for type-safe queries - regenerate after schema changes:
+4. **Database**: Uses sqlc for type-safe queries - regenerate after schema changes:
    ```bash
    cd backend && sqlc generate
    ```
 
-6. **Multiple Frontends**: Three frontend directories exist - make sure you're working in the right one:
+5. **Multiple Frontends**: Three frontend directories exist - make sure you're working in the right one:
    - `frontend/` - Vite dev UI and extension source
    - `frontend/web/` - Next.js production app
    - `frontend/ssr/` - Alternative Next.js app
 
-7. **Extension Development**: Extension builds from Vite frontend, not directly from extension/ folder
+6. **Extension Development**: Extension builds from Vite frontend, not directly from extension/ folder
 
 ## Environment Variables
 
-- `APP_ENV` - Set to `production` or `development` (default: development)
+- `APP_ENV` - Set to `production` or `dev` (default: dev)
 - `ENV=DEV` - Enables dev mode (auto-admin, test user, etc)
 - `OPENAI_API_KEY` - Required for AI summarization
+- `JWT_SECRET` - JWT signing secret (min 32 characters)
+- `REFRESH_TOKEN_SECRET` - Refresh token encryption secret
+- `GOOGLE_CLIENT_ID` - Google OAuth2 client ID
+- `GOOGLE_CLIENT_SECRET` - Google OAuth2 client secret
+- `GOOGLE_REDIRECT_URL` - OAuth callback URL
+- `S3_ACCESS_KEY_ID` - S3/Supabase access key (optional)
+- `S3_SECRET_ACCESS_KEY` - S3/Supabase secret key (optional)
+- `S3_REGION` - S3 region (default: us-east-1)
+- `S3_ENDPOINT` - S3/Supabase endpoint URL
 - Secrets loaded from `.env` file via justfile (`set dotenv-load := true`)
+
+## Authentication Flow (OAuth2, JWT, Secure Cookies)
+
+### Overview
+- User logs in through Google OAuth2 (via `/auth/google` → `/auth/callback`)
+- After successful login:
+  - User is created/updated in database
+  - JWT access (15 min) and refresh (7 days) tokens are generated
+  - **Access token** stored in HttpOnly Secure cookie (`access_token`)
+  - **Refresh token** stored in HttpOnly Secure cookie (`refresh_token`) and encrypted in database (never returned in API)
+  - All cookies have flags: `HttpOnly`, `Secure`, `SameSite=Strict`, `Max-Age`
+
+### Endpoints
+- `GET /auth/google` - Initiate Google OAuth
+- `GET /auth/callback` - OAuth callback handler
+- `POST /auth/refresh` - Refresh access/refresh tokens using refresh_token from cookie (updates cookies)
+- `POST /auth/logout` - Delete both cookies (logout)
+- `GET /auth/profile` - Return user profile (requires valid access_token in cookie)
+
+### Security Best Practices
+- **Tokens only in cookies**: access/refresh are not returned in JSON, only in cookies
+- **Refresh token** stored only in database and cookie, never returned in API
+- **All cookies**: HttpOnly, Secure, SameSite=Strict, Max-Age
+- **Validation**: access_token validated as JWT in middleware, user fetched by claims.UserID
+- **HTTPS**: must use HTTPS only in production
+
+## Backend Directory Structure
+
+```
+backend/
+├── cmd/
+│   ├── server/            # Main entry point (main.go)
+│   └── gentoken/          # Token generation utility
+├── config/                # Configuration files (dev.yaml, prod.yaml)
+├── db/
+│   └── migrations/        # SQL migrations (000001-000011)
+├── docs/                  # Swagger/OpenAPI documentation
+├── internal/
+│   ├── api/               # API versioning
+│   ├── app/               # Application bootstrap
+│   ├── config/            # Internal config helpers
+│   ├── constants/         # Project-wide constants
+│   ├── db/                # Database access, sqlc-generated code
+│   ├── downsub/           # Native Go YouTube subtitle downloader
+│   ├── errors/            # Custom error types
+│   ├── handler/           # HTTP handlers (subtitle, summary, auth, admin, etc.)
+│   ├── i18n/              # Internationalization
+│   ├── interfaces/        # Service/repository interfaces
+│   ├── logger/            # Structured logging (zap)
+│   ├── metadata/          # Video metadata handling
+│   ├── metrics/           # Prometheus metrics
+│   ├── middleware/        # HTTP middleware (auth, rate limit, CORS, etc.)
+│   ├── mocks/             # Auto-generated mocks (mockery)
+│   ├── model/             # Business models
+│   ├── prompts/           # Prompt templates for AI
+│   ├── repository/        # Data access layer (sqlc-generated)
+│   ├── service/           # Business logic services
+│   ├── storage/           # Storage abstraction (local/S3, cache)
+│   ├── tests/             # Integration tests, benchmarks
+│   ├── translator/        # Translation utilities
+│   ├── utils/             # Shared utilities
+│   ├── worker/            # Worker pool, task queue
+│   └── youtube/           # YouTube API integration
+├── go.mod                 # Go dependencies
+└── sqlc.yaml              # sqlc configuration
+```
+
+## Database Schema
+
+**Tables** (11 migrations):
+
+1. `subtitles` - Subtitle metadata and status
+2. `summaries` - AI-generated summaries
+3. `prompt_templates` - Customizable prompt templates
+4. `users` - User accounts (Google OAuth)
+5. `user_settings` - User preferences
+6. `subtitle_files` - File storage metadata
+7. `subtitle_progress` - Download/processing progress
+
+**Key Fields**:
+- `subtitles.status` - Tracks processing state (pending/processing/completed/failed)
+- `users.refresh_token` - Encrypted refresh token
+- `summaries.prompt_template_id` - Links to prompt template used
+
+## S3 Storage (Optional)
+
+- S3 is **optional** - system runs in local-only mode without credentials
+- Configuration via environment variables:
+  - `S3_ACCESS_KEY_ID`
+  - `S3_SECRET_ACCESS_KEY`
+  - `S3_REGION` (default: us-east-1)
+  - `S3_ENDPOINT` (Supabase endpoint)
+- If S3 credentials not provided, logs warning and continues with local storage only
+- Supports Supabase S3-compatible storage
+
+## Development Tips
+
+1. **Hot Reload**: Use `just watch-backend` with air for automatic Go server restart on code changes
+2. **Swagger Docs**: After adding new endpoints, run `just generate-swagger` to update API docs
+3. **Database**: Migrations run automatically on server start - no manual intervention needed
+4. **Testing**: Always run tests before committing: `just backend-test`
+5. **Logging**: Use structured logging with zap - never use `fmt.Println` or `log.Println`
+6. **Context**: Always pass `context.Context` to functions that do I/O or network operations
+7. **Error Handling**: Use custom error types in `internal/errors/` for better error categorization
+8. **Rate Limiting**: Be aware of rate limits when testing API endpoints

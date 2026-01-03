@@ -1,6 +1,7 @@
 package handler
 
 import (
+	"crypto/sha256"
 	"database/sql"
 	"encoding/json"
 	"errors"
@@ -19,31 +20,45 @@ import (
 var jwtSecret = os.Getenv("JWT_SECRET")
 var refreshTokenSecret = os.Getenv("REFRESH_TOKEN_SECRET")
 
+func getRefreshTokenKey() []byte {
+	secret := os.Getenv("REFRESH_TOKEN_SECRET")
+	if secret == "" {
+		secret = "default-refresh-token-secret-key-at-least-32-chars-long"
+	}
+	hash := sha256.Sum256([]byte(secret))
+	return hash[:] // Возвращаем первые 32 байта для AES-256
+}
+
 // AuthHandler handles authentication related requests
 type AuthHandler struct {
 	authConfig          *middleware.AuthConfig
 	logger              *zap.Logger
 	userSettingsService model.UserSettingsService
+	refreshTokenSecret  string
 }
 
 // NewAuthHandler creates a new AuthHandler
-func NewAuthHandler(authConfig *middleware.AuthConfig, logger *zap.Logger, userSettingsService model.UserSettingsService) *AuthHandler {
+func NewAuthHandler(authConfig *middleware.AuthConfig, logger *zap.Logger, userSettingsService model.UserSettingsService, refreshTokenSecret string) *AuthHandler {
 	return &AuthHandler{
 		authConfig:          authConfig,
 		logger:              logger,
 		userSettingsService: userSettingsService,
+		refreshTokenSecret:  refreshTokenSecret,
 	}
 }
 
-// LoginResponse represents the response for login
-type LoginResponse struct {
-	URL string `json:"url"`
-}
-
+// @Summary Initiate OAuth2 login
+// @Description Initiates the OAuth2 flow and returns Google OAuth URL
+// @Tags auth
+// @Accept json
+// @Produce json
+// @Success 200 {object} model.LoginResponse
+// @Failure 500 {object} model.ErrorResponse
+// @Router /auth/login [get]
 // Login initiates the OAuth2 flow
 func (h *AuthHandler) Login(w http.ResponseWriter, r *http.Request) {
 	url := h.authConfig.GoogleOAuthConfig().AuthCodeURL("state", oauth2.AccessTypeOffline)
-	response := LoginResponse{URL: url}
+	response := model.LoginResponse{URL: url}
 	h.logger.Info("Generated Google OAuth URL", zap.String("url", url))
 
 	w.Header().Set("Content-Type", "application/json")
@@ -81,6 +96,16 @@ func setAuthCookies(w http.ResponseWriter, accessToken, refreshToken string) {
 	http.SetCookie(w, cookieRefresh)
 }
 
+// @Summary OAuth2 callback
+// @Description Handles the OAuth2 callback from Google and authenticates the user
+// @Tags auth
+// @Accept json
+// @Produce json
+// @Param code query string true "Authorization code from Google OAuth"
+// @Success 200 {object} map[string]interface{} "User information"
+// @Failure 400 {object} model.ErrorResponse
+// @Failure 500 {object} model.ErrorResponse
+// @Router /auth/callback [get]
 // Callback handles the OAuth2 callback
 func (h *AuthHandler) Callback(w http.ResponseWriter, r *http.Request) {
 	code := r.URL.Query().Get("code")
@@ -140,7 +165,7 @@ func (h *AuthHandler) Callback(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Failed to generate access token", http.StatusInternalServerError)
 		return
 	}
-	refreshToken, err := utils.GenerateRefreshToken(refreshTokenSecret, user.ID, user.Email)
+	refreshToken, err := utils.GenerateRefreshToken(h.refreshTokenSecret, user.ID, user.Email)
 	if err != nil {
 		h.logger.Error("Failed to generate refresh token", zap.Error(err))
 		http.Error(w, "Failed to generate refresh token", http.StatusInternalServerError)
@@ -158,9 +183,22 @@ func (h *AuthHandler) Callback(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
 	_ = json.NewEncoder(w).Encode(map[string]interface{}{
 		"user": user,
+		"tokens": map[string]string{
+			"access_token":  accessToken,
+			"refresh_token": refreshToken,
+		},
 	})
 }
 
+// @Summary Refresh access token
+// @Description Refreshes the access token using the refresh token from cookies
+// @Tags auth
+// @Accept json
+// @Produce json
+// @Success 200 "Token refreshed successfully"
+// @Failure 401 {object} model.ErrorResponse
+// @Failure 500 {object} model.ErrorResponse
+// @Router /auth/refresh [post]
 // Refresh endpoint
 func (h *AuthHandler) Refresh(w http.ResponseWriter, r *http.Request) {
 	refreshCookie, err := r.Cookie("refresh_token")
@@ -168,7 +206,7 @@ func (h *AuthHandler) Refresh(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "No refresh token", http.StatusUnauthorized)
 		return
 	}
-	claims, err := utils.ValidateToken(refreshCookie.Value, refreshTokenSecret)
+	claims, err := utils.ValidateToken(refreshCookie.Value, h.refreshTokenSecret)
 	if err != nil {
 		http.Error(w, "Invalid refresh token", http.StatusUnauthorized)
 		return
@@ -179,7 +217,15 @@ func (h *AuthHandler) Refresh(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	stored, err := h.authConfig.UserService.GetRefreshToken(user.ID)
-	if err != nil || stored == "" || stored != refreshCookie.Value {
+	if err != nil || stored == "" {
+		h.logger.Error("Failed to get stored refresh token", zap.Error(err))
+		http.Error(w, "Refresh token mismatch", http.StatusUnauthorized)
+		return
+	}
+
+	if stored != refreshCookie.Value {
+		h.logger.Error("Refresh token mismatch",
+			zap.Int64("user_id", user.ID))
 		http.Error(w, "Refresh token mismatch", http.StatusUnauthorized)
 		return
 	}
@@ -189,7 +235,7 @@ func (h *AuthHandler) Refresh(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Failed to generate access token", http.StatusInternalServerError)
 		return
 	}
-	newRefreshToken, err := utils.GenerateRefreshToken(refreshTokenSecret, user.ID, user.Email)
+	newRefreshToken, err := utils.GenerateRefreshToken(h.refreshTokenSecret, user.ID, user.Email)
 	if err != nil {
 		http.Error(w, "Failed to generate refresh token", http.StatusInternalServerError)
 		return
@@ -202,6 +248,13 @@ func (h *AuthHandler) Refresh(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusOK)
 }
 
+// @Summary Logout user
+// @Description Logs out the user by clearing authentication cookies
+// @Tags auth
+// @Accept json
+// @Produce json
+// @Success 200 "Logged out successfully"
+// @Router /auth/logout [post]
 // Logout endpoint
 func (h *AuthHandler) Logout(w http.ResponseWriter, r *http.Request) {
 	// В development используем Secure: false, в production - true
@@ -230,6 +283,16 @@ func (h *AuthHandler) Logout(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusOK)
 }
 
+// @Summary Get user profile
+// @Description Returns the current user's profile and settings
+// @Tags auth
+// @Accept json
+// @Produce json
+// @Success 200 {object} model.ProfileResponse
+// @Failure 401 {object} model.ErrorResponse
+// @Failure 500 {object} model.ErrorResponse
+// @Security BearerAuth
+// @Router /auth/profile [get]
 // Profile returns the current user's profile and settings
 func (h *AuthHandler) Profile(w http.ResponseWriter, r *http.Request) {
 	user := middleware.GetUserFromContext(r.Context())
@@ -250,10 +313,7 @@ func (h *AuthHandler) Profile(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 
-	response := struct {
-		User     interface{} `json:"user"`
-		Settings interface{} `json:"settings"`
-	}{
+	response := model.ProfileResponse{
 		User:     user,
 		Settings: settings,
 	}

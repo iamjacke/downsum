@@ -1,8 +1,39 @@
 package errors
 
 import (
+	"errors"
 	"fmt"
 	"time"
+)
+
+// Sentinel errors for common cases
+var (
+	// ErrNotFound indicates that the requested resource was not found
+	ErrNotFound = errors.New("resource not found")
+
+	// ErrAlreadyExists indicates that the resource already exists
+	ErrAlreadyExists = errors.New("resource already exists")
+
+	// ErrInvalidInput indicates invalid input data
+	ErrInvalidInput = errors.New("invalid input")
+
+	// ErrUnauthorized indicates unauthorized access
+	ErrUnauthorized = errors.New("unauthorized")
+
+	// ErrForbidden indicates forbidden access
+	ErrForbidden = errors.New("forbidden")
+
+	// ErrInternal indicates an internal server error
+	ErrInternal = errors.New("internal server error")
+
+	// ErrTimeout indicates operation timeout
+	ErrTimeout = errors.New("operation timeout")
+
+	// ErrStorageUnavailable indicates storage is unavailable
+	ErrStorageUnavailable = errors.New("storage unavailable")
+
+	// ErrExternalService indicates external service error
+	ErrExternalService = errors.New("external service error")
 )
 
 // ErrorType represents the type of error
@@ -137,5 +168,92 @@ func NewRateLimitError(message string, err error) *AppError {
 		Err:       err,
 		Timestamp: time.Now(),
 		Code:      429,
+	}
+}
+
+// IsNotFound checks if error is a not found error
+func IsNotFound(err error) bool {
+	if err == nil {
+		return false
+	}
+	if errors.Is(err, ErrNotFound) {
+		return true
+	}
+	var appErr *AppError
+	if errors.As(err, &appErr) {
+		return appErr.Type == ErrorTypeNotFound
+	}
+	return false
+}
+
+// IsValidation checks if error is a validation error
+func IsValidation(err error) bool {
+	if err == nil {
+		return false
+	}
+	var appErr *AppError
+	if errors.As(err, &appErr) {
+		return appErr.Type == ErrorTypeValidation
+	}
+	return false
+}
+
+// IsInternal checks if error is an internal error
+func IsInternal(err error) bool {
+	if err == nil {
+		return false
+	}
+	if errors.Is(err, ErrInternal) {
+		return true
+	}
+	var appErr *AppError
+	if errors.As(err, &appErr) {
+		return appErr.Type == ErrorTypeInternal
+	}
+	return false
+}
+
+// IsAuth checks if error is an authentication error
+func IsAuth(err error) bool {
+	if err == nil {
+		return false
+	}
+	if errors.Is(err, ErrUnauthorized) || errors.Is(err, ErrForbidden) {
+		return true
+	}
+	var appErr *AppError
+	if errors.As(err, &appErr) {
+		return appErr.Type == ErrorTypeAuth
+	}
+	return false
+}
+
+// GetHTTPStatusCode returns HTTP status code for error
+func GetHTTPStatusCode(err error) int {
+	if err == nil {
+		return 200
+	}
+
+	var appErr *AppError
+	if errors.As(err, &appErr) {
+		return appErr.Code
+	}
+
+	// Fallback to standard errors
+	switch {
+	case errors.Is(err, ErrNotFound):
+		return 404
+	case errors.Is(err, ErrInvalidInput):
+		return 400
+	case errors.Is(err, ErrUnauthorized):
+		return 401
+	case errors.Is(err, ErrForbidden):
+		return 403
+	case errors.Is(err, ErrTimeout):
+		return 408
+	case errors.Is(err, ErrExternalService):
+		return 502
+	default:
+		return 500
 	}
 }

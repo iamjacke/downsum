@@ -3,8 +3,10 @@ package repository
 import (
 	"context"
 	"database/sql"
+	"fmt"
 	"time"
 
+	apperrors "github.com/Jacke/downsum/internal/errors"
 	"github.com/Jacke/downsum/internal/model"
 	"github.com/jmoiron/sqlx"
 )
@@ -57,10 +59,10 @@ func (r *SQLiteSubtitleRepository) GetByID(ctx context.Context, id int64) (*mode
 	var subtitle model.Subtitle
 	err := r.db.GetContext(ctx, &subtitle, "SELECT * FROM subtitles WHERE id = ?", id)
 	if err == sql.ErrNoRows {
-		return nil, nil
+		return nil, fmt.Errorf("subtitle with id %d: %w", id, apperrors.ErrNotFound)
 	}
 	if err != nil {
-		return nil, err
+		return nil, fmt.Errorf("failed to get subtitle by id: %w", err)
 	}
 	return &subtitle, nil
 }
@@ -70,10 +72,10 @@ func (r *SQLiteSubtitleRepository) GetByVideoID(ctx context.Context, videoID str
 	var subtitle model.Subtitle
 	err := r.db.GetContext(ctx, &subtitle, "SELECT * FROM subtitles WHERE video_id = ?", videoID)
 	if err == sql.ErrNoRows {
-		return nil, nil
+		return nil, fmt.Errorf("subtitle with video_id %s: %w", videoID, apperrors.ErrNotFound)
 	}
 	if err != nil {
-		return nil, err
+		return nil, fmt.Errorf("failed to get subtitle by video_id: %w", err)
 	}
 	return &subtitle, nil
 }
@@ -115,24 +117,19 @@ func (r *SQLiteSubtitleRepository) Delete(ctx context.Context, id int64) error {
 	return err
 }
 
-// Get gets a subtitle by ID
+// Get is an alias for GetByID (deprecated: use GetByID)
 func (r *SQLiteSubtitleRepository) Get(ctx context.Context, id int64) (*model.Subtitle, error) {
 	return r.GetByID(ctx, id)
 }
 
-// List gets all subtitles
+// List is an alias for GetAll (deprecated: use GetAll)
 func (r *SQLiteSubtitleRepository) List(ctx context.Context) ([]*model.Subtitle, error) {
 	return r.GetAll(ctx)
 }
 
-// GetSubtitle retrieves a subtitle by video ID
+// GetSubtitle retrieves a subtitle by video ID (canonical method)
 func (r *SQLiteSubtitleRepository) GetSubtitle(ctx context.Context, videoID string) (*model.Subtitle, error) {
-	var subtitle model.Subtitle
-	err := r.db.GetContext(ctx, &subtitle, "SELECT * FROM subtitles WHERE video_id = ?", videoID)
-	if err != nil {
-		return nil, err
-	}
-	return &subtitle, nil
+	return r.GetByVideoID(ctx, videoID)
 }
 
 // GetSubtitles retrieves all subtitles

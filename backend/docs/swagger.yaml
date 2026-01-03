@@ -6,44 +6,24 @@ definitions:
       error:
         type: string
     type: object
+  model.LoginResponse:
+    description: Login response containing OAuth URL
+    properties:
+      url:
+        type: string
+    type: object
+  model.ProfileResponse:
+    description: User profile response containing user info and settings
+    properties:
+      settings: {}
+      user: {}
+    type: object
   model.StatusResponse:
     description: Status response
     properties:
       progress:
         type: number
       state:
-        type: string
-    type: object
-  model.Subtitle:
-    description: Subtitle information
-    properties:
-      added_at:
-        type: string
-      author:
-        type: string
-      author_url:
-        type: string
-      created_at:
-        type: string
-      files:
-        items:
-          type: string
-        type: array
-      status:
-        $ref: '#/definitions/model.SubtitleStatus'
-      summary:
-        type: string
-      thumbnail:
-        type: string
-      title:
-        type: string
-      updated_at:
-        type: string
-      url:
-        type: string
-      user_id:
-        type: integer
-      video_id:
         type: string
     type: object
   model.SubtitleContent:
@@ -66,13 +46,15 @@ definitions:
         type: array
       status:
         $ref: '#/definitions/model.SubtitleStatus'
+      summary:
+        type: string
       thumbnail:
         type: string
       title:
         type: string
       url:
         type: string
-      video_id:
+      videoId:
         type: string
     type: object
   model.SubtitleStatus:
@@ -109,31 +91,6 @@ definitions:
       updated_at:
         type: string
     type: object
-  service.SubtitleProgress:
-    properties:
-      error:
-        type: string
-      progress:
-        type: integer
-      state:
-        $ref: '#/definitions/service.SubtitleState'
-      updated_at:
-        type: string
-    type: object
-  service.SubtitleState:
-    enum:
-    - unknown
-    - downloading
-    - summarizing
-    - completed
-    - error
-    type: string
-    x-enum-varnames:
-    - StateUnknown
-    - StateDownloading
-    - StateSummarizing
-    - StateCompleted
-    - StateError
 host: localhost:8080
 info:
   contact:
@@ -148,52 +105,24 @@ info:
   title: DownSum API
   version: "1.0"
 paths:
-  /admin/list:
+  /auth/callback:
     get:
       consumes:
       - application/json
-      description: Get a list of all subtitles (admin endpoint)
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            items:
-              $ref: '#/definitions/model.Subtitle'
-            type: array
-        "500":
-          description: Internal Server Error
-          schema:
-            $ref: '#/definitions/model.ErrorResponse'
-      security:
-      - BearerAuth: []
-      summary: List all subtitles (admin)
-      tags:
-      - admin
-  /admin/summarize:
-    post:
-      consumes:
-      - application/json
-      description: Generate a summary for a video (admin endpoint)
+      description: Handles the OAuth2 callback from Google and authenticates the user
       parameters:
-      - description: Request body
-        in: body
-        name: request
+      - description: Authorization code from Google OAuth
+        in: query
+        name: code
         required: true
-        schema:
-          type: object
+        type: string
       produces:
       - application/json
       responses:
         "200":
-          description: OK
+          description: User information
           schema:
-            properties:
-              id:
-                type: string
-              message:
-                type: string
+            additionalProperties: true
             type: object
         "400":
           description: Bad Request
@@ -203,11 +132,87 @@ paths:
           description: Internal Server Error
           schema:
             $ref: '#/definitions/model.ErrorResponse'
+      summary: OAuth2 callback
+      tags:
+      - auth
+  /auth/login:
+    get:
+      consumes:
+      - application/json
+      description: Initiates the OAuth2 flow and returns Google OAuth URL
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.LoginResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      summary: Initiate OAuth2 login
+      tags:
+      - auth
+  /auth/logout:
+    post:
+      consumes:
+      - application/json
+      description: Logs out the user by clearing authentication cookies
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Logged out successfully
+      summary: Logout user
+      tags:
+      - auth
+  /auth/profile:
+    get:
+      consumes:
+      - application/json
+      description: Returns the current user's profile and settings
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.ProfileResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
       security:
       - BearerAuth: []
-      summary: Generate summary (admin)
+      summary: Get user profile
       tags:
-      - admin
+      - auth
+  /auth/refresh:
+    post:
+      consumes:
+      - application/json
+      description: Refreshes the access token using the refresh token from cookies
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Token refreshed successfully
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      summary: Refresh access token
+      tags:
+      - auth
   /list:
     get:
       consumes:
@@ -235,7 +240,7 @@ paths:
       summary: Get list of subtitles
       tags:
       - subtitles
-  /status/{video_id}:
+  /status/{videoId}:
     get:
       consumes:
       - application/json
@@ -243,7 +248,7 @@ paths:
       parameters:
       - description: Video ID
         in: path
-        name: video_id
+        name: videoId
         required: true
         type: string
       produces:
@@ -270,7 +275,7 @@ paths:
       summary: Get subtitle status
       tags:
       - status
-  /subtitle/{video_id}/{filename}:
+  /subtitle/{videoId}/{filename}:
     get:
       consumes:
       - application/json
@@ -278,7 +283,7 @@ paths:
       parameters:
       - description: Video ID
         in: path
-        name: video_id
+        name: videoId
         required: true
         type: string
       - description: Subtitle filename
@@ -308,238 +313,6 @@ paths:
       security:
       - BearerAuth: []
       summary: Get subtitle content
-      tags:
-      - subtitles
-  /subtitles:
-    get:
-      consumes:
-      - application/json
-      description: Get a list of all subtitles
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            items:
-              $ref: '#/definitions/model.Subtitle'
-            type: array
-        "500":
-          description: Internal Server Error
-          schema:
-            $ref: '#/definitions/model.ErrorResponse'
-      summary: Get all subtitles
-      tags:
-      - subtitles
-  /subtitles/{videoID}:
-    delete:
-      consumes:
-      - application/json
-      description: Delete a subtitle by its video ID
-      parameters:
-      - description: Video ID
-        in: path
-        name: videoID
-        required: true
-        type: string
-      produces:
-      - application/json
-      responses:
-        "204":
-          description: No Content
-        "400":
-          description: Bad Request
-          schema:
-            $ref: '#/definitions/model.ErrorResponse'
-        "500":
-          description: Internal Server Error
-          schema:
-            $ref: '#/definitions/model.ErrorResponse'
-      summary: Delete subtitle
-      tags:
-      - subtitles
-    get:
-      consumes:
-      - application/json
-      description: Get a subtitle by its video ID
-      parameters:
-      - description: Video ID
-        in: path
-        name: videoID
-        required: true
-        type: string
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/model.Subtitle'
-        "400":
-          description: Bad Request
-          schema:
-            $ref: '#/definitions/model.ErrorResponse'
-        "404":
-          description: Not Found
-          schema:
-            $ref: '#/definitions/model.ErrorResponse'
-        "500":
-          description: Internal Server Error
-          schema:
-            $ref: '#/definitions/model.ErrorResponse'
-      summary: Get subtitle by video ID
-      tags:
-      - subtitles
-  /subtitles/fetch:
-    post:
-      consumes:
-      - application/json
-      description: Fetch a subtitle for a video
-      parameters:
-      - description: Request body
-        in: body
-        name: request
-        required: true
-        schema:
-          type: object
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            properties:
-              id:
-                type: string
-              message:
-                type: string
-            type: object
-        "400":
-          description: Bad Request
-          schema:
-            $ref: '#/definitions/model.ErrorResponse'
-        "500":
-          description: Internal Server Error
-          schema:
-            $ref: '#/definitions/model.ErrorResponse'
-      summary: Fetch subtitle
-      tags:
-      - subtitles
-  /subtitles/metadata/{videoID}:
-    get:
-      consumes:
-      - application/json
-      description: Get metadata for a subtitle
-      parameters:
-      - description: Video ID
-        in: path
-        name: videoID
-        required: true
-        type: string
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            type: object
-        "400":
-          description: Bad Request
-          schema:
-            $ref: '#/definitions/model.ErrorResponse'
-        "500":
-          description: Internal Server Error
-          schema:
-            $ref: '#/definitions/model.ErrorResponse'
-      summary: Get subtitle metadata
-      tags:
-      - subtitles
-  /subtitles/status/{id}:
-    get:
-      consumes:
-      - application/json
-      description: Get the status of a subtitle processing task
-      parameters:
-      - description: Task ID
-        in: path
-        name: id
-        required: true
-        type: string
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/service.SubtitleProgress'
-        "404":
-          description: Not Found
-          schema:
-            $ref: '#/definitions/model.ErrorResponse'
-      summary: Get subtitle status
-      tags:
-      - subtitles
-  /subtitles/summary/{id}:
-    get:
-      consumes:
-      - application/json
-      description: Get the summary for a subtitle
-      parameters:
-      - description: Subtitle ID
-        in: path
-        name: id
-        required: true
-        type: string
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/model.Summary'
-        "400":
-          description: Bad Request
-          schema:
-            $ref: '#/definitions/model.ErrorResponse'
-        "500":
-          description: Internal Server Error
-          schema:
-            $ref: '#/definitions/model.ErrorResponse'
-      summary: Get subtitle summary
-      tags:
-      - subtitles
-  /subtitles/view/{videoID}/{filename}:
-    get:
-      consumes:
-      - application/json
-      description: Get the content of a subtitle file
-      parameters:
-      - description: Video ID
-        in: path
-        name: videoID
-        required: true
-        type: string
-      - description: Subtitle filename
-        in: path
-        name: filename
-        required: true
-        type: string
-      produces:
-      - text/plain
-      responses:
-        "200":
-          description: OK
-          schema:
-            type: string
-        "400":
-          description: Bad Request
-          schema:
-            $ref: '#/definitions/model.ErrorResponse'
-        "500":
-          description: Internal Server Error
-          schema:
-            $ref: '#/definitions/model.ErrorResponse'
-      summary: View subtitle content
       tags:
       - subtitles
   /summary/{id}:
@@ -573,6 +346,79 @@ paths:
           schema:
             $ref: '#/definitions/model.ErrorResponse'
       summary: Get summary
+      tags:
+      - subtitles
+  /view/{videoID}/{filename}:
+    get:
+      consumes:
+      - application/json
+      description: Get the content of a subtitle file
+      parameters:
+      - description: Video ID
+        in: path
+        name: videoID
+        required: true
+        type: string
+      - description: Subtitle filename
+        in: path
+        name: filename
+        required: true
+        type: string
+      produces:
+      - text/plain
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: string
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      summary: View subtitle content
+      tags:
+      - subtitles
+  /view/{videoID}/summary:
+    get:
+      consumes:
+      - application/json
+      description: Get the content of a summary file
+      parameters:
+      - description: Video ID
+        in: path
+        name: videoID
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      summary: View summary content
       tags:
       - subtitles
 schemes:
