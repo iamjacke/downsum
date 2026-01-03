@@ -92,7 +92,7 @@ func (p *Pool) SubmitTask(task *Task) error {
 		return errors.New("task ID cannot be empty")
 	}
 	if task.MaxRetries <= 0 {
-		task.MaxRetries = 3 // default value
+		task.MaxRetries = DefaultMaxRetries
 	}
 
 	select {
@@ -224,7 +224,7 @@ func (p *Pool) processTask(task *Task) error {
 	var err error
 	for task.Retries < task.MaxRetries {
 		// Create context with timeout for each attempt
-		ctx, cancel := context.WithTimeout(p.ctx, 5*time.Minute)
+		ctx, cancel := context.WithTimeout(p.ctx, DefaultTaskTimeout)
 
 		err = handler(ctx, task)
 		cancel() // Always cancel context after execution

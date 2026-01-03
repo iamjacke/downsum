@@ -6,6 +6,12 @@ const (
 	// DefaultTaskBufferMultiplier is the multiplier for task channel buffer size
 	DefaultTaskBufferMultiplier = 2
 
+	// DefaultTaskTimeout is the default timeout for task execution
+	DefaultTaskTimeout = 5 * time.Minute
+
+	// DefaultMaxRetries is the default number of retry attempts
+	DefaultMaxRetries = 3
+
 	// MaxRetryBackoff is the maximum backoff duration for retries
 	MaxRetryBackoff = 5 * time.Minute
 

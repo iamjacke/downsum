@@ -78,3 +78,30 @@ func RespondText(w http.ResponseWriter, code int, contentType string, data []byt
 	w.WriteHeader(code)
 	w.Write(data)
 }
+
+// RespondError sends an HTTP error response with the appropriate status code.
+// It uses http.Error to send a simple text error response.
+//
+// Parameters:
+//   - w: The HTTP response writer
+//   - message: The error message to send
+//   - code: The HTTP status code
+func RespondError(w http.ResponseWriter, message string, code int) {
+	http.Error(w, message, code)
+}
+
+// RespondJSONError sends an HTTP error response in JSON format.
+// It wraps the error message in a structured JSON object.
+//
+// Parameters:
+//   - w: The HTTP response writer
+//   - message: The error message to send
+//   - code: The HTTP status code
+func RespondJSONError(w http.ResponseWriter, message string, code int) {
+	response := map[string]interface{}{
+		"error":   message,
+		"code":    code,
+		"message": message,
+	}
+	RespondJSON(w, code, response)
+}

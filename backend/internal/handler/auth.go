@@ -6,6 +6,7 @@ import (
 	"errors"
 	"net/http"
 	"os"
+	"time"
 
 	"github.com/Jacke/downsum/config"
 	"github.com/Jacke/downsum/internal/middleware"
@@ -16,8 +17,24 @@ import (
 	"golang.org/x/oauth2"
 )
 
-var jwtSecret = os.Getenv("JWT_SECRET")
-var refreshTokenSecret = os.Getenv("REFRESH_TOKEN_SECRET")
+const (
+	// AccessTokenDuration is the duration of an access token
+	AccessTokenDuration = 15 * time.Minute
+
+	// RefreshTokenDuration is the duration of a refresh token
+	RefreshTokenDuration = 7 * 24 * time.Hour
+
+	// CookieNameAccess is the name of the access token cookie
+	CookieNameAccess = "access_token"
+
+	// CookieNameRefresh is the name of the refresh token cookie
+	CookieNameRefresh = "refresh_token"
+)
+
+var (
+	jwtSecret          = os.Getenv("JWT_SECRET")
+	refreshTokenSecret = os.Getenv("REFRESH_TOKEN_SECRET")
+)
 
 // AuthHandler handles authentication related requests
 type AuthHandler struct {
@@ -59,31 +76,42 @@ func (h *AuthHandler) Login(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
+// createAuthCookie creates an HTTP cookie with standard security settings
+func createAuthCookie(name, value string, maxAge time.Duration) *http.Cookie {
+	isSecure := !config.IsDevelopment()
+	return &http.Cookie{
+		Name:     name,
+		Value:    value,
+		Path:     "/",
+		HttpOnly: true,
+		Secure:   isSecure,
+		SameSite: http.SameSiteStrictMode,
+		MaxAge:   int(maxAge.Seconds()),
+	}
+}
+
 // setAuthCookies sets access and refresh tokens as HttpOnly Secure cookies
 func setAuthCookies(w http.ResponseWriter, accessToken, refreshToken string) {
-	// Use Secure: false in development, true in production
-	isSecure := !config.IsDevelopment()
+	http.SetCookie(w, createAuthCookie(CookieNameAccess, accessToken, AccessTokenDuration))
+	http.SetCookie(w, createAuthCookie(CookieNameRefresh, refreshToken, RefreshTokenDuration))
+}
 
-	cookieAccess := &http.Cookie{
-		Name:     "access_token",
-		Value:    accessToken,
-		Path:     "/",
-		HttpOnly: true,
-		Secure:   isSecure,
-		SameSite: http.SameSiteStrictMode,
-		MaxAge:   15 * 60, // 15 minutes
+// clearAuthCookies clears authentication cookies by setting them to expire immediately
+func clearAuthCookies(w http.ResponseWriter) {
+	isSecure := !config.IsDevelopment()
+	clearCookie := func(name string) {
+		http.SetCookie(w, &http.Cookie{
+			Name:     name,
+			Value:    "",
+			Path:     "/",
+			HttpOnly: true,
+			Secure:   isSecure,
+			SameSite: http.SameSiteStrictMode,
+			MaxAge:   -1,
+		})
 	}
-	cookieRefresh := &http.Cookie{
-		Name:     "refresh_token",
-		Value:    refreshToken,
-		Path:     "/",
-		HttpOnly: true,
-		Secure:   isSecure,
-		SameSite: http.SameSiteStrictMode,
-		MaxAge:   7 * 24 * 60 * 60, // 7 days
-	}
-	http.SetCookie(w, cookieAccess)
-	http.SetCookie(w, cookieRefresh)
+	clearCookie(CookieNameAccess)
+	clearCookie(CookieNameRefresh)
 }
 
 // @Summary OAuth2 callback
@@ -191,7 +219,7 @@ func (h *AuthHandler) Callback(w http.ResponseWriter, r *http.Request) {
 // @Router /auth/refresh [post]
 // Refresh endpoint
 func (h *AuthHandler) Refresh(w http.ResponseWriter, r *http.Request) {
-	refreshCookie, err := r.Cookie("refresh_token")
+	refreshCookie, err := r.Cookie(CookieNameRefresh)
 	if err != nil || refreshCookie.Value == "" {
 		http.Error(w, "No refresh token", http.StatusUnauthorized)
 		return
@@ -247,29 +275,7 @@ func (h *AuthHandler) Refresh(w http.ResponseWriter, r *http.Request) {
 // @Router /auth/logout [post]
 // Logout endpoint
 func (h *AuthHandler) Logout(w http.ResponseWriter, r *http.Request) {
-	// Clear cookies by setting empty values with negative MaxAge
-	setAuthCookies(w, "", "")
-
-	// Override MaxAge to immediately expire cookies
-	isSecure := !config.IsDevelopment()
-	http.SetCookie(w, &http.Cookie{
-		Name:     "access_token",
-		Value:    "",
-		Path:     "/",
-		HttpOnly: true,
-		Secure:   isSecure,
-		SameSite: http.SameSiteStrictMode,
-		MaxAge:   -1,
-	})
-	http.SetCookie(w, &http.Cookie{
-		Name:     "refresh_token",
-		Value:    "",
-		Path:     "/",
-		HttpOnly: true,
-		Secure:   isSecure,
-		SameSite: http.SameSiteStrictMode,
-		MaxAge:   -1,
-	})
+	clearAuthCookies(w)
 	w.WriteHeader(http.StatusOK)
 }
 

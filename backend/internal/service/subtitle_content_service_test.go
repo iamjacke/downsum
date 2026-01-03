@@ -110,10 +110,9 @@ func TestDownloadSubtitle2_BadJSON(t *testing.T) {
 		return nil, downsub.ErrNoSubtitleToken
 	}
 	t.Cleanup(func() { downsubFetch = origFetch })
-	// Передаём некорректный videoID, чтобы downsub не смог вернуть корректный token
 	_, err := service.downloadSubtitle(context.Background(), "invalid", "srt")
 	assert.Error(t, err)
-	assert.Contains(t, err.Error(), "downsub не вернул title/token")
+	assert.Contains(t, err.Error(), "downsub did not return title/token")
 }
 
 func TestDownloadSubtitle2_EmptyToken(t *testing.T) {
@@ -124,10 +123,9 @@ func TestDownloadSubtitle2_EmptyToken(t *testing.T) {
 		return &downsub.Result{Title: "", Token: ""}, nil
 	}
 	t.Cleanup(func() { downsubFetch = origFetch })
-	// Передаём videoID, который гарантированно не вернёт token (например, несуществующее видео)
 	_, err := service.downloadSubtitle(context.Background(), "notarealvideoid", "srt")
 	assert.Error(t, err)
-	assert.Contains(t, err.Error(), "downsub не вернул title/token")
+	assert.Contains(t, err.Error(), "downsub did not return title/token")
 }
 
 func TestDownloadSubtitle2_DownsubError(t *testing.T) {
