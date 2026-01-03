@@ -8,7 +8,7 @@ import (
 	"github.com/jmoiron/sqlx"
 )
 
-// PyOutput описывает результат работы downsub-клиента (title и token для скачивания субтитров)
+// PyOutput describes the result from the downsub client (title and token for downloading subtitles)
 type PyOutput struct {
 	Title string `json:"title"`
 	Token string `json:"token"`

@@ -164,14 +164,6 @@ func (h *SubtitleHandler) DeleteSubtitle(w http.ResponseWriter, r *http.Request)
 	w.WriteHeader(http.StatusNoContent)
 }
 
-type SubtitleContent struct {
-	Content string `json:"content"`
-}
-
-type ErrorResponse struct {
-	Error string `json:"error"`
-}
-
 // FetchHandler handles GET /api/v1/fetch/{url}
 func (h *SubtitleHandler) FetchHandler(w http.ResponseWriter, r *http.Request) {
 	encodedURL := chi.URLParam(r, "url")
