@@ -9,7 +9,7 @@ import {
   X,
 } from "lucide-react";
 import { ExternalLink } from "lucide-react";
-import { useEffect, useRef, useState, useTransition, useCallback } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
 import { Button } from "./components/ui/button";
 import { Input } from "./components/ui/input";
 import { LoadingPlaceholder } from "@/components/ui/loading";
@@ -22,11 +22,17 @@ import {
   DropdownMenuTrigger,
 } from "./components/ui/dropdown";
 import { DropdownMenuSeparator } from "@radix-ui/react-dropdown-menu";
-import { API_HOST, PRODUCTION_URL, LOCAL_URL, INITIAL_DATE } from "@/constants";
-import { cn, extractYouTubeVideoId, fetchWithTimeout, isChromeExtension, isLocalEnv } from "@/lib/utils";
+import { LOCAL_URL, INITIAL_DATE } from "@/constants";
+import { cn, extractYouTubeVideoId, isChromeExtension } from "@/lib/utils";
+import { useApiHost } from "@/hooks/use-api-host";
+import { useSubtitlesList } from "@/hooks/use-subtitles-list";
+import { useSubtitleActions } from "@/hooks/use-subtitle-actions";
+import { useSubtitleStatusPoller } from "@/hooks/use-subtitle-status-poller";
+import { useDebouncedValue } from "@/hooks/use-debounced-value";
+import { useSubtitleModals } from "@/hooks/use-subtitle-modals";
 import { FETCH_TIMEOUT_MS } from "@/constants";
 import { CSSTransition } from "react-transition-group";
-import { SubtitleData, SubtitleStatus, ContentFormat } from "@/types";
+import { SubtitleData, SubtitleStatus } from "@/types";
 import {
   Tooltip,
   TooltipTrigger,
@@ -36,27 +42,8 @@ import { SubtitleWindow } from "./components/SubtitleWindow";
 import clsx from "clsx";
 
 
-const MAX_RETRIES = 1;
-const RETRY_DELAY_MS = 2000;
-const PAGE_SIZE = 20;
-
-let retryTimeout: NodeJS.Timeout;
-
-// Debounce hook
-function useDebouncedValue(value: string, delay: number) {
-  const [debounced, setDebounced] = useState(value);
-  useEffect(() => {
-    const handler = setTimeout(() => setDebounced(value), delay);
-    return () => clearTimeout(handler);
-  }, [value, delay]);
-  return debounced;
-}
-
 export const Popup = () => {
   const [errorMessage, setErrorMessage] = useState("");
-  const RETRY_INTERVAL = 30;
-  const [retryCountdown, setRetryCountdown] = useState(RETRY_INTERVAL);
-  const [isRetrying, setIsRetrying] = useState(false);
   useEffect(() => {
     if (errorMessage) {
       const timer = setTimeout(() => setErrorMessage(""), 3000);
@@ -65,31 +52,52 @@ export const Popup = () => {
   }, [errorMessage]);
 
   const [search, setSearch] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
-  const [subtitles, setSubtitles] = useState<SubtitleData[]>([]);
-  const [modalSubContent, setModalSubContent] = useState<string | null>(null);
-  const [modalSumContent, setModalSumContent] = useState<string | null>(null);
-  const [modalFormat, setModalFormat] = useState<ContentFormat | null>(null);
-  const [currentVideo, setCurrentVideo] = useState<SubtitleData | null>(null);
-  // Track if the first subtitle fetch has completed
-  const [subtitlesLoaded, setSubtitlesLoaded] = useState(false);
+  const [isActionLoading, setIsActionLoading] = useState(false);
   const [sortMode, setSortMode] = useState<"date" | "alpha">("date");
   const [sortDirection, setSortDirection] = useState<"asc" | "desc">("desc");
   const inputRef = useRef<HTMLInputElement>(null);
-  const [isPending, startTransition] = useTransition();
   const nodeRef = useRef(null);
-  const [error, setError] = useState<string | null>(null);
-  const isFetching = (isRetrying || isLoading) && subtitles.length === 0;
-  const [copied, setCopied] = useState(false);
-  const handleCopy = useCallback(() => {
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1200);
-  }, []);
 
   const [page, setPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
-  const [totalResults, setTotalResults] = useState(0);
   const debouncedSearch = useDebouncedValue(search, 1000);
+  const { apiHost, toggleApiHost } = useApiHost();
+  const {
+    subtitles,
+    setSubtitles,
+    isListLoading,
+    isRetrying,
+    retryCountdown,
+    subtitlesLoaded,
+    totalPages,
+    totalResults,
+  } = useSubtitlesList({
+    apiHost,
+    page,
+    searchQuery: debouncedSearch,
+  });
+  const {
+    fetchSubtitle,
+    deleteSubtitle,
+    fetchSubtitleContent,
+    fetchSummaryContent,
+  } = useSubtitleActions(apiHost);
+  const {
+    modalSubContent,
+    modalSumContent,
+    modalFormat,
+    currentVideo,
+    openSubModal,
+    openSumModal,
+    closeModal,
+    handleOpenLocation,
+  } = useSubtitleModals({
+    subtitles,
+    subtitlesLoaded,
+    fetchSubtitleContent,
+    fetchSummaryContent,
+  });
+  const isLoading = isListLoading || isActionLoading;
+  const isFetching = (isRetrying || isListLoading) && subtitles.length === 0;
 
   // Validate YouTube URL
   const isValidYoutubeURL = (value: string) =>
@@ -97,67 +105,9 @@ export const Popup = () => {
       value
     );
 
-  // Initial fetch with retry
   useEffect(() => {
     inputRef.current?.focus();
-
-    let cancelled = false;
-    let attempts = 0;
-
-    function fetchWithRetry(pageNum = 1, searchQuery = "") {
-      setIsLoading(true);
-      let url;
-      if (searchQuery.trim().length > 0) {
-        url = `${API_HOST}/api/v1/search?query=${encodeURIComponent(searchQuery)}&page=${pageNum}&limit=${PAGE_SIZE}`;
-      } else {
-        url = `${API_HOST}/api/v1/list?page=${pageNum}&limit=${PAGE_SIZE}`;
-      }
-      console.log("Fetching:", url);
-      fetch(url)
-        .then((res) => {
-          if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
-          return res.json();
-        })
-        .then((data) => {
-          // data: { results, page, limit, total, ... }
-          const { results, total, limit } = data;
-          if (!cancelled) setSubtitles(Array.isArray(results) ? results : []);
-          if (!cancelled) setIsLoading(false);
-          if (!cancelled) setSubtitlesLoaded(true);
-          if (!cancelled && total && limit) {
-            setTotalResults(total);
-            setTotalPages(Math.ceil(total / limit));
-          }
-        })
-        .catch(() => {
-          console.log("Fetch failed, retrying...");
-          if (!cancelled) setIsLoading(false);
-          attempts++;
-          if (attempts < MAX_RETRIES && !cancelled) {
-            setTimeout(() => fetchWithRetry(pageNum, searchQuery), RETRY_DELAY_MS);
-          } else if (!cancelled) {
-            if (!cancelled) setIsLoading(false);
-            setRetryCountdown(RETRY_INTERVAL);
-            setIsRetrying(true);
-            retryTimeout = setInterval(() => {
-              setRetryCountdown((prev) => {
-                if (prev <= 1) {
-                  clearInterval(retryTimeout);
-                  setIsRetrying(false);
-                  fetchWithRetry(pageNum, searchQuery);
-                  return RETRY_INTERVAL;
-                }
-                return prev - 1;
-              });
-            }, 1000);
-          }
-        });
-    }
-    fetchWithRetry(page, debouncedSearch);
-    return () => {
-      cancelled = true;
-    };
-  }, [page, API_HOST, debouncedSearch]);
+  }, [page, debouncedSearch, apiHost]);
 
   // Сброс page на 1 при изменении search
   useEffect(() => {
@@ -192,21 +142,21 @@ export const Popup = () => {
     []
   );
 
+  useSubtitleStatusPoller({
+    apiHost,
+    subtitles,
+    onStatusUpdate: handleStatusUpdate,
+  });
+
   const handleSubmit = async () => {
     if (!isValidYoutubeURL(search)) return;
     const videoId = extractYouTubeVideoId(search);
     if (!videoId || subtitles.find((s) => s.videoId === videoId)) return;
 
-    setIsLoading(true);
+    setIsActionLoading(true);
     setErrorMessage("");
     try {
-      const res = await fetchWithTimeout(
-        `${API_HOST}/api/v1/fetch/${encodeURIComponent(search)}`,
-        {},
-        FETCH_TIMEOUT_MS
-      );
-      if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
-      const data = await res.json();
+      const data = await fetchSubtitle(search, FETCH_TIMEOUT_MS);
       setSubtitles((prev) => [data, ...prev]);
       setSearch("");
     } catch (error) {
@@ -216,104 +166,16 @@ export const Popup = () => {
         setErrorMessage("❌ Failed to download subtitle");
       }
     } finally {
-      setIsLoading(false);
+      setIsActionLoading(false);
     }
   };
 
   const handleDelete = (id: string) => {
-    fetch(`${API_HOST}/api/v1/delete/${id}`, { method: "DELETE" }).then(() =>
+    deleteSubtitle(id).then(() =>
       setSubtitles((prev) => prev.filter((v) => v.videoId !== id))
     );
   };
 
-  // Update hash for subtitle modals
-  const handleOpenLocation = (type: "txt" | "srt" | "sum", videoId: string | undefined) => {
-    if (!videoId) return;
-    window.location.hash = `#sub-${videoId}-${type}`;
-  };
-
-  // Helper: close all modals and reset modal state
-  const closeModal = useCallback(() => {
-    setModalSumContent(null);
-    setModalSubContent(null);
-    setModalFormat(null);
-    setCurrentVideo(null);
-    // Always reset hash when closing modal
-    window.location.hash = "";
-  }, []);
-
-  // Helper to open subtitle modal, closing any currently open modal first
-  const openSubModal = useCallback(
-    (video: SubtitleData, format: ContentFormat) => {
-      // Перед открытием нового окна всегда сначала сбрасываем hash, затем выставляем нужный
-      window.location.hash = "";
-      // If another modal is open, close it first, then open the new one after state reset
-      if (modalSumContent || modalSubContent) {
-        closeModal();
-        setTimeout(() => {
-          window.location.hash = `#sub-${video.videoId}-${format}`;
-          if (!subtitlesLoaded) return;
-          fetch(`${API_HOST}/api/v1/view/${video.videoId}/${format}`)
-            .then((res) => res.text())
-            .then((text) => {
-              setModalSubContent(text);
-              setModalFormat(format);
-              setCurrentVideo(video);
-              // handleOpenLocation(format, video.videoId); // hash уже установлен выше
-            });
-        }, 0);
-      } else {
-        window.location.hash = `#sub-${video.videoId}-${format}`;
-        if (!subtitlesLoaded) return;
-        fetch(`${API_HOST}/api/v1/view/${video.videoId}/${format}`)
-          .then((res) => res.text())
-          .then((text) => {
-            setModalSubContent(text);
-            setModalFormat(format);
-            setCurrentVideo(video);
-            // handleOpenLocation(format, video.videoId); // hash уже установлен выше
-          });
-      }
-    },
-    [modalSumContent, modalSubContent, closeModal, subtitlesLoaded]
-  );
-
-  // Helper to open summary modal, closing any currently open modal first
-  const openSumModal = useCallback(
-    (video: SubtitleData) => {
-      // Перед открытием нового окна всегда сначала сбрасываем hash, затем выставляем нужный
-      window.location.hash = "";
-      if (modalSumContent || modalSubContent) {
-        closeModal();
-        setTimeout(() => {
-          window.location.hash = `#sub-${video.videoId}-sum`;
-          if (!subtitlesLoaded) return;
-          fetch(`${API_HOST}/api/v1/view/${video.videoId}/summary`)
-            .then((res) => res.text())
-            .then((text) => {
-              setModalSumContent(text);
-              setModalFormat("sum");
-              setCurrentVideo(video);
-              // handleOpenLocation("sum", video.videoId); // hash уже установлен выше
-            });
-        }, 0);
-      } else {
-        window.location.hash = `#sub-${video.videoId}-sum`;
-        if (!subtitlesLoaded) return;
-        fetch(`${API_HOST}/api/v1/view/${video.videoId}/summary`)
-          .then((res) => res.text())
-          .then((text) => {
-            setModalSumContent(text);
-            setModalFormat("sum");
-            setCurrentVideo(video);
-            // handleOpenLocation("sum", video.videoId); // hash уже установлен выше
-          });
-      }
-    },
-    [modalSumContent, modalSubContent, closeModal, subtitlesLoaded]
-  );
-
-  // closeModal is now defined above as useCallback
 
   const filtered = subtitles.filter((s) => {
     const videoIdMatch = s.videoId?.includes(search);
@@ -334,55 +196,6 @@ export const Popup = () => {
       return factor * (aTime - bTime);
     }
   });
-
-  const [apiHost, setApiHost] = useState<string>(() => {
-    const stored = localStorage.getItem("apiHost");
-    if (stored) return stored;
-    return isLocalEnv ? LOCAL_URL : PRODUCTION_URL;
-  });
-
-  useEffect(() => {
-    localStorage.setItem("apiHost", apiHost);
-  }, [apiHost]);
-
-  const toggleHost = () => {
-    setApiHost((prev) => {
-      const next = prev === LOCAL_URL ? PRODUCTION_URL : LOCAL_URL;
-      localStorage.setItem("apiHost", next);
-      return next;
-    });
-    window.location.reload();
-  };
-
-  // Handle location.hash after subtitles are loaded
-  useEffect(() => {
-    if (!subtitlesLoaded) return;
-    // Only process hash if not loading and subtitles exist
-    const hash = window.location.hash;
-    // Example hash: #sub-VIDEOID-txt, #sub-VIDEOID-srt, #sub-VIDEOID-sum
-    const match = hash.match(/^#sub-([a-zA-Z0-9_-]{11,})-(txt|srt|sum)$/);
-    if (match) {
-      const videoId = match[1];
-      const type = match[2] as ContentFormat | "sum";
-      const video = subtitles.find((s) => s.videoId === videoId);
-      if (!video) return;
-      if (type === "sum") {
-        // Only open if not already open or for different video
-        if (!(modalSumContent && currentVideo?.videoId === videoId)) {
-          openSumModal(video);
-        }
-      } else if (type === "txt" || type === "srt") {
-        if (!(modalSubContent && currentVideo?.videoId === videoId && modalFormat === type)) {
-          openSubModal(video, type);
-        }
-      }
-    }
-    // If hash doesn't match, close modal
-    else if ((modalSumContent || modalSubContent) && !hash) {
-      closeModal();
-    }
-    // eslint-disable-next-line
-  }, [subtitlesLoaded, subtitles, openSubModal, openSumModal]);
 
   // Пагинация UI
   const renderPagination = () => {
@@ -448,10 +261,9 @@ export const Popup = () => {
             </div>
             <button
               className={popupUi.apiButton}
-              onClick={toggleHost}
+              onClick={toggleApiHost}
             >
               API: {apiHost === LOCAL_URL ? "Local" : "Production"}
-              {error && <div style={{ color: "red" }}>{error}</div>}
             </button>
           </div>
 
@@ -633,7 +445,6 @@ export const Popup = () => {
                     onSumOpen={openSumModal}
                     onSubOpen={openSubModal}
                     onDelete={handleDelete}
-                    onStatusUpdate={handleStatusUpdate}
                   />
                 ))}
                 {/* Пагинация только если нет поиска и есть что пагинировать */}
