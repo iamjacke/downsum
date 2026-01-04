@@ -24,6 +24,12 @@ func New(db DBTX) *Queries {
 func Prepare(ctx context.Context, db DBTX) (*Queries, error) {
 	q := Queries{db: db}
 	var err error
+	if q.countAPIUsageLogsStmt, err = db.PrepareContext(ctx, countAPIUsageLogs); err != nil {
+		return nil, fmt.Errorf("error preparing query CountAPIUsageLogs: %w", err)
+	}
+	if q.createAPIUsageLogStmt, err = db.PrepareContext(ctx, createAPIUsageLog); err != nil {
+		return nil, fmt.Errorf("error preparing query CreateAPIUsageLog: %w", err)
+	}
 	if q.createPromptTemplateStmt, err = db.PrepareContext(ctx, createPromptTemplate); err != nil {
 		return nil, fmt.Errorf("error preparing query CreatePromptTemplate: %w", err)
 	}
@@ -36,6 +42,9 @@ func Prepare(ctx context.Context, db DBTX) (*Queries, error) {
 	if q.createUserSettingsStmt, err = db.PrepareContext(ctx, createUserSettings); err != nil {
 		return nil, fmt.Errorf("error preparing query CreateUserSettings: %w", err)
 	}
+	if q.deleteOldAPIUsageLogsStmt, err = db.PrepareContext(ctx, deleteOldAPIUsageLogs); err != nil {
+		return nil, fmt.Errorf("error preparing query DeleteOldAPIUsageLogs: %w", err)
+	}
 	if q.deletePromptTemplateStmt, err = db.PrepareContext(ctx, deletePromptTemplate); err != nil {
 		return nil, fmt.Errorf("error preparing query DeletePromptTemplate: %w", err)
 	}
@@ -44,6 +53,36 @@ func Prepare(ctx context.Context, db DBTX) (*Queries, error) {
 	}
 	if q.deleteUserStmt, err = db.PrepareContext(ctx, deleteUser); err != nil {
 		return nil, fmt.Errorf("error preparing query DeleteUser: %w", err)
+	}
+	if q.getAPIUsageLogStmt, err = db.PrepareContext(ctx, getAPIUsageLog); err != nil {
+		return nil, fmt.Errorf("error preparing query GetAPIUsageLog: %w", err)
+	}
+	if q.getAPIUsageLogsByModelStmt, err = db.PrepareContext(ctx, getAPIUsageLogsByModel); err != nil {
+		return nil, fmt.Errorf("error preparing query GetAPIUsageLogsByModel: %w", err)
+	}
+	if q.getAPIUsageLogsByProviderStmt, err = db.PrepareContext(ctx, getAPIUsageLogsByProvider); err != nil {
+		return nil, fmt.Errorf("error preparing query GetAPIUsageLogsByProvider: %w", err)
+	}
+	if q.getAPIUsageLogsByStatusStmt, err = db.PrepareContext(ctx, getAPIUsageLogsByStatus); err != nil {
+		return nil, fmt.Errorf("error preparing query GetAPIUsageLogsByStatus: %w", err)
+	}
+	if q.getAPIUsageLogsBySummaryStmt, err = db.PrepareContext(ctx, getAPIUsageLogsBySummary); err != nil {
+		return nil, fmt.Errorf("error preparing query GetAPIUsageLogsBySummary: %w", err)
+	}
+	if q.getAPIUsageLogsByUserStmt, err = db.PrepareContext(ctx, getAPIUsageLogsByUser); err != nil {
+		return nil, fmt.Errorf("error preparing query GetAPIUsageLogsByUser: %w", err)
+	}
+	if q.getAggregatedStatsByModelStmt, err = db.PrepareContext(ctx, getAggregatedStatsByModel); err != nil {
+		return nil, fmt.Errorf("error preparing query GetAggregatedStatsByModel: %w", err)
+	}
+	if q.getAggregatedStatsByOperationStmt, err = db.PrepareContext(ctx, getAggregatedStatsByOperation); err != nil {
+		return nil, fmt.Errorf("error preparing query GetAggregatedStatsByOperation: %w", err)
+	}
+	if q.getAggregatedStatsByProviderStmt, err = db.PrepareContext(ctx, getAggregatedStatsByProvider); err != nil {
+		return nil, fmt.Errorf("error preparing query GetAggregatedStatsByProvider: %w", err)
+	}
+	if q.getAllAPIUsageLogsStmt, err = db.PrepareContext(ctx, getAllAPIUsageLogs); err != nil {
+		return nil, fmt.Errorf("error preparing query GetAllAPIUsageLogs: %w", err)
 	}
 	if q.getLatestRevisionStmt, err = db.PrepareContext(ctx, getLatestRevision); err != nil {
 		return nil, fmt.Errorf("error preparing query GetLatestRevision: %w", err)
@@ -60,6 +99,9 @@ func Prepare(ctx context.Context, db DBTX) (*Queries, error) {
 	if q.getSummaryBySubtitleAndTemplateStmt, err = db.PrepareContext(ctx, getSummaryBySubtitleAndTemplate); err != nil {
 		return nil, fmt.Errorf("error preparing query GetSummaryBySubtitleAndTemplate: %w", err)
 	}
+	if q.getSummaryTotalCostStmt, err = db.PrepareContext(ctx, getSummaryTotalCost); err != nil {
+		return nil, fmt.Errorf("error preparing query GetSummaryTotalCost: %w", err)
+	}
 	if q.getUserByEmailStmt, err = db.PrepareContext(ctx, getUserByEmail); err != nil {
 		return nil, fmt.Errorf("error preparing query GetUserByEmail: %w", err)
 	}
@@ -71,6 +113,9 @@ func Prepare(ctx context.Context, db DBTX) (*Queries, error) {
 	}
 	if q.getUserSettingsStmt, err = db.PrepareContext(ctx, getUserSettings); err != nil {
 		return nil, fmt.Errorf("error preparing query GetUserSettings: %w", err)
+	}
+	if q.getUserTotalCostStmt, err = db.PrepareContext(ctx, getUserTotalCost); err != nil {
+		return nil, fmt.Errorf("error preparing query GetUserTotalCost: %w", err)
 	}
 	if q.insertSubtitleStmt, err = db.PrepareContext(ctx, insertSubtitle); err != nil {
 		return nil, fmt.Errorf("error preparing query InsertSubtitle: %w", err)
@@ -101,6 +146,16 @@ func Prepare(ctx context.Context, db DBTX) (*Queries, error) {
 
 func (q *Queries) Close() error {
 	var err error
+	if q.countAPIUsageLogsStmt != nil {
+		if cerr := q.countAPIUsageLogsStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing countAPIUsageLogsStmt: %w", cerr)
+		}
+	}
+	if q.createAPIUsageLogStmt != nil {
+		if cerr := q.createAPIUsageLogStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing createAPIUsageLogStmt: %w", cerr)
+		}
+	}
 	if q.createPromptTemplateStmt != nil {
 		if cerr := q.createPromptTemplateStmt.Close(); cerr != nil {
 			err = fmt.Errorf("error closing createPromptTemplateStmt: %w", cerr)
@@ -121,6 +176,11 @@ func (q *Queries) Close() error {
 			err = fmt.Errorf("error closing createUserSettingsStmt: %w", cerr)
 		}
 	}
+	if q.deleteOldAPIUsageLogsStmt != nil {
+		if cerr := q.deleteOldAPIUsageLogsStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing deleteOldAPIUsageLogsStmt: %w", cerr)
+		}
+	}
 	if q.deletePromptTemplateStmt != nil {
 		if cerr := q.deletePromptTemplateStmt.Close(); cerr != nil {
 			err = fmt.Errorf("error closing deletePromptTemplateStmt: %w", cerr)
@@ -134,6 +194,56 @@ func (q *Queries) Close() error {
 	if q.deleteUserStmt != nil {
 		if cerr := q.deleteUserStmt.Close(); cerr != nil {
 			err = fmt.Errorf("error closing deleteUserStmt: %w", cerr)
+		}
+	}
+	if q.getAPIUsageLogStmt != nil {
+		if cerr := q.getAPIUsageLogStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing getAPIUsageLogStmt: %w", cerr)
+		}
+	}
+	if q.getAPIUsageLogsByModelStmt != nil {
+		if cerr := q.getAPIUsageLogsByModelStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing getAPIUsageLogsByModelStmt: %w", cerr)
+		}
+	}
+	if q.getAPIUsageLogsByProviderStmt != nil {
+		if cerr := q.getAPIUsageLogsByProviderStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing getAPIUsageLogsByProviderStmt: %w", cerr)
+		}
+	}
+	if q.getAPIUsageLogsByStatusStmt != nil {
+		if cerr := q.getAPIUsageLogsByStatusStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing getAPIUsageLogsByStatusStmt: %w", cerr)
+		}
+	}
+	if q.getAPIUsageLogsBySummaryStmt != nil {
+		if cerr := q.getAPIUsageLogsBySummaryStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing getAPIUsageLogsBySummaryStmt: %w", cerr)
+		}
+	}
+	if q.getAPIUsageLogsByUserStmt != nil {
+		if cerr := q.getAPIUsageLogsByUserStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing getAPIUsageLogsByUserStmt: %w", cerr)
+		}
+	}
+	if q.getAggregatedStatsByModelStmt != nil {
+		if cerr := q.getAggregatedStatsByModelStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing getAggregatedStatsByModelStmt: %w", cerr)
+		}
+	}
+	if q.getAggregatedStatsByOperationStmt != nil {
+		if cerr := q.getAggregatedStatsByOperationStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing getAggregatedStatsByOperationStmt: %w", cerr)
+		}
+	}
+	if q.getAggregatedStatsByProviderStmt != nil {
+		if cerr := q.getAggregatedStatsByProviderStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing getAggregatedStatsByProviderStmt: %w", cerr)
+		}
+	}
+	if q.getAllAPIUsageLogsStmt != nil {
+		if cerr := q.getAllAPIUsageLogsStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing getAllAPIUsageLogsStmt: %w", cerr)
 		}
 	}
 	if q.getLatestRevisionStmt != nil {
@@ -161,6 +271,11 @@ func (q *Queries) Close() error {
 			err = fmt.Errorf("error closing getSummaryBySubtitleAndTemplateStmt: %w", cerr)
 		}
 	}
+	if q.getSummaryTotalCostStmt != nil {
+		if cerr := q.getSummaryTotalCostStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing getSummaryTotalCostStmt: %w", cerr)
+		}
+	}
 	if q.getUserByEmailStmt != nil {
 		if cerr := q.getUserByEmailStmt.Close(); cerr != nil {
 			err = fmt.Errorf("error closing getUserByEmailStmt: %w", cerr)
@@ -179,6 +294,11 @@ func (q *Queries) Close() error {
 	if q.getUserSettingsStmt != nil {
 		if cerr := q.getUserSettingsStmt.Close(); cerr != nil {
 			err = fmt.Errorf("error closing getUserSettingsStmt: %w", cerr)
+		}
+	}
+	if q.getUserTotalCostStmt != nil {
+		if cerr := q.getUserTotalCostStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing getUserTotalCostStmt: %w", cerr)
 		}
 	}
 	if q.insertSubtitleStmt != nil {
@@ -260,22 +380,37 @@ func (q *Queries) queryRow(ctx context.Context, stmt *sql.Stmt, query string, ar
 type Queries struct {
 	db                                  DBTX
 	tx                                  *sql.Tx
+	countAPIUsageLogsStmt               *sql.Stmt
+	createAPIUsageLogStmt               *sql.Stmt
 	createPromptTemplateStmt            *sql.Stmt
 	createSummaryStmt                   *sql.Stmt
 	createUserStmt                      *sql.Stmt
 	createUserSettingsStmt              *sql.Stmt
+	deleteOldAPIUsageLogsStmt           *sql.Stmt
 	deletePromptTemplateStmt            *sql.Stmt
 	deleteSummaryStmt                   *sql.Stmt
 	deleteUserStmt                      *sql.Stmt
+	getAPIUsageLogStmt                  *sql.Stmt
+	getAPIUsageLogsByModelStmt          *sql.Stmt
+	getAPIUsageLogsByProviderStmt       *sql.Stmt
+	getAPIUsageLogsByStatusStmt         *sql.Stmt
+	getAPIUsageLogsBySummaryStmt        *sql.Stmt
+	getAPIUsageLogsByUserStmt           *sql.Stmt
+	getAggregatedStatsByModelStmt       *sql.Stmt
+	getAggregatedStatsByOperationStmt   *sql.Stmt
+	getAggregatedStatsByProviderStmt    *sql.Stmt
+	getAllAPIUsageLogsStmt              *sql.Stmt
 	getLatestRevisionStmt               *sql.Stmt
 	getPromptTemplateStmt               *sql.Stmt
 	getSubtitleStmt                     *sql.Stmt
 	getSummaryStmt                      *sql.Stmt
 	getSummaryBySubtitleAndTemplateStmt *sql.Stmt
+	getSummaryTotalCostStmt             *sql.Stmt
 	getUserByEmailStmt                  *sql.Stmt
 	getUserByGoogleIDStmt               *sql.Stmt
 	getUserByIDStmt                     *sql.Stmt
 	getUserSettingsStmt                 *sql.Stmt
+	getUserTotalCostStmt                *sql.Stmt
 	insertSubtitleStmt                  *sql.Stmt
 	listPromptTemplatesStmt             *sql.Stmt
 	listSubtitlesStmt                   *sql.Stmt
@@ -290,22 +425,37 @@ func (q *Queries) WithTx(tx *sql.Tx) *Queries {
 	return &Queries{
 		db:                                  tx,
 		tx:                                  tx,
+		countAPIUsageLogsStmt:               q.countAPIUsageLogsStmt,
+		createAPIUsageLogStmt:               q.createAPIUsageLogStmt,
 		createPromptTemplateStmt:            q.createPromptTemplateStmt,
 		createSummaryStmt:                   q.createSummaryStmt,
 		createUserStmt:                      q.createUserStmt,
 		createUserSettingsStmt:              q.createUserSettingsStmt,
+		deleteOldAPIUsageLogsStmt:           q.deleteOldAPIUsageLogsStmt,
 		deletePromptTemplateStmt:            q.deletePromptTemplateStmt,
 		deleteSummaryStmt:                   q.deleteSummaryStmt,
 		deleteUserStmt:                      q.deleteUserStmt,
+		getAPIUsageLogStmt:                  q.getAPIUsageLogStmt,
+		getAPIUsageLogsByModelStmt:          q.getAPIUsageLogsByModelStmt,
+		getAPIUsageLogsByProviderStmt:       q.getAPIUsageLogsByProviderStmt,
+		getAPIUsageLogsByStatusStmt:         q.getAPIUsageLogsByStatusStmt,
+		getAPIUsageLogsBySummaryStmt:        q.getAPIUsageLogsBySummaryStmt,
+		getAPIUsageLogsByUserStmt:           q.getAPIUsageLogsByUserStmt,
+		getAggregatedStatsByModelStmt:       q.getAggregatedStatsByModelStmt,
+		getAggregatedStatsByOperationStmt:   q.getAggregatedStatsByOperationStmt,
+		getAggregatedStatsByProviderStmt:    q.getAggregatedStatsByProviderStmt,
+		getAllAPIUsageLogsStmt:              q.getAllAPIUsageLogsStmt,
 		getLatestRevisionStmt:               q.getLatestRevisionStmt,
 		getPromptTemplateStmt:               q.getPromptTemplateStmt,
 		getSubtitleStmt:                     q.getSubtitleStmt,
 		getSummaryStmt:                      q.getSummaryStmt,
 		getSummaryBySubtitleAndTemplateStmt: q.getSummaryBySubtitleAndTemplateStmt,
+		getSummaryTotalCostStmt:             q.getSummaryTotalCostStmt,
 		getUserByEmailStmt:                  q.getUserByEmailStmt,
 		getUserByGoogleIDStmt:               q.getUserByGoogleIDStmt,
 		getUserByIDStmt:                     q.getUserByIDStmt,
 		getUserSettingsStmt:                 q.getUserSettingsStmt,
+		getUserTotalCostStmt:                q.getUserTotalCostStmt,
 		insertSubtitleStmt:                  q.insertSubtitleStmt,
 		listPromptTemplatesStmt:             q.listPromptTemplatesStmt,
 		listSubtitlesStmt:                   q.listSubtitlesStmt,

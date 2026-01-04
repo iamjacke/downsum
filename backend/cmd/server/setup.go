@@ -115,7 +115,7 @@ func Setup(s3Client *s3.Client, forceUpdate bool, openaiClient *openai.Client, c
 		summaryRepo := repository.NewSummaryRepository(sqlxDB)
 		promptTemplateRepo := repository.NewPromptTemplateRepository(sqlxDB)
 
-		var summarySvc service.SummaryServiceInterface = service.NewSummaryService(
+		var summarySvc service.SummaryServiceInterface = service.NewSummaryServiceLegacy(
 			summaryRepo,
 			subtitleRepo,
 			promptTemplateRepo,

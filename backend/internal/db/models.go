@@ -9,6 +9,25 @@ import (
 	"time"
 )
 
+type ApiUsageLog struct {
+	ID              int64          `json:"id"`
+	UserID          sql.NullInt64  `json:"user_id"`
+	SummaryID       sql.NullInt64  `json:"summary_id"`
+	Provider        string         `json:"provider"`
+	Model           string         `json:"model"`
+	Operation       string         `json:"operation"`
+	InputTokens     int64          `json:"input_tokens"`
+	OutputTokens    int64          `json:"output_tokens"`
+	TotalTokens     int64          `json:"total_tokens"`
+	Cost            float64        `json:"cost"`
+	DurationMs      int64          `json:"duration_ms"`
+	RequestPayload  sql.NullString `json:"request_payload"`
+	ResponsePayload sql.NullString `json:"response_payload"`
+	Status          string         `json:"status"`
+	ErrorMessage    sql.NullString `json:"error_message"`
+	CreatedAt       sql.NullTime   `json:"created_at"`
+}
+
 type PromptTemplate struct {
 	ID        int64        `json:"id"`
 	Name      string       `json:"name"`
@@ -50,18 +69,21 @@ type SubtitleProgress struct {
 }
 
 type Summary struct {
-	ID               int64          `json:"id"`
-	SubtitleID       int64          `json:"subtitle_id"`
-	Language         string         `json:"language"`
-	PromptTemplateID int64          `json:"prompt_template_id"`
-	RevisionNumber   int64          `json:"revision_number"`
-	StoragePath      string         `json:"storage_path"`
-	TokenCount       int64          `json:"token_count"`
-	ProcessingTime   int64          `json:"processing_time"`
-	Status           string         `json:"status"`
-	Error            sql.NullString `json:"error"`
-	CreatedAt        sql.NullTime   `json:"created_at"`
-	UpdatedAt        sql.NullTime   `json:"updated_at"`
+	ID               int64           `json:"id"`
+	SubtitleID       int64           `json:"subtitle_id"`
+	Language         string          `json:"language"`
+	PromptTemplateID int64           `json:"prompt_template_id"`
+	RevisionNumber   int64           `json:"revision_number"`
+	StoragePath      string          `json:"storage_path"`
+	TokenCount       int64           `json:"token_count"`
+	ProcessingTime   int64           `json:"processing_time"`
+	Status           string          `json:"status"`
+	Error            sql.NullString  `json:"error"`
+	CreatedAt        sql.NullTime    `json:"created_at"`
+	UpdatedAt        sql.NullTime    `json:"updated_at"`
+	Cost             sql.NullFloat64 `json:"cost"`
+	Model            sql.NullString  `json:"model"`
+	Provider         sql.NullString  `json:"provider"`
 }
 
 type User struct {
@@ -77,9 +99,11 @@ type User struct {
 }
 
 type UserSetting struct {
-	ID        int64        `json:"id"`
-	UserID    int64        `json:"user_id"`
-	Language  string       `json:"language"`
-	CreatedAt sql.NullTime `json:"created_at"`
-	UpdatedAt sql.NullTime `json:"updated_at"`
+	ID                         int64         `json:"id"`
+	UserID                     int64         `json:"user_id"`
+	Language                   string        `json:"language"`
+	CreatedAt                  sql.NullTime  `json:"created_at"`
+	UpdatedAt                  sql.NullTime  `json:"updated_at"`
+	AutoGenerateSummary        sql.NullBool  `json:"auto_generate_summary"`
+	PreferredSummaryTemplateID sql.NullInt64 `json:"preferred_summary_template_id"`
 }

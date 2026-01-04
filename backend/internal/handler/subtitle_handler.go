@@ -165,6 +165,19 @@ func (h *SubtitleHandler) DeleteSubtitle(w http.ResponseWriter, r *http.Request)
 }
 
 // FetchHandler handles GET /api/v1/fetch/{url}
+// @Summary Fetch subtitle from YouTube URL with optional auto-summary control
+// @Description Downloads subtitles from YouTube and optionally generates AI summary based on user settings or request parameters
+// @Tags subtitles
+// @Accept json
+// @Produce json
+// @Param url path string true "YouTube video URL (URL-encoded)"
+// @Param template_id query int false "Template ID for auto-generated summary (overrides user preference)"
+// @Param language query string false "Language for summary (e.g., 'en', 'ru') (overrides user preference)"
+// @Param skip_summary query boolean false "Skip automatic summary generation (true/false)"
+// @Success 200 {object} model.SubtitleMetadata "Subtitle metadata with download status"
+// @Failure 400 {object} model.ErrorResponse "Invalid URL or parameters"
+// @Failure 500 {object} model.ErrorResponse "Internal server error"
+// @Router /fetch/{url} [get]
 func (h *SubtitleHandler) FetchHandler(w http.ResponseWriter, r *http.Request) {
 	encodedURL := chi.URLParam(r, "url")
 	if encodedURL == "" {
@@ -201,9 +214,29 @@ func (h *SubtitleHandler) FetchHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	// Parse optional query parameters for auto-summary control
+	var templateID *int64
+	var language *string
+	skipSummary := false
+
+	if templateIDStr := r.URL.Query().Get("template_id"); templateIDStr != "" {
+		var tid int64
+		if _, err := fmt.Sscanf(templateIDStr, "%d", &tid); err == nil && tid > 0 {
+			templateID = &tid
+		}
+	}
+
+	if lang := r.URL.Query().Get("language"); lang != "" {
+		language = &lang
+	}
+
+	if skipSummaryStr := r.URL.Query().Get("skip_summary"); skipSummaryStr == "true" || skipSummaryStr == "1" {
+		skipSummary = true
+	}
+
 	// Submit task to worker pool in parallel
 	go func() {
-		task := worker.NewFetchTask(videoID)
+		task := worker.NewFetchTaskWithOptions(videoID, templateID, language, skipSummary)
 		if err := h.pool.SubmitTask(task); err != nil {
 			h.logger.Error("Failed to submit task",
 				zap.String("videoID", videoID),

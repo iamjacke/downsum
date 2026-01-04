@@ -15,7 +15,8 @@ type Config struct {
 	Database   DatabaseConfig   `yaml:"database"`
 	Storage    StorageConfig    `yaml:"storage"`
 	Auth       AuthConfig       `yaml:"auth"`
-	OpenAI     OpenAIConfig     `yaml:"openai"`
+	AI         AIConfig         `yaml:"ai"`          // NEW: Unified AI provider config
+	OpenAI     OpenAIConfig     `yaml:"openai"`     // DEPRECATED: kept for backward compatibility
 	Worker     WorkerConfig     `yaml:"worker"`
 	Prompt     PromptConfig     `yaml:"prompt"`
 	YouTube    YouTubeConfig    `yaml:"youtube"`
@@ -70,7 +71,46 @@ type AuthConfig struct {
 	RedirectURL        string `yaml:"redirect_url"`
 }
 
-// OpenAIConfig represents OpenAI configuration
+// AIConfig represents unified AI provider configuration
+type AIConfig struct {
+	DefaultProvider string                `yaml:"default_provider"`
+	OpenAI          ProviderConfig        `yaml:"openai"`
+	OpenRouter      ProviderConfig        `yaml:"openrouter"`
+	Summarization   SummarizationConfig   `yaml:"summarization"`
+}
+
+// ProviderConfig represents configuration for a specific AI provider
+type ProviderConfig struct {
+	APIKey  string        `yaml:"api_key"`
+	BaseURL string        `yaml:"base_url"`
+	Models  []ModelConfig `yaml:"models"`
+}
+
+// ModelConfig represents configuration for a specific AI model
+type ModelConfig struct {
+	Name          string  `yaml:"name"`
+	InputPrice    float64 `yaml:"input_price"`
+	OutputPrice   float64 `yaml:"output_price"`
+	ContextLength int     `yaml:"context_length"`
+}
+
+// SummarizationConfig represents summarization-specific configuration
+type SummarizationConfig struct {
+	DefaultModel string         `yaml:"default_model"`
+	Temperature  float64        `yaml:"temperature"`
+	MaxTokens    int            `yaml:"max_tokens"`
+	Chunking     ChunkingConfig `yaml:"chunking"`
+}
+
+// ChunkingConfig represents chunking configuration for long content
+type ChunkingConfig struct {
+	Enabled      bool `yaml:"enabled"`
+	ChunkSize    int  `yaml:"chunk_size"`
+	ChunkOverlap int  `yaml:"chunk_overlap"`
+	Threshold    int  `yaml:"threshold"`
+}
+
+// OpenAIConfig represents OpenAI configuration (DEPRECATED: use AIConfig instead)
 type OpenAIConfig struct {
 	APIKey      string  `yaml:"api_key"`
 	Model       string  `yaml:"model"`
@@ -186,7 +226,25 @@ func validateConfig(config *Config) error {
 		return fmt.Errorf("auth secret key is required")
 	}
 
-	if config.OpenAI.APIKey == "" {
+	// Validate AI configuration if present
+	if config.AI.DefaultProvider != "" {
+		if config.AI.DefaultProvider != "openai" && config.AI.DefaultProvider != "openrouter" {
+			return fmt.Errorf("invalid AI provider: %s (must be 'openai' or 'openrouter')", config.AI.DefaultProvider)
+		}
+
+		// Validate that the default provider has an API key
+		switch config.AI.DefaultProvider {
+		case "openai":
+			if config.AI.OpenAI.APIKey == "" {
+				return fmt.Errorf("openai api key is required when using openai provider")
+			}
+		case "openrouter":
+			if config.AI.OpenRouter.APIKey == "" {
+				return fmt.Errorf("openrouter api key is required when using openrouter provider")
+			}
+		}
+	} else if config.OpenAI.APIKey == "" {
+		// Fallback to old OpenAI config for backward compatibility
 		return fmt.Errorf("openai api key is required")
 	}
 

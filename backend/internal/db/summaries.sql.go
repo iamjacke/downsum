@@ -82,7 +82,7 @@ func (q *Queries) GetLatestRevision(ctx context.Context, arg GetLatestRevisionPa
 }
 
 const getSummary = `-- name: GetSummary :one
-SELECT id, subtitle_id, language, prompt_template_id, revision_number, storage_path, token_count, processing_time, status, error, created_at, updated_at FROM summaries WHERE id = ?
+SELECT id, subtitle_id, language, prompt_template_id, revision_number, storage_path, token_count, processing_time, status, error, created_at, updated_at, cost, model, provider FROM summaries WHERE id = ?
 `
 
 func (q *Queries) GetSummary(ctx context.Context, id int64) (Summary, error) {
@@ -101,12 +101,15 @@ func (q *Queries) GetSummary(ctx context.Context, id int64) (Summary, error) {
 		&i.Error,
 		&i.CreatedAt,
 		&i.UpdatedAt,
+		&i.Cost,
+		&i.Model,
+		&i.Provider,
 	)
 	return i, err
 }
 
 const getSummaryBySubtitleAndTemplate = `-- name: GetSummaryBySubtitleAndTemplate :one
-SELECT id, subtitle_id, language, prompt_template_id, revision_number, storage_path, token_count, processing_time, status, error, created_at, updated_at FROM summaries 
+SELECT id, subtitle_id, language, prompt_template_id, revision_number, storage_path, token_count, processing_time, status, error, created_at, updated_at, cost, model, provider FROM summaries 
 WHERE subtitle_id = ? AND prompt_template_id = ?
 ORDER BY revision_number DESC
 LIMIT 1
@@ -133,12 +136,15 @@ func (q *Queries) GetSummaryBySubtitleAndTemplate(ctx context.Context, arg GetSu
 		&i.Error,
 		&i.CreatedAt,
 		&i.UpdatedAt,
+		&i.Cost,
+		&i.Model,
+		&i.Provider,
 	)
 	return i, err
 }
 
 const listSummariesBySubtitle = `-- name: ListSummariesBySubtitle :many
-SELECT id, subtitle_id, language, prompt_template_id, revision_number, storage_path, token_count, processing_time, status, error, created_at, updated_at FROM summaries 
+SELECT id, subtitle_id, language, prompt_template_id, revision_number, storage_path, token_count, processing_time, status, error, created_at, updated_at, cost, model, provider FROM summaries 
 WHERE subtitle_id = ?
 ORDER BY created_at DESC
 `
@@ -165,6 +171,9 @@ func (q *Queries) ListSummariesBySubtitle(ctx context.Context, subtitleID int64)
 			&i.Error,
 			&i.CreatedAt,
 			&i.UpdatedAt,
+			&i.Cost,
+			&i.Model,
+			&i.Provider,
 		); err != nil {
 			return nil, err
 		}

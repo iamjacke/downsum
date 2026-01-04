@@ -187,6 +187,68 @@
                 }
             }
         },
+        "/fetch/{url}": {
+            "get": {
+                "description": "Downloads subtitles from YouTube and optionally generates AI summary based on user settings or request parameters",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "subtitles"
+                ],
+                "summary": "Fetch subtitle from YouTube URL with optional auto-summary control",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "YouTube video URL (URL-encoded)",
+                        "name": "url",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Template ID for auto-generated summary (overrides user preference)",
+                        "name": "template_id",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Language for summary (e.g., 'en', 'ru') (overrides user preference)",
+                        "name": "language",
+                        "in": "query"
+                    },
+                    {
+                        "type": "boolean",
+                        "description": "Skip automatic summary generation (true/false)",
+                        "name": "skip_summary",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Subtitle metadata with download status",
+                        "schema": {
+                            "$ref": "#/definitions/model.SubtitleMetadata"
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid URL or parameters",
+                        "schema": {
+                            "$ref": "#/definitions/model.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "schema": {
+                            "$ref": "#/definitions/model.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
         "/list": {
             "get": {
                 "security": [
@@ -347,6 +409,205 @@
                 }
             }
         },
+        "/summaries/create": {
+            "post": {
+                "description": "Creates a new summary task or returns existing cached summary. Summary is processed asynchronously by worker pool.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "summaries"
+                ],
+                "summary": "Create or retrieve cached summary",
+                "parameters": [
+                    {
+                        "description": "Summary creation request",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/handler.CreateSummaryRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Summary already exists (cached)",
+                        "schema": {
+                            "$ref": "#/definitions/handler.CreateSummaryResponse"
+                        }
+                    },
+                    "202": {
+                        "description": "Summary task queued for processing",
+                        "schema": {
+                            "$ref": "#/definitions/handler.CreateSummaryResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid request",
+                        "schema": {
+                            "$ref": "#/definitions/model.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "schema": {
+                            "$ref": "#/definitions/model.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/summaries/subtitle/{subtitleID}": {
+            "get": {
+                "description": "Returns all summaries (different templates/languages/revisions) for a given subtitle",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "summaries"
+                ],
+                "summary": "List all summaries for a subtitle",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "Subtitle ID",
+                        "name": "subtitleID",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "List of summaries",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/model.Summary"
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid subtitle ID",
+                        "schema": {
+                            "$ref": "#/definitions/model.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Failed to list summaries",
+                        "schema": {
+                            "$ref": "#/definitions/model.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/summaries/{id}/content": {
+            "get": {
+                "description": "Returns the actual summary text content. Only available when status is 'completed'.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "summaries"
+                ],
+                "summary": "Get summary content",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "Summary ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Summary content and metadata",
+                        "schema": {
+                            "$ref": "#/definitions/handler.SummaryContentResponse"
+                        }
+                    },
+                    "202": {
+                        "description": "Summary not ready yet (status: pending/processing)",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid summary ID",
+                        "schema": {
+                            "$ref": "#/definitions/model.ErrorResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Summary not found",
+                        "schema": {
+                            "$ref": "#/definitions/model.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Failed to load content",
+                        "schema": {
+                            "$ref": "#/definitions/model.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/summaries/{id}/status": {
+            "get": {
+                "description": "Returns current processing status of a summary task (pending/processing/completed/failed)",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "summaries"
+                ],
+                "summary": "Get summary processing status",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "Summary ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Summary status with metadata",
+                        "schema": {
+                            "$ref": "#/definitions/handler.SummaryStatusResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid summary ID",
+                        "schema": {
+                            "$ref": "#/definitions/model.ErrorResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Summary not found",
+                        "schema": {
+                            "$ref": "#/definitions/model.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
         "/summary/{id}": {
             "get": {
                 "description": "Get summary for a subtitle",
@@ -390,6 +651,219 @@
                     },
                     "500": {
                         "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/model.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/usage/export": {
+            "get": {
+                "description": "Exports usage logs in CSV format for specified time range",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "text/csv"
+                ],
+                "tags": [
+                    "usage"
+                ],
+                "summary": "Export API usage logs as CSV",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Start date (RFC3339 format, default: 30 days ago)",
+                        "name": "from",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "End date (RFC3339 format, default: now)",
+                        "name": "to",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "CSV file with usage logs",
+                        "schema": {
+                            "type": "file"
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid date format",
+                        "schema": {
+                            "$ref": "#/definitions/model.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "schema": {
+                            "$ref": "#/definitions/model.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/usage/stats": {
+            "get": {
+                "description": "Returns aggregated statistics grouped by provider, model, and operation",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "usage"
+                ],
+                "summary": "Get aggregated API usage statistics",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Start date (RFC3339 format, default: 30 days ago)",
+                        "name": "from",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "End date (RFC3339 format, default: now)",
+                        "name": "to",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Aggregated statistics with provider/model/operation breakdown",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid date format",
+                        "schema": {
+                            "$ref": "#/definitions/model.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "schema": {
+                            "$ref": "#/definitions/model.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/usage/summary/{summaryID}": {
+            "get": {
+                "description": "Returns all API calls made during summary generation (including chunking breakdown)",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "usage"
+                ],
+                "summary": "Get API usage for a specific summary",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "Summary ID",
+                        "name": "summaryID",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Summary usage with breakdown by operation",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid summary ID",
+                        "schema": {
+                            "$ref": "#/definitions/model.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "schema": {
+                            "$ref": "#/definitions/model.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/usage/user/{userID}": {
+            "get": {
+                "description": "Returns detailed API usage logs for a specific user with optional time range filtering",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "usage"
+                ],
+                "summary": "Get API usage logs for a user",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "User ID",
+                        "name": "userID",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Start date (RFC3339 format, default: 30 days ago)",
+                        "name": "from",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "End date (RFC3339 format, default: now)",
+                        "name": "to",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Limit number of results (default: 100)",
+                        "name": "limit",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Offset for pagination (default: 0)",
+                        "name": "offset",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "User usage logs with metadata",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid parameters",
+                        "schema": {
+                            "$ref": "#/definitions/model.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
                         "schema": {
                             "$ref": "#/definitions/model.ErrorResponse"
                         }
@@ -509,6 +983,87 @@
         }
     },
     "definitions": {
+        "handler.CreateSummaryRequest": {
+            "type": "object",
+            "properties": {
+                "language": {
+                    "type": "string"
+                },
+                "model": {
+                    "type": "string"
+                },
+                "provider": {
+                    "type": "string"
+                },
+                "subtitle_id": {
+                    "type": "integer"
+                },
+                "template_id": {
+                    "type": "integer"
+                }
+            }
+        },
+        "handler.CreateSummaryResponse": {
+            "type": "object",
+            "properties": {
+                "cached": {
+                    "type": "boolean"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "string"
+                },
+                "summary_id": {
+                    "type": "integer"
+                }
+            }
+        },
+        "handler.SummaryContentResponse": {
+            "type": "object",
+            "properties": {
+                "content": {
+                    "type": "string"
+                },
+                "metadata": {
+                    "type": "object",
+                    "additionalProperties": true
+                },
+                "summary_id": {
+                    "type": "integer"
+                }
+            }
+        },
+        "handler.SummaryStatusResponse": {
+            "type": "object",
+            "properties": {
+                "cost": {
+                    "type": "number"
+                },
+                "error": {
+                    "type": "string"
+                },
+                "model": {
+                    "type": "string"
+                },
+                "processing_time_ms": {
+                    "type": "integer"
+                },
+                "provider": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "string"
+                },
+                "summary_id": {
+                    "type": "integer"
+                },
+                "token_count": {
+                    "type": "integer"
+                }
+            }
+        },
         "model.ErrorResponse": {
             "description": "Error response",
             "type": "object",
@@ -556,6 +1111,17 @@
                 }
             }
         },
+        "model.SubtitleFile": {
+            "type": "object",
+            "properties": {
+                "format": {
+                    "type": "string"
+                },
+                "url": {
+                    "type": "string"
+                }
+            }
+        },
         "model.SubtitleInfo": {
             "type": "object",
             "properties": {
@@ -594,6 +1160,41 @@
                 }
             }
         },
+        "model.SubtitleMetadata": {
+            "type": "object",
+            "properties": {
+                "author": {
+                    "type": "string"
+                },
+                "authorUrl": {
+                    "type": "string"
+                },
+                "createdAt": {
+                    "type": "string"
+                },
+                "files": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.SubtitleFile"
+                    }
+                },
+                "status": {
+                    "$ref": "#/definitions/model.SubtitleStatus"
+                },
+                "thumbnail": {
+                    "type": "string"
+                },
+                "title": {
+                    "type": "string"
+                },
+                "url": {
+                    "type": "string"
+                },
+                "videoId": {
+                    "type": "string"
+                }
+            }
+        },
         "model.SubtitleStatus": {
             "type": "object",
             "properties": {
@@ -608,6 +1209,9 @@
         "model.Summary": {
             "type": "object",
             "properties": {
+                "cost": {
+                    "type": "number"
+                },
                 "created_at": {
                     "type": "string"
                 },
@@ -620,11 +1224,17 @@
                 "language": {
                     "type": "string"
                 },
+                "model": {
+                    "type": "string"
+                },
                 "processing_time": {
                     "type": "integer"
                 },
                 "prompt_template_id": {
                     "type": "integer"
+                },
+                "provider": {
+                    "type": "string"
                 },
                 "revision_number": {
                     "type": "integer"

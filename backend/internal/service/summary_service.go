@@ -2,6 +2,7 @@
 package service
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"fmt"
@@ -9,8 +10,10 @@ import (
 	"net/http"
 	"path/filepath"
 	"strings"
+	"text/template"
 	"time"
 
+	"github.com/Jacke/downsum/internal/config"
 	"github.com/Jacke/downsum/internal/model"
 	"github.com/Jacke/downsum/internal/repository"
 	"github.com/Jacke/downsum/internal/storage"
@@ -22,14 +25,21 @@ import (
 // It provides functionality to create summaries from text content using AI models,
 // store and retrieve summaries, and manage their lifecycle.
 type SummaryService struct {
-	repo         repository.SummaryRepository
-	subtitleRepo repository.SubtitleRepository
-	promptRepo   repository.PromptTemplateRepository
-	storage      storage.Storage
+	repo             repository.SummaryRepository
+	subtitleRepo     repository.SubtitleRepository
+	promptRepo       repository.PromptTemplateRepository
+	storage          storage.Storage
+	providerFactory  *ProviderFactory
+	tokenCounter     *TokenCounter
+	chunkingStrategy *ChunkingStrategy
+	apiUsageLogger   *APIUsageLogger
+	logger           *zap.Logger
+	aiConfig         config.AIConfig
+	statusSvc        *StatusService
+
+	// Deprecated: Use providerFactory instead
 	openaiClient *openai.Client
-	logger       *zap.Logger
 	apiURL       string
-	statusSvc    *StatusService
 	httpClient   *http.Client
 	apiKey       string
 	model        string
@@ -40,15 +50,51 @@ type SummaryService struct {
 // a status service for tracking progress, and configuration for the AI API.
 //
 // Parameters:
+//   - repo: Summary repository for data persistence
+//   - subtitleRepo: Subtitle repository for accessing subtitle data
+//   - promptRepo: Prompt template repository
+//   - storage: Storage service for file persistence
+//   - providerFactory: Factory for creating AI providers
+//   - tokenCounter: Token counting service
+//   - chunkingStrategy: Chunking strategy for long content
+//   - apiUsageLogger: API usage logging service
 //   - logger: The logger instance for logging operations
-//   - storage: The storage service for persistence
-//   - status: The status service for tracking progress
-//   - apiURL: The URL of the AI API endpoint
-//   - apiKey: The API key for authentication
+//   - aiConfig: AI configuration including provider settings
+//   - statusSvc: Status service for tracking progress
 //
 // Returns:
 //   - *SummaryService: A new SummaryService instance
 func NewSummaryService(
+	repo repository.SummaryRepository,
+	subtitleRepo repository.SubtitleRepository,
+	promptRepo repository.PromptTemplateRepository,
+	storage storage.Storage,
+	providerFactory *ProviderFactory,
+	tokenCounter *TokenCounter,
+	chunkingStrategy *ChunkingStrategy,
+	apiUsageLogger *APIUsageLogger,
+	logger *zap.Logger,
+	aiConfig config.AIConfig,
+	statusSvc *StatusService,
+) *SummaryService {
+	return &SummaryService{
+		repo:             repo,
+		subtitleRepo:     subtitleRepo,
+		promptRepo:       promptRepo,
+		storage:          storage,
+		providerFactory:  providerFactory,
+		tokenCounter:     tokenCounter,
+		chunkingStrategy: chunkingStrategy,
+		apiUsageLogger:   apiUsageLogger,
+		logger:           logger,
+		aiConfig:         aiConfig,
+		statusSvc:        statusSvc,
+	}
+}
+
+// NewSummaryServiceLegacy creates a SummaryService using the old constructor signature.
+// Deprecated: Use NewSummaryService with provider abstraction instead.
+func NewSummaryServiceLegacy(
 	repo repository.SummaryRepository,
 	subtitleRepo repository.SubtitleRepository,
 	promptRepo repository.PromptTemplateRepository,
@@ -342,4 +388,431 @@ func (s *SummaryService) CreateSummary(ctx context.Context, summary *model.Summa
 //   - error: Any error that occurred during update
 func (s *SummaryService) UpdateSummary(ctx context.Context, summary *model.Summary) error {
 	return s.repo.Update(ctx, summary)
+}
+
+// GenerateSummaryWithTemplate generates a summary using the new provider abstraction.
+// This method supports chunking, multiple providers, token tracking, and cost calculation.
+//
+// Parameters:
+//   - ctx: The context for the operation
+//   - subtitleID: The ID of the subtitle to summarize
+//   - templateID: The ID of the prompt template to use
+//   - language: The language for the summary (default: "en")
+//   - providerName: Optional provider name (empty = use default)
+//   - modelName: Optional model name (empty = use default)
+//
+// Returns:
+//   - *model.Summary: The generated summary with metadata
+//   - error: Any error that occurred during generation
+func (s *SummaryService) GenerateSummaryWithTemplate(
+	ctx context.Context,
+	subtitleID int64,
+	templateID int64,
+	language string,
+	providerName string,
+	modelName string,
+) (*model.Summary, error) {
+	startTime := time.Now()
+
+	// Get subtitle to get videoID and userID
+	subtitle, err := s.subtitleRepo.GetByID(ctx, subtitleID)
+	if err != nil {
+		return nil, fmt.Errorf("failed to get subtitle: %w", err)
+	}
+
+	// Set defaults
+	if language == "" {
+		language = "en"
+	}
+
+	// Get AI provider
+	var provider AIProvider
+	if providerName != "" {
+		provider, err = s.providerFactory.GetProvider(providerName)
+	} else {
+		provider, err = s.providerFactory.GetDefaultProvider()
+	}
+	if err != nil {
+		return nil, fmt.Errorf("failed to get AI provider: %w", err)
+	}
+
+	// Use default model if not specified
+	if modelName == "" {
+		modelName = s.aiConfig.Summarization.DefaultModel
+	}
+
+	// Load subtitle content from storage
+	subtitlePath := filepath.Join(subtitle.VideoID, "subtitle.txt")
+	contentBytes, err := s.storage.Get(ctx, subtitlePath)
+	if err != nil {
+		return nil, fmt.Errorf("failed to load subtitle content: %w", err)
+	}
+	content := string(contentBytes)
+
+	// Load prompt template
+	promptTemplate, err := s.promptRepo.Get(ctx, templateID)
+	if err != nil {
+		return nil, fmt.Errorf("failed to load prompt template: %w", err)
+	}
+
+	// Render template with content
+	prompt, err := s.renderTemplate(promptTemplate.Content, content)
+	if err != nil {
+		return nil, fmt.Errorf("failed to render template: %w", err)
+	}
+
+	// Check if chunking is needed
+	needsChunking, tokenCount, err := s.chunkingStrategy.NeedsChunking(content)
+	if err != nil {
+		return nil, fmt.Errorf("failed to check chunking: %w", err)
+	}
+
+	var chunkResult *ChunkResult
+	var summaryContent string
+	var totalCost float64
+
+	// Get user ID for logging
+	var userID *int64
+	if subtitle.UserID > 0 {
+		uid := subtitle.UserID
+		userID = &uid
+	}
+
+	// Create summary record with pending status
+	summary := &model.Summary{
+		SubtitleID:       subtitleID,
+		Language:         language,
+		PromptTemplateID: templateID,
+		Status:           "pending",
+		Provider:         provider.GetProviderName(),
+		Model:            modelName,
+		CreatedAt:        time.Now(),
+		UpdatedAt:        time.Now(),
+	}
+
+	// Get latest revision number
+	latestRevision, err := s.repo.GetLatestRevision(ctx, subtitleID, templateID)
+	if err == nil {
+		summary.RevisionNumber = latestRevision + 1
+	} else {
+		summary.RevisionNumber = 1
+	}
+
+	// Create summary record
+	if err := s.repo.Create(ctx, summary); err != nil {
+		return nil, fmt.Errorf("failed to create summary record: %w", err)
+	}
+
+	summaryID := &summary.ID
+
+	s.logger.Info("starting summary generation",
+		zap.Int64("summary_id", summary.ID),
+		zap.Int64("subtitle_id", subtitleID),
+		zap.String("provider", provider.GetProviderName()),
+		zap.String("model", modelName),
+		zap.Bool("needs_chunking", needsChunking),
+		zap.Int("token_count", tokenCount),
+	)
+
+	if needsChunking {
+		// Process with chunking (map-reduce pattern)
+		chunkResult, err = s.chunkingStrategy.ProcessChunks(
+			ctx,
+			content,
+			// Chunk summarize function
+			func(ctx context.Context, chunk string) (string, int, int, error) {
+				// Render chunk template
+				chunkPrompt, err := s.renderTemplate(promptTemplate.Content, chunk)
+				if err != nil {
+					return "", 0, 0, err
+				}
+
+				req := &CompletionRequest{
+					Model: modelName,
+					Messages: []Message{
+						{Role: "user", Content: chunkPrompt},
+					},
+					Temperature: s.aiConfig.Summarization.Temperature,
+					MaxTokens:   s.aiConfig.Summarization.MaxTokens,
+				}
+
+				callStartTime := time.Now()
+				resp, err := provider.GenerateCompletion(ctx, req)
+				duration := int(time.Since(callStartTime).Milliseconds())
+
+				if err != nil {
+					// Log failed API call
+					_ = s.apiUsageLogger.LogCompletionRequest(
+						ctx, userID, summaryID,
+						provider.GetProviderName(), modelName, "chunk",
+						req, &CompletionResponse{}, 0, duration, err,
+					)
+					return "", 0, 0, err
+				}
+
+				// Calculate cost for this chunk
+				cost := s.calculateCost(resp.InputTokens, resp.OutputTokens, modelName, provider.GetProviderName())
+				totalCost += cost
+
+				// Log successful API call
+				_ = s.apiUsageLogger.LogCompletionRequest(
+					ctx, userID, summaryID,
+					provider.GetProviderName(), modelName, "chunk",
+					req, resp, cost, duration, nil,
+				)
+
+				return resp.Content, resp.InputTokens, resp.OutputTokens, nil
+			},
+			// Reduce function
+			func(ctx context.Context, combinedSummaries string) (string, int, int, error) {
+				// TODO: Find reduce template by name once GetByName is implemented
+				// For now, use fallback prompt
+				var reducePrompt string
+				// Fallback: use generic reduction prompt
+				reducePrompt = fmt.Sprintf("Combine the following summaries into a single coherent summary:\n\n%s", combinedSummaries)
+
+				req := &CompletionRequest{
+					Model: modelName,
+					Messages: []Message{
+						{Role: "user", Content: reducePrompt},
+					},
+					Temperature: s.aiConfig.Summarization.Temperature,
+					MaxTokens:   s.aiConfig.Summarization.MaxTokens,
+				}
+
+				callStartTime := time.Now()
+				resp, err := provider.GenerateCompletion(ctx, req)
+				duration := int(time.Since(callStartTime).Milliseconds())
+
+				if err != nil {
+					_ = s.apiUsageLogger.LogCompletionRequest(
+						ctx, userID, summaryID,
+						provider.GetProviderName(), modelName, "reduce",
+						req, &CompletionResponse{}, 0, duration, err,
+					)
+					return "", 0, 0, err
+				}
+
+				cost := s.calculateCost(resp.InputTokens, resp.OutputTokens, modelName, provider.GetProviderName())
+				totalCost += cost
+
+				_ = s.apiUsageLogger.LogCompletionRequest(
+					ctx, userID, summaryID,
+					provider.GetProviderName(), modelName, "reduce",
+					req, resp, cost, duration, nil,
+				)
+
+				return resp.Content, resp.InputTokens, resp.OutputTokens, nil
+			},
+		)
+
+		if err != nil {
+			summary.Status = "failed"
+			summary.Error = err.Error()
+			_ = s.repo.Update(ctx, summary)
+			return nil, fmt.Errorf("failed to process chunks: %w", err)
+		}
+
+		summaryContent = chunkResult.FinalSummary
+		tokenCount = chunkResult.TotalInputTokens + chunkResult.TotalOutputTokens
+
+	} else {
+		// Process without chunking (single API call)
+		chunkResult, err = s.chunkingStrategy.ProcessDirect(
+			ctx,
+			content,
+			func(ctx context.Context, text string) (string, int, int, error) {
+				req := &CompletionRequest{
+					Model: modelName,
+					Messages: []Message{
+						{Role: "user", Content: prompt},
+					},
+					Temperature: s.aiConfig.Summarization.Temperature,
+					MaxTokens:   s.aiConfig.Summarization.MaxTokens,
+				}
+
+				callStartTime := time.Now()
+				resp, err := provider.GenerateCompletion(ctx, req)
+				duration := int(time.Since(callStartTime).Milliseconds())
+
+				if err != nil {
+					_ = s.apiUsageLogger.LogCompletionRequest(
+						ctx, userID, summaryID,
+						provider.GetProviderName(), modelName, "summarize",
+						req, &CompletionResponse{}, 0, duration, err,
+					)
+					return "", 0, 0, err
+				}
+
+				cost := s.calculateCost(resp.InputTokens, resp.OutputTokens, modelName, provider.GetProviderName())
+				totalCost = cost
+
+				_ = s.apiUsageLogger.LogCompletionRequest(
+					ctx, userID, summaryID,
+					provider.GetProviderName(), modelName, "summarize",
+					req, resp, cost, duration, nil,
+				)
+
+				return resp.Content, resp.InputTokens, resp.OutputTokens, nil
+			},
+		)
+
+		if err != nil {
+			summary.Status = "failed"
+			summary.Error = err.Error()
+			_ = s.repo.Update(ctx, summary)
+			return nil, fmt.Errorf("failed to generate summary: %w", err)
+		}
+
+		summaryContent = chunkResult.FinalSummary
+		tokenCount = chunkResult.TotalInputTokens + chunkResult.TotalOutputTokens
+	}
+
+	// Save summary to storage
+	storagePath := filepath.Join(subtitle.VideoID, "summaries", fmt.Sprintf("%d.txt", summary.ID))
+	if err := s.storage.Put(ctx, storagePath, []byte(summaryContent)); err != nil {
+		summary.Status = "failed"
+		summary.Error = fmt.Sprintf("failed to save summary: %v", err)
+		_ = s.repo.Update(ctx, summary)
+		return nil, fmt.Errorf("failed to save summary to storage: %w", err)
+	}
+
+	// Update summary with results
+	processingTime := int32(time.Since(startTime).Milliseconds())
+	summary.StoragePath = storagePath
+	summary.TokenCount = int32(tokenCount)
+	summary.Cost = totalCost
+	summary.ProcessingTime = processingTime
+	summary.Status = "completed"
+	summary.UpdatedAt = time.Now()
+
+	if err := s.repo.Update(ctx, summary); err != nil {
+		return nil, fmt.Errorf("failed to update summary: %w", err)
+	}
+
+	s.logger.Info("summary generation completed",
+		zap.Int64("summary_id", summary.ID),
+		zap.Int("token_count", tokenCount),
+		zap.Float64("cost", totalCost),
+		zap.Int32("processing_time_ms", processingTime),
+		zap.Int("chunks", chunkResult.ChunkCount),
+	)
+
+	return summary, nil
+}
+
+// GetOrCreateSummary checks cache for existing summary or creates new one.
+// Returns existing completed summary if found, otherwise creates pending summary.
+//
+// Parameters:
+//   - ctx: The context for the operation
+//   - subtitleID: The ID of the subtitle
+//   - templateID: The ID of the prompt template
+//   - language: The language for the summary
+//
+// Returns:
+//   - *model.Summary: Cached or new summary record
+//   - bool: Whether summary was found in cache
+//   - error: Any error that occurred
+func (s *SummaryService) GetOrCreateSummary(
+	ctx context.Context,
+	subtitleID int64,
+	templateID int64,
+	language string,
+) (*model.Summary, bool, error) {
+	// Check for existing completed summary
+	existing, err := s.repo.GetBySubtitleAndTemplate(ctx, subtitleID, templateID)
+	if err == nil && existing != nil && existing.Status == "completed" {
+		s.logger.Info("found cached summary",
+			zap.Int64("summary_id", existing.ID),
+			zap.Int64("subtitle_id", subtitleID),
+		)
+		return existing, true, nil
+	}
+
+	// Create new pending summary
+	summary := &model.Summary{
+		SubtitleID:       subtitleID,
+		Language:         language,
+		PromptTemplateID: templateID,
+		RevisionNumber:   1,
+		Status:           "pending",
+		CreatedAt:        time.Now(),
+		UpdatedAt:        time.Now(),
+	}
+
+	if err := s.repo.Create(ctx, summary); err != nil {
+		return nil, false, fmt.Errorf("failed to create summary: %w", err)
+	}
+
+	s.logger.Info("created new summary record",
+		zap.Int64("summary_id", summary.ID),
+		zap.Int64("subtitle_id", subtitleID),
+	)
+
+	return summary, false, nil
+}
+
+// renderTemplate renders a prompt template with content.
+// Replaces {{.Content}} placeholder with actual content.
+func (s *SummaryService) renderTemplate(templateStr string, content string) (string, error) {
+	tmpl, err := template.New("prompt").Parse(templateStr)
+	if err != nil {
+		return "", fmt.Errorf("failed to parse template: %w", err)
+	}
+
+	var buf bytes.Buffer
+	data := map[string]string{
+		"Content": content,
+	}
+
+	if err := tmpl.Execute(&buf, data); err != nil {
+		return "", fmt.Errorf("failed to execute template: %w", err)
+	}
+
+	return buf.String(), nil
+}
+
+// calculateCost calculates the cost of an API call based on token usage.
+// Looks up pricing from config based on provider and model.
+func (s *SummaryService) calculateCost(inputTokens, outputTokens int, modelName, providerName string) float64 {
+	var providerConfig config.ProviderConfig
+
+	switch providerName {
+	case "openai":
+		providerConfig = s.aiConfig.OpenAI
+	case "openrouter":
+		providerConfig = s.aiConfig.OpenRouter
+	default:
+		s.logger.Warn("unknown provider for cost calculation",
+			zap.String("provider", providerName),
+		)
+		return 0.0
+	}
+
+	// Find model pricing
+	for _, modelConfig := range providerConfig.Models {
+		if modelConfig.Name == modelName {
+			inputCost := float64(inputTokens) * modelConfig.InputPrice
+			outputCost := float64(outputTokens) * modelConfig.OutputPrice
+			totalCost := inputCost + outputCost
+
+			s.logger.Debug("calculated cost",
+				zap.String("model", modelName),
+				zap.Int("input_tokens", inputTokens),
+				zap.Int("output_tokens", outputTokens),
+				zap.Float64("input_cost", inputCost),
+				zap.Float64("output_cost", outputCost),
+				zap.Float64("total_cost", totalCost),
+			)
+
+			return totalCost
+		}
+	}
+
+	s.logger.Warn("model pricing not found",
+		zap.String("provider", providerName),
+		zap.String("model", modelName),
+	)
+	return 0.0
 }

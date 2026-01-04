@@ -1,5 +1,58 @@
 basePath: /api/v1
 definitions:
+  handler.CreateSummaryRequest:
+    properties:
+      language:
+        type: string
+      model:
+        type: string
+      provider:
+        type: string
+      subtitle_id:
+        type: integer
+      template_id:
+        type: integer
+    type: object
+  handler.CreateSummaryResponse:
+    properties:
+      cached:
+        type: boolean
+      message:
+        type: string
+      status:
+        type: string
+      summary_id:
+        type: integer
+    type: object
+  handler.SummaryContentResponse:
+    properties:
+      content:
+        type: string
+      metadata:
+        additionalProperties: true
+        type: object
+      summary_id:
+        type: integer
+    type: object
+  handler.SummaryStatusResponse:
+    properties:
+      cost:
+        type: number
+      error:
+        type: string
+      model:
+        type: string
+      processing_time_ms:
+        type: integer
+      provider:
+        type: string
+      status:
+        type: string
+      summary_id:
+        type: integer
+      token_count:
+        type: integer
+    type: object
   model.ErrorResponse:
     description: Error response
     properties:
@@ -32,6 +85,13 @@ definitions:
       content:
         type: string
     type: object
+  model.SubtitleFile:
+    properties:
+      format:
+        type: string
+      url:
+        type: string
+    type: object
   model.SubtitleInfo:
     properties:
       added_at:
@@ -57,6 +117,29 @@ definitions:
       videoId:
         type: string
     type: object
+  model.SubtitleMetadata:
+    properties:
+      author:
+        type: string
+      authorUrl:
+        type: string
+      createdAt:
+        type: string
+      files:
+        items:
+          $ref: '#/definitions/model.SubtitleFile'
+        type: array
+      status:
+        $ref: '#/definitions/model.SubtitleStatus'
+      thumbnail:
+        type: string
+      title:
+        type: string
+      url:
+        type: string
+      videoId:
+        type: string
+    type: object
   model.SubtitleStatus:
     properties:
       progress:
@@ -66,6 +149,8 @@ definitions:
     type: object
   model.Summary:
     properties:
+      cost:
+        type: number
       created_at:
         type: string
       error:
@@ -74,10 +159,14 @@ definitions:
         type: integer
       language:
         type: string
+      model:
+        type: string
       processing_time:
         type: integer
       prompt_template_id:
         type: integer
+      provider:
+        type: string
       revision_number:
         type: integer
       status:
@@ -213,6 +302,48 @@ paths:
       summary: Refresh access token
       tags:
       - auth
+  /fetch/{url}:
+    get:
+      consumes:
+      - application/json
+      description: Downloads subtitles from YouTube and optionally generates AI summary
+        based on user settings or request parameters
+      parameters:
+      - description: YouTube video URL (URL-encoded)
+        in: path
+        name: url
+        required: true
+        type: string
+      - description: Template ID for auto-generated summary (overrides user preference)
+        in: query
+        name: template_id
+        type: integer
+      - description: Language for summary (e.g., 'en', 'ru') (overrides user preference)
+        in: query
+        name: language
+        type: string
+      - description: Skip automatic summary generation (true/false)
+        in: query
+        name: skip_summary
+        type: boolean
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Subtitle metadata with download status
+          schema:
+            $ref: '#/definitions/model.SubtitleMetadata'
+        "400":
+          description: Invalid URL or parameters
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      summary: Fetch subtitle from YouTube URL with optional auto-summary control
+      tags:
+      - subtitles
   /list:
     get:
       consumes:
@@ -315,6 +446,140 @@ paths:
       summary: Get subtitle content
       tags:
       - subtitles
+  /summaries/{id}/content:
+    get:
+      consumes:
+      - application/json
+      description: Returns the actual summary text content. Only available when status
+        is 'completed'.
+      parameters:
+      - description: Summary ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Summary content and metadata
+          schema:
+            $ref: '#/definitions/handler.SummaryContentResponse'
+        "202":
+          description: 'Summary not ready yet (status: pending/processing)'
+          schema:
+            type: string
+        "400":
+          description: Invalid summary ID
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "404":
+          description: Summary not found
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Failed to load content
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      summary: Get summary content
+      tags:
+      - summaries
+  /summaries/{id}/status:
+    get:
+      consumes:
+      - application/json
+      description: Returns current processing status of a summary task (pending/processing/completed/failed)
+      parameters:
+      - description: Summary ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Summary status with metadata
+          schema:
+            $ref: '#/definitions/handler.SummaryStatusResponse'
+        "400":
+          description: Invalid summary ID
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "404":
+          description: Summary not found
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      summary: Get summary processing status
+      tags:
+      - summaries
+  /summaries/create:
+    post:
+      consumes:
+      - application/json
+      description: Creates a new summary task or returns existing cached summary.
+        Summary is processed asynchronously by worker pool.
+      parameters:
+      - description: Summary creation request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/handler.CreateSummaryRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Summary already exists (cached)
+          schema:
+            $ref: '#/definitions/handler.CreateSummaryResponse'
+        "202":
+          description: Summary task queued for processing
+          schema:
+            $ref: '#/definitions/handler.CreateSummaryResponse'
+        "400":
+          description: Invalid request
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      summary: Create or retrieve cached summary
+      tags:
+      - summaries
+  /summaries/subtitle/{subtitleID}:
+    get:
+      consumes:
+      - application/json
+      description: Returns all summaries (different templates/languages/revisions)
+        for a given subtitle
+      parameters:
+      - description: Subtitle ID
+        in: path
+        name: subtitleID
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: List of summaries
+          schema:
+            items:
+              $ref: '#/definitions/model.Summary'
+            type: array
+        "400":
+          description: Invalid subtitle ID
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Failed to list summaries
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      summary: List all summaries for a subtitle
+      tags:
+      - summaries
   /summary/{id}:
     get:
       consumes:
@@ -348,6 +613,149 @@ paths:
       summary: Get summary
       tags:
       - subtitles
+  /usage/export:
+    get:
+      consumes:
+      - application/json
+      description: Exports usage logs in CSV format for specified time range
+      parameters:
+      - description: 'Start date (RFC3339 format, default: 30 days ago)'
+        in: query
+        name: from
+        type: string
+      - description: 'End date (RFC3339 format, default: now)'
+        in: query
+        name: to
+        type: string
+      produces:
+      - text/csv
+      responses:
+        "200":
+          description: CSV file with usage logs
+          schema:
+            type: file
+        "400":
+          description: Invalid date format
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      summary: Export API usage logs as CSV
+      tags:
+      - usage
+  /usage/stats:
+    get:
+      consumes:
+      - application/json
+      description: Returns aggregated statistics grouped by provider, model, and operation
+      parameters:
+      - description: 'Start date (RFC3339 format, default: 30 days ago)'
+        in: query
+        name: from
+        type: string
+      - description: 'End date (RFC3339 format, default: now)'
+        in: query
+        name: to
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Aggregated statistics with provider/model/operation breakdown
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Invalid date format
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      summary: Get aggregated API usage statistics
+      tags:
+      - usage
+  /usage/summary/{summaryID}:
+    get:
+      consumes:
+      - application/json
+      description: Returns all API calls made during summary generation (including
+        chunking breakdown)
+      parameters:
+      - description: Summary ID
+        in: path
+        name: summaryID
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Summary usage with breakdown by operation
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Invalid summary ID
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      summary: Get API usage for a specific summary
+      tags:
+      - usage
+  /usage/user/{userID}:
+    get:
+      consumes:
+      - application/json
+      description: Returns detailed API usage logs for a specific user with optional
+        time range filtering
+      parameters:
+      - description: User ID
+        in: path
+        name: userID
+        required: true
+        type: integer
+      - description: 'Start date (RFC3339 format, default: 30 days ago)'
+        in: query
+        name: from
+        type: string
+      - description: 'End date (RFC3339 format, default: now)'
+        in: query
+        name: to
+        type: string
+      - description: 'Limit number of results (default: 100)'
+        in: query
+        name: limit
+        type: integer
+      - description: 'Offset for pagination (default: 0)'
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: User usage logs with metadata
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Invalid parameters
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      summary: Get API usage logs for a user
+      tags:
+      - usage
   /view/{videoID}/{filename}:
     get:
       consumes:
