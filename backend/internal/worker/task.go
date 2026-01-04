@@ -13,12 +13,17 @@ const (
 	TaskTypeDelete  TaskType = "delete"
 )
 
+// VideoTaskPayload is a typed payload for video-related tasks.
+type VideoTaskPayload struct {
+	VideoID string
+}
+
 // NewFetchTask creates a new fetch task
 func NewFetchTask(videoID string) *Task {
 	return &Task{
 		ID:         fmt.Sprintf("fetch_%s", videoID),
 		Type:       string(TaskTypeFetch),
-		Data:       map[string]interface{}{"videoID": videoID},
+		Data:       VideoTaskPayload{VideoID: videoID},
 		Priority:   PriorityNormal,
 		MaxRetries: 3,
 	}
@@ -29,7 +34,7 @@ func NewSummaryTask(videoID string) *Task {
 	return &Task{
 		ID:         fmt.Sprintf("summary_%s", videoID),
 		Type:       string(TaskTypeSummary),
-		Data:       map[string]interface{}{"videoID": videoID},
+		Data:       VideoTaskPayload{VideoID: videoID},
 		Priority:   PriorityNormal,
 		MaxRetries: 3,
 	}
@@ -40,7 +45,7 @@ func NewDeleteTask(videoID string) *Task {
 	return &Task{
 		ID:         fmt.Sprintf("delete_%s", videoID),
 		Type:       string(TaskTypeDelete),
-		Data:       map[string]interface{}{"videoID": videoID},
+		Data:       VideoTaskPayload{VideoID: videoID},
 		Priority:   PriorityNormal,
 		MaxRetries: 3,
 	}
@@ -51,7 +56,7 @@ func NewSummarizeTask(videoID string) *Task {
 	return &Task{
 		ID:         fmt.Sprintf("summarize_%s", videoID),
 		Type:       string(TaskTypeSummary),
-		Data:       map[string]interface{}{"videoID": videoID},
+		Data:       VideoTaskPayload{VideoID: videoID},
 		Priority:   PriorityNormal,
 		MaxRetries: 3,
 	}

@@ -444,7 +444,5 @@ func TestNewTaskHandlers(t *testing.T) {
 
 	assert.NotNil(t, handlers)
 	assert.NotNil(t, handlers.logger)
-	assert.NotNil(t, handlers.subtitleSvc)
-	assert.NotNil(t, handlers.storageSvc)
-	assert.NotNil(t, handlers.stateManager)
+	assert.NotNil(t, handlers.taskService)
 }
