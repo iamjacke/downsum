@@ -1,187 +1,14 @@
 "use client";
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState } from "react";
 import { Button } from "./ui/button";
 import { BrainCircuit, FileType2, FileText, Trash } from "lucide-react";
-import { SubtitleData, SubtitleStatus } from "@/types";
+import { SubtitleData } from "@/types";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { API_HOST } from "@/constants";
 import clsx from "clsx";
-
-// ========================
-// ПОЛЛИНГ СТАТУСА
-// ========================
-type UseSubtitleStatusPollingProps = {
-  videoId: string;
-  status: string;
-  onStatusUpdate: (
-    status: SubtitleStatus,
-    data?: Partial<SubtitleData>
-  ) => void;
-  pollInterval?: number;
-  timeoutMs?: number;
-  maxFails?: number;
-  enabled?: boolean;
-};
-
-// Тип для ответа статуса
-export type SubtitleStatusApiResponse = {
-  state: string;
-  progress: number;
-};
-
-export function useSubtitleStatusPolling({
-  videoId,
-  status,
-  onStatusUpdate,
-  pollInterval = 2000,
-  timeoutMs = 45000,
-  maxFails = 50,
-  enabled = true,
-}: UseSubtitleStatusPollingProps) {
-  const failCount = useRef(0);
-  const stopped = useRef(false);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const timeout = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const iterationCount = useRef(0);
-  const repeatedCount = useRef(0);
-  const lastStatus = useRef<string | null>(null);
-  const maxIterations = Math.ceil(timeoutMs / pollInterval);
-  const maxRepeats = 5;
-
-  useEffect(() => {
-    if (!enabled) return;
-    stopped.current = false;
-    failCount.current = 0;
-    iterationCount.current = 0;
-    repeatedCount.current = 0;
-    lastStatus.current = null;
-
-    const stop = () => {
-      stopped.current = true;
-      if (timer.current) clearTimeout(timer.current);
-      if (timeout.current) clearTimeout(timeout.current);
-      console.log(`[poll] ⛔️ Polling stopped for videoId=${videoId}`);
-    };
-
-    const poll = async () => {
-      console.log(
-        `[poll] 🚦 Start polling for videoId=${videoId} status=${status}`
-      );
-
-      if (stopped.current) {
-        console.log(
-          `[poll] 💤 Early exit, stopped=true for videoId=${videoId}`
-        );
-        return;
-      }
-
-      iterationCount.current += 1;
-      if (iterationCount.current > maxIterations) {
-        console.error(
-          `[poll] 🛑 Max iterations reached for videoId=${videoId}`
-        );
-        onStatusUpdate({ state: "error", progress: 0 });
-        stop();
-        return;
-      }
-
-      try {
-        console.log(`[poll] 🔄 Requesting /api/v1/view/${videoId}/status`);
-        const res = await fetch(`${API_HOST}/api/v1/view/${videoId}/status`);
-        if (!res.ok) throw new Error("HTTP error " + res.status);
-        const data = await res.json();
-
-        // Валидация ответа
-        if (
-          typeof data !== "object" ||
-          typeof data.state !== "string" ||
-          typeof data.progress !== "number"
-        ) {
-          throw new Error("Invalid API response: " + JSON.stringify(data));
-        }
-        const status: SubtitleStatusApiResponse = data;
-
-        // Проверка финального статуса
-        if (["completed", "error", "unknown"].includes(status.state)) {
-          console.log(
-            `[poll] ✅ Final status "${status.state}" for videoId=${videoId}, stopping`
-          );
-          onStatusUpdate(status, data.status);
-          stop();
-          return;
-        }
-
-        // Проверка на повторение статуса
-        if (
-          status.state === lastStatus.current &&
-          status.state != "downloading"
-        ) {
-          repeatedCount.current += 1;
-          if (repeatedCount.current >= maxRepeats) {
-            console.warn(
-              `[poll] 🔁 Status "${status.state}" repeated ${maxRepeats} times, stopping`
-            );
-            onStatusUpdate({ state: "error", progress: 0 });
-            stop();
-            return;
-          }
-        } else {
-          repeatedCount.current = 0;
-          lastStatus.current = status.state;
-        }
-
-        failCount.current = 0;
-        onStatusUpdate(status, data.data);
-        console.log(
-          `[poll] 🟢 Status "${status.state}" — scheduling next poll`
-        );
-        timer.current = setTimeout(poll, pollInterval);
-      } catch (err) {
-        failCount.current += 1;
-        console.warn(
-          `[poll] ⚠️ Error polling (failCount=${failCount.current}):`,
-          err
-        );
-        if (failCount.current >= maxFails) {
-          console.error(
-            `[poll] 🚫 Max fails reached for videoId=${videoId}. Stopping`
-          );
-          onStatusUpdate({ state: "error", progress: 0 });
-          stop();
-        } else {
-          timer.current = setTimeout(poll, pollInterval);
-        }
-      }
-    };
-
-    console.log(status);
-    if (!["completed", "error", "unknown"].includes(status)) {
-      console.log(
-        `[poll] 🚦 Start polling for videoId=${videoId} status=${status}`
-      );
-      poll();
-    }
-
-    timeout.current = setTimeout(() => {
-      if (!stopped.current) {
-        console.error(
-          `[poll] ⏰ Timeout after ${timeoutMs}ms for videoId=${videoId}`
-        );
-        onStatusUpdate({ state: "error", progress: 0 });
-        stop();
-      }
-    }, timeoutMs);
-
-    return () => {
-      console.log(`[poll] 🔁 Cleanup effect for videoId=${videoId}`);
-      stop();
-    };
-  }, [videoId, pollInterval, timeoutMs, maxFails, onStatusUpdate, enabled]);
-}
 
 // ========================
 // КОМПОНЕНТ SUBTITLE CARD
@@ -191,11 +18,6 @@ type Props = {
   onSumOpen: (video: SubtitleData) => void;
   onSubOpen: (video: SubtitleData, format: "txt" | "srt") => void;
   onDelete: (id: string) => void;
-  onStatusUpdate: (
-    videoId: string,
-    status: SubtitleStatus,
-    data?: Partial<SubtitleData>
-  ) => void;
 };
 
 export const SubtitleCard = ({
@@ -203,17 +25,9 @@ export const SubtitleCard = ({
   onDelete,
   onSubOpen,
   onSumOpen,
-  onStatusUpdate,
 }: Props) => {
   const [hovered, setHovered] = useState(false);
   const [isThumbVisible, setThumbVisible] = useState(false);
-
-  const memoizedStatusUpdate = useCallback(
-    (status: SubtitleStatus, data?: Partial<SubtitleData>) => {
-      onStatusUpdate(video.videoId, status, data);
-    },
-    [video.videoId, onStatusUpdate]
-  );
   const subtitleStatus = video.status?.state as string;
 
   // Disabled overlay flag
@@ -230,16 +44,6 @@ export const SubtitleCard = ({
   };
   const handleFocus = () => setThumbVisible(true);
   const handleBlur = () => setThumbVisible(false);
-
-  // Поллинг только если не финальный статус
-  useSubtitleStatusPolling({
-    videoId: video.videoId,
-    status: video.status?.state || "unknown",
-    onStatusUpdate: memoizedStatusUpdate,
-    pollInterval: 2000,
-    timeoutMs: 45000,
-    enabled: !["completed", "error", "unknown"].includes(subtitleStatus),
-  });
 
   return (
     <div
