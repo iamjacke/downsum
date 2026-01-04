@@ -7,6 +7,7 @@ import (
 	"path/filepath"
 	"sync"
 
+	"github.com/Jacke/downsum/internal/model"
 	"github.com/Jacke/downsum/internal/service"
 	"go.uber.org/zap"
 )
@@ -32,12 +33,54 @@ type StateManagerPort interface {
 	SetState(videoID string, state service.SubtitleState, progress uint8, err error)
 }
 
+// SubtitleRepositoryPort provides access to subtitle records.
+type SubtitleRepositoryPort interface {
+	GetByVideoID(ctx context.Context, videoID string) (*model.Subtitle, error)
+}
+
+// SummaryServicePort provides access to summary operations used by tasks.
+type SummaryServicePort interface {
+	GetOrCreateSummary(ctx context.Context, subtitleID int64, templateID int64, language string) (*model.Summary, bool, error)
+}
+
+// UserSettingsPort provides access to user settings.
+type UserSettingsPort interface {
+	GetSettings(ctx context.Context, userID int64) (*model.UserSettings, error)
+}
+
+// SummaryTaskScheduler schedules summary tasks.
+type SummaryTaskScheduler interface {
+	EnqueueSummaryTask(ctx context.Context, request SummaryTaskRequest) error
+}
+
+// SummaryTaskRequest describes a summary generation request.
+type SummaryTaskRequest struct {
+	SummaryID  int64
+	SubtitleID int64
+	TemplateID int64
+	Language   string
+	Provider   string
+	Model      string
+}
+
+// FetchSubtitleOptions describes options for fetching subtitles.
+type FetchSubtitleOptions struct {
+	TemplateID  *int64
+	Language    *string
+	SkipSummary bool
+	MaxRetries  int
+}
+
 // SubtitleTaskService contains business logic for subtitle-related tasks.
 type SubtitleTaskService struct {
-	logger       *zap.Logger
-	subtitleSvc  SubtitleContentPort
-	storageSvc   StoragePort
-	stateManager StateManagerPort
+	logger               *zap.Logger
+	subtitleSvc          SubtitleContentPort
+	storageSvc           StoragePort
+	stateManager         StateManagerPort
+	subtitleRepo         SubtitleRepositoryPort
+	summarySvc           SummaryServicePort
+	userSettingsSvc      UserSettingsPort
+	summaryTaskScheduler SummaryTaskScheduler
 }
 
 func NewSubtitleTaskService(
@@ -45,17 +88,26 @@ func NewSubtitleTaskService(
 	subtitleSvc SubtitleContentPort,
 	storageSvc StoragePort,
 	stateManager StateManagerPort,
+	subtitleRepo SubtitleRepositoryPort,
+	summarySvc SummaryServicePort,
+	userSettingsSvc UserSettingsPort,
+	summaryTaskScheduler SummaryTaskScheduler,
 ) *SubtitleTaskService {
 	return &SubtitleTaskService{
-		logger:       logger,
-		subtitleSvc:  subtitleSvc,
-		storageSvc:   storageSvc,
-		stateManager: stateManager,
+		logger:               logger,
+		subtitleSvc:          subtitleSvc,
+		storageSvc:           storageSvc,
+		stateManager:         stateManager,
+		subtitleRepo:         subtitleRepo,
+		summarySvc:           summarySvc,
+		userSettingsSvc:      userSettingsSvc,
+		summaryTaskScheduler: summaryTaskScheduler,
 	}
 }
 
 // FetchSubtitles downloads subtitle formats and updates status.
-func (s *SubtitleTaskService) FetchSubtitles(ctx context.Context, videoID string, maxRetries int) error {
+func (s *SubtitleTaskService) FetchSubtitles(ctx context.Context, videoID string, opts FetchSubtitleOptions) error {
+	maxRetries := opts.MaxRetries
 	if maxRetries <= 0 {
 		maxRetries = defaultMaxRetries
 	}
@@ -108,6 +160,8 @@ func (s *SubtitleTaskService) FetchSubtitles(ctx context.Context, videoID string
 	}
 
 	s.stateManager.SetState(videoID, service.StateCompleted, 100, nil)
+	s.maybeScheduleAutoSummary(videoID, opts)
+
 	return nil
 }
 
@@ -149,4 +203,100 @@ func (s *SubtitleTaskService) DeleteSubtitle(ctx context.Context, videoID string
 	}
 
 	return nil
+}
+
+func (s *SubtitleTaskService) maybeScheduleAutoSummary(videoID string, opts FetchSubtitleOptions) {
+	if s.summarySvc == nil || s.userSettingsSvc == nil || s.subtitleRepo == nil || s.summaryTaskScheduler == nil {
+		return
+	}
+
+	if opts.SkipSummary {
+		s.logger.Debug("auto-summary skipped (skip_summary flag)", zap.String("videoID", videoID))
+		return
+	}
+
+	go func() {
+		bgCtx := context.Background()
+
+		subtitle, err := s.subtitleRepo.GetByVideoID(bgCtx, videoID)
+		if err != nil {
+			s.logger.Debug("failed to get subtitle for auto-summary",
+				zap.String("videoID", videoID),
+				zap.Error(err))
+			return
+		}
+
+		if subtitle == nil || subtitle.UserID <= 0 {
+			s.logger.Debug("subtitle has no user, skipping auto-summary",
+				zap.String("videoID", videoID))
+			return
+		}
+
+		settings, err := s.userSettingsSvc.GetSettings(bgCtx, subtitle.UserID)
+		if err != nil {
+			s.logger.Debug("failed to get user settings for auto-summary",
+				zap.Int64("userID", subtitle.UserID),
+				zap.Error(err))
+			return
+		}
+
+		if !settings.AutoGenerateSummary {
+			s.logger.Debug("auto-summary disabled for user",
+				zap.Int64("userID", subtitle.UserID))
+			return
+		}
+
+		templateID := settings.PreferredSummaryTemplateID
+		if opts.TemplateID != nil && *opts.TemplateID > 0 {
+			templateID = *opts.TemplateID
+			s.logger.Debug("using template_id from request",
+				zap.Int64("template_id", templateID))
+		}
+		if templateID == 0 {
+			templateID = 1
+		}
+
+		language := settings.Language
+		if opts.Language != nil && *opts.Language != "" {
+			language = *opts.Language
+			s.logger.Debug("using language from request",
+				zap.String("language", language))
+		}
+
+		summary, cached, err := s.summarySvc.GetOrCreateSummary(bgCtx, subtitle.ID, templateID, language)
+		if err != nil {
+			s.logger.Error("failed to create summary for auto-generation",
+				zap.Int64("subtitle_id", subtitle.ID),
+				zap.Int64("template_id", templateID),
+				zap.Error(err))
+			return
+		}
+
+		if cached {
+			s.logger.Debug("summary already exists (cached)",
+				zap.Int64("summary_id", summary.ID))
+			return
+		}
+
+		request := SummaryTaskRequest{
+			SummaryID:  summary.ID,
+			SubtitleID: subtitle.ID,
+			TemplateID: templateID,
+			Language:   language,
+		}
+
+		if err := s.summaryTaskScheduler.EnqueueSummaryTask(bgCtx, request); err != nil {
+			s.logger.Error("failed to enqueue auto-summary task",
+				zap.Int64("summary_id", summary.ID),
+				zap.Error(err))
+			return
+		}
+
+		s.logger.Info("auto-summary task submitted",
+			zap.String("videoID", videoID),
+			zap.Int64("summaryID", summary.ID),
+			zap.Int64("templateID", templateID),
+			zap.String("language", language),
+			zap.Int64("userID", subtitle.UserID))
+	}()
 }

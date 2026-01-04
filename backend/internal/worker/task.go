@@ -18,29 +18,89 @@ type VideoTaskPayload struct {
 	VideoID string
 }
 
-// NewFetchTask creates a new fetch task
+// FetchTaskPayload carries options for fetching subtitles.
+type FetchTaskPayload struct {
+	VideoID     string
+	TemplateID  *int64
+	Language    *string
+	SkipSummary bool
+}
+
+// SummaryTaskPayload carries summary generation parameters.
+type SummaryTaskPayload struct {
+	SummaryID  int64
+	SubtitleID int64
+	TemplateID int64
+	Language   string
+	Provider   string
+	Model      string
+}
+
+// NewFetchTask creates a new fetch task.
 func NewFetchTask(videoID string) *Task {
 	return &Task{
 		ID:         fmt.Sprintf("fetch_%s", videoID),
 		Type:       string(TaskTypeFetch),
-		Data:       VideoTaskPayload{VideoID: videoID},
+		Data:       FetchTaskPayload{VideoID: videoID},
 		Priority:   PriorityNormal,
 		MaxRetries: 3,
 	}
 }
 
-// NewSummaryTask creates a new summary task
-func NewSummaryTask(videoID string) *Task {
+// NewFetchTaskWithOptions creates a new fetch task with optional summary generation parameters.
+// Parameters:
+//   - videoID: The YouTube video ID
+//   - templateID: Optional template ID for auto-generated summary (nil = use user's preferred template)
+//   - language: Optional language for summary (nil = use user's language setting)
+//   - skipSummary: If true, skip automatic summary generation regardless of user settings
+func NewFetchTaskWithOptions(videoID string, templateID *int64, language *string, skipSummary bool) *Task {
 	return &Task{
-		ID:         fmt.Sprintf("summary_%s", videoID),
-		Type:       string(TaskTypeSummary),
-		Data:       VideoTaskPayload{VideoID: videoID},
+		ID:   fmt.Sprintf("fetch_%s", videoID),
+		Type: string(TaskTypeFetch),
+		Data: FetchTaskPayload{
+			VideoID:     videoID,
+			TemplateID:  templateID,
+			Language:    language,
+			SkipSummary: skipSummary,
+		},
 		Priority:   PriorityNormal,
 		MaxRetries: 3,
 	}
 }
 
-// NewDeleteTask creates a new delete task
+// NewSummaryTask creates a new summary task with provider abstraction support.
+// Parameters:
+//   - summaryID: The ID of the summary record
+//   - subtitleID: The ID of the subtitle to summarize
+//   - templateID: The ID of the prompt template to use
+//   - language: The language for the summary
+func NewSummaryTask(summaryID, subtitleID, templateID int64, language string) *Task {
+	return &Task{
+		ID:   fmt.Sprintf("summary_%d_%d", subtitleID, summaryID),
+		Type: string(TaskTypeSummary),
+		Data: SummaryTaskPayload{
+			SummaryID:  summaryID,
+			SubtitleID: subtitleID,
+			TemplateID: templateID,
+			Language:   language,
+		},
+		Priority:   PriorityNormal,
+		MaxRetries: 3,
+	}
+}
+
+// NewSummaryTaskWithProvider creates a summary task with specific provider and model.
+func NewSummaryTaskWithProvider(summaryID, subtitleID, templateID int64, language, provider, model string) *Task {
+	task := NewSummaryTask(summaryID, subtitleID, templateID, language)
+	if payload, ok := task.Data.(SummaryTaskPayload); ok {
+		payload.Provider = provider
+		payload.Model = model
+		task.Data = payload
+	}
+	return task
+}
+
+// NewDeleteTask creates a new delete task.
 func NewDeleteTask(videoID string) *Task {
 	return &Task{
 		ID:         fmt.Sprintf("delete_%s", videoID),
@@ -51,7 +111,7 @@ func NewDeleteTask(videoID string) *Task {
 	}
 }
 
-// NewSummarizeTask creates a new summarize task
+// NewSummarizeTask creates a new summarize task (legacy).
 func NewSummarizeTask(videoID string) *Task {
 	return &Task{
 		ID:         fmt.Sprintf("summarize_%s", videoID),
