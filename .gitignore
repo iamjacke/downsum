@@ -62,6 +62,15 @@ tmp/
 *.iws
 .idea/
 
+# ---- Local artifacts ----
+backend/test-build
+backend/cmd/server/__debug_bin*
+backend/server
+backend/cookies.txt
+backend/internal/worker/data/
+storage/
+supabase/.temp/
+
 # ---- Misc ----
 *.sqlite
 #*.db
