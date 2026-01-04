@@ -229,7 +229,7 @@ func TestFetchHandler_E2E(t *testing.T) {
 
 	// 8. Регистрация task handler'а
 	// Register task handler
-	taskHandlers := worker.NewTaskHandlers(logger, contentSvc, mockStorageSvc, statusSvc.GetStateManager())
+	taskHandlers := worker.NewTaskHandlers(logger, contentSvc, nil, nil, nil, mockStorageSvc, statusSvc.GetStateManager(), nil)
 	pool.RegisterHandler(string(worker.TaskTypeFetch), taskHandlers.HandleFetchTask)
 
 	// 9. Запуск worker pool
@@ -446,7 +446,7 @@ func TestFetchHandler_E2E_RandomPort(t *testing.T) {
 
 	// 8. Регистрация task handler'а
 	// Register task handler
-	taskHandlers := worker.NewTaskHandlers(logger, contentSvc, mockStorageSvc, statusSvc.GetStateManager())
+	taskHandlers := worker.NewTaskHandlers(logger, contentSvc, nil, nil, nil, mockStorageSvc, statusSvc.GetStateManager(), nil)
 	pool.RegisterHandler(string(worker.TaskTypeFetch), taskHandlers.HandleFetchTask)
 
 	// 9. Запуск worker pool

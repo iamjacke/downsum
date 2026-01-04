@@ -100,7 +100,7 @@ func TestHandleFetchTask_FullFlow(t *testing.T) {
 	mockSubtitleSvc.On("DownloadAndSaveSubtitleWithPyOut", mock.Anything, videoID, "txt", mock.AnythingOfType("*service.PyOutput")).Return([]byte("txt content"), nil).Once()
 	mockSubtitleSvc.On("DownloadAndSaveSubtitleWithPyOut", mock.Anything, videoID, "srt", mock.AnythingOfType("*service.PyOutput")).Return([]byte("srt content"), nil).Once()
 
-	handlers := NewTaskHandlers(logger, mockSubtitleSvc, storageSvc, stateManager)
+	handlers := NewTaskHandlers(logger, mockSubtitleSvc, nil, nil, nil, storageSvc, stateManager, nil)
 
 	task := &Task{
 		Type: "fetch_subtitle",
@@ -125,7 +125,7 @@ func TestHandleFetchTask_InvalidPayload(t *testing.T) {
 	statusService := service.NewStatusService(logger, nil)
 	stateManager := service.NewSubtitleStateManager(statusService)
 
-	handlers := NewTaskHandlers(logger, mockSubtitleSvc, storageSvc, stateManager)
+	handlers := NewTaskHandlers(logger, mockSubtitleSvc, nil, nil, nil, storageSvc, stateManager, nil)
 
 	tests := []struct {
 		name    string
@@ -189,7 +189,7 @@ func TestHandleFetchTask_DownloadError(t *testing.T) {
 	mockSubtitleSvc.On("GetSubtitleGoOutputWithRetry", mock.Anything, videoID, 3).
 		Return((*service.PyOutput)(nil), assert.AnError).Once()
 
-	handlers := NewTaskHandlers(logger, mockSubtitleSvc, storageSvc, stateManager)
+	handlers := NewTaskHandlers(logger, mockSubtitleSvc, nil, nil, nil, storageSvc, stateManager, nil)
 
 	task := &Task{
 		Type: "fetch_subtitle",
@@ -232,7 +232,7 @@ func TestHandleFetchTask_PartialDownloadFailure(t *testing.T) {
 	mockSubtitleSvc.On("DownloadAndSaveSubtitleWithPyOut", mock.Anything, videoID, "srt", mock.Anything).
 		Return([]byte{}, assert.AnError).Once()
 
-	handlers := NewTaskHandlers(logger, mockSubtitleSvc, storageSvc, stateManager)
+	handlers := NewTaskHandlers(logger, mockSubtitleSvc, nil, nil, nil, storageSvc, stateManager, nil)
 
 	task := &Task{
 		Type: "fetch_subtitle",
@@ -271,7 +271,7 @@ func TestHandleSummaryTask_Success(t *testing.T) {
 	mockSubtitleSvc.On("GetSubtitleContent", mock.Anything, videoID, "summary").
 		Return(summaryContent, nil).Once()
 
-	handlers := NewTaskHandlers(logger, mockSubtitleSvc, storageSvc, stateManager)
+	handlers := NewTaskHandlers(logger, mockSubtitleSvc, nil, nil, nil, storageSvc, stateManager, nil)
 
 	task := &Task{
 		Type: "summary",
@@ -296,7 +296,7 @@ func TestHandleSummaryTask_InvalidPayload(t *testing.T) {
 	statusService := service.NewStatusService(logger, nil)
 	stateManager := service.NewSubtitleStateManager(statusService)
 
-	handlers := NewTaskHandlers(logger, mockSubtitleSvc, storageSvc, stateManager)
+	handlers := NewTaskHandlers(logger, mockSubtitleSvc, nil, nil, nil, storageSvc, stateManager, nil)
 
 	task := &Task{
 		Type: "summary",
@@ -329,7 +329,7 @@ func TestHandleSummaryTask_GetContentError(t *testing.T) {
 	mockSubtitleSvc.On("GetSubtitleContent", mock.Anything, videoID, "summary").
 		Return([]byte{}, assert.AnError).Once()
 
-	handlers := NewTaskHandlers(logger, mockSubtitleSvc, storageSvc, stateManager)
+	handlers := NewTaskHandlers(logger, mockSubtitleSvc, nil, nil, nil, storageSvc, stateManager, nil)
 
 	task := &Task{
 		Type: "summary",
@@ -367,7 +367,7 @@ func TestHandleDeleteTask_Success(t *testing.T) {
 	mockSubtitleSvc.On("DeleteSubtitleContent", mock.Anything, videoID).
 		Return(nil).Once()
 
-	handlers := NewTaskHandlers(logger, mockSubtitleSvc, storageSvc, stateManager)
+	handlers := NewTaskHandlers(logger, mockSubtitleSvc, nil, nil, nil, storageSvc, stateManager, nil)
 
 	task := &Task{
 		Type: "delete",
@@ -387,7 +387,7 @@ func TestHandleDeleteTask_InvalidPayload(t *testing.T) {
 	statusService := service.NewStatusService(logger, nil)
 	stateManager := service.NewSubtitleStateManager(statusService)
 
-	handlers := NewTaskHandlers(logger, mockSubtitleSvc, storageSvc, stateManager)
+	handlers := NewTaskHandlers(logger, mockSubtitleSvc, nil, nil, nil, storageSvc, stateManager, nil)
 
 	task := &Task{
 		Type: "delete",
@@ -420,7 +420,7 @@ func TestHandleDeleteTask_DeleteError(t *testing.T) {
 	mockSubtitleSvc.On("DeleteSubtitleContent", mock.Anything, videoID).
 		Return(assert.AnError).Once()
 
-	handlers := NewTaskHandlers(logger, mockSubtitleSvc, storageSvc, stateManager)
+	handlers := NewTaskHandlers(logger, mockSubtitleSvc, nil, nil, nil, storageSvc, stateManager, nil)
 
 	task := &Task{
 		Type: "delete",
@@ -440,9 +440,9 @@ func TestNewTaskHandlers(t *testing.T) {
 	statusService := service.NewStatusService(logger, nil)
 	stateManager := service.NewSubtitleStateManager(statusService)
 
-	handlers := NewTaskHandlers(logger, mockSubtitleSvc, storageSvc, stateManager)
+	handlers := NewTaskHandlers(logger, mockSubtitleSvc, nil, nil, nil, storageSvc, stateManager, nil)
 
 	assert.NotNil(t, handlers)
 	assert.NotNil(t, handlers.logger)
-	assert.NotNil(t, handlers.taskService)
+	assert.NotNil(t, handlers.subtitleTasks)
 }
