@@ -25,7 +25,7 @@ func (q *Queries) CreateUserSettings(ctx context.Context, arg CreateUserSettings
 }
 
 const getUserSettings = `-- name: GetUserSettings :one
-SELECT id, user_id, language, created_at, updated_at FROM user_settings WHERE user_id = ?
+SELECT id, user_id, language, created_at, updated_at, auto_generate_summary, preferred_summary_template_id FROM user_settings WHERE user_id = ?
 `
 
 func (q *Queries) GetUserSettings(ctx context.Context, userID int64) (UserSetting, error) {
@@ -37,6 +37,8 @@ func (q *Queries) GetUserSettings(ctx context.Context, userID int64) (UserSettin
 		&i.Language,
 		&i.CreatedAt,
 		&i.UpdatedAt,
+		&i.AutoGenerateSummary,
+		&i.PreferredSummaryTemplateID,
 	)
 	return i, err
 }

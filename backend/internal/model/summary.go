@@ -15,6 +15,9 @@ type Summary struct {
 	RevisionNumber   int32     `json:"revision_number"`
 	StoragePath      string    `json:"storage_path"`
 	TokenCount       int32     `json:"token_count"`
+	Cost             float64   `json:"cost"`
+	Model            string    `json:"model"`
+	Provider         string    `json:"provider"`
 	ProcessingTime   int32     `json:"processing_time"`
 	Status           string    `json:"status"`
 	Error            string    `json:"error,omitempty"`
@@ -39,6 +42,19 @@ func FromDBSummary(dbSummary *db.Summary) *Summary {
 		TokenCount:       int32(dbSummary.TokenCount),
 		ProcessingTime:   int32(dbSummary.ProcessingTime),
 		Status:           dbSummary.Status,
+	}
+
+	// Handle optional fields from database
+	if dbSummary.Cost.Valid {
+		summary.Cost = dbSummary.Cost.Float64
+	}
+
+	if dbSummary.Model.Valid {
+		summary.Model = dbSummary.Model.String
+	}
+
+	if dbSummary.Provider.Valid {
+		summary.Provider = dbSummary.Provider.String
 	}
 
 	if dbSummary.Error.Valid {

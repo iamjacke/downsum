@@ -6,25 +6,41 @@ package db
 
 import (
 	"context"
+	"database/sql"
 )
 
 type Querier interface {
+	CountAPIUsageLogs(ctx context.Context, arg CountAPIUsageLogsParams) (int64, error)
+	CreateAPIUsageLog(ctx context.Context, arg CreateAPIUsageLogParams) (ApiUsageLog, error)
 	CreatePromptTemplate(ctx context.Context, arg CreatePromptTemplateParams) error
 	CreateSummary(ctx context.Context, arg CreateSummaryParams) error
 	CreateUser(ctx context.Context, arg CreateUserParams) (User, error)
 	CreateUserSettings(ctx context.Context, arg CreateUserSettingsParams) error
+	DeleteOldAPIUsageLogs(ctx context.Context, createdAt sql.NullTime) error
 	DeletePromptTemplate(ctx context.Context, id int64) error
 	DeleteSummary(ctx context.Context, id int64) error
 	DeleteUser(ctx context.Context, id int64) error
+	GetAPIUsageLog(ctx context.Context, id int64) (ApiUsageLog, error)
+	GetAPIUsageLogsByModel(ctx context.Context, arg GetAPIUsageLogsByModelParams) ([]ApiUsageLog, error)
+	GetAPIUsageLogsByProvider(ctx context.Context, arg GetAPIUsageLogsByProviderParams) ([]ApiUsageLog, error)
+	GetAPIUsageLogsByStatus(ctx context.Context, arg GetAPIUsageLogsByStatusParams) ([]ApiUsageLog, error)
+	GetAPIUsageLogsBySummary(ctx context.Context, summaryID sql.NullInt64) ([]ApiUsageLog, error)
+	GetAPIUsageLogsByUser(ctx context.Context, arg GetAPIUsageLogsByUserParams) ([]ApiUsageLog, error)
+	GetAggregatedStatsByModel(ctx context.Context, arg GetAggregatedStatsByModelParams) ([]GetAggregatedStatsByModelRow, error)
+	GetAggregatedStatsByOperation(ctx context.Context, arg GetAggregatedStatsByOperationParams) ([]GetAggregatedStatsByOperationRow, error)
+	GetAggregatedStatsByProvider(ctx context.Context, arg GetAggregatedStatsByProviderParams) ([]GetAggregatedStatsByProviderRow, error)
+	GetAllAPIUsageLogs(ctx context.Context, arg GetAllAPIUsageLogsParams) ([]ApiUsageLog, error)
 	GetLatestRevision(ctx context.Context, arg GetLatestRevisionParams) (int64, error)
 	GetPromptTemplate(ctx context.Context, id int64) (PromptTemplate, error)
 	GetSubtitle(ctx context.Context, videoID string) (GetSubtitleRow, error)
 	GetSummary(ctx context.Context, id int64) (Summary, error)
 	GetSummaryBySubtitleAndTemplate(ctx context.Context, arg GetSummaryBySubtitleAndTemplateParams) (Summary, error)
+	GetSummaryTotalCost(ctx context.Context, summaryID sql.NullInt64) (GetSummaryTotalCostRow, error)
 	GetUserByEmail(ctx context.Context, email string) (User, error)
 	GetUserByGoogleID(ctx context.Context, googleID string) (User, error)
 	GetUserByID(ctx context.Context, id int64) (User, error)
 	GetUserSettings(ctx context.Context, userID int64) (UserSetting, error)
+	GetUserTotalCost(ctx context.Context, arg GetUserTotalCostParams) (interface{}, error)
 	InsertSubtitle(ctx context.Context, arg InsertSubtitleParams) error
 	ListPromptTemplates(ctx context.Context) ([]PromptTemplate, error)
 	ListSubtitles(ctx context.Context) ([]ListSubtitlesRow, error)
