@@ -12,6 +12,12 @@ const (
 	// DefaultMaxRetries is the default number of retry attempts
 	DefaultMaxRetries = 3
 
+	// DefaultMaxHealAttempts is the default number of self-heal attempts
+	DefaultMaxHealAttempts = 1
+
+	// DefaultHealBackoff is the default delay before a self-heal attempt
+	DefaultHealBackoff = 5 * time.Minute
+
 	// MaxRetryBackoff is the maximum backoff duration for retries
 	MaxRetryBackoff = 5 * time.Minute
 

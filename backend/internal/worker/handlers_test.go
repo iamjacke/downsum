@@ -140,7 +140,7 @@ func TestHandleFetchTask_InvalidPayload(t *testing.T) {
 				Data: "invalid_string_data",
 			},
 			wantErr: true,
-			errMsg:  "invalid payload type",
+			errMsg:  "unsupported payload type",
 		},
 		{
 			name: "nil_data",
@@ -305,7 +305,7 @@ func TestHandleSummaryTask_InvalidPayload(t *testing.T) {
 
 	err := handlers.HandleSummaryTask(context.Background(), task)
 	assert.Error(t, err)
-	assert.Contains(t, err.Error(), "invalid payload type")
+	assert.Contains(t, err.Error(), "unsupported payload type")
 }
 
 func TestHandleSummaryTask_GetContentError(t *testing.T) {
@@ -396,7 +396,7 @@ func TestHandleDeleteTask_InvalidPayload(t *testing.T) {
 
 	err := handlers.HandleDeleteTask(context.Background(), task)
 	assert.Error(t, err)
-	assert.Contains(t, err.Error(), "invalid payload type")
+	assert.Contains(t, err.Error(), "unsupported payload type")
 }
 
 func TestHandleDeleteTask_DeleteError(t *testing.T) {

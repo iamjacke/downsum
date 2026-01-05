@@ -261,44 +261,44 @@ func TestPool_TaskExecution(t *testing.T) {
 
 func TestPool_RetryLogic(t *testing.T) {
 	tests := []struct {
-		name           string
-		maxRetries     int
-		failUntil      int
-		expectedCalls  int
-		expectedErr    bool
-		waitTime       time.Duration
+		name          string
+		maxRetries    int
+		failUntil     int
+		expectedCalls int
+		expectedErr   bool
+		waitTime      time.Duration
 	}{
 		{
-			name:           "task_succeeds_on_first_attempt",
-			maxRetries:     3,
-			failUntil:      0,
-			expectedCalls:  1,
-			expectedErr:    false,
-			waitTime:       500 * time.Millisecond,
+			name:          "task_succeeds_on_first_attempt",
+			maxRetries:    3,
+			failUntil:     0,
+			expectedCalls: 1,
+			expectedErr:   false,
+			waitTime:      500 * time.Millisecond,
 		},
 		{
-			name:           "task_succeeds_on_second_attempt",
-			maxRetries:     3,
-			failUntil:      1,
-			expectedCalls:  2,
-			expectedErr:    false,
-			waitTime:       3 * time.Second, // First attempt + 2s backoff + second attempt
+			name:          "task_succeeds_on_second_attempt",
+			maxRetries:    3,
+			failUntil:     1,
+			expectedCalls: 2,
+			expectedErr:   false,
+			waitTime:      3 * time.Second, // First attempt + 2s backoff + second attempt
 		},
 		{
-			name:           "task_succeeds_on_third_attempt",
-			maxRetries:     3,
-			failUntil:      2,
-			expectedCalls:  3,
-			expectedErr:    false,
-			waitTime:       7 * time.Second, // First + 2s + second + 4s + third
+			name:          "task_succeeds_on_third_attempt",
+			maxRetries:    3,
+			failUntil:     2,
+			expectedCalls: 3,
+			expectedErr:   false,
+			waitTime:      7 * time.Second, // First + 2s + second + 4s + third
 		},
 		{
-			name:           "task_fails_after_max_retries",
-			maxRetries:     3,
-			failUntil:      10, // Always fail
-			expectedCalls:  3,
-			expectedErr:    true,
-			waitTime:       8 * time.Second, // All retries with backoff
+			name:          "task_fails_after_max_retries",
+			maxRetries:    3,
+			failUntil:     10, // Always fail
+			expectedCalls: 3,
+			expectedErr:   true,
+			waitTime:      8 * time.Second, // All retries with backoff
 		},
 	}
 
@@ -392,6 +392,71 @@ func TestPool_ExponentialBackoff(t *testing.T) {
 		assert.GreaterOrEqual(t, delay2, 4*time.Second)
 		assert.Less(t, delay2, 5*time.Second)
 	}
+}
+
+func TestPool_NonRetryableSkipsRetries(t *testing.T) {
+	logger, _ := zap.NewDevelopment()
+	pool := NewPool(logger, 1)
+	pool.Start()
+	defer pool.GracefulStop()
+
+	var callCount atomic.Int32
+	handler := func(ctx context.Context, task *Task) error {
+		callCount.Add(1)
+		return NonRetryable(errors.New("non-retryable error"))
+	}
+
+	pool.RegisterHandler("non_retryable", handler)
+
+	task := &Task{
+		ID:         "non_retry_task",
+		Type:       "non_retryable",
+		Data:       map[string]interface{}{},
+		Priority:   PriorityNormal,
+		MaxRetries: 3,
+	}
+
+	err := pool.SubmitTask(task)
+	require.NoError(t, err)
+
+	time.Sleep(200 * time.Millisecond)
+
+	assert.Equal(t, int32(1), callCount.Load())
+}
+
+func TestPool_SelfHealResubmits(t *testing.T) {
+	logger, _ := zap.NewDevelopment()
+	pool := NewPool(logger, 1)
+	pool.Start()
+	defer pool.GracefulStop()
+
+	var callCount atomic.Int32
+	handler := func(ctx context.Context, task *Task) error {
+		if callCount.Add(1) == 1 {
+			return WithHeal(Retryable(errors.New("retryable error")), HealPlan{
+				Delay:       10 * time.Millisecond,
+				MaxAttempts: 1,
+			})
+		}
+		return nil
+	}
+
+	pool.RegisterHandler("heal_test", handler)
+
+	task := &Task{
+		ID:         "heal_task",
+		Type:       "heal_test",
+		Data:       map[string]interface{}{},
+		Priority:   PriorityNormal,
+		MaxRetries: 1,
+	}
+
+	err := pool.SubmitTask(task)
+	require.NoError(t, err)
+
+	time.Sleep(200 * time.Millisecond)
+
+	assert.Equal(t, int32(2), callCount.Load())
 }
 
 func TestPool_NoHandlerRegistered(t *testing.T) {
