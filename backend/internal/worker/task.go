@@ -36,6 +36,28 @@ type SummaryTaskPayload struct {
 	Model      string
 }
 
+// PayloadAs extracts a typed payload from a task.
+func PayloadAs[T any](task *Task) (T, bool) {
+	var zero T
+	if task == nil {
+		return zero, false
+	}
+	payload, ok := task.Data.(T)
+	if !ok {
+		return zero, false
+	}
+	return payload, true
+}
+
+// Clone returns a shallow copy of the task.
+func (t *Task) Clone() *Task {
+	if t == nil {
+		return nil
+	}
+	copy := *t
+	return &copy
+}
+
 // NewFetchTask creates a new fetch task.
 func NewFetchTask(videoID string) *Task {
 	return &Task{

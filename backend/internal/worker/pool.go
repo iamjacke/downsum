@@ -22,12 +22,13 @@ const (
 
 // Task represents a task to be executed
 type Task struct {
-	ID         string       // Unique task identifier
-	Type       string       // Task type
-	Data       interface{}  // Task data
-	Priority   TaskPriority // Task priority
-	Retries    int          // Number of retry attempts made
-	MaxRetries int          // Maximum number of retry attempts allowed
+	ID           string       // Unique task identifier
+	Type         string       // Task type
+	Data         interface{}  // Task data
+	Priority     TaskPriority // Task priority
+	Retries      int          // Number of retry attempts made
+	MaxRetries   int          // Maximum number of retry attempts allowed
+	HealAttempts int          // Number of self-heal attempts made
 }
 
 // HandlerFunc defines a task handler function
@@ -222,6 +223,7 @@ func (p *Pool) processTask(task *Task) error {
 	}
 
 	var err error
+	var lastFailure *TaskFailure
 	for task.Retries < task.MaxRetries {
 		// Create context with timeout for each attempt
 		ctx, cancel := context.WithTimeout(p.ctx, DefaultTaskTimeout)
@@ -231,6 +233,10 @@ func (p *Pool) processTask(task *Task) error {
 
 		if err == nil {
 			return nil
+		}
+		lastFailure = ensureTaskFailure(err)
+		if !lastFailure.Retryable {
+			return p.finalizeFailure(task, lastFailure)
 		}
 
 		// Check if main context is cancelled
@@ -266,7 +272,101 @@ func (p *Pool) processTask(task *Task) error {
 		}
 	}
 
-	return fmt.Errorf("task failed after %d retries: %w", task.Retries, err)
+	if lastFailure == nil {
+		lastFailure = ensureTaskFailure(err)
+	}
+	return p.finalizeFailure(task, lastFailure)
+}
+
+func (p *Pool) finalizeFailure(task *Task, failure *TaskFailure) error {
+	if failure == nil {
+		return fmt.Errorf("task failed after %d retries", task.Retries)
+	}
+
+	if p.maybeScheduleHeal(task, failure) {
+		return fmt.Errorf("task scheduled for self-heal: %w", failure.Err)
+	}
+
+	if failure.Retryable {
+		return fmt.Errorf("task failed after %d retries: %w", task.Retries, failure.Err)
+	}
+
+	return fmt.Errorf("task failed (non-retryable): %w", failure.Err)
+}
+
+func (p *Pool) maybeScheduleHeal(task *Task, failure *TaskFailure) bool {
+	if failure.Heal == nil || task == nil {
+		return false
+	}
+
+	maxAttempts := failure.Heal.MaxAttempts
+	if maxAttempts <= 0 {
+		maxAttempts = DefaultMaxHealAttempts
+	}
+	if task.HealAttempts >= maxAttempts {
+		return false
+	}
+
+	healTask := p.buildHealTask(task, *failure.Heal)
+	if healTask == nil {
+		return false
+	}
+
+	delay := failure.Heal.Delay
+	if delay <= 0 {
+		delay = DefaultHealBackoff
+	}
+
+	p.logger.Info("scheduling task self-heal",
+		zap.String("task_id", task.ID),
+		zap.String("heal_task_id", healTask.ID),
+		zap.Int("heal_attempt", healTask.HealAttempts),
+		zap.Int("max_heal_attempts", maxAttempts),
+		zap.Duration("delay", delay),
+		zap.Error(failure.Err))
+
+	go func() {
+		timer := time.NewTimer(delay)
+		defer timer.Stop()
+		select {
+		case <-p.stop:
+			return
+		case <-p.ctx.Done():
+			return
+		case <-timer.C:
+			if err := p.SubmitTask(healTask); err != nil {
+				p.logger.Error("failed to submit self-heal task",
+					zap.String("task_id", task.ID),
+					zap.String("heal_task_id", healTask.ID),
+					zap.Error(err))
+			}
+		}
+	}()
+
+	return true
+}
+
+func (p *Pool) buildHealTask(task *Task, plan HealPlan) *Task {
+	var next *Task
+	if plan.Task != nil {
+		next = plan.Task.Clone()
+	} else {
+		next = task.Clone()
+	}
+
+	if next == nil {
+		return nil
+	}
+
+	next.HealAttempts = task.HealAttempts + 1
+	next.Retries = 0
+	if next.MaxRetries <= 0 {
+		next.MaxRetries = DefaultMaxRetries
+	}
+	if next.ID == task.ID {
+		next.ID = fmt.Sprintf("%s_heal_%d", task.ID, next.HealAttempts)
+	}
+	return next
 }
 
 // AddToQueue adds a task to the monitoring queue

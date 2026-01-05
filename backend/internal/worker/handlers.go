@@ -8,6 +8,7 @@ import (
 	"strconv"
 
 	"github.com/Jacke/downsum/internal/application"
+	"github.com/Jacke/downsum/internal/downsub"
 	"github.com/Jacke/downsum/internal/repository"
 	"github.com/Jacke/downsum/internal/service"
 	"github.com/Jacke/downsum/internal/storage"
@@ -69,15 +70,19 @@ func (h *TaskHandlers) HandleFetchTask(ctx context.Context, task *Task) error {
 	payload, err := fetchPayloadFromTask(task)
 	if err != nil {
 		h.logger.Error("HandleFetchTask invalid payload", zap.Error(err), zap.Any("task", task))
-		return fmt.Errorf("invalid payload type for fetch task")
+		return NonRetryable(err)
 	}
 
-	return h.subtitleTasks.FetchSubtitles(ctx, payload.VideoID, application.FetchSubtitleOptions{
+	if err := h.subtitleTasks.FetchSubtitles(ctx, payload.VideoID, application.FetchSubtitleOptions{
 		TemplateID:  payload.TemplateID,
 		Language:    payload.Language,
 		SkipSummary: payload.SkipSummary,
 		MaxRetries:  task.MaxRetries,
-	})
+	}); err != nil {
+		return classifyFetchError(task, err)
+	}
+
+	return nil
 }
 
 // HandleSummaryTask processes a summary task.
@@ -85,39 +90,48 @@ func (h *TaskHandlers) HandleSummaryTask(ctx context.Context, task *Task) error 
 	payload, err := summaryPayloadFromTask(task)
 	if err == nil {
 		if h.summaryTasks == nil {
-			return fmt.Errorf("summary task service unavailable")
+			return NonRetryable(fmt.Errorf("summary task service unavailable"))
 		}
 
-		return h.summaryTasks.ProcessSummaryTask(ctx, application.SummaryTaskRequest{
+		if err := h.summaryTasks.ProcessSummaryTask(ctx, application.SummaryTaskRequest{
 			SummaryID:  payload.SummaryID,
 			SubtitleID: payload.SubtitleID,
 			TemplateID: payload.TemplateID,
 			Language:   payload.Language,
 			Provider:   payload.Provider,
 			Model:      payload.Model,
-		})
+		}); err != nil {
+			return classifySummaryError(task, err)
+		}
+		return nil
 	}
 
 	if !errors.Is(err, errMissingSummaryPayload) {
-		return err
+		return NonRetryable(err)
 	}
 
 	videoID, err := videoIDFromTask(task)
 	if err != nil {
-		return fmt.Errorf("invalid payload type for summary task")
+		return NonRetryable(err)
 	}
 
-	return h.subtitleTasks.SummarizeSubtitle(ctx, videoID)
+	if err := h.subtitleTasks.SummarizeSubtitle(ctx, videoID); err != nil {
+		return WithHeal(Retryable(err), healPlanForTask(task))
+	}
+	return nil
 }
 
 // HandleDeleteTask processes a delete task.
 func (h *TaskHandlers) HandleDeleteTask(ctx context.Context, task *Task) error {
 	videoID, err := videoIDFromTask(task)
 	if err != nil {
-		return fmt.Errorf("invalid payload type for delete task")
+		return NonRetryable(err)
 	}
 
-	return h.subtitleTasks.DeleteSubtitle(ctx, videoID)
+	if err := h.subtitleTasks.DeleteSubtitle(ctx, videoID); err != nil {
+		return Retryable(err)
+	}
+	return nil
 }
 
 type summaryTaskEnqueuer struct {
@@ -186,17 +200,19 @@ func videoIDFromTask(task *Task) (string, error) {
 }
 
 func fetchPayloadFromTask(task *Task) (FetchTaskPayload, error) {
-	switch payload := task.Data.(type) {
-	case FetchTaskPayload:
+	if payload, ok := PayloadAs[FetchTaskPayload](task); ok {
 		if payload.VideoID == "" {
 			return FetchTaskPayload{}, fmt.Errorf("missing videoID in payload")
 		}
 		return payload, nil
-	case *FetchTaskPayload:
+	}
+	if payload, ok := PayloadAs[*FetchTaskPayload](task); ok {
 		if payload == nil || payload.VideoID == "" {
 			return FetchTaskPayload{}, fmt.Errorf("missing videoID in payload")
 		}
 		return *payload, nil
+	}
+	switch payload := task.Data.(type) {
 	case VideoTaskPayload:
 		if payload.VideoID == "" {
 			return FetchTaskPayload{}, fmt.Errorf("missing videoID in payload")
@@ -247,8 +263,7 @@ func fetchPayloadFromTask(task *Task) (FetchTaskPayload, error) {
 }
 
 func summaryPayloadFromTask(task *Task) (SummaryTaskPayload, error) {
-	switch payload := task.Data.(type) {
-	case SummaryTaskPayload:
+	if payload, ok := PayloadAs[SummaryTaskPayload](task); ok {
 		if payload.SummaryID <= 0 || payload.SubtitleID <= 0 || payload.TemplateID <= 0 {
 			return SummaryTaskPayload{}, fmt.Errorf("invalid summary payload")
 		}
@@ -256,14 +271,18 @@ func summaryPayloadFromTask(task *Task) (SummaryTaskPayload, error) {
 			payload.Language = "en"
 		}
 		return payload, nil
-	case *SummaryTaskPayload:
+	}
+	if payload, ok := PayloadAs[*SummaryTaskPayload](task); ok {
 		if payload == nil {
 			return SummaryTaskPayload{}, fmt.Errorf("invalid summary payload")
 		}
 		return summaryPayloadFromTask(&Task{Data: *payload})
+	}
+	switch task.Data.(type) {
 	case VideoTaskPayload, *VideoTaskPayload, FetchTaskPayload, *FetchTaskPayload:
 		return SummaryTaskPayload{}, errMissingSummaryPayload
 	case map[string]interface{}:
+		payload := task.Data.(map[string]interface{})
 		rawSummaryID, ok := payload["summary_id"]
 		if !ok {
 			return SummaryTaskPayload{}, errMissingSummaryPayload
@@ -337,5 +356,28 @@ func int64FromValue(value interface{}) (int64, bool) {
 		return parsed, err == nil
 	default:
 		return 0, false
+	}
+}
+
+func classifyFetchError(task *Task, err error) error {
+	if errors.Is(err, downsub.ErrEmptyURL) || errors.Is(err, downsub.ErrNoSubtitleToken) {
+		return NonRetryable(err)
+	}
+	return WithHeal(Retryable(err), healPlanForTask(task))
+}
+
+func classifySummaryError(task *Task, err error) error {
+	return WithHeal(Retryable(err), healPlanForTask(task))
+}
+
+func healPlanForTask(task *Task) HealPlan {
+	next := task.Clone()
+	if next != nil {
+		next.Priority = PriorityLow
+	}
+	return HealPlan{
+		Task:        next,
+		Delay:       DefaultHealBackoff,
+		MaxAttempts: DefaultMaxHealAttempts,
 	}
 }
