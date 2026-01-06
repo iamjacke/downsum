@@ -7,8 +7,10 @@ import (
 	"errors"
 	"fmt"
 	"net/url"
+	"os"
 	"path/filepath"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/Jacke/downsum/internal/downsub"
@@ -30,6 +32,7 @@ const (
 var (
 	downsubFetch    = downsub.Fetch
 	downsubDownload = downsub.Download
+	downsubInitOnce sync.Once
 )
 
 // SubtitleContentService handles the storage and retrieval of subtitle content files.
@@ -52,6 +55,7 @@ type SubtitleContentService struct {
 // Returns:
 //   - *SubtitleContentService: A new SubtitleContentService instance
 func NewSubtitleContentService(storage storage.Storage, subSvc SubtitleServiceInterface, logger *zap.Logger) *SubtitleContentService {
+	downsubInitOnce.Do(initDownsubOverrides)
 	return &SubtitleContentService{
 		storage: storage,
 		subSvc:  subSvc,
@@ -290,4 +294,25 @@ func (s *SubtitleContentService) GetAbsolutePath(videoID, filename string) (stri
 		return filepath.Join(svc.StoragePath(), videoID, filename), true
 	}
 	return "", false
+}
+
+func initDownsubOverrides() {
+	if os.Getenv("DOWNSUB_STUB") == "" {
+		return
+	}
+
+	downsubFetch = func(ctx context.Context, videoURL string) (*downsub.Result, error) {
+		return &downsub.Result{
+			Title:  "stub-title",
+			Token:  "stub-token",
+			Status: "200",
+		}, nil
+	}
+
+	downsubDownload = func(ctx context.Context, res *downsub.Result, format string) ([]byte, error) {
+		if res == nil || res.Token == "" {
+			return nil, downsub.ErrNoSubtitleToken
+		}
+		return []byte("stub subtitles"), nil
+	}
 }
