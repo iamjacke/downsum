@@ -33,6 +33,7 @@ export const useSubtitlesList = ({
   const [totalPages, setTotalPages] = useState(1);
   const [totalResults, setTotalResults] = useState(0);
   const retryTimeoutRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const requestControllerRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -54,7 +55,12 @@ export const useSubtitlesList = ({
         url = `${apiHost}/api/v1/list?page=${pageNum}&limit=${pageSize}`;
       }
       console.log("Fetching:", url);
-      fetch(url)
+      if (requestControllerRef.current) {
+        requestControllerRef.current.abort();
+      }
+      const controller = new AbortController();
+      requestControllerRef.current = controller;
+      fetch(url, { signal: controller.signal })
         .then((res) => {
           if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
           return res.json();
@@ -70,7 +76,10 @@ export const useSubtitlesList = ({
             setTotalPages(Math.ceil(total / limit));
           }
         })
-        .catch(() => {
+        .catch((err) => {
+          if (err && typeof err === "object" && (err as Error).name === "AbortError") {
+            return;
+          }
           console.log("Fetch failed, retrying...");
           if (!cancelled) setIsListLoading(false);
           attempts += 1;
@@ -105,6 +114,10 @@ export const useSubtitlesList = ({
       if (retryTimeoutRef.current) {
         clearInterval(retryTimeoutRef.current);
         retryTimeoutRef.current = null;
+      }
+      if (requestControllerRef.current) {
+        requestControllerRef.current.abort();
+        requestControllerRef.current = null;
       }
     };
   }, [
