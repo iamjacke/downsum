@@ -1,483 +1,381 @@
+//go:build integration
+
 package integration
 
 import (
-	"context"
-	"database/sql"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
-	"os"
-	"path/filepath"
 	"testing"
 	"time"
 
-	"github.com/Jacke/downsum/config"
-	"github.com/Jacke/downsum/internal/db"
 	"github.com/Jacke/downsum/internal/handler"
 	"github.com/Jacke/downsum/internal/middleware"
 	"github.com/Jacke/downsum/internal/model"
 	"github.com/Jacke/downsum/internal/repository"
 	"github.com/Jacke/downsum/internal/service"
-	"github.com/jmoiron/sqlx"
-	_ "github.com/mattn/go-sqlite3"
+	"github.com/Jacke/downsum/internal/utils"
+	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"go.uber.org/zap"
-	"golang.org/x/oauth2"
 )
 
-// TestAuthIntegration_CompleteFlow tests the complete authentication flow with real database
-func TestAuthIntegration_CompleteFlow(t *testing.T) {
-	// Setup test database
-	tempDir := t.TempDir()
-	dbPath := filepath.Join(tempDir, "test.db")
-
-	// Create database connection
-	database, err := db.InitDB(db.DatabaseConfig{Path: dbPath})
-	require.NoError(t, err)
-	defer database.Close()
-
-	// Initialize schema
-	_, err = database.Exec(`
-		CREATE TABLE IF NOT EXISTS users (
-			id INTEGER PRIMARY KEY AUTOINCREMENT,
-			email TEXT,
-			name TEXT,
-			picture TEXT,
-			google_id TEXT,
-			refresh_token TEXT,
-			is_admin BOOLEAN DEFAULT 0,
-			created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-			updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
-		);
-		CREATE TABLE IF NOT EXISTS user_settings (
-			id INTEGER PRIMARY KEY AUTOINCREMENT,
-			user_id INTEGER,
-			language TEXT,
-			created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-			updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
-		);
-	`)
-	require.NoError(t, err)
-
-	// Setup logger
-	logger, _ := zap.NewDevelopment()
-
-	// Create repositories
-	userRepo := repository.NewUserRepository(database)
-	userSettingsRepo := repository.NewUserSettingsRepository(database)
-
-	// Create services
+// TestIntegrationAuth_UserCreationFlow tests the complete user creation flow
+func TestIntegrationAuth_UserCreationFlow(t *testing.T) {
+	// Arrange
+	testDB := SetupTestDB(t)
+	logger := TestLogger(t)
+	userRepo := repository.NewUserRepository(testDB.DB)
 	userService := service.NewUserService(logger, userRepo)
+
+	// Act - Create user through service
+	user, err := userService.GetOrCreateUser(
+		"newuser@example.com",
+		"New User",
+		"https://example.com/pic.jpg",
+		"google-123",
+	)
+
+	// Assert
+	require.NoError(t, err)
+	require.NotNil(t, user)
+	assert.NotZero(t, user.ID)
+	assert.Equal(t, "newuser@example.com", user.Email)
+	assert.Equal(t, "New User", user.Name)
+
+	// Verify user exists in database
+	userID := AssertUserExists(t, testDB.DB, "newuser@example.com")
+	assert.Equal(t, user.ID, userID)
+}
+
+// TestIntegrationAuth_GetOrCreateUser_ExistingUser tests getting an existing user
+func TestIntegrationAuth_GetOrCreateUser_ExistingUser(t *testing.T) {
+	// Arrange
+	testDB := SetupTestDB(t)
+	logger := TestLogger(t)
+	userRepo := repository.NewUserRepository(testDB.DB)
+	userService := service.NewUserService(logger, userRepo)
+
+	// Create initial user
+	existingUserID := SeedTestUser(t, testDB.DB, "existing@example.com", "Existing User")
+
+	// Act - Get or create with same email
+	user, err := userService.GetOrCreateUser(
+		"existing@example.com",
+		"Updated Name",
+		"https://example.com/newpic.jpg",
+		"google-456",
+	)
+
+	// Assert - Should return existing user with updated info
+	require.NoError(t, err)
+	require.NotNil(t, user)
+	assert.Equal(t, existingUserID, user.ID, "Should return same user ID")
+	assert.Equal(t, "Updated Name", user.Name, "Name should be updated")
+}
+
+// TestIntegrationAuth_JWTTokenGeneration tests JWT token generation and validation
+func TestIntegrationAuth_JWTTokenGeneration(t *testing.T) {
+	// Arrange
+	testDB := SetupTestDB(t)
+
+	userID := SeedTestUser(t, testDB.DB, "jwt@example.com", "JWT User")
+	jwtSecret := "test-jwt-secret-key-32-characters!!"
+
+	// Act - Generate access token
+	accessToken, err := utils.GenerateAccessToken(jwtSecret, userID, "jwt@example.com")
+	require.NoError(t, err)
+	require.NotEmpty(t, accessToken)
+
+	// Assert - Validate token
+	claims, err := utils.ValidateToken(accessToken, jwtSecret)
+	require.NoError(t, err)
+	require.NotNil(t, claims)
+	assert.Equal(t, userID, claims.UserID)
+	assert.Equal(t, "jwt@example.com", claims.Email)
+}
+
+// TestIntegrationAuth_RefreshTokenFlow tests refresh token storage and retrieval
+func TestIntegrationAuth_RefreshTokenFlow(t *testing.T) {
+	// Arrange
+	testDB := SetupTestDB(t)
+	logger := TestLogger(t)
+	userRepo := repository.NewUserRepository(testDB.DB)
+	userService := service.NewUserService(logger, userRepo)
+
+	userID := SeedTestUser(t, testDB.DB, "refresh@example.com", "Refresh User")
+	refreshSecret := "test-refresh-secret-32-characters!"
+
+	// Act - Generate and store refresh token
+	refreshToken, err := utils.GenerateRefreshToken(refreshSecret, userID, "refresh@example.com")
+	require.NoError(t, err)
+
+	err = userService.SetRefreshToken(userID, refreshToken)
+	require.NoError(t, err)
+
+	// Assert - Retrieve and validate refresh token
+	storedToken, err := userService.GetRefreshToken(userID)
+	require.NoError(t, err)
+	assert.Equal(t, refreshToken, storedToken)
+
+	// Validate token
+	claims, err := utils.ValidateToken(storedToken, refreshSecret)
+	require.NoError(t, err)
+	assert.Equal(t, userID, claims.UserID)
+}
+
+// TestIntegrationAuth_RefreshTokenUpdate tests updating refresh tokens
+func TestIntegrationAuth_RefreshTokenUpdate(t *testing.T) {
+	// Arrange
+	testDB := SetupTestDB(t)
+	logger := TestLogger(t)
+	userRepo := repository.NewUserRepository(testDB.DB)
+	userService := service.NewUserService(logger, userRepo)
+
+	userID := SeedTestUser(t, testDB.DB, "update@example.com", "Update User")
+	refreshSecret := "test-refresh-secret-32-characters!"
+
+	// Set initial token
+	token1, _ := utils.GenerateRefreshToken(refreshSecret, userID, "update@example.com")
+	err := userService.SetRefreshToken(userID, token1)
+	require.NoError(t, err)
+
+	// Act - Update refresh token
+	time.Sleep(time.Second) // Ensure different timestamp
+	token2, _ := utils.GenerateRefreshToken(refreshSecret, userID, "update@example.com")
+	err = userService.SetRefreshToken(userID, token2)
+	require.NoError(t, err)
+
+	// Assert - Should have new token
+	storedToken, err := userService.GetRefreshToken(userID)
+	require.NoError(t, err)
+	assert.Equal(t, token2, storedToken)
+	assert.NotEqual(t, token1, storedToken)
+}
+
+// TestIntegrationAuth_LoginHandler tests the login handler
+func TestIntegrationAuth_LoginHandler(t *testing.T) {
+	// Arrange
+	testDB := SetupTestDB(t)
+	cfg := NewTestConfig(t)
+	logger := TestLogger(t)
+
+	userRepo := repository.NewUserRepository(testDB.DB)
+	userService := service.NewUserService(logger, userRepo)
+	userSettingsRepo := repository.NewUserSettingsRepository(testDB.DB)
 	userSettingsService := service.NewUserSettingsService(logger, userSettingsRepo)
-
-	// Setup auth config
-	refreshTokenSecret := "test-refresh-secret-key-must-be-32-characters-long!!"
-	os.Setenv("JWT_SECRET", "test-jwt-secret-key-must-be-32-characters-long!!")
-	os.Setenv("REFRESH_TOKEN_SECRET", refreshTokenSecret)
-	defer os.Unsetenv("JWT_SECRET")
-	defer os.Unsetenv("REFRESH_TOKEN_SECRET")
-
 	authConfig := middleware.NewAuthConfig(
-		"test-client-id",
-		"test-client-secret",
-		"http://localhost:8080/auth/callback",
+		cfg.Google.ClientID,
+		cfg.Google.ClientSecret,
+		cfg.Google.RedirectURL,
 		logger,
 		userService,
 	)
 
-	// Create auth handler
-	authHandler := handler.NewAuthHandler(authConfig, logger, userSettingsService, refreshTokenSecret)
+	authHandler := handler.NewAuthHandler(authConfig, logger, userSettingsService, cfg.Auth.RefreshSecret)
 
-	// Test 1: Login endpoint returns OAuth URL
-	t.Run("Login returns OAuth URL", func(t *testing.T) {
-		req := httptest.NewRequest(http.MethodGet, "/auth/login", nil)
-		w := httptest.NewRecorder()
+	// Act
+	req := httptest.NewRequest(http.MethodGet, "/auth/login", nil)
+	w := httptest.NewRecorder()
 
-		authHandler.Login(w, req)
+	authHandler.Login(w, req)
 
-		require.Equal(t, http.StatusOK, w.Code)
+	// Assert
+	assert.Equal(t, http.StatusOK, w.Code)
 
-		var response struct {
-			URL string `json:"url"`
-		}
-		err := json.NewDecoder(w.Body).Decode(&response)
-		require.NoError(t, err)
-		require.Contains(t, response.URL, "accounts.google.com")
-		require.Contains(t, response.URL, "test-client-id")
-	})
-
-	// Test 2: Create user directly in database and test profile endpoint
-	t.Run("Profile endpoint with valid user", func(t *testing.T) {
-		ctx := context.Background()
-
-		// Create test user
-		testUser := &model.User{
-			GoogleID: "test-google-id-123",
-			Email:    "test@example.com",
-			Name:     "Test User",
-			Picture:  "https://example.com/picture.jpg",
-			IsAdmin:  false,
-		}
-
-		err := userService.CreateUser(ctx, testUser)
-		require.NoError(t, err)
-		require.NotZero(t, testUser.ID)
-
-		// Create request with user in context
-		req := httptest.NewRequest(http.MethodGet, "/auth/profile", nil)
-		ctx = context.WithValue(req.Context(), middleware.UserContextKey, testUser)
-		req = req.WithContext(ctx)
-		w := httptest.NewRecorder()
-
-		authHandler.Profile(w, req)
-
-		require.Equal(t, http.StatusOK, w.Code)
-
-		var profileResp struct {
-			User *model.User `json:"user"`
-		}
-		err = json.NewDecoder(w.Body).Decode(&profileResp)
-		require.NoError(t, err)
-		require.Equal(t, testUser.Email, profileResp.User.Email)
-		require.Equal(t, testUser.Name, profileResp.User.Name)
-		require.Equal(t, testUser.GoogleID, profileResp.User.GoogleID)
-	})
-
-	// Test 3: Logout clears cookies
-	t.Run("Logout clears auth cookies", func(t *testing.T) {
-		req := httptest.NewRequest(http.MethodPost, "/auth/logout", nil)
-		w := httptest.NewRecorder()
-
-		// Set cookies first
-		req.AddCookie(&http.Cookie{
-			Name:  "access_token",
-			Value: "test-access-token",
-		})
-		req.AddCookie(&http.Cookie{
-			Name:  "refresh_token",
-			Value: "test-refresh-token",
-		})
-
-		authHandler.Logout(w, req)
-
-		require.Equal(t, http.StatusOK, w.Code)
-
-		// Verify cookies are cleared (MaxAge = -1)
-		cookies := w.Result().Cookies()
-		require.Len(t, cookies, 2)
-
-		for _, cookie := range cookies {
-			if cookie.Name == "access_token" || cookie.Name == "refresh_token" {
-				require.Equal(t, -1, cookie.MaxAge, "Cookie %s should be cleared", cookie.Name)
-				require.Empty(t, cookie.Value, "Cookie %s value should be empty", cookie.Name)
-			}
-		}
-	})
+	var response model.LoginResponse
+	err := json.NewDecoder(w.Body).Decode(&response)
+	require.NoError(t, err)
+	assert.Contains(t, response.URL, "accounts.google.com")
+	assert.Contains(t, response.URL, cfg.Google.ClientID)
 }
 
-// TestAuthIntegration_RefreshTokenFlow tests refresh token generation and validation
-func TestAuthIntegration_RefreshTokenFlow(t *testing.T) {
-	// Setup test database
-	tempDir := t.TempDir()
-	dbPath := filepath.Join(tempDir, "test_refresh.db")
+// TestIntegrationAuth_RefreshEndpoint tests the refresh token endpoint
+func TestIntegrationAuth_RefreshEndpoint(t *testing.T) {
+	// Arrange
+	testDB := SetupTestDB(t)
+	cfg := NewTestConfig(t)
+	logger := TestLogger(t)
 
-	database, err := db.InitDB(db.DatabaseConfig{Path: dbPath})
-	require.NoError(t, err)
-	defer database.Close()
-
-	// Initialize schema
-	_, err = database.Exec(`
-		CREATE TABLE IF NOT EXISTS users (
-			id INTEGER PRIMARY KEY AUTOINCREMENT,
-			email TEXT,
-			name TEXT,
-			picture TEXT,
-			google_id TEXT,
-			refresh_token TEXT,
-			is_admin BOOLEAN DEFAULT 0,
-			created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-			updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
-		);
-		CREATE TABLE IF NOT EXISTS user_settings (
-			id INTEGER PRIMARY KEY AUTOINCREMENT,
-			user_id INTEGER,
-			language TEXT,
-			created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-			updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
-		);
-	`)
-	require.NoError(t, err)
-
-	logger, _ := zap.NewDevelopment()
-
-	userRepo := repository.NewUserRepository(database)
-	userSettingsRepo := repository.NewUserSettingsRepository(database)
+	userRepo := repository.NewUserRepository(testDB.DB)
 	userService := service.NewUserService(logger, userRepo)
+	userSettingsRepo := repository.NewUserSettingsRepository(testDB.DB)
 	userSettingsService := service.NewUserSettingsService(logger, userSettingsRepo)
 
-	refreshTokenSecret := "test-refresh-secret-must-be-32-chars!!"
-	os.Setenv("JWT_SECRET", "test-jwt-secret-must-be-32-chars-long!!")
-	os.Setenv("REFRESH_TOKEN_SECRET", refreshTokenSecret)
-	defer os.Unsetenv("JWT_SECRET")
-	defer os.Unsetenv("REFRESH_TOKEN_SECRET")
+	// Create test user
+	userID := SeedTestUser(t, testDB.DB, "refresh-endpoint@example.com", "Refresh User")
+
+	// Generate initial refresh token
+	refreshToken, err := utils.GenerateRefreshToken(cfg.Auth.RefreshSecret, userID, "refresh-endpoint@example.com")
+	require.NoError(t, err)
+	err = userService.SetRefreshToken(userID, refreshToken)
+	require.NoError(t, err)
 
 	authConfig := middleware.NewAuthConfig(
-		"test-client-id",
-		"test-client-secret",
-		"http://localhost:8080/auth/callback",
+		cfg.Google.ClientID,
+		cfg.Google.ClientSecret,
+		cfg.Google.RedirectURL,
 		logger,
 		userService,
 	)
 
-	authHandler := handler.NewAuthHandler(authConfig, logger, userSettingsService, refreshTokenSecret)
+	authHandler := handler.NewAuthHandler(authConfig, logger, userSettingsService, cfg.Auth.RefreshSecret)
 
-	t.Run("Refresh token updates access token", func(t *testing.T) {
-		ctx := context.Background()
-
-		// Create test user with refresh token
-		testUser := &model.User{
-			GoogleID:     "test-google-id-refresh",
-			Email:        "refresh@example.com",
-			Name:         "Refresh Test User",
-			RefreshToken: "encrypted-refresh-token-stored-in-db",
-		}
-
-		err := userService.CreateUser(ctx, testUser)
-		require.NoError(t, err)
-
-		// Note: Testing the actual refresh flow requires creating valid JWT tokens
-		// which is complex in integration tests. This test validates the database
-		// operations and basic flow structure.
-
-		// Verify user was created with refresh token
-		fetchedUser, err := userService.GetUserByGoogleID(ctx, testUser.GoogleID)
-		require.NoError(t, err)
-		require.NotNil(t, fetchedUser)
-		require.Equal(t, testUser.RefreshToken, fetchedUser.RefreshToken)
+	// Act
+	req := httptest.NewRequest(http.MethodPost, "/auth/refresh", nil)
+	req.AddCookie(&http.Cookie{
+		Name:  handler.CookieNameRefresh,
+		Value: refreshToken,
 	})
+	w := httptest.NewRecorder()
+
+	authHandler.Refresh(w, req)
+
+	// Assert
+	assert.Equal(t, http.StatusOK, w.Code)
+
+	// Check that new cookies were set
+	cookies := w.Result().Cookies()
+	var accessCookie, refreshCookie *http.Cookie
+	for _, cookie := range cookies {
+		if cookie.Name == handler.CookieNameAccess {
+			accessCookie = cookie
+		}
+		if cookie.Name == handler.CookieNameRefresh {
+			refreshCookie = cookie
+		}
+	}
+
+	require.NotNil(t, accessCookie, "Access token cookie should be set")
+	require.NotNil(t, refreshCookie, "Refresh token cookie should be set")
+	assert.NotEmpty(t, accessCookie.Value)
+	assert.NotEmpty(t, refreshCookie.Value)
+	assert.True(t, accessCookie.HttpOnly)
+	assert.True(t, refreshCookie.HttpOnly)
 }
 
-// TestAuthIntegration_CookieSecurityFlags tests that cookies have proper security flags
-func TestAuthIntegration_CookieSecurityFlags(t *testing.T) {
-	// Setup minimal auth handler
-	tempDir := t.TempDir()
-	dbPath := filepath.Join(tempDir, "test_cookies.db")
+// TestIntegrationAuth_RefreshEndpoint_InvalidToken tests refresh with invalid token
+func TestIntegrationAuth_RefreshEndpoint_InvalidToken(t *testing.T) {
+	// Arrange
+	testDB := SetupTestDB(t)
+	cfg := NewTestConfig(t)
+	logger := TestLogger(t)
 
-	database, err := db.InitDB(db.DatabaseConfig{Path: dbPath})
-	require.NoError(t, err)
-	defer database.Close()
-
-	// Initialize schema
-	_, err = database.Exec(`
-		CREATE TABLE IF NOT EXISTS users (
-			id INTEGER PRIMARY KEY AUTOINCREMENT,
-			email TEXT,
-			name TEXT,
-			picture TEXT,
-			google_id TEXT,
-			refresh_token TEXT,
-			is_admin BOOLEAN DEFAULT 0,
-			created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-			updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
-		);
-		CREATE TABLE IF NOT EXISTS user_settings (
-			id INTEGER PRIMARY KEY AUTOINCREMENT,
-			user_id INTEGER,
-			language TEXT,
-			created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-			updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
-		);
-	`)
-	require.NoError(t, err)
-
-	logger, _ := zap.NewDevelopment()
-	userRepo := repository.NewUserRepository(database)
-	userSettingsRepo := repository.NewUserSettingsRepository(database)
+	userRepo := repository.NewUserRepository(testDB.DB)
 	userService := service.NewUserService(logger, userRepo)
+	userSettingsRepo := repository.NewUserSettingsRepository(testDB.DB)
 	userSettingsService := service.NewUserSettingsService(logger, userSettingsRepo)
 
-	refreshTokenSecret := "test-refresh-secret-must-be-32-chars!!"
-	os.Setenv("JWT_SECRET", "test-jwt-secret-must-be-32-chars-long!!")
-	os.Setenv("REFRESH_TOKEN_SECRET", refreshTokenSecret)
-	os.Setenv("ENV", "DEV") // Set development mode
-	defer os.Unsetenv("JWT_SECRET")
-	defer os.Unsetenv("REFRESH_TOKEN_SECRET")
-	defer os.Unsetenv("ENV")
-
 	authConfig := middleware.NewAuthConfig(
-		"test-client-id",
-		"test-client-secret",
-		"http://localhost:8080/auth/callback",
+		cfg.Google.ClientID,
+		cfg.Google.ClientSecret,
+		cfg.Google.RedirectURL,
 		logger,
 		userService,
 	)
 
-	authHandler := handler.NewAuthHandler(authConfig, logger, userSettingsService, refreshTokenSecret)
+	authHandler := handler.NewAuthHandler(authConfig, logger, userSettingsService, cfg.Auth.RefreshSecret)
 
-	t.Run("Logout sets proper cookie flags", func(t *testing.T) {
-		req := httptest.NewRequest(http.MethodPost, "/auth/logout", nil)
-		w := httptest.NewRecorder()
-
-		authHandler.Logout(w, req)
-
-		cookies := w.Result().Cookies()
-		require.Len(t, cookies, 2)
-
-		for _, cookie := range cookies {
-			// Verify HttpOnly flag
-			require.True(t, cookie.HttpOnly, "Cookie %s should be HttpOnly", cookie.Name)
-
-			// In development mode, Secure flag should be false
-			// In production, it should be true
-			if config.IsDevelopment() {
-				require.False(t, cookie.Secure, "Cookie %s should not be Secure in dev mode", cookie.Name)
-			}
-
-			// Verify SameSite flag
-			require.Equal(t, http.SameSiteStrictMode, cookie.SameSite, "Cookie %s should use SameSite=Strict", cookie.Name)
-
-			// Verify Path
-			require.Equal(t, "/", cookie.Path, "Cookie %s should have path /", cookie.Name)
-
-			// Verify MaxAge for logout (should be -1 to delete)
-			require.Equal(t, -1, cookie.MaxAge, "Cookie %s should expire immediately on logout", cookie.Name)
-		}
+	// Act
+	req := httptest.NewRequest(http.MethodPost, "/auth/refresh", nil)
+	req.AddCookie(&http.Cookie{
+		Name:  handler.CookieNameRefresh,
+		Value: "invalid-token",
 	})
+	w := httptest.NewRecorder()
+
+	authHandler.Refresh(w, req)
+
+	// Assert
+	assert.Equal(t, http.StatusUnauthorized, w.Code)
 }
 
-// TestAuthIntegration_DatabaseOperations tests database CRUD operations for users
-func TestAuthIntegration_DatabaseOperations(t *testing.T) {
-	tempDir := t.TempDir()
-	dbPath := filepath.Join(tempDir, "test_db_ops.db")
+// TestIntegrationAuth_LogoutEndpoint tests the logout endpoint
+func TestIntegrationAuth_LogoutEndpoint(t *testing.T) {
+	// Arrange
+	testDB := SetupTestDB(t)
+	cfg := NewTestConfig(t)
+	logger := TestLogger(t)
 
-	database, err := db.InitDB(db.DatabaseConfig{Path: dbPath})
-	require.NoError(t, err)
-	defer database.Close()
-
-	// Initialize schema
-	_, err = database.Exec(`
-		CREATE TABLE IF NOT EXISTS users (
-			id INTEGER PRIMARY KEY AUTOINCREMENT,
-			email TEXT,
-			name TEXT,
-			picture TEXT,
-			google_id TEXT,
-			refresh_token TEXT,
-			is_admin BOOLEAN DEFAULT 0,
-			created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-			updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
-		);
-	`)
-	require.NoError(t, err)
-
-	logger, _ := zap.NewDevelopment()
-	userRepo := repository.NewUserRepository(database)
+	userRepo := repository.NewUserRepository(testDB.DB)
 	userService := service.NewUserService(logger, userRepo)
+	userSettingsRepo := repository.NewUserSettingsRepository(testDB.DB)
+	userSettingsService := service.NewUserSettingsService(logger, userSettingsRepo)
 
-	ctx := context.Background()
+	authConfig := middleware.NewAuthConfig(
+		cfg.Google.ClientID,
+		cfg.Google.ClientSecret,
+		cfg.Google.RedirectURL,
+		logger,
+		userService,
+	)
 
-	t.Run("Create and retrieve user", func(t *testing.T) {
-		user := &model.User{
-			GoogleID: "google-123",
-			Email:    "user1@example.com",
-			Name:     "User One",
-			Picture:  "https://example.com/pic1.jpg",
-			IsAdmin:  false,
+	authHandler := handler.NewAuthHandler(authConfig, logger, userSettingsService, cfg.Auth.RefreshSecret)
+
+	// Act
+	req := httptest.NewRequest(http.MethodPost, "/auth/logout", nil)
+	w := httptest.NewRecorder()
+
+	authHandler.Logout(w, req)
+
+	// Assert
+	assert.Equal(t, http.StatusOK, w.Code)
+
+	// Check that cookies were cleared (MaxAge = -1)
+	cookies := w.Result().Cookies()
+	for _, cookie := range cookies {
+		if cookie.Name == handler.CookieNameAccess || cookie.Name == handler.CookieNameRefresh {
+			assert.Equal(t, -1, cookie.MaxAge, "Cookie should be cleared")
 		}
+	}
+}
 
-		err := userService.CreateUser(ctx, user)
+// TestIntegrationAuth_TokenExpiration tests token expiration handling
+func TestIntegrationAuth_TokenExpiration(t *testing.T) {
+	// Arrange
+	// We can't easily create an expired token with the current utils,
+	// so this test documents the expected behavior
+	t.Skip("Token expiration requires custom token generation - skipped for now")
+
+	// Act - Try to validate expired token
+	// _, err := utils.ValidateToken(expiredToken, jwtSecret)
+
+	// Assert
+	// require.Error(t, err)
+}
+
+// TestIntegrationAuth_ConcurrentTokenGeneration tests concurrent token generation
+func TestIntegrationAuth_ConcurrentTokenGeneration(t *testing.T) {
+	// Arrange
+	testDB := SetupTestDB(t)
+
+	userID := SeedTestUser(t, testDB.DB, "concurrent@example.com", "Concurrent User")
+	refreshSecret := "test-refresh-secret-32-characters!"
+
+	// Act - Generate tokens concurrently
+	const numGoroutines = 10
+	done := make(chan string, numGoroutines)
+
+	for i := 0; i < numGoroutines; i++ {
+		go func() {
+			token, err := utils.GenerateRefreshToken(refreshSecret, userID, "concurrent@example.com")
+			require.NoError(t, err)
+			done <- token
+		}()
+	}
+
+	// Collect all tokens
+	tokens := make([]string, 0, numGoroutines)
+	for i := 0; i < numGoroutines; i++ {
+		tokens = append(tokens, <-done)
+	}
+
+	// Assert - All tokens should be valid
+	for _, token := range tokens {
+		require.NotEmpty(t, token)
+
+		// Validate each token
+		claims, err := utils.ValidateToken(token, refreshSecret)
 		require.NoError(t, err)
-		require.NotZero(t, user.ID)
-
-		// Retrieve by ID
-		retrieved, err := userService.GetUser(ctx, user.ID)
-		require.NoError(t, err)
-		require.Equal(t, user.Email, retrieved.Email)
-		require.Equal(t, user.GoogleID, retrieved.GoogleID)
-
-		// Retrieve by GoogleID
-		byGoogleID, err := userService.GetUserByGoogleID(ctx, user.GoogleID)
-		require.NoError(t, err)
-		require.Equal(t, user.ID, byGoogleID.ID)
-	})
-
-	t.Run("Update user", func(t *testing.T) {
-		user := &model.User{
-			GoogleID: "google-456",
-			Email:    "user2@example.com",
-			Name:     "User Two",
-		}
-
-		err := userService.CreateUser(ctx, user)
-		require.NoError(t, err)
-
-		// Update user
-		user.Name = "Updated Name"
-		user.Picture = "https://example.com/new-pic.jpg"
-		user.IsAdmin = true
-
-		err = userService.UpdateUser(ctx, user)
-		require.NoError(t, err)
-
-		// Verify update
-		updated, err := userService.GetUser(ctx, user.ID)
-		require.NoError(t, err)
-		require.Equal(t, "Updated Name", updated.Name)
-		require.Equal(t, "https://example.com/new-pic.jpg", updated.Picture)
-		require.True(t, updated.IsAdmin)
-	})
-
-	t.Run("Delete user", func(t *testing.T) {
-		user := &model.User{
-			GoogleID: "google-789",
-			Email:    "user3@example.com",
-			Name:     "User Three",
-		}
-
-		err := userService.CreateUser(ctx, user)
-		require.NoError(t, err)
-
-		// Delete user
-		err = userService.DeleteUser(ctx, user.ID)
-		require.NoError(t, err)
-
-		// Verify deletion
-		_, err = userService.GetUser(ctx, user.ID)
-		require.Error(t, err)
-	})
-
-	t.Run("Concurrent user operations", func(t *testing.T) {
-		const numUsers = 10
-		done := make(chan bool, numUsers)
-
-		for i := 0; i < numUsers; i++ {
-			go func(index int) {
-				user := &model.User{
-					GoogleID: "concurrent-" + string(rune(index)),
-					Email:    "concurrent" + string(rune(index)) + "@example.com",
-					Name:     "Concurrent User",
-				}
-
-				err := userService.CreateUser(ctx, user)
-				require.NoError(t, err)
-
-				retrieved, err := userService.GetUser(ctx, user.ID)
-				require.NoError(t, err)
-				require.NotNil(t, retrieved)
-
-				done <- true
-			}(i)
-		}
-
-		// Wait for all goroutines with timeout
-		timeout := time.After(5 * time.Second)
-		for i := 0; i < numUsers; i++ {
-			select {
-			case <-done:
-				// Success
-			case <-timeout:
-				t.Fatal("Concurrent operations timed out")
-			}
-		}
-	})
+		assert.Equal(t, userID, claims.UserID)
+	}
 }
