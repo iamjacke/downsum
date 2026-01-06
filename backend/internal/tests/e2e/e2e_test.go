@@ -5,14 +5,14 @@ import (
 	"database/sql"
 	"fmt"
 	"io"
+	"net"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
 	"os"
 	"os/exec"
 	"path/filepath"
-	"regexp"
-	"strconv"
+	"sync"
 	"testing"
 	"time"
 
@@ -176,10 +176,11 @@ func TestFetchHandler_E2E(t *testing.T) {
 	var resp *http.Response
 	var err error
 	tempDir := t.TempDir()
+	t.Setenv("DOWNSUB_STUB", "1")
 	testDBPath := filepath.Join(tempDir, "test.db")
 	backendRoot, err := filepath.Abs("../../../")
 	require.NoError(t, err)
-	mainBinPath := filepath.Join(backendRoot, "tmp", "main")
+	mainBinPath := ensureServerBinary(t, backendRoot)
 
 	// 1a. Инициализация схемы БД
 	db, err := sql.Open("sqlite3", testDBPath)
@@ -317,72 +318,9 @@ func TestFetchHandler_E2E(t *testing.T) {
 	mockRepo.AssertExpectations(t)
 	mockStorage.AssertExpectations(t)
 
-	// Start the server in a retry loop
-	var cmd *exec.Cmd
-	var serverPort int
-	serverStarted := false
-	for i := 0; i < 10; i++ {
-		cmd = exec.Command(mainBinPath)
-		cmd.Env = append(os.Environ(), "DB_PATH="+cfg.Database.Path, "STORAGE_PATH="+tempDir, "SERVER_PORT=0")
-		cmd.Dir = backendRoot
-		stdoutPipe, err := cmd.StdoutPipe()
-		require.NoError(t, err)
-		stderrPipe, err := cmd.StderrPipe()
-		require.NoError(t, err)
-		err = cmd.Start()
-		if err == nil {
-			// Читаем stdout/stderr и ищем порт
-			portCh := make(chan int, 1)
-			go func() {
-				buf := make([]byte, 4096)
-				for {
-					n, err := stdoutPipe.Read(buf)
-					if n > 0 {
-						output := string(buf[:n])
-						if port, ok := parsePortFromLog(output); ok {
-							portCh <- port
-							return
-						}
-					}
-					if err != nil {
-						return
-					}
-				}
-			}()
-			go func() {
-				buf := make([]byte, 4096)
-				for {
-					n, err := stderrPipe.Read(buf)
-					if n > 0 {
-						output := string(buf[:n])
-						if port, ok := parsePortFromLog(output); ok {
-							portCh <- port
-							return
-						}
-					}
-					if err != nil {
-						return
-					}
-				}
-			}()
-			timer := time.NewTimer(5 * time.Second)
-			defer timer.Stop()
-			select {
-			case port := <-portCh:
-				serverPort = port
-				serverStarted = true
-				break
-			case <-timer.C:
-				cmd.Process.Kill()
-				cmd.Wait()
-			}
-			if serverStarted {
-				break
-			}
-		}
-		time.Sleep(200 * time.Millisecond)
-	}
-	require.True(t, serverStarted, "Server did not start after multiple attempts")
+	serverPort := reservePort(t)
+	startServer(t, mainBinPath, backendRoot, cfg.Database.Path, tempDir, serverPort)
+	waitForServer(t, serverPort)
 
 	// Теперь используем serverPort для запросов к серверу
 	resp, err = http.Get(fmt.Sprintf("http://localhost:%d/api/v1/list", serverPort))
@@ -391,17 +329,87 @@ func TestFetchHandler_E2E(t *testing.T) {
 	require.Equal(t, http.StatusOK, resp.StatusCode)
 }
 
-// parsePortFromLog ищет порт в строке лога вида "Listening on :12345"
-func parsePortFromLog(log string) (int, bool) {
-	re := regexp.MustCompile(`Listening on :([0-9]+)`)
-	matches := re.FindStringSubmatch(log)
-	if len(matches) == 2 {
-		port, err := strconv.Atoi(matches[1])
-		if err == nil {
-			return port, true
+func reservePort(t *testing.T) int {
+	t.Helper()
+
+	listener, err := net.Listen("tcp", "127.0.0.1:0")
+	require.NoError(t, err)
+	defer listener.Close()
+
+	return listener.Addr().(*net.TCPAddr).Port
+}
+
+var buildServerOnce sync.Once
+var buildServerErr error
+
+func ensureServerBinary(t *testing.T, backendRoot string) string {
+	t.Helper()
+
+	mainBinPath := filepath.Join(backendRoot, "tmp", "main")
+
+	buildServerOnce.Do(func() {
+		if err := os.MkdirAll(filepath.Dir(mainBinPath), 0o755); err != nil {
+			buildServerErr = err
+			return
 		}
-	}
-	return 0, false
+
+		cmd := exec.Command("go", "build", "-o", mainBinPath, "./cmd/server")
+		cmd.Dir = backendRoot
+		output, err := cmd.CombinedOutput()
+		if err != nil {
+			buildServerErr = fmt.Errorf("build server failed: %w: %s", err, string(output))
+		}
+	})
+
+	require.NoError(t, buildServerErr)
+	return mainBinPath
+}
+
+func startServer(t *testing.T, mainBinPath, backendRoot, dbPath, storagePath string, port int) *exec.Cmd {
+	t.Helper()
+
+	require.NoError(t, os.MkdirAll(filepath.Dir(dbPath), 0o755))
+	require.NoError(t, os.MkdirAll(storagePath, 0o755))
+
+	cmd := exec.Command(mainBinPath)
+	cmd.Env = append(
+		os.Environ(),
+		"ENV=DEV",
+		"DB_PATH="+dbPath,
+		"STORAGE_PATH="+storagePath,
+		fmt.Sprintf("SERVER_PORT=%d", port),
+		"JWT_SECRET=test_jwt_secret_32_chars_long_123456",
+		"REFRESH_TOKEN_SECRET=test_refresh_secret_32_chars_long_123456",
+		"GOOGLE_CLIENT_ID=test-client-id",
+		"GOOGLE_CLIENT_SECRET=test-client-secret",
+		"GOOGLE_REDIRECT_URL=http://localhost/callback",
+		"DOWNSUB_STUB=1",
+	)
+	cmd.Dir = backendRoot
+	cmd.Stdout = io.Discard
+	cmd.Stderr = io.Discard
+
+	require.NoError(t, cmd.Start())
+	t.Cleanup(func() {
+		_ = cmd.Process.Kill()
+		_ = cmd.Wait()
+	})
+
+	return cmd
+}
+
+func waitForServer(t *testing.T, port int) {
+	t.Helper()
+
+	url := fmt.Sprintf("http://localhost:%d/api/v1/list", port)
+	require.Eventually(t, func() bool {
+		resp, err := http.Get(url)
+		if err != nil {
+			return false
+		}
+		defer resp.Body.Close()
+		return resp.StatusCode == http.StatusOK
+	}, 20*time.Second, 200*time.Millisecond, "Server did not start after multiple attempts")
 }
 
 func TestFetchHandler_E2E_RandomPort(t *testing.T) {
@@ -410,6 +418,7 @@ func TestFetchHandler_E2E_RandomPort(t *testing.T) {
 	// 2. Подготовка окружения: временная директория для STORAGE_PATH
 	// mock environment
 	t.Setenv("STORAGE_PATH", t.TempDir())
+	t.Setenv("DOWNSUB_STUB", "1")
 
 	// 3. Инициализация логгера
 	// setup logger
@@ -537,72 +546,11 @@ func TestFetchHandler_E2E_RandomPort(t *testing.T) {
 	// Запуск сервера с динамическим портом
 	backendRoot, err := filepath.Abs("../../../")
 	require.NoError(t, err)
-	mainBinPath := filepath.Join(backendRoot, "tmp", "main")
+	mainBinPath := ensureServerBinary(t, backendRoot)
 
-	var cmd *exec.Cmd
-	var serverPort int
-	serverStarted := false
-	for i := 0; i < 10; i++ {
-		cmd = exec.Command(mainBinPath)
-		cmd.Env = append(os.Environ(), "DB_PATH="+cfg.Database.Path, "STORAGE_PATH="+os.Getenv("STORAGE_PATH"), "SERVER_PORT=0")
-		cmd.Dir = backendRoot
-		stdoutPipe, err := cmd.StdoutPipe()
-		require.NoError(t, err)
-		stderrPipe, err := cmd.StderrPipe()
-		require.NoError(t, err)
-		err = cmd.Start()
-		if err == nil {
-			portCh := make(chan int, 1)
-			go func() {
-				buf := make([]byte, 4096)
-				for {
-					n, err := stdoutPipe.Read(buf)
-					if n > 0 {
-						output := string(buf[:n])
-						if port, ok := parsePortFromLog(output); ok {
-							portCh <- port
-							return
-						}
-					}
-					if err != nil {
-						return
-					}
-				}
-			}()
-			go func() {
-				buf := make([]byte, 4096)
-				for {
-					n, err := stderrPipe.Read(buf)
-					if n > 0 {
-						output := string(buf[:n])
-						if port, ok := parsePortFromLog(output); ok {
-							portCh <- port
-							return
-						}
-					}
-					if err != nil {
-						return
-					}
-				}
-			}()
-			timer := time.NewTimer(5 * time.Second)
-			defer timer.Stop()
-			select {
-			case port := <-portCh:
-				serverPort = port
-				serverStarted = true
-				break
-			case <-timer.C:
-				cmd.Process.Kill()
-				cmd.Wait()
-			}
-			if serverStarted {
-				break
-			}
-		}
-		time.Sleep(200 * time.Millisecond)
-	}
-	require.True(t, serverStarted, "Server did not start after multiple attempts")
+	serverPort := reservePort(t)
+	startServer(t, mainBinPath, backendRoot, cfg.Database.Path, os.Getenv("STORAGE_PATH"), serverPort)
+	waitForServer(t, serverPort)
 
 	// Теперь используем serverPort для запросов к серверу
 	t.Run("List before fetch", func(t *testing.T) {
