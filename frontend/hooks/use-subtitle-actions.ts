@@ -1,8 +1,9 @@
-import { useCallback } from "react";
+import { useCallback, useRef } from "react";
 import { fetchWithTimeout } from "@/lib/utils";
 import { ContentFormat, SubtitleData } from "@/types";
 
 export const useSubtitleActions = (apiHost: string) => {
+  const contentControllerRef = useRef<AbortController | null>(null);
   const fetchSubtitle = useCallback(
     async (url: string, timeoutMs: number) => {
       const res = await fetchWithTimeout(
@@ -29,7 +30,14 @@ export const useSubtitleActions = (apiHost: string) => {
 
   const fetchSubtitleContent = useCallback(
     async (videoId: string, format: ContentFormat) => {
-      const res = await fetch(`${apiHost}/api/v1/view/${videoId}/${format}`);
+      if (contentControllerRef.current) {
+        contentControllerRef.current.abort();
+      }
+      const controller = new AbortController();
+      contentControllerRef.current = controller;
+      const res = await fetch(`${apiHost}/api/v1/view/${videoId}/${format}`, {
+        signal: controller.signal,
+      });
       return res.text();
     },
     [apiHost]
@@ -37,7 +45,14 @@ export const useSubtitleActions = (apiHost: string) => {
 
   const fetchSummaryContent = useCallback(
     async (videoId: string) => {
-      const res = await fetch(`${apiHost}/api/v1/view/${videoId}/summary`);
+      if (contentControllerRef.current) {
+        contentControllerRef.current.abort();
+      }
+      const controller = new AbortController();
+      contentControllerRef.current = controller;
+      const res = await fetch(`${apiHost}/api/v1/view/${videoId}/summary`, {
+        signal: controller.signal,
+      });
       return res.text();
     },
     [apiHost]
