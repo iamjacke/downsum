@@ -39,6 +39,7 @@ export const useSubtitleStatusPoller = ({
   const subtitlesRef = useRef(subtitles);
   const onStatusUpdateRef = useRef(onStatusUpdate);
   const pollStateRef = useRef<Record<string, PollMeta>>({});
+  const controllersRef = useRef<Record<string, AbortController>>({});
 
   useEffect(() => {
     subtitlesRef.current = subtitles;
@@ -62,6 +63,11 @@ export const useSubtitleStatusPoller = ({
 
       Object.keys(pollStateRef.current).forEach((videoId) => {
         if (!activeIds.has(videoId)) {
+          const controller = controllersRef.current[videoId];
+          if (controller) {
+            controller.abort();
+            delete controllersRef.current[videoId];
+          }
           delete pollStateRef.current[videoId];
         }
       });
@@ -101,12 +107,17 @@ export const useSubtitleStatusPoller = ({
 
         meta.inFlight = true;
         console.log(`[poll] 🔄 Requesting /api/v1/view/${videoId}/status`);
-        fetch(`${apiHost}/api/v1/view/${videoId}/status`)
+        const controller = new AbortController();
+        controllersRef.current[videoId] = controller;
+        fetch(`${apiHost}/api/v1/view/${videoId}/status`, {
+          signal: controller.signal,
+        })
           .then((res) => {
             if (!res.ok) throw new Error("HTTP error " + res.status);
             return res.json();
           })
           .then((data) => {
+            if (!pollStateRef.current[videoId]) return;
             if (
               typeof data !== "object" ||
               typeof data.state !== "string" ||
@@ -153,6 +164,10 @@ export const useSubtitleStatusPoller = ({
             );
           })
           .catch((err) => {
+            if (err && typeof err === "object" && (err as Error).name === "AbortError") {
+              return;
+            }
+            if (!pollStateRef.current[videoId]) return;
             meta.failCount += 1;
             console.warn(
               `[poll] ⚠️ Error polling (failCount=${meta.failCount}):`,
@@ -170,6 +185,7 @@ export const useSubtitleStatusPoller = ({
             }
           })
           .finally(() => {
+            delete controllersRef.current[videoId];
             const currentMeta = pollStateRef.current[videoId];
             if (currentMeta) currentMeta.inFlight = false;
           });
@@ -181,6 +197,11 @@ export const useSubtitleStatusPoller = ({
 
     return () => {
       clearInterval(intervalId);
+      Object.values(controllersRef.current).forEach((controller) => {
+        controller.abort();
+      });
+      controllersRef.current = {};
+      pollStateRef.current = {};
     };
   }, [apiHost, enabled, pollInterval, timeoutMs, maxFails]);
 };
