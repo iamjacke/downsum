@@ -24,6 +24,13 @@ definitions:
       summary_id:
         type: integer
     type: object
+  handler.promptTemplateRequest:
+    properties:
+      content:
+        type: string
+      name:
+        type: string
+    type: object
   handler.SummaryContentResponse:
     properties:
       content:
@@ -145,6 +152,23 @@ definitions:
       progress:
         type: integer
       state:
+        type: string
+    type: object
+  model.PromptTemplate:
+    properties:
+      content:
+        type: string
+      created_at:
+        type: string
+      description:
+        type: string
+      id:
+        type: integer
+      language:
+        type: string
+      name:
+        type: string
+      updated_at:
         type: string
     type: object
   model.Summary:
@@ -446,6 +470,167 @@ paths:
       summary: Get subtitle content
       tags:
       - subtitles
+  /prompt-templates:
+    get:
+      consumes:
+      - application/json
+      description: Returns all prompt templates
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/model.PromptTemplate'
+            type: array
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      security:
+      - AdminAuth: []
+      summary: List prompt templates
+      tags:
+      - prompt-templates
+    post:
+      consumes:
+      - application/json
+      description: Creates a new prompt template
+      parameters:
+      - description: Template data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/handler.promptTemplateRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/model.PromptTemplate'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      security:
+      - AdminAuth: []
+      summary: Create prompt template
+      tags:
+      - prompt-templates
+  /prompt-templates/{id}:
+    get:
+      consumes:
+      - application/json
+      description: Returns a prompt template by ID
+      parameters:
+      - description: Template ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.PromptTemplate'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      security:
+      - AdminAuth: []
+      summary: Get prompt template
+      tags:
+      - prompt-templates
+    put:
+      consumes:
+      - application/json
+      description: Updates an existing prompt template
+      parameters:
+      - description: Template ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Template data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/handler.promptTemplateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.PromptTemplate'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      security:
+      - AdminAuth: []
+      summary: Update prompt template
+      tags:
+      - prompt-templates
+    delete:
+      consumes:
+      - application/json
+      description: Deletes a prompt template by ID
+      parameters:
+      - description: Template ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      security:
+      - AdminAuth: []
+      summary: Delete prompt template
+      tags:
+      - prompt-templates
   /summaries/{id}/content:
     get:
       consumes:
@@ -834,6 +1019,11 @@ schemes:
 securityDefinitions:
   BearerAuth:
     description: Type "Bearer" followed by a space and JWT token.
+    in: header
+    name: Authorization
+    type: apiKey
+  AdminAuth:
+    description: Admin-only. Use "Bearer" followed by a space and an admin JWT token.
     in: header
     name: Authorization
     type: apiKey
