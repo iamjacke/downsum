@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Button } from "./ui/button";
+import { Badge } from "@/components/ui/badge";
 import { BrainCircuit, FileType2, FileText, Trash } from "lucide-react";
 import { SubtitleData } from "@/types";
 import {
@@ -19,6 +20,22 @@ type Props = {
   onSummaryCreate: (video: SubtitleData) => void;
   onSubOpen: (video: SubtitleData, format: "txt" | "srt") => void;
   onDelete: (id: string) => void;
+};
+
+const getStatusBadgeVariant = (state?: string) => {
+  switch (state) {
+    case "completed":
+      return "default";
+    case "downloading":
+      return "secondary";
+    case "summarizing":
+      return "outline";
+    case "error":
+    case "failed":
+      return "destructive";
+    default:
+      return "outline";
+  }
 };
 
 export const SubtitleCard = ({
@@ -122,16 +139,24 @@ export const SubtitleCard = ({
             </p>
           )}
           {video.status && (
-            <p className="text-xs text-muted-foreground">
-              {video.status.progress !== 100 && <span>{video.status.progress} </span>}
+            <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+              <Badge
+                variant={getStatusBadgeVariant(video.status.state)}
+                className="uppercase tracking-wide text-[10px]"
+              >
+                {video.status.state || "unknown"}
+              </Badge>
               <span>
-                {video.status.state === "downloading" && "⬇️ Downloading..."}
-                {video.status.state === "summarizing" && "💡 Summarizing..."}
-                {video.status.state === "completed" && "✅ Completed"}
-                {video.status.state === "error" && "❌ Error"}
-                {video.status.state === "unknown" && "⬇️ Unknown"}
+                {video.status.progress !== 100 && <span>{video.status.progress} </span>}
+                <span>
+                  {video.status.state === "downloading" && "⬇️ Downloading..."}
+                  {video.status.state === "summarizing" && "💡 Summarizing..."}
+                  {video.status.state === "completed" && "✅ Completed"}
+                  {video.status.state === "error" && "❌ Error"}
+                  {video.status.state === "unknown" && "⬇️ Unknown"}
+                </span>
               </span>
-            </p>
+            </div>
           )}
         </div>
 

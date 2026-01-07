@@ -42,6 +42,11 @@ import {
 import { SubtitleWindow } from "./components/SubtitleWindow";
 import clsx from "clsx";
 
+import {
+  Alert,
+  AlertDescription,
+  AlertTitle,
+} from "@/components/ui/alert";
 
 export const Popup = () => {
   const [errorMessage, setErrorMessage] = useState("");
@@ -435,9 +440,14 @@ export const Popup = () => {
                     unmountOnExit
                     nodeRef={nodeRef}
                   >
-                    <span ref={nodeRef} className="text-red-500">
-                      {errorMessage}
-                    </span>
+                    <Alert
+                      ref={nodeRef}
+                      variant="destructive"
+                      className="w-full"
+                    >
+                      <AlertTitle>Ошибка</AlertTitle>
+                      <AlertDescription>{errorMessage}</AlertDescription>
+                    </Alert>
                   </CSSTransition>
                   {sorted.length > 0 && (
                     <DropdownMenu>
