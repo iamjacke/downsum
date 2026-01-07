@@ -573,18 +573,25 @@ export const Popup = () => {
                       className={popupUi.skeletonCard}
                     />
                   ))}
-                {(!shouldShowSearchSkeleton ? sorted : []).map((video) => (
-                  <SubtitleCard
-                    key={video.videoId}
-                    video={video}
-                    onSumOpen={openSumModal}
-                    onSummaryCreate={handleSummaryCreate}
-                    onSubOpen={openSubModal}
-                    onDelete={handleDelete}
-                  />
-                ))}
+                {!shouldShowSearchSkeleton ? (
+                  sorted.map((video) => (
+                    <SubtitleCard
+                      key={video.videoId}
+                      video={video}
+                      onSumOpen={openSumModal}
+                      onSummaryCreate={handleSummaryCreate}
+                      onSubOpen={openSubModal}
+                      onDelete={handleDelete}
+                    />
+                  ))
+                ) : (
+                  <div className="flex flex-col items-center justify-center col-span-full gap-2 py-16 text-sm text-muted-foreground">
+                    <Loader2 className="w-6 h-6 animate-spin" />
+                    Ведётся поиск... (данные появятся автоматически)
+                  </div>
+                )}
                 {/* Пагинация только если нет поиска и есть что пагинировать */}
-                {debouncedSearch.trim().length === 0 && totalPages > 1 && renderPagination()}
+                {!shouldShowSearchSkeleton && debouncedSearch.trim().length === 0 && totalPages > 1 && renderPagination()}
               </div>
             </>
           ) : (
