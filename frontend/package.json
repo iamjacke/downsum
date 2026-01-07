@@ -6,7 +6,8 @@
     "dev": "vite",
     "build": "vite build",
     "build-ext": "vite build --config vite.extension.config.ts",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:smoke": "node scripts/verify-build.cjs"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.11",
