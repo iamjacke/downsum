@@ -130,7 +130,7 @@ export const Popup = () => {
     fetchLegacySummaryContent,
   });
   const isSearchMode = debouncedSearch.trim().length > 0;
-  const shouldShowSearchSkeleton = isSearchMode && isSearching;
+  const shouldShowSearchSkeleton = isSearching;
   const isSearchLoading = shouldShowSearchSkeleton;
   const isLoading = isListLoading || isActionLoading;
   const isFetching = (isRetrying || isListLoading) && subtitles.length === 0;
