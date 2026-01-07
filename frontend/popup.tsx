@@ -81,6 +81,7 @@ export const Popup = () => {
     subtitlesLoaded,
     totalPages,
     totalResults,
+    isSearching,
   } = useSubtitlesList({
     apiHost,
     page,
@@ -129,10 +130,10 @@ export const Popup = () => {
     fetchLegacySummaryContent,
   });
   const isSearchMode = debouncedSearch.trim().length > 0;
-  const isSearchLoading = isSearchMode && isListLoading;
+  const shouldShowSearchSkeleton = isSearchMode && isSearching;
+  const isSearchLoading = shouldShowSearchSkeleton;
   const isLoading = isListLoading || isActionLoading;
   const isFetching = (isRetrying || isListLoading) && subtitles.length === 0;
-  const shouldShowSearchSkeleton = isSearchMode && isListLoading;
 
   // Validate YouTube URL
   const isValidYoutubeURL = (value: string) =>
