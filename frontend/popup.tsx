@@ -58,6 +58,7 @@ export const Popup = () => {
   }, [errorMessage]);
 
   const [search, setSearch] = useState("");
+  const [isTypingSearch, setIsTypingSearch] = useState(false);
   const [isActionLoading, setIsActionLoading] = useState(false);
   const [sortMode, setSortMode] = useState<"date" | "alpha">("date");
   const [sortDirection, setSortDirection] = useState<"asc" | "desc">("desc");
@@ -85,6 +86,9 @@ export const Popup = () => {
     page,
     searchQuery: debouncedSearch,
   });
+
+  const isSearchMode = debouncedSearch.trim().length > 0;
+  const isSearchLoading = isSearchMode && isListLoading;
 
   useEffect(() => {
     setDownloadedVideoIds((prev) => {
@@ -142,6 +146,22 @@ export const Popup = () => {
   // Сброс page на 1 при изменении search
   useEffect(() => {
     setPage(1);
+  }, [debouncedSearch]);
+
+  useEffect(() => {
+    if (search.trim().length === 0) {
+      setIsTypingSearch(false);
+      return;
+    }
+    setIsTypingSearch(true);
+  }, [search]);
+
+  useEffect(() => {
+    if (debouncedSearch.trim().length === 0) {
+      setIsTypingSearch(false);
+      return;
+    }
+    setIsTypingSearch(false);
   }, [debouncedSearch]);
 
   const handlePaste = async () => {
@@ -457,8 +477,11 @@ export const Popup = () => {
 
               <div className={clsx(popupUi.listSection)}>
                 <div className={clsx(popupUi.headerInfoRow)}>
-                  {!errorMessage && sorted.length > 0 && (
+                  {!errorMessage && !isSearchLoading && sorted.length > 0 && (
                     <span>Total: {totalResults || sorted.length}</span>
+                  )}
+                  {!errorMessage && isSearchMode && isSearchLoading && (
+                    <span className="text-sm text-muted-foreground">Searching...</span>
                   )}
                   <CSSTransition
                     in={!!errorMessage}
