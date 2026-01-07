@@ -62,6 +62,7 @@ export const useSubtitlesList = ({
   const [subtitles, setSubtitles] = useState<SubtitleData[]>([]);
   const [isListLoading, setIsListLoading] = useState(false);
   const [subtitlesLoaded, setSubtitlesLoaded] = useState(false);
+  const [isSearching, setIsSearching] = useState(false);
   const [isRetrying, setIsRetrying] = useState(false);
   const [retryCountdown, setRetryCountdown] = useState(retryInterval);
   const [totalPages, setTotalPages] = useState(1);
@@ -82,6 +83,14 @@ export const useSubtitlesList = ({
 
     function fetchWithRetry(pageNum = 1, search = "") {
       setIsListLoading(true);
+      const normalizedSearch = search.trim();
+      if (normalizedSearch.length > 0) {
+        setIsSearching(true);
+        setSubtitles([]);
+        setSubtitlesLoaded(false);
+      } else {
+        setIsSearching(false);
+      }
       let url;
       if (search.trim().length > 0) {
         url = `${apiHost}/api/v1/search?query=${encodeURIComponent(search)}&page=${pageNum}&limit=${pageSize}`;
@@ -123,6 +132,7 @@ export const useSubtitlesList = ({
           }
           if (!cancelled) setIsListLoading(false);
           if (!cancelled) setSubtitlesLoaded(true);
+          if (!cancelled) setIsSearching(false);
           if (!cancelled && total && limit) {
             setTotalResults(total);
             setTotalPages(Math.ceil(total / limit));
@@ -139,6 +149,7 @@ export const useSubtitlesList = ({
             setTimeout(() => fetchWithRetry(pageNum, search), retryDelayMs);
           } else if (!cancelled) {
             if (!cancelled) setIsListLoading(false);
+            setIsSearching(false);
             setRetryCountdown(retryInterval);
             setIsRetrying(true);
             retryTimeoutRef.current = setInterval(() => {
@@ -191,5 +202,6 @@ export const useSubtitlesList = ({
     subtitlesLoaded,
     totalPages,
     totalResults,
+    isSearching,
   };
 };
