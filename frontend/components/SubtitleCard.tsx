@@ -16,6 +16,7 @@ import clsx from "clsx";
 type Props = {
   video: SubtitleData;
   onSumOpen: (video: SubtitleData) => void;
+  onSummaryCreate: (video: SubtitleData) => void;
   onSubOpen: (video: SubtitleData, format: "txt" | "srt") => void;
   onDelete: (id: string) => void;
 };
@@ -25,10 +26,20 @@ export const SubtitleCard = ({
   onDelete,
   onSubOpen,
   onSumOpen,
+  onSummaryCreate,
 }: Props) => {
   const [hovered, setHovered] = useState(false);
   const [isThumbVisible, setThumbVisible] = useState(false);
   const subtitleStatus = video.status?.state as string;
+  const summaryStatus = video.summaryStatus?.status;
+  const summaryError = video.summaryStatus?.error;
+  const hasLegacySummary = Boolean(video.summary);
+  const isSummaryReady = summaryStatus === "completed" || hasLegacySummary;
+  const isSummaryPending =
+    summaryStatus === "pending" ||
+    summaryStatus === "processing" ||
+    (!summaryStatus && !!video.summaryId);
+  const isSummaryFailed = summaryStatus === "failed" || summaryStatus === "error";
 
   // Disabled overlay flag
   const isInactive = ["error", "unknown"].includes(subtitleStatus);
@@ -157,23 +168,7 @@ export const SubtitleCard = ({
             <FileText className="w-3 h-3 mr-1" />
             SRT
           </Button>
-          {!video.summary ? (
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <span tabIndex={0}>
-                  <Button
-                    variant="secondary"
-                    className="h-8 px-3 py-1 text-sm"
-                    onClick={() => onSumOpen?.(video)}
-                  >
-                    <BrainCircuit className="w-3 h-3 mr-1" />
-                    Summary
-                  </Button>
-                </span>
-              </TooltipTrigger>
-              <TooltipContent side="top">Not ready yet</TooltipContent>
-            </Tooltip>
-          ) : (
+          {isSummaryReady ? (
             <Button
               variant="outline"
               className="h-8 px-3 py-1 text-sm"
@@ -181,6 +176,40 @@ export const SubtitleCard = ({
             >
               <BrainCircuit className="w-3 h-3 mr-1" />
               Summary
+            </Button>
+          ) : isSummaryPending ? (
+            <Button
+              variant="secondary"
+              className="h-8 px-3 py-1 text-sm"
+              disabled
+            >
+              <BrainCircuit className="w-3 h-3 mr-1" />
+              Generating...
+            </Button>
+          ) : isSummaryFailed && summaryError ? (
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <span tabIndex={0}>
+                  <Button
+                    variant="secondary"
+                    className="h-8 px-3 py-1 text-sm"
+                    onClick={() => onSummaryCreate?.(video)}
+                  >
+                    <BrainCircuit className="w-3 h-3 mr-1" />
+                    Retry Summary
+                  </Button>
+                </span>
+              </TooltipTrigger>
+              <TooltipContent side="top">{summaryError}</TooltipContent>
+            </Tooltip>
+          ) : (
+            <Button
+              variant="secondary"
+              className="h-8 px-3 py-1 text-sm"
+              onClick={() => onSummaryCreate?.(video)}
+            >
+              <BrainCircuit className="w-3 h-3 mr-1" />
+              Generate
             </Button>
           )}
         </div>

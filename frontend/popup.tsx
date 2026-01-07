@@ -28,11 +28,12 @@ import { useApiHost } from "@/hooks/use-api-host";
 import { useSubtitlesList } from "@/hooks/use-subtitles-list";
 import { useSubtitleActions } from "@/hooks/use-subtitle-actions";
 import { useSubtitleStatusPoller } from "@/hooks/use-subtitle-status-poller";
+import { useSummaryStatusPoller } from "@/hooks/use-summary-status-poller";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import { useSubtitleModals } from "@/hooks/use-subtitle-modals";
 import { FETCH_TIMEOUT_MS } from "@/constants";
 import { CSSTransition } from "react-transition-group";
-import { SubtitleData, SubtitleStatus } from "@/types";
+import { SubtitleData, SubtitleStatus, SummaryStatus } from "@/types";
 import {
   Tooltip,
   TooltipTrigger,
@@ -77,8 +78,12 @@ export const Popup = () => {
   });
   const {
     fetchSubtitle,
+    fetchSubtitleRecord,
     deleteSubtitle,
     fetchSubtitleContent,
+    fetchLegacySummaryContent,
+    createSummary,
+    fetchSummaryStatus,
     fetchSummaryContent,
   } = useSubtitleActions(apiHost);
   const {
@@ -95,6 +100,7 @@ export const Popup = () => {
     subtitlesLoaded,
     fetchSubtitleContent,
     fetchSummaryContent,
+    fetchLegacySummaryContent,
   });
   const isLoading = isListLoading || isActionLoading;
   const isFetching = (isRetrying || isListLoading) && subtitles.length === 0;
@@ -148,6 +154,26 @@ export const Popup = () => {
     onStatusUpdate: handleStatusUpdate,
   });
 
+  const handleSummaryStatusUpdate = useCallback(
+    (videoId: string, status: SummaryStatus) => {
+      setSubtitles((prev) =>
+        prev.map((s) =>
+          s.videoId === videoId ? { ...s, summaryStatus: status } : s
+        )
+      );
+      if (status.status === "failed" || status.status === "error") {
+        setErrorMessage("Ошибка: не удалось создать summary");
+      }
+    },
+    []
+  );
+
+  useSummaryStatusPoller({
+    subtitles,
+    fetchSummaryStatus,
+    onStatusUpdate: handleSummaryStatusUpdate,
+  });
+
   const handleSubmit = async () => {
     if (!isValidYoutubeURL(search)) return;
     const videoId = extractYouTubeVideoId(search);
@@ -175,6 +201,62 @@ export const Popup = () => {
       setSubtitles((prev) => prev.filter((v) => v.videoId !== id))
     );
   };
+
+  const handleSummaryCreate = useCallback(
+    async (video: SubtitleData) => {
+      const existingStatus = video.summaryStatus?.status;
+      if (existingStatus === "pending" || existingStatus === "processing") return;
+
+      setErrorMessage("");
+      setSubtitles((prev) =>
+        prev.map((s) =>
+          s.videoId === video.videoId
+            ? { ...s, summaryStatus: { status: "pending" } }
+            : s
+        )
+      );
+      try {
+        const subtitleId = video.subtitleId ?? (await fetchSubtitleRecord(video.videoId));
+        if (!subtitleId) {
+          throw new Error("Subtitle ID not available");
+        }
+        const result = await createSummary({ subtitleId });
+        const summaryStatus: SummaryStatus = {
+          status: result.status,
+          error: result.message,
+        };
+        setSubtitles((prev) =>
+          prev.map((s) =>
+            s.videoId === video.videoId
+              ? {
+                  ...s,
+                  subtitleId,
+                  summaryId: result.summary_id,
+                  summaryStatus,
+                }
+              : s
+          )
+        );
+      } catch (error) {
+        const message =
+          error instanceof Error && error.message.includes("Subtitle ID")
+            ? "Не удалось получить ID субтитров"
+            : "Ошибка при создании summary";
+        setErrorMessage(message);
+        setSubtitles((prev) =>
+          prev.map((s) =>
+            s.videoId === video.videoId
+              ? {
+                  ...s,
+                  summaryStatus: { status: "failed", error: message },
+                }
+              : s
+          )
+        );
+      }
+    },
+    [createSummary, fetchSubtitleRecord, setSubtitles]
+  );
 
 
   const filtered = subtitles.filter((s) => {
@@ -443,6 +525,7 @@ export const Popup = () => {
                     key={video.videoId}
                     video={video}
                     onSumOpen={openSumModal}
+                    onSummaryCreate={handleSummaryCreate}
                     onSubOpen={openSubModal}
                     onDelete={handleDelete}
                   />
