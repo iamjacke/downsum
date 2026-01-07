@@ -129,10 +129,11 @@ export const Popup = () => {
     fetchSummaryContent,
     fetchLegacySummaryContent,
   });
+  const isInputStale = search.trim() !== debouncedSearch.trim();
   const isSearchMode = debouncedSearch.trim().length > 0;
-  const shouldShowSearchSkeleton = isSearching;
-  const isSearchLoading = shouldShowSearchSkeleton;
-  const shouldShowGlobalLoader = shouldShowSearchSkeleton || (isListLoading && subtitles.length === 0);
+  const shouldShowGlobalLoader =
+    isInputStale || isSearching || (isListLoading && subtitles.length === 0);
+  const isSearchLoading = shouldShowGlobalLoader && isSearchMode;
   const isLoading = isListLoading || isActionLoading;
   const isFetching = (isRetrying || isListLoading) && subtitles.length === 0;
 
@@ -152,16 +153,10 @@ export const Popup = () => {
   }, [debouncedSearch]);
 
   useEffect(() => {
-    const trimmedSearch = search.trim();
-    const trimmedDebounced = debouncedSearch.trim();
-    if (!trimmedSearch && trimmedDebounced === "") {
-      startSearching();
-      return;
-    }
-    if (trimmedSearch && trimmedSearch !== trimmedDebounced) {
+    if (isInputStale) {
       startSearching();
     }
-  }, [search, debouncedSearch, startSearching]);
+  }, [isInputStale, startSearching]);
 
   const handlePaste = async () => {
     try {
@@ -605,7 +600,7 @@ export const Popup = () => {
                   </div>
                 )}
                 {/* Пагинация только если нет поиска и есть что пагинировать */}
-                {!shouldShowSearchSkeleton && debouncedSearch.trim().length === 0 && totalPages > 1 && renderPagination()}
+                {!shouldShowGlobalLoader && debouncedSearch.trim().length === 0 && totalPages > 1 && renderPagination()}
               </div>
             </>
           ) : (
