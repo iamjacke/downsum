@@ -158,14 +158,6 @@ export const Popup = () => {
     }
   }, [search, debouncedSearch, startSearching]);
 
-  useEffect(() => {
-    if (debouncedSearch.trim().length === 0) {
-      setIsTypingSearch(false);
-      return;
-    }
-    setIsTypingSearch(false);
-  }, [debouncedSearch]);
-
   const handlePaste = async () => {
     try {
       const text = await navigator.clipboard.readText();
