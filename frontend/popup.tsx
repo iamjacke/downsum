@@ -132,6 +132,7 @@ export const Popup = () => {
   const isSearchMode = debouncedSearch.trim().length > 0;
   const shouldShowSearchSkeleton = isSearching;
   const isSearchLoading = shouldShowSearchSkeleton;
+  const shouldShowGlobalLoader = shouldShowSearchSkeleton || (isListLoading && subtitles.length === 0);
   const isLoading = isListLoading || isActionLoading;
   const isFetching = (isRetrying || isListLoading) && subtitles.length === 0;
 
@@ -566,14 +567,14 @@ export const Popup = () => {
                     </p>
                   </div>
                 )}
-                {(isRetrying || isLoading || shouldShowSearchSkeleton) &&
+                {(isRetrying || isLoading || shouldShowGlobalLoader) &&
                   Array.from({ length: 3 }).map((_, i) => (
                     <div
                       key={i}
                       className={popupUi.skeletonCard}
                     />
                   ))}
-                {!shouldShowSearchSkeleton ? (
+                {!shouldShowGlobalLoader ? (
                   sorted.map((video) => (
                     <SubtitleCard
                       key={video.videoId}
@@ -593,7 +594,7 @@ export const Popup = () => {
                           Ведётся поиск субтитров
                         </p>
                         <p className="text-xs text-muted-foreground">
-                          Мы сейчас обращаемся к API и покажем результат сразу, как только он будет готов.
+                          Мы обращаемся к API и покажем результат сразу, как только он будет готов.
                         </p>
                       </div>
                     </div>
