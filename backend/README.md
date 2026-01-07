@@ -322,6 +322,92 @@ goose -dir migrations sqlite3 ../storage/subtitles.db up
 
 ---
 
+## Суммаризация субтитров
+
+### Что есть сейчас
+- Асинхронная генерация summary через `/api/v1/summaries/create` с постановкой задачи в worker pool и сохранением результата в таблицу `summaries` и файл в storage.
+- Авто-суммаризация при `/api/v1/fetch/{url}` (если не передан `skip_summary=true` и включены настройки пользователя).
+- Legacy-ветка: фоновая суммаризация из `setup.Setup` через `backend/summarizer` (использует OpenAI client и шаблоны `summary_*`), пишет файлы вида `summary.txt`/`summary_common.txt`.
+
+### Как запустить суммаризацию (API)
+1. Убедитесь, что в таблице `prompt_templates` есть хотя бы один шаблон (по умолчанию используется `template_id=1`).
+2. Настройте AI ключи в `config/dev.yaml` или `config/prod.yaml`:
+   - `ai.default_provider` (`openrouter` или `openai`)
+   - `ai.openrouter.api_key` или `ai.openai.api_key`
+   - `ai.summarization.default_model`
+3. Запустите backend и вызовите создание summary:
+
+```sh
+curl -X POST http://localhost:8666/api/v1/summaries/create \
+  -H "Content-Type: application/json" \
+  -d '{
+    "subtitle_id": 123,
+    "template_id": 1,
+    "language": "en",
+    "provider": "openrouter",
+    "model": "google/gemma-2-9b-it:free"
+  }'
+```
+
+4. Проверяйте статус:
+
+```sh
+curl http://localhost:8666/api/v1/summaries/123/status
+```
+
+5. Заберите готовый текст:
+
+```sh
+curl http://localhost:8666/api/v1/summaries/123/content
+```
+
+### Модель и провайдер
+- Если `provider`/`model` указаны в запросе — используются они.
+- Иначе берутся значения из `ai.default_provider` и `ai.summarization.default_model`.
+  - `config/dev.yaml`: `google/gemma-2-9b-it:free`
+  - `config/prod.yaml`: `meta-llama/llama-3.2-3b-instruct:free`
+
+### Промпты
+- Основной промпт берется из `prompt_templates.template` и рендерится через `text/template` с `{{.Content}}`.
+- В `backend/internal/prompts/default_templates.go` есть базовые шаблоны, которые удобно использовать как стартовые:
+
+`summary_chunk`:
+```
+Please analyze the following subtitles and provide a concise summary. Focus on the main points, key ideas, and important details. Format the summary in a clear, structured way.
+
+Subtitles:
+{{.Content}}
+```
+
+`summary_reduce`:
+```
+Please analyze the following chunk summaries and create a comprehensive final summary. Maintain the key points while eliminating redundancy. Organize the information in a logical flow.
+
+Chunk Summaries:
+{{.Content}}
+```
+
+`summary_common`:
+```
+Please analyze the following summaries and create a unified summary that captures the most important information from all sources. Focus on common themes and key points while maintaining clarity and coherence.
+
+Summaries:
+{{.Content}}
+```
+
+- Для reduce-шага при chunking используется fallback-промпт из `backend/internal/service/summary_service.go`:
+```
+Combine the following summaries into a single coherent summary:
+
+<combinedSummaries>
+```
+
+### Где хранится результат
+- Новый пайплайн: `storage/{videoID}/summaries/{summaryID}.txt` и запись в `summaries`.
+- Legacy `/api/v1/view/{videoID}/summary` читает `summary_common.txt`.
+
+---
+
 ## Authentication Flow (OAuth2, JWT, Secure Cookies)
 
 ### Overview
