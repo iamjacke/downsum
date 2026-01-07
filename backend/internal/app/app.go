@@ -1,0 +1,495 @@
+// Package app содержит логику инициализации и запуска приложения.
+package app
+
+import (
+	"context"
+	"fmt"
+	"net"
+	"net/http"
+	"os"
+	"os/signal"
+	"syscall"
+	"time"
+
+	config "github.com/Jacke/downsum/config"
+	migrate "github.com/Jacke/downsum/db"
+	_ "github.com/Jacke/downsum/docs"
+	appconfig "github.com/Jacke/downsum/internal/config"
+	"github.com/Jacke/downsum/internal/db"
+	"github.com/Jacke/downsum/internal/handler"
+	"github.com/Jacke/downsum/internal/logger"
+	"github.com/Jacke/downsum/internal/middleware"
+	"github.com/Jacke/downsum/internal/repository"
+	"github.com/Jacke/downsum/internal/service"
+	"github.com/Jacke/downsum/internal/setup"
+	"github.com/Jacke/downsum/internal/storage"
+	"github.com/Jacke/downsum/internal/worker"
+	"github.com/Jacke/downsum/internal/youtube"
+	"github.com/aws/aws-sdk-go-v2/service/s3"
+	"github.com/go-chi/chi/v5"
+	chimiddleware "github.com/go-chi/chi/v5/middleware"
+	"github.com/go-chi/cors"
+	"github.com/jmoiron/sqlx"
+	_ "github.com/mattn/go-sqlite3"
+	"github.com/sashabaranov/go-openai"
+	"go.uber.org/zap"
+)
+
+// App представляет основное приложение со всеми зависимостями.
+type App struct {
+	cfg          *appconfig.Config
+	logger       *zap.Logger
+	db           *sqlx.DB
+	router       *chi.Mux
+	server       *http.Server
+	pool         *worker.Pool
+	s3Client     *s3.Client
+	openaiClient *openai.Client
+
+	// Repositories
+	subtitleRepo     repository.SubtitleRepository
+	summaryRepo      repository.SummaryRepository
+	promptRepo       repository.PromptTemplateRepository
+	userRepo         *repository.UserRepository
+	userSettingsRepo *repository.UserSettingsRepository
+	apiUsageRepo     repository.APIUsageRepository
+
+	// Services
+	storageSvc          *storage.StorageService
+	statusSvc           *service.StatusService
+	userSvc             *service.UserService
+	userSettingsSvc     *service.UserSettingsService
+	youtubeSvc          *service.YouTubeService
+	subtitleSvc         *service.SubtitleService
+	contentSvc          *service.SubtitleContentService
+	summarySvc          *service.SummaryService
+	providerFactory     *service.ProviderFactory
+	tokenCounter        *service.TokenCounter
+	chunkingStrategy    *service.ChunkingStrategy
+	apiUsageLogger      *service.APIUsageLogger
+
+	// Handlers
+	subtitleHandler       *handler.SubtitleHandler
+	listHandler           *handler.ListHandler
+	statusHandler         *handler.StatusHandler
+	summaryHandler        *handler.SummaryHandler
+	promptTemplateHandler *handler.PromptTemplateHandler
+	adminHandler          *handler.AdminHandler
+	userSettingsHandler   *handler.UserSettingsHandler
+	authHandler           *handler.AuthHandler
+	apiUsageHandler       *handler.APIUsageHandler
+
+	authConfig *middleware.AuthConfig
+}
+
+// New создает новый экземпляр приложения с конфигурацией.
+func New(configPath string) (*App, error) {
+	app := &App{}
+
+	// Load configuration
+	cfg, err := config.LoadConfig(configPath)
+	if err != nil {
+		return nil, fmt.Errorf("failed to load config: %w", err)
+	}
+
+	// Convert to internal config
+	app.cfg = convertConfig(cfg)
+
+	// Validate critical secrets
+	if err := app.validateSecrets(); err != nil {
+		return nil, err
+	}
+
+	// Initialize logger
+	app.logger, err = logger.NewLogger("info")
+	if err != nil {
+		return nil, fmt.Errorf("failed to initialize logger: %w", err)
+	}
+
+	// Initialize OpenAI client
+	app.openaiClient = openai.NewClient(cfg.OpenAI.APIKey)
+
+	// Initialize S3 client
+	app.s3Client = initS3Client()
+	app.logS3Status(cfg)
+
+	// Initialize database
+	if err := app.initDatabase(cfg); err != nil {
+		return nil, err
+	}
+
+	// Initialize repositories
+	app.initRepositories()
+
+	// Initialize services
+	app.initServices(cfg)
+
+	// Initialize worker pool
+	app.initWorkerPool()
+
+	// Initialize handlers
+	app.initHandlers(cfg)
+
+	// Initialize router
+	app.initRouter()
+
+	return app, nil
+}
+
+// validateSecrets проверяет наличие критических секретов.
+func (app *App) validateSecrets() error {
+	if app.cfg.Auth.SecretKey == "" {
+		return fmt.Errorf("JWT_SECRET environment variable is required")
+	}
+	if len(app.cfg.Auth.SecretKey) < 32 {
+		return fmt.Errorf("JWT_SECRET must be at least 32 characters long for security")
+	}
+	if app.cfg.Auth.GoogleClientID == "" {
+		return fmt.Errorf("GOOGLE_CLIENT_ID environment variable is required")
+	}
+	if app.cfg.Auth.GoogleClientSecret == "" {
+		return fmt.Errorf("GOOGLE_CLIENT_SECRET environment variable is required")
+	}
+	if app.cfg.Auth.RedirectURL == "" {
+		return fmt.Errorf("GOOGLE_REDIRECT_URL environment variable is required")
+	}
+	return nil
+}
+
+// logS3Status логирует статус S3.
+func (app *App) logS3Status(cfg *config.Config) {
+	if app.s3Client != nil {
+		app.logger.Info("S3 storage enabled",
+			zap.String("bucket", cfg.S3.Bucket),
+			zap.String("endpoint", cfg.S3.Endpoint))
+	} else {
+		app.logger.Warn("S3 storage disabled - running in local-only mode",
+			zap.String("reason", "S3 credentials not provided or invalid"))
+	}
+}
+
+// initDatabase инициализирует базу данных и выполняет миграции.
+func (app *App) initDatabase(cfg *config.Config) error {
+	// Включаем парсинг storage и импорт в базу
+	if err := setup.Setup(app.s3Client, false, app.openaiClient, cfg); err != nil {
+		return fmt.Errorf("setup failed: %w", err)
+	}
+
+	// Initialize database connection
+	db, err := db.InitDB(db.DatabaseConfig{
+		Path: cfg.Database.Path,
+	})
+	if err != nil {
+		return fmt.Errorf("failed to initialize database: %w", err)
+	}
+	app.db = db
+
+	// Run migrations
+	migrate.RunMigrations(db)
+
+	return nil
+}
+
+// initRepositories инициализирует репозитории.
+func (app *App) initRepositories() {
+	app.subtitleRepo = repository.NewSQLiteSubtitleRepository(app.db)
+	app.summaryRepo = repository.NewSummaryRepository(app.db)
+	app.promptRepo = repository.NewPromptTemplateRepository(app.db)
+	app.userRepo = repository.NewUserRepository(app.db)
+	app.userSettingsRepo = repository.NewUserSettingsRepository(app.db)
+	app.apiUsageRepo = repository.NewAPIUsageRepository(app.db)
+}
+
+// initServices инициализирует сервисы.
+func (app *App) initServices(cfg *config.Config) {
+	app.storageSvc = storage.NewStorageService(app.logger)
+	app.statusSvc = service.NewStatusService(app.logger, app.storageSvc)
+	app.userSvc = service.NewUserService(app.logger, app.userRepo)
+	app.userSettingsSvc = service.NewUserSettingsService(app.logger, app.userSettingsRepo)
+
+	// Initialize YouTube service
+	ytSvc, err := youtube.NewService(app.cfg.YouTube.APIKey)
+	if err != nil {
+		app.logger.Warn("Failed to create YouTube service, continuing without it",
+			zap.Error(err),
+			zap.String("reason", "API key validation or connection test failed"))
+	} else {
+		app.logger.Info("YouTube service created successfully")
+	}
+	app.youtubeSvc = service.NewYouTubeService(ytSvc)
+
+	app.subtitleSvc = service.NewSubtitleService(
+		app.subtitleRepo,
+		app.youtubeSvc,
+		app.cfg,
+		app.db,
+		app.storageSvc,
+	)
+
+	app.contentSvc = service.NewSubtitleContentService(app.storageSvc, app.subtitleSvc, app.logger)
+
+	// Initialize AI services
+	app.providerFactory = service.NewProviderFactory(&app.cfg.AI, app.logger)
+	app.tokenCounter, err = service.NewTokenCounter()
+	if err != nil {
+		app.logger.Error("failed to create token counter", zap.Error(err))
+		panic(fmt.Errorf("failed to create token counter: %w", err))
+	}
+	app.chunkingStrategy = service.NewChunkingStrategy(
+		app.tokenCounter,
+		app.cfg.AI.Summarization.Chunking,
+		app.logger,
+	)
+	app.apiUsageLogger = service.NewAPIUsageLogger(app.apiUsageRepo, app.logger)
+
+	// Initialize summary service with new provider abstraction
+	app.summarySvc = service.NewSummaryService(
+		app.summaryRepo,
+		app.subtitleRepo,
+		app.promptRepo,
+		app.storageSvc,
+		app.providerFactory,
+		app.tokenCounter,
+		app.chunkingStrategy,
+		app.apiUsageLogger,
+		app.logger,
+		app.cfg.AI,
+		app.statusSvc,
+	)
+}
+
+// initWorkerPool инициализирует пул воркеров и регистрирует обработчики задач.
+func (app *App) initWorkerPool() {
+	app.pool = worker.NewPool(app.logger, app.cfg.Worker.MaxWorkers)
+
+	// Initialize task handlers with all dependencies
+	taskHandlers := worker.NewTaskHandlers(
+		app.logger,
+		app.contentSvc,
+		app.subtitleRepo,
+		app.summarySvc,
+		app.userSettingsSvc,
+		app.storageSvc,
+		app.statusSvc.GetStateManager(),
+		app.pool,
+	)
+
+	// Register task handlers
+	app.pool.RegisterHandler(string(worker.TaskTypeFetch), taskHandlers.HandleFetchTask)
+	app.pool.RegisterHandler(string(worker.TaskTypeSummary), taskHandlers.HandleSummaryTask)
+
+	// Start worker pool
+	go app.pool.Start()
+}
+
+// initHandlers инициализирует HTTP handlers.
+func (app *App) initHandlers(cfg *config.Config) {
+	app.subtitleHandler = handler.NewSubtitleHandler(
+		app.subtitleRepo,
+		app.statusSvc,
+		app.subtitleSvc,
+		app.contentSvc,
+		app.cfg,
+		app.logger,
+		app.pool,
+	)
+
+	app.listHandler = handler.NewListHandler(
+		app.subtitleRepo,
+		app.statusSvc,
+		app.cfg,
+		app.logger,
+	)
+
+	app.statusHandler = handler.NewStatusHandler(app.statusSvc, app.logger)
+	app.summaryHandler = handler.NewSummaryHandler(app.summarySvc, app.pool, app.storageSvc, app.logger)
+	promptTemplateSvc := service.NewPromptTemplateService(app.promptRepo)
+	app.promptTemplateHandler = handler.NewPromptTemplateHandler(promptTemplateSvc, app.logger)
+	app.adminHandler = handler.NewAdminHandler(app.subtitleSvc, app.summarySvc, app.statusSvc, app.logger)
+	app.userSettingsHandler = handler.NewUserSettingsHandler(nil, app.logger)
+	app.apiUsageHandler = handler.NewAPIUsageHandler(app.apiUsageLogger, app.logger)
+
+	app.authConfig = middleware.NewAuthConfig(
+		app.cfg.Auth.GoogleClientID,
+		app.cfg.Auth.GoogleClientSecret,
+		app.cfg.Auth.RedirectURL,
+		app.logger,
+		app.userSvc,
+	)
+	app.authHandler = handler.NewAuthHandler(app.authConfig, app.logger, app.userSettingsSvc, cfg.Auth.RefreshSecret)
+}
+
+// initRouter инициализирует роутер и регистрирует маршруты.
+func (app *App) initRouter() {
+	app.router = chi.NewRouter()
+
+	// Middleware
+	app.router.Use(chimiddleware.Logger)
+	app.router.Use(chimiddleware.Recoverer)
+	app.router.Use(cors.Handler(cors.Options{
+		AllowedOrigins:   app.cfg.CORS.AllowedOrigins,
+		AllowedMethods:   []string{"GET", "POST", "PUT", "DELETE", "OPTIONS"},
+		AllowedHeaders:   []string{"Accept", "Authorization", "Content-Type", "X-CSRF-Token"},
+		ExposedHeaders:   []string{"Link"},
+		AllowCredentials: true,
+		MaxAge:           300,
+	}))
+
+	// Register routes
+	registerRoutes(app)
+}
+
+// Run запускает HTTP сервер и обрабатывает graceful shutdown.
+func (app *App) Run() error {
+	// Determine port
+	port := app.cfg.Server.Port
+	if envPort := os.Getenv("SERVER_PORT"); envPort != "" {
+		fmt.Sscanf(envPort, "%d", &port)
+	}
+
+	addr := fmt.Sprintf(":%d", port)
+	if port == 0 {
+		addr = ":0"
+	}
+
+	// Create server
+	app.server = &http.Server{
+		Addr:         addr,
+		Handler:      app.router,
+		ReadTimeout:  time.Duration(app.cfg.Server.ReadTimeout) * time.Second,
+		WriteTimeout: time.Duration(app.cfg.Server.WriteTimeout) * time.Second,
+	}
+
+	// Start listening
+	ln, err := net.Listen("tcp", app.server.Addr)
+	if err != nil {
+		return fmt.Errorf("failed to listen: %w", err)
+	}
+	actualPort := ln.Addr().(*net.TCPAddr).Port
+	app.logger.Info("Starting server", zap.Int("port", actualPort))
+
+	// Start server in goroutine
+	go func() {
+		if err := app.server.Serve(ln); err != nil && err != http.ErrServerClosed {
+			app.logger.Fatal("Failed to start server", zap.Error(err))
+		}
+	}()
+
+	// Wait for interrupt signal
+	quit := make(chan os.Signal, 1)
+	signal.Notify(quit, syscall.SIGINT, syscall.SIGTERM)
+	<-quit
+
+	// Graceful shutdown
+	return app.Shutdown()
+}
+
+// Shutdown выполняет graceful shutdown приложения.
+func (app *App) Shutdown() error {
+	app.logger.Info("Shutting down server...")
+
+	ctx, cancel := context.WithTimeout(context.Background(), app.cfg.Server.ShutdownTimeout)
+	defer cancel()
+
+	// Shutdown HTTP server
+	if err := app.server.Shutdown(ctx); err != nil {
+		app.logger.Error("Server forced to shutdown", zap.Error(err))
+		return err
+	}
+
+	// Graceful stop worker pool
+	app.pool.GracefulStop()
+
+	// Close database
+	if app.db != nil {
+		app.db.Close()
+	}
+
+	// Sync logger
+	if app.logger != nil {
+		app.logger.Sync()
+	}
+
+	app.logger.Info("Server exited properly")
+	return nil
+}
+
+// GetRouter возвращает роутер приложения (для тестирования).
+func (app *App) GetRouter() *chi.Mux {
+	return app.router
+}
+
+// GetDB возвращает подключение к базе данных (для тестирования).
+func (app *App) GetDB() *sqlx.DB {
+	return app.db
+}
+
+// convertConfig конвертирует конфиг из config в appconfig.
+func convertConfig(cfg *config.Config) *appconfig.Config {
+	return &appconfig.Config{
+		App: appconfig.AppConfig{
+			Name:    "downsub",
+			Version: "1.0.0",
+			Env:     string(config.GetEnvironment()),
+		},
+		Server: appconfig.ServerConfig{
+			Port:            cfg.Server.Port,
+			Host:            "localhost",
+			ReadTimeout:     cfg.Server.ReadTimeout,
+			WriteTimeout:    cfg.Server.WriteTimeout,
+			ShutdownTimeout: cfg.Server.ShutdownTimeout,
+		},
+		Database: appconfig.DatabaseConfig{
+			Path: cfg.Database.Path,
+		},
+		Storage: appconfig.StorageConfig{
+			Type:     "s3",
+			Path:     cfg.Storage.Path,
+			Endpoint: cfg.S3.Endpoint,
+			Bucket:   cfg.S3.Bucket,
+			Region:   cfg.S3.Region,
+			CacheTTL: cfg.Storage.CacheTTL,
+			Cache: struct {
+				Capacity  int `yaml:"capacity"`
+				MaxSizeMB int `yaml:"max_size_mb"`
+			}(cfg.Storage.Cache),
+		},
+		Auth: appconfig.AuthConfig{
+			SecretKey:          cfg.Auth.SecretKey,
+			TokenTTL:           cfg.Auth.TokenTTL,
+			GoogleClientID:     cfg.Google.ClientID,
+			GoogleClientSecret: cfg.Google.ClientSecret,
+			RedirectURL:        cfg.Google.RedirectURL,
+		},
+		OpenAI: appconfig.OpenAIConfig{
+			APIKey:      cfg.OpenAI.APIKey,
+			Model:       "gpt-3.5-turbo",
+			Temperature: 0.7,
+			MaxTokens:   2000,
+		},
+		Worker: appconfig.WorkerConfig{
+			MaxWorkers: cfg.Worker.PoolSize,
+		},
+		Prompt: appconfig.PromptConfig{
+			Template: cfg.Prompt.DefaultTemplate,
+		},
+		YouTube: appconfig.YouTubeConfig{
+			APIKey: cfg.YouTube.APIKey,
+		},
+		Summarizer: appconfig.SummarizerConfig{
+			PromptTemplate: cfg.Prompt.DefaultTemplate,
+			APIURL:         "https://api.openai.com/v1/chat/completions",
+			APIKey:         cfg.OpenAI.APIKey,
+		},
+		CORS: struct {
+			AllowedOrigins []string `yaml:"allowed_origins"`
+		}{
+			AllowedOrigins: []string{"*"},
+		},
+		GoogleOAuth2: appconfig.GoogleOAuth2Config{
+			ClientID:     cfg.Google.ClientID,
+			ClientSecret: cfg.Google.ClientSecret,
+			RedirectURL:  cfg.Google.RedirectURL,
+		},
+	}
+}

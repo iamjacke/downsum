@@ -6,9 +6,9 @@
 *.dylib
 *.test
 *.out
-main
-downsum
-app
+/main
+/downsum
+/app
 
 # Test binary, built with `go test -c`
 *.test
