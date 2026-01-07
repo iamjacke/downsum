@@ -5,7 +5,8 @@ type UseSubtitleModalsArgs = {
   subtitles: SubtitleData[];
   subtitlesLoaded: boolean;
   fetchSubtitleContent: (videoId: string, format: ContentFormat) => Promise<string>;
-  fetchSummaryContent: (videoId: string) => Promise<string>;
+  fetchSummaryContent: (summaryId: number) => Promise<string>;
+  fetchLegacySummaryContent: (videoId: string) => Promise<string>;
 };
 
 export const useSubtitleModals = ({
@@ -13,6 +14,7 @@ export const useSubtitleModals = ({
   subtitlesLoaded,
   fetchSubtitleContent,
   fetchSummaryContent,
+  fetchLegacySummaryContent,
 }: UseSubtitleModalsArgs) => {
   const [modalSubContent, setModalSubContent] = useState<string | null>(null);
   const [modalSumContent, setModalSumContent] = useState<string | null>(null);
@@ -77,12 +79,18 @@ export const useSubtitleModals = ({
     (video: SubtitleData) => {
       // Перед открытием нового окна всегда сначала сбрасываем hash, затем выставляем нужный
       window.location.hash = "";
+      const loadSummary = async () => {
+        if (video.summaryId) {
+          return fetchSummaryContent(video.summaryId);
+        }
+        return fetchLegacySummaryContent(video.videoId);
+      };
       if (modalSumContent || modalSubContent) {
         closeModal();
         setTimeout(() => {
           window.location.hash = `#sub-${video.videoId}-sum`;
           if (!subtitlesLoaded) return;
-          fetchSummaryContent(video.videoId).then((text) => {
+          loadSummary().then((text) => {
             setModalSumContent(text);
             setModalFormat("sum");
             setCurrentVideo(video);
@@ -92,7 +100,7 @@ export const useSubtitleModals = ({
       } else {
         window.location.hash = `#sub-${video.videoId}-sum`;
         if (!subtitlesLoaded) return;
-        fetchSummaryContent(video.videoId).then((text) => {
+        loadSummary().then((text) => {
           setModalSumContent(text);
           setModalFormat("sum");
           setCurrentVideo(video);
@@ -102,6 +110,7 @@ export const useSubtitleModals = ({
     },
     [
       closeModal,
+      fetchLegacySummaryContent,
       fetchSummaryContent,
       modalSubContent,
       modalSumContent,

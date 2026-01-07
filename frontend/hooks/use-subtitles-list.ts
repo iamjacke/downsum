@@ -16,6 +16,40 @@ type UseSubtitlesListArgs = {
   retryInterval?: number;
 };
 
+const normalizeSubtitle = (item: Record<string, unknown>): SubtitleData => {
+  const status = item.status as Record<string, unknown> | undefined;
+  return {
+    ...(item as SubtitleData),
+    subtitleId:
+      (item.subtitleId as number | undefined) ??
+      (item.subtitle_id as number | undefined) ??
+      (item.id as number | undefined),
+    summaryId:
+      (item.summaryId as number | undefined) ??
+      (item.summary_id as number | undefined),
+    summaryStatus:
+      (item.summaryStatus as SubtitleData["summaryStatus"] | undefined) ??
+      (item.summary_status as SubtitleData["summaryStatus"] | undefined),
+    videoId:
+      (item.videoId as string | undefined) ??
+      (item.video_id as string | undefined) ??
+      "",
+    createdAt:
+      (item.createdAt as string | undefined) ??
+      (item.created_at as string | undefined) ??
+      (item.added_at as string | undefined),
+    authorUrl:
+      (item.authorUrl as string | undefined) ??
+      (item.author_url as string | undefined),
+    status: status
+      ? {
+          state: (status.state as string | undefined) ?? (status.type as string | undefined),
+          progress: status.progress as number | undefined,
+        }
+      : undefined,
+  };
+};
+
 export const useSubtitlesList = ({
   apiHost,
   page,
@@ -68,7 +102,25 @@ export const useSubtitlesList = ({
         .then((data) => {
           // data: { results, page, limit, total, ... }
           const { results, total, limit } = data;
-          if (!cancelled) setSubtitles(Array.isArray(results) ? results : []);
+          const normalized = Array.isArray(results)
+            ? results.map((item) => normalizeSubtitle(item))
+            : [];
+          if (!cancelled) {
+            setSubtitles((prev) => {
+              if (!prev.length) return normalized;
+              const prevMap = new Map(prev.map((item) => [item.videoId, item]));
+              return normalized.map((item) => {
+                const existing = prevMap.get(item.videoId);
+                if (!existing) return item;
+                return {
+                  ...item,
+                  subtitleId: item.subtitleId ?? existing.subtitleId,
+                  summaryId: item.summaryId ?? existing.summaryId,
+                  summaryStatus: item.summaryStatus ?? existing.summaryStatus,
+                };
+              });
+            });
+          }
           if (!cancelled) setIsListLoading(false);
           if (!cancelled) setSubtitlesLoaded(true);
           if (!cancelled && total && limit) {

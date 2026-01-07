@@ -1,6 +1,17 @@
 export type ContentFormat = "txt" | "srt" | "sum";
 
+export type SummaryStatus = {
+  status?: string;
+  tokenCount?: number;
+  cost?: number;
+  processingTimeMs?: number;
+  error?: string;
+  provider?: string;
+  model?: string;
+};
+
 export type SubtitleData = {
+  subtitleId?: number;
   videoId: string;
   title?: string;
   url: string;
@@ -9,6 +20,8 @@ export type SubtitleData = {
   thumbnail?: string;
   author: string;
   summary?: string;
+  summaryId?: number;
+  summaryStatus?: SummaryStatus;
   status?: SubtitleStatus;
 };
 
