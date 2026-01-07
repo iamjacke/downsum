@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { SubtitleData } from "@/types";
 
 const PAGE_SIZE = 20;
@@ -70,6 +70,12 @@ export const useSubtitlesList = ({
   const retryTimeoutRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const requestControllerRef = useRef<AbortController | null>(null);
 
+  const startSearching = useCallback(() => {
+    setIsSearching(true);
+    setSubtitles([]);
+    setSubtitlesLoaded(false);
+  }, []);
+
   useEffect(() => {
     let cancelled = false;
     let attempts = 0;
@@ -84,11 +90,7 @@ export const useSubtitlesList = ({
     function fetchWithRetry(pageNum = 1, search = "") {
       setIsListLoading(true);
       const normalizedSearch = search.trim();
-      if (normalizedSearch.length > 0) {
-        setIsSearching(true);
-        setSubtitles([]);
-        setSubtitlesLoaded(false);
-      } else {
+      if (normalizedSearch.length === 0) {
         setIsSearching(false);
       }
       let url;
@@ -97,7 +99,6 @@ export const useSubtitlesList = ({
       } else {
         url = `${apiHost}/api/v1/list?page=${pageNum}&limit=${pageSize}`;
       }
-      console.log("Fetching:", url);
       if (requestControllerRef.current) {
         requestControllerRef.current.abort();
       }
@@ -203,5 +204,6 @@ export const useSubtitlesList = ({
     totalPages,
     totalResults,
     isSearching,
+    startSearching,
   };
 };
