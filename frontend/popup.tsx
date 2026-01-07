@@ -67,6 +67,10 @@ export const Popup = () => {
   const [page, setPage] = useState(1);
   const debouncedSearch = useDebouncedValue(search, 1000);
   const { apiHost, toggleApiHost } = useApiHost();
+  const [downloadedVideoIds, setDownloadedVideoIds] = useState<Set<string>>(
+    () => new Set()
+  );
+
   const {
     subtitles,
     setSubtitles,
@@ -81,6 +85,21 @@ export const Popup = () => {
     page,
     searchQuery: debouncedSearch,
   });
+
+  useEffect(() => {
+    setDownloadedVideoIds((prev) => {
+      if (!subtitles.length) return prev;
+      const next = new Set(prev);
+      let changed = false;
+      subtitles.forEach((video) => {
+        if (video.videoId && !next.has(video.videoId)) {
+          next.add(video.videoId);
+          changed = true;
+        }
+      });
+      return changed ? next : prev;
+    });
+  }, [subtitles]);
   const {
     fetchSubtitle,
     fetchSubtitleRecord,
@@ -182,7 +201,9 @@ export const Popup = () => {
   const handleSubmit = async () => {
     if (!isValidYoutubeURL(search)) return;
     const videoId = extractYouTubeVideoId(search);
-    if (!videoId || subtitles.find((s) => s.videoId === videoId)) return;
+    const isAlreadyDownloaded =
+      videoId !== null && downloadedVideoIds.has(videoId);
+    if (!videoId || subtitles.find((s) => s.videoId === videoId) || isAlreadyDownloaded) return;
 
     setIsActionLoading(true);
     setErrorMessage("");
@@ -206,6 +227,11 @@ export const Popup = () => {
       setSubtitles((prev) => prev.filter((v) => v.videoId !== id))
     );
   };
+
+  const currentSearchVideoId = extractYouTubeVideoId(search);
+  const alreadyDownloaded =
+    currentSearchVideoId !== null &&
+    downloadedVideoIds.has(currentSearchVideoId);
 
   const handleSummaryCreate = useCallback(
     async (video: SubtitleData) => {
@@ -402,11 +428,11 @@ export const Popup = () => {
                   )}
                 </div>
 
-                <div style={{display:'flex',alignItems:'center',gap:8}}>
+                <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                   {isValidYoutubeURL(search) &&
-                    !subtitles.some(
-                      (s) => s.videoId === extractYouTubeVideoId(search)
-                    ) && (
+                    currentSearchVideoId &&
+                    !alreadyDownloaded &&
+                    !subtitles.some((s) => s.videoId === currentSearchVideoId) && (
                       <Button
                         onClick={handleSubmit}
                         disabled={isLoading}
@@ -420,10 +446,11 @@ export const Popup = () => {
                       </Button>
                     )}
                   {isValidYoutubeURL(search) &&
-                    subtitles.some(
-                      (s) => s.videoId === extractYouTubeVideoId(search)
-                    ) && (
-                      <span style={{ color: '#2563eb', fontWeight: 500 }}>Already downloaded</span>
+                    currentSearchVideoId &&
+                    alreadyDownloaded && (
+                      <span style={{ color: "#2563eb", fontWeight: 500 }}>
+                        Already downloaded
+                      </span>
                     )}
                 </div>
               </div>
