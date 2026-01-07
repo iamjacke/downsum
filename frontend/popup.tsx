@@ -58,7 +58,6 @@ export const Popup = () => {
   }, [errorMessage]);
 
   const [search, setSearch] = useState("");
-  const [isTypingSearch, setIsTypingSearch] = useState(false);
   const [isActionLoading, setIsActionLoading] = useState(false);
   const [sortMode, setSortMode] = useState<"date" | "alpha">("date");
   const [sortDirection, setSortDirection] = useState<"asc" | "desc">("desc");
@@ -82,6 +81,7 @@ export const Popup = () => {
     totalPages,
     totalResults,
     isSearching,
+    startSearching,
   } = useSubtitlesList({
     apiHost,
     page,
@@ -151,12 +151,12 @@ export const Popup = () => {
   }, [debouncedSearch]);
 
   useEffect(() => {
-    if (search.trim().length === 0) {
-      setIsTypingSearch(false);
-      return;
+    const trimmedSearch = search.trim();
+    if (!trimmedSearch) return;
+    if (trimmedSearch !== debouncedSearch.trim()) {
+      startSearching();
     }
-    setIsTypingSearch(true);
-  }, [search]);
+  }, [search, debouncedSearch, startSearching]);
 
   useEffect(() => {
     if (debouncedSearch.trim().length === 0) {
