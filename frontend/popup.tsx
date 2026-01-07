@@ -365,7 +365,6 @@ export const Popup = () => {
     );
   };
 
-  console.log("rendered", this);
   return (
     <div className={clsx(popupUi.container)}>
       <div
