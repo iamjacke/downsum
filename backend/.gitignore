@@ -37,7 +37,8 @@ config/*.yaml
 *.db
 *.sqlite
 *.sqlite3
-data/
+data/*
+!data/.gitkeep
 storage/
 
 # Log files
