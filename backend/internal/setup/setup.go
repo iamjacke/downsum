@@ -409,6 +409,12 @@ func importLocalStorageToDB(cfg *config.Config, subtitleRepo model.SubtitleRepos
 	storagePath := getStoragePath(cfg)
 	entries, err := os.ReadDir(storagePath)
 	if err != nil {
+		if os.IsNotExist(err) {
+			if mkErr := os.MkdirAll(storagePath, os.ModePerm); mkErr != nil {
+				return fmt.Errorf("failed to create storage dir: %w", mkErr)
+			}
+			return nil
+		}
 		return fmt.Errorf("failed to read storage dir: %w", err)
 	}
 	for _, entry := range entries {
