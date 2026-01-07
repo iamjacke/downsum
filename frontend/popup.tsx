@@ -153,8 +153,12 @@ export const Popup = () => {
 
   useEffect(() => {
     const trimmedSearch = search.trim();
-    if (!trimmedSearch) return;
-    if (trimmedSearch !== debouncedSearch.trim()) {
+    const trimmedDebounced = debouncedSearch.trim();
+    if (!trimmedSearch && trimmedDebounced === "") {
+      startSearching();
+      return;
+    }
+    if (trimmedSearch && trimmedSearch !== trimmedDebounced) {
       startSearching();
     }
   }, [search, debouncedSearch, startSearching]);
