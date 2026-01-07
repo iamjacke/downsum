@@ -26,6 +26,8 @@ const (
 )
 
 func TestCreateAuthCookie(t *testing.T) {
+	t.Setenv("ENV", "DEV")
+
 	tests := []struct {
 		name             string
 		cookieName       string

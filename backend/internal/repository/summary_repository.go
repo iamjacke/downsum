@@ -52,18 +52,21 @@ func (r *summaryRepository) Create(ctx context.Context, summary *model.Summary) 
 
 func (r *summaryRepository) Get(ctx context.Context, id int64) (*model.Summary, error) {
 	var result struct {
-		ID               int64          `db:"id"`
-		SubtitleID       int64          `db:"subtitle_id"`
-		Language         string         `db:"language"`
-		PromptTemplateID int64          `db:"prompt_template_id"`
-		RevisionNumber   int32          `db:"revision_number"`
-		StoragePath      string         `db:"storage_path"`
-		TokenCount       int32          `db:"token_count"`
-		ProcessingTime   int32          `db:"processing_time"`
-		Status           string         `db:"status"`
-		Error            sql.NullString `db:"error"`
-		CreatedAt        sql.NullTime   `db:"created_at"`
-		UpdatedAt        sql.NullTime   `db:"updated_at"`
+		ID               int64           `db:"id"`
+		SubtitleID       int64           `db:"subtitle_id"`
+		Language         string          `db:"language"`
+		PromptTemplateID int64           `db:"prompt_template_id"`
+		RevisionNumber   int32           `db:"revision_number"`
+		StoragePath      string          `db:"storage_path"`
+		TokenCount       int32           `db:"token_count"`
+		ProcessingTime   int32           `db:"processing_time"`
+		Status           string          `db:"status"`
+		Error            sql.NullString  `db:"error"`
+		Cost             sql.NullFloat64 `db:"cost"`
+		Model            sql.NullString  `db:"model"`
+		Provider         sql.NullString  `db:"provider"`
+		CreatedAt        sql.NullTime    `db:"created_at"`
+		UpdatedAt        sql.NullTime    `db:"updated_at"`
 	}
 
 	err := r.db.GetContext(ctx, &result, `
@@ -73,7 +76,7 @@ func (r *summaryRepository) Get(ctx context.Context, id int64) (*model.Summary, 
 		return nil, err
 	}
 
-	return &model.Summary{
+	summary := &model.Summary{
 		ID:               result.ID,
 		SubtitleID:       result.SubtitleID,
 		Language:         result.Language,
@@ -86,7 +89,19 @@ func (r *summaryRepository) Get(ctx context.Context, id int64) (*model.Summary, 
 		Error:            result.Error.String,
 		CreatedAt:        result.CreatedAt.Time,
 		UpdatedAt:        result.UpdatedAt.Time,
-	}, nil
+	}
+
+	if result.Cost.Valid {
+		summary.Cost = result.Cost.Float64
+	}
+	if result.Model.Valid {
+		summary.Model = result.Model.String
+	}
+	if result.Provider.Valid {
+		summary.Provider = result.Provider.String
+	}
+
+	return summary, nil
 }
 
 func (r *summaryRepository) GetLatestRevision(ctx context.Context, subtitleID int64, templateID int64) (int32, error) {
@@ -103,18 +118,21 @@ func (r *summaryRepository) GetLatestRevision(ctx context.Context, subtitleID in
 
 func (r *summaryRepository) GetBySubtitleAndTemplate(ctx context.Context, subtitleID int64, templateID int64) (*model.Summary, error) {
 	var result struct {
-		ID               int64          `db:"id"`
-		SubtitleID       int64          `db:"subtitle_id"`
-		Language         string         `db:"language"`
-		PromptTemplateID int64          `db:"prompt_template_id"`
-		RevisionNumber   int32          `db:"revision_number"`
-		StoragePath      string         `db:"storage_path"`
-		TokenCount       int32          `db:"token_count"`
-		ProcessingTime   int32          `db:"processing_time"`
-		Status           string         `db:"status"`
-		Error            sql.NullString `db:"error"`
-		CreatedAt        sql.NullTime   `db:"created_at"`
-		UpdatedAt        sql.NullTime   `db:"updated_at"`
+		ID               int64           `db:"id"`
+		SubtitleID       int64           `db:"subtitle_id"`
+		Language         string          `db:"language"`
+		PromptTemplateID int64           `db:"prompt_template_id"`
+		RevisionNumber   int32           `db:"revision_number"`
+		StoragePath      string          `db:"storage_path"`
+		TokenCount       int32           `db:"token_count"`
+		ProcessingTime   int32           `db:"processing_time"`
+		Status           string          `db:"status"`
+		Error            sql.NullString  `db:"error"`
+		Cost             sql.NullFloat64 `db:"cost"`
+		Model            sql.NullString  `db:"model"`
+		Provider         sql.NullString  `db:"provider"`
+		CreatedAt        sql.NullTime    `db:"created_at"`
+		UpdatedAt        sql.NullTime    `db:"updated_at"`
 	}
 
 	err := r.db.GetContext(ctx, &result, `
@@ -127,7 +145,7 @@ func (r *summaryRepository) GetBySubtitleAndTemplate(ctx context.Context, subtit
 		return nil, err
 	}
 
-	return &model.Summary{
+	summary := &model.Summary{
 		ID:               result.ID,
 		SubtitleID:       result.SubtitleID,
 		Language:         result.Language,
@@ -140,23 +158,38 @@ func (r *summaryRepository) GetBySubtitleAndTemplate(ctx context.Context, subtit
 		Error:            result.Error.String,
 		CreatedAt:        result.CreatedAt.Time,
 		UpdatedAt:        result.UpdatedAt.Time,
-	}, nil
+	}
+
+	if result.Cost.Valid {
+		summary.Cost = result.Cost.Float64
+	}
+	if result.Model.Valid {
+		summary.Model = result.Model.String
+	}
+	if result.Provider.Valid {
+		summary.Provider = result.Provider.String
+	}
+
+	return summary, nil
 }
 
 func (r *summaryRepository) ListBySubtitle(ctx context.Context, subtitleID int64) ([]*model.Summary, error) {
 	var results []struct {
-		ID               int64          `db:"id"`
-		SubtitleID       int64          `db:"subtitle_id"`
-		Language         string         `db:"language"`
-		PromptTemplateID int64          `db:"prompt_template_id"`
-		RevisionNumber   int32          `db:"revision_number"`
-		StoragePath      string         `db:"storage_path"`
-		TokenCount       int32          `db:"token_count"`
-		ProcessingTime   int32          `db:"processing_time"`
-		Status           string         `db:"status"`
-		Error            sql.NullString `db:"error"`
-		CreatedAt        sql.NullTime   `db:"created_at"`
-		UpdatedAt        sql.NullTime   `db:"updated_at"`
+		ID               int64           `db:"id"`
+		SubtitleID       int64           `db:"subtitle_id"`
+		Language         string          `db:"language"`
+		PromptTemplateID int64           `db:"prompt_template_id"`
+		RevisionNumber   int32           `db:"revision_number"`
+		StoragePath      string          `db:"storage_path"`
+		TokenCount       int32           `db:"token_count"`
+		ProcessingTime   int32           `db:"processing_time"`
+		Status           string          `db:"status"`
+		Error            sql.NullString  `db:"error"`
+		Cost             sql.NullFloat64 `db:"cost"`
+		Model            sql.NullString  `db:"model"`
+		Provider         sql.NullString  `db:"provider"`
+		CreatedAt        sql.NullTime    `db:"created_at"`
+		UpdatedAt        sql.NullTime    `db:"updated_at"`
 	}
 
 	err := r.db.SelectContext(ctx, &results, `
@@ -170,7 +203,7 @@ func (r *summaryRepository) ListBySubtitle(ctx context.Context, subtitleID int64
 
 	summaries := make([]*model.Summary, len(results))
 	for i, result := range results {
-		summaries[i] = &model.Summary{
+		summary := &model.Summary{
 			ID:               result.ID,
 			SubtitleID:       result.SubtitleID,
 			Language:         result.Language,
@@ -184,6 +217,18 @@ func (r *summaryRepository) ListBySubtitle(ctx context.Context, subtitleID int64
 			CreatedAt:        result.CreatedAt.Time,
 			UpdatedAt:        result.UpdatedAt.Time,
 		}
+
+		if result.Cost.Valid {
+			summary.Cost = result.Cost.Float64
+		}
+		if result.Model.Valid {
+			summary.Model = result.Model.String
+		}
+		if result.Provider.Valid {
+			summary.Provider = result.Provider.String
+		}
+
+		summaries[i] = summary
 	}
 
 	return summaries, nil

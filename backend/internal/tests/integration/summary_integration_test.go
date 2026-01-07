@@ -1,70 +1,67 @@
+//go:build integration
+
 package integration
 
 import (
-	"context"
-	"database/sql"
-	"path/filepath"
+	"fmt"
 	"testing"
 	"time"
 
-	"github.com/Jacke/downsum/internal/db"
 	"github.com/Jacke/downsum/internal/model"
 	"github.com/Jacke/downsum/internal/repository"
 	"github.com/Jacke/downsum/internal/service"
-	_ "github.com/mattn/go-sqlite3"
 	"github.com/stretchr/testify/require"
-	"go.uber.org/zap"
 )
+
+func newTestSummary(subtitleID, templateID int64, language, storagePath, status string, revision int32) *model.Summary {
+	return &model.Summary{
+		SubtitleID:       subtitleID,
+		PromptTemplateID: templateID,
+		Language:         language,
+		RevisionNumber:   revision,
+		StoragePath:      storagePath,
+		TokenCount:       1,
+		ProcessingTime:   1,
+		Status:           status,
+	}
+}
 
 // TestSummaryIntegration_CRUDOperations tests summary CRUD operations with real database
 func TestSummaryIntegration_CRUDOperations(t *testing.T) {
-	tempDir := t.TempDir()
-	dbPath := filepath.Join(tempDir, "test_summary.db")
+	ctx := TestContext(t)
+	testDB := SetupTestDBWithFile(t)
 
-	database, err := sql.Open("sqlite3", dbPath)
-	require.NoError(t, err)
-	defer database.Close()
+	summaryRepo := repository.NewSummaryRepository(testDB.DB)
+	subtitleRepo := repository.NewSQLiteSubtitleRepository(testDB.DB)
+	promptTemplateRepo := repository.NewPromptTemplateRepository(testDB.DB)
 
-	queries, err := db.NewDatabase(dbPath)
-	require.NoError(t, err)
-
-	logger, _ := zap.NewDevelopment()
-
-	summaryRepo := repository.NewSummaryRepository(queries, logger)
-	subtitleRepo := repository.NewSubtitleRepository(queries, logger)
-	promptTemplateRepo := repository.NewPromptTemplateRepository(queries, logger)
-
-	ctx := context.Background()
-
-	// Create prerequisite data
-	subtitle := &model.Subtitle{
+	subtitleMeta := &model.SubtitleMetadata{
 		VideoID:   "summary-test-video",
 		Title:     "Test Video for Summary",
-		Status:    "completed",
 		CreatedAt: time.Now(),
 	}
-	err = subtitleRepo.Create(ctx, subtitle)
+	err := subtitleRepo.SaveSubtitleMetadata(ctx, subtitleMeta)
+	require.NoError(t, err)
+
+	subtitle, err := subtitleRepo.GetByVideoID(ctx, subtitleMeta.VideoID)
 	require.NoError(t, err)
 
 	promptTemplate := &model.PromptTemplate{
-		Name:        "Default Summary",
-		Template:    "Summarize this: {{.Content}}",
-		Language:    "en",
-		IsDefault:   true,
-		Description: "Default summary template",
-		CreatedAt:   time.Now(),
+		Name:    "Default Summary",
+		Content: "Summarize this: {{.Content}}",
 	}
 	err = promptTemplateRepo.Create(ctx, promptTemplate)
 	require.NoError(t, err)
 
 	t.Run("Create summary", func(t *testing.T) {
-		summary := &model.Summary{
-			SubtitleID:       subtitle.ID,
-			PromptTemplateID: promptTemplate.ID,
-			Content:          "This is a test summary of the video content.",
-			Language:         "en",
-			CreatedAt:        time.Now(),
-		}
+		summary := newTestSummary(
+			subtitle.ID,
+			promptTemplate.ID,
+			"en",
+			"summaries/test-summary.txt",
+			"completed",
+			1,
+		)
 
 		err := summaryRepo.Create(ctx, summary)
 		require.NoError(t, err)
@@ -72,33 +69,35 @@ func TestSummaryIntegration_CRUDOperations(t *testing.T) {
 	})
 
 	t.Run("Get summary by ID", func(t *testing.T) {
-		summary := &model.Summary{
-			SubtitleID:       subtitle.ID,
-			PromptTemplateID: promptTemplate.ID,
-			Content:          "Another test summary.",
-			Language:         "en",
-			CreatedAt:        time.Now(),
-		}
+		summary := newTestSummary(
+			subtitle.ID,
+			promptTemplate.ID,
+			"en",
+			"summaries/another-summary.txt",
+			"completed",
+			1,
+		)
 
 		err := summaryRepo.Create(ctx, summary)
 		require.NoError(t, err)
 
 		retrieved, err := summaryRepo.Get(ctx, summary.ID)
 		require.NoError(t, err)
-		require.Equal(t, summary.Content, retrieved.Content)
+		require.Equal(t, summary.StoragePath, retrieved.StoragePath)
 		require.Equal(t, summary.SubtitleID, retrieved.SubtitleID)
+		require.Equal(t, summary.Language, retrieved.Language)
 	})
 
 	t.Run("List summaries by subtitle", func(t *testing.T) {
-		// Create multiple summaries for same subtitle
 		for i := 0; i < 3; i++ {
-			summary := &model.Summary{
-				SubtitleID:       subtitle.ID,
-				PromptTemplateID: promptTemplate.ID,
-				Content:          "Summary number " + string(rune(i)),
-				Language:         "en",
-				CreatedAt:        time.Now(),
-			}
+			summary := newTestSummary(
+				subtitle.ID,
+				promptTemplate.ID,
+				"en",
+				fmt.Sprintf("summaries/summary-%d.txt", i),
+				"completed",
+				int32(i+1),
+			)
 			err := summaryRepo.Create(ctx, summary)
 			require.NoError(t, err)
 		}
@@ -109,47 +108,46 @@ func TestSummaryIntegration_CRUDOperations(t *testing.T) {
 	})
 
 	t.Run("Update summary", func(t *testing.T) {
-		summary := &model.Summary{
-			SubtitleID:       subtitle.ID,
-			PromptTemplateID: promptTemplate.ID,
-			Content:          "Original content",
-			Language:         "en",
-			CreatedAt:        time.Now(),
-		}
+		summary := newTestSummary(
+			subtitle.ID,
+			promptTemplate.ID,
+			"en",
+			"summaries/original.txt",
+			"pending",
+			1,
+		)
 
 		err := summaryRepo.Create(ctx, summary)
 		require.NoError(t, err)
 
-		// Update content
-		summary.Content = "Updated content"
-		summary.UpdatedAt = time.Now()
+		summary.StoragePath = "summaries/updated.txt"
+		summary.Status = "completed"
 
 		err = summaryRepo.Update(ctx, summary)
 		require.NoError(t, err)
 
-		// Verify update
 		updated, err := summaryRepo.Get(ctx, summary.ID)
 		require.NoError(t, err)
-		require.Equal(t, "Updated content", updated.Content)
+		require.Equal(t, summary.StoragePath, updated.StoragePath)
+		require.Equal(t, summary.Status, updated.Status)
 	})
 
 	t.Run("Delete summary", func(t *testing.T) {
-		summary := &model.Summary{
-			SubtitleID:       subtitle.ID,
-			PromptTemplateID: promptTemplate.ID,
-			Content:          "Content to delete",
-			Language:         "en",
-			CreatedAt:        time.Now(),
-		}
+		summary := newTestSummary(
+			subtitle.ID,
+			promptTemplate.ID,
+			"en",
+			"summaries/delete-me.txt",
+			"completed",
+			1,
+		)
 
 		err := summaryRepo.Create(ctx, summary)
 		require.NoError(t, err)
 
-		// Delete
 		err = summaryRepo.Delete(ctx, summary.ID)
 		require.NoError(t, err)
 
-		// Verify deletion
 		_, err = summaryRepo.Get(ctx, summary.ID)
 		require.Error(t, err)
 	})
@@ -157,178 +155,105 @@ func TestSummaryIntegration_CRUDOperations(t *testing.T) {
 
 // TestSummaryIntegration_PromptTemplates tests prompt template operations
 func TestSummaryIntegration_PromptTemplates(t *testing.T) {
-	tempDir := t.TempDir()
-	dbPath := filepath.Join(tempDir, "test_templates.db")
+	ctx := TestContext(t)
+	testDB := SetupTestDBWithFile(t)
 
-	database, err := sql.Open("sqlite3", dbPath)
-	require.NoError(t, err)
-	defer database.Close()
-
-	queries, err := db.NewDatabase(dbPath)
-	require.NoError(t, err)
-
-	logger, _ := zap.NewDevelopment()
-
-	promptTemplateRepo := repository.NewPromptTemplateRepository(queries, logger)
-	promptTemplateService := service.NewPromptTemplateService(promptTemplateRepo, logger)
-
-	ctx := context.Background()
+	promptTemplateRepo := repository.NewPromptTemplateRepository(testDB.DB)
+	promptTemplateService := service.NewPromptTemplateService(promptTemplateRepo)
 
 	t.Run("Create and retrieve prompt template", func(t *testing.T) {
 		template := &model.PromptTemplate{
-			Name:        "Test Template",
-			Template:    "Summarize: {{.Content}}",
-			Language:    "en",
-			IsDefault:   false,
-			Description: "Test template for summaries",
-			CreatedAt:   time.Now(),
+			Name:    "Test Template",
+			Content: "Summarize: {{.Content}}",
 		}
 
-		err := promptTemplateService.CreatePromptTemplate(ctx, template)
+		err := promptTemplateService.CreateTemplate(ctx, template)
 		require.NoError(t, err)
 		require.NotZero(t, template.ID)
 
-		retrieved, err := promptTemplateService.GetPromptTemplate(ctx, template.ID)
+		retrieved, err := promptTemplateService.GetTemplate(ctx, template.ID)
 		require.NoError(t, err)
 		require.Equal(t, template.Name, retrieved.Name)
-		require.Equal(t, template.Template, retrieved.Template)
+		require.Equal(t, template.Content, retrieved.Content)
 	})
 
 	t.Run("List all templates", func(t *testing.T) {
-		// Create multiple templates
 		for i := 0; i < 3; i++ {
 			template := &model.PromptTemplate{
-				Name:        "Template " + string(rune(i)),
-				Template:    "Template content " + string(rune(i)),
-				Language:    "en",
-				IsDefault:   false,
-				Description: "Description " + string(rune(i)),
-				CreatedAt:   time.Now(),
+				Name:    fmt.Sprintf("Template %d", i),
+				Content: fmt.Sprintf("Template content %d", i),
 			}
-			err := promptTemplateService.CreatePromptTemplate(ctx, template)
+			err := promptTemplateService.CreateTemplate(ctx, template)
 			require.NoError(t, err)
 		}
 
-		templates, err := promptTemplateService.ListPromptTemplates(ctx)
+		templates, err := promptTemplateService.ListTemplates(ctx)
 		require.NoError(t, err)
 		require.GreaterOrEqual(t, len(templates), 3)
 	})
 
-	t.Run("Get default template", func(t *testing.T) {
-		// Create default template
-		defaultTemplate := &model.PromptTemplate{
-			Name:        "Default Template",
-			Template:    "Default: {{.Content}}",
-			Language:    "en",
-			IsDefault:   true,
-			Description: "Default summary template",
-			CreatedAt:   time.Now(),
-		}
-
-		err := promptTemplateService.CreatePromptTemplate(ctx, defaultTemplate)
-		require.NoError(t, err)
-
-		// Get default
-		retrieved, err := promptTemplateService.GetDefaultPromptTemplate(ctx, "en")
-		require.NoError(t, err)
-		require.NotNil(t, retrieved)
-		require.True(t, retrieved.IsDefault)
-		require.Equal(t, "en", retrieved.Language)
-	})
-
 	t.Run("Update template", func(t *testing.T) {
 		template := &model.PromptTemplate{
-			Name:        "Update Test",
-			Template:    "Original template",
-			Language:    "en",
-			IsDefault:   false,
-			Description: "Original description",
-			CreatedAt:   time.Now(),
+			Name:    "Update Test",
+			Content: "Original template",
 		}
 
-		err := promptTemplateService.CreatePromptTemplate(ctx, template)
+		err := promptTemplateService.CreateTemplate(ctx, template)
 		require.NoError(t, err)
 
-		// Update
-		template.Template = "Updated template"
-		template.Description = "Updated description"
-		template.UpdatedAt = time.Now()
-
-		err = promptTemplateService.UpdatePromptTemplate(ctx, template)
+		template.Content = "Updated template"
+		err = promptTemplateService.UpdateTemplate(ctx, template)
 		require.NoError(t, err)
 
-		// Verify
-		updated, err := promptTemplateService.GetPromptTemplate(ctx, template.ID)
+		updated, err := promptTemplateService.GetTemplate(ctx, template.ID)
 		require.NoError(t, err)
-		require.Equal(t, "Updated template", updated.Template)
-		require.Equal(t, "Updated description", updated.Description)
+		require.Equal(t, "Updated template", updated.Content)
 	})
 
 	t.Run("Delete template", func(t *testing.T) {
 		template := &model.PromptTemplate{
-			Name:        "Delete Test",
-			Template:    "Template to delete",
-			Language:    "en",
-			IsDefault:   false,
-			Description: "Will be deleted",
-			CreatedAt:   time.Now(),
+			Name:    "Delete Test",
+			Content: "Template to delete",
 		}
 
-		err := promptTemplateService.CreatePromptTemplate(ctx, template)
+		err := promptTemplateService.CreateTemplate(ctx, template)
 		require.NoError(t, err)
 
-		// Delete
-		err = promptTemplateService.DeletePromptTemplate(ctx, template.ID)
+		err = promptTemplateService.DeleteTemplate(ctx, template.ID)
 		require.NoError(t, err)
 
-		// Verify deletion
-		_, err = promptTemplateService.GetPromptTemplate(ctx, template.ID)
+		_, err = promptTemplateService.GetTemplate(ctx, template.ID)
 		require.Error(t, err)
 	})
 }
 
 // TestSummaryIntegration_MultiLanguage tests multi-language summary support
 func TestSummaryIntegration_MultiLanguage(t *testing.T) {
-	tempDir := t.TempDir()
-	dbPath := filepath.Join(tempDir, "test_multilang.db")
+	ctx := TestContext(t)
+	testDB := SetupTestDBWithFile(t)
 
-	database, err := sql.Open("sqlite3", dbPath)
-	require.NoError(t, err)
-	defer database.Close()
+	summaryRepo := repository.NewSummaryRepository(testDB.DB)
+	subtitleRepo := repository.NewSQLiteSubtitleRepository(testDB.DB)
+	promptTemplateRepo := repository.NewPromptTemplateRepository(testDB.DB)
 
-	queries, err := db.NewDatabase(dbPath)
-	require.NoError(t, err)
-
-	logger, _ := zap.NewDevelopment()
-
-	summaryRepo := repository.NewSummaryRepository(queries, logger)
-	subtitleRepo := repository.NewSubtitleRepository(queries, logger)
-	promptTemplateRepo := repository.NewPromptTemplateRepository(queries, logger)
-
-	ctx := context.Background()
-
-	// Create subtitle
-	subtitle := &model.Subtitle{
+	subtitleMeta := &model.SubtitleMetadata{
 		VideoID:   "multilang-video",
 		Title:     "Multilingual Video",
-		Status:    "completed",
 		CreatedAt: time.Now(),
 	}
-	err = subtitleRepo.Create(ctx, subtitle)
+	err := subtitleRepo.SaveSubtitleMetadata(ctx, subtitleMeta)
 	require.NoError(t, err)
 
-	// Create templates for different languages
+	subtitle, err := subtitleRepo.GetByVideoID(ctx, subtitleMeta.VideoID)
+	require.NoError(t, err)
+
 	languages := []string{"en", "ru", "es", "fr"}
 	templates := make(map[string]*model.PromptTemplate)
 
 	for _, lang := range languages {
 		template := &model.PromptTemplate{
-			Name:        "Template " + lang,
-			Template:    "Summarize in " + lang + ": {{.Content}}",
-			Language:    lang,
-			IsDefault:   lang == "en",
-			Description: "Template for " + lang,
-			CreatedAt:   time.Now(),
+			Name:    fmt.Sprintf("Template %s", lang),
+			Content: fmt.Sprintf("Summarize in %s: {{.Content}}", lang),
 		}
 		err := promptTemplateRepo.Create(ctx, template)
 		require.NoError(t, err)
@@ -336,28 +261,27 @@ func TestSummaryIntegration_MultiLanguage(t *testing.T) {
 	}
 
 	t.Run("Create summaries in different languages", func(t *testing.T) {
-		for lang, template := range templates {
-			summary := &model.Summary{
-				SubtitleID:       subtitle.ID,
-				PromptTemplateID: template.ID,
-				Content:          "Summary in " + lang,
-				Language:         lang,
-				CreatedAt:        time.Now(),
-			}
+		for i, lang := range languages {
+			template := templates[lang]
+			summary := newTestSummary(
+				subtitle.ID,
+				template.ID,
+				lang,
+				fmt.Sprintf("summaries/%s.txt", lang),
+				"completed",
+				int32(i+1),
+			)
 
 			err := summaryRepo.Create(ctx, summary)
 			require.NoError(t, err)
 		}
 
-		// Verify all summaries created
 		summaries, err := summaryRepo.ListBySubtitle(ctx, subtitle.ID)
 		require.NoError(t, err)
 		require.Len(t, summaries, len(languages))
 	})
 
 	t.Run("Filter summaries by language", func(t *testing.T) {
-		// This would require a language filter in the repository
-		// For now, we manually filter
 		summaries, err := summaryRepo.ListBySubtitle(ctx, subtitle.ID)
 		require.NoError(t, err)
 
@@ -374,158 +298,118 @@ func TestSummaryIntegration_MultiLanguage(t *testing.T) {
 
 // TestSummaryIntegration_RelationshipIntegrity tests referential integrity
 func TestSummaryIntegration_RelationshipIntegrity(t *testing.T) {
-	tempDir := t.TempDir()
-	dbPath := filepath.Join(tempDir, "test_integrity.db")
+	ctx := TestContext(t)
+	testDB := SetupTestDBWithFile(t)
 
-	database, err := sql.Open("sqlite3", dbPath)
-	require.NoError(t, err)
-	defer database.Close()
-
-	queries, err := db.NewDatabase(dbPath)
-	require.NoError(t, err)
-
-	logger, _ := zap.NewDevelopment()
-
-	summaryRepo := repository.NewSummaryRepository(queries, logger)
-	subtitleRepo := repository.NewSubtitleRepository(queries, logger)
-	promptTemplateRepo := repository.NewPromptTemplateRepository(queries, logger)
-
-	ctx := context.Background()
+	summaryRepo := repository.NewSummaryRepository(testDB.DB)
+	subtitleRepo := repository.NewSQLiteSubtitleRepository(testDB.DB)
+	promptTemplateRepo := repository.NewPromptTemplateRepository(testDB.DB)
 
 	t.Run("Summary requires valid subtitle", func(t *testing.T) {
-		// Create template
 		template := &model.PromptTemplate{
-			Name:        "Test Template",
-			Template:    "Test",
-			Language:    "en",
-			IsDefault:   true,
-			Description: "Test",
-			CreatedAt:   time.Now(),
+			Name:    "Test Template",
+			Content: "Test",
 		}
 		err := promptTemplateRepo.Create(ctx, template)
 		require.NoError(t, err)
 
-		// Try to create summary with non-existent subtitle ID
-		summary := &model.Summary{
-			SubtitleID:       99999, // Non-existent
-			PromptTemplateID: template.ID,
-			Content:          "Test summary",
-			Language:         "en",
-			CreatedAt:        time.Now(),
-		}
-
+		summary := newTestSummary(
+			99999,
+			template.ID,
+			"en",
+			"summaries/invalid-subtitle.txt",
+			"pending",
+			1,
+		)
 		err = summaryRepo.Create(ctx, summary)
-		// Should fail due to foreign key constraint (if enabled)
 		_ = err
 	})
 
 	t.Run("Summary requires valid prompt template", func(t *testing.T) {
-		// Create subtitle
-		subtitle := &model.Subtitle{
+		subtitleMeta := &model.SubtitleMetadata{
 			VideoID:   "integrity-test",
 			Title:     "Integrity Test",
-			Status:    "completed",
 			CreatedAt: time.Now(),
 		}
-		err := subtitleRepo.Create(ctx, subtitle)
+		err := subtitleRepo.SaveSubtitleMetadata(ctx, subtitleMeta)
 		require.NoError(t, err)
 
-		// Try to create summary with non-existent template ID
-		summary := &model.Summary{
-			SubtitleID:       subtitle.ID,
-			PromptTemplateID: 99999, // Non-existent
-			Content:          "Test summary",
-			Language:         "en",
-			CreatedAt:        time.Now(),
-		}
+		subtitle, err := subtitleRepo.GetByVideoID(ctx, subtitleMeta.VideoID)
+		require.NoError(t, err)
 
+		summary := newTestSummary(
+			subtitle.ID,
+			99999,
+			"en",
+			"summaries/invalid-template.txt",
+			"pending",
+			1,
+		)
 		err = summaryRepo.Create(ctx, summary)
-		// Should fail due to foreign key constraint (if enabled)
 		_ = err
 	})
 
 	t.Run("Cascade delete behavior", func(t *testing.T) {
-		// Create subtitle
-		subtitle := &model.Subtitle{
+		subtitleMeta := &model.SubtitleMetadata{
 			VideoID:   "cascade-test",
 			Title:     "Cascade Test",
-			Status:    "completed",
 			CreatedAt: time.Now(),
 		}
-		err := subtitleRepo.Create(ctx, subtitle)
+		err := subtitleRepo.SaveSubtitleMetadata(ctx, subtitleMeta)
 		require.NoError(t, err)
 
-		// Create template
+		subtitle, err := subtitleRepo.GetByVideoID(ctx, subtitleMeta.VideoID)
+		require.NoError(t, err)
+
 		template := &model.PromptTemplate{
-			Name:        "Cascade Template",
-			Template:    "Test",
-			Language:    "en",
-			IsDefault:   false,
-			Description: "Test",
-			CreatedAt:   time.Now(),
+			Name:    "Cascade Template",
+			Content: "Test",
 		}
 		err = promptTemplateRepo.Create(ctx, template)
 		require.NoError(t, err)
 
-		// Create summary
-		summary := &model.Summary{
-			SubtitleID:       subtitle.ID,
-			PromptTemplateID: template.ID,
-			Content:          "Test summary",
-			Language:         "en",
-			CreatedAt:        time.Now(),
-		}
+		summary := newTestSummary(
+			subtitle.ID,
+			template.ID,
+			"en",
+			"summaries/cascade.txt",
+			"completed",
+			1,
+		)
 		err = summaryRepo.Create(ctx, summary)
 		require.NoError(t, err)
 
-		// Delete subtitle
 		err = subtitleRepo.Delete(ctx, subtitle.ID)
 		require.NoError(t, err)
 
-		// Check if summary still exists (depends on cascade configuration)
 		_, err = summaryRepo.Get(ctx, summary.ID)
-		// Should error if cascade delete is enabled
 		_ = err
 	})
 }
 
 // TestSummaryIntegration_ConcurrentOperations tests concurrent summary operations
 func TestSummaryIntegration_ConcurrentOperations(t *testing.T) {
-	tempDir := t.TempDir()
-	dbPath := filepath.Join(tempDir, "test_concurrent.db")
+	ctx := TestContext(t)
+	testDB := SetupTestDBWithFile(t)
 
-	database, err := sql.Open("sqlite3", dbPath)
-	require.NoError(t, err)
-	defer database.Close()
+	summaryRepo := repository.NewSummaryRepository(testDB.DB)
+	subtitleRepo := repository.NewSQLiteSubtitleRepository(testDB.DB)
+	promptTemplateRepo := repository.NewPromptTemplateRepository(testDB.DB)
 
-	queries, err := db.NewDatabase(dbPath)
-	require.NoError(t, err)
-
-	logger, _ := zap.NewDevelopment()
-
-	summaryRepo := repository.NewSummaryRepository(queries, logger)
-	subtitleRepo := repository.NewSubtitleRepository(queries, logger)
-	promptTemplateRepo := repository.NewPromptTemplateRepository(queries, logger)
-
-	ctx := context.Background()
-
-	// Setup prerequisites
-	subtitle := &model.Subtitle{
+	subtitleMeta := &model.SubtitleMetadata{
 		VideoID:   "concurrent-summary-test",
 		Title:     "Concurrent Test",
-		Status:    "completed",
 		CreatedAt: time.Now(),
 	}
-	err = subtitleRepo.Create(ctx, subtitle)
+	err := subtitleRepo.SaveSubtitleMetadata(ctx, subtitleMeta)
+	require.NoError(t, err)
+
+	subtitle, err := subtitleRepo.GetByVideoID(ctx, subtitleMeta.VideoID)
 	require.NoError(t, err)
 
 	template := &model.PromptTemplate{
-		Name:        "Concurrent Template",
-		Template:    "Test",
-		Language:    "en",
-		IsDefault:   true,
-		Description: "Test",
-		CreatedAt:   time.Now(),
+		Name:    "Concurrent Template",
+		Content: "Test",
 	}
 	err = promptTemplateRepo.Create(ctx, template)
 	require.NoError(t, err)
@@ -536,13 +420,14 @@ func TestSummaryIntegration_ConcurrentOperations(t *testing.T) {
 
 		for i := 0; i < numSummaries; i++ {
 			go func(index int) {
-				summary := &model.Summary{
-					SubtitleID:       subtitle.ID,
-					PromptTemplateID: template.ID,
-					Content:          "Concurrent summary " + string(rune(index)),
-					Language:         "en",
-					CreatedAt:        time.Now(),
-				}
+				summary := newTestSummary(
+					subtitle.ID,
+					template.ID,
+					"en",
+					fmt.Sprintf("summaries/concurrent-%d.txt", index),
+					"completed",
+					int32(index+1),
+				)
 
 				err := summaryRepo.Create(ctx, summary)
 				require.NoError(t, err)
@@ -551,17 +436,14 @@ func TestSummaryIntegration_ConcurrentOperations(t *testing.T) {
 			}(i)
 		}
 
-		// Wait for all operations
 		for i := 0; i < numSummaries; i++ {
 			select {
 			case <-done:
-				// Success
 			case <-time.After(5 * time.Second):
 				t.Fatal("Concurrent creation timed out")
 			}
 		}
 
-		// Verify all summaries created
 		summaries, err := summaryRepo.ListBySubtitle(ctx, subtitle.ID)
 		require.NoError(t, err)
 		require.GreaterOrEqual(t, len(summaries), numSummaries)
@@ -571,33 +453,30 @@ func TestSummaryIntegration_ConcurrentOperations(t *testing.T) {
 		const numReads = 20
 		done := make(chan bool, numReads)
 
-		// Create a summary to read
-		summary := &model.Summary{
-			SubtitleID:       subtitle.ID,
-			PromptTemplateID: template.ID,
-			Content:          "Read test summary",
-			Language:         "en",
-			CreatedAt:        time.Now(),
-		}
+		summary := newTestSummary(
+			subtitle.ID,
+			template.ID,
+			"en",
+			"summaries/read-test.txt",
+			"completed",
+			1,
+		)
 		err := summaryRepo.Create(ctx, summary)
 		require.NoError(t, err)
 
-		// Concurrent reads
 		for i := 0; i < numReads; i++ {
 			go func() {
 				retrieved, err := summaryRepo.Get(ctx, summary.ID)
 				require.NoError(t, err)
-				require.Equal(t, summary.Content, retrieved.Content)
+				require.Equal(t, summary.StoragePath, retrieved.StoragePath)
 
 				done <- true
 			}()
 		}
 
-		// Wait for all reads
 		for i := 0; i < numReads; i++ {
 			select {
 			case <-done:
-				// Success
 			case <-time.After(5 * time.Second):
 				t.Fatal("Concurrent reads timed out")
 			}
