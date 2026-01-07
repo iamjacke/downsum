@@ -1,0 +1,119 @@
+package app
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"net/http"
+	"time"
+
+	config "github.com/Jacke/downsum/config"
+	"github.com/Jacke/downsum/internal/middleware"
+	"github.com/go-chi/chi/v5"
+	httpSwagger "github.com/swaggo/http-swagger"
+)
+
+// registerRoutes регистрирует все маршруты приложения.
+func registerRoutes(app *App) {
+	r := app.router
+
+	// API routes v1
+	r.Route("/api/v1", func(r chi.Router) {
+		// Legacy routes (сохранены для обратной совместимости)
+		r.Get("/fetch/{url}", app.subtitleHandler.FetchHandler)
+		r.Get("/list2", app.listHandler.Handle)
+		r.Get("/list", app.listHandler.HandleWithPagination)
+		r.Get("/search", app.listHandler.SearchHandler)
+		r.Get("/view/{videoID}", app.listHandler.GetByVideoIDHandler)
+		r.Get("/view/{videoID}/{filename}", app.subtitleHandler.ViewHandler)
+		r.Get("/view/{videoID}/summary", app.subtitleHandler.ViewSummaryHandler)
+		r.Get("/view/{videoID}/status", app.statusHandler.Handle)
+
+		// RESTful endpoints
+		r.Route("/subtitles", func(r chi.Router) {
+			r.Get("/", app.listHandler.Handle)
+
+			// Rate limit для fetch endpoint
+			cfgRL := config.AppConfig.RateLimit.SubtitlesFetch
+			limiter := middleware.RateLimitMiddleware(&middleware.RateLimiterConfig{
+				RequestsPerSecond: float64(cfgRL.Requests) / float64(cfgRL.PerSeconds),
+				BurstSize:         cfgRL.Burst,
+				IPBased:           true,
+				PathBased:         false,
+				CleanupInterval:   15 * time.Minute,
+			})
+
+			r.With(limiter).Post("/fetch", func(w http.ResponseWriter, req *http.Request) {
+				type fetchReq struct {
+					URL         string  `json:"url"`
+					TemplateID  *int64  `json:"template_id,omitempty"`  // Optional template for auto-summary
+					Language    *string `json:"language,omitempty"`     // Optional language for summary
+					SkipSummary *bool   `json:"skip_summary,omitempty"` // Skip auto-summary generation
+				}
+				var fr fetchReq
+				if err := json.NewDecoder(req.Body).Decode(&fr); err != nil || fr.URL == "" {
+					http.Error(w, "invalid request", http.StatusBadRequest)
+					return
+				}
+
+				// Подменяем path-параметр url и добавляем query параметры
+				ctx := chi.NewRouteContext()
+				ctx.URLParams.Add("url", fr.URL)
+
+				// Build query string with optional parameters
+				values := req.URL.Query()
+				if fr.TemplateID != nil {
+					values.Set("template_id", fmt.Sprintf("%d", *fr.TemplateID))
+				}
+				if fr.Language != nil {
+					values.Set("language", *fr.Language)
+				}
+				if fr.SkipSummary != nil && *fr.SkipSummary {
+					values.Set("skip_summary", "true")
+				}
+				req.URL.RawQuery = values.Encode()
+
+				req = req.WithContext(context.WithValue(req.Context(), chi.RouteCtxKey, ctx))
+				app.subtitleHandler.FetchHandler(w, req)
+			})
+
+			r.Get("/{videoID}/files/{filename}", app.subtitleHandler.ViewHandler)
+			r.Get("/{videoID}/summary", app.subtitleHandler.ViewSummaryHandler)
+			r.Get("/{videoID}/status", app.statusHandler.Handle)
+		})
+
+		// Auth routes
+		app.authHandler.RegisterRoutes(r)
+
+		// Admin routes
+		app.adminHandler.RegisterRoutes(r)
+
+		// User settings routes
+		app.userSettingsHandler.RegisterRoutes(r)
+
+		// Summary routes - NEW
+		app.summaryHandler.RegisterRoutes(r)
+
+		// Prompt template routes (admin-only)
+		r.With(app.authConfig.AuthMiddleware(), app.authConfig.RequireAdmin()).Group(func(r chi.Router) {
+			app.promptTemplateHandler.RegisterRoutes(r)
+		})
+
+		// API Usage routes - NEW
+		app.apiUsageHandler.RegisterRoutes(r)
+
+		// Worker pool status
+		r.Get("/pool", func(w http.ResponseWriter, r *http.Request) {
+			queue := app.pool.GetQueueSnapshot()
+			w.Header().Set("Content-Type", "application/json")
+			json.NewEncoder(w).Encode(map[string]interface{}{
+				"queue": queue,
+			})
+		})
+	})
+
+	// Swagger UI
+	r.Get("/swagger/*", httpSwagger.Handler(
+		httpSwagger.URL("http://localhost:8080/swagger/doc.json"),
+	))
+}

@@ -23,7 +23,6 @@ data/*.db-wal
 
 # Documentation
 *.md
-docs/
 
 # Tests
 *_test.go
