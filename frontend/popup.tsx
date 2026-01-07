@@ -585,9 +585,18 @@ export const Popup = () => {
                     />
                   ))
                 ) : (
-                  <div className="flex flex-col items-center justify-center col-span-full gap-2 py-16 text-sm text-muted-foreground">
-                    <Loader2 className="w-6 h-6 animate-spin" />
-                    Ведётся поиск... (данные появятся автоматически)
+                  <div className="flex flex-col items-center justify-center col-span-full gap-4 py-16 text-sm text-muted-foreground">
+                    <div className="flex flex-col items-center gap-3 rounded-2xl border border-border/60 bg-gradient-to-b from-blue-50/60 to-white/60 px-6 py-8 text-center shadow-lg shadow-blue-500/10 backdrop-blur dark:from-slate-900/70 dark:to-slate-800/70">
+                      <Loader2 className="animate-spin text-primary" size={40} />
+                      <div className="space-y-1">
+                        <p className="text-base font-semibold text-foreground">
+                          Ведётся поиск субтитров
+                        </p>
+                        <p className="text-xs text-muted-foreground">
+                          Мы сейчас обращаемся к API и покажем результат сразу, как только он будет готов.
+                        </p>
+                      </div>
+                    </div>
                   </div>
                 )}
                 {/* Пагинация только если нет поиска и есть что пагинировать */}
