@@ -87,8 +87,6 @@ export const Popup = () => {
     searchQuery: debouncedSearch,
   });
 
-  const isSearchMode = debouncedSearch.trim().length > 0;
-  const isSearchLoading = isSearchMode && isListLoading;
 
   useEffect(() => {
     setDownloadedVideoIds((prev) => {
@@ -130,8 +128,11 @@ export const Popup = () => {
     fetchSummaryContent,
     fetchLegacySummaryContent,
   });
+  const isSearchMode = debouncedSearch.trim().length > 0;
+  const isSearchLoading = isSearchMode && isListLoading;
   const isLoading = isListLoading || isActionLoading;
   const isFetching = (isRetrying || isListLoading) && subtitles.length === 0;
+  const shouldShowSearchSkeleton = isSearchMode && isListLoading;
 
   // Validate YouTube URL
   const isValidYoutubeURL = (value: string) =>
@@ -573,14 +574,14 @@ export const Popup = () => {
                     </p>
                   </div>
                 )}
-                {(isRetrying || isLoading) &&
+                {(isRetrying || isLoading || shouldShowSearchSkeleton) &&
                   Array.from({ length: 3 }).map((_, i) => (
                     <div
                       key={i}
                       className={popupUi.skeletonCard}
                     />
                   ))}
-                {sorted.map((video) => (
+                {(!shouldShowSearchSkeleton ? sorted : []).map((video) => (
                   <SubtitleCard
                     key={video.videoId}
                     video={video}
