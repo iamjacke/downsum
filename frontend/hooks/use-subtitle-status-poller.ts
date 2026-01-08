@@ -55,9 +55,19 @@ export const useSubtitleStatusPoller = ({
 
     const pollOnce = () => {
       const current = subtitlesRef.current;
+      console.debug("[subtitle-status] poll tick", {
+        total: current.length,
+        pollInterval,
+        timeoutMs,
+        maxFails,
+      });
       const active = current.filter((video) => {
         const state = video.status?.state;
         return state ? !FINAL_STATES.includes(state) : true;
+      });
+      console.debug("[subtitle-status] active videos", {
+        count: active.length,
+        ids: active.map((video) => video.videoId),
       });
       const activeIds = new Set(active.map((video) => video.videoId));
 
@@ -65,6 +75,7 @@ export const useSubtitleStatusPoller = ({
         if (!activeIds.has(videoId)) {
           const controller = controllersRef.current[videoId];
           if (controller) {
+            console.debug("[subtitle-status] aborting request", { videoId });
             controller.abort();
             delete controllersRef.current[videoId];
           }
@@ -106,17 +117,25 @@ export const useSubtitleStatusPoller = ({
         }
 
         meta.inFlight = true;
-        console.log(`[poll] 🔄 Requesting /api/v1/view/${videoId}/status`);
+        console.debug(`[subtitle-status] requesting`, {
+          videoId,
+          url: `${apiHost}/api/v1/view/${videoId}/status`,
+        });
         const controller = new AbortController();
         controllersRef.current[videoId] = controller;
         fetch(`${apiHost}/api/v1/view/${videoId}/status`, {
           signal: controller.signal,
         })
           .then((res) => {
+            console.debug("[subtitle-status] response", {
+              videoId,
+              status: res.status,
+            });
             if (!res.ok) throw new Error("HTTP error " + res.status);
             return res.json();
           })
           .then((data) => {
+            console.debug("[subtitle-status] payload", { videoId, data });
             if (!pollStateRef.current[videoId]) return;
             if (
               typeof data !== "object" ||
@@ -128,9 +147,10 @@ export const useSubtitleStatusPoller = ({
             const status = data as { state: string; progress: number };
 
             if (FINAL_STATES.includes(status.state)) {
-              console.log(
-                `[poll] ✅ Final status "${status.state}" for videoId=${videoId}, stopping`
-              );
+              console.debug("[subtitle-status] final status", {
+                videoId,
+                state: status.state,
+              });
               onStatusUpdateRef.current(videoId, status, data.status);
               delete pollStateRef.current[videoId];
               return;
@@ -159,9 +179,11 @@ export const useSubtitleStatusPoller = ({
 
             meta.failCount = 0;
             onStatusUpdateRef.current(videoId, status, data.data);
-            console.log(
-              `[poll] 🟢 Status "${status.state}" — scheduling next poll`
-            );
+            console.debug("[subtitle-status] status update", {
+              videoId,
+              state: status.state,
+              progress: status.progress,
+            });
           })
           .catch((err) => {
             if (err && typeof err === "object" && (err as Error).name === "AbortError") {
@@ -169,10 +191,11 @@ export const useSubtitleStatusPoller = ({
             }
             if (!pollStateRef.current[videoId]) return;
             meta.failCount += 1;
-            console.warn(
-              `[poll] ⚠️ Error polling (failCount=${meta.failCount}):`,
-              err
-            );
+            console.warn("[subtitle-status] poll error", {
+              videoId,
+              failCount: meta.failCount,
+              error: err,
+            });
             if (meta.failCount >= maxFails) {
               console.error(
                 `[poll] 🚫 Max fails reached for videoId=${videoId}. Stopping`

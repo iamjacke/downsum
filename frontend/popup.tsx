@@ -171,7 +171,11 @@ export const Popup = () => {
   // == СЮДА КОЛЛБЕК ДЛЯ ОБНОВЛЕНИЯ СТАТУСА ==
   const handleStatusUpdate = useCallback(
     (videoId: string, status: SubtitleStatus, data?: Partial<SubtitleData>) => {
-      console.log("handleStatusUpdate", this);
+      console.debug("[popup] subtitle status update", {
+        videoId,
+        status,
+        data,
+      });
       setSubtitles((prev) =>
         prev.map((s) =>
           s.videoId === videoId ? { ...s, status, ...(data || {}) } : s
@@ -195,6 +199,10 @@ export const Popup = () => {
 
   const handleSummaryStatusUpdate = useCallback(
     (videoId: string, status: SummaryStatus) => {
+      console.debug("[popup] summary status update", {
+        videoId,
+        status,
+      });
       setSubtitles((prev) =>
         prev.map((s) =>
           s.videoId === videoId ? { ...s, summaryStatus: status } : s

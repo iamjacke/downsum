@@ -57,10 +57,20 @@ export const useSummaryStatusPoller = ({
 
     const pollOnce = () => {
       const current = subtitlesRef.current;
+      console.debug("[summary-status] poll tick", {
+        total: current.length,
+        pollInterval,
+        timeoutMs,
+        maxFails,
+      });
       const active = current.filter((video) => {
         if (!video.summaryId) return false;
         const status = video.summaryStatus?.status;
         return !status || !FINAL_STATES.includes(status);
+      });
+      console.debug("[summary-status] active summaries", {
+        count: active.length,
+        ids: active.map((video) => video.summaryId),
       });
       const activeIds = new Set(active.map((video) => video.summaryId as number));
 
@@ -69,6 +79,7 @@ export const useSummaryStatusPoller = ({
         if (!activeIds.has(id)) {
           const controller = controllersRef.current[id];
           if (controller) {
+            console.debug("[summary-status] aborting request", { summaryId: id });
             controller.abort();
             delete controllersRef.current[id];
           }
@@ -113,9 +124,14 @@ export const useSummaryStatusPoller = ({
         meta.inFlight = true;
         const controller = new AbortController();
         controllersRef.current[summaryId] = controller;
+        console.debug("[summary-status] requesting", {
+          summaryId,
+          url: `.../api/v1/summaries/${summaryId}/status`,
+        });
         fetchSummaryStatusRef
           .current(summaryId, controller.signal)
           .then((status) => {
+            console.debug("[summary-status] payload", { summaryId, status });
             if (!pollStateRef.current[summaryId]) return;
             if (status.status) {
               if (FINAL_STATES.includes(status.status)) {
@@ -148,6 +164,11 @@ export const useSummaryStatusPoller = ({
             }
             if (!pollStateRef.current[summaryId]) return;
             meta.failCount += 1;
+            console.warn("[summary-status] poll error", {
+              summaryId,
+              failCount: meta.failCount,
+              error: err,
+            });
             if (meta.failCount >= maxFails) {
               onStatusUpdateRef.current(video.videoId, {
                 status: "failed",
