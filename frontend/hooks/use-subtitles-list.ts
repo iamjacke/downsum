@@ -38,6 +38,9 @@ const normalizeSubtitle = (item: Record<string, unknown>): SubtitleData => {
       (item.createdAt as string | undefined) ??
       (item.created_at as string | undefined) ??
       (item.added_at as string | undefined),
+    updatedAt:
+      (item.updatedAt as string | undefined) ??
+      (item.updated_at as string | undefined),
     authorUrl:
       (item.authorUrl as string | undefined) ??
       (item.author_url as string | undefined),

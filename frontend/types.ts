@@ -17,6 +17,7 @@ export type SubtitleData = {
   url: string;
   authorUrl?: string;
   createdAt?: string;
+  updatedAt?: string;
   thumbnail?: string;
   author: string;
   summary?: string;

@@ -322,13 +322,19 @@ export const Popup = () => {
     return videoIdMatch || urlMatch || titleMatch || extractedMatch;
   });
 
+  const getVideoTimestamp = (video: SubtitleData) => {
+    const dateValue =
+      video.updatedAt || video.createdAt || INITIAL_DATE;
+    return new Date(dateValue).getTime();
+  };
+
   const sorted = [...filtered].sort((a, b) => {
     const factor = sortDirection === "asc" ? 1 : -1;
     if (sortMode === "alpha") {
       return factor * (a.title || "").localeCompare(b.title || "");
     } else {
-      const aTime = new Date(a.createdAt || INITIAL_DATE).getTime();
-      const bTime = new Date(b.createdAt || INITIAL_DATE).getTime();
+      const aTime = getVideoTimestamp(a);
+      const bTime = getVideoTimestamp(b);
       return factor * (aTime - bTime);
     }
   });
