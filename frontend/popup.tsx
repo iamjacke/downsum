@@ -47,6 +47,7 @@ import {
   AlertDescription,
   AlertTitle,
 } from "@/components/ui/alert";
+import { LoadingPanel } from "@/components/ui/loading-panel";
 
 export const Popup = () => {
   const [errorMessage, setErrorMessage] = useState("");
@@ -585,19 +586,10 @@ export const Popup = () => {
                     />
                   ))
                 ) : (
-                  <div className="flex flex-col items-center justify-center col-span-full gap-4 py-16 text-sm text-muted-foreground">
-                    <div className="flex flex-col items-center gap-3 rounded-2xl border border-border/60 bg-gradient-to-b from-blue-50/60 to-white/60 px-6 py-8 text-center shadow-lg shadow-blue-500/10 backdrop-blur dark:from-slate-900/70 dark:to-slate-800/70">
-                      <Loader2 className="animate-spin text-primary" size={40} />
-                      <div className="space-y-1">
-                        <p className="text-base font-semibold text-foreground">
-                          Ведётся поиск субтитров
-                        </p>
-                        <p className="text-xs text-muted-foreground">
-                          Мы обращаемся к API и покажем результат сразу, как только он будет готов.
-                        </p>
-                      </div>
-                    </div>
-                  </div>
+                  <LoadingPanel
+                    title="Ведётся поиск субтитров"
+                    message="Мы обращаемся к API и покажем результат сразу, как только он будет готов."
+                  />
                 )}
                 {/* Пагинация только если нет поиска и есть что пагинировать */}
                 {!shouldShowGlobalLoader && debouncedSearch.trim().length === 0 && totalPages > 1 && renderPagination()}
