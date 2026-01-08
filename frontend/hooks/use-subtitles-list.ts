@@ -99,6 +99,11 @@ export const useSubtitlesList = ({
       } else {
         url = `${apiHost}/api/v1/list?page=${pageNum}&limit=${pageSize}`;
       }
+      console.debug("[subtitles-list] request", {
+        url,
+        page: pageNum,
+        search,
+      });
       if (requestControllerRef.current) {
         requestControllerRef.current.abort();
       }
@@ -110,6 +115,12 @@ export const useSubtitlesList = ({
           return res.json();
         })
         .then((data) => {
+          console.debug("[subtitles-list] response", {
+            page: pageNum,
+            total: data?.total,
+            limit: data?.limit,
+            count: Array.isArray(data?.results) ? data.results.length : 0,
+          });
           // data: { results, page, limit, total, ... }
           const { results, total, limit } = data;
           const normalized = Array.isArray(results)
