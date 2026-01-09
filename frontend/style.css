@@ -69,6 +69,7 @@ body {
   @apply min-h-screen font-sans antialiased bg-background text-foreground;
 }
 
+
 .fade-enter {
   opacity: 0;
 }
@@ -83,4 +84,3 @@ body {
   opacity: 0;
   transition: opacity 300ms ease-out;
 }
-

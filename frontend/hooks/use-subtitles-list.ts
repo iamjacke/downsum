@@ -74,6 +74,7 @@ export const useSubtitlesList = ({
   const requestControllerRef = useRef<AbortController | null>(null);
 
   const startSearching = useCallback(() => {
+    console.debug("[subtitles-list] start searching");
     setIsSearching(true);
     setSubtitles([]);
     setSubtitlesLoaded(false);
@@ -157,10 +158,19 @@ export const useSubtitlesList = ({
           if (err && typeof err === "object" && (err as Error).name === "AbortError") {
             return;
           }
-          console.log("Fetch failed, retrying...");
+          console.error("[subtitles-list] fetch failed", {
+            url,
+            page: pageNum,
+            search,
+            error: err,
+          });
           if (!cancelled) setIsListLoading(false);
           attempts += 1;
           if (attempts < maxRetries && !cancelled) {
+            console.debug("[subtitles-list] retrying request", {
+              attempt: attempts,
+              maxRetries,
+            });
             setTimeout(() => fetchWithRetry(pageNum, search), retryDelayMs);
           } else if (!cancelled) {
             if (!cancelled) setIsListLoading(false);

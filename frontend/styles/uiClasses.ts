@@ -27,21 +27,21 @@ export const subtitleWindowUi = {
     "relative bg-background text-foreground rounded-md overflow-hidden", // from SubtitleWindow
   modalOverlay: "fixed inset-0 bg-black bg-opacity-50", // from SubtitleWindow
   modalSize: "max-w-4xl w-full max-h-[90vh] overflow-auto", // from SubtitleWindow
-  closeButton:
-    "absolute top-2 right-2 text-muted-foreground hover:text-foreground", // from SubtitleWindow
-  header: "flex items-center justify-between px-6 py-4 border-b border-muted",
+  closeButton: "text-muted-foreground hover:text-foreground mt-1", // from SubtitleWindow
+  header: "flex items-center justify-between px-6 py-3",
   headerMobileFixed: `
   flex items-center justify-between px-4 py-3 border-b border-muted
   fixed top-0 left-0 w-full z-10 bg-background
 `,
-  mobileContentScroll: "overflow-y-auto pt-[56px] px-2 pb-4 h-full",
+  mobileContentScroll: "overflow-y-auto px-2 pb-4 h-full",
   title: "text-lg font-semibold", // from SubtitleWindow
   formatBadge: "ml-2 px-2 py-0.5 rounded bg-muted text-xs font-medium", // from SubtitleWindow
   copyButton:
-    "ml-4 px-3 py-1 text-sm font-medium border border-muted rounded hover:bg-muted/20", // from SubtitleWindow
+    "h-8 w-8 border border-muted rounded hover:bg-muted/20", // from SubtitleWindow
   sumContent: "p-6 text-sm whitespace-pre-wrap", // from SubtitleWindow
   srtContent: "p-6 text-sm whitespace-pre-wrap font-mono", // from SubtitleWindow
-  txtContent: "p-6 text-sm whitespace-pre-wrap font-serif", // from SubtitleWindow
+  txtContent:
+    "p-6 text-[15px] leading-7 tracking-[0.01em] text-foreground/90 font-serif", // from SubtitleWindow
   fallbackPre:
     "p-6 text-sm whitespace-pre-wrap font-mono text-muted-foreground", // from SubtitleWindow
   drawerAside: `
@@ -56,7 +56,7 @@ export const subtitleWindowUi = {
   mobile:[width:380px] mobile:max-w-full
   mobile:left-1/2 mobile:top-1/2 mobile:-translate-x-1/2 mobile:-translate-y-1/2 mobile:rounded-md mobile:shadow-2xl
 `,
-  stickyHeader: "",
+  stickyHeader: "sticky top-0 z-20 bg-background border-b border-muted",
   srtEntryBase: "p-2 mb-1 border rounded shadow-sm border-border bg-muted/40", // from SubtitleWindow
   srtEntryActive: "bg-yellow-100 dark:bg-yellow-900 border-yellow-400", // from SubtitleWindow
   srtIndex: "font-mono text-xs text-muted-foreground", // from SubtitleWindow
@@ -83,6 +83,8 @@ export const subtitleModalUi = {
     "w-full min-h-[150px] p-3 border border-muted rounded resize-none bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-blue-500",
   textareaDesktop:
     "text-sm whitespace-pre-wrap overflow-y-auto mb-4 w-full bg-white dark:bg-zinc-900 border border-input rounded p-2 resize-none focus:outline focus:outline-ring focus:outline-2 grow h-[78vh] min-h-[200px]",
+  txtContent:
+    "text-[15px] leading-7 tracking-[0.01em] text-foreground/90 font-serif whitespace-pre-wrap overflow-y-auto mb-4 w-full bg-white dark:bg-zinc-900 border border-input rounded p-4 max-h-[78vh]",
   markdown: "prose max-w-none p-4 overflow-auto",
   selectAllButton:
     "mr-2 px-3 py-1 text-sm font-medium border border-muted rounded hover:bg-muted/20",
