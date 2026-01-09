@@ -38,6 +38,23 @@ const getStatusBadgeVariant = (state?: string) => {
   }
 };
 
+const getStatusLabel = (state?: string) => {
+  switch (state) {
+    case "completed":
+      return "✅";
+    case "downloading":
+      return "⬇️";
+    case "summarizing":
+      return "🧠";
+    case "error":
+    case "failed":
+      return "⚠️";
+    case "unknown":
+    default:
+      return "⏳";
+  }
+};
+
 export const SubtitleCard = ({
   video,
   onDelete,
@@ -138,26 +155,6 @@ export const SubtitleCard = ({
               </a>
             </p>
           )}
-          {video.status && (
-            <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-              <Badge
-                variant={getStatusBadgeVariant(video.status.state)}
-                className="uppercase tracking-wide text-[10px]"
-              >
-                {video.status.state || "unknown"}
-              </Badge>
-              <span>
-                {video.status.progress !== 100 && <span>{video.status.progress} </span>}
-                <span>
-                  {video.status.state === "downloading" && "⬇️ Downloading..."}
-                  {video.status.state === "summarizing" && "💡 Summarizing..."}
-                  {video.status.state === "completed" && "✅ Completed"}
-                  {video.status.state === "error" && "❌ Error"}
-                  {video.status.state === "unknown" && "⬇️ Unknown"}
-                </span>
-              </span>
-            </div>
-          )}
         </div>
 
         {/* Не показываем кнопку, если неактивно */}
@@ -173,6 +170,18 @@ export const SubtitleCard = ({
           </Button>
         )}
       </div>
+
+      {video.status &&
+        (video.status.state === "downloading" ||
+          video.status.state === "error" ||
+          video.status.state === "failed") && (
+          <Badge
+            variant={getStatusBadgeVariant(video.status.state)}
+            className="ml-auto text-[11px] leading-none"
+          >
+            {getStatusLabel(video.status.state)}
+          </Badge>
+        )}
 
       {/* Не показываем экшены, если неактивно */}
       {!isInactive && video.status && video.status.state === "completed" && (

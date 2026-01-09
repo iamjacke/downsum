@@ -64,6 +64,28 @@ export const SubtitleModal = ({
     }
   }, [open]);
 
+  const renderTxt = (text: string) => {
+    const paragraphs = text
+      .replace(/\r\n/g, "\n")
+      .split(/\n{2,}/)
+      .map((p) => p.trim())
+      .filter(Boolean);
+    const blocks = paragraphs.length ? paragraphs : [text];
+    return (
+      <div className={subtitleModalUi.txtContent}>
+        {blocks.map((p, i) => (
+          <p
+            key={`${i}-${p.slice(0, 16)}`}
+            className={i === blocks.length - 1 ? "" : "mb-4"}
+            style={{ whiteSpace: "pre-wrap" }}
+          >
+            {p}
+          </p>
+        ))}
+      </div>
+    );
+  };
+
   return (
     <Dialog.Root open={open} onOpenChange={(open) => !open && onClose()}>
       <Dialog.Portal>
@@ -108,7 +130,10 @@ export const SubtitleModal = ({
             <div className={subtitleModalUi.markdown}>
               <ReactMarkdown>{content}</ReactMarkdown>
             </div>
-          ) : (<div className="flex-1 max-h-[80%]">
+          ) : format === "txt" ? (
+            renderTxt(content)
+          ) : (
+            <div className="flex-1 max-h-[80%]">
               {/* textarea */}
               <textarea
                 ref={textAreaRef}

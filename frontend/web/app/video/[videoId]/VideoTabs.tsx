@@ -229,23 +229,47 @@ export function VideoTabs({ videoId, summary }: { videoId: string; summary?: str
   // ---
 
   // --- TXT ---
+  function splitParagraphs(text: string) {
+    return text
+      .replace(/\r\n/g, "\n")
+      .split(/\n{2,}/)
+      .map((p) => p.trim())
+      .filter(Boolean);
+  }
+
   function renderTXT(txt: string) {
+    const paragraphs = splitParagraphs(txt);
+    const blocks = paragraphs.length ? paragraphs : [txt];
     return (
-      <pre style={{
-        background:'#f8fafc',
-        borderRadius:12,
-        padding:32,
-        overflowX:'auto',
-        fontSize:16,
-        fontFamily:'JetBrains Mono, Fira Mono, Menlo, monospace',
-        color:'#1e293b',
-        margin:0,
-        border: '1px solid #e5e7eb',
-        boxShadow: '0 1px 8px #0001',
-        lineHeight: 1.7,
-        whiteSpace: 'pre-wrap',
-        wordBreak: 'break-word',
-      }}>{txt}</pre>
+      <div
+        style={{
+          background: "#f8fafc",
+          borderRadius: 12,
+          padding: 32,
+          overflowX: "auto",
+          fontSize: 16,
+          fontFamily: "Georgia, 'Times New Roman', serif",
+          color: "#1e293b",
+          margin: 0,
+          border: "1px solid #e5e7eb",
+          boxShadow: "0 1px 8px #0001",
+          lineHeight: 1.75,
+          letterSpacing: 0.2,
+        }}
+      >
+        {blocks.map((p, i) => (
+          <p
+            key={`${i}-${p.slice(0, 16)}`}
+            style={{
+              margin: i === blocks.length - 1 ? 0 : "0 0 16px",
+              whiteSpace: "pre-wrap",
+              wordBreak: "break-word",
+            }}
+          >
+            {p}
+          </p>
+        ))}
+      </div>
     );
   }
 

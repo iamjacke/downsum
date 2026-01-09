@@ -150,8 +150,24 @@ export const SubtitleWindow = (props: SubtitleWindowProps) => {
 
   // Plain text (TXT) rendering
   function renderTXT(txt: string) {
+    const paragraphs = txt
+      .replace(/\r\n/g, "\n")
+      .split(/\n{2,}/)
+      .map((p) => p.trim())
+      .filter(Boolean);
+    const blocks = paragraphs.length ? paragraphs : [txt];
     return (
-      <pre className={subtitleWindowUi.txtContent}>{txt}</pre>
+      <div className={subtitleWindowUi.txtContent}>
+        {blocks.map((p, i) => (
+          <p
+            key={`${i}-${p.slice(0, 16)}`}
+            className={i === blocks.length - 1 ? "" : "mb-4"}
+            style={{ whiteSpace: "pre-wrap" }}
+          >
+            {p}
+          </p>
+        ))}
+      </div>
     );
   }
 
@@ -223,44 +239,32 @@ export const SubtitleWindow = (props: SubtitleWindowProps) => {
     );
   }
 
-  const headerClass = isMobile
-    ? subtitleWindowUi.headerMobileFixed
-    : subtitleWindowUi.header;
-
   // Main renderContent function (no hooks inside)
   const renderContent = () => (
     <>
-      {isMobile && (
-        <div className={headerClass}>
-          <span className={subtitleWindowUi.title}>
-            {video?.title || video?.videoId}
-            {format && (
-              <span className={subtitleWindowUi.formatBadge}>
-                {format}
-              </span>
-            )}
-          </span>
-          <button
-            className={subtitleWindowUi.closeButton}
-            onClick={onClose}
-            aria-label="Close"
-            tabIndex={0}
-          >
-            <X className="w-5 h-5" />
-          </button>
-        </div>
-      )}
       <div className={isMobile ? subtitleWindowUi.mobileContentScroll : ""}>
-        {!isMobile && (
-          <div className={headerClass}>
-            <span className={subtitleWindowUi.title}>
-              {video?.title || video?.videoId}
-              {format && (
-                <span className={subtitleWindowUi.formatBadge}>
-                  {format}
-                </span>
-              )}
-            </span>
+        <div className={subtitleWindowUi.stickyHeader}>
+          <div className={subtitleWindowUi.header}>
+            <div className="flex items-center gap-2 min-w-0">
+              <span className={subtitleWindowUi.title}>
+                {video?.title || video?.videoId}
+                {format && (
+                  <span className={subtitleWindowUi.formatBadge}>
+                    {format}
+                  </span>
+                )}
+              </span>
+              <Button
+                onClick={handleCopy}
+                className={subtitleWindowUi.copyButton}
+                variant="ghost"
+                size="icon"
+                title={copied ? "Copied" : "Copy"}
+                aria-label="Copy"
+              >
+                <ClipboardCheck className="w-4 h-4" />
+              </Button>
+            </div>
             <button
               className={subtitleWindowUi.closeButton}
               onClick={onClose}
@@ -270,21 +274,8 @@ export const SubtitleWindow = (props: SubtitleWindowProps) => {
               <X className="w-5 h-5" />
             </button>
           </div>
-        )}
-        <div className="mb-4">
-          <Button onClick={handleCopy} className={subtitleWindowUi.copyButton} variant="secondary">
-            {copied ? (
-              <>
-                <ClipboardCheck className="w-4 h-4 mr-2" /> Copied!
-              </>
-            ) : (
-              <>
-                <ClipboardCheck className="w-4 h-4 mr-2" /> Copy and Close
-              </>
-            )}
-          </Button>
           {isMobile && toast && (
-            <div className="mt-2 text-sm text-center text-green-600 dark:text-green-400">
+            <div className="pb-2 text-xs text-center text-green-600 dark:text-green-400">
               Text copied to clipboard!
             </div>
           )}

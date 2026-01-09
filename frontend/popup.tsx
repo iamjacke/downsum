@@ -9,9 +9,8 @@ import {
   X,
 } from "lucide-react";
 import { ExternalLink } from "lucide-react";
-import { useEffect, useRef, useState, useCallback } from "react";
+import { useEffect, useRef, useState, useCallback, useMemo, CSSProperties } from "react";
 import { Button } from "./components/ui/button";
-import { Input } from "./components/ui/input";
 import { LoadingPlaceholder } from "@/components/ui/loading";
 import { SubtitleCard } from "./components/SubtitleCard";
 import { SubtitleModal } from "./components/SubtitleModal";
@@ -60,13 +59,67 @@ export const Popup = () => {
 
   const [search, setSearch] = useState("");
   const [isActionLoading, setIsActionLoading] = useState(false);
+  const [bulkLoading, setBulkLoading] = useState(false);
+  const [bulkStatus, setBulkStatus] = useState<{
+    type: "success" | "error";
+    message: string;
+  } | null>(null);
   const [sortMode, setSortMode] = useState<"date" | "alpha">("date");
   const [sortDirection, setSortDirection] = useState<"asc" | "desc">("desc");
-  const inputRef = useRef<HTMLInputElement>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
   const nodeRef = useRef(null);
 
   const [page, setPage] = useState(1);
   const debouncedSearch = useDebouncedValue(search, 1000);
+  const bulkUrls = useMemo(() => {
+    const urls = new Set<string>();
+    const tokens = search.split(/[\s,]+/).map((t) => t.trim()).filter(Boolean);
+    tokens.forEach((token) => {
+      const id =
+        extractYouTubeVideoId(token) ||
+        (/^[a-zA-Z0-9_-]{11}$/.test(token) ? token : null);
+      if (id) {
+        urls.add(`https://www.youtube.com/watch?v=${id}`);
+      }
+    });
+    return Array.from(urls);
+  }, [search]);
+  const isBulkMode = bulkUrls.length > 1;
+  const searchInputStyle: CSSProperties = isBulkMode
+    ? {
+        width: "100%",
+        minHeight: 120,
+        padding: "12px 14px",
+        borderRadius: 8,
+        border: "1px solid hsl(var(--border))",
+        background: "hsl(var(--background))",
+        color: "hsl(var(--foreground))",
+        fontSize: 14,
+        lineHeight: "22px",
+        resize: "vertical",
+        outline: "none",
+        boxSizing: "border-box",
+      }
+    : {
+        width: "100%",
+        height: 48,
+        paddingTop: 12,
+        paddingBottom: 12,
+        paddingLeft: 14,
+        paddingRight: 14,
+        borderRadius: 8,
+        border: "1px solid hsl(var(--border))",
+        background: "hsl(var(--background))",
+        color: "hsl(var(--foreground))",
+        fontSize: 14,
+        lineHeight: "20px",
+        resize: "none",
+        outline: "none",
+        overflowX: "auto",
+        overflowY: "hidden",
+        whiteSpace: "nowrap",
+        boxSizing: "border-box",
+      };
   const { apiHost, toggleApiHost } = useApiHost();
   const [downloadedVideoIds, setDownloadedVideoIds] = useState<Set<string>>(
     () => new Set()
@@ -86,8 +139,19 @@ export const Popup = () => {
   } = useSubtitlesList({
     apiHost,
     page,
-    searchQuery: debouncedSearch,
+    searchQuery: isBulkMode ? "" : debouncedSearch,
   });
+  const bulkNewUrls = useMemo(() => {
+    if (!bulkUrls.length) return [];
+    const knownIds = new Set<string>([
+      ...downloadedVideoIds,
+      ...subtitles.map((s) => s.videoId),
+    ]);
+    return bulkUrls.filter((url) => {
+      const id = extractYouTubeVideoId(url);
+      return id ? !knownIds.has(id) : true;
+    });
+  }, [bulkUrls, downloadedVideoIds, subtitles]);
 
 
   useEffect(() => {
@@ -113,6 +177,7 @@ export const Popup = () => {
     createSummary,
     fetchSummaryStatus,
     fetchSummaryContent,
+    bulkFetchSubtitles,
   } = useSubtitleActions(apiHost);
   const {
     modalSubContent,
@@ -131,9 +196,9 @@ export const Popup = () => {
     fetchLegacySummaryContent,
   });
   const isInputStale = search.trim() !== debouncedSearch.trim();
-  const isSearchMode = debouncedSearch.trim().length > 0;
+  const isSearchMode = !isBulkMode && debouncedSearch.trim().length > 0;
   const shouldShowGlobalLoader =
-    isInputStale || isSearching || (isListLoading && subtitles.length === 0);
+    (isInputStale || isSearching || isListLoading) && subtitles.length === 0;
   const isSearchLoading = shouldShowGlobalLoader && isSearchMode;
   const isLoading = isListLoading || isActionLoading;
   const isFetching = (isRetrying || isListLoading) && subtitles.length === 0;
@@ -154,15 +219,20 @@ export const Popup = () => {
   }, [debouncedSearch]);
 
   useEffect(() => {
-    if (isInputStale) {
+    if (isInputStale && !isBulkMode) {
+      console.debug("[popup] search input stale", {
+        search,
+        debouncedSearch,
+      });
       startSearching();
     }
-  }, [isInputStale, startSearching]);
+  }, [isBulkMode, isInputStale, startSearching]);
 
   const handlePaste = async () => {
     try {
       const text = await navigator.clipboard.readText();
-      setSearch(text);
+      setSearch((prev) => (prev ? `${prev}\n${text}` : text));
+      setBulkStatus(null);
     } catch (err) {
       console.error("Clipboard error", err);
     }
@@ -178,7 +248,18 @@ export const Popup = () => {
       });
       setSubtitles((prev) =>
         prev.map((s) =>
-          s.videoId === videoId ? { ...s, status, ...(data || {}) } : s
+          s.videoId === videoId
+            ? (() => {
+                if (s.status?.state !== status.state) {
+                  console.debug("[popup] subtitle status transition", {
+                    videoId,
+                    from: s.status?.state,
+                    to: status.state,
+                  });
+                }
+                return { ...s, status, ...(data || {}) };
+              })()
+            : s
         )
       );
       if (status.state === "error") {
@@ -205,7 +286,18 @@ export const Popup = () => {
       });
       setSubtitles((prev) =>
         prev.map((s) =>
-          s.videoId === videoId ? { ...s, summaryStatus: status } : s
+          s.videoId === videoId
+            ? (() => {
+                if (s.summaryStatus?.status !== status.status) {
+                  console.debug("[popup] summary status transition", {
+                    videoId,
+                    from: s.summaryStatus?.status,
+                    to: status.status,
+                  });
+                }
+                return { ...s, summaryStatus: status };
+              })()
+            : s
         )
       );
       if (status.status === "failed" || status.status === "error") {
@@ -231,10 +323,13 @@ export const Popup = () => {
     setIsActionLoading(true);
     setErrorMessage("");
     try {
+      console.debug("[popup] fetch subtitle", { url: search, videoId });
       const data = await fetchSubtitle(search, FETCH_TIMEOUT_MS);
       setSubtitles((prev) => [data, ...prev]);
       setSearch("");
+      console.debug("[popup] subtitle added", { videoId: data.videoId });
     } catch (error) {
+      console.error("[popup] fetch subtitle failed", { error });
       if ((error as any).name === "AbortError") {
         setErrorMessage("⏱️ Запрос прерван из-за превышения таймаута");
       } else {
@@ -246,15 +341,114 @@ export const Popup = () => {
   };
 
   const handleDelete = (id: string) => {
-    deleteSubtitle(id).then(() =>
-      setSubtitles((prev) => prev.filter((v) => v.videoId !== id))
-    );
+    console.debug("[popup] delete subtitle", { videoId: id });
+    deleteSubtitle(id)
+      .then(() => {
+        setSubtitles((prev) => prev.filter((v) => v.videoId !== id));
+      })
+      .catch((error) => {
+        console.error("[popup] delete subtitle failed", { videoId: id, error });
+      });
   };
 
   const currentSearchVideoId = extractYouTubeVideoId(search);
   const alreadyDownloaded =
     currentSearchVideoId !== null &&
     downloadedVideoIds.has(currentSearchVideoId);
+
+  const handleBulkSubmit = useCallback(async () => {
+    const maxItems = 100;
+    if (bulkUrls.length === 0) {
+      setBulkStatus({ type: "error", message: "Add at least one link." });
+      return;
+    }
+    if (bulkNewUrls.length === 0) {
+      setBulkStatus({ type: "error", message: "All links are already added." });
+      return;
+    }
+    if (bulkNewUrls.length > maxItems) {
+      setBulkStatus({
+        type: "error",
+        message: `Too many links. Max ${maxItems} at once.`,
+      });
+      return;
+    }
+    setBulkLoading(true);
+    setBulkStatus(null);
+    try {
+      console.debug("[popup] bulk submit", {
+        count: bulkNewUrls.length,
+      });
+      const response = await bulkFetchSubtitles({
+        items: bulkNewUrls.map((url) => ({ url })),
+      });
+      const results = response.results || [];
+      const successes = results.filter((r) => !r.error && (r.metadata || r.video_id));
+      const failures = results.filter((r) => r.error);
+
+      const incoming = successes
+        .map((r) => {
+          const metadata = r.metadata as Partial<SubtitleData> | undefined;
+          const videoId =
+            (r.video_id as string | undefined) ||
+            metadata?.videoId ||
+            extractYouTubeVideoId(r.url);
+          if (!videoId) return null;
+          return {
+            videoId,
+            url: metadata?.url || r.url,
+            title: metadata?.title,
+            author: metadata?.author || "",
+            authorUrl: metadata?.authorUrl,
+            thumbnail: metadata?.thumbnail,
+            createdAt: metadata?.createdAt,
+            updatedAt: metadata?.updatedAt,
+            status: metadata?.status || {
+              state: r.status || "downloading",
+              progress: 0,
+            },
+          } as SubtitleData;
+        })
+        .filter(Boolean) as SubtitleData[];
+
+      setSubtitles((prev) => {
+        if (!incoming.length) return prev;
+        const incomingMap = new Map(incoming.map((item) => [item.videoId, item]));
+        const prevMap = new Map(prev.map((item) => [item.videoId, item]));
+        const updated = prev.map((item) =>
+          incomingMap.has(item.videoId)
+            ? { ...item, ...incomingMap.get(item.videoId) }
+            : item
+        );
+        const newItems = incoming.filter((item) => !prevMap.has(item.videoId));
+        return [...newItems, ...updated];
+      });
+
+      const successCount = incoming.length;
+      const failureCount = failures.length;
+      setBulkStatus({
+        type: failureCount ? "error" : "success",
+        message: failureCount
+          ? `Added: ${successCount}, errors: ${failureCount}`
+          : `Added: ${successCount}`,
+      });
+      if (failureCount === 0) {
+        setSearch("");
+      }
+    } catch (error) {
+      console.error("[popup] bulk submit failed", { error });
+      setBulkStatus({
+        type: "error",
+        message: "Не удалось отправить список. Проверьте API.",
+      });
+    } finally {
+      setBulkLoading(false);
+    }
+  }, [
+    bulkFetchSubtitles,
+    bulkUrls,
+    setSubtitles,
+  ]);
 
   const handleSummaryCreate = useCallback(
     async (video: SubtitleData) => {
@@ -270,6 +464,7 @@ export const Popup = () => {
         )
       );
       try {
+        console.debug("[popup] create summary", { videoId: video.videoId });
         const subtitleId = video.subtitleId ?? (await fetchSubtitleRecord(video.videoId));
         if (!subtitleId) {
           throw new Error("Subtitle ID not available");
@@ -291,7 +486,16 @@ export const Popup = () => {
               : s
           )
         );
+        console.debug("[popup] summary queued", {
+          videoId: video.videoId,
+          summaryId: result.summary_id,
+          status: result.status,
+        });
       } catch (error) {
+        console.error("[popup] summary create failed", {
+          videoId: video.videoId,
+          error,
+        });
         const message =
           error instanceof Error && error.message.includes("Subtitle ID")
             ? "Не удалось получить ID субтитров"
@@ -312,12 +516,12 @@ export const Popup = () => {
     [createSummary, fetchSubtitleRecord, setSubtitles]
   );
 
-
+  const effectiveSearch = isBulkMode ? "" : search;
   const filtered = subtitles.filter((s) => {
-    const videoIdMatch = s.videoId?.includes(search);
-    const urlMatch = s.url?.includes(search);
-    const titleMatch = s.title?.toLowerCase().includes(search.toLowerCase());
-    const searchVideoId = extractYouTubeVideoId(search);
+    const videoIdMatch = s.videoId?.includes(effectiveSearch);
+    const urlMatch = s.url?.includes(effectiveSearch);
+    const titleMatch = s.title?.toLowerCase().includes(effectiveSearch.toLowerCase());
+    const searchVideoId = extractYouTubeVideoId(effectiveSearch);
     const extractedMatch = searchVideoId && s.videoId?.includes(searchVideoId);
     return videoIdMatch || urlMatch || titleMatch || extractedMatch;
   });
@@ -408,37 +612,53 @@ export const Popup = () => {
             </button>
           </div>
 
-          {!isFetching ? (
-            <>
-              <div className={clsx(popupUi.stickySearch)}>
+          <>
+            <div className={clsx(popupUi.stickySearch)}>
                 <div className={clsx(popupUi.searchRow)}>
-                  <Input
-                    ref={inputRef}
-                    placeholder="Paste a link or search"
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                    className={popupUi.searchInput}
-                    onKeyDown={(e) => {
-                      if (
-                        e.key === "Enter" &&
-                        isValidYoutubeURL(search) &&
-                        !subtitles.some(
-                          (s) => s.videoId === extractYouTubeVideoId(search)
-                        )
-                      ) {
-                        handleSubmit();
-                      } else if (e.key === "Escape") {
-                        setSearch("");
-                      }
-                    }}
-                  />
+                  <div style={{ flex: 1 }}>
+                    <textarea
+                      ref={inputRef}
+                      rows={isBulkMode ? 4 : 1}
+                      wrap={isBulkMode ? "soft" : "off"}
+                      placeholder={isBulkMode ? "Вставьте несколько ссылок" : "Paste a link or search"}
+                      value={search}
+                      onChange={(e) => {
+                        setSearch(e.target.value);
+                        setBulkStatus(null);
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === "Escape") {
+                          setSearch("");
+                          setBulkStatus(null);
+                          return;
+                        }
+                        if (!isBulkMode && e.key === "Enter") {
+                          e.preventDefault();
+                          if (
+                            isValidYoutubeURL(search) &&
+                            !subtitles.some(
+                              (s) => s.videoId === extractYouTubeVideoId(search)
+                            )
+                          ) {
+                            handleSubmit();
+                          }
+                        }
+                      }}
+                      style={searchInputStyle}
+                    />
+                  </div>
                   {search.length > 0 ? (
-                    <button
-                      onClick={() => setSearch("")}
-                      className={popupUi.searchClear}
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => {
+                        setSearch("");
+                        setBulkStatus(null);
+                      }}
+                      aria-label="Clear search"
                     >
                       <X className="w-4 h-4" />
-                    </button>
+                    </Button>
                   ) : (
                     <Tooltip>
                       <TooltipTrigger asChild>
@@ -446,7 +666,7 @@ export const Popup = () => {
                           variant="ghost"
                           size="icon"
                           onClick={handlePaste}
-                          className={popupUi.searchPaste}
+                          aria-label="Paste"
                         >
                           <Clipboard className="w-4 h-4" />
                         </Button>
@@ -456,40 +676,90 @@ export const Popup = () => {
                   )}
                 </div>
 
-                <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                  {isValidYoutubeURL(search) &&
-                    currentSearchVideoId &&
-                    !alreadyDownloaded &&
-                    !subtitles.some((s) => s.videoId === currentSearchVideoId) && (
+                {!isBulkMode && (
+                  <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                    {isValidYoutubeURL(search) &&
+                      currentSearchVideoId &&
+                      !alreadyDownloaded &&
+                      !subtitles.some((s) => s.videoId === currentSearchVideoId) && (
+                        <Button
+                          onClick={handleSubmit}
+                          disabled={isLoading}
+                          className={popupUi.downloadButton}
+                        >
+                          {isLoading ? (
+                            <Loader2 className={popupUi.loaderIcon} />
+                          ) : (
+                            "Download"
+                          )}
+                        </Button>
+                      )}
+                    {isValidYoutubeURL(search) &&
+                      currentSearchVideoId &&
+                      alreadyDownloaded && (
+                        <span style={{ color: "#2563eb", fontWeight: 500 }}>
+                          Already downloaded
+                        </span>
+                      )}
+                  </div>
+                )}
+
+                {isBulkMode && (
+                  <div className="mt-2 space-y-2 rounded-lg border border-border bg-muted/40 p-3">
+                    <div className="flex items-center justify-between text-xs text-muted-foreground">
+                      <span>
+                        Prepared: {bulkNewUrls.length}/{bulkUrls.length}
+                      </span>
+                      <span>Bulk mode</span>
+                    </div>
+                    <div className="flex items-center gap-2">
                       <Button
-                        onClick={handleSubmit}
-                        disabled={isLoading}
-                        className={popupUi.downloadButton}
+                        className="h-8 w-full px-3 text-xs text-center"
+                        onClick={handleBulkSubmit}
+                        disabled={bulkLoading || bulkNewUrls.length === 0}
                       >
-                        {isLoading ? (
+                        {bulkLoading ? (
                           <Loader2 className={popupUi.loaderIcon} />
                         ) : (
-                          "Download"
+                          "Add"
                         )}
                       </Button>
+                    </div>
+                    {bulkStatus && (
+                      <div
+                        className={clsx(
+                          "rounded-md px-3 py-2 text-xs",
+                          bulkStatus.type === "success"
+                            ? "bg-emerald-50 text-emerald-700"
+                            : "bg-rose-50 text-rose-700"
+                        )}
+                      >
+                        {bulkStatus.message}
+                      </div>
                     )}
-                  {isValidYoutubeURL(search) &&
-                    currentSearchVideoId &&
-                    alreadyDownloaded && (
-                      <span style={{ color: "#2563eb", fontWeight: 500 }}>
-                        Already downloaded
-                      </span>
-                    )}
-                </div>
+                    <p className="text-[11px] text-muted-foreground">
+                      Up to 100 links at once. You can paste multiple lines.
+                    </p>
+                  </div>
+                )}
               </div>
 
+              {shouldShowGlobalLoader && (
+                <LoadingPanel
+                  title="Searching for subtitles"
+                  message="We're calling the API and will show results as soon as they're ready."
+                  className="py-4"
+                />
+              )}
+
               <div className={clsx(popupUi.listSection)}>
+                {isFetching ? (
+                  <LoadingPlaceholder />
+                ) : (
+                  <>
                 <div className={clsx(popupUi.headerInfoRow)}>
                   {!errorMessage && !isSearchLoading && sorted.length > 0 && (
                     <span>Total: {totalResults || sorted.length}</span>
-                  )}
-                  {!errorMessage && isSearchMode && isSearchLoading && (
-                    <span className="text-sm text-muted-foreground">Searching...</span>
                   )}
                   <CSSTransition
                     in={!!errorMessage}
@@ -581,14 +851,14 @@ export const Popup = () => {
                     </p>
                   </div>
                 )}
-                {(isRetrying || isLoading || shouldShowGlobalLoader) &&
+                {(isRetrying || isLoading) && !shouldShowGlobalLoader &&
                   Array.from({ length: 3 }).map((_, i) => (
                     <div
                       key={i}
                       className={popupUi.skeletonCard}
                     />
                   ))}
-                {!shouldShowGlobalLoader ? (
+                {!shouldShowGlobalLoader &&
                   sorted.map((video) => (
                     <SubtitleCard
                       key={video.videoId}
@@ -598,20 +868,13 @@ export const Popup = () => {
                       onSubOpen={openSubModal}
                       onDelete={handleDelete}
                     />
-                  ))
-                ) : (
-                  <LoadingPanel
-                    title="Ведётся поиск субтитров"
-                    message="Мы обращаемся к API и покажем результат сразу, как только он будет готов."
-                  />
-                )}
+                  ))}
                 {/* Пагинация только если нет поиска и есть что пагинировать */}
                 {!shouldShowGlobalLoader && debouncedSearch.trim().length === 0 && totalPages > 1 && renderPagination()}
+                  </>
+                )}
               </div>
-            </>
-          ) : (
-            <LoadingPlaceholder />
-          )}
+          </>
         </div>
         {/* SubtitleModal only for chrome extension */}
         {isChromeExtension() && (

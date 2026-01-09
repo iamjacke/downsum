@@ -53,6 +53,14 @@ function getYoutubeEmbedUrl(videoId: string) {
   return `https://www.youtube.com/embed/${videoId}?enablejsapi=1`;
 }
 
+function splitParagraphs(text: string) {
+  return text
+    .replace(/\r\n/g, "\n")
+    .split(/\n{2,}/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+}
+
 export default async function Page({ params }: { params: Promise<{ videoId: string }> }) {
   const { videoId } = await params;
   const video = await getVideo(videoId);
@@ -69,6 +77,8 @@ export default async function Page({ params }: { params: Promise<{ videoId: stri
     getTextFile(video.videoId, 'srt'),
     (async () => video.summary || null)()
   ]);
+
+  const txtParagraphs = txt ? splitParagraphs(txt) : [];
 
   return (
     <main style={{ maxWidth: 1600, margin: "0 auto", padding: 0, position: 'relative' }}>
@@ -91,7 +101,31 @@ export default async function Page({ params }: { params: Promise<{ videoId: stri
         {/* Левая колонка: TXT */}
         <div style={{ flex: '0 0 420px', maxWidth: 420, minWidth: 320, background: '#fff', borderRadius: 16, boxShadow: '0 2px 16px #0001', padding: 24, fontFamily: 'JetBrains Mono, Fira Mono, Menlo, monospace', fontSize: 15, color: '#1e293b', border: '1px solid #e5e7eb', height: 'calc(100vh - 380px)', overflow: 'auto', position: 'sticky', top: 340 }}>
           <h2 style={{ fontSize: 18, fontWeight: 700, marginBottom: 12 }}>TXT</h2>
-          {txt ? <pre style={{ whiteSpace: 'pre-wrap', wordBreak: 'break-word', margin: 0 }}>{txt}</pre> : <span style={{ color: '#aaa' }}>Нет TXT</span>}
+          {txt ? (
+            <div
+              style={{
+                fontFamily: "Georgia, 'Times New Roman', serif",
+                fontSize: 15,
+                lineHeight: 1.75,
+                color: "#1e293b",
+              }}
+            >
+              {(txtParagraphs.length ? txtParagraphs : [txt]).map((p, i, arr) => (
+                <p
+                  key={`${i}-${p.slice(0, 16)}`}
+                  style={{
+                    margin: i === arr.length - 1 ? 0 : "0 0 12px",
+                    whiteSpace: "pre-wrap",
+                    wordBreak: "break-word",
+                  }}
+                >
+                  {p}
+                </p>
+              ))}
+            </div>
+          ) : (
+            <span style={{ color: "#aaa" }}>Нет TXT</span>
+          )}
         </div>
         {/* Вертикальный разделитель */}
         <div style={{ width: 2, background: '#e5e7eb', borderRadius: 1, alignSelf: 'stretch' }} />
