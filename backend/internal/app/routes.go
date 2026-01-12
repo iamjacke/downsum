@@ -19,18 +19,24 @@ func registerRoutes(app *App) {
 
 	// API routes v1
 	r.Route("/api/v1", func(r chi.Router) {
-		// Legacy routes (сохранены для обратной совместимости)
-		r.Get("/fetch/{url}", app.subtitleHandler.FetchHandler)
-		r.Get("/list2", app.listHandler.Handle)
-		r.Get("/list", app.listHandler.HandleWithPagination)
-		r.Get("/search", app.listHandler.SearchHandler)
-		r.Get("/view/{videoID}", app.listHandler.GetByVideoIDHandler)
-		r.Get("/view/{videoID}/{filename}", app.subtitleHandler.ViewHandler)
-		r.Get("/view/{videoID}/summary", app.subtitleHandler.ViewSummaryHandler)
-		r.Get("/view/{videoID}/status", app.statusHandler.Handle)
+		// Public routes with optional auth (guests can view, authenticated users get full data)
+		r.With(app.authConfig.OptionalAuth()).Group(func(r chi.Router) {
+			r.Get("/list2", app.listHandler.Handle)
+			r.Get("/list", app.listHandler.HandleWithPagination)
+			r.Get("/search", app.listHandler.SearchHandler)
+			r.Get("/view/{videoID}", app.listHandler.GetByVideoIDHandler)
+			r.Get("/view/{videoID}/{filename}", app.subtitleHandler.ViewHandler)
+			r.Get("/view/{videoID}/summary", app.subtitleHandler.ViewSummaryHandler)
+			r.Get("/view/{videoID}/status", app.statusHandler.Handle)
+		})
 
-		// RESTful endpoints
-		r.Route("/subtitles", func(r chi.Router) {
+		// Protected legacy routes - require authentication
+		r.With(app.authConfig.AuthMiddleware(), app.authConfig.RequireAuth()).Group(func(r chi.Router) {
+			r.Get("/fetch/{url}", app.subtitleHandler.FetchHandler)
+		})
+
+		// RESTful endpoints - require authentication
+		r.With(app.authConfig.AuthMiddleware(), app.authConfig.RequireAuth()).Route("/subtitles", func(r chi.Router) {
 			r.Get("/", app.listHandler.Handle)
 
 			// Rate limit для fetch endpoint
@@ -76,6 +82,7 @@ func registerRoutes(app *App) {
 				req = req.WithContext(context.WithValue(req.Context(), chi.RouteCtxKey, ctx))
 				app.subtitleHandler.FetchHandler(w, req)
 			})
+			r.With(limiter).Post("/bulk", app.subtitleHandler.BulkFetchHandler)
 
 			r.Get("/{videoID}/files/{filename}", app.subtitleHandler.ViewHandler)
 			r.Get("/{videoID}/summary", app.subtitleHandler.ViewSummaryHandler)
@@ -85,25 +92,32 @@ func registerRoutes(app *App) {
 		// Auth routes
 		app.authHandler.RegisterRoutes(r)
 
-		// Admin routes
-		app.adminHandler.RegisterRoutes(r)
+		// /me endpoint - authenticated user profile with statistics
+		app.authHandler.RegisterMeRoute(r)
+
+		// Admin routes - require admin role
+		r.With(app.authConfig.AuthMiddleware(), app.authConfig.RequireAuth(), app.authConfig.RequireAdmin()).Group(func(r chi.Router) {
+			app.adminHandler.RegisterRoutes(r)
+		})
 
 		// User settings routes
 		app.userSettingsHandler.RegisterRoutes(r)
 
-		// Summary routes - NEW
-		app.summaryHandler.RegisterRoutes(r)
+		// Summary routes - require authentication
+		r.With(app.authConfig.AuthMiddleware(), app.authConfig.RequireAuth()).Group(func(r chi.Router) {
+			app.summaryHandler.RegisterRoutes(r)
+		})
 
-		// Prompt template routes (admin-only)
-		r.With(app.authConfig.AuthMiddleware(), app.authConfig.RequireAdmin()).Group(func(r chi.Router) {
+		// Prompt template routes (authenticated users)
+		r.With(app.authConfig.AuthMiddleware(), app.authConfig.RequireAuth()).Group(func(r chi.Router) {
 			app.promptTemplateHandler.RegisterRoutes(r)
 		})
 
 		// API Usage routes - NEW
 		app.apiUsageHandler.RegisterRoutes(r)
 
-		// Worker pool status
-		r.Get("/pool", func(w http.ResponseWriter, r *http.Request) {
+		// Worker pool status - require admin role
+		r.With(app.authConfig.AuthMiddleware(), app.authConfig.RequireAuth(), app.authConfig.RequireAdmin()).Get("/pool", func(w http.ResponseWriter, r *http.Request) {
 			queue := app.pool.GetQueueSnapshot()
 			w.Header().Set("Content-Type", "application/json")
 			json.NewEncoder(w).Encode(map[string]interface{}{
@@ -116,4 +130,10 @@ func registerRoutes(app *App) {
 	r.Get("/swagger/*", httpSwagger.Handler(
 		httpSwagger.URL("http://localhost:8080/swagger/doc.json"),
 	))
+
+	// Legacy auth callback route (for backward compatibility with Google OAuth redirect URL)
+	// This allows /auth/callback to work alongside /api/v1/auth/callback
+	r.Route("/auth", func(r chi.Router) {
+		r.Get("/callback", app.authHandler.Callback)
+	})
 }

@@ -3,10 +3,8 @@ package middleware
 import (
 	"context"
 	"net/http"
-
 	"os"
 
-	"github.com/Jacke/downsum/config"
 	"github.com/Jacke/downsum/internal/model"
 	"github.com/Jacke/downsum/internal/utils"
 	"go.uber.org/zap"
@@ -62,19 +60,6 @@ func (c *AuthConfig) AuthMiddleware() func(http.Handler) http.Handler {
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			c.Logger.Warn("AuthMiddleware: called", zap.String("path", r.URL.Path))
-			if config.IsDevelopment() {
-				c.Logger.Warn("AuthMiddleware: DEV mode, injecting admin user")
-				user := &model.User{
-					ID:    1,
-					Email: "iamjacke@gmail.com",
-					Name:  "Jacke Dev",
-					Role:  "admin",
-				}
-				ctx := context.WithValue(r.Context(), UserContextKeyValue, user)
-				c.Logger.Warn("AuthMiddleware: set admin user in context", zap.Any("user", user))
-				next.ServeHTTP(w, r.WithContext(ctx))
-				return
-			}
 			// Получаем access_token из cookie
 			accessCookie, err := r.Cookie("access_token")
 			if err != nil || accessCookie.Value == "" {
@@ -96,6 +81,46 @@ func (c *AuthConfig) AuthMiddleware() func(http.Handler) http.Handler {
 			}
 			ctx := context.WithValue(r.Context(), UserContextKeyValue, user)
 			c.Logger.Warn("AuthMiddleware: set user in context, calling next", zap.Any("user", user))
+			next.ServeHTTP(w, r.WithContext(ctx))
+		})
+	}
+}
+
+// OptionalAuth creates a middleware that populates user context if authenticated
+// but allows unauthenticated requests to proceed (for guest access)
+func (c *AuthConfig) OptionalAuth() func(http.Handler) http.Handler {
+	return func(next http.Handler) http.Handler {
+		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			// Try to get access_token from cookie
+			accessCookie, err := r.Cookie("access_token")
+			if err != nil || accessCookie.Value == "" {
+				// No token - proceed as guest
+				c.Logger.Debug("OptionalAuth: No access_token cookie, proceeding as guest")
+				next.ServeHTTP(w, r)
+				return
+			}
+
+			// Validate token
+			claims, err := utils.ValidateToken(accessCookie.Value, jwtSecret)
+			if err != nil {
+				// Invalid token - proceed as guest
+				c.Logger.Debug("OptionalAuth: Invalid JWT, proceeding as guest", zap.Error(err))
+				next.ServeHTTP(w, r)
+				return
+			}
+
+			// Get user from database
+			user, err := c.UserService.GetUserByID(claims.UserID)
+			if err != nil || user == nil {
+				// User not found - proceed as guest
+				c.Logger.Debug("OptionalAuth: User not found, proceeding as guest", zap.Error(err))
+				next.ServeHTTP(w, r)
+				return
+			}
+
+			// User authenticated - add to context
+			ctx := context.WithValue(r.Context(), UserContextKeyValue, user)
+			c.Logger.Debug("OptionalAuth: User authenticated", zap.Int64("userID", user.ID))
 			next.ServeHTTP(w, r.WithContext(ctx))
 		})
 	}

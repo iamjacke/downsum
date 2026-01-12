@@ -1,8 +1,8 @@
 import { useEffect, useRef } from "react";
+import { useApiClient } from "@/contexts/AuthContext";
 import { SubtitleData, SubtitleStatus } from "@/types";
 
 type UseSubtitleStatusPollerArgs = {
-  apiHost: string;
   subtitles: SubtitleData[];
   onStatusUpdate: (
     videoId: string,
@@ -28,7 +28,6 @@ const FINAL_STATES = ["completed", "error", "unknown"];
 const MAX_REPEATS = 5;
 
 export const useSubtitleStatusPoller = ({
-  apiHost,
   subtitles,
   onStatusUpdate,
   pollInterval = 2000,
@@ -36,6 +35,7 @@ export const useSubtitleStatusPoller = ({
   maxFails = 50,
   enabled = true,
 }: UseSubtitleStatusPollerArgs) => {
+  const apiClient = useApiClient();
   const subtitlesRef = useRef(subtitles);
   const onStatusUpdateRef = useRef(onStatusUpdate);
   const pollStateRef = useRef<Record<string, PollMeta>>({});
@@ -99,7 +99,7 @@ export const useSubtitleStatusPoller = ({
         if (meta.inFlight) return;
         if (Date.now() - meta.startedAt > timeoutMs) {
           console.error(
-            `[poll] ⏰ Timeout after ${timeoutMs}ms for videoId=${videoId}`
+            `[poll] Timeout after ${timeoutMs}ms for videoId=${videoId}`
           );
           onStatusUpdateRef.current(videoId, { state: "error", progress: 0 });
           delete pollStateRef.current[videoId];
@@ -109,7 +109,7 @@ export const useSubtitleStatusPoller = ({
         meta.iterationCount += 1;
         if (meta.iterationCount > maxIterations) {
           console.error(
-            `[poll] 🛑 Max iterations reached for videoId=${videoId}`
+            `[poll] Max iterations reached for videoId=${videoId}`
           );
           onStatusUpdateRef.current(videoId, { state: "error", progress: 0 });
           delete pollStateRef.current[videoId];
@@ -119,11 +119,13 @@ export const useSubtitleStatusPoller = ({
         meta.inFlight = true;
         console.debug(`[subtitle-status] requesting`, {
           videoId,
-          url: `${apiHost}/api/v1/view/${videoId}/status`,
+          url: `/api/v1/view/${videoId}/status`,
         });
         const controller = new AbortController();
         controllersRef.current[videoId] = controller;
-        fetch(`${apiHost}/api/v1/view/${videoId}/status`, {
+
+        // Use getPublic for status checks - guests can view status
+        apiClient.getPublic(`/api/v1/view/${videoId}/status`, {
           signal: controller.signal,
         })
           .then((res) => {
@@ -163,7 +165,7 @@ export const useSubtitleStatusPoller = ({
               meta.repeatedCount += 1;
               if (meta.repeatedCount >= MAX_REPEATS) {
                 console.warn(
-                  `[poll] 🔁 Status "${status.state}" repeated ${MAX_REPEATS} times, stopping`
+                  `[poll] Status "${status.state}" repeated ${MAX_REPEATS} times, stopping`
                 );
                 onStatusUpdateRef.current(videoId, {
                   state: "error",
@@ -198,7 +200,7 @@ export const useSubtitleStatusPoller = ({
             });
             if (meta.failCount >= maxFails) {
               console.error(
-                `[poll] 🚫 Max fails reached for videoId=${videoId}. Stopping`
+                `[poll] Max fails reached for videoId=${videoId}. Stopping`
               );
               onStatusUpdateRef.current(videoId, {
                 state: "error",
@@ -226,5 +228,5 @@ export const useSubtitleStatusPoller = ({
       controllersRef.current = {};
       pollStateRef.current = {};
     };
-  }, [apiHost, enabled, pollInterval, timeoutMs, maxFails]);
+  }, [apiClient, enabled, pollInterval, timeoutMs, maxFails]);
 };

@@ -111,18 +111,18 @@ func (r *SQLiteSubtitleRepository) Update(ctx context.Context, subtitle *model.S
 	return err
 }
 
-// Delete deletes a subtitle
+// Delete deletes a subtitle by internal ID
 func (r *SQLiteSubtitleRepository) Delete(ctx context.Context, id int64) error {
 	_, err := r.db.ExecContext(ctx, "DELETE FROM subtitles WHERE id = ?", id)
 	return err
 }
 
-// Get is an alias for GetByID (deprecated: use GetByID)
+// Get is an alias for GetByID for backward compatibility
 func (r *SQLiteSubtitleRepository) Get(ctx context.Context, id int64) (*model.Subtitle, error) {
 	return r.GetByID(ctx, id)
 }
 
-// List is an alias for GetAll (deprecated: use GetAll)
+// List is an alias for GetAll for backward compatibility
 func (r *SQLiteSubtitleRepository) List(ctx context.Context) ([]*model.Subtitle, error) {
 	return r.GetAll(ctx)
 }
@@ -148,24 +148,29 @@ func (r *SQLiteSubtitleRepository) DeleteSubtitle(ctx context.Context, videoID s
 	return err
 }
 
-// SaveSubtitleMetadata saves metadata to the database
+// SaveSubtitleMetadata saves or updates metadata in the database.
+// Business logic for deciding whether to insert or update should be handled
+// by the service layer. This method uses UPSERT for convenience.
 func (r *SQLiteSubtitleRepository) SaveSubtitleMetadata(ctx context.Context, metadata *model.SubtitleMetadata) error {
 	query := `
 		INSERT INTO subtitles (
-			video_id, title, author, author_url, thumbnail, url, created_at
+			video_id, title, added_at, author, author_url, thumbnail, url, created_at
 		) VALUES (
-			:video_id, :title, :author, :author_url, :thumbnail, :url, :created_at
+			:video_id, :title, :added_at, :author, :author_url, :thumbnail, :url, :created_at
 		) ON CONFLICT(video_id) DO UPDATE SET
 			title = :title,
+			added_at = :added_at,
 			author = :author,
 			author_url = :author_url,
 			thumbnail = :thumbnail,
-			url = :url
+			url = :url,
+			updated_at = CURRENT_TIMESTAMP
 	`
 	// Создаем временную структуру для сохранения
 	type tempMetadata struct {
 		VideoID   string    `db:"video_id"`
 		Title     string    `db:"title"`
+		AddedAt   string    `db:"added_at"`
 		Author    string    `db:"author"`
 		AuthorURL string    `db:"author_url"`
 		Thumbnail string    `db:"thumbnail"`
@@ -173,9 +178,15 @@ func (r *SQLiteSubtitleRepository) SaveSubtitleMetadata(ctx context.Context, met
 		CreatedAt time.Time `db:"created_at"`
 	}
 
+	addedAt := metadata.CreatedAt
+	if addedAt.IsZero() {
+		addedAt = time.Now()
+	}
+
 	temp := tempMetadata{
 		VideoID:   metadata.VideoID,
 		Title:     metadata.Title,
+		AddedAt:   addedAt.Format(time.RFC3339),
 		Author:    metadata.Author,
 		AuthorURL: metadata.AuthorURL,
 		Thumbnail: metadata.Thumbnail,
@@ -222,4 +233,68 @@ func (r *SQLiteSubtitleRepository) ListSubtitlesPaginated(ctx context.Context, o
 		return nil, 0, err
 	}
 	return subtitles, total, nil
+}
+
+// GetUserStats returns statistics about user activity
+func (r *SQLiteSubtitleRepository) GetUserStats(ctx context.Context, userID int64) (*model.UserStats, error) {
+	stats := &model.UserStats{}
+
+	// Total subtitles count
+	err := r.db.GetContext(ctx, &stats.TotalSubtitles,
+		`SELECT COUNT(*) FROM subtitles WHERE user_id = ?`, userID)
+	if err != nil {
+		return nil, fmt.Errorf("failed to get total subtitles: %w", err)
+	}
+
+	// Total summaries count (join with subtitles)
+	err = r.db.GetContext(ctx, &stats.TotalSummaries,
+		`SELECT COUNT(DISTINCT s.id)
+		 FROM summaries s
+		 JOIN subtitles sub ON s.subtitle_id = sub.id
+		 WHERE sub.user_id = ?`, userID)
+	if err != nil {
+		return nil, fmt.Errorf("failed to get total summaries: %w", err)
+	}
+
+	// Pending subtitles (status = 'processing' or 'pending')
+	err = r.db.GetContext(ctx, &stats.PendingSubtitles,
+		`SELECT COUNT(*) FROM subtitles
+		 WHERE user_id = ? AND status IN ('processing', 'pending')`, userID)
+	if err != nil {
+		return nil, fmt.Errorf("failed to get pending subtitles: %w", err)
+	}
+
+	// Completed today (created_at >= start of today)
+	err = r.db.GetContext(ctx, &stats.CompletedToday,
+		`SELECT COUNT(*) FROM subtitles
+		 WHERE user_id = ? AND DATE(created_at) = DATE('now')`, userID)
+	if err != nil {
+		return nil, fmt.Errorf("failed to get completed today: %w", err)
+	}
+
+	// Last activity (most recent created_at or updated_at)
+	// SQLite returns MAX(datetime) as a string, so we scan into NullString and parse
+	var lastActivityStr sql.NullString
+	err = r.db.GetContext(ctx, &lastActivityStr,
+		`SELECT MAX(updated_at) FROM subtitles WHERE user_id = ?`, userID)
+	if err != nil && err != sql.ErrNoRows {
+		return nil, fmt.Errorf("failed to get last activity: %w", err)
+	}
+	if lastActivityStr.Valid && lastActivityStr.String != "" {
+		// Try parsing with different formats SQLite might use
+		formats := []string{
+			time.RFC3339,
+			"2006-01-02 15:04:05",
+			"2006-01-02T15:04:05Z",
+			"2006-01-02T15:04:05",
+		}
+		for _, format := range formats {
+			if t, parseErr := time.Parse(format, lastActivityStr.String); parseErr == nil {
+				stats.LastActivityAt = &t
+				break
+			}
+		}
+	}
+
+	return stats, nil
 }
