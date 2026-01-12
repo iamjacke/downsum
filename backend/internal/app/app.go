@@ -3,11 +3,13 @@ package app
 
 import (
 	"context"
+	"encoding/base64"
 	"fmt"
 	"net"
 	"net/http"
 	"os"
 	"os/signal"
+	"path/filepath"
 	"syscall"
 	"time"
 
@@ -16,6 +18,8 @@ import (
 	_ "github.com/Jacke/downsum/docs"
 	appconfig "github.com/Jacke/downsum/internal/config"
 	"github.com/Jacke/downsum/internal/db"
+	"github.com/Jacke/downsum/internal/grpcserver"
+	downsubv1 "github.com/Jacke/downsum/internal/grpcserver/pb/downsubv1"
 	"github.com/Jacke/downsum/internal/handler"
 	"github.com/Jacke/downsum/internal/logger"
 	"github.com/Jacke/downsum/internal/middleware"
@@ -23,6 +27,8 @@ import (
 	"github.com/Jacke/downsum/internal/service"
 	"github.com/Jacke/downsum/internal/setup"
 	"github.com/Jacke/downsum/internal/storage"
+	"github.com/Jacke/downsum/internal/task"
+	"github.com/Jacke/downsum/internal/version"
 	"github.com/Jacke/downsum/internal/worker"
 	"github.com/Jacke/downsum/internal/youtube"
 	"github.com/aws/aws-sdk-go-v2/service/s3"
@@ -33,6 +39,8 @@ import (
 	_ "github.com/mattn/go-sqlite3"
 	"github.com/sashabaranov/go-openai"
 	"go.uber.org/zap"
+	"google.golang.org/grpc"
+	"google.golang.org/grpc/reflection"
 )
 
 // App представляет основное приложение со всеми зависимостями.
@@ -42,6 +50,8 @@ type App struct {
 	db           *sqlx.DB
 	router       *chi.Mux
 	server       *http.Server
+	grpcServer   *grpc.Server
+	grpcListener net.Listener
 	pool         *worker.Pool
 	s3Client     *s3.Client
 	openaiClient *openai.Client
@@ -55,18 +65,19 @@ type App struct {
 	apiUsageRepo     repository.APIUsageRepository
 
 	// Services
-	storageSvc          *storage.StorageService
-	statusSvc           *service.StatusService
-	userSvc             *service.UserService
-	userSettingsSvc     *service.UserSettingsService
-	youtubeSvc          *service.YouTubeService
-	subtitleSvc         *service.SubtitleService
-	contentSvc          *service.SubtitleContentService
-	summarySvc          *service.SummaryService
-	providerFactory     *service.ProviderFactory
-	tokenCounter        *service.TokenCounter
-	chunkingStrategy    *service.ChunkingStrategy
-	apiUsageLogger      *service.APIUsageLogger
+	storageSvc       *storage.StorageService
+	statusSvc        *service.StatusService
+	userSvc          *service.UserService
+	userSettingsSvc  *service.UserSettingsService
+	youtubeSvc       *service.YouTubeService
+	subtitleSvc      *service.SubtitleService
+	contentSvc       *service.SubtitleContentService
+	taskSvc          *task.TaskService
+	summarySvc       *service.SummaryService
+	providerFactory  *service.ProviderFactory
+	tokenCounter     *service.TokenCounter
+	chunkingStrategy *service.ChunkingStrategy
+	apiUsageLogger   *service.APIUsageLogger
 
 	// Handlers
 	subtitleHandler       *handler.SubtitleHandler
@@ -106,6 +117,11 @@ func New(configPath string) (*App, error) {
 		return nil, fmt.Errorf("failed to initialize logger: %w", err)
 	}
 
+	// Initialize YouTube cookies if provided
+	if err := app.initYouTubeCookies(); err != nil {
+		app.logger.Warn("Failed to initialize YouTube cookies", zap.Error(err))
+	}
+
 	// Initialize OpenAI client
 	app.openaiClient = openai.NewClient(cfg.OpenAI.APIKey)
 
@@ -134,6 +150,38 @@ func New(configPath string) (*App, error) {
 	app.initRouter()
 
 	return app, nil
+}
+
+// initYouTubeCookies инициализирует файл cookies для yt-dlp из переменной окружения.
+func (app *App) initYouTubeCookies() error {
+	cookiesB64 := os.Getenv("YTDL_COOKIES_B64")
+	if cookiesB64 == "" {
+		app.logger.Info("YTDL_COOKIES_B64 not provided, yt-dlp will work without cookies")
+		return nil
+	}
+
+	// Decode base64
+	cookiesData, err := base64.StdEncoding.DecodeString(cookiesB64)
+	if err != nil {
+		return fmt.Errorf("failed to decode YTDL_COOKIES_B64: %w", err)
+	}
+
+	// Determine cookies file path
+	cookiesPath := "/tmp/yt-dlp/youtube_cookies.txt"
+
+	// Ensure directory exists
+	cookiesDir := filepath.Dir(cookiesPath)
+	if err := os.MkdirAll(cookiesDir, 0755); err != nil {
+		return fmt.Errorf("failed to create cookies directory: %w", err)
+	}
+
+	// Write cookies file
+	if err := os.WriteFile(cookiesPath, cookiesData, 0644); err != nil {
+		return fmt.Errorf("failed to write cookies file: %w", err)
+	}
+
+	app.logger.Info("YouTube cookies initialized successfully", zap.String("path", cookiesPath))
+	return nil
 }
 
 // validateSecrets проверяет наличие критических секретов.
@@ -218,14 +266,20 @@ func (app *App) initServices(cfg *config.Config) {
 	}
 	app.youtubeSvc = service.NewYouTubeService(ytSvc)
 
+	// Initialize SubtitleContentService first
+	app.contentSvc = service.NewSubtitleContentService(app.storageSvc, nil, app.logger)
+
+	// Initialize SubtitleService with contentSvc (circular dependency resolved via setter later)
 	app.subtitleSvc = service.NewSubtitleService(
 		app.subtitleRepo,
+		app.contentSvc,
 		app.youtubeSvc,
 		app.cfg,
 		app.db,
 		app.storageSvc,
 	)
 
+	// Set the subtitleSvc reference in contentSvc to complete the wiring
 	app.contentSvc = service.NewSubtitleContentService(app.storageSvc, app.subtitleSvc, app.logger)
 
 	// Initialize AI services
@@ -262,6 +316,9 @@ func (app *App) initServices(cfg *config.Config) {
 func (app *App) initWorkerPool() {
 	app.pool = worker.NewPool(app.logger, app.cfg.Worker.MaxWorkers)
 
+	// Initialize TaskService to encapsulate worker pool operations
+	app.taskSvc = task.NewTaskService(app.pool, app.logger)
+
 	// Initialize task handlers with all dependencies
 	taskHandlers := worker.NewTaskHandlers(
 		app.logger,
@@ -288,10 +345,9 @@ func (app *App) initHandlers(cfg *config.Config) {
 		app.subtitleRepo,
 		app.statusSvc,
 		app.subtitleSvc,
-		app.contentSvc,
+		app.taskSvc,
 		app.cfg,
 		app.logger,
-		app.pool,
 	)
 
 	app.listHandler = handler.NewListHandler(
@@ -316,7 +372,7 @@ func (app *App) initHandlers(cfg *config.Config) {
 		app.logger,
 		app.userSvc,
 	)
-	app.authHandler = handler.NewAuthHandler(app.authConfig, app.logger, app.userSettingsSvc, cfg.Auth.RefreshSecret)
+	app.authHandler = handler.NewAuthHandler(app.authConfig, app.logger, app.userSettingsSvc, app.subtitleRepo, cfg.Auth.RefreshSecret)
 }
 
 // initRouter инициализирует роутер и регистрирует маршруты.
@@ -337,6 +393,54 @@ func (app *App) initRouter() {
 
 	// Register routes
 	registerRoutes(app)
+}
+
+func (app *App) startGRPCServer() error {
+	port := 50051
+	if envPort := os.Getenv("DOWNSUB_GRPC_PORT"); envPort != "" {
+		if _, err := fmt.Sscanf(envPort, "%d", &port); err != nil {
+			return fmt.Errorf("invalid DOWNSUB_GRPC_PORT: %w", err)
+		}
+	}
+
+	addr := fmt.Sprintf("0.0.0.0:%d", port)
+	ln, err := net.Listen("tcp", addr)
+	if err != nil {
+		return fmt.Errorf("failed to listen for gRPC: %w", err)
+	}
+
+	app.grpcListener = ln
+	app.grpcServer = grpc.NewServer()
+	env := os.Getenv("APP_ENV")
+	if env == "" {
+		env = os.Getenv("ENV")
+	}
+	if env == "" {
+		env = "unknown"
+	}
+	downsubv1.RegisterDownsubServiceServer(app.grpcServer, grpcserver.NewServer(
+		app.summarySvc,
+		app.subtitleSvc,
+		app.contentSvc,
+		app.storageSvc,
+		app.logger,
+		port,
+		env,
+	))
+	reflection.Register(app.grpcServer)
+
+	app.logger.Info("Starting gRPC server",
+		zap.Int("port", port),
+		zap.String("version", version.Detail()),
+	)
+
+	go func() {
+		if err := app.grpcServer.Serve(ln); err != nil {
+			app.logger.Fatal("Failed to start gRPC server", zap.Error(err))
+		}
+	}()
+
+	return nil
 }
 
 // Run запускает HTTP сервер и обрабатывает graceful shutdown.
@@ -375,6 +479,11 @@ func (app *App) Run() error {
 		}
 	}()
 
+	if err := app.startGRPCServer(); err != nil {
+		_ = app.Shutdown()
+		return err
+	}
+
 	// Wait for interrupt signal
 	quit := make(chan os.Signal, 1)
 	signal.Notify(quit, syscall.SIGINT, syscall.SIGTERM)
@@ -395,6 +504,14 @@ func (app *App) Shutdown() error {
 	if err := app.server.Shutdown(ctx); err != nil {
 		app.logger.Error("Server forced to shutdown", zap.Error(err))
 		return err
+	}
+
+	// Shutdown gRPC server
+	if app.grpcServer != nil {
+		app.grpcServer.GracefulStop()
+	}
+	if app.grpcListener != nil {
+		_ = app.grpcListener.Close()
 	}
 
 	// Graceful stop worker pool
@@ -426,10 +543,26 @@ func (app *App) GetDB() *sqlx.DB {
 
 // convertConfig конвертирует конфиг из config в appconfig.
 func convertConfig(cfg *config.Config) *appconfig.Config {
+	aiConfig := cfg.AI
+	if aiConfig.OpenAI.APIKey == "" {
+		aiConfig.OpenAI.APIKey = cfg.OpenAI.APIKey
+	}
+	if aiConfig.DefaultProvider == "" {
+		switch {
+		case aiConfig.OpenRouter.APIKey != "":
+			aiConfig.DefaultProvider = "openrouter"
+		case aiConfig.OpenAI.APIKey != "":
+			aiConfig.DefaultProvider = "openai"
+		}
+	}
+	if aiConfig.Summarization.DefaultModel == "" {
+		aiConfig.Summarization.DefaultModel = "gpt-3.5-turbo"
+	}
+
 	return &appconfig.Config{
 		App: appconfig.AppConfig{
 			Name:    "downsub",
-			Version: "1.0.0",
+			Version: version.Get(),
 			Env:     string(config.GetEnvironment()),
 		},
 		Server: appconfig.ServerConfig{
@@ -467,6 +600,7 @@ func convertConfig(cfg *config.Config) *appconfig.Config {
 			Temperature: 0.7,
 			MaxTokens:   2000,
 		},
+		AI: aiConfig,
 		Worker: appconfig.WorkerConfig{
 			MaxWorkers: cfg.Worker.PoolSize,
 		},
@@ -484,12 +618,25 @@ func convertConfig(cfg *config.Config) *appconfig.Config {
 		CORS: struct {
 			AllowedOrigins []string `yaml:"allowed_origins"`
 		}{
-			AllowedOrigins: []string{"*"},
+			AllowedOrigins: []string{
+				"http://localhost:5173",
+				"http://localhost:8080",
+				"http://127.0.0.1:5173",
+				"http://127.0.0.1:8080",
+				"https://downsum-production.up.railway.app",
+			},
 		},
 		GoogleOAuth2: appconfig.GoogleOAuth2Config{
 			ClientID:     cfg.Google.ClientID,
 			ClientSecret: cfg.Google.ClientSecret,
 			RedirectURL:  cfg.Google.RedirectURL,
+		},
+		RateLimit: appconfig.RateLimitConfig{
+			BulkSubtitles: struct {
+				MaxPerHour int `yaml:"max_per_hour"`
+			}{
+				MaxPerHour: cfg.RateLimit.BulkSubtitles.MaxPerHour,
+			},
 		},
 	}
 }
