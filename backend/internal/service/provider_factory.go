@@ -44,7 +44,7 @@ func (f *ProviderFactory) GetProvider(providerName string) (AIProvider, error) {
 		}
 
 	case "openrouter":
-		provider, err = NewOpenRouterProvider(f.config.OpenRouter)
+		provider, err = NewOpenRouterProvider(f.config.OpenRouter, f.logger)
 		if err != nil {
 			return nil, fmt.Errorf("failed to create OpenRouter provider: %w", err)
 		}
