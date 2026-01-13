@@ -67,6 +67,7 @@ type SubtitleStatus struct {
 
 // SubtitleInfo represents metadata for a subtitle
 type SubtitleInfo struct {
+	ID        int64           `json:"id"`
 	VideoID   string          `json:"videoId"`
 	Title     string          `json:"title"`
 	Files     []string        `json:"files"`

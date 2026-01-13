@@ -21,22 +21,26 @@ type SubtitleRepository interface {
 	List(ctx context.Context) ([]*model.Subtitle, error)
 	SearchSubtitles(ctx context.Context, query string, offset, limit int) ([]*model.Subtitle, int, error)
 	ListSubtitlesPaginated(ctx context.Context, offset, limit int) ([]*model.Subtitle, int, error)
+	GetUserStats(ctx context.Context, userID int64) (*model.UserStats, error)
 }
 
 type SummaryRepository interface {
 	Create(ctx context.Context, summary *model.Summary) error
-	Get(ctx context.Context, id int64) (*model.Summary, error)
+	Get(ctx context.Context, id string) (*model.Summary, error)
 	GetBySubtitleAndTemplate(ctx context.Context, subtitleID int64, templateID int64) (*model.Summary, error)
+	GetLatestBySubtitleTemplateLanguage(ctx context.Context, subtitleID int64, templateID int64, language string) (*model.Summary, error)
 	ListBySubtitle(ctx context.Context, subtitleID int64) ([]*model.Summary, error)
 	Update(ctx context.Context, summary *model.Summary) error
-	Delete(ctx context.Context, id int64) error
+	Delete(ctx context.Context, id string) error
 	GetLatestRevision(ctx context.Context, subtitleID int64, templateID int64) (int32, error)
+	MarkStaleSummariesFailed(ctx context.Context, subtitleID int64, templateID int64, excludeID string, reason string) error
 }
 
 type PromptTemplateRepository interface {
 	Create(ctx context.Context, template *model.PromptTemplate) error
 	Get(ctx context.Context, id int64) (*model.PromptTemplate, error)
 	List(ctx context.Context) ([]*model.PromptTemplate, error)
+	ListForUser(ctx context.Context, userID int64) ([]*model.PromptTemplate, error)
 	Update(ctx context.Context, template *model.PromptTemplate) error
 	Delete(ctx context.Context, id int64) error
 }
