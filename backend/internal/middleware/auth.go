@@ -21,6 +21,13 @@ const (
 	UserContextKeyValue UserContextKey = "user"
 )
 
+// RBACChecker interface for checking permissions
+type RBACChecker interface {
+	HasPermission(ctx context.Context, userID int64, permission string) (bool, error)
+	HasAnyPermission(ctx context.Context, userID int64, permissions []string) (bool, error)
+	HasAllPermissions(ctx context.Context, userID int64, permissions []string) (bool, error)
+}
+
 // AuthConfig holds the configuration for authentication
 type AuthConfig struct {
 	GoogleClientID     string
@@ -28,6 +35,7 @@ type AuthConfig struct {
 	RedirectURL        string
 	Logger             *zap.Logger
 	UserService        model.UserService
+	RBACChecker        RBACChecker
 }
 
 // NewAuthConfig creates a new AuthConfig
@@ -39,6 +47,11 @@ func NewAuthConfig(clientID, clientSecret, redirectURL string, logger *zap.Logge
 		Logger:             logger,
 		UserService:        userService,
 	}
+}
+
+// SetRBACChecker sets the RBAC checker for permission-based middleware
+func (c *AuthConfig) SetRBACChecker(checker RBACChecker) {
+	c.RBACChecker = checker
 }
 
 // GoogleOAuthConfig returns the OAuth2 config for Google
@@ -161,6 +174,120 @@ func (c *AuthConfig) RequireAdmin() func(http.Handler) http.Handler {
 				http.Error(w, "Forbidden", http.StatusForbidden)
 				return
 			}
+			next.ServeHTTP(w, r)
+		})
+	}
+}
+
+// RequirePermission creates a middleware that requires a specific permission
+func (c *AuthConfig) RequirePermission(permission string) func(http.Handler) http.Handler {
+	return func(next http.Handler) http.Handler {
+		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			user := GetUserFromContext(r.Context())
+			if user == nil {
+				http.Error(w, "Unauthorized", http.StatusUnauthorized)
+				return
+			}
+
+			if c.RBACChecker == nil {
+				c.Logger.Error("RBACChecker not configured, falling back to admin check")
+				if user.Role != "admin" {
+					http.Error(w, "Forbidden", http.StatusForbidden)
+					return
+				}
+				next.ServeHTTP(w, r)
+				return
+			}
+
+			hasPermission, err := c.RBACChecker.HasPermission(r.Context(), user.ID, permission)
+			if err != nil {
+				c.Logger.Error("Failed to check permission", zap.Error(err), zap.String("permission", permission))
+				http.Error(w, "Internal server error", http.StatusInternalServerError)
+				return
+			}
+
+			if !hasPermission {
+				c.Logger.Debug("Permission denied", zap.Int64("userID", user.ID), zap.String("permission", permission))
+				http.Error(w, "Forbidden", http.StatusForbidden)
+				return
+			}
+
+			next.ServeHTTP(w, r)
+		})
+	}
+}
+
+// RequireAnyPermission creates a middleware that requires at least one of the specified permissions
+func (c *AuthConfig) RequireAnyPermission(permissions ...string) func(http.Handler) http.Handler {
+	return func(next http.Handler) http.Handler {
+		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			user := GetUserFromContext(r.Context())
+			if user == nil {
+				http.Error(w, "Unauthorized", http.StatusUnauthorized)
+				return
+			}
+
+			if c.RBACChecker == nil {
+				c.Logger.Error("RBACChecker not configured, falling back to admin check")
+				if user.Role != "admin" {
+					http.Error(w, "Forbidden", http.StatusForbidden)
+					return
+				}
+				next.ServeHTTP(w, r)
+				return
+			}
+
+			hasPermission, err := c.RBACChecker.HasAnyPermission(r.Context(), user.ID, permissions)
+			if err != nil {
+				c.Logger.Error("Failed to check permissions", zap.Error(err))
+				http.Error(w, "Internal server error", http.StatusInternalServerError)
+				return
+			}
+
+			if !hasPermission {
+				c.Logger.Debug("Permission denied", zap.Int64("userID", user.ID), zap.Strings("permissions", permissions))
+				http.Error(w, "Forbidden", http.StatusForbidden)
+				return
+			}
+
+			next.ServeHTTP(w, r)
+		})
+	}
+}
+
+// RequireAllPermissions creates a middleware that requires all of the specified permissions
+func (c *AuthConfig) RequireAllPermissions(permissions ...string) func(http.Handler) http.Handler {
+	return func(next http.Handler) http.Handler {
+		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			user := GetUserFromContext(r.Context())
+			if user == nil {
+				http.Error(w, "Unauthorized", http.StatusUnauthorized)
+				return
+			}
+
+			if c.RBACChecker == nil {
+				c.Logger.Error("RBACChecker not configured, falling back to admin check")
+				if user.Role != "admin" {
+					http.Error(w, "Forbidden", http.StatusForbidden)
+					return
+				}
+				next.ServeHTTP(w, r)
+				return
+			}
+
+			hasPermissions, err := c.RBACChecker.HasAllPermissions(r.Context(), user.ID, permissions)
+			if err != nil {
+				c.Logger.Error("Failed to check permissions", zap.Error(err))
+				http.Error(w, "Internal server error", http.StatusInternalServerError)
+				return
+			}
+
+			if !hasPermissions {
+				c.Logger.Debug("Permission denied", zap.Int64("userID", user.ID), zap.Strings("permissions", permissions))
+				http.Error(w, "Forbidden", http.StatusForbidden)
+				return
+			}
+
 			next.ServeHTTP(w, r)
 		})
 	}
