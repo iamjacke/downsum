@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"strconv"
 
+	"github.com/Jacke/downsum/internal/model"
 	"github.com/Jacke/downsum/internal/service"
 	"github.com/Jacke/downsum/internal/storage"
 	"github.com/Jacke/downsum/internal/worker"
@@ -33,13 +34,13 @@ func NewSummaryHandler(summarySvc *service.SummaryService, pool *worker.Pool, st
 // RegisterRoutes registers the summary routes
 func (h *SummaryHandler) RegisterRoutes(r chi.Router) {
 	r.Route("/summaries", func(r chi.Router) {
-		r.Post("/create", h.CreateSummary)              // NEW: Create and queue summary
-		r.Get("/{id}", h.Handle)                        // Get summary by ID
-		r.Get("/{id}/status", h.GetSummaryStatus)       // NEW: Get summary status
-		r.Get("/{id}/content", h.GetSummaryContent)     // NEW: Get summary content
+		r.Post("/create", h.CreateSummary)               // NEW: Create and queue summary
+		r.Get("/{id}", h.Handle)                         // Get summary by ID
+		r.Get("/{id}/status", h.GetSummaryStatus)        // NEW: Get summary status
+		r.Get("/{id}/content", h.GetSummaryContent)      // NEW: Get summary content
 		r.Get("/subtitle/{subtitleID}", h.ListSummaries) // List summaries for subtitle
-		r.Delete("/{id}", h.DeleteSummary)              // Delete summary
-		r.Post("/{id}/regenerate", h.RegenerateSummary) // Regenerate summary
+		r.Delete("/{id}", h.DeleteSummary)               // Delete summary
+		r.Post("/{id}/regenerate", h.RegenerateSummary)  // Regenerate summary
 	})
 }
 
@@ -55,17 +56,16 @@ func (h *SummaryHandler) RegisterRoutes(r chi.Router) {
 // @Failure 500 {object} model.ErrorResponse
 // @Router /summary/{id} [get]
 func (h *SummaryHandler) Handle(w http.ResponseWriter, r *http.Request) {
+	summaryID := chi.URLParam(r, "id")
+	if summaryID == "" {
+		http.Error(w, "Invalid summary ID", http.StatusBadRequest)
+		return
+	}
 
-	id := int64(0) // chi.URLParam(r, "videoID") //strconv.ParseInt(idStr, 10, 64)
-	// if err != nil {
-	// 	http.Error(w, "Invalid ID", http.StatusBadRequest)
-	// 	return
-	// }
-
-	summary, err := h.summarySvc.GetSummary(r.Context(), id)
+	summary, err := h.summarySvc.GetSummary(r.Context(), summaryID)
 	if err != nil {
 		h.logger.Error("failed to get summary",
-			zap.Int64("videoID", id),
+			zap.String("videoID", summaryID),
 			zap.Error(err),
 		)
 		http.Error(w, "Failed to get summary", http.StatusInternalServerError)
@@ -128,16 +128,15 @@ func (h *SummaryHandler) ListSummaries(w http.ResponseWriter, r *http.Request) {
 
 // DeleteSummary handles DELETE /api/summaries/{id}
 func (h *SummaryHandler) DeleteSummary(w http.ResponseWriter, r *http.Request) {
-	idStr := chi.URLParam(r, "id")
-	id, err := strconv.ParseInt(idStr, 10, 64)
-	if err != nil {
+	summaryID := chi.URLParam(r, "id")
+	if summaryID == "" {
 		http.Error(w, "Invalid summary ID", http.StatusBadRequest)
 		return
 	}
 
-	if err := h.summarySvc.DeleteSummary(r.Context(), id); err != nil {
+	if err := h.summarySvc.DeleteSummary(r.Context(), summaryID); err != nil {
 		h.logger.Error("failed to delete summary",
-			zap.Int64("id", id),
+			zap.String("id", summaryID),
 			zap.Error(err))
 		http.Error(w, "Failed to delete summary", http.StatusInternalServerError)
 		return
@@ -148,17 +147,16 @@ func (h *SummaryHandler) DeleteSummary(w http.ResponseWriter, r *http.Request) {
 
 // RegenerateSummary handles POST /api/summaries/{id}/regenerate
 func (h *SummaryHandler) RegenerateSummary(w http.ResponseWriter, r *http.Request) {
-	idStr := chi.URLParam(r, "id")
-	id, err := strconv.ParseInt(idStr, 10, 64)
-	if err != nil {
+	summaryID := chi.URLParam(r, "id")
+	if summaryID == "" {
 		http.Error(w, "Invalid summary ID", http.StatusBadRequest)
 		return
 	}
 
-	summary, err := h.summarySvc.RegenerateSummary(r.Context(), id)
+	summary, err := h.summarySvc.RegenerateSummary(r.Context(), summaryID)
 	if err != nil {
 		h.logger.Error("failed to regenerate summary",
-			zap.Int64("id", id),
+			zap.String("id", summaryID),
 			zap.Error(err))
 		http.Error(w, "Failed to regenerate summary: "+err.Error(), http.StatusInternalServerError)
 		return
@@ -179,7 +177,7 @@ type CreateSummaryRequest struct {
 
 // CreateSummaryResponse represents the response for creating a summary
 type CreateSummaryResponse struct {
-	SummaryID int64  `json:"summary_id"`
+	SummaryID string `json:"summary_id"`
 	Status    string `json:"status"`
 	Cached    bool   `json:"cached"`
 	Message   string `json:"message,omitempty"`
@@ -237,7 +235,7 @@ func (h *SummaryHandler) CreateSummary(w http.ResponseWriter, r *http.Request) {
 	// If cached and completed, return immediately
 	if cached {
 		h.logger.Info("returning cached summary",
-			zap.Int64("summary_id", summary.ID),
+			zap.String("summary_id", summary.ID),
 			zap.Int64("subtitle_id", req.SubtitleID),
 		)
 
@@ -275,7 +273,7 @@ func (h *SummaryHandler) CreateSummary(w http.ResponseWriter, r *http.Request) {
 	h.pool.SubmitTask(task)
 
 	h.logger.Info("summary task submitted",
-		zap.Int64("summary_id", summary.ID),
+		zap.String("summary_id", summary.ID),
 		zap.Int64("subtitle_id", req.SubtitleID),
 		zap.String("task_id", task.ID),
 	)
@@ -293,7 +291,7 @@ func (h *SummaryHandler) CreateSummary(w http.ResponseWriter, r *http.Request) {
 
 // SummaryStatusResponse represents the status of a summary
 type SummaryStatusResponse struct {
-	SummaryID      int64   `json:"summary_id"`
+	SummaryID      string  `json:"summary_id"`
 	Status         string  `json:"status"`
 	TokenCount     int32   `json:"token_count,omitempty"`
 	Cost           float64 `json:"cost,omitempty"`
@@ -315,17 +313,16 @@ type SummaryStatusResponse struct {
 // @Failure 404 {object} model.ErrorResponse "Summary not found"
 // @Router /summaries/{id}/status [get]
 func (h *SummaryHandler) GetSummaryStatus(w http.ResponseWriter, r *http.Request) {
-	idStr := chi.URLParam(r, "id")
-	id, err := strconv.ParseInt(idStr, 10, 64)
-	if err != nil {
+	summaryID := chi.URLParam(r, "id")
+	if summaryID == "" {
 		http.Error(w, "Invalid summary ID", http.StatusBadRequest)
 		return
 	}
 
-	summary, err := h.summarySvc.GetSummary(r.Context(), id)
+	summary, err := h.summarySvc.GetSummary(r.Context(), summaryID)
 	if err != nil {
 		h.logger.Error("failed to get summary",
-			zap.Int64("id", id),
+			zap.String("id", summaryID),
 			zap.Error(err))
 		http.Error(w, "Failed to get summary: "+err.Error(), http.StatusNotFound)
 		return
@@ -337,7 +334,7 @@ func (h *SummaryHandler) GetSummaryStatus(w http.ResponseWriter, r *http.Request
 		TokenCount:     summary.TokenCount,
 		Cost:           summary.Cost,
 		ProcessingTime: summary.ProcessingTime,
-		Error:          summary.Error,
+		Error:          model.SanitizeSummaryErrorMessage(summary.Error),
 		Provider:       summary.Provider,
 		Model:          summary.Model,
 	}
@@ -348,7 +345,7 @@ func (h *SummaryHandler) GetSummaryStatus(w http.ResponseWriter, r *http.Request
 
 // SummaryContentResponse represents the content of a summary
 type SummaryContentResponse struct {
-	SummaryID int64                  `json:"summary_id"`
+	SummaryID string                 `json:"summary_id"`
 	Content   string                 `json:"content"`
 	Metadata  map[string]interface{} `json:"metadata"`
 }
@@ -367,17 +364,16 @@ type SummaryContentResponse struct {
 // @Failure 500 {object} model.ErrorResponse "Failed to load content"
 // @Router /summaries/{id}/content [get]
 func (h *SummaryHandler) GetSummaryContent(w http.ResponseWriter, r *http.Request) {
-	idStr := chi.URLParam(r, "id")
-	id, err := strconv.ParseInt(idStr, 10, 64)
-	if err != nil {
+	summaryID := chi.URLParam(r, "id")
+	if summaryID == "" {
 		http.Error(w, "Invalid summary ID", http.StatusBadRequest)
 		return
 	}
 
-	summary, err := h.summarySvc.GetSummary(r.Context(), id)
+	summary, err := h.summarySvc.GetSummary(r.Context(), summaryID)
 	if err != nil {
 		h.logger.Error("failed to get summary",
-			zap.Int64("id", id),
+			zap.String("id", summaryID),
 			zap.Error(err))
 		http.Error(w, "Failed to get summary: "+err.Error(), http.StatusNotFound)
 		return
@@ -393,7 +389,7 @@ func (h *SummaryHandler) GetSummaryContent(w http.ResponseWriter, r *http.Reques
 	contentBytes, err := h.storageSvc.Get(r.Context(), summary.StoragePath)
 	if err != nil {
 		h.logger.Error("failed to load summary content",
-			zap.Int64("id", id),
+			zap.String("id", summaryID),
 			zap.String("storage_path", summary.StoragePath),
 			zap.Error(err))
 		http.Error(w, "Failed to load summary content: "+err.Error(), http.StatusInternalServerError)
@@ -404,14 +400,14 @@ func (h *SummaryHandler) GetSummaryContent(w http.ResponseWriter, r *http.Reques
 		SummaryID: summary.ID,
 		Content:   string(contentBytes),
 		Metadata: map[string]interface{}{
-			"language":         summary.Language,
-			"token_count":      summary.TokenCount,
-			"cost":             summary.Cost,
-			"processing_time":  summary.ProcessingTime,
-			"provider":         summary.Provider,
-			"model":            summary.Model,
-			"revision_number":  summary.RevisionNumber,
-			"template_id":      summary.PromptTemplateID,
+			"language":        summary.Language,
+			"token_count":     summary.TokenCount,
+			"cost":            summary.Cost,
+			"processing_time": summary.ProcessingTime,
+			"provider":        summary.Provider,
+			"model":           summary.Model,
+			"revision_number": summary.RevisionNumber,
+			"template_id":     summary.PromptTemplateID,
 		},
 	}
 
