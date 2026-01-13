@@ -131,3 +131,24 @@ func (r *UserRepository) GetRefreshToken(userID int64) (string, error) {
 	}
 	return token.String, nil
 }
+
+// ListAll returns all users with pagination
+func (r *UserRepository) ListAll(limit, offset int) ([]*model.User, error) {
+	var users []*model.User
+	query := "SELECT * FROM users ORDER BY id LIMIT ? OFFSET ?"
+	err := r.db.Select(&users, query, limit, offset)
+	if err != nil {
+		return nil, err
+	}
+	return users, nil
+}
+
+// Count returns the total number of users
+func (r *UserRepository) Count() (int, error) {
+	var count int
+	err := r.db.Get(&count, "SELECT COUNT(*) FROM users")
+	if err != nil {
+		return 0, err
+	}
+	return count, nil
+}

@@ -72,14 +72,27 @@ func CORSMiddleware(config *CORSMiddlewareConfig) func(http.Handler) http.Handle
 				return
 			}
 
-			// Skip CORS checks for localhost if configured
+			// For localhost origins, always allow with proper CORS headers
 			if config.SkipLocalhost && isLocalhost(origin) {
 				if config.EnableLogging && config.Logger != nil {
-					config.Logger.Debug("Skipping CORS for localhost",
+					config.Logger.Debug("Allowing CORS for localhost",
 						zap.String("origin", origin),
 						zap.String("method", r.Method),
 						zap.String("path", r.URL.Path),
 					)
+				}
+				// Set CORS headers for localhost
+				w.Header().Set("Access-Control-Allow-Origin", origin)
+				w.Header().Set("Access-Control-Allow-Methods", strings.Join(config.AllowedMethods, ", "))
+				w.Header().Set("Access-Control-Allow-Headers", strings.Join(config.AllowedHeaders, ", "))
+				w.Header().Set("Access-Control-Expose-Headers", strings.Join(config.ExposedHeaders, ", "))
+				if config.AllowCredentials {
+					w.Header().Set("Access-Control-Allow-Credentials", "true")
+				}
+				// Handle preflight
+				if r.Method == "OPTIONS" {
+					w.WriteHeader(http.StatusOK)
+					return
 				}
 				next.ServeHTTP(w, r)
 				return
