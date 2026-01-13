@@ -33,13 +33,13 @@ type SubtitleServiceInterface interface {
 // SummaryServiceInterface defines the interface for summary operations
 type SummaryServiceInterface interface {
 	GenerateSummary(ctx context.Context, subtitleID int64, language string, promptTemplateID int64, content string) (*model.Summary, error)
-	GetSummary(ctx context.Context, id int64) (*model.Summary, error)
+	GetSummary(ctx context.Context, id string) (*model.Summary, error)
 	GetSummaryBySubtitleAndTemplate(ctx context.Context, subtitleID int64, templateID int64) (*model.Summary, error)
 	ListSummariesBySubtitle(ctx context.Context, subtitleID int64) ([]*model.Summary, error)
 	CreateSummary(ctx context.Context, summary *model.Summary) error
 	UpdateSummary(ctx context.Context, summary *model.Summary) error
-	DeleteSummary(ctx context.Context, id int64) error
-	RegenerateSummary(ctx context.Context, summaryID int64) (*model.Summary, error)
+	DeleteSummary(ctx context.Context, id string) error
+	RegenerateSummary(ctx context.Context, summaryID string) (*model.Summary, error)
 }
 
 // UserServiceInterface defines the interface for user operations

@@ -8,11 +8,8 @@ import (
 	"github.com/jmoiron/sqlx"
 )
 
-// PyOutput describes the result from the downsub client (title and token for downloading subtitles)
-type PyOutput struct {
-	Title string `json:"title"`
-	Token string `json:"token"`
-}
+// PyOutput is an alias to model.PyOutput for backward compatibility
+type PyOutput = model.PyOutput
 
 // SubtitleServiceInterface defines the interface for subtitle operations
 type SubtitleServiceInterface interface {
@@ -51,11 +48,11 @@ type StateManagerInterface interface {
 
 // SummaryServiceInterface defines the interface for summary operations
 type SummaryServiceInterface interface {
-	GetSummary(ctx context.Context, id int64) (*model.Summary, error)
+	GetSummary(ctx context.Context, id string) (*model.Summary, error)
 	CreateSummary(ctx context.Context, summary *model.Summary) error
 	UpdateSummary(ctx context.Context, summary *model.Summary) error
-	DeleteSummary(ctx context.Context, id int64) error
-	RegenerateSummary(ctx context.Context, summaryID int64) (*model.Summary, error)
+	DeleteSummary(ctx context.Context, id string) error
+	RegenerateSummary(ctx context.Context, summaryID string) (*model.Summary, error)
 	GenerateSummaryByVideoID(ctx context.Context, videoID string) (*model.Summary, error)
 	ListSummariesBySubtitle(ctx context.Context, subtitleID int64) ([]*model.Summary, error)
 }
