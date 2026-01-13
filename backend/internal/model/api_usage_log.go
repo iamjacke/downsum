@@ -6,7 +6,7 @@ import "time"
 type APIUsageLog struct {
 	ID              int64     `json:"id"`
 	UserID          *int64    `json:"user_id,omitempty"`
-	SummaryID       *int64    `json:"summary_id,omitempty"`
+	SummaryID       *string   `json:"summary_id,omitempty"`
 	Provider        string    `json:"provider"`
 	Model           string    `json:"model"`
 	Operation       string    `json:"operation"`

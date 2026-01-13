@@ -49,7 +49,7 @@ RETURNING id, user_id, summary_id, provider, model, operation, input_tokens, out
 
 type CreateAPIUsageLogParams struct {
 	UserID          sql.NullInt64  `json:"user_id"`
-	SummaryID       sql.NullInt64  `json:"summary_id"`
+	SummaryID       sql.NullString `json:"summary_id"`
 	Provider        string         `json:"provider"`
 	Model           string         `json:"model"`
 	Operation       string         `json:"operation"`
@@ -337,7 +337,7 @@ WHERE summary_id = ?
 ORDER BY created_at ASC
 `
 
-func (q *Queries) GetAPIUsageLogsBySummary(ctx context.Context, summaryID sql.NullInt64) ([]ApiUsageLog, error) {
+func (q *Queries) GetAPIUsageLogsBySummary(ctx context.Context, summaryID sql.NullString) ([]ApiUsageLog, error) {
 	rows, err := q.query(ctx, q.getAPIUsageLogsBySummaryStmt, getAPIUsageLogsBySummary, summaryID)
 	if err != nil {
 		return nil, err
@@ -704,7 +704,7 @@ type GetSummaryTotalCostRow struct {
 	TotalOutputTokens interface{} `json:"total_output_tokens"`
 }
 
-func (q *Queries) GetSummaryTotalCost(ctx context.Context, summaryID sql.NullInt64) (GetSummaryTotalCostRow, error) {
+func (q *Queries) GetSummaryTotalCost(ctx context.Context, summaryID sql.NullString) (GetSummaryTotalCostRow, error) {
 	row := q.queryRow(ctx, q.getSummaryTotalCostStmt, getSummaryTotalCost, summaryID)
 	var i GetSummaryTotalCostRow
 	err := row.Scan(&i.TotalCost, &i.TotalInputTokens, &i.TotalOutputTokens)

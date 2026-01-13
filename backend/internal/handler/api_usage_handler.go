@@ -143,9 +143,8 @@ func (h *APIUsageHandler) GetUserUsage(w http.ResponseWriter, r *http.Request) {
 // @Failure 500 {object} model.ErrorResponse "Internal server error"
 // @Router /usage/summary/{summaryID} [get]
 func (h *APIUsageHandler) GetSummaryUsage(w http.ResponseWriter, r *http.Request) {
-	summaryIDStr := chi.URLParam(r, "summaryID")
-	summaryID, err := strconv.ParseInt(summaryIDStr, 10, 64)
-	if err != nil {
+	summaryID := chi.URLParam(r, "summaryID")
+	if summaryID == "" {
 		http.Error(w, "Invalid summary ID", http.StatusBadRequest)
 		return
 	}
@@ -153,7 +152,7 @@ func (h *APIUsageHandler) GetSummaryUsage(w http.ResponseWriter, r *http.Request
 	logs, err := h.usageLogger.GetUsageBySummary(r.Context(), summaryID)
 	if err != nil {
 		h.logger.Error("failed to get summary usage",
-			zap.Int64("summary_id", summaryID),
+			zap.String("summary_id", summaryID),
 			zap.Error(err))
 		http.Error(w, "Failed to get usage logs: "+err.Error(), http.StatusInternalServerError)
 		return
@@ -173,13 +172,13 @@ func (h *APIUsageHandler) GetSummaryUsage(w http.ResponseWriter, r *http.Request
 
 	w.Header().Set("Content-Type", "application/json")
 	json.NewEncoder(w).Encode(map[string]interface{}{
-		"summary_id":         summaryID,
-		"total_calls":        len(logs),
-		"total_input_tokens": totalInputTokens,
+		"summary_id":          summaryID,
+		"total_calls":         len(logs),
+		"total_input_tokens":  totalInputTokens,
 		"total_output_tokens": totalOutputTokens,
-		"total_cost":         totalCost,
-		"operations":         operationCounts,
-		"logs":               logs,
+		"total_cost":          totalCost,
+		"operations":          operationCounts,
+		"logs":                logs,
 	})
 }
 
