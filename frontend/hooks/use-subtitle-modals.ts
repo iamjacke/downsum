@@ -5,21 +5,38 @@ type UseSubtitleModalsArgs = {
   subtitles: SubtitleData[];
   subtitlesLoaded: boolean;
   fetchSubtitleContent: (videoId: string, format: ContentFormat) => Promise<string>;
-  fetchSummaryContent: (summaryId: number) => Promise<string>;
-  fetchLegacySummaryContent: (videoId: string) => Promise<string>;
 };
 
 export const useSubtitleModals = ({
   subtitles,
   subtitlesLoaded,
   fetchSubtitleContent,
-  fetchSummaryContent,
-  fetchLegacySummaryContent,
 }: UseSubtitleModalsArgs) => {
   const [modalSubContent, setModalSubContent] = useState<string | null>(null);
-  const [modalSumContent, setModalSumContent] = useState<string | null>(null);
   const [modalFormat, setModalFormat] = useState<ContentFormat | null>(null);
   const [currentVideo, setCurrentVideo] = useState<SubtitleData | null>(null);
+  const [isSummaryOpen, setIsSummaryOpen] = useState(false);
+
+  useEffect(() => {
+    if (!currentVideo) return;
+    const updated = subtitles.find((s) => s.videoId === currentVideo.videoId);
+    if (!updated) return;
+    const next = {
+      ...currentVideo,
+      subtitleId: updated.subtitleId ?? currentVideo.subtitleId,
+      summaryId: updated.summaryId ?? currentVideo.summaryId,
+      summaryStatus: updated.summaryStatus ?? currentVideo.summaryStatus,
+      status: updated.status ?? currentVideo.status,
+    };
+    const changed =
+      next.subtitleId !== currentVideo.subtitleId ||
+      next.summaryId !== currentVideo.summaryId ||
+      next.summaryStatus !== currentVideo.summaryStatus ||
+      next.status !== currentVideo.status;
+    if (changed) {
+      setCurrentVideo(next);
+    }
+  }, [currentVideo, subtitles]);
 
   const handleOpenLocation = useCallback(
     (type: "txt" | "srt" | "sum", videoId: string | undefined) => {
@@ -30,10 +47,10 @@ export const useSubtitleModals = ({
   );
 
   const closeModal = useCallback(() => {
-    setModalSumContent(null);
     setModalSubContent(null);
     setModalFormat(null);
     setCurrentVideo(null);
+    setIsSummaryOpen(false);
     // Always reset hash when closing modal
     window.location.hash = "";
   }, []);
@@ -43,7 +60,7 @@ export const useSubtitleModals = ({
       // Перед открытием нового окна всегда сначала сбрасываем hash, затем выставляем нужный
       window.location.hash = "";
       // If another modal is open, close it first, then open the new one after state reset
-      if (modalSumContent || modalSubContent) {
+      if (isSummaryOpen || modalSubContent) {
         closeModal();
         setTimeout(() => {
           window.location.hash = `#sub-${video.videoId}-${format}`;
@@ -52,6 +69,7 @@ export const useSubtitleModals = ({
             setModalSubContent(text);
             setModalFormat(format);
             setCurrentVideo(video);
+            setIsSummaryOpen(false);
             // handleOpenLocation(format, video.videoId); // hash уже установлен выше
           });
         }, 0);
@@ -62,6 +80,7 @@ export const useSubtitleModals = ({
           setModalSubContent(text);
           setModalFormat(format);
           setCurrentVideo(video);
+          setIsSummaryOpen(false);
           // handleOpenLocation(format, video.videoId); // hash уже установлен выше
         });
       }
@@ -70,7 +89,7 @@ export const useSubtitleModals = ({
       closeModal,
       fetchSubtitleContent,
       modalSubContent,
-      modalSumContent,
+      isSummaryOpen,
       subtitlesLoaded,
     ]
   );
@@ -79,41 +98,27 @@ export const useSubtitleModals = ({
     (video: SubtitleData) => {
       // Перед открытием нового окна всегда сначала сбрасываем hash, затем выставляем нужный
       window.location.hash = "";
-      const loadSummary = async () => {
-        if (video.summaryId) {
-          return fetchSummaryContent(video.summaryId);
-        }
-        return fetchLegacySummaryContent(video.videoId);
-      };
-      if (modalSumContent || modalSubContent) {
-        closeModal();
-        setTimeout(() => {
-          window.location.hash = `#sub-${video.videoId}-sum`;
-          if (!subtitlesLoaded) return;
-          loadSummary().then((text) => {
-            setModalSumContent(text);
-            setModalFormat("sum");
-            setCurrentVideo(video);
-            // handleOpenLocation("sum", video.videoId); // hash уже установлен выше
-          });
-        }, 0);
-      } else {
+      const openSummary = () => {
         window.location.hash = `#sub-${video.videoId}-sum`;
         if (!subtitlesLoaded) return;
-        loadSummary().then((text) => {
-          setModalSumContent(text);
-          setModalFormat("sum");
-          setCurrentVideo(video);
-          // handleOpenLocation("sum", video.videoId); // hash уже установлен выше
-        });
+        setModalSubContent(null);
+        setModalFormat("sum");
+        setCurrentVideo(video);
+        setIsSummaryOpen(true);
+      };
+      if (isSummaryOpen || modalSubContent) {
+        closeModal();
+        setTimeout(() => {
+          openSummary();
+        }, 0);
+      } else {
+        openSummary();
       }
     },
     [
       closeModal,
-      fetchLegacySummaryContent,
-      fetchSummaryContent,
       modalSubContent,
-      modalSumContent,
+      isSummaryOpen,
       subtitlesLoaded,
     ]
   );
@@ -132,7 +137,7 @@ export const useSubtitleModals = ({
       if (!video) return;
       if (type === "sum") {
         // Only open if not already open or for different video
-        if (!(modalSumContent && currentVideo?.videoId === videoId)) {
+        if (!(isSummaryOpen && currentVideo?.videoId === videoId)) {
           openSumModal(video);
         }
       } else if (type === "txt" || type === "srt") {
@@ -148,7 +153,7 @@ export const useSubtitleModals = ({
       }
     }
     // If hash doesn't match, close modal
-    else if ((modalSumContent || modalSubContent) && !hash) {
+    else if ((isSummaryOpen || modalSubContent) && !hash) {
       closeModal();
     }
     // eslint-disable-next-line
@@ -156,9 +161,9 @@ export const useSubtitleModals = ({
 
   return {
     modalSubContent,
-    modalSumContent,
     modalFormat,
     currentVideo,
+    isSummaryOpen,
     openSubModal,
     openSumModal,
     closeModal,
