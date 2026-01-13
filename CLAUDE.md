@@ -191,6 +191,20 @@ The project has **three frontend implementations**:
 
 **Base URL**: `http://localhost:8666/api/v1` (dev) or `http://localhost:8080/api/v1` (production)
 
+**Authentication**: All endpoints except OAuth login/callback require authentication via JWT cookie.
+
+**How to Authenticate**:
+
+1. Navigate to `http://localhost:8080/api/v1/auth/login` in browser
+2. Complete Google OAuth flow
+3. Get redirected with JWT tokens stored in HttpOnly cookies
+4. All subsequent API requests will include cookies automatically
+
+**Admin-Only Endpoints** (require admin role):
+
+- `/api/v1/admin/*` - Admin panel
+- `/api/v1/pool` - Worker pool status
+
 Key endpoints:
 - `GET /fetch/{url}` - Download subtitle from YouTube URL
 - `GET /list` - List all subtitles (with pagination: `/list?page=1&limit=10`)
@@ -285,8 +299,7 @@ Applied via backend/internal/middleware/ratelimit.go
 
 ## Environment Variables
 
-- `APP_ENV` - Set to `production` or `dev` (default: dev)
-- `ENV=DEV` - Enables dev mode (auto-admin, test user, etc)
+- `APP_ENV` - Set to `DEV` for development or `PROD` for production (default: PROD)
 - `OPENAI_API_KEY` - Required for AI summarization
 - `JWT_SECRET` - JWT signing secret (min 32 characters)
 - `REFRESH_TOKEN_SECRET` - Refresh token encryption secret

@@ -303,6 +303,22 @@ go build -o downsum
 ./downsum
 ```
 
+## Версионирование
+- Версия проекта живёт в `internal/version`. Значение `Version` по умолчанию — `0.1.0`, на стороне Swagger UI `/swagger/doc.json`/`/swagger/doc.yaml` используется та же строка благодаря `docs.SwaggerInfo.Version = version.Get()`.
+- Чтобы задать конкретную версию (например, во время релиза), задайте `PROJECT_VERSION` или билдируйте с `-ldflags`:
+
+  ```sh
+  go build -ldflags "-X github.com/Jacke/downsum/internal/version.Version=v0.2.0 -X github.com/Jacke/downsum/internal/version.GitCommit=$(git rev-parse --short HEAD)" ./cmd/server
+  ```
+
+  То же самое значение попадёт и в Swagger UI.
+- Для быстрых проверок можно экспортировать `PROJECT_VERSION`:
+
+  ```sh
+  PROJECT_VERSION=local go run ./cmd/server
+  ```
+
+
 Or, to run with hot reload (if you use [air](https://github.com/cosmtrek/air)):
 
 ```sh

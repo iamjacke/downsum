@@ -40,14 +40,16 @@ COPY --from=builder /app/db ./db
 COPY --from=builder /app/storage ./storage
 
 # Create directories for runtime data
-RUN mkdir -p data
+RUN mkdir -p data && \
+    mkdir -p /tmp/yt-dlp
 
 EXPOSE 8080
 
 # Run as non-root user for security
 RUN addgroup -g 1000 appuser && \
     adduser -D -u 1000 -G appuser appuser && \
-    chown -R appuser:appuser /app
+    chown -R appuser:appuser /app && \
+    chown -R appuser:appuser /tmp/yt-dlp
 
 USER appuser
 
