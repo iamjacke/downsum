@@ -12,7 +12,7 @@ import (
 type ApiUsageLog struct {
 	ID              int64          `json:"id"`
 	UserID          sql.NullInt64  `json:"user_id"`
-	SummaryID       sql.NullInt64  `json:"summary_id"`
+	SummaryID       sql.NullString `json:"summary_id"`
 	Provider        string         `json:"provider"`
 	Model           string         `json:"model"`
 	Operation       string         `json:"operation"`
@@ -69,21 +69,21 @@ type SubtitleProgress struct {
 }
 
 type Summary struct {
-	ID               int64           `json:"id"`
-	SubtitleID       int64           `json:"subtitle_id"`
-	Language         string          `json:"language"`
-	PromptTemplateID int64           `json:"prompt_template_id"`
-	RevisionNumber   int64           `json:"revision_number"`
-	StoragePath      string          `json:"storage_path"`
-	TokenCount       int64           `json:"token_count"`
-	ProcessingTime   int64           `json:"processing_time"`
-	Status           string          `json:"status"`
-	Error            sql.NullString  `json:"error"`
-	CreatedAt        sql.NullTime    `json:"created_at"`
-	UpdatedAt        sql.NullTime    `json:"updated_at"`
-	Cost             sql.NullFloat64 `json:"cost"`
-	Model            sql.NullString  `json:"model"`
-	Provider         sql.NullString  `json:"provider"`
+	ID               string         `json:"id"`
+	SubtitleID       int64          `json:"subtitle_id"`
+	Language         string         `json:"language"`
+	PromptTemplateID int64          `json:"prompt_template_id"`
+	RevisionNumber   int64          `json:"revision_number"`
+	StoragePath      string         `json:"storage_path"`
+	TokenCount       int64          `json:"token_count"`
+	ProcessingTime   int64          `json:"processing_time"`
+	Status           string         `json:"status"`
+	Error            sql.NullString `json:"error"`
+	Cost             float64        `json:"cost"`
+	Model            sql.NullString `json:"model"`
+	Provider         sql.NullString `json:"provider"`
+	CreatedAt        sql.NullTime   `json:"created_at"`
+	UpdatedAt        sql.NullTime   `json:"updated_at"`
 }
 
 type User struct {

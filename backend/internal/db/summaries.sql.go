@@ -12,6 +12,7 @@ import (
 
 const createSummary = `-- name: CreateSummary :exec
 INSERT INTO summaries (
+    id,
     subtitle_id,
     language,
     prompt_template_id,
@@ -20,13 +21,17 @@ INSERT INTO summaries (
     token_count,
     processing_time,
     status,
-    error
+    error,
+    cost,
+    model,
+    provider
 ) VALUES (
-    ?, ?, ?, ?, ?, ?, ?, ?, ?
+    ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
 )
 `
 
 type CreateSummaryParams struct {
+	ID               string         `json:"id"`
 	SubtitleID       int64          `json:"subtitle_id"`
 	Language         string         `json:"language"`
 	PromptTemplateID int64          `json:"prompt_template_id"`
@@ -36,10 +41,14 @@ type CreateSummaryParams struct {
 	ProcessingTime   int64          `json:"processing_time"`
 	Status           string         `json:"status"`
 	Error            sql.NullString `json:"error"`
+	Cost             float64        `json:"cost"`
+	Model            sql.NullString `json:"model"`
+	Provider         sql.NullString `json:"provider"`
 }
 
 func (q *Queries) CreateSummary(ctx context.Context, arg CreateSummaryParams) error {
 	_, err := q.exec(ctx, q.createSummaryStmt, createSummary,
+		arg.ID,
 		arg.SubtitleID,
 		arg.Language,
 		arg.PromptTemplateID,
@@ -49,6 +58,9 @@ func (q *Queries) CreateSummary(ctx context.Context, arg CreateSummaryParams) er
 		arg.ProcessingTime,
 		arg.Status,
 		arg.Error,
+		arg.Cost,
+		arg.Model,
+		arg.Provider,
 	)
 	return err
 }
@@ -57,7 +69,7 @@ const deleteSummary = `-- name: DeleteSummary :exec
 DELETE FROM summaries WHERE id = ?
 `
 
-func (q *Queries) DeleteSummary(ctx context.Context, id int64) error {
+func (q *Queries) DeleteSummary(ctx context.Context, id string) error {
 	_, err := q.exec(ctx, q.deleteSummaryStmt, deleteSummary, id)
 	return err
 }
@@ -82,10 +94,10 @@ func (q *Queries) GetLatestRevision(ctx context.Context, arg GetLatestRevisionPa
 }
 
 const getSummary = `-- name: GetSummary :one
-SELECT id, subtitle_id, language, prompt_template_id, revision_number, storage_path, token_count, processing_time, status, error, created_at, updated_at, cost, model, provider FROM summaries WHERE id = ?
+SELECT id, subtitle_id, language, prompt_template_id, revision_number, storage_path, token_count, processing_time, status, error, cost, model, provider, created_at, updated_at FROM summaries WHERE id = ?
 `
 
-func (q *Queries) GetSummary(ctx context.Context, id int64) (Summary, error) {
+func (q *Queries) GetSummary(ctx context.Context, id string) (Summary, error) {
 	row := q.queryRow(ctx, q.getSummaryStmt, getSummary, id)
 	var i Summary
 	err := row.Scan(
@@ -99,17 +111,17 @@ func (q *Queries) GetSummary(ctx context.Context, id int64) (Summary, error) {
 		&i.ProcessingTime,
 		&i.Status,
 		&i.Error,
-		&i.CreatedAt,
-		&i.UpdatedAt,
 		&i.Cost,
 		&i.Model,
 		&i.Provider,
+		&i.CreatedAt,
+		&i.UpdatedAt,
 	)
 	return i, err
 }
 
 const getSummaryBySubtitleAndTemplate = `-- name: GetSummaryBySubtitleAndTemplate :one
-SELECT id, subtitle_id, language, prompt_template_id, revision_number, storage_path, token_count, processing_time, status, error, created_at, updated_at, cost, model, provider FROM summaries 
+SELECT id, subtitle_id, language, prompt_template_id, revision_number, storage_path, token_count, processing_time, status, error, cost, model, provider, created_at, updated_at FROM summaries 
 WHERE subtitle_id = ? AND prompt_template_id = ?
 ORDER BY revision_number DESC
 LIMIT 1
@@ -134,17 +146,17 @@ func (q *Queries) GetSummaryBySubtitleAndTemplate(ctx context.Context, arg GetSu
 		&i.ProcessingTime,
 		&i.Status,
 		&i.Error,
-		&i.CreatedAt,
-		&i.UpdatedAt,
 		&i.Cost,
 		&i.Model,
 		&i.Provider,
+		&i.CreatedAt,
+		&i.UpdatedAt,
 	)
 	return i, err
 }
 
 const listSummariesBySubtitle = `-- name: ListSummariesBySubtitle :many
-SELECT id, subtitle_id, language, prompt_template_id, revision_number, storage_path, token_count, processing_time, status, error, created_at, updated_at, cost, model, provider FROM summaries 
+SELECT id, subtitle_id, language, prompt_template_id, revision_number, storage_path, token_count, processing_time, status, error, cost, model, provider, created_at, updated_at FROM summaries 
 WHERE subtitle_id = ?
 ORDER BY created_at DESC
 `
@@ -169,11 +181,11 @@ func (q *Queries) ListSummariesBySubtitle(ctx context.Context, subtitleID int64)
 			&i.ProcessingTime,
 			&i.Status,
 			&i.Error,
-			&i.CreatedAt,
-			&i.UpdatedAt,
 			&i.Cost,
 			&i.Model,
 			&i.Provider,
+			&i.CreatedAt,
+			&i.UpdatedAt,
 		); err != nil {
 			return nil, err
 		}
@@ -199,6 +211,9 @@ SET
     processing_time = ?,
     status = ?,
     error = ?,
+    cost = ?,
+    model = ?,
+    provider = ?,
     updated_at = CURRENT_TIMESTAMP
 WHERE id = ?
 `
@@ -212,7 +227,10 @@ type UpdateSummaryParams struct {
 	ProcessingTime   int64          `json:"processing_time"`
 	Status           string         `json:"status"`
 	Error            sql.NullString `json:"error"`
-	ID               int64          `json:"id"`
+	Cost             float64        `json:"cost"`
+	Model            sql.NullString `json:"model"`
+	Provider         sql.NullString `json:"provider"`
+	ID               string         `json:"id"`
 }
 
 func (q *Queries) UpdateSummary(ctx context.Context, arg UpdateSummaryParams) error {
@@ -225,6 +243,9 @@ func (q *Queries) UpdateSummary(ctx context.Context, arg UpdateSummaryParams) er
 		arg.ProcessingTime,
 		arg.Status,
 		arg.Error,
+		arg.Cost,
+		arg.Model,
+		arg.Provider,
 		arg.ID,
 	)
 	return err

@@ -1,5 +1,6 @@
 -- name: CreateSummary :exec
 INSERT INTO summaries (
+    id,
     subtitle_id,
     language,
     prompt_template_id,
@@ -8,9 +9,12 @@ INSERT INTO summaries (
     token_count,
     processing_time,
     status,
-    error
+    error,
+    cost,
+    model,
+    provider
 ) VALUES (
-    ?, ?, ?, ?, ?, ?, ?, ?, ?
+    ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
 );
 
 -- name: GetSummary :one
@@ -38,6 +42,9 @@ SET
     processing_time = ?,
     status = ?,
     error = ?,
+    cost = ?,
+    model = ?,
+    provider = ?,
     updated_at = CURRENT_TIMESTAMP
 WHERE id = ?;
 

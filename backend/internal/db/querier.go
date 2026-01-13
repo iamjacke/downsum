@@ -18,13 +18,13 @@ type Querier interface {
 	CreateUserSettings(ctx context.Context, arg CreateUserSettingsParams) error
 	DeleteOldAPIUsageLogs(ctx context.Context, createdAt sql.NullTime) error
 	DeletePromptTemplate(ctx context.Context, id int64) error
-	DeleteSummary(ctx context.Context, id int64) error
+	DeleteSummary(ctx context.Context, id string) error
 	DeleteUser(ctx context.Context, id int64) error
 	GetAPIUsageLog(ctx context.Context, id int64) (ApiUsageLog, error)
 	GetAPIUsageLogsByModel(ctx context.Context, arg GetAPIUsageLogsByModelParams) ([]ApiUsageLog, error)
 	GetAPIUsageLogsByProvider(ctx context.Context, arg GetAPIUsageLogsByProviderParams) ([]ApiUsageLog, error)
 	GetAPIUsageLogsByStatus(ctx context.Context, arg GetAPIUsageLogsByStatusParams) ([]ApiUsageLog, error)
-	GetAPIUsageLogsBySummary(ctx context.Context, summaryID sql.NullInt64) ([]ApiUsageLog, error)
+	GetAPIUsageLogsBySummary(ctx context.Context, summaryID sql.NullString) ([]ApiUsageLog, error)
 	GetAPIUsageLogsByUser(ctx context.Context, arg GetAPIUsageLogsByUserParams) ([]ApiUsageLog, error)
 	GetAggregatedStatsByModel(ctx context.Context, arg GetAggregatedStatsByModelParams) ([]GetAggregatedStatsByModelRow, error)
 	GetAggregatedStatsByOperation(ctx context.Context, arg GetAggregatedStatsByOperationParams) ([]GetAggregatedStatsByOperationRow, error)
@@ -33,9 +33,9 @@ type Querier interface {
 	GetLatestRevision(ctx context.Context, arg GetLatestRevisionParams) (int64, error)
 	GetPromptTemplate(ctx context.Context, id int64) (PromptTemplate, error)
 	GetSubtitle(ctx context.Context, videoID string) (GetSubtitleRow, error)
-	GetSummary(ctx context.Context, id int64) (Summary, error)
+	GetSummary(ctx context.Context, id string) (Summary, error)
 	GetSummaryBySubtitleAndTemplate(ctx context.Context, arg GetSummaryBySubtitleAndTemplateParams) (Summary, error)
-	GetSummaryTotalCost(ctx context.Context, summaryID sql.NullInt64) (GetSummaryTotalCostRow, error)
+	GetSummaryTotalCost(ctx context.Context, summaryID sql.NullString) (GetSummaryTotalCostRow, error)
 	GetUserByEmail(ctx context.Context, email string) (User, error)
 	GetUserByGoogleID(ctx context.Context, googleID string) (User, error)
 	GetUserByID(ctx context.Context, id int64) (User, error)
