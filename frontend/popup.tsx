@@ -7,6 +7,7 @@ import {
   Loader2,
   Text,
   X,
+  User,
 } from "lucide-react";
 import { ExternalLink } from "lucide-react";
 import { useEffect, useRef, useState, useCallback, useMemo, CSSProperties } from "react";
@@ -47,8 +48,19 @@ import {
   AlertTitle,
 } from "@/components/ui/alert";
 import { LoadingPanel } from "@/components/ui/loading-panel";
+import { UserProfile } from "./components/UserProfile";
+import { LoginBanner } from "./components/LoginBanner";
+import { useAuth } from "@/contexts/AuthContext";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 
 export const Popup = () => {
+  const { authState } = useAuth();
+  const [profileOpen, setProfileOpen] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   useEffect(() => {
     if (errorMessage) {
@@ -56,6 +68,10 @@ export const Popup = () => {
       return () => clearTimeout(timer);
     }
   }, [errorMessage]);
+
+  // Auth-aware flags
+  const isAuthenticated = authState === "authenticated";
+  const canSubmit = isAuthenticated;
 
   const [search, setSearch] = useState("");
   const [isActionLoading, setIsActionLoading] = useState(false);
@@ -137,7 +153,6 @@ export const Popup = () => {
     isSearching,
     startSearching,
   } = useSubtitlesList({
-    apiHost,
     page,
     searchQuery: isBulkMode ? "" : debouncedSearch,
   });
@@ -170,20 +185,16 @@ export const Popup = () => {
   }, [subtitles]);
   const {
     fetchSubtitle,
-    fetchSubtitleRecord,
     deleteSubtitle,
     fetchSubtitleContent,
-    fetchLegacySummaryContent,
-    createSummary,
     fetchSummaryStatus,
-    fetchSummaryContent,
     bulkFetchSubtitles,
-  } = useSubtitleActions(apiHost);
+  } = useSubtitleActions();
   const {
     modalSubContent,
-    modalSumContent,
     modalFormat,
     currentVideo,
+    isSummaryOpen,
     openSubModal,
     openSumModal,
     closeModal,
@@ -192,8 +203,6 @@ export const Popup = () => {
     subtitles,
     subtitlesLoaded,
     fetchSubtitleContent,
-    fetchSummaryContent,
-    fetchLegacySummaryContent,
   });
   const isInputStale = search.trim() !== debouncedSearch.trim();
   const isSearchMode = !isBulkMode && debouncedSearch.trim().length > 0;
@@ -273,7 +282,6 @@ export const Popup = () => {
   );
 
   useSubtitleStatusPoller({
-    apiHost,
     subtitles,
     onStatusUpdate: handleStatusUpdate,
   });
@@ -450,72 +458,6 @@ export const Popup = () => {
     setSubtitles,
   ]);
 
-  const handleSummaryCreate = useCallback(
-    async (video: SubtitleData) => {
-      const existingStatus = video.summaryStatus?.status;
-      if (existingStatus === "pending" || existingStatus === "processing") return;
-
-      setErrorMessage("");
-      setSubtitles((prev) =>
-        prev.map((s) =>
-          s.videoId === video.videoId
-            ? { ...s, summaryStatus: { status: "pending" } }
-            : s
-        )
-      );
-      try {
-        console.debug("[popup] create summary", { videoId: video.videoId });
-        const subtitleId = video.subtitleId ?? (await fetchSubtitleRecord(video.videoId));
-        if (!subtitleId) {
-          throw new Error("Subtitle ID not available");
-        }
-        const result = await createSummary({ subtitleId });
-        const summaryStatus: SummaryStatus = {
-          status: result.status,
-          error: result.message,
-        };
-        setSubtitles((prev) =>
-          prev.map((s) =>
-            s.videoId === video.videoId
-              ? {
-                  ...s,
-                  subtitleId,
-                  summaryId: result.summary_id,
-                  summaryStatus,
-                }
-              : s
-          )
-        );
-        console.debug("[popup] summary queued", {
-          videoId: video.videoId,
-          summaryId: result.summary_id,
-          status: result.status,
-        });
-      } catch (error) {
-        console.error("[popup] summary create failed", {
-          videoId: video.videoId,
-          error,
-        });
-        const message =
-          error instanceof Error && error.message.includes("Subtitle ID")
-            ? "Не удалось получить ID субтитров"
-            : "Ошибка при создании summary";
-        setErrorMessage(message);
-        setSubtitles((prev) =>
-          prev.map((s) =>
-            s.videoId === video.videoId
-              ? {
-                  ...s,
-                  summaryStatus: { status: "failed", error: message },
-                }
-              : s
-          )
-        );
-      }
-    },
-    [createSummary, fetchSubtitleRecord, setSubtitles]
-  );
-
   const effectiveSearch = isBulkMode ? "" : search;
   const filtered = subtitles.filter((s) => {
     const videoIdMatch = s.videoId?.includes(effectiveSearch);
@@ -589,20 +531,34 @@ export const Popup = () => {
           <div className={clsx(popupUi.header)}>
             <div className={clsx(popupUi.headerTitleRow)}>
               <h1 className="text-lg font-medium">YouTube Summarizer</h1>
-              {isChromeExtension() && (
-                <a
-                  href={
-                    apiHost === LOCAL_URL
-                      ? "http://localhost:5173/"
-                      : "https://downsum-production.up.railway.app/"
-                  }
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center text-sm text-blue-500 hover:underline"
-                >
-                  <ExternalLink className="w-4 h-4" />
-                </a>
-              )}
+              <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                {isChromeExtension() && (
+                  <a
+                    href={
+                      apiHost === LOCAL_URL
+                        ? "http://localhost:5173/"
+                        : "https://downsum-production.up.railway.app/"
+                    }
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center text-sm text-blue-500 hover:underline"
+                  >
+                    <ExternalLink className="w-4 h-4" />
+                  </a>
+                )}
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => setProfileOpen(true)}
+                    >
+                      <User className="w-4 h-4" />
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent>Profile</TooltipContent>
+                </Tooltip>
+              </div>
             </div>
             <button
               className={popupUi.apiButton}
@@ -611,6 +567,12 @@ export const Popup = () => {
               API: {apiHost === LOCAL_URL ? "Local" : "Production"}
             </button>
           </div>
+
+          {authState === "unauthenticated" && (
+            <div className="px-4 pb-2">
+              <LoginBanner compact />
+            </div>
+          )}
 
           <>
             <div className={clsx(popupUi.stickySearch)}>
@@ -682,24 +644,23 @@ export const Popup = () => {
                       currentSearchVideoId &&
                       !alreadyDownloaded &&
                       !subtitles.some((s) => s.videoId === currentSearchVideoId) && (
-                        <Button
-                          onClick={handleSubmit}
-                          disabled={isLoading}
-                          className={popupUi.downloadButton}
-                        >
-                          {isLoading ? (
-                            <Loader2 className={popupUi.loaderIcon} />
-                          ) : (
-                            "Download"
-                          )}
-                        </Button>
-                      )}
-                    {isValidYoutubeURL(search) &&
-                      currentSearchVideoId &&
-                      alreadyDownloaded && (
-                        <span style={{ color: "#2563eb", fontWeight: 500 }}>
-                          Already downloaded
-                        </span>
+                        canSubmit ? (
+                          <Button
+                            onClick={handleSubmit}
+                            disabled={isLoading || shouldShowGlobalLoader}
+                            className={popupUi.downloadButton}
+                          >
+                            {isLoading || shouldShowGlobalLoader ? (
+                              <Loader2 className={popupUi.loaderIcon} />
+                            ) : (
+                              "Download"
+                            )}
+                          </Button>
+                        ) : (
+                          <span className="text-xs text-muted-foreground">
+                            Sign in to download
+                          </span>
+                        )
                       )}
                   </div>
                 )}
@@ -713,17 +674,23 @@ export const Popup = () => {
                       <span>Bulk mode</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Button
-                        className="h-8 w-full px-3 text-xs text-center"
-                        onClick={handleBulkSubmit}
-                        disabled={bulkLoading || bulkNewUrls.length === 0}
-                      >
-                        {bulkLoading ? (
-                          <Loader2 className={popupUi.loaderIcon} />
-                        ) : (
-                          "Add"
-                        )}
-                      </Button>
+                      {canSubmit ? (
+                        <Button
+                          className="h-8 w-full px-3 text-xs text-center"
+                          onClick={handleBulkSubmit}
+                          disabled={bulkLoading || bulkNewUrls.length === 0}
+                        >
+                          {bulkLoading ? (
+                            <Loader2 className={popupUi.loaderIcon} />
+                          ) : (
+                            "Add"
+                          )}
+                        </Button>
+                      ) : (
+                        <span className="text-xs text-muted-foreground w-full text-center py-2">
+                          Sign in to add subtitles
+                        </span>
+                      )}
                     </div>
                     {bulkStatus && (
                       <div
@@ -864,9 +831,8 @@ export const Popup = () => {
                       key={video.videoId}
                       video={video}
                       onSumOpen={openSumModal}
-                      onSummaryCreate={handleSummaryCreate}
                       onSubOpen={openSubModal}
-                      onDelete={handleDelete}
+                      onDelete={isAuthenticated ? handleDelete : undefined}
                     />
                   ))}
                 {/* Пагинация только если нет поиска и есть что пагинировать */}
@@ -887,9 +853,9 @@ export const Popup = () => {
               video={currentVideo}
             />
             <SubtitleModal
-              open={!!modalSumContent}
+              open={isSummaryOpen}
               onClose={closeModal}
-              content={modalSumContent || ""}
+              content=""
               format={"sum"}
               video={currentVideo}
             />
@@ -899,14 +865,24 @@ export const Popup = () => {
       {/* Sidebar справа для web */}
       {!isChromeExtension() && (
         <SubtitleWindow
-          open={!!modalSubContent || !!modalSumContent}
+          open={!!modalSubContent || isSummaryOpen}
           onClose={closeModal}
-          content={modalSumContent ? modalSumContent : (modalSubContent || "")}
-          format={modalSumContent ? "sum" : modalFormat}
+          content={modalSubContent || ""}
+          format={isSummaryOpen ? "sum" : modalFormat}
           video={currentVideo}
           onOpenLocation={handleOpenLocation}
         />
       )}
+
+      {/* User Profile Dialog */}
+      <Dialog open={profileOpen} onOpenChange={setProfileOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>User Profile</DialogTitle>
+          </DialogHeader>
+          <UserProfile />
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };
