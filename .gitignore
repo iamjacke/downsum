@@ -69,7 +69,11 @@ backend/server
 backend/cookies.txt
 backend/internal/worker/data/
 storage/
+storage/*
 supabase/.temp/
+
+# ---- Frontend node_modules ----
+frontend/node_modules/
 
 # ---- Misc ----
 *.sqlite
