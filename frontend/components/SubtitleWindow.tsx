@@ -5,9 +5,9 @@ import { X, ClipboardCheck } from "lucide-react";
 import { Button } from "./ui/button";
 import { SubtitleData, ContentFormat } from "@/types";
 import { isExtensionPopup, cn } from "@/lib/utils";
-import ReactMarkdown from "react-markdown";
 import React, { useEffect, useRef, useCallback, useState } from "react";
 import { subtitleWindowUi } from "../styles/uiClasses";
+import { SummaryPanel } from "./SummaryPanel";
 
 export interface SubtitleWindowProps {
   open: boolean;
@@ -254,16 +254,18 @@ export const SubtitleWindow = (props: SubtitleWindowProps) => {
                   </span>
                 )}
               </span>
-              <Button
-                onClick={handleCopy}
-                className={subtitleWindowUi.copyButton}
-                variant="ghost"
-                size="icon"
-                title={copied ? "Copied" : "Copy"}
-                aria-label="Copy"
-              >
-                <ClipboardCheck className="w-4 h-4" />
-              </Button>
+              {format !== "sum" && (
+                <Button
+                  onClick={handleCopy}
+                  className={subtitleWindowUi.copyButton}
+                  variant="ghost"
+                  size="icon"
+                  title={copied ? "Copied" : "Copy"}
+                  aria-label="Copy"
+                >
+                  <ClipboardCheck className="w-4 h-4" />
+                </Button>
+              )}
             </div>
             <button
               className={subtitleWindowUi.closeButton}
@@ -281,9 +283,7 @@ export const SubtitleWindow = (props: SubtitleWindowProps) => {
           )}
         </div>
         {format === "sum" ? (
-          <div className={subtitleWindowUi.sumContent}>
-            <ReactMarkdown>{content}</ReactMarkdown>
-          </div>
+          <SummaryPanel video={video} />
         ) : format === "srt" ? (
           renderSRT(srtEntries, srtEntryRefs, activeHash, handleSrtTimeClick)
         ) : format === "txt" ? (
