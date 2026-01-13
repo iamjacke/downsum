@@ -4,8 +4,8 @@ import { useState, useRef, useEffect } from "react";
 import { Button } from "./ui/button";
 import { SubtitleData, ContentFormat } from "@/types";
 import { isExtensionPopup, cn } from "@/lib/utils";
-import ReactMarkdown from "react-markdown";
 import { subtitleModalUi } from "../styles/uiClasses";
+import { SummaryPanel } from "./SummaryPanel";
 
 function isMobile() {
   if (typeof window === "undefined") return false;
@@ -126,10 +126,7 @@ export const SubtitleModal = ({
           </div>
 
           {format === "sum" ? (
-            // markdown container
-            <div className={subtitleModalUi.markdown}>
-              <ReactMarkdown>{content}</ReactMarkdown>
-            </div>
+            <SummaryPanel video={video} />
           ) : format === "txt" ? (
             renderTxt(content)
           ) : (
@@ -162,17 +159,19 @@ export const SubtitleModal = ({
           )}
 
           {/* copy button */}
-          <Button onClick={handleCopy} className={subtitleModalUi.copyButton} variant="secondary">
-            {copied ? (
-              <>
-                <ClipboardCheck className="w-4 h-4 mr-2" /> Copied!
-              </>
-            ) : (
-              <>
-                <ClipboardCheck className="w-4 h-4 mr-2" /> Copy and Close
-              </>
-            )}
-          </Button>
+          {format !== "sum" && (
+            <Button onClick={handleCopy} className={subtitleModalUi.copyButton} variant="secondary">
+              {copied ? (
+                <>
+                  <ClipboardCheck className="w-4 h-4 mr-2" /> Copied!
+                </>
+              ) : (
+                <>
+                  <ClipboardCheck className="w-4 h-4 mr-2" /> Copy and Close
+                </>
+              )}
+            </Button>
+          )}
           {/* Тост только для мобильных */}
           {toast && isMobile() && (
             <div className={subtitleModalUi.mobileToast}>
