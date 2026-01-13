@@ -136,7 +136,7 @@ func SummarizeSubtitlesFromStorage(
 		// Log success
 		logger.Info("successfully generated summary",
 			zap.String("file", file),
-			zap.Int64("summary_id", summaryRecord.ID),
+			zap.String("summary_id", summaryRecord.ID),
 			zap.String("storage_path", summaryRecord.StoragePath))
 
 		maxSummaries--

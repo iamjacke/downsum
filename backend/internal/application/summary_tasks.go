@@ -11,10 +11,19 @@ import (
 
 // SummaryTaskPort defines summary operations used by task processing.
 type SummaryTaskPort interface {
-	GetSummary(ctx context.Context, summaryID int64) (*model.Summary, error)
+	GetSummary(ctx context.Context, summaryID string) (*model.Summary, error)
 	UpdateSummary(ctx context.Context, summary *model.Summary) error
 	GenerateSummaryWithTemplate(
 		ctx context.Context,
+		subtitleID int64,
+		templateID int64,
+		language string,
+		providerName string,
+		modelName string,
+	) (*model.Summary, error)
+	GenerateSummaryWithTemplateForSummaryID(
+		ctx context.Context,
+		summaryID string,
 		subtitleID int64,
 		templateID int64,
 		language string,
@@ -39,7 +48,7 @@ func NewSummaryTaskService(logger *zap.Logger, summarySvc SummaryTaskPort) *Summ
 
 // ProcessSummaryTask executes a summary task using provider abstraction.
 func (s *SummaryTaskService) ProcessSummaryTask(ctx context.Context, request SummaryTaskRequest) error {
-	if request.SummaryID <= 0 || request.SubtitleID <= 0 || request.TemplateID <= 0 {
+	if request.SummaryID == "" || request.SubtitleID <= 0 || request.TemplateID <= 0 {
 		return fmt.Errorf("invalid summary task payload")
 	}
 
@@ -57,12 +66,13 @@ func (s *SummaryTaskService) ProcessSummaryTask(ctx context.Context, request Sum
 	summary.UpdatedAt = time.Now()
 	if err := s.summarySvc.UpdateSummary(ctx, summary); err != nil {
 		s.logger.Error("failed to update summary status to processing",
-			zap.Int64("summary_id", request.SummaryID),
+			zap.String("summary_id", request.SummaryID),
 			zap.Error(err))
 	}
 
-	result, err := s.summarySvc.GenerateSummaryWithTemplate(
+	result, err := s.summarySvc.GenerateSummaryWithTemplateForSummaryID(
 		ctx,
+		request.SummaryID,
 		request.SubtitleID,
 		request.TemplateID,
 		language,
@@ -71,18 +81,18 @@ func (s *SummaryTaskService) ProcessSummaryTask(ctx context.Context, request Sum
 	)
 	if err != nil {
 		summary.Status = "failed"
-		summary.Error = err.Error()
+		summary.Error = model.SanitizeSummaryError(err)
 		summary.UpdatedAt = time.Now()
 		_ = s.summarySvc.UpdateSummary(ctx, summary)
 
 		s.logger.Error("summary generation failed",
-			zap.Int64("summary_id", request.SummaryID),
+			zap.String("summary_id", request.SummaryID),
 			zap.Error(err))
 		return err
 	}
 
 	s.logger.Info("summary generation completed successfully",
-		zap.Int64("summary_id", result.ID),
+		zap.String("summary_id", result.ID),
 		zap.Int32("token_count", result.TokenCount),
 		zap.Float64("cost", result.Cost),
 		zap.Int32("processing_time_ms", result.ProcessingTime),
