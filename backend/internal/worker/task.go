@@ -28,7 +28,7 @@ type FetchTaskPayload struct {
 
 // SummaryTaskPayload carries summary generation parameters.
 type SummaryTaskPayload struct {
-	SummaryID  int64
+	SummaryID  string
 	SubtitleID int64
 	TemplateID int64
 	Language   string
@@ -96,9 +96,9 @@ func NewFetchTaskWithOptions(videoID string, templateID *int64, language *string
 //   - subtitleID: The ID of the subtitle to summarize
 //   - templateID: The ID of the prompt template to use
 //   - language: The language for the summary
-func NewSummaryTask(summaryID, subtitleID, templateID int64, language string) *Task {
+func NewSummaryTask(summaryID string, subtitleID, templateID int64, language string) *Task {
 	return &Task{
-		ID:   fmt.Sprintf("summary_%d_%d", subtitleID, summaryID),
+		ID:   fmt.Sprintf("summary_%s_%d", summaryID, subtitleID),
 		Type: string(TaskTypeSummary),
 		Data: SummaryTaskPayload{
 			SummaryID:  summaryID,
@@ -112,7 +112,7 @@ func NewSummaryTask(summaryID, subtitleID, templateID int64, language string) *T
 }
 
 // NewSummaryTaskWithProvider creates a summary task with specific provider and model.
-func NewSummaryTaskWithProvider(summaryID, subtitleID, templateID int64, language, provider, model string) *Task {
+func NewSummaryTaskWithProvider(summaryID string, subtitleID, templateID int64, language, provider, model string) *Task {
 	task := NewSummaryTask(summaryID, subtitleID, templateID, language)
 	if payload, ok := task.Data.(SummaryTaskPayload); ok {
 		payload.Provider = provider

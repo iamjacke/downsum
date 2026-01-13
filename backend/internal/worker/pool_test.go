@@ -274,31 +274,23 @@ func TestPool_RetryLogic(t *testing.T) {
 			failUntil:     0,
 			expectedCalls: 1,
 			expectedErr:   false,
-			waitTime:      500 * time.Millisecond,
+			waitTime:      200 * time.Millisecond,
 		},
 		{
-			name:          "task_succeeds_on_second_attempt",
+			name:          "task_does_not_retry_on_failure",
 			maxRetries:    3,
 			failUntil:     1,
-			expectedCalls: 2,
-			expectedErr:   false,
-			waitTime:      3 * time.Second, // First attempt + 2s backoff + second attempt
+			expectedCalls: 1,
+			expectedErr:   true,
+			waitTime:      200 * time.Millisecond,
 		},
 		{
-			name:          "task_succeeds_on_third_attempt",
+			name:          "task_stops_after_first_failure",
 			maxRetries:    3,
 			failUntil:     2,
-			expectedCalls: 3,
-			expectedErr:   false,
-			waitTime:      7 * time.Second, // First + 2s + second + 4s + third
-		},
-		{
-			name:          "task_fails_after_max_retries",
-			maxRetries:    3,
-			failUntil:     10, // Always fail
-			expectedCalls: 3,
+			expectedCalls: 1,
 			expectedErr:   true,
-			waitTime:      8 * time.Second, // All retries with backoff
+			waitTime:      200 * time.Millisecond,
 		},
 	}
 
@@ -334,7 +326,7 @@ func TestPool_RetryLogic(t *testing.T) {
 			err := pool.SubmitTask(task)
 			require.NoError(t, err)
 
-			// Wait for task processing with retries (with extra time for backoff)
+			// Wait for task processing
 			time.Sleep(tt.waitTime)
 
 			assert.Equal(t, tt.expectedCalls, int(callCount.Load()))
@@ -342,7 +334,7 @@ func TestPool_RetryLogic(t *testing.T) {
 	}
 }
 
-func TestPool_ExponentialBackoff(t *testing.T) {
+func TestPool_NoRetryBackoff(t *testing.T) {
 	logger, _ := zap.NewDevelopment()
 	pool := NewPool(logger, 1)
 	pool.Start()
@@ -372,26 +364,13 @@ func TestPool_ExponentialBackoff(t *testing.T) {
 	err := pool.SubmitTask(task)
 	require.NoError(t, err)
 
-	// Wait for all retries to complete
-	time.Sleep(10 * time.Second)
+	// Wait for task processing
+	time.Sleep(200 * time.Millisecond)
 
-	// Verify we had the expected number of attempts
+	// Verify we had a single attempt
 	mu.Lock()
 	defer mu.Unlock()
-	assert.Equal(t, 3, len(attemptTimes))
-
-	// Verify exponential backoff (approximate)
-	if len(attemptTimes) >= 3 {
-		// First retry should be ~2s after first attempt (2^1 * 1s)
-		delay1 := attemptTimes[1].Sub(attemptTimes[0])
-		assert.GreaterOrEqual(t, delay1, 2*time.Second)
-		assert.Less(t, delay1, 3*time.Second)
-
-		// Second retry should be ~4s after second attempt (2^2 * 1s)
-		delay2 := attemptTimes[2].Sub(attemptTimes[1])
-		assert.GreaterOrEqual(t, delay2, 4*time.Second)
-		assert.Less(t, delay2, 5*time.Second)
-	}
+	assert.Equal(t, 1, len(attemptTimes))
 }
 
 func TestPool_NonRetryableSkipsRetries(t *testing.T) {
@@ -456,7 +435,7 @@ func TestPool_SelfHealResubmits(t *testing.T) {
 
 	time.Sleep(200 * time.Millisecond)
 
-	assert.Equal(t, int32(2), callCount.Load())
+	assert.Equal(t, int32(1), callCount.Load())
 }
 
 func TestPool_NoHandlerRegistered(t *testing.T) {

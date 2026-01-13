@@ -10,10 +10,10 @@ const (
 	DefaultTaskTimeout = 5 * time.Minute
 
 	// DefaultMaxRetries is the default number of retry attempts
-	DefaultMaxRetries = 3
+	DefaultMaxRetries = 1
 
 	// DefaultMaxHealAttempts is the default number of self-heal attempts
-	DefaultMaxHealAttempts = 1
+	DefaultMaxHealAttempts = 0
 
 	// DefaultHealBackoff is the default delay before a self-heal attempt
 	DefaultHealBackoff = 5 * time.Minute
