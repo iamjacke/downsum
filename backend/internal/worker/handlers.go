@@ -264,7 +264,7 @@ func fetchPayloadFromTask(task *Task) (FetchTaskPayload, error) {
 
 func summaryPayloadFromTask(task *Task) (SummaryTaskPayload, error) {
 	if payload, ok := PayloadAs[SummaryTaskPayload](task); ok {
-		if payload.SummaryID <= 0 || payload.SubtitleID <= 0 || payload.TemplateID <= 0 {
+		if payload.SummaryID == "" || payload.SubtitleID <= 0 || payload.TemplateID <= 0 {
 			return SummaryTaskPayload{}, fmt.Errorf("invalid summary payload")
 		}
 		if payload.Language == "" {
@@ -288,8 +288,8 @@ func summaryPayloadFromTask(task *Task) (SummaryTaskPayload, error) {
 			return SummaryTaskPayload{}, errMissingSummaryPayload
 		}
 
-		summaryID, ok := int64FromValue(rawSummaryID)
-		if !ok || summaryID <= 0 {
+		summaryID, ok := stringFromValue(rawSummaryID)
+		if !ok {
 			return SummaryTaskPayload{}, fmt.Errorf("missing or invalid summary_id in task data")
 		}
 
@@ -356,6 +356,30 @@ func int64FromValue(value interface{}) (int64, bool) {
 		return parsed, err == nil
 	default:
 		return 0, false
+	}
+}
+
+func stringFromValue(value interface{}) (string, bool) {
+	switch v := value.(type) {
+	case string:
+		if v == "" {
+			return "", false
+		}
+		return v, true
+	case fmt.Stringer:
+		str := v.String()
+		if str == "" {
+			return "", false
+		}
+		return str, true
+	case float64:
+		return strconv.FormatInt(int64(v), 10), true
+	case int:
+		return strconv.Itoa(v), true
+	case int64:
+		return strconv.FormatInt(v, 10), true
+	default:
+		return "", false
 	}
 }
 

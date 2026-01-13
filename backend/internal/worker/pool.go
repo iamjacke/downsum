@@ -92,7 +92,7 @@ func (p *Pool) SubmitTask(task *Task) error {
 	if task.ID == "" {
 		return errors.New("task ID cannot be empty")
 	}
-	if task.MaxRetries <= 0 {
+	if task.MaxRetries <= 0 || task.MaxRetries > DefaultMaxRetries {
 		task.MaxRetries = DefaultMaxRetries
 	}
 
@@ -295,6 +295,9 @@ func (p *Pool) finalizeFailure(task *Task, failure *TaskFailure) error {
 }
 
 func (p *Pool) maybeScheduleHeal(task *Task, failure *TaskFailure) bool {
+	if DefaultMaxHealAttempts <= 0 {
+		return false
+	}
 	if failure.Heal == nil || task == nil {
 		return false
 	}
