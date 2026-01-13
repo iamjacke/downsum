@@ -1,44 +1,121 @@
 package handler
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
+	"net"
 	"net/http"
 	"net/url"
-	"path/filepath"
+	"strings"
+	"sync"
+	"time"
 
 	"github.com/Jacke/downsum/internal/config"
 	apperrors "github.com/Jacke/downsum/internal/errors"
+	"github.com/Jacke/downsum/internal/middleware"
 	"github.com/Jacke/downsum/internal/model"
 	"github.com/Jacke/downsum/internal/repository"
 	"github.com/Jacke/downsum/internal/service"
-	"github.com/Jacke/downsum/internal/worker"
+	"github.com/Jacke/downsum/internal/task"
 	"github.com/Jacke/downsum/pkg/utils"
 	"github.com/go-chi/chi/v5"
 	"go.uber.org/zap"
 )
 
-// SubtitleHandler handles HTTP requests for subtitles
+// SubtitleHandler handles HTTP requests for subtitles.
+// It follows Clean Architecture by depending only on service interfaces.
 type SubtitleHandler struct {
-	repo       repository.SubtitleRepository
-	statusSvc  *service.StatusService
-	subSvc     *service.SubtitleService
-	contentSvc *service.SubtitleContentService
-	config     *config.Config
-	logger     *zap.Logger
-	pool       *worker.Pool
+	repo        repository.SubtitleRepository
+	statusSvc   *service.StatusService
+	subSvc      *service.SubtitleService
+	taskSvc     *task.TaskService
+	config      *config.Config
+	logger      *zap.Logger
+	bulkLimiter *bulkLimiter
+	bulkLimit   int
 }
 
-// NewSubtitleHandler creates a new SubtitleHandler instance
-func NewSubtitleHandler(repo repository.SubtitleRepository, statusSvc *service.StatusService, subSvc *service.SubtitleService, contentSvc *service.SubtitleContentService, cfg *config.Config, logger *zap.Logger, pool *worker.Pool) *SubtitleHandler {
+const (
+	bulkDefaultConcurrency = 3
+	bulkMaxConcurrency     = 8
+	bulkMaxItems           = 100
+	bulkLimitPerHour       = 200
+)
+
+type bulkLimiter struct {
+	mu      sync.Mutex
+	window  time.Duration
+	limit   int
+	buckets map[string]*bulkBucket
+}
+
+type bulkBucket struct {
+	start time.Time
+	count int
+}
+
+func newBulkLimiter(limit int, window time.Duration) *bulkLimiter {
+	return &bulkLimiter{
+		window:  window,
+		limit:   limit,
+		buckets: make(map[string]*bulkBucket),
+	}
+}
+
+func (l *bulkLimiter) allow(key string, n int) (bool, time.Time, int) {
+	if n <= 0 {
+		n = 1
+	}
+
+	l.mu.Lock()
+	defer l.mu.Unlock()
+
+	now := time.Now()
+	bucket, ok := l.buckets[key]
+	if !ok || now.Sub(bucket.start) >= l.window {
+		bucket = &bulkBucket{start: now}
+		l.buckets[key] = bucket
+	}
+
+	if bucket.count+n > l.limit {
+		resetAt := bucket.start.Add(l.window)
+		remaining := l.limit - bucket.count
+		if remaining < 0 {
+			remaining = 0
+		}
+		return false, resetAt, remaining
+	}
+
+	bucket.count += n
+	resetAt := bucket.start.Add(l.window)
+	remaining := l.limit - bucket.count
+	return true, resetAt, remaining
+}
+
+// NewSubtitleHandler creates a new SubtitleHandler instance.
+// Following Clean Architecture, it receives only the services it needs.
+func NewSubtitleHandler(
+	repo repository.SubtitleRepository,
+	statusSvc *service.StatusService,
+	subSvc *service.SubtitleService,
+	taskSvc *task.TaskService,
+	cfg *config.Config,
+	logger *zap.Logger,
+) *SubtitleHandler {
+	limit := bulkLimitPerHour
+	if cfg != nil && cfg.RateLimit.BulkSubtitles.MaxPerHour > 0 {
+		limit = cfg.RateLimit.BulkSubtitles.MaxPerHour
+	}
 	return &SubtitleHandler{
-		repo:       repo,
-		statusSvc:  statusSvc,
-		subSvc:     subSvc,
-		contentSvc: contentSvc,
-		config:     cfg,
-		logger:     logger,
-		pool:       pool,
+		repo:        repo,
+		statusSvc:   statusSvc,
+		subSvc:      subSvc,
+		taskSvc:     taskSvc,
+		config:      cfg,
+		logger:      logger,
+		bulkLimiter: newBulkLimiter(limit, time.Hour),
+		bulkLimit:   limit,
 	}
 }
 
@@ -85,15 +162,13 @@ func (h *SubtitleHandler) Handle(w http.ResponseWriter, r *http.Request) {
 		zap.String("filename", filename),
 	)
 
-	path := filepath.Join(videoID, filename)
-	content, err := h.contentSvc.GetSubtitleContent(r.Context(), videoID, filename)
+	content, err := h.subSvc.GetContent(r.Context(), videoID, filename)
 	if err != nil {
 		h.logger.Error("Failed to get subtitle content",
 			zap.Error(err),
 			zap.String("videoID", videoID),
 			zap.String("format", format),
 			zap.String("filename", filename),
-			zap.String("path", path),
 		)
 		statusCode := apperrors.GetHTTPStatusCode(err)
 		http.Error(w, http.StatusText(statusCode), statusCode)
@@ -203,6 +278,28 @@ func (h *SubtitleHandler) FetchHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	exists, err := h.subtitlesExist(r.Context(), videoID)
+	if err != nil {
+		h.logger.Error("Failed to check existing subtitles",
+			zap.String("videoID", videoID),
+			zap.Error(err),
+		)
+	} else if exists {
+		metadata, err := h.subSvc.GetSubtitleMetadata(r.Context(), videoID)
+		if err == nil {
+			metadata.Status = &model.SubtitleStatus{
+				State:    "completed",
+				Progress: 100,
+			}
+			utils.RespondJSON(w, http.StatusOK, metadata)
+			return
+		}
+		h.logger.Warn("Failed to load existing metadata, refetching",
+			zap.String("videoID", videoID),
+			zap.Error(err),
+		)
+	}
+
 	// Get metadata from YouTube API
 	metadata, err := h.subSvc.FetchAndSaveMetadata(r.Context(), videoID)
 	if err != nil {
@@ -236,8 +333,7 @@ func (h *SubtitleHandler) FetchHandler(w http.ResponseWriter, r *http.Request) {
 
 	// Submit task to worker pool in parallel
 	go func() {
-		task := worker.NewFetchTaskWithOptions(videoID, templateID, language, skipSummary)
-		if err := h.pool.SubmitTask(task); err != nil {
+		if err := h.taskSvc.SubmitSubtitleFetch(r.Context(), videoID, templateID, language, skipSummary); err != nil {
 			h.logger.Error("Failed to submit task",
 				zap.String("videoID", videoID),
 				zap.Error(err),
@@ -253,6 +349,220 @@ func (h *SubtitleHandler) FetchHandler(w http.ResponseWriter, r *http.Request) {
 
 	// Return metadata
 	utils.RespondJSON(w, http.StatusOK, metadata)
+}
+
+type BulkFetchItem struct {
+	URL         string  `json:"url" example:"https://www.youtube.com/watch?v=dQw4w9WgXcQ"`
+	TemplateID  *int64  `json:"template_id,omitempty" example:"1"`
+	Language    *string `json:"language,omitempty" example:"en"`
+	SkipSummary *bool   `json:"skip_summary,omitempty" example:"false"`
+}
+
+type BulkFetchRequest struct {
+	Items          []BulkFetchItem `json:"items"`
+	MaxConcurrency int             `json:"max_concurrency,omitempty" example:"3"`
+	DelayMs        int             `json:"delay_ms,omitempty" example:"200"`
+}
+
+type BulkFetchResult struct {
+	URL      string                  `json:"url" example:"https://www.youtube.com/watch?v=dQw4w9WgXcQ"`
+	VideoID  string                  `json:"video_id,omitempty" example:"dQw4w9WgXcQ"`
+	Status   string                  `json:"status" example:"queued"`
+	Error    string                  `json:"error,omitempty" example:"invalid YouTube URL"`
+	Metadata *model.SubtitleMetadata `json:"metadata,omitempty"`
+}
+
+type BulkFetchResponse struct {
+	Results []BulkFetchResult `json:"results"`
+}
+
+// BulkFetchHandler handles POST /api/v1/subtitles/bulk
+// @Summary Bulk fetch subtitles
+// @Description Fetch multiple subtitles with concurrency and delay controls
+// @Tags subtitles
+// @Accept json
+// @Produce json
+// @Param request body BulkFetchRequest true "Bulk fetch request" example("{\"items\":[{\"url\":\"https://www.youtube.com/watch?v=dQw4w9WgXcQ\",\"template_id\":1,\"language\":\"en\",\"skip_summary\":false}],\"max_concurrency\":3,\"delay_ms\":200}")
+// @Success 200 {object} BulkFetchResponse "Bulk fetch results"
+// @Failure 400 {object} model.ErrorResponse "Invalid request"
+// @Failure 500 {object} model.ErrorResponse "Internal server error"
+// @Router /subtitles/bulk [post]
+func (h *SubtitleHandler) BulkFetchHandler(w http.ResponseWriter, r *http.Request) {
+	var req BulkFetchRequest
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+		http.Error(w, "Invalid request body", http.StatusBadRequest)
+		return
+	}
+
+	if len(req.Items) == 0 {
+		http.Error(w, "items is required", http.StatusBadRequest)
+		return
+	}
+	if len(req.Items) > bulkMaxItems {
+		http.Error(w, fmt.Sprintf("too many items (max %d)", bulkMaxItems), http.StatusBadRequest)
+		return
+	}
+
+	key := bulkLimiterKey(r)
+	if allowed, resetAt, remaining := h.bulkLimiter.allow(key, len(req.Items)); !allowed {
+		w.Header().Set("X-RateLimit-Limit", fmt.Sprintf("%d", h.bulkLimit))
+		w.Header().Set("X-RateLimit-Remaining", fmt.Sprintf("%d", remaining))
+		w.Header().Set("X-RateLimit-Reset", resetAt.Format(time.RFC3339))
+		http.Error(w, fmt.Sprintf("bulk limit reached (max %d subtitles per hour)", h.bulkLimit), http.StatusTooManyRequests)
+		return
+	}
+
+	maxConcurrency := req.MaxConcurrency
+	if maxConcurrency <= 0 {
+		maxConcurrency = bulkDefaultConcurrency
+	}
+	if maxConcurrency > bulkMaxConcurrency {
+		maxConcurrency = bulkMaxConcurrency
+	}
+
+	delay := time.Duration(req.DelayMs) * time.Millisecond
+	if delay < 0 {
+		delay = 0
+	}
+
+	results := make([]BulkFetchResult, len(req.Items))
+	sema := make(chan struct{}, maxConcurrency)
+	var wg sync.WaitGroup
+
+	var ticker *time.Ticker
+	if delay > 0 {
+		ticker = time.NewTicker(delay)
+		defer ticker.Stop()
+	}
+
+	for i, item := range req.Items {
+		if ticker != nil {
+			select {
+			case <-r.Context().Done():
+				http.Error(w, "request cancelled", http.StatusRequestTimeout)
+				return
+			case <-ticker.C:
+			}
+		}
+
+		sema <- struct{}{}
+		wg.Add(1)
+		go func(idx int, entry BulkFetchItem) {
+			defer wg.Done()
+			defer func() { <-sema }()
+			results[idx] = h.processBulkFetchItem(r.Context(), entry)
+		}(i, item)
+	}
+
+	wg.Wait()
+	utils.RespondJSON(w, http.StatusOK, BulkFetchResponse{Results: results})
+}
+
+func bulkLimiterKey(r *http.Request) string {
+	if user := middleware.GetUserFromContext(r.Context()); user != nil {
+		return fmt.Sprintf("user:%d", user.ID)
+	}
+	return fmt.Sprintf("ip:%s", clientIP(r))
+}
+
+func clientIP(r *http.Request) string {
+	host, _, err := net.SplitHostPort(r.RemoteAddr)
+	if err != nil {
+		return r.RemoteAddr
+	}
+	return host
+}
+
+func (h *SubtitleHandler) processBulkFetchItem(ctx context.Context, item BulkFetchItem) BulkFetchResult {
+	result := BulkFetchResult{
+		URL:    item.URL,
+		Status: "error",
+	}
+
+	if strings.TrimSpace(item.URL) == "" {
+		result.Error = "url is required"
+		return result
+	}
+
+	decodedURL, err := url.QueryUnescape(item.URL)
+	if err != nil {
+		result.Error = "invalid url encoding"
+		return result
+	}
+
+	videoID, err := utils.ExtractVideoID(decodedURL)
+	if err != nil {
+		result.Error = "invalid YouTube URL"
+		return result
+	}
+
+	exists, err := h.subtitlesExist(ctx, videoID)
+	if err != nil {
+		h.logger.Error("Failed to check existing subtitles",
+			zap.String("videoID", videoID),
+			zap.Error(err),
+		)
+	}
+
+	if exists {
+		metadata, err := h.subSvc.GetSubtitleMetadata(ctx, videoID)
+		if err != nil {
+			h.logger.Error("Failed to get existing metadata",
+				zap.String("videoID", videoID),
+				zap.Error(err),
+			)
+			result.Error = "failed to load existing metadata"
+			return result
+		}
+
+		metadata.Status = &model.SubtitleStatus{
+			State:    "completed",
+			Progress: 100,
+		}
+
+		result.VideoID = videoID
+		result.Status = "exists"
+		result.Metadata = metadata
+		return result
+	}
+
+	metadata, err := h.subSvc.FetchAndSaveMetadata(ctx, videoID)
+	if err != nil {
+		h.logger.Error("Failed to get metadata",
+			zap.String("videoID", videoID),
+			zap.Error(err),
+		)
+		result.Error = "failed to get metadata"
+		return result
+	}
+
+	skipSummary := false
+	if item.SkipSummary != nil {
+		skipSummary = *item.SkipSummary
+	}
+
+	if err := h.taskSvc.SubmitSubtitleFetch(ctx, videoID, item.TemplateID, item.Language, skipSummary); err != nil {
+		h.logger.Error("Failed to submit task",
+			zap.String("videoID", videoID),
+			zap.Error(err),
+		)
+		result.Error = "failed to submit task"
+		return result
+	}
+
+	metadata.Status = &model.SubtitleStatus{
+		State:    "downloading",
+		Progress: 0,
+	}
+
+	result.VideoID = videoID
+	result.Status = "queued"
+	result.Metadata = metadata
+	return result
+}
+
+func (h *SubtitleHandler) subtitlesExist(ctx context.Context, videoID string) (bool, error) {
+	return h.subSvc.SubtitlesExist(ctx, videoID)
 }
 
 // MetadataHandler handles GET /api/v1/metadata/{videoID}
@@ -295,7 +605,7 @@ func (h *SubtitleHandler) ViewSummaryHandler(w http.ResponseWriter, r *http.Requ
 		return
 	}
 
-	content, err := h.contentSvc.GetSubtitleContent(r.Context(), videoID, "summary_common.txt")
+	content, err := h.subSvc.GetContent(r.Context(), videoID, "summary_common.txt")
 	if err != nil {
 		h.logger.Error("failed to get summary content",
 			zap.String("video_id", videoID),
@@ -337,13 +647,13 @@ func (h *SubtitleHandler) ViewHandler(w http.ResponseWriter, r *http.Request) {
 
 	filename := fmt.Sprintf("subtitle.%s", format)
 
-	if absPath, ok := h.contentSvc.GetAbsolutePath(videoID, filename); ok {
+	if absPath, ok := h.subSvc.GetAbsolutePath(videoID, filename); ok {
 		http.ServeFile(w, r, absPath)
 		return
 	}
 
 	// Fallback: старое поведение (на случай если storage не локальный)
-	content, err := h.contentSvc.GetSubtitleContent(r.Context(), videoID, filename)
+	content, err := h.subSvc.GetContent(r.Context(), videoID, filename)
 	if err != nil {
 		h.logger.Error("failed to get content",
 			zap.String("video_id", videoID),
