@@ -16,8 +16,8 @@ const defaultMaxRetries = 3
 
 // SubtitleContentPort defines subtitle content operations needed by tasks.
 type SubtitleContentPort interface {
-	GetSubtitleGoOutputWithRetry(ctx context.Context, videoID string, maxRetries int) (*service.PyOutput, error)
-	DownloadAndSaveSubtitleWithPyOut(ctx context.Context, videoID string, format string, pyOut *service.PyOutput) ([]byte, error)
+	GetSubtitleGoOutputWithRetry(ctx context.Context, videoID string, maxRetries int) (*model.PyOutput, error)
+	DownloadAndSaveSubtitleWithPyOut(ctx context.Context, videoID string, format string, pyOut *model.PyOutput) ([]byte, error)
 	GetSubtitleContent(ctx context.Context, videoID string, format string) ([]byte, error)
 	DeleteSubtitleContent(ctx context.Context, videoID string) error
 }
@@ -55,7 +55,7 @@ type SummaryTaskScheduler interface {
 
 // SummaryTaskRequest describes a summary generation request.
 type SummaryTaskRequest struct {
-	SummaryID  int64
+	SummaryID  string
 	SubtitleID int64
 	TemplateID int64
 	Language   string
@@ -274,7 +274,7 @@ func (s *SubtitleTaskService) maybeScheduleAutoSummary(videoID string, opts Fetc
 
 		if cached {
 			s.logger.Debug("summary already exists (cached)",
-				zap.Int64("summary_id", summary.ID))
+				zap.String("summary_id", summary.ID))
 			return
 		}
 
@@ -287,14 +287,14 @@ func (s *SubtitleTaskService) maybeScheduleAutoSummary(videoID string, opts Fetc
 
 		if err := s.summaryTaskScheduler.EnqueueSummaryTask(bgCtx, request); err != nil {
 			s.logger.Error("failed to enqueue auto-summary task",
-				zap.Int64("summary_id", summary.ID),
+				zap.String("summary_id", summary.ID),
 				zap.Error(err))
 			return
 		}
 
 		s.logger.Info("auto-summary task submitted",
 			zap.String("videoID", videoID),
-			zap.Int64("summaryID", summary.ID),
+			zap.String("summaryID", summary.ID),
 			zap.Int64("templateID", templateID),
 			zap.String("language", language),
 			zap.Int64("userID", subtitle.UserID))
