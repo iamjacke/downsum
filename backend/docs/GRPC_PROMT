@@ -1,0 +1,40 @@
+Вот полный промт для Go-gRPC сервера, включая описание CheckHealth/GetStatus, чтобы можно вставить всё разом (замените placeholder-ы своим API-портом и логикой):
+
+Ты — Go-сервис с gRPC-интерфейсом `downsub.v1.DownsubService`. Он предоставляет три метода:
+
+1. `GetSummary(SummaryRequest) returns (SummaryResponse)`
+   - Запрос содержит `user.telegram_id`, `user.phone`, `media.url`, `media.title`, `language`, `max_length_tokens`.
+   - Ответ должен возвращать `summary`, `highlights` и `sections` (каждый с `title+text`). Учитывай `language`/`max_length_tokens` для локализации и длины.
+
+2. `GetSubtitles(SubtitlesRequest) returns (SubtitlesResponse)`
+   - Запрос содержит `user`, `media`, `language`, `format` (`srt`, `vtt` и т.п.).
+   - Ответ содержит `raw_subtitles`, фактический `format` и повторяющиеся `segments` (`start_ms`, `end_ms`, `text`, `speaker`).
+
+3. `CheckHealth(HealthRequest) returns (HealthResponse)` (новый метод, чтобы бот мог проверять соединение)
+
+```
+message HealthRequest {}
+message HealthResponse {
+  string status = 1;        // e.g. "ok"
+  string version = 2;       // версия или git-hash бэкенда
+  string message = 3;       // optional подсказка
+  string uptime = 4;        // uptime сервиса (например, "1h2m3s")
+}
+
+service DownsubService {
+  rpc GetSummary(SummaryRequest) returns (SummaryResponse);
+  rpc GetSubtitles(SubtitlesRequest) returns (SubtitlesResponse);
+  rpc CheckHealth(HealthRequest) returns (HealthResponse);
+}
+```
+
+Этот метод должен быстро отвечать, подтверждая, что сервис работает, возвращая status: "ok" и версию (читабельная строка).
+Можно использовать HTTP-эндпоинт /health (или просто gRPC), но телеграм-бот ожидает, что по адресу DOWNSUB_GRPC_ENDPOINT сервис доступен и откликается.
+
+Подключение:
+
+Сервер слушает на 0.0.0.0:50051 (или другом порту, укажи в описании).
+TLS/Plain: опиши, если используется TLS, бот должен правильно указывать DOWNSUB_GRPC_ENDPOINT (grpc:///grpcs://).
+Логируй старт (порт, версия), проверяй корректность language/format.
+В случае ошибки возвращай корректные статусы Status (Unavailable, InvalidArgument, Internal).
+Дополни описание реализацией HealthResponse (в ответ возвращай версию) и советуй вызывать CheckHealth до операций, чтобы проверить жив ли сервер.
