@@ -25,7 +25,7 @@ type MockSummaryService struct {
 	mock.Mock
 }
 
-func (m *MockSummaryService) GetSummary(ctx context.Context, id int64) (*model.Summary, error) {
+func (m *MockSummaryService) GetSummary(ctx context.Context, id string) (*model.Summary, error) {
 	args := m.Called(ctx, id)
 	if args.Get(0) == nil {
 		return nil, args.Error(1)
@@ -38,7 +38,7 @@ func (m *MockSummaryService) ListSummariesBySubtitle(ctx context.Context, subtit
 	return args.Get(0).([]*model.Summary), args.Error(1)
 }
 
-func (m *MockSummaryService) DeleteSummary(ctx context.Context, id int64) error {
+func (m *MockSummaryService) DeleteSummary(ctx context.Context, id string) error {
 	args := m.Called(ctx, id)
 	return args.Error(0)
 }
@@ -64,7 +64,7 @@ func (m *MockSummaryService) GetSummaryBySubtitleAndTemplate(ctx context.Context
 	return args.Get(0).(*model.Summary), args.Error(1)
 }
 
-func (m *MockSummaryService) RegenerateSummary(ctx context.Context, id int64) (*model.Summary, error) {
+func (m *MockSummaryService) RegenerateSummary(ctx context.Context, id string) (*model.Summary, error) {
 	args := m.Called(ctx, id)
 	if args.Get(0) == nil {
 		return nil, args.Error(1)
@@ -95,7 +95,7 @@ func TestGetSummary(t *testing.T) {
 			name: "successful get",
 			id:   "1",
 			mockSummary: &model.Summary{
-				ID:               1,
+				ID:               "1",
 				SubtitleID:       1,
 				Language:         "en",
 				PromptTemplateID: 1,
@@ -141,11 +141,8 @@ func TestGetSummary(t *testing.T) {
 
 			// Setup mock
 			if tt.id != "invalid" {
-				id := int64(1)
-				if tt.id == "999" {
-					id = 999
-				}
-				mockService.On("GetSummary", mock.Anything, id).Return(tt.mockSummary, tt.mockError)
+				mockID := tt.id
+				mockService.On("GetSummary", mock.Anything, mockID).Return(tt.mockSummary, tt.mockError)
 			}
 
 			// Create request

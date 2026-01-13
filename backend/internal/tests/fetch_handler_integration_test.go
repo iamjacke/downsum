@@ -75,7 +75,7 @@ func (m *MockSummaryService) GenerateSummary(ctx context.Context, subtitleID int
 	return args.Get(0).(*model.Summary), args.Error(1)
 }
 
-func (m *MockSummaryService) GetSummary(ctx context.Context, id int64) (*model.Summary, error) {
+func (m *MockSummaryService) GetSummary(ctx context.Context, id string) (*model.Summary, error) {
 	args := m.Called(ctx, id)
 	return args.Get(0).(*model.Summary), args.Error(1)
 }
@@ -100,12 +100,12 @@ func (m *MockSummaryService) UpdateSummary(ctx context.Context, summary *model.S
 	return args.Error(0)
 }
 
-func (m *MockSummaryService) DeleteSummary(ctx context.Context, id int64) error {
+func (m *MockSummaryService) DeleteSummary(ctx context.Context, id string) error {
 	args := m.Called(ctx, id)
 	return args.Error(0)
 }
 
-func (m *MockSummaryService) RegenerateSummary(ctx context.Context, summaryID int64) (*model.Summary, error) {
+func (m *MockSummaryService) RegenerateSummary(ctx context.Context, summaryID string) (*model.Summary, error) {
 	args := m.Called(ctx, summaryID)
 	return args.Get(0).(*model.Summary), args.Error(1)
 }
