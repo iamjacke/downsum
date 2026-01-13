@@ -15,8 +15,8 @@ type Config struct {
 	Database   DatabaseConfig   `yaml:"database"`
 	Storage    StorageConfig    `yaml:"storage"`
 	Auth       AuthConfig       `yaml:"auth"`
-	AI         AIConfig         `yaml:"ai"`          // NEW: Unified AI provider config
-	OpenAI     OpenAIConfig     `yaml:"openai"`     // DEPRECATED: kept for backward compatibility
+	AI         AIConfig         `yaml:"ai"`     // NEW: Unified AI provider config
+	OpenAI     OpenAIConfig     `yaml:"openai"` // DEPRECATED: kept for backward compatibility
 	Worker     WorkerConfig     `yaml:"worker"`
 	Prompt     PromptConfig     `yaml:"prompt"`
 	YouTube    YouTubeConfig    `yaml:"youtube"`
@@ -25,6 +25,7 @@ type Config struct {
 		AllowedOrigins []string `yaml:"allowed_origins"`
 	} `yaml:"cors"`
 	GoogleOAuth2 GoogleOAuth2Config `yaml:"google_oauth2"`
+	RateLimit    RateLimitConfig    `yaml:"rate_limit"`
 }
 
 // AppConfig represents application-specific configuration
@@ -73,10 +74,10 @@ type AuthConfig struct {
 
 // AIConfig represents unified AI provider configuration
 type AIConfig struct {
-	DefaultProvider string                `yaml:"default_provider"`
-	OpenAI          ProviderConfig        `yaml:"openai"`
-	OpenRouter      ProviderConfig        `yaml:"openrouter"`
-	Summarization   SummarizationConfig   `yaml:"summarization"`
+	DefaultProvider string              `yaml:"default_provider"`
+	OpenAI          ProviderConfig      `yaml:"openai"`
+	OpenRouter      ProviderConfig      `yaml:"openrouter"`
+	Summarization   SummarizationConfig `yaml:"summarization"`
 }
 
 // ProviderConfig represents configuration for a specific AI provider
@@ -134,6 +135,13 @@ type YouTubeConfig struct {
 	MaxRetries   int    `yaml:"max_retries"`
 	BaseTimeout  int    `yaml:"base_timeout"`
 	RetryBackoff int    `yaml:"retry_backoff"`
+}
+
+// RateLimitConfig represents rate limit settings
+type RateLimitConfig struct {
+	BulkSubtitles struct {
+		MaxPerHour int `yaml:"max_per_hour"`
+	} `yaml:"bulk_subtitles"`
 }
 
 // GoogleOAuth2Config represents Google OAuth2 configuration

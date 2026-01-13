@@ -6,6 +6,7 @@ import (
 	"strconv"
 	"time"
 
+	appconfig "github.com/Jacke/downsum/internal/config"
 	"github.com/Jacke/downsum/internal/errors"
 	"gopkg.in/yaml.v3"
 )
@@ -22,7 +23,7 @@ const (
 
 // GetEnvironment returns the current environment
 func GetEnvironment() Environment {
-	env := os.Getenv("ENV")
+	env := os.Getenv("APP_ENV")
 	if env == string(EnvironmentDevelopment) {
 		return EnvironmentDevelopment
 	}
@@ -42,6 +43,7 @@ type Config struct {
 		ReadTimeout     time.Duration `yaml:"read_timeout" env:"READ_TIMEOUT"`
 		WriteTimeout    time.Duration `yaml:"write_timeout" env:"WRITE_TIMEOUT"`
 		ShutdownTimeout time.Duration `yaml:"shutdown_timeout" env:"SHUTDOWN_TIMEOUT"`
+		FrontendURL     string        `yaml:"frontend_url" env:"FRONTEND_URL"`
 	} `yaml:"server"`
 
 	// Database settings
@@ -92,6 +94,9 @@ type Config struct {
 		APIKey string `yaml:"api_key" env:"OPENAI_API_KEY"`
 	} `yaml:"openai"`
 
+	// AI settings
+	AI appconfig.AIConfig `yaml:"ai"`
+
 	// Google OAuth2 settings
 	Google struct {
 		ClientID     string `yaml:"client_id" env:"GOOGLE_CLIENT_ID"`
@@ -141,6 +146,9 @@ type Config struct {
 			PerSeconds int `yaml:"per_seconds"`
 			Burst      int `yaml:"burst"`
 		} `yaml:"subtitles_fetch"`
+		BulkSubtitles struct {
+			MaxPerHour int `yaml:"max_per_hour" env:"BULK_SUBTITLES_PER_HOUR"`
+		} `yaml:"bulk_subtitles"`
 		// Можно добавить другие эндпоинты по аналогии
 	} `yaml:"rate_limit"`
 }
@@ -185,6 +193,7 @@ func loadFromEnv(cfg *Config) error {
 			cfg.Server.Port = p
 		}
 	}
+	cfg.Server.FrontendURL = getEnv("FRONTEND_URL", cfg.Server.FrontendURL)
 
 	// Database settings
 	cfg.Database.Host = getEnv("DB_HOST", cfg.Database.Host)
@@ -224,6 +233,13 @@ func loadFromEnv(cfg *Config) error {
 		}
 	}
 
+	// Rate limit settings
+	if perHour := os.Getenv("BULK_SUBTITLES_PER_HOUR"); perHour != "" {
+		if v, err := strconv.Atoi(perHour); err == nil {
+			cfg.RateLimit.BulkSubtitles.MaxPerHour = v
+		}
+	}
+
 	// S3 settings
 	cfg.S3.Region = getEnv("S3_REGION", cfg.S3.Region)
 	cfg.S3.Bucket = getEnv("S3_BUCKET", cfg.S3.Bucket)
@@ -233,6 +249,24 @@ func loadFromEnv(cfg *Config) error {
 
 	// OpenAI settings
 	cfg.OpenAI.APIKey = getEnv("OPENAI_API_KEY", cfg.OpenAI.APIKey)
+
+	// AI provider settings
+	cfg.AI.DefaultProvider = getEnv("AI_DEFAULT_PROVIDER", cfg.AI.DefaultProvider)
+	cfg.AI.OpenAI.APIKey = getEnv("OPENAI_API_KEY", cfg.AI.OpenAI.APIKey)
+	cfg.AI.OpenAI.BaseURL = getEnv("OPENAI_BASE_URL", cfg.AI.OpenAI.BaseURL)
+	cfg.AI.OpenRouter.APIKey = getEnv("OPENROUTER_API_KEY", cfg.AI.OpenRouter.APIKey)
+	cfg.AI.OpenRouter.BaseURL = getEnv("OPENROUTER_BASE_URL", cfg.AI.OpenRouter.BaseURL)
+	cfg.AI.Summarization.DefaultModel = getEnv("AI_SUMMARIZATION_DEFAULT_MODEL", cfg.AI.Summarization.DefaultModel)
+	if maxTokens := os.Getenv("AI_SUMMARIZATION_MAX_TOKENS"); maxTokens != "" {
+		if v, err := strconv.Atoi(maxTokens); err == nil {
+			cfg.AI.Summarization.MaxTokens = v
+		}
+	}
+	if temp := os.Getenv("AI_SUMMARIZATION_TEMPERATURE"); temp != "" {
+		if v, err := strconv.ParseFloat(temp, 64); err == nil {
+			cfg.AI.Summarization.Temperature = v
+		}
+	}
 
 	// Google OAuth2 settings
 	cfg.Google.ClientID = getEnv("GOOGLE_CLIENT_ID", cfg.Google.ClientID)
@@ -308,8 +342,21 @@ func validateConfig(cfg *Config) error {
 		}
 	}
 
-	// OpenAI API key is optional for development
-	if cfg.OpenAI.APIKey == "" && !IsDevelopment() {
+	// Validate AI provider if configured, otherwise fall back to legacy OpenAI config.
+	if cfg.AI.DefaultProvider != "" {
+		switch cfg.AI.DefaultProvider {
+		case "openai":
+			if cfg.AI.OpenAI.APIKey == "" && !IsDevelopment() {
+				return errors.NewValidationError("OpenAI API key is required in production", nil)
+			}
+		case "openrouter":
+			if cfg.AI.OpenRouter.APIKey == "" && !IsDevelopment() {
+				return errors.NewValidationError("OpenRouter API key is required in production", nil)
+			}
+		default:
+			return errors.NewValidationError("invalid AI provider (must be openai or openrouter)", nil)
+		}
+	} else if cfg.OpenAI.APIKey == "" && !IsDevelopment() {
 		return errors.NewValidationError("OpenAI API key is required in production", nil)
 	}
 
