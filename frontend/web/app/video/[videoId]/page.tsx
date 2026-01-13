@@ -4,6 +4,8 @@ import { VideoSummary } from "./VideoSummary";
 import Link from "next/link";
 
 type SubtitleData = {
+  id?: number;
+  subtitleId?: number;
   videoId: string;
   url?: string;
   title?: string;
@@ -141,7 +143,7 @@ export default async function Page({ params }: { params: Promise<{ videoId: stri
           {summary && (
             <div style={{ background: '#fff', borderRadius: 16, boxShadow: '0 2px 16px #0001', padding: 24, border: '1px solid #e5e7eb' }}>
               <h2 style={{ fontSize: 18, fontWeight: 700, marginBottom: 12 }}>Summary</h2>
-              <VideoSummary summary={summary} />
+              <VideoSummary videoId={video.videoId} subtitleId={video.subtitleId ?? video.id} summary={summary} />
             </div>
           )}
         </div>
