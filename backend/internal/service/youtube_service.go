@@ -210,8 +210,15 @@ func (s *YouTubeService) fetchMetadataNoEmbed(videoID string) (model.SubtitleInf
 // fetchMetadataYTDLP возвращает и распарсенные данные, и исходный json
 func (s *YouTubeService) fetchMetadataYTDLP(videoID string) (model.SubtitleInfo, []byte, error) {
 	url := fmt.Sprintf("https://www.youtube.com/watch?v=%s", videoID)
-	// --cookies-from-browser
-	cmd := exec.Command("yt-dlp", "-j", url)
+
+	// Prepare yt-dlp command with cookies if available
+	args := []string{"-j", url}
+	cookiesPath := "/tmp/yt-dlp/youtube_cookies.txt"
+	if _, err := os.Stat(cookiesPath); err == nil {
+		args = append([]string{"--cookies", cookiesPath}, args...)
+	}
+
+	cmd := exec.Command("yt-dlp", args...)
 	var out bytes.Buffer
 	cmd.Stdout = &out
 	cmd.Stderr = os.Stderr

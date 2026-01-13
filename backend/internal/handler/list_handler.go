@@ -13,6 +13,7 @@ import (
 	"github.com/Jacke/downsum/internal/model"
 	"github.com/Jacke/downsum/internal/repository"
 	"github.com/Jacke/downsum/internal/service"
+	"github.com/Jacke/downsum/pkg/utils"
 	"github.com/go-chi/chi/v5"
 	"go.uber.org/zap"
 )
@@ -69,8 +70,7 @@ func (h *ListHandler) Handle(w http.ResponseWriter, r *http.Request) {
 		// Get files for this subtitle
 		files := scanSubtitleFiles(filepath.Join(h.config.Storage.Path, sub.VideoID))
 
-		// Parse AddedAt string to time.Time
-		addedAt, _ := time.Parse(time.RFC3339, sub.AddedAt)
+		addedAt := parseAddedAt(sub.AddedAt, sub.CreatedAt)
 
 		// Check if summary exists
 		var summary string
@@ -82,6 +82,7 @@ func (h *ListHandler) Handle(w http.ResponseWriter, r *http.Request) {
 		}
 
 		info := model.SubtitleInfo{
+			ID:        sub.ID,
 			VideoID:   sub.VideoID,
 			Title:     sub.Title,
 			Files:     files,
@@ -125,15 +126,19 @@ func scanSubtitleFiles(dir string) []string {
 
 // SearchHandler обрабатывает поиск по подстроке в title
 func (h *ListHandler) SearchHandler(w http.ResponseWriter, r *http.Request) {
-	query := r.URL.Query().Get("query")
+	query := strings.TrimSpace(r.URL.Query().Get("query"))
 	if query == "" {
 		http.Error(w, "Missing query parameter", http.StatusBadRequest)
 		return
 	}
 	page, limit := parsePageLimit(r)
 	offset := (page - 1) * limit
+	searchTerm := query
+	if videoID, err := utils.ExtractVideoID(query); err == nil && videoID != "" {
+		searchTerm = videoID
+	}
 
-	results, total, err := h.repo.SearchSubtitles(r.Context(), query, offset, limit)
+	results, total, err := h.repo.SearchSubtitles(r.Context(), searchTerm, offset, limit)
 	if err != nil {
 		h.logger.Error("Failed to search subtitles", zap.Error(err))
 		http.Error(w, "Failed to search subtitles", http.StatusInternalServerError)
@@ -145,8 +150,9 @@ func (h *ListHandler) SearchHandler(w http.ResponseWriter, r *http.Request) {
 	for i, sub := range results {
 		status := h.statusSvc.GetSubtitleStatus(sub.VideoID)
 		files := scanSubtitleFiles(filepath.Join(h.config.Storage.Path, sub.VideoID))
-		addedAt, _ := time.Parse(time.RFC3339, sub.AddedAt)
+		addedAt := parseAddedAt(sub.AddedAt, sub.CreatedAt)
 		response[i] = map[string]interface{}{
+			"id":         sub.ID,
 			"videoId":    sub.VideoID,
 			"title":      sub.Title,
 			"files":      files,
@@ -189,8 +195,9 @@ func (h *ListHandler) HandleWithPagination(w http.ResponseWriter, r *http.Reques
 	for i, sub := range results {
 		status := h.statusSvc.GetSubtitleStatus(sub.VideoID)
 		files := scanSubtitleFiles(filepath.Join(h.config.Storage.Path, sub.VideoID))
-		addedAt, _ := time.Parse(time.RFC3339, sub.AddedAt)
+		addedAt := parseAddedAt(sub.AddedAt, sub.CreatedAt)
 		response[i] = map[string]interface{}{
+			"id":         sub.ID,
 			"videoId":    sub.VideoID,
 			"title":      sub.Title,
 			"files":      files,
@@ -232,6 +239,29 @@ func parsePageLimit(r *http.Request) (int, int) {
 	return page, limit
 }
 
+func parseAddedAt(value string, fallback time.Time) time.Time {
+	trimmed := strings.TrimSpace(value)
+	if trimmed == "" {
+		return fallback
+	}
+
+	layouts := []string{
+		time.RFC3339,
+		time.RFC3339Nano,
+		"2006-01-02 15:04:05",
+		"2006-01-02 15:04:05Z07:00",
+		"2006-01-02 15:04:05-07:00",
+	}
+
+	for _, layout := range layouts {
+		if parsed, err := time.Parse(layout, trimmed); err == nil {
+			return parsed
+		}
+	}
+
+	return fallback
+}
+
 // RegisterRoutes registers the list and search routes
 func (h *ListHandler) RegisterRoutes(r chi.Router) {
 	r.Route("/list", func(r chi.Router) {
@@ -265,7 +295,7 @@ func (h *ListHandler) GetByVideoIDHandler(w http.ResponseWriter, r *http.Request
 
 	status := h.statusSvc.GetSubtitleStatus(sub.VideoID)
 	files := scanSubtitleFiles(filepath.Join(h.config.Storage.Path, sub.VideoID))
-	addedAt, _ := time.Parse(time.RFC3339, sub.AddedAt)
+	addedAt := parseAddedAt(sub.AddedAt, sub.CreatedAt)
 	var summary string
 	for _, file := range files {
 		if file == "summary_common.txt" {
@@ -274,6 +304,7 @@ func (h *ListHandler) GetByVideoIDHandler(w http.ResponseWriter, r *http.Request
 		}
 	}
 	info := model.SubtitleInfo{
+		ID:        sub.ID,
 		VideoID:   sub.VideoID,
 		Title:     sub.Title,
 		Files:     files,
