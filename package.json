@@ -1,0 +1,12 @@
+{
+  "name": "downsum",
+  "version": "1.0.0",
+  "private": true,
+  "description": "YouTube subtitle downloading and summarization platform",
+  "scripts": {
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "husky": "^9.1.7"
+  }
+}
