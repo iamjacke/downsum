@@ -7,6 +7,7 @@ import (
 	"strings"
 
 	apperrors "github.com/Jacke/downsum/internal/errors"
+	"github.com/Jacke/downsum/internal/middleware"
 	"github.com/Jacke/downsum/internal/model"
 	"github.com/Jacke/downsum/internal/service"
 	"github.com/go-chi/chi/v5"
@@ -42,8 +43,12 @@ func (h *PromptTemplateHandler) RegisterRoutes(r chi.Router) {
 }
 
 type promptTemplateRequest struct {
-	Name    string `json:"name"`
-	Content string `json:"content"`
+	Name        string `json:"name"`
+	Description string `json:"description,omitempty"`
+	Content     string `json:"content"`
+	Language    string `json:"language"`
+	Intent      string `json:"intent,omitempty"`
+	IsSystem    bool   `json:"is_system,omitempty"`
 }
 
 // ListTemplates handles GET /api/v1/prompt-templates
@@ -52,12 +57,26 @@ type promptTemplateRequest struct {
 // @Tags prompt-templates
 // @Accept json
 // @Produce json
-// @Security AdminAuth
+// @Security BearerAuth
 // @Success 200 {array} model.PromptTemplate
 // @Failure 500 {object} model.ErrorResponse
 // @Router /prompt-templates [get]
 func (h *PromptTemplateHandler) ListTemplates(w http.ResponseWriter, r *http.Request) {
-	templates, err := h.service.ListTemplates(r.Context())
+	user := middleware.GetUserFromContext(r.Context())
+	if user == nil {
+		http.Error(w, "Unauthorized", http.StatusUnauthorized)
+		return
+	}
+
+	var (
+		templates []*model.PromptTemplate
+		err       error
+	)
+	if user.Role == "admin" {
+		templates, err = h.service.ListTemplates(r.Context())
+	} else {
+		templates, err = h.service.ListTemplatesForUser(r.Context(), user.ID)
+	}
 	if err != nil {
 		h.logger.Error("failed to list prompt templates", zap.Error(err))
 		http.Error(w, "Failed to list prompt templates", http.StatusInternalServerError)
@@ -79,13 +98,19 @@ func (h *PromptTemplateHandler) ListTemplates(w http.ResponseWriter, r *http.Req
 // @Accept json
 // @Produce json
 // @Param id path int true "Template ID"
-// @Security AdminAuth
+// @Security BearerAuth
 // @Success 200 {object} model.PromptTemplate
 // @Failure 400 {object} model.ErrorResponse
 // @Failure 404 {object} model.ErrorResponse
 // @Failure 500 {object} model.ErrorResponse
 // @Router /prompt-templates/{id} [get]
 func (h *PromptTemplateHandler) GetTemplate(w http.ResponseWriter, r *http.Request) {
+	user := middleware.GetUserFromContext(r.Context())
+	if user == nil {
+		http.Error(w, "Unauthorized", http.StatusUnauthorized)
+		return
+	}
+
 	id, err := parseTemplateID(r)
 	if err != nil {
 		http.Error(w, "Invalid template ID", http.StatusBadRequest)
@@ -96,6 +121,10 @@ func (h *PromptTemplateHandler) GetTemplate(w http.ResponseWriter, r *http.Reque
 	if err != nil {
 		statusCode := apperrors.GetHTTPStatusCode(err)
 		http.Error(w, err.Error(), statusCode)
+		return
+	}
+	if template.OwnerUserID != nil && *template.OwnerUserID != user.ID && user.Role != "admin" {
+		http.Error(w, "Forbidden", http.StatusForbidden)
 		return
 	}
 
@@ -114,12 +143,18 @@ func (h *PromptTemplateHandler) GetTemplate(w http.ResponseWriter, r *http.Reque
 // @Accept json
 // @Produce json
 // @Param request body promptTemplateRequest true "Template data"
-// @Security AdminAuth
+// @Security BearerAuth
 // @Success 201 {object} model.PromptTemplate
 // @Failure 400 {object} model.ErrorResponse
 // @Failure 500 {object} model.ErrorResponse
 // @Router /prompt-templates [post]
 func (h *PromptTemplateHandler) CreateTemplate(w http.ResponseWriter, r *http.Request) {
+	user := middleware.GetUserFromContext(r.Context())
+	if user == nil {
+		http.Error(w, "Unauthorized", http.StatusUnauthorized)
+		return
+	}
+
 	var req promptTemplateRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		http.Error(w, "Invalid request body", http.StatusBadRequest)
@@ -128,14 +163,28 @@ func (h *PromptTemplateHandler) CreateTemplate(w http.ResponseWriter, r *http.Re
 
 	name := strings.TrimSpace(req.Name)
 	content := strings.TrimSpace(req.Content)
-	if name == "" || content == "" {
-		http.Error(w, "name and content are required", http.StatusBadRequest)
+	description := strings.TrimSpace(req.Description)
+	language := strings.TrimSpace(req.Language)
+	intent := strings.TrimSpace(req.Intent)
+	if name == "" || content == "" || language == "" {
+		http.Error(w, "name, content, and language are required", http.StatusBadRequest)
 		return
 	}
 
 	template := &model.PromptTemplate{
-		Name:    name,
-		Content: content,
+		Name:        name,
+		Description: description,
+		Content:     content,
+		Language:    language,
+		Intent:      intent,
+	}
+	if req.IsSystem {
+		if user.Role != "admin" {
+			http.Error(w, "Forbidden", http.StatusForbidden)
+			return
+		}
+	} else {
+		template.OwnerUserID = &user.ID
 	}
 
 	if err := h.service.CreateTemplate(r.Context(), template); err != nil {
@@ -161,13 +210,19 @@ func (h *PromptTemplateHandler) CreateTemplate(w http.ResponseWriter, r *http.Re
 // @Produce json
 // @Param id path int true "Template ID"
 // @Param request body promptTemplateRequest true "Template data"
-// @Security AdminAuth
+// @Security BearerAuth
 // @Success 200 {object} model.PromptTemplate
 // @Failure 400 {object} model.ErrorResponse
 // @Failure 404 {object} model.ErrorResponse
 // @Failure 500 {object} model.ErrorResponse
 // @Router /prompt-templates/{id} [put]
 func (h *PromptTemplateHandler) UpdateTemplate(w http.ResponseWriter, r *http.Request) {
+	user := middleware.GetUserFromContext(r.Context())
+	if user == nil {
+		http.Error(w, "Unauthorized", http.StatusUnauthorized)
+		return
+	}
+
 	id, err := parseTemplateID(r)
 	if err != nil {
 		http.Error(w, "Invalid template ID", http.StatusBadRequest)
@@ -182,6 +237,9 @@ func (h *PromptTemplateHandler) UpdateTemplate(w http.ResponseWriter, r *http.Re
 
 	name := strings.TrimSpace(req.Name)
 	content := strings.TrimSpace(req.Content)
+	description := strings.TrimSpace(req.Description)
+	language := strings.TrimSpace(req.Language)
+	intent := strings.TrimSpace(req.Intent)
 	if req.Name != "" && name == "" {
 		http.Error(w, "name cannot be blank", http.StatusBadRequest)
 		return
@@ -190,9 +248,23 @@ func (h *PromptTemplateHandler) UpdateTemplate(w http.ResponseWriter, r *http.Re
 		http.Error(w, "content cannot be blank", http.StatusBadRequest)
 		return
 	}
-	if name == "" && content == "" {
-		http.Error(w, "at least one of name or content is required", http.StatusBadRequest)
+	if req.Description != "" && description == "" {
+		http.Error(w, "description cannot be blank", http.StatusBadRequest)
 		return
+	}
+	if req.Language != "" && language == "" {
+		http.Error(w, "language cannot be blank", http.StatusBadRequest)
+		return
+	}
+	if req.Intent != "" && intent == "" {
+		http.Error(w, "intent cannot be blank", http.StatusBadRequest)
+		return
+	}
+	if name == "" && content == "" {
+		if description == "" && language == "" && intent == "" {
+			http.Error(w, "at least one of name, content, description, language, or intent is required", http.StatusBadRequest)
+			return
+		}
 	}
 
 	template, err := h.service.GetTemplate(r.Context(), id)
@@ -201,12 +273,29 @@ func (h *PromptTemplateHandler) UpdateTemplate(w http.ResponseWriter, r *http.Re
 		http.Error(w, err.Error(), statusCode)
 		return
 	}
+	if template.OwnerUserID != nil && *template.OwnerUserID != user.ID && user.Role != "admin" {
+		http.Error(w, "Forbidden", http.StatusForbidden)
+		return
+	}
+	if template.OwnerUserID == nil && user.Role != "admin" {
+		http.Error(w, "Forbidden", http.StatusForbidden)
+		return
+	}
 
 	if name != "" {
 		template.Name = name
 	}
 	if content != "" {
 		template.Content = content
+	}
+	if description != "" {
+		template.Description = description
+	}
+	if language != "" {
+		template.Language = language
+	}
+	if intent != "" {
+		template.Intent = intent
 	}
 
 	if err := h.service.UpdateTemplate(r.Context(), template); err != nil {
@@ -230,16 +319,37 @@ func (h *PromptTemplateHandler) UpdateTemplate(w http.ResponseWriter, r *http.Re
 // @Accept json
 // @Produce json
 // @Param id path int true "Template ID"
-// @Security AdminAuth
+// @Security BearerAuth
 // @Success 204
 // @Failure 400 {object} model.ErrorResponse
 // @Failure 404 {object} model.ErrorResponse
 // @Failure 500 {object} model.ErrorResponse
 // @Router /prompt-templates/{id} [delete]
 func (h *PromptTemplateHandler) DeleteTemplate(w http.ResponseWriter, r *http.Request) {
+	user := middleware.GetUserFromContext(r.Context())
+	if user == nil {
+		http.Error(w, "Unauthorized", http.StatusUnauthorized)
+		return
+	}
+
 	id, err := parseTemplateID(r)
 	if err != nil {
 		http.Error(w, "Invalid template ID", http.StatusBadRequest)
+		return
+	}
+
+	template, err := h.service.GetTemplate(r.Context(), id)
+	if err != nil {
+		statusCode := apperrors.GetHTTPStatusCode(err)
+		http.Error(w, err.Error(), statusCode)
+		return
+	}
+	if template.OwnerUserID != nil && *template.OwnerUserID != user.ID && user.Role != "admin" {
+		http.Error(w, "Forbidden", http.StatusForbidden)
+		return
+	}
+	if template.OwnerUserID == nil && user.Role != "admin" {
+		http.Error(w, "Forbidden", http.StatusForbidden)
 		return
 	}
 

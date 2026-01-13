@@ -3,6 +3,7 @@ package service
 
 import (
 	"context"
+	"strings"
 
 	"github.com/Jacke/downsum/internal/model"
 	"github.com/Jacke/downsum/internal/repository"
@@ -38,6 +39,15 @@ func NewPromptTemplateService(promptRepo repository.PromptTemplateRepository) *P
 // Returns:
 //   - error: Any error that occurred during the operation
 func (s *PromptTemplateService) CreateTemplate(ctx context.Context, template *model.PromptTemplate) error {
+	if strings.TrimSpace(template.Language) == "" {
+		template.Language = "en"
+	}
+	if strings.TrimSpace(template.Intent) == "" {
+		template.Intent = "overview"
+	}
+	if template.Description == "" {
+		template.Description = ""
+	}
 	return s.promptRepo.Create(ctx, template)
 }
 
@@ -64,6 +74,11 @@ func (s *PromptTemplateService) GetTemplate(ctx context.Context, id int64) (*mod
 //   - error: Any error that occurred during the operation
 func (s *PromptTemplateService) ListTemplates(ctx context.Context) ([]*model.PromptTemplate, error) {
 	return s.promptRepo.List(ctx)
+}
+
+// ListTemplatesForUser retrieves system templates and templates owned by the user.
+func (s *PromptTemplateService) ListTemplatesForUser(ctx context.Context, userID int64) ([]*model.PromptTemplate, error) {
+	return s.promptRepo.ListForUser(ctx, userID)
 }
 
 // UpdateTemplate updates an existing prompt template.
