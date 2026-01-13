@@ -95,9 +95,14 @@ func registerRoutes(app *App) {
 		// /me endpoint - authenticated user profile with statistics
 		app.authHandler.RegisterMeRoute(r)
 
-		// Admin routes - require admin role
+		// Admin routes - require admin role (legacy)
 		r.With(app.authConfig.AuthMiddleware(), app.authConfig.RequireAuth(), app.authConfig.RequireAdmin()).Group(func(r chi.Router) {
 			app.adminHandler.RegisterRoutes(r)
+		})
+
+		// RBAC management routes - require roles.manage permission
+		r.With(app.authConfig.AuthMiddleware(), app.authConfig.RequireAuth(), app.authConfig.RequirePermission("roles.manage")).Route("/admin", func(r chi.Router) {
+			app.rbacHandler.RegisterRoutes(r)
 		})
 
 		// User settings routes

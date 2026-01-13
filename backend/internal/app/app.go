@@ -63,6 +63,7 @@ type App struct {
 	userRepo         *repository.UserRepository
 	userSettingsRepo *repository.UserSettingsRepository
 	apiUsageRepo     repository.APIUsageRepository
+	rbacRepo         *repository.RBACRepository
 
 	// Services
 	storageSvc       *storage.StorageService
@@ -89,6 +90,7 @@ type App struct {
 	userSettingsHandler   *handler.UserSettingsHandler
 	authHandler           *handler.AuthHandler
 	apiUsageHandler       *handler.APIUsageHandler
+	rbacHandler           *handler.RBACHandler
 
 	authConfig *middleware.AuthConfig
 }
@@ -246,6 +248,7 @@ func (app *App) initRepositories() {
 	app.userRepo = repository.NewUserRepository(app.db)
 	app.userSettingsRepo = repository.NewUserSettingsRepository(app.db)
 	app.apiUsageRepo = repository.NewAPIUsageRepository(app.db)
+	app.rbacRepo = repository.NewRBACRepository(app.db)
 }
 
 // initServices инициализирует сервисы.
@@ -364,6 +367,7 @@ func (app *App) initHandlers(cfg *config.Config) {
 	app.adminHandler = handler.NewAdminHandler(app.subtitleSvc, app.summarySvc, app.statusSvc, app.logger)
 	app.userSettingsHandler = handler.NewUserSettingsHandler(nil, app.logger)
 	app.apiUsageHandler = handler.NewAPIUsageHandler(app.apiUsageLogger, app.logger)
+	app.rbacHandler = handler.NewRBACHandler(app.rbacRepo, app.userRepo, app.logger)
 
 	app.authConfig = middleware.NewAuthConfig(
 		app.cfg.Auth.GoogleClientID,
@@ -372,6 +376,9 @@ func (app *App) initHandlers(cfg *config.Config) {
 		app.logger,
 		app.userSvc,
 	)
+	// Set RBAC checker for permission-based middleware
+	app.authConfig.SetRBACChecker(app.rbacRepo)
+
 	app.authHandler = handler.NewAuthHandler(app.authConfig, app.logger, app.userSettingsSvc, app.subtitleRepo, cfg.Auth.RefreshSecret)
 }
 
