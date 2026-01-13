@@ -4,9 +4,11 @@ import (
 	"context"
 	"fmt"
 	"net/http"
+	"strings"
 
 	"github.com/Jacke/downsum/internal/config"
 	"github.com/sashabaranov/go-openai"
+	"go.uber.org/zap"
 )
 
 // OpenRouterProvider implements the AIProvider interface for OpenRouter's API
@@ -14,6 +16,7 @@ import (
 type OpenRouterProvider struct {
 	client *openai.Client
 	config config.ProviderConfig
+	logger *zap.Logger
 }
 
 // openRouterHTTPClient creates an HTTP client with OpenRouter-specific headers
@@ -31,7 +34,7 @@ func (c *openRouterHTTPClient) Do(req *http.Request) (*http.Response, error) {
 }
 
 // NewOpenRouterProvider creates a new OpenRouter provider instance
-func NewOpenRouterProvider(cfg config.ProviderConfig) (*OpenRouterProvider, error) {
+func NewOpenRouterProvider(cfg config.ProviderConfig, logger *zap.Logger) (*OpenRouterProvider, error) {
 	if cfg.APIKey == "" {
 		return nil, fmt.Errorf("OpenRouter API key is required")
 	}
@@ -53,6 +56,7 @@ func NewOpenRouterProvider(cfg config.ProviderConfig) (*OpenRouterProvider, erro
 	return &OpenRouterProvider{
 		client: openai.NewClientWithConfig(clientConfig),
 		config: cfg,
+		logger: logger,
 	}, nil
 }
 
@@ -87,15 +91,27 @@ func (p *OpenRouterProvider) GenerateCompletion(ctx context.Context, req *Comple
 	}
 
 	// Convert to our generic response format
-	return &CompletionResponse{
-		Content:       resp.Choices[0].Message.Content,
-		InputTokens:   resp.Usage.PromptTokens,
-		OutputTokens:  resp.Usage.CompletionTokens,
-		TotalTokens:   resp.Usage.TotalTokens,
-		Model:         resp.Model,
-		Provider:      "openrouter",
-		FinishReason:  string(resp.Choices[0].FinishReason),
-	}, nil
+	result := &CompletionResponse{
+		Content:      resp.Choices[0].Message.Content,
+		InputTokens:  resp.Usage.PromptTokens,
+		OutputTokens: resp.Usage.CompletionTokens,
+		TotalTokens:  resp.Usage.TotalTokens,
+		Model:        resp.Model,
+		Provider:     "openrouter",
+		FinishReason: string(resp.Choices[0].FinishReason),
+	}
+
+	if p.logger != nil {
+		p.logger.Info("openrouter completion",
+			zap.String("model", req.Model),
+			zap.Int("input_tokens", result.InputTokens),
+			zap.Int("output_tokens", result.OutputTokens),
+			zap.String("prompt_preview", truncateMessages(messages, 1200)),
+			zap.String("response_preview", truncateString(result.Content, 1200)),
+		)
+	}
+
+	return result, nil
 }
 
 // GetModelInfo retrieves pricing and configuration for a specific model
@@ -113,4 +129,30 @@ func (p *OpenRouterProvider) GetModelInfo(modelName string) (*ModelInfo, error) 
 // GetProviderName returns the name of the provider
 func (p *OpenRouterProvider) GetProviderName() string {
 	return "openrouter"
+}
+
+func truncateString(value string, max int) string {
+	if max <= 0 || len(value) <= max {
+		return value
+	}
+	return value[:max] + "...[truncated]"
+}
+
+func truncateMessages(messages []openai.ChatCompletionMessage, max int) string {
+	if len(messages) == 0 {
+		return ""
+	}
+	var builder strings.Builder
+	for _, msg := range messages {
+		if builder.Len() > 0 {
+			builder.WriteString("\n\n")
+		}
+		builder.WriteString(msg.Role)
+		builder.WriteString(": ")
+		builder.WriteString(msg.Content)
+		if builder.Len() >= max {
+			break
+		}
+	}
+	return truncateString(builder.String(), max)
 }
