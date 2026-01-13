@@ -117,6 +117,20 @@ func (s *SubtitleContentService) GetSubtitleMetadata(ctx context.Context, videoI
 	return metadata, nil
 }
 
+// HasSubtitleFiles checks whether at least one subtitle file exists for a video.
+func (s *SubtitleContentService) HasSubtitleFiles(ctx context.Context, videoID string) (bool, error) {
+	for _, filename := range []string{"subtitle.txt", "subtitle.srt"} {
+		exists, err := s.storage.Exists(ctx, filepath.Join(videoID, filename))
+		if err != nil {
+			return false, err
+		}
+		if exists {
+			return true, nil
+		}
+	}
+	return false, nil
+}
+
 // DeleteSubtitleContent removes all subtitle files for a video.
 // It deletes the entire directory containing the subtitle files.
 //

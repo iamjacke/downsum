@@ -16,8 +16,10 @@ import (
 
 // SubtitleService handles subtitle-related business logic.
 // It manages operations for retrieving, creating, updating, and deleting subtitles.
+// This service acts as a facade combining subtitle metadata and content operations.
 type SubtitleService struct {
 	subtitleRepo repository.SubtitleRepository
+	contentSvc   *SubtitleContentService
 	youtubeSvc   *YouTubeService
 	cfg          *config.Config
 	db           *sqlx.DB
@@ -25,9 +27,10 @@ type SubtitleService struct {
 }
 
 // NewSubtitleService creates a new instance of SubtitleService.
-// It requires a subtitle repository, YouTube service, configuration, and database connection.
+// It requires a subtitle repository, content service, YouTube service, configuration, and database connection.
 func NewSubtitleService(
 	subtitleRepo repository.SubtitleRepository,
+	contentSvc *SubtitleContentService,
 	youtubeSvc *YouTubeService,
 	cfg *config.Config,
 	db *sqlx.DB,
@@ -35,6 +38,7 @@ func NewSubtitleService(
 ) *SubtitleService {
 	return &SubtitleService{
 		subtitleRepo: subtitleRepo,
+		contentSvc:   contentSvc,
 		youtubeSvc:   youtubeSvc,
 		cfg:          cfg,
 		db:           db,
@@ -175,4 +179,82 @@ func (s *SubtitleService) FetchAndSaveMetadata(ctx context.Context, videoID stri
 	}
 
 	return metadata, nil
+}
+
+// GetContent retrieves subtitle content by video ID and filename.
+// This method delegates to SubtitleContentService.
+//
+// Parameters:
+//   - ctx: The context for the operation
+//   - videoID: The YouTube video ID
+//   - filename: The name of the subtitle file
+//
+// Returns:
+//   - []byte: The file content
+//   - error: Any error that occurred during retrieval
+func (s *SubtitleService) GetContent(ctx context.Context, videoID string, filename string) ([]byte, error) {
+	return s.contentSvc.GetSubtitleContent(ctx, videoID, filename)
+}
+
+// HasSubtitleFiles checks whether subtitle files exist for a video.
+// This method combines database check and file system check.
+//
+// Parameters:
+//   - ctx: The context for the operation
+//   - videoID: The YouTube video ID
+//
+// Returns:
+//   - bool: True if subtitle files exist
+//   - error: Any error that occurred during the check
+func (s *SubtitleService) HasSubtitleFiles(ctx context.Context, videoID string) (bool, error) {
+	// Check database first
+	if !s.HasSubtitles(ctx, videoID) {
+		return false, nil
+	}
+
+	// Check file system
+	return s.contentSvc.HasSubtitleFiles(ctx, videoID)
+}
+
+// SubtitlesExist checks if subtitles exist both in database and file system.
+// This is the canonical method for checking subtitle existence.
+//
+// Parameters:
+//   - ctx: The context for the operation
+//   - videoID: The YouTube video ID
+//
+// Returns:
+//   - bool: True if subtitles exist in both database and file system
+//   - error: Any error that occurred during the check
+func (s *SubtitleService) SubtitlesExist(ctx context.Context, videoID string) (bool, error) {
+	return s.HasSubtitleFiles(ctx, videoID)
+}
+
+// GetAbsolutePath returns the absolute file path for a subtitle file.
+// This method delegates to SubtitleContentService.
+//
+// Parameters:
+//   - videoID: The YouTube video ID
+//   - filename: The name of the subtitle file
+//
+// Returns:
+//   - string: The absolute file path
+//   - bool: True if the path is available (local storage only)
+func (s *SubtitleService) GetAbsolutePath(videoID, filename string) (string, bool) {
+	return s.contentSvc.GetAbsolutePath(videoID, filename)
+}
+
+// DownloadAndSaveSubtitle downloads and saves a subtitle file.
+// This method delegates to SubtitleContentService.
+//
+// Parameters:
+//   - ctx: The context for the operation
+//   - videoID: The YouTube video ID
+//   - format: The subtitle format (srt, txt, etc.)
+//
+// Returns:
+//   - []byte: The downloaded content
+//   - error: Any error that occurred during download
+func (s *SubtitleService) DownloadAndSaveSubtitle(ctx context.Context, videoID string, format string) ([]byte, error) {
+	return s.contentSvc.DownloadAndSaveSubtitle(ctx, videoID, format)
 }
