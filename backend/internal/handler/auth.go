@@ -1,6 +1,7 @@
 package handler
 
 import (
+	"context"
 	"database/sql"
 	"encoding/json"
 	"errors"
@@ -36,20 +37,27 @@ var (
 	refreshTokenSecret = os.Getenv("REFRESH_TOKEN_SECRET")
 )
 
+// SubtitleRepositoryPort defines the interface for subtitle statistics
+type SubtitleRepositoryPort interface {
+	GetUserStats(ctx context.Context, userID int64) (*model.UserStats, error)
+}
+
 // AuthHandler handles authentication related requests
 type AuthHandler struct {
 	authConfig          *middleware.AuthConfig
 	logger              *zap.Logger
 	userSettingsService model.UserSettingsService
+	subtitleRepo        SubtitleRepositoryPort
 	refreshTokenSecret  string
 }
 
 // NewAuthHandler creates a new AuthHandler
-func NewAuthHandler(authConfig *middleware.AuthConfig, logger *zap.Logger, userSettingsService model.UserSettingsService, refreshTokenSecret string) *AuthHandler {
+func NewAuthHandler(authConfig *middleware.AuthConfig, logger *zap.Logger, userSettingsService model.UserSettingsService, subtitleRepo SubtitleRepositoryPort, refreshTokenSecret string) *AuthHandler {
 	return &AuthHandler{
 		authConfig:          authConfig,
 		logger:              logger,
 		userSettingsService: userSettingsService,
+		subtitleRepo:        subtitleRepo,
 		refreshTokenSecret:  refreshTokenSecret,
 	}
 }
@@ -198,6 +206,14 @@ func (h *AuthHandler) Callback(w http.ResponseWriter, r *http.Request) {
 	// Set cookies
 	setAuthCookies(w, accessToken, refreshToken)
 
+	// Redirect to frontend with success indicator
+	frontendURL := config.AppConfig.Server.FrontendURL
+	if frontendURL != "" {
+		http.Redirect(w, r, frontendURL+"?auth=success", http.StatusTemporaryRedirect)
+		return
+	}
+
+	// Fallback to JSON response if no frontend URL configured
 	w.Header().Set("Content-Type", "application/json")
 	_ = json.NewEncoder(w).Encode(map[string]interface{}{
 		"user": user,
@@ -322,6 +338,50 @@ func (h *AuthHandler) Profile(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
+// @Summary Get current user profile with statistics
+// @Description Returns the current authenticated user's profile information including activity statistics
+// @Tags auth
+// @Accept json
+// @Produce json
+// @Success 200 {object} model.UserProfileResponse
+// @Failure 401 {object} model.ErrorResponse
+// @Failure 500 {object} model.ErrorResponse
+// @Router /me [get]
+// @Security BearerAuth
+func (h *AuthHandler) Me(w http.ResponseWriter, r *http.Request) {
+	user := middleware.GetUserFromContext(r.Context())
+	if user == nil {
+		http.Error(w, "Unauthorized", http.StatusUnauthorized)
+		return
+	}
+
+	// Get user statistics
+	stats, err := h.subtitleRepo.GetUserStats(r.Context(), user.ID)
+	if err != nil {
+		h.logger.Error("Failed to get user stats", zap.Error(err), zap.Int64("user_id", user.ID))
+		http.Error(w, "Internal server error", http.StatusInternalServerError)
+		return
+	}
+
+	response := model.UserProfileResponse{
+		ID:        user.ID,
+		Email:     user.Email,
+		Name:      user.Name,
+		Picture:   user.Picture,
+		Role:      user.Role,
+		CreatedAt: user.CreatedAt,
+		UpdatedAt: user.UpdatedAt,
+		Stats:     *stats,
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	if err := json.NewEncoder(w).Encode(response); err != nil {
+		h.logger.Error("Failed to encode user profile response", zap.Error(err))
+		http.Error(w, "Internal server error", http.StatusInternalServerError)
+		return
+	}
+}
+
 // RegisterRoutes registers the auth routes
 func (h *AuthHandler) RegisterRoutes(r chi.Router) {
 	r.Route("/auth", func(r chi.Router) {
@@ -332,5 +392,12 @@ func (h *AuthHandler) RegisterRoutes(r chi.Router) {
 		})
 		r.Post("/refresh", h.Refresh)
 		r.Post("/logout", h.Logout)
+	})
+}
+
+// RegisterMeRoute registers the /me route (call from main routes)
+func (h *AuthHandler) RegisterMeRoute(r chi.Router) {
+	r.Get("/me", func(w http.ResponseWriter, r *http.Request) {
+		h.authConfig.AuthMiddleware()(h.authConfig.RequireAuth()(http.HandlerFunc(h.Me))).ServeHTTP(w, r)
 	})
 }

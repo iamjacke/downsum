@@ -65,6 +65,9 @@ func (s *UserService) GetOrCreateUser(email, name, picture, googleID string) (*m
 	}
 
 	// Create new user
+	// Note: Role is kept for backward compatibility, but actual permissions
+	// are now managed via the user_roles table in the RBAC system.
+	// The migration automatically assigns the 'user' role to new users.
 	user = &model.User{
 		Email:    email,
 		Name:     name,
@@ -76,6 +79,7 @@ func (s *UserService) GetOrCreateUser(email, name, picture, googleID string) (*m
 		return nil, err
 	}
 
+	s.logger.Info("Created new user", zap.Int64("userID", user.ID), zap.String("email", email))
 	return user, nil
 }
 
