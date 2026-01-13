@@ -8,7 +8,7 @@ import (
 
 // Summary represents a generated summary for subtitles
 type Summary struct {
-	ID               int64     `json:"id"`
+	ID               string    `json:"id"`
 	SubtitleID       int64     `json:"subtitle_id"`
 	Language         string    `json:"language"`
 	PromptTemplateID int64     `json:"prompt_template_id"`
@@ -45,9 +45,7 @@ func FromDBSummary(dbSummary *db.Summary) *Summary {
 	}
 
 	// Handle optional fields from database
-	if dbSummary.Cost.Valid {
-		summary.Cost = dbSummary.Cost.Float64
-	}
+	summary.Cost = dbSummary.Cost
 
 	if dbSummary.Model.Valid {
 		summary.Model = dbSummary.Model.String
