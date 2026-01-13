@@ -227,7 +227,7 @@ func (s *SummaryService) GenerateSummary(ctx context.Context, subtitleID int64, 
 // Returns:
 //   - *model.Summary: The retrieved summary
 //   - error: Any error that occurred during retrieval
-func (s *SummaryService) GetSummary(ctx context.Context, summaryID int64) (*model.Summary, error) {
+func (s *SummaryService) GetSummary(ctx context.Context, summaryID string) (*model.Summary, error) {
 	return s.repo.Get(ctx, summaryID)
 }
 
@@ -252,7 +252,7 @@ func (s *SummaryService) GetSummariesBySubtitleID(ctx context.Context, subtitleI
 //
 // Returns:
 //   - error: Any error that occurred during deletion
-func (s *SummaryService) DeleteSummary(ctx context.Context, summaryID int64) error {
+func (s *SummaryService) DeleteSummary(ctx context.Context, summaryID string) error {
 	return s.repo.Delete(ctx, summaryID)
 }
 
@@ -286,6 +286,17 @@ func (s *SummaryService) GenerateSummaryByVideoID(ctx context.Context, videoID s
 		return nil, fmt.Errorf("failed to update summary: %w", err)
 	}
 
+	subtitleID := subtitle.ID
+	templateID := summary.PromptTemplateID
+	if err := s.repo.MarkStaleSummariesFailed(ctx, subtitleID, templateID, summary.ID, "superseded by completed summary"); err != nil {
+		s.logger.Warn("failed to mark stale summaries as failed",
+			zap.Int64("subtitle_id", subtitleID),
+			zap.Int64("template_id", templateID),
+			zap.String("summary_id", summary.ID),
+			zap.Error(err),
+		)
+	}
+
 	return summary, nil
 }
 
@@ -312,7 +323,7 @@ func (s *SummaryService) ListSummariesBySubtitle(ctx context.Context, subtitleID
 // Returns:
 //   - *model.Summary: The newly generated summary
 //   - error: Any error that occurred during regeneration
-func (s *SummaryService) RegenerateSummary(ctx context.Context, summaryID int64) (*model.Summary, error) {
+func (s *SummaryService) RegenerateSummary(ctx context.Context, summaryID string) (*model.Summary, error) {
 	// Get the original summary
 	originalSummary, err := s.repo.Get(ctx, summaryID)
 	if err != nil {
@@ -456,7 +467,7 @@ func (s *SummaryService) GenerateSummaryWithTemplate(
 	}
 
 	// Render template with content
-	prompt, err := s.renderTemplate(promptTemplate.Content, content)
+	prompt, err := s.renderTemplate(promptTemplate.Content, content, language)
 	if err != nil {
 		return nil, fmt.Errorf("failed to render template: %w", err)
 	}
@@ -466,10 +477,6 @@ func (s *SummaryService) GenerateSummaryWithTemplate(
 	if err != nil {
 		return nil, fmt.Errorf("failed to check chunking: %w", err)
 	}
-
-	var chunkResult *ChunkResult
-	var summaryContent string
-	var totalCost float64
 
 	// Get user ID for logging
 	var userID *int64
@@ -503,11 +510,164 @@ func (s *SummaryService) GenerateSummaryWithTemplate(
 		return nil, fmt.Errorf("failed to create summary record: %w", err)
 	}
 
+	return s.runSummaryGeneration(
+		ctx,
+		summary,
+		subtitle,
+		promptTemplate,
+		content,
+		prompt,
+		provider,
+		modelName,
+		language,
+		needsChunking,
+		tokenCount,
+		userID,
+		startTime,
+	)
+}
+
+// GenerateSummaryWithTemplateForSummaryID runs generation for an existing summary record.
+func (s *SummaryService) GenerateSummaryWithTemplateForSummaryID(
+	ctx context.Context,
+	summaryID string,
+	subtitleID int64,
+	templateID int64,
+	language string,
+	providerName string,
+	modelName string,
+) (*model.Summary, error) {
+	startTime := time.Now()
+
+	if summaryID == "" {
+		return nil, fmt.Errorf("summary id is required")
+	}
+
+	// Get subtitle to get videoID and userID
+	subtitle, err := s.subtitleRepo.GetByID(ctx, subtitleID)
+	if err != nil {
+		return nil, fmt.Errorf("failed to get subtitle: %w", err)
+	}
+
+	// Set defaults
+	if language == "" {
+		language = "en"
+	}
+
+	// Get AI provider
+	var provider AIProvider
+	if providerName != "" {
+		provider, err = s.providerFactory.GetProvider(providerName)
+	} else {
+		provider, err = s.providerFactory.GetDefaultProvider()
+	}
+	if err != nil {
+		return nil, fmt.Errorf("failed to get AI provider: %w", err)
+	}
+
+	// Use default model if not specified
+	if modelName == "" {
+		modelName = s.aiConfig.Summarization.DefaultModel
+	}
+
+	// Load subtitle content from storage
+	subtitlePath := filepath.Join(subtitle.VideoID, "subtitle.txt")
+	contentBytes, err := s.storage.Get(ctx, subtitlePath)
+	if err != nil {
+		return nil, fmt.Errorf("failed to load subtitle content: %w", err)
+	}
+	content := string(contentBytes)
+
+	// Load prompt template
+	promptTemplate, err := s.promptRepo.Get(ctx, templateID)
+	if err != nil {
+		return nil, fmt.Errorf("failed to load prompt template: %w", err)
+	}
+
+	// Render template with content
+	prompt, err := s.renderTemplate(promptTemplate.Content, content, language)
+	if err != nil {
+		return nil, fmt.Errorf("failed to render template: %w", err)
+	}
+
+	// Check if chunking is needed
+	needsChunking, tokenCount, err := s.chunkingStrategy.NeedsChunking(content)
+	if err != nil {
+		return nil, fmt.Errorf("failed to check chunking: %w", err)
+	}
+
+	// Get user ID for logging
+	var userID *int64
+	if subtitle.UserID > 0 {
+		uid := subtitle.UserID
+		userID = &uid
+	}
+
+	existing, err := s.repo.Get(ctx, summaryID)
+	if err != nil {
+		return nil, fmt.Errorf("failed to load summary: %w", err)
+	}
+
+	if existing.SubtitleID != subtitleID || existing.PromptTemplateID != templateID {
+		return nil, fmt.Errorf("summary params mismatch for id %s", summaryID)
+	}
+
+	existing.Language = language
+	existing.Provider = provider.GetProviderName()
+	existing.Model = modelName
+	existing.Status = "processing"
+	existing.UpdatedAt = time.Now()
+	if err := s.repo.Update(ctx, existing); err != nil {
+		s.logger.Warn("failed to set summary to processing",
+			zap.String("summary_id", existing.ID),
+			zap.Error(err),
+		)
+	}
+
+	return s.runSummaryGeneration(
+		ctx,
+		existing,
+		subtitle,
+		promptTemplate,
+		content,
+		prompt,
+		provider,
+		modelName,
+		language,
+		needsChunking,
+		tokenCount,
+		userID,
+		startTime,
+	)
+}
+
+func (s *SummaryService) runSummaryGeneration(
+	ctx context.Context,
+	summary *model.Summary,
+	subtitle *model.Subtitle,
+	promptTemplate *model.PromptTemplate,
+	content string,
+	prompt string,
+	provider AIProvider,
+	modelName string,
+	language string,
+	needsChunking bool,
+	tokenCount int,
+	userID *int64,
+	startTime time.Time,
+) (*model.Summary, error) {
+	var (
+		chunkResult    *ChunkResult
+		summaryContent string
+		totalCost      float64
+		err            error
+	)
+
 	summaryID := &summary.ID
 
 	s.logger.Info("starting summary generation",
-		zap.Int64("summary_id", summary.ID),
-		zap.Int64("subtitle_id", subtitleID),
+		zap.String("summary_id", summary.ID),
+		zap.Int64("subtitle_id", summary.SubtitleID),
 		zap.String("provider", provider.GetProviderName()),
 		zap.String("model", modelName),
 		zap.Bool("needs_chunking", needsChunking),
@@ -522,7 +682,7 @@ func (s *SummaryService) GenerateSummaryWithTemplate(
 			// Chunk summarize function
 			func(ctx context.Context, chunk string) (string, int, int, error) {
 				// Render chunk template
-				chunkPrompt, err := s.renderTemplate(promptTemplate.Content, chunk)
+				chunkPrompt, err := s.renderTemplate(promptTemplate.Content, chunk, summary.Language)
 				if err != nil {
 					return "", 0, 0, err
 				}
@@ -608,7 +768,8 @@ func (s *SummaryService) GenerateSummaryWithTemplate(
 
 		if err != nil {
 			summary.Status = "failed"
-			summary.Error = err.Error()
+			summary.Error = model.SanitizeSummaryError(err)
+			summary.UpdatedAt = time.Now()
 			_ = s.repo.Update(ctx, summary)
 			return nil, fmt.Errorf("failed to process chunks: %w", err)
 		}
@@ -659,7 +820,8 @@ func (s *SummaryService) GenerateSummaryWithTemplate(
 
 		if err != nil {
 			summary.Status = "failed"
-			summary.Error = err.Error()
+			summary.Error = model.SanitizeSummaryError(err)
+			summary.UpdatedAt = time.Now()
 			_ = s.repo.Update(ctx, summary)
 			return nil, fmt.Errorf("failed to generate summary: %w", err)
 		}
@@ -669,10 +831,11 @@ func (s *SummaryService) GenerateSummaryWithTemplate(
 	}
 
 	// Save summary to storage
-	storagePath := filepath.Join(subtitle.VideoID, "summaries", fmt.Sprintf("%d.txt", summary.ID))
+	storagePath := filepath.Join(subtitle.VideoID, "summaries", fmt.Sprintf("%s.txt", summary.ID))
 	if err := s.storage.Put(ctx, storagePath, []byte(summaryContent)); err != nil {
 		summary.Status = "failed"
-		summary.Error = fmt.Sprintf("failed to save summary: %v", err)
+		summary.Error = model.SanitizeSummaryError(fmt.Errorf("failed to save summary: %w", err))
+		summary.UpdatedAt = time.Now()
 		_ = s.repo.Update(ctx, summary)
 		return nil, fmt.Errorf("failed to save summary to storage: %w", err)
 	}
@@ -691,7 +854,7 @@ func (s *SummaryService) GenerateSummaryWithTemplate(
 	}
 
 	s.logger.Info("summary generation completed",
-		zap.Int64("summary_id", summary.ID),
+		zap.String("summary_id", summary.ID),
 		zap.Int("token_count", tokenCount),
 		zap.Float64("cost", totalCost),
 		zap.Int32("processing_time_ms", processingTime),
@@ -720,14 +883,24 @@ func (s *SummaryService) GetOrCreateSummary(
 	templateID int64,
 	language string,
 ) (*model.Summary, bool, error) {
-	// Check for existing completed summary
-	existing, err := s.repo.GetBySubtitleAndTemplate(ctx, subtitleID, templateID)
-	if err == nil && existing != nil && existing.Status == "completed" {
-		s.logger.Info("found cached summary",
-			zap.Int64("summary_id", existing.ID),
-			zap.Int64("subtitle_id", subtitleID),
-		)
-		return existing, true, nil
+	// Check for existing summary (completed or in-flight) for the same params.
+	existing, err := s.repo.GetLatestBySubtitleTemplateLanguage(ctx, subtitleID, templateID, language)
+	if err == nil && existing != nil {
+		if existing.Status == "completed" {
+			s.logger.Info("found cached summary",
+				zap.String("summary_id", existing.ID),
+				zap.Int64("subtitle_id", subtitleID),
+			)
+			return existing, true, nil
+		}
+		if existing.Status == "pending" || existing.Status == "processing" {
+			s.logger.Info("found in-flight summary",
+				zap.String("summary_id", existing.ID),
+				zap.Int64("subtitle_id", subtitleID),
+				zap.String("status", existing.Status),
+			)
+			return existing, false, nil
+		}
 	}
 
 	// Create new pending summary
@@ -742,11 +915,23 @@ func (s *SummaryService) GetOrCreateSummary(
 	}
 
 	if err := s.repo.Create(ctx, summary); err != nil {
+		// Handle race with unique in-flight constraint.
+		if strings.Contains(err.Error(), "UNIQUE") || strings.Contains(err.Error(), "unique") {
+			existing, fetchErr := s.repo.GetLatestBySubtitleTemplateLanguage(ctx, subtitleID, templateID, language)
+			if fetchErr == nil && existing != nil {
+				if existing.Status == "completed" {
+					return existing, true, nil
+				}
+				if existing.Status == "pending" || existing.Status == "processing" {
+					return existing, false, nil
+				}
+			}
+		}
 		return nil, false, fmt.Errorf("failed to create summary: %w", err)
 	}
 
 	s.logger.Info("created new summary record",
-		zap.Int64("summary_id", summary.ID),
+		zap.String("summary_id", summary.ID),
 		zap.Int64("subtitle_id", subtitleID),
 	)
 
@@ -755,7 +940,14 @@ func (s *SummaryService) GetOrCreateSummary(
 
 // renderTemplate renders a prompt template with content.
 // Replaces {{.Content}} placeholder with actual content.
-func (s *SummaryService) renderTemplate(templateStr string, content string) (string, error) {
+func (s *SummaryService) renderTemplate(templateStr string, content string, language string) (string, error) {
+	if !strings.Contains(templateStr, "{{.Content}}") {
+		templateStr = templateStr + "\n\n{{.Content}}"
+	}
+	if strings.TrimSpace(language) != "" {
+		templateStr = templateStr + "\n\nRespond in language: " + language
+	}
+
 	tmpl, err := template.New("prompt").Parse(templateStr)
 	if err != nil {
 		return "", fmt.Errorf("failed to parse template: %w", err)
