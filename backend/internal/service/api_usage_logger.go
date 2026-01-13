@@ -36,7 +36,7 @@ func (l *APIUsageLogger) LogAPICall(ctx context.Context, log *model.APIUsageLog)
 		return err
 	}
 
-	l.logger.Debug("logged API usage",
+	l.logger.Info("logged API usage",
 		zap.Int64("log_id", log.ID),
 		zap.String("provider", log.Provider),
 		zap.String("model", log.Model),
@@ -52,7 +52,7 @@ func (l *APIUsageLogger) LogAPICall(ctx context.Context, log *model.APIUsageLog)
 func (l *APIUsageLogger) LogCompletionRequest(
 	ctx context.Context,
 	userID *int64,
-	summaryID *int64,
+	summaryID *string,
 	provider string,
 	modelName string,
 	operation string,
@@ -107,7 +107,7 @@ func (l *APIUsageLogger) GetUsageByUser(ctx context.Context, userID int64, from,
 }
 
 // GetUsageBySummary retrieves all API usage logs for a specific summary
-func (l *APIUsageLogger) GetUsageBySummary(ctx context.Context, summaryID int64) ([]*model.APIUsageLog, error) {
+func (l *APIUsageLogger) GetUsageBySummary(ctx context.Context, summaryID string) ([]*model.APIUsageLog, error) {
 	return l.repo.GetBySummary(ctx, summaryID)
 }
 
@@ -174,7 +174,7 @@ func (l *APIUsageLogger) GetUserTotalCost(ctx context.Context, userID int64, fro
 }
 
 // GetSummaryTotalCost calculates total cost and tokens for a summary
-func (l *APIUsageLogger) GetSummaryTotalCost(ctx context.Context, summaryID int64) (float64, int, int, error) {
+func (l *APIUsageLogger) GetSummaryTotalCost(ctx context.Context, summaryID string) (float64, int, int, error) {
 	return l.repo.GetSummaryTotalCost(ctx, summaryID)
 }
 

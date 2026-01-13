@@ -15,7 +15,7 @@ type APIUsageRepository interface {
 	Create(ctx context.Context, log *model.APIUsageLog) error
 	GetByID(ctx context.Context, id int64) (*model.APIUsageLog, error)
 	GetByUser(ctx context.Context, userID int64, from, to time.Time, limit, offset int) ([]*model.APIUsageLog, error)
-	GetBySummary(ctx context.Context, summaryID int64) ([]*model.APIUsageLog, error)
+	GetBySummary(ctx context.Context, summaryID string) ([]*model.APIUsageLog, error)
 	GetByProvider(ctx context.Context, provider string, from, to time.Time, limit, offset int) ([]*model.APIUsageLog, error)
 	GetByModel(ctx context.Context, model string, from, to time.Time, limit, offset int) ([]*model.APIUsageLog, error)
 	GetByStatus(ctx context.Context, status string, from, to time.Time, limit, offset int) ([]*model.APIUsageLog, error)
@@ -24,7 +24,7 @@ type APIUsageRepository interface {
 	GetAggregatedStatsByModel(ctx context.Context, from, to time.Time) ([]*model.ModelStats, error)
 	GetAggregatedStatsByOperation(ctx context.Context, from, to time.Time) ([]*model.OperationStats, error)
 	GetUserTotalCost(ctx context.Context, userID int64, from, to time.Time) (float64, error)
-	GetSummaryTotalCost(ctx context.Context, summaryID int64) (float64, int, int, error)
+	GetSummaryTotalCost(ctx context.Context, summaryID string) (float64, int, int, error)
 	Count(ctx context.Context, from, to time.Time) (int64, error)
 	DeleteOld(ctx context.Context, before time.Time) error
 }
@@ -55,12 +55,12 @@ func (r *apiUsageRepository) Create(ctx context.Context, log *model.APIUsageLog)
 			}(),
 			Valid: log.UserID != nil,
 		},
-		SummaryID: sql.NullInt64{
-			Int64: func() int64 {
+		SummaryID: sql.NullString{
+			String: func() string {
 				if log.SummaryID != nil {
 					return *log.SummaryID
 				}
-				return 0
+				return ""
 			}(),
 			Valid: log.SummaryID != nil,
 		},
@@ -122,8 +122,8 @@ func (r *apiUsageRepository) GetByUser(ctx context.Context, userID int64, from, 
 }
 
 // GetBySummary retrieves all API usage logs for a specific summary
-func (r *apiUsageRepository) GetBySummary(ctx context.Context, summaryID int64) ([]*model.APIUsageLog, error) {
-	dbLogs, err := r.queries.GetAPIUsageLogsBySummary(ctx, sql.NullInt64{Int64: summaryID, Valid: true})
+func (r *apiUsageRepository) GetBySummary(ctx context.Context, summaryID string) ([]*model.APIUsageLog, error) {
+	dbLogs, err := r.queries.GetAPIUsageLogsBySummary(ctx, sql.NullString{String: summaryID, Valid: summaryID != ""})
 	if err != nil {
 		return nil, err
 	}
@@ -327,8 +327,8 @@ func (r *apiUsageRepository) GetUserTotalCost(ctx context.Context, userID int64,
 }
 
 // GetSummaryTotalCost calculates total cost and tokens for a summary
-func (r *apiUsageRepository) GetSummaryTotalCost(ctx context.Context, summaryID int64) (float64, int, int, error) {
-	result, err := r.queries.GetSummaryTotalCost(ctx, sql.NullInt64{Int64: summaryID, Valid: true})
+func (r *apiUsageRepository) GetSummaryTotalCost(ctx context.Context, summaryID string) (float64, int, int, error) {
+	result, err := r.queries.GetSummaryTotalCost(ctx, sql.NullString{String: summaryID, Valid: summaryID != ""})
 	if err != nil {
 		return 0, 0, 0, err
 	}
@@ -393,7 +393,7 @@ func (r *apiUsageRepository) toModel(dbLog db.ApiUsageLog) *model.APIUsageLog {
 	}
 
 	if dbLog.SummaryID.Valid {
-		summaryID := dbLog.SummaryID.Int64
+		summaryID := dbLog.SummaryID.String
 		log.SummaryID = &summaryID
 	}
 
