@@ -68,8 +68,8 @@ backend/cmd/server/__debug_bin*
 backend/server
 backend/cookies.txt
 backend/internal/worker/data/
-storage/
-storage/*
+/storage/
+/storage/*
 supabase/.temp/
 
 # ---- Frontend node_modules ----
