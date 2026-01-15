@@ -62,6 +62,11 @@ func (m *MockSubtitleContentService) DownloadAndSaveSubtitleWithPyOut(ctx contex
 	return args.Get(0).([]byte), args.Error(1)
 }
 
+func (m *MockSubtitleContentService) ValidateSubtitleFiles(ctx context.Context, videoID string) error {
+	args := m.Called(ctx, videoID)
+	return args.Error(0)
+}
+
 // Вспомогательный тип для мокирования SaveMetadata у реального StorageService
 
 type StorageServiceWithMockedSaveMetadata struct {
@@ -97,8 +102,9 @@ func TestHandleFetchTask_FullFlow(t *testing.T) {
 
 	// Ожидания моков
 	mockSubtitleSvc.On("GetSubtitleGoOutputWithRetry", mock.Anything, videoID, 3).Return(&service.PyOutput{Title: title, Token: "test-token"}, nil).Once()
-	mockSubtitleSvc.On("DownloadAndSaveSubtitleWithPyOut", mock.Anything, videoID, "txt", mock.AnythingOfType("*service.PyOutput")).Return([]byte("txt content"), nil).Once()
-	mockSubtitleSvc.On("DownloadAndSaveSubtitleWithPyOut", mock.Anything, videoID, "srt", mock.AnythingOfType("*service.PyOutput")).Return([]byte("srt content"), nil).Once()
+	mockSubtitleSvc.On("DownloadAndSaveSubtitleWithPyOut", mock.Anything, videoID, "txt", mock.AnythingOfType("*model.PyOutput")).Return([]byte("txt content"), nil).Once()
+	mockSubtitleSvc.On("DownloadAndSaveSubtitleWithPyOut", mock.Anything, videoID, "srt", mock.AnythingOfType("*model.PyOutput")).Return([]byte("srt content"), nil).Once()
+	mockSubtitleSvc.On("ValidateSubtitleFiles", mock.Anything, videoID).Return(nil).Once()
 
 	handlers := NewTaskHandlers(logger, mockSubtitleSvc, nil, nil, nil, storageSvc, stateManager, nil)
 

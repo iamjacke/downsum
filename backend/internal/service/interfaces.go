@@ -36,6 +36,7 @@ type SubtitleContentServiceInterface interface {
 	GetSubtitlePyOutputWithRetry(ctx context.Context, videoID string, maxRetries int) (*PyOutput, error)
 	GetSubtitleGoOutputWithRetry(ctx context.Context, videoID string, maxRetries int) (*PyOutput, error)
 	DownloadAndSaveSubtitleWithPyOut(ctx context.Context, videoID string, format string, pyOut *PyOutput) ([]byte, error)
+	ValidateSubtitleFiles(ctx context.Context, videoID string) error
 }
 
 // StateManagerInterface defines the interface for state management
