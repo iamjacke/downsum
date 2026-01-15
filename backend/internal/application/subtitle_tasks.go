@@ -20,6 +20,7 @@ type SubtitleContentPort interface {
 	DownloadAndSaveSubtitleWithPyOut(ctx context.Context, videoID string, format string, pyOut *model.PyOutput) ([]byte, error)
 	GetSubtitleContent(ctx context.Context, videoID string, format string) ([]byte, error)
 	DeleteSubtitleContent(ctx context.Context, videoID string) error
+	ValidateSubtitleFiles(ctx context.Context, videoID string) error
 }
 
 // StoragePort defines storage operations needed by tasks.
@@ -157,6 +158,16 @@ func (s *SubtitleTaskService) FetchSubtitles(ctx context.Context, videoID string
 		joinedErr := errors.Join(errs...)
 		s.stateManager.SetState(videoID, service.StateError, 0, joinedErr)
 		return joinedErr
+	}
+
+	// Validate downloaded subtitle files
+	s.stateManager.SetState(videoID, service.StateDownloading, 90, nil)
+	if err := s.subtitleSvc.ValidateSubtitleFiles(ctx, videoID); err != nil {
+		s.logger.Error("subtitle validation failed",
+			zap.String("videoID", videoID),
+			zap.Error(err))
+		s.stateManager.SetState(videoID, service.StateError, 0, err)
+		return fmt.Errorf("subtitle validation failed: %w", err)
 	}
 
 	s.stateManager.SetState(videoID, service.StateCompleted, 100, nil)

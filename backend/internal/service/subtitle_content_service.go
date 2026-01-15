@@ -310,6 +310,21 @@ func (s *SubtitleContentService) GetAbsolutePath(videoID, filename string) (stri
 	return "", false
 }
 
+// ValidateSubtitleFiles validates all downloaded subtitle files for a video.
+// It checks that subtitle.txt, subtitle.srt, and metadata.json exist,
+// have valid content (minimum 2 words for subtitles), and valid UTF-8 encoding.
+//
+// Parameters:
+//   - ctx: The context for the operation
+//   - videoID: The YouTube video ID
+//
+// Returns:
+//   - error: Any validation error that occurred
+func (s *SubtitleContentService) ValidateSubtitleFiles(ctx context.Context, videoID string) error {
+	validator := NewSubtitleFilesValidator(s.storage, s.logger)
+	return validator.ValidateAll(ctx, videoID)
+}
+
 func initDownsubOverrides() {
 	if os.Getenv("DOWNSUB_STUB") == "" {
 		return
