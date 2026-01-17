@@ -21,7 +21,7 @@ COPY . .
 RUN CGO_ENABLED=1 GOOS=linux go build -o app ./cmd/server
 
 # ==== Final runtime image ====
-FROM alpine:latest
+FROM alpine:3.21
 
 # Install runtime dependencies
 RUN apk add --no-cache \
@@ -52,5 +52,8 @@ RUN addgroup -g 1000 appuser && \
     chown -R appuser:appuser /tmp/yt-dlp
 
 USER appuser
+
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+    CMD wget --spider -q http://localhost:8080/health || exit 1
 
 CMD ["./app"]
