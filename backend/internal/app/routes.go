@@ -17,6 +17,13 @@ import (
 func registerRoutes(app *App) {
 	r := app.router
 
+	// Health check endpoint (for Docker/K8s probes)
+	r.Get("/health", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusOK)
+		json.NewEncoder(w).Encode(map[string]string{"status": "ok"})
+	})
+
 	// API routes v1
 	r.Route("/api/v1", func(r chi.Router) {
 		// Public routes with optional auth (guests can view, authenticated users get full data)
@@ -120,6 +127,11 @@ func registerRoutes(app *App) {
 
 		// API Usage routes - NEW
 		app.apiUsageHandler.RegisterRoutes(r)
+
+		// YouTube Playlists routes - require authentication
+		r.With(app.authConfig.AuthMiddleware(), app.authConfig.RequireAuth()).Group(func(r chi.Router) {
+			app.playlistHandler.RegisterRoutes(r)
+		})
 
 		// Worker pool status - require admin role
 		r.With(app.authConfig.AuthMiddleware(), app.authConfig.RequireAuth(), app.authConfig.RequireAdmin()).Get("/pool", func(w http.ResponseWriter, r *http.Request) {
