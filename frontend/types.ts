@@ -76,3 +76,41 @@ export type AuthState = "loading" | "authenticated" | "unauthenticated";
 export interface LoginResponse {
   url: string;
 }
+
+// YouTube API Types
+export interface YouTubeStatus {
+  connected: boolean;
+  message?: string;
+}
+
+export interface YouTubePlaylist {
+  id: string;
+  title: string;
+  description: string;
+  thumbnail_url: string;
+  video_count: number;
+  privacy_status: string;
+}
+
+export interface YouTubePlaylistItem {
+  id: string;
+  video_id: string;
+  title: string;
+  description: string;
+  thumbnail_url: string;
+  position: number;
+  channel_title: string;
+  published_at: string;
+}
+
+export interface YouTubePlaylistsResponse {
+  items: YouTubePlaylist[];
+  next_page_token?: string;
+  total_results: number;
+}
+
+export interface YouTubePlaylistItemsResponse {
+  items: YouTubePlaylistItem[];
+  next_page_token?: string;
+  total_results: number;
+}
