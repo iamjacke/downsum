@@ -7,11 +7,13 @@ import (
 	"errors"
 	"net/http"
 	"os"
+	"strings"
 	"time"
 
 	"github.com/Jacke/downsum/config"
 	"github.com/Jacke/downsum/internal/middleware"
 	"github.com/Jacke/downsum/internal/model"
+	"github.com/Jacke/downsum/internal/service"
 	"github.com/Jacke/downsum/internal/utils"
 	"github.com/go-chi/chi/v5"
 	"go.uber.org/zap"
@@ -49,16 +51,18 @@ type AuthHandler struct {
 	userSettingsService model.UserSettingsService
 	subtitleRepo        SubtitleRepositoryPort
 	refreshTokenSecret  string
+	youtubeTokenService *service.YouTubeTokenService
 }
 
 // NewAuthHandler creates a new AuthHandler
-func NewAuthHandler(authConfig *middleware.AuthConfig, logger *zap.Logger, userSettingsService model.UserSettingsService, subtitleRepo SubtitleRepositoryPort, refreshTokenSecret string) *AuthHandler {
+func NewAuthHandler(authConfig *middleware.AuthConfig, logger *zap.Logger, userSettingsService model.UserSettingsService, subtitleRepo SubtitleRepositoryPort, refreshTokenSecret string, youtubeTokenService *service.YouTubeTokenService) *AuthHandler {
 	return &AuthHandler{
 		authConfig:          authConfig,
 		logger:              logger,
 		userSettingsService: userSettingsService,
 		subtitleRepo:        subtitleRepo,
 		refreshTokenSecret:  refreshTokenSecret,
+		youtubeTokenService: youtubeTokenService,
 	}
 }
 
@@ -203,6 +207,18 @@ func (h *AuthHandler) Callback(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Failed to save refresh token", http.StatusInternalServerError)
 		return
 	}
+
+	// Save YouTube OAuth token if service is configured
+	if h.youtubeTokenService != nil && token != nil {
+		scopes := strings.Join(h.authConfig.GoogleOAuthConfig().Scopes, " ")
+		if err := h.youtubeTokenService.SaveToken(r.Context(), user.ID, token, scopes); err != nil {
+			h.logger.Error("Failed to save YouTube token", zap.Error(err))
+			// Don't return error - YouTube token is optional
+		} else {
+			h.logger.Info("YouTube token saved successfully", zap.Int64("userID", user.ID))
+		}
+	}
+
 	// Set cookies
 	setAuthCookies(w, accessToken, refreshToken)
 
