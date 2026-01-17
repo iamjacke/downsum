@@ -83,3 +83,6 @@ frontend/node_modules/
 *.pid
 *.tmp
 *.swp
+
+# ---- Project TODO (private) ----
+TODO.md
