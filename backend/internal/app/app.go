@@ -57,28 +57,31 @@ type App struct {
 	openaiClient *openai.Client
 
 	// Repositories
-	subtitleRepo     repository.SubtitleRepository
-	summaryRepo      repository.SummaryRepository
-	promptRepo       repository.PromptTemplateRepository
-	userRepo         *repository.UserRepository
-	userSettingsRepo *repository.UserSettingsRepository
-	apiUsageRepo     repository.APIUsageRepository
-	rbacRepo         *repository.RBACRepository
+	subtitleRepo       repository.SubtitleRepository
+	summaryRepo        repository.SummaryRepository
+	promptRepo         repository.PromptTemplateRepository
+	userRepo           *repository.UserRepository
+	userSettingsRepo   *repository.UserSettingsRepository
+	apiUsageRepo       repository.APIUsageRepository
+	rbacRepo           *repository.RBACRepository
+	youtubeTokenRepo   *repository.YouTubeTokenRepository
 
 	// Services
-	storageSvc       *storage.StorageService
-	statusSvc        *service.StatusService
-	userSvc          *service.UserService
-	userSettingsSvc  *service.UserSettingsService
-	youtubeSvc       *service.YouTubeService
-	subtitleSvc      *service.SubtitleService
-	contentSvc       *service.SubtitleContentService
-	taskSvc          *task.TaskService
-	summarySvc       *service.SummaryService
-	providerFactory  *service.ProviderFactory
-	tokenCounter     *service.TokenCounter
-	chunkingStrategy *service.ChunkingStrategy
-	apiUsageLogger   *service.APIUsageLogger
+	storageSvc         *storage.StorageService
+	statusSvc          *service.StatusService
+	userSvc            *service.UserService
+	userSettingsSvc    *service.UserSettingsService
+	youtubeSvc         *service.YouTubeService
+	youtubeTokenSvc    *service.YouTubeTokenService
+	playlistSvc        *service.PlaylistService
+	subtitleSvc        *service.SubtitleService
+	contentSvc         *service.SubtitleContentService
+	taskSvc            *task.TaskService
+	summarySvc         *service.SummaryService
+	providerFactory    *service.ProviderFactory
+	tokenCounter       *service.TokenCounter
+	chunkingStrategy   *service.ChunkingStrategy
+	apiUsageLogger     *service.APIUsageLogger
 
 	// Handlers
 	subtitleHandler       *handler.SubtitleHandler
@@ -91,6 +94,7 @@ type App struct {
 	authHandler           *handler.AuthHandler
 	apiUsageHandler       *handler.APIUsageHandler
 	rbacHandler           *handler.RBACHandler
+	playlistHandler       *handler.PlaylistHandler
 
 	authConfig *middleware.AuthConfig
 }
@@ -249,6 +253,7 @@ func (app *App) initRepositories() {
 	app.userSettingsRepo = repository.NewUserSettingsRepository(app.db)
 	app.apiUsageRepo = repository.NewAPIUsageRepository(app.db)
 	app.rbacRepo = repository.NewRBACRepository(app.db)
+	app.youtubeTokenRepo = repository.NewYouTubeTokenRepository(app.db)
 }
 
 // initServices инициализирует сервисы.
@@ -268,6 +273,21 @@ func (app *App) initServices(cfg *config.Config) {
 		app.logger.Info("YouTube service created successfully")
 	}
 	app.youtubeSvc = service.NewYouTubeService(ytSvc)
+
+	// Initialize YouTube Token Service (for user OAuth tokens)
+	app.youtubeTokenSvc = service.NewYouTubeTokenService(
+		app.youtubeTokenRepo,
+		app.cfg.Auth.GoogleClientID,
+		app.cfg.Auth.GoogleClientSecret,
+		app.cfg.Auth.RedirectURL,
+		app.logger,
+	)
+
+	// Initialize Playlist Service
+	app.playlistSvc = service.NewPlaylistService(
+		app.youtubeTokenSvc,
+		app.logger,
+	)
 
 	// Initialize SubtitleContentService first
 	app.contentSvc = service.NewSubtitleContentService(app.storageSvc, nil, app.logger)
@@ -379,7 +399,8 @@ func (app *App) initHandlers(cfg *config.Config) {
 	// Set RBAC checker for permission-based middleware
 	app.authConfig.SetRBACChecker(app.rbacRepo)
 
-	app.authHandler = handler.NewAuthHandler(app.authConfig, app.logger, app.userSettingsSvc, app.subtitleRepo, cfg.Auth.RefreshSecret)
+	app.authHandler = handler.NewAuthHandler(app.authConfig, app.logger, app.userSettingsSvc, app.subtitleRepo, cfg.Auth.RefreshSecret, app.youtubeTokenSvc)
+	app.playlistHandler = handler.NewPlaylistHandler(app.playlistSvc, app.youtubeTokenSvc, app.logger)
 }
 
 // initRouter инициализирует роутер и регистрирует маршруты.
