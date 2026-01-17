@@ -19,6 +19,7 @@ import { LogOut, Moon, Sun } from "lucide-react";
 import { LOCAL_URL, PRODUCTION_URL } from "@/constants";
 import { useState } from "react";
 import { LoginBanner } from "./LoginBanner";
+import { YouTubeSection } from "./YouTubeSection";
 
 export function UserProfile() {
   const { authState, user, logout, isLoggingOut } = useAuth();
@@ -168,6 +169,9 @@ export function UserProfile() {
           </p>
         )}
       </div>
+
+      {/* YouTube Section */}
+      <YouTubeSection />
 
       <div>
         <h3 className="text-sm font-semibold mb-3">Settings</h3>
