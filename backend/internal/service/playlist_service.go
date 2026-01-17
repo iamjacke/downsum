@@ -147,6 +147,11 @@ func (s *PlaylistService) GetPlaylistItems(ctx context.Context, userID int64, pl
 		maxResults = 20
 	}
 
+	s.logger.Debug("Fetching playlist items",
+		zap.String("playlistID", playlistID),
+		zap.Int64("maxResults", maxResults),
+		zap.String("pageToken", pageToken))
+
 	call := ytService.PlaylistItems.List([]string{"snippet", "contentDetails"}).
 		PlaylistId(playlistID).
 		MaxResults(maxResults)
@@ -163,6 +168,12 @@ func (s *PlaylistService) GetPlaylistItems(ctx context.Context, userID int64, pl
 			zap.String("playlistID", playlistID))
 		return nil, fmt.Errorf("failed to get playlist items: %w", err)
 	}
+
+	s.logger.Info("Playlist items API response",
+		zap.String("playlistID", playlistID),
+		zap.Int("itemsCount", len(response.Items)),
+		zap.Int64("totalResults", response.PageInfo.TotalResults),
+		zap.String("nextPageToken", response.NextPageToken))
 
 	items := make([]PlaylistItem, 0, len(response.Items))
 	for _, item := range response.Items {
@@ -195,6 +206,7 @@ func (s *PlaylistService) GetPlaylistItems(ctx context.Context, userID int64, pl
 }
 
 // GetWatchLater retrieves items from user's Watch Later playlist
+// NOTE: YouTube deprecated Watch Later API access in 2016. This may not work.
 func (s *PlaylistService) GetWatchLater(ctx context.Context, userID int64, maxResults int64) (*PlaylistItemsResponse, error) {
 	ytService, err := s.getYouTubeClient(ctx, userID)
 	if err != nil {
@@ -210,21 +222,52 @@ func (s *PlaylistService) GetWatchLater(ctx context.Context, userID int64, maxRe
 	}
 
 	if len(channelResponse.Items) == 0 {
+		s.logger.Warn("No channel found for user", zap.Int64("userID", userID))
 		return nil, fmt.Errorf("no channel found for user")
 	}
 
+	channel := channelResponse.Items[0]
+	relatedPlaylists := channel.ContentDetails.RelatedPlaylists
+
+	// Log all related playlists for debugging
+	s.logger.Info("Channel related playlists",
+		zap.Int64("userID", userID),
+		zap.String("channelID", channel.Id),
+		zap.String("likes", relatedPlaylists.Likes),
+		zap.String("uploads", relatedPlaylists.Uploads),
+		zap.String("watchHistory", relatedPlaylists.WatchHistory),
+		zap.String("watchLater", relatedPlaylists.WatchLater),
+	)
+
 	// Get Watch Later playlist ID
-	watchLaterID := channelResponse.Items[0].ContentDetails.RelatedPlaylists.WatchLater
+	watchLaterID := relatedPlaylists.WatchLater
 	if watchLaterID == "" {
+		// YouTube deprecated Watch Later API in 2016
 		// Try using "WL" as fallback (special playlist ID)
+		s.logger.Warn("Watch Later playlist ID is empty, trying WL fallback",
+			zap.Int64("userID", userID))
 		watchLaterID = "WL"
 	}
 
-	s.logger.Debug("Found Watch Later playlist",
+	s.logger.Info("Fetching Watch Later playlist",
 		zap.String("playlistID", watchLaterID),
-		zap.Int64("userID", userID))
+		zap.Int64("userID", userID),
+		zap.Int64("maxResults", maxResults))
 
-	return s.GetPlaylistItems(ctx, userID, watchLaterID, "", maxResults)
+	items, err := s.GetPlaylistItems(ctx, userID, watchLaterID, "", maxResults)
+	if err != nil {
+		s.logger.Error("Failed to get Watch Later items",
+			zap.Error(err),
+			zap.String("playlistID", watchLaterID),
+			zap.Int64("userID", userID))
+		return nil, err
+	}
+
+	s.logger.Info("Watch Later items fetched",
+		zap.Int("itemCount", len(items.Items)),
+		zap.Int64("totalResults", items.TotalResults))
+
+	return items, nil
 }
 
 // GetLikedVideos retrieves user's liked videos
