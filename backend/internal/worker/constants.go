@@ -10,7 +10,10 @@ const (
 	DefaultTaskTimeout = 5 * time.Minute
 
 	// DefaultMaxRetries is the default number of retry attempts
-	DefaultMaxRetries = 1
+	DefaultMaxRetries = 3
+
+	// MaxAllowedRetries is the maximum number of retry attempts allowed
+	MaxAllowedRetries = 10
 
 	// DefaultMaxHealAttempts is the default number of self-heal attempts
 	DefaultMaxHealAttempts = 0

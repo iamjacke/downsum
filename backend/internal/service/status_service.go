@@ -45,24 +45,28 @@ func NewStatusService(logger *zap.Logger, storage storage.Storage) *StatusServic
 }
 
 // GetSubtitleStatus retrieves the current status of subtitle processing for a video.
+// Returns a copy of the status to avoid race conditions with concurrent updates.
 //
 // Parameters:
 //   - videoID: The YouTube video ID
 //
 // Returns:
-//   - *model.SubtitleProcessingStatus: The current status of subtitle processing
+//   - *model.SubtitleProcessingStatus: A copy of the current status of subtitle processing
 func (s *StatusService) GetSubtitleStatus(videoID string) *model.SubtitleProcessingStatus {
-	s.mu.RLock()
-	defer s.mu.RUnlock()
-
+	s.mu.Lock()
 	status, exists := s.subtitleStatuses[videoID]
 	if !exists {
 		status = model.NewSubtitleProcessingStatus(videoID)
 		s.subtitleStatuses[videoID] = status
 	}
+	// Copy the status type while holding the lock
+	statusType := status.Type
+	statusCopy := *status
+	s.mu.Unlock()
 
-	// Если статус unknown, проверяем наличие файлов
-	if status.Type == model.StatusTypeUnknown {
+	// Check if we need to update status based on file existence
+	// This is done outside the lock since storage operations can be slow
+	if statusType == model.StatusTypeUnknown {
 		ctx := context.Background()
 		paths := []string{
 			videoID + "/subtitle.txt",
@@ -96,22 +100,30 @@ func (s *StatusService) GetSubtitleStatus(videoID string) *model.SubtitleProcess
 			s.logger.Info("All subtitle files exist, updating status to completed",
 				zap.String("videoID", videoID),
 			)
-			status.Type = model.StatusTypeCompleted
-			status.Progress = 100
-			status.UpdatedAt = time.Now()
+			s.mu.Lock()
+			// Only update if still unknown (another goroutine may have updated it)
+			if status.Type == model.StatusTypeUnknown {
+				status.Type = model.StatusTypeCompleted
+				status.Progress = 100
+				status.UpdatedAt = time.Now()
+			}
+			// Update the copy with the latest state
+			statusCopy = *status
+			s.mu.Unlock()
 		}
 	}
 
-	return status
+	return &statusCopy
 }
 
 // GetSummaryStatus retrieves the current status of summary generation for a subtitle.
+// Returns a copy of the status to avoid race conditions with concurrent updates.
 //
 // Parameters:
 //   - subtitleID: The ID of the subtitle
 //
 // Returns:
-//   - *model.SummaryStatus: The current status of summary generation
+//   - *model.SummaryStatus: A copy of the current status of summary generation, or nil if not found
 func (s *StatusService) GetSummaryStatus(subtitleID int64) *model.SummaryStatus {
 	s.mu.RLock()
 	defer s.mu.RUnlock()
@@ -120,7 +132,9 @@ func (s *StatusService) GetSummaryStatus(subtitleID int64) *model.SummaryStatus 
 	if !exists {
 		return nil
 	}
-	return status
+	// Return a copy to avoid race conditions
+	statusCopy := *status
+	return &statusCopy
 }
 
 // UpdateSubtitleStatus updates the status of subtitle processing
@@ -156,14 +170,17 @@ func (s *StatusService) UpdateSummaryStatus(subtitleID int64, statusType model.S
 	status.UpdatedAt = time.Now()
 }
 
-// CreateSummaryStatus creates a new summary status
+// CreateSummaryStatus creates a new summary status.
+// Returns a copy of the status to avoid race conditions with concurrent updates.
 func (s *StatusService) CreateSummaryStatus(subtitleID int64, language string, promptTemplateID int64) *model.SummaryStatus {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 
 	status := model.NewSummaryStatus(subtitleID, language, promptTemplateID)
 	s.summaryStatuses[subtitleID] = status
-	return status
+	// Return a copy to avoid race conditions
+	statusCopy := *status
+	return &statusCopy
 }
 
 // DeleteSubtitleStatus deletes the status of subtitle processing

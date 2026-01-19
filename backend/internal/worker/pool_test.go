@@ -256,7 +256,10 @@ func TestPool_TaskExecution(t *testing.T) {
 	time.Sleep(500 * time.Millisecond)
 
 	assert.Equal(t, int32(numTasks), executed.Load())
-	assert.Equal(t, numTasks, len(executedTasks))
+	mu.Lock()
+	executedLen := len(executedTasks)
+	mu.Unlock()
+	assert.Equal(t, numTasks, executedLen)
 }
 
 func TestPool_RetryLogic(t *testing.T) {

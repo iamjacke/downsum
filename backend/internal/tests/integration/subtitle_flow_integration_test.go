@@ -17,6 +17,7 @@ import (
 	"github.com/Jacke/downsum/internal/repository"
 	"github.com/Jacke/downsum/internal/service"
 	"github.com/Jacke/downsum/internal/storage"
+	"github.com/Jacke/downsum/internal/task"
 	"github.com/Jacke/downsum/internal/worker"
 	"github.com/go-chi/chi/v5"
 	"github.com/stretchr/testify/require"
@@ -50,7 +51,7 @@ func TestSubtitleFlowIntegration_EndToEnd(t *testing.T) {
 		_ = os.Unsetenv("DOWNSUB_STUB")
 	})
 
-	subtitleService := service.NewSubtitleService(subtitleRepo, nil, cfg, testDB.DB, storageService)
+	subtitleService := service.NewSubtitleService(subtitleRepo, nil, nil, cfg, testDB.DB, storageService)
 	contentService := service.NewSubtitleContentService(storageService, subtitleService, logger)
 
 	pool := worker.NewPool(logger, 2)
@@ -126,14 +127,14 @@ func TestSubtitleFlowIntegration_HTTPEndpoints(t *testing.T) {
 	cfg.Auth.SecretKey = "test-secret-key-32-characters-long!!!!!"
 	cfg.Worker.MaxWorkers = 2
 
-	subtitleService := service.NewSubtitleService(subtitleRepo, nil, cfg, testDB.DB, storageService)
-	contentService := service.NewSubtitleContentService(storageService, subtitleService, logger)
+	subtitleService := service.NewSubtitleService(subtitleRepo, nil, nil, cfg, testDB.DB, storageService)
 
 	pool := worker.NewPool(logger, 2)
 	pool.Start()
 	defer pool.GracefulStop()
+	taskSvc := task.NewTaskService(pool, logger)
 
-	subtitleHandler := handler.NewSubtitleHandler(subtitleRepo, statusService, subtitleService, contentService, cfg, logger, pool)
+	subtitleHandler := handler.NewSubtitleHandler(subtitleRepo, statusService, subtitleService, taskSvc, cfg, logger)
 	listHandler := handler.NewListHandler(subtitleRepo, statusService, cfg, logger)
 	statusHandler := handler.NewStatusHandler(statusService, logger)
 

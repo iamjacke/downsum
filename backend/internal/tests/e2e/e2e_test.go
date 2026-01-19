@@ -21,6 +21,7 @@ import (
 	"github.com/Jacke/downsum/internal/model"
 	"github.com/Jacke/downsum/internal/service"
 	"github.com/Jacke/downsum/internal/storage"
+	"github.com/Jacke/downsum/internal/task"
 	"github.com/Jacke/downsum/internal/worker"
 	"github.com/Jacke/downsum/internal/youtube"
 	"github.com/go-chi/chi/v5"
@@ -121,6 +122,14 @@ func (m *MockSubtitleRepository) SearchSubtitles(ctx context.Context, query stri
 	return args.Get(0).([]*model.Subtitle), args.Int(1), args.Error(2)
 }
 
+func (m *MockSubtitleRepository) GetUserStats(ctx context.Context, userID int64) (*model.UserStats, error) {
+	args := m.Called(ctx, userID)
+	if args.Get(0) == nil {
+		return nil, args.Error(1)
+	}
+	return args.Get(0).(*model.UserStats), args.Error(1)
+}
+
 // MockStorage is a mock implementation of storage.Storage
 type MockStorage struct {
 	mock.Mock
@@ -217,13 +226,14 @@ func TestFetchHandler_E2E(t *testing.T) {
 
 	// Initialize services
 	statusSvc := service.NewStatusService(logger, mockStorage)
-	subSvc := service.NewSubtitleService(mockRepo, service.NewYouTubeService(youtubeSvc), cfg, nil, mockStorage)
+	subSvc := service.NewSubtitleService(mockRepo, nil, service.NewYouTubeService(youtubeSvc), cfg, nil, mockStorage)
 	contentSvc := service.NewSubtitleContentService(mockStorage, subSvc, logger)
 	pool := worker.NewPool(logger, 1)
+	taskSvc := task.NewTaskService(pool, logger)
 
 	// 7. Создание handler'а
 	// Initialize handler
-	subtitleHandler := handler.NewSubtitleHandler(mockRepo, statusSvc, subSvc, contentSvc, cfg, logger, pool)
+	subtitleHandler := handler.NewSubtitleHandler(mockRepo, statusSvc, subSvc, taskSvc, cfg, logger)
 
 	// Create mock storage service
 	mockStorageSvc := storage.NewStorageService(logger)
@@ -442,13 +452,14 @@ func TestFetchHandler_E2E_RandomPort(t *testing.T) {
 
 	// Initialize services
 	statusSvc := service.NewStatusService(logger, mockStorage)
-	subSvc := service.NewSubtitleService(mockRepo, service.NewYouTubeService(youtubeSvc), cfg, nil, mockStorage)
+	subSvc := service.NewSubtitleService(mockRepo, nil, service.NewYouTubeService(youtubeSvc), cfg, nil, mockStorage)
 	contentSvc := service.NewSubtitleContentService(mockStorage, subSvc, logger)
 	pool := worker.NewPool(logger, 1)
+	taskSvc := task.NewTaskService(pool, logger)
 
 	// 7. Создание handler'а
 	// Initialize handler
-	subtitleHandler := handler.NewSubtitleHandler(mockRepo, statusSvc, subSvc, contentSvc, cfg, logger, pool)
+	subtitleHandler := handler.NewSubtitleHandler(mockRepo, statusSvc, subSvc, taskSvc, cfg, logger)
 
 	// Create mock storage service
 	mockStorageSvc := storage.NewStorageService(logger)
