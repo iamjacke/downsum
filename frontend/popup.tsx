@@ -31,6 +31,7 @@ import { useSubtitleStatusPoller } from "@/hooks/use-subtitle-status-poller";
 import { useSummaryStatusPoller } from "@/hooks/use-summary-status-poller";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import { useSubtitleModals } from "@/hooks/use-subtitle-modals";
+import { useTabsSync } from "@/hooks/use-tabs-sync";
 import { FETCH_TIMEOUT_MS } from "@/constants";
 import { CSSTransition } from "react-transition-group";
 import { SubtitleData, SubtitleStatus, SummaryStatus } from "@/types";
@@ -39,7 +40,9 @@ import {
   TooltipTrigger,
   TooltipContent,
 } from "@/components/ui/tooltip";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { SubtitleWindow } from "./components/SubtitleWindow";
+import { BrowserTabsPanel } from "./components/BrowserTabsPanel";
 import clsx from "clsx";
 
 import {
@@ -62,6 +65,13 @@ export const Popup = () => {
   const { authState } = useAuth();
   const [profileOpen, setProfileOpen] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+  const tabsSyncOnceRef = useRef(false);
+  const { syncTabs } = useTabsSync();
+
+  // Auth-aware flags
+  const isAuthenticated = authState === "authenticated";
+  const canSubmit = isAuthenticated;
+
   useEffect(() => {
     if (errorMessage) {
       const timer = setTimeout(() => setErrorMessage(""), 3000);
@@ -69,9 +79,13 @@ export const Popup = () => {
     }
   }, [errorMessage]);
 
-  // Auth-aware flags
-  const isAuthenticated = authState === "authenticated";
-  const canSubmit = isAuthenticated;
+  useEffect(() => {
+    if (!isChromeExtension() || !isAuthenticated || tabsSyncOnceRef.current) return;
+    tabsSyncOnceRef.current = true;
+    syncTabs().catch((error) => {
+      console.error("[popup] tabs sync failed", { error });
+    });
+  }, [isAuthenticated, syncTabs]);
 
   const [search, setSearch] = useState("");
   const [isActionLoading, setIsActionLoading] = useState(false);
@@ -574,8 +588,13 @@ export const Popup = () => {
             </div>
           )}
 
-          <>
-            <div className={clsx(popupUi.stickySearch)}>
+          <Tabs defaultValue="summaries" className="w-full">
+            <TabsList className="mx-4 mt-2 grid w-[calc(100%-2rem)] grid-cols-2">
+              <TabsTrigger value="summaries">Summaries</TabsTrigger>
+              <TabsTrigger value="tabs">Browser Tabs</TabsTrigger>
+            </TabsList>
+            <TabsContent value="summaries">
+              <div className={clsx(popupUi.stickySearch)}>
                 <div className={clsx(popupUi.searchRow)}>
                   <div style={{ flex: 1 }}>
                     <textarea
@@ -840,7 +859,11 @@ export const Popup = () => {
                   </>
                 )}
               </div>
-          </>
+            </TabsContent>
+            <TabsContent value="tabs" className="px-4 pt-2">
+              <BrowserTabsPanel />
+            </TabsContent>
+          </Tabs>
         </div>
         {/* SubtitleModal only for chrome extension */}
         {isChromeExtension() && (

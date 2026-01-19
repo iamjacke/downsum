@@ -1,7 +1,7 @@
 {
   "name": "YouTube Summarizer Viewer",
   "description": "Мини-интерфейс для просмотра и копирования субтитров",
-  "version": "1.1",
+  "version": "1.0",
   "manifest_version": 3,
   "action": {
     "default_popup": "popup.html",
@@ -11,27 +11,8 @@
       "128": "icon.png"
     }
   },
-  "permissions": [
-    "activeTab",
-    "clipboardRead",
-    "scripting",
-    "storage"
-  ],
-  "host_permissions": [
-    "http://localhost:8080/*",
-    "https://www.youtube.com/*"
-  ],
-  "background": {
-    "service_worker": "background.js",
-    "type": "module"
-  },
-  "content_scripts": [
-    {
-      "matches": ["https://www.youtube.com/*"],
-      "js": ["content.js"],
-      "run_at": "document_idle"
-    }
-  ],
+  "permissions": ["activeTab", "clipboardRead", "scripting", "tabs", "tabGroups"],
+  "host_permissions": ["http://localhost:8080/"],
   "icons": {
     "16": "icon.png",
     "48": "icon.png",
