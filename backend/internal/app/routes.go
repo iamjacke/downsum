@@ -134,7 +134,10 @@ func registerRoutes(app *App) {
 		})
 
 		// Browser tabs sync - require authentication
-		r.With(app.authConfig.AuthMiddleware(), app.authConfig.RequireAuth()).Post("/browser-tabs/sync", app.browserTabsHandler.Sync)
+		r.With(app.authConfig.AuthMiddleware(), app.authConfig.RequireAuth()).Group(func(r chi.Router) {
+			r.Post("/browser-tabs/sync", app.browserTabsHandler.Sync)
+			r.Get("/browser-tabs/latest", app.browserTabsHandler.GetLatest)
+		})
 
 		// Worker pool status - require admin role
 		r.With(app.authConfig.AuthMiddleware(), app.authConfig.RequireAuth(), app.authConfig.RequireAdmin()).Get("/pool", func(w http.ResponseWriter, r *http.Request) {
