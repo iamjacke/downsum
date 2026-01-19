@@ -105,10 +105,11 @@ type SummarizationConfig struct {
 
 // ChunkingConfig represents chunking configuration for long content
 type ChunkingConfig struct {
-	Enabled      bool `yaml:"enabled"`
-	ChunkSize    int  `yaml:"chunk_size"`
-	ChunkOverlap int  `yaml:"chunk_overlap"`
-	Threshold    int  `yaml:"threshold"`
+	Enabled        bool `yaml:"enabled"`
+	ChunkSize      int  `yaml:"chunk_size"`
+	ChunkOverlap   int  `yaml:"chunk_overlap"`
+	Threshold      int  `yaml:"threshold"`
+	MaxConcurrency int  `yaml:"max_concurrency"`
 }
 
 // OpenAIConfig represents OpenAI configuration (DEPRECATED: use AIConfig instead)

@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"strings"
+	"sync"
 
 	"github.com/Jacke/downsum/internal/config"
 	"go.uber.org/zap"
@@ -37,15 +38,25 @@ func NewChunkingStrategy(tokenCounter *TokenCounter, cfg config.ChunkingConfig, 
 
 // NeedsChunking determines if content requires chunking based on token count
 func (cs *ChunkingStrategy) NeedsChunking(content string) (bool, int, error) {
+	return cs.NeedsChunkingWithThreshold(content, 0)
+}
+
+// NeedsChunkingWithThreshold determines if content requires chunking using a custom threshold.
+// If threshold <= 0, the configured threshold is used.
+func (cs *ChunkingStrategy) NeedsChunkingWithThreshold(content string, threshold int) (bool, int, error) {
 	tokenCount, err := cs.tokenCounter.CountTokens(content)
 	if err != nil {
 		return false, 0, fmt.Errorf("failed to count tokens: %w", err)
 	}
 
-	needsChunking := cs.config.Enabled && tokenCount > cs.config.Threshold
+	if threshold <= 0 {
+		threshold = cs.config.Threshold
+	}
+
+	needsChunking := cs.config.Enabled && tokenCount > threshold
 	cs.logger.Debug("chunking decision",
 		zap.Int("token_count", tokenCount),
-		zap.Int("threshold", cs.config.Threshold),
+		zap.Int("threshold", threshold),
 		zap.Bool("needs_chunking", needsChunking),
 	)
 
@@ -58,19 +69,31 @@ func (cs *ChunkingStrategy) NeedsChunking(content string) (bool, int, error) {
 func (cs *ChunkingStrategy) ProcessChunks(
 	ctx context.Context,
 	content string,
+	chunkSize int,
+	chunkOverlap int,
 	chunkSummarizeFn func(context.Context, string) (string, int, int, error),
 	reduceSummarizeFn func(context.Context, string) (string, int, int, error),
 ) (*ChunkResult, error) {
+	if chunkSize <= 0 {
+		chunkSize = cs.config.ChunkSize
+	}
+	if chunkOverlap < 0 {
+		chunkOverlap = cs.config.ChunkOverlap
+	}
+	if chunkOverlap >= chunkSize && chunkSize > 0 {
+		chunkOverlap = chunkSize / 2
+	}
+
 	// Split content into chunks
-	chunks, err := cs.tokenCounter.SplitIntoChunks(content, cs.config.ChunkSize, cs.config.ChunkOverlap)
+	chunks, err := cs.tokenCounter.SplitIntoChunks(content, chunkSize, chunkOverlap)
 	if err != nil {
 		return nil, fmt.Errorf("failed to split into chunks: %w", err)
 	}
 
 	cs.logger.Info("processing chunks",
 		zap.Int("chunk_count", len(chunks)),
-		zap.Int("chunk_size", cs.config.ChunkSize),
-		zap.Int("overlap", cs.config.ChunkOverlap),
+		zap.Int("chunk_size", chunkSize),
+		zap.Int("overlap", chunkOverlap),
 	)
 
 	result := &ChunkResult{
@@ -102,38 +125,80 @@ func (cs *ChunkingStrategy) ProcessChunks(
 	chunkSummaries := make([]string, len(chunks))
 	var totalInputTokens, totalOutputTokens int
 
+	concurrency := cs.config.MaxConcurrency
+	if concurrency <= 0 {
+		concurrency = 1
+	}
+
+	ctx, cancel := context.WithCancel(ctx)
+	defer cancel()
+
+	var (
+		wg    sync.WaitGroup
+		mu    sync.Mutex
+		errCh = make(chan error, 1)
+		sem   = make(chan struct{}, concurrency)
+	)
+
 	for i, chunk := range chunks {
-		cs.logger.Debug("processing chunk",
-			zap.Int("chunk_index", i+1),
-			zap.Int("total_chunks", len(chunks)),
-		)
+		i := i
+		chunk := chunk
 
-		summary, inputTokens, outputTokens, err := chunkSummarizeFn(ctx, chunk)
-		if err != nil {
-			return nil, fmt.Errorf("failed to summarize chunk %d: %w", i+1, err)
-		}
+		wg.Add(1)
+		sem <- struct{}{}
 
-		chunkSummaries[i] = summary
-		totalInputTokens += inputTokens
-		totalOutputTokens += outputTokens
+		go func() {
+			defer wg.Done()
+			defer func() { <-sem }()
 
-		cs.logger.Debug("chunk processed",
-			zap.Int("chunk_index", i+1),
-			zap.Int("input_tokens", inputTokens),
-			zap.Int("output_tokens", outputTokens),
-		)
+			if ctx.Err() != nil {
+				return
+			}
+
+			cs.logger.Debug("processing chunk",
+				zap.Int("chunk_index", i+1),
+				zap.Int("total_chunks", len(chunks)),
+			)
+
+			summary, inputTokens, outputTokens, err := chunkSummarizeFn(ctx, chunk)
+			if err != nil {
+				select {
+				case errCh <- fmt.Errorf("failed to summarize chunk %d: %w", i+1, err):
+				default:
+				}
+				cancel()
+				return
+			}
+
+			chunkSummaries[i] = summary
+			mu.Lock()
+			totalInputTokens += inputTokens
+			totalOutputTokens += outputTokens
+			mu.Unlock()
+
+			cs.logger.Debug("chunk processed",
+				zap.Int("chunk_index", i+1),
+				zap.Int("input_tokens", inputTokens),
+				zap.Int("output_tokens", outputTokens),
+			)
+		}()
+	}
+
+	wg.Wait()
+	select {
+	case err := <-errCh:
+		return nil, err
+	default:
 	}
 
 	result.ChunkSummaries = chunkSummaries
 
-	// Reduce phase: combine chunk summaries
-	combinedSummaries := strings.Join(chunkSummaries, "\n\n")
-
+	// Reduce phase: combine chunk summaries (with multi-pass reduce if needed)
 	cs.logger.Info("reducing chunk summaries",
 		zap.Int("chunk_summaries_count", len(chunkSummaries)),
 	)
 
-	finalSummary, inputTokens, outputTokens, err := reduceSummarizeFn(ctx, combinedSummaries)
+	finalSummary, inputTokens, outputTokens, err := cs.reduceSummaries(ctx, chunkSummaries, chunkSize, reduceSummarizeFn)
 	if err != nil {
 		return nil, fmt.Errorf("failed to reduce summaries: %w", err)
 	}
@@ -203,13 +268,13 @@ func (cs *ChunkingStrategy) GetChunkInfo(content string) (*ChunkInfo, error) {
 	}
 
 	return &ChunkInfo{
-		TotalTokens:     tokenCount,
-		ChunkCount:      len(chunks),
-		ChunkTokens:     chunkTokens,
-		NeedsChunking:   tokenCount > cs.config.Threshold,
-		ChunkSize:       cs.config.ChunkSize,
-		ChunkOverlap:    cs.config.ChunkOverlap,
-		Threshold:       cs.config.Threshold,
+		TotalTokens:       tokenCount,
+		ChunkCount:        len(chunks),
+		ChunkTokens:       chunkTokens,
+		NeedsChunking:     tokenCount > cs.config.Threshold,
+		ChunkSize:         cs.config.ChunkSize,
+		ChunkOverlap:      cs.config.ChunkOverlap,
+		Threshold:         cs.config.Threshold,
 		EstimatedAPICalls: cs.estimateAPICalls(len(chunks)),
 	}, nil
 }
@@ -234,4 +299,88 @@ func (cs *ChunkingStrategy) estimateAPICalls(chunkCount int) int {
 		return 1
 	}
 	return chunkCount + 1 // N chunk calls + 1 reduce call
+}
+
+func (cs *ChunkingStrategy) reduceSummaries(
+	ctx context.Context,
+	summaries []string,
+	maxTokens int,
+	reduceSummarizeFn func(context.Context, string) (string, int, int, error),
+) (string, int, int, error) {
+	if len(summaries) == 0 {
+		return "", 0, 0, fmt.Errorf("no summaries to reduce")
+	}
+
+	if maxTokens <= 0 {
+		maxTokens = cs.config.ChunkSize
+	}
+	if maxTokens <= 0 {
+		maxTokens = cs.config.Threshold
+	}
+	if maxTokens <= 0 {
+		maxTokens = 1000
+	}
+
+	totalInputTokens := 0
+	totalOutputTokens := 0
+	current := summaries
+
+	for len(current) > 1 {
+		groups, err := cs.groupSummariesByTokens(current, maxTokens)
+		if err != nil {
+			return "", totalInputTokens, totalOutputTokens, err
+		}
+
+		next := make([]string, len(groups))
+		for i, group := range groups {
+			combinedSummaries := strings.Join(group, "\n\n")
+			summary, inputTokens, outputTokens, err := reduceSummarizeFn(ctx, combinedSummaries)
+			if err != nil {
+				return "", totalInputTokens, totalOutputTokens, err
+			}
+
+			next[i] = summary
+			totalInputTokens += inputTokens
+			totalOutputTokens += outputTokens
+		}
+
+		current = next
+	}
+
+	return current[0], totalInputTokens, totalOutputTokens, nil
+}
+
+func (cs *ChunkingStrategy) groupSummariesByTokens(summaries []string, maxTokens int) ([][]string, error) {
+	groups := make([][]string, 0)
+	current := make([]string, 0)
+	currentTokens := 0
+
+	for _, summary := range summaries {
+		summaryTokens, err := cs.tokenCounter.CountTokens(summary)
+		if err != nil {
+			return nil, fmt.Errorf("failed to count tokens for summary: %w", err)
+		}
+
+		if len(current) == 0 {
+			current = append(current, summary)
+			currentTokens = summaryTokens
+			continue
+		}
+
+		if currentTokens+summaryTokens > maxTokens {
+			groups = append(groups, current)
+			current = []string{summary}
+			currentTokens = summaryTokens
+			continue
+		}
+
+		current = append(current, summary)
+		currentTokens += summaryTokens
+	}
+
+	if len(current) > 0 {
+		groups = append(groups, current)
+	}
+
+	return groups, nil
 }

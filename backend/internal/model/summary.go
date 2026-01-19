@@ -21,6 +21,7 @@ type Summary struct {
 	ProcessingTime   int32     `json:"processing_time"`
 	Status           string    `json:"status"`
 	Error            string    `json:"error,omitempty"`
+	Content          string    `json:"content,omitempty"`
 	CreatedAt        time.Time `json:"created_at"`
 	UpdatedAt        time.Time `json:"updated_at"`
 }

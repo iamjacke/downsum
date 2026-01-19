@@ -139,6 +139,7 @@ ai:
       chunk_size: 3000
       chunk_overlap: 200
       threshold: 4000
+      max_concurrency: 4
 
 # Prompt settings
 prompt:
