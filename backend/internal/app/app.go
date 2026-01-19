@@ -57,31 +57,32 @@ type App struct {
 	openaiClient *openai.Client
 
 	// Repositories
-	subtitleRepo       repository.SubtitleRepository
-	summaryRepo        repository.SummaryRepository
-	promptRepo         repository.PromptTemplateRepository
-	userRepo           *repository.UserRepository
-	userSettingsRepo   *repository.UserSettingsRepository
-	apiUsageRepo       repository.APIUsageRepository
-	rbacRepo           *repository.RBACRepository
-	youtubeTokenRepo   *repository.YouTubeTokenRepository
+	subtitleRepo     repository.SubtitleRepository
+	summaryRepo      repository.SummaryRepository
+	promptRepo       repository.PromptTemplateRepository
+	userRepo         *repository.UserRepository
+	userSettingsRepo *repository.UserSettingsRepository
+	apiUsageRepo     repository.APIUsageRepository
+	rbacRepo         *repository.RBACRepository
+	youtubeTokenRepo *repository.YouTubeTokenRepository
+	browserTabsRepo  *repository.BrowserTabSnapshotRepository
 
 	// Services
-	storageSvc         *storage.StorageService
-	statusSvc          *service.StatusService
-	userSvc            *service.UserService
-	userSettingsSvc    *service.UserSettingsService
-	youtubeSvc         *service.YouTubeService
-	youtubeTokenSvc    *service.YouTubeTokenService
-	playlistSvc        *service.PlaylistService
-	subtitleSvc        *service.SubtitleService
-	contentSvc         *service.SubtitleContentService
-	taskSvc            *task.TaskService
-	summarySvc         *service.SummaryService
-	providerFactory    *service.ProviderFactory
-	tokenCounter       *service.TokenCounter
-	chunkingStrategy   *service.ChunkingStrategy
-	apiUsageLogger     *service.APIUsageLogger
+	storageSvc       *storage.StorageService
+	statusSvc        *service.StatusService
+	userSvc          *service.UserService
+	userSettingsSvc  *service.UserSettingsService
+	youtubeSvc       *service.YouTubeService
+	youtubeTokenSvc  *service.YouTubeTokenService
+	playlistSvc      *service.PlaylistService
+	subtitleSvc      *service.SubtitleService
+	contentSvc       *service.SubtitleContentService
+	taskSvc          *task.TaskService
+	summarySvc       *service.SummaryService
+	providerFactory  *service.ProviderFactory
+	tokenCounter     *service.TokenCounter
+	chunkingStrategy *service.ChunkingStrategy
+	apiUsageLogger   *service.APIUsageLogger
 
 	// Handlers
 	subtitleHandler       *handler.SubtitleHandler
@@ -95,6 +96,7 @@ type App struct {
 	apiUsageHandler       *handler.APIUsageHandler
 	rbacHandler           *handler.RBACHandler
 	playlistHandler       *handler.PlaylistHandler
+	browserTabsHandler    *handler.BrowserTabsHandler
 
 	authConfig *middleware.AuthConfig
 }
@@ -254,6 +256,7 @@ func (app *App) initRepositories() {
 	app.apiUsageRepo = repository.NewAPIUsageRepository(app.db)
 	app.rbacRepo = repository.NewRBACRepository(app.db)
 	app.youtubeTokenRepo = repository.NewYouTubeTokenRepository(app.db)
+	app.browserTabsRepo = repository.NewBrowserTabSnapshotRepository(app.db)
 }
 
 // initServices инициализирует сервисы.
@@ -388,6 +391,7 @@ func (app *App) initHandlers(cfg *config.Config) {
 	app.userSettingsHandler = handler.NewUserSettingsHandler(nil, app.logger)
 	app.apiUsageHandler = handler.NewAPIUsageHandler(app.apiUsageLogger, app.logger)
 	app.rbacHandler = handler.NewRBACHandler(app.rbacRepo, app.userRepo, app.logger)
+	app.browserTabsHandler = handler.NewBrowserTabsHandler(app.browserTabsRepo, app.logger)
 
 	app.authConfig = middleware.NewAuthConfig(
 		app.cfg.Auth.GoogleClientID,

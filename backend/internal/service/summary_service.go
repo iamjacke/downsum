@@ -10,6 +10,7 @@ import (
 	"net/http"
 	"path/filepath"
 	"strings"
+	"sync"
 	"text/template"
 	"time"
 
@@ -466,14 +467,32 @@ func (s *SummaryService) GenerateSummaryWithTemplate(
 		return nil, fmt.Errorf("failed to load prompt template: %w", err)
 	}
 
-	// Render template with content
-	prompt, err := s.renderTemplate(promptTemplate.Content, content, language)
+	// Prepare template once for reuse
+	parsedTemplate, err := s.parseTemplate(promptTemplate.Content, language)
+	if err != nil {
+		return nil, fmt.Errorf("failed to parse template: %w", err)
+	}
+
+	// Render template with full content
+	prompt, err := s.executeTemplate(parsedTemplate, content)
 	if err != nil {
 		return nil, fmt.Errorf("failed to render template: %w", err)
 	}
 
+	promptWithoutContent, err := s.executeTemplate(parsedTemplate, "")
+	if err != nil {
+		return nil, fmt.Errorf("failed to render base template: %w", err)
+	}
+
+	promptOverheadTokens, err := s.tokenCounter.CountTokens(promptWithoutContent)
+	if err != nil {
+		return nil, fmt.Errorf("failed to count prompt tokens: %w", err)
+	}
+
+	chunkSize, chunkThreshold := s.effectiveChunkingLimits(provider.GetProviderName(), modelName, promptOverheadTokens)
+
 	// Check if chunking is needed
-	needsChunking, tokenCount, err := s.chunkingStrategy.NeedsChunking(content)
+	needsChunking, tokenCount, err := s.chunkingStrategy.NeedsChunkingWithThreshold(content, chunkThreshold)
 	if err != nil {
 		return nil, fmt.Errorf("failed to check chunking: %w", err)
 	}
@@ -514,14 +533,16 @@ func (s *SummaryService) GenerateSummaryWithTemplate(
 		ctx,
 		summary,
 		subtitle,
-		promptTemplate,
 		content,
 		prompt,
+		parsedTemplate,
 		provider,
 		modelName,
 		language,
 		needsChunking,
 		tokenCount,
+		chunkSize,
+		s.aiConfig.Summarization.Chunking.ChunkOverlap,
 		userID,
 		startTime,
 	)
@@ -584,14 +605,32 @@ func (s *SummaryService) GenerateSummaryWithTemplateForSummaryID(
 		return nil, fmt.Errorf("failed to load prompt template: %w", err)
 	}
 
-	// Render template with content
-	prompt, err := s.renderTemplate(promptTemplate.Content, content, language)
+	// Prepare template once for reuse
+	parsedTemplate, err := s.parseTemplate(promptTemplate.Content, language)
+	if err != nil {
+		return nil, fmt.Errorf("failed to parse template: %w", err)
+	}
+
+	// Render template with full content
+	prompt, err := s.executeTemplate(parsedTemplate, content)
 	if err != nil {
 		return nil, fmt.Errorf("failed to render template: %w", err)
 	}
 
+	promptWithoutContent, err := s.executeTemplate(parsedTemplate, "")
+	if err != nil {
+		return nil, fmt.Errorf("failed to render base template: %w", err)
+	}
+
+	promptOverheadTokens, err := s.tokenCounter.CountTokens(promptWithoutContent)
+	if err != nil {
+		return nil, fmt.Errorf("failed to count prompt tokens: %w", err)
+	}
+
+	chunkSize, chunkThreshold := s.effectiveChunkingLimits(provider.GetProviderName(), modelName, promptOverheadTokens)
+
 	// Check if chunking is needed
-	needsChunking, tokenCount, err := s.chunkingStrategy.NeedsChunking(content)
+	needsChunking, tokenCount, err := s.chunkingStrategy.NeedsChunkingWithThreshold(content, chunkThreshold)
 	if err != nil {
 		return nil, fmt.Errorf("failed to check chunking: %w", err)
 	}
@@ -628,14 +667,16 @@ func (s *SummaryService) GenerateSummaryWithTemplateForSummaryID(
 		ctx,
 		existing,
 		subtitle,
-		promptTemplate,
 		content,
 		prompt,
+		parsedTemplate,
 		provider,
 		modelName,
 		language,
 		needsChunking,
 		tokenCount,
+		chunkSize,
+		s.aiConfig.Summarization.Chunking.ChunkOverlap,
 		userID,
 		startTime,
 	)
@@ -645,14 +686,16 @@ func (s *SummaryService) runSummaryGeneration(
 	ctx context.Context,
 	summary *model.Summary,
 	subtitle *model.Subtitle,
-	promptTemplate *model.PromptTemplate,
 	content string,
 	prompt string,
+	promptTemplate *template.Template,
 	provider AIProvider,
 	modelName string,
 	language string,
 	needsChunking bool,
 	tokenCount int,
+	chunkSize int,
+	chunkOverlap int,
 	userID *int64,
 	startTime time.Time,
 ) (*model.Summary, error) {
@@ -660,6 +703,7 @@ func (s *SummaryService) runSummaryGeneration(
 		chunkResult    *ChunkResult
 		summaryContent string
 		totalCost      float64
+		costMu         sync.Mutex
 		err            error
 	)
 
@@ -674,15 +718,26 @@ func (s *SummaryService) runSummaryGeneration(
 		zap.Int("token_count", tokenCount),
 	)
 
+	summary.Status = "processing"
+	summary.UpdatedAt = time.Now()
+	if err := s.repo.Update(ctx, summary); err != nil {
+		s.logger.Warn("failed to set summary to processing",
+			zap.String("summary_id", summary.ID),
+			zap.Error(err),
+		)
+	}
+
 	if needsChunking {
 		// Process with chunking (map-reduce pattern)
 		chunkResult, err = s.chunkingStrategy.ProcessChunks(
 			ctx,
 			content,
+			chunkSize,
+			chunkOverlap,
 			// Chunk summarize function
 			func(ctx context.Context, chunk string) (string, int, int, error) {
 				// Render chunk template
-				chunkPrompt, err := s.renderTemplate(promptTemplate.Content, chunk, summary.Language)
+				chunkPrompt, err := s.executeTemplate(promptTemplate, chunk)
 				if err != nil {
 					return "", 0, 0, err
 				}
@@ -712,7 +767,9 @@ func (s *SummaryService) runSummaryGeneration(
 
 				// Calculate cost for this chunk
 				cost := s.calculateCost(resp.InputTokens, resp.OutputTokens, modelName, provider.GetProviderName())
+				costMu.Lock()
 				totalCost += cost
+				costMu.Unlock()
 
 				// Log successful API call
 				_ = s.apiUsageLogger.LogCompletionRequest(
@@ -767,10 +824,7 @@ func (s *SummaryService) runSummaryGeneration(
 		)
 
 		if err != nil {
-			summary.Status = "failed"
-			summary.Error = model.SanitizeSummaryError(err)
-			summary.UpdatedAt = time.Now()
-			_ = s.repo.Update(ctx, summary)
+			s.markSummaryFailed(ctx, summary, err, totalCost, startTime)
 			return nil, fmt.Errorf("failed to process chunks: %w", err)
 		}
 
@@ -819,10 +873,7 @@ func (s *SummaryService) runSummaryGeneration(
 		)
 
 		if err != nil {
-			summary.Status = "failed"
-			summary.Error = model.SanitizeSummaryError(err)
-			summary.UpdatedAt = time.Now()
-			_ = s.repo.Update(ctx, summary)
+			s.markSummaryFailed(ctx, summary, err, totalCost, startTime)
 			return nil, fmt.Errorf("failed to generate summary: %w", err)
 		}
 
@@ -833,10 +884,7 @@ func (s *SummaryService) runSummaryGeneration(
 	// Save summary to storage
 	storagePath := filepath.Join(subtitle.VideoID, "summaries", fmt.Sprintf("%s.txt", summary.ID))
 	if err := s.storage.Put(ctx, storagePath, []byte(summaryContent)); err != nil {
-		summary.Status = "failed"
-		summary.Error = model.SanitizeSummaryError(fmt.Errorf("failed to save summary: %w", err))
-		summary.UpdatedAt = time.Now()
-		_ = s.repo.Update(ctx, summary)
+		s.markSummaryFailed(ctx, summary, fmt.Errorf("failed to save summary: %w", err), totalCost, startTime)
 		return nil, fmt.Errorf("failed to save summary to storage: %w", err)
 	}
 
@@ -908,11 +956,27 @@ func (s *SummaryService) GetOrCreateSummary(
 		SubtitleID:       subtitleID,
 		Language:         language,
 		PromptTemplateID: templateID,
-		RevisionNumber:   1,
 		Status:           "pending",
 		CreatedAt:        time.Now(),
 		UpdatedAt:        time.Now(),
 	}
+
+	latestRevision, err := s.repo.GetLatestRevision(ctx, subtitleID, templateID)
+	if err == nil {
+		summary.RevisionNumber = latestRevision + 1
+	} else {
+		summary.RevisionNumber = 1
+	}
+
+	if s.providerFactory != nil {
+		if provider, err := s.providerFactory.GetDefaultProvider(); err == nil {
+			summary.Provider = provider.GetProviderName()
+		}
+	}
+	if summary.Provider == "" {
+		summary.Provider = s.aiConfig.DefaultProvider
+	}
+	summary.Model = s.aiConfig.Summarization.DefaultModel
 
 	if err := s.repo.Create(ctx, summary); err != nil {
 		// Handle race with unique in-flight constraint.
@@ -938,21 +1002,16 @@ func (s *SummaryService) GetOrCreateSummary(
 	return summary, false, nil
 }
 
-// renderTemplate renders a prompt template with content.
-// Replaces {{.Content}} placeholder with actual content.
-func (s *SummaryService) renderTemplate(templateStr string, content string, language string) (string, error) {
-	if !strings.Contains(templateStr, "{{.Content}}") {
-		templateStr = templateStr + "\n\n{{.Content}}"
-	}
-	if strings.TrimSpace(language) != "" {
-		templateStr = templateStr + "\n\nRespond in language: " + language
-	}
-
-	tmpl, err := template.New("prompt").Parse(templateStr)
+func (s *SummaryService) parseTemplate(templateStr string, language string) (*template.Template, error) {
+	normalized := s.normalizeTemplate(templateStr, language)
+	tmpl, err := template.New("prompt").Parse(normalized)
 	if err != nil {
-		return "", fmt.Errorf("failed to parse template: %w", err)
+		return nil, fmt.Errorf("failed to parse template: %w", err)
 	}
+	return tmpl, nil
+}
 
+func (s *SummaryService) executeTemplate(tmpl *template.Template, content string) (string, error) {
 	var buf bytes.Buffer
 	data := map[string]string{
 		"Content": content,
@@ -963,6 +1022,87 @@ func (s *SummaryService) renderTemplate(templateStr string, content string, lang
 	}
 
 	return buf.String(), nil
+}
+
+func (s *SummaryService) normalizeTemplate(templateStr string, language string) string {
+	if !strings.Contains(templateStr, "{{.Content}}") {
+		templateStr = templateStr + "\n\n{{.Content}}"
+	}
+	if strings.TrimSpace(language) != "" {
+		templateStr = templateStr + "\n\nRespond in language: " + language
+	}
+	return templateStr
+}
+
+// renderTemplate renders a prompt template with content.
+// Replaces {{.Content}} placeholder with actual content.
+func (s *SummaryService) renderTemplate(templateStr string, content string, language string) (string, error) {
+	tmpl, err := s.parseTemplate(templateStr, language)
+	if err != nil {
+		return "", err
+	}
+
+	return s.executeTemplate(tmpl, content)
+}
+
+func (s *SummaryService) effectiveChunkingLimits(providerName string, modelName string, promptOverheadTokens int) (int, int) {
+	chunkSize := s.aiConfig.Summarization.Chunking.ChunkSize
+	threshold := s.aiConfig.Summarization.Chunking.Threshold
+	contextLength := s.getModelContextLength(providerName, modelName)
+	if contextLength <= 0 {
+		return chunkSize, threshold
+	}
+
+	maxInputTokens := contextLength - s.aiConfig.Summarization.MaxTokens - promptOverheadTokens
+	if maxInputTokens <= 0 {
+		s.logger.Warn("prompt overhead exceeds model context length",
+			zap.String("provider", providerName),
+			zap.String("model", modelName),
+			zap.Int("context_length", contextLength),
+			zap.Int("prompt_overhead_tokens", promptOverheadTokens),
+			zap.Int("max_tokens", s.aiConfig.Summarization.MaxTokens),
+		)
+		return chunkSize, threshold
+	}
+
+	if chunkSize <= 0 || maxInputTokens < chunkSize {
+		chunkSize = maxInputTokens
+	}
+	if threshold <= 0 || maxInputTokens < threshold {
+		threshold = maxInputTokens
+	}
+
+	return chunkSize, threshold
+}
+
+func (s *SummaryService) getModelContextLength(providerName string, modelName string) int {
+	var providerConfig config.ProviderConfig
+
+	switch providerName {
+	case "openai":
+		providerConfig = s.aiConfig.OpenAI
+	case "openrouter":
+		providerConfig = s.aiConfig.OpenRouter
+	default:
+		return 0
+	}
+
+	for _, modelConfig := range providerConfig.Models {
+		if modelConfig.Name == modelName {
+			return modelConfig.ContextLength
+		}
+	}
+
+	return 0
+}
+
+func (s *SummaryService) markSummaryFailed(ctx context.Context, summary *model.Summary, err error, totalCost float64, startTime time.Time) {
+	summary.Status = "failed"
+	summary.Error = model.SanitizeSummaryError(err)
+	summary.Cost = totalCost
+	summary.ProcessingTime = int32(time.Since(startTime).Milliseconds())
+	summary.UpdatedAt = time.Now()
+	_ = s.repo.Update(ctx, summary)
 }
 
 // calculateCost calculates the cost of an API call based on token usage.
