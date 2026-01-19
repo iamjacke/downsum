@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"net/http"
 	"strconv"
+	"strings"
 
 	"github.com/Jacke/downsum/internal/model"
 	"github.com/Jacke/downsum/internal/service"
@@ -50,6 +51,7 @@ func (h *SummaryHandler) RegisterRoutes(r chi.Router) {
 // @Accept json
 // @Produce json
 // @Param id path string true "Subtitle ID"
+// @Param include_content query bool false "Include summary content in response"
 // @Success 200 {object} model.Summary
 // @Failure 400 {object} model.ErrorResponse
 // @Failure 404 {object} model.ErrorResponse
@@ -77,6 +79,21 @@ func (h *SummaryHandler) Handle(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	if includeContent(r) {
+		if summary.Status == "completed" && summary.StoragePath != "" {
+			contentBytes, err := h.storageSvc.Get(r.Context(), summary.StoragePath)
+			if err != nil {
+				h.logger.Error("failed to load summary content",
+					zap.String("id", summaryID),
+					zap.String("storage_path", summary.StoragePath),
+					zap.Error(err))
+				http.Error(w, "Failed to load summary content", http.StatusInternalServerError)
+				return
+			}
+			summary.Content = string(contentBytes)
+		}
+	}
+
 	w.Header().Set("Content-Type", "application/json")
 	json.NewEncoder(w).Encode(summary)
 }
@@ -88,6 +105,7 @@ func (h *SummaryHandler) Handle(w http.ResponseWriter, r *http.Request) {
 // @Accept json
 // @Produce json
 // @Param subtitleID path int true "Subtitle ID"
+// @Param include_content query bool false "Include summary content in response"
 // @Success 200 {array} model.Summary "List of summaries"
 // @Failure 400 {object} model.ErrorResponse "Invalid subtitle ID"
 // @Failure 500 {object} model.ErrorResponse "Failed to list summaries"
@@ -113,6 +131,24 @@ func (h *SummaryHandler) ListSummaries(w http.ResponseWriter, r *http.Request) {
 	for _, summary := range summaries {
 		if summary.Error == "" {
 			summary.Error = "" // Ensure empty string instead of NULL
+		}
+	}
+
+	if includeContent(r) {
+		for _, summary := range summaries {
+			if summary.Status != "completed" || summary.StoragePath == "" {
+				continue
+			}
+			contentBytes, err := h.storageSvc.Get(r.Context(), summary.StoragePath)
+			if err != nil {
+				h.logger.Error("failed to load summary content",
+					zap.String("id", summary.ID),
+					zap.String("storage_path", summary.StoragePath),
+					zap.Error(err))
+				http.Error(w, "Failed to load summary content", http.StatusInternalServerError)
+				return
+			}
+			summary.Content = string(contentBytes)
 		}
 	}
 
@@ -413,4 +449,9 @@ func (h *SummaryHandler) GetSummaryContent(w http.ResponseWriter, r *http.Reques
 
 	w.Header().Set("Content-Type", "application/json")
 	json.NewEncoder(w).Encode(response)
+}
+
+func includeContent(r *http.Request) bool {
+	raw := strings.TrimSpace(strings.ToLower(r.URL.Query().Get("include_content")))
+	return raw == "1" || raw == "true" || raw == "yes"
 }

@@ -133,6 +133,9 @@ func registerRoutes(app *App) {
 			app.playlistHandler.RegisterRoutes(r)
 		})
 
+		// Browser tabs sync - require authentication
+		r.With(app.authConfig.AuthMiddleware(), app.authConfig.RequireAuth()).Post("/browser-tabs/sync", app.browserTabsHandler.Sync)
+
 		// Worker pool status - require admin role
 		r.With(app.authConfig.AuthMiddleware(), app.authConfig.RequireAuth(), app.authConfig.RequireAdmin()).Get("/pool", func(w http.ResponseWriter, r *http.Request) {
 			queue := app.pool.GetQueueSnapshot()
