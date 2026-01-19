@@ -92,8 +92,10 @@ func (p *Pool) SubmitTask(task *Task) error {
 	if task.ID == "" {
 		return errors.New("task ID cannot be empty")
 	}
-	if task.MaxRetries <= 0 || task.MaxRetries > DefaultMaxRetries {
+	if task.MaxRetries <= 0 {
 		task.MaxRetries = DefaultMaxRetries
+	} else if task.MaxRetries > MaxAllowedRetries {
+		task.MaxRetries = MaxAllowedRetries
 	}
 
 	select {

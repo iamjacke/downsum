@@ -26,7 +26,7 @@ const (
 )
 
 func TestCreateAuthCookie(t *testing.T) {
-	t.Setenv("ENV", "DEV")
+	t.Setenv("APP_ENV", "DEV")
 
 	tests := []struct {
 		name             string
@@ -159,7 +159,7 @@ func TestAuthHandler_Login(t *testing.T) {
 			userService := new(mocks.UserService)
 			authConfig := middleware.NewAuthConfig("test-client-id", "test-secret", "http://localhost/callback", logger, userService)
 			userSettingsService := new(mocks.UserSettingsService)
-			handler := NewAuthHandler(authConfig, logger, userSettingsService, testRefreshTokenSecret)
+			handler := NewAuthHandler(authConfig, logger, userSettingsService, nil, testRefreshTokenSecret, nil)
 
 			req := httptest.NewRequest(http.MethodGet, "/auth/login", nil)
 			w := httptest.NewRecorder()
@@ -208,7 +208,7 @@ func TestAuthHandler_Logout(t *testing.T) {
 			userService := new(mocks.UserService)
 			authConfig := middleware.NewAuthConfig("test-client-id", "test-secret", "http://localhost/callback", logger, userService)
 			userSettingsService := new(mocks.UserSettingsService)
-			handler := NewAuthHandler(authConfig, logger, userSettingsService, testRefreshTokenSecret)
+			handler := NewAuthHandler(authConfig, logger, userSettingsService, nil, testRefreshTokenSecret, nil)
 
 			req := httptest.NewRequest(http.MethodPost, "/auth/logout", nil)
 			w := httptest.NewRecorder()
@@ -366,7 +366,7 @@ func TestAuthHandler_Refresh(t *testing.T) {
 
 			authConfig := middleware.NewAuthConfig("test-client-id", "test-secret", "http://localhost/callback", logger, userService)
 			userSettingsService := new(mocks.UserSettingsService)
-			handler := NewAuthHandler(authConfig, logger, userSettingsService, testRefreshTokenSecret)
+			handler := NewAuthHandler(authConfig, logger, userSettingsService, nil, testRefreshTokenSecret, nil)
 
 			req := httptest.NewRequest(http.MethodPost, "/auth/refresh", nil)
 			tt.setupRequest(req)
@@ -497,7 +497,7 @@ func TestAuthHandler_Profile(t *testing.T) {
 			userSettingsService := new(mocks.UserSettingsService)
 			tt.setupMocks(userSettingsService)
 
-			handler := NewAuthHandler(authConfig, logger, userSettingsService, testRefreshTokenSecret)
+			handler := NewAuthHandler(authConfig, logger, userSettingsService, nil, testRefreshTokenSecret, nil)
 
 			req := httptest.NewRequest(http.MethodGet, "/auth/profile", nil)
 			req = req.WithContext(tt.setupContext(req.Context()))
@@ -547,7 +547,7 @@ func TestAuthHandler_Callback_ErrorCases(t *testing.T) {
 			userService := new(mocks.UserService)
 			authConfig := middleware.NewAuthConfig("test-client-id", "test-secret", "http://localhost/callback", logger, userService)
 			userSettingsService := new(mocks.UserSettingsService)
-			handler := NewAuthHandler(authConfig, logger, userSettingsService, testRefreshTokenSecret)
+			handler := NewAuthHandler(authConfig, logger, userSettingsService, nil, testRefreshTokenSecret, nil)
 
 			req := httptest.NewRequest(http.MethodGet, "/auth/callback?"+tt.queryParams, nil)
 			w := httptest.NewRecorder()
@@ -582,7 +582,7 @@ func TestSetAuthCookies(t *testing.T) {
 
 	authConfig := middleware.NewAuthConfig("test-client-id", "test-secret", "http://localhost/callback", logger, userService)
 	userSettingsService := new(mocks.UserSettingsService)
-	handler := NewAuthHandler(authConfig, logger, userSettingsService, testRefreshTokenSecret)
+	handler := NewAuthHandler(authConfig, logger, userSettingsService, nil, testRefreshTokenSecret, nil)
 
 	req := httptest.NewRequest(http.MethodPost, "/auth/refresh", nil)
 	req.AddCookie(&http.Cookie{
@@ -634,7 +634,7 @@ func TestAuthHandler_EdgeCases(t *testing.T) {
 		userService := new(mocks.UserService)
 		authConfig := middleware.NewAuthConfig("test-client-id", "test-secret", "http://localhost/callback", logger, userService)
 		userSettingsService := new(mocks.UserSettingsService)
-		handler := NewAuthHandler(authConfig, logger, userSettingsService, testRefreshTokenSecret)
+		handler := NewAuthHandler(authConfig, logger, userSettingsService, nil, testRefreshTokenSecret, nil)
 
 		req := httptest.NewRequest(http.MethodPost, "/auth/refresh", nil)
 		req.AddCookie(&http.Cookie{
@@ -654,7 +654,7 @@ func TestAuthHandler_EdgeCases(t *testing.T) {
 		userService := new(mocks.UserService)
 		authConfig := middleware.NewAuthConfig("test-client-id", "test-secret", "http://localhost/callback", logger, userService)
 		userSettingsService := new(mocks.UserSettingsService)
-		handler := NewAuthHandler(authConfig, logger, userSettingsService, testRefreshTokenSecret)
+		handler := NewAuthHandler(authConfig, logger, userSettingsService, nil, testRefreshTokenSecret, nil)
 
 		req := httptest.NewRequest(http.MethodGet, "/auth/profile", nil)
 		// Context with no user
@@ -691,7 +691,7 @@ func TestAuthHandler_ConcurrentRefresh(t *testing.T) {
 
 			authConfig := middleware.NewAuthConfig("test-client-id", "test-secret", "http://localhost/callback", logger, userService)
 			userSettingsService := new(mocks.UserSettingsService)
-			handler := NewAuthHandler(authConfig, logger, userSettingsService, testRefreshTokenSecret)
+			handler := NewAuthHandler(authConfig, logger, userSettingsService, nil, testRefreshTokenSecret, nil)
 
 			req := httptest.NewRequest(http.MethodPost, "/auth/refresh", nil)
 			req.AddCookie(&http.Cookie{

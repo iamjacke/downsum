@@ -171,7 +171,7 @@ func TestIntegrationAuth_LoginHandler(t *testing.T) {
 		userService,
 	)
 
-	authHandler := handler.NewAuthHandler(authConfig, logger, userSettingsService, cfg.Auth.RefreshSecret)
+	authHandler := handler.NewAuthHandler(authConfig, logger, userSettingsService, nil, cfg.Auth.RefreshSecret, nil)
 
 	// Act
 	req := httptest.NewRequest(http.MethodGet, "/auth/login", nil)
@@ -218,7 +218,7 @@ func TestIntegrationAuth_RefreshEndpoint(t *testing.T) {
 		userService,
 	)
 
-	authHandler := handler.NewAuthHandler(authConfig, logger, userSettingsService, cfg.Auth.RefreshSecret)
+	authHandler := handler.NewAuthHandler(authConfig, logger, userSettingsService, nil, cfg.Auth.RefreshSecret, nil)
 
 	// Act
 	req := httptest.NewRequest(http.MethodPost, "/auth/refresh", nil)
@@ -273,7 +273,7 @@ func TestIntegrationAuth_RefreshEndpoint_InvalidToken(t *testing.T) {
 		userService,
 	)
 
-	authHandler := handler.NewAuthHandler(authConfig, logger, userSettingsService, cfg.Auth.RefreshSecret)
+	authHandler := handler.NewAuthHandler(authConfig, logger, userSettingsService, nil, cfg.Auth.RefreshSecret, nil)
 
 	// Act
 	req := httptest.NewRequest(http.MethodPost, "/auth/refresh", nil)
@@ -309,7 +309,7 @@ func TestIntegrationAuth_LogoutEndpoint(t *testing.T) {
 		userService,
 	)
 
-	authHandler := handler.NewAuthHandler(authConfig, logger, userSettingsService, cfg.Auth.RefreshSecret)
+	authHandler := handler.NewAuthHandler(authConfig, logger, userSettingsService, nil, cfg.Auth.RefreshSecret, nil)
 
 	// Act
 	req := httptest.NewRequest(http.MethodPost, "/auth/logout", nil)

@@ -160,15 +160,10 @@ func (s *SubtitleService) FetchAndSaveMetadata(ctx context.Context, videoID stri
 	}
 	metadata := metadataRaw.Metadata
 
-	// Save metadata.json (use raw JSON if available, otherwise marshal metadata)
-	var dataToSave []byte
-	if len(metadataRaw.RawJSON) > 0 {
-		dataToSave = metadataRaw.RawJSON
-	} else {
-		dataToSave, err = json.MarshalIndent(metadata, "", "  ")
-		if err != nil {
-			return nil, fmt.Errorf("failed to marshal metadata: %w", err)
-		}
+	// Save metadata.json (always use structured metadata, not raw JSON)
+	dataToSave, err := json.MarshalIndent(metadata, "", "  ")
+	if err != nil {
+		return nil, fmt.Errorf("failed to marshal metadata: %w", err)
 	}
 	if err := s.storage.SaveFile(ctx, filepath.Join(videoID, "metadata.json"), dataToSave); err != nil {
 		return nil, fmt.Errorf("failed to save metadata.json: %w", err)
