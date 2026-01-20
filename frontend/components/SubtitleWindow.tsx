@@ -1,7 +1,7 @@
 // Stateless UI component. All logic and handlers are provided via props.
 // Tailwind UI classes moved to uiClasses.ts
 import * as Dialog from "@radix-ui/react-dialog";
-import { X, ClipboardCheck } from "lucide-react";
+import { X, ClipboardCheck, Download } from "lucide-react";
 import { Button } from "./ui/button";
 import { SubtitleData, ContentFormat } from "@/types";
 import { isExtensionPopup, cn } from "@/lib/utils";
@@ -31,6 +31,7 @@ export const SubtitleWindow = (props: SubtitleWindowProps) => {
   } = props;
 
   const [copied, setCopied] = useState(false);
+  const [downloaded, setDownloaded] = useState(false);
   const [toast, setToast] = useState(false);
 
   // Все хуки должны быть вызваны всегда, до любого return
@@ -148,6 +149,27 @@ export const SubtitleWindow = (props: SubtitleWindowProps) => {
     }
   };
 
+  const handleDownload = useCallback(() => {
+    if (!content || !format || format === "sum") return;
+
+    const extension = format === "txt" ? "txt" : "srt";
+    const mimeType = "text/plain;charset=utf-8";
+    const filename = `${video?.title || video?.videoId || "subtitle"}.${extension}`;
+
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+
+    setDownloaded(true);
+    setTimeout(() => setDownloaded(false), 1500);
+  }, [content, format, video?.title, video?.videoId]);
+
   // Plain text (TXT) rendering
   function renderTXT(txt: string) {
     const paragraphs = txt
@@ -255,16 +277,28 @@ export const SubtitleWindow = (props: SubtitleWindowProps) => {
                 )}
               </span>
               {format !== "sum" && (
-                <Button
-                  onClick={handleCopy}
-                  className={subtitleWindowUi.copyButton}
-                  variant="ghost"
-                  size="icon"
-                  title={copied ? "Copied" : "Copy"}
-                  aria-label="Copy"
-                >
-                  <ClipboardCheck className="w-4 h-4" />
-                </Button>
+                <div className="flex items-center gap-1">
+                  <Button
+                    onClick={handleCopy}
+                    className={subtitleWindowUi.copyButton}
+                    variant="ghost"
+                    size="icon"
+                    title={copied ? "Copied" : "Copy"}
+                    aria-label="Copy"
+                  >
+                    <ClipboardCheck className={cn("w-4 h-4", copied && "text-green-500")} />
+                  </Button>
+                  <Button
+                    onClick={handleDownload}
+                    className={subtitleWindowUi.copyButton}
+                    variant="ghost"
+                    size="icon"
+                    title={downloaded ? "Downloaded" : `Download ${format?.toUpperCase()}`}
+                    aria-label="Download"
+                  >
+                    <Download className={cn("w-4 h-4", downloaded && "text-green-500")} />
+                  </Button>
+                </div>
               )}
             </div>
             <button
