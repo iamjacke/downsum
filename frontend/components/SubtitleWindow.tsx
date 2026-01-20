@@ -281,7 +281,7 @@ export const SubtitleWindow = (props: SubtitleWindowProps) => {
                   <Button
                     onClick={handleCopy}
                     className={subtitleWindowUi.copyButton}
-                    variant="ghost"
+                    variant="secondary"
                     size="icon"
                     title={copied ? "Copied" : "Copy"}
                     aria-label="Copy"
@@ -291,7 +291,7 @@ export const SubtitleWindow = (props: SubtitleWindowProps) => {
                   <Button
                     onClick={handleDownload}
                     className={subtitleWindowUi.copyButton}
-                    variant="ghost"
+                    variant="secondary"
                     size="icon"
                     title={downloaded ? "Downloaded" : `Download ${format?.toUpperCase()}`}
                     aria-label="Download"

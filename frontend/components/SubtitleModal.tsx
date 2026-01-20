@@ -195,7 +195,7 @@ export const SubtitleModal = ({
                   </>
                 )}
               </Button>
-              <Button onClick={handleDownload} className={subtitleModalUi.copyButton} variant="outline">
+              <Button onClick={handleDownload} className={subtitleModalUi.copyButton} variant="secondary">
                 {downloaded ? (
                   <>
                     <Download className="w-4 h-4 mr-2" /> Downloaded!
