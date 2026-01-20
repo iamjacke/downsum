@@ -1,6 +1,6 @@
 import * as Dialog from "@radix-ui/react-dialog";
-import { X, ClipboardCheck } from "lucide-react";
-import { useState, useRef, useEffect } from "react";
+import { X, ClipboardCheck, Download } from "lucide-react";
+import { useState, useRef, useEffect, useCallback } from "react";
 import { Button } from "./ui/button";
 import { SubtitleData, ContentFormat } from "@/types";
 import { isExtensionPopup, cn } from "@/lib/utils";
@@ -28,8 +28,31 @@ export const SubtitleModal = ({
   video,
 }: Props) => {
   const [copied, setCopied] = useState(false);
+  const [downloaded, setDownloaded] = useState(false);
   // Тост для мобильных
   const [toast, setToast] = useState(false);
+
+  // Скачивание файла
+  const handleDownload = useCallback(() => {
+    if (!content || !format || format === "sum") return;
+
+    const extension = format === "txt" ? "txt" : "srt";
+    const mimeType = "text/plain;charset=utf-8";
+    const filename = `${video?.title || video?.videoId || "subtitle"}.${extension}`;
+
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+
+    setDownloaded(true);
+    setTimeout(() => setDownloaded(false), 1500);
+  }, [content, format, video?.title, video?.videoId]);
   // Определение класса модального окна в зависимости от устройства и окружения
   const modalSizeClass = isMobile()
     ? subtitleModalUi.contentMobile
@@ -158,19 +181,32 @@ export const SubtitleModal = ({
             </div>
           )}
 
-          {/* copy button */}
+          {/* action buttons */}
           {format !== "sum" && (
-            <Button onClick={handleCopy} className={subtitleModalUi.copyButton} variant="secondary">
-              {copied ? (
-                <>
-                  <ClipboardCheck className="w-4 h-4 mr-2" /> Copied!
-                </>
-              ) : (
-                <>
-                  <ClipboardCheck className="w-4 h-4 mr-2" /> Copy and Close
-                </>
-              )}
-            </Button>
+            <div className="flex gap-2 mt-2">
+              <Button onClick={handleCopy} className={subtitleModalUi.copyButton} variant="secondary">
+                {copied ? (
+                  <>
+                    <ClipboardCheck className="w-4 h-4 mr-2" /> Copied!
+                  </>
+                ) : (
+                  <>
+                    <ClipboardCheck className="w-4 h-4 mr-2" /> Copy and Close
+                  </>
+                )}
+              </Button>
+              <Button onClick={handleDownload} className={subtitleModalUi.copyButton} variant="outline">
+                {downloaded ? (
+                  <>
+                    <Download className="w-4 h-4 mr-2" /> Downloaded!
+                  </>
+                ) : (
+                  <>
+                    <Download className="w-4 h-4 mr-2" /> Download {format?.toUpperCase()}
+                  </>
+                )}
+              </Button>
+            </div>
           )}
           {/* Тост только для мобильных */}
           {toast && isMobile() && (
