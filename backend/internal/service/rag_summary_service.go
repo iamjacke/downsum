@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"github.com/Jacke/downsum/internal/config"
+	"github.com/Jacke/downsum/internal/metrics"
 	"github.com/Jacke/downsum/internal/model"
 	"github.com/Jacke/downsum/internal/repository"
 	"github.com/Jacke/downsum/internal/storage"
@@ -71,6 +72,7 @@ func NewRAGSummaryService(
 
 // ProcessSubtitleForRAG processes a subtitle for RAG: chunks it, generates embeddings, and stores in vector DB
 func (s *RAGSummaryService) ProcessSubtitleForRAG(ctx context.Context, subtitleID int64) error {
+	startTime := time.Now()
 	s.logger.Info("starting RAG processing for subtitle", zap.Int64("subtitle_id", subtitleID))
 
 	// Get subtitle
@@ -127,9 +129,16 @@ func (s *RAGSummaryService) ProcessSubtitleForRAG(ctx context.Context, subtitleI
 		s.logger.Warn("failed to update chunks count", zap.Error(err))
 	}
 
+	// Record metrics
+	duration := time.Since(startTime).Seconds()
+	metrics.RAGProcessingDuration.WithLabelValues("full_process", "success").Observe(duration)
+	metrics.RAGOperations.WithLabelValues("full_process", "success").Inc()
+	metrics.ChunksPerSubtitle.Observe(float64(len(chunks)))
+
 	s.logger.Info("RAG processing completed",
 		zap.Int64("subtitle_id", subtitleID),
 		zap.Int("chunks_processed", len(chunks)),
+		zap.Float64("duration_seconds", duration),
 	)
 
 	return nil
@@ -202,9 +211,11 @@ func (s *RAGSummaryService) GenerateBaseSummary(ctx context.Context, req *model.
 	if !req.ForceRefresh {
 		cached, err := s.getCachedBaseSummary(ctx, req.SubtitleID, req.Language)
 		if err == nil && cached != nil {
+			metrics.SummaryCacheHits.WithLabelValues("base").Inc()
 			s.logger.Info("returning cached base summary", zap.Int64("subtitle_id", req.SubtitleID))
 			return cached, nil
 		}
+		metrics.SummaryCacheMisses.WithLabelValues("base").Inc()
 	}
 
 	// Get subtitle
@@ -349,10 +360,18 @@ func (s *RAGSummaryService) GenerateBaseSummary(ctx context.Context, req *model.
 		},
 	}
 
+	// Record metrics
+	totalTokens := resp.InputTokens + resp.OutputTokens
+	cost := s.calculateCost(resp.InputTokens, resp.OutputTokens, modelName, provider.GetProviderName())
+	metrics.RAGProcessingDuration.WithLabelValues("base_summary", "success").Observe(time.Since(startTime).Seconds())
+	metrics.RAGOperations.WithLabelValues("base_summary", "success").Inc()
+	metrics.SummaryTokens.WithLabelValues("base", provider.GetProviderName()).Observe(float64(totalTokens))
+	metrics.SummaryCost.WithLabelValues("base", provider.GetProviderName()).Observe(cost)
+
 	s.logger.Info("base summary generated",
 		zap.Int64("subtitle_id", req.SubtitleID),
 		zap.String("summary_id", summaryID),
-		zap.Int("token_count", resp.InputTokens+resp.OutputTokens),
+		zap.Int("token_count", totalTokens),
 	)
 
 	return response, nil
@@ -367,6 +386,20 @@ func (s *RAGSummaryService) GenerateDeepSummary(ctx context.Context, req *model.
 		zap.Strings("focus_areas", req.FocusAreas),
 		zap.String("custom_query", req.CustomQuery),
 	)
+
+	// Check for cached deep summary (unless force refresh)
+	if !req.ForceRefresh {
+		cached, err := s.getCachedDeepSummary(ctx, req)
+		if err == nil && cached != nil {
+			metrics.SummaryCacheHits.WithLabelValues("deep").Inc()
+			s.logger.Info("returning cached deep summary",
+				zap.Int64("subtitle_id", req.SubtitleID),
+				zap.String("summary_id", cached.ID),
+			)
+			return cached, nil
+		}
+		metrics.SummaryCacheMisses.WithLabelValues("deep").Inc()
+	}
 
 	// Get subtitle
 	subtitle, err := s.subtitleRepo.GetByID(ctx, req.SubtitleID)
@@ -498,6 +531,49 @@ func (s *RAGSummaryService) GenerateDeepSummary(ctx context.Context, req *model.
 			GeneratedAt:      time.Now().Format(time.RFC3339),
 		},
 	}
+
+	// Store the deep summary for caching
+	storagePath := filepath.Join(subtitle.VideoID, "summaries", fmt.Sprintf("deep_%s.json", summaryID))
+	summaryData, _ := json.Marshal(deepSummaryData)
+	if err := s.storage.Put(ctx, storagePath, summaryData); err != nil {
+		s.logger.Warn("failed to store deep summary", zap.Error(err))
+	}
+
+	// Store params for cache matching
+	if err := s.storeSummaryParams(ctx, subtitle.VideoID, summaryID, req); err != nil {
+		s.logger.Warn("failed to store summary params", zap.Error(err))
+	}
+
+	// Store citations
+	if err := s.storeCitations(ctx, subtitle.VideoID, summaryID, citations); err != nil {
+		s.logger.Warn("failed to store citations", zap.Error(err))
+	}
+
+	// Save to database for tracking
+	summary := &model.Summary{
+		ID:             summaryID,
+		SubtitleID:     req.SubtitleID,
+		Language:       language,
+		Provider:       provider.GetProviderName(),
+		Model:          modelName,
+		StoragePath:    storagePath,
+		Status:         "completed",
+		TokenCount:     int32(resp.InputTokens + resp.OutputTokens),
+		Cost:           s.calculateCost(resp.InputTokens, resp.OutputTokens, modelName, provider.GetProviderName()),
+		ProcessingTime: int32(processingTime),
+	}
+	if err := s.summaryRepo.Create(ctx, summary); err != nil {
+		s.logger.Warn("failed to save summary to database", zap.Error(err))
+	}
+
+	// Record metrics
+	deepTokens := resp.InputTokens + resp.OutputTokens
+	deepCost := s.calculateCost(resp.InputTokens, resp.OutputTokens, modelName, provider.GetProviderName())
+	metrics.RAGProcessingDuration.WithLabelValues("deep_summary", "success").Observe(time.Since(startTime).Seconds())
+	metrics.RAGOperations.WithLabelValues("deep_summary", "success").Inc()
+	metrics.SummaryTokens.WithLabelValues("deep", provider.GetProviderName()).Observe(float64(deepTokens))
+	metrics.SummaryCost.WithLabelValues("deep", provider.GetProviderName()).Observe(deepCost)
+	metrics.VectorSearchResults.Observe(float64(len(relevantChunks)))
 
 	s.logger.Info("deep summary generated",
 		zap.Int64("subtitle_id", req.SubtitleID),
@@ -931,5 +1007,94 @@ func HashParams(req interface{}) string {
 	data, _ := json.Marshal(req)
 	hash := sha256.Sum256(data)
 	return hex.EncodeToString(hash[:])
+}
+
+// getCachedDeepSummary retrieves a cached deep summary if available
+func (s *RAGSummaryService) getCachedDeepSummary(ctx context.Context, req *model.DeepSummaryRequest) (*model.DeepSummaryResponse, error) {
+	// Generate params hash for cache lookup
+	paramsHash := HashParams(req)
+
+	// Get latest deep summary for this subtitle with matching params
+	summaries, err := s.summaryRepo.ListBySubtitle(ctx, req.SubtitleID)
+	if err != nil {
+		return nil, err
+	}
+
+	for _, summary := range summaries {
+		if summary.Status == "completed" && strings.Contains(summary.StoragePath, "deep_") {
+			// Check if params match by looking at the stored params hash
+			// For now, check if the summary has matching language and content
+			if summary.Language == req.Language {
+				// Try to load and verify the params match
+				paramsPath := filepath.Join(filepath.Dir(summary.StoragePath), fmt.Sprintf("params_%s.json", summary.ID))
+				paramsData, err := s.storage.Get(ctx, paramsPath)
+				if err == nil {
+					var storedParams model.DeepSummaryRequest
+					if err := json.Unmarshal(paramsData, &storedParams); err == nil {
+						storedHash := HashParams(storedParams)
+						if storedHash == paramsHash {
+							// Load summary data from storage
+							data, err := s.storage.Get(ctx, summary.StoragePath)
+							if err != nil {
+								continue
+							}
+
+							var deepSummaryData model.DeepSummaryData
+							if err := json.Unmarshal(data, &deepSummaryData); err != nil {
+								continue
+							}
+
+							// Load citations
+							citationsPath := filepath.Join(filepath.Dir(summary.StoragePath), fmt.Sprintf("citations_%s.json", summary.ID))
+							var citations []model.Citation
+							if citationsData, err := s.storage.Get(ctx, citationsPath); err == nil {
+								json.Unmarshal(citationsData, &citations)
+							}
+
+							return &model.DeepSummaryResponse{
+								ID:            summary.ID,
+								SubtitleID:    summary.SubtitleID,
+								BaseSummaryID: req.BaseSummaryID,
+								Tier:          "deep",
+								Status:        "completed",
+								Sections:      &deepSummaryData,
+								Citations:     citations,
+								Metadata: &model.SummaryMetadata{
+									TokenCount:       int(summary.TokenCount),
+									Cost:             summary.Cost,
+									Model:            summary.Model,
+									Provider:         summary.Provider,
+									ProcessingTimeMs: int(summary.ProcessingTime),
+									GeneratedAt:      summary.CreatedAt.Format(time.RFC3339),
+								},
+							}, nil
+						}
+					}
+				}
+			}
+		}
+	}
+
+	return nil, fmt.Errorf("no cached deep summary found")
+}
+
+// storeSummaryParams stores the request parameters for caching purposes
+func (s *RAGSummaryService) storeSummaryParams(ctx context.Context, videoID, summaryID string, req interface{}) error {
+	paramsPath := filepath.Join(videoID, "summaries", fmt.Sprintf("params_%s.json", summaryID))
+	data, err := json.Marshal(req)
+	if err != nil {
+		return err
+	}
+	return s.storage.Put(ctx, paramsPath, data)
+}
+
+// storeCitations stores the citations for a summary
+func (s *RAGSummaryService) storeCitations(ctx context.Context, videoID, summaryID string, citations []model.Citation) error {
+	citationsPath := filepath.Join(videoID, "summaries", fmt.Sprintf("citations_%s.json", summaryID))
+	data, err := json.Marshal(citations)
+	if err != nil {
+		return err
+	}
+	return s.storage.Put(ctx, citationsPath, data)
 }
 
