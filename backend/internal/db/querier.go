@@ -11,15 +11,27 @@ import (
 
 type Querier interface {
 	CountAPIUsageLogs(ctx context.Context, arg CountAPIUsageLogsParams) (int64, error)
+	CountChunksBySubtitle(ctx context.Context, subtitleID int64) (int64, error)
 	CreateAPIUsageLog(ctx context.Context, arg CreateAPIUsageLogParams) (ApiUsageLog, error)
+	CreateChunk(ctx context.Context, arg CreateChunkParams) error
 	CreatePromptTemplate(ctx context.Context, arg CreatePromptTemplateParams) error
 	CreateSummary(ctx context.Context, arg CreateSummaryParams) error
+	CreateSummaryParams(ctx context.Context, arg CreateSummaryParamsParams) error
+	CreateSummaryTier(ctx context.Context, arg CreateSummaryTierParams) error
 	CreateUser(ctx context.Context, arg CreateUserParams) (User, error)
 	CreateUserSettings(ctx context.Context, arg CreateUserSettingsParams) error
+	CreateYouTubeToken(ctx context.Context, arg CreateYouTubeTokenParams) (YoutubeToken, error)
+	DeleteChunk(ctx context.Context, id string) error
+	DeleteChunksBySubtitle(ctx context.Context, subtitleID int64) error
 	DeleteOldAPIUsageLogs(ctx context.Context, createdAt sql.NullTime) error
 	DeletePromptTemplate(ctx context.Context, id int64) error
 	DeleteSummary(ctx context.Context, id string) error
+	DeleteSummaryParams(ctx context.Context, id string) error
+	DeleteSummaryParamsBySummary(ctx context.Context, summaryID string) error
+	DeleteSummaryTier(ctx context.Context, id string) error
+	DeleteSummaryTiersBySummary(ctx context.Context, summaryID string) error
 	DeleteUser(ctx context.Context, id int64) error
+	DeleteYouTubeToken(ctx context.Context, userID int64) error
 	GetAPIUsageLog(ctx context.Context, id int64) (ApiUsageLog, error)
 	GetAPIUsageLogsByModel(ctx context.Context, arg GetAPIUsageLogsByModelParams) ([]ApiUsageLog, error)
 	GetAPIUsageLogsByProvider(ctx context.Context, arg GetAPIUsageLogsByProviderParams) ([]ApiUsageLog, error)
@@ -30,25 +42,48 @@ type Querier interface {
 	GetAggregatedStatsByOperation(ctx context.Context, arg GetAggregatedStatsByOperationParams) ([]GetAggregatedStatsByOperationRow, error)
 	GetAggregatedStatsByProvider(ctx context.Context, arg GetAggregatedStatsByProviderParams) ([]GetAggregatedStatsByProviderRow, error)
 	GetAllAPIUsageLogs(ctx context.Context, arg GetAllAPIUsageLogsParams) ([]ApiUsageLog, error)
+	GetChunk(ctx context.Context, id string) (SubtitleChunk, error)
+	GetChunkBySubtitleAndIndex(ctx context.Context, arg GetChunkBySubtitleAndIndexParams) (SubtitleChunk, error)
+	GetChunksByIDs(ctx context.Context, ids []string) ([]SubtitleChunk, error)
+	GetChunksBySubtitle(ctx context.Context, subtitleID int64) ([]SubtitleChunk, error)
+	GetExpiredYouTubeTokens(ctx context.Context) ([]YoutubeToken, error)
 	GetLatestRevision(ctx context.Context, arg GetLatestRevisionParams) (int64, error)
 	GetPromptTemplate(ctx context.Context, id int64) (PromptTemplate, error)
 	GetSubtitle(ctx context.Context, videoID string) (GetSubtitleRow, error)
+	GetSubtitleByID(ctx context.Context, id int64) (GetSubtitleByIDRow, error)
+	GetSubtitleRAGStatus(ctx context.Context, id int64) (GetSubtitleRAGStatusRow, error)
 	GetSummary(ctx context.Context, id string) (Summary, error)
 	GetSummaryBySubtitleAndTemplate(ctx context.Context, arg GetSummaryBySubtitleAndTemplateParams) (Summary, error)
+	GetSummaryParams(ctx context.Context, id string) (SummaryParam, error)
+	GetSummaryParamsByHash(ctx context.Context, paramsHash string) (SummaryParam, error)
+	GetSummaryParamsBySummary(ctx context.Context, summaryID string) (SummaryParam, error)
+	GetSummaryTier(ctx context.Context, id string) (SummaryTier, error)
+	GetSummaryTierByLevel(ctx context.Context, arg GetSummaryTierByLevelParams) (SummaryTier, error)
+	GetSummaryTiersBySummary(ctx context.Context, summaryID string) ([]SummaryTier, error)
 	GetSummaryTotalCost(ctx context.Context, summaryID sql.NullString) (GetSummaryTotalCostRow, error)
 	GetUserByEmail(ctx context.Context, email string) (User, error)
 	GetUserByGoogleID(ctx context.Context, googleID string) (User, error)
 	GetUserByID(ctx context.Context, id int64) (User, error)
 	GetUserSettings(ctx context.Context, userID int64) (UserSetting, error)
 	GetUserTotalCost(ctx context.Context, arg GetUserTotalCostParams) (interface{}, error)
+	GetYouTubeTokenByUserID(ctx context.Context, userID int64) (YoutubeToken, error)
 	InsertSubtitle(ctx context.Context, arg InsertSubtitleParams) error
 	ListPromptTemplates(ctx context.Context) ([]PromptTemplate, error)
+	ListPromptTemplatesForUser(ctx context.Context, ownerUserID interface{}) ([]PromptTemplate, error)
 	ListSubtitles(ctx context.Context) ([]ListSubtitlesRow, error)
+	ListSubtitlesPendingRAG(ctx context.Context, limit int64) ([]ListSubtitlesPendingRAGRow, error)
 	ListSummariesBySubtitle(ctx context.Context, subtitleID int64) ([]Summary, error)
+	UpdateChunk(ctx context.Context, arg UpdateChunkParams) error
+	UpdateChunkEmbeddingID(ctx context.Context, arg UpdateChunkEmbeddingIDParams) error
+	UpdateChunkSummary(ctx context.Context, arg UpdateChunkSummaryParams) error
 	UpdatePromptTemplate(ctx context.Context, arg UpdatePromptTemplateParams) error
+	UpdateSubtitleRAGStatus(ctx context.Context, arg UpdateSubtitleRAGStatusParams) error
 	UpdateSummary(ctx context.Context, arg UpdateSummaryParams) error
+	UpdateSummaryTier(ctx context.Context, arg UpdateSummaryTierParams) error
 	UpdateUser(ctx context.Context, arg UpdateUserParams) error
 	UpdateUserSettings(ctx context.Context, arg UpdateUserSettingsParams) error
+	UpdateYouTubeToken(ctx context.Context, arg UpdateYouTubeTokenParams) error
+	UpsertYouTubeToken(ctx context.Context, arg UpsertYouTubeTokenParams) error
 }
 
 var _ Querier = (*Queries)(nil)

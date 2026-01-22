@@ -34,6 +34,7 @@ type Subtitle struct {
 	Summary   string         `json:"summary,omitempty"`
 	Files     []SubtitleFile `json:"files" db:"files"`
 	Status    string         `json:"status,omitempty" db:"status"`
+	Error     string         `json:"error,omitempty" db:"error"`
 }
 
 // TableName specifies the table name for the Subtitle model
@@ -55,6 +56,7 @@ func FromDBSubtitle(dbSubtitle *db.Subtitle) *Subtitle {
 		UserID:    dbSubtitle.UserID,
 		CreatedAt: dbSubtitle.CreatedAt,
 		UpdatedAt: dbSubtitle.UpdatedAt,
+		Error:     dbSubtitle.Error,
 		Files:     []SubtitleFile{{Format: "subtitle.txt", URL: "subtitle.txt"}, {Format: "subtitle.srt", URL: "subtitle.srt"}, {Format: "metadata.json", URL: "metadata.json"}},
 	}
 }
@@ -107,6 +109,7 @@ type SubtitleMetadata struct {
 	CreatedAt time.Time       `json:"createdAt" db:"created_at"`
 	Files     []SubtitleFile  `json:"files" db:"files"`
 	Status    *SubtitleStatus `json:"status,omitempty"`
+	Error     string          `json:"error,omitempty" db:"error"`
 }
 
 // SubtitleMetadataRaw хранит и распарсенные метаданные, и исходный json

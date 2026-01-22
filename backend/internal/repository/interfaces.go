@@ -22,6 +22,9 @@ type SubtitleRepository interface {
 	SearchSubtitles(ctx context.Context, query string, offset, limit int) ([]*model.Subtitle, int, error)
 	ListSubtitlesPaginated(ctx context.Context, offset, limit int) ([]*model.Subtitle, int, error)
 	GetUserStats(ctx context.Context, userID int64) (*model.UserStats, error)
+	// RAG-related methods
+	UpdateRAGStatus(ctx context.Context, id int64, status string) error
+	UpdateChunksCount(ctx context.Context, id int64, count int64) error
 }
 
 type SummaryRepository interface {

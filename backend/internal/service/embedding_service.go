@@ -1,0 +1,394 @@
+package service
+
+import (
+	"context"
+	"fmt"
+	"math"
+	"strings"
+	"sync"
+
+	"github.com/Jacke/downsum/internal/config"
+	"github.com/sashabaranov/go-openai"
+	"go.uber.org/zap"
+	"google.golang.org/genai"
+)
+
+// EmbeddingProvider defines the interface for embedding generation
+type EmbeddingProvider interface {
+	GenerateEmbedding(ctx context.Context, text string) ([]float32, error)
+	GenerateEmbeddings(ctx context.Context, texts []string) ([][]float32, error)
+	GetDimensions() int
+	GetModel() string
+	GetProviderName() string
+}
+
+// EmbeddingService handles generating embeddings for text with multi-provider support
+type EmbeddingService struct {
+	provider   EmbeddingProvider
+	config     config.EmbeddingConfig
+	logger     *zap.Logger
+	mu         sync.RWMutex
+}
+
+// EmbeddingResult contains the embedding and metadata
+type EmbeddingResult struct {
+	ID         string    `json:"id"`
+	Embedding  []float32 `json:"embedding"`
+	TokenCount int       `json:"token_count"`
+}
+
+// NewEmbeddingService creates a new embedding service with the configured provider
+func NewEmbeddingService(cfg config.EmbeddingConfig, logger *zap.Logger) (*EmbeddingService, error) {
+	if cfg.APIKey == "" {
+		return nil, fmt.Errorf("embedding API key is required")
+	}
+
+	// Set defaults
+	if cfg.Provider == "" {
+		cfg.Provider = "openai"
+	}
+	if cfg.BatchSize <= 0 {
+		cfg.BatchSize = 100
+	}
+
+	var provider EmbeddingProvider
+	var err error
+
+	switch strings.ToLower(cfg.Provider) {
+	case "openai":
+		provider, err = NewOpenAIEmbeddingProvider(cfg, logger)
+	case "gemini", "google":
+		provider, err = NewGeminiEmbeddingProvider(cfg, logger)
+	default:
+		return nil, fmt.Errorf("unsupported embedding provider: %s (supported: openai, gemini)", cfg.Provider)
+	}
+
+	if err != nil {
+		return nil, fmt.Errorf("failed to create %s embedding provider: %w", cfg.Provider, err)
+	}
+
+	logger.Info("embedding service initialized",
+		zap.String("provider", cfg.Provider),
+		zap.String("model", provider.GetModel()),
+		zap.Int("dimensions", provider.GetDimensions()),
+	)
+
+	return &EmbeddingService{
+		provider: provider,
+		config:   cfg,
+		logger:   logger,
+	}, nil
+}
+
+// GenerateEmbedding generates an embedding for a single text
+func (s *EmbeddingService) GenerateEmbedding(ctx context.Context, text string) ([]float32, error) {
+	if text == "" {
+		return nil, fmt.Errorf("text cannot be empty")
+	}
+	return s.provider.GenerateEmbedding(ctx, text)
+}
+
+// GenerateEmbeddings generates embeddings for multiple texts in batch
+func (s *EmbeddingService) GenerateEmbeddings(ctx context.Context, texts []string) ([][]float32, error) {
+	if len(texts) == 0 {
+		return [][]float32{}, nil
+	}
+	return s.provider.GenerateEmbeddings(ctx, texts)
+}
+
+// GetDimensions returns the embedding dimensions for the current model
+func (s *EmbeddingService) GetDimensions() int {
+	return s.provider.GetDimensions()
+}
+
+// GetModel returns the current embedding model name
+func (s *EmbeddingService) GetModel() string {
+	return s.provider.GetModel()
+}
+
+// GetProviderName returns the name of the current provider
+func (s *EmbeddingService) GetProviderName() string {
+	return s.provider.GetProviderName()
+}
+
+// ============================================================================
+// OpenAI Embedding Provider
+// ============================================================================
+
+// OpenAIEmbeddingProvider implements EmbeddingProvider for OpenAI
+type OpenAIEmbeddingProvider struct {
+	client     *openai.Client
+	model      string
+	dimensions int
+	batchSize  int
+	logger     *zap.Logger
+}
+
+// NewOpenAIEmbeddingProvider creates a new OpenAI embedding provider
+func NewOpenAIEmbeddingProvider(cfg config.EmbeddingConfig, logger *zap.Logger) (*OpenAIEmbeddingProvider, error) {
+	// Set defaults for OpenAI
+	if cfg.Model == "" {
+		cfg.Model = "text-embedding-3-small"
+	}
+	if cfg.Dimensions <= 0 {
+		cfg.Dimensions = 1536
+	}
+
+	clientConfig := openai.DefaultConfig(cfg.APIKey)
+	if cfg.BaseURL != "" {
+		clientConfig.BaseURL = cfg.BaseURL
+	}
+
+	return &OpenAIEmbeddingProvider{
+		client:     openai.NewClientWithConfig(clientConfig),
+		model:      cfg.Model,
+		dimensions: cfg.Dimensions,
+		batchSize:  cfg.BatchSize,
+		logger:     logger,
+	}, nil
+}
+
+func (p *OpenAIEmbeddingProvider) GenerateEmbedding(ctx context.Context, text string) ([]float32, error) {
+	embeddings, err := p.GenerateEmbeddings(ctx, []string{text})
+	if err != nil {
+		return nil, err
+	}
+	if len(embeddings) == 0 {
+		return nil, fmt.Errorf("no embeddings returned")
+	}
+	return embeddings[0], nil
+}
+
+func (p *OpenAIEmbeddingProvider) GenerateEmbeddings(ctx context.Context, texts []string) ([][]float32, error) {
+	if len(texts) == 0 {
+		return [][]float32{}, nil
+	}
+
+	p.logger.Debug("generating OpenAI embeddings",
+		zap.Int("text_count", len(texts)),
+		zap.String("model", p.model),
+	)
+
+	// Process in batches
+	var allEmbeddings [][]float32
+
+	for i := 0; i < len(texts); i += p.batchSize {
+		end := i + p.batchSize
+		if end > len(texts) {
+			end = len(texts)
+		}
+		batch := texts[i:end]
+
+		embeddings, err := p.processBatch(ctx, batch)
+		if err != nil {
+			return nil, fmt.Errorf("failed to process batch %d-%d: %w", i, end, err)
+		}
+
+		allEmbeddings = append(allEmbeddings, embeddings...)
+	}
+
+	return allEmbeddings, nil
+}
+
+func (p *OpenAIEmbeddingProvider) processBatch(ctx context.Context, texts []string) ([][]float32, error) {
+	req := openai.EmbeddingRequest{
+		Model: openai.EmbeddingModel(p.model),
+		Input: texts,
+	}
+
+	// Add dimensions for models that support it
+	if p.dimensions > 0 && isVariableDimensionModel(p.model) {
+		req.Dimensions = p.dimensions
+	}
+
+	resp, err := p.client.CreateEmbeddings(ctx, req)
+	if err != nil {
+		return nil, fmt.Errorf("openai embedding API error: %w", err)
+	}
+
+	// Extract embeddings in order
+	embeddings := make([][]float32, len(texts))
+	for _, embedding := range resp.Data {
+		if embedding.Index < len(embeddings) {
+			embeddings[embedding.Index] = embedding.Embedding
+		}
+	}
+
+	// Verify all embeddings were received
+	for i, emb := range embeddings {
+		if len(emb) == 0 {
+			return nil, fmt.Errorf("missing embedding for index %d", i)
+		}
+	}
+
+	return embeddings, nil
+}
+
+func (p *OpenAIEmbeddingProvider) GetDimensions() int {
+	return p.dimensions
+}
+
+func (p *OpenAIEmbeddingProvider) GetModel() string {
+	return p.model
+}
+
+func (p *OpenAIEmbeddingProvider) GetProviderName() string {
+	return "openai"
+}
+
+// ============================================================================
+// Gemini Embedding Provider
+// ============================================================================
+
+// GeminiEmbeddingProvider implements EmbeddingProvider for Google Gemini
+type GeminiEmbeddingProvider struct {
+	client     *genai.Client
+	model      string
+	dimensions int
+	batchSize  int
+	logger     *zap.Logger
+}
+
+// NewGeminiEmbeddingProvider creates a new Gemini embedding provider
+func NewGeminiEmbeddingProvider(cfg config.EmbeddingConfig, logger *zap.Logger) (*GeminiEmbeddingProvider, error) {
+	// Set defaults for Gemini
+	if cfg.Model == "" {
+		cfg.Model = "text-embedding-004"
+	}
+	if cfg.Dimensions <= 0 {
+		// Gemini text-embedding-004 outputs 768 dimensions by default
+		cfg.Dimensions = 768
+	}
+
+	ctx := context.Background()
+	client, err := genai.NewClient(ctx, &genai.ClientConfig{
+		APIKey:  cfg.APIKey,
+		Backend: genai.BackendGeminiAPI,
+	})
+	if err != nil {
+		return nil, fmt.Errorf("failed to create Gemini client: %w", err)
+	}
+
+	return &GeminiEmbeddingProvider{
+		client:     client,
+		model:      cfg.Model,
+		dimensions: cfg.Dimensions,
+		batchSize:  cfg.BatchSize,
+		logger:     logger,
+	}, nil
+}
+
+func (p *GeminiEmbeddingProvider) GenerateEmbedding(ctx context.Context, text string) ([]float32, error) {
+	embeddings, err := p.GenerateEmbeddings(ctx, []string{text})
+	if err != nil {
+		return nil, err
+	}
+	if len(embeddings) == 0 {
+		return nil, fmt.Errorf("no embeddings returned")
+	}
+	return embeddings[0], nil
+}
+
+func (p *GeminiEmbeddingProvider) GenerateEmbeddings(ctx context.Context, texts []string) ([][]float32, error) {
+	if len(texts) == 0 {
+		return [][]float32{}, nil
+	}
+
+	p.logger.Debug("generating Gemini embeddings",
+		zap.Int("text_count", len(texts)),
+		zap.String("model", p.model),
+	)
+
+	// Process in batches
+	var allEmbeddings [][]float32
+
+	for i := 0; i < len(texts); i += p.batchSize {
+		end := i + p.batchSize
+		if end > len(texts) {
+			end = len(texts)
+		}
+		batch := texts[i:end]
+
+		embeddings, err := p.processBatch(ctx, batch)
+		if err != nil {
+			return nil, fmt.Errorf("failed to process batch %d-%d: %w", i, end, err)
+		}
+
+		allEmbeddings = append(allEmbeddings, embeddings...)
+	}
+
+	return allEmbeddings, nil
+}
+
+func (p *GeminiEmbeddingProvider) processBatch(ctx context.Context, texts []string) ([][]float32, error) {
+	embeddings := make([][]float32, len(texts))
+
+	// Gemini API processes one text at a time (no batch endpoint)
+	// We process sequentially but could parallelize with goroutines
+	for i, text := range texts {
+		result, err := p.client.Models.EmbedContent(
+			ctx,
+			p.model,
+			genai.Text(text),
+			nil,
+		)
+		if err != nil {
+			return nil, fmt.Errorf("gemini embedding API error for text %d: %w", i, err)
+		}
+
+		if len(result.Embeddings) == 0 || result.Embeddings[0] == nil || len(result.Embeddings[0].Values) == 0 {
+			return nil, fmt.Errorf("empty embedding returned for text %d", i)
+		}
+
+		embeddings[i] = result.Embeddings[0].Values
+	}
+
+	return embeddings, nil
+}
+
+func (p *GeminiEmbeddingProvider) GetDimensions() int {
+	return p.dimensions
+}
+
+func (p *GeminiEmbeddingProvider) GetModel() string {
+	return p.model
+}
+
+func (p *GeminiEmbeddingProvider) GetProviderName() string {
+	return "gemini"
+}
+
+// ============================================================================
+// Utility Functions
+// ============================================================================
+
+// isVariableDimensionModel checks if the model supports variable dimensions
+func isVariableDimensionModel(model string) bool {
+	// OpenAI text-embedding-3-* models support variable dimensions
+	return model == "text-embedding-3-small" || model == "text-embedding-3-large"
+}
+
+// CosineSimilarity calculates cosine similarity between two embeddings
+func CosineSimilarity(a, b []float32) float32 {
+	if len(a) != len(b) {
+		return 0
+	}
+
+	var dotProduct, normA, normB float32
+	for i := range a {
+		dotProduct += a[i] * b[i]
+		normA += a[i] * a[i]
+		normB += b[i] * b[i]
+	}
+
+	if normA == 0 || normB == 0 {
+		return 0
+	}
+
+	return dotProduct / (sqrt32(normA) * sqrt32(normB))
+}
+
+// sqrt32 calculates square root for float32
+func sqrt32(x float32) float32 {
+	return float32(math.Sqrt(float64(x)))
+}

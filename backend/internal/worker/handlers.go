@@ -19,9 +19,15 @@ var errMissingSummaryPayload = errors.New("missing summary payload")
 
 // TaskHandlers contains handlers for different task types.
 type TaskHandlers struct {
-	logger        *zap.Logger
-	subtitleTasks *application.SubtitleTaskService
-	summaryTasks  *application.SummaryTaskService
+	logger          *zap.Logger
+	subtitleTasks   *application.SubtitleTaskService
+	summaryTasks    *application.SummaryTaskService
+	ragSummaryTasks *application.RAGSummaryTaskService
+}
+
+// RAGSummaryServiceInterface defines the interface for RAG summary operations.
+type RAGSummaryServiceInterface interface {
+	application.RAGSummaryTaskPort
 }
 
 // NewTaskHandlers creates new task handlers.
@@ -61,6 +67,36 @@ func NewTaskHandlers(
 		subtitleTasks: subtitleTasks,
 		summaryTasks:  summaryTasks,
 	}
+}
+
+// NewTaskHandlersWithRAG creates new task handlers with RAG support.
+func NewTaskHandlersWithRAG(
+	logger *zap.Logger,
+	subtitleSvc service.SubtitleContentServiceInterface,
+	subtitleRepo repository.SubtitleRepository,
+	summarySvc *service.SummaryService,
+	ragSummarySvc RAGSummaryServiceInterface,
+	userSettingsSvc *service.UserSettingsService,
+	storageSvc *storage.StorageService,
+	stateManager *service.SubtitleStateManager,
+	pool *Pool,
+) *TaskHandlers {
+	handlers := NewTaskHandlers(
+		logger,
+		subtitleSvc,
+		subtitleRepo,
+		summarySvc,
+		userSettingsSvc,
+		storageSvc,
+		stateManager,
+		pool,
+	)
+
+	if ragSummarySvc != nil {
+		handlers.ragSummaryTasks = application.NewRAGSummaryTaskService(logger, ragSummarySvc)
+	}
+
+	return handlers
 }
 
 // HandleFetchTask processes a fetch task.
@@ -131,6 +167,49 @@ func (h *TaskHandlers) HandleDeleteTask(ctx context.Context, task *Task) error {
 	if err := h.subtitleTasks.DeleteSubtitle(ctx, videoID); err != nil {
 		return Retryable(err)
 	}
+	return nil
+}
+
+// HandleRAGProcessTask processes a RAG processing task (chunk + embed + store).
+func (h *TaskHandlers) HandleRAGProcessTask(ctx context.Context, task *Task) error {
+	payload, err := ragProcessPayloadFromTask(task)
+	if err != nil {
+		h.logger.Error("HandleRAGProcessTask invalid payload", zap.Error(err), zap.Any("task", task))
+		return NonRetryable(err)
+	}
+
+	if h.ragSummaryTasks == nil {
+		return NonRetryable(fmt.Errorf("RAG summary task service unavailable"))
+	}
+
+	if err := h.ragSummaryTasks.ProcessRAGTask(ctx, payload.SubtitleID); err != nil {
+		return Retryable(err)
+	}
+
+	return nil
+}
+
+// HandleBaseSummaryTask processes a base summary generation task.
+func (h *TaskHandlers) HandleBaseSummaryTask(ctx context.Context, task *Task) error {
+	payload, err := baseSummaryPayloadFromTask(task)
+	if err != nil {
+		h.logger.Error("HandleBaseSummaryTask invalid payload", zap.Error(err), zap.Any("task", task))
+		return NonRetryable(err)
+	}
+
+	if h.ragSummaryTasks == nil {
+		return NonRetryable(fmt.Errorf("RAG summary task service unavailable"))
+	}
+
+	if err := h.ragSummaryTasks.ProcessBaseSummaryTask(ctx, application.BaseSummaryTaskRequest{
+		SubtitleID: payload.SubtitleID,
+		Language:   payload.Language,
+		Provider:   payload.Provider,
+		Model:      payload.Model,
+	}); err != nil {
+		return Retryable(err)
+	}
+
 	return nil
 }
 
@@ -403,5 +482,67 @@ func healPlanForTask(task *Task) HealPlan {
 		Task:        next,
 		Delay:       DefaultHealBackoff,
 		MaxAttempts: DefaultMaxHealAttempts,
+	}
+}
+
+func ragProcessPayloadFromTask(task *Task) (RAGProcessPayload, error) {
+	if payload, ok := PayloadAs[RAGProcessPayload](task); ok {
+		if payload.SubtitleID <= 0 {
+			return RAGProcessPayload{}, fmt.Errorf("invalid subtitle_id in RAG payload")
+		}
+		return payload, nil
+	}
+	if payload, ok := PayloadAs[*RAGProcessPayload](task); ok {
+		if payload == nil || payload.SubtitleID <= 0 {
+			return RAGProcessPayload{}, fmt.Errorf("invalid subtitle_id in RAG payload")
+		}
+		return *payload, nil
+	}
+	switch payload := task.Data.(type) {
+	case map[string]interface{}:
+		subtitleID, ok := int64FromValue(payload["subtitle_id"])
+		if !ok || subtitleID <= 0 {
+			return RAGProcessPayload{}, fmt.Errorf("missing or invalid subtitle_id in task data")
+		}
+		videoID, _ := payload["video_id"].(string)
+		return RAGProcessPayload{
+			SubtitleID: subtitleID,
+			VideoID:    videoID,
+		}, nil
+	default:
+		return RAGProcessPayload{}, fmt.Errorf("unsupported payload type for RAG task: %T", task.Data)
+	}
+}
+
+func baseSummaryPayloadFromTask(task *Task) (BaseSummaryPayload, error) {
+	if payload, ok := PayloadAs[BaseSummaryPayload](task); ok {
+		if payload.SubtitleID <= 0 {
+			return BaseSummaryPayload{}, fmt.Errorf("invalid subtitle_id in base summary payload")
+		}
+		return payload, nil
+	}
+	if payload, ok := PayloadAs[*BaseSummaryPayload](task); ok {
+		if payload == nil || payload.SubtitleID <= 0 {
+			return BaseSummaryPayload{}, fmt.Errorf("invalid subtitle_id in base summary payload")
+		}
+		return *payload, nil
+	}
+	switch payload := task.Data.(type) {
+	case map[string]interface{}:
+		subtitleID, ok := int64FromValue(payload["subtitle_id"])
+		if !ok || subtitleID <= 0 {
+			return BaseSummaryPayload{}, fmt.Errorf("missing or invalid subtitle_id in task data")
+		}
+		language, _ := payload["language"].(string)
+		provider, _ := payload["provider"].(string)
+		model, _ := payload["model"].(string)
+		return BaseSummaryPayload{
+			SubtitleID: subtitleID,
+			Language:   language,
+			Provider:   provider,
+			Model:      model,
+		}, nil
+	default:
+		return BaseSummaryPayload{}, fmt.Errorf("unsupported payload type for base summary task: %T", task.Data)
 	}
 }

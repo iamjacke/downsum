@@ -8,9 +8,11 @@ import (
 type TaskType string
 
 const (
-	TaskTypeFetch   TaskType = "fetch_subtitle"
-	TaskTypeSummary TaskType = "summary"
-	TaskTypeDelete  TaskType = "delete"
+	TaskTypeFetch       TaskType = "fetch_subtitle"
+	TaskTypeSummary     TaskType = "summary"
+	TaskTypeDelete      TaskType = "delete"
+	TaskTypeRAGProcess  TaskType = "rag_process"
+	TaskTypeBaseSummary TaskType = "base_summary"
 )
 
 // VideoTaskPayload is a typed payload for video-related tasks.
@@ -31,6 +33,20 @@ type SummaryTaskPayload struct {
 	SummaryID  string
 	SubtitleID int64
 	TemplateID int64
+	Language   string
+	Provider   string
+	Model      string
+}
+
+// RAGProcessPayload carries RAG processing parameters.
+type RAGProcessPayload struct {
+	SubtitleID int64
+	VideoID    string
+}
+
+// BaseSummaryPayload carries base summary generation parameters.
+type BaseSummaryPayload struct {
+	SubtitleID int64
 	Language   string
 	Provider   string
 	Model      string
@@ -139,6 +155,38 @@ func NewSummarizeTask(videoID string) *Task {
 		ID:         fmt.Sprintf("summarize_%s", videoID),
 		Type:       string(TaskTypeSummary),
 		Data:       VideoTaskPayload{VideoID: videoID},
+		Priority:   PriorityNormal,
+		MaxRetries: 3,
+	}
+}
+
+// NewRAGProcessTask creates a new RAG processing task.
+// This task chunks the subtitle, generates embeddings, and stores them in vector DB.
+func NewRAGProcessTask(subtitleID int64, videoID string) *Task {
+	return &Task{
+		ID:   fmt.Sprintf("rag_%d_%s", subtitleID, videoID),
+		Type: string(TaskTypeRAGProcess),
+		Data: RAGProcessPayload{
+			SubtitleID: subtitleID,
+			VideoID:    videoID,
+		},
+		Priority:   PriorityNormal,
+		MaxRetries: 3,
+	}
+}
+
+// NewBaseSummaryTask creates a new base summary generation task.
+// This task generates a structured base summary using RAG.
+func NewBaseSummaryTask(subtitleID int64, language, provider, model string) *Task {
+	return &Task{
+		ID:   fmt.Sprintf("base_summary_%d", subtitleID),
+		Type: string(TaskTypeBaseSummary),
+		Data: BaseSummaryPayload{
+			SubtitleID: subtitleID,
+			Language:   language,
+			Provider:   provider,
+			Model:      model,
+		},
 		Priority:   PriorityNormal,
 		MaxRetries: 3,
 	}

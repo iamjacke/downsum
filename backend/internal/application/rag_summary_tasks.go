@@ -1,0 +1,100 @@
+package application
+
+import (
+	"context"
+	"fmt"
+
+	"github.com/Jacke/downsum/internal/model"
+	"go.uber.org/zap"
+)
+
+// RAGSummaryTaskPort defines RAG summary operations used by task processing.
+type RAGSummaryTaskPort interface {
+	ProcessSubtitleForRAG(ctx context.Context, subtitleID int64) error
+	GenerateBaseSummary(ctx context.Context, req *model.BaseSummaryRequest) (*model.BaseSummaryResponse, error)
+}
+
+// RAGSummaryTaskService handles RAG summary task orchestration.
+type RAGSummaryTaskService struct {
+	logger       *zap.Logger
+	ragSummarySvc RAGSummaryTaskPort
+}
+
+// NewRAGSummaryTaskService creates a RAG summary task service.
+func NewRAGSummaryTaskService(logger *zap.Logger, ragSummarySvc RAGSummaryTaskPort) *RAGSummaryTaskService {
+	return &RAGSummaryTaskService{
+		logger:       logger,
+		ragSummarySvc: ragSummarySvc,
+	}
+}
+
+// ProcessRAGTask processes a subtitle for RAG (chunking, embedding, vector storage).
+func (s *RAGSummaryTaskService) ProcessRAGTask(ctx context.Context, subtitleID int64) error {
+	if subtitleID <= 0 {
+		return fmt.Errorf("invalid subtitle ID: %d", subtitleID)
+	}
+
+	s.logger.Info("starting RAG processing task",
+		zap.Int64("subtitle_id", subtitleID),
+	)
+
+	if err := s.ragSummarySvc.ProcessSubtitleForRAG(ctx, subtitleID); err != nil {
+		s.logger.Error("RAG processing failed",
+			zap.Int64("subtitle_id", subtitleID),
+			zap.Error(err),
+		)
+		return fmt.Errorf("RAG processing failed: %w", err)
+	}
+
+	s.logger.Info("RAG processing completed",
+		zap.Int64("subtitle_id", subtitleID),
+	)
+
+	return nil
+}
+
+// ProcessBaseSummaryTask generates a base summary for a subtitle.
+func (s *RAGSummaryTaskService) ProcessBaseSummaryTask(ctx context.Context, req BaseSummaryTaskRequest) error {
+	if req.SubtitleID <= 0 {
+		return fmt.Errorf("invalid subtitle ID: %d", req.SubtitleID)
+	}
+
+	language := req.Language
+	if language == "" {
+		language = "en"
+	}
+
+	s.logger.Info("starting base summary generation task",
+		zap.Int64("subtitle_id", req.SubtitleID),
+		zap.String("language", language),
+	)
+
+	result, err := s.ragSummarySvc.GenerateBaseSummary(ctx, &model.BaseSummaryRequest{
+		SubtitleID: req.SubtitleID,
+		Language:   language,
+		Provider:   req.Provider,
+		Model:      req.Model,
+	})
+	if err != nil {
+		s.logger.Error("base summary generation failed",
+			zap.Int64("subtitle_id", req.SubtitleID),
+			zap.Error(err),
+		)
+		return fmt.Errorf("base summary generation failed: %w", err)
+	}
+
+	s.logger.Info("base summary generation completed",
+		zap.Int64("subtitle_id", req.SubtitleID),
+		zap.String("summary_id", result.ID),
+	)
+
+	return nil
+}
+
+// BaseSummaryTaskRequest contains parameters for base summary generation task.
+type BaseSummaryTaskRequest struct {
+	SubtitleID int64
+	Language   string
+	Provider   string
+	Model      string
+}
