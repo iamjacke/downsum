@@ -117,6 +117,16 @@ func (m *MockSubtitleRepository) GetUserStats(ctx context.Context, userID int64)
 	return args.Get(0).(*model.UserStats), args.Error(1)
 }
 
+func (m *MockSubtitleRepository) UpdateRAGStatus(ctx context.Context, id int64, status string) error {
+	args := m.Called(ctx, id, status)
+	return args.Error(0)
+}
+
+func (m *MockSubtitleRepository) UpdateChunksCount(ctx context.Context, id int64, count int64) error {
+	args := m.Called(ctx, id, count)
+	return args.Error(0)
+}
+
 // MockStorage is a mock storage for testing
 type MockStorage struct {
 	mock.Mock

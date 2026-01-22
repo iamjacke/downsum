@@ -146,6 +146,53 @@ prompt:
   templates_path: "prompts"
   default_template: "default"
 
+# RAG (Retrieval-Augmented Generation) settings
+rag:
+  enabled: true
+
+  # Vector database - Qdrant
+  vector_store:
+    type: "qdrant"
+    qdrant:
+      host: "localhost"
+      port: 6334
+      grpc_port: 6334
+      collection: "subtitle_chunks"
+      api_key: ""  # Optional, for Qdrant Cloud
+
+  # Embedding generation
+  embedding:
+    provider: "openai"
+    model: "text-embedding-3-small"
+    dimensions: 1536
+    batch_size: 100
+    api_key: "${OPENAI_API_KEY}"
+    base_url: ""  # Optional custom endpoint
+
+  # Chunking strategy for subtitles
+  chunking:
+    strategy: "sliding_window"
+    chunk_size: 500
+    chunk_overlap: 100
+    preserve_timestamps: true
+    preserve_speakers: true
+
+  # RAG retrieval settings
+  retrieval:
+    top_k: 10
+    min_relevance_score: 0.7
+    reranking_enabled: false
+
+  # Summary tier settings
+  tiers:
+    base:
+      auto_generate: true
+      cache_ttl: 168h  # 7 days
+      output_format: "json"
+    deep:
+      cache_ttl: 24h
+      output_format: "json"
+
 # Timeouts
 timeouts:
   http_client: 30s

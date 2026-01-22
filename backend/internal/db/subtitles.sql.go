@@ -7,25 +7,28 @@ package db
 
 import (
 	"context"
+	"database/sql"
 	"time"
 )
 
 const getSubtitle = `-- name: GetSubtitle :one
-SELECT id, video_id, title, added_at, author, author_url, url, thumbnail, user_id, created_at, updated_at FROM subtitles WHERE video_id = ?
+SELECT id, video_id, title, added_at, author, author_url, url, thumbnail, user_id, status, error, created_at, updated_at FROM subtitles WHERE video_id = ?
 `
 
 type GetSubtitleRow struct {
-	ID        int64     `json:"id"`
-	VideoID   string    `json:"video_id"`
-	Title     string    `json:"title"`
-	AddedAt   string    `json:"added_at"`
-	Author    string    `json:"author"`
-	AuthorUrl string    `json:"author_url"`
-	Url       string    `json:"url"`
-	Thumbnail string    `json:"thumbnail"`
-	UserID    int64     `json:"user_id"`
-	CreatedAt time.Time `json:"created_at"`
-	UpdatedAt time.Time `json:"updated_at"`
+	ID        int64          `json:"id"`
+	VideoID   string         `json:"video_id"`
+	Title     string         `json:"title"`
+	AddedAt   string         `json:"added_at"`
+	Author    string         `json:"author"`
+	AuthorUrl string         `json:"author_url"`
+	Url       string         `json:"url"`
+	Thumbnail string         `json:"thumbnail"`
+	UserID    int64          `json:"user_id"`
+	Status    sql.NullString `json:"status"`
+	Error     string         `json:"error"`
+	CreatedAt time.Time      `json:"created_at"`
+	UpdatedAt time.Time      `json:"updated_at"`
 }
 
 func (q *Queries) GetSubtitle(ctx context.Context, videoID string) (GetSubtitleRow, error) {
@@ -41,15 +44,83 @@ func (q *Queries) GetSubtitle(ctx context.Context, videoID string) (GetSubtitleR
 		&i.Url,
 		&i.Thumbnail,
 		&i.UserID,
+		&i.Status,
+		&i.Error,
 		&i.CreatedAt,
 		&i.UpdatedAt,
 	)
 	return i, err
 }
 
+const getSubtitleByID = `-- name: GetSubtitleByID :one
+SELECT id, video_id, title, added_at, author, author_url, url, thumbnail, user_id, status, error, created_at, updated_at FROM subtitles WHERE id = ?
+`
+
+type GetSubtitleByIDRow struct {
+	ID        int64          `json:"id"`
+	VideoID   string         `json:"video_id"`
+	Title     string         `json:"title"`
+	AddedAt   string         `json:"added_at"`
+	Author    string         `json:"author"`
+	AuthorUrl string         `json:"author_url"`
+	Url       string         `json:"url"`
+	Thumbnail string         `json:"thumbnail"`
+	UserID    int64          `json:"user_id"`
+	Status    sql.NullString `json:"status"`
+	Error     string         `json:"error"`
+	CreatedAt time.Time      `json:"created_at"`
+	UpdatedAt time.Time      `json:"updated_at"`
+}
+
+func (q *Queries) GetSubtitleByID(ctx context.Context, id int64) (GetSubtitleByIDRow, error) {
+	row := q.queryRow(ctx, q.getSubtitleByIDStmt, getSubtitleByID, id)
+	var i GetSubtitleByIDRow
+	err := row.Scan(
+		&i.ID,
+		&i.VideoID,
+		&i.Title,
+		&i.AddedAt,
+		&i.Author,
+		&i.AuthorUrl,
+		&i.Url,
+		&i.Thumbnail,
+		&i.UserID,
+		&i.Status,
+		&i.Error,
+		&i.CreatedAt,
+		&i.UpdatedAt,
+	)
+	return i, err
+}
+
+const getSubtitleRAGStatus = `-- name: GetSubtitleRAGStatus :one
+SELECT id, video_id, rag_status, rag_processed_at, chunks_count FROM subtitles WHERE id = ?
+`
+
+type GetSubtitleRAGStatusRow struct {
+	ID             int64          `json:"id"`
+	VideoID        string         `json:"video_id"`
+	RagStatus      sql.NullString `json:"rag_status"`
+	RagProcessedAt sql.NullTime   `json:"rag_processed_at"`
+	ChunksCount    sql.NullInt64  `json:"chunks_count"`
+}
+
+func (q *Queries) GetSubtitleRAGStatus(ctx context.Context, id int64) (GetSubtitleRAGStatusRow, error) {
+	row := q.queryRow(ctx, q.getSubtitleRAGStatusStmt, getSubtitleRAGStatus, id)
+	var i GetSubtitleRAGStatusRow
+	err := row.Scan(
+		&i.ID,
+		&i.VideoID,
+		&i.RagStatus,
+		&i.RagProcessedAt,
+		&i.ChunksCount,
+	)
+	return i, err
+}
+
 const insertSubtitle = `-- name: InsertSubtitle :exec
-INSERT INTO subtitles (video_id, title, added_at, author, author_url, url, thumbnail, user_id, created_at, updated_at)
-VALUES (?, ?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
+INSERT INTO subtitles (video_id, title, added_at, author, author_url, url, thumbnail, user_id, status, error, created_at, updated_at)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
 ON CONFLICT(video_id) DO UPDATE SET
   title = excluded.title,
   added_at = excluded.added_at,
@@ -57,19 +128,23 @@ ON CONFLICT(video_id) DO UPDATE SET
   author_url = excluded.author_url,
   url = excluded.url,
   thumbnail = excluded.thumbnail,
+  status = excluded.status,
+  error = excluded.error,
   user_id = excluded.user_id,
   updated_at = CURRENT_TIMESTAMP
 `
 
 type InsertSubtitleParams struct {
-	VideoID   string `json:"video_id"`
-	Title     string `json:"title"`
-	AddedAt   string `json:"added_at"`
-	Author    string `json:"author"`
-	AuthorUrl string `json:"author_url"`
-	Url       string `json:"url"`
-	Thumbnail string `json:"thumbnail"`
-	UserID    int64  `json:"user_id"`
+	VideoID   string         `json:"video_id"`
+	Title     string         `json:"title"`
+	AddedAt   string         `json:"added_at"`
+	Author    string         `json:"author"`
+	AuthorUrl string         `json:"author_url"`
+	Url       string         `json:"url"`
+	Thumbnail string         `json:"thumbnail"`
+	UserID    int64          `json:"user_id"`
+	Status    sql.NullString `json:"status"`
+	Error     string         `json:"error"`
 }
 
 func (q *Queries) InsertSubtitle(ctx context.Context, arg InsertSubtitleParams) error {
@@ -82,26 +157,30 @@ func (q *Queries) InsertSubtitle(ctx context.Context, arg InsertSubtitleParams) 
 		arg.Url,
 		arg.Thumbnail,
 		arg.UserID,
+		arg.Status,
+		arg.Error,
 	)
 	return err
 }
 
 const listSubtitles = `-- name: ListSubtitles :many
-SELECT id, video_id, title, added_at, author, author_url, url, thumbnail, user_id, created_at, updated_at FROM subtitles ORDER BY added_at DESC
+SELECT id, video_id, title, added_at, author, author_url, url, thumbnail, user_id, status, error, created_at, updated_at FROM subtitles ORDER BY added_at DESC
 `
 
 type ListSubtitlesRow struct {
-	ID        int64     `json:"id"`
-	VideoID   string    `json:"video_id"`
-	Title     string    `json:"title"`
-	AddedAt   string    `json:"added_at"`
-	Author    string    `json:"author"`
-	AuthorUrl string    `json:"author_url"`
-	Url       string    `json:"url"`
-	Thumbnail string    `json:"thumbnail"`
-	UserID    int64     `json:"user_id"`
-	CreatedAt time.Time `json:"created_at"`
-	UpdatedAt time.Time `json:"updated_at"`
+	ID        int64          `json:"id"`
+	VideoID   string         `json:"video_id"`
+	Title     string         `json:"title"`
+	AddedAt   string         `json:"added_at"`
+	Author    string         `json:"author"`
+	AuthorUrl string         `json:"author_url"`
+	Url       string         `json:"url"`
+	Thumbnail string         `json:"thumbnail"`
+	UserID    int64          `json:"user_id"`
+	Status    sql.NullString `json:"status"`
+	Error     string         `json:"error"`
+	CreatedAt time.Time      `json:"created_at"`
+	UpdatedAt time.Time      `json:"updated_at"`
 }
 
 func (q *Queries) ListSubtitles(ctx context.Context) ([]ListSubtitlesRow, error) {
@@ -123,6 +202,8 @@ func (q *Queries) ListSubtitles(ctx context.Context) ([]ListSubtitlesRow, error)
 			&i.Url,
 			&i.Thumbnail,
 			&i.UserID,
+			&i.Status,
+			&i.Error,
 			&i.CreatedAt,
 			&i.UpdatedAt,
 		); err != nil {
@@ -137,4 +218,69 @@ func (q *Queries) ListSubtitles(ctx context.Context) ([]ListSubtitlesRow, error)
 		return nil, err
 	}
 	return items, nil
+}
+
+const listSubtitlesPendingRAG = `-- name: ListSubtitlesPendingRAG :many
+SELECT id, video_id, title, status FROM subtitles
+WHERE rag_status = 'pending' AND status = 'completed'
+ORDER BY created_at ASC
+LIMIT ?
+`
+
+type ListSubtitlesPendingRAGRow struct {
+	ID      int64          `json:"id"`
+	VideoID string         `json:"video_id"`
+	Title   string         `json:"title"`
+	Status  sql.NullString `json:"status"`
+}
+
+func (q *Queries) ListSubtitlesPendingRAG(ctx context.Context, limit int64) ([]ListSubtitlesPendingRAGRow, error) {
+	rows, err := q.query(ctx, q.listSubtitlesPendingRAGStmt, listSubtitlesPendingRAG, limit)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	items := []ListSubtitlesPendingRAGRow{}
+	for rows.Next() {
+		var i ListSubtitlesPendingRAGRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.VideoID,
+			&i.Title,
+			&i.Status,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Close(); err != nil {
+		return nil, err
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const updateSubtitleRAGStatus = `-- name: UpdateSubtitleRAGStatus :exec
+UPDATE subtitles
+SET rag_status = ?, rag_processed_at = ?, chunks_count = ?, updated_at = CURRENT_TIMESTAMP
+WHERE id = ?
+`
+
+type UpdateSubtitleRAGStatusParams struct {
+	RagStatus      sql.NullString `json:"rag_status"`
+	RagProcessedAt sql.NullTime   `json:"rag_processed_at"`
+	ChunksCount    sql.NullInt64  `json:"chunks_count"`
+	ID             int64          `json:"id"`
+}
+
+func (q *Queries) UpdateSubtitleRAGStatus(ctx context.Context, arg UpdateSubtitleRAGStatusParams) error {
+	_, err := q.exec(ctx, q.updateSubtitleRAGStatusStmt, updateSubtitleRAGStatus,
+		arg.RagStatus,
+		arg.RagProcessedAt,
+		arg.ChunksCount,
+		arg.ID,
+	)
+	return err
 }

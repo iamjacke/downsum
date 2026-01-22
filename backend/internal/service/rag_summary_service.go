@@ -1,0 +1,935 @@
+package service
+
+import (
+	"context"
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
+	"fmt"
+	"path/filepath"
+	"sort"
+	"strings"
+	"time"
+
+	"github.com/Jacke/downsum/internal/config"
+	"github.com/Jacke/downsum/internal/model"
+	"github.com/Jacke/downsum/internal/repository"
+	"github.com/Jacke/downsum/internal/storage"
+	"github.com/google/uuid"
+	"go.uber.org/zap"
+)
+
+// RAGSummaryService handles RAG-enhanced summary generation
+type RAGSummaryService struct {
+	embeddingService   *EmbeddingService
+	chunkingService    *RAGChunkingService
+	vectorStore        storage.VectorStore
+	subtitleRepo       repository.SubtitleRepository
+	summaryRepo        repository.SummaryRepository
+	chunkRepo          repository.ChunkRepository
+	storage            storage.Storage
+	providerFactory    *ProviderFactory
+	tokenCounter       *TokenCounter
+	apiUsageLogger     *APIUsageLogger
+	logger             *zap.Logger
+	ragConfig          config.RAGConfig
+	aiConfig           config.AIConfig
+}
+
+// NewRAGSummaryService creates a new RAG summary service
+func NewRAGSummaryService(
+	embeddingService *EmbeddingService,
+	chunkingService *RAGChunkingService,
+	vectorStore storage.VectorStore,
+	subtitleRepo repository.SubtitleRepository,
+	summaryRepo repository.SummaryRepository,
+	chunkRepo repository.ChunkRepository,
+	storage storage.Storage,
+	providerFactory *ProviderFactory,
+	tokenCounter *TokenCounter,
+	apiUsageLogger *APIUsageLogger,
+	logger *zap.Logger,
+	ragConfig config.RAGConfig,
+	aiConfig config.AIConfig,
+) *RAGSummaryService {
+	return &RAGSummaryService{
+		embeddingService:   embeddingService,
+		chunkingService:    chunkingService,
+		vectorStore:        vectorStore,
+		subtitleRepo:       subtitleRepo,
+		summaryRepo:        summaryRepo,
+		chunkRepo:          chunkRepo,
+		storage:            storage,
+		providerFactory:    providerFactory,
+		tokenCounter:       tokenCounter,
+		apiUsageLogger:     apiUsageLogger,
+		logger:             logger,
+		ragConfig:          ragConfig,
+		aiConfig:           aiConfig,
+	}
+}
+
+// ProcessSubtitleForRAG processes a subtitle for RAG: chunks it, generates embeddings, and stores in vector DB
+func (s *RAGSummaryService) ProcessSubtitleForRAG(ctx context.Context, subtitleID int64) error {
+	s.logger.Info("starting RAG processing for subtitle", zap.Int64("subtitle_id", subtitleID))
+
+	// Get subtitle
+	subtitle, err := s.subtitleRepo.GetByID(ctx, subtitleID)
+	if err != nil {
+		return fmt.Errorf("failed to get subtitle: %w", err)
+	}
+
+	// Update RAG status to processing
+	if err := s.subtitleRepo.UpdateRAGStatus(ctx, subtitleID, string(model.RAGStatusProcessing)); err != nil {
+		s.logger.Warn("failed to update RAG status", zap.Error(err))
+	}
+
+	// Load subtitle content from storage
+	subtitlePath := filepath.Join(subtitle.VideoID, "subtitle.txt")
+	contentBytes, err := s.storage.Get(ctx, subtitlePath)
+	if err != nil {
+		s.updateRAGStatusFailed(ctx, subtitleID, err)
+		return fmt.Errorf("failed to load subtitle content: %w", err)
+	}
+	content := string(contentBytes)
+
+	// Create chunk options from config
+	opts := model.ChunkOptions{
+		Strategy:           s.ragConfig.Chunking.Strategy,
+		ChunkSize:          s.ragConfig.Chunking.ChunkSize,
+		ChunkOverlap:       s.ragConfig.Chunking.ChunkOverlap,
+		PreserveTimestamps: s.ragConfig.Chunking.PreserveTimestamps,
+		PreserveSpeakers:   s.ragConfig.Chunking.PreserveSpeakers,
+	}
+
+	// Chunk the subtitle
+	chunks, err := s.chunkingService.ChunkSubtitle(ctx, subtitleID, content, opts)
+	if err != nil {
+		s.updateRAGStatusFailed(ctx, subtitleID, err)
+		return fmt.Errorf("failed to chunk subtitle: %w", err)
+	}
+
+	s.logger.Info("subtitle chunked", zap.Int64("subtitle_id", subtitleID), zap.Int("chunk_count", len(chunks)))
+
+	// Generate embeddings for all chunks
+	if s.embeddingService != nil && s.vectorStore != nil {
+		if err := s.embedAndStoreChunks(ctx, subtitleID, chunks); err != nil {
+			s.updateRAGStatusFailed(ctx, subtitleID, err)
+			return fmt.Errorf("failed to embed chunks: %w", err)
+		}
+	}
+
+	// Update RAG status to completed
+	if err := s.subtitleRepo.UpdateRAGStatus(ctx, subtitleID, string(model.RAGStatusCompleted)); err != nil {
+		s.logger.Warn("failed to update RAG status", zap.Error(err))
+	}
+	if err := s.subtitleRepo.UpdateChunksCount(ctx, subtitleID, int64(len(chunks))); err != nil {
+		s.logger.Warn("failed to update chunks count", zap.Error(err))
+	}
+
+	s.logger.Info("RAG processing completed",
+		zap.Int64("subtitle_id", subtitleID),
+		zap.Int("chunks_processed", len(chunks)),
+	)
+
+	return nil
+}
+
+// embedAndStoreChunks generates embeddings and stores them in the vector database
+func (s *RAGSummaryService) embedAndStoreChunks(ctx context.Context, subtitleID int64, chunks []*model.SubtitleChunk) error {
+	if len(chunks) == 0 {
+		return nil
+	}
+
+	// Extract texts for embedding
+	texts := make([]string, len(chunks))
+	for i, chunk := range chunks {
+		texts[i] = chunk.Content
+	}
+
+	// Generate embeddings in batch
+	embeddings, err := s.embeddingService.GenerateEmbeddings(ctx, texts)
+	if err != nil {
+		return fmt.Errorf("failed to generate embeddings: %w", err)
+	}
+
+	// Prepare vector items for storage
+	vectorItems := make([]storage.VectorItem, len(chunks))
+	for i, chunk := range chunks {
+		vectorItems[i] = storage.VectorItem{
+			ID:     chunk.ID,
+			Vector: embeddings[i],
+			Metadata: map[string]interface{}{
+				"subtitle_id":   subtitleID,
+				"chunk_index":   chunk.ChunkIndex,
+				"start_time":    chunk.StartTime,
+				"end_time":      chunk.EndTime,
+				"speaker":       chunk.Speaker,
+				"content_preview": truncateString(chunk.Content, 200),
+			},
+		}
+
+		// Update chunk with embedding ID
+		chunk.EmbeddingID = chunk.ID
+		if err := s.chunkRepo.UpdateEmbeddingID(ctx, chunk.ID, chunk.ID); err != nil {
+			s.logger.Warn("failed to update chunk embedding ID", zap.Error(err))
+		}
+	}
+
+	// Store in vector database
+	if err := s.vectorStore.BatchUpsert(ctx, vectorItems); err != nil {
+		return fmt.Errorf("failed to store embeddings: %w", err)
+	}
+
+	s.logger.Info("embeddings stored in vector database",
+		zap.Int64("subtitle_id", subtitleID),
+		zap.Int("count", len(vectorItems)),
+	)
+
+	return nil
+}
+
+// GenerateBaseSummary generates a comprehensive base summary for a subtitle
+func (s *RAGSummaryService) GenerateBaseSummary(ctx context.Context, req *model.BaseSummaryRequest) (*model.BaseSummaryResponse, error) {
+	startTime := time.Now()
+
+	s.logger.Info("generating base summary",
+		zap.Int64("subtitle_id", req.SubtitleID),
+		zap.String("language", req.Language),
+	)
+
+	// Check for cached summary (if not forcing refresh)
+	if !req.ForceRefresh {
+		cached, err := s.getCachedBaseSummary(ctx, req.SubtitleID, req.Language)
+		if err == nil && cached != nil {
+			s.logger.Info("returning cached base summary", zap.Int64("subtitle_id", req.SubtitleID))
+			return cached, nil
+		}
+	}
+
+	// Get subtitle
+	subtitle, err := s.subtitleRepo.GetByID(ctx, req.SubtitleID)
+	if err != nil {
+		return nil, fmt.Errorf("failed to get subtitle: %w", err)
+	}
+
+	// Get all chunks for this subtitle
+	chunks, err := s.chunkRepo.GetBySubtitle(ctx, req.SubtitleID)
+	if err != nil {
+		return nil, fmt.Errorf("failed to get chunks: %w", err)
+	}
+
+	// If no chunks exist, process the subtitle first
+	if len(chunks) == 0 {
+		if err := s.ProcessSubtitleForRAG(ctx, req.SubtitleID); err != nil {
+			return nil, fmt.Errorf("failed to process subtitle for RAG: %w", err)
+		}
+		chunks, err = s.chunkRepo.GetBySubtitle(ctx, req.SubtitleID)
+		if err != nil {
+			return nil, fmt.Errorf("failed to get chunks after processing: %w", err)
+		}
+	}
+
+	// Get AI provider
+	provider, err := s.getProvider(req.Provider)
+	if err != nil {
+		return nil, fmt.Errorf("failed to get AI provider: %w", err)
+	}
+
+	// Get model name
+	modelName := req.Model
+	if modelName == "" {
+		modelName = s.aiConfig.Summarization.DefaultModel
+	}
+
+	// Set default language
+	language := req.Language
+	if language == "" {
+		language = "en"
+	}
+
+	// Combine all chunk content
+	var contentBuilder strings.Builder
+	for _, chunk := range chunks {
+		if contentBuilder.Len() > 0 {
+			contentBuilder.WriteString("\n\n")
+		}
+		if chunk.StartTime != "" {
+			contentBuilder.WriteString(fmt.Sprintf("[%s] ", chunk.StartTime))
+		}
+		contentBuilder.WriteString(chunk.Content)
+	}
+	fullContent := contentBuilder.String()
+
+	// Generate base summary using structured prompt
+	prompt := s.buildBaseSummaryPrompt(fullContent, language)
+
+	completionReq := &CompletionRequest{
+		Model: modelName,
+		Messages: []Message{
+			{Role: "system", Content: "You are an expert summarizer. Always respond with valid JSON matching the requested schema."},
+			{Role: "user", Content: prompt},
+		},
+		Temperature: s.aiConfig.Summarization.Temperature,
+		MaxTokens:   s.aiConfig.Summarization.MaxTokens,
+	}
+
+	resp, err := provider.GenerateCompletion(ctx, completionReq)
+	if err != nil {
+		return nil, fmt.Errorf("failed to generate summary: %w", err)
+	}
+
+	// Parse the structured response
+	baseSummaryData, err := s.parseBaseSummaryResponse(resp.Content)
+	if err != nil {
+		s.logger.Warn("failed to parse structured response, using raw content",
+			zap.Error(err),
+			zap.String("response", truncateString(resp.Content, 500)),
+		)
+		// Create minimal structured response from raw content
+		baseSummaryData = &model.BaseSummaryData{
+			Overview:    resp.Content,
+			ContentType: "unknown",
+			Language:    language,
+		}
+	}
+
+	baseSummaryData.Language = language
+
+	// Create summary record
+	summaryID := uuid.NewString()
+	processingTime := int(time.Since(startTime).Milliseconds())
+
+	// Store the summary
+	summaryJSON, err := json.Marshal(baseSummaryData)
+	if err != nil {
+		return nil, fmt.Errorf("failed to marshal summary data: %w", err)
+	}
+
+	storagePath := filepath.Join(subtitle.VideoID, "summaries", fmt.Sprintf("base_%s.json", summaryID))
+	if err := s.storage.Put(ctx, storagePath, summaryJSON); err != nil {
+		return nil, fmt.Errorf("failed to store summary: %w", err)
+	}
+
+	// Create summary record in database
+	summary := &model.Summary{
+		ID:             summaryID,
+		SubtitleID:     req.SubtitleID,
+		Language:       language,
+		Provider:       provider.GetProviderName(),
+		Model:          modelName,
+		StoragePath:    storagePath,
+		TokenCount:     int32(resp.InputTokens + resp.OutputTokens),
+		ProcessingTime: int32(processingTime),
+		Status:         "completed",
+		CreatedAt:      time.Now(),
+		UpdatedAt:      time.Now(),
+	}
+
+	if err := s.summaryRepo.Create(ctx, summary); err != nil {
+		s.logger.Warn("failed to store summary record", zap.Error(err))
+	}
+
+	// Build response
+	response := &model.BaseSummaryResponse{
+		ID:         summaryID,
+		SubtitleID: req.SubtitleID,
+		Tier:       "base",
+		Status:     "completed",
+		Data:       baseSummaryData,
+		Metadata: &model.SummaryMetadata{
+			TokenCount:       resp.InputTokens + resp.OutputTokens,
+			Cost:             s.calculateCost(resp.InputTokens, resp.OutputTokens, modelName, provider.GetProviderName()),
+			Model:            modelName,
+			Provider:         provider.GetProviderName(),
+			ChunksProcessed:  len(chunks),
+			TotalChunks:      len(chunks),
+			ProcessingTimeMs: processingTime,
+			GeneratedAt:      time.Now().Format(time.RFC3339),
+		},
+	}
+
+	s.logger.Info("base summary generated",
+		zap.Int64("subtitle_id", req.SubtitleID),
+		zap.String("summary_id", summaryID),
+		zap.Int("token_count", resp.InputTokens+resp.OutputTokens),
+	)
+
+	return response, nil
+}
+
+// GenerateDeepSummary generates a focused summary using RAG retrieval
+func (s *RAGSummaryService) GenerateDeepSummary(ctx context.Context, req *model.DeepSummaryRequest) (*model.DeepSummaryResponse, error) {
+	startTime := time.Now()
+
+	s.logger.Info("generating deep summary",
+		zap.Int64("subtitle_id", req.SubtitleID),
+		zap.Strings("focus_areas", req.FocusAreas),
+		zap.String("custom_query", req.CustomQuery),
+	)
+
+	// Get subtitle
+	subtitle, err := s.subtitleRepo.GetByID(ctx, req.SubtitleID)
+	if err != nil {
+		return nil, fmt.Errorf("failed to get subtitle: %w", err)
+	}
+
+	// Get or generate base summary first
+	var baseSummaryData *model.BaseSummaryData
+	if req.BaseSummaryID != "" {
+		baseSummaryData, err = s.getBaseSummaryData(ctx, subtitle.VideoID, req.BaseSummaryID)
+		if err != nil {
+			s.logger.Warn("failed to load base summary, generating new one", zap.Error(err))
+		}
+	}
+
+	if baseSummaryData == nil {
+		// Generate base summary first
+		baseResp, err := s.GenerateBaseSummary(ctx, &model.BaseSummaryRequest{
+			SubtitleID: req.SubtitleID,
+			Language:   req.Language,
+			Provider:   req.Provider,
+			Model:      req.Model,
+		})
+		if err != nil {
+			return nil, fmt.Errorf("failed to generate base summary: %w", err)
+		}
+		baseSummaryData = baseResp.Data
+		req.BaseSummaryID = baseResp.ID
+	}
+
+	// Retrieve relevant chunks using RAG
+	relevantChunks, err := s.retrieveRelevantChunks(ctx, req)
+	if err != nil {
+		return nil, fmt.Errorf("failed to retrieve relevant chunks: %w", err)
+	}
+
+	// Get AI provider
+	provider, err := s.getProvider(req.Provider)
+	if err != nil {
+		return nil, fmt.Errorf("failed to get AI provider: %w", err)
+	}
+
+	// Get model name
+	modelName := req.Model
+	if modelName == "" {
+		modelName = s.aiConfig.Summarization.DefaultModel
+	}
+
+	// Set default language
+	language := req.Language
+	if language == "" {
+		language = "en"
+	}
+
+	// Build deep summary prompt
+	prompt := s.buildDeepSummaryPrompt(baseSummaryData, relevantChunks, req, language)
+
+	temperature := req.Temperature
+	if temperature == 0 {
+		temperature = s.aiConfig.Summarization.Temperature
+	}
+
+	maxTokens := req.MaxTokens
+	if maxTokens == 0 {
+		maxTokens = s.aiConfig.Summarization.MaxTokens
+	}
+
+	completionReq := &CompletionRequest{
+		Model: modelName,
+		Messages: []Message{
+			{Role: "system", Content: "You are an expert analyst. Provide focused, detailed summaries based on the user's requirements. Always cite specific timestamps when referencing content."},
+			{Role: "user", Content: prompt},
+		},
+		Temperature: temperature,
+		MaxTokens:   maxTokens,
+	}
+
+	resp, err := provider.GenerateCompletion(ctx, completionReq)
+	if err != nil {
+		return nil, fmt.Errorf("failed to generate deep summary: %w", err)
+	}
+
+	// Parse the response
+	deepSummaryData, err := s.parseDeepSummaryResponse(resp.Content)
+	if err != nil {
+		s.logger.Warn("failed to parse structured response",
+			zap.Error(err),
+		)
+		deepSummaryData = &model.DeepSummaryData{
+			Overview:      resp.Content,
+			CustomContent: resp.Content,
+		}
+	}
+
+	// Build citations from relevant chunks
+	citations := make([]model.Citation, len(relevantChunks))
+	for i, result := range relevantChunks {
+		citations[i] = model.Citation{
+			ChunkID:        result.Chunk.ID,
+			StartTime:      result.Chunk.StartTime,
+			EndTime:        result.Chunk.EndTime,
+			TextPreview:    truncateString(result.Chunk.Content, 200),
+			RelevanceScore: result.RelevanceScore,
+		}
+	}
+
+	// Create summary record
+	summaryID := uuid.NewString()
+	processingTime := int(time.Since(startTime).Milliseconds())
+
+	// Build response
+	response := &model.DeepSummaryResponse{
+		ID:            summaryID,
+		SubtitleID:    req.SubtitleID,
+		BaseSummaryID: req.BaseSummaryID,
+		Tier:          "deep",
+		Status:        "completed",
+		Content:       resp.Content,
+		Sections:      deepSummaryData,
+		Citations:     citations,
+		Metadata: &model.SummaryMetadata{
+			TokenCount:       resp.InputTokens + resp.OutputTokens,
+			Cost:             s.calculateCost(resp.InputTokens, resp.OutputTokens, modelName, provider.GetProviderName()),
+			Model:            modelName,
+			Provider:         provider.GetProviderName(),
+			ChunksRetrieved:  len(relevantChunks),
+			ProcessingTimeMs: processingTime,
+			GeneratedAt:      time.Now().Format(time.RFC3339),
+		},
+	}
+
+	s.logger.Info("deep summary generated",
+		zap.Int64("subtitle_id", req.SubtitleID),
+		zap.String("summary_id", summaryID),
+		zap.Int("chunks_retrieved", len(relevantChunks)),
+	)
+
+	return response, nil
+}
+
+// retrieveRelevantChunks retrieves chunks relevant to the deep summary request using RAG
+func (s *RAGSummaryService) retrieveRelevantChunks(ctx context.Context, req *model.DeepSummaryRequest) ([]*model.ChunkResult, error) {
+	// Build search query from request
+	var queryParts []string
+
+	if req.CustomQuery != "" {
+		queryParts = append(queryParts, req.CustomQuery)
+	}
+
+	for _, focus := range req.FocusAreas {
+		switch focus {
+		case "key_decisions":
+			queryParts = append(queryParts, "decisions conclusions agreements")
+		case "action_items":
+			queryParts = append(queryParts, "tasks assignments deadlines action items todo")
+		case "technical_details":
+			queryParts = append(queryParts, "technical implementation code architecture")
+		case "timeline":
+			queryParts = append(queryParts, "timeline chronology events dates milestones")
+		case "speakers":
+			queryParts = append(queryParts, "speaker said mentioned stated")
+		case "questions_answers":
+			queryParts = append(queryParts, "question answer asked responded")
+		case "controversies":
+			queryParts = append(queryParts, "disagreement debate controversy argument")
+		case "recommendations":
+			queryParts = append(queryParts, "recommend suggest advice should")
+		case "statistics":
+			queryParts = append(queryParts, "numbers statistics data percentage metrics")
+		case "quotes":
+			queryParts = append(queryParts, "quote said mentioned famous important")
+		}
+	}
+
+	if len(queryParts) == 0 {
+		queryParts = append(queryParts, "important key main summary")
+	}
+
+	query := strings.Join(queryParts, " ")
+
+	// Generate embedding for query
+	queryEmbedding, err := s.embeddingService.GenerateEmbedding(ctx, query)
+	if err != nil {
+		return nil, fmt.Errorf("failed to generate query embedding: %w", err)
+	}
+
+	// Search vector database
+	topK := s.ragConfig.Retrieval.TopK
+	if topK <= 0 {
+		topK = 10
+	}
+
+	filter := map[string]interface{}{
+		"subtitle_id": req.SubtitleID,
+	}
+
+	searchResults, err := s.vectorStore.Search(ctx, queryEmbedding, topK, filter)
+	if err != nil {
+		return nil, fmt.Errorf("failed to search vector store: %w", err)
+	}
+
+	// Filter by minimum relevance score
+	minScore := s.ragConfig.Retrieval.MinRelevanceScore
+	if minScore <= 0 {
+		minScore = 0.7
+	}
+
+	var filteredResults []storage.SearchResult
+	for _, result := range searchResults {
+		if result.Score >= float32(minScore) {
+			filteredResults = append(filteredResults, result)
+		}
+	}
+
+	// Get chunk details from database
+	chunkIDs := make([]string, len(filteredResults))
+	scoreMap := make(map[string]float32)
+	for i, result := range filteredResults {
+		chunkIDs[i] = result.ID
+		scoreMap[result.ID] = result.Score
+	}
+
+	chunks, err := s.chunkRepo.GetByIDs(ctx, chunkIDs)
+	if err != nil {
+		return nil, fmt.Errorf("failed to get chunks: %w", err)
+	}
+
+	// Build chunk results with scores
+	results := make([]*model.ChunkResult, len(chunks))
+	for i, chunk := range chunks {
+		results[i] = &model.ChunkResult{
+			Chunk:          chunk,
+			RelevanceScore: scoreMap[chunk.ID],
+		}
+	}
+
+	// Sort by relevance score (highest first)
+	sort.Slice(results, func(i, j int) bool {
+		return results[i].RelevanceScore > results[j].RelevanceScore
+	})
+
+	return results, nil
+}
+
+// buildBaseSummaryPrompt creates a prompt for base summary generation
+func (s *RAGSummaryService) buildBaseSummaryPrompt(content string, language string) string {
+	return fmt.Sprintf(`Analyze the following video transcript and create a comprehensive summary.
+
+TRANSCRIPT:
+%s
+
+Create a detailed summary in JSON format with the following structure:
+{
+    "overview": "2-3 sentence comprehensive overview of the video content",
+    "content_type": "tutorial|discussion|interview|lecture|review|podcast|presentation|other",
+    "topics": [
+        {"name": "Topic Name", "weight": 0.8}
+    ],
+    "key_points": [
+        {"point": "Key insight or argument", "timestamp": "00:05:30"}
+    ],
+    "decisions": [
+        {"decision": "Decision made", "context": "Why it was made", "timestamp": "00:12:45"}
+    ],
+    "action_items": [
+        {"item": "Task to do", "assignee": "Person name", "deadline": "timeframe"}
+    ],
+    "notable_quotes": [
+        {"quote": "Important quote", "speaker": "Speaker Name", "timestamp": "00:08:20"}
+    ],
+    "sentiment": {
+        "overall": "positive|negative|neutral|mixed",
+        "confidence": 0.85
+    },
+    "speakers": [
+        {"name": "Speaker Name", "speaking_time_percent": 60}
+    ]
+}
+
+Rules:
+1. Include timestamps whenever they are mentioned in the transcript
+2. Identify all key points in order of appearance
+3. Extract any decisions or conclusions made
+4. Note any action items or assignments
+5. Include memorable or important quotes
+6. Analyze the overall sentiment of the content
+7. Identify speakers if multiple are present
+8. Respond in language: %s
+
+Return ONLY the JSON object, no additional text.`, content, language)
+}
+
+// buildDeepSummaryPrompt creates a prompt for deep summary generation with RAG context
+func (s *RAGSummaryService) buildDeepSummaryPrompt(
+	baseSummary *model.BaseSummaryData,
+	relevantChunks []*model.ChunkResult,
+	req *model.DeepSummaryRequest,
+	language string,
+) string {
+	var builder strings.Builder
+
+	builder.WriteString("You are an expert analyst creating a focused summary based on user requirements.\n\n")
+
+	// Add base summary context
+	if baseSummary != nil {
+		builder.WriteString("BASE SUMMARY:\n")
+		builder.WriteString(fmt.Sprintf("Overview: %s\n", baseSummary.Overview))
+		builder.WriteString(fmt.Sprintf("Content Type: %s\n", baseSummary.ContentType))
+		if len(baseSummary.Topics) > 0 {
+			topics := make([]string, len(baseSummary.Topics))
+			for i, t := range baseSummary.Topics {
+				topics[i] = t.Name
+			}
+			builder.WriteString(fmt.Sprintf("Topics: %s\n", strings.Join(topics, ", ")))
+		}
+		builder.WriteString("\n")
+	}
+
+	// Add relevant chunks
+	builder.WriteString("RELEVANT SEGMENTS (retrieved by relevance):\n")
+	for _, result := range relevantChunks {
+		chunk := result.Chunk
+		if chunk.StartTime != "" && chunk.EndTime != "" {
+			builder.WriteString(fmt.Sprintf("[%s - %s] (relevance: %.2f)\n", chunk.StartTime, chunk.EndTime, result.RelevanceScore))
+		}
+		builder.WriteString(chunk.Content)
+		builder.WriteString("\n---\n")
+	}
+	builder.WriteString("\n")
+
+	// Add user requirements
+	if len(req.FocusAreas) > 0 {
+		builder.WriteString(fmt.Sprintf("FOCUS AREAS: %s\n", strings.Join(req.FocusAreas, ", ")))
+	}
+
+	if req.CustomQuery != "" {
+		builder.WriteString(fmt.Sprintf("USER QUERY: %s\n", req.CustomQuery))
+	}
+
+	if req.ToneStyle != "" {
+		builder.WriteString(fmt.Sprintf("TONE STYLE: %s\n", req.ToneStyle))
+	}
+
+	builder.WriteString(fmt.Sprintf("LANGUAGE: %s\n\n", language))
+
+	// Build output instructions
+	builder.WriteString("Create a detailed summary focusing on the user's requirements.\n")
+	builder.WriteString("Include timestamps when citing specific information.\n")
+
+	if req.IncludeTimestamps {
+		builder.WriteString("Include all relevant timestamps for key points.\n")
+	}
+
+	if req.IncludeActionItems {
+		builder.WriteString("Extract all action items with assignees if mentioned.\n")
+	}
+
+	if req.IncludeTopics {
+		builder.WriteString("List all topics discussed.\n")
+	}
+
+	// Format instructions based on max_length
+	switch req.MaxLength {
+	case "brief":
+		builder.WriteString("\nKeep the response brief and concise (3-5 bullet points).\n")
+	case "medium":
+		builder.WriteString("\nProvide a moderate-length response with key details.\n")
+	default: // comprehensive
+		builder.WriteString("\nProvide a comprehensive response with all relevant details.\n")
+	}
+
+	// Response format based on tone style
+	switch req.ToneStyle {
+	case "bullet_points":
+		builder.WriteString("\nFormat your response as bullet points.\n")
+	case "executive":
+		builder.WriteString("\nFormat your response as an executive summary.\n")
+	case "technical":
+		builder.WriteString("\nInclude technical details and specifications.\n")
+	}
+
+	return builder.String()
+}
+
+// parseBaseSummaryResponse parses the AI response into BaseSummaryData
+func (s *RAGSummaryService) parseBaseSummaryResponse(content string) (*model.BaseSummaryData, error) {
+	// Try to extract JSON from the response
+	content = strings.TrimSpace(content)
+
+	// Remove markdown code blocks if present
+	if strings.HasPrefix(content, "```json") {
+		content = strings.TrimPrefix(content, "```json")
+		content = strings.TrimSuffix(content, "```")
+		content = strings.TrimSpace(content)
+	} else if strings.HasPrefix(content, "```") {
+		content = strings.TrimPrefix(content, "```")
+		content = strings.TrimSuffix(content, "```")
+		content = strings.TrimSpace(content)
+	}
+
+	var data model.BaseSummaryData
+	if err := json.Unmarshal([]byte(content), &data); err != nil {
+		return nil, fmt.Errorf("failed to parse JSON: %w", err)
+	}
+
+	return &data, nil
+}
+
+// parseDeepSummaryResponse parses the AI response into DeepSummaryData
+func (s *RAGSummaryService) parseDeepSummaryResponse(content string) (*model.DeepSummaryData, error) {
+	content = strings.TrimSpace(content)
+
+	// Remove markdown code blocks if present
+	if strings.HasPrefix(content, "```json") {
+		content = strings.TrimPrefix(content, "```json")
+		content = strings.TrimSuffix(content, "```")
+		content = strings.TrimSpace(content)
+	}
+
+	var data model.DeepSummaryData
+	if err := json.Unmarshal([]byte(content), &data); err != nil {
+		// If JSON parsing fails, create a simple structure with the raw content
+		return &model.DeepSummaryData{
+			Overview:      content,
+			CustomContent: content,
+		}, nil
+	}
+
+	return &data, nil
+}
+
+// getCachedBaseSummary retrieves a cached base summary if available
+func (s *RAGSummaryService) getCachedBaseSummary(ctx context.Context, subtitleID int64, language string) (*model.BaseSummaryResponse, error) {
+	// Get latest base summary for this subtitle and language
+	summaries, err := s.summaryRepo.ListBySubtitle(ctx, subtitleID)
+	if err != nil {
+		return nil, err
+	}
+
+	for _, summary := range summaries {
+		if summary.Status == "completed" && summary.Language == language && strings.Contains(summary.StoragePath, "base_") {
+			// Load summary data from storage
+			data, err := s.storage.Get(ctx, summary.StoragePath)
+			if err != nil {
+				continue
+			}
+
+			var baseSummaryData model.BaseSummaryData
+			if err := json.Unmarshal(data, &baseSummaryData); err != nil {
+				continue
+			}
+
+			return &model.BaseSummaryResponse{
+				ID:         summary.ID,
+				SubtitleID: summary.SubtitleID,
+				Tier:       "base",
+				Status:     "completed",
+				Data:       &baseSummaryData,
+				Metadata: &model.SummaryMetadata{
+					TokenCount:       int(summary.TokenCount),
+					Cost:             summary.Cost,
+					Model:            summary.Model,
+					Provider:         summary.Provider,
+					ProcessingTimeMs: int(summary.ProcessingTime),
+					GeneratedAt:      summary.CreatedAt.Format(time.RFC3339),
+				},
+			}, nil
+		}
+	}
+
+	return nil, fmt.Errorf("no cached base summary found")
+}
+
+// getBaseSummaryData loads base summary data from storage
+func (s *RAGSummaryService) getBaseSummaryData(ctx context.Context, videoID string, summaryID string) (*model.BaseSummaryData, error) {
+	storagePath := filepath.Join(videoID, "summaries", fmt.Sprintf("base_%s.json", summaryID))
+	data, err := s.storage.Get(ctx, storagePath)
+	if err != nil {
+		return nil, err
+	}
+
+	var baseSummaryData model.BaseSummaryData
+	if err := json.Unmarshal(data, &baseSummaryData); err != nil {
+		return nil, err
+	}
+
+	return &baseSummaryData, nil
+}
+
+// getProvider returns the AI provider by name or default
+func (s *RAGSummaryService) getProvider(providerName string) (AIProvider, error) {
+	if providerName != "" {
+		return s.providerFactory.GetProvider(providerName)
+	}
+	return s.providerFactory.GetDefaultProvider()
+}
+
+// calculateCost calculates the cost of API usage
+func (s *RAGSummaryService) calculateCost(inputTokens, outputTokens int, modelName, providerName string) float64 {
+	var providerConfig config.ProviderConfig
+
+	switch providerName {
+	case "openai":
+		providerConfig = s.aiConfig.OpenAI
+	case "openrouter":
+		providerConfig = s.aiConfig.OpenRouter
+	default:
+		return 0.0
+	}
+
+	for _, modelConfig := range providerConfig.Models {
+		if modelConfig.Name == modelName {
+			return float64(inputTokens)*modelConfig.InputPrice + float64(outputTokens)*modelConfig.OutputPrice
+		}
+	}
+
+	return 0.0
+}
+
+// updateRAGStatusFailed updates the RAG status to failed
+func (s *RAGSummaryService) updateRAGStatusFailed(ctx context.Context, subtitleID int64, err error) {
+	s.logger.Error("RAG processing failed",
+		zap.Int64("subtitle_id", subtitleID),
+		zap.Error(err),
+	)
+	if updateErr := s.subtitleRepo.UpdateRAGStatus(ctx, subtitleID, string(model.RAGStatusFailed)); updateErr != nil {
+		s.logger.Warn("failed to update RAG status to failed", zap.Error(updateErr))
+	}
+}
+
+// GetSummaryCitations returns citations for a summary
+func (s *RAGSummaryService) GetSummaryCitations(ctx context.Context, summaryID string) ([]model.Citation, error) {
+	// Load summary from database
+	summary, err := s.summaryRepo.Get(ctx, summaryID)
+	if err != nil {
+		return nil, fmt.Errorf("failed to get summary: %w", err)
+	}
+
+	// Get chunks for this subtitle
+	chunks, err := s.chunkRepo.GetBySubtitle(ctx, summary.SubtitleID)
+	if err != nil {
+		return nil, fmt.Errorf("failed to get chunks: %w", err)
+	}
+
+	// Build citations from chunks
+	citations := make([]model.Citation, len(chunks))
+	for i, chunk := range chunks {
+		citations[i] = model.Citation{
+			ChunkID:     chunk.ID,
+			StartTime:   chunk.StartTime,
+			EndTime:     chunk.EndTime,
+			TextPreview: truncateString(chunk.Content, 200),
+		}
+	}
+
+	return citations, nil
+}
+
+// HashParams creates a hash of request parameters for caching
+func HashParams(req interface{}) string {
+	data, _ := json.Marshal(req)
+	hash := sha256.Sum256(data)
+	return hex.EncodeToString(hash[:])
+}
+

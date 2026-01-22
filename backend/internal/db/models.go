@@ -28,27 +28,83 @@ type ApiUsageLog struct {
 	CreatedAt       sql.NullTime   `json:"created_at"`
 }
 
+type BrowserTabSnapshot struct {
+	ID         int64     `json:"id"`
+	UserID     int64     `json:"user_id"`
+	CapturedAt time.Time `json:"captured_at"`
+	Source     string    `json:"source"`
+	TabsJson   string    `json:"tabs_json"`
+	CreatedAt  time.Time `json:"created_at"`
+	UpdatedAt  time.Time `json:"updated_at"`
+}
+
+type Permission struct {
+	ID          int64          `json:"id"`
+	Name        string         `json:"name"`
+	Resource    string         `json:"resource"`
+	Action      string         `json:"action"`
+	Description sql.NullString `json:"description"`
+	CreatedAt   time.Time      `json:"created_at"`
+}
+
 type PromptTemplate struct {
-	ID        int64        `json:"id"`
-	Name      string       `json:"name"`
-	Template  string       `json:"template"`
-	CreatedAt sql.NullTime `json:"created_at"`
-	UpdatedAt sql.NullTime `json:"updated_at"`
+	ID          int64        `json:"id"`
+	Name        string       `json:"name"`
+	Template    string       `json:"template"`
+	CreatedAt   sql.NullTime `json:"created_at"`
+	UpdatedAt   sql.NullTime `json:"updated_at"`
+	Description string       `json:"description"`
+	Language    string       `json:"language"`
+	OwnerUserID interface{}  `json:"owner_user_id"`
+	Intent      string       `json:"intent"`
+}
+
+type Role struct {
+	ID          int64          `json:"id"`
+	Name        string         `json:"name"`
+	Description sql.NullString `json:"description"`
+	IsSystem    bool           `json:"is_system"`
+	CreatedAt   time.Time      `json:"created_at"`
+	UpdatedAt   time.Time      `json:"updated_at"`
+}
+
+type RolePermission struct {
+	RoleID       int64     `json:"role_id"`
+	PermissionID int64     `json:"permission_id"`
+	CreatedAt    time.Time `json:"created_at"`
 }
 
 type Subtitle struct {
-	ID        int64          `json:"id"`
-	VideoID   string         `json:"video_id"`
-	Title     string         `json:"title"`
-	AddedAt   string         `json:"added_at"`
-	Author    string         `json:"author"`
-	AuthorUrl string         `json:"author_url"`
-	Url       string         `json:"url"`
-	Thumbnail string         `json:"thumbnail"`
-	UserID    int64          `json:"user_id"`
-	CreatedAt time.Time      `json:"created_at"`
-	UpdatedAt time.Time      `json:"updated_at"`
-	Status    sql.NullString `json:"status"`
+	ID             int64          `json:"id"`
+	VideoID        string         `json:"video_id"`
+	Title          string         `json:"title"`
+	AddedAt        string         `json:"added_at"`
+	Author         string         `json:"author"`
+	AuthorUrl      string         `json:"author_url"`
+	Url            string         `json:"url"`
+	Thumbnail      string         `json:"thumbnail"`
+	UserID         int64          `json:"user_id"`
+	CreatedAt      time.Time      `json:"created_at"`
+	UpdatedAt      time.Time      `json:"updated_at"`
+	Status         sql.NullString `json:"status"`
+	Error          string         `json:"error"`
+	RagStatus      sql.NullString `json:"rag_status"`
+	RagProcessedAt sql.NullTime   `json:"rag_processed_at"`
+	ChunksCount    sql.NullInt64  `json:"chunks_count"`
+}
+
+type SubtitleChunk struct {
+	ID           string         `json:"id"`
+	SubtitleID   int64          `json:"subtitle_id"`
+	ChunkIndex   int64          `json:"chunk_index"`
+	Content      string         `json:"content"`
+	TokenCount   int64          `json:"token_count"`
+	StartTime    sql.NullString `json:"start_time"`
+	EndTime      sql.NullString `json:"end_time"`
+	Speaker      sql.NullString `json:"speaker"`
+	EmbeddingID  sql.NullString `json:"embedding_id"`
+	ChunkSummary sql.NullString `json:"chunk_summary"`
+	CreatedAt    sql.NullTime   `json:"created_at"`
 }
 
 type SubtitleFile struct {
@@ -86,6 +142,34 @@ type Summary struct {
 	UpdatedAt        sql.NullTime   `json:"updated_at"`
 }
 
+type SummaryParam struct {
+	ID                 string          `json:"id"`
+	SummaryID          string          `json:"summary_id"`
+	ParamsHash         string          `json:"params_hash"`
+	Language           string          `json:"language"`
+	Model              string          `json:"model"`
+	Provider           string          `json:"provider"`
+	Temperature        sql.NullFloat64 `json:"temperature"`
+	MaxTokens          sql.NullInt64   `json:"max_tokens"`
+	FocusAreas         sql.NullString  `json:"focus_areas"`
+	IncludeTimestamps  sql.NullInt64   `json:"include_timestamps"`
+	IncludeTopics      sql.NullInt64   `json:"include_topics"`
+	IncludeActionItems sql.NullInt64   `json:"include_action_items"`
+	CustomInstructions sql.NullString  `json:"custom_instructions"`
+	ToneStyle          sql.NullString  `json:"tone_style"`
+	CreatedAt          sql.NullTime    `json:"created_at"`
+}
+
+type SummaryTier struct {
+	ID         string         `json:"id"`
+	SummaryID  string         `json:"summary_id"`
+	TierLevel  int64          `json:"tier_level"`
+	FocusAreas sql.NullString `json:"focus_areas"`
+	Content    string         `json:"content"`
+	Citations  sql.NullString `json:"citations"`
+	CreatedAt  sql.NullTime   `json:"created_at"`
+}
+
 type User struct {
 	ID           int64          `json:"id"`
 	Email        string         `json:"email"`
@@ -98,6 +182,13 @@ type User struct {
 	RefreshToken sql.NullString `json:"refresh_token"`
 }
 
+type UserRole struct {
+	UserID     int64         `json:"user_id"`
+	RoleID     int64         `json:"role_id"`
+	AssignedAt time.Time     `json:"assigned_at"`
+	AssignedBy sql.NullInt64 `json:"assigned_by"`
+}
+
 type UserSetting struct {
 	ID                         int64         `json:"id"`
 	UserID                     int64         `json:"user_id"`
@@ -106,4 +197,16 @@ type UserSetting struct {
 	UpdatedAt                  sql.NullTime  `json:"updated_at"`
 	AutoGenerateSummary        sql.NullBool  `json:"auto_generate_summary"`
 	PreferredSummaryTemplateID sql.NullInt64 `json:"preferred_summary_template_id"`
+}
+
+type YoutubeToken struct {
+	ID           int64     `json:"id"`
+	UserID       int64     `json:"user_id"`
+	AccessToken  string    `json:"access_token"`
+	RefreshToken string    `json:"refresh_token"`
+	TokenType    string    `json:"token_type"`
+	Expiry       time.Time `json:"expiry"`
+	Scopes       string    `json:"scopes"`
+	CreatedAt    time.Time `json:"created_at"`
+	UpdatedAt    time.Time `json:"updated_at"`
 }

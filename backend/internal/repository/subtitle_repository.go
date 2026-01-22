@@ -26,9 +26,13 @@ func NewSQLiteSubtitleRepository(db *sqlx.DB) *SQLiteSubtitleRepository {
 // Create creates a new subtitle
 func (r *SQLiteSubtitleRepository) Create(ctx context.Context, subtitle *model.Subtitle) error {
 	query := `
-		INSERT INTO subtitles (video_id, title, added_at, author, author_url, url, thumbnail, user_id, created_at, updated_at)
-		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+		INSERT INTO subtitles (video_id, title, added_at, author, author_url, url, thumbnail, user_id, status, error, created_at, updated_at)
+		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
 	`
+	status := subtitle.Status
+	if status == "" {
+		status = "pending"
+	}
 	result, err := r.db.ExecContext(ctx, query,
 		subtitle.VideoID,
 		subtitle.Title,
@@ -38,6 +42,8 @@ func (r *SQLiteSubtitleRepository) Create(ctx context.Context, subtitle *model.S
 		subtitle.URL,
 		subtitle.Thumbnail,
 		subtitle.UserID,
+		status,
+		subtitle.Error,
 		time.Now(),
 		time.Now(),
 	)
@@ -94,7 +100,7 @@ func (r *SQLiteSubtitleRepository) GetAll(ctx context.Context) ([]*model.Subtitl
 func (r *SQLiteSubtitleRepository) Update(ctx context.Context, subtitle *model.Subtitle) error {
 	query := `
 		UPDATE subtitles
-		SET title = ?, added_at = ?, author = ?, author_url = ?, url = ?, thumbnail = ?, user_id = ?, updated_at = ?
+		SET title = ?, added_at = ?, author = ?, author_url = ?, url = ?, thumbnail = ?, user_id = ?, status = ?, error = ?, updated_at = ?
 		WHERE id = ?
 	`
 	_, err := r.db.ExecContext(ctx, query,
@@ -105,6 +111,8 @@ func (r *SQLiteSubtitleRepository) Update(ctx context.Context, subtitle *model.S
 		subtitle.URL,
 		subtitle.Thumbnail,
 		subtitle.UserID,
+		subtitle.Status,
+		subtitle.Error,
 		time.Now(),
 		subtitle.ID,
 	)
@@ -154,9 +162,10 @@ func (r *SQLiteSubtitleRepository) DeleteSubtitle(ctx context.Context, videoID s
 func (r *SQLiteSubtitleRepository) SaveSubtitleMetadata(ctx context.Context, metadata *model.SubtitleMetadata) error {
 	query := `
 		INSERT INTO subtitles (
-			video_id, title, added_at, author, author_url, thumbnail, url, created_at
+			video_id, title, added_at, author, author_url, thumbnail, url, status, error, created_at
 		) VALUES (
-			:video_id, :title, :added_at, :author, :author_url, :thumbnail, :url, :created_at
+			:video_id, :title, :added_at, :author, :author_url, :thumbnail, :url,
+			COALESCE(NULLIF(:status, ''), 'pending'), :error, :created_at
 		) ON CONFLICT(video_id) DO UPDATE SET
 			title = :title,
 			added_at = :added_at,
@@ -164,6 +173,8 @@ func (r *SQLiteSubtitleRepository) SaveSubtitleMetadata(ctx context.Context, met
 			author_url = :author_url,
 			thumbnail = :thumbnail,
 			url = :url,
+			status = CASE WHEN :status != '' THEN :status ELSE status END,
+			error = :error,
 			updated_at = CURRENT_TIMESTAMP
 	`
 	// Создаем временную структуру для сохранения
@@ -175,12 +186,19 @@ func (r *SQLiteSubtitleRepository) SaveSubtitleMetadata(ctx context.Context, met
 		AuthorURL string    `db:"author_url"`
 		Thumbnail string    `db:"thumbnail"`
 		URL       string    `db:"url"`
+		Status    string    `db:"status"`
+		Error     string    `db:"error"`
 		CreatedAt time.Time `db:"created_at"`
 	}
 
 	addedAt := metadata.CreatedAt
 	if addedAt.IsZero() {
 		addedAt = time.Now()
+	}
+
+	status := ""
+	if metadata.Status != nil {
+		status = metadata.Status.State
 	}
 
 	temp := tempMetadata{
@@ -191,6 +209,8 @@ func (r *SQLiteSubtitleRepository) SaveSubtitleMetadata(ctx context.Context, met
 		AuthorURL: metadata.AuthorURL,
 		Thumbnail: metadata.Thumbnail,
 		URL:       metadata.URL,
+		Status:    status,
+		Error:     metadata.Error,
 		CreatedAt: metadata.CreatedAt,
 	}
 
@@ -297,4 +317,18 @@ func (r *SQLiteSubtitleRepository) GetUserStats(ctx context.Context, userID int6
 	}
 
 	return stats, nil
+}
+
+// UpdateRAGStatus updates the RAG processing status for a subtitle
+func (r *SQLiteSubtitleRepository) UpdateRAGStatus(ctx context.Context, id int64, status string) error {
+	query := `UPDATE subtitles SET rag_status = ?, rag_processed_at = ? WHERE id = ?`
+	_, err := r.db.ExecContext(ctx, query, status, time.Now(), id)
+	return err
+}
+
+// UpdateChunksCount updates the chunks count for a subtitle
+func (r *SQLiteSubtitleRepository) UpdateChunksCount(ctx context.Context, id int64, count int64) error {
+	query := `UPDATE subtitles SET chunks_count = ? WHERE id = ?`
+	_, err := r.db.ExecContext(ctx, query, count, id)
+	return err
 }

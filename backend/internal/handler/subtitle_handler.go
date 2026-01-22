@@ -2,6 +2,8 @@ package handler
 
 import (
 	"context"
+	"crypto/sha1"
+	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"net"
@@ -307,7 +309,12 @@ func (h *SubtitleHandler) FetchHandler(w http.ResponseWriter, r *http.Request) {
 			zap.String("videoID", videoID),
 			zap.Error(err),
 		)
-		http.Error(w, "Failed to get metadata", http.StatusInternalServerError)
+		failedMetadata, storeErr := h.storeFailedSubtitle(r.Context(), videoID, url, err.Error())
+		if storeErr != nil {
+			http.Error(w, "Failed to get metadata", http.StatusInternalServerError)
+			return
+		}
+		utils.RespondJSON(w, http.StatusOK, failedMetadata)
 		return
 	}
 
@@ -373,7 +380,10 @@ type BulkFetchResult struct {
 }
 
 type BulkFetchResponse struct {
-	Results []BulkFetchResult `json:"results"`
+	Results    []BulkFetchResult `json:"results"`
+	Added      int               `json:"added"`
+	Errors     int               `json:"errors"`
+	FailedURLs []string          `json:"failed_urls,omitempty"`
 }
 
 // BulkFetchHandler handles POST /api/v1/subtitles/bulk
@@ -455,7 +465,27 @@ func (h *SubtitleHandler) BulkFetchHandler(w http.ResponseWriter, r *http.Reques
 	}
 
 	wg.Wait()
-	utils.RespondJSON(w, http.StatusOK, BulkFetchResponse{Results: results})
+
+	added := 0
+	errorsCount := 0
+	failedURLs := make([]string, 0)
+	for _, result := range results {
+		if result.Status == "error" {
+			errorsCount++
+			if result.URL != "" {
+				failedURLs = append(failedURLs, result.URL)
+			}
+			continue
+		}
+		added++
+	}
+
+	utils.RespondJSON(w, http.StatusOK, BulkFetchResponse{
+		Results:    results,
+		Added:      added,
+		Errors:     errorsCount,
+		FailedURLs: failedURLs,
+	})
 }
 
 func bulkLimiterKey(r *http.Request) string {
@@ -481,18 +511,21 @@ func (h *SubtitleHandler) processBulkFetchItem(ctx context.Context, item BulkFet
 
 	if strings.TrimSpace(item.URL) == "" {
 		result.Error = "url is required"
+		h.storeFailedBulkItem(ctx, item, h.syntheticVideoID(""), result.Error)
 		return result
 	}
 
 	decodedURL, err := url.QueryUnescape(item.URL)
 	if err != nil {
 		result.Error = "invalid url encoding"
+		h.storeFailedBulkItem(ctx, item, h.syntheticVideoID(item.URL), result.Error)
 		return result
 	}
 
 	videoID, err := utils.ExtractVideoID(decodedURL)
 	if err != nil {
 		result.Error = "invalid YouTube URL"
+		h.storeFailedBulkItem(ctx, item, h.syntheticVideoID(item.URL), result.Error)
 		return result
 	}
 
@@ -533,6 +566,7 @@ func (h *SubtitleHandler) processBulkFetchItem(ctx context.Context, item BulkFet
 			zap.Error(err),
 		)
 		result.Error = "failed to get metadata"
+		h.storeFailedBulkItem(ctx, item, videoID, result.Error)
 		return result
 	}
 
@@ -547,6 +581,7 @@ func (h *SubtitleHandler) processBulkFetchItem(ctx context.Context, item BulkFet
 			zap.Error(err),
 		)
 		result.Error = "failed to submit task"
+		h.storeFailedBulkItem(ctx, item, videoID, result.Error)
 		return result
 	}
 
@@ -559,6 +594,53 @@ func (h *SubtitleHandler) processBulkFetchItem(ctx context.Context, item BulkFet
 	result.Status = "queued"
 	result.Metadata = metadata
 	return result
+}
+
+func (h *SubtitleHandler) storeFailedBulkItem(ctx context.Context, item BulkFetchItem, videoID string, errorMsg string) {
+	if videoID == "" {
+		videoID = h.syntheticVideoID(item.URL)
+	}
+	if _, err := h.storeFailedSubtitle(ctx, videoID, item.URL, errorMsg); err != nil {
+		h.logger.Error("Failed to store failed bulk item",
+			zap.String("videoID", videoID),
+			zap.String("url", item.URL),
+			zap.Error(err),
+		)
+	}
+}
+
+func (h *SubtitleHandler) storeFailedSubtitle(ctx context.Context, videoID string, urlValue string, errorMsg string) (*model.SubtitleMetadata, error) {
+	if videoID == "" {
+		videoID = h.syntheticVideoID(urlValue)
+	}
+
+	metadata := &model.SubtitleMetadata{
+		VideoID:   videoID,
+		Title:     "",
+		Author:    "",
+		AuthorURL: "",
+		Thumbnail: "",
+		URL:       urlValue,
+		CreatedAt: time.Now(),
+		Error:     errorMsg,
+		Status: &model.SubtitleStatus{
+			State:    "failed",
+			Progress: 0,
+		},
+	}
+
+	if err := h.repo.SaveSubtitleMetadata(ctx, metadata); err != nil {
+		return nil, err
+	}
+	return metadata, nil
+}
+
+func (h *SubtitleHandler) syntheticVideoID(urlValue string) string {
+	if strings.TrimSpace(urlValue) == "" {
+		return fmt.Sprintf("invalid_%d", time.Now().UnixNano())
+	}
+	sum := sha1.Sum([]byte(urlValue))
+	return "invalid_" + hex.EncodeToString(sum[:6])
 }
 
 func (h *SubtitleHandler) subtitlesExist(ctx context.Context, videoID string) (bool, error) {

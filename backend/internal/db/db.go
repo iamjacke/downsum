@@ -27,8 +27,14 @@ func Prepare(ctx context.Context, db DBTX) (*Queries, error) {
 	if q.countAPIUsageLogsStmt, err = db.PrepareContext(ctx, countAPIUsageLogs); err != nil {
 		return nil, fmt.Errorf("error preparing query CountAPIUsageLogs: %w", err)
 	}
+	if q.countChunksBySubtitleStmt, err = db.PrepareContext(ctx, countChunksBySubtitle); err != nil {
+		return nil, fmt.Errorf("error preparing query CountChunksBySubtitle: %w", err)
+	}
 	if q.createAPIUsageLogStmt, err = db.PrepareContext(ctx, createAPIUsageLog); err != nil {
 		return nil, fmt.Errorf("error preparing query CreateAPIUsageLog: %w", err)
+	}
+	if q.createChunkStmt, err = db.PrepareContext(ctx, createChunk); err != nil {
+		return nil, fmt.Errorf("error preparing query CreateChunk: %w", err)
 	}
 	if q.createPromptTemplateStmt, err = db.PrepareContext(ctx, createPromptTemplate); err != nil {
 		return nil, fmt.Errorf("error preparing query CreatePromptTemplate: %w", err)
@@ -36,11 +42,26 @@ func Prepare(ctx context.Context, db DBTX) (*Queries, error) {
 	if q.createSummaryStmt, err = db.PrepareContext(ctx, createSummary); err != nil {
 		return nil, fmt.Errorf("error preparing query CreateSummary: %w", err)
 	}
+	if q.createSummaryParamsStmt, err = db.PrepareContext(ctx, createSummaryParams); err != nil {
+		return nil, fmt.Errorf("error preparing query CreateSummaryParams: %w", err)
+	}
+	if q.createSummaryTierStmt, err = db.PrepareContext(ctx, createSummaryTier); err != nil {
+		return nil, fmt.Errorf("error preparing query CreateSummaryTier: %w", err)
+	}
 	if q.createUserStmt, err = db.PrepareContext(ctx, createUser); err != nil {
 		return nil, fmt.Errorf("error preparing query CreateUser: %w", err)
 	}
 	if q.createUserSettingsStmt, err = db.PrepareContext(ctx, createUserSettings); err != nil {
 		return nil, fmt.Errorf("error preparing query CreateUserSettings: %w", err)
+	}
+	if q.createYouTubeTokenStmt, err = db.PrepareContext(ctx, createYouTubeToken); err != nil {
+		return nil, fmt.Errorf("error preparing query CreateYouTubeToken: %w", err)
+	}
+	if q.deleteChunkStmt, err = db.PrepareContext(ctx, deleteChunk); err != nil {
+		return nil, fmt.Errorf("error preparing query DeleteChunk: %w", err)
+	}
+	if q.deleteChunksBySubtitleStmt, err = db.PrepareContext(ctx, deleteChunksBySubtitle); err != nil {
+		return nil, fmt.Errorf("error preparing query DeleteChunksBySubtitle: %w", err)
 	}
 	if q.deleteOldAPIUsageLogsStmt, err = db.PrepareContext(ctx, deleteOldAPIUsageLogs); err != nil {
 		return nil, fmt.Errorf("error preparing query DeleteOldAPIUsageLogs: %w", err)
@@ -51,8 +72,23 @@ func Prepare(ctx context.Context, db DBTX) (*Queries, error) {
 	if q.deleteSummaryStmt, err = db.PrepareContext(ctx, deleteSummary); err != nil {
 		return nil, fmt.Errorf("error preparing query DeleteSummary: %w", err)
 	}
+	if q.deleteSummaryParamsStmt, err = db.PrepareContext(ctx, deleteSummaryParams); err != nil {
+		return nil, fmt.Errorf("error preparing query DeleteSummaryParams: %w", err)
+	}
+	if q.deleteSummaryParamsBySummaryStmt, err = db.PrepareContext(ctx, deleteSummaryParamsBySummary); err != nil {
+		return nil, fmt.Errorf("error preparing query DeleteSummaryParamsBySummary: %w", err)
+	}
+	if q.deleteSummaryTierStmt, err = db.PrepareContext(ctx, deleteSummaryTier); err != nil {
+		return nil, fmt.Errorf("error preparing query DeleteSummaryTier: %w", err)
+	}
+	if q.deleteSummaryTiersBySummaryStmt, err = db.PrepareContext(ctx, deleteSummaryTiersBySummary); err != nil {
+		return nil, fmt.Errorf("error preparing query DeleteSummaryTiersBySummary: %w", err)
+	}
 	if q.deleteUserStmt, err = db.PrepareContext(ctx, deleteUser); err != nil {
 		return nil, fmt.Errorf("error preparing query DeleteUser: %w", err)
+	}
+	if q.deleteYouTubeTokenStmt, err = db.PrepareContext(ctx, deleteYouTubeToken); err != nil {
+		return nil, fmt.Errorf("error preparing query DeleteYouTubeToken: %w", err)
 	}
 	if q.getAPIUsageLogStmt, err = db.PrepareContext(ctx, getAPIUsageLog); err != nil {
 		return nil, fmt.Errorf("error preparing query GetAPIUsageLog: %w", err)
@@ -84,6 +120,21 @@ func Prepare(ctx context.Context, db DBTX) (*Queries, error) {
 	if q.getAllAPIUsageLogsStmt, err = db.PrepareContext(ctx, getAllAPIUsageLogs); err != nil {
 		return nil, fmt.Errorf("error preparing query GetAllAPIUsageLogs: %w", err)
 	}
+	if q.getChunkStmt, err = db.PrepareContext(ctx, getChunk); err != nil {
+		return nil, fmt.Errorf("error preparing query GetChunk: %w", err)
+	}
+	if q.getChunkBySubtitleAndIndexStmt, err = db.PrepareContext(ctx, getChunkBySubtitleAndIndex); err != nil {
+		return nil, fmt.Errorf("error preparing query GetChunkBySubtitleAndIndex: %w", err)
+	}
+	if q.getChunksByIDsStmt, err = db.PrepareContext(ctx, getChunksByIDs); err != nil {
+		return nil, fmt.Errorf("error preparing query GetChunksByIDs: %w", err)
+	}
+	if q.getChunksBySubtitleStmt, err = db.PrepareContext(ctx, getChunksBySubtitle); err != nil {
+		return nil, fmt.Errorf("error preparing query GetChunksBySubtitle: %w", err)
+	}
+	if q.getExpiredYouTubeTokensStmt, err = db.PrepareContext(ctx, getExpiredYouTubeTokens); err != nil {
+		return nil, fmt.Errorf("error preparing query GetExpiredYouTubeTokens: %w", err)
+	}
 	if q.getLatestRevisionStmt, err = db.PrepareContext(ctx, getLatestRevision); err != nil {
 		return nil, fmt.Errorf("error preparing query GetLatestRevision: %w", err)
 	}
@@ -93,11 +144,35 @@ func Prepare(ctx context.Context, db DBTX) (*Queries, error) {
 	if q.getSubtitleStmt, err = db.PrepareContext(ctx, getSubtitle); err != nil {
 		return nil, fmt.Errorf("error preparing query GetSubtitle: %w", err)
 	}
+	if q.getSubtitleByIDStmt, err = db.PrepareContext(ctx, getSubtitleByID); err != nil {
+		return nil, fmt.Errorf("error preparing query GetSubtitleByID: %w", err)
+	}
+	if q.getSubtitleRAGStatusStmt, err = db.PrepareContext(ctx, getSubtitleRAGStatus); err != nil {
+		return nil, fmt.Errorf("error preparing query GetSubtitleRAGStatus: %w", err)
+	}
 	if q.getSummaryStmt, err = db.PrepareContext(ctx, getSummary); err != nil {
 		return nil, fmt.Errorf("error preparing query GetSummary: %w", err)
 	}
 	if q.getSummaryBySubtitleAndTemplateStmt, err = db.PrepareContext(ctx, getSummaryBySubtitleAndTemplate); err != nil {
 		return nil, fmt.Errorf("error preparing query GetSummaryBySubtitleAndTemplate: %w", err)
+	}
+	if q.getSummaryParamsStmt, err = db.PrepareContext(ctx, getSummaryParams); err != nil {
+		return nil, fmt.Errorf("error preparing query GetSummaryParams: %w", err)
+	}
+	if q.getSummaryParamsByHashStmt, err = db.PrepareContext(ctx, getSummaryParamsByHash); err != nil {
+		return nil, fmt.Errorf("error preparing query GetSummaryParamsByHash: %w", err)
+	}
+	if q.getSummaryParamsBySummaryStmt, err = db.PrepareContext(ctx, getSummaryParamsBySummary); err != nil {
+		return nil, fmt.Errorf("error preparing query GetSummaryParamsBySummary: %w", err)
+	}
+	if q.getSummaryTierStmt, err = db.PrepareContext(ctx, getSummaryTier); err != nil {
+		return nil, fmt.Errorf("error preparing query GetSummaryTier: %w", err)
+	}
+	if q.getSummaryTierByLevelStmt, err = db.PrepareContext(ctx, getSummaryTierByLevel); err != nil {
+		return nil, fmt.Errorf("error preparing query GetSummaryTierByLevel: %w", err)
+	}
+	if q.getSummaryTiersBySummaryStmt, err = db.PrepareContext(ctx, getSummaryTiersBySummary); err != nil {
+		return nil, fmt.Errorf("error preparing query GetSummaryTiersBySummary: %w", err)
 	}
 	if q.getSummaryTotalCostStmt, err = db.PrepareContext(ctx, getSummaryTotalCost); err != nil {
 		return nil, fmt.Errorf("error preparing query GetSummaryTotalCost: %w", err)
@@ -117,29 +192,59 @@ func Prepare(ctx context.Context, db DBTX) (*Queries, error) {
 	if q.getUserTotalCostStmt, err = db.PrepareContext(ctx, getUserTotalCost); err != nil {
 		return nil, fmt.Errorf("error preparing query GetUserTotalCost: %w", err)
 	}
+	if q.getYouTubeTokenByUserIDStmt, err = db.PrepareContext(ctx, getYouTubeTokenByUserID); err != nil {
+		return nil, fmt.Errorf("error preparing query GetYouTubeTokenByUserID: %w", err)
+	}
 	if q.insertSubtitleStmt, err = db.PrepareContext(ctx, insertSubtitle); err != nil {
 		return nil, fmt.Errorf("error preparing query InsertSubtitle: %w", err)
 	}
 	if q.listPromptTemplatesStmt, err = db.PrepareContext(ctx, listPromptTemplates); err != nil {
 		return nil, fmt.Errorf("error preparing query ListPromptTemplates: %w", err)
 	}
+	if q.listPromptTemplatesForUserStmt, err = db.PrepareContext(ctx, listPromptTemplatesForUser); err != nil {
+		return nil, fmt.Errorf("error preparing query ListPromptTemplatesForUser: %w", err)
+	}
 	if q.listSubtitlesStmt, err = db.PrepareContext(ctx, listSubtitles); err != nil {
 		return nil, fmt.Errorf("error preparing query ListSubtitles: %w", err)
+	}
+	if q.listSubtitlesPendingRAGStmt, err = db.PrepareContext(ctx, listSubtitlesPendingRAG); err != nil {
+		return nil, fmt.Errorf("error preparing query ListSubtitlesPendingRAG: %w", err)
 	}
 	if q.listSummariesBySubtitleStmt, err = db.PrepareContext(ctx, listSummariesBySubtitle); err != nil {
 		return nil, fmt.Errorf("error preparing query ListSummariesBySubtitle: %w", err)
 	}
+	if q.updateChunkStmt, err = db.PrepareContext(ctx, updateChunk); err != nil {
+		return nil, fmt.Errorf("error preparing query UpdateChunk: %w", err)
+	}
+	if q.updateChunkEmbeddingIDStmt, err = db.PrepareContext(ctx, updateChunkEmbeddingID); err != nil {
+		return nil, fmt.Errorf("error preparing query UpdateChunkEmbeddingID: %w", err)
+	}
+	if q.updateChunkSummaryStmt, err = db.PrepareContext(ctx, updateChunkSummary); err != nil {
+		return nil, fmt.Errorf("error preparing query UpdateChunkSummary: %w", err)
+	}
 	if q.updatePromptTemplateStmt, err = db.PrepareContext(ctx, updatePromptTemplate); err != nil {
 		return nil, fmt.Errorf("error preparing query UpdatePromptTemplate: %w", err)
 	}
+	if q.updateSubtitleRAGStatusStmt, err = db.PrepareContext(ctx, updateSubtitleRAGStatus); err != nil {
+		return nil, fmt.Errorf("error preparing query UpdateSubtitleRAGStatus: %w", err)
+	}
 	if q.updateSummaryStmt, err = db.PrepareContext(ctx, updateSummary); err != nil {
 		return nil, fmt.Errorf("error preparing query UpdateSummary: %w", err)
+	}
+	if q.updateSummaryTierStmt, err = db.PrepareContext(ctx, updateSummaryTier); err != nil {
+		return nil, fmt.Errorf("error preparing query UpdateSummaryTier: %w", err)
 	}
 	if q.updateUserStmt, err = db.PrepareContext(ctx, updateUser); err != nil {
 		return nil, fmt.Errorf("error preparing query UpdateUser: %w", err)
 	}
 	if q.updateUserSettingsStmt, err = db.PrepareContext(ctx, updateUserSettings); err != nil {
 		return nil, fmt.Errorf("error preparing query UpdateUserSettings: %w", err)
+	}
+	if q.updateYouTubeTokenStmt, err = db.PrepareContext(ctx, updateYouTubeToken); err != nil {
+		return nil, fmt.Errorf("error preparing query UpdateYouTubeToken: %w", err)
+	}
+	if q.upsertYouTubeTokenStmt, err = db.PrepareContext(ctx, upsertYouTubeToken); err != nil {
+		return nil, fmt.Errorf("error preparing query UpsertYouTubeToken: %w", err)
 	}
 	return &q, nil
 }
@@ -151,9 +256,19 @@ func (q *Queries) Close() error {
 			err = fmt.Errorf("error closing countAPIUsageLogsStmt: %w", cerr)
 		}
 	}
+	if q.countChunksBySubtitleStmt != nil {
+		if cerr := q.countChunksBySubtitleStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing countChunksBySubtitleStmt: %w", cerr)
+		}
+	}
 	if q.createAPIUsageLogStmt != nil {
 		if cerr := q.createAPIUsageLogStmt.Close(); cerr != nil {
 			err = fmt.Errorf("error closing createAPIUsageLogStmt: %w", cerr)
+		}
+	}
+	if q.createChunkStmt != nil {
+		if cerr := q.createChunkStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing createChunkStmt: %w", cerr)
 		}
 	}
 	if q.createPromptTemplateStmt != nil {
@@ -166,6 +281,16 @@ func (q *Queries) Close() error {
 			err = fmt.Errorf("error closing createSummaryStmt: %w", cerr)
 		}
 	}
+	if q.createSummaryParamsStmt != nil {
+		if cerr := q.createSummaryParamsStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing createSummaryParamsStmt: %w", cerr)
+		}
+	}
+	if q.createSummaryTierStmt != nil {
+		if cerr := q.createSummaryTierStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing createSummaryTierStmt: %w", cerr)
+		}
+	}
 	if q.createUserStmt != nil {
 		if cerr := q.createUserStmt.Close(); cerr != nil {
 			err = fmt.Errorf("error closing createUserStmt: %w", cerr)
@@ -174,6 +299,21 @@ func (q *Queries) Close() error {
 	if q.createUserSettingsStmt != nil {
 		if cerr := q.createUserSettingsStmt.Close(); cerr != nil {
 			err = fmt.Errorf("error closing createUserSettingsStmt: %w", cerr)
+		}
+	}
+	if q.createYouTubeTokenStmt != nil {
+		if cerr := q.createYouTubeTokenStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing createYouTubeTokenStmt: %w", cerr)
+		}
+	}
+	if q.deleteChunkStmt != nil {
+		if cerr := q.deleteChunkStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing deleteChunkStmt: %w", cerr)
+		}
+	}
+	if q.deleteChunksBySubtitleStmt != nil {
+		if cerr := q.deleteChunksBySubtitleStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing deleteChunksBySubtitleStmt: %w", cerr)
 		}
 	}
 	if q.deleteOldAPIUsageLogsStmt != nil {
@@ -191,9 +331,34 @@ func (q *Queries) Close() error {
 			err = fmt.Errorf("error closing deleteSummaryStmt: %w", cerr)
 		}
 	}
+	if q.deleteSummaryParamsStmt != nil {
+		if cerr := q.deleteSummaryParamsStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing deleteSummaryParamsStmt: %w", cerr)
+		}
+	}
+	if q.deleteSummaryParamsBySummaryStmt != nil {
+		if cerr := q.deleteSummaryParamsBySummaryStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing deleteSummaryParamsBySummaryStmt: %w", cerr)
+		}
+	}
+	if q.deleteSummaryTierStmt != nil {
+		if cerr := q.deleteSummaryTierStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing deleteSummaryTierStmt: %w", cerr)
+		}
+	}
+	if q.deleteSummaryTiersBySummaryStmt != nil {
+		if cerr := q.deleteSummaryTiersBySummaryStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing deleteSummaryTiersBySummaryStmt: %w", cerr)
+		}
+	}
 	if q.deleteUserStmt != nil {
 		if cerr := q.deleteUserStmt.Close(); cerr != nil {
 			err = fmt.Errorf("error closing deleteUserStmt: %w", cerr)
+		}
+	}
+	if q.deleteYouTubeTokenStmt != nil {
+		if cerr := q.deleteYouTubeTokenStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing deleteYouTubeTokenStmt: %w", cerr)
 		}
 	}
 	if q.getAPIUsageLogStmt != nil {
@@ -246,6 +411,31 @@ func (q *Queries) Close() error {
 			err = fmt.Errorf("error closing getAllAPIUsageLogsStmt: %w", cerr)
 		}
 	}
+	if q.getChunkStmt != nil {
+		if cerr := q.getChunkStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing getChunkStmt: %w", cerr)
+		}
+	}
+	if q.getChunkBySubtitleAndIndexStmt != nil {
+		if cerr := q.getChunkBySubtitleAndIndexStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing getChunkBySubtitleAndIndexStmt: %w", cerr)
+		}
+	}
+	if q.getChunksByIDsStmt != nil {
+		if cerr := q.getChunksByIDsStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing getChunksByIDsStmt: %w", cerr)
+		}
+	}
+	if q.getChunksBySubtitleStmt != nil {
+		if cerr := q.getChunksBySubtitleStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing getChunksBySubtitleStmt: %w", cerr)
+		}
+	}
+	if q.getExpiredYouTubeTokensStmt != nil {
+		if cerr := q.getExpiredYouTubeTokensStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing getExpiredYouTubeTokensStmt: %w", cerr)
+		}
+	}
 	if q.getLatestRevisionStmt != nil {
 		if cerr := q.getLatestRevisionStmt.Close(); cerr != nil {
 			err = fmt.Errorf("error closing getLatestRevisionStmt: %w", cerr)
@@ -261,6 +451,16 @@ func (q *Queries) Close() error {
 			err = fmt.Errorf("error closing getSubtitleStmt: %w", cerr)
 		}
 	}
+	if q.getSubtitleByIDStmt != nil {
+		if cerr := q.getSubtitleByIDStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing getSubtitleByIDStmt: %w", cerr)
+		}
+	}
+	if q.getSubtitleRAGStatusStmt != nil {
+		if cerr := q.getSubtitleRAGStatusStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing getSubtitleRAGStatusStmt: %w", cerr)
+		}
+	}
 	if q.getSummaryStmt != nil {
 		if cerr := q.getSummaryStmt.Close(); cerr != nil {
 			err = fmt.Errorf("error closing getSummaryStmt: %w", cerr)
@@ -269,6 +469,36 @@ func (q *Queries) Close() error {
 	if q.getSummaryBySubtitleAndTemplateStmt != nil {
 		if cerr := q.getSummaryBySubtitleAndTemplateStmt.Close(); cerr != nil {
 			err = fmt.Errorf("error closing getSummaryBySubtitleAndTemplateStmt: %w", cerr)
+		}
+	}
+	if q.getSummaryParamsStmt != nil {
+		if cerr := q.getSummaryParamsStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing getSummaryParamsStmt: %w", cerr)
+		}
+	}
+	if q.getSummaryParamsByHashStmt != nil {
+		if cerr := q.getSummaryParamsByHashStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing getSummaryParamsByHashStmt: %w", cerr)
+		}
+	}
+	if q.getSummaryParamsBySummaryStmt != nil {
+		if cerr := q.getSummaryParamsBySummaryStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing getSummaryParamsBySummaryStmt: %w", cerr)
+		}
+	}
+	if q.getSummaryTierStmt != nil {
+		if cerr := q.getSummaryTierStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing getSummaryTierStmt: %w", cerr)
+		}
+	}
+	if q.getSummaryTierByLevelStmt != nil {
+		if cerr := q.getSummaryTierByLevelStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing getSummaryTierByLevelStmt: %w", cerr)
+		}
+	}
+	if q.getSummaryTiersBySummaryStmt != nil {
+		if cerr := q.getSummaryTiersBySummaryStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing getSummaryTiersBySummaryStmt: %w", cerr)
 		}
 	}
 	if q.getSummaryTotalCostStmt != nil {
@@ -301,6 +531,11 @@ func (q *Queries) Close() error {
 			err = fmt.Errorf("error closing getUserTotalCostStmt: %w", cerr)
 		}
 	}
+	if q.getYouTubeTokenByUserIDStmt != nil {
+		if cerr := q.getYouTubeTokenByUserIDStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing getYouTubeTokenByUserIDStmt: %w", cerr)
+		}
+	}
 	if q.insertSubtitleStmt != nil {
 		if cerr := q.insertSubtitleStmt.Close(); cerr != nil {
 			err = fmt.Errorf("error closing insertSubtitleStmt: %w", cerr)
@@ -311,9 +546,19 @@ func (q *Queries) Close() error {
 			err = fmt.Errorf("error closing listPromptTemplatesStmt: %w", cerr)
 		}
 	}
+	if q.listPromptTemplatesForUserStmt != nil {
+		if cerr := q.listPromptTemplatesForUserStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing listPromptTemplatesForUserStmt: %w", cerr)
+		}
+	}
 	if q.listSubtitlesStmt != nil {
 		if cerr := q.listSubtitlesStmt.Close(); cerr != nil {
 			err = fmt.Errorf("error closing listSubtitlesStmt: %w", cerr)
+		}
+	}
+	if q.listSubtitlesPendingRAGStmt != nil {
+		if cerr := q.listSubtitlesPendingRAGStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing listSubtitlesPendingRAGStmt: %w", cerr)
 		}
 	}
 	if q.listSummariesBySubtitleStmt != nil {
@@ -321,14 +566,39 @@ func (q *Queries) Close() error {
 			err = fmt.Errorf("error closing listSummariesBySubtitleStmt: %w", cerr)
 		}
 	}
+	if q.updateChunkStmt != nil {
+		if cerr := q.updateChunkStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing updateChunkStmt: %w", cerr)
+		}
+	}
+	if q.updateChunkEmbeddingIDStmt != nil {
+		if cerr := q.updateChunkEmbeddingIDStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing updateChunkEmbeddingIDStmt: %w", cerr)
+		}
+	}
+	if q.updateChunkSummaryStmt != nil {
+		if cerr := q.updateChunkSummaryStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing updateChunkSummaryStmt: %w", cerr)
+		}
+	}
 	if q.updatePromptTemplateStmt != nil {
 		if cerr := q.updatePromptTemplateStmt.Close(); cerr != nil {
 			err = fmt.Errorf("error closing updatePromptTemplateStmt: %w", cerr)
 		}
 	}
+	if q.updateSubtitleRAGStatusStmt != nil {
+		if cerr := q.updateSubtitleRAGStatusStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing updateSubtitleRAGStatusStmt: %w", cerr)
+		}
+	}
 	if q.updateSummaryStmt != nil {
 		if cerr := q.updateSummaryStmt.Close(); cerr != nil {
 			err = fmt.Errorf("error closing updateSummaryStmt: %w", cerr)
+		}
+	}
+	if q.updateSummaryTierStmt != nil {
+		if cerr := q.updateSummaryTierStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing updateSummaryTierStmt: %w", cerr)
 		}
 	}
 	if q.updateUserStmt != nil {
@@ -339,6 +609,16 @@ func (q *Queries) Close() error {
 	if q.updateUserSettingsStmt != nil {
 		if cerr := q.updateUserSettingsStmt.Close(); cerr != nil {
 			err = fmt.Errorf("error closing updateUserSettingsStmt: %w", cerr)
+		}
+	}
+	if q.updateYouTubeTokenStmt != nil {
+		if cerr := q.updateYouTubeTokenStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing updateYouTubeTokenStmt: %w", cerr)
+		}
+	}
+	if q.upsertYouTubeTokenStmt != nil {
+		if cerr := q.upsertYouTubeTokenStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing upsertYouTubeTokenStmt: %w", cerr)
 		}
 	}
 	return err
@@ -381,15 +661,27 @@ type Queries struct {
 	db                                  DBTX
 	tx                                  *sql.Tx
 	countAPIUsageLogsStmt               *sql.Stmt
+	countChunksBySubtitleStmt           *sql.Stmt
 	createAPIUsageLogStmt               *sql.Stmt
+	createChunkStmt                     *sql.Stmt
 	createPromptTemplateStmt            *sql.Stmt
 	createSummaryStmt                   *sql.Stmt
+	createSummaryParamsStmt             *sql.Stmt
+	createSummaryTierStmt               *sql.Stmt
 	createUserStmt                      *sql.Stmt
 	createUserSettingsStmt              *sql.Stmt
+	createYouTubeTokenStmt              *sql.Stmt
+	deleteChunkStmt                     *sql.Stmt
+	deleteChunksBySubtitleStmt          *sql.Stmt
 	deleteOldAPIUsageLogsStmt           *sql.Stmt
 	deletePromptTemplateStmt            *sql.Stmt
 	deleteSummaryStmt                   *sql.Stmt
+	deleteSummaryParamsStmt             *sql.Stmt
+	deleteSummaryParamsBySummaryStmt    *sql.Stmt
+	deleteSummaryTierStmt               *sql.Stmt
+	deleteSummaryTiersBySummaryStmt     *sql.Stmt
 	deleteUserStmt                      *sql.Stmt
+	deleteYouTubeTokenStmt              *sql.Stmt
 	getAPIUsageLogStmt                  *sql.Stmt
 	getAPIUsageLogsByModelStmt          *sql.Stmt
 	getAPIUsageLogsByProviderStmt       *sql.Stmt
@@ -400,25 +692,48 @@ type Queries struct {
 	getAggregatedStatsByOperationStmt   *sql.Stmt
 	getAggregatedStatsByProviderStmt    *sql.Stmt
 	getAllAPIUsageLogsStmt              *sql.Stmt
+	getChunkStmt                        *sql.Stmt
+	getChunkBySubtitleAndIndexStmt      *sql.Stmt
+	getChunksByIDsStmt                  *sql.Stmt
+	getChunksBySubtitleStmt             *sql.Stmt
+	getExpiredYouTubeTokensStmt         *sql.Stmt
 	getLatestRevisionStmt               *sql.Stmt
 	getPromptTemplateStmt               *sql.Stmt
 	getSubtitleStmt                     *sql.Stmt
+	getSubtitleByIDStmt                 *sql.Stmt
+	getSubtitleRAGStatusStmt            *sql.Stmt
 	getSummaryStmt                      *sql.Stmt
 	getSummaryBySubtitleAndTemplateStmt *sql.Stmt
+	getSummaryParamsStmt                *sql.Stmt
+	getSummaryParamsByHashStmt          *sql.Stmt
+	getSummaryParamsBySummaryStmt       *sql.Stmt
+	getSummaryTierStmt                  *sql.Stmt
+	getSummaryTierByLevelStmt           *sql.Stmt
+	getSummaryTiersBySummaryStmt        *sql.Stmt
 	getSummaryTotalCostStmt             *sql.Stmt
 	getUserByEmailStmt                  *sql.Stmt
 	getUserByGoogleIDStmt               *sql.Stmt
 	getUserByIDStmt                     *sql.Stmt
 	getUserSettingsStmt                 *sql.Stmt
 	getUserTotalCostStmt                *sql.Stmt
+	getYouTubeTokenByUserIDStmt         *sql.Stmt
 	insertSubtitleStmt                  *sql.Stmt
 	listPromptTemplatesStmt             *sql.Stmt
+	listPromptTemplatesForUserStmt      *sql.Stmt
 	listSubtitlesStmt                   *sql.Stmt
+	listSubtitlesPendingRAGStmt         *sql.Stmt
 	listSummariesBySubtitleStmt         *sql.Stmt
+	updateChunkStmt                     *sql.Stmt
+	updateChunkEmbeddingIDStmt          *sql.Stmt
+	updateChunkSummaryStmt              *sql.Stmt
 	updatePromptTemplateStmt            *sql.Stmt
+	updateSubtitleRAGStatusStmt         *sql.Stmt
 	updateSummaryStmt                   *sql.Stmt
+	updateSummaryTierStmt               *sql.Stmt
 	updateUserStmt                      *sql.Stmt
 	updateUserSettingsStmt              *sql.Stmt
+	updateYouTubeTokenStmt              *sql.Stmt
+	upsertYouTubeTokenStmt              *sql.Stmt
 }
 
 func (q *Queries) WithTx(tx *sql.Tx) *Queries {
@@ -426,15 +741,27 @@ func (q *Queries) WithTx(tx *sql.Tx) *Queries {
 		db:                                  tx,
 		tx:                                  tx,
 		countAPIUsageLogsStmt:               q.countAPIUsageLogsStmt,
+		countChunksBySubtitleStmt:           q.countChunksBySubtitleStmt,
 		createAPIUsageLogStmt:               q.createAPIUsageLogStmt,
+		createChunkStmt:                     q.createChunkStmt,
 		createPromptTemplateStmt:            q.createPromptTemplateStmt,
 		createSummaryStmt:                   q.createSummaryStmt,
+		createSummaryParamsStmt:             q.createSummaryParamsStmt,
+		createSummaryTierStmt:               q.createSummaryTierStmt,
 		createUserStmt:                      q.createUserStmt,
 		createUserSettingsStmt:              q.createUserSettingsStmt,
+		createYouTubeTokenStmt:              q.createYouTubeTokenStmt,
+		deleteChunkStmt:                     q.deleteChunkStmt,
+		deleteChunksBySubtitleStmt:          q.deleteChunksBySubtitleStmt,
 		deleteOldAPIUsageLogsStmt:           q.deleteOldAPIUsageLogsStmt,
 		deletePromptTemplateStmt:            q.deletePromptTemplateStmt,
 		deleteSummaryStmt:                   q.deleteSummaryStmt,
+		deleteSummaryParamsStmt:             q.deleteSummaryParamsStmt,
+		deleteSummaryParamsBySummaryStmt:    q.deleteSummaryParamsBySummaryStmt,
+		deleteSummaryTierStmt:               q.deleteSummaryTierStmt,
+		deleteSummaryTiersBySummaryStmt:     q.deleteSummaryTiersBySummaryStmt,
 		deleteUserStmt:                      q.deleteUserStmt,
+		deleteYouTubeTokenStmt:              q.deleteYouTubeTokenStmt,
 		getAPIUsageLogStmt:                  q.getAPIUsageLogStmt,
 		getAPIUsageLogsByModelStmt:          q.getAPIUsageLogsByModelStmt,
 		getAPIUsageLogsByProviderStmt:       q.getAPIUsageLogsByProviderStmt,
@@ -445,24 +772,47 @@ func (q *Queries) WithTx(tx *sql.Tx) *Queries {
 		getAggregatedStatsByOperationStmt:   q.getAggregatedStatsByOperationStmt,
 		getAggregatedStatsByProviderStmt:    q.getAggregatedStatsByProviderStmt,
 		getAllAPIUsageLogsStmt:              q.getAllAPIUsageLogsStmt,
+		getChunkStmt:                        q.getChunkStmt,
+		getChunkBySubtitleAndIndexStmt:      q.getChunkBySubtitleAndIndexStmt,
+		getChunksByIDsStmt:                  q.getChunksByIDsStmt,
+		getChunksBySubtitleStmt:             q.getChunksBySubtitleStmt,
+		getExpiredYouTubeTokensStmt:         q.getExpiredYouTubeTokensStmt,
 		getLatestRevisionStmt:               q.getLatestRevisionStmt,
 		getPromptTemplateStmt:               q.getPromptTemplateStmt,
 		getSubtitleStmt:                     q.getSubtitleStmt,
+		getSubtitleByIDStmt:                 q.getSubtitleByIDStmt,
+		getSubtitleRAGStatusStmt:            q.getSubtitleRAGStatusStmt,
 		getSummaryStmt:                      q.getSummaryStmt,
 		getSummaryBySubtitleAndTemplateStmt: q.getSummaryBySubtitleAndTemplateStmt,
+		getSummaryParamsStmt:                q.getSummaryParamsStmt,
+		getSummaryParamsByHashStmt:          q.getSummaryParamsByHashStmt,
+		getSummaryParamsBySummaryStmt:       q.getSummaryParamsBySummaryStmt,
+		getSummaryTierStmt:                  q.getSummaryTierStmt,
+		getSummaryTierByLevelStmt:           q.getSummaryTierByLevelStmt,
+		getSummaryTiersBySummaryStmt:        q.getSummaryTiersBySummaryStmt,
 		getSummaryTotalCostStmt:             q.getSummaryTotalCostStmt,
 		getUserByEmailStmt:                  q.getUserByEmailStmt,
 		getUserByGoogleIDStmt:               q.getUserByGoogleIDStmt,
 		getUserByIDStmt:                     q.getUserByIDStmt,
 		getUserSettingsStmt:                 q.getUserSettingsStmt,
 		getUserTotalCostStmt:                q.getUserTotalCostStmt,
+		getYouTubeTokenByUserIDStmt:         q.getYouTubeTokenByUserIDStmt,
 		insertSubtitleStmt:                  q.insertSubtitleStmt,
 		listPromptTemplatesStmt:             q.listPromptTemplatesStmt,
+		listPromptTemplatesForUserStmt:      q.listPromptTemplatesForUserStmt,
 		listSubtitlesStmt:                   q.listSubtitlesStmt,
+		listSubtitlesPendingRAGStmt:         q.listSubtitlesPendingRAGStmt,
 		listSummariesBySubtitleStmt:         q.listSummariesBySubtitleStmt,
+		updateChunkStmt:                     q.updateChunkStmt,
+		updateChunkEmbeddingIDStmt:          q.updateChunkEmbeddingIDStmt,
+		updateChunkSummaryStmt:              q.updateChunkSummaryStmt,
 		updatePromptTemplateStmt:            q.updatePromptTemplateStmt,
+		updateSubtitleRAGStatusStmt:         q.updateSubtitleRAGStatusStmt,
 		updateSummaryStmt:                   q.updateSummaryStmt,
+		updateSummaryTierStmt:               q.updateSummaryTierStmt,
 		updateUserStmt:                      q.updateUserStmt,
 		updateUserSettingsStmt:              q.updateUserSettingsStmt,
+		updateYouTubeTokenStmt:              q.updateYouTubeTokenStmt,
+		upsertYouTubeTokenStmt:              q.upsertYouTubeTokenStmt,
 	}
 }

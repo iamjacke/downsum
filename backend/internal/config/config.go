@@ -17,6 +17,7 @@ type Config struct {
 	Auth       AuthConfig       `yaml:"auth"`
 	AI         AIConfig         `yaml:"ai"`     // NEW: Unified AI provider config
 	OpenAI     OpenAIConfig     `yaml:"openai"` // DEPRECATED: kept for backward compatibility
+	RAG        RAGConfig        `yaml:"rag"`    // RAG configuration
 	Worker     WorkerConfig     `yaml:"worker"`
 	Prompt     PromptConfig     `yaml:"prompt"`
 	YouTube    YouTubeConfig    `yaml:"youtube"`
@@ -157,6 +158,70 @@ type SummarizerConfig struct {
 	PromptTemplate string `yaml:"prompt_template"`
 	APIURL         string `yaml:"api_url"`
 	APIKey         string `yaml:"api_key"`
+}
+
+// RAGConfig represents RAG (Retrieval-Augmented Generation) configuration
+type RAGConfig struct {
+	Enabled     bool              `yaml:"enabled"`
+	VectorStore VectorStoreConfig `yaml:"vector_store"`
+	Embedding   EmbeddingConfig   `yaml:"embedding"`
+	Chunking    RAGChunkingConfig `yaml:"chunking"`
+	Retrieval   RetrievalConfig   `yaml:"retrieval"`
+	Tiers       TiersConfig       `yaml:"tiers"`
+}
+
+// VectorStoreConfig represents vector database configuration
+type VectorStoreConfig struct {
+	Type   string       `yaml:"type"` // "qdrant" or "pgvector"
+	Qdrant QdrantConfig `yaml:"qdrant"`
+}
+
+// QdrantConfig represents Qdrant-specific configuration
+type QdrantConfig struct {
+	Host       string `yaml:"host"`
+	Port       int    `yaml:"port"`
+	GRPCPort   int    `yaml:"grpc_port"`
+	Collection string `yaml:"collection"`
+	APIKey     string `yaml:"api_key"` // Optional for cloud Qdrant
+}
+
+// EmbeddingConfig represents embedding generation configuration
+type EmbeddingConfig struct {
+	Provider   string `yaml:"provider"`   // "openai" or "local"
+	Model      string `yaml:"model"`      // e.g., "text-embedding-3-small"
+	Dimensions int    `yaml:"dimensions"` // e.g., 1536
+	BatchSize  int    `yaml:"batch_size"` // Max texts per batch
+	APIKey     string `yaml:"api_key"`    // API key (can use ${ENV_VAR} syntax)
+	BaseURL    string `yaml:"base_url"`   // Custom base URL (optional)
+}
+
+// RAGChunkingConfig represents RAG-specific chunking configuration
+type RAGChunkingConfig struct {
+	Strategy           string `yaml:"strategy"`            // "sliding_window", "semantic", "sentence"
+	ChunkSize          int    `yaml:"chunk_size"`          // tokens per chunk
+	ChunkOverlap       int    `yaml:"chunk_overlap"`       // overlap tokens
+	PreserveTimestamps bool   `yaml:"preserve_timestamps"` // Keep timestamp info
+	PreserveSpeakers   bool   `yaml:"preserve_speakers"`   // Keep speaker info
+}
+
+// RetrievalConfig represents RAG retrieval configuration
+type RetrievalConfig struct {
+	TopK              int     `yaml:"top_k"`               // chunks to retrieve
+	MinRelevanceScore float64 `yaml:"min_relevance_score"` // minimum similarity
+	ReRankingEnabled  bool    `yaml:"reranking_enabled"`   // use reranking model
+}
+
+// TiersConfig represents summary tier configuration
+type TiersConfig struct {
+	Base TierConfig `yaml:"base"`
+	Deep TierConfig `yaml:"deep"`
+}
+
+// TierConfig represents configuration for a specific summary tier
+type TierConfig struct {
+	AutoGenerate bool          `yaml:"auto_generate"` // Generate automatically
+	CacheTTL     time.Duration `yaml:"cache_ttl"`     // Cache duration
+	OutputFormat string        `yaml:"output_format"` // "json" or "markdown"
 }
 
 var globalConfig *Config

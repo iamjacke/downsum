@@ -12,19 +12,34 @@ import (
 const createPromptTemplate = `-- name: CreatePromptTemplate :exec
 INSERT INTO prompt_templates (
     name,
-    template
+    template,
+    description,
+    language,
+    intent,
+    owner_user_id
 ) VALUES (
-    ?, ?
+    ?, ?, ?, ?, ?, ?
 )
 `
 
 type CreatePromptTemplateParams struct {
-	Name     string `json:"name"`
-	Template string `json:"template"`
+	Name        string      `json:"name"`
+	Template    string      `json:"template"`
+	Description string      `json:"description"`
+	Language    string      `json:"language"`
+	Intent      string      `json:"intent"`
+	OwnerUserID interface{} `json:"owner_user_id"`
 }
 
 func (q *Queries) CreatePromptTemplate(ctx context.Context, arg CreatePromptTemplateParams) error {
-	_, err := q.exec(ctx, q.createPromptTemplateStmt, createPromptTemplate, arg.Name, arg.Template)
+	_, err := q.exec(ctx, q.createPromptTemplateStmt, createPromptTemplate,
+		arg.Name,
+		arg.Template,
+		arg.Description,
+		arg.Language,
+		arg.Intent,
+		arg.OwnerUserID,
+	)
 	return err
 }
 
@@ -38,7 +53,7 @@ func (q *Queries) DeletePromptTemplate(ctx context.Context, id int64) error {
 }
 
 const getPromptTemplate = `-- name: GetPromptTemplate :one
-SELECT id, name, template, created_at, updated_at FROM prompt_templates WHERE id = ?
+SELECT id, name, template, created_at, updated_at, description, language, owner_user_id, intent FROM prompt_templates WHERE id = ?
 `
 
 func (q *Queries) GetPromptTemplate(ctx context.Context, id int64) (PromptTemplate, error) {
@@ -50,12 +65,16 @@ func (q *Queries) GetPromptTemplate(ctx context.Context, id int64) (PromptTempla
 		&i.Template,
 		&i.CreatedAt,
 		&i.UpdatedAt,
+		&i.Description,
+		&i.Language,
+		&i.OwnerUserID,
+		&i.Intent,
 	)
 	return i, err
 }
 
 const listPromptTemplates = `-- name: ListPromptTemplates :many
-SELECT id, name, template, created_at, updated_at FROM prompt_templates
+SELECT id, name, template, created_at, updated_at, description, language, owner_user_id, intent FROM prompt_templates
 ORDER BY created_at DESC
 `
 
@@ -74,6 +93,49 @@ func (q *Queries) ListPromptTemplates(ctx context.Context) ([]PromptTemplate, er
 			&i.Template,
 			&i.CreatedAt,
 			&i.UpdatedAt,
+			&i.Description,
+			&i.Language,
+			&i.OwnerUserID,
+			&i.Intent,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Close(); err != nil {
+		return nil, err
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listPromptTemplatesForUser = `-- name: ListPromptTemplatesForUser :many
+SELECT id, name, template, created_at, updated_at, description, language, owner_user_id, intent FROM prompt_templates
+WHERE owner_user_id IS NULL OR owner_user_id = ?
+ORDER BY created_at DESC
+`
+
+func (q *Queries) ListPromptTemplatesForUser(ctx context.Context, ownerUserID interface{}) ([]PromptTemplate, error) {
+	rows, err := q.query(ctx, q.listPromptTemplatesForUserStmt, listPromptTemplatesForUser, ownerUserID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	items := []PromptTemplate{}
+	for rows.Next() {
+		var i PromptTemplate
+		if err := rows.Scan(
+			&i.ID,
+			&i.Name,
+			&i.Template,
+			&i.CreatedAt,
+			&i.UpdatedAt,
+			&i.Description,
+			&i.Language,
+			&i.OwnerUserID,
+			&i.Intent,
 		); err != nil {
 			return nil, err
 		}
@@ -93,17 +155,30 @@ UPDATE prompt_templates
 SET 
     name = ?,
     template = ?,
+    description = ?,
+    language = ?,
+    intent = ?,
     updated_at = CURRENT_TIMESTAMP
 WHERE id = ?
 `
 
 type UpdatePromptTemplateParams struct {
-	Name     string `json:"name"`
-	Template string `json:"template"`
-	ID       int64  `json:"id"`
+	Name        string `json:"name"`
+	Template    string `json:"template"`
+	Description string `json:"description"`
+	Language    string `json:"language"`
+	Intent      string `json:"intent"`
+	ID          int64  `json:"id"`
 }
 
 func (q *Queries) UpdatePromptTemplate(ctx context.Context, arg UpdatePromptTemplateParams) error {
-	_, err := q.exec(ctx, q.updatePromptTemplateStmt, updatePromptTemplate, arg.Name, arg.Template, arg.ID)
+	_, err := q.exec(ctx, q.updatePromptTemplateStmt, updatePromptTemplate,
+		arg.Name,
+		arg.Template,
+		arg.Description,
+		arg.Language,
+		arg.Intent,
+		arg.ID,
+	)
 	return err
 }

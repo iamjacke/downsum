@@ -95,6 +95,13 @@ func (s *SubtitleService) CreateSubtitle(ctx context.Context, subtitle *model.Su
 		URL:       subtitle.URL,
 		CreatedAt: subtitle.CreatedAt,
 		Files:     subtitle.Files,
+		Error:     subtitle.Error,
+	}
+	if subtitle.Status != "" {
+		metadata.Status = &model.SubtitleStatus{
+			State:    subtitle.Status,
+			Progress: 0,
+		}
 	}
 	return s.subtitleRepo.SaveSubtitleMetadata(ctx, metadata)
 }
@@ -109,6 +116,13 @@ func (s *SubtitleService) UpdateSubtitle(ctx context.Context, subtitle *model.Su
 		URL:       subtitle.URL,
 		CreatedAt: subtitle.CreatedAt,
 		Files:     subtitle.Files,
+		Error:     subtitle.Error,
+	}
+	if subtitle.Status != "" {
+		metadata.Status = &model.SubtitleStatus{
+			State:    subtitle.Status,
+			Progress: 0,
+		}
 	}
 	return s.subtitleRepo.SaveSubtitleMetadata(ctx, metadata)
 }
@@ -141,7 +155,7 @@ func (s *SubtitleService) GetSubtitleMetadata(ctx context.Context, videoID strin
 		return nil, err
 	}
 
-	return &model.SubtitleMetadata{
+	metadata := &model.SubtitleMetadata{
 		VideoID:   subtitle.VideoID,
 		Title:     subtitle.Title,
 		Author:    subtitle.Author,
@@ -150,7 +164,17 @@ func (s *SubtitleService) GetSubtitleMetadata(ctx context.Context, videoID strin
 		URL:       subtitle.URL,
 		CreatedAt: subtitle.CreatedAt,
 		Files:     subtitle.Files,
-	}, nil
+		Error:     subtitle.Error,
+	}
+
+	if subtitle.Status != "" {
+		metadata.Status = &model.SubtitleStatus{
+			State:    subtitle.Status,
+			Progress: 0,
+		}
+	}
+
+	return metadata, nil
 }
 
 func (s *SubtitleService) FetchAndSaveMetadata(ctx context.Context, videoID string) (*model.SubtitleMetadata, error) {
