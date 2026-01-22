@@ -20,21 +20,24 @@ func NewNullString(s string) NullString {
 // Subtitle represents a subtitle record
 // @Description Subtitle information
 type Subtitle struct {
-	ID        int64          `json:"id" db:"id"`
-	VideoID   string         `json:"videoId" db:"video_id"`
-	Title     string         `json:"title" db:"title"`
-	AddedAt   string         `json:"added_at" db:"added_at"`
-	Author    string         `json:"author" db:"author"`
-	AuthorURL string         `json:"authorUrl" db:"author_url"`
-	URL       string         `json:"url" db:"url"`
-	Thumbnail string         `json:"thumbnail" db:"thumbnail"`
-	UserID    int64          `json:"user_id" db:"user_id"`
-	CreatedAt time.Time      `json:"createdAt" db:"created_at"`
-	UpdatedAt time.Time      `json:"updatedAt" db:"updated_at"`
-	Summary   string         `json:"summary,omitempty"`
-	Files     []SubtitleFile `json:"files" db:"files"`
-	Status    string         `json:"status,omitempty" db:"status"`
-	Error     string         `json:"error,omitempty" db:"error"`
+	ID             int64          `json:"id" db:"id"`
+	VideoID        string         `json:"videoId" db:"video_id"`
+	Title          string         `json:"title" db:"title"`
+	AddedAt        string         `json:"added_at" db:"added_at"`
+	Author         string         `json:"author" db:"author"`
+	AuthorURL      string         `json:"authorUrl" db:"author_url"`
+	URL            string         `json:"url" db:"url"`
+	Thumbnail      string         `json:"thumbnail" db:"thumbnail"`
+	UserID         int64          `json:"user_id" db:"user_id"`
+	CreatedAt      time.Time      `json:"createdAt" db:"created_at"`
+	UpdatedAt      time.Time      `json:"updatedAt" db:"updated_at"`
+	Summary        string         `json:"summary,omitempty"`
+	Files          []SubtitleFile `json:"files" db:"files"`
+	Status         sql.NullString `json:"status,omitempty" db:"status"`
+	Error          string         `json:"error,omitempty" db:"error"`
+	RagStatus      sql.NullString `json:"ragStatus,omitempty" db:"rag_status"`
+	RagProcessedAt sql.NullTime   `json:"ragProcessedAt,omitempty" db:"rag_processed_at"`
+	ChunksCount    sql.NullInt64  `json:"chunksCount,omitempty" db:"chunks_count"`
 }
 
 // TableName specifies the table name for the Subtitle model
@@ -45,20 +48,48 @@ func (Subtitle) TableName() string {
 // FromDBSubtitle converts a database Subtitle to a model Subtitle
 func FromDBSubtitle(dbSubtitle *db.Subtitle) *Subtitle {
 	return &Subtitle{
-		ID:        dbSubtitle.ID,
-		VideoID:   dbSubtitle.VideoID,
-		Title:     dbSubtitle.Title,
-		AddedAt:   dbSubtitle.AddedAt,
-		Author:    dbSubtitle.Author,
-		AuthorURL: dbSubtitle.AuthorUrl,
-		URL:       dbSubtitle.Url,
-		Thumbnail: dbSubtitle.Thumbnail,
-		UserID:    dbSubtitle.UserID,
-		CreatedAt: dbSubtitle.CreatedAt,
-		UpdatedAt: dbSubtitle.UpdatedAt,
-		Error:     dbSubtitle.Error,
-		Files:     []SubtitleFile{{Format: "subtitle.txt", URL: "subtitle.txt"}, {Format: "subtitle.srt", URL: "subtitle.srt"}, {Format: "metadata.json", URL: "metadata.json"}},
+		ID:             dbSubtitle.ID,
+		VideoID:        dbSubtitle.VideoID,
+		Title:          dbSubtitle.Title,
+		AddedAt:        dbSubtitle.AddedAt,
+		Author:         dbSubtitle.Author,
+		AuthorURL:      dbSubtitle.AuthorUrl,
+		URL:            dbSubtitle.Url,
+		Thumbnail:      dbSubtitle.Thumbnail,
+		UserID:         dbSubtitle.UserID,
+		CreatedAt:      dbSubtitle.CreatedAt,
+		UpdatedAt:      dbSubtitle.UpdatedAt,
+		Error:          dbSubtitle.Error,
+		Files:          []SubtitleFile{{Format: "subtitle.txt", URL: "subtitle.txt"}, {Format: "subtitle.srt", URL: "subtitle.srt"}, {Format: "metadata.json", URL: "metadata.json"}},
+		Status:         dbSubtitle.Status,
+		RagStatus:      dbSubtitle.RagStatus,
+		RagProcessedAt: dbSubtitle.RagProcessedAt,
+		ChunksCount:    dbSubtitle.ChunksCount,
 	}
+}
+
+// GetStatus returns the status as a string (empty if null)
+func (s *Subtitle) GetStatus() string {
+	if s.Status.Valid {
+		return s.Status.String
+	}
+	return ""
+}
+
+// GetRagStatus returns the RAG status as a string (empty if null)
+func (s *Subtitle) GetRagStatus() string {
+	if s.RagStatus.Valid {
+		return s.RagStatus.String
+	}
+	return ""
+}
+
+// GetChunksCount returns the chunks count (0 if null)
+func (s *Subtitle) GetChunksCount() int64 {
+	if s.ChunksCount.Valid {
+		return s.ChunksCount.Int64
+	}
+	return 0
 }
 
 // SubtitleStatus represents the status of a subtitle

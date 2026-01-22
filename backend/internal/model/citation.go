@@ -116,6 +116,7 @@ type DeepSummaryRequest struct {
 	Model              string   `json:"model,omitempty"`
 	Temperature        float64  `json:"temperature,omitempty"`
 	MaxTokens          int      `json:"max_tokens,omitempty"`
+	ForceRefresh       bool     `json:"force_refresh"`
 }
 
 // BaseSummaryResponse represents the API response for base summary

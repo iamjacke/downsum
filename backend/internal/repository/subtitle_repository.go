@@ -30,8 +30,8 @@ func (r *SQLiteSubtitleRepository) Create(ctx context.Context, subtitle *model.S
 		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
 	`
 	status := subtitle.Status
-	if status == "" {
-		status = "pending"
+	if !status.Valid || status.String == "" {
+		status = sql.NullString{String: "pending", Valid: true}
 	}
 	result, err := r.db.ExecContext(ctx, query,
 		subtitle.VideoID,

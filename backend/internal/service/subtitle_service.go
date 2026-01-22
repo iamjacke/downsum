@@ -97,9 +97,9 @@ func (s *SubtitleService) CreateSubtitle(ctx context.Context, subtitle *model.Su
 		Files:     subtitle.Files,
 		Error:     subtitle.Error,
 	}
-	if subtitle.Status != "" {
+	if subtitle.GetStatus() != "" {
 		metadata.Status = &model.SubtitleStatus{
-			State:    subtitle.Status,
+			State:    subtitle.GetStatus(),
 			Progress: 0,
 		}
 	}
@@ -118,9 +118,9 @@ func (s *SubtitleService) UpdateSubtitle(ctx context.Context, subtitle *model.Su
 		Files:     subtitle.Files,
 		Error:     subtitle.Error,
 	}
-	if subtitle.Status != "" {
+	if subtitle.GetStatus() != "" {
 		metadata.Status = &model.SubtitleStatus{
-			State:    subtitle.Status,
+			State:    subtitle.GetStatus(),
 			Progress: 0,
 		}
 	}
@@ -167,9 +167,9 @@ func (s *SubtitleService) GetSubtitleMetadata(ctx context.Context, videoID strin
 		Error:     subtitle.Error,
 	}
 
-	if subtitle.Status != "" {
+	if subtitle.GetStatus() != "" {
 		metadata.Status = &model.SubtitleStatus{
-			State:    subtitle.Status,
+			State:    subtitle.GetStatus(),
 			Progress: 0,
 		}
 	}
