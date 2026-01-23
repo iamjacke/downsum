@@ -408,7 +408,17 @@ func (app *App) initRAGServices(cfg *config.Config) {
 		app.chunkRepo,
 		app.logger,
 	)
-	app.logger.Info("RAG chunking service initialized")
+
+	// Enable semantic chunking if embedding service is available
+	if app.embeddingSvc != nil {
+		app.ragChunkingSvc.SetEmbeddingService(app.embeddingSvc)
+		if cfg.RAG.Chunking.SemanticThreshold > 0 {
+			app.ragChunkingSvc.SetSemanticThreshold(float32(cfg.RAG.Chunking.SemanticThreshold))
+		}
+		app.logger.Info("RAG chunking service initialized with semantic chunking")
+	} else {
+		app.logger.Info("RAG chunking service initialized (semantic chunking disabled)")
+	}
 
 	// Initialize RAG Summary Service
 	var vectorStore ragStorage.VectorStore
