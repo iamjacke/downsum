@@ -6,6 +6,7 @@ import (
 	"math"
 	"strings"
 	"sync"
+	"time"
 
 	"github.com/Jacke/downsum/internal/config"
 	"github.com/sashabaranov/go-openai"
@@ -24,10 +25,12 @@ type EmbeddingProvider interface {
 
 // EmbeddingService handles generating embeddings for text with multi-provider support
 type EmbeddingService struct {
-	provider   EmbeddingProvider
-	config     config.EmbeddingConfig
-	logger     *zap.Logger
-	mu         sync.RWMutex
+	provider     EmbeddingProvider
+	config       config.EmbeddingConfig
+	cache        *EmbeddingCache
+	cacheEnabled bool
+	logger       *zap.Logger
+	mu           sync.RWMutex
 }
 
 // EmbeddingResult contains the embedding and metadata
@@ -67,16 +70,43 @@ func NewEmbeddingService(cfg config.EmbeddingConfig, logger *zap.Logger) (*Embed
 		return nil, fmt.Errorf("failed to create %s embedding provider: %w", cfg.Provider, err)
 	}
 
+	// Initialize cache if enabled (default: enabled)
+	cacheEnabled := cfg.Cache.Enabled || cfg.Cache.MaxSize > 0 || cfg.Cache.TTL > 0
+	// If no cache config provided, use defaults
+	if cfg.Cache.MaxSize == 0 && cfg.Cache.TTL == 0 {
+		cacheEnabled = true
+	}
+
+	var cache *EmbeddingCache
+	if cacheEnabled {
+		cacheSize := cfg.Cache.MaxSize
+		if cacheSize <= 0 {
+			cacheSize = 10000 // Default: 10k embeddings
+		}
+		cacheTTL := cfg.Cache.TTL
+		if cacheTTL <= 0 {
+			cacheTTL = 24 * time.Hour // Default: 24 hours
+		}
+		cache = NewEmbeddingCache(cacheSize, cacheTTL, logger)
+		logger.Info("embedding cache enabled",
+			zap.Int("max_size", cacheSize),
+			zap.Duration("ttl", cacheTTL),
+		)
+	}
+
 	logger.Info("embedding service initialized",
 		zap.String("provider", cfg.Provider),
 		zap.String("model", provider.GetModel()),
 		zap.Int("dimensions", provider.GetDimensions()),
+		zap.Bool("cache_enabled", cacheEnabled),
 	)
 
 	return &EmbeddingService{
-		provider: provider,
-		config:   cfg,
-		logger:   logger,
+		provider:     provider,
+		config:       cfg,
+		cache:        cache,
+		cacheEnabled: cacheEnabled,
+		logger:       logger,
 	}, nil
 }
 
@@ -85,7 +115,27 @@ func (s *EmbeddingService) GenerateEmbedding(ctx context.Context, text string) (
 	if text == "" {
 		return nil, fmt.Errorf("text cannot be empty")
 	}
-	return s.provider.GenerateEmbedding(ctx, text)
+
+	// Check cache first
+	if s.cacheEnabled && s.cache != nil {
+		if cached, ok := s.cache.Get(text); ok {
+			s.logger.Debug("embedding cache hit", zap.Int("text_len", len(text)))
+			return cached, nil
+		}
+	}
+
+	// Generate embedding
+	embedding, err := s.provider.GenerateEmbedding(ctx, text)
+	if err != nil {
+		return nil, err
+	}
+
+	// Cache the result
+	if s.cacheEnabled && s.cache != nil {
+		s.cache.Set(text, embedding)
+	}
+
+	return embedding, nil
 }
 
 // GenerateEmbeddings generates embeddings for multiple texts in batch
@@ -93,7 +143,68 @@ func (s *EmbeddingService) GenerateEmbeddings(ctx context.Context, texts []strin
 	if len(texts) == 0 {
 		return [][]float32{}, nil
 	}
+
+	// Check cache if enabled
+	if s.cacheEnabled && s.cache != nil {
+		embeddings, missingIndices := s.cache.GetMulti(texts)
+
+		if len(missingIndices) == 0 {
+			s.logger.Debug("all embeddings from cache", zap.Int("count", len(texts)))
+			return embeddings, nil
+		}
+
+		s.logger.Debug("partial cache hit",
+			zap.Int("total", len(texts)),
+			zap.Int("cached", len(texts)-len(missingIndices)),
+			zap.Int("missing", len(missingIndices)),
+		)
+
+		// Extract missing texts
+		missingTexts := make([]string, len(missingIndices))
+		for i, idx := range missingIndices {
+			missingTexts[i] = texts[idx]
+		}
+
+		// Generate missing embeddings
+		newEmbeddings, err := s.provider.GenerateEmbeddings(ctx, missingTexts)
+		if err != nil {
+			return nil, err
+		}
+
+		// Fill in missing embeddings
+		for i, idx := range missingIndices {
+			embeddings[idx] = newEmbeddings[i]
+		}
+
+		// Cache new embeddings
+		s.cache.SetMulti(missingTexts, newEmbeddings)
+
+		return embeddings, nil
+	}
+
 	return s.provider.GenerateEmbeddings(ctx, texts)
+}
+
+// CacheStats returns cache statistics (hits, misses, size, hitRate)
+func (s *EmbeddingService) CacheStats() (hits, misses int64, size int, hitRate float64) {
+	if s.cache == nil {
+		return 0, 0, 0, 0
+	}
+	return s.cache.Stats()
+}
+
+// ClearCache clears the embedding cache
+func (s *EmbeddingService) ClearCache() {
+	if s.cache != nil {
+		s.cache.Clear()
+	}
+}
+
+// Close closes the embedding service and its cache
+func (s *EmbeddingService) Close() {
+	if s.cache != nil {
+		s.cache.Close()
+	}
 }
 
 // GetDimensions returns the embedding dimensions for the current model

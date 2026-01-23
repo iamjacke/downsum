@@ -7,9 +7,11 @@ import { useSummaryList } from "@/hooks/use-summary-list";
 import { useTemplateFilter } from "@/hooks/use-template-filter";
 import { useSummaryPolling } from "@/hooks/use-summary-polling";
 import { Button } from "./ui/button";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/tabs";
 import { SummaryListTable } from "./SummaryListTable";
 import { SummaryCreateForm } from "./SummaryCreateForm";
 import { SummaryContentViewer } from "./SummaryContentViewer";
+import { RagPanel } from "./rag";
 
 type SummaryPanelProps = {
   video: SubtitleData | null;
@@ -121,73 +123,86 @@ export const SummaryPanel = ({ video }: SummaryPanelProps) => {
 
   return (
     <div className="space-y-4 p-4">
-      <div className="flex flex-col gap-4 lg:flex-row">
-        <div className="min-w-0 flex-1 lg:flex-[2]">
-          <div className="rounded-lg border border-border bg-background p-3">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm font-semibold">Summaries</p>
-                <p className="text-xs text-muted-foreground">
-                  {subtitleId ? `Subtitle ID: ${subtitleId}` : "Subtitle ID unavailable"}
-                </p>
+      <Tabs defaultValue="summary" className="w-full">
+        <TabsList className="grid w-full grid-cols-2">
+          <TabsTrigger value="summary">Summary</TabsTrigger>
+          <TabsTrigger value="rag">RAG Analysis</TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="summary" className="mt-4 space-y-4">
+          <div className="flex flex-col gap-4 lg:flex-row">
+            <div className="min-w-0 flex-1 lg:flex-[2]">
+              <div className="rounded-lg border border-border bg-background p-3">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-sm font-semibold">Summaries</p>
+                    <p className="text-xs text-muted-foreground">
+                      {subtitleId ? `Subtitle ID: ${subtitleId}` : "Subtitle ID unavailable"}
+                    </p>
+                  </div>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={summaryList.refreshSummaries}
+                    disabled={summaryList.loadingList || !subtitleId}
+                  >
+                    Refresh
+                  </Button>
+                </div>
+                <div className="mt-3">
+                  <SummaryListTable
+                    summaries={summaryList.sortedSummaries}
+                    selectedSummary={summaryList.selectedSummary}
+                    onOpenSummary={handleOpenSummary}
+                    onDeleteSummary={summaryList.handleDeleteSummary}
+                    deletingSummaryId={summaryList.deletingSummaryId}
+                    deleteErrors={summaryList.deleteErrors}
+                    deleteMessages={summaryList.deleteMessages}
+                    loading={summaryList.loadingList}
+                  />
+                </div>
               </div>
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={summaryList.refreshSummaries}
-                disabled={summaryList.loadingList || !subtitleId}
-              >
-                Refresh
-              </Button>
             </div>
-            <div className="mt-3">
-              <SummaryListTable
-                summaries={summaryList.sortedSummaries}
-                selectedSummary={summaryList.selectedSummary}
-                onOpenSummary={handleOpenSummary}
-                onDeleteSummary={summaryList.handleDeleteSummary}
-                deletingSummaryId={summaryList.deletingSummaryId}
-                deleteErrors={summaryList.deleteErrors}
-                deleteMessages={summaryList.deleteMessages}
-                loading={summaryList.loadingList}
+
+            <div className="flex w-full flex-col gap-4 lg:w-[360px] lg:flex-none">
+              <SummaryCreateForm
+                language={language}
+                onLanguageChange={setLanguage}
+                onCreateSummary={handleCreateSummary}
+                disabled={summaryList.loadingList || !subtitleId}
+                statusMessage={summaryList.statusMessage}
+                isError={summaryList.statusMessage?.includes("Failed") ?? false}
+                templates={templateFilter.filteredTemplates}
+                selectedTemplateId={templateFilter.selectedTemplateId}
+                onSelectTemplate={templateFilter.setSelectedTemplateId}
+                templateSearch={templateFilter.templateSearch}
+                onTemplateSearchChange={templateFilter.setTemplateSearch}
+                templateLanguage={templateFilter.templateLanguage}
+                onTemplateLanguageChange={templateFilter.setTemplateLanguage}
+                templateIntent={templateFilter.templateIntent}
+                onTemplateIntentChange={templateFilter.setTemplateIntent}
+                templateLanguageOptions={templateFilter.templateLanguageOptions}
+                templateIntentOptions={templateFilter.templateIntentOptions}
+                templateLoading={templateFilter.loadingTemplates}
+                templateError={templateFilter.templateError}
+                onTemplateRetry={templateFilter.refreshTemplates}
+                selectedTemplate={templateFilter.selectedTemplate}
               />
             </div>
           </div>
-        </div>
 
-        <div className="flex w-full flex-col gap-4 lg:w-[360px] lg:flex-none">
-          <SummaryCreateForm
-            language={language}
-            onLanguageChange={setLanguage}
-            onCreateSummary={handleCreateSummary}
-            disabled={summaryList.loadingList || !subtitleId}
-            statusMessage={summaryList.statusMessage}
-            isError={summaryList.statusMessage?.includes("Failed") ?? false}
-            templates={templateFilter.filteredTemplates}
-            selectedTemplateId={templateFilter.selectedTemplateId}
-            onSelectTemplate={templateFilter.setSelectedTemplateId}
-            templateSearch={templateFilter.templateSearch}
-            onTemplateSearchChange={templateFilter.setTemplateSearch}
-            templateLanguage={templateFilter.templateLanguage}
-            onTemplateLanguageChange={templateFilter.setTemplateLanguage}
-            templateIntent={templateFilter.templateIntent}
-            onTemplateIntentChange={templateFilter.setTemplateIntent}
-            templateLanguageOptions={templateFilter.templateLanguageOptions}
-            templateIntentOptions={templateFilter.templateIntentOptions}
-            templateLoading={templateFilter.loadingTemplates}
-            templateError={templateFilter.templateError}
-            onTemplateRetry={templateFilter.refreshTemplates}
-            selectedTemplate={templateFilter.selectedTemplate}
+          <SummaryContentViewer
+            content={summaryContent}
+            loading={loadingContent}
+            statusMessage={contentError}
+            onRetry={handleRetryContent}
           />
-        </div>
-      </div>
+        </TabsContent>
 
-      <SummaryContentViewer
-        content={summaryContent}
-        loading={loadingContent}
-        statusMessage={contentError}
-        onRetry={handleRetryContent}
-      />
+        <TabsContent value="rag" className="mt-4">
+          <RagPanel subtitleId={subtitleId} />
+        </TabsContent>
+      </Tabs>
     </div>
   );
 };

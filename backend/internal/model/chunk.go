@@ -14,6 +14,7 @@ type SubtitleChunk struct {
 	StartTime    string    `json:"start_time,omitempty" db:"start_time"`
 	EndTime      string    `json:"end_time,omitempty" db:"end_time"`
 	Speaker      string    `json:"speaker,omitempty" db:"speaker"`
+	Language     string    `json:"language,omitempty" db:"language"` // Detected language code (e.g., "en", "ru", "es")
 	EmbeddingID  string    `json:"embedding_id,omitempty" db:"embedding_id"`
 	ChunkSummary string    `json:"chunk_summary,omitempty" db:"chunk_summary"`
 	CreatedAt    time.Time `json:"created_at" db:"created_at"`

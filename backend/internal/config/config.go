@@ -187,21 +187,30 @@ type QdrantConfig struct {
 
 // EmbeddingConfig represents embedding generation configuration
 type EmbeddingConfig struct {
-	Provider   string `yaml:"provider"`   // "openai" or "local"
-	Model      string `yaml:"model"`      // e.g., "text-embedding-3-small"
-	Dimensions int    `yaml:"dimensions"` // e.g., 1536
-	BatchSize  int    `yaml:"batch_size"` // Max texts per batch
-	APIKey     string `yaml:"api_key"`    // API key (can use ${ENV_VAR} syntax)
-	BaseURL    string `yaml:"base_url"`   // Custom base URL (optional)
+	Provider   string              `yaml:"provider"`   // "openai" or "local"
+	Model      string              `yaml:"model"`      // e.g., "text-embedding-3-small"
+	Dimensions int                 `yaml:"dimensions"` // e.g., 1536
+	BatchSize  int                 `yaml:"batch_size"` // Max texts per batch
+	APIKey     string              `yaml:"api_key"`    // API key (can use ${ENV_VAR} syntax)
+	BaseURL    string              `yaml:"base_url"`   // Custom base URL (optional)
+	Cache      EmbeddingCacheConfig `yaml:"cache"`      // Cache configuration
+}
+
+// EmbeddingCacheConfig represents embedding cache configuration
+type EmbeddingCacheConfig struct {
+	Enabled  bool          `yaml:"enabled"`   // Enable caching (default: true)
+	MaxSize  int           `yaml:"max_size"`  // Max number of embeddings to cache (default: 10000)
+	TTL      time.Duration `yaml:"ttl"`       // Cache TTL (default: 24h)
 }
 
 // RAGChunkingConfig represents RAG-specific chunking configuration
 type RAGChunkingConfig struct {
-	Strategy           string `yaml:"strategy"`            // "sliding_window", "semantic", "sentence"
-	ChunkSize          int    `yaml:"chunk_size"`          // tokens per chunk
-	ChunkOverlap       int    `yaml:"chunk_overlap"`       // overlap tokens
-	PreserveTimestamps bool   `yaml:"preserve_timestamps"` // Keep timestamp info
-	PreserveSpeakers   bool   `yaml:"preserve_speakers"`   // Keep speaker info
+	Strategy           string  `yaml:"strategy"`            // "sliding_window", "semantic", "sentence"
+	ChunkSize          int     `yaml:"chunk_size"`          // tokens per chunk
+	ChunkOverlap       int     `yaml:"chunk_overlap"`       // overlap tokens
+	PreserveTimestamps bool    `yaml:"preserve_timestamps"` // Keep timestamp info
+	PreserveSpeakers   bool    `yaml:"preserve_speakers"`   // Keep speaker info
+	SemanticThreshold  float64 `yaml:"semantic_threshold"`  // Similarity threshold for semantic chunking (0.0-1.0)
 }
 
 // RetrievalConfig represents RAG retrieval configuration

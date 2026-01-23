@@ -13,9 +13,12 @@ import (
 
 // RAGChunkingService handles chunking subtitles for RAG processing
 type RAGChunkingService struct {
-	tokenCounter *TokenCounter
-	chunkRepo    repository.ChunkRepository
-	logger       *zap.Logger
+	tokenCounter      *TokenCounter
+	chunkRepo         repository.ChunkRepository
+	embeddingService  *EmbeddingService
+	languageDetector  *LanguageDetector
+	semanticThreshold float32 // Similarity threshold for semantic chunking
+	logger            *zap.Logger
 }
 
 // NewRAGChunkingService creates a new RAG chunking service
@@ -25,9 +28,23 @@ func NewRAGChunkingService(
 	logger *zap.Logger,
 ) *RAGChunkingService {
 	return &RAGChunkingService{
-		tokenCounter: tokenCounter,
-		chunkRepo:    chunkRepo,
-		logger:       logger,
+		tokenCounter:      tokenCounter,
+		chunkRepo:         chunkRepo,
+		languageDetector:  NewLanguageDetector(),
+		semanticThreshold: 0.75, // Default threshold
+		logger:            logger,
+	}
+}
+
+// SetEmbeddingService sets the embedding service for semantic chunking
+func (s *RAGChunkingService) SetEmbeddingService(embeddingSvc *EmbeddingService) {
+	s.embeddingService = embeddingSvc
+}
+
+// SetSemanticThreshold sets the similarity threshold for semantic chunking
+func (s *RAGChunkingService) SetSemanticThreshold(threshold float32) {
+	if threshold > 0 && threshold < 1 {
+		s.semanticThreshold = threshold
 	}
 }
 
@@ -90,6 +107,19 @@ func (s *RAGChunkingService) ChunkSubtitle(
 		return nil, err
 	}
 
+	// Detect language from content and assign to chunks
+	if len(chunks) > 0 {
+		detectedLang := s.detectContentLanguage(content, chunks)
+		for _, chunk := range chunks {
+			chunk.Language = string(detectedLang)
+		}
+
+		s.logger.Info("language detected for chunks",
+			zap.String("language", string(detectedLang)),
+			zap.String("language_name", GetLanguageName(detectedLang)),
+		)
+	}
+
 	// Store chunks in database
 	if len(chunks) > 0 {
 		if err := s.chunkRepo.CreateBatch(ctx, chunks); err != nil {
@@ -104,6 +134,27 @@ func (s *RAGChunkingService) ChunkSubtitle(
 	)
 
 	return chunks, nil
+}
+
+// detectContentLanguage detects the language of the subtitle content
+func (s *RAGChunkingService) detectContentLanguage(content string, chunks []*model.SubtitleChunk) LanguageCode {
+	if s.languageDetector == nil {
+		return LangEnglish
+	}
+
+	// Use first few chunks for detection (more representative sample)
+	var sampleText strings.Builder
+	maxSamples := 5
+	if len(chunks) < maxSamples {
+		maxSamples = len(chunks)
+	}
+
+	for i := 0; i < maxSamples; i++ {
+		sampleText.WriteString(chunks[i].Content)
+		sampleText.WriteString(" ")
+	}
+
+	return s.languageDetector.DetectLanguage(sampleText.String())
 }
 
 // GetChunks retrieves chunks for a subtitle from the database
@@ -261,16 +312,222 @@ func (s *RAGChunkingService) chunkSlidingWindow(
 	return chunks, nil
 }
 
-// chunkSemantic creates chunks based on semantic boundaries (paragraphs, topics)
+// chunkSemantic creates chunks based on semantic boundaries using embedding similarity
 func (s *RAGChunkingService) chunkSemantic(
 	ctx context.Context,
 	subtitleID int64,
 	lines []SubtitleLine,
 	opts model.ChunkOptions,
 ) ([]*model.SubtitleChunk, error) {
-	// For now, fall back to sliding window
-	// TODO: Implement semantic chunking using embeddings similarity
-	return s.chunkSlidingWindow(ctx, subtitleID, lines, opts)
+	// Check if embedding service is available
+	if s.embeddingService == nil {
+		s.logger.Warn("embedding service not available, falling back to sliding window")
+		return s.chunkSlidingWindow(ctx, subtitleID, lines, opts)
+	}
+
+	// Extract sentences from lines
+	sentences := s.extractSentences(lines)
+	if len(sentences) <= 1 {
+		// Not enough content for semantic analysis
+		return s.chunkSlidingWindow(ctx, subtitleID, lines, opts)
+	}
+
+	s.logger.Debug("performing semantic chunking",
+		zap.Int("sentence_count", len(sentences)),
+		zap.Float32("threshold", s.semanticThreshold),
+	)
+
+	// Generate embeddings for all sentences
+	sentenceTexts := make([]string, len(sentences))
+	for i, sent := range sentences {
+		sentenceTexts[i] = sent.Text
+	}
+
+	embeddings, err := s.embeddingService.GenerateEmbeddings(ctx, sentenceTexts)
+	if err != nil {
+		s.logger.Warn("failed to generate embeddings, falling back to sliding window",
+			zap.Error(err))
+		return s.chunkSlidingWindow(ctx, subtitleID, lines, opts)
+	}
+
+	// Find semantic boundaries using cosine similarity
+	boundaries := s.findSemanticBoundaries(embeddings)
+
+	s.logger.Debug("found semantic boundaries",
+		zap.Int("boundary_count", len(boundaries)),
+		zap.Ints("boundaries", boundaries),
+	)
+
+	// Create chunks based on boundaries
+	return s.createChunksFromBoundaries(subtitleID, sentences, boundaries, opts)
+}
+
+// extractSentences splits subtitle lines into sentences
+func (s *RAGChunkingService) extractSentences(lines []SubtitleLine) []SubtitleLine {
+	var sentences []SubtitleLine
+	sentenceEnders := regexp.MustCompile(`[.!?]+\s*`)
+
+	for _, line := range lines {
+		// Split line into sentences
+		parts := sentenceEnders.Split(line.Text, -1)
+		for _, part := range parts {
+			part = strings.TrimSpace(part)
+			if part == "" {
+				continue
+			}
+			sentences = append(sentences, SubtitleLine{
+				Index:     len(sentences),
+				StartTime: line.StartTime,
+				EndTime:   line.EndTime,
+				Speaker:   line.Speaker,
+				Text:      part,
+			})
+		}
+	}
+
+	return sentences
+}
+
+// findSemanticBoundaries identifies boundaries where semantic similarity drops
+func (s *RAGChunkingService) findSemanticBoundaries(embeddings [][]float32) []int {
+	var boundaries []int
+	boundaries = append(boundaries, 0) // Start boundary
+
+	for i := 1; i < len(embeddings); i++ {
+		similarity := CosineSimilarity(embeddings[i-1], embeddings[i])
+
+		// If similarity drops below threshold, mark as boundary
+		if similarity < s.semanticThreshold {
+			boundaries = append(boundaries, i)
+		}
+	}
+
+	boundaries = append(boundaries, len(embeddings)) // End boundary
+	return boundaries
+}
+
+// createChunksFromBoundaries creates chunks based on detected boundaries
+func (s *RAGChunkingService) createChunksFromBoundaries(
+	subtitleID int64,
+	sentences []SubtitleLine,
+	boundaries []int,
+	opts model.ChunkOptions,
+) ([]*model.SubtitleChunk, error) {
+	var chunks []*model.SubtitleChunk
+
+	for i := 0; i < len(boundaries)-1; i++ {
+		start := boundaries[i]
+		end := boundaries[i+1]
+
+		if start >= end || start >= len(sentences) {
+			continue
+		}
+		if end > len(sentences) {
+			end = len(sentences)
+		}
+
+		// Combine sentences in this chunk
+		var textBuilder strings.Builder
+		var startTime, endTime string
+		var speaker string
+
+		for j := start; j < end; j++ {
+			if j > start {
+				textBuilder.WriteString(" ")
+			}
+			textBuilder.WriteString(sentences[j].Text)
+
+			// Track first start time and last end time
+			if startTime == "" && sentences[j].StartTime != "" {
+				startTime = sentences[j].StartTime
+			}
+			if sentences[j].EndTime != "" {
+				endTime = sentences[j].EndTime
+			}
+			if speaker == "" && sentences[j].Speaker != "" {
+				speaker = sentences[j].Speaker
+			}
+		}
+
+		text := textBuilder.String()
+		tokenCount, _ := s.tokenCounter.CountTokens(text)
+
+		chunk := &model.SubtitleChunk{
+			ID:         uuid.NewString(),
+			SubtitleID: subtitleID,
+			ChunkIndex: i,
+			Content:    text,
+			TokenCount: tokenCount,
+			StartTime:  startTime,
+			EndTime:    endTime,
+			Speaker:    speaker,
+		}
+
+		chunks = append(chunks, chunk)
+	}
+
+	// Post-process: split any chunks that exceed max size
+	return s.splitOversizedChunks(subtitleID, chunks, opts)
+}
+
+// splitOversizedChunks splits chunks that exceed the max token size
+func (s *RAGChunkingService) splitOversizedChunks(
+	subtitleID int64,
+	chunks []*model.SubtitleChunk,
+	opts model.ChunkOptions,
+) ([]*model.SubtitleChunk, error) {
+	maxSize := opts.ChunkSize
+	if maxSize <= 0 {
+		maxSize = 500
+	}
+
+	var result []*model.SubtitleChunk
+	newIndex := 0
+
+	for _, chunk := range chunks {
+		if chunk.TokenCount <= maxSize {
+			chunk.ChunkIndex = newIndex
+			result = append(result, chunk)
+			newIndex++
+			continue
+		}
+
+		// Split oversized chunk using sliding window
+		words := strings.Fields(chunk.Content)
+		wordsPerChunk := int(float64(maxSize) * 1.33) // ~0.75 tokens per word
+		overlapWords := int(float64(opts.ChunkOverlap) * 1.33)
+
+		for i := 0; i < len(words); {
+			end := i + wordsPerChunk
+			if end > len(words) {
+				end = len(words)
+			}
+
+			text := strings.Join(words[i:end], " ")
+			tokenCount, _ := s.tokenCounter.CountTokens(text)
+
+			newChunk := &model.SubtitleChunk{
+				ID:         uuid.NewString(),
+				SubtitleID: subtitleID,
+				ChunkIndex: newIndex,
+				Content:    text,
+				TokenCount: tokenCount,
+				Speaker:    chunk.Speaker,
+				StartTime:  chunk.StartTime,
+				EndTime:    chunk.EndTime,
+			}
+			result = append(result, newChunk)
+			newIndex++
+
+			// Move forward with overlap
+			i = end - overlapWords
+			if i <= 0 || end >= len(words) {
+				break
+			}
+		}
+	}
+
+	return result, nil
 }
 
 // chunkBySentence creates chunks based on sentence boundaries
