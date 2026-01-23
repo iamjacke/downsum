@@ -27,6 +27,7 @@ import (
 	"github.com/Jacke/downsum/internal/service"
 	"github.com/Jacke/downsum/internal/setup"
 	"github.com/Jacke/downsum/internal/storage"
+	ragStorage "github.com/Jacke/downsum/internal/storage"
 	"github.com/Jacke/downsum/internal/task"
 	"github.com/Jacke/downsum/internal/version"
 	"github.com/Jacke/downsum/internal/worker"
@@ -66,6 +67,7 @@ type App struct {
 	rbacRepo         *repository.RBACRepository
 	youtubeTokenRepo *repository.YouTubeTokenRepository
 	browserTabsRepo  *repository.BrowserTabSnapshotRepository
+	chunkRepo        repository.ChunkRepository
 
 	// Services
 	storageSvc       *storage.StorageService
@@ -84,6 +86,13 @@ type App struct {
 	chunkingStrategy *service.ChunkingStrategy
 	apiUsageLogger   *service.APIUsageLogger
 
+	// RAG Services
+	embeddingSvc     *service.EmbeddingService
+	ragChunkingSvc   *service.RAGChunkingService
+	ragSummarySvc    *service.RAGSummaryService
+	hybridSearchSvc  *service.HybridSearchService
+	qdrantStore      *ragStorage.QdrantStore
+
 	// Handlers
 	subtitleHandler       *handler.SubtitleHandler
 	listHandler           *handler.ListHandler
@@ -97,6 +106,7 @@ type App struct {
 	rbacHandler           *handler.RBACHandler
 	playlistHandler       *handler.PlaylistHandler
 	browserTabsHandler    *handler.BrowserTabsHandler
+	ragHandler            *handler.RAGHandler
 
 	authConfig *middleware.AuthConfig
 }
@@ -257,6 +267,7 @@ func (app *App) initRepositories() {
 	app.rbacRepo = repository.NewRBACRepository(app.db)
 	app.youtubeTokenRepo = repository.NewYouTubeTokenRepository(app.db)
 	app.browserTabsRepo = repository.NewBrowserTabSnapshotRepository(app.db)
+	app.chunkRepo = repository.NewChunkRepository(app.db)
 }
 
 // initServices инициализирует сервисы.
@@ -336,6 +347,102 @@ func (app *App) initServices(cfg *config.Config) {
 		app.cfg.AI,
 		app.statusSvc,
 	)
+
+	// Initialize RAG services (if enabled)
+	app.initRAGServices(cfg)
+}
+
+// initRAGServices инициализирует RAG сервисы.
+func (app *App) initRAGServices(cfg *config.Config) {
+	if !cfg.RAG.Enabled {
+		app.logger.Info("RAG services disabled in configuration")
+		return
+	}
+
+	app.logger.Info("initializing RAG services")
+
+	// Initialize Embedding Service
+	var err error
+	app.embeddingSvc, err = service.NewEmbeddingService(cfg.RAG.Embedding, app.logger)
+	if err != nil {
+		app.logger.Error("failed to create embedding service, RAG will be limited",
+			zap.Error(err),
+			zap.String("provider", cfg.RAG.Embedding.Provider))
+		// Continue without embedding service - some RAG features may still work
+	} else {
+		app.logger.Info("embedding service initialized",
+			zap.String("provider", app.embeddingSvc.GetProviderName()),
+			zap.String("model", app.embeddingSvc.GetModel()),
+			zap.Int("dimensions", app.embeddingSvc.GetDimensions()),
+		)
+	}
+
+	// Initialize Qdrant Store (if embedding service is available)
+	if app.embeddingSvc != nil && cfg.RAG.VectorStore.Type == "qdrant" {
+		app.qdrantStore, err = ragStorage.NewQdrantStore(
+			cfg.RAG.VectorStore.Qdrant,
+			app.embeddingSvc.GetDimensions(),
+			app.logger,
+		)
+		if err != nil {
+			app.logger.Error("failed to create Qdrant store, vector search will be disabled",
+				zap.Error(err),
+				zap.String("host", cfg.RAG.VectorStore.Qdrant.Host),
+				zap.Int("port", cfg.RAG.VectorStore.Qdrant.Port))
+		} else {
+			// Initialize collection
+			if err := app.qdrantStore.Initialize(context.Background()); err != nil {
+				app.logger.Error("failed to initialize Qdrant collection", zap.Error(err))
+			} else {
+				app.logger.Info("Qdrant store initialized",
+					zap.String("host", cfg.RAG.VectorStore.Qdrant.Host),
+					zap.Int("port", cfg.RAG.VectorStore.Qdrant.Port),
+					zap.String("collection", cfg.RAG.VectorStore.Qdrant.Collection))
+			}
+		}
+	}
+
+	// Initialize RAG Chunking Service
+	app.ragChunkingSvc = service.NewRAGChunkingService(
+		app.tokenCounter,
+		app.chunkRepo,
+		app.logger,
+	)
+	app.logger.Info("RAG chunking service initialized")
+
+	// Initialize RAG Summary Service
+	var vectorStore ragStorage.VectorStore
+	if app.qdrantStore != nil {
+		vectorStore = app.qdrantStore
+	}
+
+	app.ragSummarySvc = service.NewRAGSummaryService(
+		app.embeddingSvc,
+		app.ragChunkingSvc,
+		vectorStore,
+		app.subtitleRepo,
+		app.summaryRepo,
+		app.chunkRepo,
+		app.storageSvc,
+		app.providerFactory,
+		app.tokenCounter,
+		app.apiUsageLogger,
+		app.logger,
+		cfg.RAG,
+		cfg.AI,
+	)
+	app.logger.Info("RAG summary service initialized")
+
+	// Initialize Hybrid Search Service
+	hybridConfig := service.DefaultHybridSearchConfig()
+	app.hybridSearchSvc = service.NewHybridSearchService(
+		app.embeddingSvc,
+		vectorStore,
+		app.chunkRepo,
+		app.logger,
+		hybridConfig,
+	)
+	app.logger.Info("Hybrid search service initialized")
 }
 
 // initWorkerPool инициализирует пул воркеров и регистрирует обработчики задач.
@@ -345,19 +452,40 @@ func (app *App) initWorkerPool() {
 	// Initialize TaskService to encapsulate worker pool operations
 	app.taskSvc = task.NewTaskService(app.pool, app.logger)
 
-	// Initialize task handlers with all dependencies
-	taskHandlers := worker.NewTaskHandlers(
-		app.logger,
-		app.contentSvc,
-		app.subtitleRepo,
-		app.summarySvc,
-		app.userSettingsSvc,
-		app.storageSvc,
-		app.statusSvc.GetStateManager(),
-		app.pool,
-	)
+	// Initialize task handlers - use RAG-enabled handlers if RAG services are available
+	var taskHandlers *worker.TaskHandlers
+	if app.ragSummarySvc != nil {
+		taskHandlers = worker.NewTaskHandlersWithRAG(
+			app.logger,
+			app.contentSvc,
+			app.subtitleRepo,
+			app.summarySvc,
+			app.ragSummarySvc,
+			app.userSettingsSvc,
+			app.storageSvc,
+			app.statusSvc.GetStateManager(),
+			app.pool,
+		)
 
-	// Register task handlers
+		// Register RAG task handlers
+		app.pool.RegisterHandler(string(worker.TaskTypeRAGProcess), taskHandlers.HandleRAGProcessTask)
+		app.pool.RegisterHandler(string(worker.TaskTypeBaseSummary), taskHandlers.HandleBaseSummaryTask)
+
+		app.logger.Info("RAG task handlers registered")
+	} else {
+		taskHandlers = worker.NewTaskHandlers(
+			app.logger,
+			app.contentSvc,
+			app.subtitleRepo,
+			app.summarySvc,
+			app.userSettingsSvc,
+			app.storageSvc,
+			app.statusSvc.GetStateManager(),
+			app.pool,
+		)
+	}
+
+	// Register common task handlers
 	app.pool.RegisterHandler(string(worker.TaskTypeFetch), taskHandlers.HandleFetchTask)
 	app.pool.RegisterHandler(string(worker.TaskTypeSummary), taskHandlers.HandleSummaryTask)
 
@@ -405,6 +533,18 @@ func (app *App) initHandlers(cfg *config.Config) {
 
 	app.authHandler = handler.NewAuthHandler(app.authConfig, app.logger, app.userSettingsSvc, app.subtitleRepo, cfg.Auth.RefreshSecret, app.youtubeTokenSvc)
 	app.playlistHandler = handler.NewPlaylistHandler(app.playlistSvc, app.youtubeTokenSvc, app.logger)
+
+	// Initialize RAG handler (if RAG services are available)
+	if app.ragSummarySvc != nil {
+		app.ragHandler = handler.NewRAGHandler(
+			app.ragSummarySvc,
+			app.hybridSearchSvc,
+			app.chunkRepo,
+			app.pool,
+			app.logger,
+		)
+		app.logger.Info("RAG handler initialized")
+	}
 }
 
 // initRouter инициализирует роутер и регистрирует маршруты.

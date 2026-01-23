@@ -6,6 +6,7 @@ import (
 	"strconv"
 
 	"github.com/Jacke/downsum/internal/model"
+	"github.com/Jacke/downsum/internal/repository"
 	"github.com/Jacke/downsum/internal/service"
 	"github.com/Jacke/downsum/internal/worker"
 	"github.com/go-chi/chi/v5"
@@ -14,17 +15,27 @@ import (
 
 // RAGHandler handles RAG-related HTTP requests
 type RAGHandler struct {
-	ragSvc *service.RAGSummaryService
-	pool   *worker.Pool
-	logger *zap.Logger
+	ragSvc       *service.RAGSummaryService
+	hybridSearch *service.HybridSearchService
+	chunkRepo    repository.ChunkRepository
+	pool         *worker.Pool
+	logger       *zap.Logger
 }
 
 // NewRAGHandler creates a new RAGHandler instance
-func NewRAGHandler(ragSvc *service.RAGSummaryService, pool *worker.Pool, logger *zap.Logger) *RAGHandler {
+func NewRAGHandler(
+	ragSvc *service.RAGSummaryService,
+	hybridSearch *service.HybridSearchService,
+	chunkRepo repository.ChunkRepository,
+	pool *worker.Pool,
+	logger *zap.Logger,
+) *RAGHandler {
 	return &RAGHandler{
-		ragSvc: ragSvc,
-		pool:   pool,
-		logger: logger,
+		ragSvc:       ragSvc,
+		hybridSearch: hybridSearch,
+		chunkRepo:    chunkRepo,
+		pool:         pool,
+		logger:       logger,
 	}
 }
 
@@ -43,6 +54,13 @@ func (h *RAGHandler) RegisterRoutes(r chi.Router) {
 
 		// Citations
 		r.Get("/summaries/{id}/citations", h.GetSummaryCitations)
+
+		// Hybrid Search
+		r.Post("/search", h.Search)
+
+		// Subtitle chunks
+		r.Get("/subtitles/{subtitleID}/chunks", h.GetChunks)
+		r.Post("/subtitles/{subtitleID}/index", h.IndexSubtitle)
 	})
 }
 
@@ -305,5 +323,171 @@ func writeJSONError(w http.ResponseWriter, message string, status int) {
 	w.WriteHeader(status)
 	json.NewEncoder(w).Encode(model.ErrorResponse{
 		Error: message,
+	})
+}
+
+// SearchRequest represents the request body for hybrid search
+type SearchRequest struct {
+	SubtitleID int64   `json:"subtitle_id"`
+	Query      string  `json:"query"`
+	TopK       int     `json:"top_k,omitempty"`
+	MinScore   float64 `json:"min_score,omitempty"`
+}
+
+// SearchResponse represents the response from hybrid search
+type SearchResponse struct {
+	Results    []*service.HybridSearchResult `json:"results"`
+	TotalFound int                           `json:"total_found"`
+	Query      string                        `json:"query"`
+}
+
+// ChunksResponse represents the response for getting chunks
+type ChunksResponse struct {
+	SubtitleID int64                   `json:"subtitle_id"`
+	Chunks     []*model.SubtitleChunk  `json:"chunks"`
+	TotalCount int                     `json:"total_count"`
+}
+
+// Search performs hybrid search combining semantic and BM25 search
+// @Summary Hybrid search
+// @Description Performs hybrid search combining semantic and lexical (BM25) search
+// @Tags rag
+// @Accept json
+// @Produce json
+// @Param request body SearchRequest true "Search request"
+// @Success 200 {object} SearchResponse
+// @Failure 400 {object} model.ErrorResponse
+// @Failure 500 {object} model.ErrorResponse
+// @Router /rag/search [post]
+func (h *RAGHandler) Search(w http.ResponseWriter, r *http.Request) {
+	var req SearchRequest
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+		h.logger.Error("failed to decode search request", zap.Error(err))
+		writeJSONError(w, "Invalid request body", http.StatusBadRequest)
+		return
+	}
+
+	if req.SubtitleID <= 0 {
+		writeJSONError(w, "subtitle_id is required", http.StatusBadRequest)
+		return
+	}
+
+	if req.Query == "" {
+		writeJSONError(w, "query is required", http.StatusBadRequest)
+		return
+	}
+
+	topK := req.TopK
+	if topK <= 0 {
+		topK = 10
+	}
+
+	// Check if hybrid search service is available
+	if h.hybridSearch == nil {
+		writeJSONError(w, "Search service not available", http.StatusServiceUnavailable)
+		return
+	}
+
+	results, err := h.hybridSearch.Search(r.Context(), req.Query, req.SubtitleID, topK)
+	if err != nil {
+		h.logger.Error("search failed", zap.Int64("subtitle_id", req.SubtitleID), zap.Error(err))
+		writeJSONError(w, "Search failed: "+err.Error(), http.StatusInternalServerError)
+		return
+	}
+
+	// Filter by minimum score if specified
+	if req.MinScore > 0 {
+		filtered := make([]*service.HybridSearchResult, 0, len(results))
+		for _, r := range results {
+			if r.Score >= req.MinScore {
+				filtered = append(filtered, r)
+			}
+		}
+		results = filtered
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(SearchResponse{
+		Results:    results,
+		TotalFound: len(results),
+		Query:      req.Query,
+	})
+}
+
+// GetChunks retrieves all chunks for a subtitle
+// @Summary Get subtitle chunks
+// @Description Retrieves all chunks for a given subtitle
+// @Tags rag
+// @Accept json
+// @Produce json
+// @Param subtitleID path int true "Subtitle ID"
+// @Success 200 {object} ChunksResponse
+// @Failure 400 {object} model.ErrorResponse
+// @Failure 500 {object} model.ErrorResponse
+// @Router /rag/subtitles/{subtitleID}/chunks [get]
+func (h *RAGHandler) GetChunks(w http.ResponseWriter, r *http.Request) {
+	subtitleIDStr := chi.URLParam(r, "subtitleID")
+	subtitleID, err := strconv.ParseInt(subtitleIDStr, 10, 64)
+	if err != nil {
+		h.logger.Error("invalid subtitle ID", zap.String("subtitleID", subtitleIDStr), zap.Error(err))
+		writeJSONError(w, "Invalid subtitle ID", http.StatusBadRequest)
+		return
+	}
+
+	if h.chunkRepo == nil {
+		writeJSONError(w, "Chunk repository not available", http.StatusServiceUnavailable)
+		return
+	}
+
+	chunks, err := h.chunkRepo.GetBySubtitle(r.Context(), subtitleID)
+	if err != nil {
+		h.logger.Error("failed to get chunks", zap.Int64("subtitleID", subtitleID), zap.Error(err))
+		writeJSONError(w, "Failed to get chunks: "+err.Error(), http.StatusInternalServerError)
+		return
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(ChunksResponse{
+		SubtitleID: subtitleID,
+		Chunks:     chunks,
+		TotalCount: len(chunks),
+	})
+}
+
+// IndexSubtitle creates a BM25 index for hybrid search
+// @Summary Index subtitle for hybrid search
+// @Description Creates a BM25 index for the subtitle to enable hybrid search
+// @Tags rag
+// @Accept json
+// @Produce json
+// @Param subtitleID path int true "Subtitle ID"
+// @Success 200 {object} map[string]interface{}
+// @Failure 400 {object} model.ErrorResponse
+// @Failure 500 {object} model.ErrorResponse
+// @Router /rag/subtitles/{subtitleID}/index [post]
+func (h *RAGHandler) IndexSubtitle(w http.ResponseWriter, r *http.Request) {
+	subtitleIDStr := chi.URLParam(r, "subtitleID")
+	subtitleID, err := strconv.ParseInt(subtitleIDStr, 10, 64)
+	if err != nil {
+		h.logger.Error("invalid subtitle ID", zap.String("subtitleID", subtitleIDStr), zap.Error(err))
+		writeJSONError(w, "Invalid subtitle ID", http.StatusBadRequest)
+		return
+	}
+
+	if h.hybridSearch == nil {
+		writeJSONError(w, "Hybrid search service not available", http.StatusServiceUnavailable)
+		return
+	}
+
+	if err := h.hybridSearch.IndexSubtitle(r.Context(), subtitleID); err != nil {
+		h.logger.Error("failed to index subtitle", zap.Int64("subtitleID", subtitleID), zap.Error(err))
+		writeJSONError(w, "Failed to index subtitle: "+err.Error(), http.StatusInternalServerError)
+		return
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(map[string]interface{}{
+		"status":      "indexed",
+		"subtitle_id": subtitleID,
 	})
 }

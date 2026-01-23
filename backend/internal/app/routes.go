@@ -139,6 +139,13 @@ func registerRoutes(app *App) {
 			r.Get("/browser-tabs/latest", app.browserTabsHandler.GetLatest)
 		})
 
+		// RAG routes - require authentication (if RAG is enabled)
+		if app.ragHandler != nil {
+			r.With(app.authConfig.AuthMiddleware(), app.authConfig.RequireAuth()).Group(func(r chi.Router) {
+				app.ragHandler.RegisterRoutes(r)
+			})
+		}
+
 		// Worker pool status - require admin role
 		r.With(app.authConfig.AuthMiddleware(), app.authConfig.RequireAuth(), app.authConfig.RequireAdmin()).Get("/pool", func(w http.ResponseWriter, r *http.Request) {
 			queue := app.pool.GetQueueSnapshot()

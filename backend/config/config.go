@@ -97,6 +97,9 @@ type Config struct {
 	// AI settings
 	AI appconfig.AIConfig `yaml:"ai"`
 
+	// RAG settings
+	RAG appconfig.RAGConfig `yaml:"rag"`
+
 	// Google OAuth2 settings
 	Google struct {
 		ClientID     string `yaml:"client_id" env:"GOOGLE_CLIENT_ID"`
