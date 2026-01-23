@@ -54,6 +54,17 @@ type SummaryTaskScheduler interface {
 	EnqueueSummaryTask(ctx context.Context, request SummaryTaskRequest) error
 }
 
+// RAGTaskScheduler schedules RAG processing tasks.
+type RAGTaskScheduler interface {
+	EnqueueRAGTask(ctx context.Context, subtitleID int64, videoID string) error
+}
+
+// RAGTaskRequest describes a RAG processing request.
+type RAGTaskRequest struct {
+	SubtitleID int64
+	VideoID    string
+}
+
 // SummaryTaskRequest describes a summary generation request.
 type SummaryTaskRequest struct {
 	SummaryID  string
@@ -82,6 +93,8 @@ type SubtitleTaskService struct {
 	summarySvc           SummaryServicePort
 	userSettingsSvc      UserSettingsPort
 	summaryTaskScheduler SummaryTaskScheduler
+	ragTaskScheduler     RAGTaskScheduler
+	ragEnabled           bool
 }
 
 func NewSubtitleTaskService(
@@ -172,6 +185,7 @@ func (s *SubtitleTaskService) FetchSubtitles(ctx context.Context, videoID string
 
 	s.stateManager.SetState(videoID, service.StateCompleted, 100, nil)
 	s.maybeScheduleAutoSummary(videoID, opts)
+	s.maybeScheduleRAGProcessing(videoID)
 
 	return nil
 }
@@ -309,5 +323,47 @@ func (s *SubtitleTaskService) maybeScheduleAutoSummary(videoID string, opts Fetc
 			zap.Int64("templateID", templateID),
 			zap.String("language", language),
 			zap.Int64("userID", subtitle.UserID))
+	}()
+}
+
+// SetRAGTaskScheduler configures the RAG task scheduler.
+func (s *SubtitleTaskService) SetRAGTaskScheduler(scheduler RAGTaskScheduler, enabled bool) {
+	s.ragTaskScheduler = scheduler
+	s.ragEnabled = enabled
+}
+
+func (s *SubtitleTaskService) maybeScheduleRAGProcessing(videoID string) {
+	if !s.ragEnabled || s.ragTaskScheduler == nil || s.subtitleRepo == nil {
+		return
+	}
+
+	go func() {
+		bgCtx := context.Background()
+
+		subtitle, err := s.subtitleRepo.GetByVideoID(bgCtx, videoID)
+		if err != nil {
+			s.logger.Debug("failed to get subtitle for RAG processing",
+				zap.String("videoID", videoID),
+				zap.Error(err))
+			return
+		}
+
+		if subtitle == nil {
+			s.logger.Debug("subtitle not found, skipping RAG processing",
+				zap.String("videoID", videoID))
+			return
+		}
+
+		if err := s.ragTaskScheduler.EnqueueRAGTask(bgCtx, subtitle.ID, videoID); err != nil {
+			s.logger.Error("failed to enqueue RAG task",
+				zap.Int64("subtitle_id", subtitle.ID),
+				zap.String("videoID", videoID),
+				zap.Error(err))
+			return
+		}
+
+		s.logger.Info("RAG processing task submitted",
+			zap.String("videoID", videoID),
+			zap.Int64("subtitleID", subtitle.ID))
 	}()
 }

@@ -1,5 +1,61 @@
 basePath: /api/v1
 definitions:
+  handler.BrowserTab:
+    properties:
+      active:
+        type: boolean
+      audible:
+        type: boolean
+      fav_icon_url:
+        type: string
+      id:
+        type: integer
+      incognito:
+        type: boolean
+      index:
+        type: integer
+      last_accessed:
+        type: number
+      muted:
+        type: boolean
+      pinned:
+        type: boolean
+      title:
+        type: string
+      url:
+        type: string
+      window_id:
+        type: integer
+    type: object
+  handler.BrowserTabsSnapshotResponse:
+    properties:
+      captured_at:
+        type: string
+      source:
+        type: string
+      tabs:
+        items:
+          $ref: '#/definitions/handler.BrowserTab'
+        type: array
+    type: object
+  handler.BrowserTabsSyncRequest:
+    properties:
+      captured_at:
+        type: string
+      source:
+        type: string
+      tabs:
+        items:
+          $ref: '#/definitions/handler.BrowserTab'
+        type: array
+    type: object
+  handler.BrowserTabsSyncResponse:
+    properties:
+      received:
+        type: integer
+      success:
+        type: boolean
+    type: object
   handler.BulkFetchItem:
     properties:
       language:
@@ -30,6 +86,14 @@ definitions:
     type: object
   handler.BulkFetchResponse:
     properties:
+      added:
+        type: integer
+      errors:
+        type: integer
+      failed_urls:
+        items:
+          type: string
+        type: array
       results:
         items:
           $ref: '#/definitions/handler.BulkFetchResult'
@@ -51,6 +115,17 @@ definitions:
       video_id:
         example: dQw4w9WgXcQ
         type: string
+    type: object
+  handler.ChunksResponse:
+    properties:
+      chunks:
+        items:
+          $ref: '#/definitions/model.SubtitleChunk'
+        type: array
+      subtitle_id:
+        type: integer
+      total_count:
+        type: integer
     type: object
   handler.CreateSummaryRequest:
     properties:
@@ -75,6 +150,28 @@ definitions:
         type: string
       summary_id:
         type: string
+    type: object
+  handler.SearchRequest:
+    properties:
+      min_score:
+        type: number
+      query:
+        type: string
+      subtitle_id:
+        type: integer
+      top_k:
+        type: integer
+    type: object
+  handler.SearchResponse:
+    properties:
+      query:
+        type: string
+      results:
+        items:
+          $ref: '#/definitions/service.HybridSearchResult'
+        type: array
+      total_found:
+        type: integer
     type: object
   handler.SummaryContentResponse:
     properties:
@@ -105,6 +202,13 @@ definitions:
       token_count:
         type: integer
     type: object
+  handler.YouTubeStatusResponse:
+    properties:
+      connected:
+        type: boolean
+      message:
+        type: string
+    type: object
   handler.promptTemplateRequest:
     properties:
       content:
@@ -120,10 +224,230 @@ definitions:
       name:
         type: string
     type: object
+  model.ActionItem:
+    properties:
+      assignee:
+        type: string
+      deadline:
+        type: string
+      item:
+        type: string
+    type: object
+  model.AssignRoleRequest:
+    properties:
+      role_id:
+        type: integer
+    required:
+    - role_id
+    type: object
+  model.BaseSummaryData:
+    properties:
+      action_items:
+        items:
+          $ref: '#/definitions/model.ActionItem'
+        type: array
+      content_type:
+        description: tutorial|discussion|interview|lecture|review|podcast
+        type: string
+      decisions:
+        items:
+          $ref: '#/definitions/model.Decision'
+        type: array
+      duration_minutes:
+        type: integer
+      key_points:
+        items:
+          $ref: '#/definitions/model.KeyPoint'
+        type: array
+      language:
+        type: string
+      notable_quotes:
+        items:
+          $ref: '#/definitions/model.Quote'
+        type: array
+      overview:
+        type: string
+      sentiment:
+        $ref: '#/definitions/model.SentimentInfo'
+      speakers:
+        items:
+          $ref: '#/definitions/model.SpeakerInfo'
+        type: array
+      topics:
+        items:
+          $ref: '#/definitions/model.TopicWeight'
+        type: array
+    type: object
+  model.BaseSummaryRequest:
+    properties:
+      force_refresh:
+        type: boolean
+      language:
+        type: string
+      model:
+        type: string
+      provider:
+        type: string
+      subtitle_id:
+        type: integer
+    required:
+    - subtitle_id
+    type: object
+  model.BaseSummaryResponse:
+    properties:
+      data:
+        $ref: '#/definitions/model.BaseSummaryData'
+      id:
+        type: string
+      metadata:
+        $ref: '#/definitions/model.SummaryMetadata'
+      status:
+        type: string
+      subtitle_id:
+        type: integer
+      tier:
+        type: string
+    type: object
+  model.Citation:
+    properties:
+      chunk_id:
+        type: string
+      end_time:
+        type: string
+      relevance_score:
+        type: number
+      start_time:
+        type: string
+      text_preview:
+        type: string
+    type: object
+  model.CreateRoleRequest:
+    properties:
+      description:
+        maxLength: 255
+        type: string
+      name:
+        maxLength: 50
+        minLength: 2
+        type: string
+      permissions:
+        items:
+          type: integer
+        type: array
+    required:
+    - name
+    type: object
+  model.Decision:
+    properties:
+      context:
+        type: string
+      decision:
+        type: string
+      timestamp:
+        type: string
+    type: object
+  model.DeepSummaryData:
+    properties:
+      action_items:
+        items:
+          $ref: '#/definitions/model.ActionItem'
+        type: array
+      custom_content:
+        description: For custom_query responses
+        type: string
+      key_decisions:
+        items:
+          type: string
+        type: array
+      overview:
+        type: string
+      technical_details:
+        type: string
+      timeline:
+        items:
+          $ref: '#/definitions/model.TimelineEvent'
+        type: array
+      topics:
+        items:
+          type: string
+        type: array
+    type: object
+  model.DeepSummaryRequest:
+    properties:
+      base_summary_id:
+        type: string
+      custom_query:
+        type: string
+      focus_areas:
+        items:
+          type: string
+        type: array
+      force_refresh:
+        type: boolean
+      include_action_items:
+        type: boolean
+      include_citations:
+        type: boolean
+      include_timestamps:
+        type: boolean
+      include_topics:
+        type: boolean
+      language:
+        type: string
+      max_length:
+        description: brief|medium|comprehensive
+        type: string
+      max_tokens:
+        type: integer
+      model:
+        type: string
+      provider:
+        type: string
+      subtitle_id:
+        type: integer
+      temperature:
+        type: number
+      tone_style:
+        type: string
+    required:
+    - subtitle_id
+    type: object
+  model.DeepSummaryResponse:
+    properties:
+      base_summary_id:
+        type: string
+      citations:
+        items:
+          $ref: '#/definitions/model.Citation'
+        type: array
+      content:
+        type: string
+      id:
+        type: string
+      metadata:
+        $ref: '#/definitions/model.SummaryMetadata'
+      sections:
+        $ref: '#/definitions/model.DeepSummaryData'
+      status:
+        type: string
+      subtitle_id:
+        type: integer
+      tier:
+        type: string
+    type: object
   model.ErrorResponse:
     description: Error response
     properties:
       error:
+        type: string
+    type: object
+  model.KeyPoint:
+    properties:
+      chunk_id:
+        type: string
+      point:
+        type: string
+      timestamp:
         type: string
     type: object
   model.LoginResponse:
@@ -131,6 +455,28 @@ definitions:
     properties:
       url:
         type: string
+    type: object
+  model.Permission:
+    properties:
+      action:
+        type: string
+      created_at:
+        type: string
+      description:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      resource:
+        type: string
+    type: object
+  model.PermissionsListResponse:
+    properties:
+      permissions:
+        items:
+          $ref: '#/definitions/model.Permission'
+        type: array
     type: object
   model.ProfileResponse:
     description: User profile response containing user info and settings
@@ -159,6 +505,65 @@ definitions:
       updated_at:
         type: string
     type: object
+  model.Quote:
+    properties:
+      quote:
+        type: string
+      speaker:
+        type: string
+      timestamp:
+        type: string
+    type: object
+  model.Role:
+    properties:
+      created_at:
+        type: string
+      description:
+        type: string
+      id:
+        type: integer
+      is_system:
+        type: boolean
+      name:
+        type: string
+      permissions:
+        items:
+          $ref: '#/definitions/model.Permission'
+        type: array
+      updated_at:
+        type: string
+    type: object
+  model.RolesListResponse:
+    properties:
+      roles:
+        items:
+          $ref: '#/definitions/model.Role'
+        type: array
+    type: object
+  model.SentimentInfo:
+    properties:
+      confidence:
+        type: number
+      overall:
+        description: positive|negative|neutral|mixed
+        type: string
+    type: object
+  model.SetRolePermissionsRequest:
+    properties:
+      permission_ids:
+        items:
+          type: integer
+        type: array
+    required:
+    - permission_ids
+    type: object
+  model.SpeakerInfo:
+    properties:
+      name:
+        type: string
+      speaking_time_percent:
+        type: integer
+    type: object
   model.StatusResponse:
     description: Status response
     properties:
@@ -166,6 +571,31 @@ definitions:
         type: number
       state:
         type: string
+    type: object
+  model.SubtitleChunk:
+    properties:
+      chunk_index:
+        type: integer
+      chunk_summary:
+        type: string
+      content:
+        type: string
+      created_at:
+        type: string
+      embedding_id:
+        type: string
+      end_time:
+        type: string
+      id:
+        type: string
+      speaker:
+        type: string
+      start_time:
+        type: string
+      subtitle_id:
+        type: integer
+      token_count:
+        type: integer
     type: object
   model.SubtitleContent:
     description: Subtitle content
@@ -215,6 +645,8 @@ definitions:
         type: string
       createdAt:
         type: string
+      error:
+        type: string
       files:
         items:
           $ref: '#/definitions/model.SubtitleFile'
@@ -239,6 +671,8 @@ definitions:
     type: object
   model.Summary:
     properties:
+      content:
+        type: string
       cost:
         type: number
       created_at:
@@ -268,6 +702,51 @@ definitions:
       token_count:
         type: integer
       updated_at:
+        type: string
+    type: object
+  model.SummaryMetadata:
+    properties:
+      chunks_processed:
+        type: integer
+      chunks_retrieved:
+        type: integer
+      cost:
+        type: number
+      generated_at:
+        type: string
+      model:
+        type: string
+      processing_time_ms:
+        type: integer
+      provider:
+        type: string
+      token_count:
+        type: integer
+      total_chunks:
+        type: integer
+    type: object
+  model.TimelineEvent:
+    properties:
+      description:
+        type: string
+      time:
+        type: string
+    type: object
+  model.TopicWeight:
+    properties:
+      name:
+        type: string
+      weight:
+        type: number
+    type: object
+  model.UpdateRoleRequest:
+    properties:
+      description:
+        maxLength: 255
+        type: string
+      name:
+        maxLength: 50
+        minLength: 2
         type: string
     type: object
   model.UserProfileResponse:
@@ -316,6 +795,129 @@ definitions:
         example: 15
         type: integer
     type: object
+  model.UserWithRoles:
+    properties:
+      created_at:
+        type: string
+      email:
+        type: string
+      google_id:
+        type: string
+      name:
+        type: string
+      permissions:
+        items:
+          type: string
+        type: array
+      picture:
+        type: string
+      roles:
+        items:
+          $ref: '#/definitions/model.Role'
+        type: array
+      updated_at:
+        type: string
+    type: object
+  model.UsersListResponse:
+    properties:
+      limit:
+        type: integer
+      page:
+        type: integer
+      total:
+        type: integer
+      total_pages:
+        type: integer
+      users:
+        items:
+          $ref: '#/definitions/model.UserWithRoles'
+        type: array
+    type: object
+  service.HybridSearchResult:
+    properties:
+      bm25Rank:
+        type: integer
+      bm25Score:
+        type: number
+      chunkID:
+        type: string
+      content:
+        type: string
+      context:
+        description: Contextual enrichment (if available)
+        type: string
+      endTime:
+        type: string
+      metadata:
+        additionalProperties: true
+        type: object
+      score:
+        type: number
+      semanticRank:
+        type: integer
+      semanticScore:
+        type: number
+      speaker:
+        type: string
+      startTime:
+        type: string
+    type: object
+  service.Playlist:
+    properties:
+      description:
+        type: string
+      id:
+        type: string
+      privacy_status:
+        type: string
+      thumbnail_url:
+        type: string
+      title:
+        type: string
+      video_count:
+        type: integer
+    type: object
+  service.PlaylistItem:
+    properties:
+      channel_title:
+        type: string
+      description:
+        type: string
+      id:
+        type: string
+      position:
+        type: integer
+      published_at:
+        type: string
+      thumbnail_url:
+        type: string
+      title:
+        type: string
+      video_id:
+        type: string
+    type: object
+  service.PlaylistItemsResponse:
+    properties:
+      items:
+        items:
+          $ref: '#/definitions/service.PlaylistItem'
+        type: array
+      next_page_token:
+        type: string
+      total_results:
+        type: integer
+    type: object
+  service.PlaylistsResponse:
+    properties:
+      items:
+        items:
+          $ref: '#/definitions/service.Playlist'
+        type: array
+      next_page_token:
+        type: string
+      total_results:
+        type: integer
+    type: object
 host: localhost:8080
 info:
   contact:
@@ -330,6 +932,435 @@ info:
   title: DownSum API
   version: "1.0"
 paths:
+  /admin/permissions:
+    get:
+      consumes:
+      - application/json
+      description: Returns a list of all permissions in the system
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.PermissionsListResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: List all permissions
+      tags:
+      - rbac
+  /admin/roles:
+    get:
+      consumes:
+      - application/json
+      description: Returns a list of all roles in the system
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.RolesListResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: List all roles
+      tags:
+      - rbac
+    post:
+      consumes:
+      - application/json
+      description: Creates a new role with optional permissions
+      parameters:
+      - description: Role to create
+        in: body
+        name: role
+        required: true
+        schema:
+          $ref: '#/definitions/model.CreateRoleRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/model.Role'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Create a new role
+      tags:
+      - rbac
+  /admin/roles/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Deletes a non-system role
+      parameters:
+      - description: Role ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete a role
+      tags:
+      - rbac
+    get:
+      consumes:
+      - application/json
+      description: Returns a single role with its permissions
+      parameters:
+      - description: Role ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.Role'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get role by ID
+      tags:
+      - rbac
+    patch:
+      consumes:
+      - application/json
+      description: Updates an existing role's name and/or description
+      parameters:
+      - description: Role ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Role updates
+        in: body
+        name: role
+        required: true
+        schema:
+          $ref: '#/definitions/model.UpdateRoleRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.Role'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Update a role
+      tags:
+      - rbac
+  /admin/roles/{id}/permissions:
+    put:
+      consumes:
+      - application/json
+      description: Replaces all permissions for a role
+      parameters:
+      - description: Role ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Permission IDs
+        in: body
+        name: permissions
+        required: true
+        schema:
+          $ref: '#/definitions/model.SetRolePermissionsRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.Role'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Set role permissions
+      tags:
+      - rbac
+  /admin/users:
+    get:
+      consumes:
+      - application/json
+      description: Returns a paginated list of users with their roles
+      parameters:
+      - description: 'Page number (default: 1)'
+        in: query
+        name: page
+        type: integer
+      - description: 'Items per page (default: 20)'
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.UsersListResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: List all users
+      tags:
+      - rbac
+  /admin/users/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Deletes a user from the system
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete a user
+      tags:
+      - rbac
+    get:
+      consumes:
+      - application/json
+      description: Returns a single user with their roles and permissions
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.UserWithRoles'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get user by ID
+      tags:
+      - rbac
+  /admin/users/{id}/roles:
+    get:
+      consumes:
+      - application/json
+      description: Returns all roles assigned to a user
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.RolesListResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get user roles
+      tags:
+      - rbac
+    post:
+      consumes:
+      - application/json
+      description: Assigns a role to a user
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Role to assign
+        in: body
+        name: role
+        required: true
+        schema:
+          $ref: '#/definitions/model.AssignRoleRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.RolesListResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Assign role to user
+      tags:
+      - rbac
+  /admin/users/{id}/roles/{roleId}:
+    delete:
+      consumes:
+      - application/json
+      description: Removes a role from a user
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Role ID
+        in: path
+        name: roleId
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.RolesListResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Remove role from user
+      tags:
+      - rbac
   /auth/callback:
     get:
       consumes:
@@ -438,6 +1469,62 @@ paths:
       summary: Refresh access token
       tags:
       - auth
+  /browser-tabs/latest:
+    get:
+      description: Returns the latest browser tabs snapshot for the authenticated
+        user
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.BrowserTabsSnapshotResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      summary: Get latest browser tabs snapshot
+      tags:
+      - browser-tabs
+  /browser-tabs/sync:
+    post:
+      consumes:
+      - application/json
+      description: Stores the latest browser tabs snapshot for the authenticated user
+      parameters:
+      - description: Browser tabs snapshot
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/handler.BrowserTabsSyncRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.BrowserTabsSyncResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      summary: Sync browser tabs snapshot
+      tags:
+      - browser-tabs
   /fetch/{url}:
     get:
       consumes:
@@ -694,6 +1781,260 @@ paths:
       summary: Update prompt template
       tags:
       - prompt-templates
+  /rag/process/{subtitleID}:
+    post:
+      consumes:
+      - application/json
+      description: Chunks the subtitle, generates embeddings, and stores them in the
+        vector database
+      parameters:
+      - description: Subtitle ID
+        in: path
+        name: subtitleID
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      summary: Process subtitle for RAG
+      tags:
+      - rag
+  /rag/search:
+    post:
+      consumes:
+      - application/json
+      description: Performs hybrid search combining semantic and lexical (BM25) search
+      parameters:
+      - description: Search request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/handler.SearchRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.SearchResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      summary: Hybrid search
+      tags:
+      - rag
+  /rag/subtitles/{subtitleID}/chunks:
+    get:
+      consumes:
+      - application/json
+      description: Retrieves all chunks for a given subtitle
+      parameters:
+      - description: Subtitle ID
+        in: path
+        name: subtitleID
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.ChunksResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      summary: Get subtitle chunks
+      tags:
+      - rag
+  /rag/subtitles/{subtitleID}/index:
+    post:
+      consumes:
+      - application/json
+      description: Creates a BM25 index for the subtitle to enable hybrid search
+      parameters:
+      - description: Subtitle ID
+        in: path
+        name: subtitleID
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      summary: Index subtitle for hybrid search
+      tags:
+      - rag
+  /rag/summaries/{id}/citations:
+    get:
+      consumes:
+      - application/json
+      description: Retrieves all source citations for a given summary
+      parameters:
+      - description: Summary ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/model.Citation'
+            type: array
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      summary: Get summary citations
+      tags:
+      - rag
+  /rag/summaries/base:
+    post:
+      consumes:
+      - application/json
+      description: Generates a comprehensive, structured base summary for a subtitle
+        using RAG
+      parameters:
+      - description: Base summary request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/model.BaseSummaryRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.BaseSummaryResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      summary: Generate base summary
+      tags:
+      - rag
+  /rag/summaries/base/{subtitleID}:
+    get:
+      consumes:
+      - application/json
+      description: Retrieves the cached base summary for a subtitle if available
+      parameters:
+      - description: Subtitle ID
+        in: path
+        name: subtitleID
+        required: true
+        type: integer
+      - description: 'Language code (default: en)'
+        in: query
+        name: language
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.BaseSummaryResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      summary: Get base summary
+      tags:
+      - rag
+  /rag/summaries/deep:
+    post:
+      consumes:
+      - application/json
+      description: Generates a focused summary based on user requirements using RAG
+        retrieval
+      parameters:
+      - description: Deep summary request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/model.DeepSummaryRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.DeepSummaryResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      summary: Generate deep summary
+      tags:
+      - rag
   /status/{videoId}:
     get:
       consumes:
@@ -913,6 +2254,10 @@ paths:
         name: subtitleID
         required: true
         type: integer
+      - description: Include summary content in response
+        in: query
+        name: include_content
+        type: boolean
       produces:
       - application/json
       responses:
@@ -944,6 +2289,10 @@ paths:
         name: id
         required: true
         type: string
+      - description: Include summary content in response
+        in: query
+        name: include_content
+        type: boolean
       produces:
       - application/json
       responses:
@@ -1182,6 +2531,180 @@ paths:
       summary: View summary content
       tags:
       - subtitles
+  /youtube/liked:
+    get:
+      consumes:
+      - application/json
+      description: Retrieves user's liked videos
+      parameters:
+      - description: Page token for pagination
+        in: query
+        name: page_token
+        type: string
+      - description: Maximum results (default 20, max 50)
+        in: query
+        name: max_results
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/service.PlaylistItemsResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "403":
+          description: YouTube not connected
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get Liked Videos playlist
+      tags:
+      - youtube
+  /youtube/playlists:
+    get:
+      consumes:
+      - application/json
+      description: Retrieves all playlists for the authenticated user
+      parameters:
+      - description: Page token for pagination
+        in: query
+        name: page_token
+        type: string
+      - description: Maximum results per page (default 25, max 50)
+        in: query
+        name: max_results
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/service.PlaylistsResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "403":
+          description: YouTube not connected
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get user's YouTube playlists
+      tags:
+      - youtube
+  /youtube/playlists/{id}/items:
+    get:
+      consumes:
+      - application/json
+      description: Retrieves videos from a specific playlist
+      parameters:
+      - description: Playlist ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Page token for pagination
+        in: query
+        name: page_token
+        type: string
+      - description: Maximum results per page (default 20, max 50)
+        in: query
+        name: max_results
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/service.PlaylistItemsResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "403":
+          description: YouTube not connected
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get playlist items
+      tags:
+      - youtube
+  /youtube/status:
+    get:
+      consumes:
+      - application/json
+      description: Check if user has connected their YouTube account
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.YouTubeStatusResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get YouTube connection status
+      tags:
+      - youtube
+  /youtube/watch-later:
+    get:
+      consumes:
+      - application/json
+      description: Retrieves videos from user's Watch Later playlist
+      parameters:
+      - description: Maximum results (default 20, max 50)
+        in: query
+        name: max_results
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/service.PlaylistItemsResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "403":
+          description: YouTube not connected
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get Watch Later playlist
+      tags:
+      - youtube
 schemes:
 - http
 securityDefinitions:

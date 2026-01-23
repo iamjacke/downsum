@@ -36,7 +36,7 @@ type BrowserTab struct {
 	WindowID     int64        `json:"window_id"`
 	Index        int          `json:"index"`
 	Pinned       bool         `json:"pinned"`
-	LastAccessed *json.Number `json:"last_accessed"`
+	LastAccessed *json.Number `json:"last_accessed" swaggertype:"number"`
 	FavIconURL   *string      `json:"fav_icon_url"`
 	Audible      *bool        `json:"audible"`
 	Muted        *bool        `json:"muted"`

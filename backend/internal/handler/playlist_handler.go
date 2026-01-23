@@ -39,7 +39,7 @@ type YouTubeStatusResponse struct {
 // @Accept json
 // @Produce json
 // @Success 200 {object} YouTubeStatusResponse
-// @Failure 401 {object} ErrorResponse
+// @Failure 401 {object} model.ErrorResponse
 // @Router /youtube/status [get]
 // @Security BearerAuth
 func (h *PlaylistHandler) Status(w http.ResponseWriter, r *http.Request) {
@@ -70,9 +70,9 @@ func (h *PlaylistHandler) Status(w http.ResponseWriter, r *http.Request) {
 // @Param page_token query string false "Page token for pagination"
 // @Param max_results query int false "Maximum results per page (default 25, max 50)"
 // @Success 200 {object} service.PlaylistsResponse
-// @Failure 401 {object} ErrorResponse
-// @Failure 403 {object} ErrorResponse "YouTube not connected"
-// @Failure 500 {object} ErrorResponse
+// @Failure 401 {object} model.ErrorResponse
+// @Failure 403 {object} model.ErrorResponse "YouTube not connected"
+// @Failure 500 {object} model.ErrorResponse
 // @Router /youtube/playlists [get]
 // @Security BearerAuth
 func (h *PlaylistHandler) GetPlaylists(w http.ResponseWriter, r *http.Request) {
@@ -120,9 +120,9 @@ func (h *PlaylistHandler) GetPlaylists(w http.ResponseWriter, r *http.Request) {
 // @Param page_token query string false "Page token for pagination"
 // @Param max_results query int false "Maximum results per page (default 20, max 50)"
 // @Success 200 {object} service.PlaylistItemsResponse
-// @Failure 401 {object} ErrorResponse
-// @Failure 403 {object} ErrorResponse "YouTube not connected"
-// @Failure 500 {object} ErrorResponse
+// @Failure 401 {object} model.ErrorResponse
+// @Failure 403 {object} model.ErrorResponse "YouTube not connected"
+// @Failure 500 {object} model.ErrorResponse
 // @Router /youtube/playlists/{id}/items [get]
 // @Security BearerAuth
 func (h *PlaylistHandler) GetPlaylistItems(w http.ResponseWriter, r *http.Request) {
@@ -172,9 +172,9 @@ func (h *PlaylistHandler) GetPlaylistItems(w http.ResponseWriter, r *http.Reques
 // @Produce json
 // @Param max_results query int false "Maximum results (default 20, max 50)"
 // @Success 200 {object} service.PlaylistItemsResponse
-// @Failure 401 {object} ErrorResponse
-// @Failure 403 {object} ErrorResponse "YouTube not connected"
-// @Failure 500 {object} ErrorResponse
+// @Failure 401 {object} model.ErrorResponse
+// @Failure 403 {object} model.ErrorResponse "YouTube not connected"
+// @Failure 500 {object} model.ErrorResponse
 // @Router /youtube/watch-later [get]
 // @Security BearerAuth
 func (h *PlaylistHandler) GetWatchLater(w http.ResponseWriter, r *http.Request) {
@@ -217,9 +217,9 @@ func (h *PlaylistHandler) GetWatchLater(w http.ResponseWriter, r *http.Request) 
 // @Param page_token query string false "Page token for pagination"
 // @Param max_results query int false "Maximum results (default 20, max 50)"
 // @Success 200 {object} service.PlaylistItemsResponse
-// @Failure 401 {object} ErrorResponse
-// @Failure 403 {object} ErrorResponse "YouTube not connected"
-// @Failure 500 {object} ErrorResponse
+// @Failure 401 {object} model.ErrorResponse
+// @Failure 403 {object} model.ErrorResponse "YouTube not connected"
+// @Failure 500 {object} model.ErrorResponse
 // @Router /youtube/liked [get]
 // @Security BearerAuth
 func (h *PlaylistHandler) GetLikedVideos(w http.ResponseWriter, r *http.Request) {

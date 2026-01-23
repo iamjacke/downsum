@@ -96,7 +96,20 @@ func NewTaskHandlersWithRAG(
 		handlers.ragSummaryTasks = application.NewRAGSummaryTaskService(logger, ragSummarySvc)
 	}
 
+	// Set up RAG task scheduler for auto-triggering
+	if pool != nil {
+		ragScheduler := NewRAGTaskEnqueuer(pool)
+		handlers.subtitleTasks.SetRAGTaskScheduler(ragScheduler, true)
+	}
+
 	return handlers
+}
+
+// SetRAGTaskScheduler configures the RAG task scheduler.
+func (h *TaskHandlers) SetRAGTaskScheduler(scheduler application.RAGTaskScheduler, enabled bool) {
+	if h.subtitleTasks != nil {
+		h.subtitleTasks.SetRAGTaskScheduler(scheduler, enabled)
+	}
 }
 
 // HandleFetchTask processes a fetch task.
@@ -239,6 +252,24 @@ func (s *summaryTaskEnqueuer) EnqueueSummaryTask(ctx context.Context, request ap
 		request.TemplateID,
 		request.Language,
 	))
+}
+
+// ragTaskEnqueuer implements RAGTaskScheduler interface.
+type ragTaskEnqueuer struct {
+	pool *Pool
+}
+
+// NewRAGTaskEnqueuer creates a new RAG task enqueuer.
+func NewRAGTaskEnqueuer(pool *Pool) application.RAGTaskScheduler {
+	return &ragTaskEnqueuer{pool: pool}
+}
+
+func (e *ragTaskEnqueuer) EnqueueRAGTask(ctx context.Context, subtitleID int64, videoID string) error {
+	if e.pool == nil {
+		return fmt.Errorf("task pool is not available")
+	}
+
+	return e.pool.SubmitTask(NewRAGProcessTask(subtitleID, videoID))
 }
 
 func videoIDFromTask(task *Task) (string, error) {

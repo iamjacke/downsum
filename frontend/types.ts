@@ -114,3 +114,109 @@ export interface YouTubePlaylistItemsResponse {
   next_page_token?: string;
   total_results: number;
 }
+
+// RAG Types
+export interface SubtitleChunk {
+  id: string;
+  subtitle_id: number;
+  chunk_index: number;
+  content: string;
+  token_count: number;
+  start_time?: string;
+  end_time?: string;
+  speaker?: string;
+  chunk_summary?: string;
+}
+
+export interface HybridSearchResult {
+  chunk_id: string;
+  content: string;
+  context?: string;
+  score: number;
+  semantic_score: number;
+  bm25_score: number;
+  semantic_rank: number;
+  bm25_rank: number;
+  start_time?: string;
+  end_time?: string;
+  speaker?: string;
+}
+
+export interface SearchResponse {
+  results: HybridSearchResult[];
+  total_found: number;
+  query: string;
+}
+
+export interface ChunksResponse {
+  subtitle_id: number;
+  chunks: SubtitleChunk[];
+  total_count: number;
+}
+
+export interface Citation {
+  chunk_id: string;
+  start_time?: string;
+  end_time?: string;
+  text_preview: string;
+  relevance_score: number;
+}
+
+export interface DeepSummaryRequest {
+  subtitle_id: number;
+  focus_areas?: string[];
+  custom_query?: string;
+  tone_style?: "formal" | "casual" | "academic" | "bullet_points" | "executive" | "technical";
+  include_timestamps?: boolean;
+  include_citations?: boolean;
+  max_length?: "brief" | "medium" | "comprehensive";
+  language?: string;
+}
+
+export interface DeepSummaryResponse {
+  id: string;
+  subtitle_id: number;
+  tier: string;
+  status: string;
+  content: string;
+  sections?: {
+    overview?: string;
+    key_decisions?: string[];
+    action_items?: { item: string; assignee?: string; deadline?: string }[];
+    technical_details?: string;
+    topics?: string[];
+  };
+  citations?: Citation[];
+  metadata?: {
+    token_count?: number;
+    cost?: number;
+    model?: string;
+    chunks_retrieved?: number;
+    processing_time_ms?: number;
+  };
+}
+
+export const FOCUS_AREAS = [
+  "key_decisions",
+  "action_items",
+  "technical_details",
+  "timeline",
+  "speakers",
+  "questions_answers",
+  "controversies",
+  "recommendations",
+  "statistics",
+  "quotes",
+] as const;
+
+export const TONE_STYLES = [
+  "formal",
+  "casual",
+  "academic",
+  "bullet_points",
+  "executive",
+  "technical",
+] as const;
+
+export type FocusArea = (typeof FOCUS_AREAS)[number];
+export type ToneStyle = (typeof TONE_STYLES)[number];
