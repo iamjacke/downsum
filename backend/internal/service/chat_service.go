@@ -311,3 +311,132 @@ func truncateForLog(s string, maxLen int) string {
 	}
 	return s[:maxLen] + "..."
 }
+
+// ChatStreamCallback is called for each chunk in streaming response
+type ChatStreamCallback func(chunk *model.ChatStreamChunk)
+
+// ChatStream generates a streaming response using RAG retrieval and AI completion
+func (s *ChatService) ChatStream(ctx context.Context, req *model.ChatRequest, onChunk ChatStreamCallback) error {
+	startTime := time.Now()
+
+	s.logger.Info("starting streaming chat request",
+		zap.Int64("subtitle_id", req.SubtitleID),
+		zap.String("message", truncateForLog(req.Message, 100)),
+	)
+
+	// Validate request
+	if req.SubtitleID <= 0 {
+		return fmt.Errorf("invalid subtitle_id")
+	}
+	if strings.TrimSpace(req.Message) == "" {
+		return fmt.Errorf("message cannot be empty")
+	}
+
+	// Set defaults
+	topK := req.TopK
+	if topK <= 0 {
+		topK = 5
+	}
+
+	// Get AI provider and check if it supports streaming
+	provider, err := s.getProvider(req.Provider, req.Model)
+	if err != nil {
+		return fmt.Errorf("failed to get AI provider: %w", err)
+	}
+
+	streamingProvider, ok := provider.(StreamingAIProvider)
+	if !ok || !streamingProvider.SupportsStreaming() {
+		return fmt.Errorf("provider does not support streaming")
+	}
+
+	// Retrieve relevant chunks using hybrid search
+	chunks, err := s.retrieveRelevantChunks(ctx, req.Message, req.SubtitleID, topK)
+	if err != nil {
+		s.logger.Warn("failed to retrieve chunks, continuing without context",
+			zap.Error(err),
+			zap.Int64("subtitle_id", req.SubtitleID),
+		)
+		chunks = nil
+	}
+
+	// Build context from retrieved chunks
+	contextText := s.buildContextFromChunks(chunks)
+
+	// Build messages for AI completion
+	messages := s.buildChatMessages(req, contextText)
+
+	// Get model name
+	modelName := s.getModelName(req.Model)
+
+	// Create completion request
+	completionReq := &CompletionRequest{
+		Model:       modelName,
+		Messages:    messages,
+		Temperature: s.aiConfig.Summarization.Temperature,
+		MaxTokens:   s.aiConfig.Summarization.MaxTokens,
+	}
+
+	// Create channel for streaming chunks
+	streamChunks := make(chan StreamChunk, 100)
+
+	// Start streaming in a goroutine
+	var streamErr error
+	go func() {
+		streamErr = streamingProvider.GenerateCompletionStream(ctx, completionReq, streamChunks)
+	}()
+
+	// Process stream chunks
+	var totalContent strings.Builder
+	for chunk := range streamChunks {
+		if chunk.Error != nil {
+			onChunk(&model.ChatStreamChunk{
+				Type:  "error",
+				Error: chunk.Error.Error(),
+			})
+			return chunk.Error
+		}
+
+		if chunk.Content != "" {
+			totalContent.WriteString(chunk.Content)
+			onChunk(&model.ChatStreamChunk{
+				Type:    "content",
+				Content: chunk.Content,
+			})
+		}
+
+		if chunk.Done {
+			break
+		}
+	}
+
+	// Send citations
+	citations := s.extractCitations(chunks)
+	if len(citations) > 0 {
+		onChunk(&model.ChatStreamChunk{
+			Type:      "citations",
+			Citations: citations,
+		})
+	}
+
+	// Calculate processing time
+	processingTime := time.Since(startTime).Milliseconds()
+
+	// Send final metadata
+	onChunk(&model.ChatStreamChunk{
+		Type: "done",
+		Metadata: &model.ChatMetadata{
+			Model:           modelName,
+			Provider:        provider.GetProviderName(),
+			ChunksRetrieved: len(chunks),
+			ProcessingMs:    processingTime,
+		},
+	})
+
+	s.logger.Info("streaming chat request completed",
+		zap.Int64("subtitle_id", req.SubtitleID),
+		zap.Int("chunks_retrieved", len(chunks)),
+		zap.Int64("processing_ms", processingTime),
+	)
+
+	return streamErr
+}

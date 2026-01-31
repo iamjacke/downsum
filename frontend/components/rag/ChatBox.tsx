@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback, useRef, useEffect } from "react";
-import { useRagChat } from "@/hooks/use-rag-chat";
+import { useRagChatStream } from "@/hooks/use-rag-chat-stream";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -15,6 +15,7 @@ import {
   Bot,
   Clock,
   StopCircle,
+  Zap,
 } from "lucide-react";
 import { ChatMessage, Citation } from "@/types";
 import { cn } from "@/lib/utils";
@@ -29,8 +30,8 @@ export const ChatBox = ({ subtitleId, language }: ChatBoxProps) => {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
-  const { messages, loading, error, sendMessage, clearChat, cancelRequest } =
-    useRagChat();
+  const { messages, isStreaming, error, metadata, sendMessage, stopStreaming, clearChat } =
+    useRagChatStream();
 
   // Auto-scroll to bottom when new messages arrive
   useEffect(() => {
@@ -39,11 +40,11 @@ export const ChatBox = ({ subtitleId, language }: ChatBoxProps) => {
 
   const handleSend = useCallback(async () => {
     const trimmedInput = input.trim();
-    if (!trimmedInput || loading) return;
+    if (!trimmedInput || isStreaming) return;
 
     setInput("");
     await sendMessage(subtitleId, trimmedInput, language);
-  }, [input, loading, sendMessage, subtitleId, language]);
+  }, [input, isStreaming, sendMessage, subtitleId, language]);
 
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent) => {
@@ -79,14 +80,14 @@ export const ChatBox = ({ subtitleId, language }: ChatBoxProps) => {
             {messages.map((message, index) => (
               <MessageBubble key={index} message={message} />
             ))}
-            {loading && (
+            {isStreaming && (
               <div className="flex items-center gap-2 text-muted-foreground">
-                <Loader2 className="h-4 w-4 animate-spin" />
-                <span className="text-sm">Thinking...</span>
+                <Zap className="h-4 w-4 animate-pulse text-yellow-500" />
+                <span className="text-sm">Streaming...</span>
                 <Button
                   variant="ghost"
                   size="sm"
-                  onClick={cancelRequest}
+                  onClick={stopStreaming}
                   className="h-6 px-2"
                 >
                   <StopCircle className="h-3 w-3 mr-1" />
@@ -118,16 +119,16 @@ export const ChatBox = ({ subtitleId, language }: ChatBoxProps) => {
             onKeyDown={handleKeyDown}
             placeholder="Ask a question about the video..."
             className="min-h-[60px] max-h-[120px] resize-none"
-            disabled={loading}
+            disabled={isStreaming}
           />
           <div className="flex flex-col gap-2">
             <Button
               onClick={handleSend}
-              disabled={loading || !input.trim()}
+              disabled={isStreaming || !input.trim()}
               size="icon"
               className="h-[60px]"
             >
-              {loading ? (
+              {isStreaming ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
               ) : (
                 <Send className="h-4 w-4" />
