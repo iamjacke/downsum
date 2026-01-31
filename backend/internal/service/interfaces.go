@@ -59,3 +59,16 @@ type SummaryServiceInterface interface {
 	GenerateSummaryByVideoID(ctx context.Context, videoID string) (*model.Summary, error)
 	ListSummariesBySubtitle(ctx context.Context, subtitleID int64) ([]*model.Summary, error)
 }
+
+// ProviderFactoryInterface defines the interface for AI provider factories
+type ProviderFactoryInterface interface {
+	GetProvider(providerName string) (AIProvider, error)
+	GetDefaultProvider() (AIProvider, error)
+	GetProviderForModel(modelName string) (AIProvider, error)
+	ListAvailableModels() []ModelInfo
+}
+
+// ChatServiceInterface defines the interface for chat operations
+type ChatServiceInterface interface {
+	Chat(ctx context.Context, req *model.ChatRequest) (*model.ChatResponse, error)
+}

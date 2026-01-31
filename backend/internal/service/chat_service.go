@@ -1,0 +1,313 @@
+package service
+
+import (
+	"context"
+	"fmt"
+	"strings"
+	"time"
+
+	"github.com/Jacke/downsum/internal/config"
+	"github.com/Jacke/downsum/internal/model"
+	"github.com/Jacke/downsum/internal/repository"
+	"go.uber.org/zap"
+)
+
+// ChatService handles RAG-enhanced chat conversations
+type ChatService struct {
+	hybridSearch    *HybridSearchService
+	chunkRepo       repository.ChunkRepository
+	subtitleRepo    repository.SubtitleRepository
+	providerFactory *ProviderFactory
+	tokenCounter    *TokenCounter
+	apiUsageLogger  *APIUsageLogger
+	logger          *zap.Logger
+	aiConfig        config.AIConfig
+	ragConfig       config.RAGConfig
+}
+
+// NewChatService creates a new chat service
+func NewChatService(
+	hybridSearch *HybridSearchService,
+	chunkRepo repository.ChunkRepository,
+	subtitleRepo repository.SubtitleRepository,
+	providerFactory *ProviderFactory,
+	tokenCounter *TokenCounter,
+	apiUsageLogger *APIUsageLogger,
+	logger *zap.Logger,
+	aiConfig config.AIConfig,
+	ragConfig config.RAGConfig,
+) *ChatService {
+	return &ChatService{
+		hybridSearch:    hybridSearch,
+		chunkRepo:       chunkRepo,
+		subtitleRepo:    subtitleRepo,
+		providerFactory: providerFactory,
+		tokenCounter:    tokenCounter,
+		apiUsageLogger:  apiUsageLogger,
+		logger:          logger,
+		aiConfig:        aiConfig,
+		ragConfig:       ragConfig,
+	}
+}
+
+// Chat generates a response using RAG retrieval and AI completion
+func (s *ChatService) Chat(ctx context.Context, req *model.ChatRequest) (*model.ChatResponse, error) {
+	startTime := time.Now()
+
+	s.logger.Info("starting chat request",
+		zap.Int64("subtitle_id", req.SubtitleID),
+		zap.String("message", truncateForLog(req.Message, 100)),
+		zap.Int("history_length", len(req.History)),
+	)
+
+	// Validate request
+	if req.SubtitleID <= 0 {
+		return nil, fmt.Errorf("invalid subtitle_id")
+	}
+	if strings.TrimSpace(req.Message) == "" {
+		return nil, fmt.Errorf("message cannot be empty")
+	}
+
+	// Set defaults
+	topK := req.TopK
+	if topK <= 0 {
+		topK = 5
+	}
+
+	// Get AI provider
+	provider, err := s.getProvider(req.Provider, req.Model)
+	if err != nil {
+		return nil, fmt.Errorf("failed to get AI provider: %w", err)
+	}
+
+	// Retrieve relevant chunks using hybrid search
+	chunks, err := s.retrieveRelevantChunks(ctx, req.Message, req.SubtitleID, topK)
+	if err != nil {
+		s.logger.Warn("failed to retrieve chunks, continuing without context",
+			zap.Error(err),
+			zap.Int64("subtitle_id", req.SubtitleID),
+		)
+		chunks = nil
+	}
+
+	// Build context from retrieved chunks
+	context_text := s.buildContextFromChunks(chunks)
+
+	// Build messages for AI completion
+	messages := s.buildChatMessages(req, context_text)
+
+	// Get model name
+	modelName := s.getModelName(req.Model)
+
+	// Call AI provider
+	completionReq := &CompletionRequest{
+		Model:       modelName,
+		Messages:    messages,
+		Temperature: s.aiConfig.Summarization.Temperature,
+		MaxTokens:   s.aiConfig.Summarization.MaxTokens,
+	}
+
+	response, err := provider.GenerateCompletion(ctx, completionReq)
+	if err != nil {
+		return nil, fmt.Errorf("failed to generate completion: %w", err)
+	}
+
+	// Extract citations from used chunks
+	citations := s.extractCitations(chunks)
+
+	// Calculate cost and processing time
+	processingTime := time.Since(startTime).Milliseconds()
+
+	modelInfo, _ := provider.GetModelInfo(modelName)
+	var cost float64
+	if modelInfo != nil {
+		cost = float64(response.InputTokens)*modelInfo.InputPrice +
+			float64(response.OutputTokens)*modelInfo.OutputPrice
+	}
+
+	// Log API usage
+	if s.apiUsageLogger != nil {
+		s.apiUsageLogger.LogCompletionRequest(
+			ctx,
+			nil,      // userID - can be extracted from context if available
+			nil,      // summaryID - not applicable for chat
+			provider.GetProviderName(),
+			modelName,
+			"chat",
+			completionReq,
+			response,
+			cost,
+			int(processingTime),
+			nil, // no error
+		)
+	}
+
+	s.logger.Info("chat request completed",
+		zap.Int64("subtitle_id", req.SubtitleID),
+		zap.Int("chunks_retrieved", len(chunks)),
+		zap.Int("total_tokens", response.TotalTokens),
+		zap.Float64("cost", cost),
+		zap.Int64("processing_ms", processingTime),
+	)
+
+	return &model.ChatResponse{
+		Message:   response.Content,
+		Citations: citations,
+		Metadata: &model.ChatMetadata{
+			TokenCount:      response.TotalTokens,
+			Cost:            cost,
+			Model:           modelName,
+			Provider:        provider.GetProviderName(),
+			ChunksRetrieved: len(chunks),
+			ProcessingMs:    processingTime,
+		},
+	}, nil
+}
+
+// getProvider returns the appropriate AI provider
+func (s *ChatService) getProvider(providerName, modelName string) (AIProvider, error) {
+	if providerName != "" {
+		return s.providerFactory.GetProvider(providerName)
+	}
+	if modelName != "" {
+		return s.providerFactory.GetProviderForModel(modelName)
+	}
+	return s.providerFactory.GetDefaultProvider()
+}
+
+// getModelName returns the model name to use
+func (s *ChatService) getModelName(requestedModel string) string {
+	if requestedModel != "" {
+		return requestedModel
+	}
+	return s.aiConfig.Summarization.DefaultModel
+}
+
+// retrieveRelevantChunks retrieves relevant chunks for the query
+func (s *ChatService) retrieveRelevantChunks(ctx context.Context, query string, subtitleID int64, topK int) ([]*HybridSearchResult, error) {
+	if s.hybridSearch == nil {
+		s.logger.Warn("hybrid search service not available")
+		return nil, nil
+	}
+
+	results, err := s.hybridSearch.Search(ctx, query, subtitleID, topK)
+	if err != nil {
+		return nil, err
+	}
+
+	return results, nil
+}
+
+// buildContextFromChunks builds context string from retrieved chunks
+func (s *ChatService) buildContextFromChunks(chunks []*HybridSearchResult) string {
+	if len(chunks) == 0 {
+		return ""
+	}
+
+	var sb strings.Builder
+	sb.WriteString("Relevant context from the video transcript:\n\n")
+
+	for i, chunk := range chunks {
+		sb.WriteString(fmt.Sprintf("[%d] ", i+1))
+		if chunk.StartTime != "" {
+			sb.WriteString(fmt.Sprintf("[%s] ", chunk.StartTime))
+		}
+		if chunk.Speaker != "" {
+			sb.WriteString(fmt.Sprintf("<%s> ", chunk.Speaker))
+		}
+		sb.WriteString(chunk.Content)
+		sb.WriteString("\n\n")
+	}
+
+	return sb.String()
+}
+
+// buildChatMessages builds the messages array for AI completion
+func (s *ChatService) buildChatMessages(req *model.ChatRequest, context_text string) []Message {
+	messages := make([]Message, 0, len(req.History)+3)
+
+	// System message with instructions
+	systemPrompt := s.buildSystemPrompt(req.Language, context_text)
+	messages = append(messages, Message{
+		Role:    "system",
+		Content: systemPrompt,
+	})
+
+	// Add conversation history
+	for _, msg := range req.History {
+		messages = append(messages, Message{
+			Role:    msg.Role,
+			Content: msg.Content,
+		})
+	}
+
+	// Add current user message
+	messages = append(messages, Message{
+		Role:    "user",
+		Content: req.Message,
+	})
+
+	return messages
+}
+
+// buildSystemPrompt builds the system prompt with context
+func (s *ChatService) buildSystemPrompt(language, context_text string) string {
+	lang := language
+	if lang == "" {
+		lang = "en"
+	}
+
+	var sb strings.Builder
+
+	sb.WriteString("You are a helpful assistant that answers questions about video content based on its transcript. ")
+	sb.WriteString("Use the provided context to answer questions accurately. ")
+	sb.WriteString("If the answer is not in the context, say so honestly. ")
+	sb.WriteString("When referencing specific parts, mention the timestamp if available.\n\n")
+
+	if lang == "ru" {
+		sb.WriteString("Please respond in Russian.\n\n")
+	} else if lang != "en" {
+		sb.WriteString(fmt.Sprintf("Please respond in %s.\n\n", lang))
+	}
+
+	if context_text != "" {
+		sb.WriteString(context_text)
+	} else {
+		sb.WriteString("No context available from the video transcript.\n")
+	}
+
+	return sb.String()
+}
+
+// extractCitations extracts citations from the retrieved chunks
+func (s *ChatService) extractCitations(chunks []*HybridSearchResult) []model.Citation {
+	if len(chunks) == 0 {
+		return nil
+	}
+
+	citations := make([]model.Citation, len(chunks))
+	for i, chunk := range chunks {
+		preview := chunk.Content
+		if len(preview) > 150 {
+			preview = preview[:150] + "..."
+		}
+
+		citations[i] = model.Citation{
+			ChunkID:        chunk.ChunkID,
+			StartTime:      chunk.StartTime,
+			EndTime:        chunk.EndTime,
+			TextPreview:    preview,
+			RelevanceScore: float32(chunk.Score),
+		}
+	}
+
+	return citations
+}
+
+// truncateForLog truncates a string for logging purposes
+func truncateForLog(s string, maxLen int) string {
+	if len(s) <= maxLen {
+		return s
+	}
+	return s[:maxLen] + "..."
+}
