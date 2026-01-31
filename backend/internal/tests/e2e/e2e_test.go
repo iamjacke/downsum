@@ -62,8 +62,11 @@ func (m *MockSubtitleRepository) GetSubtitle(ctx context.Context, videoID string
 	return args.Get(0).(*model.Subtitle), args.Error(1)
 }
 
-func (m *MockSubtitleRepository) GetSubtitleByID(ctx context.Context, id string) (*model.Subtitle, error) {
+func (m *MockSubtitleRepository) GetSubtitleByID(ctx context.Context, id int64) (*model.Subtitle, error) {
 	args := m.Called(ctx, id)
+	if args.Get(0) == nil {
+		return nil, args.Error(1)
+	}
 	return args.Get(0).(*model.Subtitle), args.Error(1)
 }
 
@@ -137,6 +140,37 @@ func (m *MockSubtitleRepository) UpdateRAGStatus(ctx context.Context, id int64, 
 
 func (m *MockSubtitleRepository) UpdateChunksCount(ctx context.Context, id int64, count int64) error {
 	args := m.Called(ctx, id, count)
+	return args.Error(0)
+}
+
+func (m *MockSubtitleRepository) FindStaleSubtitles(ctx context.Context, staleThreshold time.Duration) ([]*model.Subtitle, error) {
+	args := m.Called(ctx, staleThreshold)
+	if args.Get(0) == nil {
+		return nil, args.Error(1)
+	}
+	return args.Get(0).([]*model.Subtitle), args.Error(1)
+}
+
+func (m *MockSubtitleRepository) MarkSubtitleFailed(ctx context.Context, id int64, errorMsg, errorType string) error {
+	args := m.Called(ctx, id, errorMsg, errorType)
+	return args.Error(0)
+}
+
+func (m *MockSubtitleRepository) ResetSubtitleToPending(ctx context.Context, id int64) error {
+	args := m.Called(ctx, id)
+	return args.Error(0)
+}
+
+func (m *MockSubtitleRepository) GetFailedSubtitles(ctx context.Context) ([]*model.Subtitle, error) {
+	args := m.Called(ctx)
+	if args.Get(0) == nil {
+		return nil, args.Error(1)
+	}
+	return args.Get(0).([]*model.Subtitle), args.Error(1)
+}
+
+func (m *MockSubtitleRepository) UpdateSubtitleErrorClassification(ctx context.Context, id int64, errorType string, isTerminal bool) error {
+	args := m.Called(ctx, id, errorType, isTerminal)
 	return args.Error(0)
 }
 

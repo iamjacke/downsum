@@ -23,6 +23,7 @@ export const SummaryPanel = ({ video }: SummaryPanelProps) => {
     createSummary,
     fetchSummaryContent,
     deleteSummary,
+    retrySummary,
   } = useSubtitleActions();
 
   const [subtitleId, setSubtitleId] = useState<number | null>(video?.subtitleId ?? null);
@@ -36,6 +37,7 @@ export const SummaryPanel = ({ video }: SummaryPanelProps) => {
     fetchSummariesForSubtitle,
     fetchSummaryContent,
     deleteSummary,
+    retrySummary,
   });
 
   const templateFilter = useTemplateFilter();
@@ -155,9 +157,12 @@ export const SummaryPanel = ({ video }: SummaryPanelProps) => {
                     selectedSummary={summaryList.selectedSummary}
                     onOpenSummary={handleOpenSummary}
                     onDeleteSummary={summaryList.handleDeleteSummary}
+                    onRetrySummary={summaryList.handleRetrySummary}
                     deletingSummaryId={summaryList.deletingSummaryId}
+                    retryingSummaryId={summaryList.retryingSummaryId}
                     deleteErrors={summaryList.deleteErrors}
                     deleteMessages={summaryList.deleteMessages}
+                    retryErrors={summaryList.retryErrors}
                     loading={summaryList.loadingList}
                   />
                 </div>

@@ -402,6 +402,46 @@ func (s *SummaryService) UpdateSummary(ctx context.Context, summary *model.Summa
 	return s.repo.Update(ctx, summary)
 }
 
+// RetrySummary resets a failed summary back to pending status for retry.
+// This is used when a summary generation failed and the user wants to retry.
+//
+// Parameters:
+//   - ctx: The context for the operation
+//   - summaryID: The ID of the failed summary to retry
+//
+// Returns:
+//   - *model.Summary: The summary with updated status (pending)
+//   - error: Any error that occurred during the retry setup
+func (s *SummaryService) RetrySummary(ctx context.Context, summaryID string) (*model.Summary, error) {
+	// Get the existing summary
+	summary, err := s.repo.Get(ctx, summaryID)
+	if err != nil {
+		return nil, fmt.Errorf("failed to get summary: %w", err)
+	}
+
+	// Only allow retry for failed summaries
+	if summary.Status != "failed" {
+		return nil, fmt.Errorf("cannot retry summary with status '%s': only failed summaries can be retried", summary.Status)
+	}
+
+	// Reset status to pending and clear error
+	summary.Status = "pending"
+	summary.Error = ""
+	summary.UpdatedAt = time.Now()
+
+	// Update the summary in database
+	if err := s.repo.Update(ctx, summary); err != nil {
+		return nil, fmt.Errorf("failed to update summary status: %w", err)
+	}
+
+	s.logger.Info("summary reset to pending for retry",
+		zap.String("summary_id", summaryID),
+		zap.Int64("subtitle_id", summary.SubtitleID),
+	)
+
+	return summary, nil
+}
+
 // GenerateSummaryWithTemplate generates a summary using the new provider abstraction.
 // This method supports chunking, multiple providers, token tracking, and cost calculation.
 //

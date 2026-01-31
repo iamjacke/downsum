@@ -1,9 +1,12 @@
 package handler
 
 import (
+	"crypto/rand"
+	"encoding/hex"
 	"encoding/json"
 	"net/http"
 	"strconv"
+	"time"
 
 	"github.com/Jacke/downsum/internal/model"
 	"github.com/Jacke/downsum/internal/repository"
@@ -222,11 +225,14 @@ func (h *RAGHandler) GetBaseSummary(w http.ResponseWriter, r *http.Request) {
 // GenerateDeepSummary generates a focused deep summary using RAG retrieval
 // @Summary Generate deep summary
 // @Description Generates a focused summary based on user requirements using RAG retrieval
+// @Description Use ?async=true to process asynchronously and get a task_id for status tracking
 // @Tags rag
 // @Accept json
 // @Produce json
+// @Param async query bool false "Process asynchronously"
 // @Param request body model.DeepSummaryRequest true "Deep summary request"
 // @Success 200 {object} model.DeepSummaryResponse
+// @Success 202 {object} map[string]interface{} "Async response with task_id"
 // @Failure 400 {object} model.ErrorResponse
 // @Failure 500 {object} model.ErrorResponse
 // @Router /rag/summaries/deep [post]
@@ -257,6 +263,62 @@ func (h *RAGHandler) GenerateDeepSummary(w http.ResponseWriter, r *http.Request)
 		return
 	}
 
+	// Check if async processing is requested
+	async := r.URL.Query().Get("async") == "true"
+
+	if async && h.pool != nil {
+		// Generate a unique request ID for tracking
+		requestID := generateRequestID()
+
+		// Determine focus type from focus areas
+		focus := ""
+		if len(req.FocusAreas) > 0 {
+			focus = req.FocusAreas[0]
+		}
+
+		// Queue the task for async processing
+		task := worker.NewDeepSummaryTask(
+			req.SubtitleID,
+			requestID,
+			req.CustomQuery,
+			focus,
+			req.MaxLength,  // Depth
+			req.ToneStyle,  // Style
+			req.Language,
+			5,              // TopK default
+			req.Provider,
+			req.Model,
+			"",             // Callback URL (optional, not exposed in API yet)
+		)
+
+		if err := h.pool.SubmitTask(task); err != nil {
+			h.logger.Error("failed to submit deep summary task",
+				zap.Int64("subtitleID", req.SubtitleID),
+				zap.Error(err),
+			)
+			writeJSONError(w, "Failed to queue deep summary generation", http.StatusInternalServerError)
+			return
+		}
+
+		h.logger.Info("deep summary task queued",
+			zap.Int64("subtitle_id", req.SubtitleID),
+			zap.String("request_id", requestID),
+			zap.String("task_id", task.ID),
+		)
+
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusAccepted)
+		json.NewEncoder(w).Encode(map[string]interface{}{
+			"status":      "queued",
+			"subtitle_id": req.SubtitleID,
+			"request_id":  requestID,
+			"task_id":     task.ID,
+			"message":     "Deep summary generation has been queued. Check task status for completion.",
+		})
+		return
+	}
+
+	// Synchronous processing
 	resp, err := h.ragSvc.GenerateDeepSummary(r.Context(), &req)
 	if err != nil {
 		h.logger.Error("failed to generate deep summary", zap.Int64("subtitleID", req.SubtitleID), zap.Error(err))
@@ -299,6 +361,21 @@ func (h *RAGHandler) GetSummaryCitations(w http.ResponseWriter, r *http.Request)
 }
 
 // Helper functions
+
+// generateRequestID creates a unique request ID for async task tracking
+func generateRequestID() string {
+	// Generate a unique request ID using timestamp + random bytes
+	timestamp := time.Now().UnixNano()
+	randomBytes := make([]byte, 8)
+	rand.Read(randomBytes)
+	timestampBytes := []byte{
+		byte(timestamp >> 56),
+		byte(timestamp >> 48),
+		byte(timestamp >> 40),
+		byte(timestamp >> 32),
+	}
+	return hex.EncodeToString(append(timestampBytes, randomBytes...))
+}
 
 func isValidFocusArea(focus string) bool {
 	for _, valid := range model.AvailableFocusAreas {

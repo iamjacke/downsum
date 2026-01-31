@@ -4,6 +4,7 @@ package mocks
 
 import (
 	context "context"
+	"time"
 
 	model "github.com/Jacke/downsum/internal/model"
 	mock "github.com/stretchr/testify/mock"
@@ -386,6 +387,150 @@ func (_m *MockSubtitleRepository) Update(ctx context.Context, subtitle *model.Su
 	}
 
 	return r0
+}
+
+// FindStaleSubtitles provides a mock function with given fields: ctx, staleThreshold
+func (_m *MockSubtitleRepository) FindStaleSubtitles(ctx context.Context, staleThreshold time.Duration) ([]*model.Subtitle, error) {
+	ret := _m.Called(ctx, staleThreshold)
+
+	if len(ret) == 0 {
+		panic("no return value specified for FindStaleSubtitles")
+	}
+
+	var r0 []*model.Subtitle
+	var r1 error
+	if rf, ok := ret.Get(0).(func(context.Context, time.Duration) ([]*model.Subtitle, error)); ok {
+		return rf(ctx, staleThreshold)
+	}
+	if rf, ok := ret.Get(0).(func(context.Context, time.Duration) []*model.Subtitle); ok {
+		r0 = rf(ctx, staleThreshold)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).([]*model.Subtitle)
+		}
+	}
+
+	if rf, ok := ret.Get(1).(func(context.Context, time.Duration) error); ok {
+		r1 = rf(ctx, staleThreshold)
+	} else {
+		r1 = ret.Error(1)
+	}
+
+	return r0, r1
+}
+
+// MarkSubtitleFailed provides a mock function with given fields: ctx, id, errorMsg, errorType
+func (_m *MockSubtitleRepository) MarkSubtitleFailed(ctx context.Context, id int64, errorMsg string, errorType string) error {
+	ret := _m.Called(ctx, id, errorMsg, errorType)
+
+	if len(ret) == 0 {
+		panic("no return value specified for MarkSubtitleFailed")
+	}
+
+	var r0 error
+	if rf, ok := ret.Get(0).(func(context.Context, int64, string, string) error); ok {
+		r0 = rf(ctx, id, errorMsg, errorType)
+	} else {
+		r0 = ret.Error(0)
+	}
+
+	return r0
+}
+
+// ResetSubtitleToPending provides a mock function with given fields: ctx, id
+func (_m *MockSubtitleRepository) ResetSubtitleToPending(ctx context.Context, id int64) error {
+	ret := _m.Called(ctx, id)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ResetSubtitleToPending")
+	}
+
+	var r0 error
+	if rf, ok := ret.Get(0).(func(context.Context, int64) error); ok {
+		r0 = rf(ctx, id)
+	} else {
+		r0 = ret.Error(0)
+	}
+
+	return r0
+}
+
+// GetFailedSubtitles provides a mock function with given fields: ctx
+func (_m *MockSubtitleRepository) GetFailedSubtitles(ctx context.Context) ([]*model.Subtitle, error) {
+	ret := _m.Called(ctx)
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetFailedSubtitles")
+	}
+
+	var r0 []*model.Subtitle
+	var r1 error
+	if rf, ok := ret.Get(0).(func(context.Context) ([]*model.Subtitle, error)); ok {
+		return rf(ctx)
+	}
+	if rf, ok := ret.Get(0).(func(context.Context) []*model.Subtitle); ok {
+		r0 = rf(ctx)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).([]*model.Subtitle)
+		}
+	}
+
+	if rf, ok := ret.Get(1).(func(context.Context) error); ok {
+		r1 = rf(ctx)
+	} else {
+		r1 = ret.Error(1)
+	}
+
+	return r0, r1
+}
+
+// UpdateSubtitleErrorClassification provides a mock function with given fields: ctx, id, errorType, isTerminal
+func (_m *MockSubtitleRepository) UpdateSubtitleErrorClassification(ctx context.Context, id int64, errorType string, isTerminal bool) error {
+	ret := _m.Called(ctx, id, errorType, isTerminal)
+
+	if len(ret) == 0 {
+		panic("no return value specified for UpdateSubtitleErrorClassification")
+	}
+
+	var r0 error
+	if rf, ok := ret.Get(0).(func(context.Context, int64, string, bool) error); ok {
+		r0 = rf(ctx, id, errorType, isTerminal)
+	} else {
+		r0 = ret.Error(0)
+	}
+
+	return r0
+}
+
+// GetSubtitleByID provides a mock function with given fields: ctx, id
+func (_m *MockSubtitleRepository) GetSubtitleByID(ctx context.Context, id int64) (*model.Subtitle, error) {
+	ret := _m.Called(ctx, id)
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetSubtitleByID")
+	}
+
+	var r0 *model.Subtitle
+	var r1 error
+	if rf, ok := ret.Get(0).(func(context.Context, int64) (*model.Subtitle, error)); ok {
+		return rf(ctx, id)
+	}
+	if rf, ok := ret.Get(0).(func(context.Context, int64) *model.Subtitle); ok {
+		r0 = rf(ctx, id)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*model.Subtitle)
+		}
+	}
+
+	if rf, ok := ret.Get(1).(func(context.Context, int64) error); ok {
+		r1 = rf(ctx, id)
+	} else {
+		r1 = ret.Error(1)
+	}
+
+	return r0, r1
 }
 
 // NewMockSubtitleRepository creates a new instance of MockSubtitleRepository. It also registers a testing interface on the mock and a cleanup function to assert the mocks expectations.

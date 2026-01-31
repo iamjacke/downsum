@@ -337,3 +337,72 @@ func (r *SQLiteSubtitleRepository) UpdateChunksCount(ctx context.Context, id int
 	_, err := r.db.ExecContext(ctx, query, count, id)
 	return err
 }
+
+// FindStaleSubtitles finds subtitles that have been in pending/processing status for too long
+// staleThreshold is the duration after which a task is considered stale
+func (r *SQLiteSubtitleRepository) FindStaleSubtitles(ctx context.Context, staleThreshold time.Duration) ([]*model.Subtitle, error) {
+	cutoffTime := time.Now().Add(-staleThreshold)
+	query := `
+		SELECT id, video_id, title, language, format, status, error, error_type,
+		       created_at, updated_at, user_id, rag_status, chunks_count
+		FROM subtitles
+		WHERE status IN ('pending', 'processing')
+		  AND updated_at < ?
+		ORDER BY updated_at ASC`
+
+	var subtitles []*model.Subtitle
+	err := r.db.SelectContext(ctx, &subtitles, query, cutoffTime)
+	if err != nil {
+		return nil, fmt.Errorf("failed to find stale subtitles: %w", err)
+	}
+	return subtitles, nil
+}
+
+// MarkSubtitleFailed marks a subtitle as failed with an error message
+func (r *SQLiteSubtitleRepository) MarkSubtitleFailed(ctx context.Context, id int64, errorMsg, errorType string) error {
+	query := `UPDATE subtitles SET status = 'failed', error = ?, error_type = ?, updated_at = ? WHERE id = ?`
+	_, err := r.db.ExecContext(ctx, query, errorMsg, errorType, time.Now(), id)
+	return err
+}
+
+// ResetSubtitleToPending resets a subtitle back to pending status for retry
+func (r *SQLiteSubtitleRepository) ResetSubtitleToPending(ctx context.Context, id int64) error {
+	query := `UPDATE subtitles SET status = 'pending', error = NULL, error_type = NULL, updated_at = ? WHERE id = ?`
+	_, err := r.db.ExecContext(ctx, query, time.Now(), id)
+	return err
+}
+
+// GetFailedSubtitles returns all subtitles with failed/error status
+func (r *SQLiteSubtitleRepository) GetFailedSubtitles(ctx context.Context) ([]*model.Subtitle, error) {
+	query := `SELECT * FROM subtitles WHERE status IN ('failed', 'error') ORDER BY updated_at DESC`
+	var subtitles []*model.Subtitle
+	err := r.db.SelectContext(ctx, &subtitles, query)
+	if err != nil {
+		return nil, fmt.Errorf("failed to get failed subtitles: %w", err)
+	}
+	return subtitles, nil
+}
+
+// UpdateSubtitleErrorClassification updates the error classification for a subtitle
+func (r *SQLiteSubtitleRepository) UpdateSubtitleErrorClassification(ctx context.Context, id int64, errorType string, isTerminal bool) error {
+	// Use error_type field to store classification, status remains 'failed'
+	// For terminal failures, we could add a special prefix like "terminal_"
+	finalErrorType := errorType
+	if isTerminal {
+		finalErrorType = "terminal_" + errorType
+	}
+	query := `UPDATE subtitles SET error_type = ?, updated_at = ? WHERE id = ?`
+	_, err := r.db.ExecContext(ctx, query, finalErrorType, time.Now(), id)
+	return err
+}
+
+// GetSubtitleByID returns a subtitle by its ID
+func (r *SQLiteSubtitleRepository) GetSubtitleByID(ctx context.Context, id int64) (*model.Subtitle, error) {
+	query := `SELECT * FROM subtitles WHERE id = ?`
+	var subtitle model.Subtitle
+	err := r.db.GetContext(ctx, &subtitle, query, id)
+	if err != nil {
+		return nil, fmt.Errorf("failed to get subtitle by id: %w", err)
+	}
+	return &subtitle, nil
+}

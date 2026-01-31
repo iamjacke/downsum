@@ -232,10 +232,12 @@ func (s *YouTubeService) fetchMetadataYTDLP(videoID string) (model.SubtitleInfo,
 		return model.SubtitleInfo{}, out.Bytes(), fmt.Errorf("error parsing yt-dlp JSON: %w", err)
 	}
 
-	title, _ := ytData["title"].(string)
-	author, _ := ytData["uploader"].(string)
-	authorURL, _ := ytData["uploader_url"].(string)
-	thumbnail, _ := ytData["thumbnail"].(string)
+	// Safely extract metadata fields with explicit empty string defaults
+	// These fields are optional in YouTube metadata, so missing values are acceptable
+	title := getStringFromYTData(ytData, "title")
+	author := getStringFromYTData(ytData, "uploader")
+	authorURL := getStringFromYTData(ytData, "uploader_url")
+	thumbnail := getStringFromYTData(ytData, "thumbnail")
 
 	subtitleInfo := model.SubtitleInfo{
 		VideoID:   videoID,
@@ -249,4 +251,15 @@ func (s *YouTubeService) fetchMetadataYTDLP(videoID string) (model.SubtitleInfo,
 	}
 
 	return subtitleInfo, out.Bytes(), nil
+}
+
+// getStringFromYTData safely extracts a string value from YouTube metadata map.
+// Returns empty string if key is missing or value is not a string.
+func getStringFromYTData(data map[string]interface{}, key string) string {
+	if val, ok := data[key]; ok {
+		if str, ok := val.(string); ok {
+			return str
+		}
+	}
+	return ""
 }

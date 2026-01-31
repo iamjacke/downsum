@@ -2,6 +2,7 @@ package middleware
 
 import (
 	"net/http"
+	"os"
 	"strings"
 	"time"
 
@@ -22,22 +23,95 @@ type CORSMiddlewareConfig struct {
 	MaxPreflightAge  time.Duration
 	EnableLogging    bool
 	SkipLocalhost    bool
+	// Environment is used to determine security strictness
+	Environment string
+}
+
+// isProductionEnvironment checks if we're running in production
+func isProductionEnvironment() bool {
+	env := os.Getenv("APP_ENV")
+	return env == "production" || env == "PROD"
 }
 
 // DefaultCORSConfig returns a default CORS configuration
+// SECURITY: In production, wildcard CORS is disabled by default
 func DefaultCORSConfig() *CORSMiddlewareConfig {
-	return &CORSMiddlewareConfig{
-		AllowedOrigins:   []string{"*"},
+	isProd := isProductionEnvironment()
+
+	config := &CORSMiddlewareConfig{
 		AllowedMethods:   []string{"GET", "POST", "PUT", "DELETE", "OPTIONS"},
 		AllowedHeaders:   []string{"Origin", "Content-Type", "Accept", "Authorization", "X-Requested-With"},
 		ExposedHeaders:   []string{"Content-Length"},
 		AllowCredentials: true,
 		MaxAge:           24 * time.Hour,
-		AllowWildcard:    true,
 		BlockedOrigins:   []string{},
 		MaxPreflightAge:  24 * time.Hour,
 		EnableLogging:    true,
-		SkipLocalhost:    true,
+		Environment:      os.Getenv("APP_ENV"),
+	}
+
+	if isProd {
+		// Production: No wildcards, no localhost bypass
+		config.AllowedOrigins = []string{} // Must be explicitly configured
+		config.AllowWildcard = false
+		config.SkipLocalhost = false
+	} else {
+		// Development: Allow localhost for convenience
+		config.AllowedOrigins = []string{
+			"http://localhost:3000",
+			"http://localhost:5173",
+			"http://localhost:8080",
+			"http://127.0.0.1:3000",
+			"http://127.0.0.1:5173",
+			"http://127.0.0.1:8080",
+		}
+		config.AllowWildcard = false // Still no wildcard, explicit origins only
+		config.SkipLocalhost = true
+	}
+
+	return config
+}
+
+// ProductionCORSConfig returns a strict CORS configuration for production
+func ProductionCORSConfig(allowedOrigins []string, logger *zap.Logger) *CORSMiddlewareConfig {
+	if len(allowedOrigins) == 0 {
+		if logger != nil {
+			logger.Warn("Production CORS configured with no allowed origins - all cross-origin requests will be rejected")
+		}
+	}
+
+	// Validate no wildcards in production
+	for _, origin := range allowedOrigins {
+		if origin == "*" {
+			if logger != nil {
+				logger.Error("SECURITY: Wildcard origin (*) is not allowed in production CORS configuration")
+			}
+			// Filter out wildcards
+			filtered := make([]string, 0, len(allowedOrigins))
+			for _, o := range allowedOrigins {
+				if o != "*" {
+					filtered = append(filtered, o)
+				}
+			}
+			allowedOrigins = filtered
+			break
+		}
+	}
+
+	return &CORSMiddlewareConfig{
+		AllowedOrigins:   allowedOrigins,
+		AllowedMethods:   []string{"GET", "POST", "PUT", "DELETE", "OPTIONS"},
+		AllowedHeaders:   []string{"Origin", "Content-Type", "Accept", "Authorization", "X-Requested-With"},
+		ExposedHeaders:   []string{"Content-Length"},
+		AllowCredentials: true,
+		MaxAge:           24 * time.Hour,
+		AllowWildcard:    false, // Never allow wildcard in production
+		Logger:           logger,
+		BlockedOrigins:   []string{},
+		MaxPreflightAge:  24 * time.Hour,
+		EnableLogging:    true,
+		SkipLocalhost:    false, // Never skip localhost check in production
+		Environment:      "production",
 	}
 }
 
@@ -62,6 +136,14 @@ func CORSMiddleware(config *CORSMiddlewareConfig) func(http.Handler) http.Handle
 		config = DefaultCORSConfig()
 	}
 
+	// Security warning for wildcard in production
+	isProd := config.Environment == "production" || config.Environment == "PROD" || isProductionEnvironment()
+	if isProd && config.AllowWildcard {
+		if config.Logger != nil {
+			config.Logger.Error("SECURITY WARNING: Wildcard CORS is enabled in production - this is a security risk")
+		}
+	}
+
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			start := time.Now()
@@ -72,10 +154,10 @@ func CORSMiddleware(config *CORSMiddlewareConfig) func(http.Handler) http.Handle
 				return
 			}
 
-			// For localhost origins, always allow with proper CORS headers
-			if config.SkipLocalhost && isLocalhost(origin) {
+			// For localhost origins in development only
+			if config.SkipLocalhost && !isProd && isLocalhost(origin) {
 				if config.EnableLogging && config.Logger != nil {
-					config.Logger.Debug("Allowing CORS for localhost",
+					config.Logger.Debug("Allowing CORS for localhost (dev mode)",
 						zap.String("origin", origin),
 						zap.String("method", r.Method),
 						zap.String("path", r.URL.Path),
@@ -115,7 +197,8 @@ func CORSMiddleware(config *CORSMiddlewareConfig) func(http.Handler) http.Handle
 
 			// Check if origin is allowed
 			allowed := false
-			if config.AllowWildcard && len(config.AllowedOrigins) == 1 && config.AllowedOrigins[0] == "*" {
+			// Wildcard only allowed in development
+			if config.AllowWildcard && !isProd && len(config.AllowedOrigins) == 1 && config.AllowedOrigins[0] == "*" {
 				allowed = true
 			} else {
 				for _, allowedOrigin := range config.AllowedOrigins {

@@ -18,6 +18,30 @@ type AIProvider interface {
 	GetProviderName() string
 }
 
+// StreamingAIProvider extends AIProvider with streaming capabilities
+type StreamingAIProvider interface {
+	AIProvider
+
+	// GenerateCompletionStream generates a streaming chat completion
+	// Sends chunks to the provided channel as they are received
+	// The channel is closed when the stream is complete
+	GenerateCompletionStream(ctx context.Context, req *CompletionRequest, chunks chan<- StreamChunk) error
+
+	// SupportsStreaming returns true if the provider supports streaming
+	SupportsStreaming() bool
+}
+
+// StreamChunk represents a single chunk in a streaming response
+type StreamChunk struct {
+	Content      string // The text content of this chunk
+	Done         bool   // True if this is the final chunk
+	Error        error  // Non-nil if an error occurred
+	FinishReason string // Only set on the final chunk
+	// Usage is only available in the final chunk for some providers
+	InputTokens  int
+	OutputTokens int
+}
+
 // CompletionRequest represents a request for AI completion
 type CompletionRequest struct {
 	Model       string

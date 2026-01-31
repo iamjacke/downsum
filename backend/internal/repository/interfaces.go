@@ -2,6 +2,7 @@ package repository
 
 import (
 	"context"
+	"time"
 
 	"github.com/Jacke/downsum/internal/model"
 )
@@ -25,6 +26,16 @@ type SubtitleRepository interface {
 	// RAG-related methods
 	UpdateRAGStatus(ctx context.Context, id int64, status string) error
 	UpdateChunksCount(ctx context.Context, id int64, count int64) error
+
+	// Stale task detection methods
+	FindStaleSubtitles(ctx context.Context, staleThreshold time.Duration) ([]*model.Subtitle, error)
+	MarkSubtitleFailed(ctx context.Context, id int64, errorMsg, errorType string) error
+	ResetSubtitleToPending(ctx context.Context, id int64) error
+
+	// Failed video processing methods
+	GetFailedSubtitles(ctx context.Context) ([]*model.Subtitle, error)
+	UpdateSubtitleErrorClassification(ctx context.Context, id int64, errorType string, isTerminal bool) error
+	GetSubtitleByID(ctx context.Context, id int64) (*model.Subtitle, error)
 }
 
 type SummaryRepository interface {

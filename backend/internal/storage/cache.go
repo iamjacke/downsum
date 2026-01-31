@@ -3,6 +3,7 @@ package storage
 
 import (
 	"container/list"
+	"context"
 	"sync"
 	"time"
 
@@ -28,6 +29,8 @@ type LRUCache struct {
 	list        *list.List               // Doubly-linked list for LRU ordering
 	items       map[string]*list.Element // Map for O(1) access to cache entries
 	mu          sync.RWMutex             // Mutex for thread safety
+	ctx         context.Context          // Context for lifecycle management
+	cancel      context.CancelFunc       // Cancel function to stop cleanup goroutine
 }
 
 // NewLRUCache creates a new LRU cache with the specified capacity and size limits.
@@ -40,11 +43,14 @@ type LRUCache struct {
 // Returns:
 //   - *LRUCache: A new LRU cache instance
 func NewLRUCache(capacity int, maxSize int64) *LRUCache {
+	ctx, cancel := context.WithCancel(context.Background())
 	cache := &LRUCache{
 		capacity: int64(capacity),
 		maxSize:  maxSize,
 		list:     list.New(),
 		items:    make(map[string]*list.Element),
+		ctx:      ctx,
+		cancel:   cancel,
 	}
 	go cache.startCleanup() // Start background cleanup
 	return cache
@@ -65,7 +71,13 @@ func (c *LRUCache) Get(key string) ([]byte, bool) {
 	defer c.mu.RUnlock()
 
 	if element, ok := c.items[key]; ok {
-		entry := element.Value.(*CacheEntry)
+		entry, ok := element.Value.(*CacheEntry)
+		if !ok {
+			// Corrupted entry - remove it and return miss
+			c.removeElement(element)
+			metrics.CacheMisses.WithLabelValues("lru").Inc()
+			return nil, false
+		}
 		if time.Now().Before(entry.ExpiresAt) {
 			c.list.MoveToFront(element) // Update LRU
 			metrics.CacheHits.WithLabelValues("lru").Inc()
@@ -156,7 +168,12 @@ func (c *LRUCache) Clear() {
 // Parameters:
 //   - element: The list element to remove
 func (c *LRUCache) removeElement(element *list.Element) {
-	entry := element.Value.(*CacheEntry)
+	entry, ok := element.Value.(*CacheEntry)
+	if !ok {
+		// Corrupted entry - just remove from list, can't update map/size
+		c.list.Remove(element)
+		return
+	}
 	c.list.Remove(element)
 	delete(c.items, entry.Key)
 	c.currentSize -= entry.Size
@@ -169,8 +186,21 @@ func (c *LRUCache) startCleanup() {
 	ticker := time.NewTicker(time.Minute)
 	defer ticker.Stop()
 
-	for range ticker.C {
-		c.cleanup()
+	for {
+		select {
+		case <-c.ctx.Done():
+			return
+		case <-ticker.C:
+			c.cleanup()
+		}
+	}
+}
+
+// Stop gracefully stops the cache cleanup goroutine.
+// It should be called when the cache is no longer needed to prevent goroutine leaks.
+func (c *LRUCache) Stop() {
+	if c.cancel != nil {
+		c.cancel()
 	}
 }
 
@@ -182,7 +212,12 @@ func (c *LRUCache) cleanup() {
 
 	now := time.Now()
 	for element := c.list.Back(); element != nil; element = c.list.Back() {
-		entry := element.Value.(*CacheEntry)
+		entry, ok := element.Value.(*CacheEntry)
+		if !ok {
+			// Corrupted entry - remove and continue
+			c.removeElement(element)
+			continue
+		}
 		if now.Before(entry.ExpiresAt) {
 			break
 		}

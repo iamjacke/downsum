@@ -1,6 +1,7 @@
 package middleware
 
 import (
+	"context"
 	"net/http"
 	"net/url"
 	"regexp"
@@ -69,36 +70,75 @@ func getEndpointGroup(path string) string {
 	return path
 }
 
-// LoggingMiddleware creates a middleware that logs HTTP requests using zap.Logger
-func LoggingMiddleware(logger *zap.Logger) func(http.Handler) http.Handler {
-	// Метрики для группировки запросов
-	requestCount := make(map[string]int64)
-	requestDuration := make(map[string]time.Duration)
-	var mu sync.RWMutex
+// LoggingMiddlewareInstance holds the state for the logging middleware
+type LoggingMiddlewareInstance struct {
+	ctx           context.Context
+	cancel        context.CancelFunc
+	requestCount  map[string]int64
+	requestDuration map[string]time.Duration
+	mu            sync.RWMutex
+	logger        *zap.Logger
+}
 
-	// Периодический вывод статистики
-	go func() {
-		ticker := time.NewTicker(5 * time.Minute)
-		defer ticker.Stop()
+// Stop gracefully stops the logging middleware stats goroutine.
+func (l *LoggingMiddlewareInstance) Stop() {
+	if l.cancel != nil {
+		l.cancel()
+	}
+}
 
-		for range ticker.C {
-			mu.RLock()
+// statsReporter periodically logs request statistics.
+func (l *LoggingMiddlewareInstance) statsReporter() {
+	ticker := time.NewTicker(5 * time.Minute)
+	defer ticker.Stop()
+
+	for {
+		select {
+		case <-l.ctx.Done():
+			return
+		case <-ticker.C:
+			l.mu.RLock()
 			stats := make(map[string]interface{})
-			for endpoint, count := range requestCount {
-				avgDuration := requestDuration[endpoint] / time.Duration(count)
+			for endpoint, count := range l.requestCount {
+				avgDuration := l.requestDuration[endpoint] / time.Duration(count)
 				stats[endpoint] = map[string]interface{}{
 					"count":    count,
 					"avg_time": avgDuration.String(),
 				}
 			}
-			mu.RUnlock()
+			l.mu.RUnlock()
 
-			logger.Info("request statistics",
+			l.logger.Info("request statistics",
 				zap.Any("endpoints", stats),
 			)
 		}
-	}()
+	}
+}
 
+// LoggingMiddleware creates a middleware that logs HTTP requests using zap.Logger.
+// Returns the middleware function. To prevent goroutine leaks, use LoggingMiddlewareWithContext instead.
+func LoggingMiddleware(logger *zap.Logger) func(http.Handler) http.Handler {
+	instance := NewLoggingMiddlewareInstance(logger)
+	return instance.Handler()
+}
+
+// NewLoggingMiddlewareInstance creates a new logging middleware instance with context support.
+// The returned instance must have Stop() called to prevent goroutine leaks.
+func NewLoggingMiddlewareInstance(logger *zap.Logger) *LoggingMiddlewareInstance {
+	ctx, cancel := context.WithCancel(context.Background())
+	instance := &LoggingMiddlewareInstance{
+		ctx:             ctx,
+		cancel:          cancel,
+		requestCount:    make(map[string]int64),
+		requestDuration: make(map[string]time.Duration),
+		logger:          logger,
+	}
+	go instance.statsReporter()
+	return instance
+}
+
+// Handler returns the HTTP handler middleware function.
+func (l *LoggingMiddlewareInstance) Handler() func(http.Handler) http.Handler {
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			start := time.Now()
@@ -128,10 +168,10 @@ func LoggingMiddleware(logger *zap.Logger) func(http.Handler) http.Handler {
 			endpointGroup := getEndpointGroup(r.URL.Path)
 
 			// Обновляем метрики
-			mu.Lock()
-			requestCount[endpointGroup]++
-			requestDuration[endpointGroup] += duration
-			mu.Unlock()
+			l.mu.Lock()
+			l.requestCount[endpointGroup]++
+			l.requestDuration[endpointGroup] += duration
+			l.mu.Unlock()
 
 			// Создаем лог с соответствующим уровнем
 			fields := []zap.Field{
@@ -148,11 +188,11 @@ func LoggingMiddleware(logger *zap.Logger) func(http.Handler) http.Handler {
 
 			switch {
 			case rw.statusCode >= 500:
-				logger.Error("http request", fields...)
+				l.logger.Error("http request", fields...)
 			case rw.statusCode >= 400:
-				logger.Warn("http request", fields...)
+				l.logger.Warn("http request", fields...)
 			default:
-				logger.Info("http request", fields...)
+				l.logger.Info("http request", fields...)
 			}
 		})
 	}

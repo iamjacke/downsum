@@ -1363,3 +1363,267 @@ func (s *RAGSummaryService) storeCitations(ctx context.Context, videoID, summary
 	return s.storage.Put(ctx, citationsPath, data)
 }
 
+// ============================================================================
+// Streaming Methods for SSE Support
+// ============================================================================
+
+// GenerateBaseSummaryStream generates a base summary with streaming output
+func (s *RAGSummaryService) GenerateBaseSummaryStream(ctx context.Context, req *model.BaseSummaryRequest, chunks chan<- StreamChunk) error {
+	s.logger.Info("generating base summary with streaming",
+		zap.Int64("subtitle_id", req.SubtitleID),
+		zap.String("language", req.Language),
+	)
+
+	// Get subtitle content
+	subtitle, err := s.subtitleRepo.GetByID(ctx, req.SubtitleID)
+	if err != nil {
+		return fmt.Errorf("failed to get subtitle: %w", err)
+	}
+
+	// Get subtitle content from storage
+	content, err := s.storage.Get(ctx, fmt.Sprintf("%s/subtitle.txt", subtitle.VideoID))
+	if err != nil {
+		return fmt.Errorf("failed to get subtitle content: %w", err)
+	}
+
+	// Build prompt for base summary
+	language := req.Language
+	if language == "" {
+		language = "en"
+	}
+
+	prompt := buildBaseSummaryPrompt(string(content), language)
+
+	// Get AI provider (prefer streaming provider)
+	provider, err := s.getStreamingProvider(req.Provider, req.Model)
+	if err != nil {
+		return fmt.Errorf("failed to get AI provider: %w", err)
+	}
+
+	// Check if provider supports streaming
+	streamingProvider, ok := provider.(StreamingAIProvider)
+	if !ok || !streamingProvider.SupportsStreaming() {
+		// Fall back to non-streaming and send all at once
+		return s.fallbackNonStreaming(ctx, provider, prompt, req.Model, chunks)
+	}
+
+	// Build completion request
+	modelName := req.Model
+	if modelName == "" {
+		modelName = s.aiConfig.Summarization.DefaultModel
+	}
+
+	completionReq := &CompletionRequest{
+		Model: modelName,
+		Messages: []Message{
+			{Role: "system", Content: "You are a helpful assistant that creates comprehensive video summaries."},
+			{Role: "user", Content: prompt},
+		},
+		Temperature: s.aiConfig.Summarization.Temperature,
+		MaxTokens:   s.aiConfig.Summarization.MaxTokens,
+	}
+
+	// Generate streaming completion
+	return streamingProvider.GenerateCompletionStream(ctx, completionReq, chunks)
+}
+
+// GenerateDeepSummaryStream generates a deep summary with streaming output
+func (s *RAGSummaryService) GenerateDeepSummaryStream(ctx context.Context, req *model.DeepSummaryRequest, chunks chan<- StreamChunk) error {
+	s.logger.Info("generating deep summary with streaming",
+		zap.Int64("subtitle_id", req.SubtitleID),
+		zap.String("query", req.CustomQuery),
+	)
+
+	// Get subtitle
+	subtitle, err := s.subtitleRepo.GetByID(ctx, req.SubtitleID)
+	if err != nil {
+		return fmt.Errorf("failed to get subtitle: %w", err)
+	}
+
+	// Retrieve relevant chunks using RAG
+	query := req.CustomQuery
+	if query == "" && len(req.FocusAreas) > 0 {
+		query = "Focus on: " + strings.Join(req.FocusAreas, ", ")
+	}
+	if query == "" {
+		query = "general overview"
+	}
+
+	topK := s.ragConfig.Retrieval.TopK
+	if topK == 0 {
+		topK = 10
+	}
+
+	relevantChunks, err := s.vectorSearchWithFallback(ctx, query, req.SubtitleID, topK)
+	if err != nil {
+		s.logger.Warn("chunk retrieval failed, using full content",
+			zap.Error(err),
+			zap.Int64("subtitle_id", req.SubtitleID),
+		)
+		// Continue without retrieved chunks
+	}
+
+	// Build context from retrieved chunks
+	var contextParts []string
+	for _, chunk := range relevantChunks {
+		if chunk.Chunk != nil && chunk.Chunk.Content != "" {
+			contextParts = append(contextParts, chunk.Chunk.Content)
+		}
+	}
+	retrievedContext := strings.Join(contextParts, "\n\n")
+
+	// Get full subtitle content as fallback
+	if retrievedContext == "" {
+		content, err := s.storage.Get(ctx, fmt.Sprintf("%s/subtitle.txt", subtitle.VideoID))
+		if err == nil {
+			retrievedContext = string(content)
+		}
+	}
+
+	// Build deep summary prompt
+	language := req.Language
+	if language == "" {
+		language = "en"
+	}
+
+	prompt := buildDeepSummaryPrompt(retrievedContext, req.CustomQuery, req.FocusAreas, req.ToneStyle, req.MaxLength, language)
+
+	// Get AI provider (prefer streaming provider)
+	provider, err := s.getStreamingProvider(req.Provider, req.Model)
+	if err != nil {
+		return fmt.Errorf("failed to get AI provider: %w", err)
+	}
+
+	// Check if provider supports streaming
+	streamingProvider, ok := provider.(StreamingAIProvider)
+	if !ok || !streamingProvider.SupportsStreaming() {
+		// Fall back to non-streaming and send all at once
+		return s.fallbackNonStreaming(ctx, provider, prompt, req.Model, chunks)
+	}
+
+	// Build completion request
+	modelName := req.Model
+	if modelName == "" {
+		modelName = s.aiConfig.Summarization.DefaultModel
+	}
+
+	completionReq := &CompletionRequest{
+		Model: modelName,
+		Messages: []Message{
+			{Role: "system", Content: "You are a helpful assistant that creates focused, detailed video summaries."},
+			{Role: "user", Content: prompt},
+		},
+		Temperature: req.Temperature,
+		MaxTokens:   req.MaxTokens,
+	}
+
+	if completionReq.Temperature == 0 {
+		completionReq.Temperature = s.aiConfig.Summarization.Temperature
+	}
+	if completionReq.MaxTokens == 0 {
+		completionReq.MaxTokens = s.aiConfig.Summarization.MaxTokens
+	}
+
+	// Generate streaming completion
+	return streamingProvider.GenerateCompletionStream(ctx, completionReq, chunks)
+}
+
+// getStreamingProvider gets an AI provider, preferring streaming-capable ones
+func (s *RAGSummaryService) getStreamingProvider(providerName, modelName string) (AIProvider, error) {
+	if providerName != "" {
+		return s.providerFactory.GetProvider(providerName)
+	}
+	if modelName != "" {
+		return s.providerFactory.GetProviderForModel(modelName)
+	}
+	return s.providerFactory.GetDefaultProvider()
+}
+
+// fallbackNonStreaming handles non-streaming providers by generating the full response
+// and sending it as a single chunk
+func (s *RAGSummaryService) fallbackNonStreaming(ctx context.Context, provider AIProvider, prompt, modelName string, chunks chan<- StreamChunk) error {
+	if modelName == "" {
+		modelName = s.aiConfig.Summarization.DefaultModel
+	}
+
+	completionReq := &CompletionRequest{
+		Model: modelName,
+		Messages: []Message{
+			{Role: "system", Content: "You are a helpful assistant that creates video summaries."},
+			{Role: "user", Content: prompt},
+		},
+		Temperature: s.aiConfig.Summarization.Temperature,
+		MaxTokens:   s.aiConfig.Summarization.MaxTokens,
+	}
+
+	resp, err := provider.GenerateCompletion(ctx, completionReq)
+	if err != nil {
+		chunks <- StreamChunk{Error: err, Done: true}
+		return err
+	}
+
+	// Send the full content as a single chunk
+	chunks <- StreamChunk{
+		Content:      resp.Content,
+		Done:         true,
+		FinishReason: resp.FinishReason,
+		InputTokens:  resp.InputTokens,
+		OutputTokens: resp.OutputTokens,
+	}
+
+	return nil
+}
+
+// buildBaseSummaryPrompt constructs the prompt for base summary generation
+func buildBaseSummaryPrompt(content, language string) string {
+	return fmt.Sprintf(`Create a comprehensive summary of the following video transcript.
+
+Language: %s
+
+Transcript:
+%s
+
+Provide a well-structured summary that includes:
+1. A brief overview (2-3 sentences)
+2. Main topics covered
+3. Key points and insights
+4. Any action items or recommendations mentioned`, language, content)
+}
+
+// buildDeepSummaryPrompt constructs the prompt for deep summary generation
+func buildDeepSummaryPrompt(context, query string, focusAreas []string, toneStyle, maxLength, language string) string {
+	prompt := fmt.Sprintf(`Create a focused summary based on the following video content.
+
+Language: %s`, language)
+
+	if query != "" {
+		prompt += fmt.Sprintf("\n\nUser's question/focus: %s", query)
+	}
+
+	if len(focusAreas) > 0 {
+		prompt += fmt.Sprintf("\n\nFocus areas: %s", strings.Join(focusAreas, ", "))
+	}
+
+	if toneStyle != "" {
+		prompt += fmt.Sprintf("\n\nTone/Style: %s", toneStyle)
+	}
+
+	lengthGuide := "medium detail"
+	switch maxLength {
+	case "brief":
+		lengthGuide = "concise, 2-3 paragraphs"
+	case "comprehensive":
+		lengthGuide = "detailed and thorough"
+	}
+	prompt += fmt.Sprintf("\n\nLength: %s", lengthGuide)
+
+	prompt += fmt.Sprintf(`
+
+Relevant content:
+%s
+
+Provide a summary that directly addresses the user's focus and includes relevant details from the content.`, context)
+
+	return prompt
+}
+

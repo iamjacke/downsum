@@ -201,6 +201,36 @@ func (_m *SummaryServiceInterface) RegenerateSummary(ctx context.Context, summar
 	return r0, r1
 }
 
+// RetrySummary provides a mock function with given fields: ctx, summaryID
+func (_m *SummaryServiceInterface) RetrySummary(ctx context.Context, summaryID string) (*model.Summary, error) {
+	ret := _m.Called(ctx, summaryID)
+
+	if len(ret) == 0 {
+		panic("no return value specified for RetrySummary")
+	}
+
+	var r0 *model.Summary
+	var r1 error
+	if rf, ok := ret.Get(0).(func(context.Context, string) (*model.Summary, error)); ok {
+		return rf(ctx, summaryID)
+	}
+	if rf, ok := ret.Get(0).(func(context.Context, string) *model.Summary); ok {
+		r0 = rf(ctx, summaryID)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*model.Summary)
+		}
+	}
+
+	if rf, ok := ret.Get(1).(func(context.Context, string) error); ok {
+		r1 = rf(ctx, summaryID)
+	} else {
+		r1 = ret.Error(1)
+	}
+
+	return r0, r1
+}
+
 // UpdateSummary provides a mock function with given fields: ctx, summary
 func (_m *SummaryServiceInterface) UpdateSummary(ctx context.Context, summary *model.Summary) error {
 	ret := _m.Called(ctx, summary)

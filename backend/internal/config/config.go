@@ -288,6 +288,9 @@ func GetConfig() *Config {
 	return globalConfig
 }
 
+// MinJWTSecretLength is the minimum required length for JWT secrets
+const MinJWTSecretLength = 32
+
 // validateConfig validates the configuration
 func validateConfig(config *Config) error {
 	if config.App.Name == "" {
@@ -308,6 +311,11 @@ func validateConfig(config *Config) error {
 
 	if config.Auth.SecretKey == "" {
 		return fmt.Errorf("auth secret key is required")
+	}
+
+	// Validate JWT secret strength
+	if err := validateJWTSecret(config.Auth.SecretKey, config.App.Env); err != nil {
+		return fmt.Errorf("JWT secret validation failed: %w", err)
 	}
 
 	// Validate AI configuration if present
@@ -334,4 +342,76 @@ func validateConfig(config *Config) error {
 
 	// YouTube API key is optional
 	return nil
+}
+
+// validateJWTSecret validates the JWT secret for security requirements
+func validateJWTSecret(secret string, env string) error {
+	// Check minimum length
+	if len(secret) < MinJWTSecretLength {
+		return fmt.Errorf("JWT secret must be at least %d characters (got %d)", MinJWTSecretLength, len(secret))
+	}
+
+	// In production, enforce stronger requirements
+	isProduction := env == "production" || env == "PROD" || env == string(Production)
+	if isProduction {
+		// Check for weak/common secrets
+		weakSecrets := []string{
+			"secret",
+			"password",
+			"changeme",
+			"your-secret-key",
+			"jwt-secret",
+			"super-secret",
+		}
+		for _, weak := range weakSecrets {
+			if secret == weak || secret == weak+weak {
+				return fmt.Errorf("JWT secret is too weak for production")
+			}
+		}
+
+		// Check entropy (must have variety of characters)
+		if !hasMinimumEntropy(secret) {
+			return fmt.Errorf("JWT secret lacks sufficient entropy for production (use a mix of characters)")
+		}
+	}
+
+	return nil
+}
+
+// hasMinimumEntropy checks if the secret has sufficient character variety
+func hasMinimumEntropy(secret string) bool {
+	var hasLower, hasUpper, hasDigit, hasSpecial bool
+	charSet := make(map[rune]bool)
+
+	for _, c := range secret {
+		charSet[c] = true
+		switch {
+		case c >= 'a' && c <= 'z':
+			hasLower = true
+		case c >= 'A' && c <= 'Z':
+			hasUpper = true
+		case c >= '0' && c <= '9':
+			hasDigit = true
+		default:
+			hasSpecial = true
+		}
+	}
+
+	// Require at least 3 character classes
+	classCount := 0
+	if hasLower {
+		classCount++
+	}
+	if hasUpper {
+		classCount++
+	}
+	if hasDigit {
+		classCount++
+	}
+	if hasSpecial {
+		classCount++
+	}
+
+	// Also require at least 12 unique characters to prevent repetition attacks
+	return classCount >= 3 && len(charSet) >= 12
 }

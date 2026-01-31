@@ -6,6 +6,7 @@ interface UseSummaryListArgs {
   fetchSummariesForSubtitle: (subtitleId: number) => Promise<SummaryItem[]>;
   fetchSummaryContent: (summaryId: number) => Promise<string>;
   deleteSummary: (summaryId: number) => Promise<void>;
+  retrySummary?: (summaryId: number) => Promise<{ summary_id: string; status: string; message?: string }>;
 }
 
 export const useSummaryList = ({
@@ -13,14 +14,17 @@ export const useSummaryList = ({
   fetchSummariesForSubtitle,
   fetchSummaryContent,
   deleteSummary,
+  retrySummary,
 }: UseSummaryListArgs) => {
   const [summaries, setSummaries] = useState<SummaryItem[]>([]);
   const [selectedSummary, setSelectedSummary] = useState<SummaryItem | null>(null);
   const [loadingList, setLoadingList] = useState(false);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [deletingSummaryId, setDeletingSummaryId] = useState<number | null>(null);
+  const [retryingSummaryId, setRetryingSummaryId] = useState<number | null>(null);
   const [deleteErrors, setDeleteErrors] = useState<Record<number, string>>({});
   const [deleteMessages, setDeleteMessages] = useState<Record<number, string>>({});
+  const [retryErrors, setRetryErrors] = useState<Record<number, string>>({});
 
   const refreshSummaries = useCallback(async () => {
     if (!subtitleId) return;
@@ -93,6 +97,38 @@ export const useSummaryList = ({
     });
   }, [summaries]);
 
+  const handleRetrySummary = useCallback(
+    async (summaryId: number) => {
+      if (!retrySummary) return;
+      setRetryingSummaryId(summaryId);
+      setRetryErrors((prev) => {
+        const next = { ...prev };
+        delete next[summaryId];
+        return next;
+      });
+      try {
+        const result = await retrySummary(summaryId);
+        setStatusMessage(result.message || "Summary retry queued successfully.");
+        await refreshSummaries();
+      } catch (error) {
+        console.error("[use-summary-list] retry summary failed", {
+          summaryId,
+          error,
+        });
+        setRetryErrors((prev) => ({
+          ...prev,
+          [summaryId]:
+            error instanceof Error
+              ? error.message
+              : "Failed to retry summary.",
+        }));
+      } finally {
+        setRetryingSummaryId(null);
+      }
+    },
+    [retrySummary, refreshSummaries]
+  );
+
   return {
     summaries,
     setSummaries,
@@ -103,9 +139,12 @@ export const useSummaryList = ({
     statusMessage,
     setStatusMessage,
     deletingSummaryId,
+    retryingSummaryId,
     deleteErrors,
     deleteMessages,
+    retryErrors,
     refreshSummaries,
     handleDeleteSummary,
+    handleRetrySummary,
   };
 };
