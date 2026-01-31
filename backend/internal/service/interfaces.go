@@ -21,6 +21,7 @@ type SubtitleServiceInterface interface {
 	DeleteSubtitle(ctx context.Context, videoID string) error
 	HasSubtitles(ctx context.Context, videoID string) bool
 	GetSubtitleWithSummaries(ctx context.Context, id int64) (*model.Subtitle, []*model.Summary, error)
+	RetrySubtitle(ctx context.Context, videoID string) (*model.Subtitle, error)
 	GetDB() *sqlx.DB
 	GetConfig() *config.Config
 }
@@ -54,6 +55,7 @@ type SummaryServiceInterface interface {
 	UpdateSummary(ctx context.Context, summary *model.Summary) error
 	DeleteSummary(ctx context.Context, id string) error
 	RegenerateSummary(ctx context.Context, summaryID string) (*model.Summary, error)
+	RetrySummary(ctx context.Context, summaryID string) (*model.Summary, error)
 	GenerateSummaryByVideoID(ctx context.Context, videoID string) (*model.Summary, error)
 	ListSummariesBySubtitle(ctx context.Context, subtitleID int64) ([]*model.Summary, error)
 }

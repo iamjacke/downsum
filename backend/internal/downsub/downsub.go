@@ -17,6 +17,8 @@ import (
 	"net/url"
 	"strings"
 	"time"
+
+	apperrors "github.com/Jacke/downsum/internal/errors"
 )
 
 const (
@@ -89,7 +91,8 @@ func Fetch(ctx context.Context, videoURL string) (*Result, error) {
 	client := &http.Client{Timeout: 30 * time.Second}
 	resp, err := client.Do(req)
 	if err != nil {
-		return nil, fmt.Errorf("downsub: request failed: %w", err)
+		// Wrap network errors with YouTubeError for proper classification
+		return nil, apperrors.NewYouTubeError(apperrors.YouTubeErrorNetworkError, fmt.Sprintf("downsub: request failed: %v", err))
 	}
 	defer resp.Body.Close()
 
@@ -113,12 +116,15 @@ func Fetch(ctx context.Context, videoURL string) (*Result, error) {
 			msg = "unknown error"
 		}
 		result.Status = "error"
-		return result, fmt.Errorf("downsub: api error: %s", msg)
+		// Parse YouTube-specific error from message
+		ytErr := apperrors.ParseYouTubeError(msg)
+		return result, ytErr
 	}
 
 	if len(parsed.Subtitles) == 0 || parsed.Subtitles[0].URL == "" {
 		result.Status = "404"
-		return result, ErrNoSubtitleToken
+		// Return typed error for no captions
+		return result, apperrors.NewYouTubeError(apperrors.YouTubeErrorNoCaptions, "no subtitle token in response")
 	}
 
 	subtitleToken := parsed.Subtitles[0].URL

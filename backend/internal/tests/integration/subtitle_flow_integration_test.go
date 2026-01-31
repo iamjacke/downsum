@@ -51,7 +51,7 @@ func TestSubtitleFlowIntegration_EndToEnd(t *testing.T) {
 		_ = os.Unsetenv("DOWNSUB_STUB")
 	})
 
-	subtitleService := service.NewSubtitleService(subtitleRepo, nil, nil, cfg, testDB.DB, storageService)
+	subtitleService := service.NewSubtitleService(subtitleRepo, nil, nil, cfg, testDB.DB, storageService, logger)
 	contentService := service.NewSubtitleContentService(storageService, subtitleService, logger)
 
 	pool := worker.NewPool(logger, 2)
@@ -127,7 +127,7 @@ func TestSubtitleFlowIntegration_HTTPEndpoints(t *testing.T) {
 	cfg.Auth.SecretKey = "test-secret-key-32-characters-long!!!!!"
 	cfg.Worker.MaxWorkers = 2
 
-	subtitleService := service.NewSubtitleService(subtitleRepo, nil, nil, cfg, testDB.DB, storageService)
+	subtitleService := service.NewSubtitleService(subtitleRepo, nil, nil, cfg, testDB.DB, storageService, logger)
 
 	pool := worker.NewPool(logger, 2)
 	pool.Start()

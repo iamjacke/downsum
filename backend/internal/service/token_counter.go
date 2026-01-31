@@ -2,7 +2,9 @@ package service
 
 import (
 	"fmt"
+	"regexp"
 	"strings"
+	"unicode"
 
 	"github.com/pkoukk/tiktoken-go"
 )
@@ -112,27 +114,166 @@ func (tc *TokenCounter) SplitIntoChunks(text string, chunkSize int, overlap int)
 	return chunks, nil
 }
 
+// Common abbreviations that shouldn't trigger sentence breaks
+var abbreviations = map[string]bool{
+	"mr": true, "mrs": true, "ms": true, "dr": true, "prof": true,
+	"sr": true, "jr": true, "vs": true, "etc": true, "inc": true,
+	"ltd": true, "corp": true, "co": true, "no": true, "vol": true,
+	"rev": true, "gen": true, "col": true, "lt": true, "capt": true,
+	"st": true, "ave": true, "blvd": true, "rd": true, "apt": true,
+	"fig": true, "eq": true, "ex": true, "ie": true, "eg": true,
+	"cf": true, "al": true, "ed": true, "pp": true, "ch": true,
+}
+
+// Sentence ending pattern - matches . ! ? followed by space and uppercase letter or end
+var sentenceEndPattern = regexp.MustCompile(`([.!?]+)\s+`)
+
 // splitIntoSentences splits text into sentences based on common punctuation
+// using a more robust approach that handles abbreviations and edge cases
 func (tc *TokenCounter) splitIntoSentences(text string) []string {
-	// Simple sentence splitting on common sentence endings
-	// This is a basic implementation - could be enhanced with NLP libraries
-	text = strings.ReplaceAll(text, ". ", ".|")
-	text = strings.ReplaceAll(text, "! ", "!|")
-	text = strings.ReplaceAll(text, "? ", "?|")
-	text = strings.ReplaceAll(text, "\n", "|\n")
+	if text == "" {
+		return []string{}
+	}
 
-	sentences := strings.Split(text, "|")
+	var sentences []string
+	var current strings.Builder
 
-	// Clean up empty sentences and trim whitespace
-	var cleaned []string
-	for _, s := range sentences {
-		s = strings.TrimSpace(s)
-		if s != "" {
-			cleaned = append(cleaned, s)
+	// First, split by newlines (paragraph breaks)
+	paragraphs := strings.Split(text, "\n")
+
+	for _, para := range paragraphs {
+		para = strings.TrimSpace(para)
+		if para == "" {
+			continue
+		}
+
+		// Find all potential sentence boundaries
+		matches := sentenceEndPattern.FindAllStringSubmatchIndex(para, -1)
+
+		if len(matches) == 0 {
+			// No sentence endings found, treat whole paragraph as one sentence
+			if current.Len() > 0 {
+				current.WriteString(" ")
+			}
+			current.WriteString(para)
+			continue
+		}
+
+		lastEnd := 0
+		for _, match := range matches {
+			// match[0], match[1] = full match start/end
+			// match[2], match[3] = punctuation group start/end
+			punctEnd := match[1]
+			punctStart := match[2]
+
+			// Check if this is a real sentence boundary
+			textBefore := para[lastEnd:punctStart]
+			if !tc.isRealSentenceBoundary(textBefore, para, punctEnd) {
+				continue
+			}
+
+			// Add the sentence (including punctuation, excluding trailing space)
+			sentence := para[lastEnd : punctEnd-1] // -1 to exclude the space after punctuation
+			sentence = strings.TrimSpace(sentence)
+			if sentence != "" {
+				if current.Len() > 0 {
+					current.WriteString(" ")
+					current.WriteString(sentence)
+					sentences = append(sentences, strings.TrimSpace(current.String()))
+					current.Reset()
+				} else {
+					sentences = append(sentences, sentence)
+				}
+			}
+			lastEnd = punctEnd
+		}
+
+		// Add remaining text
+		if lastEnd < len(para) {
+			remaining := strings.TrimSpace(para[lastEnd:])
+			if remaining != "" {
+				if current.Len() > 0 {
+					current.WriteString(" ")
+				}
+				current.WriteString(remaining)
+			}
 		}
 	}
 
-	return cleaned
+	// Add any remaining content
+	if current.Len() > 0 {
+		sentences = append(sentences, strings.TrimSpace(current.String()))
+	}
+
+	// If no sentences were found, return the original text as one sentence
+	if len(sentences) == 0 && text != "" {
+		return []string{strings.TrimSpace(text)}
+	}
+
+	return sentences
+}
+
+// isRealSentenceBoundary checks if a potential sentence boundary is real
+// (not an abbreviation, decimal number, etc.)
+func (tc *TokenCounter) isRealSentenceBoundary(textBefore, fullText string, punctEnd int) bool {
+	// Get the word before the punctuation
+	words := strings.Fields(textBefore)
+	if len(words) == 0 {
+		return false
+	}
+
+	lastWord := strings.ToLower(strings.TrimRight(words[len(words)-1], ".,!?;:"))
+
+	// Check if it's a known abbreviation
+	if abbreviations[lastWord] {
+		return false
+	}
+
+	// Check if it's a single letter (likely an initial: "J. Smith")
+	if len(lastWord) == 1 && unicode.IsLetter(rune(lastWord[0])) {
+		return false
+	}
+
+	// Check if it looks like a decimal number (e.g., "3.14")
+	if len(words) > 0 {
+		fullLastWord := words[len(words)-1]
+		if isDecimalNumber(fullLastWord) {
+			return false
+		}
+	}
+
+	// Check if what follows looks like a new sentence (starts with uppercase or is end of text)
+	if punctEnd < len(fullText) {
+		nextChar := rune(fullText[punctEnd])
+		// If next char is lowercase, probably not a sentence boundary
+		if unicode.IsLower(nextChar) {
+			return false
+		}
+	}
+
+	return true
+}
+
+// isDecimalNumber checks if a string looks like a decimal number
+func isDecimalNumber(s string) bool {
+	// Pattern: digits followed by period followed by digits
+	hasDigitBefore := false
+	hasPeriod := false
+	hasDigitAfter := false
+
+	for i, r := range s {
+		if unicode.IsDigit(r) {
+			if hasPeriod {
+				hasDigitAfter = true
+			} else {
+				hasDigitBefore = true
+			}
+		} else if r == '.' && i > 0 && i < len(s)-1 {
+			hasPeriod = true
+		}
+	}
+
+	return hasDigitBefore && hasPeriod && hasDigitAfter
 }
 
 // splitLongSentence splits a sentence that's too long into word-based chunks

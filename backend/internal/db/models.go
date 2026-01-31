@@ -91,6 +91,7 @@ type Subtitle struct {
 	RagStatus      sql.NullString `json:"rag_status"`
 	RagProcessedAt sql.NullTime   `json:"rag_processed_at"`
 	ChunksCount    sql.NullInt64  `json:"chunks_count"`
+	ErrorType      string         `json:"error_type"`
 }
 
 type SubtitleChunk struct {

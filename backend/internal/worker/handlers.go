@@ -9,6 +9,7 @@ import (
 
 	"github.com/Jacke/downsum/internal/application"
 	"github.com/Jacke/downsum/internal/downsub"
+	apperrors "github.com/Jacke/downsum/internal/errors"
 	"github.com/Jacke/downsum/internal/repository"
 	"github.com/Jacke/downsum/internal/service"
 	"github.com/Jacke/downsum/internal/storage"
@@ -494,9 +495,22 @@ func stringFromValue(value interface{}) (string, bool) {
 }
 
 func classifyFetchError(task *Task, err error) error {
+	// Check for legacy downsub errors
 	if errors.Is(err, downsub.ErrEmptyURL) || errors.Is(err, downsub.ErrNoSubtitleToken) {
 		return NonRetryable(err)
 	}
+
+	// Check for YouTubeError and use its IsRetryable flag
+	var ytErr *apperrors.YouTubeError
+	if errors.As(err, &ytErr) {
+		if !ytErr.IsRetryable {
+			return NonRetryable(err)
+		}
+		// Retryable YouTube errors (network, rate limit, unknown)
+		return WithHeal(Retryable(err), healPlanForTask(task))
+	}
+
+	// Default: assume retryable with heal plan
 	return WithHeal(Retryable(err), healPlanForTask(task))
 }
 

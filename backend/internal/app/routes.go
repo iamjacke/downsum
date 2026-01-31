@@ -48,13 +48,14 @@ func registerRoutes(app *App) {
 
 			// Rate limit для fetch endpoint
 			cfgRL := config.AppConfig.RateLimit.SubtitlesFetch
-			limiter := middleware.RateLimitMiddleware(&middleware.RateLimiterConfig{
+			app.rateLimiter = middleware.NewRateLimiter(&middleware.RateLimiterConfig{
 				RequestsPerSecond: float64(cfgRL.Requests) / float64(cfgRL.PerSeconds),
 				BurstSize:         cfgRL.Burst,
 				IPBased:           true,
 				PathBased:         false,
 				CleanupInterval:   15 * time.Minute,
 			})
+			limiter := middleware.RateLimitMiddlewareWithInstance(app.rateLimiter)
 
 			r.With(limiter).Post("/fetch", func(w http.ResponseWriter, req *http.Request) {
 				type fetchReq struct {
@@ -94,6 +95,7 @@ func registerRoutes(app *App) {
 			r.Get("/{videoID}/files/{filename}", app.subtitleHandler.ViewHandler)
 			r.Get("/{videoID}/summary", app.subtitleHandler.ViewSummaryHandler)
 			r.Get("/{videoID}/status", app.statusHandler.Handle)
+			r.Post("/{videoID}/retry", app.subtitleHandler.RetryHandler)
 		})
 
 		// Auth routes

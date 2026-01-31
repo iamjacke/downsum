@@ -243,7 +243,7 @@ func TestSubtitleService_GetSubtitles(t *testing.T) {
 			mockStorage := new(MockStorage)
 			tt.setupMocks(mockRepo)
 
-			service := NewSubtitleService(mockRepo, nil, nil, nil, nil, mockStorage)
+			service := NewSubtitleService(mockRepo, nil, nil, nil, nil, mockStorage, nil)
 			ctx := context.Background()
 
 			// Act
@@ -328,7 +328,7 @@ func TestSubtitleService_GetSubtitle(t *testing.T) {
 			mockStorage := new(MockStorage)
 			tt.setupMocks(mockRepo)
 
-			service := NewSubtitleService(mockRepo, nil, nil, nil, nil, mockStorage)
+			service := NewSubtitleService(mockRepo, nil, nil, nil, nil, mockStorage, nil)
 			ctx := context.Background()
 
 			// Act
@@ -372,7 +372,7 @@ func TestSubtitleService_GetSubtitleByID(t *testing.T) {
 			// Arrange
 			mockRepo := new(MockSubtitleRepository)
 			mockStorage := new(MockStorage)
-			service := NewSubtitleService(mockRepo, nil, nil, nil, nil, mockStorage)
+			service := NewSubtitleService(mockRepo, nil, nil, nil, nil, mockStorage, nil)
 			ctx := context.Background()
 
 			// Act
@@ -443,7 +443,7 @@ func TestSubtitleService_CreateSubtitle(t *testing.T) {
 			mockStorage := new(MockStorage)
 			tt.setupMocks(mockRepo)
 
-			service := NewSubtitleService(mockRepo, nil, nil, nil, nil, mockStorage)
+			service := NewSubtitleService(mockRepo, nil, nil, nil, nil, mockStorage, nil)
 			ctx := context.Background()
 
 			// Act
@@ -508,7 +508,7 @@ func TestSubtitleService_UpdateSubtitle(t *testing.T) {
 			mockStorage := new(MockStorage)
 			tt.setupMocks(mockRepo)
 
-			service := NewSubtitleService(mockRepo, nil, nil, nil, nil, mockStorage)
+			service := NewSubtitleService(mockRepo, nil, nil, nil, nil, mockStorage, nil)
 			ctx := context.Background()
 
 			// Act
@@ -579,7 +579,7 @@ func TestSubtitleService_DeleteSubtitle(t *testing.T) {
 			mockStorage := new(MockStorage)
 			tt.setupMocks(mockRepo)
 
-			service := NewSubtitleService(mockRepo, nil, nil, nil, nil, mockStorage)
+			service := NewSubtitleService(mockRepo, nil, nil, nil, nil, mockStorage, nil)
 			ctx := context.Background()
 
 			// Act
@@ -651,7 +651,7 @@ func TestSubtitleService_HasSubtitles(t *testing.T) {
 			mockStorage := new(MockStorage)
 			tt.setupMocks(mockRepo)
 
-			service := NewSubtitleService(mockRepo, nil, nil, nil, nil, mockStorage)
+			service := NewSubtitleService(mockRepo, nil, nil, nil, nil, mockStorage, nil)
 			ctx := context.Background()
 
 			// Act
@@ -685,7 +685,7 @@ func TestSubtitleService_GetSubtitleWithSummaries(t *testing.T) {
 			// Arrange
 			mockRepo := new(MockSubtitleRepository)
 			mockStorage := new(MockStorage)
-			service := NewSubtitleService(mockRepo, nil, nil, nil, nil, mockStorage)
+			service := NewSubtitleService(mockRepo, nil, nil, nil, nil, mockStorage, nil)
 			ctx := context.Background()
 
 			// Act
@@ -723,7 +723,7 @@ func TestSubtitleService_GetDB(t *testing.T) {
 			// Arrange
 			mockRepo := new(MockSubtitleRepository)
 			mockStorage := new(MockStorage)
-			service := NewSubtitleService(mockRepo, nil, nil, nil, tt.db, mockStorage)
+			service := NewSubtitleService(mockRepo, nil, nil, nil, tt.db, mockStorage, nil)
 
 			// Act
 			result := service.GetDB()
@@ -761,7 +761,7 @@ func TestSubtitleService_GetConfig(t *testing.T) {
 			// Arrange
 			mockRepo := new(MockSubtitleRepository)
 			mockStorage := new(MockStorage)
-			service := NewSubtitleService(mockRepo, nil, nil, tt.config, nil, mockStorage)
+			service := NewSubtitleService(mockRepo, nil, nil, tt.config, nil, mockStorage, nil)
 
 			// Act
 			result := service.GetConfig()
@@ -833,7 +833,7 @@ func TestSubtitleService_GetSubtitleMetadata(t *testing.T) {
 			mockStorage := new(MockStorage)
 			tt.setupMocks(mockRepo)
 
-			service := NewSubtitleService(mockRepo, nil, nil, nil, nil, mockStorage)
+			service := NewSubtitleService(mockRepo, nil, nil, nil, nil, mockStorage, nil)
 			ctx := context.Background()
 
 			// Act
@@ -896,7 +896,7 @@ func TestSubtitleService_FetchAndSaveMetadata(t *testing.T) {
 			tt.setupMocks(mockRepo, mockStorage)
 
 			// Service created without YouTubeService for testing error paths
-			service := NewSubtitleService(mockRepo, nil, nil, nil, nil, mockStorage)
+			service := NewSubtitleService(mockRepo, nil, nil, nil, nil, mockStorage, nil)
 			ctx := context.Background()
 
 			// Act
@@ -934,7 +934,7 @@ func TestSubtitleService_EdgeCases(t *testing.T) {
 				len(metadata.Files) == 3
 		})).Return(nil)
 
-		service := NewSubtitleService(mockRepo, nil, nil, nil, nil, mockStorage)
+		service := NewSubtitleService(mockRepo, nil, nil, nil, nil, mockStorage, nil)
 		ctx := context.Background()
 
 		err := service.CreateSubtitle(ctx, subtitle)
@@ -953,7 +953,7 @@ func TestSubtitleService_EdgeCases(t *testing.T) {
 			VideoID: videoID,
 		}, nil)
 
-		service := NewSubtitleService(mockRepo, nil, nil, nil, nil, mockStorage)
+		service := NewSubtitleService(mockRepo, nil, nil, nil, nil, mockStorage, nil)
 		ctx := context.Background()
 
 		result := service.HasSubtitles(ctx, videoID)
@@ -980,7 +980,7 @@ func TestSubtitleService_NewSubtitleService(t *testing.T) {
 			// Arrange & Act
 			mockRepo := new(MockSubtitleRepository)
 			mockStorage := new(MockStorage)
-			service := NewSubtitleService(mockRepo, nil, nil, nil, nil, mockStorage)
+			service := NewSubtitleService(mockRepo, nil, nil, nil, nil, mockStorage, nil)
 
 			// Assert
 			assert.NotNil(t, service)
@@ -1003,7 +1003,7 @@ func TestSubtitleService_ConcurrentOperations(t *testing.T) {
 			VideoID: videoID,
 		}, nil)
 
-		service := NewSubtitleService(mockRepo, nil, nil, nil, nil, mockStorage)
+		service := NewSubtitleService(mockRepo, nil, nil, nil, nil, mockStorage, nil)
 
 		const numGoroutines = 10
 		done := make(chan bool, numGoroutines)
@@ -1060,7 +1060,7 @@ func TestSubtitleService_ContextCancellation(t *testing.T) {
 			mockStorage := new(MockStorage)
 			tt.setupMocks(mockRepo)
 
-			service := NewSubtitleService(mockRepo, nil, nil, nil, nil, mockStorage)
+			service := NewSubtitleService(mockRepo, nil, nil, nil, nil, mockStorage, nil)
 			ctx, cancel := context.WithCancel(context.Background())
 			cancel() // Cancel immediately
 
@@ -1092,7 +1092,7 @@ func TestSubtitleService_BoundaryValues(t *testing.T) {
 			VideoID: longVideoID,
 		}, nil)
 
-		service := NewSubtitleService(mockRepo, nil, nil, nil, nil, mockStorage)
+		service := NewSubtitleService(mockRepo, nil, nil, nil, nil, mockStorage, nil)
 		ctx := context.Background()
 
 		result, err := service.GetSubtitle(ctx, longVideoID)
@@ -1117,7 +1117,7 @@ func TestSubtitleService_BoundaryValues(t *testing.T) {
 
 		mockRepo.On("SaveSubtitleMetadata", mock.Anything, mock.AnythingOfType("*model.SubtitleMetadata")).Return(nil)
 
-		service := NewSubtitleService(mockRepo, nil, nil, nil, nil, mockStorage)
+		service := NewSubtitleService(mockRepo, nil, nil, nil, nil, mockStorage, nil)
 		ctx := context.Background()
 
 		err := service.CreateSubtitle(ctx, subtitle)
@@ -1138,7 +1138,7 @@ func TestSubtitleService_BoundaryValues(t *testing.T) {
 
 		mockRepo.On("SaveSubtitleMetadata", mock.Anything, mock.AnythingOfType("*model.SubtitleMetadata")).Return(nil)
 
-		service := NewSubtitleService(mockRepo, nil, nil, nil, nil, mockStorage)
+		service := NewSubtitleService(mockRepo, nil, nil, nil, nil, mockStorage, nil)
 		ctx := context.Background()
 
 		err := service.CreateSubtitle(ctx, subtitle)
@@ -1159,7 +1159,7 @@ func TestSubtitleService_BoundaryValues(t *testing.T) {
 
 		mockRepo.On("SaveSubtitleMetadata", mock.Anything, mock.AnythingOfType("*model.SubtitleMetadata")).Return(nil)
 
-		service := NewSubtitleService(mockRepo, nil, nil, nil, nil, mockStorage)
+		service := NewSubtitleService(mockRepo, nil, nil, nil, nil, mockStorage, nil)
 		ctx := context.Background()
 
 		err := service.CreateSubtitle(ctx, subtitle)

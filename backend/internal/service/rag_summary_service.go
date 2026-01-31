@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"path/filepath"
+	"regexp"
 	"sort"
 	"strings"
 	"time"
@@ -25,6 +26,7 @@ type RAGSummaryService struct {
 	embeddingService   *EmbeddingService
 	chunkingService    *RAGChunkingService
 	vectorStore        storage.VectorStore
+	hybridSearch       *HybridSearchService // For BM25 fallback
 	subtitleRepo       repository.SubtitleRepository
 	summaryRepo        repository.SummaryRepository
 	chunkRepo          repository.ChunkRepository
@@ -68,6 +70,11 @@ func NewRAGSummaryService(
 		ragConfig:          ragConfig,
 		aiConfig:           aiConfig,
 	}
+}
+
+// SetHybridSearchService sets the hybrid search service for BM25 fallback
+func (s *RAGSummaryService) SetHybridSearchService(hybridSearch *HybridSearchService) {
+	s.hybridSearch = hybridSearch
 }
 
 // ProcessSubtitleForRAG processes a subtitle for RAG: chunks it, generates embeddings, and stores in vector DB
@@ -387,8 +394,9 @@ func (s *RAGSummaryService) GenerateDeepSummary(ctx context.Context, req *model.
 		zap.String("custom_query", req.CustomQuery),
 	)
 
-	// Check for cached deep summary (unless force refresh)
+	// Check for cached or in-flight deep summary (unless force refresh)
 	if !req.ForceRefresh {
+		// First check for completed summaries
 		cached, err := s.getCachedDeepSummary(ctx, req)
 		if err == nil && cached != nil {
 			metrics.SummaryCacheHits.WithLabelValues("deep").Inc()
@@ -398,6 +406,18 @@ func (s *RAGSummaryService) GenerateDeepSummary(ctx context.Context, req *model.
 			)
 			return cached, nil
 		}
+
+		// Check for in-flight summaries (pending/processing) with matching params
+		inFlight, err := s.getInFlightDeepSummary(ctx, req)
+		if err == nil && inFlight != nil {
+			s.logger.Info("returning in-flight deep summary",
+				zap.Int64("subtitle_id", req.SubtitleID),
+				zap.String("summary_id", inFlight.ID),
+				zap.String("status", inFlight.Status),
+			)
+			return inFlight, nil
+		}
+
 		metrics.SummaryCacheMisses.WithLabelValues("deep").Inc()
 	}
 
@@ -585,8 +605,45 @@ func (s *RAGSummaryService) GenerateDeepSummary(ctx context.Context, req *model.
 }
 
 // retrieveRelevantChunks retrieves chunks relevant to the deep summary request using RAG
+// Falls back to BM25 search if vector search fails
 func (s *RAGSummaryService) retrieveRelevantChunks(ctx context.Context, req *model.DeepSummaryRequest) ([]*model.ChunkResult, error) {
 	// Build search query from request
+	query := s.buildSearchQuery(req)
+
+	topK := s.ragConfig.Retrieval.TopK
+	if topK <= 0 {
+		topK = 10
+	}
+
+	// Try vector search first (with BM25 fallback)
+	results, err := s.vectorSearchWithFallback(ctx, query, req.SubtitleID, topK)
+	if err != nil {
+		return nil, err
+	}
+
+	// Filter by minimum relevance score
+	minScore := s.ragConfig.Retrieval.MinRelevanceScore
+	if minScore <= 0 {
+		minScore = 0.7
+	}
+
+	var filteredResults []*model.ChunkResult
+	for _, result := range results {
+		if result.RelevanceScore >= float32(minScore) {
+			filteredResults = append(filteredResults, result)
+		}
+	}
+
+	// Sort by relevance score (highest first)
+	sort.Slice(filteredResults, func(i, j int) bool {
+		return filteredResults[i].RelevanceScore > filteredResults[j].RelevanceScore
+	})
+
+	return filteredResults, nil
+}
+
+// buildSearchQuery constructs a search query from the request
+func (s *RAGSummaryService) buildSearchQuery(req *model.DeepSummaryRequest) string {
 	var queryParts []string
 
 	if req.CustomQuery != "" {
@@ -622,48 +679,51 @@ func (s *RAGSummaryService) retrieveRelevantChunks(ctx context.Context, req *mod
 		queryParts = append(queryParts, "important key main summary")
 	}
 
-	query := strings.Join(queryParts, " ")
+	return strings.Join(queryParts, " ")
+}
+
+// vectorSearchWithFallback attempts vector search, falling back to BM25 if it fails
+func (s *RAGSummaryService) vectorSearchWithFallback(ctx context.Context, query string, subtitleID int64, topK int) ([]*model.ChunkResult, error) {
+	// Check if vector search is available
+	if s.embeddingService == nil || s.vectorStore == nil {
+		s.logger.Debug("vector search unavailable, using BM25 fallback")
+		return s.bm25FallbackSearch(ctx, subtitleID, query, topK)
+	}
 
 	// Generate embedding for query
 	queryEmbedding, err := s.embeddingService.GenerateEmbedding(ctx, query)
 	if err != nil {
-		return nil, fmt.Errorf("failed to generate query embedding: %w", err)
+		s.logger.Warn("embedding generation failed, falling back to BM25",
+			zap.Error(err),
+			zap.Int64("subtitle_id", subtitleID),
+		)
+		return s.bm25FallbackSearch(ctx, subtitleID, query, topK)
 	}
 
 	// Search vector database
-	topK := s.ragConfig.Retrieval.TopK
-	if topK <= 0 {
-		topK = 10
-	}
-
-	filter := map[string]interface{}{
-		"subtitle_id": req.SubtitleID,
+	filter := map[string]any{
+		"subtitle_id": subtitleID,
 	}
 
 	searchResults, err := s.vectorStore.Search(ctx, queryEmbedding, topK, filter)
 	if err != nil {
-		return nil, fmt.Errorf("failed to search vector store: %w", err)
-	}
-
-	// Filter by minimum relevance score
-	minScore := s.ragConfig.Retrieval.MinRelevanceScore
-	if minScore <= 0 {
-		minScore = 0.7
-	}
-
-	var filteredResults []storage.SearchResult
-	for _, result := range searchResults {
-		if result.Score >= float32(minScore) {
-			filteredResults = append(filteredResults, result)
-		}
+		s.logger.Warn("vector search failed, falling back to BM25",
+			zap.Error(err),
+			zap.Int64("subtitle_id", subtitleID),
+		)
+		return s.bm25FallbackSearch(ctx, subtitleID, query, topK)
 	}
 
 	// Get chunk details from database
-	chunkIDs := make([]string, len(filteredResults))
+	chunkIDs := make([]string, len(searchResults))
 	scoreMap := make(map[string]float32)
-	for i, result := range filteredResults {
+	for i, result := range searchResults {
 		chunkIDs[i] = result.ID
 		scoreMap[result.ID] = result.Score
+	}
+
+	if len(chunkIDs) == 0 {
+		return []*model.ChunkResult{}, nil
 	}
 
 	chunks, err := s.chunkRepo.GetByIDs(ctx, chunkIDs)
@@ -680,12 +740,77 @@ func (s *RAGSummaryService) retrieveRelevantChunks(ctx context.Context, req *mod
 		}
 	}
 
-	// Sort by relevance score (highest first)
-	sort.Slice(results, func(i, j int) bool {
-		return results[i].RelevanceScore > results[j].RelevanceScore
-	})
-
 	return results, nil
+}
+
+// bm25FallbackSearch performs BM25 search when vector search is unavailable
+func (s *RAGSummaryService) bm25FallbackSearch(ctx context.Context, subtitleID int64, query string, topK int) ([]*model.ChunkResult, error) {
+	if s.hybridSearch == nil {
+		// No hybrid search available, fall back to returning all chunks
+		s.logger.Warn("no fallback search available, returning all chunks",
+			zap.Int64("subtitle_id", subtitleID),
+		)
+		chunks, err := s.chunkRepo.GetBySubtitle(ctx, subtitleID)
+		if err != nil {
+			return nil, fmt.Errorf("failed to get chunks: %w", err)
+		}
+
+		// Return chunks with default score
+		results := make([]*model.ChunkResult, len(chunks))
+		for i, chunk := range chunks {
+			results[i] = &model.ChunkResult{
+				Chunk:          chunk,
+				RelevanceScore: 0.5, // Default score for non-ranked chunks
+			}
+		}
+
+		// Limit to topK
+		if topK > 0 && len(results) > topK {
+			results = results[:topK]
+		}
+
+		return results, nil
+	}
+
+	// Use BM25-only search from hybrid search service
+	hybridResults, err := s.hybridSearch.BM25OnlySearch(ctx, query, subtitleID, topK)
+	if err != nil {
+		s.logger.Warn("BM25 search also failed",
+			zap.Error(err),
+			zap.Int64("subtitle_id", subtitleID),
+		)
+		return nil, fmt.Errorf("both vector and BM25 search failed: %w", err)
+	}
+
+	// Convert HybridSearchResult to ChunkResult
+	results := make([]*model.ChunkResult, len(hybridResults))
+	for i, hr := range hybridResults {
+		// Get full chunk from repo
+		chunks, err := s.chunkRepo.GetByIDs(ctx, []string{hr.ChunkID})
+		if err != nil || len(chunks) == 0 {
+			continue
+		}
+
+		results[i] = &model.ChunkResult{
+			Chunk:          chunks[0],
+			RelevanceScore: float32(hr.Score),
+		}
+	}
+
+	// Filter out nil results
+	var validResults []*model.ChunkResult
+	for _, r := range results {
+		if r != nil {
+			validResults = append(validResults, r)
+		}
+	}
+
+	s.logger.Info("BM25 fallback search completed",
+		zap.Int64("subtitle_id", subtitleID),
+		zap.Int("results", len(validResults)),
+	)
+
+	return validResults, nil
 }
 
 // buildBaseSummaryPrompt creates a prompt for base summary generation
@@ -857,22 +982,104 @@ func (s *RAGSummaryService) parseDeepSummaryResponse(content string) (*model.Dee
 	content = strings.TrimSpace(content)
 
 	// Remove markdown code blocks if present
-	if strings.HasPrefix(content, "```json") {
-		content = strings.TrimPrefix(content, "```json")
-		content = strings.TrimSuffix(content, "```")
+	if jsonContent, found := strings.CutPrefix(content, "```json"); found {
+		content = strings.TrimSuffix(jsonContent, "```")
+		content = strings.TrimSpace(content)
+	} else if jsonContent, found := strings.CutPrefix(content, "```"); found {
+		// Also handle plain ``` blocks
+		content = strings.TrimSuffix(jsonContent, "```")
 		content = strings.TrimSpace(content)
 	}
 
 	var data model.DeepSummaryData
 	if err := json.Unmarshal([]byte(content), &data); err != nil {
-		// If JSON parsing fails, create a simple structure with the raw content
+		// Log the error with details for debugging
+		contentPreview := content
+		if len(contentPreview) > 500 {
+			contentPreview = contentPreview[:500] + "..."
+		}
+
+		s.logger.Warn("failed to parse deep summary JSON response",
+			zap.Error(err),
+			zap.String("content_preview", contentPreview),
+			zap.Int("content_length", len(content)),
+			zap.String("error_position", extractJSONErrorPosition(err)),
+		)
+
+		// Try to extract partial data - look for an "overview" field
+		overview := extractFieldFromContent(content, "overview")
+		if overview == "" {
+			overview = extractFieldFromContent(content, "summary")
+		}
+		if overview == "" {
+			// Use first paragraph as overview
+			overview = extractFirstParagraph(content)
+		}
+
+		// Create a fallback structure with available data
 		return &model.DeepSummaryData{
-			Overview:      content,
+			Overview:      overview,
 			CustomContent: content,
 		}, nil
 	}
 
 	return &data, nil
+}
+
+// extractJSONErrorPosition extracts position info from JSON parsing errors
+func extractJSONErrorPosition(err error) string {
+	if err == nil {
+		return ""
+	}
+	errStr := err.Error()
+	// JSON errors often include "offset N" or "character N"
+	return errStr
+}
+
+// extractFieldFromContent tries to extract a field value from potentially malformed JSON
+func extractFieldFromContent(content, fieldName string) string {
+	// Look for "fieldName": "value" or "fieldName": "value..."
+	patterns := []string{
+		fmt.Sprintf(`"%s"\s*:\s*"([^"]+)"`, fieldName),
+		fmt.Sprintf(`"%s"\s*:\s*"([^"]*(?:\\.[^"]*)*)"`, fieldName),
+	}
+
+	for _, pattern := range patterns {
+		re := regexp.MustCompile(pattern)
+		matches := re.FindStringSubmatch(content)
+		if len(matches) > 1 {
+			return matches[1]
+		}
+	}
+
+	return ""
+}
+
+// extractFirstParagraph extracts the first meaningful paragraph from content
+func extractFirstParagraph(content string) string {
+	// Split by double newlines or single newlines
+	paragraphs := strings.Split(content, "\n\n")
+	if len(paragraphs) == 1 {
+		paragraphs = strings.Split(content, "\n")
+	}
+
+	for _, p := range paragraphs {
+		p = strings.TrimSpace(p)
+		// Skip very short paragraphs or JSON-like content
+		if len(p) > 50 && !strings.HasPrefix(p, "{") && !strings.HasPrefix(p, "[") {
+			// Limit length
+			if len(p) > 500 {
+				p = p[:500] + "..."
+			}
+			return p
+		}
+	}
+
+	// Fallback to first 500 chars
+	if len(content) > 500 {
+		return content[:500] + "..."
+	}
+	return content
 }
 
 // getCachedBaseSummary retrieves a cached base summary if available
@@ -1076,6 +1283,64 @@ func (s *RAGSummaryService) getCachedDeepSummary(ctx context.Context, req *model
 	}
 
 	return nil, fmt.Errorf("no cached deep summary found")
+}
+
+// getInFlightDeepSummary checks for in-flight (pending/processing) deep summaries with matching params
+// This prevents duplicate generation when concurrent requests arrive
+func (s *RAGSummaryService) getInFlightDeepSummary(ctx context.Context, req *model.DeepSummaryRequest) (*model.DeepSummaryResponse, error) {
+	paramsHash := HashParams(req)
+
+	// Get all summaries for this subtitle
+	summaries, err := s.summaryRepo.ListBySubtitle(ctx, req.SubtitleID)
+	if err != nil {
+		return nil, err
+	}
+
+	for _, summary := range summaries {
+		// Only check pending or processing deep summaries
+		if (summary.Status == "pending" || summary.Status == "processing") &&
+			strings.Contains(summary.StoragePath, "deep_") {
+
+			if summary.Language != req.Language {
+				continue
+			}
+
+			// Try to load and verify the params match
+			paramsPath := filepath.Join(filepath.Dir(summary.StoragePath), fmt.Sprintf("params_%s.json", summary.ID))
+			paramsData, err := s.storage.Get(ctx, paramsPath)
+			if err != nil {
+				continue
+			}
+
+			var storedParams model.DeepSummaryRequest
+			if err := json.Unmarshal(paramsData, &storedParams); err != nil {
+				continue
+			}
+
+			storedHash := HashParams(storedParams)
+			if storedHash == paramsHash {
+				s.logger.Info("found in-flight deep summary with matching params",
+					zap.String("summary_id", summary.ID),
+					zap.String("status", summary.Status),
+				)
+
+				return &model.DeepSummaryResponse{
+					ID:            summary.ID,
+					SubtitleID:    summary.SubtitleID,
+					BaseSummaryID: req.BaseSummaryID,
+					Tier:          "deep",
+					Status:        summary.Status, // "pending" or "processing"
+					Metadata: &model.SummaryMetadata{
+						Model:       summary.Model,
+						Provider:    summary.Provider,
+						GeneratedAt: summary.CreatedAt.Format(time.RFC3339),
+					},
+				}, nil
+			}
+		}
+	}
+
+	return nil, fmt.Errorf("no in-flight deep summary found")
 }
 
 // storeSummaryParams stores the request parameters for caching purposes
