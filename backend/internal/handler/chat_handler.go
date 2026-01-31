@@ -1,16 +1,21 @@
 package handler
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"net/http"
 	"strconv"
+	"time"
 
 	"github.com/Jacke/downsum/internal/model"
 	"github.com/Jacke/downsum/internal/service"
 	"github.com/go-chi/chi/v5"
 	"go.uber.org/zap"
 )
+
+// streamingTimeout is the maximum duration for a streaming chat request
+const streamingTimeout = 5 * time.Minute
 
 // ChatHandler handles chat-related HTTP requests
 type ChatHandler struct {
@@ -96,6 +101,10 @@ func (h *ChatHandler) HandleChat(w http.ResponseWriter, r *http.Request) {
 // @Failure 500 {object} model.ErrorResponse
 // @Router /rag/chat/stream [get]
 func (h *ChatHandler) HandleChatStream(w http.ResponseWriter, r *http.Request) {
+	// Add timeout to prevent indefinite streaming
+	ctx, cancel := context.WithTimeout(r.Context(), streamingTimeout)
+	defer cancel()
+
 	// Parse query parameters
 	subtitleIDStr := r.URL.Query().Get("subtitle_id")
 	subtitleID, err := strconv.ParseInt(subtitleIDStr, 10, 64)
@@ -123,11 +132,10 @@ func (h *ChatHandler) HandleChatStream(w http.ResponseWriter, r *http.Request) {
 
 	language := r.URL.Query().Get("language")
 
-	// Set SSE headers
+	// Set SSE headers (CORS is handled by middleware)
 	w.Header().Set("Content-Type", "text/event-stream")
 	w.Header().Set("Cache-Control", "no-cache")
 	w.Header().Set("Connection", "keep-alive")
-	w.Header().Set("Access-Control-Allow-Origin", "*")
 
 	// Get flusher
 	flusher, ok := w.(http.Flusher)
@@ -145,11 +153,27 @@ func (h *ChatHandler) HandleChatStream(w http.ResponseWriter, r *http.Request) {
 		Language:   language,
 	}
 
-	// Stream response
-	err = h.chatService.ChatStream(r.Context(), req, func(chunk *model.ChatStreamChunk) {
-		data, err := json.Marshal(chunk)
-		if err != nil {
-			h.logger.Error("failed to marshal chunk", zap.Error(err))
+	// Track if we've sent an error to avoid sending [DONE] after error
+	var hasError bool
+
+	// Stream response using context with timeout
+	err = h.chatService.ChatStream(ctx, req, func(chunk *model.ChatStreamChunk) {
+		if hasError {
+			return // Stop processing after error
+		}
+
+		// Check if chunk is an error type
+		if chunk.Type == "error" {
+			hasError = true
+		}
+
+		data, marshalErr := json.Marshal(chunk)
+		if marshalErr != nil {
+			h.logger.Error("failed to marshal chunk", zap.Error(marshalErr))
+			hasError = true
+			// Send error event to client
+			fmt.Fprintf(w, "data: {\"type\":\"error\",\"error\":\"serialization failed\"}\n\n")
+			flusher.Flush()
 			return
 		}
 		fmt.Fprintf(w, "data: %s\n\n", data)
@@ -158,10 +182,23 @@ func (h *ChatHandler) HandleChatStream(w http.ResponseWriter, r *http.Request) {
 
 	if err != nil {
 		h.logger.Error("streaming chat error", zap.Error(err))
-		// Error already sent via stream
+		// Only send error if we haven't already sent one
+		if !hasError {
+			errChunk := model.ChatStreamChunk{
+				Type:  "error",
+				Error: err.Error(),
+			}
+			if data, marshalErr := json.Marshal(errChunk); marshalErr == nil {
+				fmt.Fprintf(w, "data: %s\n\n", data)
+				flusher.Flush()
+			}
+			hasError = true
+		}
 	}
 
-	// Send done signal
-	fmt.Fprintf(w, "data: [DONE]\n\n")
-	flusher.Flush()
+	// Only send [DONE] if there was no error
+	if !hasError {
+		fmt.Fprintf(w, "data: [DONE]\n\n")
+		flusher.Flush()
+	}
 }

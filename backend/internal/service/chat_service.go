@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/Jacke/downsum/internal/config"
@@ -376,24 +377,49 @@ func (s *ChatService) ChatStream(ctx context.Context, req *model.ChatRequest, on
 		MaxTokens:   s.aiConfig.Summarization.MaxTokens,
 	}
 
-	// Create channel for streaming chunks
-	streamChunks := make(chan StreamChunk, 100)
+	// Create channel for streaming chunks (unbuffered for proper backpressure)
+	streamChunks := make(chan StreamChunk)
 
-	// Start streaming in a goroutine
-	var streamErr error
+	// Use WaitGroup and error channel to properly track goroutine
+	var wg sync.WaitGroup
+	errChan := make(chan error, 1)
+
+	wg.Add(1)
 	go func() {
-		streamErr = streamingProvider.GenerateCompletionStream(ctx, completionReq, streamChunks)
+		defer wg.Done()
+		err := streamingProvider.GenerateCompletionStream(ctx, completionReq, streamChunks)
+		if err != nil {
+			errChan <- err
+		}
 	}()
 
 	// Process stream chunks
 	var totalContent strings.Builder
+	var streamErr error
+
 	for chunk := range streamChunks {
+		// Check for context cancellation
+		select {
+		case <-ctx.Done():
+			streamErr = ctx.Err()
+			onChunk(&model.ChatStreamChunk{
+				Type:  "error",
+				Error: "Request cancelled",
+			})
+			// Wait for goroutine to finish
+			wg.Wait()
+			return streamErr
+		default:
+		}
+
 		if chunk.Error != nil {
+			streamErr = chunk.Error
 			onChunk(&model.ChatStreamChunk{
 				Type:  "error",
 				Error: chunk.Error.Error(),
 			})
-			return chunk.Error
+			// Don't return immediately, wait for channel to close
+			continue
 		}
 
 		if chunk.Content != "" {
@@ -407,6 +433,23 @@ func (s *ChatService) ChatStream(ctx context.Context, req *model.ChatRequest, on
 		if chunk.Done {
 			break
 		}
+	}
+
+	// Wait for goroutine to complete
+	wg.Wait()
+
+	// Check if there was an error from the provider
+	select {
+	case err := <-errChan:
+		if streamErr == nil {
+			streamErr = err
+		}
+	default:
+	}
+
+	// If there was an error, don't send citations/metadata
+	if streamErr != nil {
+		return streamErr
 	}
 
 	// Send citations

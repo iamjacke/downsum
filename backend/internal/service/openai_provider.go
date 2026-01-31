@@ -2,7 +2,9 @@ package service
 
 import (
 	"context"
+	"errors"
 	"fmt"
+	"io"
 
 	"github.com/Jacke/downsum/internal/config"
 	"github.com/sashabaranov/go-openai"
@@ -89,3 +91,83 @@ func (p *OpenAIProvider) GetModelInfo(modelName string) (*ModelInfo, error) {
 func (p *OpenAIProvider) GetProviderName() string {
 	return "openai"
 }
+
+// SupportsStreaming returns true as OpenAI supports streaming
+func (p *OpenAIProvider) SupportsStreaming() bool {
+	return true
+}
+
+// GenerateCompletionStream generates a streaming chat completion using OpenAI's API
+func (p *OpenAIProvider) GenerateCompletionStream(ctx context.Context, req *CompletionRequest, chunks chan<- StreamChunk) error {
+	defer close(chunks)
+
+	// Convert our generic messages to OpenAI's format
+	messages := make([]openai.ChatCompletionMessage, len(req.Messages))
+	for i, msg := range req.Messages {
+		messages[i] = openai.ChatCompletionMessage{
+			Role:    msg.Role,
+			Content: msg.Content,
+		}
+	}
+
+	// Create OpenAI streaming request
+	openaiReq := openai.ChatCompletionRequest{
+		Model:       req.Model,
+		Messages:    messages,
+		Temperature: float32(req.Temperature),
+		MaxTokens:   req.MaxTokens,
+		Stream:      true,
+	}
+
+	// Create stream
+	stream, err := p.client.CreateChatCompletionStream(ctx, openaiReq)
+	if err != nil {
+		chunks <- StreamChunk{Error: fmt.Errorf("openai stream error: %w", err)}
+		return err
+	}
+	defer stream.Close()
+
+	// Read from stream
+	for {
+		select {
+		case <-ctx.Done():
+			chunks <- StreamChunk{Error: ctx.Err(), Done: true}
+			return ctx.Err()
+		default:
+		}
+
+		response, err := stream.Recv()
+		if err != nil {
+			// Check if it's the end of stream
+			if errors.Is(err, io.EOF) {
+				chunks <- StreamChunk{Done: true}
+				return nil
+			}
+			chunks <- StreamChunk{Error: fmt.Errorf("stream read error: %w", err), Done: true}
+			return err
+		}
+
+		// Check for content
+		if len(response.Choices) > 0 {
+			choice := response.Choices[0]
+			chunk := StreamChunk{
+				Content: choice.Delta.Content,
+			}
+
+			// Check if this is the final chunk
+			if choice.FinishReason != "" {
+				chunk.Done = true
+				chunk.FinishReason = string(choice.FinishReason)
+			}
+
+			chunks <- chunk
+
+			if chunk.Done {
+				return nil
+			}
+		}
+	}
+}
+
+// Ensure OpenAIProvider implements StreamingAIProvider
+var _ StreamingAIProvider = (*OpenAIProvider)(nil)
