@@ -261,3 +261,45 @@ export const TONE_STYLES = [
 
 export type FocusArea = (typeof FOCUS_AREAS)[number];
 export type ToneStyle = (typeof TONE_STYLES)[number];
+
+// Chat Types
+export interface ChatMessage {
+  role: "user" | "assistant";
+  content: string;
+  timestamp?: string;
+  citations?: Citation[];
+}
+
+export interface ChatRequest {
+  subtitle_id: number;
+  message: string;
+  history?: ChatMessage[];
+  provider?: string;
+  model?: string;
+  top_k?: number;
+  language?: string;
+}
+
+export interface ChatResponse {
+  message: string;
+  citations?: Citation[];
+  metadata?: ChatMetadata;
+}
+
+export interface ChatMetadata {
+  token_count?: number;
+  cost?: number;
+  model?: string;
+  provider?: string;
+  chunks_retrieved?: number;
+  processing_ms?: number;
+}
+
+// Phase 2: Streaming types
+export interface ChatStreamChunk {
+  type: "content" | "citations" | "done" | "error";
+  content?: string;
+  citations?: Citation[];
+  metadata?: ChatMetadata;
+  error?: string;
+}

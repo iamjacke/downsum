@@ -145,6 +145,12 @@ func registerRoutes(app *App) {
 		if app.ragHandler != nil {
 			r.With(app.authConfig.AuthMiddleware(), app.authConfig.RequireAuth()).Group(func(r chi.Router) {
 				app.ragHandler.RegisterRoutes(r)
+				// Chat routes (part of RAG)
+				if app.chatHandler != nil {
+					r.Route("/rag", func(r chi.Router) {
+						app.chatHandler.RegisterRoutes(r)
+					})
+				}
 			})
 		}
 

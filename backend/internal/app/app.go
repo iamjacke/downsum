@@ -91,6 +91,7 @@ type App struct {
 	ragChunkingSvc   *service.RAGChunkingService
 	ragSummarySvc    *service.RAGSummaryService
 	hybridSearchSvc  *service.HybridSearchService
+	chatSvc          *service.ChatService
 	qdrantStore      *ragStorage.QdrantStore
 
 	// Handlers
@@ -107,6 +108,7 @@ type App struct {
 	playlistHandler       *handler.PlaylistHandler
 	browserTabsHandler    *handler.BrowserTabsHandler
 	ragHandler            *handler.RAGHandler
+	chatHandler           *handler.ChatHandler
 
 	authConfig *middleware.AuthConfig
 
@@ -468,6 +470,20 @@ func (app *App) initRAGServices(cfg *config.Config) {
 	// Set hybrid search for BM25 fallback
 	app.ragSummarySvc.SetHybridSearchService(app.hybridSearchSvc)
 	app.logger.Info("RAG summary service initialized with BM25 fallback")
+
+	// Initialize Chat service
+	app.chatSvc = service.NewChatService(
+		app.hybridSearchSvc,
+		app.chunkRepo,
+		app.subtitleRepo,
+		app.providerFactory,
+		app.tokenCounter,
+		app.apiUsageLogger,
+		app.logger,
+		cfg.AI,
+		cfg.RAG,
+	)
+	app.logger.Info("Chat service initialized")
 }
 
 // initWorkerPool инициализирует пул воркеров и регистрирует обработчики задач.
@@ -495,6 +511,7 @@ func (app *App) initWorkerPool() {
 		// Register RAG task handlers
 		app.pool.RegisterHandler(string(worker.TaskTypeRAGProcess), taskHandlers.HandleRAGProcessTask)
 		app.pool.RegisterHandler(string(worker.TaskTypeBaseSummary), taskHandlers.HandleBaseSummaryTask)
+		app.pool.RegisterHandler(string(worker.TaskTypeDeepSummary), taskHandlers.HandleDeepSummaryTask)
 
 		app.logger.Info("RAG task handlers registered")
 	} else {
@@ -573,6 +590,15 @@ func (app *App) initHandlers(cfg *config.Config) {
 			app.logger,
 		)
 		app.logger.Info("RAG handler initialized")
+	}
+
+	// Initialize Chat handler (if chat service is available)
+	if app.chatSvc != nil {
+		app.chatHandler = handler.NewChatHandler(
+			app.chatSvc,
+			app.logger,
+		)
+		app.logger.Info("Chat handler initialized")
 	}
 }
 
