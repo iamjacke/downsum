@@ -290,6 +290,24 @@ export const useSubtitleActions = () => {
     [apiClient]
   );
 
+  const retrySummary = useCallback(
+    async (summaryId: number) => {
+      console.debug("[subtitle-actions] retry summary", { summaryId });
+      const res = await apiClient.post(`/api/v1/summaries/${summaryId}/retry`);
+      if (!res.ok) {
+        const errorText = await res.text().catch(() => "");
+        console.error("[subtitle-actions] retry summary failed", {
+          summaryId,
+          status: res.status,
+          errorText,
+        });
+        throw new Error(errorText || `HTTP error! status: ${res.status}`);
+      }
+      return (await res.json()) as SummaryCreateResponse;
+    },
+    [apiClient]
+  );
+
   const bulkFetchSubtitles = useCallback(
     async (request: BulkFetchRequest) => {
       console.debug("[subtitle-actions] bulk fetch", request);
@@ -317,6 +335,7 @@ export const useSubtitleActions = () => {
     fetchSummaryContent,
     fetchSummariesForSubtitle,
     deleteSummary,
+    retrySummary,
     bulkFetchSubtitles,
   };
 };

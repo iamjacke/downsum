@@ -831,3 +831,119 @@ func (h *SubtitleHandler) RetryHandler(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusAccepted)
 	json.NewEncoder(w).Encode(response)
 }
+
+// VideoActionableStatus describes what actions can be taken on a video
+type VideoActionableStatus struct {
+	VideoID           string `json:"videoId"`
+	Title             string `json:"title"`
+	Status            string `json:"status"`
+	Error             string `json:"error,omitempty"`
+	ErrorType         string `json:"errorType,omitempty"`
+	IsTerminal        bool   `json:"isTerminal"`
+	IsRetryable       bool   `json:"isRetryable"`
+	RecommendedAction string `json:"recommendedAction"` // "retry", "delete", "wait", "manual"
+	UserMessage       string `json:"userMessage"`
+}
+
+// FailedVideosResponse contains information about all failed videos
+type FailedVideosResponse struct {
+	TotalFailed    int                     `json:"totalFailed"`
+	TerminalCount  int                     `json:"terminalCount"`
+	RetryableCount int                     `json:"retryableCount"`
+	Videos         []VideoActionableStatus `json:"videos"`
+}
+
+// GetFailedVideosHandler returns status information for all failed videos
+// @Summary Get failed videos with actionable status
+// @Description Returns list of failed videos with classification (terminal vs retryable)
+// @Tags subtitles
+// @Produce json
+// @Success 200 {object} FailedVideosResponse
+// @Router /subtitles/failed [get]
+func (h *SubtitleHandler) GetFailedVideosHandler(w http.ResponseWriter, r *http.Request) {
+	ctx := r.Context()
+
+	// Get all failed subtitles
+	subtitles, err := h.repo.GetFailedSubtitles(ctx)
+	if err != nil {
+		h.logger.Error("failed to get failed subtitles", zap.Error(err))
+		http.Error(w, "Failed to retrieve failed videos", http.StatusInternalServerError)
+		return
+	}
+
+	response := FailedVideosResponse{
+		TotalFailed: len(subtitles),
+		Videos:      make([]VideoActionableStatus, 0, len(subtitles)),
+	}
+
+	for _, sub := range subtitles {
+		classification := apperrors.ClassifyErrorString(sub.Error)
+
+		status := VideoActionableStatus{
+			VideoID:           sub.VideoID,
+			Title:             sub.Title,
+			Status:            sub.GetStatus(),
+			Error:             sub.Error,
+			ErrorType:         classification.TechnicalReason,
+			IsTerminal:        classification.IsTerminal,
+			IsRetryable:       classification.IsRetryable,
+			RecommendedAction: string(classification.RecommendedAction),
+			UserMessage:       classification.UserMessage,
+		}
+
+		response.Videos = append(response.Videos, status)
+
+		if classification.IsTerminal {
+			response.TerminalCount++
+		} else if classification.IsRetryable {
+			response.RetryableCount++
+		}
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(response)
+}
+
+// GetVideoStatusHandler returns actionable status for a specific video
+// @Summary Get video actionable status
+// @Description Returns classification and recommended action for a specific video
+// @Tags subtitles
+// @Param videoID path string true "Video ID"
+// @Produce json
+// @Success 200 {object} VideoActionableStatus
+// @Router /subtitles/{videoID}/status [get]
+func (h *SubtitleHandler) GetVideoStatusHandler(w http.ResponseWriter, r *http.Request) {
+	videoID := chi.URLParam(r, "videoID")
+	if videoID == "" {
+		http.Error(w, "Missing video ID", http.StatusBadRequest)
+		return
+	}
+
+	subtitle, err := h.repo.GetSubtitle(r.Context(), videoID)
+	if err != nil {
+		if apperrors.IsNotFound(err) {
+			http.Error(w, "Video not found", http.StatusNotFound)
+			return
+		}
+		h.logger.Error("failed to get subtitle", zap.String("video_id", videoID), zap.Error(err))
+		http.Error(w, "Failed to get video status", http.StatusInternalServerError)
+		return
+	}
+
+	classification := apperrors.ClassifyErrorString(subtitle.Error)
+
+	status := VideoActionableStatus{
+		VideoID:           subtitle.VideoID,
+		Title:             subtitle.Title,
+		Status:            subtitle.GetStatus(),
+		Error:             subtitle.Error,
+		ErrorType:         classification.TechnicalReason,
+		IsTerminal:        classification.IsTerminal,
+		IsRetryable:       classification.IsRetryable,
+		RecommendedAction: string(classification.RecommendedAction),
+		UserMessage:       classification.UserMessage,
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(status)
+}

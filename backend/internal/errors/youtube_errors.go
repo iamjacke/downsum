@@ -72,6 +72,104 @@ var retryableErrors = map[YouTubeErrorType]bool{
 	YouTubeErrorUnknown:          true,
 }
 
+// terminalErrors defines which error types are permanent and should never be retried
+// Terminal means the video will NEVER have subtitles available - no point in retrying
+var terminalErrors = map[YouTubeErrorType]bool{
+	YouTubeErrorVideoUnavailable: true,  // Video deleted/removed - terminal
+	YouTubeErrorVideoPrivate:     true,  // Private video - terminal (owner decision)
+	YouTubeErrorAgeRestricted:    false, // Could potentially be accessed with auth
+	YouTubeErrorGeoBlocked:       false, // Could be accessed from different region/VPN
+	YouTubeErrorCopyrightClaim:   true,  // Copyright block - terminal
+	YouTubeErrorLiveStream:       true,  // Live streams never have subs - terminal
+	YouTubeErrorNoCaptions:       true,  // No captions uploaded - terminal
+	YouTubeErrorRateLimited:      false, // Temporary - retry later
+	YouTubeErrorNetworkError:     false, // Temporary - retry later
+	YouTubeErrorUnknown:          false, // Unknown - allow retry
+}
+
+// ActionType represents what action can be taken on a failed video
+type ActionType string
+
+const (
+	ActionRetry  ActionType = "retry"  // Can be retried
+	ActionDelete ActionType = "delete" // Should be deleted (terminal failure)
+	ActionWait   ActionType = "wait"   // Wait and retry later (rate limit)
+	ActionManual ActionType = "manual" // Needs manual intervention
+)
+
+// FailureClassification provides detailed info about a failure
+type FailureClassification struct {
+	IsTerminal      bool       // True if no retry will ever help
+	IsRetryable     bool       // True if immediate retry might help
+	ShouldWait      bool       // True if should wait before retry (rate limit)
+	RecommendedAction ActionType // What to do with this video
+	UserMessage     string     // Message to show to user
+	TechnicalReason string     // Technical reason for developers
+}
+
+// ClassifyError returns detailed classification of an error
+func ClassifyError(err error) *FailureClassification {
+	if err == nil {
+		return &FailureClassification{
+			RecommendedAction: ActionRetry,
+			UserMessage:       "Ready to process",
+		}
+	}
+
+	// Try to extract YouTubeError
+	ytErr := GetYouTubeError(err)
+	if ytErr != nil {
+		return classifyYouTubeError(ytErr)
+	}
+
+	// Parse error string to detect YouTube errors
+	ytErr = ParseYouTubeError(err.Error())
+	return classifyYouTubeError(ytErr)
+}
+
+func classifyYouTubeError(ytErr *YouTubeError) *FailureClassification {
+	isTerminal := terminalErrors[ytErr.Type]
+	isRetryable := retryableErrors[ytErr.Type]
+
+	classification := &FailureClassification{
+		IsTerminal:      isTerminal,
+		IsRetryable:     isRetryable,
+		UserMessage:     ytErr.Message,
+		TechnicalReason: string(ytErr.Type),
+	}
+
+	switch {
+	case isTerminal:
+		classification.RecommendedAction = ActionDelete
+	case ytErr.Type == YouTubeErrorRateLimited:
+		classification.RecommendedAction = ActionWait
+		classification.ShouldWait = true
+	case isRetryable:
+		classification.RecommendedAction = ActionRetry
+	default:
+		classification.RecommendedAction = ActionManual
+	}
+
+	return classification
+}
+
+// IsTerminal returns true if the error is permanent and retry won't help
+func (e *YouTubeError) IsTerminal() bool {
+	return terminalErrors[e.Type]
+}
+
+// ClassifyErrorString classifies an error message string
+func ClassifyErrorString(errMsg string) *FailureClassification {
+	if errMsg == "" {
+		return &FailureClassification{
+			RecommendedAction: ActionRetry,
+			UserMessage:       "Ready to process",
+		}
+	}
+	ytErr := ParseYouTubeError(errMsg)
+	return classifyYouTubeError(ytErr)
+}
+
 // ParseYouTubeError parses a raw error message and returns a typed YouTubeError
 func ParseYouTubeError(rawError string) *YouTubeError {
 	lower := strings.ToLower(rawError)

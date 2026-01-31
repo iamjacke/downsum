@@ -227,6 +227,54 @@ func (h *TaskHandlers) HandleBaseSummaryTask(ctx context.Context, task *Task) er
 	return nil
 }
 
+// HandleDeepSummaryTask processes a deep summary generation task asynchronously.
+func (h *TaskHandlers) HandleDeepSummaryTask(ctx context.Context, task *Task) error {
+	payload, err := deepSummaryPayloadFromTask(task)
+	if err != nil {
+		h.logger.Error("HandleDeepSummaryTask invalid payload", zap.Error(err), zap.Any("task", task))
+		return NonRetryable(err)
+	}
+
+	if h.ragSummaryTasks == nil {
+		return NonRetryable(fmt.Errorf("RAG summary task service unavailable"))
+	}
+
+	h.logger.Info("processing deep summary task",
+		zap.Int64("subtitle_id", payload.SubtitleID),
+		zap.String("request_id", payload.RequestID),
+		zap.String("query", payload.Query),
+		zap.String("focus", payload.Focus),
+	)
+
+	if err := h.ragSummaryTasks.ProcessDeepSummaryTask(ctx, application.DeepSummaryTaskRequest{
+		SubtitleID:  payload.SubtitleID,
+		RequestID:   payload.RequestID,
+		Query:       payload.Query,
+		Focus:       payload.Focus,
+		Depth:       payload.Depth,
+		Style:       payload.Style,
+		Language:    payload.Language,
+		TopK:        payload.TopK,
+		Provider:    payload.Provider,
+		Model:       payload.Model,
+		CallbackURL: payload.CallbackURL,
+	}); err != nil {
+		// Check if error is retryable (rate limits, timeouts)
+		if service.IsRetryableError(err) {
+			return Retryable(err)
+		}
+		// Permanent errors (invalid parameters, etc.)
+		return NonRetryable(err)
+	}
+
+	h.logger.Info("deep summary task completed",
+		zap.Int64("subtitle_id", payload.SubtitleID),
+		zap.String("request_id", payload.RequestID),
+	)
+
+	return nil
+}
+
 type summaryTaskEnqueuer struct {
 	pool *Pool
 }
@@ -389,11 +437,15 @@ func summaryPayloadFromTask(task *Task) (SummaryTaskPayload, error) {
 		}
 		return summaryPayloadFromTask(&Task{Data: *payload})
 	}
-	switch task.Data.(type) {
+	// FIXED: Use switch variable binding instead of separate cast
+	switch payload := task.Data.(type) {
 	case VideoTaskPayload, *VideoTaskPayload, FetchTaskPayload, *FetchTaskPayload:
 		return SummaryTaskPayload{}, errMissingSummaryPayload
+	// Handle RAG payload types - they don't contain summary info
+	case RAGProcessPayload, *RAGProcessPayload, BaseSummaryPayload, *BaseSummaryPayload, DeepSummaryPayload, *DeepSummaryPayload:
+		return SummaryTaskPayload{}, errMissingSummaryPayload
 	case map[string]interface{}:
-		payload := task.Data.(map[string]interface{})
+		// payload is already bound from switch, no need for unsafe cast
 		rawSummaryID, ok := payload["summary_id"]
 		if !ok {
 			return SummaryTaskPayload{}, errMissingSummaryPayload
@@ -414,13 +466,9 @@ func summaryPayloadFromTask(task *Task) (SummaryTaskPayload, error) {
 			return SummaryTaskPayload{}, fmt.Errorf("missing or invalid template_id in task data")
 		}
 
-		language, _ := payload["language"].(string)
-		if language == "" {
-			language = "en"
-		}
-
-		provider, _ := payload["provider"].(string)
-		model, _ := payload["model"].(string)
+		language := getStringFromMap(payload, "language", "en")
+		provider := getStringFromMap(payload, "provider", "")
+		model := getStringFromMap(payload, "model", "")
 
 		return SummaryTaskPayload{
 			SummaryID:  summaryID,
@@ -494,6 +542,16 @@ func stringFromValue(value interface{}) (string, bool) {
 	}
 }
 
+// getStringFromMap safely extracts a string value from a map with a default fallback.
+func getStringFromMap(m map[string]interface{}, key, defaultValue string) string {
+	if val, ok := m[key]; ok {
+		if str, ok := val.(string); ok && str != "" {
+			return str
+		}
+	}
+	return defaultValue
+}
+
 func classifyFetchError(task *Task, err error) error {
 	// Check for legacy downsub errors
 	if errors.Is(err, downsub.ErrEmptyURL) || errors.Is(err, downsub.ErrNoSubtitleToken) {
@@ -544,12 +602,18 @@ func ragProcessPayloadFromTask(task *Task) (RAGProcessPayload, error) {
 		return *payload, nil
 	}
 	switch payload := task.Data.(type) {
+	// Handle other payload types that should not be used for RAG process
+	case VideoTaskPayload, *VideoTaskPayload, FetchTaskPayload, *FetchTaskPayload,
+		SummaryTaskPayload, *SummaryTaskPayload, BaseSummaryPayload, *BaseSummaryPayload,
+		DeepSummaryPayload, *DeepSummaryPayload:
+		return RAGProcessPayload{}, fmt.Errorf("wrong payload type for RAG task: %T", task.Data)
 	case map[string]interface{}:
 		subtitleID, ok := int64FromValue(payload["subtitle_id"])
 		if !ok || subtitleID <= 0 {
 			return RAGProcessPayload{}, fmt.Errorf("missing or invalid subtitle_id in task data")
 		}
-		videoID, _ := payload["video_id"].(string)
+		// Use helper function for safe string extraction with defaults
+		videoID := getStringFromMap(payload, "video_id", "")
 		return RAGProcessPayload{
 			SubtitleID: subtitleID,
 			VideoID:    videoID,
@@ -573,14 +637,20 @@ func baseSummaryPayloadFromTask(task *Task) (BaseSummaryPayload, error) {
 		return *payload, nil
 	}
 	switch payload := task.Data.(type) {
+	// Handle other payload types that should not be used for base summary
+	case VideoTaskPayload, *VideoTaskPayload, FetchTaskPayload, *FetchTaskPayload,
+		SummaryTaskPayload, *SummaryTaskPayload, RAGProcessPayload, *RAGProcessPayload,
+		DeepSummaryPayload, *DeepSummaryPayload:
+		return BaseSummaryPayload{}, fmt.Errorf("wrong payload type for base summary task: %T", task.Data)
 	case map[string]interface{}:
 		subtitleID, ok := int64FromValue(payload["subtitle_id"])
 		if !ok || subtitleID <= 0 {
 			return BaseSummaryPayload{}, fmt.Errorf("missing or invalid subtitle_id in task data")
 		}
-		language, _ := payload["language"].(string)
-		provider, _ := payload["provider"].(string)
-		model, _ := payload["model"].(string)
+		// Use helper function for safe string extraction with defaults
+		language := getStringFromMap(payload, "language", "")
+		provider := getStringFromMap(payload, "provider", "")
+		model := getStringFromMap(payload, "model", "")
 		return BaseSummaryPayload{
 			SubtitleID: subtitleID,
 			Language:   language,
@@ -589,5 +659,66 @@ func baseSummaryPayloadFromTask(task *Task) (BaseSummaryPayload, error) {
 		}, nil
 	default:
 		return BaseSummaryPayload{}, fmt.Errorf("unsupported payload type for base summary task: %T", task.Data)
+	}
+}
+
+func deepSummaryPayloadFromTask(task *Task) (DeepSummaryPayload, error) {
+	if payload, ok := PayloadAs[DeepSummaryPayload](task); ok {
+		if payload.SubtitleID <= 0 {
+			return DeepSummaryPayload{}, fmt.Errorf("invalid subtitle_id in deep summary payload")
+		}
+		return payload, nil
+	}
+	if payload, ok := PayloadAs[*DeepSummaryPayload](task); ok {
+		if payload == nil || payload.SubtitleID <= 0 {
+			return DeepSummaryPayload{}, fmt.Errorf("invalid subtitle_id in deep summary payload")
+		}
+		return *payload, nil
+	}
+	switch payload := task.Data.(type) {
+	// Handle other payload types that should not be used for deep summary
+	case VideoTaskPayload, *VideoTaskPayload, FetchTaskPayload, *FetchTaskPayload,
+		SummaryTaskPayload, *SummaryTaskPayload, RAGProcessPayload, *RAGProcessPayload,
+		BaseSummaryPayload, *BaseSummaryPayload:
+		return DeepSummaryPayload{}, fmt.Errorf("wrong payload type for deep summary task: %T", task.Data)
+	case map[string]interface{}:
+		subtitleID, ok := int64FromValue(payload["subtitle_id"])
+		if !ok || subtitleID <= 0 {
+			return DeepSummaryPayload{}, fmt.Errorf("missing or invalid subtitle_id in task data")
+		}
+
+		// Use helper function for safe string extraction with defaults
+		requestID := getStringFromMap(payload, "request_id", "")
+		query := getStringFromMap(payload, "query", "")
+		focus := getStringFromMap(payload, "focus", "")
+		depth := getStringFromMap(payload, "depth", "")
+		style := getStringFromMap(payload, "style", "")
+		language := getStringFromMap(payload, "language", "")
+		provider := getStringFromMap(payload, "provider", "")
+		model := getStringFromMap(payload, "model", "")
+		callbackURL := getStringFromMap(payload, "callback_url", "")
+
+		topK := 5 // default
+		if rawTopK, ok := payload["top_k"]; ok {
+			if topKVal, ok := int64FromValue(rawTopK); ok {
+				topK = int(topKVal)
+			}
+		}
+
+		return DeepSummaryPayload{
+			SubtitleID:  subtitleID,
+			RequestID:   requestID,
+			Query:       query,
+			Focus:       focus,
+			Depth:       depth,
+			Style:       style,
+			Language:    language,
+			TopK:        topK,
+			Provider:    provider,
+			Model:       model,
+			CallbackURL: callbackURL,
+		}, nil
+	default:
+		return DeepSummaryPayload{}, fmt.Errorf("unsupported payload type for deep summary task: %T", task.Data)
 	}
 }

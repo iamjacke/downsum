@@ -113,9 +113,10 @@ type App struct {
 	authConfig *middleware.AuthConfig
 
 	// Lifecycle-managed components (require Stop() on shutdown)
-	loggingMiddleware *middleware.LoggingMiddlewareInstance
-	rateLimiter       *middleware.RateLimiter
-	statusCleanupCtx  context.Context
+	loggingMiddleware  *middleware.LoggingMiddlewareInstance
+	rateLimiter        *middleware.RateLimiter
+	staleTaskDetector  *service.StaleTaskDetector
+	statusCleanupCtx   context.Context
 	statusCleanupCancel context.CancelFunc
 }
 
@@ -533,6 +534,29 @@ func (app *App) initWorkerPool() {
 
 	// Start worker pool
 	go app.pool.Start()
+
+	// Initialize and start stale task detector
+	app.initStaleTaskDetector()
+}
+
+// initStaleTaskDetector initializes the stale task detector service
+func (app *App) initStaleTaskDetector() {
+	// Create repository adapter
+	repoAdapter := NewStaleSubtitleRepositoryAdapter(app.subtitleRepo)
+
+	// Create detector with default config
+	config := service.DefaultStaleTaskDetectorConfig()
+
+	app.staleTaskDetector = service.NewStaleTaskDetector(
+		config,
+		app.pool, // *worker.Pool implements WorkerPoolChecker
+		repoAdapter,
+		app.logger,
+	)
+
+	// Start the detector
+	app.staleTaskDetector.Start()
+	app.logger.Info("Stale task detector initialized and started")
 }
 
 // initHandlers инициализирует HTTP handlers.
@@ -745,6 +769,11 @@ func (app *App) Shutdown() error {
 	app.pool.GracefulStop()
 
 	// Stop lifecycle-managed components to prevent goroutine leaks
+	if app.staleTaskDetector != nil {
+		app.staleTaskDetector.Stop()
+		app.logger.Info("Stopped stale task detector")
+	}
+
 	if app.statusCleanupCancel != nil {
 		app.statusCleanupCancel()
 		app.logger.Info("Stopped status cleanup goroutine")

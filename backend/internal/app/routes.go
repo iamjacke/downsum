@@ -95,7 +95,11 @@ func registerRoutes(app *App) {
 			r.Get("/{videoID}/files/{filename}", app.subtitleHandler.ViewHandler)
 			r.Get("/{videoID}/summary", app.subtitleHandler.ViewSummaryHandler)
 			r.Get("/{videoID}/status", app.statusHandler.Handle)
+			r.Get("/{videoID}/actionable-status", app.subtitleHandler.GetVideoStatusHandler)
 			r.Post("/{videoID}/retry", app.subtitleHandler.RetryHandler)
+
+			// Failed videos management
+			r.Get("/failed", app.subtitleHandler.GetFailedVideosHandler)
 		})
 
 		// Auth routes
@@ -144,14 +148,15 @@ func registerRoutes(app *App) {
 		// RAG routes - require authentication (if RAG is enabled)
 		if app.ragHandler != nil {
 			r.With(app.authConfig.AuthMiddleware(), app.authConfig.RequireAuth()).Group(func(r chi.Router) {
+				// RAG handler registers routes under /rag
 				app.ragHandler.RegisterRoutes(r)
-				// Chat routes (part of RAG)
-				if app.chatHandler != nil {
-					r.Route("/rag", func(r chi.Router) {
-						app.chatHandler.RegisterRoutes(r)
-					})
-				}
 			})
+			// Chat routes (part of RAG) - register under /rag/chat
+			if app.chatHandler != nil {
+				r.With(app.authConfig.AuthMiddleware(), app.authConfig.RequireAuth()).Route("/rag/chat", func(r chi.Router) {
+					app.chatHandler.RegisterRoutes(r)
+				})
+			}
 		}
 
 		// Worker pool status - require admin role

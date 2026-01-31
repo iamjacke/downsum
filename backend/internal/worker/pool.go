@@ -426,6 +426,65 @@ func (p *Pool) Stats() PoolStats {
 	}
 }
 
+// HasTask checks if a task with the given ID exists in the queue
+func (p *Pool) HasTask(taskID string) bool {
+	p.queueMu.RLock()
+	defer p.queueMu.RUnlock()
+	_, exists := p.queue[taskID]
+	return exists
+}
+
+// HasTaskByVideoID checks if any task for a given video ID exists in the queue
+func (p *Pool) HasTaskByVideoID(videoID string) bool {
+	p.queueMu.RLock()
+	defer p.queueMu.RUnlock()
+	for _, task := range p.queue {
+		if task.ID == videoID || (task.Data != nil && taskContainsVideoID(task, videoID)) {
+			return true
+		}
+	}
+	return false
+}
+
+// taskContainsVideoID checks if task data contains a specific video ID
+func taskContainsVideoID(task *Task, videoID string) bool {
+	// Check FetchTaskPayload struct
+	if payload, ok := task.Data.(FetchTaskPayload); ok {
+		return payload.VideoID == videoID
+	}
+
+	// Check SummaryTaskPayload struct (has SubtitleID, not VideoID)
+	// Skip this type as it doesn't contain VideoID
+
+	// Check DeepSummaryPayload struct (has SubtitleID, not VideoID)
+	// Skip this type as it doesn't contain VideoID
+
+	// Check map patterns (for generic task data)
+	if data, ok := task.Data.(map[string]interface{}); ok {
+		if vid, exists := data["video_id"]; exists && vid == videoID {
+			return true
+		}
+	}
+
+	// Check if task ID contains the videoID (pattern: "fetch_{videoID}")
+	if len(task.ID) > 6 && task.ID[:6] == "fetch_" {
+		return task.ID[6:] == videoID
+	}
+
+	return false
+}
+
+// GetTaskIDs returns all task IDs currently in the queue
+func (p *Pool) GetTaskIDs() []string {
+	p.queueMu.RLock()
+	defer p.queueMu.RUnlock()
+	ids := make([]string, 0, len(p.queue))
+	for id := range p.queue {
+		ids = append(ids, id)
+	}
+	return ids
+}
+
 // Errors
 var (
 	ErrPoolStopped           = errors.New("worker pool is stopped")

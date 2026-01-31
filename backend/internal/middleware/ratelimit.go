@@ -1,6 +1,7 @@
 package middleware
 
 import (
+	"context"
 	"net/http"
 	"sync"
 	"time"
@@ -40,6 +41,8 @@ type RateLimiter struct {
 	limiters      map[string]*customLimiter
 	mu            sync.RWMutex
 	cleanupTicker *time.Ticker
+	ctx           context.Context
+	cancel        context.CancelFunc
 }
 
 // NewRateLimiter creates a new rate limiter with the given configuration
@@ -48,10 +51,13 @@ func NewRateLimiter(config *RateLimiterConfig) *RateLimiter {
 		config = DefaultRateLimiterConfig()
 	}
 
+	ctx, cancel := context.WithCancel(context.Background())
 	rl := &RateLimiter{
 		config:        config,
 		limiters:      make(map[string]*customLimiter),
 		cleanupTicker: time.NewTicker(config.CleanupInterval),
+		ctx:           ctx,
+		cancel:        cancel,
 	}
 
 	// Start cleanup goroutine
@@ -62,14 +68,30 @@ func NewRateLimiter(config *RateLimiterConfig) *RateLimiter {
 
 // cleanup removes old rate limiters periodically
 func (rl *RateLimiter) cleanup() {
-	for range rl.cleanupTicker.C {
-		rl.mu.Lock()
-		for key, limiter := range rl.limiters {
-			if time.Since(limiter.lastAccess) > rl.config.CleanupInterval {
-				delete(rl.limiters, key)
+	for {
+		select {
+		case <-rl.ctx.Done():
+			return
+		case <-rl.cleanupTicker.C:
+			rl.mu.Lock()
+			for key, limiter := range rl.limiters {
+				if time.Since(limiter.lastAccess) > rl.config.CleanupInterval {
+					delete(rl.limiters, key)
+				}
 			}
+			rl.mu.Unlock()
 		}
-		rl.mu.Unlock()
+	}
+}
+
+// Stop gracefully stops the rate limiter cleanup goroutine.
+// It should be called when the rate limiter is no longer needed to prevent goroutine leaks.
+func (rl *RateLimiter) Stop() {
+	if rl.cancel != nil {
+		rl.cancel()
+	}
+	if rl.cleanupTicker != nil {
+		rl.cleanupTicker.Stop()
 	}
 }
 
@@ -94,17 +116,22 @@ func (rl *RateLimiter) getLimiter(key string) *customLimiter {
 // RateLimitMiddleware creates a new rate limiting middleware
 func RateLimitMiddleware(config *RateLimiterConfig) func(http.Handler) http.Handler {
 	limiter := NewRateLimiter(config)
+	return RateLimitMiddlewareWithInstance(limiter)
+}
 
+// RateLimitMiddlewareWithInstance creates a rate limiting middleware using an existing RateLimiter instance.
+// This allows the RateLimiter to be managed externally (e.g., for proper shutdown).
+func RateLimitMiddlewareWithInstance(limiter *RateLimiter) func(http.Handler) http.Handler {
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			var key string
 
-			// Create key based on configuration
-			if config.IPBased && config.PathBased {
+			// Create key based on configuration (use limiter's config)
+			if limiter.config.IPBased && limiter.config.PathBased {
 				key = r.RemoteAddr + ":" + r.URL.Path
-			} else if config.IPBased {
+			} else if limiter.config.IPBased {
 				key = r.RemoteAddr
-			} else if config.PathBased {
+			} else if limiter.config.PathBased {
 				key = r.URL.Path
 			} else {
 				key = "global"

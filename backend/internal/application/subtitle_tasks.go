@@ -37,6 +37,7 @@ type StateManagerPort interface {
 // SubtitleRepositoryPort provides access to subtitle records.
 type SubtitleRepositoryPort interface {
 	GetByVideoID(ctx context.Context, videoID string) (*model.Subtitle, error)
+	MarkSubtitleFailed(ctx context.Context, id int64, errorMsg, errorType string) error
 }
 
 // SummaryServicePort provides access to summary operations used by tasks.
@@ -119,6 +120,32 @@ func NewSubtitleTaskService(
 	}
 }
 
+// setErrorState sets error state both in-memory and persists to database.
+func (s *SubtitleTaskService) setErrorState(ctx context.Context, videoID string, err error, errorType string) {
+	s.stateManager.SetState(videoID, service.StateError, 0, err)
+
+	// Also persist error to database so retry logic works correctly
+	// Skip if repository is not available (e.g., in some tests)
+	if s.subtitleRepo == nil {
+		return
+	}
+
+	subtitle, getErr := s.subtitleRepo.GetByVideoID(ctx, videoID)
+	if getErr != nil || subtitle == nil {
+		s.logger.Warn("failed to get subtitle for error persistence",
+			zap.String("video_id", videoID),
+			zap.Error(getErr))
+		return
+	}
+
+	if markErr := s.subtitleRepo.MarkSubtitleFailed(ctx, subtitle.ID, err.Error(), errorType); markErr != nil {
+		s.logger.Warn("failed to persist error to database",
+			zap.String("video_id", videoID),
+			zap.Int64("subtitle_id", subtitle.ID),
+			zap.Error(markErr))
+	}
+}
+
 // FetchSubtitles downloads subtitle formats and updates status.
 func (s *SubtitleTaskService) FetchSubtitles(ctx context.Context, videoID string, opts FetchSubtitleOptions) error {
 	maxRetries := opts.MaxRetries
@@ -130,7 +157,7 @@ func (s *SubtitleTaskService) FetchSubtitles(ctx context.Context, videoID string
 
 	pyOut, err := s.subtitleSvc.GetSubtitleGoOutputWithRetry(ctx, videoID, maxRetries)
 	if err != nil {
-		s.stateManager.SetState(videoID, service.StateError, 0, err)
+		s.setErrorState(ctx, videoID, err, "fetch_error")
 		return err
 	}
 
@@ -169,7 +196,7 @@ func (s *SubtitleTaskService) FetchSubtitles(ctx context.Context, videoID string
 
 	if len(errs) > 0 {
 		joinedErr := errors.Join(errs...)
-		s.stateManager.SetState(videoID, service.StateError, 0, joinedErr)
+		s.setErrorState(ctx, videoID, joinedErr, "download_error")
 		return joinedErr
 	}
 
@@ -179,7 +206,7 @@ func (s *SubtitleTaskService) FetchSubtitles(ctx context.Context, videoID string
 		s.logger.Error("subtitle validation failed",
 			zap.String("videoID", videoID),
 			zap.Error(err))
-		s.stateManager.SetState(videoID, service.StateError, 0, err)
+		s.setErrorState(ctx, videoID, err, "validation_error")
 		return fmt.Errorf("subtitle validation failed: %w", err)
 	}
 
@@ -197,7 +224,7 @@ func (s *SubtitleTaskService) SummarizeSubtitle(ctx context.Context, videoID str
 
 	summary, err := s.subtitleSvc.GetSubtitleContent(ctx, videoID, "summary")
 	if err != nil {
-		s.stateManager.SetState(videoID, service.StateError, 0, err)
+		s.setErrorState(ctx, videoID, err, "summary_error")
 		return err
 	}
 
@@ -207,7 +234,7 @@ func (s *SubtitleTaskService) SummarizeSubtitle(ctx context.Context, videoID str
 		filepath.Join(videoID, "summary.txt"),
 		[]byte(summary),
 	); err != nil {
-		s.stateManager.SetState(videoID, service.StateError, 0, err)
+		s.setErrorState(ctx, videoID, err, "summary_storage_error")
 		return err
 	}
 

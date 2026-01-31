@@ -3,15 +3,19 @@ import { Button } from "./ui/button";
 import { Skeleton } from "./ui/skeleton";
 import { cn } from "@/lib/utils";
 import { STATUS_LABELS, formatDate } from "@/lib/summary-utils";
+import { RefreshCw } from "lucide-react";
 
 interface SummaryListTableProps {
   summaries: SummaryItem[];
   selectedSummary: SummaryItem | null;
   onOpenSummary: (summary: SummaryItem) => void;
   onDeleteSummary: (summaryId: number) => void;
+  onRetrySummary?: (summary: SummaryItem) => void;
   deletingSummaryId: number | null;
+  retryingSummaryId: number | null;
   deleteErrors: Record<number, string>;
   deleteMessages: Record<number, string>;
+  retryErrors: Record<number, string>;
   loading?: boolean;
 }
 
@@ -20,9 +24,12 @@ export const SummaryListTable = ({
   selectedSummary,
   onOpenSummary,
   onDeleteSummary,
+  onRetrySummary,
   deletingSummaryId,
+  retryingSummaryId,
   deleteErrors,
   deleteMessages,
+  retryErrors,
   loading = false,
 }: SummaryListTableProps) => {
   if (loading) {
@@ -88,8 +95,29 @@ export const SummaryListTable = ({
                         {deleteErrors[summary.id]}
                       </span>
                     )}
+                    {retryErrors[summary.id] && (
+                      <span className="text-[11px] text-rose-500">
+                        {retryErrors[summary.id]}
+                      </span>
+                    )}
                   </div>
                   <div className="flex items-start justify-end gap-1">
+                    {summary.status === "failed" && onRetrySummary && (
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="h-6 px-2 text-[11px] text-amber-600 border-amber-200 hover:bg-amber-50"
+                        onClick={() => onRetrySummary(summary)}
+                        disabled={retryingSummaryId === summary.id}
+                      >
+                        {retryingSummaryId === summary.id ? (
+                          <RefreshCw className="h-3 w-3 animate-spin" />
+                        ) : (
+                          <RefreshCw className="h-3 w-3" />
+                        )}
+                        <span className="ml-1">Retry</span>
+                      </Button>
+                    )}
                     <Button
                       variant="outline"
                       size="sm"

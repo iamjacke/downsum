@@ -12,6 +12,7 @@ import (
 type RAGSummaryTaskPort interface {
 	ProcessSubtitleForRAG(ctx context.Context, subtitleID int64) error
 	GenerateBaseSummary(ctx context.Context, req *model.BaseSummaryRequest) (*model.BaseSummaryResponse, error)
+	GenerateDeepSummary(ctx context.Context, req *model.DeepSummaryRequest) (*model.DeepSummaryResponse, error)
 }
 
 // RAGSummaryTaskService handles RAG summary task orchestration.
@@ -97,4 +98,93 @@ type BaseSummaryTaskRequest struct {
 	Language   string
 	Provider   string
 	Model      string
+}
+
+// DeepSummaryTaskRequest contains parameters for deep summary generation task.
+type DeepSummaryTaskRequest struct {
+	SubtitleID  int64
+	RequestID   string
+	Query       string
+	Focus       string
+	Depth       string
+	Style       string
+	Language    string
+	TopK        int
+	Provider    string
+	Model       string
+	CallbackURL string
+}
+
+// ProcessDeepSummaryTask generates a deep summary for a subtitle asynchronously.
+func (s *RAGSummaryTaskService) ProcessDeepSummaryTask(ctx context.Context, req DeepSummaryTaskRequest) error {
+	if req.SubtitleID <= 0 {
+		return fmt.Errorf("invalid subtitle ID: %d", req.SubtitleID)
+	}
+
+	language := req.Language
+	if language == "" {
+		language = "en"
+	}
+
+	s.logger.Info("starting deep summary generation task",
+		zap.Int64("subtitle_id", req.SubtitleID),
+		zap.String("request_id", req.RequestID),
+		zap.String("query", req.Query),
+		zap.String("focus", req.Focus),
+		zap.String("language", language),
+	)
+
+	// Build focus areas from focus type
+	var focusAreas []string
+	if req.Focus != "" {
+		focusAreas = []string{req.Focus}
+	}
+
+	// Map depth to max_length
+	maxLength := "medium"
+	switch req.Depth {
+	case "basic":
+		maxLength = "brief"
+	case "comprehensive":
+		maxLength = "comprehensive"
+	}
+
+	result, err := s.ragSummarySvc.GenerateDeepSummary(ctx, &model.DeepSummaryRequest{
+		SubtitleID:        req.SubtitleID,
+		CustomQuery:       req.Query,
+		FocusAreas:        focusAreas,
+		ToneStyle:         req.Style,
+		MaxLength:         maxLength,
+		Language:          language,
+		Provider:          req.Provider,
+		Model:             req.Model,
+		IncludeTimestamps: true,
+		IncludeTopics:     true,
+		IncludeCitations:  true,
+	})
+	if err != nil {
+		s.logger.Error("deep summary generation failed",
+			zap.Int64("subtitle_id", req.SubtitleID),
+			zap.String("request_id", req.RequestID),
+			zap.Error(err),
+		)
+		return fmt.Errorf("deep summary generation failed: %w", err)
+	}
+
+	s.logger.Info("deep summary generation completed",
+		zap.Int64("subtitle_id", req.SubtitleID),
+		zap.String("request_id", req.RequestID),
+		zap.String("summary_id", result.ID),
+	)
+
+	// If callback URL is provided, notify the caller
+	// (Callback notification is handled separately to avoid blocking the task)
+	if req.CallbackURL != "" {
+		s.logger.Info("callback URL provided, notification should be handled externally",
+			zap.String("callback_url", req.CallbackURL),
+			zap.String("summary_id", result.ID),
+		)
+	}
+
+	return nil
 }

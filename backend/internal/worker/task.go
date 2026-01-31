@@ -13,6 +13,7 @@ const (
 	TaskTypeDelete      TaskType = "delete"
 	TaskTypeRAGProcess  TaskType = "rag_process"
 	TaskTypeBaseSummary TaskType = "base_summary"
+	TaskTypeDeepSummary TaskType = "deep_summary"
 )
 
 // VideoTaskPayload is a typed payload for video-related tasks.
@@ -50,6 +51,21 @@ type BaseSummaryPayload struct {
 	Language   string
 	Provider   string
 	Model      string
+}
+
+// DeepSummaryPayload carries deep summary generation parameters.
+type DeepSummaryPayload struct {
+	SubtitleID   int64
+	Query        string
+	Focus        string
+	Depth        string
+	Style        string
+	Language     string
+	TopK         int
+	Provider     string
+	Model        string
+	CallbackURL  string // Optional URL to notify when complete
+	RequestID    string // Unique ID to track the request
 }
 
 // PayloadAs extracts a typed payload from a task.
@@ -189,5 +205,41 @@ func NewBaseSummaryTask(subtitleID int64, language, provider, model string) *Tas
 		},
 		Priority:   PriorityNormal,
 		MaxRetries: 3,
+	}
+}
+
+// NewDeepSummaryTask creates a new deep summary generation task.
+// This task generates a detailed, query-focused deep summary using RAG retrieval.
+// Parameters:
+//   - subtitleID: The ID of the subtitle to analyze
+//   - requestID: Unique ID to track this async request
+//   - query: Optional user question/focus area
+//   - focus: Focus type (overview, technical, etc.)
+//   - depth: Detail depth (basic, detailed, comprehensive)
+//   - style: Summary style (narrative, bullet, academic)
+//   - language: Target language for the summary
+//   - topK: Number of chunks to retrieve for context
+//   - provider: AI provider to use
+//   - model: Specific model to use
+//   - callbackURL: Optional URL to POST result when complete
+func NewDeepSummaryTask(subtitleID int64, requestID string, query, focus, depth, style, language string, topK int, provider, model, callbackURL string) *Task {
+	return &Task{
+		ID:   fmt.Sprintf("deep_summary_%d_%s", subtitleID, requestID),
+		Type: string(TaskTypeDeepSummary),
+		Data: DeepSummaryPayload{
+			SubtitleID:  subtitleID,
+			Query:       query,
+			Focus:       focus,
+			Depth:       depth,
+			Style:       style,
+			Language:    language,
+			TopK:        topK,
+			Provider:    provider,
+			Model:       model,
+			CallbackURL: callbackURL,
+			RequestID:   requestID,
+		},
+		Priority:   PriorityNormal,
+		MaxRetries: 2, // Lower retries for expensive operations
 	}
 }

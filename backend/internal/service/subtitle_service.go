@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"github.com/Jacke/downsum/internal/config"
+	apperrors "github.com/Jacke/downsum/internal/errors"
 	"github.com/Jacke/downsum/internal/model"
 	"github.com/Jacke/downsum/internal/repository"
 	"github.com/Jacke/downsum/internal/storage"
@@ -287,8 +288,13 @@ func (s *SubtitleService) DownloadAndSaveSubtitle(ctx context.Context, videoID s
 	return s.contentSvc.DownloadAndSaveSubtitle(ctx, videoID, format)
 }
 
-// RetrySubtitle resets a failed subtitle back to pending status for retry.
+// StaleSubtitleThreshold is the duration after which a pending/processing subtitle is considered stale
+const StaleSubtitleThreshold = 5 * time.Minute
+
+// RetrySubtitle resets a failed or stale subtitle back to pending status for retry.
 // This is used when a subtitle download failed and the user wants to retry.
+// Also allows retry for pending/processing subtitles that have been stuck for too long.
+// Terminal failures (video deleted, private, no captions) cannot be retried.
 //
 // Parameters:
 //   - ctx: The context for the operation
@@ -304,11 +310,61 @@ func (s *SubtitleService) RetrySubtitle(ctx context.Context, videoID string) (*m
 		return nil, fmt.Errorf("failed to get subtitle: %w", err)
 	}
 
-	// Only allow retry for failed subtitles
+	// Check if retry is allowed based on status
 	currentStatus := subtitle.GetStatus()
-	if currentStatus != "failed" && currentStatus != "error" {
-		return nil, fmt.Errorf("cannot retry subtitle with status '%s': only failed subtitles can be retried", currentStatus)
+	canRetry := false
+	reason := ""
+
+	switch currentStatus {
+	case "failed", "error":
+		// Check if this is a terminal failure (no point in retrying)
+		classification := apperrors.ClassifyErrorString(subtitle.Error)
+		if classification.IsTerminal {
+			s.logger.Info("retry blocked for terminal failure",
+				zap.String("video_id", videoID),
+				zap.String("error_type", classification.TechnicalReason),
+				zap.String("user_message", classification.UserMessage),
+			)
+			return nil, fmt.Errorf("cannot retry: %s (this is a permanent error, retry won't help)", classification.UserMessage)
+		}
+
+		// Check if we should wait (rate limit)
+		if classification.ShouldWait {
+			return nil, fmt.Errorf("rate limited - please wait a few minutes before retrying")
+		}
+
+		canRetry = true
+		reason = "failed status (retryable)"
+	case "pending", "processing", "downloading":
+		// Allow retry for stale pending/processing subtitles
+		staleTime := time.Since(subtitle.UpdatedAt)
+		if staleTime > StaleSubtitleThreshold {
+			canRetry = true
+			reason = fmt.Sprintf("stale %s (stuck for %v)", currentStatus, staleTime.Round(time.Second))
+			s.logger.Warn("allowing retry for stale subtitle",
+				zap.String("video_id", videoID),
+				zap.String("status", currentStatus),
+				zap.Duration("stale_time", staleTime),
+			)
+		}
+	case "completed":
+		// Don't allow retry for completed subtitles (use refetch instead)
+		canRetry = false
 	}
+
+	if !canRetry {
+		if currentStatus == "pending" || currentStatus == "processing" || currentStatus == "downloading" {
+			staleTime := time.Since(subtitle.UpdatedAt)
+			return nil, fmt.Errorf("cannot retry subtitle with status '%s': still processing (last update %v ago, need %v to be considered stale)",
+				currentStatus, staleTime.Round(time.Second), StaleSubtitleThreshold)
+		}
+		return nil, fmt.Errorf("cannot retry subtitle with status '%s': only failed or stale subtitles can be retried", currentStatus)
+	}
+
+	s.logger.Info("retry allowed",
+		zap.String("video_id", videoID),
+		zap.String("reason", reason),
+	)
 
 	// Reset status to pending and clear error fields
 	subtitle.Status = sql.NullString{String: "pending", Valid: true}

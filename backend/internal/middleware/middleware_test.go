@@ -2,9 +2,11 @@ package middleware
 
 import (
 	"bytes"
+	"encoding/base64"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -129,6 +131,184 @@ func TestValidationMiddleware(t *testing.T) {
 				assert.NoError(t, err)
 				assert.Equal(t, tt.expectedError, response.Message)
 			}
+		})
+	}
+}
+
+func TestAdminAuthMiddleware_NoCredentialsConfigured(t *testing.T) {
+	logger, _ := zap.NewDevelopment()
+
+	// Clear any existing env vars
+	originalUsername := os.Getenv("ADMIN_USERNAME")
+	originalPassword := os.Getenv("ADMIN_PASSWORD")
+	originalEnv := os.Getenv("APP_ENV")
+	defer func() {
+		os.Setenv("ADMIN_USERNAME", originalUsername)
+		os.Setenv("ADMIN_PASSWORD", originalPassword)
+		os.Setenv("APP_ENV", originalEnv)
+	}()
+
+	os.Unsetenv("ADMIN_USERNAME")
+	os.Unsetenv("ADMIN_PASSWORD")
+
+	tests := []struct {
+		name           string
+		appEnv         string
+		expectedStatus int
+		expectedBody   string
+	}{
+		{
+			name:           "no credentials in development",
+			appEnv:         "development",
+			expectedStatus: http.StatusForbidden,
+			expectedBody:   "Admin credentials not configured\n",
+		},
+		{
+			name:           "no credentials in production",
+			appEnv:         "production",
+			expectedStatus: http.StatusForbidden,
+			expectedBody:   "Admin access disabled\n",
+		},
+		{
+			name:           "no credentials in PROD",
+			appEnv:         "PROD",
+			expectedStatus: http.StatusForbidden,
+			expectedBody:   "Admin access disabled\n",
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			os.Setenv("APP_ENV", tt.appEnv)
+
+			config := &AdminAuthConfig{
+				Username:            "",
+				Password:            "",
+				Logger:              logger,
+				DisableInProduction: tt.appEnv == "production" || tt.appEnv == "PROD",
+			}
+
+			req := httptest.NewRequest("GET", "/admin", nil)
+			w := httptest.NewRecorder()
+
+			handler := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				w.WriteHeader(http.StatusOK)
+			})
+
+			AdminAuthMiddlewareWithConfig(config)(handler).ServeHTTP(w, req)
+
+			assert.Equal(t, tt.expectedStatus, w.Code)
+			assert.Equal(t, tt.expectedBody, w.Body.String())
+		})
+	}
+}
+
+func TestAdminAuthMiddleware_ValidCredentials(t *testing.T) {
+	logger, _ := zap.NewDevelopment()
+
+	config := &AdminAuthConfig{
+		Username:            "testadmin",
+		Password:            "testpassword",
+		Logger:              logger,
+		DisableInProduction: false,
+	}
+
+	tests := []struct {
+		name           string
+		username       string
+		password       string
+		expectedStatus int
+	}{
+		{
+			name:           "valid credentials",
+			username:       "testadmin",
+			password:       "testpassword",
+			expectedStatus: http.StatusOK,
+		},
+		{
+			name:           "wrong username",
+			username:       "wronguser",
+			password:       "testpassword",
+			expectedStatus: http.StatusUnauthorized,
+		},
+		{
+			name:           "wrong password",
+			username:       "testadmin",
+			password:       "wrongpassword",
+			expectedStatus: http.StatusUnauthorized,
+		},
+		{
+			name:           "no credentials provided",
+			username:       "",
+			password:       "",
+			expectedStatus: http.StatusUnauthorized,
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			req := httptest.NewRequest("GET", "/admin", nil)
+			if tt.username != "" || tt.password != "" {
+				auth := base64.StdEncoding.EncodeToString([]byte(tt.username + ":" + tt.password))
+				req.Header.Set("Authorization", "Basic "+auth)
+			}
+			w := httptest.NewRecorder()
+
+			handler := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				w.WriteHeader(http.StatusOK)
+			})
+
+			AdminAuthMiddlewareWithConfig(config)(handler).ServeHTTP(w, req)
+
+			assert.Equal(t, tt.expectedStatus, w.Code)
+
+			if tt.expectedStatus == http.StatusUnauthorized {
+				assert.Contains(t, w.Header().Get("WWW-Authenticate"), "Basic realm=")
+			}
+		})
+	}
+}
+
+func TestAdminAuthConfig_IsConfigured(t *testing.T) {
+	tests := []struct {
+		name     string
+		username string
+		password string
+		want     bool
+	}{
+		{
+			name:     "both set",
+			username: "admin",
+			password: "password",
+			want:     true,
+		},
+		{
+			name:     "only username",
+			username: "admin",
+			password: "",
+			want:     false,
+		},
+		{
+			name:     "only password",
+			username: "",
+			password: "password",
+			want:     false,
+		},
+		{
+			name:     "neither set",
+			username: "",
+			password: "",
+			want:     false,
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			config := &AdminAuthConfig{
+				Username: tt.username,
+				Password: tt.password,
+			}
+			assert.Equal(t, tt.want, config.IsConfigured())
 		})
 	}
 }
