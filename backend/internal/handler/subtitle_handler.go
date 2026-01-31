@@ -610,6 +610,10 @@ func (h *SubtitleHandler) storeFailedBulkItem(ctx context.Context, item BulkFetc
 }
 
 func (h *SubtitleHandler) storeFailedSubtitle(ctx context.Context, videoID string, urlValue string, errorMsg string) (*model.SubtitleMetadata, error) {
+	return h.storeFailedSubtitleWithType(ctx, videoID, urlValue, errorMsg, "")
+}
+
+func (h *SubtitleHandler) storeFailedSubtitleWithType(ctx context.Context, videoID string, urlValue string, errorMsg string, errorType string) (*model.SubtitleMetadata, error) {
 	if videoID == "" {
 		videoID = h.syntheticVideoID(urlValue)
 	}
@@ -623,6 +627,7 @@ func (h *SubtitleHandler) storeFailedSubtitle(ctx context.Context, videoID strin
 		URL:       urlValue,
 		CreatedAt: time.Now(),
 		Error:     errorMsg,
+		ErrorType: errorType,
 		Status: &model.SubtitleStatus{
 			State:    "failed",
 			Progress: 0,
@@ -748,4 +753,81 @@ func (h *SubtitleHandler) ViewHandler(w http.ResponseWriter, r *http.Request) {
 
 	w.Header().Set("Content-Type", "text/plain; charset=utf-8")
 	w.Write(content)
+}
+
+// RetryResponse represents the response from subtitle retry endpoint
+type RetryResponse struct {
+	VideoID string `json:"videoId"`
+	Status  string `json:"status"`
+	Message string `json:"message,omitempty"`
+}
+
+// RetryHandler handles POST /api/v1/subtitles/{videoID}/retry
+// @Summary Retry failed subtitle download
+// @Description Resets a failed subtitle to pending status and resubmits it for download
+// @Tags subtitles
+// @Accept json
+// @Produce json
+// @Param videoID path string true "Video ID"
+// @Success 202 {object} RetryResponse "Retry task submitted"
+// @Failure 400 {object} model.ErrorResponse "Cannot retry non-failed subtitle"
+// @Failure 404 {object} model.ErrorResponse "Subtitle not found"
+// @Failure 500 {object} model.ErrorResponse "Internal server error"
+// @Security BearerAuth
+// @Router /subtitles/{videoID}/retry [post]
+func (h *SubtitleHandler) RetryHandler(w http.ResponseWriter, r *http.Request) {
+	videoID := chi.URLParam(r, "videoID")
+	if videoID == "" {
+		http.Error(w, "Missing video ID", http.StatusBadRequest)
+		return
+	}
+
+	// Reset the subtitle status to pending
+	subtitle, err := h.subSvc.RetrySubtitle(r.Context(), videoID)
+	if err != nil {
+		h.logger.Error("failed to retry subtitle",
+			zap.String("video_id", videoID),
+			zap.Error(err),
+		)
+
+		// Check if it's a "cannot retry" error (bad request)
+		if strings.Contains(err.Error(), "cannot retry") {
+			http.Error(w, err.Error(), http.StatusBadRequest)
+			return
+		}
+
+		// Check if it's a not found error
+		if apperrors.IsNotFound(err) {
+			http.Error(w, "Subtitle not found", http.StatusNotFound)
+			return
+		}
+
+		http.Error(w, "Failed to retry subtitle", http.StatusInternalServerError)
+		return
+	}
+
+	// Submit task to worker pool with high priority
+	if err := h.taskSvc.SubmitSubtitleFetch(r.Context(), videoID, nil, nil, false); err != nil {
+		h.logger.Error("failed to submit retry task",
+			zap.String("video_id", videoID),
+			zap.Error(err),
+		)
+		http.Error(w, "Failed to queue retry task", http.StatusInternalServerError)
+		return
+	}
+
+	h.logger.Info("subtitle retry task submitted",
+		zap.String("video_id", videoID),
+		zap.Int64("subtitle_id", subtitle.ID),
+	)
+
+	response := RetryResponse{
+		VideoID: videoID,
+		Status:  "pending",
+		Message: "Subtitle retry task submitted successfully",
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(http.StatusAccepted)
+	json.NewEncoder(w).Encode(response)
 }

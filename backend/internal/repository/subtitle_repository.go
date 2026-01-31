@@ -26,8 +26,8 @@ func NewSQLiteSubtitleRepository(db *sqlx.DB) *SQLiteSubtitleRepository {
 // Create creates a new subtitle
 func (r *SQLiteSubtitleRepository) Create(ctx context.Context, subtitle *model.Subtitle) error {
 	query := `
-		INSERT INTO subtitles (video_id, title, added_at, author, author_url, url, thumbnail, user_id, status, error, created_at, updated_at)
-		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+		INSERT INTO subtitles (video_id, title, added_at, author, author_url, url, thumbnail, user_id, status, error, error_type, created_at, updated_at)
+		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
 	`
 	status := subtitle.Status
 	if !status.Valid || status.String == "" {
@@ -44,6 +44,7 @@ func (r *SQLiteSubtitleRepository) Create(ctx context.Context, subtitle *model.S
 		subtitle.UserID,
 		status,
 		subtitle.Error,
+		subtitle.ErrorType,
 		time.Now(),
 		time.Now(),
 	)
@@ -100,7 +101,7 @@ func (r *SQLiteSubtitleRepository) GetAll(ctx context.Context) ([]*model.Subtitl
 func (r *SQLiteSubtitleRepository) Update(ctx context.Context, subtitle *model.Subtitle) error {
 	query := `
 		UPDATE subtitles
-		SET title = ?, added_at = ?, author = ?, author_url = ?, url = ?, thumbnail = ?, user_id = ?, status = ?, error = ?, updated_at = ?
+		SET title = ?, added_at = ?, author = ?, author_url = ?, url = ?, thumbnail = ?, user_id = ?, status = ?, error = ?, error_type = ?, updated_at = ?
 		WHERE id = ?
 	`
 	_, err := r.db.ExecContext(ctx, query,
@@ -113,6 +114,7 @@ func (r *SQLiteSubtitleRepository) Update(ctx context.Context, subtitle *model.S
 		subtitle.UserID,
 		subtitle.Status,
 		subtitle.Error,
+		subtitle.ErrorType,
 		time.Now(),
 		subtitle.ID,
 	)
@@ -162,10 +164,10 @@ func (r *SQLiteSubtitleRepository) DeleteSubtitle(ctx context.Context, videoID s
 func (r *SQLiteSubtitleRepository) SaveSubtitleMetadata(ctx context.Context, metadata *model.SubtitleMetadata) error {
 	query := `
 		INSERT INTO subtitles (
-			video_id, title, added_at, author, author_url, thumbnail, url, status, error, created_at
+			video_id, title, added_at, author, author_url, thumbnail, url, status, error, error_type, created_at
 		) VALUES (
 			:video_id, :title, :added_at, :author, :author_url, :thumbnail, :url,
-			COALESCE(NULLIF(:status, ''), 'pending'), :error, :created_at
+			COALESCE(NULLIF(:status, ''), 'pending'), :error, :error_type, :created_at
 		) ON CONFLICT(video_id) DO UPDATE SET
 			title = :title,
 			added_at = :added_at,
@@ -175,6 +177,7 @@ func (r *SQLiteSubtitleRepository) SaveSubtitleMetadata(ctx context.Context, met
 			url = :url,
 			status = CASE WHEN :status != '' THEN :status ELSE status END,
 			error = :error,
+			error_type = :error_type,
 			updated_at = CURRENT_TIMESTAMP
 	`
 	// Создаем временную структуру для сохранения
@@ -188,6 +191,7 @@ func (r *SQLiteSubtitleRepository) SaveSubtitleMetadata(ctx context.Context, met
 		URL       string    `db:"url"`
 		Status    string    `db:"status"`
 		Error     string    `db:"error"`
+		ErrorType string    `db:"error_type"`
 		CreatedAt time.Time `db:"created_at"`
 	}
 
@@ -211,6 +215,7 @@ func (r *SQLiteSubtitleRepository) SaveSubtitleMetadata(ctx context.Context, met
 		URL:       metadata.URL,
 		Status:    status,
 		Error:     metadata.Error,
+		ErrorType: metadata.ErrorType,
 		CreatedAt: metadata.CreatedAt,
 	}
 

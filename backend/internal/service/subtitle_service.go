@@ -3,15 +3,18 @@ package service
 
 import (
 	"context"
+	"database/sql"
 	"encoding/json"
 	"fmt"
 	"path/filepath"
+	"time"
 
 	"github.com/Jacke/downsum/internal/config"
 	"github.com/Jacke/downsum/internal/model"
 	"github.com/Jacke/downsum/internal/repository"
 	"github.com/Jacke/downsum/internal/storage"
 	"github.com/jmoiron/sqlx"
+	"go.uber.org/zap"
 )
 
 // SubtitleService handles subtitle-related business logic.
@@ -24,6 +27,7 @@ type SubtitleService struct {
 	cfg          *config.Config
 	db           *sqlx.DB
 	storage      storage.Storage
+	logger       *zap.Logger
 }
 
 // NewSubtitleService creates a new instance of SubtitleService.
@@ -35,7 +39,11 @@ func NewSubtitleService(
 	cfg *config.Config,
 	db *sqlx.DB,
 	storage storage.Storage,
+	logger *zap.Logger,
 ) *SubtitleService {
+	if logger == nil {
+		logger = zap.NewNop()
+	}
 	return &SubtitleService{
 		subtitleRepo: subtitleRepo,
 		contentSvc:   contentSvc,
@@ -43,6 +51,7 @@ func NewSubtitleService(
 		cfg:          cfg,
 		db:           db,
 		storage:      storage,
+		logger:       logger,
 	}
 }
 
@@ -276,4 +285,46 @@ func (s *SubtitleService) GetAbsolutePath(videoID, filename string) (string, boo
 //   - error: Any error that occurred during download
 func (s *SubtitleService) DownloadAndSaveSubtitle(ctx context.Context, videoID string, format string) ([]byte, error) {
 	return s.contentSvc.DownloadAndSaveSubtitle(ctx, videoID, format)
+}
+
+// RetrySubtitle resets a failed subtitle back to pending status for retry.
+// This is used when a subtitle download failed and the user wants to retry.
+//
+// Parameters:
+//   - ctx: The context for the operation
+//   - videoID: The video ID of the failed subtitle to retry
+//
+// Returns:
+//   - *model.Subtitle: The subtitle with updated status (pending)
+//   - error: Any error that occurred during the retry setup
+func (s *SubtitleService) RetrySubtitle(ctx context.Context, videoID string) (*model.Subtitle, error) {
+	// Get the existing subtitle
+	subtitle, err := s.subtitleRepo.GetSubtitle(ctx, videoID)
+	if err != nil {
+		return nil, fmt.Errorf("failed to get subtitle: %w", err)
+	}
+
+	// Only allow retry for failed subtitles
+	currentStatus := subtitle.GetStatus()
+	if currentStatus != "failed" && currentStatus != "error" {
+		return nil, fmt.Errorf("cannot retry subtitle with status '%s': only failed subtitles can be retried", currentStatus)
+	}
+
+	// Reset status to pending and clear error fields
+	subtitle.Status = sql.NullString{String: "pending", Valid: true}
+	subtitle.Error = ""
+	subtitle.ErrorType = ""
+	subtitle.UpdatedAt = time.Now()
+
+	// Update the subtitle in database
+	if err := s.subtitleRepo.Update(ctx, subtitle); err != nil {
+		return nil, fmt.Errorf("failed to update subtitle status: %w", err)
+	}
+
+	s.logger.Info("subtitle reset to pending for retry",
+		zap.String("video_id", videoID),
+		zap.Int64("subtitle_id", subtitle.ID),
+	)
+
+	return subtitle, nil
 }

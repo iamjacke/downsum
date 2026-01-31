@@ -1,5 +1,44 @@
 export type ContentFormat = "txt" | "srt" | "sum";
 
+// YouTube Error Types
+export type YouTubeErrorType =
+  | "video_unavailable"
+  | "video_private"
+  | "age_restricted"
+  | "geo_blocked"
+  | "copyright_claim"
+  | "live_stream"
+  | "no_captions"
+  | "rate_limited"
+  | "network_error"
+  | "unknown";
+
+export const YOUTUBE_ERROR_MESSAGES: Record<YouTubeErrorType, string> = {
+  video_unavailable: "Видео недоступно",
+  video_private: "Приватное видео",
+  age_restricted: "Возрастное ограничение",
+  geo_blocked: "Заблокировано в вашем регионе",
+  copyright_claim: "Заблокировано за нарушение авторских прав",
+  live_stream: "Прямой эфир - нет субтитров",
+  no_captions: "У видео нет субтитров",
+  rate_limited: "Слишком много запросов - попробуйте позже",
+  network_error: "Ошибка сети - попробуйте снова",
+  unknown: "Неизвестная ошибка",
+};
+
+export const YOUTUBE_ERROR_RETRYABLE: Record<YouTubeErrorType, boolean> = {
+  video_unavailable: false,
+  video_private: false,
+  age_restricted: false,
+  geo_blocked: false,
+  copyright_claim: false,
+  live_stream: false,
+  no_captions: false,
+  rate_limited: true,
+  network_error: true,
+  unknown: true,
+};
+
 export type SummaryStatus = {
   status?: string;
   tokenCount?: number;
@@ -24,6 +63,8 @@ export type SubtitleData = {
   summaryId?: number;
   summaryStatus?: SummaryStatus;
   status?: SubtitleStatus;
+  error?: string;
+  errorType?: YouTubeErrorType;
 };
 
 export type SubtitleStatus = {

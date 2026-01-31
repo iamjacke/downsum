@@ -109,6 +109,12 @@ type App struct {
 	ragHandler            *handler.RAGHandler
 
 	authConfig *middleware.AuthConfig
+
+	// Lifecycle-managed components (require Stop() on shutdown)
+	loggingMiddleware *middleware.LoggingMiddlewareInstance
+	rateLimiter       *middleware.RateLimiter
+	statusCleanupCtx  context.Context
+	statusCleanupCancel context.CancelFunc
 }
 
 // New создает новый экземпляр приложения с конфигурацией.
@@ -274,6 +280,12 @@ func (app *App) initRepositories() {
 func (app *App) initServices(cfg *config.Config) {
 	app.storageSvc = storage.NewStorageService(app.logger)
 	app.statusSvc = service.NewStatusService(app.logger, app.storageSvc)
+
+	// Start status cleanup goroutine to prevent memory leaks from unbounded status maps
+	app.statusCleanupCtx, app.statusCleanupCancel = context.WithCancel(context.Background())
+	go app.statusSvc.CleanupOldStatuses(app.statusCleanupCtx, 24*time.Hour)
+	app.logger.Info("Started status cleanup goroutine", zap.Duration("max_age", 24*time.Hour))
+
 	app.userSvc = service.NewUserService(app.logger, app.userRepo)
 	app.userSettingsSvc = service.NewUserSettingsService(app.logger, app.userSettingsRepo)
 
@@ -314,6 +326,7 @@ func (app *App) initServices(cfg *config.Config) {
 		app.cfg,
 		app.db,
 		app.storageSvc,
+		app.logger,
 	)
 
 	// Set the subtitleSvc reference in contentSvc to complete the wiring
@@ -426,6 +439,17 @@ func (app *App) initRAGServices(cfg *config.Config) {
 		vectorStore = app.qdrantStore
 	}
 
+	// Initialize Hybrid Search Service first (needed for RAG fallback)
+	hybridConfig := service.DefaultHybridSearchConfig()
+	app.hybridSearchSvc = service.NewHybridSearchService(
+		app.embeddingSvc,
+		vectorStore,
+		app.chunkRepo,
+		app.logger,
+		hybridConfig,
+	)
+	app.logger.Info("Hybrid search service initialized")
+
 	app.ragSummarySvc = service.NewRAGSummaryService(
 		app.embeddingSvc,
 		app.ragChunkingSvc,
@@ -441,18 +465,9 @@ func (app *App) initRAGServices(cfg *config.Config) {
 		cfg.RAG,
 		cfg.AI,
 	)
-	app.logger.Info("RAG summary service initialized")
-
-	// Initialize Hybrid Search Service
-	hybridConfig := service.DefaultHybridSearchConfig()
-	app.hybridSearchSvc = service.NewHybridSearchService(
-		app.embeddingSvc,
-		vectorStore,
-		app.chunkRepo,
-		app.logger,
-		hybridConfig,
-	)
-	app.logger.Info("Hybrid search service initialized")
+	// Set hybrid search for BM25 fallback
+	app.ragSummarySvc.SetHybridSearchService(app.hybridSearchSvc)
+	app.logger.Info("RAG summary service initialized with BM25 fallback")
 }
 
 // initWorkerPool инициализирует пул воркеров и регистрирует обработчики задач.
@@ -523,6 +538,10 @@ func (app *App) initHandlers(cfg *config.Config) {
 
 	app.statusHandler = handler.NewStatusHandler(app.statusSvc, app.logger)
 	app.summaryHandler = handler.NewSummaryHandler(app.summarySvc, app.pool, app.storageSvc, app.logger)
+	// Set retry priority from config (defaults to "normal" if not set)
+	if app.cfg.Worker.RetryPriority != "" {
+		app.summaryHandler.SetRetryPriority(app.cfg.Worker.RetryPriority)
+	}
 	promptTemplateSvc := service.NewPromptTemplateService(app.promptRepo)
 	app.promptTemplateHandler = handler.NewPromptTemplateHandler(promptTemplateSvc, app.logger)
 	app.adminHandler = handler.NewAdminHandler(app.subtitleSvc, app.summarySvc, app.statusSvc, app.logger)
@@ -698,6 +717,28 @@ func (app *App) Shutdown() error {
 
 	// Graceful stop worker pool
 	app.pool.GracefulStop()
+
+	// Stop lifecycle-managed components to prevent goroutine leaks
+	if app.statusCleanupCancel != nil {
+		app.statusCleanupCancel()
+		app.logger.Info("Stopped status cleanup goroutine")
+	}
+
+	if app.rateLimiter != nil {
+		app.rateLimiter.Stop()
+		app.logger.Info("Stopped rate limiter")
+	}
+
+	if app.loggingMiddleware != nil {
+		app.loggingMiddleware.Stop()
+		app.logger.Info("Stopped logging middleware")
+	}
+
+	// Close embedding service (stops cache cleanup goroutine)
+	if app.embeddingSvc != nil {
+		app.embeddingSvc.Close()
+		app.logger.Info("Stopped embedding cache cleanup goroutine")
+	}
 
 	// Close database
 	if app.db != nil {

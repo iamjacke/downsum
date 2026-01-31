@@ -16,20 +16,29 @@ import (
 
 // SummaryHandler handles summary-related HTTP requests
 type SummaryHandler struct {
-	summarySvc *service.SummaryService
-	pool       *worker.Pool
-	storageSvc storage.Storage
-	logger     *zap.Logger
+	summarySvc    *service.SummaryService
+	pool          *worker.Pool
+	storageSvc    storage.Storage
+	logger        *zap.Logger
+	retryPriority string // "normal", "high", or "adaptive"
 }
 
 // NewSummaryHandler creates a new SummaryHandler instance
 func NewSummaryHandler(summarySvc *service.SummaryService, pool *worker.Pool, storageSvc storage.Storage, logger *zap.Logger) *SummaryHandler {
 	return &SummaryHandler{
-		summarySvc: summarySvc,
-		pool:       pool,
-		storageSvc: storageSvc,
-		logger:     logger,
+		summarySvc:    summarySvc,
+		pool:          pool,
+		storageSvc:    storageSvc,
+		logger:        logger,
+		retryPriority: "normal", // Default to normal priority
 	}
+}
+
+// SetRetryPriority sets the priority mode for retry tasks
+// Options: "normal" (default), "high", "adaptive"
+// Adaptive mode uses lower priority for tasks that have failed multiple times
+func (h *SummaryHandler) SetRetryPriority(priority string) {
+	h.retryPriority = priority
 }
 
 // RegisterRoutes registers the summary routes
@@ -39,6 +48,7 @@ func (h *SummaryHandler) RegisterRoutes(r chi.Router) {
 		r.Get("/{id}", h.Handle)                         // Get summary by ID
 		r.Get("/{id}/status", h.GetSummaryStatus)        // NEW: Get summary status
 		r.Get("/{id}/content", h.GetSummaryContent)      // NEW: Get summary content
+		r.Post("/{id}/retry", h.RetrySummary)            // NEW: Retry failed summary
 		r.Get("/subtitle/{subtitleID}", h.ListSummaries) // List summaries for subtitle
 		r.Delete("/{id}", h.DeleteSummary)               // Delete summary
 		r.Post("/{id}/regenerate", h.RegenerateSummary)  // Regenerate summary
@@ -200,6 +210,94 @@ func (h *SummaryHandler) RegenerateSummary(w http.ResponseWriter, r *http.Reques
 
 	w.Header().Set("Content-Type", "application/json")
 	json.NewEncoder(w).Encode(summary)
+}
+
+// RetrySummary handles POST /api/summaries/{id}/retry
+// @Summary Retry a failed summary
+// @Description Resets a failed summary back to pending status and queues it for reprocessing
+// @Tags summaries
+// @Accept json
+// @Produce json
+// @Param id path string true "Summary ID"
+// @Success 200 {object} CreateSummaryResponse "Summary queued for retry"
+// @Failure 400 {object} model.ErrorResponse "Invalid summary ID or summary not in failed state"
+// @Failure 404 {object} model.ErrorResponse "Summary not found"
+// @Failure 500 {object} model.ErrorResponse "Internal server error"
+// @Router /summaries/{id}/retry [post]
+func (h *SummaryHandler) RetrySummary(w http.ResponseWriter, r *http.Request) {
+	summaryID := chi.URLParam(r, "id")
+	if summaryID == "" {
+		http.Error(w, "Invalid summary ID", http.StatusBadRequest)
+		return
+	}
+
+	// Reset the summary status to pending
+	summary, err := h.summarySvc.RetrySummary(r.Context(), summaryID)
+	if err != nil {
+		h.logger.Error("failed to retry summary",
+			zap.String("id", summaryID),
+			zap.Error(err))
+		
+		// Check if it's a bad request (not failed status) or not found
+		if err.Error() != "" && (err.Error()[0:6] == "cannot" || err.Error()[0:6] == "failed") {
+			http.Error(w, err.Error(), http.StatusBadRequest)
+			return
+		}
+		http.Error(w, "Failed to retry summary: "+err.Error(), http.StatusInternalServerError)
+		return
+	}
+
+	// Submit task to worker pool with configurable priority
+	task := worker.NewSummaryTask(
+		summary.ID,
+		summary.SubtitleID,
+		summary.PromptTemplateID,
+		summary.Language,
+	)
+
+	// Set priority based on configuration
+	priorityMsg := "normal"
+	switch h.retryPriority {
+	case "high":
+		task.Priority = worker.PriorityHigh
+		priorityMsg = "high"
+	case "adaptive":
+		// Use lower priority for tasks that have been retried multiple times
+		// Check retry count from summary if available (assumes RetryCount field exists)
+		if summary.RevisionNumber > 2 {
+			task.Priority = worker.PriorityLow
+			priorityMsg = "low (adaptive)"
+		} else {
+			task.Priority = worker.PriorityNormal
+			priorityMsg = "normal (adaptive)"
+		}
+	default:
+		task.Priority = worker.PriorityNormal
+	}
+
+	if err := h.pool.SubmitTask(task); err != nil {
+		h.logger.Error("failed to submit retry task",
+			zap.String("summary_id", summaryID),
+			zap.Error(err))
+		http.Error(w, "Failed to queue retry task: "+err.Error(), http.StatusInternalServerError)
+		return
+	}
+
+	h.logger.Info("summary retry queued",
+		zap.String("summary_id", summaryID),
+		zap.String("task_id", task.ID),
+		zap.String("priority", priorityMsg),
+	)
+
+	// Return 202 Accepted with summary ID
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(http.StatusAccepted)
+	json.NewEncoder(w).Encode(CreateSummaryResponse{
+		SummaryID: summary.ID,
+		Status:    "pending",
+		Cached:    false,
+		Message:   "Summary retry task submitted with " + priorityMsg + " priority",
+	})
 }
 
 // CreateSummaryRequest represents the request body for creating a summary

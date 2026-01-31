@@ -123,7 +123,8 @@ type OpenAIConfig struct {
 
 // WorkerConfig represents worker configuration
 type WorkerConfig struct {
-	MaxWorkers int `yaml:"max_workers"`
+	MaxWorkers    int    `yaml:"max_workers"`
+	RetryPriority string `yaml:"retry_priority"` // "normal", "high", or "adaptive"
 }
 
 // PromptConfig represents prompt configuration

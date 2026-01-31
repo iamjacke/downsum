@@ -236,7 +236,7 @@ func TestFetchHandler_E2E(t *testing.T) {
 
 	// Initialize services
 	statusSvc := service.NewStatusService(logger, mockStorage)
-	subSvc := service.NewSubtitleService(mockRepo, nil, service.NewYouTubeService(youtubeSvc), cfg, nil, mockStorage)
+	subSvc := service.NewSubtitleService(mockRepo, nil, service.NewYouTubeService(youtubeSvc), cfg, nil, mockStorage, logger)
 	contentSvc := service.NewSubtitleContentService(mockStorage, subSvc, logger)
 	pool := worker.NewPool(logger, 1)
 	taskSvc := task.NewTaskService(pool, logger)
@@ -462,7 +462,7 @@ func TestFetchHandler_E2E_RandomPort(t *testing.T) {
 
 	// Initialize services
 	statusSvc := service.NewStatusService(logger, mockStorage)
-	subSvc := service.NewSubtitleService(mockRepo, nil, service.NewYouTubeService(youtubeSvc), cfg, nil, mockStorage)
+	subSvc := service.NewSubtitleService(mockRepo, nil, service.NewYouTubeService(youtubeSvc), cfg, nil, mockStorage, logger)
 	contentSvc := service.NewSubtitleContentService(mockStorage, subSvc, logger)
 	pool := worker.NewPool(logger, 1)
 	taskSvc := task.NewTaskService(pool, logger)

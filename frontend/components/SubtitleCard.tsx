@@ -2,8 +2,10 @@
 import { useState } from "react";
 import { Button } from "./ui/button";
 import { Badge } from "@/components/ui/badge";
-import { BrainCircuit, FileType2, FileText, Trash } from "lucide-react";
-import { SubtitleData } from "@/types";
+import { useToast } from "@/components/ui/use-toast";
+import { BrainCircuit, FileType2, FileText, RefreshCw, Trash } from "lucide-react";
+import { SubtitleData, YOUTUBE_ERROR_MESSAGES, YOUTUBE_ERROR_RETRYABLE, YouTubeErrorType } from "@/types";
+import { useSubtitleRetry } from "@/hooks/use-subtitle-retry";
 import clsx from "clsx";
 
 // ========================
@@ -57,11 +59,44 @@ export const SubtitleCard = ({
 }: Props) => {
   const [hovered, setHovered] = useState(false);
   const [isThumbVisible, setThumbVisible] = useState(false);
+  const { retrySubtitle, isRetrying, retryingVideoId } = useSubtitleRetry();
+  const { toast } = useToast();
+
   const subtitleStatus = video.status?.state as string;
   const isCompleted = subtitleStatus === "completed";
 
   // Disabled overlay flag
-  const isInactive = ["error", "unknown"].includes(subtitleStatus);
+  const isInactive = ["error", "unknown", "failed"].includes(subtitleStatus);
+
+  // Check if retry is possible for this error type
+  const errorType = video.errorType as YouTubeErrorType | undefined;
+  const canRetry = errorType
+    ? YOUTUBE_ERROR_RETRYABLE[errorType]
+    : true; // Allow retry if no specific error type (for backwards compatibility)
+
+  // Get user-friendly error message
+  const errorMessage = errorType
+    ? YOUTUBE_ERROR_MESSAGES[errorType]
+    : video.error || "Error";
+
+  const isCurrentlyRetrying = retryingVideoId === video.videoId;
+
+  const handleRetry = async () => {
+    try {
+      await retrySubtitle(video.videoId);
+      toast({
+        title: "Retry queued",
+        description: "Subtitle download retry has been queued",
+      });
+    } catch (err) {
+      const message = err instanceof Error ? err.message : "Retry failed";
+      toast({
+        title: "Retry failed",
+        description: message,
+        variant: "destructive",
+      });
+    }
+  };
 
   // Показывать thumbnail только при фокусе/hover
   const handleMouseEnter = () => {
@@ -89,17 +124,38 @@ export const SubtitleCard = ({
     >
       {/* Overlay for disabled state */}
       {isInactive && (
-        <div
-          className="absolute inset-0 z-20 flex items-center justify-center bg-black rounded-md bg-opacity-40"
-          style={{ pointerEvents: "all" }}
-        >
-          <span className="text-xs font-bold text-white select-none">
-            {subtitleStatus === "error"
-              ? "❌ Error"
-              : subtitleStatus === "unknown"
-              ? "Unknown"
-              : ""}
+        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-2 bg-black rounded-md bg-opacity-40">
+          <span className="text-xs font-bold text-white select-none px-2 text-center">
+            {errorMessage}
           </span>
+
+          {canRetry && (
+            <Button
+              variant="outline"
+              size="sm"
+              className="h-7 px-3 text-[11px] bg-white/90 hover:bg-white text-gray-800"
+              onClick={handleRetry}
+              disabled={isCurrentlyRetrying}
+            >
+              {isCurrentlyRetrying ? (
+                <RefreshCw className="h-3 w-3 animate-spin mr-1" />
+              ) : (
+                <RefreshCw className="h-3 w-3 mr-1" />
+              )}
+              Retry
+            </Button>
+          )}
+
+          {video.url && (
+            <a
+              href={video.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[11px] text-blue-300 underline hover:text-blue-100"
+            >
+              Open video
+            </a>
+          )}
         </div>
       )}
 

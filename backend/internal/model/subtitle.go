@@ -35,6 +35,7 @@ type Subtitle struct {
 	Files          []SubtitleFile `json:"files" db:"files"`
 	Status         sql.NullString `json:"status,omitempty" db:"status"`
 	Error          string         `json:"error,omitempty" db:"error"`
+	ErrorType      string         `json:"errorType,omitempty" db:"error_type"`
 	RagStatus      sql.NullString `json:"ragStatus,omitempty" db:"rag_status"`
 	RagProcessedAt sql.NullTime   `json:"ragProcessedAt,omitempty" db:"rag_processed_at"`
 	ChunksCount    sql.NullInt64  `json:"chunksCount,omitempty" db:"chunks_count"`
@@ -60,6 +61,7 @@ func FromDBSubtitle(dbSubtitle *db.Subtitle) *Subtitle {
 		CreatedAt:      dbSubtitle.CreatedAt,
 		UpdatedAt:      dbSubtitle.UpdatedAt,
 		Error:          dbSubtitle.Error,
+		ErrorType:      dbSubtitle.ErrorType,
 		Files:          []SubtitleFile{{Format: "subtitle.txt", URL: "subtitle.txt"}, {Format: "subtitle.srt", URL: "subtitle.srt"}, {Format: "metadata.json", URL: "metadata.json"}},
 		Status:         dbSubtitle.Status,
 		RagStatus:      dbSubtitle.RagStatus,
@@ -141,6 +143,7 @@ type SubtitleMetadata struct {
 	Files     []SubtitleFile  `json:"files" db:"files"`
 	Status    *SubtitleStatus `json:"status,omitempty"`
 	Error     string          `json:"error,omitempty" db:"error"`
+	ErrorType string          `json:"errorType,omitempty" db:"error_type"`
 }
 
 // SubtitleMetadataRaw хранит и распарсенные метаданные, и исходный json
