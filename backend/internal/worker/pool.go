@@ -48,6 +48,8 @@ type Pool struct {
 
 	queue   map[string]*Task // Task queue for monitoring (key = task.ID)
 	queueMu sync.RWMutex     // Mutex for queue access
+
+	drainTimeout time.Duration
 }
 
 // TaskInfo describes a task for monitoring purposes
@@ -62,14 +64,15 @@ type TaskInfo struct {
 func NewPool(logger *zap.Logger, workers int) *Pool {
 	ctx, cancel := context.WithCancel(context.Background())
 	return &Pool{
-		ctx:      ctx,
-		cancel:   cancel,
-		logger:   logger,
-		workers:  workers,
-		tasks:    make(chan *Task, workers*DefaultTaskBufferMultiplier),
-		handlers: make(map[string]HandlerFunc),
-		stop:     make(chan struct{}),
-		queue:    make(map[string]*Task),
+		ctx:          ctx,
+		cancel:       cancel,
+		logger:       logger,
+		workers:      workers,
+		tasks:        make(chan *Task, workers*DefaultTaskBufferMultiplier),
+		handlers:     make(map[string]HandlerFunc),
+		stop:         make(chan struct{}),
+		queue:        make(map[string]*Task),
+		drainTimeout: 30 * time.Second,
 	}
 }
 
@@ -148,12 +151,26 @@ func (p *Pool) GracefulStop() {
 	// Stop accepting new tasks
 	close(p.stop)
 
-	// Cancel context for all tasks
-	p.cancel()
+	// Done chan
+	done := make(chan struct{})
+	go func() {
+		// Wait for all workers to finish
+		p.wg.Wait()
+		close(done)
+	}()
 
-	// Wait for all workers to finish
-	p.wg.Wait()
-
+	select {
+	case <-done:
+		p.logger.Info("all workers completed gracefully")
+	case <-time.After(p.drainTimeout):
+		queueSnapshot := p.GetQueueSnapshot() // ← Логируем
+		p.logger.Warn("drain timeout exceeded, forcing shutdown",
+			zap.Int("in_flight_tasks", len(queueSnapshot)),
+			zap.Any("tasks", queueSnapshot))
+		// Force kill оставшихся
+		p.cancel()
+		p.wg.Wait()
+	}
 	// Now it's safe to close the task channel
 	close(p.tasks)
 
@@ -209,6 +226,32 @@ func (p *Pool) worker(id int) {
 			p.RemoveFromQueue(task.ID)
 
 		case <-p.stop:
+			drainedCount := 0
+			for task := range p.tasks {
+				metrics.QueueSize.Dec()
+				drainedCount++
+
+				logger.Info("processing task from drain",
+					zap.String("task_id", task.ID),
+					zap.String("task_type", task.Type))
+
+				start := time.Now()
+				err := p.processTask(task)
+				duration := time.Since(start).Seconds()
+
+				status := "success"
+				if err != nil {
+					status = "error"
+					logger.Error("task processing failed",
+						zap.String("id", task.ID),
+						zap.Error(err))
+				}
+
+				metrics.TaskDuration.WithLabelValues(task.Type, status).Observe(duration)
+				metrics.TaskCounter.WithLabelValues(task.Type, status).Inc()
+				p.RemoveFromQueue(task.ID)
+			}
+			logger.Info("drain completed", zap.Int("tasks_processed", drainedCount))
 			return
 		}
 	}
