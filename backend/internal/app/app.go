@@ -219,13 +219,13 @@ func (app *App) validateSecrets() error {
 	if len(app.cfg.Auth.SecretKey) < 32 {
 		return fmt.Errorf("JWT_SECRET must be at least 32 characters long for security")
 	}
-	if app.cfg.Auth.GoogleClientID == "" {
+	if app.cfg.Google.ClientID == "" {
 		return fmt.Errorf("GOOGLE_CLIENT_ID environment variable is required")
 	}
-	if app.cfg.Auth.GoogleClientSecret == "" {
+	if app.cfg.Google.ClientSecret == "" {
 		return fmt.Errorf("GOOGLE_CLIENT_SECRET environment variable is required")
 	}
-	if app.cfg.Auth.RedirectURL == "" {
+	if app.cfg.Google.RedirectURL == "" {
 		return fmt.Errorf("GOOGLE_REDIRECT_URL environment variable is required")
 	}
 	return nil
@@ -306,9 +306,9 @@ func (app *App) initServices(cfg *config.Config) {
 	// Initialize YouTube Token Service (for user OAuth tokens)
 	app.youtubeTokenSvc = service.NewYouTubeTokenService(
 		app.youtubeTokenRepo,
-		app.cfg.Auth.GoogleClientID,
-		app.cfg.Auth.GoogleClientSecret,
-		app.cfg.Auth.RedirectURL,
+		app.cfg.Google.ClientID,
+		app.cfg.Google.ClientSecret,
+		app.cfg.Google.RedirectURL,
 		app.logger,
 	)
 
@@ -592,9 +592,9 @@ func (app *App) initHandlers(cfg *config.Config) {
 	app.browserTabsHandler = handler.NewBrowserTabsHandler(app.browserTabsRepo, app.logger)
 
 	app.authConfig = middleware.NewAuthConfig(
-		app.cfg.Auth.GoogleClientID,
-		app.cfg.Auth.GoogleClientSecret,
-		app.cfg.Auth.RedirectURL,
+		app.cfg.Google.ClientID,
+		app.cfg.Google.ClientSecret,
+		app.cfg.Google.RedirectURL,
 		app.logger,
 		app.userSvc,
 	)
@@ -860,17 +860,20 @@ func convertConfig(cfg *config.Config) *appconfig.Config {
 			Bucket:   cfg.S3.Bucket,
 			Region:   cfg.S3.Region,
 			CacheTTL: cfg.Storage.CacheTTL,
-			Cache: struct {
-				Capacity  int `yaml:"capacity"`
-				MaxSizeMB int `yaml:"max_size_mb"`
-			}(cfg.Storage.Cache),
+			Cache: appconfig.CacheConfig{
+				Capacity:  cfg.Storage.Cache.Capacity,
+				MaxSizeMB: cfg.Storage.Cache.MaxSizeMB,
+			},
 		},
 		Auth: appconfig.AuthConfig{
-			SecretKey:          cfg.Auth.SecretKey,
-			TokenTTL:           cfg.Auth.TokenTTL,
-			GoogleClientID:     cfg.Google.ClientID,
-			GoogleClientSecret: cfg.Google.ClientSecret,
-			RedirectURL:        cfg.Google.RedirectURL,
+			SecretKey:     cfg.Auth.SecretKey,
+			RefreshSecret: cfg.Auth.RefreshSecret,
+			TokenTTL:      cfg.Auth.TokenTTL,
+		},
+		Google: appconfig.GoogleConfig{
+			ClientID:     cfg.Google.ClientID,
+			ClientSecret: cfg.Google.ClientSecret,
+			RedirectURL:  cfg.Google.RedirectURL,
 		},
 		OpenAI: appconfig.OpenAIConfig{
 			APIKey:      cfg.OpenAI.APIKey,
@@ -893,9 +896,7 @@ func convertConfig(cfg *config.Config) *appconfig.Config {
 			APIURL:         "https://api.openai.com/v1/chat/completions",
 			APIKey:         cfg.OpenAI.APIKey,
 		},
-		CORS: struct {
-			AllowedOrigins []string `yaml:"allowed_origins"`
-		}{
+		CORS: appconfig.CORSConfig{
 			AllowedOrigins: []string{
 				"http://localhost:5173",
 				"http://localhost:8080",
@@ -904,15 +905,20 @@ func convertConfig(cfg *config.Config) *appconfig.Config {
 				"https://downsum-production.up.railway.app",
 			},
 		},
-		GoogleOAuth2: appconfig.GoogleOAuth2Config{
-			ClientID:     cfg.Google.ClientID,
-			ClientSecret: cfg.Google.ClientSecret,
-			RedirectURL:  cfg.Google.RedirectURL,
+		S3: appconfig.S3Config{
+			Region:      cfg.S3.Region,
+			Bucket:      cfg.S3.Bucket,
+			Endpoint:    cfg.S3.Endpoint,
+			AccessKeyID: cfg.S3.AccessKeyID,
+			SecretKey:   cfg.S3.SecretKey,
 		},
 		RateLimit: appconfig.RateLimitConfig{
-			BulkSubtitles: struct {
-				MaxPerHour int `yaml:"max_per_hour"`
-			}{
+			SubtitlesFetch: appconfig.SubtitlesFetchRateLimit{
+				Requests:   cfg.RateLimit.SubtitlesFetch.Requests,
+				PerSeconds: cfg.RateLimit.SubtitlesFetch.PerSeconds,
+				Burst:      cfg.RateLimit.SubtitlesFetch.Burst,
+			},
+			BulkSubtitles: appconfig.BulkSubtitlesRateLimit{
 				MaxPerHour: cfg.RateLimit.BulkSubtitles.MaxPerHour,
 			},
 		},
