@@ -5,6 +5,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"path/filepath"
 	"regexp"
@@ -23,20 +24,20 @@ import (
 
 // RAGSummaryService handles RAG-enhanced summary generation
 type RAGSummaryService struct {
-	embeddingService   *EmbeddingService
-	chunkingService    *RAGChunkingService
-	vectorStore        storage.VectorStore
-	hybridSearch       *HybridSearchService // For BM25 fallback
-	subtitleRepo       repository.SubtitleRepository
-	summaryRepo        repository.SummaryRepository
-	chunkRepo          repository.ChunkRepository
-	storage            storage.Storage
-	providerFactory    *ProviderFactory
-	tokenCounter       *TokenCounter
-	apiUsageLogger     *APIUsageLogger
-	logger             *zap.Logger
-	ragConfig          config.RAGConfig
-	aiConfig           config.AIConfig
+	embeddingService *EmbeddingService
+	chunkingService  *RAGChunkingService
+	vectorStore      storage.VectorStore
+	hybridSearch     *HybridSearchService // For BM25 fallback
+	subtitleRepo     repository.SubtitleRepository
+	summaryRepo      repository.SummaryRepository
+	chunkRepo        repository.ChunkRepository
+	storage          storage.Storage
+	providerFactory  *ProviderFactory
+	tokenCounter     *TokenCounter
+	apiUsageLogger   *APIUsageLogger
+	logger           *zap.Logger
+	ragConfig        config.RAGConfig
+	aiConfig         config.AIConfig
 }
 
 // NewRAGSummaryService creates a new RAG summary service
@@ -56,19 +57,19 @@ func NewRAGSummaryService(
 	aiConfig config.AIConfig,
 ) *RAGSummaryService {
 	return &RAGSummaryService{
-		embeddingService:   embeddingService,
-		chunkingService:    chunkingService,
-		vectorStore:        vectorStore,
-		subtitleRepo:       subtitleRepo,
-		summaryRepo:        summaryRepo,
-		chunkRepo:          chunkRepo,
-		storage:            storage,
-		providerFactory:    providerFactory,
-		tokenCounter:       tokenCounter,
-		apiUsageLogger:     apiUsageLogger,
-		logger:             logger,
-		ragConfig:          ragConfig,
-		aiConfig:           aiConfig,
+		embeddingService: embeddingService,
+		chunkingService:  chunkingService,
+		vectorStore:      vectorStore,
+		subtitleRepo:     subtitleRepo,
+		summaryRepo:      summaryRepo,
+		chunkRepo:        chunkRepo,
+		storage:          storage,
+		providerFactory:  providerFactory,
+		tokenCounter:     tokenCounter,
+		apiUsageLogger:   apiUsageLogger,
+		logger:           logger,
+		ragConfig:        ragConfig,
+		aiConfig:         aiConfig,
 	}
 }
 
@@ -176,11 +177,11 @@ func (s *RAGSummaryService) embedAndStoreChunks(ctx context.Context, subtitleID 
 			ID:     chunk.ID,
 			Vector: embeddings[i],
 			Metadata: map[string]interface{}{
-				"subtitle_id":   subtitleID,
-				"chunk_index":   chunk.ChunkIndex,
-				"start_time":    chunk.StartTime,
-				"end_time":      chunk.EndTime,
-				"speaker":       chunk.Speaker,
+				"subtitle_id":     subtitleID,
+				"chunk_index":     chunk.ChunkIndex,
+				"start_time":      chunk.StartTime,
+				"end_time":        chunk.EndTime,
+				"speaker":         chunk.Speaker,
 				"content_preview": truncateString(chunk.Content, 200),
 			},
 		}
@@ -192,9 +193,42 @@ func (s *RAGSummaryService) embedAndStoreChunks(ctx context.Context, subtitleID 
 		}
 	}
 
-	// Store in vector database
-	if err := s.vectorStore.BatchUpsert(ctx, vectorItems); err != nil {
-		return fmt.Errorf("failed to store embeddings: %w", err)
+	// Split vector items into batches
+	workerCount := 5
+	if workerCount > len(vectorItems) {
+		workerCount = len(vectorItems)
+	}
+	if workerCount == 0 {
+		workerCount = 1
+	}
+	batchSize := (len(vectorItems) + workerCount - 1) / workerCount
+
+	done := make(chan error, workerCount)
+	batches := make([][]storage.VectorItem, 0, workerCount)
+
+	// Create batches
+	for i := 0; i < len(vectorItems); i += batchSize {
+		end := i + batchSize
+		if end > len(vectorItems) {
+			end = len(vectorItems)
+		}
+		batches = append(batches, vectorItems[i:end])
+	}
+
+	for _, batch := range batches {
+		go func(b []storage.VectorItem) {
+			err := s.vectorStore.BatchUpsert(ctx, b)
+			done <- err
+		}(batch)
+	}
+	var errs []error
+	for range batches {
+		if err := <-done; err != nil {
+			errs = append(errs, err)
+		}
+	}
+	if len(errs) > 0 {
+		return fmt.Errorf("failed to store embeddings: %w", errors.Join(errs...))
 	}
 
 	s.logger.Info("embeddings stored in vector database",
@@ -1626,4 +1660,3 @@ Provide a summary that directly addresses the user's focus and includes relevant
 
 	return prompt
 }
-
