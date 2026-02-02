@@ -8,18 +8,41 @@
 
 # Часть 1: Concurrency (Проектные задания)
 
-## 1. Workers с Graceful Shutdown
+## 1. Workers с Graceful Shutdown ✅ COMPLETED
 
-**Файл:** `internal/worker/pool.go` → `GracefulStop()` (строки 165-181)
+**Файл:** `internal/worker/pool.go` → `GracefulStop()` (строки 145-175)
 
-**Текущее:** Воркеры останавливаются, но нет drain period.
+**Что было сделано:**
 
-**Задание:**
-- Добавить configurable drain timeout (30 сек по умолчанию)
-- Логировать количество in-flight задач при shutdown
-- Force kill после timeout
+1. **Configurable drain timeout (30 сек)**
+   - Добавлено поле `drainTimeout time.Duration` в структуру Pool (строка 52)
+   - Инициализируется в NewPool с default 30 секундами (строка 75)
 
-**Польза:** Zero-downtime deployments на Railway
+2. **Graceful drain period**
+   - После `close(p.stop)`, воркеры не сразу выходят
+   - Дочитывают ВСЕ оставшиеся задачи из канала через `for task := range p.tasks` (строка 213)
+   - Обрабатывают каждую задачу полностью перед выходом
+
+3. **Логирование in-flight задач**
+   - При timeout логируем `queueSnapshot` с количеством и деталями задач (строки 163-166)
+   - Каждая обработанная при drain логируется как "processing task from drain" (строка 217)
+   - В конце drain логируем `drainedCount` (строка 237)
+
+4. **Force kill после timeout**
+   - Если drain timeout истек, вызываем `p.cancel()` (строка 168)
+   - Это отменяет контекст всех in-flight задач
+   - Затем ждем `p.wg.Wait()` (строка 169)
+   - Оставшиеся in-flight processTask() возвращают быстро с ошибкой context cancelled
+
+**Правильный flow:**
+
+```text
+close(p.stop) → Воркеры дочитывают оставшиеся → Обрабатывают → Выходят
+                ↓ (если timeout истек)
+             p.cancel() → Force kill → p.wg.Wait()
+```
+
+**Результат:** Zero-downtime deployments на Railway ✓
 
 ---
 
@@ -3100,7 +3123,8 @@
 # Чеклист выполнения
 
 ## Часть 1: Проектные задания (1-10)
-- [ ] 1. Graceful Shutdown с drain
+
+- [x] 1. Graceful Shutdown с drain ✅
 - [ ] 2. Fan-in/Fan-out для RAG
 - [ ] 3. Rate Limiter для embeddings
 - [ ] 4. Priority Queue
