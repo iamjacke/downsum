@@ -4,6 +4,7 @@ import (
 	"time"
 
 	"github.com/Jacke/downsum/internal/db"
+	apperrors "github.com/Jacke/downsum/internal/errors"
 )
 
 // Summary represents a generated summary for subtitles
@@ -18,9 +19,13 @@ type Summary struct {
 	Cost             float64   `json:"cost"`
 	Model            string    `json:"model"`
 	Provider         string    `json:"provider"`
-	ProcessingTime   int32     `json:"processing_time"`
+	ProcessingTime   int32     `json:"processing_time_ms"`
 	Status           string    `json:"status"`
 	Error            string    `json:"error,omitempty"`
+	ErrorType        string    `json:"error_type,omitempty"`
+	IsTerminal       bool      `json:"is_terminal,omitempty"`
+	IsRetryable      bool      `json:"is_retryable,omitempty"`
+	RetryCount       int32     `json:"retry_count,omitempty"`
 	Content          string    `json:"content,omitempty"`
 	CreatedAt        time.Time `json:"created_at"`
 	UpdatedAt        time.Time `json:"updated_at"`
@@ -56,8 +61,13 @@ func FromDBSummary(dbSummary *db.Summary) *Summary {
 		summary.Provider = dbSummary.Provider.String
 	}
 
-	if dbSummary.Error.Valid {
+	if dbSummary.Error.Valid && dbSummary.Error.String != "" {
 		summary.Error = dbSummary.Error.String
+		// Classify the error
+		classification := apperrors.ClassifyErrorString(dbSummary.Error.String)
+		summary.ErrorType = classification.TechnicalReason
+		summary.IsTerminal = classification.IsTerminal
+		summary.IsRetryable = classification.IsRetryable
 	}
 
 	if dbSummary.CreatedAt.Valid {
