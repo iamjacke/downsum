@@ -63,12 +63,12 @@ export const useSummaryList = ({
         await deleteSummary(summaryId);
         setDeleteMessages((prev) => ({
           ...prev,
-          [summaryId]: "Суммаризация удалена.",
+          [summaryId]: "Summary deleted.",
         }));
         if (selectedSummary?.id === summaryId) {
           setSelectedSummary(null);
         }
-        setStatusMessage("Суммаризация удалена.");
+        setStatusMessage("Summary deleted.");
         await refreshSummaries();
       } catch (error) {
         console.error("[use-summary-list] delete summary failed", {
@@ -80,7 +80,7 @@ export const useSummaryList = ({
           [summaryId]:
             error instanceof Error
               ? error.message
-              : "Не удалось удалить суммаризацию.",
+              : "Failed to delete summary.",
         }));
       } finally {
         setDeletingSummaryId(null);

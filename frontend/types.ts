@@ -80,9 +80,57 @@ export type SummaryItem = {
   created_at?: string;
   updated_at?: string;
   error?: string;
+  error_type?: string;
+  is_terminal?: boolean;
+  is_retryable?: boolean;
   model?: string;
   provider?: string;
   revision_number?: number;
+  subtitle_id?: number;
+  token_count?: number;
+  cost?: number;
+  processing_time_ms?: number;
+  retry_count?: number;
+};
+
+export type SummaryStatusType = "pending" | "processing" | "completed" | "failed" | "error";
+
+export const SUMMARY_STATUS_CONFIG: Record<SummaryStatusType, {
+  label: string;
+  color: string;
+  bgColor: string;
+  icon: "clock" | "loader" | "check" | "x" | "alert";
+}> = {
+  pending: {
+    label: "Pending",
+    color: "text-slate-600",
+    bgColor: "bg-slate-100",
+    icon: "clock",
+  },
+  processing: {
+    label: "Processing",
+    color: "text-blue-600",
+    bgColor: "bg-blue-100",
+    icon: "loader",
+  },
+  completed: {
+    label: "Completed",
+    color: "text-emerald-600",
+    bgColor: "bg-emerald-100",
+    icon: "check",
+  },
+  failed: {
+    label: "Failed",
+    color: "text-rose-600",
+    bgColor: "bg-rose-100",
+    icon: "x",
+  },
+  error: {
+    label: "Error",
+    color: "text-rose-600",
+    bgColor: "bg-rose-100",
+    icon: "alert",
+  },
 };
 
 export type PromptTemplate = {

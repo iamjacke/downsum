@@ -8,6 +8,8 @@ import { useTemplateFilter } from "@/hooks/use-template-filter";
 import { useSummaryPolling } from "@/hooks/use-summary-polling";
 import { Button } from "./ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/tabs";
+import { Alert, AlertDescription } from "./ui/alert";
+import { RefreshCw, AlertCircle, Loader2 } from "lucide-react";
 import { SummaryListTable } from "./SummaryListTable";
 import { SummaryCreateForm } from "./SummaryCreateForm";
 import { SummaryContentViewer } from "./SummaryContentViewer";
@@ -42,11 +44,21 @@ export const SummaryPanel = ({ video }: SummaryPanelProps) => {
 
   const templateFilter = useTemplateFilter();
 
-  const { resetPolling } = useSummaryPolling({
+  const {
+    pollingDisabled,
+    pollingMessage,
+    hasActiveSummaries,
+    resetPolling,
+  } = useSummaryPolling({
     summaries: summaryList.summaries,
     refreshSummaries: summaryList.refreshSummaries,
     enabled: true,
   });
+
+  const handleManualRefresh = async () => {
+    resetPolling();
+    await summaryList.refreshSummaries();
+  };
 
   useEffect(() => {
     setSubtitleId(video?.subtitleId ?? null);
@@ -142,15 +154,32 @@ export const SummaryPanel = ({ video }: SummaryPanelProps) => {
                       {subtitleId ? `Subtitle ID: ${subtitleId}` : "Subtitle ID unavailable"}
                     </p>
                   </div>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={summaryList.refreshSummaries}
-                    disabled={summaryList.loadingList || !subtitleId}
-                  >
-                    Refresh
-                  </Button>
+                  <div className="flex items-center gap-2">
+                    {hasActiveSummaries && !pollingDisabled && (
+                      <span className="flex items-center gap-1.5 text-xs text-blue-600">
+                        <Loader2 className="h-3 w-3 animate-spin" />
+                        Watching...
+                      </span>
+                    )}
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={handleManualRefresh}
+                      disabled={summaryList.loadingList || !subtitleId}
+                    >
+                      <RefreshCw className="h-3.5 w-3.5 mr-1.5" />
+                      Refresh
+                    </Button>
+                  </div>
                 </div>
+                {pollingMessage && hasActiveSummaries && (
+                  <Alert variant="default" className="mt-3 border-amber-200 bg-amber-50">
+                    <AlertCircle className="h-4 w-4 text-amber-600" />
+                    <AlertDescription className="text-amber-700 text-xs">
+                      {pollingMessage}
+                    </AlertDescription>
+                  </Alert>
+                )}
                 <div className="mt-3">
                   <SummaryListTable
                     summaries={summaryList.sortedSummaries}
