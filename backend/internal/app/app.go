@@ -31,6 +31,7 @@ import (
 	"github.com/Jacke/downsum/internal/task"
 	"github.com/Jacke/downsum/internal/version"
 	"github.com/Jacke/downsum/internal/worker"
+	"github.com/Jacke/downsum/internal/workflow"
 	"github.com/Jacke/downsum/internal/youtube"
 	"github.com/aws/aws-sdk-go-v2/service/s3"
 	"github.com/go-chi/chi/v5"
@@ -109,14 +110,16 @@ type App struct {
 	browserTabsHandler    *handler.BrowserTabsHandler
 	ragHandler            *handler.RAGHandler
 	chatHandler           *handler.ChatHandler
+	workflowHandler       *handler.WorkflowHandler
 
 	authConfig *middleware.AuthConfig
 
 	// Lifecycle-managed components (require Stop() on shutdown)
-	loggingMiddleware  *middleware.LoggingMiddlewareInstance
-	rateLimiter        *middleware.RateLimiter
-	staleTaskDetector  *service.StaleTaskDetector
-	statusCleanupCtx   context.Context
+	loggingMiddleware   *middleware.LoggingMiddlewareInstance
+	rateLimiter         *middleware.RateLimiter
+	staleTaskDetector   *service.StaleTaskDetector
+	workflowManager     *workflow.Manager
+	statusCleanupCtx    context.Context
 	statusCleanupCancel context.CancelFunc
 }
 
@@ -169,6 +172,12 @@ func New(configPath string) (*App, error) {
 
 	// Initialize worker pool
 	app.initWorkerPool()
+
+	// Initialize workflow manager (durable workflows)
+	if err := app.initWorkflowManager(); err != nil {
+		app.logger.Warn("Failed to initialize workflow manager", zap.Error(err))
+		// Continue without workflow manager - not critical
+	}
 
 	// Initialize handlers
 	app.initHandlers(cfg)
@@ -559,6 +568,39 @@ func (app *App) initStaleTaskDetector() {
 	app.logger.Info("Stale task detector initialized and started")
 }
 
+// initWorkflowManager initializes the durable workflow engine.
+func (app *App) initWorkflowManager() error {
+	// Create workflow manager with all dependencies
+	manager, err := workflow.NewManager(
+		app.logger,
+		workflow.Config{
+			DatabasePath:    "storage/workflows.db",
+			WorkflowWorkers: 4,
+			ActivityWorkers: 8,
+			StoragePath:     app.cfg.Storage.Path,
+			ContentService:  app.contentSvc,
+		},
+		app.embeddingSvc,
+		app.ragSummarySvc,
+		app.ragChunkingSvc,
+		app.providerFactory,
+	)
+	if err != nil {
+		return fmt.Errorf("failed to create workflow manager: %w", err)
+	}
+
+	app.workflowManager = manager
+
+	// Start the workflow engine
+	ctx := context.Background()
+	if err := app.workflowManager.Start(ctx); err != nil {
+		return fmt.Errorf("failed to start workflow manager: %w", err)
+	}
+
+	app.logger.Info("Workflow manager initialized and started")
+	return nil
+}
+
 // initHandlers инициализирует HTTP handlers.
 func (app *App) initHandlers(cfg *config.Config) {
 	app.subtitleHandler = handler.NewSubtitleHandler(
@@ -623,6 +665,15 @@ func (app *App) initHandlers(cfg *config.Config) {
 			app.logger,
 		)
 		app.logger.Info("Chat handler initialized")
+	}
+
+	// Initialize Workflow handler (if workflow manager is available)
+	if app.workflowManager != nil {
+		app.workflowHandler = handler.NewWorkflowHandler(
+			app.workflowManager,
+			app.logger,
+		)
+		app.logger.Info("Workflow handler initialized")
 	}
 }
 
@@ -772,6 +823,15 @@ func (app *App) Shutdown() error {
 	if app.staleTaskDetector != nil {
 		app.staleTaskDetector.Stop()
 		app.logger.Info("Stopped stale task detector")
+	}
+
+	// Stop workflow manager
+	if app.workflowManager != nil {
+		if err := app.workflowManager.Stop(ctx); err != nil {
+			app.logger.Warn("Error stopping workflow manager", zap.Error(err))
+		} else {
+			app.logger.Info("Stopped workflow manager")
+		}
 	}
 
 	if app.statusCleanupCancel != nil {
