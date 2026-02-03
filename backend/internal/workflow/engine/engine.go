@@ -68,23 +68,25 @@ func DefaultConfig() Config {
 // New creates a new workflow engine with the given configuration.
 func New(logger *zap.Logger, config Config) (*Engine, error) {
 	// Create SQLite backend for durable execution
-	b, err := sqlite.NewSqliteBackend(config.DatabasePath)
-	if err != nil {
-		return nil, fmt.Errorf("failed to create SQLite backend: %w", err)
-	}
+	b := sqlite.NewSqliteBackend(config.DatabasePath)
 
 	// Create client for starting workflows
 	c := client.New(b)
 
 	// Create worker for executing workflows and activities
 	w := worker.New(b, &worker.Options{
-		WorkflowExecutorCount:     config.WorkflowWorkers,
-		ActivityExecutorCount:     config.ActivityWorkers,
-		WorkflowExecutorCacheSize: 100,
-		ActivityExecutorCacheSize: 100,
-		WorkflowHeartbeatInterval: 10 * time.Second,
-		WorkflowPollingInterval:   100 * time.Millisecond,
-		ActivityPollingInterval:   100 * time.Millisecond,
+		WorkflowWorkerOptions: worker.WorkflowWorkerOptions{
+			WorkflowPollers:           config.WorkflowWorkers,
+			MaxParallelWorkflowTasks:  config.WorkflowWorkers * 2,
+			WorkflowExecutorCacheSize: 100,
+			WorkflowHeartbeatInterval: 10 * time.Second,
+			WorkflowPollingInterval:   100 * time.Millisecond,
+		},
+		ActivityWorkerOptions: worker.ActivityWorkerOptions{
+			ActivityPollers:          config.ActivityWorkers,
+			MaxParallelActivityTasks: config.ActivityWorkers * 2,
+			ActivityPollingInterval:  100 * time.Millisecond,
+		},
 	})
 
 	return &Engine{
@@ -144,12 +146,16 @@ func (e *Engine) Stop(ctx context.Context) error {
 
 // RegisterWorkflow registers a workflow function.
 func (e *Engine) RegisterWorkflow(wf interface{}) {
-	worker.RegisterWorkflow(e.worker, wf)
+	if err := e.worker.RegisterWorkflow(wf); err != nil {
+		e.logger.Error("failed to register workflow", zap.Error(err))
+	}
 }
 
 // RegisterActivity registers an activity function.
 func (e *Engine) RegisterActivity(activity interface{}) {
-	worker.RegisterActivity(e.worker, activity)
+	if err := e.worker.RegisterActivity(activity); err != nil {
+		e.logger.Error("failed to register activity", zap.Error(err))
+	}
 }
 
 // Client returns the workflow client for starting/querying workflows.
@@ -171,9 +177,9 @@ func (e *Engine) StartWorkflow(ctx context.Context, options client.WorkflowInsta
 	return instance, nil
 }
 
-// GetWorkflowResult waits for a workflow to complete and returns its result.
-func (e *Engine) GetWorkflowResult(ctx context.Context, instance *workflow.Instance, result interface{}) error {
-	return e.client.GetWorkflowResult(ctx, instance, result)
+// WaitForWorkflow waits for a workflow to complete.
+func (e *Engine) WaitForWorkflow(ctx context.Context, instance *workflow.Instance, timeout time.Duration) error {
+	return e.client.WaitForWorkflowInstance(ctx, instance, timeout)
 }
 
 // CancelWorkflow cancels a running workflow.

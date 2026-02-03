@@ -139,9 +139,10 @@ func BatchAddSourcesToNotebook(ctx workflow.Context, input BatchAddSourcesInput)
 		if maxParallel <= 0 {
 			maxParallel = 3
 		}
+		_ = maxParallel // TODO: implement parallel limiting
 
 		// Create futures for parallel execution
-		futures := make([]workflow.Future, len(input.Sources))
+		futures := make([]workflow.Future[*activities.FetchOutput], len(input.Sources))
 		activityOpts := workflow.ActivityOptions{
 			RetryOptions: workflow.RetryOptions{
 				MaxAttempts:        3,
@@ -152,7 +153,7 @@ func BatchAddSourcesToNotebook(ctx workflow.Context, input BatchAddSourcesInput)
 		}
 
 		for i, src := range input.Sources {
-			futures[i] = workflow.ExecuteActivity(ctx, activityOpts, activities.FetchContent, activities.FetchInput{
+			futures[i] = workflow.ExecuteActivity[*activities.FetchOutput](ctx, activityOpts, activities.FetchContent, activities.FetchInput{
 				SourceType: src.SourceType,
 				Input:      src.Input,
 				Language:   src.Language,
@@ -161,8 +162,8 @@ func BatchAddSourcesToNotebook(ctx workflow.Context, input BatchAddSourcesInput)
 
 		// Wait for all futures
 		for i, future := range futures {
-			var result *activities.FetchOutput
-			if err := future.Get(ctx, &result); err != nil {
+			result, err := future.Get(ctx)
+			if err != nil {
 				output.Results[i] = AddSourceToNotebookOutput{
 					NotebookID: input.NotebookID,
 					Status:     "failed",

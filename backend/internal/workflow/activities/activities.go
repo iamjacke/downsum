@@ -5,12 +5,19 @@ package activities
 import (
 	"context"
 	"fmt"
+	"sync"
 	"time"
 
 	"github.com/Jacke/downsum/internal/model"
 	"github.com/Jacke/downsum/internal/service"
 	"github.com/Jacke/downsum/internal/workflow/source"
 	"go.uber.org/zap"
+)
+
+// Global singleton for activity instance (set during registration)
+var (
+	globalActivities *Activities
+	globalMu         sync.RWMutex
 )
 
 // Activities holds all activity implementations and their dependencies.
@@ -23,7 +30,7 @@ type Activities struct {
 	providerFactory *service.ProviderFactory
 }
 
-// NewActivities creates a new Activities instance.
+// NewActivities creates a new Activities instance and sets it as global.
 func NewActivities(
 	logger *zap.Logger,
 	sourceRegistry *source.Registry,
@@ -32,7 +39,7 @@ func NewActivities(
 	chunkingSvc *service.RAGChunkingService,
 	providerFactory *service.ProviderFactory,
 ) *Activities {
-	return &Activities{
+	a := &Activities{
 		logger:          logger.Named("activities"),
 		sourceRegistry:  sourceRegistry,
 		embeddingSvc:    embeddingSvc,
@@ -40,6 +47,77 @@ func NewActivities(
 		chunkingSvc:     chunkingSvc,
 		providerFactory: providerFactory,
 	}
+	// Set as global for workflow access
+	globalMu.Lock()
+	globalActivities = a
+	globalMu.Unlock()
+	return a
+}
+
+// getGlobalActivities returns the global Activities instance.
+func getGlobalActivities() *Activities {
+	globalMu.RLock()
+	defer globalMu.RUnlock()
+	return globalActivities
+}
+
+// ============================================================================
+// Package-level activity functions for workflow registration
+// These are the functions that should be registered and called from workflows
+// ============================================================================
+
+// FetchContent is the package-level activity for fetching content.
+func FetchContent(ctx context.Context, input FetchInput) (*FetchOutput, error) {
+	a := getGlobalActivities()
+	if a == nil {
+		return nil, fmt.Errorf("activities not initialized")
+	}
+	return a.fetchContent(ctx, input)
+}
+
+// ExtractContent is the package-level activity for extracting content.
+func ExtractContent(ctx context.Context, input ExtractInput) (*ExtractOutput, error) {
+	a := getGlobalActivities()
+	if a == nil {
+		return nil, fmt.Errorf("activities not initialized")
+	}
+	return a.extractContent(ctx, input)
+}
+
+// ChunkContent is the package-level activity for chunking content.
+func ChunkContent(ctx context.Context, input ChunkInput) (*ChunkOutput, error) {
+	a := getGlobalActivities()
+	if a == nil {
+		return nil, fmt.Errorf("activities not initialized")
+	}
+	return a.chunkContent(ctx, input)
+}
+
+// EmbedChunks is the package-level activity for embedding chunks.
+func EmbedChunks(ctx context.Context, input EmbedInput) (*EmbedOutput, error) {
+	a := getGlobalActivities()
+	if a == nil {
+		return nil, fmt.Errorf("activities not initialized")
+	}
+	return a.embedChunks(ctx, input)
+}
+
+// Summarize is the package-level activity for summarization.
+func Summarize(ctx context.Context, input SummarizeInput) (*SummarizeOutput, error) {
+	a := getGlobalActivities()
+	if a == nil {
+		return nil, fmt.Errorf("activities not initialized")
+	}
+	return a.summarize(ctx, input)
+}
+
+// CheckSourceAvailability is the package-level activity for checking source availability.
+func CheckSourceAvailability(ctx context.Context, input CheckSourceInput) (*CheckSourceOutput, error) {
+	a := getGlobalActivities()
+	if a == nil {
+		return nil, fmt.Errorf("activities not initialized")
+	}
+	return a.checkSourceAvailability(ctx, input)
 }
 
 // ============================================================================
@@ -150,11 +228,11 @@ type CheckSourceOutput struct {
 }
 
 // ============================================================================
-// Activity implementations
+// Activity implementations (private methods)
 // ============================================================================
 
-// FetchContent fetches raw content from a source.
-func (a *Activities) FetchContent(ctx context.Context, input FetchInput) (*FetchOutput, error) {
+// fetchContent fetches raw content from a source.
+func (a *Activities) fetchContent(ctx context.Context, input FetchInput) (*FetchOutput, error) {
 	a.logger.Info("fetching content",
 		zap.String("source_type", string(input.SourceType)),
 		zap.String("input", input.Input),
@@ -180,8 +258,8 @@ func (a *Activities) FetchContent(ctx context.Context, input FetchInput) (*Fetch
 	}, nil
 }
 
-// ExtractContent extracts text from raw content.
-func (a *Activities) ExtractContent(ctx context.Context, input ExtractInput) (*ExtractOutput, error) {
+// extractContent extracts text from raw content.
+func (a *Activities) extractContent(ctx context.Context, input ExtractInput) (*ExtractOutput, error) {
 	a.logger.Info("extracting content",
 		zap.String("content_id", input.ContentID),
 		zap.String("source_type", string(input.SourceType)),
@@ -203,8 +281,8 @@ func (a *Activities) ExtractContent(ctx context.Context, input ExtractInput) (*E
 	}, nil
 }
 
-// ChunkContent splits content into chunks.
-func (a *Activities) ChunkContent(ctx context.Context, input ChunkInput) (*ChunkOutput, error) {
+// chunkContent splits content into chunks.
+func (a *Activities) chunkContent(ctx context.Context, input ChunkInput) (*ChunkOutput, error) {
 	a.logger.Info("chunking content",
 		zap.String("content_id", input.ContentID),
 		zap.Int("text_length", len(input.Text)),
@@ -233,7 +311,8 @@ func (a *Activities) ChunkContent(ctx context.Context, input ChunkInput) (*Chunk
 			ChunkOverlap: overlap,
 		}
 
-		chunks, err := a.chunkingSvc.ChunkText(ctx, input.Text, opts)
+		// Use ChunkSubtitle for text chunking (treats text as plain subtitle content)
+		chunks, err := a.chunkingSvc.ChunkSubtitle(ctx, 0, input.Text, opts)
 		if err != nil {
 			return nil, fmt.Errorf("chunking failed: %w", err)
 		}
@@ -267,8 +346,8 @@ func (a *Activities) ChunkContent(ctx context.Context, input ChunkInput) (*Chunk
 	}, nil
 }
 
-// EmbedChunks generates embeddings for chunks and stores in vector DB.
-func (a *Activities) EmbedChunks(ctx context.Context, input EmbedInput) (*EmbedOutput, error) {
+// embedChunks generates embeddings for chunks and stores in vector DB.
+func (a *Activities) embedChunks(ctx context.Context, input EmbedInput) (*EmbedOutput, error) {
 	a.logger.Info("embedding chunks",
 		zap.String("content_id", input.ContentID),
 		zap.Int("chunk_count", len(input.Texts)),
@@ -294,8 +373,8 @@ func (a *Activities) EmbedChunks(ctx context.Context, input EmbedInput) (*EmbedO
 	}, nil
 }
 
-// Summarize generates a summary with provider fallback.
-func (a *Activities) Summarize(ctx context.Context, input SummarizeInput) (*SummarizeOutput, error) {
+// summarize generates a summary with provider fallback.
+func (a *Activities) summarize(ctx context.Context, input SummarizeInput) (*SummarizeOutput, error) {
 	a.logger.Info("generating summary",
 		zap.String("content_id", input.ContentID),
 		zap.Strings("providers", input.Providers),
@@ -325,7 +404,17 @@ func (a *Activities) Summarize(ctx context.Context, input SummarizeInput) (*Summ
 		// Build request
 		modelName := input.Model
 		if modelName == "" {
-			modelName = provider.GetDefaultModel()
+			// Use default model based on provider
+			switch providerName {
+			case "openai":
+				modelName = "gpt-4o-mini"
+			case "anthropic":
+				modelName = "claude-3-haiku-20240307"
+			case "openrouter":
+				modelName = "openai/gpt-4o-mini"
+			default:
+				modelName = "gpt-4o-mini"
+			}
 		}
 
 		prompt := buildSummaryPrompt(input.Text, input.Language, input.Style)
@@ -366,8 +455,8 @@ func (a *Activities) Summarize(ctx context.Context, input SummarizeInput) (*Summ
 	return nil, fmt.Errorf("all providers failed: %w", lastErr)
 }
 
-// CheckSourceAvailability checks if a source is available for retry logic.
-func (a *Activities) CheckSourceAvailability(ctx context.Context, input CheckSourceInput) (*CheckSourceOutput, error) {
+// checkSourceAvailability checks if a source is available for retry logic.
+func (a *Activities) checkSourceAvailability(ctx context.Context, input CheckSourceInput) (*CheckSourceOutput, error) {
 	available, err := a.sourceRegistry.IsAvailable(ctx, input.SourceType, input.Input)
 	if err != nil {
 		return &CheckSourceOutput{

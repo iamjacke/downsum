@@ -112,13 +112,13 @@ func (m *Manager) Start(ctx context.Context) error {
 	m.engine.RegisterWorkflow(workflows.BatchAddSourcesToNotebook)
 	m.engine.RegisterWorkflow(workflows.QueryNotebook)
 
-	// Register activities
-	m.engine.RegisterActivity(m.activities.FetchContent)
-	m.engine.RegisterActivity(m.activities.ExtractContent)
-	m.engine.RegisterActivity(m.activities.ChunkContent)
-	m.engine.RegisterActivity(m.activities.EmbedChunks)
-	m.engine.RegisterActivity(m.activities.Summarize)
-	m.engine.RegisterActivity(m.activities.CheckSourceAvailability)
+	// Register activities (using package-level functions that delegate to global instance)
+	m.engine.RegisterActivity(activities.FetchContent)
+	m.engine.RegisterActivity(activities.ExtractContent)
+	m.engine.RegisterActivity(activities.ChunkContent)
+	m.engine.RegisterActivity(activities.EmbedChunks)
+	m.engine.RegisterActivity(activities.Summarize)
+	m.engine.RegisterActivity(activities.CheckSourceAvailability)
 
 	// Start engine
 	return m.engine.Start(ctx)
