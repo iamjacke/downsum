@@ -159,6 +159,17 @@ func registerRoutes(app *App) {
 			}
 		}
 
+		// Workflow routes - require authentication (if workflows are enabled)
+		if app.workflowHandler != nil {
+			r.With(app.authConfig.AuthMiddleware(), app.authConfig.RequireAuth()).Route("/workflows", func(r chi.Router) {
+				r.Post("/youtube", app.workflowHandler.ProcessYouTube)
+				r.Post("/pdf", app.workflowHandler.ProcessPDF)
+				r.Post("/url", app.workflowHandler.ProcessURL)
+				r.Post("/notebook/add", app.workflowHandler.AddToNotebook)
+				r.Get("/{instanceID}", app.workflowHandler.GetWorkflowStatus)
+			})
+		}
+
 		// Worker pool status - require admin role
 		r.With(app.authConfig.AuthMiddleware(), app.authConfig.RequireAuth(), app.authConfig.RequireAdmin()).Get("/pool", func(w http.ResponseWriter, r *http.Request) {
 			queue := app.pool.GetQueueSnapshot()

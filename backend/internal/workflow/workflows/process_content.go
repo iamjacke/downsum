@@ -92,12 +92,12 @@ func ProcessContent(ctx workflow.Context, input ProcessContentInput) (*ProcessCo
 	// ============================================================================
 	// Step 1: Fetch raw content
 	// ============================================================================
-	var fetchResult *activities.FetchOutput
-	fetchErr := workflow.ExecuteActivity(ctx, activityOpts, activities.FetchContent, activities.FetchInput{
+	fetchFuture := workflow.ExecuteActivity[*activities.FetchOutput](ctx, activityOpts, activities.FetchContent, activities.FetchInput{
 		SourceType: input.SourceType,
 		Input:      input.Input,
 		Language:   input.Language,
-	}).Get(ctx, &fetchResult)
+	})
+	fetchResult, fetchErr := fetchFuture.Get(ctx)
 
 	if fetchErr != nil {
 		// Check if source is available for retry decision
@@ -127,14 +127,14 @@ func ProcessContent(ctx workflow.Context, input ProcessContentInput) (*ProcessCo
 	// ============================================================================
 	// Step 2: Chunk content
 	// ============================================================================
-	var chunkResult *activities.ChunkOutput
-	chunkErr := workflow.ExecuteActivity(ctx, activityOpts, activities.ChunkContent, activities.ChunkInput{
+	chunkFuture := workflow.ExecuteActivity[*activities.ChunkOutput](ctx, activityOpts, activities.ChunkContent, activities.ChunkInput{
 		ContentID: fetchResult.ContentID,
 		Text:      "", // Will be populated from raw content in activity
 		Strategy:  input.ChunkStrategy,
 		ChunkSize: input.ChunkSize,
 		Overlap:   input.ChunkOverlap,
-	}).Get(ctx, &chunkResult)
+	})
+	chunkResult, chunkErr := chunkFuture.Get(ctx)
 
 	if chunkErr != nil {
 		output.Status = "failed"
@@ -148,9 +148,12 @@ func ProcessContent(ctx workflow.Context, input ProcessContentInput) (*ProcessCo
 	// ============================================================================
 	// Step 3: Embed chunks (parallel with summary if not skipped)
 	// ============================================================================
-	var embedFuture, summaryFuture workflow.Future
+	var embedFuture workflow.Future[*activities.EmbedOutput]
+	var summaryFuture workflow.Future[*activities.SummarizeOutput]
+	var doEmbed, doSummary bool
 
 	if !input.SkipEmbedding {
+		doEmbed = true
 		// Extract texts from chunks
 		texts := make([]string, len(chunkResult.Chunks))
 		chunkIDs := make([]string, len(chunkResult.Chunks))
@@ -159,7 +162,7 @@ func ProcessContent(ctx workflow.Context, input ProcessContentInput) (*ProcessCo
 			chunkIDs[i] = chunk.ID
 		}
 
-		embedFuture = workflow.ExecuteActivity(ctx, activityOpts, activities.EmbedChunks, activities.EmbedInput{
+		embedFuture = workflow.ExecuteActivity[*activities.EmbedOutput](ctx, activityOpts, activities.EmbedChunks, activities.EmbedInput{
 			ContentID:  fetchResult.ContentID,
 			NotebookID: input.NotebookID,
 			Texts:      texts,
@@ -168,13 +171,14 @@ func ProcessContent(ctx workflow.Context, input ProcessContentInput) (*ProcessCo
 	}
 
 	if !input.SkipSummary {
+		doSummary = true
 		// Combine chunk texts for summary
 		var fullText string
 		for _, chunk := range chunkResult.Chunks {
 			fullText += chunk.Content + "\n\n"
 		}
 
-		summaryFuture = workflow.ExecuteActivity(ctx, activityOpts, activities.Summarize, activities.SummarizeInput{
+		summaryFuture = workflow.ExecuteActivity[*activities.SummarizeOutput](ctx, activityOpts, activities.Summarize, activities.SummarizeInput{
 			ContentID:  fetchResult.ContentID,
 			NotebookID: input.NotebookID,
 			Text:       fullText,
@@ -186,9 +190,9 @@ func ProcessContent(ctx workflow.Context, input ProcessContentInput) (*ProcessCo
 	}
 
 	// Wait for embedding
-	if embedFuture != nil {
-		var embedResult *activities.EmbedOutput
-		if embedErr := embedFuture.Get(ctx, &embedResult); embedErr != nil {
+	if doEmbed {
+		embedResult, embedErr := embedFuture.Get(ctx)
+		if embedErr != nil {
 			logger.Warn("embedding failed", "error", embedErr)
 			// Continue - embedding is not critical
 		} else {
@@ -198,9 +202,9 @@ func ProcessContent(ctx workflow.Context, input ProcessContentInput) (*ProcessCo
 	}
 
 	// Wait for summary
-	if summaryFuture != nil {
-		var summaryResult *activities.SummarizeOutput
-		if summaryErr := summaryFuture.Get(ctx, &summaryResult); summaryErr != nil {
+	if doSummary {
+		summaryResult, summaryErr := summaryFuture.Get(ctx)
+		if summaryErr != nil {
 			logger.Warn("summary failed", "error", summaryErr)
 			// Continue - summary can be retried later
 		} else {
@@ -235,11 +239,11 @@ func checkSourceAvailability(ctx workflow.Context, sourceType source.SourceType,
 		},
 	}
 
-	var result *activities.CheckSourceOutput
-	err := workflow.ExecuteActivity(ctx, activityOpts, activities.CheckSourceAvailability, activities.CheckSourceInput{
+	checkFuture := workflow.ExecuteActivity[*activities.CheckSourceOutput](ctx, activityOpts, activities.CheckSourceAvailability, activities.CheckSourceInput{
 		SourceType: sourceType,
 		Input:      input,
-	}).Get(ctx, &result)
+	})
+	result, err := checkFuture.Get(ctx)
 
 	if err != nil {
 		return false, err
