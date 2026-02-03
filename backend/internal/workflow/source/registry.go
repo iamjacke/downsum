@@ -100,10 +100,11 @@ func (r *Registry) IsAvailable(ctx context.Context, sourceType SourceType, input
 }
 
 // DefaultRegistry creates a registry with all default sources.
-func DefaultRegistry(storagePath string) *Registry {
+// contentService can be nil for non-YouTube sources.
+func DefaultRegistry(storagePath string, contentService ContentServicePort) *Registry {
 	registry := NewRegistry()
 
-	registry.Register(NewYouTubeSource())
+	registry.Register(NewYouTubeSource(contentService))
 	registry.Register(NewPDFSource(storagePath))
 	registry.Register(NewTXTSource())
 	registry.Register(NewURLSource())
