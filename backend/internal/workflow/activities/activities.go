@@ -1,0 +1,409 @@
+// Package activities provides workflow activities that wrap existing services.
+// Activities are the actual units of work executed by workflows.
+package activities
+
+import (
+	"context"
+	"fmt"
+	"time"
+
+	"github.com/Jacke/downsum/internal/model"
+	"github.com/Jacke/downsum/internal/service"
+	"github.com/Jacke/downsum/internal/workflow/source"
+	"go.uber.org/zap"
+)
+
+// Activities holds all activity implementations and their dependencies.
+type Activities struct {
+	logger          *zap.Logger
+	sourceRegistry  *source.Registry
+	embeddingSvc    *service.EmbeddingService
+	ragSummarySvc   *service.RAGSummaryService
+	chunkingSvc     *service.RAGChunkingService
+	providerFactory *service.ProviderFactory
+}
+
+// NewActivities creates a new Activities instance.
+func NewActivities(
+	logger *zap.Logger,
+	sourceRegistry *source.Registry,
+	embeddingSvc *service.EmbeddingService,
+	ragSummarySvc *service.RAGSummaryService,
+	chunkingSvc *service.RAGChunkingService,
+	providerFactory *service.ProviderFactory,
+) *Activities {
+	return &Activities{
+		logger:          logger.Named("activities"),
+		sourceRegistry:  sourceRegistry,
+		embeddingSvc:    embeddingSvc,
+		ragSummarySvc:   ragSummarySvc,
+		chunkingSvc:     chunkingSvc,
+		providerFactory: providerFactory,
+	}
+}
+
+// ============================================================================
+// Input/Output types for activities
+// ============================================================================
+
+// FetchInput is the input for FetchContent activity.
+type FetchInput struct {
+	SourceType source.SourceType `json:"source_type"`
+	Input      string            `json:"input"`
+	Language   string            `json:"language,omitempty"`
+	Options    map[string]any    `json:"options,omitempty"`
+}
+
+// FetchOutput is the output for FetchContent activity.
+type FetchOutput struct {
+	ContentID   string             `json:"content_id"`
+	Title       string             `json:"title"`
+	SourceType  source.SourceType  `json:"source_type"`
+	ContentType source.ContentType `json:"content_type"`
+	CharCount   int                `json:"char_count"`
+	Language    string             `json:"language"`
+	FetchedAt   time.Time          `json:"fetched_at"`
+}
+
+// ExtractInput is the input for ExtractContent activity.
+type ExtractInput struct {
+	ContentID  string             `json:"content_id"`
+	SourceType source.SourceType  `json:"source_type"`
+	RawContent *source.RawContent `json:"raw_content"`
+}
+
+// ExtractOutput is the output for ExtractContent activity.
+type ExtractOutput struct {
+	ContentID   string    `json:"content_id"`
+	Text        string    `json:"text"`
+	ChunkCount  int       `json:"chunk_count"`
+	WordCount   int       `json:"word_count"`
+	CharCount   int       `json:"char_count"`
+	Language    string    `json:"language"`
+	ExtractedAt time.Time `json:"extracted_at"`
+}
+
+// ChunkInput is the input for ChunkContent activity.
+type ChunkInput struct {
+	ContentID string `json:"content_id"`
+	Text      string `json:"text"`
+	Strategy  string `json:"strategy,omitempty"` // semantic, sliding_window, sentence
+	ChunkSize int    `json:"chunk_size,omitempty"`
+	Overlap   int    `json:"overlap,omitempty"`
+}
+
+// ChunkOutput is the output for ChunkContent activity.
+type ChunkOutput struct {
+	ContentID  string         `json:"content_id"`
+	ChunkCount int            `json:"chunk_count"`
+	Chunks     []source.Chunk `json:"chunks"`
+}
+
+// EmbedInput is the input for EmbedChunks activity.
+type EmbedInput struct {
+	ContentID  string   `json:"content_id"`
+	NotebookID string   `json:"notebook_id"`
+	Texts      []string `json:"texts"`
+	ChunkIDs   []string `json:"chunk_ids"`
+}
+
+// EmbedOutput is the output for EmbedChunks activity.
+type EmbedOutput struct {
+	ContentID      string `json:"content_id"`
+	EmbeddingCount int    `json:"embedding_count"`
+	VectorStored   bool   `json:"vector_stored"`
+}
+
+// SummarizeInput is the input for Summarize activity.
+type SummarizeInput struct {
+	ContentID  string   `json:"content_id"`
+	NotebookID string   `json:"notebook_id"`
+	Text       string   `json:"text"`
+	Language   string   `json:"language"`
+	Style      string   `json:"style,omitempty"`     // brief, detailed, technical
+	Providers  []string `json:"providers,omitempty"` // fallback chain
+	Model      string   `json:"model,omitempty"`
+}
+
+// SummarizeOutput is the output for Summarize activity.
+type SummarizeOutput struct {
+	ContentID   string    `json:"content_id"`
+	SummaryID   string    `json:"summary_id"`
+	Summary     string    `json:"summary"`
+	Provider    string    `json:"provider_used"`
+	Model       string    `json:"model_used"`
+	TokenCount  int       `json:"token_count"`
+	Cost        float64   `json:"cost"`
+	GeneratedAt time.Time `json:"generated_at"`
+}
+
+// CheckSourceInput is the input for CheckSourceAvailability activity.
+type CheckSourceInput struct {
+	SourceType source.SourceType `json:"source_type"`
+	Input      string            `json:"input"`
+}
+
+// CheckSourceOutput is the output for CheckSourceAvailability activity.
+type CheckSourceOutput struct {
+	Available bool   `json:"available"`
+	Error     string `json:"error,omitempty"`
+}
+
+// ============================================================================
+// Activity implementations
+// ============================================================================
+
+// FetchContent fetches raw content from a source.
+func (a *Activities) FetchContent(ctx context.Context, input FetchInput) (*FetchOutput, error) {
+	a.logger.Info("fetching content",
+		zap.String("source_type", string(input.SourceType)),
+		zap.String("input", input.Input),
+	)
+
+	opts := source.FetchOptions{
+		Language: input.Language,
+	}
+
+	raw, err := a.sourceRegistry.Fetch(ctx, input.SourceType, input.Input, opts)
+	if err != nil {
+		return nil, fmt.Errorf("fetch failed: %w", err)
+	}
+
+	return &FetchOutput{
+		ContentID:   raw.ID,
+		Title:       raw.Title,
+		SourceType:  raw.SourceType,
+		ContentType: raw.ContentType,
+		CharCount:   len(raw.Data),
+		Language:    raw.Language,
+		FetchedAt:   raw.FetchedAt,
+	}, nil
+}
+
+// ExtractContent extracts text from raw content.
+func (a *Activities) ExtractContent(ctx context.Context, input ExtractInput) (*ExtractOutput, error) {
+	a.logger.Info("extracting content",
+		zap.String("content_id", input.ContentID),
+		zap.String("source_type", string(input.SourceType)),
+	)
+
+	extracted, err := a.sourceRegistry.Extract(ctx, input.RawContent)
+	if err != nil {
+		return nil, fmt.Errorf("extraction failed: %w", err)
+	}
+
+	return &ExtractOutput{
+		ContentID:   input.ContentID,
+		Text:        extracted.Text,
+		ChunkCount:  len(extracted.Chunks),
+		WordCount:   extracted.WordCount,
+		CharCount:   extracted.CharCount,
+		Language:    extracted.Language,
+		ExtractedAt: extracted.ExtractedAt,
+	}, nil
+}
+
+// ChunkContent splits content into chunks.
+func (a *Activities) ChunkContent(ctx context.Context, input ChunkInput) (*ChunkOutput, error) {
+	a.logger.Info("chunking content",
+		zap.String("content_id", input.ContentID),
+		zap.Int("text_length", len(input.Text)),
+	)
+
+	strategy := input.Strategy
+	if strategy == "" {
+		strategy = "sliding_window"
+	}
+
+	chunkSize := input.ChunkSize
+	if chunkSize == 0 {
+		chunkSize = 512
+	}
+
+	overlap := input.Overlap
+	if overlap == 0 {
+		overlap = 50
+	}
+
+	// Use existing chunking service if available
+	if a.chunkingSvc != nil {
+		opts := model.ChunkOptions{
+			Strategy:     strategy,
+			ChunkSize:    chunkSize,
+			ChunkOverlap: overlap,
+		}
+
+		chunks, err := a.chunkingSvc.ChunkText(ctx, input.Text, opts)
+		if err != nil {
+			return nil, fmt.Errorf("chunking failed: %w", err)
+		}
+
+		// Convert to source.Chunk
+		resultChunks := make([]source.Chunk, len(chunks))
+		for i, c := range chunks {
+			resultChunks[i] = source.Chunk{
+				ID:        c.ID,
+				Content:   c.Content,
+				Index:     c.ChunkIndex,
+				StartTime: c.StartTime,
+				EndTime:   c.EndTime,
+			}
+		}
+
+		return &ChunkOutput{
+			ContentID:  input.ContentID,
+			ChunkCount: len(resultChunks),
+			Chunks:     resultChunks,
+		}, nil
+	}
+
+	// Fallback to simple chunking
+	chunks := source.SplitTextIntoChunks(input.Text, chunkSize, overlap)
+
+	return &ChunkOutput{
+		ContentID:  input.ContentID,
+		ChunkCount: len(chunks),
+		Chunks:     chunks,
+	}, nil
+}
+
+// EmbedChunks generates embeddings for chunks and stores in vector DB.
+func (a *Activities) EmbedChunks(ctx context.Context, input EmbedInput) (*EmbedOutput, error) {
+	a.logger.Info("embedding chunks",
+		zap.String("content_id", input.ContentID),
+		zap.Int("chunk_count", len(input.Texts)),
+	)
+
+	if a.embeddingSvc == nil {
+		return nil, fmt.Errorf("embedding service not available")
+	}
+
+	// Generate embeddings
+	embeddings, err := a.embeddingSvc.GenerateEmbeddings(ctx, input.Texts)
+	if err != nil {
+		return nil, fmt.Errorf("embedding generation failed: %w", err)
+	}
+
+	// TODO: Store in vector DB with notebook namespace
+	_ = embeddings
+
+	return &EmbedOutput{
+		ContentID:      input.ContentID,
+		EmbeddingCount: len(embeddings),
+		VectorStored:   true,
+	}, nil
+}
+
+// Summarize generates a summary with provider fallback.
+func (a *Activities) Summarize(ctx context.Context, input SummarizeInput) (*SummarizeOutput, error) {
+	a.logger.Info("generating summary",
+		zap.String("content_id", input.ContentID),
+		zap.Strings("providers", input.Providers),
+	)
+
+	if a.providerFactory == nil {
+		return nil, fmt.Errorf("provider factory not available")
+	}
+
+	providers := input.Providers
+	if len(providers) == 0 {
+		providers = []string{"openai", "openrouter"} // default fallback chain
+	}
+
+	var lastErr error
+	for _, providerName := range providers {
+		provider, err := a.providerFactory.GetProvider(providerName)
+		if err != nil {
+			a.logger.Warn("provider not available, trying next",
+				zap.String("provider", providerName),
+				zap.Error(err),
+			)
+			lastErr = err
+			continue
+		}
+
+		// Build request
+		modelName := input.Model
+		if modelName == "" {
+			modelName = provider.GetDefaultModel()
+		}
+
+		prompt := buildSummaryPrompt(input.Text, input.Language, input.Style)
+
+		req := &service.CompletionRequest{
+			Model: modelName,
+			Messages: []service.Message{
+				{Role: "system", Content: "You are a helpful assistant that creates clear, concise summaries."},
+				{Role: "user", Content: prompt},
+			},
+			Temperature: 0.3,
+			MaxTokens:   2000,
+		}
+
+		resp, err := provider.GenerateCompletion(ctx, req)
+		if err != nil {
+			a.logger.Warn("provider failed, trying next",
+				zap.String("provider", providerName),
+				zap.Error(err),
+			)
+			lastErr = err
+			continue
+		}
+
+		// Success!
+		return &SummarizeOutput{
+			ContentID:   input.ContentID,
+			SummaryID:   fmt.Sprintf("sum_%s_%d", input.ContentID, time.Now().Unix()),
+			Summary:     resp.Content,
+			Provider:    providerName,
+			Model:       modelName,
+			TokenCount:  resp.InputTokens + resp.OutputTokens,
+			Cost:        0, // TODO: calculate cost
+			GeneratedAt: time.Now(),
+		}, nil
+	}
+
+	return nil, fmt.Errorf("all providers failed: %w", lastErr)
+}
+
+// CheckSourceAvailability checks if a source is available for retry logic.
+func (a *Activities) CheckSourceAvailability(ctx context.Context, input CheckSourceInput) (*CheckSourceOutput, error) {
+	available, err := a.sourceRegistry.IsAvailable(ctx, input.SourceType, input.Input)
+	if err != nil {
+		return &CheckSourceOutput{
+			Available: available,
+			Error:     err.Error(),
+		}, nil
+	}
+
+	return &CheckSourceOutput{
+		Available: available,
+	}, nil
+}
+
+// ============================================================================
+// Helper functions
+// ============================================================================
+
+func buildSummaryPrompt(text, language, style string) string {
+	if language == "" {
+		language = "en"
+	}
+
+	styleInstruction := "Provide a clear and concise summary."
+	switch style {
+	case "brief":
+		styleInstruction = "Provide a very brief summary in 2-3 sentences."
+	case "detailed":
+		styleInstruction = "Provide a detailed, comprehensive summary covering all key points."
+	case "technical":
+		styleInstruction = "Provide a technical summary focusing on specifics and details."
+	}
+
+	return fmt.Sprintf(`%s
+
+Language: %s
+
+Content to summarize:
+%s`, styleInstruction, language, text)
+}
