@@ -35,6 +35,9 @@ type Config struct {
 
 	// Storage path for content sources
 	StoragePath string
+
+	// Content service for YouTube (optional, enables retry logic)
+	ContentService *service.SubtitleContentService
 }
 
 // DefaultConfig returns default configuration.
@@ -70,8 +73,14 @@ func NewManager(
 		return nil, fmt.Errorf("failed to create workflow engine: %w", err)
 	}
 
-	// Create source registry
-	sourceRegistry := source.DefaultRegistry(config.StoragePath)
+	// Create content service adapter for YouTube (with retry logic)
+	var contentAdapter source.ContentServicePort
+	if config.ContentService != nil {
+		contentAdapter = source.NewContentServiceAdapter(config.ContentService)
+	}
+
+	// Create source registry with content service
+	sourceRegistry := source.DefaultRegistry(config.StoragePath, contentAdapter)
 
 	// Create activities
 	acts := activities.NewActivities(

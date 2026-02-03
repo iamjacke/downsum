@@ -7,19 +7,36 @@ import (
 	"regexp"
 	"strings"
 	"time"
-
-	"github.com/Jacke/downsum/internal/downsub"
 )
+
+// ContentServicePort is the interface for subtitle content service.
+// This allows using the existing SubtitleContentService with retry logic.
+type ContentServicePort interface {
+	GetSubtitleGoOutputWithRetry(ctx context.Context, videoID string, maxRetries int) (*SubtitleOutput, error)
+	DownloadAndSaveSubtitleWithPyOut(ctx context.Context, videoID string, format string, pyOut *SubtitleOutput) ([]byte, error)
+}
+
+// SubtitleOutput represents the output from subtitle fetch operation.
+// Mirrors the PyOutput structure from the service package.
+type SubtitleOutput struct {
+	Title    string `json:"title"`
+	Token    string `json:"token"`
+	VideoID  string `json:"video_id"`
+	Duration int    `json:"duration,omitempty"`
+}
 
 // YouTubeSource handles fetching content from YouTube videos.
 type YouTubeSource struct {
-	downsubClient *downsub.Client
+	contentService ContentServicePort
+	maxRetries     int
 }
 
 // NewYouTubeSource creates a new YouTube source.
-func NewYouTubeSource() *YouTubeSource {
+// If contentService is nil, a basic implementation without retry will be used.
+func NewYouTubeSource(contentService ContentServicePort) *YouTubeSource {
 	return &YouTubeSource{
-		downsubClient: downsub.NewClient(),
+		contentService: contentService,
+		maxRetries:     3,
 	}
 }
 
@@ -45,8 +62,13 @@ func (s *YouTubeSource) IsAvailable(ctx context.Context, input string) (bool, er
 		return false, nil
 	}
 
-	// Try to fetch metadata to check availability
-	_, err := s.downsubClient.Fetch(ctx, videoID)
+	if s.contentService == nil {
+		// Without content service, assume available
+		return true, nil
+	}
+
+	// Try to fetch metadata to check availability (with 1 retry)
+	_, err := s.contentService.GetSubtitleGoOutputWithRetry(ctx, videoID, 1)
 	if err != nil {
 		// Check if it's a "video not found" type error
 		if isVideoUnavailable(err) {
@@ -59,7 +81,7 @@ func (s *YouTubeSource) IsAvailable(ctx context.Context, input string) (bool, er
 	return true, nil
 }
 
-// Fetch fetches subtitle content from YouTube.
+// Fetch fetches subtitle content from YouTube using the existing ContentService.
 func (s *YouTubeSource) Fetch(ctx context.Context, input string, opts FetchOptions) (*RawContent, error) {
 	videoID := s.extractVideoID(input)
 	if videoID == "" {
@@ -67,8 +89,13 @@ func (s *YouTubeSource) Fetch(ctx context.Context, input string, opts FetchOptio
 			fmt.Errorf("invalid YouTube URL or video ID"))
 	}
 
-	// Fetch video metadata and subtitle token
-	result, err := s.downsubClient.Fetch(ctx, videoID)
+	if s.contentService == nil {
+		return nil, NonRetryableError(SourceTypeYouTube, input, ErrCodeUnavailable,
+			fmt.Errorf("content service not initialized"))
+	}
+
+	// Fetch video metadata and subtitle token using ContentService with retry
+	pyOut, err := s.contentService.GetSubtitleGoOutputWithRetry(ctx, videoID, s.maxRetries)
 	if err != nil {
 		if isVideoUnavailable(err) {
 			return nil, NonRetryableError(SourceTypeYouTube, input, ErrCodeNotFound, err)
@@ -76,13 +103,15 @@ func (s *YouTubeSource) Fetch(ctx context.Context, input string, opts FetchOptio
 		return nil, RetryableError(SourceTypeYouTube, input, ErrCodeUnavailable, err)
 	}
 
-	// Download subtitle content
-	language := opts.Language
-	if language == "" {
-		language = "en"
+	// Download subtitle content using ContentService
+	format := "txt"
+	if opts.Extra != nil {
+		if f, ok := opts.Extra["format"].(string); ok {
+			format = f
+		}
 	}
 
-	subtitleData, err := s.downsubClient.Download(ctx, result.Token, language)
+	subtitleData, err := s.contentService.DownloadAndSaveSubtitleWithPyOut(ctx, videoID, format, pyOut)
 	if err != nil {
 		if strings.Contains(err.Error(), "no subtitle") {
 			return nil, NonRetryableError(SourceTypeYouTube, input, ErrCodeNotFound,
@@ -91,18 +120,24 @@ func (s *YouTubeSource) Fetch(ctx context.Context, input string, opts FetchOptio
 		return nil, RetryableError(SourceTypeYouTube, input, ErrCodeUnavailable, err)
 	}
 
+	language := opts.Language
+	if language == "" {
+		language = "en"
+	}
+
 	return &RawContent{
 		ID:            videoID,
 		SourceType:    SourceTypeYouTube,
 		OriginalInput: input,
-		Title:         result.Title,
+		Title:         pyOut.Title,
 		Data:          subtitleData,
 		ContentType:   ContentTypeSubtitle,
 		MimeType:      "text/plain",
 		Metadata: map[string]interface{}{
 			"video_id": videoID,
 			"language": language,
-			"token":    result.Token,
+			"token":    pyOut.Token,
+			"duration": pyOut.Duration,
 		},
 		FetchedAt: time.Now(),
 		Language:  language,
@@ -221,7 +256,9 @@ func isVideoUnavailable(err error) bool {
 		strings.Contains(errStr, "video not found") ||
 		strings.Contains(errStr, "private video") ||
 		strings.Contains(errStr, "deleted") ||
-		strings.Contains(errStr, "removed")
+		strings.Contains(errStr, "removed") ||
+		strings.Contains(errStr, "not available") ||
+		strings.Contains(errStr, "no subtitles")
 }
 
 // countWords counts words in text.
