@@ -126,6 +126,9 @@ func NewSummaryServiceLegacy(
 // GenerateSummary creates a new summary from the provided text content.
 // It uses an AI model to generate a concise summary and stores it in the database.
 //
+// Deprecated: This function uses hardcoded values for Language, PromptTemplateID, etc.
+// Use GenerateSummaryWithTemplate instead which accepts these as parameters.
+//
 // Parameters:
 //   - ctx: The context for the operation
 //   - subtitleID: The ID of the subtitle to summarize
@@ -353,23 +356,18 @@ func (s *SummaryService) RegenerateSummary(ctx context.Context, summaryID string
 		return nil, fmt.Errorf("failed to create new summary: %w", err)
 	}
 
-	// Get the subtitle content
-	subtitle, err := s.subtitleRepo.GetByID(ctx, originalSummary.SubtitleID)
-	if err != nil {
-		return nil, fmt.Errorf("failed to get subtitle: %w", err)
-	}
-
-	// Generate new summary content
-	content, err := s.storage.Get(ctx, filepath.Join(subtitle.VideoID, "subtitle.txt"))
-	if err != nil {
-		return nil, fmt.Errorf("failed to get subtitle content: %w", err)
-	}
-
 	// Update status to processing
 	s.statusSvc.UpdateSummaryStatus(newSummary.SubtitleID, model.StatusTypeProcessing, 0, "")
 
-	// Generate new summary
-	summary, err := s.GenerateSummary(ctx, newSummary.SubtitleID, string(content))
+	// Generate new summary using template with proper parameters from original
+	summary, err := s.GenerateSummaryWithTemplate(
+		ctx,
+		newSummary.SubtitleID,
+		originalSummary.PromptTemplateID,
+		originalSummary.Language,
+		originalSummary.Provider,
+		originalSummary.Model,
+	)
 	if err != nil {
 		s.statusSvc.UpdateSummaryStatus(newSummary.SubtitleID, model.StatusTypeError, 0, err.Error())
 		return nil, fmt.Errorf("failed to generate new summary: %w", err)

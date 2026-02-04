@@ -48,8 +48,12 @@ func Setup(s3Client *s3.Client, forceUpdate bool, openaiClient *openai.Client, c
 	}
 	log.Printf("sqlite %s", cfg.Database.Path)
 
+	// Create context with timeout for S3 operations
+	ctx, cancel := context.WithTimeout(context.Background(), cfg.Timeouts.Storage)
+	defer cancel()
+
 	localDirs := scanLocalStorage(cfg)
-	existingObjects := fetchS3Objects(s3Client, bucket)
+	existingObjects := fetchS3Objects(ctx, s3Client, bucket)
 	videoMap := groupByVideoID(existingObjects)
 
 	// Создаем подключение к базе и репозиторий заранее
@@ -75,10 +79,6 @@ func Setup(s3Client *s3.Client, forceUpdate bool, openaiClient *openai.Client, c
 	youtubeService := service.NewYouTubeService(ytSvc)
 	metadataSvc := service.NewMetadataService(zap.NewNop(), storageSvc, youtubeService)
 	subtitleContentSvc := service.NewSubtitleContentService(storageSvc, nil, zap.NewNop())
-
-	// Create context with timeout
-	ctx, cancel := context.WithTimeout(context.Background(), cfg.Timeouts.Storage)
-	defer cancel()
 
 	// Download missing videos from S3 (if S3 available)
 	if s3Client != nil {
@@ -155,12 +155,12 @@ func getStoragePath(cfg *config.Config) string {
 }
 
 // fetchS3Objects retrieves all keys from the S3 bucket
-func fetchS3Objects(s3Client *s3.Client, bucket string) map[string]bool {
+func fetchS3Objects(ctx context.Context, s3Client *s3.Client, bucket string) map[string]bool {
 	if s3Client == nil {
 		// Если S3 не используется, возвращаем пустую карту
 		return map[string]bool{}
 	}
-	existingObjects, err := listObjectsMap(s3Client, bucket, "")
+	existingObjects, err := listObjectsMap(ctx, s3Client, bucket, "")
 	if err != nil {
 		log.Printf("❌ Ошибка при получении всех объектов S3: %v %s", err, bucket)
 		return nil
@@ -385,7 +385,7 @@ func syncMetadata(
 }
 
 // listObjectsMap returns a map of all objects in the bucket
-func listObjectsMap(client *s3.Client, bucket string, prefix string) (map[string]bool, error) {
+func listObjectsMap(ctx context.Context, client *s3.Client, bucket string, prefix string) (map[string]bool, error) {
 	result := make(map[string]bool)
 	paginator := s3.NewListObjectsV2Paginator(client, &s3.ListObjectsV2Input{
 		Bucket: aws.String(bucket),
@@ -393,7 +393,7 @@ func listObjectsMap(client *s3.Client, bucket string, prefix string) (map[string
 	})
 
 	for paginator.HasMorePages() {
-		page, err := paginator.NextPage(context.Background())
+		page, err := paginator.NextPage(ctx)
 		if err != nil {
 			return nil, err
 		}

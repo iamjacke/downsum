@@ -50,6 +50,15 @@ type StorageService struct {
 	maxSizeMB int           // Maximum size of cached items in megabytes
 	capacity  int           // Maximum number of items in cache
 	bucket    string        // S3 bucket name for cloud storage
+	s3Deleter S3Deleter     // S3 deleter for cloud storage operations (optional)
+}
+
+// S3Deleter defines the interface for S3 delete operations.
+// This allows the StorageService to delete files from S3 without
+// depending directly on the AWS SDK.
+type S3Deleter interface {
+	// DeletePrefix deletes all objects with the given prefix from S3.
+	DeletePrefix(ctx context.Context, bucket, prefix string) error
 }
 
 // NewStorageService creates a new instance of StorageService.
@@ -96,6 +105,15 @@ func NewStorageService(logger *zap.Logger) *StorageService {
 		capacity:  config.AppConfig.Storage.Cache.Capacity,
 		bucket:    config.AppConfig.S3.Bucket,
 	}
+}
+
+// SetS3Deleter sets the S3 deleter for cloud storage operations.
+// This enables the StorageService to delete files from S3 when DeleteFromS3 is called.
+//
+// Parameters:
+//   - deleter: The S3Deleter implementation to use
+func (s *StorageService) SetS3Deleter(deleter S3Deleter) {
+	s.s3Deleter = deleter
 }
 
 // cacheEntry holds cached data with expiration time.
@@ -303,8 +321,8 @@ func (s *StorageService) SaveMetadata(videoID string, metadata []byte) error {
 	return s.SaveFile(context.Background(), path, metadata)
 }
 
-// DeleteFromS3 deletes files from S3 storage.
-// Note: This is a placeholder for future S3 implementation.
+// DeleteFromS3 deletes files from S3 storage for the given video ID.
+// All files with the videoID prefix will be deleted.
 //
 // Parameters:
 //   - videoID: The YouTube video ID
@@ -312,7 +330,34 @@ func (s *StorageService) SaveMetadata(videoID string, metadata []byte) error {
 // Returns:
 //   - error: Any error that occurred during the operation
 func (s *StorageService) DeleteFromS3(videoID string) error {
-	// TODO: Implement S3 deletion
+	if s.s3Deleter == nil {
+		s.logger.Debug("S3 deleter not configured, skipping S3 deletion",
+			zap.String("video_id", videoID))
+		return nil
+	}
+
+	if s.bucket == "" {
+		return errors.NewStorageError("S3 bucket not configured", nil)
+	}
+
+	// Delete all objects with the videoID prefix
+	// Using background context as interface doesn't support context parameter
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	defer cancel()
+
+	prefix := videoID + "/"
+	if err := s.s3Deleter.DeletePrefix(ctx, s.bucket, prefix); err != nil {
+		s.logger.Error("Failed to delete from S3",
+			zap.String("video_id", videoID),
+			zap.String("bucket", s.bucket),
+			zap.Error(err))
+		return errors.NewStorageError("failed to delete from S3", err)
+	}
+
+	s.logger.Info("Deleted files from S3",
+		zap.String("video_id", videoID),
+		zap.String("bucket", s.bucket))
+
 	return nil
 }
 

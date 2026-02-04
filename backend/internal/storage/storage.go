@@ -22,8 +22,7 @@ var SubtitleFiles = []string{
 	"metadata.json",
 }
 
-func listObjectsMap(client *s3.Client, bucket string, prefix string) (map[string]bool, error) {
-	ctx := context.TODO()
+func listObjectsMap(ctx context.Context, client *s3.Client, bucket string, prefix string) (map[string]bool, error) {
 	existing := make(map[string]bool)
 
 	paginator := s3.NewListObjectsV2Paginator(client, &s3.ListObjectsV2Input{
@@ -44,7 +43,7 @@ func listObjectsMap(client *s3.Client, bucket string, prefix string) (map[string
 	return existing, nil
 }
 
-func UploadDirectoryToS3(client *s3.Client, bucketName, localDir, s3Prefix string) error {
+func UploadDirectoryToS3(ctx context.Context, client *s3.Client, bucketName, localDir, s3Prefix string) error {
 	uploader := manager.NewUploader(client)
 
 	err := filepath.WalkDir(localDir, func(path string, d os.DirEntry, err error) error {
@@ -69,7 +68,7 @@ func UploadDirectoryToS3(client *s3.Client, bucketName, localDir, s3Prefix strin
 
 		s3Key := filepath.ToSlash(filepath.Join(s3Prefix, relPath))
 
-		_, err = uploader.Upload(context.TODO(), &s3.PutObjectInput{
+		_, err = uploader.Upload(ctx, &s3.PutObjectInput{
 			Bucket: aws.String(bucketName),
 			Key:    aws.String(s3Key),
 			Body:   file,
@@ -119,6 +118,22 @@ func deleteS3Prefix(ctx context.Context, client *s3.Client, bucket, prefix strin
 	}
 
 	return nil
+}
+
+// S3DeleterAdapter wraps an S3 client to implement the S3Deleter interface.
+// This allows the StorageService to use the existing deleteS3Prefix function.
+type S3DeleterAdapter struct {
+	client *s3.Client
+}
+
+// NewS3DeleterAdapter creates a new S3DeleterAdapter with the given S3 client.
+func NewS3DeleterAdapter(client *s3.Client) *S3DeleterAdapter {
+	return &S3DeleterAdapter{client: client}
+}
+
+// DeletePrefix deletes all objects with the given prefix from S3.
+func (a *S3DeleterAdapter) DeletePrefix(ctx context.Context, bucket, prefix string) error {
+	return deleteS3Prefix(ctx, a.client, bucket, prefix)
 }
 
 func removeDisableGzip(stack *middleware.Stack) error {

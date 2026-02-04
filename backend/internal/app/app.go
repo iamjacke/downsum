@@ -171,7 +171,9 @@ func New(configPath string) (*App, error) {
 	app.initRepositories()
 
 	// Initialize services
-	app.initServices(cfg)
+	if err := app.initServices(cfg); err != nil {
+		return nil, fmt.Errorf("failed to initialize services: %w", err)
+	}
 
 	// Initialize worker pool
 	app.initWorkerPool()
@@ -293,7 +295,7 @@ func (app *App) initRepositories() {
 }
 
 // initServices инициализирует сервисы.
-func (app *App) initServices(cfg *config.Config) {
+func (app *App) initServices(cfg *config.Config) error {
 	app.storageSvc = storage.NewStorageService(app.logger)
 	app.statusSvc = service.NewStatusService(app.logger, app.storageSvc)
 
@@ -353,7 +355,7 @@ func (app *App) initServices(cfg *config.Config) {
 	app.tokenCounter, err = service.NewTokenCounter()
 	if err != nil {
 		app.logger.Error("failed to create token counter", zap.Error(err))
-		panic(fmt.Errorf("failed to create token counter: %w", err))
+		return fmt.Errorf("failed to create token counter: %w", err)
 	}
 	app.chunkingStrategy = service.NewChunkingStrategy(
 		app.tokenCounter,
@@ -389,6 +391,8 @@ func (app *App) initServices(cfg *config.Config) {
 		)
 		app.logger.Info("Notebook service initialized (without RAG)")
 	}
+
+	return nil
 }
 
 // initRAGServices инициализирует RAG сервисы.
