@@ -2,7 +2,9 @@ package middleware
 
 import (
 	"context"
+	"net"
 	"net/http"
+	"strings"
 	"sync"
 	"time"
 
@@ -119,6 +121,32 @@ func RateLimitMiddleware(config *RateLimiterConfig) func(http.Handler) http.Hand
 	return RateLimitMiddlewareWithInstance(limiter)
 }
 
+// extractClientIP extracts the real client IP from request headers or RemoteAddr.
+// It handles X-Forwarded-For, X-Real-IP headers and strips port from RemoteAddr.
+func extractClientIP(r *http.Request) string {
+	// Check X-Forwarded-For header (may contain multiple IPs: client, proxy1, proxy2)
+	if xff := r.Header.Get("X-Forwarded-For"); xff != "" {
+		// Take the first IP (original client)
+		if idx := strings.Index(xff, ","); idx != -1 {
+			return strings.TrimSpace(xff[:idx])
+		}
+		return strings.TrimSpace(xff)
+	}
+
+	// Check X-Real-IP header (set by some proxies like nginx)
+	if xri := r.Header.Get("X-Real-IP"); xri != "" {
+		return strings.TrimSpace(xri)
+	}
+
+	// Fall back to RemoteAddr, stripping the port
+	host, _, err := net.SplitHostPort(r.RemoteAddr)
+	if err != nil {
+		// RemoteAddr might not have port (e.g., Unix socket)
+		return r.RemoteAddr
+	}
+	return host
+}
+
 // RateLimitMiddlewareWithInstance creates a rate limiting middleware using an existing RateLimiter instance.
 // This allows the RateLimiter to be managed externally (e.g., for proper shutdown).
 func RateLimitMiddlewareWithInstance(limiter *RateLimiter) func(http.Handler) http.Handler {
@@ -126,11 +154,14 @@ func RateLimitMiddlewareWithInstance(limiter *RateLimiter) func(http.Handler) ht
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			var key string
 
+			// Extract real client IP (handles proxies, strips port)
+			clientIP := extractClientIP(r)
+
 			// Create key based on configuration (use limiter's config)
 			if limiter.config.IPBased && limiter.config.PathBased {
-				key = r.RemoteAddr + ":" + r.URL.Path
+				key = clientIP + ":" + r.URL.Path
 			} else if limiter.config.IPBased {
-				key = r.RemoteAddr
+				key = clientIP
 			} else if limiter.config.PathBased {
 				key = r.URL.Path
 			} else {

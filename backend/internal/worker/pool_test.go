@@ -499,8 +499,8 @@ func TestPool_ContextCancellation(t *testing.T) {
 	// Give task time to start
 	time.Sleep(100 * time.Millisecond)
 
-	// Stop pool (which cancels context)
-	pool.GracefulStop()
+	// Stop pool immediately (cancels context, unlike GracefulStop which waits)
+	pool.Stop()
 
 	// Verify task was canceled
 	assert.True(t, canceled.Load())

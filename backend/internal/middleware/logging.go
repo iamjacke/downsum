@@ -19,7 +19,42 @@ var (
 		regexp.MustCompile(`(?i)(token|key|password|secret)=[^&]+`),
 		regexp.MustCompile(`(?i)/auth/[^/]+`),
 	}
+
+	// sensitiveHeaders is the list of headers that should be masked in logs
+	sensitiveHeaders = map[string]bool{
+		"Authorization":       true,
+		"X-Api-Key":           true,
+		"X-Auth-Token":        true,
+		"Cookie":              true,
+		"Set-Cookie":          true,
+		"X-Csrf-Token":        true,
+		"X-Refresh-Token":     true,
+		"Proxy-Authorization": true,
+	}
 )
+
+// maskHeader returns a masked version of a header value if it's sensitive.
+func maskHeader(name, value string) string {
+	if sensitiveHeaders[name] {
+		if len(value) <= 8 {
+			return "***"
+		}
+		// Show first 4 chars and mask the rest
+		return value[:4] + "***"
+	}
+	return value
+}
+
+// getSafeHeaders returns a map of headers with sensitive values masked.
+func getSafeHeaders(headers map[string][]string) map[string]string {
+	safe := make(map[string]string, len(headers))
+	for name, values := range headers {
+		if len(values) > 0 {
+			safe[name] = maskHeader(name, values[0])
+		}
+	}
+	return safe
+}
 
 // maskSensitiveData masks sensitive information in URLs
 func maskSensitiveData(rawURL string) string {

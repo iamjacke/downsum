@@ -98,6 +98,12 @@ func NewStorageService(logger *zap.Logger) *StorageService {
 	}
 }
 
+// cacheEntry holds cached data with expiration time.
+type cacheEntry struct {
+	data      []byte
+	expiresAt time.Time
+}
+
 // GetFile returns the content of a file.
 // It first checks the cache for the file content, and if not found,
 // reads the file from storage and caches the result.
@@ -110,36 +116,43 @@ func NewStorageService(logger *zap.Logger) *StorageService {
 //   - []byte: The file content
 //   - error: Any error that occurred during the operation
 func (s *StorageService) GetFile(ctx context.Context, path string) ([]byte, error) {
+	cacheKey := fmt.Sprintf("file:%s", path)
+
 	// Check cache first
-	// cacheKey := fmt.Sprintf("file:%s", path)
-	// if data, ok := s.cache.Load(cacheKey); ok {
-	// 	s.logger.Info("Cache hit",
-	// 		zap.String("path", path),
-	// 		zap.String("cache_key", cacheKey),
-	// 	)
-	// 	return data.([]byte), nil
-	// }
+	if entry, ok := s.cache.Load(cacheKey); ok {
+		if ce, ok := entry.(*cacheEntry); ok && time.Now().Before(ce.expiresAt) {
+			s.logger.Debug("cache hit",
+				zap.String("path", path),
+			)
+			return ce.data, nil
+		}
+		// Entry expired, delete it
+		s.cache.Delete(cacheKey)
+	}
 
 	// Read from file
 	fullPath := filepath.Join(s.basePath, path)
-	s.logger.Info("Reading file",
+	s.logger.Debug("reading file from disk",
 		zap.String("relative_path", path),
 		zap.String("full_path", fullPath),
-		zap.String("base_path", s.basePath),
 	)
 
 	data, err := os.ReadFile(fullPath)
 	if err != nil {
-		s.logger.Error("Failed to read file",
+		s.logger.Error("failed to read file",
 			zap.String("path", fullPath),
 			zap.Error(err),
 		)
 		return nil, fmt.Errorf("failed to read file: %w", err)
 	}
 
-	// Cache the result
-	// s.cache.Store(cacheKey, data)
-	s.logger.Info("File read successfully",
+	// Cache the result with TTL
+	s.cache.Store(cacheKey, &cacheEntry{
+		data:      data,
+		expiresAt: time.Now().Add(s.cacheTTL),
+	})
+
+	s.logger.Debug("file read and cached",
 		zap.String("path", fullPath),
 		zap.Int("size", len(data)),
 	)

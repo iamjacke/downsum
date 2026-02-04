@@ -72,7 +72,7 @@ func NewPool(logger *zap.Logger, workers int) *Pool {
 		handlers:     make(map[string]HandlerFunc),
 		stop:         make(chan struct{}),
 		queue:        make(map[string]*Task),
-		drainTimeout: 30 * time.Second,
+		drainTimeout: DefaultDrainTimeout,
 	}
 }
 
@@ -135,12 +135,12 @@ func (p *Pool) Start() {
 	}
 }
 
-// Stop stops the worker pool
+// Stop stops the worker pool immediately, cancelling all in-flight tasks.
 func (p *Pool) Stop() {
 	p.cancel() // Cancel context for all tasks
 	close(p.stop)
+	close(p.tasks) // Must close before Wait to prevent worker deadlock in drain loop
 	p.wg.Wait()
-	close(p.tasks)
 }
 
 // GracefulStop performs a graceful shutdown of the pool
@@ -148,8 +148,12 @@ func (p *Pool) Stop() {
 func (p *Pool) GracefulStop() {
 	p.logger.Info("starting graceful shutdown")
 
-	// Stop accepting new tasks
+	// Stop accepting new tasks AND close task channel
+	// This order is critical to avoid deadlock:
+	// 1. close(p.stop) - signals workers to enter drain mode
+	// 2. close(p.tasks) - allows drain loop "for task := range p.tasks" to exit
 	close(p.stop)
+	close(p.tasks)
 
 	// Done chan
 	done := make(chan struct{})
@@ -163,16 +167,14 @@ func (p *Pool) GracefulStop() {
 	case <-done:
 		p.logger.Info("all workers completed gracefully")
 	case <-time.After(p.drainTimeout):
-		queueSnapshot := p.GetQueueSnapshot() // ← Логируем
+		queueSnapshot := p.GetQueueSnapshot()
 		p.logger.Warn("drain timeout exceeded, forcing shutdown",
 			zap.Int("in_flight_tasks", len(queueSnapshot)),
 			zap.Any("tasks", queueSnapshot))
-		// Force kill оставшихся
+		// Force kill remaining tasks
 		p.cancel()
-		p.wg.Wait()
+		<-done // Wait for workers to acknowledge cancellation
 	}
-	// Now it's safe to close the task channel
-	close(p.tasks)
 
 	p.logger.Info("pool stopped gracefully")
 }
