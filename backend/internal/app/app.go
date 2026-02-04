@@ -69,6 +69,7 @@ type App struct {
 	youtubeTokenRepo *repository.YouTubeTokenRepository
 	browserTabsRepo  *repository.BrowserTabSnapshotRepository
 	chunkRepo        repository.ChunkRepository
+	notebookRepo     *repository.NotebookRepository
 
 	// Services
 	storageSvc       *storage.StorageService
@@ -94,6 +95,7 @@ type App struct {
 	hybridSearchSvc  *service.HybridSearchService
 	chatSvc          *service.ChatService
 	qdrantStore      *ragStorage.QdrantStore
+	notebookSvc      *service.NotebookService
 
 	// Handlers
 	subtitleHandler       *handler.SubtitleHandler
@@ -111,6 +113,7 @@ type App struct {
 	ragHandler            *handler.RAGHandler
 	chatHandler           *handler.ChatHandler
 	workflowHandler       *handler.WorkflowHandler
+	notebookHandler       *handler.NotebookHandler
 
 	authConfig *middleware.AuthConfig
 
@@ -286,6 +289,7 @@ func (app *App) initRepositories() {
 	app.youtubeTokenRepo = repository.NewYouTubeTokenRepository(app.db)
 	app.browserTabsRepo = repository.NewBrowserTabSnapshotRepository(app.db)
 	app.chunkRepo = repository.NewChunkRepository(app.db)
+	app.notebookRepo = repository.NewNotebookRepository(app.db)
 }
 
 // initServices инициализирует сервисы.
@@ -375,6 +379,16 @@ func (app *App) initServices(cfg *config.Config) {
 
 	// Initialize RAG services (if enabled)
 	app.initRAGServices(cfg)
+
+	// Initialize Notebook service if not already initialized by RAG services
+	if app.notebookSvc == nil {
+		app.notebookSvc = service.NewNotebookService(
+			app.logger,
+			app.notebookRepo,
+			nil, // No embedding service when RAG is disabled
+		)
+		app.logger.Info("Notebook service initialized (without RAG)")
+	}
 }
 
 // initRAGServices инициализирует RAG сервисы.
@@ -494,6 +508,20 @@ func (app *App) initRAGServices(cfg *config.Config) {
 		cfg.RAG,
 	)
 	app.logger.Info("Chat service initialized")
+
+	// Initialize Notebook service
+	app.notebookSvc = service.NewNotebookService(
+		app.logger,
+		app.notebookRepo,
+		app.embeddingSvc,
+	)
+	// Set vector store for embedding storage
+	if app.qdrantStore != nil {
+		app.notebookSvc.SetVectorStore(app.qdrantStore)
+		app.logger.Info("Notebook service initialized with vector store")
+	} else {
+		app.logger.Info("Notebook service initialized (without vector store)")
+	}
 }
 
 // initWorkerPool инициализирует пул воркеров и регистрирует обработчики задач.
@@ -584,6 +612,7 @@ func (app *App) initWorkflowManager() error {
 		app.ragSummarySvc,
 		app.ragChunkingSvc,
 		app.providerFactory,
+		app.notebookSvc,
 	)
 	if err != nil {
 		return fmt.Errorf("failed to create workflow manager: %w", err)
@@ -673,8 +702,23 @@ func (app *App) initHandlers(cfg *config.Config) {
 			app.workflowManager,
 			app.logger,
 		)
+		// Set notebook service for source tracking
+		if app.notebookSvc != nil {
+			app.workflowHandler.SetNotebookService(app.notebookSvc)
+		}
 		app.logger.Info("Workflow handler initialized")
 	}
+
+	// Initialize Notebook handler
+	app.notebookHandler = handler.NewNotebookHandler(
+		app.notebookSvc,
+		app.logger,
+	)
+	// Set workflow manager if available
+	if app.workflowManager != nil {
+		app.notebookHandler.SetWorkflowManager(app.workflowManager)
+	}
+	app.logger.Info("Notebook handler initialized")
 }
 
 // initRouter инициализирует роутер и регистрирует маршруты.

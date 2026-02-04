@@ -74,18 +74,19 @@ func New(logger *zap.Logger, config Config) (*Engine, error) {
 	c := client.New(b)
 
 	// Create worker for executing workflows and activities
+	// Polling intervals optimized to reduce SQLite load while maintaining responsiveness
 	w := worker.New(b, &worker.Options{
 		WorkflowWorkerOptions: worker.WorkflowWorkerOptions{
 			WorkflowPollers:           config.WorkflowWorkers,
 			MaxParallelWorkflowTasks:  config.WorkflowWorkers * 2,
 			WorkflowExecutorCacheSize: 100,
-			WorkflowHeartbeatInterval: 10 * time.Second,
-			WorkflowPollingInterval:   100 * time.Millisecond,
+			WorkflowHeartbeatInterval: 30 * time.Second,
+			WorkflowPollingInterval:   500 * time.Millisecond, // Reduced from 100ms to minimize DB load
 		},
 		ActivityWorkerOptions: worker.ActivityWorkerOptions{
 			ActivityPollers:          config.ActivityWorkers,
 			MaxParallelActivityTasks: config.ActivityWorkers * 2,
-			ActivityPollingInterval:  100 * time.Millisecond,
+			ActivityPollingInterval:  500 * time.Millisecond, // Reduced from 100ms to minimize DB load
 		},
 	})
 

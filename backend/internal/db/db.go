@@ -24,17 +24,50 @@ func New(db DBTX) *Queries {
 func Prepare(ctx context.Context, db DBTX) (*Queries, error) {
 	q := Queries{db: db}
 	var err error
+	if q.addNotebookSourceStmt, err = db.PrepareContext(ctx, addNotebookSource); err != nil {
+		return nil, fmt.Errorf("error preparing query AddNotebookSource: %w", err)
+	}
+	if q.cleanupOldWorkflowInstancesStmt, err = db.PrepareContext(ctx, cleanupOldWorkflowInstances); err != nil {
+		return nil, fmt.Errorf("error preparing query CleanupOldWorkflowInstances: %w", err)
+	}
 	if q.countAPIUsageLogsStmt, err = db.PrepareContext(ctx, countAPIUsageLogs); err != nil {
 		return nil, fmt.Errorf("error preparing query CountAPIUsageLogs: %w", err)
 	}
 	if q.countChunksBySubtitleStmt, err = db.PrepareContext(ctx, countChunksBySubtitle); err != nil {
 		return nil, fmt.Errorf("error preparing query CountChunksBySubtitle: %w", err)
 	}
+	if q.countNotebookChunksStmt, err = db.PrepareContext(ctx, countNotebookChunks); err != nil {
+		return nil, fmt.Errorf("error preparing query CountNotebookChunks: %w", err)
+	}
+	if q.countNotebookSourcesStmt, err = db.PrepareContext(ctx, countNotebookSources); err != nil {
+		return nil, fmt.Errorf("error preparing query CountNotebookSources: %w", err)
+	}
+	if q.countNotebookSourcesByStatusStmt, err = db.PrepareContext(ctx, countNotebookSourcesByStatus); err != nil {
+		return nil, fmt.Errorf("error preparing query CountNotebookSourcesByStatus: %w", err)
+	}
+	if q.countNotebooksByOwnerStmt, err = db.PrepareContext(ctx, countNotebooksByOwner); err != nil {
+		return nil, fmt.Errorf("error preparing query CountNotebooksByOwner: %w", err)
+	}
+	if q.countWorkflowInstancesByStatusStmt, err = db.PrepareContext(ctx, countWorkflowInstancesByStatus); err != nil {
+		return nil, fmt.Errorf("error preparing query CountWorkflowInstancesByStatus: %w", err)
+	}
 	if q.createAPIUsageLogStmt, err = db.PrepareContext(ctx, createAPIUsageLog); err != nil {
 		return nil, fmt.Errorf("error preparing query CreateAPIUsageLog: %w", err)
 	}
 	if q.createChunkStmt, err = db.PrepareContext(ctx, createChunk); err != nil {
 		return nil, fmt.Errorf("error preparing query CreateChunk: %w", err)
+	}
+	if q.createNotebookStmt, err = db.PrepareContext(ctx, createNotebook); err != nil {
+		return nil, fmt.Errorf("error preparing query CreateNotebook: %w", err)
+	}
+	if q.createNotebookChunkStmt, err = db.PrepareContext(ctx, createNotebookChunk); err != nil {
+		return nil, fmt.Errorf("error preparing query CreateNotebookChunk: %w", err)
+	}
+	if q.createNotebookContentStmt, err = db.PrepareContext(ctx, createNotebookContent); err != nil {
+		return nil, fmt.Errorf("error preparing query CreateNotebookContent: %w", err)
+	}
+	if q.createNotebookSummaryStmt, err = db.PrepareContext(ctx, createNotebookSummary); err != nil {
+		return nil, fmt.Errorf("error preparing query CreateNotebookSummary: %w", err)
 	}
 	if q.createPromptTemplateStmt, err = db.PrepareContext(ctx, createPromptTemplate); err != nil {
 		return nil, fmt.Errorf("error preparing query CreatePromptTemplate: %w", err)
@@ -54,6 +87,9 @@ func Prepare(ctx context.Context, db DBTX) (*Queries, error) {
 	if q.createUserSettingsStmt, err = db.PrepareContext(ctx, createUserSettings); err != nil {
 		return nil, fmt.Errorf("error preparing query CreateUserSettings: %w", err)
 	}
+	if q.createWorkflowInstanceStmt, err = db.PrepareContext(ctx, createWorkflowInstance); err != nil {
+		return nil, fmt.Errorf("error preparing query CreateWorkflowInstance: %w", err)
+	}
 	if q.createYouTubeTokenStmt, err = db.PrepareContext(ctx, createYouTubeToken); err != nil {
 		return nil, fmt.Errorf("error preparing query CreateYouTubeToken: %w", err)
 	}
@@ -62,6 +98,21 @@ func Prepare(ctx context.Context, db DBTX) (*Queries, error) {
 	}
 	if q.deleteChunksBySubtitleStmt, err = db.PrepareContext(ctx, deleteChunksBySubtitle); err != nil {
 		return nil, fmt.Errorf("error preparing query DeleteChunksBySubtitle: %w", err)
+	}
+	if q.deleteContentChunksStmt, err = db.PrepareContext(ctx, deleteContentChunks); err != nil {
+		return nil, fmt.Errorf("error preparing query DeleteContentChunks: %w", err)
+	}
+	if q.deleteNotebookStmt, err = db.PrepareContext(ctx, deleteNotebook); err != nil {
+		return nil, fmt.Errorf("error preparing query DeleteNotebook: %w", err)
+	}
+	if q.deleteNotebookContentStmt, err = db.PrepareContext(ctx, deleteNotebookContent); err != nil {
+		return nil, fmt.Errorf("error preparing query DeleteNotebookContent: %w", err)
+	}
+	if q.deleteNotebookSourceStmt, err = db.PrepareContext(ctx, deleteNotebookSource); err != nil {
+		return nil, fmt.Errorf("error preparing query DeleteNotebookSource: %w", err)
+	}
+	if q.deleteNotebookSummaryStmt, err = db.PrepareContext(ctx, deleteNotebookSummary); err != nil {
+		return nil, fmt.Errorf("error preparing query DeleteNotebookSummary: %w", err)
 	}
 	if q.deleteOldAPIUsageLogsStmt, err = db.PrepareContext(ctx, deleteOldAPIUsageLogs); err != nil {
 		return nil, fmt.Errorf("error preparing query DeleteOldAPIUsageLogs: %w", err)
@@ -86,6 +137,9 @@ func Prepare(ctx context.Context, db DBTX) (*Queries, error) {
 	}
 	if q.deleteUserStmt, err = db.PrepareContext(ctx, deleteUser); err != nil {
 		return nil, fmt.Errorf("error preparing query DeleteUser: %w", err)
+	}
+	if q.deleteWorkflowInstanceStmt, err = db.PrepareContext(ctx, deleteWorkflowInstance); err != nil {
+		return nil, fmt.Errorf("error preparing query DeleteWorkflowInstance: %w", err)
 	}
 	if q.deleteYouTubeTokenStmt, err = db.PrepareContext(ctx, deleteYouTubeToken); err != nil {
 		return nil, fmt.Errorf("error preparing query DeleteYouTubeToken: %w", err)
@@ -126,6 +180,9 @@ func Prepare(ctx context.Context, db DBTX) (*Queries, error) {
 	if q.getChunkBySubtitleAndIndexStmt, err = db.PrepareContext(ctx, getChunkBySubtitleAndIndex); err != nil {
 		return nil, fmt.Errorf("error preparing query GetChunkBySubtitleAndIndex: %w", err)
 	}
+	if q.getChunksByEmbeddingIDsStmt, err = db.PrepareContext(ctx, getChunksByEmbeddingIDs); err != nil {
+		return nil, fmt.Errorf("error preparing query GetChunksByEmbeddingIDs: %w", err)
+	}
 	if q.getChunksByIDsStmt, err = db.PrepareContext(ctx, getChunksByIDs); err != nil {
 		return nil, fmt.Errorf("error preparing query GetChunksByIDs: %w", err)
 	}
@@ -137,6 +194,33 @@ func Prepare(ctx context.Context, db DBTX) (*Queries, error) {
 	}
 	if q.getLatestRevisionStmt, err = db.PrepareContext(ctx, getLatestRevision); err != nil {
 		return nil, fmt.Errorf("error preparing query GetLatestRevision: %w", err)
+	}
+	if q.getNotebookStmt, err = db.PrepareContext(ctx, getNotebook); err != nil {
+		return nil, fmt.Errorf("error preparing query GetNotebook: %w", err)
+	}
+	if q.getNotebookByOwnerStmt, err = db.PrepareContext(ctx, getNotebookByOwner); err != nil {
+		return nil, fmt.Errorf("error preparing query GetNotebookByOwner: %w", err)
+	}
+	if q.getNotebookChunkStmt, err = db.PrepareContext(ctx, getNotebookChunk); err != nil {
+		return nil, fmt.Errorf("error preparing query GetNotebookChunk: %w", err)
+	}
+	if q.getNotebookContentStmt, err = db.PrepareContext(ctx, getNotebookContent); err != nil {
+		return nil, fmt.Errorf("error preparing query GetNotebookContent: %w", err)
+	}
+	if q.getNotebookContentBySourceIDStmt, err = db.PrepareContext(ctx, getNotebookContentBySourceID); err != nil {
+		return nil, fmt.Errorf("error preparing query GetNotebookContentBySourceID: %w", err)
+	}
+	if q.getNotebookSourceStmt, err = db.PrepareContext(ctx, getNotebookSource); err != nil {
+		return nil, fmt.Errorf("error preparing query GetNotebookSource: %w", err)
+	}
+	if q.getNotebookSourceByInputStmt, err = db.PrepareContext(ctx, getNotebookSourceByInput); err != nil {
+		return nil, fmt.Errorf("error preparing query GetNotebookSourceByInput: %w", err)
+	}
+	if q.getNotebookSummaryStmt, err = db.PrepareContext(ctx, getNotebookSummary); err != nil {
+		return nil, fmt.Errorf("error preparing query GetNotebookSummary: %w", err)
+	}
+	if q.getNotebookSummaryByHashStmt, err = db.PrepareContext(ctx, getNotebookSummaryByHash); err != nil {
+		return nil, fmt.Errorf("error preparing query GetNotebookSummaryByHash: %w", err)
 	}
 	if q.getPromptTemplateStmt, err = db.PrepareContext(ctx, getPromptTemplate); err != nil {
 		return nil, fmt.Errorf("error preparing query GetPromptTemplate: %w", err)
@@ -192,11 +276,38 @@ func Prepare(ctx context.Context, db DBTX) (*Queries, error) {
 	if q.getUserTotalCostStmt, err = db.PrepareContext(ctx, getUserTotalCost); err != nil {
 		return nil, fmt.Errorf("error preparing query GetUserTotalCost: %w", err)
 	}
+	if q.getWorkflowInstanceStmt, err = db.PrepareContext(ctx, getWorkflowInstance); err != nil {
+		return nil, fmt.Errorf("error preparing query GetWorkflowInstance: %w", err)
+	}
 	if q.getYouTubeTokenByUserIDStmt, err = db.PrepareContext(ctx, getYouTubeTokenByUserID); err != nil {
 		return nil, fmt.Errorf("error preparing query GetYouTubeTokenByUserID: %w", err)
 	}
 	if q.insertSubtitleStmt, err = db.PrepareContext(ctx, insertSubtitle); err != nil {
 		return nil, fmt.Errorf("error preparing query InsertSubtitle: %w", err)
+	}
+	if q.listContentChunksStmt, err = db.PrepareContext(ctx, listContentChunks); err != nil {
+		return nil, fmt.Errorf("error preparing query ListContentChunks: %w", err)
+	}
+	if q.listContentSummariesStmt, err = db.PrepareContext(ctx, listContentSummaries); err != nil {
+		return nil, fmt.Errorf("error preparing query ListContentSummaries: %w", err)
+	}
+	if q.listNotebookChunksStmt, err = db.PrepareContext(ctx, listNotebookChunks); err != nil {
+		return nil, fmt.Errorf("error preparing query ListNotebookChunks: %w", err)
+	}
+	if q.listNotebookContentStmt, err = db.PrepareContext(ctx, listNotebookContent); err != nil {
+		return nil, fmt.Errorf("error preparing query ListNotebookContent: %w", err)
+	}
+	if q.listNotebookSourcesStmt, err = db.PrepareContext(ctx, listNotebookSources); err != nil {
+		return nil, fmt.Errorf("error preparing query ListNotebookSources: %w", err)
+	}
+	if q.listNotebookSourcesByStatusStmt, err = db.PrepareContext(ctx, listNotebookSourcesByStatus); err != nil {
+		return nil, fmt.Errorf("error preparing query ListNotebookSourcesByStatus: %w", err)
+	}
+	if q.listNotebookSummariesStmt, err = db.PrepareContext(ctx, listNotebookSummaries); err != nil {
+		return nil, fmt.Errorf("error preparing query ListNotebookSummaries: %w", err)
+	}
+	if q.listNotebooksByOwnerStmt, err = db.PrepareContext(ctx, listNotebooksByOwner); err != nil {
+		return nil, fmt.Errorf("error preparing query ListNotebooksByOwner: %w", err)
 	}
 	if q.listPromptTemplatesStmt, err = db.PrepareContext(ctx, listPromptTemplates); err != nil {
 		return nil, fmt.Errorf("error preparing query ListPromptTemplates: %w", err)
@@ -213,6 +324,12 @@ func Prepare(ctx context.Context, db DBTX) (*Queries, error) {
 	if q.listSummariesBySubtitleStmt, err = db.PrepareContext(ctx, listSummariesBySubtitle); err != nil {
 		return nil, fmt.Errorf("error preparing query ListSummariesBySubtitle: %w", err)
 	}
+	if q.listWorkflowInstancesStmt, err = db.PrepareContext(ctx, listWorkflowInstances); err != nil {
+		return nil, fmt.Errorf("error preparing query ListWorkflowInstances: %w", err)
+	}
+	if q.listWorkflowInstancesByStatusStmt, err = db.PrepareContext(ctx, listWorkflowInstancesByStatus); err != nil {
+		return nil, fmt.Errorf("error preparing query ListWorkflowInstancesByStatus: %w", err)
+	}
 	if q.updateChunkStmt, err = db.PrepareContext(ctx, updateChunk); err != nil {
 		return nil, fmt.Errorf("error preparing query UpdateChunk: %w", err)
 	}
@@ -221,6 +338,24 @@ func Prepare(ctx context.Context, db DBTX) (*Queries, error) {
 	}
 	if q.updateChunkSummaryStmt, err = db.PrepareContext(ctx, updateChunkSummary); err != nil {
 		return nil, fmt.Errorf("error preparing query UpdateChunkSummary: %w", err)
+	}
+	if q.updateNotebookStmt, err = db.PrepareContext(ctx, updateNotebook); err != nil {
+		return nil, fmt.Errorf("error preparing query UpdateNotebook: %w", err)
+	}
+	if q.updateNotebookChunkEmbeddingIDStmt, err = db.PrepareContext(ctx, updateNotebookChunkEmbeddingID); err != nil {
+		return nil, fmt.Errorf("error preparing query UpdateNotebookChunkEmbeddingID: %w", err)
+	}
+	if q.updateNotebookContentStatsStmt, err = db.PrepareContext(ctx, updateNotebookContentStats); err != nil {
+		return nil, fmt.Errorf("error preparing query UpdateNotebookContentStats: %w", err)
+	}
+	if q.updateNotebookContentSummaryStmt, err = db.PrepareContext(ctx, updateNotebookContentSummary); err != nil {
+		return nil, fmt.Errorf("error preparing query UpdateNotebookContentSummary: %w", err)
+	}
+	if q.updateNotebookSourceContentStmt, err = db.PrepareContext(ctx, updateNotebookSourceContent); err != nil {
+		return nil, fmt.Errorf("error preparing query UpdateNotebookSourceContent: %w", err)
+	}
+	if q.updateNotebookSourceStatusStmt, err = db.PrepareContext(ctx, updateNotebookSourceStatus); err != nil {
+		return nil, fmt.Errorf("error preparing query UpdateNotebookSourceStatus: %w", err)
 	}
 	if q.updatePromptTemplateStmt, err = db.PrepareContext(ctx, updatePromptTemplate); err != nil {
 		return nil, fmt.Errorf("error preparing query UpdatePromptTemplate: %w", err)
@@ -240,6 +375,12 @@ func Prepare(ctx context.Context, db DBTX) (*Queries, error) {
 	if q.updateUserSettingsStmt, err = db.PrepareContext(ctx, updateUserSettings); err != nil {
 		return nil, fmt.Errorf("error preparing query UpdateUserSettings: %w", err)
 	}
+	if q.updateWorkflowInstanceOutputStmt, err = db.PrepareContext(ctx, updateWorkflowInstanceOutput); err != nil {
+		return nil, fmt.Errorf("error preparing query UpdateWorkflowInstanceOutput: %w", err)
+	}
+	if q.updateWorkflowInstanceStatusStmt, err = db.PrepareContext(ctx, updateWorkflowInstanceStatus); err != nil {
+		return nil, fmt.Errorf("error preparing query UpdateWorkflowInstanceStatus: %w", err)
+	}
 	if q.updateYouTubeTokenStmt, err = db.PrepareContext(ctx, updateYouTubeToken); err != nil {
 		return nil, fmt.Errorf("error preparing query UpdateYouTubeToken: %w", err)
 	}
@@ -251,6 +392,16 @@ func Prepare(ctx context.Context, db DBTX) (*Queries, error) {
 
 func (q *Queries) Close() error {
 	var err error
+	if q.addNotebookSourceStmt != nil {
+		if cerr := q.addNotebookSourceStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing addNotebookSourceStmt: %w", cerr)
+		}
+	}
+	if q.cleanupOldWorkflowInstancesStmt != nil {
+		if cerr := q.cleanupOldWorkflowInstancesStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing cleanupOldWorkflowInstancesStmt: %w", cerr)
+		}
+	}
 	if q.countAPIUsageLogsStmt != nil {
 		if cerr := q.countAPIUsageLogsStmt.Close(); cerr != nil {
 			err = fmt.Errorf("error closing countAPIUsageLogsStmt: %w", cerr)
@@ -261,6 +412,31 @@ func (q *Queries) Close() error {
 			err = fmt.Errorf("error closing countChunksBySubtitleStmt: %w", cerr)
 		}
 	}
+	if q.countNotebookChunksStmt != nil {
+		if cerr := q.countNotebookChunksStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing countNotebookChunksStmt: %w", cerr)
+		}
+	}
+	if q.countNotebookSourcesStmt != nil {
+		if cerr := q.countNotebookSourcesStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing countNotebookSourcesStmt: %w", cerr)
+		}
+	}
+	if q.countNotebookSourcesByStatusStmt != nil {
+		if cerr := q.countNotebookSourcesByStatusStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing countNotebookSourcesByStatusStmt: %w", cerr)
+		}
+	}
+	if q.countNotebooksByOwnerStmt != nil {
+		if cerr := q.countNotebooksByOwnerStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing countNotebooksByOwnerStmt: %w", cerr)
+		}
+	}
+	if q.countWorkflowInstancesByStatusStmt != nil {
+		if cerr := q.countWorkflowInstancesByStatusStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing countWorkflowInstancesByStatusStmt: %w", cerr)
+		}
+	}
 	if q.createAPIUsageLogStmt != nil {
 		if cerr := q.createAPIUsageLogStmt.Close(); cerr != nil {
 			err = fmt.Errorf("error closing createAPIUsageLogStmt: %w", cerr)
@@ -269,6 +445,26 @@ func (q *Queries) Close() error {
 	if q.createChunkStmt != nil {
 		if cerr := q.createChunkStmt.Close(); cerr != nil {
 			err = fmt.Errorf("error closing createChunkStmt: %w", cerr)
+		}
+	}
+	if q.createNotebookStmt != nil {
+		if cerr := q.createNotebookStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing createNotebookStmt: %w", cerr)
+		}
+	}
+	if q.createNotebookChunkStmt != nil {
+		if cerr := q.createNotebookChunkStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing createNotebookChunkStmt: %w", cerr)
+		}
+	}
+	if q.createNotebookContentStmt != nil {
+		if cerr := q.createNotebookContentStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing createNotebookContentStmt: %w", cerr)
+		}
+	}
+	if q.createNotebookSummaryStmt != nil {
+		if cerr := q.createNotebookSummaryStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing createNotebookSummaryStmt: %w", cerr)
 		}
 	}
 	if q.createPromptTemplateStmt != nil {
@@ -301,6 +497,11 @@ func (q *Queries) Close() error {
 			err = fmt.Errorf("error closing createUserSettingsStmt: %w", cerr)
 		}
 	}
+	if q.createWorkflowInstanceStmt != nil {
+		if cerr := q.createWorkflowInstanceStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing createWorkflowInstanceStmt: %w", cerr)
+		}
+	}
 	if q.createYouTubeTokenStmt != nil {
 		if cerr := q.createYouTubeTokenStmt.Close(); cerr != nil {
 			err = fmt.Errorf("error closing createYouTubeTokenStmt: %w", cerr)
@@ -314,6 +515,31 @@ func (q *Queries) Close() error {
 	if q.deleteChunksBySubtitleStmt != nil {
 		if cerr := q.deleteChunksBySubtitleStmt.Close(); cerr != nil {
 			err = fmt.Errorf("error closing deleteChunksBySubtitleStmt: %w", cerr)
+		}
+	}
+	if q.deleteContentChunksStmt != nil {
+		if cerr := q.deleteContentChunksStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing deleteContentChunksStmt: %w", cerr)
+		}
+	}
+	if q.deleteNotebookStmt != nil {
+		if cerr := q.deleteNotebookStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing deleteNotebookStmt: %w", cerr)
+		}
+	}
+	if q.deleteNotebookContentStmt != nil {
+		if cerr := q.deleteNotebookContentStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing deleteNotebookContentStmt: %w", cerr)
+		}
+	}
+	if q.deleteNotebookSourceStmt != nil {
+		if cerr := q.deleteNotebookSourceStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing deleteNotebookSourceStmt: %w", cerr)
+		}
+	}
+	if q.deleteNotebookSummaryStmt != nil {
+		if cerr := q.deleteNotebookSummaryStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing deleteNotebookSummaryStmt: %w", cerr)
 		}
 	}
 	if q.deleteOldAPIUsageLogsStmt != nil {
@@ -354,6 +580,11 @@ func (q *Queries) Close() error {
 	if q.deleteUserStmt != nil {
 		if cerr := q.deleteUserStmt.Close(); cerr != nil {
 			err = fmt.Errorf("error closing deleteUserStmt: %w", cerr)
+		}
+	}
+	if q.deleteWorkflowInstanceStmt != nil {
+		if cerr := q.deleteWorkflowInstanceStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing deleteWorkflowInstanceStmt: %w", cerr)
 		}
 	}
 	if q.deleteYouTubeTokenStmt != nil {
@@ -421,6 +652,11 @@ func (q *Queries) Close() error {
 			err = fmt.Errorf("error closing getChunkBySubtitleAndIndexStmt: %w", cerr)
 		}
 	}
+	if q.getChunksByEmbeddingIDsStmt != nil {
+		if cerr := q.getChunksByEmbeddingIDsStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing getChunksByEmbeddingIDsStmt: %w", cerr)
+		}
+	}
 	if q.getChunksByIDsStmt != nil {
 		if cerr := q.getChunksByIDsStmt.Close(); cerr != nil {
 			err = fmt.Errorf("error closing getChunksByIDsStmt: %w", cerr)
@@ -439,6 +675,51 @@ func (q *Queries) Close() error {
 	if q.getLatestRevisionStmt != nil {
 		if cerr := q.getLatestRevisionStmt.Close(); cerr != nil {
 			err = fmt.Errorf("error closing getLatestRevisionStmt: %w", cerr)
+		}
+	}
+	if q.getNotebookStmt != nil {
+		if cerr := q.getNotebookStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing getNotebookStmt: %w", cerr)
+		}
+	}
+	if q.getNotebookByOwnerStmt != nil {
+		if cerr := q.getNotebookByOwnerStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing getNotebookByOwnerStmt: %w", cerr)
+		}
+	}
+	if q.getNotebookChunkStmt != nil {
+		if cerr := q.getNotebookChunkStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing getNotebookChunkStmt: %w", cerr)
+		}
+	}
+	if q.getNotebookContentStmt != nil {
+		if cerr := q.getNotebookContentStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing getNotebookContentStmt: %w", cerr)
+		}
+	}
+	if q.getNotebookContentBySourceIDStmt != nil {
+		if cerr := q.getNotebookContentBySourceIDStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing getNotebookContentBySourceIDStmt: %w", cerr)
+		}
+	}
+	if q.getNotebookSourceStmt != nil {
+		if cerr := q.getNotebookSourceStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing getNotebookSourceStmt: %w", cerr)
+		}
+	}
+	if q.getNotebookSourceByInputStmt != nil {
+		if cerr := q.getNotebookSourceByInputStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing getNotebookSourceByInputStmt: %w", cerr)
+		}
+	}
+	if q.getNotebookSummaryStmt != nil {
+		if cerr := q.getNotebookSummaryStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing getNotebookSummaryStmt: %w", cerr)
+		}
+	}
+	if q.getNotebookSummaryByHashStmt != nil {
+		if cerr := q.getNotebookSummaryByHashStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing getNotebookSummaryByHashStmt: %w", cerr)
 		}
 	}
 	if q.getPromptTemplateStmt != nil {
@@ -531,6 +812,11 @@ func (q *Queries) Close() error {
 			err = fmt.Errorf("error closing getUserTotalCostStmt: %w", cerr)
 		}
 	}
+	if q.getWorkflowInstanceStmt != nil {
+		if cerr := q.getWorkflowInstanceStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing getWorkflowInstanceStmt: %w", cerr)
+		}
+	}
 	if q.getYouTubeTokenByUserIDStmt != nil {
 		if cerr := q.getYouTubeTokenByUserIDStmt.Close(); cerr != nil {
 			err = fmt.Errorf("error closing getYouTubeTokenByUserIDStmt: %w", cerr)
@@ -539,6 +825,46 @@ func (q *Queries) Close() error {
 	if q.insertSubtitleStmt != nil {
 		if cerr := q.insertSubtitleStmt.Close(); cerr != nil {
 			err = fmt.Errorf("error closing insertSubtitleStmt: %w", cerr)
+		}
+	}
+	if q.listContentChunksStmt != nil {
+		if cerr := q.listContentChunksStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing listContentChunksStmt: %w", cerr)
+		}
+	}
+	if q.listContentSummariesStmt != nil {
+		if cerr := q.listContentSummariesStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing listContentSummariesStmt: %w", cerr)
+		}
+	}
+	if q.listNotebookChunksStmt != nil {
+		if cerr := q.listNotebookChunksStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing listNotebookChunksStmt: %w", cerr)
+		}
+	}
+	if q.listNotebookContentStmt != nil {
+		if cerr := q.listNotebookContentStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing listNotebookContentStmt: %w", cerr)
+		}
+	}
+	if q.listNotebookSourcesStmt != nil {
+		if cerr := q.listNotebookSourcesStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing listNotebookSourcesStmt: %w", cerr)
+		}
+	}
+	if q.listNotebookSourcesByStatusStmt != nil {
+		if cerr := q.listNotebookSourcesByStatusStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing listNotebookSourcesByStatusStmt: %w", cerr)
+		}
+	}
+	if q.listNotebookSummariesStmt != nil {
+		if cerr := q.listNotebookSummariesStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing listNotebookSummariesStmt: %w", cerr)
+		}
+	}
+	if q.listNotebooksByOwnerStmt != nil {
+		if cerr := q.listNotebooksByOwnerStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing listNotebooksByOwnerStmt: %w", cerr)
 		}
 	}
 	if q.listPromptTemplatesStmt != nil {
@@ -566,6 +892,16 @@ func (q *Queries) Close() error {
 			err = fmt.Errorf("error closing listSummariesBySubtitleStmt: %w", cerr)
 		}
 	}
+	if q.listWorkflowInstancesStmt != nil {
+		if cerr := q.listWorkflowInstancesStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing listWorkflowInstancesStmt: %w", cerr)
+		}
+	}
+	if q.listWorkflowInstancesByStatusStmt != nil {
+		if cerr := q.listWorkflowInstancesByStatusStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing listWorkflowInstancesByStatusStmt: %w", cerr)
+		}
+	}
 	if q.updateChunkStmt != nil {
 		if cerr := q.updateChunkStmt.Close(); cerr != nil {
 			err = fmt.Errorf("error closing updateChunkStmt: %w", cerr)
@@ -579,6 +915,36 @@ func (q *Queries) Close() error {
 	if q.updateChunkSummaryStmt != nil {
 		if cerr := q.updateChunkSummaryStmt.Close(); cerr != nil {
 			err = fmt.Errorf("error closing updateChunkSummaryStmt: %w", cerr)
+		}
+	}
+	if q.updateNotebookStmt != nil {
+		if cerr := q.updateNotebookStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing updateNotebookStmt: %w", cerr)
+		}
+	}
+	if q.updateNotebookChunkEmbeddingIDStmt != nil {
+		if cerr := q.updateNotebookChunkEmbeddingIDStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing updateNotebookChunkEmbeddingIDStmt: %w", cerr)
+		}
+	}
+	if q.updateNotebookContentStatsStmt != nil {
+		if cerr := q.updateNotebookContentStatsStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing updateNotebookContentStatsStmt: %w", cerr)
+		}
+	}
+	if q.updateNotebookContentSummaryStmt != nil {
+		if cerr := q.updateNotebookContentSummaryStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing updateNotebookContentSummaryStmt: %w", cerr)
+		}
+	}
+	if q.updateNotebookSourceContentStmt != nil {
+		if cerr := q.updateNotebookSourceContentStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing updateNotebookSourceContentStmt: %w", cerr)
+		}
+	}
+	if q.updateNotebookSourceStatusStmt != nil {
+		if cerr := q.updateNotebookSourceStatusStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing updateNotebookSourceStatusStmt: %w", cerr)
 		}
 	}
 	if q.updatePromptTemplateStmt != nil {
@@ -609,6 +975,16 @@ func (q *Queries) Close() error {
 	if q.updateUserSettingsStmt != nil {
 		if cerr := q.updateUserSettingsStmt.Close(); cerr != nil {
 			err = fmt.Errorf("error closing updateUserSettingsStmt: %w", cerr)
+		}
+	}
+	if q.updateWorkflowInstanceOutputStmt != nil {
+		if cerr := q.updateWorkflowInstanceOutputStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing updateWorkflowInstanceOutputStmt: %w", cerr)
+		}
+	}
+	if q.updateWorkflowInstanceStatusStmt != nil {
+		if cerr := q.updateWorkflowInstanceStatusStmt.Close(); cerr != nil {
+			err = fmt.Errorf("error closing updateWorkflowInstanceStatusStmt: %w", cerr)
 		}
 	}
 	if q.updateYouTubeTokenStmt != nil {
@@ -660,19 +1036,36 @@ func (q *Queries) queryRow(ctx context.Context, stmt *sql.Stmt, query string, ar
 type Queries struct {
 	db                                  DBTX
 	tx                                  *sql.Tx
+	addNotebookSourceStmt               *sql.Stmt
+	cleanupOldWorkflowInstancesStmt     *sql.Stmt
 	countAPIUsageLogsStmt               *sql.Stmt
 	countChunksBySubtitleStmt           *sql.Stmt
+	countNotebookChunksStmt             *sql.Stmt
+	countNotebookSourcesStmt            *sql.Stmt
+	countNotebookSourcesByStatusStmt    *sql.Stmt
+	countNotebooksByOwnerStmt           *sql.Stmt
+	countWorkflowInstancesByStatusStmt  *sql.Stmt
 	createAPIUsageLogStmt               *sql.Stmt
 	createChunkStmt                     *sql.Stmt
+	createNotebookStmt                  *sql.Stmt
+	createNotebookChunkStmt             *sql.Stmt
+	createNotebookContentStmt           *sql.Stmt
+	createNotebookSummaryStmt           *sql.Stmt
 	createPromptTemplateStmt            *sql.Stmt
 	createSummaryStmt                   *sql.Stmt
 	createSummaryParamsStmt             *sql.Stmt
 	createSummaryTierStmt               *sql.Stmt
 	createUserStmt                      *sql.Stmt
 	createUserSettingsStmt              *sql.Stmt
+	createWorkflowInstanceStmt          *sql.Stmt
 	createYouTubeTokenStmt              *sql.Stmt
 	deleteChunkStmt                     *sql.Stmt
 	deleteChunksBySubtitleStmt          *sql.Stmt
+	deleteContentChunksStmt             *sql.Stmt
+	deleteNotebookStmt                  *sql.Stmt
+	deleteNotebookContentStmt           *sql.Stmt
+	deleteNotebookSourceStmt            *sql.Stmt
+	deleteNotebookSummaryStmt           *sql.Stmt
 	deleteOldAPIUsageLogsStmt           *sql.Stmt
 	deletePromptTemplateStmt            *sql.Stmt
 	deleteSummaryStmt                   *sql.Stmt
@@ -681,6 +1074,7 @@ type Queries struct {
 	deleteSummaryTierStmt               *sql.Stmt
 	deleteSummaryTiersBySummaryStmt     *sql.Stmt
 	deleteUserStmt                      *sql.Stmt
+	deleteWorkflowInstanceStmt          *sql.Stmt
 	deleteYouTubeTokenStmt              *sql.Stmt
 	getAPIUsageLogStmt                  *sql.Stmt
 	getAPIUsageLogsByModelStmt          *sql.Stmt
@@ -694,10 +1088,20 @@ type Queries struct {
 	getAllAPIUsageLogsStmt              *sql.Stmt
 	getChunkStmt                        *sql.Stmt
 	getChunkBySubtitleAndIndexStmt      *sql.Stmt
+	getChunksByEmbeddingIDsStmt         *sql.Stmt
 	getChunksByIDsStmt                  *sql.Stmt
 	getChunksBySubtitleStmt             *sql.Stmt
 	getExpiredYouTubeTokensStmt         *sql.Stmt
 	getLatestRevisionStmt               *sql.Stmt
+	getNotebookStmt                     *sql.Stmt
+	getNotebookByOwnerStmt              *sql.Stmt
+	getNotebookChunkStmt                *sql.Stmt
+	getNotebookContentStmt              *sql.Stmt
+	getNotebookContentBySourceIDStmt    *sql.Stmt
+	getNotebookSourceStmt               *sql.Stmt
+	getNotebookSourceByInputStmt        *sql.Stmt
+	getNotebookSummaryStmt              *sql.Stmt
+	getNotebookSummaryByHashStmt        *sql.Stmt
 	getPromptTemplateStmt               *sql.Stmt
 	getSubtitleStmt                     *sql.Stmt
 	getSubtitleByIDStmt                 *sql.Stmt
@@ -716,22 +1120,41 @@ type Queries struct {
 	getUserByIDStmt                     *sql.Stmt
 	getUserSettingsStmt                 *sql.Stmt
 	getUserTotalCostStmt                *sql.Stmt
+	getWorkflowInstanceStmt             *sql.Stmt
 	getYouTubeTokenByUserIDStmt         *sql.Stmt
 	insertSubtitleStmt                  *sql.Stmt
+	listContentChunksStmt               *sql.Stmt
+	listContentSummariesStmt            *sql.Stmt
+	listNotebookChunksStmt              *sql.Stmt
+	listNotebookContentStmt             *sql.Stmt
+	listNotebookSourcesStmt             *sql.Stmt
+	listNotebookSourcesByStatusStmt     *sql.Stmt
+	listNotebookSummariesStmt           *sql.Stmt
+	listNotebooksByOwnerStmt            *sql.Stmt
 	listPromptTemplatesStmt             *sql.Stmt
 	listPromptTemplatesForUserStmt      *sql.Stmt
 	listSubtitlesStmt                   *sql.Stmt
 	listSubtitlesPendingRAGStmt         *sql.Stmt
 	listSummariesBySubtitleStmt         *sql.Stmt
+	listWorkflowInstancesStmt           *sql.Stmt
+	listWorkflowInstancesByStatusStmt   *sql.Stmt
 	updateChunkStmt                     *sql.Stmt
 	updateChunkEmbeddingIDStmt          *sql.Stmt
 	updateChunkSummaryStmt              *sql.Stmt
+	updateNotebookStmt                  *sql.Stmt
+	updateNotebookChunkEmbeddingIDStmt  *sql.Stmt
+	updateNotebookContentStatsStmt      *sql.Stmt
+	updateNotebookContentSummaryStmt    *sql.Stmt
+	updateNotebookSourceContentStmt     *sql.Stmt
+	updateNotebookSourceStatusStmt      *sql.Stmt
 	updatePromptTemplateStmt            *sql.Stmt
 	updateSubtitleRAGStatusStmt         *sql.Stmt
 	updateSummaryStmt                   *sql.Stmt
 	updateSummaryTierStmt               *sql.Stmt
 	updateUserStmt                      *sql.Stmt
 	updateUserSettingsStmt              *sql.Stmt
+	updateWorkflowInstanceOutputStmt    *sql.Stmt
+	updateWorkflowInstanceStatusStmt    *sql.Stmt
 	updateYouTubeTokenStmt              *sql.Stmt
 	upsertYouTubeTokenStmt              *sql.Stmt
 }
@@ -740,19 +1163,36 @@ func (q *Queries) WithTx(tx *sql.Tx) *Queries {
 	return &Queries{
 		db:                                  tx,
 		tx:                                  tx,
+		addNotebookSourceStmt:               q.addNotebookSourceStmt,
+		cleanupOldWorkflowInstancesStmt:     q.cleanupOldWorkflowInstancesStmt,
 		countAPIUsageLogsStmt:               q.countAPIUsageLogsStmt,
 		countChunksBySubtitleStmt:           q.countChunksBySubtitleStmt,
+		countNotebookChunksStmt:             q.countNotebookChunksStmt,
+		countNotebookSourcesStmt:            q.countNotebookSourcesStmt,
+		countNotebookSourcesByStatusStmt:    q.countNotebookSourcesByStatusStmt,
+		countNotebooksByOwnerStmt:           q.countNotebooksByOwnerStmt,
+		countWorkflowInstancesByStatusStmt:  q.countWorkflowInstancesByStatusStmt,
 		createAPIUsageLogStmt:               q.createAPIUsageLogStmt,
 		createChunkStmt:                     q.createChunkStmt,
+		createNotebookStmt:                  q.createNotebookStmt,
+		createNotebookChunkStmt:             q.createNotebookChunkStmt,
+		createNotebookContentStmt:           q.createNotebookContentStmt,
+		createNotebookSummaryStmt:           q.createNotebookSummaryStmt,
 		createPromptTemplateStmt:            q.createPromptTemplateStmt,
 		createSummaryStmt:                   q.createSummaryStmt,
 		createSummaryParamsStmt:             q.createSummaryParamsStmt,
 		createSummaryTierStmt:               q.createSummaryTierStmt,
 		createUserStmt:                      q.createUserStmt,
 		createUserSettingsStmt:              q.createUserSettingsStmt,
+		createWorkflowInstanceStmt:          q.createWorkflowInstanceStmt,
 		createYouTubeTokenStmt:              q.createYouTubeTokenStmt,
 		deleteChunkStmt:                     q.deleteChunkStmt,
 		deleteChunksBySubtitleStmt:          q.deleteChunksBySubtitleStmt,
+		deleteContentChunksStmt:             q.deleteContentChunksStmt,
+		deleteNotebookStmt:                  q.deleteNotebookStmt,
+		deleteNotebookContentStmt:           q.deleteNotebookContentStmt,
+		deleteNotebookSourceStmt:            q.deleteNotebookSourceStmt,
+		deleteNotebookSummaryStmt:           q.deleteNotebookSummaryStmt,
 		deleteOldAPIUsageLogsStmt:           q.deleteOldAPIUsageLogsStmt,
 		deletePromptTemplateStmt:            q.deletePromptTemplateStmt,
 		deleteSummaryStmt:                   q.deleteSummaryStmt,
@@ -761,6 +1201,7 @@ func (q *Queries) WithTx(tx *sql.Tx) *Queries {
 		deleteSummaryTierStmt:               q.deleteSummaryTierStmt,
 		deleteSummaryTiersBySummaryStmt:     q.deleteSummaryTiersBySummaryStmt,
 		deleteUserStmt:                      q.deleteUserStmt,
+		deleteWorkflowInstanceStmt:          q.deleteWorkflowInstanceStmt,
 		deleteYouTubeTokenStmt:              q.deleteYouTubeTokenStmt,
 		getAPIUsageLogStmt:                  q.getAPIUsageLogStmt,
 		getAPIUsageLogsByModelStmt:          q.getAPIUsageLogsByModelStmt,
@@ -774,10 +1215,20 @@ func (q *Queries) WithTx(tx *sql.Tx) *Queries {
 		getAllAPIUsageLogsStmt:              q.getAllAPIUsageLogsStmt,
 		getChunkStmt:                        q.getChunkStmt,
 		getChunkBySubtitleAndIndexStmt:      q.getChunkBySubtitleAndIndexStmt,
+		getChunksByEmbeddingIDsStmt:         q.getChunksByEmbeddingIDsStmt,
 		getChunksByIDsStmt:                  q.getChunksByIDsStmt,
 		getChunksBySubtitleStmt:             q.getChunksBySubtitleStmt,
 		getExpiredYouTubeTokensStmt:         q.getExpiredYouTubeTokensStmt,
 		getLatestRevisionStmt:               q.getLatestRevisionStmt,
+		getNotebookStmt:                     q.getNotebookStmt,
+		getNotebookByOwnerStmt:              q.getNotebookByOwnerStmt,
+		getNotebookChunkStmt:                q.getNotebookChunkStmt,
+		getNotebookContentStmt:              q.getNotebookContentStmt,
+		getNotebookContentBySourceIDStmt:    q.getNotebookContentBySourceIDStmt,
+		getNotebookSourceStmt:               q.getNotebookSourceStmt,
+		getNotebookSourceByInputStmt:        q.getNotebookSourceByInputStmt,
+		getNotebookSummaryStmt:              q.getNotebookSummaryStmt,
+		getNotebookSummaryByHashStmt:        q.getNotebookSummaryByHashStmt,
 		getPromptTemplateStmt:               q.getPromptTemplateStmt,
 		getSubtitleStmt:                     q.getSubtitleStmt,
 		getSubtitleByIDStmt:                 q.getSubtitleByIDStmt,
@@ -796,22 +1247,41 @@ func (q *Queries) WithTx(tx *sql.Tx) *Queries {
 		getUserByIDStmt:                     q.getUserByIDStmt,
 		getUserSettingsStmt:                 q.getUserSettingsStmt,
 		getUserTotalCostStmt:                q.getUserTotalCostStmt,
+		getWorkflowInstanceStmt:             q.getWorkflowInstanceStmt,
 		getYouTubeTokenByUserIDStmt:         q.getYouTubeTokenByUserIDStmt,
 		insertSubtitleStmt:                  q.insertSubtitleStmt,
+		listContentChunksStmt:               q.listContentChunksStmt,
+		listContentSummariesStmt:            q.listContentSummariesStmt,
+		listNotebookChunksStmt:              q.listNotebookChunksStmt,
+		listNotebookContentStmt:             q.listNotebookContentStmt,
+		listNotebookSourcesStmt:             q.listNotebookSourcesStmt,
+		listNotebookSourcesByStatusStmt:     q.listNotebookSourcesByStatusStmt,
+		listNotebookSummariesStmt:           q.listNotebookSummariesStmt,
+		listNotebooksByOwnerStmt:            q.listNotebooksByOwnerStmt,
 		listPromptTemplatesStmt:             q.listPromptTemplatesStmt,
 		listPromptTemplatesForUserStmt:      q.listPromptTemplatesForUserStmt,
 		listSubtitlesStmt:                   q.listSubtitlesStmt,
 		listSubtitlesPendingRAGStmt:         q.listSubtitlesPendingRAGStmt,
 		listSummariesBySubtitleStmt:         q.listSummariesBySubtitleStmt,
+		listWorkflowInstancesStmt:           q.listWorkflowInstancesStmt,
+		listWorkflowInstancesByStatusStmt:   q.listWorkflowInstancesByStatusStmt,
 		updateChunkStmt:                     q.updateChunkStmt,
 		updateChunkEmbeddingIDStmt:          q.updateChunkEmbeddingIDStmt,
 		updateChunkSummaryStmt:              q.updateChunkSummaryStmt,
+		updateNotebookStmt:                  q.updateNotebookStmt,
+		updateNotebookChunkEmbeddingIDStmt:  q.updateNotebookChunkEmbeddingIDStmt,
+		updateNotebookContentStatsStmt:      q.updateNotebookContentStatsStmt,
+		updateNotebookContentSummaryStmt:    q.updateNotebookContentSummaryStmt,
+		updateNotebookSourceContentStmt:     q.updateNotebookSourceContentStmt,
+		updateNotebookSourceStatusStmt:      q.updateNotebookSourceStatusStmt,
 		updatePromptTemplateStmt:            q.updatePromptTemplateStmt,
 		updateSubtitleRAGStatusStmt:         q.updateSubtitleRAGStatusStmt,
 		updateSummaryStmt:                   q.updateSummaryStmt,
 		updateSummaryTierStmt:               q.updateSummaryTierStmt,
 		updateUserStmt:                      q.updateUserStmt,
 		updateUserSettingsStmt:              q.updateUserSettingsStmt,
+		updateWorkflowInstanceOutputStmt:    q.updateWorkflowInstanceOutputStmt,
+		updateWorkflowInstanceStatusStmt:    q.updateWorkflowInstanceStatusStmt,
 		updateYouTubeTokenStmt:              q.updateYouTubeTokenStmt,
 		upsertYouTubeTokenStmt:              q.upsertYouTubeTokenStmt,
 	}

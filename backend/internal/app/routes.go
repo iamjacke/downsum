@@ -167,8 +167,34 @@ func registerRoutes(app *App) {
 				r.Post("/url", app.workflowHandler.ProcessURL)
 				r.Post("/notebook/add", app.workflowHandler.AddToNotebook)
 				r.Get("/{instanceID}", app.workflowHandler.GetWorkflowStatus)
+				r.Get("/{instanceID}/result", app.workflowHandler.GetWorkflowResult)
+				r.Delete("/{instanceID}", app.workflowHandler.CancelWorkflow)
+				r.Get("/stats", app.workflowHandler.GetStats)
 			})
 		}
+
+		// Notebook routes - require authentication
+		r.With(app.authConfig.AuthMiddleware(), app.authConfig.RequireAuth()).Route("/notebooks", func(r chi.Router) {
+			r.Post("/", app.notebookHandler.CreateNotebook)
+			r.Get("/", app.notebookHandler.ListNotebooks)
+			r.Get("/{notebookID}", app.notebookHandler.GetNotebook)
+			r.Put("/{notebookID}", app.notebookHandler.UpdateNotebook)
+			r.Delete("/{notebookID}", app.notebookHandler.DeleteNotebook)
+
+			// Sources within a notebook
+			r.Post("/{notebookID}/sources", app.notebookHandler.AddSource)
+			r.Get("/{notebookID}/sources", app.notebookHandler.ListSources)
+			r.Get("/{notebookID}/sources/{sourceID}", app.notebookHandler.GetSource)
+			r.Delete("/{notebookID}/sources/{sourceID}", app.notebookHandler.DeleteSource)
+
+			// Content and chunks
+			r.Get("/{notebookID}/content", app.notebookHandler.ListContent)
+			r.Get("/{notebookID}/chunks", app.notebookHandler.ListChunks)
+			r.Get("/{notebookID}/summaries", app.notebookHandler.ListSummaries)
+
+			// Workflow instances for notebook
+			r.Get("/{notebookID}/workflows", app.notebookHandler.ListWorkflowInstances)
+		})
 
 		// Worker pool status - require admin role
 		r.With(app.authConfig.AuthMiddleware(), app.authConfig.RequireAuth(), app.authConfig.RequireAdmin()).Get("/pool", func(w http.ResponseWriter, r *http.Request) {

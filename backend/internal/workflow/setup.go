@@ -5,8 +5,15 @@ package workflow
 import (
 	"context"
 	"fmt"
+	"net/url"
+	"regexp"
+	"strings"
+	"time"
 
+	"github.com/cschleiden/go-workflows/backend"
 	"github.com/cschleiden/go-workflows/client"
+	"github.com/cschleiden/go-workflows/core"
+	goworkflow "github.com/cschleiden/go-workflows/workflow"
 	"go.uber.org/zap"
 
 	"github.com/Jacke/downsum/internal/service"
@@ -58,6 +65,7 @@ func NewManager(
 	ragSummarySvc *service.RAGSummaryService,
 	chunkingSvc *service.RAGChunkingService,
 	providerFactory *service.ProviderFactory,
+	notebookSvc *service.NotebookService,
 ) (*Manager, error) {
 	// Create workflow engine
 	eng, err := engine.New(logger, engine.Config{
@@ -90,6 +98,7 @@ func NewManager(
 		ragSummarySvc,
 		chunkingSvc,
 		providerFactory,
+		notebookSvc,
 	)
 
 	return &Manager{
@@ -119,6 +128,12 @@ func (m *Manager) Start(ctx context.Context) error {
 	m.engine.RegisterActivity(activities.EmbedChunks)
 	m.engine.RegisterActivity(activities.Summarize)
 	m.engine.RegisterActivity(activities.CheckSourceAvailability)
+
+	// Register persistence activities
+	m.engine.RegisterActivity(activities.SaveContentToNotebook)
+	m.engine.RegisterActivity(activities.SaveChunksToNotebook)
+	m.engine.RegisterActivity(activities.SaveSummaryToNotebook)
+	m.engine.RegisterActivity(activities.UpdateSourceStatus)
 
 	// Start engine
 	return m.engine.Start(ctx)
@@ -150,7 +165,7 @@ type ProcessYouTubeRequest struct {
 func (m *Manager) ProcessYouTube(ctx context.Context, req ProcessYouTubeRequest) (string, error) {
 	instance, err := m.engine.StartWorkflow(ctx,
 		client.WorkflowInstanceOptions{
-			InstanceID: fmt.Sprintf("youtube-%s-%s", req.NotebookID, extractVideoID(req.VideoURL)),
+			InstanceID: fmt.Sprintf("youtube__%s__%s", req.NotebookID, extractVideoID(req.VideoURL)),
 		},
 		workflows.ProcessContent,
 		workflows.ProcessContentInput{
@@ -178,7 +193,7 @@ type ProcessPDFRequest struct {
 func (m *Manager) ProcessPDF(ctx context.Context, req ProcessPDFRequest) (string, error) {
 	instance, err := m.engine.StartWorkflow(ctx,
 		client.WorkflowInstanceOptions{
-			InstanceID: fmt.Sprintf("pdf-%s-%d", req.NotebookID, hashString(req.FilePath)),
+			InstanceID: fmt.Sprintf("pdf__%s__%d", req.NotebookID, hashString(req.FilePath)),
 		},
 		workflows.ProcessContent,
 		workflows.ProcessContentInput{
@@ -206,7 +221,7 @@ type ProcessURLRequest struct {
 func (m *Manager) ProcessURL(ctx context.Context, req ProcessURLRequest) (string, error) {
 	instance, err := m.engine.StartWorkflow(ctx,
 		client.WorkflowInstanceOptions{
-			InstanceID: fmt.Sprintf("url-%s-%d", req.NotebookID, hashString(req.URL)),
+			InstanceID: fmt.Sprintf("url__%s__%d", req.NotebookID, hashString(req.URL)),
 		},
 		workflows.ProcessContent,
 		workflows.ProcessContentInput{
@@ -226,6 +241,7 @@ func (m *Manager) ProcessURL(ctx context.Context, req ProcessURLRequest) (string
 // AddToNotebookRequest is the request for adding content to a notebook.
 type AddToNotebookRequest struct {
 	NotebookID string            `json:"notebook_id"`
+	SourceID   string            `json:"source_id,omitempty"` // If provided, updates source status
 	SourceType source.SourceType `json:"source_type"`
 	Input      string            `json:"input"`
 	Language   string            `json:"language,omitempty"`
@@ -236,11 +252,12 @@ type AddToNotebookRequest struct {
 func (m *Manager) AddToNotebook(ctx context.Context, req AddToNotebookRequest) (string, error) {
 	instance, err := m.engine.StartWorkflow(ctx,
 		client.WorkflowInstanceOptions{
-			InstanceID: fmt.Sprintf("add-%s-%s-%d", req.NotebookID, req.SourceType, hashString(req.Input)),
+			InstanceID: fmt.Sprintf("add__%s__%s__%d", req.NotebookID, req.SourceType, hashString(req.Input)),
 		},
 		workflows.AddSourceToNotebook,
 		workflows.AddSourceToNotebookInput{
 			NotebookID:       req.NotebookID,
+			SourceID:         req.SourceID,
 			SourceType:       req.SourceType,
 			Input:            req.Input,
 			Language:         req.Language,
@@ -253,26 +270,120 @@ func (m *Manager) AddToNotebook(ctx context.Context, req AddToNotebookRequest) (
 	return instance.InstanceID, nil
 }
 
+// WorkflowStatus represents the status of a workflow instance.
+type WorkflowStatus struct {
+	InstanceID  string    `json:"instance_id"`
+	Status      string    `json:"status"` // active, finished, continued_as_new, unknown
+	IsCompleted bool      `json:"is_completed"`
+	StartedAt   time.Time `json:"started_at,omitempty"`
+}
+
 // GetWorkflowStatus returns the status of a workflow.
-func (m *Manager) GetWorkflowStatus(ctx context.Context, instanceID string) (string, error) {
-	// TODO: Implement status check using go-workflows API
-	return "unknown", nil
+func (m *Manager) GetWorkflowStatus(ctx context.Context, instanceID string) (*WorkflowStatus, error) {
+	instance := &goworkflow.Instance{
+		InstanceID: instanceID,
+	}
+
+	state, err := m.engine.Client().GetWorkflowInstanceState(ctx, instance)
+	if err != nil {
+		return nil, fmt.Errorf("failed to get workflow state: %w", err)
+	}
+
+	status := &WorkflowStatus{
+		InstanceID: instanceID,
+	}
+
+	switch state {
+	case core.WorkflowInstanceStateActive:
+		status.Status = "active"
+		status.IsCompleted = false
+	case core.WorkflowInstanceStateFinished:
+		status.Status = "finished"
+		status.IsCompleted = true
+	case core.WorkflowInstanceStateContinuedAsNew:
+		status.Status = "continued_as_new"
+		status.IsCompleted = false
+	default:
+		status.Status = "unknown"
+		status.IsCompleted = false
+	}
+
+	return status, nil
+}
+
+// CancelWorkflow cancels a running workflow.
+func (m *Manager) CancelWorkflow(ctx context.Context, instanceID string) error {
+	instance := &goworkflow.Instance{
+		InstanceID: instanceID,
+	}
+
+	if err := m.engine.Client().CancelWorkflowInstance(ctx, instance); err != nil {
+		return fmt.Errorf("failed to cancel workflow: %w", err)
+	}
+
+	m.logger.Info("workflow cancelled", zap.String("instance_id", instanceID))
+	return nil
+}
+
+// GetWorkflowResult retrieves the result of a completed workflow.
+func (m *Manager) GetWorkflowResult(ctx context.Context, instanceID string, timeout time.Duration) (*workflows.ProcessContentOutput, error) {
+	instance := &goworkflow.Instance{
+		InstanceID: instanceID,
+	}
+
+	result, err := client.GetWorkflowResult[*workflows.ProcessContentOutput](ctx, m.engine.Client(), instance, timeout)
+	if err != nil {
+		return nil, fmt.Errorf("failed to get workflow result: %w", err)
+	}
+
+	return result, nil
+}
+
+// GetStats returns workflow engine statistics.
+func (m *Manager) GetStats(ctx context.Context) (*backend.Stats, error) {
+	return m.engine.Client().GetStats(ctx)
 }
 
 // ============================================================================
 // Helper functions
 // ============================================================================
 
-func extractVideoID(url string) string {
-	// Simple extraction - use YouTube source for proper parsing
-	if len(url) == 11 {
-		return url
+// extractVideoID extracts video ID from YouTube URL or returns the ID if already in correct format.
+func extractVideoID(input string) string {
+	input = strings.TrimSpace(input)
+
+	// Already a video ID (11 characters, alphanumeric + _ -)
+	if regexp.MustCompile(`^[a-zA-Z0-9_-]{11}$`).MatchString(input) {
+		return input
 	}
-	// Return last 11 chars as fallback
-	if len(url) > 11 {
-		return url[len(url)-11:]
+
+	// Parse as URL
+	u, err := url.Parse(input)
+	if err != nil {
+		return input
 	}
-	return url
+
+	// youtube.com/watch?v=VIDEO_ID
+	if strings.Contains(u.Host, "youtube.com") {
+		if v := u.Query().Get("v"); v != "" {
+			return v
+		}
+		// youtube.com/embed/VIDEO_ID
+		if strings.HasPrefix(u.Path, "/embed/") {
+			return strings.TrimPrefix(u.Path, "/embed/")
+		}
+		// youtube.com/v/VIDEO_ID
+		if strings.HasPrefix(u.Path, "/v/") {
+			return strings.TrimPrefix(u.Path, "/v/")
+		}
+	}
+
+	// youtu.be/VIDEO_ID
+	if strings.Contains(u.Host, "youtu.be") {
+		return strings.TrimPrefix(u.Path, "/")
+	}
+
+	return input
 }
 
 func hashString(s string) uint32 {

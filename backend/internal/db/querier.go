@@ -10,19 +10,54 @@ import (
 )
 
 type Querier interface {
+	// ============================================================================
+	// Notebook Sources
+	// ============================================================================
+	AddNotebookSource(ctx context.Context, arg AddNotebookSourceParams) (NotebookSource, error)
+	CleanupOldWorkflowInstances(ctx context.Context, beforeDate sql.NullTime) error
 	CountAPIUsageLogs(ctx context.Context, arg CountAPIUsageLogsParams) (int64, error)
 	CountChunksBySubtitle(ctx context.Context, subtitleID int64) (int64, error)
+	CountNotebookChunks(ctx context.Context, notebookID string) (int64, error)
+	CountNotebookSources(ctx context.Context, notebookID string) (int64, error)
+	CountNotebookSourcesByStatus(ctx context.Context, arg CountNotebookSourcesByStatusParams) (int64, error)
+	CountNotebooksByOwner(ctx context.Context, ownerID int64) (int64, error)
+	CountWorkflowInstancesByStatus(ctx context.Context, status string) (int64, error)
 	CreateAPIUsageLog(ctx context.Context, arg CreateAPIUsageLogParams) (ApiUsageLog, error)
 	CreateChunk(ctx context.Context, arg CreateChunkParams) error
+	// ============================================================================
+	// Notebooks
+	// ============================================================================
+	CreateNotebook(ctx context.Context, arg CreateNotebookParams) (Notebook, error)
+	// ============================================================================
+	// Notebook Chunks
+	// ============================================================================
+	CreateNotebookChunk(ctx context.Context, arg CreateNotebookChunkParams) (NotebookChunk, error)
+	// ============================================================================
+	// Notebook Content
+	// ============================================================================
+	CreateNotebookContent(ctx context.Context, arg CreateNotebookContentParams) (NotebookContent, error)
+	// ============================================================================
+	// Notebook Summaries
+	// ============================================================================
+	CreateNotebookSummary(ctx context.Context, arg CreateNotebookSummaryParams) (NotebookSummary, error)
 	CreatePromptTemplate(ctx context.Context, arg CreatePromptTemplateParams) error
 	CreateSummary(ctx context.Context, arg CreateSummaryParams) error
 	CreateSummaryParams(ctx context.Context, arg CreateSummaryParamsParams) error
 	CreateSummaryTier(ctx context.Context, arg CreateSummaryTierParams) error
 	CreateUser(ctx context.Context, arg CreateUserParams) (User, error)
 	CreateUserSettings(ctx context.Context, arg CreateUserSettingsParams) error
+	// ============================================================================
+	// Workflow Instances
+	// ============================================================================
+	CreateWorkflowInstance(ctx context.Context, arg CreateWorkflowInstanceParams) (WorkflowInstance, error)
 	CreateYouTubeToken(ctx context.Context, arg CreateYouTubeTokenParams) (YoutubeToken, error)
 	DeleteChunk(ctx context.Context, id string) error
 	DeleteChunksBySubtitle(ctx context.Context, subtitleID int64) error
+	DeleteContentChunks(ctx context.Context, contentID string) error
+	DeleteNotebook(ctx context.Context, arg DeleteNotebookParams) error
+	DeleteNotebookContent(ctx context.Context, id string) error
+	DeleteNotebookSource(ctx context.Context, id string) error
+	DeleteNotebookSummary(ctx context.Context, id string) error
 	DeleteOldAPIUsageLogs(ctx context.Context, createdAt sql.NullTime) error
 	DeletePromptTemplate(ctx context.Context, id int64) error
 	DeleteSummary(ctx context.Context, id string) error
@@ -31,6 +66,7 @@ type Querier interface {
 	DeleteSummaryTier(ctx context.Context, id string) error
 	DeleteSummaryTiersBySummary(ctx context.Context, summaryID string) error
 	DeleteUser(ctx context.Context, id int64) error
+	DeleteWorkflowInstance(ctx context.Context, id string) error
 	DeleteYouTubeToken(ctx context.Context, userID int64) error
 	GetAPIUsageLog(ctx context.Context, id int64) (ApiUsageLog, error)
 	GetAPIUsageLogsByModel(ctx context.Context, arg GetAPIUsageLogsByModelParams) ([]ApiUsageLog, error)
@@ -44,10 +80,20 @@ type Querier interface {
 	GetAllAPIUsageLogs(ctx context.Context, arg GetAllAPIUsageLogsParams) ([]ApiUsageLog, error)
 	GetChunk(ctx context.Context, id string) (SubtitleChunk, error)
 	GetChunkBySubtitleAndIndex(ctx context.Context, arg GetChunkBySubtitleAndIndexParams) (SubtitleChunk, error)
+	GetChunksByEmbeddingIDs(ctx context.Context, embeddingIds []sql.NullString) ([]NotebookChunk, error)
 	GetChunksByIDs(ctx context.Context, ids []string) ([]SubtitleChunk, error)
 	GetChunksBySubtitle(ctx context.Context, subtitleID int64) ([]SubtitleChunk, error)
 	GetExpiredYouTubeTokens(ctx context.Context) ([]YoutubeToken, error)
 	GetLatestRevision(ctx context.Context, arg GetLatestRevisionParams) (int64, error)
+	GetNotebook(ctx context.Context, id string) (Notebook, error)
+	GetNotebookByOwner(ctx context.Context, arg GetNotebookByOwnerParams) (Notebook, error)
+	GetNotebookChunk(ctx context.Context, id string) (NotebookChunk, error)
+	GetNotebookContent(ctx context.Context, id string) (NotebookContent, error)
+	GetNotebookContentBySourceID(ctx context.Context, sourceID string) (NotebookContent, error)
+	GetNotebookSource(ctx context.Context, id string) (NotebookSource, error)
+	GetNotebookSourceByInput(ctx context.Context, arg GetNotebookSourceByInputParams) (NotebookSource, error)
+	GetNotebookSummary(ctx context.Context, id string) (NotebookSummary, error)
+	GetNotebookSummaryByHash(ctx context.Context, arg GetNotebookSummaryByHashParams) (NotebookSummary, error)
 	GetPromptTemplate(ctx context.Context, id int64) (PromptTemplate, error)
 	GetSubtitle(ctx context.Context, videoID string) (GetSubtitleRow, error)
 	GetSubtitleByID(ctx context.Context, id int64) (GetSubtitleByIDRow, error)
@@ -66,22 +112,41 @@ type Querier interface {
 	GetUserByID(ctx context.Context, id int64) (User, error)
 	GetUserSettings(ctx context.Context, userID int64) (UserSetting, error)
 	GetUserTotalCost(ctx context.Context, arg GetUserTotalCostParams) (interface{}, error)
+	GetWorkflowInstance(ctx context.Context, id string) (WorkflowInstance, error)
 	GetYouTubeTokenByUserID(ctx context.Context, userID int64) (YoutubeToken, error)
 	InsertSubtitle(ctx context.Context, arg InsertSubtitleParams) error
+	ListContentChunks(ctx context.Context, contentID string) ([]NotebookChunk, error)
+	ListContentSummaries(ctx context.Context, contentID sql.NullString) ([]NotebookSummary, error)
+	ListNotebookChunks(ctx context.Context, notebookID string) ([]NotebookChunk, error)
+	ListNotebookContent(ctx context.Context, notebookID string) ([]NotebookContent, error)
+	ListNotebookSources(ctx context.Context, notebookID string) ([]NotebookSource, error)
+	ListNotebookSourcesByStatus(ctx context.Context, arg ListNotebookSourcesByStatusParams) ([]NotebookSource, error)
+	ListNotebookSummaries(ctx context.Context, notebookID string) ([]NotebookSummary, error)
+	ListNotebooksByOwner(ctx context.Context, ownerID int64) ([]Notebook, error)
 	ListPromptTemplates(ctx context.Context) ([]PromptTemplate, error)
 	ListPromptTemplatesForUser(ctx context.Context, ownerUserID interface{}) ([]PromptTemplate, error)
 	ListSubtitles(ctx context.Context) ([]ListSubtitlesRow, error)
 	ListSubtitlesPendingRAG(ctx context.Context, limit int64) ([]ListSubtitlesPendingRAGRow, error)
 	ListSummariesBySubtitle(ctx context.Context, subtitleID int64) ([]Summary, error)
+	ListWorkflowInstances(ctx context.Context, arg ListWorkflowInstancesParams) ([]WorkflowInstance, error)
+	ListWorkflowInstancesByStatus(ctx context.Context, arg ListWorkflowInstancesByStatusParams) ([]WorkflowInstance, error)
 	UpdateChunk(ctx context.Context, arg UpdateChunkParams) error
 	UpdateChunkEmbeddingID(ctx context.Context, arg UpdateChunkEmbeddingIDParams) error
 	UpdateChunkSummary(ctx context.Context, arg UpdateChunkSummaryParams) error
+	UpdateNotebook(ctx context.Context, arg UpdateNotebookParams) error
+	UpdateNotebookChunkEmbeddingID(ctx context.Context, arg UpdateNotebookChunkEmbeddingIDParams) error
+	UpdateNotebookContentStats(ctx context.Context, arg UpdateNotebookContentStatsParams) error
+	UpdateNotebookContentSummary(ctx context.Context, arg UpdateNotebookContentSummaryParams) error
+	UpdateNotebookSourceContent(ctx context.Context, arg UpdateNotebookSourceContentParams) error
+	UpdateNotebookSourceStatus(ctx context.Context, arg UpdateNotebookSourceStatusParams) error
 	UpdatePromptTemplate(ctx context.Context, arg UpdatePromptTemplateParams) error
 	UpdateSubtitleRAGStatus(ctx context.Context, arg UpdateSubtitleRAGStatusParams) error
 	UpdateSummary(ctx context.Context, arg UpdateSummaryParams) error
 	UpdateSummaryTier(ctx context.Context, arg UpdateSummaryTierParams) error
 	UpdateUser(ctx context.Context, arg UpdateUserParams) error
 	UpdateUserSettings(ctx context.Context, arg UpdateUserSettingsParams) error
+	UpdateWorkflowInstanceOutput(ctx context.Context, arg UpdateWorkflowInstanceOutputParams) error
+	UpdateWorkflowInstanceStatus(ctx context.Context, arg UpdateWorkflowInstanceStatusParams) error
 	UpdateYouTubeToken(ctx context.Context, arg UpdateYouTubeTokenParams) error
 	UpsertYouTubeToken(ctx context.Context, arg UpsertYouTubeTokenParams) error
 }

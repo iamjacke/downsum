@@ -5,6 +5,7 @@ package activities
 import (
 	"context"
 	"fmt"
+	"strings"
 	"sync"
 	"time"
 
@@ -28,6 +29,7 @@ type Activities struct {
 	ragSummarySvc   *service.RAGSummaryService
 	chunkingSvc     *service.RAGChunkingService
 	providerFactory *service.ProviderFactory
+	notebookSvc     *service.NotebookService
 }
 
 // NewActivities creates a new Activities instance and sets it as global.
@@ -38,6 +40,7 @@ func NewActivities(
 	ragSummarySvc *service.RAGSummaryService,
 	chunkingSvc *service.RAGChunkingService,
 	providerFactory *service.ProviderFactory,
+	notebookSvc *service.NotebookService,
 ) *Activities {
 	a := &Activities{
 		logger:          logger.Named("activities"),
@@ -46,6 +49,7 @@ func NewActivities(
 		ragSummarySvc:   ragSummarySvc,
 		chunkingSvc:     chunkingSvc,
 		providerFactory: providerFactory,
+		notebookSvc:     notebookSvc,
 	}
 	// Set as global for workflow access
 	globalMu.Lock()
@@ -136,9 +140,11 @@ type FetchInput struct {
 type FetchOutput struct {
 	ContentID   string             `json:"content_id"`
 	Title       string             `json:"title"`
+	Content     string             `json:"content"` // The actual text content
 	SourceType  source.SourceType  `json:"source_type"`
 	ContentType source.ContentType `json:"content_type"`
 	CharCount   int                `json:"char_count"`
+	WordCount   int                `json:"word_count"`
 	Language    string             `json:"language"`
 	FetchedAt   time.Time          `json:"fetched_at"`
 }
@@ -247,15 +253,29 @@ func (a *Activities) fetchContent(ctx context.Context, input FetchInput) (*Fetch
 		return nil, fmt.Errorf("fetch failed: %w", err)
 	}
 
+	// Convert raw bytes to string content
+	content := string(raw.Data)
+
 	return &FetchOutput{
 		ContentID:   raw.ID,
 		Title:       raw.Title,
+		Content:     content,
 		SourceType:  raw.SourceType,
 		ContentType: raw.ContentType,
-		CharCount:   len(raw.Data),
+		CharCount:   len(content),
+		WordCount:   countWords(content),
 		Language:    raw.Language,
 		FetchedAt:   raw.FetchedAt,
 	}, nil
+}
+
+// countWords counts the number of words in a text.
+func countWords(text string) int {
+	if text == "" {
+		return 0
+	}
+	words := strings.Fields(text)
+	return len(words)
 }
 
 // extractContent extracts text from raw content.
@@ -353,23 +373,39 @@ func (a *Activities) embedChunks(ctx context.Context, input EmbedInput) (*EmbedO
 		zap.Int("chunk_count", len(input.Texts)),
 	)
 
+	// Use NotebookService if available (handles vector storage)
+	if a.notebookSvc != nil {
+		count, err := a.notebookSvc.EmbedChunks(ctx, service.EmbedChunksInput{
+			NotebookID: input.NotebookID,
+			ContentID:  input.ContentID,
+			ChunkIDs:   input.ChunkIDs,
+			Texts:      input.Texts,
+		})
+		if err != nil {
+			return nil, fmt.Errorf("embedding failed: %w", err)
+		}
+
+		return &EmbedOutput{
+			ContentID:      input.ContentID,
+			EmbeddingCount: count,
+			VectorStored:   true,
+		}, nil
+	}
+
+	// Fallback: direct embedding without storage
 	if a.embeddingSvc == nil {
 		return nil, fmt.Errorf("embedding service not available")
 	}
 
-	// Generate embeddings
 	embeddings, err := a.embeddingSvc.GenerateEmbeddings(ctx, input.Texts)
 	if err != nil {
 		return nil, fmt.Errorf("embedding generation failed: %w", err)
 	}
 
-	// TODO: Store in vector DB with notebook namespace
-	_ = embeddings
-
 	return &EmbedOutput{
 		ContentID:      input.ContentID,
 		EmbeddingCount: len(embeddings),
-		VectorStored:   true,
+		VectorStored:   false, // Not stored in vector DB
 	}, nil
 }
 
@@ -468,6 +504,223 @@ func (a *Activities) checkSourceAvailability(ctx context.Context, input CheckSou
 	return &CheckSourceOutput{
 		Available: available,
 	}, nil
+}
+
+// ============================================================================
+// Notebook persistence activities
+// ============================================================================
+
+// SaveContentInput is the input for SaveContentToNotebook activity.
+type SaveContentInput struct {
+	NotebookID     string `json:"notebook_id"`
+	SourceID       string `json:"source_id"`
+	SourceType     string `json:"source_type"`
+	Title          string `json:"title"`
+	CharCount      int    `json:"char_count"`
+	WordCount      int    `json:"word_count"`
+	Language       string `json:"language,omitempty"`
+	RawContentPath string `json:"raw_content_path,omitempty"`
+}
+
+// SaveContentOutput is the output for SaveContentToNotebook activity.
+type SaveContentOutput struct {
+	ContentID string `json:"content_id"`
+}
+
+// SaveContentToNotebook is the package-level activity for saving content.
+func SaveContentToNotebook(ctx context.Context, input SaveContentInput) (*SaveContentOutput, error) {
+	a := getGlobalActivities()
+	if a == nil {
+		return nil, fmt.Errorf("activities not initialized")
+	}
+	return a.saveContentToNotebook(ctx, input)
+}
+
+// saveContentToNotebook persists content to notebook tables.
+func (a *Activities) saveContentToNotebook(ctx context.Context, input SaveContentInput) (*SaveContentOutput, error) {
+	if a.notebookSvc == nil {
+		a.logger.Warn("notebook service not available, skipping persistence")
+		return &SaveContentOutput{ContentID: ""}, nil
+	}
+
+	content, err := a.notebookSvc.CreateContent(ctx, service.CreateContentInput{
+		NotebookID:     input.NotebookID,
+		SourceID:       input.SourceID,
+		SourceType:     input.SourceType,
+		Title:          input.Title,
+		CharCount:      input.CharCount,
+		WordCount:      input.WordCount,
+		Language:       input.Language,
+		RawContentPath: input.RawContentPath,
+	})
+	if err != nil {
+		return nil, fmt.Errorf("failed to save content: %w", err)
+	}
+
+	a.logger.Info("content saved to notebook",
+		zap.String("content_id", content.ID),
+		zap.String("notebook_id", input.NotebookID),
+	)
+
+	return &SaveContentOutput{ContentID: content.ID}, nil
+}
+
+// SaveChunksInput is the input for SaveChunksToNotebook activity.
+type SaveChunksInput struct {
+	NotebookID string         `json:"notebook_id"`
+	ContentID  string         `json:"content_id"`
+	Chunks     []source.Chunk `json:"chunks"`
+}
+
+// SaveChunksOutput is the output for SaveChunksToNotebook activity.
+type SaveChunksOutput struct {
+	ChunkCount int      `json:"chunk_count"`
+	ChunkIDs   []string `json:"chunk_ids"`
+}
+
+// SaveChunksToNotebook is the package-level activity for saving chunks.
+func SaveChunksToNotebook(ctx context.Context, input SaveChunksInput) (*SaveChunksOutput, error) {
+	a := getGlobalActivities()
+	if a == nil {
+		return nil, fmt.Errorf("activities not initialized")
+	}
+	return a.saveChunksToNotebook(ctx, input)
+}
+
+// saveChunksToNotebook persists chunks to notebook tables.
+func (a *Activities) saveChunksToNotebook(ctx context.Context, input SaveChunksInput) (*SaveChunksOutput, error) {
+	if a.notebookSvc == nil {
+		a.logger.Warn("notebook service not available, skipping chunk persistence")
+		return &SaveChunksOutput{ChunkCount: 0, ChunkIDs: nil}, nil
+	}
+
+	chunkData := make([]service.ChunkData, len(input.Chunks))
+	for i, c := range input.Chunks {
+		chunkData[i] = service.ChunkData{
+			Content:   c.Content,
+			StartTime: c.StartTime,
+			EndTime:   c.EndTime,
+		}
+	}
+
+	chunks, err := a.notebookSvc.CreateChunks(ctx, service.CreateChunksInput{
+		NotebookID: input.NotebookID,
+		ContentID:  input.ContentID,
+		Chunks:     chunkData,
+	})
+	if err != nil {
+		return nil, fmt.Errorf("failed to save chunks: %w", err)
+	}
+
+	chunkIDs := make([]string, len(chunks))
+	for i, c := range chunks {
+		chunkIDs[i] = c.ID
+	}
+
+	a.logger.Info("chunks saved to notebook",
+		zap.String("content_id", input.ContentID),
+		zap.Int("chunk_count", len(chunks)),
+	)
+
+	return &SaveChunksOutput{ChunkCount: len(chunks), ChunkIDs: chunkIDs}, nil
+}
+
+// SaveSummaryInput is the input for SaveSummaryToNotebook activity.
+type SaveSummaryInput struct {
+	NotebookID  string  `json:"notebook_id"`
+	ContentID   string  `json:"content_id,omitempty"`
+	SummaryType string  `json:"summary_type"`
+	Summary     string  `json:"summary"`
+	Provider    string  `json:"provider"`
+	Model       string  `json:"model"`
+	Language    string  `json:"language,omitempty"`
+	TokenCount  int     `json:"token_count"`
+	Cost        float64 `json:"cost"`
+}
+
+// SaveSummaryOutput is the output for SaveSummaryToNotebook activity.
+type SaveSummaryOutput struct {
+	SummaryID string `json:"summary_id"`
+}
+
+// SaveSummaryToNotebook is the package-level activity for saving summaries.
+func SaveSummaryToNotebook(ctx context.Context, input SaveSummaryInput) (*SaveSummaryOutput, error) {
+	a := getGlobalActivities()
+	if a == nil {
+		return nil, fmt.Errorf("activities not initialized")
+	}
+	return a.saveSummaryToNotebook(ctx, input)
+}
+
+// saveSummaryToNotebook persists summary to notebook tables.
+func (a *Activities) saveSummaryToNotebook(ctx context.Context, input SaveSummaryInput) (*SaveSummaryOutput, error) {
+	if a.notebookSvc == nil {
+		a.logger.Warn("notebook service not available, skipping summary persistence")
+		return &SaveSummaryOutput{SummaryID: ""}, nil
+	}
+
+	summary, err := a.notebookSvc.CreateSummary(ctx, service.CreateSummaryInput{
+		NotebookID:  input.NotebookID,
+		ContentID:   input.ContentID,
+		SummaryType: input.SummaryType,
+		Summary:     input.Summary,
+		Provider:    input.Provider,
+		Model:       input.Model,
+		Language:    input.Language,
+		TokenCount:  input.TokenCount,
+		Cost:        input.Cost,
+	})
+	if err != nil {
+		return nil, fmt.Errorf("failed to save summary: %w", err)
+	}
+
+	a.logger.Info("summary saved to notebook",
+		zap.String("summary_id", summary.ID),
+		zap.String("notebook_id", input.NotebookID),
+	)
+
+	return &SaveSummaryOutput{SummaryID: summary.ID}, nil
+}
+
+// UpdateSourceStatusInput is the input for UpdateSourceStatus activity.
+type UpdateSourceStatusInput struct {
+	SourceID     string `json:"source_id"`
+	Status       string `json:"status"` // pending, processing, completed, failed, non_retryable
+	ErrorMessage string `json:"error_message,omitempty"`
+}
+
+// UpdateSourceStatusOutput is the output for UpdateSourceStatus activity.
+type UpdateSourceStatusOutput struct {
+	Success bool `json:"success"`
+}
+
+// UpdateSourceStatus is the package-level activity for updating source status.
+func UpdateSourceStatus(ctx context.Context, input UpdateSourceStatusInput) (*UpdateSourceStatusOutput, error) {
+	a := getGlobalActivities()
+	if a == nil {
+		return nil, fmt.Errorf("activities not initialized")
+	}
+	return a.updateSourceStatus(ctx, input)
+}
+
+// updateSourceStatus updates the source status in notebook tables.
+func (a *Activities) updateSourceStatus(ctx context.Context, input UpdateSourceStatusInput) (*UpdateSourceStatusOutput, error) {
+	if a.notebookSvc == nil {
+		a.logger.Warn("notebook service not available, skipping status update")
+		return &UpdateSourceStatusOutput{Success: false}, nil
+	}
+
+	status := model.NotebookSourceStatus(input.Status)
+	if err := a.notebookSvc.UpdateSourceStatus(ctx, input.SourceID, status, input.ErrorMessage); err != nil {
+		return nil, fmt.Errorf("failed to update source status: %w", err)
+	}
+
+	a.logger.Info("source status updated",
+		zap.String("source_id", input.SourceID),
+		zap.String("status", input.Status),
+	)
+
+	return &UpdateSourceStatusOutput{Success: true}, nil
 }
 
 // ============================================================================

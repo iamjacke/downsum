@@ -38,6 +38,79 @@ type BrowserTabSnapshot struct {
 	UpdatedAt  time.Time `json:"updated_at"`
 }
 
+type Notebook struct {
+	ID              string         `json:"id"`
+	Name            string         `json:"name"`
+	Description     sql.NullString `json:"description"`
+	OwnerID         int64          `json:"owner_id"`
+	VectorNamespace string         `json:"vector_namespace"`
+	SettingsJson    sql.NullString `json:"settings_json"`
+	CreatedAt       sql.NullTime   `json:"created_at"`
+	UpdatedAt       sql.NullTime   `json:"updated_at"`
+}
+
+type NotebookChunk struct {
+	ID          string         `json:"id"`
+	NotebookID  string         `json:"notebook_id"`
+	ContentID   string         `json:"content_id"`
+	ChunkIndex  int64          `json:"chunk_index"`
+	Content     string         `json:"content"`
+	StartChar   sql.NullInt64  `json:"start_char"`
+	EndChar     sql.NullInt64  `json:"end_char"`
+	PageNumber  sql.NullInt64  `json:"page_number"`
+	StartTime   sql.NullString `json:"start_time"`
+	EndTime     sql.NullString `json:"end_time"`
+	Speaker     sql.NullString `json:"speaker"`
+	EmbeddingID sql.NullString `json:"embedding_id"`
+	CreatedAt   sql.NullTime   `json:"created_at"`
+}
+
+type NotebookContent struct {
+	ID             string         `json:"id"`
+	NotebookID     string         `json:"notebook_id"`
+	SourceID       string         `json:"source_id"`
+	SourceType     string         `json:"source_type"`
+	Title          string         `json:"title"`
+	CharCount      sql.NullInt64  `json:"char_count"`
+	WordCount      sql.NullInt64  `json:"word_count"`
+	ChunkCount     sql.NullInt64  `json:"chunk_count"`
+	EmbeddingCount sql.NullInt64  `json:"embedding_count"`
+	Language       sql.NullString `json:"language"`
+	SummaryID      sql.NullString `json:"summary_id"`
+	RawContentPath sql.NullString `json:"raw_content_path"`
+	CreatedAt      sql.NullTime   `json:"created_at"`
+	UpdatedAt      sql.NullTime   `json:"updated_at"`
+}
+
+type NotebookSource struct {
+	ID           string         `json:"id"`
+	NotebookID   string         `json:"notebook_id"`
+	SourceType   string         `json:"source_type"`
+	Input        string         `json:"input"`
+	Title        sql.NullString `json:"title"`
+	Status       string         `json:"status"`
+	ContentID    sql.NullString `json:"content_id"`
+	ErrorMessage sql.NullString `json:"error_message"`
+	MetadataJson sql.NullString `json:"metadata_json"`
+	AddedAt      sql.NullTime   `json:"added_at"`
+	ProcessedAt  sql.NullTime   `json:"processed_at"`
+}
+
+type NotebookSummary struct {
+	ID          string          `json:"id"`
+	NotebookID  string          `json:"notebook_id"`
+	ContentID   sql.NullString  `json:"content_id"`
+	SummaryType string          `json:"summary_type"`
+	Summary     string          `json:"summary"`
+	Provider    string          `json:"provider"`
+	Model       string          `json:"model"`
+	Language    sql.NullString  `json:"language"`
+	TokenCount  sql.NullInt64   `json:"token_count"`
+	Cost        sql.NullFloat64 `json:"cost"`
+	ParamsHash  sql.NullString  `json:"params_hash"`
+	CreatedAt   sql.NullTime    `json:"created_at"`
+}
+
 type Permission struct {
 	ID          int64          `json:"id"`
 	Name        string         `json:"name"`
@@ -198,6 +271,20 @@ type UserSetting struct {
 	UpdatedAt                  sql.NullTime  `json:"updated_at"`
 	AutoGenerateSummary        sql.NullBool  `json:"auto_generate_summary"`
 	PreferredSummaryTemplateID sql.NullInt64 `json:"preferred_summary_template_id"`
+}
+
+type WorkflowInstance struct {
+	ID           string         `json:"id"`
+	WorkflowType string         `json:"workflow_type"`
+	NotebookID   sql.NullString `json:"notebook_id"`
+	SourceID     sql.NullString `json:"source_id"`
+	Status       string         `json:"status"`
+	InputJson    sql.NullString `json:"input_json"`
+	OutputJson   sql.NullString `json:"output_json"`
+	ErrorMessage sql.NullString `json:"error_message"`
+	CreatedAt    sql.NullTime   `json:"created_at"`
+	StartedAt    sql.NullTime   `json:"started_at"`
+	CompletedAt  sql.NullTime   `json:"completed_at"`
 }
 
 type YoutubeToken struct {

@@ -3,7 +3,6 @@ package workflows
 import (
 	"time"
 
-	"github.com/Jacke/downsum/internal/workflow/activities"
 	"github.com/Jacke/downsum/internal/workflow/source"
 	"github.com/cschleiden/go-workflows/workflow"
 )
@@ -36,6 +35,7 @@ type Notebook struct {
 // AddSourceToNotebookInput is input for adding a source to a notebook.
 type AddSourceToNotebookInput struct {
 	NotebookID string            `json:"notebook_id"`
+	SourceID   string            `json:"source_id,omitempty"` // If provided, updates source status
 	SourceType source.SourceType `json:"source_type"`
 	Input      string            `json:"input"`
 	Language   string            `json:"language,omitempty"`
@@ -64,6 +64,7 @@ func AddSourceToNotebook(ctx workflow.Context, input AddSourceToNotebookInput) (
 		"notebook_id", input.NotebookID,
 		"source_type", input.SourceType,
 		"input", input.Input,
+		"source_id", input.SourceID,
 	)
 
 	// Process the content
@@ -71,6 +72,7 @@ func AddSourceToNotebook(ctx workflow.Context, input AddSourceToNotebookInput) (
 		SourceType:       input.SourceType,
 		Input:            input.Input,
 		NotebookID:       input.NotebookID,
+		SourceID:         input.SourceID,
 		Language:         input.Language,
 		SummaryProviders: input.SummaryProviders,
 		SummaryModel:     input.SummaryModel,
@@ -134,33 +136,26 @@ func BatchAddSourcesToNotebook(ctx workflow.Context, input BatchAddSourcesInput)
 	}
 
 	if input.Parallel {
-		// Process in parallel
-		maxParallel := input.MaxParallel
-		if maxParallel <= 0 {
-			maxParallel = 3
-		}
-		_ = maxParallel // TODO: implement parallel limiting
+		// Process in parallel using child workflows
+		// Each child workflow runs the full pipeline: fetch → chunk → embed → summarize
 
-		// Create futures for parallel execution
-		futures := make([]workflow.Future[*activities.FetchOutput], len(input.Sources))
-		activityOpts := workflow.ActivityOptions{
-			RetryOptions: workflow.RetryOptions{
-				MaxAttempts:        3,
-				FirstRetryInterval: time.Second,
-				MaxRetryInterval:   time.Minute,
-				BackoffCoefficient: 2.0,
-			},
-		}
-
+		// Start all child workflows
+		futures := make([]workflow.Future[*ProcessContentOutput], len(input.Sources))
 		for i, src := range input.Sources {
-			futures[i] = workflow.ExecuteActivity[*activities.FetchOutput](ctx, activityOpts, activities.FetchContent, activities.FetchInput{
-				SourceType: src.SourceType,
-				Input:      src.Input,
-				Language:   src.Language,
-			})
+			futures[i] = workflow.CreateSubWorkflowInstance[*ProcessContentOutput](ctx,
+				workflow.SubWorkflowOptions{},
+				ProcessContent,
+				ProcessContentInput{
+					SourceType:       src.SourceType,
+					Input:            src.Input,
+					NotebookID:       input.NotebookID,
+					Language:         src.Language,
+					SummaryProviders: input.SummaryProviders,
+				},
+			)
 		}
 
-		// Wait for all futures
+		// Wait for all child workflows to complete
 		for i, future := range futures {
 			result, err := future.Get(ctx)
 			if err != nil {
@@ -175,10 +170,17 @@ func BatchAddSourcesToNotebook(ctx workflow.Context, input BatchAddSourcesInput)
 					SourceID:   result.ContentID,
 					ContentID:  result.ContentID,
 					NotebookID: input.NotebookID,
-					Status:     "completed",
+					Status:     result.Status,
 					Title:      result.Title,
+					Summary:    result.Summary,
+					ChunkCount: result.ChunkCount,
+					Error:      result.ErrorMessage,
 				}
-				output.Succeeded++
+				if result.Status == "completed" {
+					output.Succeeded++
+				} else {
+					output.Failed++
+				}
 			}
 		}
 	} else {

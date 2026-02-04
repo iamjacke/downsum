@@ -59,11 +59,11 @@ func TestActivities_GlobalSingleton(t *testing.T) {
 	registry := source.NewRegistry()
 
 	// Create first activities instance
-	act1 := activities.NewActivities(logger, registry, nil, nil, nil, nil)
+	act1 := activities.NewActivities(logger, registry, nil, nil, nil, nil, nil)
 	require.NotNil(t, act1)
 
 	// Create second activities instance - should replace global
-	act2 := activities.NewActivities(logger, registry, nil, nil, nil, nil)
+	act2 := activities.NewActivities(logger, registry, nil, nil, nil, nil, nil)
 	require.NotNil(t, act2)
 
 	// Verify the global singleton pattern works

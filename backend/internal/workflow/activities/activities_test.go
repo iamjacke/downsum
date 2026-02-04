@@ -15,7 +15,7 @@ func TestNewActivities(t *testing.T) {
 	logger := zap.NewNop()
 	registry := source.NewRegistry()
 
-	activities := NewActivities(logger, registry, nil, nil, nil, nil)
+	activities := NewActivities(logger, registry, nil, nil, nil, nil, nil)
 
 	assert.NotNil(t, activities)
 	assert.NotNil(t, activities.logger)
@@ -214,7 +214,7 @@ func TestChunkContent_WithFallback(t *testing.T) {
 	registry := source.NewRegistry()
 
 	// Initialize activities without chunking service (will use fallback)
-	activities := NewActivities(logger, registry, nil, nil, nil, nil)
+	activities := NewActivities(logger, registry, nil, nil, nil, nil, nil)
 	require.NotNil(t, activities)
 
 	ctx := context.Background()
@@ -239,7 +239,7 @@ func TestChunkContent_DefaultOptions(t *testing.T) {
 	logger := zap.NewNop()
 	registry := source.NewRegistry()
 
-	activities := NewActivities(logger, registry, nil, nil, nil, nil)
+	activities := NewActivities(logger, registry, nil, nil, nil, nil, nil)
 	require.NotNil(t, activities)
 
 	ctx := context.Background()
@@ -261,7 +261,7 @@ func TestEmbedChunks_NoEmbeddingService(t *testing.T) {
 	registry := source.NewRegistry()
 
 	// Initialize without embedding service
-	activities := NewActivities(logger, registry, nil, nil, nil, nil)
+	activities := NewActivities(logger, registry, nil, nil, nil, nil, nil)
 	require.NotNil(t, activities)
 
 	ctx := context.Background()
@@ -281,7 +281,7 @@ func TestSummarize_NoProviderFactory(t *testing.T) {
 	registry := source.NewRegistry()
 
 	// Initialize without provider factory
-	activities := NewActivities(logger, registry, nil, nil, nil, nil)
+	activities := NewActivities(logger, registry, nil, nil, nil, nil, nil)
 	require.NotNil(t, activities)
 
 	ctx := context.Background()
