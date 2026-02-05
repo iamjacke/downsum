@@ -1,8 +1,11 @@
 import sys
 import json
+import os
 import requests
 
-YOUTUBE_PLAYER_API = "https://www.youtube.com/youtubei/v1/player?key=AIzaSyC-5S9fzgHkB5GVaK6sZJrS0bKztc1v9Kw"  # публичный встроенный ключ
+# YouTube's public innertube API key (embedded in YouTube's web player, publicly visible)
+YOUTUBE_INNERTUBE_KEY = os.getenv("YOUTUBE_INNERTUBE_KEY", "AIzaSyAO_FJ2SlqU8Q4STEHLGCilw_Y9_11qcW8")
+YOUTUBE_PLAYER_API = f"https://www.youtube.com/youtubei/v1/player?key={YOUTUBE_INNERTUBE_KEY}"
 
 def fetch_metadata(video_id):
     payload = {

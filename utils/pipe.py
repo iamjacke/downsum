@@ -2,6 +2,10 @@ import sys
 import json
 import base64
 import subprocess
+import os
+
+
+DECRYPT_KEY = os.getenv("DOWNSUB_DECRYPT_KEY", "")
 
 
 def log_section(title):
@@ -64,6 +68,10 @@ def main():
         print("Usage: python pipe.py <base64_token> <youtube_url>")
         return
 
+    if not DECRYPT_KEY:
+        print("❌ ERROR: DOWNSUB_DECRYPT_KEY environment variable is not set")
+        return
+
     token_b64 = sys.argv[1]
     video_url = sys.argv[2]
 
@@ -121,9 +129,9 @@ def main():
     print(f"      ct: {ct2}")
     print(f"      iv: {iv2}")
     print(f"      s : {salt2}")
-    print(f"      pwd: zthxw34cdp6wfyxmpad38v52t3hsz6c5")
+    print(f"      pwd: {DECRYPT_KEY}")
 
-    final = run_decode_ct(ct2, iv2, salt2, "zthxw34cdp6wfyxmpad38v52t3hsz6c5")
+    final = run_decode_ct(ct2, iv2, salt2, DECRYPT_KEY)
     if final:
         log_section("🎉 Final result")
         print(f"🔗 {final}")
