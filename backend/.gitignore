@@ -129,3 +129,18 @@ tmp/
 # Local development files
 local/
 dev/
+
+# Test scripts with credentials
+scripts/test_*.sh
+
+# Debug binaries
+cmd/server/__debug_bin*
+__debug_bin*
+
+# Cursor IDE plans (may contain secrets in audit reports)
+.cursor/plans/
+
+# Environment files
+.env.root
+.env.production
+.env.staging

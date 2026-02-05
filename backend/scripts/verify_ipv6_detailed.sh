@@ -1,7 +1,7 @@
 #!/bin/bash
 
 IPV6="2a05:d018:135e:164b:525:a607:a6ad:6c9d"
-HOST="db.***REMOVED***"
+HOST="db.ihvzayhlnvwfauvbgino.supabase.co"
 
 echo "=========================================="
 echo "ДЕТАЛЬНАЯ ПРОВЕРКА IPv6"

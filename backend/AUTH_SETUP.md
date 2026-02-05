@@ -76,7 +76,7 @@ YOUTUBE_API_KEY=your-youtube-api-key
 S3_ACCESS_KEY_ID=your-s3-access-key
 S3_SECRET_ACCESS_KEY=your-s3-secret-key
 S3_REGION=us-east-1
-S3_ENDPOINT=https://***REMOVED***/storage/v1/s3
+S3_ENDPOINT=https://tdutwxpkdtjfmlxkapnx.supabase.co/storage/v1/s3
 S3_BUCKET=subtitles
 ```
 

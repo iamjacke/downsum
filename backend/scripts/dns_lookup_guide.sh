@@ -59,13 +59,13 @@ echo ""
 echo "ПРИМЕРЫ В ДЕЙСТВИИ:"
 echo ""
 
-echo "1. nslookup -type=AAAA db.***REMOVED*** 8.8.8.8"
-nslookup -type=AAAA db.***REMOVED*** 8.8.8.8 2>&1 | grep "AAAA address"
+echo "1. nslookup -type=AAAA db.ihvzayhlnvwfauvbgino.supabase.co 8.8.8.8"
+nslookup -type=AAAA db.ihvzayhlnvwfauvbgino.supabase.co 8.8.8.8 2>&1 | grep "AAAA address"
 
 echo ""
-echo "2. dig @8.8.8.8 AAAA db.***REMOVED*** +short"
-dig @8.8.8.8 AAAA db.***REMOVED*** +short
+echo "2. dig @8.8.8.8 AAAA db.ihvzayhlnvwfauvbgino.supabase.co +short"
+dig @8.8.8.8 AAAA db.ihvzayhlnvwfauvbgino.supabase.co +short
 
 echo ""
-echo "3. host db.***REMOVED*** 8.8.8.8"
-host db.***REMOVED*** 8.8.8.8 2>&1 | grep "IPv6 address"
+echo "3. host db.ihvzayhlnvwfauvbgino.supabase.co 8.8.8.8"
+host db.ihvzayhlnvwfauvbgino.supabase.co 8.8.8.8 2>&1 | grep "IPv6 address"

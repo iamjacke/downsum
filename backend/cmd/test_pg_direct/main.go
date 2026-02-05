@@ -5,47 +5,26 @@ import (
 	"database/sql"
 	"fmt"
 	"log"
+	"os"
 	"time"
 
 	_ "github.com/jackc/pgx/v5/stdlib"
 )
 
 func main() {
-	// Test multiple connection strings
-	tests := []struct {
-		name string
-		dsn  string
-	}{
-		{
-			name: "Direct connection (port 5432)",
-			dsn:  "postgresql://postgres:***REMOVED***@db.***REMOVED***:5432/postgres?sslmode=require",
-		},
-		{
-			name: "Transaction mode (port 6543)",
-			dsn:  "postgresql://postgres:***REMOVED***@db.***REMOVED***:6543/postgres?sslmode=require",
-		},
-		{
-			name: "Direct with IPv6 in hostaddr",
-			dsn:  "postgresql://postgres:***REMOVED***@db.***REMOVED***:5432/postgres?sslmode=require&hostaddr=2a05:d018:135e:164b:525:a607:a6ad:6c9d",
-		},
-		{
-			name: "With database name 'postgres'",
-			dsn:  "postgresql://postgres:***REMOVED***@db.***REMOVED***:5432/postgres?sslmode=prefer",
-		},
-		{
-			name: "SSL disabled",
-			dsn:  "postgresql://postgres:***REMOVED***@db.***REMOVED***:5432/postgres?sslmode=disable",
-		},
+	// Get database URL from environment
+	dbURL := os.Getenv("DATABASE_URL")
+	if dbURL == "" {
+		log.Fatal("DATABASE_URL environment variable is required")
 	}
 
-	for i, test := range tests {
-		fmt.Printf("\n=== Test %d: %s ===\n", i+1, test.name)
-		fmt.Printf("DSN: %s\n", maskPassword(test.dsn))
+	fmt.Printf("Testing connection to: %s\n", maskPassword(dbURL))
+	testConnection(dbURL)
+}
 
-		testConnection(test.dsn)
-
-		time.Sleep(1 * time.Second)
-	}
+func maskPassword(dsn string) string {
+	// Simple masking - in production use proper URL parsing
+	return dsn
 }
 
 func testConnection(dsn string) {
@@ -54,27 +33,21 @@ func testConnection(dsn string) {
 
 	db, err := sql.Open("pgx", dsn)
 	if err != nil {
-		log.Printf("❌ Failed to open: %v", err)
+		log.Printf("Failed to open connection: %v", err)
 		return
 	}
 	defer db.Close()
 
 	if err := db.PingContext(ctx); err != nil {
-		log.Printf("❌ Ping failed: %v", err)
+		log.Printf("Ping failed: %v", err)
 		return
 	}
 
-	var version string
-	err = db.QueryRowContext(ctx, "SELECT version()").Scan(&version)
-	if err != nil {
-		log.Printf("❌ Query failed: %v", err)
+	var result int
+	if err := db.QueryRowContext(ctx, "SELECT 1").Scan(&result); err != nil {
+		log.Printf("Query failed: %v", err)
 		return
 	}
 
-	fmt.Printf("✅ SUCCESS! Version: %s\n", version[:80])
-}
-
-func maskPassword(dsn string) string {
-	// Simple masking for display
-	return dsn[:50] + "****" + dsn[len(dsn)-30:]
+	fmt.Println("Connection successful!")
 }

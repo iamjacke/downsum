@@ -7,19 +7,19 @@
 JWT_SECRET=your-production-jwt-secret-at-least-32-chars-long
 REFRESH_TOKEN_SECRET=your-production-refresh-token-secret-at-least-32-chars-long
 
-# Google OAuth2 (используйте те же credentials что и для локальной разработки)
-GOOGLE_CLIENT_ID=***REMOVED***
-GOOGLE_CLIENT_SECRET=***REMOVED***
-GOOGLE_REDIRECT_URL=https://downsum-production.up.railway.app/api/v1/auth/callback
+# Google OAuth2 (получите в Google Cloud Console)
+GOOGLE_CLIENT_ID=your-google-client-id.apps.googleusercontent.com
+GOOGLE_CLIENT_SECRET=your-google-client-secret
+GOOGLE_REDIRECT_URL=https://your-app.up.railway.app/api/v1/auth/callback
 
 # OpenAI (для функциональности суммаризации)
 OPENAI_API_KEY=sk-your-openai-api-key
 
-# S3 Storage (Supabase)
+# S3 Storage (Supabase или другой S3-совместимый провайдер)
 S3_ACCESS_KEY_ID=your-s3-access-key-id
 S3_SECRET_ACCESS_KEY=your-s3-secret-access-key
 S3_REGION=us-east-1
-S3_ENDPOINT=https://***REMOVED***/storage/v1/s3
+S3_ENDPOINT=https://your-project.supabase.co/storage/v1/s3
 S3_BUCKET=subtitles
 
 # YouTube API (опционально)
@@ -43,15 +43,15 @@ APP_ENV=PROD
 
 ## Проверка после деплоя:
 
-1. **Swagger UI**: `https://downsum-production.up.railway.app/swagger/`
-2. **Login endpoint**: `https://downsum-production.up.railway.app/api/v1/auth/login`
-3. **Profile endpoint**: `https://downsum-production.up.railway.app/api/v1/auth/profile` (требует авторизации)
+1. **Swagger UI**: `https://your-app.up.railway.app/swagger/`
+2. **Login endpoint**: `https://your-app.up.railway.app/api/v1/auth/login`
+3. **Profile endpoint**: `https://your-app.up.railway.app/api/v1/auth/profile` (требует авторизации)
 
 ## Тестирование авторизации в production:
 
-1. Откройте `https://downsum-production.up.railway.app/api/v1/auth/login`
+1. Откройте `https://your-app.up.railway.app/api/v1/auth/login`
 2. Скопируйте URL из JSON ответа
 3. Откройте этот URL в браузере
 4. Авторизуйтесь через Google
 5. Вы будете перенаправлены на callback с установленными cookies
-6. Проверьте что `https://downsum-production.up.railway.app/api/v1/auth/profile` возвращает ваш профиль
+6. Проверьте что `https://your-app.up.railway.app/api/v1/auth/profile` возвращает ваш профиль

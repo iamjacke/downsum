@@ -143,23 +143,40 @@ func removeDisableGzip(stack *middleware.Stack) error {
 }
 
 func InitS3Client() *s3.Client {
+	accessKeyID := os.Getenv("S3_ACCESS_KEY_ID")
+	secretAccessKey := os.Getenv("S3_SECRET_ACCESS_KEY")
+	region := os.Getenv("S3_REGION")
+	endpoint := os.Getenv("S3_ENDPOINT")
+
+	if region == "" {
+		region = "us-east-1"
+	}
+
+	if accessKeyID == "" || secretAccessKey == "" {
+		log.Printf("⚠️ S3 credentials not configured (S3_ACCESS_KEY_ID, S3_SECRET_ACCESS_KEY)")
+		return nil
+	}
+
 	cfg, err := awsconfig.LoadDefaultConfig(context.Background(),
-		awsconfig.WithRegion("us-east-1"), // используйте регион, как AWS CLI
+		awsconfig.WithRegion(region),
 		awsconfig.WithCredentialsProvider(credentials.StaticCredentialsProvider{
 			Value: aws.Credentials{
-				AccessKeyID:     "***REMOVED***",
-				SecretAccessKey: "***REMOVED***",
+				AccessKeyID:     accessKeyID,
+				SecretAccessKey: secretAccessKey,
 			},
 		}),
 	)
 	if err != nil {
-		log.Fatalf("❌ Load config error: %v", err)
+		log.Printf("❌ Load S3 config error: %v", err)
+		return nil
 	}
 	cfg.APIOptions = nil
 
 	client := s3.NewFromConfig(cfg, func(o *s3.Options) {
 		o.UsePathStyle = true
-		o.BaseEndpoint = aws.String("https://***REMOVED***/storage/v1/s3")
+		if endpoint != "" {
+			o.BaseEndpoint = aws.String(endpoint)
+		}
 		o.APIOptions = nil
 		o.ClientLogMode = aws.ClientLogMode(0)
 		o.APIOptions = append(o.APIOptions, removeDisableGzip)
