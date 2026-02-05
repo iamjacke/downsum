@@ -2,24 +2,22 @@ package service
 
 import (
 	"context"
+	"os"
 	"os/exec"
 	"testing"
 
-	"github.com/Jacke/downsum/internal/config"
 	"github.com/Jacke/downsum/internal/youtube"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
 
 func setupTestYouTubeService(t *testing.T) *YouTubeService {
-	cfg, err := config.LoadConfig("../../config.yaml")
-	require.NoError(t, err, "Failed to load config")
-
-	if cfg.YouTube.APIKey == "" {
-		t.Skip("YouTube API key not configured, skipping API tests")
+	apiKey := os.Getenv("YOUTUBE_API_KEY")
+	if apiKey == "" {
+		t.Skip("YOUTUBE_API_KEY not set, skipping API tests")
 	}
 
-	youtubeService, err := youtube.NewService(cfg.YouTube.APIKey)
+	youtubeService, err := youtube.NewService(apiKey)
 	if err != nil {
 		t.Skipf("YouTube API not available: %v", err)
 	}
