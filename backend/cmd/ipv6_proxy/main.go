@@ -14,10 +14,14 @@ import (
 
 func main() {
 	localAddr := flag.String("local", "127.0.0.1:5433", "Local IPv4 address to listen on")
-	remoteHost := flag.String("host", "db.ihvzayhlnvwfauvbgino.supabase.co", "Remote hostname")
-	remoteIPv6 := flag.String("ipv6", "2a05:d018:135e:164b:525:a607:a6ad:6c9d", "Remote IPv6 address")
+	remoteHost := flag.String("host", "", "Remote hostname (required)")
+	remoteIPv6 := flag.String("ipv6", "", "Remote IPv6 address (required)")
 	remotePort := flag.String("port", "5432", "Remote port")
 	flag.Parse()
+
+	if *remoteHost == "" || *remoteIPv6 == "" {
+		log.Fatal("ERROR: -host and -ipv6 flags are required")
+	}
 
 	remoteAddr := net.JoinHostPort(*remoteIPv6, *remotePort)
 

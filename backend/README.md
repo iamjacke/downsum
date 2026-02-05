@@ -254,7 +254,7 @@ worker:
 s3:
   region: us-east-1
   bucket: subtitles
-  endpoint: https://tdutwxpkdtjfmlxkapnx.supabase.co/storage/v1/s3
+  endpoint: https://your-project.supabase.co/storage/v1/s3
   access_key_id: ""         # S3 access key (required if using S3)
   secret_key: ""            # S3 secret key (required if using S3)
 
