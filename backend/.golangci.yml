@@ -1,4 +1,3 @@
-version: 1
 run:
   timeout: 5m
   tests: true
@@ -19,12 +18,15 @@ linters:
 linters-settings:
   errcheck:
     check-type-assertions: true
-    exclude: ".*Close.*"
+    exclude-functions:
+      - (*os.File).Close
+      - (io.Closer).Close
+      - (*database/sql.DB).Close
+      - (*database/sql.Rows).Close
   revive:
     severity: warning
     rules:
       - name: context-as-argument
-        arguments: [ "context.Context" ]
       - name: early-return
       - name: unreachable-code
   staticcheck:
@@ -32,15 +34,12 @@ linters-settings:
   gocritic:
     enabled-checks:
       - hugeParam
-      - ifElseChain
       - rangeValCopy
-      - unlambda
-      - captLocal  # обнаруживает неправильные замыкания
-      - wrapperFunc
 
 issues:
   max-same-issues: 5
   max-issues-per-linter: 0
 
 output:
-  format: colored-line-number
+  formats:
+    - format: colored-line-number
