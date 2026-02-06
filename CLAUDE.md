@@ -416,3 +416,188 @@ backend/
 6. **Context**: Always pass `context.Context` to functions that do I/O or network operations
 7. **Error Handling**: Use custom error types in `internal/errors/` for better error categorization
 8. **Rate Limiting**: Be aware of rate limits when testing API endpoints
+
+---
+
+## Testing
+
+**IMPORTANT**: After modifying any code, always run the relevant test suite before committing.
+
+### Go Backend
+```bash
+# Run all tests
+cd backend && go test ./...
+
+# Run specific package tests
+cd backend && go test ./internal/handler -v
+cd backend && go test ./internal/service -v
+
+# Run with race detection
+cd backend && go test -race ./...
+
+# Run benchmarks
+cd backend && go test ./internal/tests/benchmarks -bench=. -benchmem
+```
+
+### TypeScript/Frontend
+```bash
+# Vite frontend
+cd frontend && npm test
+
+# Next.js web
+cd frontend/web && npm test
+
+# Type checking
+cd frontend && npx tsc --noEmit
+```
+
+### Pre-commit Checklist
+1. Run tests for affected packages
+2. Check for linting errors (`golangci-lint run` for Go)
+3. Verify no hardcoded secrets or credentials
+4. Ensure migrations are up to date if schema changed
+
+---
+
+## Deployment
+
+**Standard deployment workflow** (use `/deploy` command for automation):
+
+1. **Run tests** for all affected code
+2. **Commit** with a descriptive conventional commit message:
+   - `feat:` - new feature
+   - `fix:` - bug fix
+   - `refactor:` - code refactoring
+   - `docs:` - documentation
+   - `chore:` - maintenance
+3. **Push** to current branch
+4. **Monitor** initial deployment logs for 30 seconds to verify startup
+5. **Verify** health endpoint responds correctly
+
+### Railway Deployment
+```bash
+# Deploy to Railway (auto-deploys on push to main)
+git push origin main
+
+# Check deployment status
+railway status
+
+# Tail production logs
+railway logs --follow
+```
+
+### Rollback Procedure
+If deployment fails:
+1. Check logs for error messages
+2. Revert commit: `git revert HEAD`
+3. Push revert: `git push`
+4. Investigate root cause before re-deploying
+
+---
+
+## Code Migration & Refactoring
+
+**Before making changes that affect multiple files or update versioned APIs:**
+
+1. **Search for all references** using Grep before making changes:
+   ```bash
+   # Find all usages of a function/type/constant
+   rg "functionName" --type go
+
+   # Find version references
+   rg "v4\.0" --type-add 'config:*.yaml,*.json'
+   ```
+
+2. **Document the migration** in commit message or PR description
+
+3. **Update tests** to reflect new behavior
+
+4. **Check for breaking changes** in:
+   - API endpoints (update Swagger docs)
+   - Database schema (create migration)
+   - Configuration files (update both dev.yaml and prod.yaml)
+   - Environment variables (update documentation)
+
+### Safe Migration Steps
+1. Add new code alongside old (deprecate, don't delete immediately)
+2. Migrate consumers to new code
+3. Verify all tests pass
+4. Remove deprecated code
+5. Final test run
+
+---
+
+## Language-Specific Conventions
+
+### Go (Backend)
+```bash
+# Test command
+go test ./...
+
+# Format command
+gofmt -w . && goimports -w .
+
+# Lint command
+golangci-lint run
+
+# Build command
+go build -o bin/server ./cmd/server
+```
+
+**Conventions:**
+- Use `context.Context` as first parameter for I/O functions
+- Return errors, don't panic (except for unrecoverable states)
+- Use structured logging with zap
+- Follow standard Go project layout
+
+### TypeScript (Frontend)
+```bash
+# Test command
+npm test
+
+# Format command
+npx prettier --write .
+
+# Lint command
+npx eslint . --fix
+
+# Type check
+npx tsc --noEmit
+```
+
+**Conventions:**
+- Use TypeScript strict mode
+- Prefer functional components with hooks
+- Use shadcn/ui components from `components/ui/`
+- Keep components small and focused
+
+### Python (Scripts)
+```bash
+# Test command
+pytest
+
+# Format command
+ruff format .
+
+# Lint command
+ruff check --fix .
+```
+
+**Conventions:**
+- Use type hints
+- Load secrets from environment variables
+- Use `if __name__ == "__main__":` guard
+
+---
+
+## Custom Commands
+
+### `/deploy` - Full Deployment Workflow
+Automates the entire deployment process:
+1. Runs tests for affected code
+2. Creates conventional commit
+3. Pushes to remote
+4. Monitors deployment logs
+5. Verifies health endpoint
+
+Usage: Just type `/deploy` after making changes
