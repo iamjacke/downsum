@@ -12,6 +12,8 @@ type UserSettings struct {
 	Language                    string    `json:"language" db:"language"`
 	AutoGenerateSummary         bool      `json:"auto_generate_summary" db:"auto_generate_summary"`
 	PreferredSummaryTemplateID  int64     `json:"preferred_summary_template_id,omitempty" db:"preferred_summary_template_id"`
+	Theme                       string    `json:"theme" db:"theme"`
+	ColorMode                   string    `json:"color_mode" db:"color_mode"`
 	CreatedAt                   time.Time `json:"created_at" db:"created_at"`
 	UpdatedAt                   time.Time `json:"updated_at" db:"updated_at"`
 }

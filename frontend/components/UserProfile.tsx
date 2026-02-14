@@ -1,13 +1,12 @@
 import { useAuth } from "@/contexts/AuthContext";
 import { useApiHost } from "@/hooks/use-api-host";
-import { toggleTheme, getTheme } from "./theme-provider";
+import { useTheme, type ThemeName, type ColorMode } from "./theme-provider";
 import { formatDate, getRelativeTime, getInitials } from "@/lib/utils";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { Badge } from "./ui/badge";
 import { Card, CardContent } from "./ui/card";
 import { Skeleton } from "./ui/skeleton";
 import { Button } from "./ui/button";
-import { Switch } from "./ui/switch";
 import {
   Select,
   SelectContent,
@@ -15,21 +14,30 @@ import {
   SelectTrigger,
   SelectValue,
 } from "./ui/select";
-import { LogOut, Moon, Sun } from "lucide-react";
+import { LogOut, Moon, Sun, Monitor } from "lucide-react";
 import { LOCAL_URL, PRODUCTION_URL } from "@/constants";
-import { useState } from "react";
 import { LoginBanner } from "./LoginBanner";
 import { YouTubeSection } from "./YouTubeSection";
+import { useThemeSync } from "@/hooks/use-theme-sync";
+
+const THEME_OPTIONS: { value: ThemeName; label: string; colors: [string, string, string] }[] = [
+  { value: "default", label: "Default", colors: ["#1e293b", "#e2e8f0", "#f8fafc"] },
+  { value: "minimal", label: "Minimal", colors: ["#3b3b44", "#e5e5e8", "#fcfcfd"] },
+  { value: "warm", label: "Warm", colors: ["#3d3530", "#e8dfd6", "#f7f2ed"] },
+];
+
+const COLOR_MODE_OPTIONS: { value: ColorMode; icon: typeof Sun; label: string }[] = [
+  { value: "light", icon: Sun, label: "Light" },
+  { value: "dark", icon: Moon, label: "Dark" },
+  { value: "system", icon: Monitor, label: "System" },
+];
 
 export function UserProfile() {
   const { authState, user, logout, isLoggingOut } = useAuth();
   const { apiHost, setApiHost } = useApiHost();
-  const [isDark, setIsDark] = useState(getTheme() === "dark");
+  const { theme, colorMode, setTheme, setColorMode } = useTheme();
 
-  const handleThemeToggle = () => {
-    toggleTheme();
-    setIsDark(getTheme() === "dark");
-  };
+  useThemeSync();
 
   const handleLogout = async () => {
     try {
@@ -56,41 +64,86 @@ export function UserProfile() {
     );
   }
 
+  const ThemeSettings = () => (
+    <div>
+      <h3 className="text-sm font-semibold mb-3">Appearance</h3>
+      <div className="space-y-4">
+        {/* Theme selector */}
+        <div className="space-y-2">
+          <span className="text-xs text-muted-foreground">Theme</span>
+          <div className="grid grid-cols-3 gap-2">
+            {THEME_OPTIONS.map((opt) => (
+              <button
+                key={opt.value}
+                onClick={() => setTheme(opt.value)}
+                className={`flex flex-col items-center gap-1.5 rounded-md border p-2.5 text-xs transition-colors ${
+                  theme === opt.value
+                    ? "border-primary bg-accent"
+                    : "border-border hover:border-muted-foreground/30"
+                }`}
+              >
+                <div className="flex gap-0.5">
+                  {opt.colors.map((c, i) => (
+                    <div
+                      key={i}
+                      className="h-4 w-4 rounded-sm border border-border/50"
+                      style={{ backgroundColor: c }}
+                    />
+                  ))}
+                </div>
+                <span>{opt.label}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Color mode */}
+        <div className="space-y-2">
+          <span className="text-xs text-muted-foreground">Color mode</span>
+          <div className="flex rounded-md border border-border overflow-hidden">
+            {COLOR_MODE_OPTIONS.map((opt) => {
+              const Icon = opt.icon;
+              return (
+                <button
+                  key={opt.value}
+                  onClick={() => setColorMode(opt.value)}
+                  className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 text-xs transition-colors ${
+                    colorMode === opt.value
+                      ? "bg-accent text-accent-foreground"
+                      : "hover:bg-muted text-muted-foreground"
+                  }`}
+                >
+                  <Icon className="h-3.5 w-3.5" />
+                  {opt.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* API Host */}
+        <div className="flex items-center justify-between">
+          <span className="text-sm">API Host</span>
+          <Select value={apiHost} onValueChange={setApiHost}>
+            <SelectTrigger className="w-32">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value={LOCAL_URL}>Local</SelectItem>
+              <SelectItem value={PRODUCTION_URL}>Production</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+      </div>
+    </div>
+  );
+
   // Unauthenticated state - show login banner and settings
   if (authState === "unauthenticated") {
     return (
       <div className="space-y-6 p-6">
         <LoginBanner message="Sign in to view your profile and statistics" />
-
-        <div>
-          <h3 className="text-sm font-semibold mb-3">Settings</h3>
-          <div className="space-y-3">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                {isDark ? (
-                  <Moon className="h-4 w-4" />
-                ) : (
-                  <Sun className="h-4 w-4" />
-                )}
-                <span className="text-sm">Dark Mode</span>
-              </div>
-              <Switch checked={isDark} onCheckedChange={handleThemeToggle} />
-            </div>
-
-            <div className="flex items-center justify-between">
-              <span className="text-sm">API Host</span>
-              <Select value={apiHost} onValueChange={setApiHost}>
-                <SelectTrigger className="w-32">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value={LOCAL_URL}>Local</SelectItem>
-                  <SelectItem value={PRODUCTION_URL}>Production</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-          </div>
-        </div>
+        <ThemeSettings />
       </div>
     );
   }
@@ -173,35 +226,7 @@ export function UserProfile() {
       {/* YouTube Section */}
       <YouTubeSection />
 
-      <div>
-        <h3 className="text-sm font-semibold mb-3">Settings</h3>
-        <div className="space-y-3">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              {isDark ? (
-                <Moon className="h-4 w-4" />
-              ) : (
-                <Sun className="h-4 w-4" />
-              )}
-              <span className="text-sm">Dark Mode</span>
-            </div>
-            <Switch checked={isDark} onCheckedChange={handleThemeToggle} />
-          </div>
-
-          <div className="flex items-center justify-between">
-            <span className="text-sm">API Host</span>
-            <Select value={apiHost} onValueChange={setApiHost}>
-              <SelectTrigger className="w-32">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value={LOCAL_URL}>Local</SelectItem>
-                <SelectItem value={PRODUCTION_URL}>Production</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-        </div>
-      </div>
+      <ThemeSettings />
 
       <div>
         <Button

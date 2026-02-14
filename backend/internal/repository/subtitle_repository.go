@@ -343,7 +343,7 @@ func (r *SQLiteSubtitleRepository) UpdateChunksCount(ctx context.Context, id int
 func (r *SQLiteSubtitleRepository) FindStaleSubtitles(ctx context.Context, staleThreshold time.Duration) ([]*model.Subtitle, error) {
 	cutoffTime := time.Now().Add(-staleThreshold)
 	query := `
-		SELECT id, video_id, title, language, format, status, error, error_type,
+		SELECT id, video_id, title, status, error, error_type,
 		       created_at, updated_at, user_id, rag_status, chunks_count
 		FROM subtitles
 		WHERE status IN ('pending', 'processing')

@@ -40,8 +40,10 @@ func (s *UserSettingsService) GetSettings(ctx context.Context, userID int64) (*m
 		if err == sql.ErrNoRows {
 			// Создаём дефолтные настройки
 			settings = &model.UserSettings{
-				UserID:   userID,
-				Language: "en",
+				UserID:    userID,
+				Language:  "en",
+				Theme:     "default",
+				ColorMode: "system",
 			}
 			err = s.repo.Create(ctx, settings)
 			if err != nil {

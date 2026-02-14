@@ -20,12 +20,22 @@ func NewUserSettingsRepository(db *sqlx.DB) *UserSettingsRepository {
 // Create creates new user settings
 func (r *UserSettingsRepository) Create(ctx context.Context, settings *model.UserSettings) error {
 	query := `
-		INSERT INTO user_settings (user_id, language, created_at, updated_at)
-		VALUES (?, ?, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
+		INSERT INTO user_settings (user_id, language, theme, color_mode, created_at, updated_at)
+		VALUES (?, ?, ?, ?, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
 	`
+	theme := settings.Theme
+	if theme == "" {
+		theme = "default"
+	}
+	colorMode := settings.ColorMode
+	if colorMode == "" {
+		colorMode = "system"
+	}
 	result, err := r.db.ExecContext(ctx, query,
 		settings.UserID,
 		settings.Language,
+		theme,
+		colorMode,
 	)
 	if err != nil {
 		return err
@@ -54,11 +64,21 @@ func (r *UserSettingsRepository) GetByUserID(ctx context.Context, userID int64) 
 func (r *UserSettingsRepository) Update(ctx context.Context, settings *model.UserSettings) error {
 	query := `
 		UPDATE user_settings
-		SET language = ?, updated_at = CURRENT_TIMESTAMP
+		SET language = ?, theme = ?, color_mode = ?, updated_at = CURRENT_TIMESTAMP
 		WHERE user_id = ?
 	`
+	theme := settings.Theme
+	if theme == "" {
+		theme = "default"
+	}
+	colorMode := settings.ColorMode
+	if colorMode == "" {
+		colorMode = "system"
+	}
 	_, err := r.db.ExecContext(ctx, query,
 		settings.Language,
+		theme,
+		colorMode,
 		settings.UserID,
 	)
 	return err

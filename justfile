@@ -1,4 +1,4 @@
-set dotenv-load := true
+set dotenv-path := "backend/.env"
 
 # ==== CONFIG ====
 
@@ -70,11 +70,11 @@ generate-swagger: ensure-swag
 
 # Run Go backend server (single run, no hot-reload)
 dev-backend:
-    cd {{BACKEND_DIR}} && go run ./cmd/server
+    cd {{BACKEND_DIR}} && APP_ENV=DEV go run ./cmd/server
 
 # Run Go backend with hot-reload using air (restarts on code changes)
 watch-backend: ensure-air
-    cd {{BACKEND_DIR}} && ENV=DEV air -c .air.toml
+    cd {{BACKEND_DIR}} && APP_ENV=DEV air -c .air.toml
 
 # ==== COMBINED DEV ====
 

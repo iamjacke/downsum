@@ -113,6 +113,8 @@ type SubtitleInfo struct {
 	Thumbnail string          `json:"thumbnail"`
 	Status    *SubtitleStatus `json:"status,omitempty"`
 	Summary   string          `json:"summary,omitempty"`
+	Error     string          `json:"error,omitempty"`
+	ErrorType string          `json:"errorType,omitempty"`
 }
 
 // NoEmbedResponse represents the response from noembed.com

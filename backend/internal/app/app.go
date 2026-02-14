@@ -661,7 +661,7 @@ func (app *App) initHandlers(cfg *config.Config) {
 	promptTemplateSvc := service.NewPromptTemplateService(app.promptRepo)
 	app.promptTemplateHandler = handler.NewPromptTemplateHandler(promptTemplateSvc, app.logger)
 	app.adminHandler = handler.NewAdminHandler(app.subtitleSvc, app.summarySvc, app.statusSvc, app.logger)
-	app.userSettingsHandler = handler.NewUserSettingsHandler(nil, app.logger)
+	app.userSettingsHandler = handler.NewUserSettingsHandler(app.userSettingsSvc, app.logger)
 	app.apiUsageHandler = handler.NewAPIUsageHandler(app.apiUsageLogger, app.logger)
 	app.rbacHandler = handler.NewRBACHandler(app.rbacRepo, app.userRepo, app.logger)
 	app.browserTabsHandler = handler.NewBrowserTabsHandler(app.browserTabsRepo, app.logger)

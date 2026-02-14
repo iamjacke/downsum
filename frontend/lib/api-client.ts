@@ -110,6 +110,18 @@ class ApiClient {
     });
   }
 
+  async put(
+    url: string,
+    body?: unknown,
+    options: RequestInit = {}
+  ): Promise<Response> {
+    return this.executeWithRetry(url, {
+      ...options,
+      method: "PUT",
+      body: body ? JSON.stringify(body) : undefined,
+    });
+  }
+
   async delete(url: string, options: RequestInit = {}): Promise<Response> {
     return this.executeWithRetry(url, { ...options, method: "DELETE" });
   }

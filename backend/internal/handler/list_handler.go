@@ -34,6 +34,55 @@ func NewListHandler(repo repository.SubtitleRepository, statusSvc *service.Statu
 	}
 }
 
+// buildSubtitleInfo creates a SubtitleInfo from a Subtitle record, enriching it
+// with in-memory status and file scan results. Error fields are populated from
+// the in-memory status first, falling back to the persisted DB values.
+func (h *ListHandler) buildSubtitleInfo(sub *model.Subtitle) model.SubtitleInfo {
+	status := h.statusSvc.GetSubtitleStatus(sub.VideoID)
+	files := scanSubtitleFiles(filepath.Join(h.config.Storage.Path, sub.VideoID))
+	addedAt := parseAddedAt(sub.AddedAt, sub.CreatedAt)
+
+	var summary string
+	for _, file := range files {
+		if file == "summary_common.txt" {
+			summary = file
+			break
+		}
+	}
+
+	// Determine state: prefer in-memory status, fall back to DB
+	state := string(status.Type)
+	if state == string(model.StatusTypeUnknown) && sub.Status.Valid && sub.Status.String != "" {
+		state = sub.Status.String
+	}
+
+	// Error from in-memory status, then from DB
+	errMsg := status.Error
+	if errMsg == "" {
+		errMsg = sub.Error
+	}
+	errType := sub.ErrorType
+
+	return model.SubtitleInfo{
+		ID:        sub.ID,
+		VideoID:   sub.VideoID,
+		Title:     sub.Title,
+		Files:     files,
+		AddedAt:   addedAt,
+		Author:    sub.Author,
+		AuthorURL: sub.AuthorURL,
+		URL:       sub.URL,
+		Thumbnail: sub.Thumbnail,
+		Status: &model.SubtitleStatus{
+			State:    state,
+			Progress: int(status.Progress),
+		},
+		Summary:   summary,
+		Error:     errMsg,
+		ErrorType: errType,
+	}
+}
+
 // @Summary Get list of subtitles
 // @Description Get a list of all subtitles with their status
 // @Tags subtitles
@@ -64,40 +113,7 @@ func (h *ListHandler) Handle(w http.ResponseWriter, r *http.Request) {
 
 	response := make([]model.SubtitleInfo, len(subtitles))
 	for i, sub := range subtitles {
-		// Get current status from StatusService
-		status := h.statusSvc.GetSubtitleStatus(sub.VideoID)
-
-		// Get files for this subtitle
-		files := scanSubtitleFiles(filepath.Join(h.config.Storage.Path, sub.VideoID))
-
-		addedAt := parseAddedAt(sub.AddedAt, sub.CreatedAt)
-
-		// Check if summary exists
-		var summary string
-		for _, file := range files {
-			if file == "summary_common.txt" {
-				summary = file
-				break
-			}
-		}
-
-		info := model.SubtitleInfo{
-			ID:        sub.ID,
-			VideoID:   sub.VideoID,
-			Title:     sub.Title,
-			Files:     files,
-			AddedAt:   addedAt,
-			Author:    sub.Author,
-			AuthorURL: sub.AuthorURL,
-			URL:       sub.URL,
-			Thumbnail: sub.Thumbnail,
-			Status: &model.SubtitleStatus{
-				State:    string(status.Type),
-				Progress: int(status.Progress),
-			},
-			Summary: summary,
-		}
-		response[i] = info
+		response[i] = h.buildSubtitleInfo(sub)
 	}
 
 	w.Header().Set("Content-Type", "application/json")
@@ -145,27 +161,9 @@ func (h *ListHandler) SearchHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Приводим к единому формату, как в /list
-	response := make([]map[string]interface{}, len(results))
+	response := make([]model.SubtitleInfo, len(results))
 	for i, sub := range results {
-		status := h.statusSvc.GetSubtitleStatus(sub.VideoID)
-		files := scanSubtitleFiles(filepath.Join(h.config.Storage.Path, sub.VideoID))
-		addedAt := parseAddedAt(sub.AddedAt, sub.CreatedAt)
-		response[i] = map[string]interface{}{
-			"id":         sub.ID,
-			"videoId":    sub.VideoID,
-			"title":      sub.Title,
-			"files":      files,
-			"added_at":   addedAt,
-			"author":     sub.Author,
-			"author_url": sub.AuthorURL,
-			"url":        sub.URL,
-			"thumbnail":  sub.Thumbnail,
-			"status": map[string]interface{}{
-				"state":    string(status.Type),
-				"progress": int(status.Progress),
-			},
-		}
+		response[i] = h.buildSubtitleInfo(sub)
 	}
 
 	resp := map[string]interface{}{
@@ -190,27 +188,9 @@ func (h *ListHandler) HandleWithPagination(w http.ResponseWriter, r *http.Reques
 		return
 	}
 
-	// Приводим к старому формату
-	response := make([]map[string]interface{}, len(results))
+	response := make([]model.SubtitleInfo, len(results))
 	for i, sub := range results {
-		status := h.statusSvc.GetSubtitleStatus(sub.VideoID)
-		files := scanSubtitleFiles(filepath.Join(h.config.Storage.Path, sub.VideoID))
-		addedAt := parseAddedAt(sub.AddedAt, sub.CreatedAt)
-		response[i] = map[string]interface{}{
-			"id":         sub.ID,
-			"videoId":    sub.VideoID,
-			"title":      sub.Title,
-			"files":      files,
-			"added_at":   addedAt,
-			"author":     sub.Author,
-			"author_url": sub.AuthorURL,
-			"url":        sub.URL,
-			"thumbnail":  sub.Thumbnail,
-			"status": map[string]interface{}{
-				"state":    string(status.Type),
-				"progress": int(status.Progress),
-			},
-		}
+		response[i] = h.buildSubtitleInfo(sub)
 	}
 
 	resp := map[string]interface{}{
@@ -293,32 +273,7 @@ func (h *ListHandler) GetByVideoIDHandler(w http.ResponseWriter, r *http.Request
 		return
 	}
 
-	status := h.statusSvc.GetSubtitleStatus(sub.VideoID)
-	files := scanSubtitleFiles(filepath.Join(h.config.Storage.Path, sub.VideoID))
-	addedAt := parseAddedAt(sub.AddedAt, sub.CreatedAt)
-	var summary string
-	for _, file := range files {
-		if file == "summary_common.txt" {
-			summary = file
-			break
-		}
-	}
-	info := model.SubtitleInfo{
-		ID:        sub.ID,
-		VideoID:   sub.VideoID,
-		Title:     sub.Title,
-		Files:     files,
-		AddedAt:   addedAt,
-		Author:    sub.Author,
-		AuthorURL: sub.AuthorURL,
-		URL:       sub.URL,
-		Thumbnail: sub.Thumbnail,
-		Status: &model.SubtitleStatus{
-			State:    string(status.Type),
-			Progress: int(status.Progress),
-		},
-		Summary: summary,
-	}
+	info := h.buildSubtitleInfo(sub)
 	w.Header().Set("Content-Type", "application/json")
 	json.NewEncoder(w).Encode(info)
 }

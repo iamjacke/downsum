@@ -6,10 +6,11 @@ import { useToast } from "@/components/ui/use-toast";
 import { BrainCircuit, FileType2, FileText, RefreshCw, Trash } from "lucide-react";
 import { SubtitleData, YOUTUBE_ERROR_MESSAGES, YOUTUBE_ERROR_RETRYABLE, YouTubeErrorType } from "@/types";
 import { useSubtitleRetry } from "@/hooks/use-subtitle-retry";
+import { useTheme } from "./theme-provider";
 import clsx from "clsx";
 
 // ========================
-// КОМПОНЕНТ SUBTITLE CARD
+// SUBTITLE CARD COMPONENT
 // ========================
 type Props = {
   video: SubtitleData;
@@ -34,21 +35,31 @@ const getStatusBadgeVariant = (state?: string) => {
   }
 };
 
-const getStatusLabel = (state?: string) => {
+const getStatusEmoji = (state?: string) => {
   switch (state) {
     case "completed":
-      return "✅";
+      return "\u2705";
     case "downloading":
-      return "⬇️";
+      return "\u2B07\uFE0F";
     case "summarizing":
-      return "🧠";
+      return "\uD83E\uDDE0";
     case "error":
     case "failed":
-      return "⚠️";
+      return "\u26A0\uFE0F";
     case "unknown":
     default:
-      return "⏳";
+      return "\u23F3";
   }
+};
+
+const STATUS_DOT_COLORS: Record<string, string> = {
+  completed: "bg-emerald-500",
+  downloading: "bg-blue-500 animate-pulse",
+  summarizing: "bg-violet-500 animate-pulse",
+  error: "bg-red-500",
+  failed: "bg-red-500",
+  unknown: "bg-gray-400",
+  pending: "bg-gray-400",
 };
 
 export const SubtitleCard = ({
@@ -61,6 +72,8 @@ export const SubtitleCard = ({
   const [isThumbVisible, setThumbVisible] = useState(false);
   const { retrySubtitle, isRetrying, retryingVideoId } = useSubtitleRetry();
   const { toast } = useToast();
+  const { theme } = useTheme();
+  const isMinimal = theme === "minimal";
 
   const subtitleStatus = video.status?.state as string;
   const isCompleted = subtitleStatus === "completed";
@@ -98,7 +111,6 @@ export const SubtitleCard = ({
     }
   };
 
-  // Показывать thumbnail только при фокусе/hover
   const handleMouseEnter = () => {
     setHovered(true);
     setThumbVisible(true);
@@ -110,11 +122,21 @@ export const SubtitleCard = ({
   const handleFocus = () => setThumbVisible(true);
   const handleBlur = () => setThumbVisible(false);
 
+  const getStatusLabel = (state?: string) => {
+    if (isMinimal) {
+      const dotColor = STATUS_DOT_COLORS[state || "unknown"] || STATUS_DOT_COLORS.unknown;
+      return <span className={clsx("inline-block h-2 w-2 rounded-full", dotColor)} />;
+    }
+    return getStatusEmoji(state);
+  };
+
   return (
     <div
       className={clsx(
-        "relative flex flex-col gap-2 p-3 border rounded-md bg-background transition-shadow",
-        hovered && "shadow-lg border-primary"
+        "relative flex flex-col gap-2 border rounded-md bg-background transition-shadow",
+        isMinimal ? "p-2.5 shadow-none border-border/60" : "p-3",
+        hovered && !isMinimal && "shadow-lg border-primary",
+        hovered && isMinimal && "border-muted-foreground/30"
       )}
       tabIndex={0}
       onMouseEnter={handleMouseEnter}
@@ -198,14 +220,13 @@ export const SubtitleCard = ({
           )}
         </div>
 
-        {/* Не показываем кнопку, если неактивно или onDelete не передан */}
-        {/*!isInactive && hovered &&*/ false && onDelete && (
+        {false && onDelete && (
           <Button
             onClick={() => onDelete(video.videoId)}
             variant="destructive"
             size="icon"
             className="absolute z-10 top-2 right-2"
-            title="Удалить"
+            title="Delete"
           >
             <Trash className="w-4 h-4" />
           </Button>
@@ -224,12 +245,14 @@ export const SubtitleCard = ({
           </Badge>
         )}
 
-      {/* Не показываем экшены, если неактивно */}
       {!isInactive && (
-        <div className="flex items-center justify-between mt-2">
+        <div className={clsx(
+          "flex items-center justify-between",
+          isMinimal ? "mt-1.5" : "mt-2"
+        )}>
           <Button
             variant="outline"
-            className="h-8 px-3 py-1 text-sm"
+            className={clsx("h-8 px-3 py-1 text-sm", isMinimal && "h-7 text-xs")}
             onClick={() => onSubOpen(video, "txt")}
             disabled={!isCompleted}
           >
@@ -238,7 +261,7 @@ export const SubtitleCard = ({
           </Button>
           <Button
             variant="outline"
-            className="h-8 px-3 py-1 text-sm"
+            className={clsx("h-8 px-3 py-1 text-sm", isMinimal && "h-7 text-xs")}
             onClick={() => onSubOpen(video, "srt")}
             disabled={!isCompleted}
           >
@@ -247,7 +270,7 @@ export const SubtitleCard = ({
           </Button>
           <Button
             variant="outline"
-            className="h-8 px-3 py-1 text-sm"
+            className={clsx("h-8 px-3 py-1 text-sm", isMinimal && "h-7 text-xs")}
             onClick={() => onSumOpen?.(video)}
           >
             <BrainCircuit className="w-3 h-3 mr-1" />
