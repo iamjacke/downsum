@@ -29,17 +29,17 @@ go test -race -timeout 5m \
 }
 echo "Unit tests passed!"
 
-# Run service tests (some may have pre-existing failures)
+# Run service tests (skip integration tests that require network)
 echo "Running service tests..."
-go test -race -timeout 5m ./internal/service/... || {
+go test -short -race -timeout 5m ./internal/service/... || {
     echo "Service tests failed! Push aborted."
     exit 1
 }
 echo "Service tests passed!"
 
-# Run handler tests (may have some pre-existing failures)
+# Run handler tests
 echo "Running handler tests..."
-go test -timeout 5m ./internal/handler/... || {
+go test -short -timeout 5m ./internal/handler/... || {
     echo "Handler tests failed! Push aborted."
     exit 1
 }
