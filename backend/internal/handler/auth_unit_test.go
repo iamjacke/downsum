@@ -25,6 +25,10 @@ const (
 	testRefreshTokenSecret = "test-refresh-secret-key-32-chars!"
 )
 
+func init() {
+	jwtSecret = testJWTSecret
+}
+
 func TestCreateAuthCookie(t *testing.T) {
 	t.Setenv("APP_ENV", "DEV")
 

@@ -44,6 +44,24 @@ func (_m *MockSubtitleRepositoryPort) GetByVideoID(ctx context.Context, videoID 
 	return r0, r1
 }
 
+// MarkSubtitleFailed provides a mock function with given fields: ctx, id, errorMsg, errorType
+func (_m *MockSubtitleRepositoryPort) MarkSubtitleFailed(ctx context.Context, id int64, errorMsg string, errorType string) error {
+	ret := _m.Called(ctx, id, errorMsg, errorType)
+
+	if len(ret) == 0 {
+		panic("no return value specified for MarkSubtitleFailed")
+	}
+
+	var r0 error
+	if rf, ok := ret.Get(0).(func(context.Context, int64, string, string) error); ok {
+		r0 = rf(ctx, id, errorMsg, errorType)
+	} else {
+		r0 = ret.Error(0)
+	}
+
+	return r0
+}
+
 // NewMockSubtitleRepositoryPort creates a new instance of MockSubtitleRepositoryPort. It also registers a testing interface on the mock and a cleanup function to assert the mocks expectations.
 // The first argument is typically a *testing.T value.
 func NewMockSubtitleRepositoryPort(t interface {

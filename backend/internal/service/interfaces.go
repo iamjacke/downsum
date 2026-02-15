@@ -32,9 +32,7 @@ type SubtitleContentServiceInterface interface {
 	GetSubtitleMetadata(ctx context.Context, videoID string) (map[string]interface{}, error)
 	DeleteSubtitleContent(ctx context.Context, videoID string) error
 	DownloadAndSaveSubtitle(ctx context.Context, videoID string, format string) ([]byte, error)
-	GetSubtitlePyOutput(ctx context.Context, videoID string) (*PyOutput, error)
 	GetSubtitleGoOutput(ctx context.Context, videoID string) (*PyOutput, error)
-	GetSubtitlePyOutputWithRetry(ctx context.Context, videoID string, maxRetries int) (*PyOutput, error)
 	GetSubtitleGoOutputWithRetry(ctx context.Context, videoID string, maxRetries int) (*PyOutput, error)
 	DownloadAndSaveSubtitleWithPyOut(ctx context.Context, videoID string, format string, pyOut *PyOutput) ([]byte, error)
 	ValidateSubtitleFiles(ctx context.Context, videoID string) error

@@ -1,10 +1,13 @@
 package utils
 
 import (
+	"fmt"
 	"time"
 
 	"github.com/golang-jwt/jwt/v5"
 )
+
+const minSecretLength = 32
 
 var (
 	AccessTokenTTL  = 15 * time.Minute
@@ -20,8 +23,11 @@ type Claims struct {
 	jwt.RegisteredClaims
 }
 
-// Генерация access токена
+// GenerateAccessToken creates a signed JWT access token.
 func GenerateAccessToken(secret string, userID int64, email string) (string, error) {
+	if len(secret) < minSecretLength {
+		return "", fmt.Errorf("JWT secret must be at least %d characters long", minSecretLength)
+	}
 	claims := Claims{
 		UserID: userID,
 		Email:  email,
@@ -34,8 +40,11 @@ func GenerateAccessToken(secret string, userID int64, email string) (string, err
 	return token.SignedString([]byte(secret))
 }
 
-// Генерация refresh токена
+// GenerateRefreshToken creates a signed JWT refresh token.
 func GenerateRefreshToken(secret string, userID int64, email string) (string, error) {
+	if len(secret) < minSecretLength {
+		return "", fmt.Errorf("JWT secret must be at least %d characters long", minSecretLength)
+	}
 	claims := Claims{
 		UserID: userID,
 		Email:  email,

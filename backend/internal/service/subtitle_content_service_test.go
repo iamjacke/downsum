@@ -92,7 +92,7 @@ func TestDownloadSubtitle2_Success(t *testing.T) {
 	}
 	videoID := "gGJ8kR0pSzU"
 
-	content, err := service.downloadSubtitle(context.Background(), videoID, "txt")
+	content, err := service.DownloadAndSaveSubtitle(context.Background(), videoID, "txt")
 	assert.NoError(t, err)
 	assert.NotEmpty(t, content)
 	logger.Info("content", zap.Int("content length", int(len(content))))
@@ -110,7 +110,7 @@ func TestDownloadSubtitle2_BadJSON(t *testing.T) {
 		return nil, downsub.ErrNoSubtitleToken
 	}
 	t.Cleanup(func() { downsubFetch = origFetch })
-	_, err := service.downloadSubtitle(context.Background(), "invalid", "srt")
+	_, err := service.DownloadAndSaveSubtitle(context.Background(), "invalid", "srt")
 	assert.Error(t, err)
 	assert.Contains(t, err.Error(), "downsub did not return title/token")
 }
@@ -123,7 +123,7 @@ func TestDownloadSubtitle2_EmptyToken(t *testing.T) {
 		return &downsub.Result{Title: "", Token: ""}, nil
 	}
 	t.Cleanup(func() { downsubFetch = origFetch })
-	_, err := service.downloadSubtitle(context.Background(), "notarealvideoid", "srt")
+	_, err := service.DownloadAndSaveSubtitle(context.Background(), "notarealvideoid", "srt")
 	assert.Error(t, err)
 	assert.Contains(t, err.Error(), "downsub did not return title/token")
 }
@@ -138,7 +138,7 @@ func TestDownloadSubtitle2_DownsubError(t *testing.T) {
 	t.Cleanup(func() { downsubFetch = origFetch })
 	// Передаём несуществующий videoID, чтобы получить ошибку запуска
 	badID := "not_a_url"
-	_, err := service.downloadSubtitle(context.Background(), badID, "srt")
+	_, err := service.DownloadAndSaveSubtitle(context.Background(), badID, "srt")
 	assert.Error(t, err)
 	assert.Contains(t, err.Error(), "request failed")
 }

@@ -4,10 +4,7 @@ package service
 import (
 	"bytes"
 	"context"
-	"encoding/json"
 	"fmt"
-	"io"
-	"net/http"
 	"path/filepath"
 	"strings"
 	"sync"
@@ -18,7 +15,6 @@ import (
 	"github.com/Jacke/downsum/internal/model"
 	"github.com/Jacke/downsum/internal/repository"
 	"github.com/Jacke/downsum/internal/storage"
-	"github.com/sashabaranov/go-openai"
 	"go.uber.org/zap"
 )
 
@@ -37,13 +33,6 @@ type SummaryService struct {
 	logger           *zap.Logger
 	aiConfig         config.AIConfig
 	statusSvc        *StatusService
-
-	// Deprecated: Use providerFactory instead
-	openaiClient *openai.Client
-	apiURL       string
-	httpClient   *http.Client
-	apiKey       string
-	model        string
 }
 
 // NewSummaryService creates a new instance of SummaryService.
@@ -91,135 +80,6 @@ func NewSummaryService(
 		aiConfig:         aiConfig,
 		statusSvc:        statusSvc,
 	}
-}
-
-// NewSummaryServiceLegacy creates a SummaryService using the old constructor signature.
-// Deprecated: Use NewSummaryService with provider abstraction instead.
-func NewSummaryServiceLegacy(
-	repo repository.SummaryRepository,
-	subtitleRepo repository.SubtitleRepository,
-	promptRepo repository.PromptTemplateRepository,
-	storage storage.Storage,
-	openaiClient *openai.Client,
-	logger *zap.Logger,
-	apiURL string,
-	statusSvc *StatusService,
-	httpClient *http.Client,
-	apiKey string,
-	model string,
-) *SummaryService {
-	return &SummaryService{
-		repo:         repo,
-		subtitleRepo: subtitleRepo,
-		promptRepo:   promptRepo,
-		storage:      storage,
-		openaiClient: openaiClient,
-		logger:       logger,
-		apiURL:       apiURL,
-		statusSvc:    statusSvc,
-		httpClient:   httpClient,
-		apiKey:       apiKey,
-		model:        model,
-	}
-}
-
-// GenerateSummary creates a new summary from the provided text content.
-// It uses an AI model to generate a concise summary and stores it in the database.
-//
-// Deprecated: This function uses hardcoded values for Language, PromptTemplateID, etc.
-// Use GenerateSummaryWithTemplate instead which accepts these as parameters.
-//
-// Parameters:
-//   - ctx: The context for the operation
-//   - subtitleID: The ID of the subtitle to summarize
-//   - text: The text content to summarize
-//
-// Returns:
-//   - *model.Summary: The generated summary
-//   - error: Any error that occurred during generation
-func (s *SummaryService) GenerateSummary(ctx context.Context, subtitleID int64, text string) (*model.Summary, error) {
-	// Create initial status
-	s.statusSvc.UpdateSummaryStatus(subtitleID, model.StatusTypeProcessing, 0, "")
-
-	// Prepare request to AI API
-	reqBody := map[string]interface{}{
-		"text":       text,
-		"max_length": 200,
-	}
-	jsonBody, err := json.Marshal(reqBody)
-	if err != nil {
-		s.statusSvc.UpdateSummaryStatus(subtitleID, model.StatusTypeError, 0, fmt.Sprintf("Failed to prepare request: %v", err))
-		return nil, fmt.Errorf("failed to prepare request: %w", err)
-	}
-
-	// Create HTTP request
-	req, err := http.NewRequestWithContext(ctx, "POST", s.apiURL, strings.NewReader(string(jsonBody)))
-	if err != nil {
-		s.statusSvc.UpdateSummaryStatus(subtitleID, model.StatusTypeError, 0, fmt.Sprintf("Failed to create request: %v", err))
-		return nil, fmt.Errorf("failed to create request: %w", err)
-	}
-
-	// Set headers
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Authorization", fmt.Sprintf("Bearer %s", s.apiKey))
-
-	// Update progress
-	s.statusSvc.UpdateSummaryStatus(subtitleID, model.StatusTypeProcessing, 30, "")
-
-	// Send request
-	resp, err := s.httpClient.Do(req)
-	if err != nil {
-		s.statusSvc.UpdateSummaryStatus(subtitleID, model.StatusTypeError, 0, fmt.Sprintf("Failed to send request: %v", err))
-		return nil, fmt.Errorf("failed to send request: %w", err)
-	}
-	defer resp.Body.Close()
-
-	// Update progress
-	s.statusSvc.UpdateSummaryStatus(subtitleID, model.StatusTypeProcessing, 60, "")
-
-	// Read response
-	body, err := io.ReadAll(resp.Body)
-	if err != nil {
-		s.statusSvc.UpdateSummaryStatus(subtitleID, model.StatusTypeError, 0, fmt.Sprintf("Failed to read response: %v", err))
-		return nil, fmt.Errorf("failed to read response: %w", err)
-	}
-
-	// Parse response
-	var result struct {
-		Summary string `json:"summary"`
-	}
-	if err := json.Unmarshal(body, &result); err != nil {
-		s.statusSvc.UpdateSummaryStatus(subtitleID, model.StatusTypeError, 0, fmt.Sprintf("Failed to parse response: %v", err))
-		return nil, fmt.Errorf("failed to parse response: %w", err)
-	}
-
-	// Update progress
-	s.statusSvc.UpdateSummaryStatus(subtitleID, model.StatusTypeProcessing, 90, "")
-
-	// Create summary
-	summary := &model.Summary{
-		SubtitleID:       subtitleID,
-		Language:         "en", // TODO: Get from parameters
-		PromptTemplateID: 1,    // TODO: Get from parameters
-		RevisionNumber:   1,    // TODO: Get from repository
-		StoragePath:      "",   // TODO: Save to storage and get path
-		TokenCount:       0,    // TODO: Calculate from result
-		ProcessingTime:   0,    // TODO: Calculate from start time
-		Status:           string(model.StatusTypeCompleted),
-		CreatedAt:        time.Now(),
-		UpdatedAt:        time.Now(),
-	}
-
-	// Save to repository
-	if err := s.repo.Create(ctx, summary); err != nil {
-		s.statusSvc.UpdateSummaryStatus(subtitleID, model.StatusTypeError, 0, fmt.Sprintf("Failed to save summary: %v", err))
-		return nil, fmt.Errorf("failed to save summary: %w", err)
-	}
-
-	// Update final status
-	s.statusSvc.UpdateSummaryStatus(subtitleID, model.StatusTypeCompleted, 100, "")
-
-	return summary, nil
 }
 
 // GetSummary retrieves a summary by its ID.

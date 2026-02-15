@@ -67,69 +67,6 @@ func Logger(logger *zap.Logger) func(next http.Handler) http.Handler {
 	}
 }
 
-// ErrorHandler returns a middleware that handles application errors
-func ErrorHandler() func(next http.Handler) http.Handler {
-	return func(next http.Handler) http.Handler {
-		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-			next.ServeHTTP(w, r)
-		})
-	}
-}
-
-// RateLimit returns a middleware that implements rate limiting
-func RateLimit(limit int, window time.Duration) Middleware {
-	// TODO: Implement rate limiting
-	return func(next http.Handler) http.Handler {
-		return next
-	}
-}
-
-// CORS returns a middleware that handles CORS
-// DEPRECATED: Use CORSMiddleware from cors.go for production use
-// This basic middleware is only for development convenience
-func CORS() func(next http.Handler) http.Handler {
-	return func(next http.Handler) http.Handler {
-		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-			origin := r.Header.Get("Origin")
-
-			// SECURITY: Never use wildcard in production
-			if isProductionEnvironment() {
-				// In production, require explicit origin configuration
-				// Use CORSMiddleware instead
-				if origin != "" {
-					http.Error(w, "CORS not configured for production", http.StatusForbidden)
-					return
-				}
-			} else {
-				// Development: allow localhost origins
-				if origin != "" && isLocalhostOrigin(origin) {
-					w.Header().Set("Access-Control-Allow-Origin", origin)
-				}
-			}
-
-			w.Header().Set("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS")
-			w.Header().Set("Access-Control-Allow-Headers", "Accept, Content-Type, Content-Length, Accept-Encoding, Authorization")
-
-			if r.Method == "OPTIONS" {
-				w.WriteHeader(http.StatusOK)
-				return
-			}
-
-			next.ServeHTTP(w, r)
-		})
-	}
-}
-
-// isLocalhostOrigin checks if origin is localhost
-func isLocalhostOrigin(origin string) bool {
-	return origin == "http://localhost:3000" ||
-		origin == "http://localhost:5173" ||
-		origin == "http://localhost:8080" ||
-		origin == "http://127.0.0.1:3000" ||
-		origin == "http://127.0.0.1:5173" ||
-		origin == "http://127.0.0.1:8080"
-}
-
 // RequestID returns a middleware that adds a request ID to the context
 func RequestID() func(next http.Handler) http.Handler {
 	return func(next http.Handler) http.Handler {

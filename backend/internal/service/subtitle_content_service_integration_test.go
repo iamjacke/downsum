@@ -119,7 +119,7 @@ func TestDownloadSubtitleRealFetch(t *testing.T) {
 		"tmpDir", tmpRoot,
 	)
 
-	content, err := service.downloadSubtitle(ctx, videoID, format)
+	content, err := service.DownloadAndSaveSubtitle(ctx, videoID, format)
 	if err != nil {
 		t.Fatalf("downloadSubtitle returned error: %v", err)
 	}

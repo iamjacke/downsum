@@ -3,7 +3,6 @@ package middleware
 import (
 	"net/http"
 	"net/http/httptest"
-	"os"
 	"testing"
 
 	"github.com/Jacke/downsum/internal/model"
@@ -12,9 +11,15 @@ import (
 	"go.uber.org/zap"
 )
 
+const testJWTSecretValue = "test-jwt-secret-key-must-be-32-characters-long!!"
+
+func init() {
+	jwtSecret = testJWTSecretValue
+}
+
 func TestAuthMiddleware_JWTFromCookie(t *testing.T) {
 	// Arrange: создаём валидный access_token
-	jwtSecret := os.Getenv("JWT_SECRET")
+	jwtSecret := testJWTSecretValue
 	userID := int64(42)
 	email := "test@example.com"
 	token, err := utils.GenerateAccessToken(jwtSecret, userID, email)
@@ -48,7 +53,7 @@ func TestAuthMiddleware_JWTFromCookie(t *testing.T) {
 func TestAuthMiddleware_InvalidJWT(t *testing.T) {
 	userID := int64(42)
 	email := "test@example.com"
-	token, _ := utils.GenerateAccessToken("wrongsecret", userID, email) // невалидная подпись
+	token, _ := utils.GenerateAccessToken("wrongsecret-must-be-32-chars-long!!", userID, email) // невалидная подпись
 	logger := zap.NewNop()
 	userService := &mockUserService{user: &model.User{ID: userID, Email: email}}
 	cfg := &AuthConfig{Logger: logger, UserService: userService}
@@ -66,9 +71,10 @@ func TestAuthMiddleware_InvalidJWT(t *testing.T) {
 }
 
 func TestAuthMiddleware_UserNotFound(t *testing.T) {
+	t.Setenv("JWT_SECRET", testJWTSecretValue)
 	userID := int64(999)
 	email := "nouser@example.com"
-	token, _ := utils.GenerateAccessToken(os.Getenv("JWT_SECRET"), userID, email)
+	token, _ := utils.GenerateAccessToken(testJWTSecretValue, userID, email)
 	logger := zap.NewNop()
 	userService := &mockUserService{user: nil}
 	cfg := &AuthConfig{Logger: logger, UserService: userService}

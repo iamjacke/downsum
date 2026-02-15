@@ -181,11 +181,6 @@ func (s *SubtitleContentService) GetSubtitleGoOutput(ctx context.Context, videoI
 	return pyOut, nil
 }
 
-// GetSubtitlePyOutput получает PyOutput (title/token) - DEPRECATED: используйте GetSubtitleGoOutput
-func (s *SubtitleContentService) GetSubtitlePyOutput(ctx context.Context, videoID string) (*PyOutput, error) {
-	return s.GetSubtitleGoOutput(ctx, videoID)
-}
-
 // GetSubtitleGoOutputWithRetry retrieves subtitle metadata with retry logic for network errors
 func (s *SubtitleContentService) GetSubtitleGoOutputWithRetry(ctx context.Context, videoID string, maxRetries int) (*PyOutput, error) {
 	var lastErr error
@@ -226,11 +221,6 @@ func (s *SubtitleContentService) GetSubtitleGoOutputWithRetry(ctx context.Contex
 		zap.Int("maxRetries", maxRetries),
 		zap.Error(lastErr))
 	return nil, fmt.Errorf("failed after %d retries: %w", maxRetries, lastErr)
-}
-
-// GetSubtitlePyOutputWithRetry is deprecated, use GetSubtitleGoOutputWithRetry instead
-func (s *SubtitleContentService) GetSubtitlePyOutputWithRetry(ctx context.Context, videoID string, maxRetries int) (*PyOutput, error) {
-	return s.GetSubtitleGoOutputWithRetry(ctx, videoID, maxRetries)
 }
 
 // shouldRetryError determines if an error is retryable (network-related)
@@ -295,11 +285,6 @@ func (s *SubtitleContentService) DownloadAndSaveSubtitle(ctx context.Context, vi
 		return nil, fmt.Errorf("failed to get subtitle metadata: %w", err)
 	}
 	return s.DownloadAndSaveSubtitleWithPyOut(ctx, videoID, format, pyOut)
-}
-
-// downloadSubtitle is deprecated, use DownloadAndSaveSubtitle instead
-func (s *SubtitleContentService) downloadSubtitle(ctx context.Context, videoID string, format string) ([]byte, error) {
-	return s.DownloadAndSaveSubtitle(ctx, videoID, format)
 }
 
 // GetAbsolutePath returns the absolute file path if storage is local (StorageService)

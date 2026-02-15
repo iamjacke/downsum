@@ -47,16 +47,6 @@ func (m *MockSubtitleContentService) GetSubtitleGoOutputWithRetry(ctx context.Co
 	return args.Get(0).(*service.PyOutput), args.Error(1)
 }
 
-func (m *MockSubtitleContentService) GetSubtitlePyOutput(ctx context.Context, videoID string) (*service.PyOutput, error) {
-	args := m.Called(ctx, videoID)
-	return args.Get(0).(*service.PyOutput), args.Error(1)
-}
-
-// Satisfy updated interface by delegating retry to the existing expectation
-func (m *MockSubtitleContentService) GetSubtitlePyOutputWithRetry(ctx context.Context, videoID string, maxRetries int) (*service.PyOutput, error) {
-	return m.GetSubtitlePyOutput(ctx, videoID)
-}
-
 func (m *MockSubtitleContentService) DownloadAndSaveSubtitleWithPyOut(ctx context.Context, videoID string, format string, pyOut *service.PyOutput) ([]byte, error) {
 	args := m.Called(ctx, videoID, format, pyOut)
 	return args.Get(0).([]byte), args.Error(1)

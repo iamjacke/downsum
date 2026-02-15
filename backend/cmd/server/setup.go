@@ -8,7 +8,6 @@ import (
 	"io"
 	"io/fs"
 	"log"
-	"net/http"
 	"os"
 	"path/filepath"
 	"strings"
@@ -16,6 +15,7 @@ import (
 	"time"
 
 	config "github.com/Jacke/downsum/config"
+	internalconfig "github.com/Jacke/downsum/internal/config"
 	"github.com/Jacke/downsum/internal/model"
 	"github.com/Jacke/downsum/internal/repository"
 	"github.com/Jacke/downsum/internal/service"
@@ -115,18 +115,18 @@ func Setup(s3Client *s3.Client, forceUpdate bool, openaiClient *openai.Client, c
 		summaryRepo := repository.NewSummaryRepository(sqlxDB)
 		promptTemplateRepo := repository.NewPromptTemplateRepository(sqlxDB)
 
-		var summarySvc service.SummaryServiceInterface = service.NewSummaryServiceLegacy(
+		var summarySvc service.SummaryServiceInterface = service.NewSummaryService(
 			summaryRepo,
 			subtitleRepo,
 			promptTemplateRepo,
 			storageSvc,
-			openaiClient,
+			nil, // providerFactory
+			nil, // tokenCounter
+			nil, // chunkingStrategy
+			nil, // apiUsageLogger
 			logger,
-			cfg.Prompt.DefaultTemplate,
+			internalconfig.AIConfig{},
 			service.NewStatusService(logger, storageSvc),
-			&http.Client{},
-			"",
-			"",
 		)
 
 		if err := summarizer.SummarizeSubtitlesFromStorage(openaiClient, getStoragePath(cfg), 200, cfg, summarySvc); err != nil {
