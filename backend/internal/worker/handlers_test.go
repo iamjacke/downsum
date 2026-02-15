@@ -24,9 +24,9 @@ func (m *MockSubtitleContentService) GetSubtitleContent(ctx context.Context, vid
 	args := m.Called(ctx, videoID, format)
 	return args.Get(0).([]byte), args.Error(1)
 }
-func (m *MockSubtitleContentService) GetSubtitleMetadata(ctx context.Context, videoID string) (map[string]interface{}, error) {
+func (m *MockSubtitleContentService) GetSubtitleMetadata(ctx context.Context, videoID string) (map[string]any, error) {
 	args := m.Called(ctx, videoID)
-	return args.Get(0).(map[string]interface{}), args.Error(1)
+	return args.Get(0).(map[string]any), args.Error(1)
 }
 func (m *MockSubtitleContentService) DeleteSubtitleContent(ctx context.Context, videoID string) error {
 	args := m.Called(ctx, videoID)
@@ -100,7 +100,7 @@ func TestHandleFetchTask_FullFlow(t *testing.T) {
 
 	task := &Task{
 		Type: "fetch_subtitle",
-		Data: map[string]interface{}{"videoID": videoID},
+		Data: map[string]any{"videoID": videoID},
 	}
 
 	err := handlers.HandleFetchTask(context.Background(), task)
@@ -189,7 +189,7 @@ func TestHandleFetchTask_DownloadError(t *testing.T) {
 
 	task := &Task{
 		Type: "fetch_subtitle",
-		Data: map[string]interface{}{"videoID": videoID},
+		Data: map[string]any{"videoID": videoID},
 	}
 
 	err := handlers.HandleFetchTask(context.Background(), task)
@@ -232,7 +232,7 @@ func TestHandleFetchTask_PartialDownloadFailure(t *testing.T) {
 
 	task := &Task{
 		Type: "fetch_subtitle",
-		Data: map[string]interface{}{"videoID": videoID},
+		Data: map[string]any{"videoID": videoID},
 	}
 
 	err := handlers.HandleFetchTask(context.Background(), task)
@@ -271,7 +271,7 @@ func TestHandleSummaryTask_Success(t *testing.T) {
 
 	task := &Task{
 		Type: "summary",
-		Data: map[string]interface{}{"videoID": videoID},
+		Data: map[string]any{"videoID": videoID},
 	}
 
 	err := handlers.HandleSummaryTask(context.Background(), task)
@@ -329,7 +329,7 @@ func TestHandleSummaryTask_GetContentError(t *testing.T) {
 
 	task := &Task{
 		Type: "summary",
-		Data: map[string]interface{}{"videoID": videoID},
+		Data: map[string]any{"videoID": videoID},
 	}
 
 	err := handlers.HandleSummaryTask(context.Background(), task)
@@ -367,7 +367,7 @@ func TestHandleDeleteTask_Success(t *testing.T) {
 
 	task := &Task{
 		Type: "delete",
-		Data: map[string]interface{}{"videoID": videoID},
+		Data: map[string]any{"videoID": videoID},
 	}
 
 	err := handlers.HandleDeleteTask(context.Background(), task)
@@ -420,7 +420,7 @@ func TestHandleDeleteTask_DeleteError(t *testing.T) {
 
 	task := &Task{
 		Type: "delete",
-		Data: map[string]interface{}{"videoID": videoID},
+		Data: map[string]any{"videoID": videoID},
 	}
 
 	err := handlers.HandleDeleteTask(context.Background(), task)

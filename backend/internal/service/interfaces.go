@@ -29,7 +29,7 @@ type SubtitleServiceInterface interface {
 // SubtitleContentServiceInterface defines the interface for subtitle content operations
 type SubtitleContentServiceInterface interface {
 	GetSubtitleContent(ctx context.Context, videoID string, format string) ([]byte, error)
-	GetSubtitleMetadata(ctx context.Context, videoID string) (map[string]interface{}, error)
+	GetSubtitleMetadata(ctx context.Context, videoID string) (map[string]any, error)
 	DeleteSubtitleContent(ctx context.Context, videoID string) error
 	DownloadAndSaveSubtitle(ctx context.Context, videoID string, format string) ([]byte, error)
 	GetSubtitleGoOutput(ctx context.Context, videoID string) (*PyOutput, error)
@@ -64,9 +64,4 @@ type ProviderFactoryInterface interface {
 	GetDefaultProvider() (AIProvider, error)
 	GetProviderForModel(modelName string) (AIProvider, error)
 	ListAvailableModels() []ModelInfo
-}
-
-// ChatServiceInterface defines the interface for chat operations
-type ChatServiceInterface interface {
-	Chat(ctx context.Context, req *model.ChatRequest) (*model.ChatResponse, error)
 }

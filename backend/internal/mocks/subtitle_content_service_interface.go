@@ -183,23 +183,23 @@ func (_m *SubtitleContentServiceInterface) GetSubtitleGoOutputWithRetry(ctx cont
 }
 
 // GetSubtitleMetadata provides a mock function with given fields: ctx, videoID
-func (_m *SubtitleContentServiceInterface) GetSubtitleMetadata(ctx context.Context, videoID string) (map[string]interface{}, error) {
+func (_m *SubtitleContentServiceInterface) GetSubtitleMetadata(ctx context.Context, videoID string) (map[string]any, error) {
 	ret := _m.Called(ctx, videoID)
 
 	if len(ret) == 0 {
 		panic("no return value specified for GetSubtitleMetadata")
 	}
 
-	var r0 map[string]interface{}
+	var r0 map[string]any
 	var r1 error
-	if rf, ok := ret.Get(0).(func(context.Context, string) (map[string]interface{}, error)); ok {
+	if rf, ok := ret.Get(0).(func(context.Context, string) (map[string]any, error)); ok {
 		return rf(ctx, videoID)
 	}
-	if rf, ok := ret.Get(0).(func(context.Context, string) map[string]interface{}); ok {
+	if rf, ok := ret.Get(0).(func(context.Context, string) map[string]any); ok {
 		r0 = rf(ctx, videoID)
 	} else {
 		if ret.Get(0) != nil {
-			r0 = ret.Get(0).(map[string]interface{})
+			r0 = ret.Get(0).(map[string]any)
 		}
 	}
 

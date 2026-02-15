@@ -100,16 +100,16 @@ func (s *SubtitleContentService) GetSubtitleContent(ctx context.Context, videoID
 //   - videoID: The YouTube video ID
 //
 // Returns:
-//   - map[string]interface{}: The parsed metadata
+//   - map[string]any: The parsed metadata
 //   - error: Any error that occurred during retrieval
-func (s *SubtitleContentService) GetSubtitleMetadata(ctx context.Context, videoID string) (map[string]interface{}, error) {
+func (s *SubtitleContentService) GetSubtitleMetadata(ctx context.Context, videoID string) (map[string]any, error) {
 	path := filepath.Join(videoID, "metadata.json")
 	data, err := s.storage.Get(ctx, path)
 	if err != nil {
 		return nil, err
 	}
 
-	var metadata map[string]interface{}
+	var metadata map[string]any
 	if err := json.Unmarshal(data, &metadata); err != nil {
 		return nil, fmt.Errorf("failed to unmarshal metadata: %w", err)
 	}

@@ -932,16 +932,6 @@ func (s *SummaryService) normalizeTemplate(templateStr string, language string) 
 	return templateStr
 }
 
-// renderTemplate renders a prompt template with content.
-// Replaces {{.Content}} placeholder with actual content.
-func (s *SummaryService) renderTemplate(templateStr string, content string, language string) (string, error) {
-	tmpl, err := s.parseTemplate(templateStr, language)
-	if err != nil {
-		return "", err
-	}
-
-	return s.executeTemplate(tmpl, content)
-}
 
 func (s *SummaryService) effectiveChunkingLimits(providerName string, modelName string, promptOverheadTokens int) (int, int) {
 	chunkSize := s.aiConfig.Summarization.Chunking.ChunkSize

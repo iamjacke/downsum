@@ -90,12 +90,6 @@ func Setup(s3Client *s3.Client, forceUpdate bool, openaiClient *openai.Client, c
 		log.Printf("📦 Skipping S3 download (S3 not available)")
 	}
 
-	///////////////////////////////////////////////////////////////////////////////////////
-	// Принудительно обновляем metadata.json для всех видео в storage
-	// updateAllMetadataJSON(ctx, getStoragePath(cfg), metadataSvc)
-	// updateAllMetadataJSONInS3(ctx, cfg, s3Client, bucket, metadataSvc)
-	///////////////////////////////////////////////////////////////////////////////////////
-
 	// Sync metadata only if S3 is available
 	if s3Client != nil {
 		if err := syncMetadata(ctx, subtitleRepo, metadataSvc, subtitleContentSvc, storageSvc, false); err != nil {
@@ -477,76 +471,3 @@ func importLocalStorageToDB(cfg *config.Config, subtitleRepo model.SubtitleRepos
 	return nil
 }
 
-// updateAllMetadataJSON обновляет metadata.json для всех видео в storage
-func updateAllMetadataJSON(ctx context.Context, storagePath string, metadataSvc *service.MetadataService) {
-	log.Printf("🔄 Принудительное обновление metadata.json для всех видео в %s...", storagePath)
-	dirs, err := os.ReadDir(storagePath)
-	if err != nil {
-		log.Printf("❌ Не удалось прочитать storage: %v", err)
-		return
-	}
-	for _, entry := range dirs {
-		if !entry.IsDir() {
-			continue
-		}
-		videoID := entry.Name()
-		_, err := metadataSvc.FetchAndSaveMetadata(ctx, videoID, true)
-		if err != nil {
-			log.Printf("❌ Не удалось обновить metadata.json для %s: %v", videoID, err)
-		} else {
-			log.Printf("✅ Обновлён metadata.json для %s", videoID)
-		}
-	}
-	log.Printf("🔄 Принудительное обновление metadata.json завершено.")
-}
-
-// updateAllMetadataJSONInS3 обновляет metadata.json для всех видео в бакете subs S3
-func updateAllMetadataJSONInS3(ctx context.Context, cfg *config.Config, s3Client *s3.Client, bucket string, metadataSvc *service.MetadataService) {
-	log.Printf("🔄 Принудительное обновление metadata.json для всех видео в бакете S3: %s...", bucket)
-	// Получаем список всех videoID (директорий) в бакете
-	videoIDs := map[string]bool{}
-	paginator := s3.NewListObjectsV2Paginator(s3Client, &s3.ListObjectsV2Input{
-		Bucket: &bucket,
-		Prefix: aws.String(""),
-	})
-	for paginator.HasMorePages() {
-		page, err := paginator.NextPage(ctx)
-		if err != nil {
-			log.Printf("❌ Ошибка при получении объектов S3: %v", err)
-			return
-		}
-		for _, obj := range page.Contents {
-			key := *obj.Key
-			parts := strings.SplitN(key, "/", 2)
-			if len(parts) == 2 && parts[1] == "metadata.json" {
-				videoIDs[parts[0]] = true
-			}
-		}
-	}
-	for videoID := range videoIDs {
-		_, err := metadataSvc.FetchAndSaveMetadata(ctx, videoID, true)
-		if err != nil {
-			log.Printf("❌ Не удалось обновить metadata.json для %s: %v", videoID, err)
-			continue
-		}
-		// Загружаем обновлённый metadata.json обратно в S3
-		localPath := filepath.Join(getStoragePath(cfg), videoID, "metadata.json")
-		file, err := os.Open(localPath)
-		if err != nil {
-			log.Printf("❌ Не удалось открыть обновлённый metadata.json для %s: %v", videoID, err)
-			continue
-		}
-		defer file.Close()
-		_, err = s3Client.PutObject(ctx, &s3.PutObjectInput{
-			Bucket: &bucket,
-			Key:    aws.String(filepath.Join(videoID, "metadata.json")),
-			Body:   file,
-		})
-		if err != nil {
-			log.Printf("❌ Не удалось загрузить metadata.json в S3 для %s: %v", videoID, err)
-		} else {
-			log.Printf("✅ Обновлён metadata.json в S3 для %s", videoID)
-		}
-	}
-	log.Printf("🔄 Принудительное обновление metadata.json в S3 завершено.")
-}

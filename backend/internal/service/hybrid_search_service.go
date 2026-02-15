@@ -46,7 +46,7 @@ type HybridSearchResult struct {
 	StartTime      string
 	EndTime        string
 	Speaker        string
-	Metadata       map[string]interface{}
+	Metadata       map[string]any
 }
 
 // HybridSearchService combines semantic and lexical search
@@ -107,7 +107,7 @@ func (s *HybridSearchService) IndexSubtitle(ctx context.Context, subtitleID int6
 		doc := storage.BM25Document{
 			ID:      chunk.ID,
 			Content: content,
-			Metadata: map[string]interface{}{
+			Metadata: map[string]any{
 				"subtitle_id": subtitleID,
 				"chunk_index": chunk.ChunkIndex,
 				"start_time":  chunk.StartTime,
@@ -153,7 +153,7 @@ func (s *HybridSearchService) Search(
 	var semanticResults []storage.SearchResult
 	var bm25Results []storage.BM25SearchResult
 	var wg sync.WaitGroup
-	var semanticErr, bm25Err error
+	var semanticErr error
 
 	// Perform semantic search (if embedding service and vector store available)
 	if s.embeddingService != nil && s.vectorStore != nil {
@@ -173,7 +173,7 @@ func (s *HybridSearchService) Search(
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
-			filter := map[string]interface{}{"subtitle_id": subtitleID}
+			filter := map[string]any{"subtitle_id": subtitleID}
 			bm25Results = bm25Store.SearchWithFilter(query, s.config.TopKInitial, filter)
 		}()
 	}
@@ -183,9 +183,6 @@ func (s *HybridSearchService) Search(
 	// Log any errors but continue with available results
 	if semanticErr != nil {
 		s.logger.Warn("semantic search failed", zap.Error(semanticErr))
-	}
-	if bm25Err != nil {
-		s.logger.Warn("BM25 search failed", zap.Error(bm25Err))
 	}
 
 	// Apply Reciprocal Rank Fusion
@@ -208,7 +205,7 @@ func (s *HybridSearchService) semanticSearch(
 	}
 
 	// Search in vector store
-	filter := map[string]interface{}{
+	filter := map[string]any{
 		"subtitle_id": subtitleID,
 	}
 
@@ -396,7 +393,7 @@ func (s *HybridSearchService) BM25OnlySearch(
 		return []*HybridSearchResult{}, nil
 	}
 
-	filter := map[string]interface{}{"subtitle_id": subtitleID}
+	filter := map[string]any{"subtitle_id": subtitleID}
 	bm25Results := bm25Store.SearchWithFilter(query, topK, filter)
 
 	results := make([]*HybridSearchResult, 0, len(bm25Results))
