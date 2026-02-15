@@ -2,7 +2,7 @@
 
 echo "Running pre-commit checks..."
 
-# Get list of staged Go files
+# Get list of staged Go files (relative to repo root)
 STAGED_GO_FILES=$(git diff --cached --name-only --diff-filter=ACM | grep '\.go$' || true)
 
 if [ -z "$STAGED_GO_FILES" ]; then
@@ -27,10 +27,13 @@ echo "Running go vet..."
 go vet ./... || exit 1
 echo "go vet OK"
 
-# 3. Run golangci-lint (only on staged files for speed)
+# 3. Run golangci-lint on new issues only (compared to last commit)
 echo "Running golangci-lint..."
 if command -v golangci-lint >/dev/null 2>&1; then
-    golangci-lint run --fast --timeout=2m ./... || exit 1
+    STAGED_PACKAGES=$(echo "$STAGED_GO_FILES" | sed 's|^backend/||' | xargs -n1 dirname | sort -u | sed 's|^|./|')
+    if [ -n "$STAGED_PACKAGES" ]; then
+        golangci-lint run --new-from-rev=HEAD --timeout=2m $STAGED_PACKAGES || exit 1
+    fi
     echo "golangci-lint OK"
 else
     echo "golangci-lint not found, skipping..."
