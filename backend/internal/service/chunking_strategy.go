@@ -246,6 +246,84 @@ func (cs *ChunkingStrategy) ProcessDirect(
 	return result, nil
 }
 
+// ProcessChunksRefine processes content using a refine chain pattern.
+// Unlike map-reduce (ProcessChunks), this processes chunks sequentially:
+// each chunk's summary is passed as context to the next, preserving narrative flow.
+// The final output is the summary from the last chunk — no separate reduce step.
+//
+// refineFn receives the current chunk and the previous summary (empty for first chunk)
+// and returns the refined summary incorporating both.
+func (cs *ChunkingStrategy) ProcessChunksRefine(
+	ctx context.Context,
+	content string,
+	chunkSize int,
+	chunkOverlap int,
+	refineFn func(ctx context.Context, chunk string, previousSummary string) (string, int, int, error),
+) (*ChunkResult, error) {
+	if chunkSize <= 0 {
+		chunkSize = cs.config.ChunkSize
+	}
+
+	if chunkOverlap < 0 {
+		chunkOverlap = cs.config.ChunkOverlap
+	}
+
+	if chunkOverlap >= chunkSize && chunkSize > 0 {
+		chunkOverlap = chunkSize / 2
+	}
+
+	chunks, err := cs.tokenCounter.SplitIntoChunks(content, chunkSize, chunkOverlap)
+	if err != nil {
+		return nil, fmt.Errorf("failed to split into chunks: %w", err)
+	}
+
+	cs.logger.Info("processing chunks with refine chain",
+		zap.Int("chunk_count", len(chunks)),
+		zap.Int("chunk_size", chunkSize),
+		zap.Int("overlap", chunkOverlap),
+	)
+
+	result := &ChunkResult{
+		Chunks:         chunks,
+		ChunkCount:     len(chunks),
+		ChunkSummaries: make([]string, len(chunks)),
+	}
+
+	var previousSummary string
+
+	for i, chunk := range chunks {
+		if ctx.Err() != nil {
+			return nil, ctx.Err()
+		}
+
+		cs.logger.Debug("refine chain: processing chunk",
+			zap.Int("chunk_index", i+1),
+			zap.Int("total_chunks", len(chunks)),
+			zap.Int("previous_summary_len", len(previousSummary)),
+		)
+
+		summary, inputTokens, outputTokens, err := refineFn(ctx, chunk, previousSummary)
+		if err != nil {
+			return nil, fmt.Errorf("failed to refine chunk %d: %w", i+1, err)
+		}
+
+		result.ChunkSummaries[i] = summary
+		result.TotalInputTokens += inputTokens
+		result.TotalOutputTokens += outputTokens
+		previousSummary = summary
+	}
+
+	result.FinalSummary = previousSummary
+
+	cs.logger.Info("refine chain completed",
+		zap.Int("total_chunks", len(chunks)),
+		zap.Int("total_input_tokens", result.TotalInputTokens),
+		zap.Int("total_output_tokens", result.TotalOutputTokens),
+	)
+
+	return result, nil
+}
+
 // GetChunkInfo returns information about how content would be chunked
 func (cs *ChunkingStrategy) GetChunkInfo(content string) (*ChunkInfo, error) {
 	tokenCount, err := cs.tokenCounter.CountTokens(content)

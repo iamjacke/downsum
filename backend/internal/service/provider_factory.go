@@ -344,6 +344,46 @@ func (w *resilientProviderWrapper) tryFallback(ctx context.Context, req *Complet
 	return response, nil
 }
 
+// GenerateCompletionStream delegates streaming to the primary provider.
+// If the primary doesn't support streaming, it falls back to a non-streaming
+// call and sends the full response as a single chunk.
+func (w *resilientProviderWrapper) GenerateCompletionStream(ctx context.Context, req *CompletionRequest, chunks chan<- StreamChunk) error {
+	if sp, ok := w.primary.(StreamingAIProvider); ok && sp.SupportsStreaming() {
+		return sp.GenerateCompletionStream(ctx, req, chunks)
+	}
+
+	// Fallback: non-streaming call, send result as single chunk
+	defer close(chunks)
+
+	resp, err := w.GenerateCompletion(ctx, req)
+	if err != nil {
+		chunks <- StreamChunk{Error: err, Done: true}
+		return err
+	}
+
+	chunks <- StreamChunk{
+		Content:      resp.Content,
+		Done:         true,
+		FinishReason: resp.FinishReason,
+		InputTokens:  resp.InputTokens,
+		OutputTokens: resp.OutputTokens,
+	}
+
+	return nil
+}
+
+// SupportsStreaming returns true if the underlying primary provider supports streaming.
+func (w *resilientProviderWrapper) SupportsStreaming() bool {
+	if sp, ok := w.primary.(StreamingAIProvider); ok {
+		return sp.SupportsStreaming()
+	}
+
+	return false
+}
+
+// Ensure resilientProviderWrapper implements StreamingAIProvider
+var _ StreamingAIProvider = (*resilientProviderWrapper)(nil)
+
 // GetModelInfo returns model info from the primary provider
 func (w *resilientProviderWrapper) GetModelInfo(modelName string) (*ModelInfo, error) {
 	return w.primary.GetModelInfo(modelName)

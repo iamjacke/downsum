@@ -1,10 +1,13 @@
 package handler
 
 import (
+	"context"
 	"encoding/json"
+	"fmt"
 	"net/http"
 	"strconv"
 	"strings"
+	"time"
 
 	"github.com/Jacke/downsum/internal/model"
 	"github.com/Jacke/downsum/internal/service"
@@ -44,11 +47,12 @@ func (h *SummaryHandler) SetRetryPriority(priority string) {
 // RegisterRoutes registers the summary routes
 func (h *SummaryHandler) RegisterRoutes(r chi.Router) {
 	r.Route("/summaries", func(r chi.Router) {
-		r.Post("/create", h.CreateSummary)               // NEW: Create and queue summary
+		r.Post("/create", h.CreateSummary)               // Create and queue summary
 		r.Get("/{id}", h.Handle)                         // Get summary by ID
-		r.Get("/{id}/status", h.GetSummaryStatus)        // NEW: Get summary status
-		r.Get("/{id}/content", h.GetSummaryContent)      // NEW: Get summary content
-		r.Post("/{id}/retry", h.RetrySummary)            // NEW: Retry failed summary
+		r.Get("/{id}/status", h.GetSummaryStatus)        // Get summary status
+		r.Get("/{id}/content", h.GetSummaryContent)      // Get summary content
+		r.Get("/{id}/stream", h.StreamSummary)           // Stream summary via SSE
+		r.Post("/{id}/retry", h.RetrySummary)            // Retry failed summary
 		r.Get("/subtitle/{subtitleID}", h.ListSummaries) // List summaries for subtitle
 		r.Delete("/{id}", h.DeleteSummary)               // Delete summary
 		r.Post("/{id}/regenerate", h.RegenerateSummary)  // Regenerate summary
@@ -547,6 +551,123 @@ func (h *SummaryHandler) GetSummaryContent(w http.ResponseWriter, r *http.Reques
 
 	w.Header().Set("Content-Type", "application/json")
 	json.NewEncoder(w).Encode(response)
+}
+
+// streamingTimeout is the maximum duration for a streaming summary request
+const summaryStreamTimeout = 10 * time.Minute
+
+// StreamSummary handles GET /api/v1/summaries/{id}/stream
+// Streams the summary content via Server-Sent Events (SSE) as it's generated.
+// If the summary is already completed, sends the full content as a single event.
+// If pending/processing, starts generation inline and streams tokens in real-time.
+func (h *SummaryHandler) StreamSummary(w http.ResponseWriter, r *http.Request) {
+	summaryID := chi.URLParam(r, "id")
+	if summaryID == "" {
+		http.Error(w, "Invalid summary ID", http.StatusBadRequest)
+		return
+	}
+
+	summary, err := h.summarySvc.GetSummary(r.Context(), summaryID)
+	if err != nil {
+		h.logger.Error("failed to get summary", zap.String("id", summaryID), zap.Error(err))
+		http.Error(w, "Summary not found", http.StatusNotFound)
+
+		return
+	}
+
+	// Set SSE headers
+	w.Header().Set("Content-Type", "text/event-stream")
+	w.Header().Set("Cache-Control", "no-cache")
+	w.Header().Set("Connection", "keep-alive")
+
+	flusher, ok := w.(http.Flusher)
+	if !ok {
+		http.Error(w, "Streaming not supported", http.StatusInternalServerError)
+
+		return
+	}
+
+	// If already completed, send full content and done
+	if summary.Status == "completed" && summary.StoragePath != "" {
+		h.streamCompleted(w, r, flusher, summary, summaryID)
+
+		return
+	}
+
+	// If failed, send error
+	if summary.Status == "failed" {
+		data, _ := json.Marshal(map[string]string{"type": "error", "error": model.SanitizeSummaryErrorMessage(summary.Error)})
+		fmt.Fprintf(w, "data: %s\n\n", data)
+		flusher.Flush()
+
+		return
+	}
+
+	// Start streaming generation
+	ctx, cancel := context.WithTimeout(r.Context(), summaryStreamTimeout)
+	defer cancel()
+
+	h.logger.Info("starting streaming summary generation",
+		zap.String("summary_id", summaryID),
+		zap.Int64("subtitle_id", summary.SubtitleID),
+	)
+
+	streamErr := h.summarySvc.RunSummaryGenerationStream(
+		ctx,
+		summaryID,
+		summary.SubtitleID,
+		summary.PromptTemplateID,
+		summary.Language,
+		func(content string) {
+			data, marshalErr := json.Marshal(map[string]string{"type": "chunk", "content": content})
+			if marshalErr != nil {
+				return
+			}
+
+			fmt.Fprintf(w, "data: %s\n\n", data)
+			flusher.Flush()
+		},
+	)
+	if streamErr != nil {
+		h.logger.Error("streaming summary generation failed",
+			zap.String("summary_id", summaryID),
+			zap.Error(streamErr),
+		)
+
+		errData, _ := json.Marshal(map[string]string{"type": "error", "error": streamErr.Error()})
+		fmt.Fprintf(w, "data: %s\n\n", errData)
+		flusher.Flush()
+
+		return
+	}
+
+	// Send done
+	h.writeSSEDone(w, flusher, summaryID)
+}
+
+func (h *SummaryHandler) streamCompleted(w http.ResponseWriter, r *http.Request, flusher http.Flusher, summary *model.Summary, summaryID string) {
+	contentBytes, loadErr := h.storageSvc.Get(r.Context(), summary.StoragePath)
+	if loadErr != nil {
+		data, _ := json.Marshal(map[string]string{"type": "error", "error": "Failed to load content"})
+		fmt.Fprintf(w, "data: %s\n\n", data)
+		flusher.Flush()
+
+		return
+	}
+
+	data, _ := json.Marshal(map[string]string{"type": "chunk", "content": string(contentBytes)})
+	fmt.Fprintf(w, "data: %s\n\n", data)
+	flusher.Flush()
+
+	h.writeSSEDone(w, flusher, summaryID)
+}
+
+func (h *SummaryHandler) writeSSEDone(w http.ResponseWriter, flusher http.Flusher, summaryID string) {
+	doneData, _ := json.Marshal(map[string]string{"type": "done", "summary_id": summaryID})
+	fmt.Fprintf(w, "data: %s\n\n", doneData)
+	flusher.Flush()
+	fmt.Fprintf(w, "data: [DONE]\n\n")
+	flusher.Flush()
 }
 
 func includeContent(r *http.Request) bool {
