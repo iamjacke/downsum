@@ -9,7 +9,8 @@ const (
 
 	// DefaultTaskTimeout is the default timeout for task execution.
 	// Tasks exceeding this duration will be cancelled.
-	DefaultTaskTimeout = 5 * time.Minute
+	// 15 minutes to handle long subtitle summarizations (4+ hour videos).
+	DefaultTaskTimeout = 15 * time.Minute
 
 	// DefaultMaxRetries is the default number of retry attempts for retryable errors.
 	DefaultMaxRetries = 3

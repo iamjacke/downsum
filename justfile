@@ -96,6 +96,16 @@ build-prod:
 run-prod:
     cd {{BACKEND_DIR}} && go build -o app main.go && ./app
 
+# ==== LITESTREAM ====
+
+# Restore production database from S3 via Litestream
+db-restore:
+    cd {{BACKEND_DIR}} && ./scripts/litestream-restore.sh
+
+# Restore production database to a custom path
+db-restore-to path:
+    cd {{BACKEND_DIR}} && ./scripts/litestream-restore.sh {{path}}
+
 # ==== HELP ====
 
 # List all available just commands
