@@ -676,7 +676,7 @@ func (app *App) initHandlers(cfg *config.Config) {
 	// Set RBAC checker for permission-based middleware
 	app.authConfig.SetRBACChecker(app.rbacRepo)
 
-	app.authHandler = handler.NewAuthHandler(app.authConfig, app.logger, app.userSettingsSvc, app.subtitleRepo, cfg.Auth.RefreshSecret, app.youtubeTokenSvc)
+	app.authHandler = handler.NewAuthHandler(app.authConfig, app.logger, app.userSettingsSvc, app.subtitleRepo, cfg.Auth.SecretKey, cfg.Auth.RefreshSecret, app.youtubeTokenSvc)
 	app.playlistHandler = handler.NewPlaylistHandler(app.playlistSvc, app.youtubeTokenSvc, app.logger)
 
 	// Initialize RAG handler (if RAG services are available)

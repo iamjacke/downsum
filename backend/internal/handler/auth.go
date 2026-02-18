@@ -6,7 +6,6 @@ import (
 	"encoding/json"
 	"errors"
 	"net/http"
-	"os"
 	"strings"
 	"time"
 
@@ -34,10 +33,7 @@ const (
 	CookieNameRefresh = "refresh_token"
 )
 
-var (
-	jwtSecret          = os.Getenv("JWT_SECRET")
-	refreshTokenSecret = os.Getenv("REFRESH_TOKEN_SECRET")
-)
+
 
 // SubtitleRepositoryPort defines the interface for subtitle statistics
 type SubtitleRepositoryPort interface {
@@ -50,17 +46,19 @@ type AuthHandler struct {
 	logger              *zap.Logger
 	userSettingsService model.UserSettingsService
 	subtitleRepo        SubtitleRepositoryPort
+	jwtSecret           string
 	refreshTokenSecret  string
 	youtubeTokenService *service.YouTubeTokenService
 }
 
 // NewAuthHandler creates a new AuthHandler
-func NewAuthHandler(authConfig *middleware.AuthConfig, logger *zap.Logger, userSettingsService model.UserSettingsService, subtitleRepo SubtitleRepositoryPort, refreshTokenSecret string, youtubeTokenService *service.YouTubeTokenService) *AuthHandler {
+func NewAuthHandler(authConfig *middleware.AuthConfig, logger *zap.Logger, userSettingsService model.UserSettingsService, subtitleRepo SubtitleRepositoryPort, jwtSecret string, refreshTokenSecret string, youtubeTokenService *service.YouTubeTokenService) *AuthHandler {
 	return &AuthHandler{
 		authConfig:          authConfig,
 		logger:              logger,
 		userSettingsService: userSettingsService,
 		subtitleRepo:        subtitleRepo,
+		jwtSecret:           jwtSecret,
 		refreshTokenSecret:  refreshTokenSecret,
 		youtubeTokenService: youtubeTokenService,
 	}
@@ -189,7 +187,7 @@ func (h *AuthHandler) Callback(w http.ResponseWriter, r *http.Request) {
 	}
 
 	// Generate access and refresh tokens
-	accessToken, err := utils.GenerateAccessToken(jwtSecret, user.ID, user.Email)
+	accessToken, err := utils.GenerateAccessToken(h.jwtSecret, user.ID, user.Email)
 	if err != nil {
 		h.logger.Error("Failed to generate access token", zap.Error(err))
 		http.Error(w, "Failed to generate access token", http.StatusInternalServerError)
@@ -280,7 +278,7 @@ func (h *AuthHandler) Refresh(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	// Generate new tokens
-	accessToken, err := utils.GenerateAccessToken(jwtSecret, user.ID, user.Email)
+	accessToken, err := utils.GenerateAccessToken(h.jwtSecret, user.ID, user.Email)
 	if err != nil {
 		http.Error(w, "Failed to generate access token", http.StatusInternalServerError)
 		return

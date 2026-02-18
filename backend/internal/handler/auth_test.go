@@ -16,6 +16,7 @@ import (
 	"time"
 
 	"github.com/Jacke/downsum/internal/middleware"
+	"github.com/Jacke/downsum/internal/model"
 	"github.com/Jacke/downsum/internal/repository"
 	"github.com/Jacke/downsum/internal/service"
 	"github.com/Jacke/downsum/internal/utils"
@@ -85,7 +86,7 @@ func TestAuthHandler_GoogleOAuth2_Integration(t *testing.T) {
 	userSettingsService := service.NewUserSettingsService(logg, userSettingsRepo)
 
 	authConfig := middleware.NewAuthConfig(clientID, clientSecret, redirectURL, logg, userService)
-	authHandler := NewAuthHandler(authConfig, logg, userSettingsService)
+	authHandler := NewAuthHandler(authConfig, logg, userSettingsService, nil, os.Getenv("JWT_SECRET"), os.Getenv("REFRESH_TOKEN_SECRET"), nil)
 
 	codeCh := make(chan string, 1)
 	tokenCh := make(chan string, 1)
@@ -226,12 +227,11 @@ func TestAuthHandler_RefreshAndLogout(t *testing.T) {
 	refreshSecret := os.Getenv("REFRESH_TOKEN_SECRET")
 	userID := int64(123)
 	email := "test@example.com"
-	user := &User{ID: userID, Email: email}
+	user := &model.User{ID: userID, Email: email}
 	refreshToken, _ := utils.GenerateRefreshToken(refreshSecret, userID, email)
-	accessToken, _ := utils.GenerateAccessToken(jwtSecret, userID, email)
 	userService := &mockUserService{user: user, refreshToken: refreshToken}
 	cfg := middleware.NewAuthConfig("", "", "", nil, userService)
-	h := &AuthHandler{authConfig: cfg, logger: nil, userSettingsService: nil}
+	h := &AuthHandler{authConfig: cfg, logger: nil, userSettingsService: nil, jwtSecret: jwtSecret, refreshTokenSecret: refreshSecret}
 
 	// --- Успешный refresh ---
 	req := httptest.NewRequest("POST", "/auth/refresh", nil)
@@ -288,17 +288,17 @@ func TestAuthHandler_RefreshAndLogout(t *testing.T) {
 }
 
 type mockUserService struct {
-	user         *User
+	user         *model.User
 	refreshToken string
 }
 
-func (m *mockUserService) GetUserByID(id int64) (*User, error) { return m.user, nil }
-func (m *mockUserService) GetOrCreateUser(email, name, picture, googleID string) (*User, error) {
+func (m *mockUserService) GetUserByID(id int64) (*model.User, error) { return m.user, nil }
+func (m *mockUserService) GetOrCreateUser(email, name, picture, googleID string) (*model.User, error) {
 	return m.user, nil
 }
-func (m *mockUserService) GetUserByEmail(email string) (*User, error) { return m.user, nil }
-func (m *mockUserService) UpdateUser(user *User) error                { return nil }
-func (m *mockUserService) DeleteUser(id int64) error                  { return nil }
+func (m *mockUserService) GetUserByEmail(email string) (*model.User, error) { return m.user, nil }
+func (m *mockUserService) UpdateUser(user *model.User) error                { return nil }
+func (m *mockUserService) DeleteUser(id int64) error                        { return nil }
 func (m *mockUserService) SetRefreshToken(userID int64, token string) error {
 	m.refreshToken = token
 	return nil

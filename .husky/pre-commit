@@ -32,7 +32,7 @@ echo "Running golangci-lint..."
 if command -v golangci-lint >/dev/null 2>&1; then
     STAGED_PACKAGES=$(echo "$STAGED_GO_FILES" | sed 's|^backend/||' | xargs -n1 dirname | sort -u | sed 's|^|./|')
     if [ -n "$STAGED_PACKAGES" ]; then
-        golangci-lint run --new-from-rev=HEAD --timeout=2m $STAGED_PACKAGES || exit 1
+        golangci-lint run --new-from-rev=HEAD --timeout=2m --build-tags=integration $STAGED_PACKAGES || exit 1
     fi
     echo "golangci-lint OK"
 else
