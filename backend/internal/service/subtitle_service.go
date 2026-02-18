@@ -325,6 +325,8 @@ func (s *SubtitleService) RetrySubtitle(ctx context.Context, videoID string) (*m
 				zap.String("error_type", classification.TechnicalReason),
 				zap.String("user_message", classification.UserMessage),
 			)
+			// Persist specific error type so frontend can hide the retry button on next refresh
+			_ = s.subtitleRepo.UpdateSubtitleErrorClassification(ctx, subtitle.ID, classification.TechnicalReason, true)
 			return nil, fmt.Errorf("cannot retry: %s (this is a permanent error, retry won't help)", classification.UserMessage)
 		}
 

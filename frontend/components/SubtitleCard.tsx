@@ -83,10 +83,12 @@ export const SubtitleCard = ({
 
   // Check if retry is possible for this error type
   const errorType = video.errorType as YouTubeErrorType | undefined;
-  // Unknown error types (e.g. "stale_task") default to retryable
-  const canRetry = errorType
-    ? (YOUTUBE_ERROR_RETRYABLE[errorType] ?? true)
-    : true;
+  // "terminal_*" prefix means permanently blocked; unknown types default to retryable
+  const canRetry = !errorType
+    ? true
+    : errorType.startsWith("terminal_")
+    ? false
+    : (YOUTUBE_ERROR_RETRYABLE[errorType] ?? true);
 
   // Get user-friendly error message
   const errorMessage = errorType

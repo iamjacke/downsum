@@ -7,6 +7,7 @@ import (
 	"path/filepath"
 	"sync"
 
+	apperrors "github.com/Jacke/downsum/internal/errors"
 	"github.com/Jacke/downsum/internal/model"
 	"github.com/Jacke/downsum/internal/service"
 	"go.uber.org/zap"
@@ -157,7 +158,13 @@ func (s *SubtitleTaskService) FetchSubtitles(ctx context.Context, videoID string
 
 	pyOut, err := s.subtitleSvc.GetSubtitleGoOutputWithRetry(ctx, videoID, maxRetries)
 	if err != nil {
-		s.setErrorState(ctx, videoID, err, "fetch_error")
+		errType := "fetch_error"
+		if c := apperrors.ClassifyError(err); c != nil && c.TechnicalReason != "" && c.TechnicalReason != string(apperrors.YouTubeErrorUnknown) {
+			errType = c.TechnicalReason
+		}
+
+		s.setErrorState(ctx, videoID, err, errType)
+
 		return err
 	}
 
