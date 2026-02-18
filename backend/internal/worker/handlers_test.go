@@ -69,11 +69,9 @@ func (m *StorageServiceWithMockedSaveMetadata) SaveMetadata(videoID string, meta
 	return args.Error(0)
 }
 
-func TestHandleFetchTask_FullFlow(t *testing.T) {
-	logger, _ := zap.NewDevelopment()
-	mockSubtitleSvc := new(MockSubtitleContentService)
-
-	// Создаем временную директорию и симлинк data/storage -> tempDir
+// setupStorageSymlink creates data/storage -> t.TempDir() symlink and removes it after the test.
+func setupStorageSymlink(t *testing.T) {
+	t.Helper()
 	tempDir := t.TempDir()
 	cwd, _ := os.Getwd()
 	dataDir := filepath.Join(cwd, "data")
@@ -81,6 +79,15 @@ func TestHandleFetchTask_FullFlow(t *testing.T) {
 	_ = os.MkdirAll(dataDir, 0755)
 	_ = os.RemoveAll(storageDir)
 	_ = os.Symlink(tempDir, storageDir)
+
+	t.Cleanup(func() { _ = os.Remove(storageDir) })
+}
+
+func TestHandleFetchTask_FullFlow(t *testing.T) {
+	logger, _ := zap.NewDevelopment()
+	mockSubtitleSvc := new(MockSubtitleContentService)
+
+	setupStorageSymlink(t)
 
 	storageSvc := storage.NewStorageService(logger)
 
@@ -167,13 +174,7 @@ func TestHandleFetchTask_DownloadError(t *testing.T) {
 	logger, _ := zap.NewDevelopment()
 	mockSubtitleSvc := new(MockSubtitleContentService)
 
-	tempDir := t.TempDir()
-	cwd, _ := os.Getwd()
-	dataDir := filepath.Join(cwd, "data")
-	storageDir := filepath.Join(dataDir, "storage")
-	_ = os.MkdirAll(dataDir, 0755)
-	_ = os.RemoveAll(storageDir)
-	_ = os.Symlink(tempDir, storageDir)
+	setupStorageSymlink(t)
 
 	storageSvc := storage.NewStorageService(logger)
 	statusService := service.NewStatusService(logger, nil)
@@ -206,13 +207,7 @@ func TestHandleFetchTask_PartialDownloadFailure(t *testing.T) {
 	logger, _ := zap.NewDevelopment()
 	mockSubtitleSvc := new(MockSubtitleContentService)
 
-	tempDir := t.TempDir()
-	cwd, _ := os.Getwd()
-	dataDir := filepath.Join(cwd, "data")
-	storageDir := filepath.Join(dataDir, "storage")
-	_ = os.MkdirAll(dataDir, 0755)
-	_ = os.RemoveAll(storageDir)
-	_ = os.Symlink(tempDir, storageDir)
+	setupStorageSymlink(t)
 
 	storageSvc := storage.NewStorageService(logger)
 	statusService := service.NewStatusService(logger, nil)
@@ -249,13 +244,7 @@ func TestHandleSummaryTask_Success(t *testing.T) {
 	logger, _ := zap.NewDevelopment()
 	mockSubtitleSvc := new(MockSubtitleContentService)
 
-	tempDir := t.TempDir()
-	cwd, _ := os.Getwd()
-	dataDir := filepath.Join(cwd, "data")
-	storageDir := filepath.Join(dataDir, "storage")
-	_ = os.MkdirAll(dataDir, 0755)
-	_ = os.RemoveAll(storageDir)
-	_ = os.Symlink(tempDir, storageDir)
+	setupStorageSymlink(t)
 
 	storageSvc := storage.NewStorageService(logger)
 	statusService := service.NewStatusService(logger, nil)
@@ -308,13 +297,7 @@ func TestHandleSummaryTask_GetContentError(t *testing.T) {
 	logger, _ := zap.NewDevelopment()
 	mockSubtitleSvc := new(MockSubtitleContentService)
 
-	tempDir := t.TempDir()
-	cwd, _ := os.Getwd()
-	dataDir := filepath.Join(cwd, "data")
-	storageDir := filepath.Join(dataDir, "storage")
-	_ = os.MkdirAll(dataDir, 0755)
-	_ = os.RemoveAll(storageDir)
-	_ = os.Symlink(tempDir, storageDir)
+	setupStorageSymlink(t)
 
 	storageSvc := storage.NewStorageService(logger)
 	statusService := service.NewStatusService(logger, nil)
@@ -346,13 +329,7 @@ func TestHandleDeleteTask_Success(t *testing.T) {
 	logger, _ := zap.NewDevelopment()
 	mockSubtitleSvc := new(MockSubtitleContentService)
 
-	tempDir := t.TempDir()
-	cwd, _ := os.Getwd()
-	dataDir := filepath.Join(cwd, "data")
-	storageDir := filepath.Join(dataDir, "storage")
-	_ = os.MkdirAll(dataDir, 0755)
-	_ = os.RemoveAll(storageDir)
-	_ = os.Symlink(tempDir, storageDir)
+	setupStorageSymlink(t)
 
 	storageSvc := storage.NewStorageService(logger)
 	statusService := service.NewStatusService(logger, nil)
@@ -399,13 +376,7 @@ func TestHandleDeleteTask_DeleteError(t *testing.T) {
 	logger, _ := zap.NewDevelopment()
 	mockSubtitleSvc := new(MockSubtitleContentService)
 
-	tempDir := t.TempDir()
-	cwd, _ := os.Getwd()
-	dataDir := filepath.Join(cwd, "data")
-	storageDir := filepath.Join(dataDir, "storage")
-	_ = os.MkdirAll(dataDir, 0755)
-	_ = os.RemoveAll(storageDir)
-	_ = os.Symlink(tempDir, storageDir)
+	setupStorageSymlink(t)
 
 	storageSvc := storage.NewStorageService(logger)
 	statusService := service.NewStatusService(logger, nil)

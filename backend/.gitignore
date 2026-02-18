@@ -91,6 +91,9 @@ wheels/
 .installed.cfg
 *.egg
 
+# Worker test artifacts (symlinks to t.TempDir() cleaned up by t.Cleanup)
+internal/worker/data/
+
 # Test files and debug artifacts
 test.log
 short_en.go

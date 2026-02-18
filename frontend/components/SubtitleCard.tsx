@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { Button } from "./ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Progress } from "@/components/ui/progress";
 import { useToast } from "@/components/ui/use-toast";
 import { BrainCircuit, FileType2, FileText, RefreshCw, Trash } from "lucide-react";
 import { SubtitleData, YOUTUBE_ERROR_MESSAGES, YOUTUBE_ERROR_RETRYABLE, YouTubeErrorType } from "@/types";
@@ -264,6 +265,17 @@ export const SubtitleCard = ({
           >
             {getStatusLabel(video.status.state)}
           </Badge>
+        )}
+
+      {video.status &&
+        (video.status.state === "downloading" ||
+          video.status.state === "summarizing") &&
+        typeof video.status.progress === "number" &&
+        video.status.progress > 0 && (
+          <Progress
+            value={video.status.progress}
+            className="h-1.5"
+          />
         )}
 
       {!isInactive && (
