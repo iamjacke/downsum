@@ -17,6 +17,7 @@ type Props = {
   onSumOpen: (video: SubtitleData) => void;
   onSubOpen: (video: SubtitleData, format: "txt" | "srt") => void;
   onDelete?: (id: string) => void;
+  onRetryComplete?: () => void;
 };
 
 const getStatusBadgeVariant = (state?: string) => {
@@ -67,6 +68,7 @@ export const SubtitleCard = ({
   onDelete,
   onSubOpen,
   onSumOpen,
+  onRetryComplete,
 }: Props) => {
   const [hovered, setHovered] = useState(false);
   const [isThumbVisible, setThumbVisible] = useState(false);
@@ -111,6 +113,8 @@ export const SubtitleCard = ({
         description: message,
         variant: "destructive",
       });
+    } finally {
+      onRetryComplete?.();
     }
   };
 

@@ -180,6 +180,7 @@ export const Popup = () => {
     totalResults,
     isSearching,
     startSearching,
+    refresh: refreshSubtitlesList,
   } = useSubtitlesList({
     page,
     searchQuery: isBulkMode ? "" : debouncedSearch,
@@ -938,6 +939,7 @@ export const Popup = () => {
                       onSumOpen={openSumModal}
                       onSubOpen={openSubModal}
                       onDelete={isAuthenticated ? handleDelete : undefined}
+                      onRetryComplete={refreshSubtitlesList}
                     />
                   ))}
                 {!shouldShowGlobalLoader &&

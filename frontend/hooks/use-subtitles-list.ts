@@ -73,6 +73,9 @@ export const useSubtitlesList = ({
   const [totalResults, setTotalResults] = useState(0);
   const retryTimeoutRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const requestControllerRef = useRef<AbortController | null>(null);
+  const [refreshToken, setRefreshToken] = useState(0);
+
+  const refresh = useCallback(() => setRefreshToken((t) => t + 1), []);
 
   const startSearching = useCallback(() => {
     console.debug("[subtitles-list] start searching");
@@ -241,6 +244,7 @@ export const useSubtitlesList = ({
     maxRetries,
     retryDelayMs,
     retryInterval,
+    refreshToken,
   ]);
 
   return {
@@ -254,5 +258,6 @@ export const useSubtitlesList = ({
     totalResults,
     isSearching,
     startSearching,
+    refresh,
   };
 };
