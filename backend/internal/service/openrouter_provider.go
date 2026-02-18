@@ -132,10 +132,16 @@ func (p *OpenRouterProvider) GetProviderName() string {
 }
 
 func truncateString(value string, max int) string {
-	if max <= 0 || len(value) <= max {
+	if max <= 0 {
 		return value
 	}
-	return value[:max] + "...[truncated]"
+
+	runes := []rune(value)
+	if len(runes) <= max {
+		return value
+	}
+
+	return string(runes[:max]) + "...[truncated]"
 }
 
 func truncateMessages(messages []openai.ChatCompletionMessage, max int) string {

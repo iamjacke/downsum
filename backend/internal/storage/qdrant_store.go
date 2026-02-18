@@ -3,6 +3,7 @@ package storage
 import (
 	"context"
 	"fmt"
+	"unicode/utf8"
 
 	"github.com/Jacke/downsum/internal/config"
 	"github.com/qdrant/go-client/qdrant"
@@ -112,6 +113,12 @@ func (s *QdrantStore) BatchUpsert(ctx context.Context, items []VectorItem) error
 
 	points := make([]*qdrant.PointStruct, len(items))
 	for i, item := range items {
+		// Sanitize string metadata values to prevent NewValueMap panic on invalid UTF-8
+		for k, v := range item.Metadata {
+			if s, ok := v.(string); ok && !utf8.ValidString(s) {
+				item.Metadata[k] = string([]rune(s)) // strips invalid bytes via rune conversion
+			}
+		}
 		payload := qdrant.NewValueMap(item.Metadata)
 
 		points[i] = &qdrant.PointStruct{
