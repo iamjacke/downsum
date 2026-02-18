@@ -20,6 +20,8 @@ interface AuthContextValue {
   logout: () => Promise<void>;
   refreshAuth: () => Promise<boolean>;
   isLoggingOut: boolean;
+  authError: string | null;
+  clearAuthError: () => void;
   apiClient: ApiClient;
   apiHost: string;
 }
@@ -31,6 +33,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [authState, setAuthState] = useState<AuthState>("loading");
   const [user, setUser] = useState<UserProfile | null>(null);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
+  const [authError, setAuthError] = useState<string | null>(null);
   const initAttempted = useRef(false);
 
   // Refresh auth function - defined early so apiClient can use it
@@ -123,10 +126,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     // Check for OAuth return
     const params = new URLSearchParams(window.location.search);
     if (params.get("auth") === "success") {
-      // Restore saved path if available
       const savedPath = sessionStorage.getItem("auth_return_path");
       sessionStorage.removeItem("auth_return_path");
       window.history.replaceState({}, "", savedPath || window.location.pathname);
+    } else if (params.get("auth") === "error" || params.get("error")) {
+      const reason = params.get("error_description") || params.get("error") || "Login failed";
+      setAuthError(reason);
+      window.history.replaceState({}, "", window.location.pathname);
     }
 
     checkAuth();
@@ -170,6 +176,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   }, [apiHost]);
 
+  const clearAuthError = useCallback(() => setAuthError(null), []);
+
   return (
     <AuthContext.Provider
       value={{
@@ -179,6 +187,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         logout,
         refreshAuth: refreshAuthInternal,
         isLoggingOut,
+        authError,
+        clearAuthError,
         apiClient,
         apiHost,
       }}

@@ -220,7 +220,7 @@ export const SubtitleCard = ({
           )}
         </div>
 
-        {false && onDelete && (
+        {onDelete && (
           <Button
             onClick={() => onDelete(video.videoId)}
             variant="destructive"

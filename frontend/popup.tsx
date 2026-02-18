@@ -64,7 +64,7 @@ import {
 } from "@/components/ui/dialog";
 
 export const Popup = () => {
-  const { authState } = useAuth();
+  const { authState, authError, clearAuthError } = useAuth();
   const [profileOpen, setProfileOpen] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const tabsSyncOnceRef = useRef(false);
@@ -114,7 +114,7 @@ export const Popup = () => {
   const nodeRef = useRef(null);
 
   const [page, setPage] = useState(1);
-  const debouncedSearch = useDebouncedValue(search, 1000);
+  const debouncedSearch = useDebouncedValue(search, 400);
   const bulkUrls = useMemo(() => {
     const urls = new Set<string>();
     const tokens = search.split(/[\s,]+/).map((t) => t.trim()).filter(Boolean);
@@ -657,6 +657,17 @@ export const Popup = () => {
             </button>
           </div>
 
+          {authError && (
+            <div className="px-4 pb-2">
+              <Alert variant="destructive" className="w-full">
+                <AlertTitle>Login failed</AlertTitle>
+                <AlertDescription className="flex items-center justify-between gap-2">
+                  <span>{authError}</span>
+                  <button className="text-xs underline shrink-0" onClick={clearAuthError}>Dismiss</button>
+                </AlertDescription>
+              </Alert>
+            </div>
+          )}
           {authState === "unauthenticated" && (
             <div className="px-4 pb-2">
               <LoginBanner compact />
@@ -664,9 +675,9 @@ export const Popup = () => {
           )}
 
           <Tabs defaultValue="summaries" className="w-full">
-            <TabsList className="mx-4 mt-2 grid w-[calc(100%-2rem)] grid-cols-2">
+            <TabsList className={clsx("mx-4 mt-2 grid w-[calc(100%-2rem)]", isChromeExtension() ? "grid-cols-2" : "grid-cols-1")}>
               <TabsTrigger value="summaries">Summaries</TabsTrigger>
-              <TabsTrigger value="tabs">Browser Tabs</TabsTrigger>
+              {isChromeExtension() && <TabsTrigger value="tabs">Browser Tabs</TabsTrigger>}
             </TabsList>
             <TabsContent value="summaries">
               <div className={clsx(popupUi.stickySearch)}>
@@ -929,6 +940,18 @@ export const Popup = () => {
                       onDelete={isAuthenticated ? handleDelete : undefined}
                     />
                   ))}
+                {!shouldShowGlobalLoader &&
+                  sorted.length === 0 &&
+                  debouncedSearch.trim().length === 0 &&
+                  !isListLoading &&
+                  !isFetching && (
+                    <div className="flex flex-col items-center justify-center py-10 text-center gap-2 px-4">
+                      <p className="text-sm font-medium">No subtitles yet</p>
+                      <p className="text-xs text-muted-foreground">
+                        Paste a YouTube link above to download subtitles and generate summaries.
+                      </p>
+                    </div>
+                  )}
                 {!shouldShowGlobalLoader &&
                   sorted.length === 0 &&
                   debouncedSearch.trim().length > 0 &&
