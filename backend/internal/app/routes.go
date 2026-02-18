@@ -194,6 +194,9 @@ func registerRoutes(app *App) {
 
 			// Workflow instances for notebook
 			r.Get("/{notebookID}/workflows", app.notebookHandler.ListWorkflowInstances)
+
+			// RAG query
+			r.Post("/{notebookID}/query", app.notebookHandler.QueryNotebook)
 		})
 
 		// Worker pool status - require admin role

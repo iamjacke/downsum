@@ -555,6 +555,60 @@ func (h *NotebookHandler) ListWorkflowInstances(w http.ResponseWriter, r *http.R
 }
 
 // ============================================================================
+// Query endpoint
+// ============================================================================
+
+// NotebookQueryRequest is the request body for querying a notebook.
+type NotebookQueryRequest struct {
+	Query string `json:"query"`
+	TopK  int    `json:"top_k,omitempty"`
+}
+
+// QueryNotebook handles POST /api/v1/notebooks/{notebookID}/query
+func (h *NotebookHandler) QueryNotebook(w http.ResponseWriter, r *http.Request) {
+	userID, err := getUserIDFromContext(r.Context())
+	if err != nil {
+		h.respondError(w, http.StatusUnauthorized, "unauthorized")
+		return
+	}
+
+	notebookID := chi.URLParam(r, "notebookID")
+	if notebookID == "" {
+		h.respondError(w, http.StatusBadRequest, "notebookID is required")
+		return
+	}
+
+	var req NotebookQueryRequest
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+		h.respondError(w, http.StatusBadRequest, "invalid request body: "+err.Error())
+		return
+	}
+
+	if req.Query == "" {
+		h.respondError(w, http.StatusBadRequest, "query is required")
+		return
+	}
+
+	result, err := h.svc.QueryNotebook(r.Context(), service.NotebookQueryInput{
+		NotebookID: notebookID,
+		OwnerID:    userID,
+		Query:      req.Query,
+		TopK:       req.TopK,
+	})
+	if err != nil {
+		h.logger.Error("failed to query notebook", zap.Error(err), zap.String("id", notebookID))
+		h.respondError(w, http.StatusInternalServerError, err.Error())
+
+		return
+	}
+
+	h.respondJSON(w, http.StatusOK, NotebookResponse{
+		Success: true,
+		Data:    result,
+	})
+}
+
+// ============================================================================
 // Helper methods
 // ============================================================================
 

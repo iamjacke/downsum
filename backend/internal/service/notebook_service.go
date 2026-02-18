@@ -5,6 +5,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"fmt"
+	"strings"
 	"time"
 
 	"github.com/google/uuid"
@@ -16,10 +17,11 @@ import (
 
 // NotebookService handles notebook-related business logic.
 type NotebookService struct {
-	logger       *zap.Logger
-	repo         model.NotebookRepository
-	embeddingSvc *EmbeddingService
-	vectorStore  storage.VectorStore
+	logger          *zap.Logger
+	repo            model.NotebookRepository
+	embeddingSvc    *EmbeddingService
+	vectorStore     storage.VectorStore
+	providerFactory *ProviderFactory
 }
 
 // NewNotebookService creates a new NotebookService.
@@ -38,6 +40,11 @@ func NewNotebookService(
 // SetVectorStore sets the vector store for embedding storage.
 func (s *NotebookService) SetVectorStore(vs storage.VectorStore) {
 	s.vectorStore = vs
+}
+
+// SetProviderFactory sets the AI provider factory for LLM queries.
+func (s *NotebookService) SetProviderFactory(pf *ProviderFactory) {
+	s.providerFactory = pf
 }
 
 // ============================================================================
@@ -680,4 +687,236 @@ func (s *NotebookService) CleanupOldWorkflows(ctx context.Context, olderThan tim
 func generateVectorNamespace(ownerID int64, name string) string {
 	hash := sha256.Sum256([]byte(fmt.Sprintf("%d:%s:%d", ownerID, name, time.Now().UnixNano())))
 	return fmt.Sprintf("nb_%s", hex.EncodeToString(hash[:8]))
+}
+
+// ============================================================================
+// RAG query
+// ============================================================================
+
+// NotebookQueryInput is the input for querying a notebook.
+type NotebookQueryInput struct {
+	NotebookID string
+	OwnerID    int64
+	Query      string
+	TopK       int
+}
+
+// NotebookCitation is a chunk used as a source in a notebook query response.
+type NotebookCitation struct {
+	ChunkID     string  `json:"chunk_id"`
+	ContentID   string  `json:"content_id"`
+	Title       string  `json:"title,omitempty"`
+	TextPreview string  `json:"text_preview"`
+	Score       float32 `json:"score"`
+	StartTime   string  `json:"start_time,omitempty"`
+	EndTime     string  `json:"end_time,omitempty"`
+	PageNumber  *int    `json:"page_number,omitempty"`
+}
+
+// NotebookQueryResult is the result of a notebook RAG query.
+type NotebookQueryResult struct {
+	Answer     string             `json:"answer"`
+	Citations  []NotebookCitation `json:"citations,omitempty"`
+	TokenCount int                `json:"token_count"`
+	Cost       float64            `json:"cost"`
+	Model      string             `json:"model"`
+	Provider   string             `json:"provider"`
+}
+
+// QueryNotebook queries a notebook using vector search + LLM.
+func (s *NotebookService) QueryNotebook(ctx context.Context, input NotebookQueryInput) (*NotebookQueryResult, error) {
+	notebook, err := s.repo.GetByIDAndOwner(input.NotebookID, input.OwnerID)
+	if err != nil {
+		return nil, fmt.Errorf("failed to get notebook: %w", err)
+	}
+
+	if notebook == nil {
+		return nil, fmt.Errorf("notebook not found")
+	}
+
+	topK := input.TopK
+	if topK <= 0 {
+		topK = 5
+	}
+
+	// Retrieve relevant chunks via semantic search
+	chunks, scores := s.retrieveNotebookChunks(ctx, input.NotebookID, input.Query, topK)
+
+	// Build context from chunks
+	contextText := s.buildNotebookContext(chunks, notebook.Name)
+
+	// If no LLM provider, return citations only
+	if s.providerFactory == nil {
+		return &NotebookQueryResult{
+			Answer:    "AI provider not configured. Retrieved chunks are available in citations.",
+			Citations: buildNotebookCitations(chunks, scores),
+		}, nil
+	}
+
+	// Build messages
+	messages := []Message{
+		{
+			Role:    "system",
+			Content: contextText,
+		},
+		{
+			Role:    "user",
+			Content: input.Query,
+		},
+	}
+
+	provider, err := s.providerFactory.GetDefaultProvider()
+	if err != nil {
+		return nil, fmt.Errorf("failed to get AI provider: %w", err)
+	}
+
+	resp, err := provider.GenerateCompletion(ctx, &CompletionRequest{
+		Messages: messages,
+	})
+	if err != nil {
+		return nil, fmt.Errorf("LLM completion failed: %w", err)
+	}
+
+	var cost float64
+
+	modelName := resp.Model
+	modelInfo, _ := provider.GetModelInfo(modelName)
+
+	if modelInfo != nil {
+		cost = float64(resp.InputTokens)*modelInfo.InputPrice +
+			float64(resp.OutputTokens)*modelInfo.OutputPrice
+	}
+
+	s.logger.Info("notebook query completed",
+		zap.String("notebook_id", input.NotebookID),
+		zap.Int("chunks_retrieved", len(chunks)),
+		zap.Int("total_tokens", resp.TotalTokens),
+	)
+
+	return &NotebookQueryResult{
+		Answer:     resp.Content,
+		Citations:  buildNotebookCitations(chunks, scores),
+		TokenCount: resp.TotalTokens,
+		Cost:       cost,
+		Model:      modelName,
+		Provider:   provider.GetProviderName(),
+	}, nil
+}
+
+// retrieveNotebookChunks retrieves relevant chunks from the vector store.
+func (s *NotebookService) retrieveNotebookChunks(ctx context.Context, notebookID, query string, topK int) ([]*model.NotebookChunk, []float32) {
+	if s.embeddingSvc == nil || s.vectorStore == nil {
+		s.logger.Warn("embedding service or vector store not available, skipping semantic search")
+		return nil, nil
+	}
+
+	embedding, err := s.embeddingSvc.GenerateEmbedding(ctx, query)
+	if err != nil {
+		s.logger.Warn("failed to generate query embedding", zap.Error(err))
+		return nil, nil
+	}
+
+	results, err := s.vectorStore.Search(ctx, embedding, topK, map[string]interface{}{
+		"notebook_id": notebookID,
+	})
+	if err != nil {
+		s.logger.Warn("vector search failed", zap.Error(err))
+		return nil, nil
+	}
+
+	if len(results) == 0 {
+		return nil, nil
+	}
+
+	embeddingIDs := make([]string, len(results))
+	scoreMap := make(map[string]float32, len(results))
+
+	for i, r := range results {
+		embeddingIDs[i] = r.ID
+		scoreMap[r.ID] = r.Score
+	}
+
+	chunks, err := s.repo.GetChunksByEmbeddingIDs(embeddingIDs)
+	if err != nil {
+		s.logger.Warn("failed to fetch chunks by embedding IDs", zap.Error(err))
+		return nil, nil
+	}
+
+	scores := make([]float32, len(chunks))
+	for i, c := range chunks {
+		scores[i] = scoreMap[c.EmbeddingID]
+	}
+
+	return chunks, scores
+}
+
+// buildNotebookContext builds the system prompt with retrieved context.
+func (s *NotebookService) buildNotebookContext(chunks []*model.NotebookChunk, notebookName string) string {
+	var sb strings.Builder
+
+	sb.WriteString("You are a helpful assistant answering questions about a notebook titled \"")
+	sb.WriteString(notebookName)
+	sb.WriteString("\". ")
+	sb.WriteString("Use only the provided context to answer. If the answer is not in the context, say so honestly.\n\n")
+
+	if len(chunks) == 0 {
+		sb.WriteString("No context available.")
+		return sb.String()
+	}
+
+	sb.WriteString("Relevant context:\n\n")
+
+	for i, chunk := range chunks {
+		sb.WriteString(fmt.Sprintf("[%d] ", i+1))
+
+		if chunk.StartTime != "" {
+			sb.WriteString(fmt.Sprintf("[%s] ", chunk.StartTime))
+		}
+
+		if chunk.PageNumber != nil {
+			sb.WriteString(fmt.Sprintf("[page %d] ", *chunk.PageNumber))
+		}
+
+		if chunk.Speaker != "" {
+			sb.WriteString(fmt.Sprintf("<%s> ", chunk.Speaker))
+		}
+
+		sb.WriteString(chunk.Content)
+		sb.WriteString("\n\n")
+	}
+
+	return sb.String()
+}
+
+// buildNotebookCitations builds citation objects from chunks and scores.
+func buildNotebookCitations(chunks []*model.NotebookChunk, scores []float32) []NotebookCitation {
+	if len(chunks) == 0 {
+		return nil
+	}
+
+	citations := make([]NotebookCitation, len(chunks))
+
+	for i, chunk := range chunks {
+		preview := chunk.Content
+		if len(preview) > 200 {
+			preview = preview[:200] + "..."
+		}
+
+		var score float32
+		if i < len(scores) {
+			score = scores[i]
+		}
+
+		citations[i] = NotebookCitation{
+			ChunkID:     chunk.ID,
+			ContentID:   chunk.ContentID,
+			TextPreview: preview,
+			Score:       score,
+			StartTime:   chunk.StartTime,
+			EndTime:     chunk.EndTime,
+			PageNumber:  chunk.PageNumber,
+		}
+	}
+
+	return citations
 }

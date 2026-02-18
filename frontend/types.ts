@@ -351,3 +351,96 @@ export interface ChatStreamChunk {
   metadata?: ChatMetadata;
   error?: string;
 }
+
+// ============================================================================
+// Notebook Types
+// ============================================================================
+
+export type NotebookSourceStatus =
+  | "pending"
+  | "processing"
+  | "completed"
+  | "failed";
+
+export interface NotebookSettings {
+  default_language?: string;
+  chunk_size?: number;
+  chunk_overlap?: number;
+  auto_summarize?: boolean;
+  summary_style?: string;
+}
+
+export interface Notebook {
+  id: string;
+  name: string;
+  description?: string;
+  owner_id: number;
+  vector_namespace: string;
+  settings?: NotebookSettings;
+  source_count: number;
+  chunk_count: number;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface NotebookSource {
+  id: string;
+  notebook_id: string;
+  source_type: "youtube" | "pdf" | "txt" | "url";
+  input: string;
+  title?: string;
+  status: NotebookSourceStatus;
+  content_id?: string;
+  error?: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface NotebookContent {
+  id: string;
+  notebook_id: string;
+  source_id: string;
+  source_type: string;
+  title: string;
+  char_count: number;
+  word_count: number;
+  chunk_count: number;
+  embedding_count: number;
+  language?: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface NotebookSummary {
+  id: string;
+  notebook_id: string;
+  content_id?: string;
+  summary_type: string;
+  summary: string;
+  provider: string;
+  model: string;
+  language?: string;
+  token_count: number;
+  cost: number;
+  created_at: string;
+}
+
+export interface NotebookCitation {
+  chunk_id: string;
+  content_id: string;
+  title?: string;
+  text_preview: string;
+  score: number;
+  start_time?: string;
+  end_time?: string;
+  page_number?: number;
+}
+
+export interface NotebookQueryResult {
+  answer: string;
+  citations?: NotebookCitation[];
+  token_count: number;
+  cost: number;
+  model: string;
+  provider: string;
+}

@@ -88,7 +88,9 @@ func Fetch(ctx context.Context, videoURL string) (*Result, error) {
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set("Accept", "application/json")
 
-	client := &http.Client{Timeout: 30 * time.Second}
+	// No client-level timeout — rely on the context deadline passed by the caller.
+	// For ASR (auto-generated) captions, downsub.com can take 60–90s to respond.
+	client := &http.Client{}
 	resp, err := client.Do(req)
 	if err != nil {
 		// Wrap network errors with YouTubeError for proper classification
@@ -158,7 +160,7 @@ func Download(ctx context.Context, res *Result, format string) ([]byte, error) {
 		return nil, fmt.Errorf("downsub: create download request: %w", err)
 	}
 
-	client := &http.Client{Timeout: 45 * time.Second}
+	client := &http.Client{Timeout: 90 * time.Second}
 	resp, err := client.Do(req)
 	if err != nil {
 		return nil, fmt.Errorf("downsub: download request failed: %w", err)

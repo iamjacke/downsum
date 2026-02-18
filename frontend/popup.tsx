@@ -44,6 +44,7 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { SubtitleWindow } from "./components/SubtitleWindow";
 import { BrowserTabsPanel } from "./components/BrowserTabsPanel";
+import { NotebooksPanel } from "./components/notebooks/NotebooksPanel";
 import clsx from "clsx";
 
 import {
@@ -676,8 +677,9 @@ export const Popup = () => {
           )}
 
           <Tabs defaultValue="summaries" className="w-full">
-            <TabsList className={clsx("mx-4 mt-2 grid w-[calc(100%-2rem)]", isChromeExtension() ? "grid-cols-2" : "grid-cols-1")}>
+            <TabsList className={clsx("mx-4 mt-2 grid w-[calc(100%-2rem)]", isChromeExtension() ? "grid-cols-3" : "grid-cols-2")}>
               <TabsTrigger value="summaries">Summaries</TabsTrigger>
+              <TabsTrigger value="notebooks">Notebooks</TabsTrigger>
               {isChromeExtension() && <TabsTrigger value="tabs">Browser Tabs</TabsTrigger>}
             </TabsList>
             <TabsContent value="summaries">
@@ -975,6 +977,9 @@ export const Popup = () => {
                   </>
                 )}
               </div>
+            </TabsContent>
+            <TabsContent value="notebooks" className="h-full">
+              <NotebooksPanel />
             </TabsContent>
             <TabsContent value="tabs" className="px-4 pt-2">
               <BrowserTabsPanel />

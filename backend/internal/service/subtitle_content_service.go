@@ -19,8 +19,9 @@ import (
 )
 
 const (
-	// DefaultDownloadTimeout is the default timeout for subtitle downloads
-	DefaultDownloadTimeout = 60 * time.Second
+	// DefaultDownloadTimeout is the default timeout for subtitle downloads.
+	// ASR (auto-generated) captions can take 60–90s for downsub.com to process.
+	DefaultDownloadTimeout = 120 * time.Second
 
 	// DefaultMaxRetries is the default maximum number of retry attempts
 	DefaultMaxRetries = 3

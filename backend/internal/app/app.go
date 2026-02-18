@@ -526,6 +526,12 @@ func (app *App) initRAGServices(cfg *config.Config) {
 	} else {
 		app.logger.Info("Notebook service initialized (without vector store)")
 	}
+
+	// Set AI provider factory for RAG queries
+	if app.providerFactory != nil {
+		app.notebookSvc.SetProviderFactory(app.providerFactory)
+		app.logger.Info("Notebook service initialized with AI provider factory")
+	}
 }
 
 // initWorkerPool инициализирует пул воркеров и регистрирует обработчики задач.
