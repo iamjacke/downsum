@@ -9,6 +9,7 @@ type UseSubtitleStatusPollerArgs = {
     status: SubtitleStatus,
     data?: Partial<SubtitleData>
   ) => void;
+  onPollingStop?: (videoId: string, reason: string) => void;
   pollInterval?: number;
   timeoutMs?: number;
   maxFails?: number;
@@ -30,6 +31,7 @@ const MAX_REPEATS = 5;
 export const useSubtitleStatusPoller = ({
   subtitles,
   onStatusUpdate,
+  onPollingStop,
   pollInterval = 2000,
   timeoutMs = 45000,
   maxFails = 50,
@@ -38,6 +40,7 @@ export const useSubtitleStatusPoller = ({
   const apiClient = useApiClient();
   const subtitlesRef = useRef(subtitles);
   const onStatusUpdateRef = useRef(onStatusUpdate);
+  const onPollingStopRef = useRef(onPollingStop);
   const pollStateRef = useRef<Record<string, PollMeta>>({});
   const controllersRef = useRef<Record<string, AbortController>>({});
 
@@ -48,6 +51,10 @@ export const useSubtitleStatusPoller = ({
   useEffect(() => {
     onStatusUpdateRef.current = onStatusUpdate;
   }, [onStatusUpdate]);
+
+  useEffect(() => {
+    onPollingStopRef.current = onPollingStop;
+  }, [onPollingStop]);
 
   useEffect(() => {
     if (!enabled) return;
@@ -102,6 +109,7 @@ export const useSubtitleStatusPoller = ({
             `[poll] Timeout after ${timeoutMs}ms for videoId=${videoId}`
           );
           onStatusUpdateRef.current(videoId, { state: "error", progress: 0 });
+          onPollingStopRef.current?.(videoId, "timeout");
           delete pollStateRef.current[videoId];
           return;
         }
@@ -112,6 +120,7 @@ export const useSubtitleStatusPoller = ({
             `[poll] Max iterations reached for videoId=${videoId}`
           );
           onStatusUpdateRef.current(videoId, { state: "error", progress: 0 });
+          onPollingStopRef.current?.(videoId, "max_iterations");
           delete pollStateRef.current[videoId];
           return;
         }
@@ -171,6 +180,7 @@ export const useSubtitleStatusPoller = ({
                   state: "error",
                   progress: 0,
                 });
+                onPollingStopRef.current?.(videoId, "stalled");
                 delete pollStateRef.current[videoId];
                 return;
               }
@@ -206,6 +216,7 @@ export const useSubtitleStatusPoller = ({
                 state: "error",
                 progress: 0,
               });
+              onPollingStopRef.current?.(videoId, "max_fails");
               delete pollStateRef.current[videoId];
             }
           })

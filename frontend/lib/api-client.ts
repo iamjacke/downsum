@@ -18,6 +18,17 @@ export class AuthError extends Error {
   }
 }
 
+// Custom error for rate limiting
+export class RateLimitError extends Error {
+  resetAt: number | null;
+
+  constructor(resetAt: number | null) {
+    super("Rate limit exceeded");
+    this.name = "RateLimitError";
+    this.resetAt = resetAt;
+  }
+}
+
 class ApiClient {
   private config: ApiClientConfig;
   private refreshPromise: Promise<boolean> | null = null;
@@ -46,6 +57,13 @@ class ApiClient {
         ...options.headers,
       },
     });
+
+    // Handle 429 - rate limited
+    if (response.status === 429) {
+      const resetHeader = response.headers.get("X-RateLimit-Reset");
+      const resetAt = resetHeader ? parseInt(resetHeader, 10) * 1000 : null;
+      throw new RateLimitError(resetAt);
+    }
 
     // Handle 401 - try to refresh token
     if (response.status === 401) {
@@ -142,6 +160,13 @@ class ApiClient {
         ...options.headers,
       },
     });
+
+    // Handle 429 - rate limited
+    if (response.status === 429) {
+      const resetHeader = response.headers.get("X-RateLimit-Reset");
+      const resetAt = resetHeader ? parseInt(resetHeader, 10) * 1000 : null;
+      throw new RateLimitError(resetAt);
+    }
 
     // For public endpoints, 401/403 means the endpoint requires auth
     // Notify auth context so it can show login UI

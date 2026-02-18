@@ -33,8 +33,9 @@ export const SubtitleWindow = (props: SubtitleWindowProps) => {
   const [copied, setCopied] = useState(false);
   const [downloaded, setDownloaded] = useState(false);
   const [toast, setToast] = useState(false);
+  const [loadTimedOut, setLoadTimedOut] = useState(false);
 
-  // Все хуки должны быть вызваны всегда, до любого return
+  // All hooks must be called unconditionally, before any return
   const [activeHash, setActiveHash] = useState<string>(
     typeof window !== "undefined" ? window.location.hash : ""
   );
@@ -75,6 +76,20 @@ export const SubtitleWindow = (props: SubtitleWindowProps) => {
   // Compute SRT entries at top-level so we can use them in effect and render
   const srtEntries = React.useMemo(() => (format === "srt" ? parseSRT(content) : []), [format, content]);
 
+  // 15s loading timeout for non-summary formats
+  useEffect(() => {
+    if (!open || format === "sum") {
+      setLoadTimedOut(false);
+      return;
+    }
+    if (content) {
+      setLoadTimedOut(false);
+      return;
+    }
+    const timer = setTimeout(() => setLoadTimedOut(true), 15000);
+    return () => clearTimeout(timer);
+  }, [open, content, format]);
+
   useEffect(() => {
     setCopied(false);
     // moved hook to always run, with open as a dep, but effect logic gated as before
@@ -95,7 +110,7 @@ export const SubtitleWindow = (props: SubtitleWindowProps) => {
     window.addEventListener("hashchange", onHashChange);
     setActiveHash(window.location.hash);
     return () => {
-      // Просто очищаем hash
+      // Clear hash on close
       window.location.hash = "";
       window.removeEventListener("hashchange", onHashChange);
     };
@@ -130,7 +145,7 @@ export const SubtitleWindow = (props: SubtitleWindowProps) => {
     []
   );
 
-  const isMobile = typeof window !== "undefined" && window.innerWidth <= 600; // или см. либу useMediaQuery
+  const isMobile = typeof window !== "undefined" && window.innerWidth <= 600;
 
   const handleCopy = async () => {
     try {
@@ -318,6 +333,31 @@ export const SubtitleWindow = (props: SubtitleWindowProps) => {
         </div>
         {format === "sum" ? (
           <SummaryPanel video={video} />
+        ) : loadTimedOut && !content ? (
+          <div className="flex flex-col items-center justify-center py-10 gap-3 text-center">
+            <p className="text-sm text-muted-foreground">
+              Loading is taking longer than expected.
+            </p>
+            <div className="flex gap-2">
+              <button
+                className="text-xs px-3 py-1.5 rounded border border-border bg-background hover:bg-muted transition-colors"
+                onClick={() => {
+                  setLoadTimedOut(false);
+                  if (video?.videoId && format && onOpenLocation) {
+                    onOpenLocation(format as "txt" | "srt" | "sum", video.videoId);
+                  }
+                }}
+              >
+                Retry
+              </button>
+              <button
+                className="text-xs px-3 py-1.5 rounded border border-border bg-background hover:bg-muted transition-colors"
+                onClick={onClose}
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
         ) : format === "srt" ? (
           renderSRT(srtEntries, srtEntryRefs, activeHash, handleSrtTimeClick)
         ) : format === "txt" ? (

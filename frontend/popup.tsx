@@ -35,6 +35,7 @@ import { useTabsSync } from "@/hooks/use-tabs-sync";
 import { FETCH_TIMEOUT_MS } from "@/constants";
 import { CSSTransition } from "react-transition-group";
 import { SubtitleData, SubtitleStatus, SummaryStatus } from "@/types";
+import { RateLimitError } from "@/lib/api-client";
 import {
   Tooltip,
   TooltipTrigger,
@@ -51,6 +52,7 @@ import {
   AlertTitle,
 } from "@/components/ui/alert";
 import { LoadingPanel } from "@/components/ui/loading-panel";
+import { Skeleton } from "@/components/ui/skeleton";
 import { UserProfile } from "./components/UserProfile";
 import { LoginBanner } from "./components/LoginBanner";
 import { useAuth } from "@/contexts/AuthContext";
@@ -94,8 +96,20 @@ export const Popup = () => {
     type: "success" | "error";
     message: string;
   } | null>(null);
-  const [sortMode, setSortMode] = useState<"date" | "alpha">("date");
-  const [sortDirection, setSortDirection] = useState<"asc" | "desc">("desc");
+  const [sortMode, setSortMode] = useState<"date" | "alpha">(
+    () => (localStorage.getItem("ds_sortMode") as "date" | "alpha") ?? "date"
+  );
+  const [sortDirection, setSortDirection] = useState<"asc" | "desc">(
+    () => (localStorage.getItem("ds_sortDir") as "asc" | "desc") ?? "desc"
+  );
+  const handleSortMode = useCallback((v: "date" | "alpha") => {
+    localStorage.setItem("ds_sortMode", v);
+    setSortMode(v);
+  }, []);
+  const handleSortDir = useCallback((v: "asc" | "desc") => {
+    localStorage.setItem("ds_sortDir", v);
+    setSortDirection(v);
+  }, []);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const nodeRef = useRef(null);
 
@@ -236,7 +250,7 @@ export const Popup = () => {
     inputRef.current?.focus();
   }, [page, debouncedSearch, apiHost]);
 
-  // Сброс page на 1 при изменении search
+  // Reset page to 1 when search changes
   useEffect(() => {
     setPage(1);
   }, [debouncedSearch]);
@@ -261,7 +275,7 @@ export const Popup = () => {
     }
   };
 
-  // == СЮДА КОЛЛБЕК ДЛЯ ОБНОВЛЕНИЯ СТАТУСА ==
+  // == Status update callback ==
   const handleStatusUpdate = useCallback(
     (videoId: string, status: SubtitleStatus, data?: Partial<SubtitleData>) => {
       console.debug("[popup] subtitle status update", {
@@ -289,15 +303,21 @@ export const Popup = () => {
         console.error(
           `SubtitleStatus error videoId: ${videoId}, status: ${status.state}`
         );
-        setErrorMessage("Ошибка: не удалось получить статус субтитров");
+        setErrorMessage("Error: could not get subtitle status");
       }
     },
     []
   );
 
+  const handlePollingStop = useCallback((videoId: string, reason: string) => {
+    console.warn("[popup] subtitle polling stopped", { videoId, reason });
+    setErrorMessage("Subtitle processing timed out. Click retry or refresh the page.");
+  }, []);
+
   useSubtitleStatusPoller({
     subtitles,
     onStatusUpdate: handleStatusUpdate,
+    onPollingStop: handlePollingStop,
   });
 
   const handleSummaryStatusUpdate = useCallback(
@@ -323,7 +343,7 @@ export const Popup = () => {
         )
       );
       if (status.status === "failed" || status.status === "error") {
-        setErrorMessage("Ошибка: не удалось создать summary");
+        setErrorMessage("Error: could not create summary");
       }
     },
     []
@@ -352,8 +372,17 @@ export const Popup = () => {
       console.debug("[popup] subtitle added", { videoId: data.videoId });
     } catch (error) {
       console.error("[popup] fetch subtitle failed", { error });
-      if ((error as any).name === "AbortError") {
-        setErrorMessage("⏱️ Запрос прерван из-за превышения таймаута");
+      if (error instanceof RateLimitError) {
+        const mins = error.resetAt
+          ? Math.ceil((error.resetAt - Date.now()) / 60000)
+          : null;
+        setErrorMessage(
+          mins && mins > 0
+            ? `Rate limit reached. Try again in ${mins} minute${mins !== 1 ? "s" : ""}.`
+            : "Rate limit reached. Please try again later."
+        );
+      } else if ((error as any).name === "AbortError") {
+        setErrorMessage("⏱️ Request timed out");
       } else {
         setErrorMessage("❌ Failed to download subtitle");
       }
@@ -407,6 +436,7 @@ export const Popup = () => {
       const results = response.results || [];
       const successes = results.filter((r) => !r.error && (r.metadata || r.video_id));
       const failures = results.filter((r) => r.error);
+      const failedUrls = failures.map((r) => r.url as string).filter(Boolean);
 
       const incoming = successes
         .map((r) => {
@@ -448,10 +478,15 @@ export const Popup = () => {
 
       const successCount = incoming.length;
       const failureCount = failures.length;
+      const shownFailedUrls = failedUrls.slice(0, 5);
+      const hiddenCount = failedUrls.length - shownFailedUrls.length;
+      const failedUrlsText = shownFailedUrls.length
+        ? `\nFailed: ${shownFailedUrls.join(", ")}${hiddenCount > 0 ? ` and ${hiddenCount} more` : ""}`
+        : "";
       setBulkStatus({
         type: failureCount ? "error" : "success",
         message: failureCount
-          ? `Added: ${successCount}, errors: ${failureCount}`
+          ? `Added: ${successCount}, errors: ${failureCount}${failedUrlsText}`
           : `Added: ${successCount}`,
       });
       if (failureCount === 0) {
@@ -459,16 +494,29 @@ export const Popup = () => {
       }
     } catch (error) {
       console.error("[popup] bulk submit failed", { error });
-      setBulkStatus({
-        type: "error",
-        message: "Не удалось отправить список. Проверьте API.",
-      });
+      if (error instanceof RateLimitError) {
+        const mins = error.resetAt
+          ? Math.ceil((error.resetAt - Date.now()) / 60000)
+          : null;
+        setBulkStatus({
+          type: "error",
+          message: mins && mins > 0
+            ? `Rate limit reached. Try again in ${mins} minute${mins !== 1 ? "s" : ""}.`
+            : "Rate limit reached. Please try again later.",
+        });
+      } else {
+        setBulkStatus({
+          type: "error",
+          message: "Failed to send list. Check API connection.",
+        });
+      }
     } finally {
       setBulkLoading(false);
     }
   }, [
     bulkFetchSubtitles,
     bulkUrls,
+    bulkNewUrls,
     setSubtitles,
   ]);
 
@@ -499,7 +547,7 @@ export const Popup = () => {
     }
   });
 
-  // Пагинация UI
+  // Pagination UI
   const renderPagination = () => {
     if (totalPages <= 1) return null;
     const pages = [];
@@ -531,6 +579,33 @@ export const Popup = () => {
       </div>
     );
   };
+
+  if (authState === "loading") {
+    return (
+      <div className={clsx(popupUi.container)}>
+        <div
+          style={{ minWidth: 380, maxWidth: 380, width: "100%" }}
+          className={clsx(popupUi.inner, isChromeExtension() ? "h-[480px]" : "h-screen")}
+        >
+          <div className="p-4 space-y-3">
+            <Skeleton className="h-8 w-48" />
+            <Skeleton className="h-10 w-full" />
+            {Array.from({ length: 3 }).map((_, i) => (
+              <div key={i} className="space-y-2 border rounded-md p-3">
+                <Skeleton className="h-4 w-3/4" />
+                <Skeleton className="h-3 w-1/2" />
+                <div className="flex gap-2 mt-2">
+                  <Skeleton className="h-7 w-16" />
+                  <Skeleton className="h-7 w-16" />
+                  <Skeleton className="h-7 w-20" />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className={clsx(popupUi.container)}>
@@ -601,7 +676,7 @@ export const Popup = () => {
                       ref={inputRef}
                       rows={isBulkMode ? 4 : 1}
                       wrap={isBulkMode ? "soft" : "off"}
-                      placeholder={isBulkMode ? "Вставьте несколько ссылок" : "Paste a link or search"}
+                      placeholder={isBulkMode ? "Paste multiple links (one per line)" : "Paste a link or search"}
                       value={search}
                       onChange={(e) => {
                         setSearch(e.target.value);
@@ -759,7 +834,7 @@ export const Popup = () => {
                       variant="destructive"
                       className="w-full"
                     >
-                      <AlertTitle>Ошибка</AlertTitle>
+                      <AlertTitle>Error</AlertTitle>
                       <AlertDescription>{errorMessage}</AlertDescription>
                     </Alert>
                   </CSSTransition>
@@ -786,7 +861,7 @@ export const Popup = () => {
                       </DropdownMenuTrigger>
                       <DropdownMenuContent className="bg-background border border-border p-1 rounded z-30 shadow-md min-w-[160px] text-sm">
                         <DropdownMenuItem
-                          onSelect={() => setSortMode("date")}
+                          onSelect={() => handleSortMode("date")}
                           className={cn(
                             "flex items-center gap-2 px-2 py-1.5 rounded-md cursor-pointer",
                             sortMode === "date" && "text-muted-foreground"
@@ -795,7 +870,7 @@ export const Popup = () => {
                           <CalendarDays className="w-4 h-4" /> By Date
                         </DropdownMenuItem>
                         <DropdownMenuItem
-                          onSelect={() => setSortMode("alpha")}
+                          onSelect={() => handleSortMode("alpha")}
                           className={cn(
                             "flex items-center gap-2 px-2 py-1.5 rounded-md cursor-pointer",
                             sortMode === "alpha" && "text-muted-foreground"
@@ -805,7 +880,7 @@ export const Popup = () => {
                         </DropdownMenuItem>
                         <DropdownMenuSeparator className="h-px my-1 bg-border" />
                         <DropdownMenuItem
-                          onSelect={() => setSortDirection("desc")}
+                          onSelect={() => handleSortDir("desc")}
                           className={cn(
                             "flex items-center gap-2 px-2 py-1.5 rounded-md cursor-pointer",
                             sortDirection === "desc" && "text-muted-foreground"
@@ -814,7 +889,7 @@ export const Popup = () => {
                           <ChevronDown className="w-4 h-4" /> Newest First
                         </DropdownMenuItem>
                         <DropdownMenuItem
-                          onSelect={() => setSortDirection("asc")}
+                          onSelect={() => handleSortDir("asc")}
                           className={cn(
                             "flex items-center gap-2 px-2 py-1.5 rounded-md cursor-pointer",
                             sortDirection === "asc" && "text-muted-foreground"
@@ -854,7 +929,23 @@ export const Popup = () => {
                       onDelete={isAuthenticated ? handleDelete : undefined}
                     />
                   ))}
-                {/* Пагинация только если нет поиска и есть что пагинировать */}
+                {!shouldShowGlobalLoader &&
+                  sorted.length === 0 &&
+                  debouncedSearch.trim().length > 0 &&
+                  !isListLoading && (
+                    <div className="flex flex-col items-center justify-center py-8 text-center gap-2">
+                      <p className="text-sm text-muted-foreground">
+                        No results for &laquo;{debouncedSearch}&raquo;
+                      </p>
+                      <button
+                        className="text-xs text-blue-500 hover:underline"
+                        onClick={() => setSearch("")}
+                      >
+                        Clear search
+                      </button>
+                    </div>
+                  )}
+                {/* Pagination only when not searching and multiple pages */}
                 {!shouldShowGlobalLoader && debouncedSearch.trim().length === 0 && totalPages > 1 && renderPagination()}
                   </>
                 )}
@@ -885,7 +976,7 @@ export const Popup = () => {
           </>
         )}
       </div>
-      {/* Sidebar справа для web */}
+      {/* Sidebar for web */}
       {!isChromeExtension() && (
         <SubtitleWindow
           open={!!modalSubContent || isSummaryOpen}

@@ -172,7 +172,7 @@ export const SummaryPanel = ({ video }: SummaryPanelProps) => {
                     </Button>
                   </div>
                 </div>
-                {pollingMessage && hasActiveSummaries && (
+                {pollingMessage && (
                   <Alert variant="default" className="mt-3 border-amber-200 bg-amber-50">
                     <AlertCircle className="h-4 w-4 text-amber-600" />
                     <AlertDescription className="text-amber-700 text-xs">

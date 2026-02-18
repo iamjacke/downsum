@@ -14,16 +14,16 @@ export type YouTubeErrorType =
   | "unknown";
 
 export const YOUTUBE_ERROR_MESSAGES: Record<YouTubeErrorType, string> = {
-  video_unavailable: "Видео недоступно",
-  video_private: "Приватное видео",
-  age_restricted: "Возрастное ограничение",
-  geo_blocked: "Заблокировано в вашем регионе",
-  copyright_claim: "Заблокировано за нарушение авторских прав",
-  live_stream: "Прямой эфир - нет субтитров",
-  no_captions: "У видео нет субтитров",
-  rate_limited: "Слишком много запросов - попробуйте позже",
-  network_error: "Ошибка сети - попробуйте снова",
-  unknown: "Неизвестная ошибка",
+  video_unavailable: "This video is no longer available",
+  video_private: "This video is private",
+  age_restricted: "Age-restricted content",
+  geo_blocked: "Not available in your region",
+  copyright_claim: "Blocked due to copyright claim",
+  live_stream: "Live stream – no captions available",
+  no_captions: "This video has no captions",
+  rate_limited: "Too many requests – please try again later",
+  network_error: "Network error – please try again",
+  unknown: "Unknown error",
 };
 
 export const YOUTUBE_ERROR_RETRYABLE: Record<YouTubeErrorType, boolean> = {

@@ -123,8 +123,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     // Check for OAuth return
     const params = new URLSearchParams(window.location.search);
     if (params.get("auth") === "success") {
-      // Clean up URL
-      window.history.replaceState({}, "", window.location.pathname);
+      // Restore saved path if available
+      const savedPath = sessionStorage.getItem("auth_return_path");
+      sessionStorage.removeItem("auth_return_path");
+      window.history.replaceState({}, "", savedPath || window.location.pathname);
     }
 
     checkAuth();
