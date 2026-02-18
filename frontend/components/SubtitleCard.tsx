@@ -151,22 +151,36 @@ export const SubtitleCard = ({
             {errorMessage}
           </span>
 
-          {canRetry && (
-            <Button
-              variant="outline"
-              size="sm"
-              className="h-7 px-3 text-[11px] bg-white/90 hover:bg-white text-gray-800"
-              onClick={handleRetry}
-              disabled={isCurrentlyRetrying}
-            >
-              {isCurrentlyRetrying ? (
-                <RefreshCw className="h-3 w-3 animate-spin mr-1" />
-              ) : (
-                <RefreshCw className="h-3 w-3 mr-1" />
-              )}
-              Retry
-            </Button>
-          )}
+          <div className="flex items-center gap-2">
+            {canRetry && (
+              <Button
+                variant="outline"
+                size="sm"
+                className="h-7 px-3 text-[11px] bg-white/90 hover:bg-white text-gray-800"
+                onClick={handleRetry}
+                disabled={isCurrentlyRetrying}
+              >
+                {isCurrentlyRetrying ? (
+                  <RefreshCw className="h-3 w-3 animate-spin mr-1" />
+                ) : (
+                  <RefreshCw className="h-3 w-3 mr-1" />
+                )}
+                Retry
+              </Button>
+            )}
+
+            {onDelete && (
+              <Button
+                variant="outline"
+                size="sm"
+                className="h-7 px-3 text-[11px] bg-white/90 hover:bg-white text-gray-800"
+                onClick={() => onDelete(video.videoId)}
+              >
+                <Trash className="h-3 w-3 mr-1" />
+                Delete
+              </Button>
+            )}
+          </div>
 
           {video.url && (
             <a
@@ -220,12 +234,12 @@ export const SubtitleCard = ({
           )}
         </div>
 
-        {onDelete && (
+        {!isInactive && onDelete && (
           <Button
             onClick={() => onDelete(video.videoId)}
-            variant="destructive"
+            variant="ghost"
             size="icon"
-            className="absolute z-10 top-2 right-2"
+            className="shrink-0 text-muted-foreground hover:text-destructive"
             title="Delete"
           >
             <Trash className="w-4 h-4" />
