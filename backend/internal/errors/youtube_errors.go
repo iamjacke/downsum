@@ -21,7 +21,7 @@ const (
 	YouTubeErrorCopyrightClaim YouTubeErrorType = "copyright_claim"
 	// YouTubeErrorLiveStream - live streams don't have subtitles
 	YouTubeErrorLiveStream YouTubeErrorType = "live_stream"
-	// YouTubeErrorNoCaptions - video has no captions/subtitles available
+	// YouTubeErrorNoCaptions - downsub reported no captions (may be transient/ASR not detected)
 	YouTubeErrorNoCaptions YouTubeErrorType = "no_captions"
 	// YouTubeErrorRateLimited - too many requests
 	YouTubeErrorRateLimited YouTubeErrorType = "rate_limited"
@@ -81,7 +81,7 @@ var terminalErrors = map[YouTubeErrorType]bool{
 	YouTubeErrorGeoBlocked:       false, // Could be accessed from different region/VPN
 	YouTubeErrorCopyrightClaim:   true,  // Copyright block - terminal
 	YouTubeErrorLiveStream:       true,  // Live streams never have subs - terminal
-	YouTubeErrorNoCaptions:       true,  // No captions uploaded - terminal
+	YouTubeErrorNoCaptions:       false, // downsub.com can be wrong (ASR/transient) - allow user retry
 	YouTubeErrorRateLimited:      false, // Temporary - retry later
 	YouTubeErrorNetworkError:     false, // Temporary - retry later
 	YouTubeErrorUnknown:          false, // Unknown - allow retry

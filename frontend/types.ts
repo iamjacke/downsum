@@ -33,7 +33,7 @@ export const YOUTUBE_ERROR_RETRYABLE: Record<YouTubeErrorType, boolean> = {
   geo_blocked: false,
   copyright_claim: false,
   live_stream: false,
-  no_captions: false,
+  no_captions: true,  // downsub can be wrong (ASR captions) — allow retry
   rate_limited: true,
   network_error: true,
   unknown: true,

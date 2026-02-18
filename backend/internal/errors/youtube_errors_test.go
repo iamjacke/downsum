@@ -27,11 +27,11 @@ func TestClassifyErrorString(t *testing.T) {
 			wantAction:    ActionDelete,
 		},
 		{
-			name:          "no captions - terminal",
+			name:          "no captions - retryable (downsub can be wrong)",
 			errorStr:      "subtitles are disabled for this video",
-			wantTerminal:  true,
+			wantTerminal:  false,
 			wantRetryable: false,
-			wantAction:    ActionDelete,
+			wantAction:    ActionManual,
 		},
 		{
 			name:          "rate limited - wait",
@@ -95,7 +95,7 @@ func TestYouTubeError_IsTerminal(t *testing.T) {
 	}{
 		{"unavailable is terminal", YouTubeErrorVideoUnavailable, true},
 		{"private is terminal", YouTubeErrorVideoPrivate, true},
-		{"no captions is terminal", YouTubeErrorNoCaptions, true},
+		{"no captions is not terminal (downsub can be wrong)", YouTubeErrorNoCaptions, false},
 		{"rate limited is not terminal", YouTubeErrorRateLimited, false},
 		{"network error is not terminal", YouTubeErrorNetworkError, false},
 		{"unknown is not terminal", YouTubeErrorUnknown, false},
