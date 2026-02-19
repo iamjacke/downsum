@@ -14,6 +14,7 @@ import (
 	"time"
 
 	"github.com/Jacke/downsum/internal/downsub"
+	apperrors "github.com/Jacke/downsum/internal/errors"
 	"github.com/Jacke/downsum/internal/storage"
 	"go.uber.org/zap"
 )
@@ -224,23 +225,30 @@ func (s *SubtitleContentService) GetSubtitleGoOutputWithRetry(ctx context.Contex
 	return nil, fmt.Errorf("failed after %d retries: %w", maxRetries, lastErr)
 }
 
-// shouldRetryError determines if an error is retryable (network-related)
+// shouldRetryError determines if an error is worth retrying at the service level.
+// Uses typed YouTubeError when available; falls back to string matching for raw network errors.
 func (s *SubtitleContentService) shouldRetryError(err error) bool {
-	errStr := strings.ToLower(err.Error())
-
-	retryableErrors := []string{
-		"read timed out",
-		"timeout",
-		"connection refused",
-		"network is unreachable",
-		"no route to host",
-		"connection reset",
-		"broken pipe",
-		"context deadline exceeded",
+	var ytErr *apperrors.YouTubeError
+	if errors.As(err, &ytErr) {
+		switch ytErr.Type {
+		case apperrors.YouTubeErrorNoCaptions:
+			// downsub.com sometimes returns false no_captions on first attempt; retry.
+			return true
+		case apperrors.YouTubeErrorRateLimited, apperrors.YouTubeErrorNetworkError:
+			return true
+		default:
+			return false
+		}
 	}
 
-	for _, retryable := range retryableErrors {
-		if strings.Contains(errStr, retryable) {
+	// Fallback: raw network errors not wrapped in YouTubeError.
+	errStr := strings.ToLower(err.Error())
+	for _, pattern := range []string{
+		"read timed out", "timeout", "connection refused",
+		"network is unreachable", "no route to host",
+		"connection reset", "broken pipe", "context deadline exceeded",
+	} {
+		if strings.Contains(errStr, pattern) {
 			return true
 		}
 	}

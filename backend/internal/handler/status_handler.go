@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"net/http"
 	"strconv"
+	"strings"
 
 	"github.com/Jacke/downsum/internal/model"
 	"github.com/Jacke/downsum/internal/service"
@@ -62,12 +63,28 @@ func (h *StatusHandler) Handle(w http.ResponseWriter, r *http.Request) {
 
 	status := h.statusSvc.GetSubtitleStatus(videoID)
 	response := model.StatusResponse{
-		State:    string(status.Type),
-		Progress: float64(status.Progress),
+		State:     string(status.Type),
+		Progress:  float64(status.Progress),
+		Error:     status.Error,
+		ErrorType: extractErrorType(status.Error),
 	}
 
 	w.Header().Set("Content-Type", "application/json")
 	json.NewEncoder(w).Encode(response)
+}
+
+// extractErrorType parses the error type code from a YouTubeError message.
+// Input format: "youtube error [no_captions]: ..."
+// Returns the bracketed code, e.g. "no_captions", or "" if not a YouTube error.
+func extractErrorType(errMsg string) string {
+	start := strings.Index(errMsg, "[")
+
+	end := strings.Index(errMsg, "]")
+	if start >= 0 && end > start {
+		return errMsg[start+1 : end]
+	}
+
+	return ""
 }
 
 // GetSummaryStatus handles GET /api/status/summary/{subtitleID}

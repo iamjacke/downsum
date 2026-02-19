@@ -17,6 +17,8 @@ type SubtitleContent struct {
 type StatusResponse struct {
 	State    string  `json:"state"`
 	Progress float64 `json:"progress"`
+	Error    string  `json:"error,omitempty"`
+	ErrorType string `json:"error_type,omitempty"`
 }
 
 // LoginResponse represents the response for login
