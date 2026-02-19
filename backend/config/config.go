@@ -328,6 +328,12 @@ func loadFromEnv(cfg *Config) error {
 	cfg.Ytdlp.CookiesFile = getEnv("YTDLP_COOKIES_FILE", cfg.Ytdlp.CookiesFile)
 	cfg.Ytdlp.ProxyURL = getEnv("YTDLP_PROXY_URL", cfg.Ytdlp.ProxyURL)
 
+	if v := os.Getenv("YTDLP_ENABLED"); v == "false" {
+		cfg.Ytdlp.Enabled = false
+	} else if v == "true" {
+		cfg.Ytdlp.Enabled = true
+	}
+
 	return nil
 }
 

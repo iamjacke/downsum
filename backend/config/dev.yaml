@@ -201,7 +201,7 @@ timeouts:
 
 # yt-dlp subtitle fetcher (primary source; downsub.com is fallback)
 ytdlp:
-  enabled: false          # set true locally if yt-dlp is installed
+  enabled: true           # override with YTDLP_ENABLED=false to disable
   binary_path: "yt-dlp"
   cookies_file: ""        # override with YTDLP_COOKIES_FILE env var
   proxy_url: ""           # override with YTDLP_PROXY_URL env var
