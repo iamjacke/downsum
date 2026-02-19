@@ -16,6 +16,7 @@ import (
 	"github.com/Jacke/downsum/internal/downsub"
 	apperrors "github.com/Jacke/downsum/internal/errors"
 	"github.com/Jacke/downsum/internal/storage"
+	"github.com/Jacke/downsum/internal/ytdlp"
 	"go.uber.org/zap"
 )
 
@@ -41,9 +42,10 @@ var (
 // It provides functionality to manage subtitle files in different formats,
 // including raw text, SRT, and metadata files.
 type SubtitleContentService struct {
-	storage storage.Storage
-	subSvc  SubtitleServiceInterface
-	logger  *zap.Logger
+	storage    storage.Storage
+	subSvc     SubtitleServiceInterface
+	logger     *zap.Logger
+	ytdlpFetch *ytdlp.Fetcher // optional; nil means use downsub only
 }
 
 // NewSubtitleContentService creates a new instance of SubtitleContentService.
@@ -63,6 +65,13 @@ func NewSubtitleContentService(storage storage.Storage, subSvc SubtitleServiceIn
 		subSvc:  subSvc,
 		logger:  logger,
 	}
+}
+
+// SetYtdlpFetcher configures an optional yt-dlp fetcher.
+// When set and the binary is available, GetSubtitleGoOutput tries yt-dlp first
+// and falls back to downsub.com on failure.
+func (s *SubtitleContentService) SetYtdlpFetcher(f *ytdlp.Fetcher) {
+	s.ytdlpFetch = f
 }
 
 // GetSubtitleContent retrieves the content of a subtitle file.
@@ -146,9 +155,60 @@ func (s *SubtitleContentService) DeleteSubtitleContent(ctx context.Context, vide
 	return s.storage.Delete(ctx, videoID)
 }
 
-// GetSubtitleGoOutput retrieves subtitle metadata using the built-in downsub client
+// GetSubtitleGoOutput retrieves subtitle metadata.
+// When a yt-dlp fetcher is configured and the binary is available it is tried
+// first; on success the SRT and TXT files are saved to storage immediately and
+// a sentinel PyOutput is returned so DownloadAndSaveSubtitleWithPyOut knows to
+// read from storage instead of making a network request.
+// If yt-dlp is unavailable or fails, the call falls through to the downsub.com
+// client.
 func (s *SubtitleContentService) GetSubtitleGoOutput(ctx context.Context, videoID string) (*PyOutput, error) {
 	videoURL := fmt.Sprintf("https://www.youtube.com/watch?v=%s", videoID)
+
+	if s.ytdlpFetch != nil && s.ytdlpFetch.Available(ctx) {
+		pyOut, err := s.fetchWithYtdlp(ctx, videoID, videoURL)
+		if err == nil {
+			return pyOut, nil
+		}
+
+		s.logger.Warn("yt-dlp fetch failed, falling back to downsub",
+			zap.String("videoID", videoID),
+			zap.Error(err))
+	}
+
+	return s.fetchWithDownsub(ctx, videoID, videoURL)
+}
+
+// fetchWithYtdlp runs yt-dlp, saves both subtitle formats to storage, and
+// returns a sentinel PyOutput. Callers should not attempt to download again.
+func (s *SubtitleContentService) fetchWithYtdlp(ctx context.Context, videoID, videoURL string) (*PyOutput, error) {
+	result, err := s.ytdlpFetch.Fetch(ctx, videoURL)
+	if err != nil {
+		return nil, err
+	}
+
+	// Save SRT.
+	srtPath := filepath.Join(videoID, "subtitle.srt")
+	if saveErr := s.storage.SaveFile(ctx, srtPath, result.SRT); saveErr != nil {
+		return nil, fmt.Errorf("ytdlp: save srt: %w", saveErr)
+	}
+
+	// Save TXT.
+	txtPath := filepath.Join(videoID, "subtitle.txt")
+	if saveErr := s.storage.SaveFile(ctx, txtPath, result.TXT); saveErr != nil {
+		return nil, fmt.Errorf("ytdlp: save txt: %w", saveErr)
+	}
+
+	s.logger.Info("yt-dlp subtitles saved",
+		zap.String("videoID", videoID),
+		zap.String("title", result.Title),
+		zap.String("lang", result.Language))
+
+	return &PyOutput{Title: result.Title, Token: ytdlp.Sentinel}, nil
+}
+
+// fetchWithDownsub is the original downsub.com based fetch path.
+func (s *SubtitleContentService) fetchWithDownsub(ctx context.Context, videoID, videoURL string) (*PyOutput, error) {
 	ctxTimeout, cancel := context.WithTimeout(ctx, DefaultDownloadTimeout)
 	defer cancel()
 
@@ -160,15 +220,18 @@ func (s *SubtitleContentService) GetSubtitleGoOutput(ctx context.Context, videoI
 				zap.Error(err))
 			return nil, fmt.Errorf("downsub did not return title/token: %w", err)
 		}
+
 		s.logger.Error("error fetching from downsub",
 			zap.String("videoID", videoID),
 			zap.Error(err))
+
 		return nil, err
 	}
 
 	if result == nil || result.Token == "" || result.Title == "" {
 		s.logger.Error("downsub returned empty result",
 			zap.String("videoID", videoID))
+
 		return nil, fmt.Errorf("downsub did not return title/token")
 	}
 
@@ -259,8 +322,23 @@ func (s *SubtitleContentService) shouldRetryError(err error) bool {
 	return false
 }
 
-// DownloadAndSaveSubtitleWithPyOut downloads and saves subtitle file using downsub metadata
+// DownloadAndSaveSubtitleWithPyOut downloads and saves subtitle file using downsub metadata.
+// When pyOut.Token is ytdlp.Sentinel the files were already saved by fetchWithYtdlp;
+// this method simply reads and returns the existing content from storage.
 func (s *SubtitleContentService) DownloadAndSaveSubtitleWithPyOut(ctx context.Context, videoID string, format string, pyOut *PyOutput) ([]byte, error) {
+	// yt-dlp path: files are already in storage.
+	if pyOut.Token == ytdlp.Sentinel {
+		path := filepath.Join(videoID, fmt.Sprintf("subtitle.%s", format))
+		content, err := s.storage.Get(ctx, path)
+
+		if err != nil {
+			return nil, fmt.Errorf("ytdlp: subtitle.%s not found in storage: %w", format, err)
+		}
+
+		return content, nil
+	}
+
+	// downsub.com path: download from remote.
 	baseURL := "https://download.subtitle.to/"
 	encodedTitle := strings.ReplaceAll(url.QueryEscape(pyOut.Title), "+", "%20")
 	downloadURL := fmt.Sprintf("%s?title=%s&url=%s&type=%s", baseURL, encodedTitle, pyOut.Token, format)
@@ -279,6 +357,7 @@ func (s *SubtitleContentService) DownloadAndSaveSubtitleWithPyOut(ctx context.Co
 			zap.Error(err),
 			zap.String("videoID", videoID),
 			zap.String("format", format))
+
 		return nil, err
 	}
 

@@ -33,6 +33,7 @@ import (
 	"github.com/Jacke/downsum/internal/worker"
 	"github.com/Jacke/downsum/internal/workflow"
 	"github.com/Jacke/downsum/internal/youtube"
+	"github.com/Jacke/downsum/internal/ytdlp"
 	"github.com/aws/aws-sdk-go-v2/service/s3"
 	"github.com/go-chi/chi/v5"
 	chimiddleware "github.com/go-chi/chi/v5/middleware"
@@ -350,6 +351,9 @@ func (app *App) initServices(cfg *config.Config) error {
 	// Set the subtitleSvc reference in contentSvc to complete the wiring
 	app.contentSvc = service.NewSubtitleContentService(app.storageSvc, app.subtitleSvc, app.logger)
 
+	// Optionally wire yt-dlp fetcher as the primary subtitle source.
+	app.initYtdlpFetcher(cfg)
+
 	// Initialize AI services
 	app.providerFactory = service.NewProviderFactory(&app.cfg.AI, app.logger)
 	app.tokenCounter, err = service.NewTokenCounter()
@@ -532,6 +536,40 @@ func (app *App) initRAGServices(cfg *config.Config) {
 		app.notebookSvc.SetProviderFactory(app.providerFactory)
 		app.logger.Info("Notebook service initialized with AI provider factory")
 	}
+}
+
+// initYtdlpFetcher wires a yt-dlp Fetcher into the SubtitleContentService when
+// the ytdlp section of the config has enabled=true.
+// The cookies file path is resolved in order:
+//  1. cfg.Ytdlp.CookiesFile (yaml / YTDLP_COOKIES_FILE env var)
+//  2. /tmp/yt-dlp/youtube_cookies.txt when YTDL_COOKIES_B64 was provided
+//     (written by initYouTubeCookies earlier in startup).
+func (app *App) initYtdlpFetcher(cfg *config.Config) {
+	if !cfg.Ytdlp.Enabled {
+		app.logger.Info("yt-dlp fetcher disabled in config")
+		return
+	}
+
+	cookiesFile := cfg.Ytdlp.CookiesFile
+	if cookiesFile == "" && os.Getenv("YTDL_COOKIES_B64") != "" {
+		cookiesFile = "/tmp/yt-dlp/youtube_cookies.txt"
+	}
+
+	timeout := time.Duration(cfg.Ytdlp.TimeoutSeconds) * time.Second
+
+	fetcher := ytdlp.New(ytdlp.Config{
+		BinaryPath:  cfg.Ytdlp.BinaryPath,
+		CookiesFile: cookiesFile,
+		ProxyURL:    cfg.Ytdlp.ProxyURL,
+		Timeout:     timeout,
+	}, app.logger)
+
+	app.contentSvc.SetYtdlpFetcher(fetcher)
+
+	app.logger.Info("yt-dlp fetcher configured",
+		zap.String("binary", cfg.Ytdlp.BinaryPath),
+		zap.Bool("cookies", cookiesFile != ""),
+		zap.Bool("proxy", cfg.Ytdlp.ProxyURL != ""))
 }
 
 // initWorkerPool initializes the worker pool and registers task handlers.

@@ -154,6 +154,15 @@ type Config struct {
 		} `yaml:"bulk_subtitles"`
 		// Additional endpoints can be added here following the same pattern
 	} `yaml:"rate_limit"`
+
+	// Ytdlp settings for the yt-dlp based subtitle fetcher
+	Ytdlp struct {
+		Enabled        bool   `yaml:"enabled"`
+		BinaryPath     string `yaml:"binary_path"`
+		CookiesFile    string `yaml:"cookies_file"`
+		ProxyURL       string `yaml:"proxy_url"`
+		TimeoutSeconds int    `yaml:"timeout_seconds"`
+	} `yaml:"ytdlp"`
 }
 
 // AppConfig is the global configuration instance
@@ -314,6 +323,10 @@ func loadFromEnv(cfg *Config) error {
 	cfg.RateLimit.SubtitlesFetch.Requests = getEnvInt("SUBTITLES_FETCH_REQUESTS", cfg.RateLimit.SubtitlesFetch.Requests)
 	cfg.RateLimit.SubtitlesFetch.PerSeconds = getEnvInt("SUBTITLES_FETCH_PER_SECONDS", cfg.RateLimit.SubtitlesFetch.PerSeconds)
 	cfg.RateLimit.SubtitlesFetch.Burst = getEnvInt("SUBTITLES_FETCH_BURST", cfg.RateLimit.SubtitlesFetch.Burst)
+
+	// Ytdlp settings
+	cfg.Ytdlp.CookiesFile = getEnv("YTDLP_COOKIES_FILE", cfg.Ytdlp.CookiesFile)
+	cfg.Ytdlp.ProxyURL = getEnv("YTDLP_PROXY_URL", cfg.Ytdlp.ProxyURL)
 
 	return nil
 }

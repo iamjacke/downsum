@@ -197,4 +197,12 @@ rag:
 timeouts:
   http_client: 30s
   storage: 60s
-  download: 5m 
+  download: 5m
+
+# yt-dlp subtitle fetcher (primary source; downsub.com is fallback)
+ytdlp:
+  enabled: false          # set true locally if yt-dlp is installed
+  binary_path: "yt-dlp"
+  cookies_file: ""        # override with YTDLP_COOKIES_FILE env var
+  proxy_url: ""           # override with YTDLP_PROXY_URL env var
+  timeout_seconds: 120
