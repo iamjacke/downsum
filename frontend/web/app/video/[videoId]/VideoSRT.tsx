@@ -63,7 +63,7 @@ export function VideoSRT({ srt }: { srt: string | null }) {
     };
   }, [srt]);
 
-  // Вычисление активного блока
+  // Compute active block
   useEffect(() => {
     if (!srt) {
       setActiveSrtIdx(-1);
@@ -83,14 +83,14 @@ export function VideoSRT({ srt }: { srt: string | null }) {
     setActiveSrtIdx(idx);
   }, [currentTime, srt]);
 
-  // Автоскролл
+  // Auto-scroll
   useEffect(() => {
     if (activeSrtIdx !== -1 && srtRefs.current[activeSrtIdx]) {
       srtRefs.current[activeSrtIdx]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
   }, [activeSrtIdx, currentTime]);
 
-  if (!srt) return <span style={{ color: '#aaa' }}>Нет SRT</span>;
+  if (!srt) return <span style={{ color: '#aaa' }}>No SRT</span>;
   const blocks = parseSRT(srt);
   return (
     <div style={{ fontFamily: 'JetBrains Mono, Fira Mono, Menlo, monospace', fontSize: 15, color: '#1e293b', maxHeight: 400, overflowY: 'auto' }}>

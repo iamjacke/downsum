@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Простой тест IPv6 connectivity к Supabase
-Запустите: python3 test_ipv6.py
+Simple IPv6 connectivity test to Supabase
+Run with: python3 test_ipv6.py
 """
 
 import socket
@@ -12,81 +12,81 @@ def test_ipv6_connection():
     port = 5432
 
     print("=" * 60)
-    print("ТЕСТ IPv6 ПОДКЛЮЧЕНИЯ К SUPABASE")
+    print("IPv6 CONNECTION TEST TO SUPABASE")
     print("=" * 60)
     print()
 
-    # Проверяем поддержку IPv6
-    print("1. Проверка поддержки IPv6 на вашем Mac...")
+    # Check IPv6 support
+    print("1. Checking IPv6 support on your machine...")
     if not socket.has_ipv6:
-        print("   ❌ IPv6 НЕ поддерживается")
+        print("   ❌ IPv6 is NOT supported")
         return False
-    print("   ✅ IPv6 поддерживается")
+    print("   ✅ IPv6 is supported")
     print()
 
-    # Создаём IPv6 socket
-    print("2. Создание IPv6 socket...")
+    # Create IPv6 socket
+    print("2. Creating IPv6 socket...")
     try:
         sock = socket.socket(socket.AF_INET6, socket.SOCK_STREAM)
         sock.settimeout(10)
-        print("   ✅ IPv6 socket создан")
+        print("   ✅ IPv6 socket created")
     except Exception as e:
-        print(f"   ❌ Ошибка создания socket: {e}")
+        print(f"   ❌ Socket creation error: {e}")
         return False
     print()
 
-    # Пытаемся подключиться
-    print(f"3. Подключение к [{ipv6_addr}]:{port}...")
+    # Attempt to connect
+    print(f"3. Connecting to [{ipv6_addr}]:{port}...")
     try:
         sock.connect((ipv6_addr, port))
 
-        # Получаем информацию о соединении
+        # Get connection details
         local = sock.getsockname()
         remote = sock.getpeername()
 
-        print("   ✅ УСПЕШНО ПОДКЛЮЧЕНО!")
+        print("   ✅ CONNECTED SUCCESSFULLY!")
         print()
-        print("   Детали соединения:")
-        print(f"   • Локальный IPv6:  {local[0]}")
-        print(f"   • Локальный порт:  {local[1]}")
-        print(f"   • Удалённый IPv6:  {remote[0]}")
-        print(f"   • Удалённый порт:  {remote[1]}")
+        print("   Connection details:")
+        print(f"   • Local IPv6:   {local[0]}")
+        print(f"   • Local port:   {local[1]}")
+        print(f"   • Remote IPv6:  {remote[0]}")
+        print(f"   • Remote port:  {remote[1]}")
         print()
 
-        # Проверяем тип адреса
+        # Check address type
         if local[0].startswith('fd00::') or local[0].startswith('fd'):
-            print("   ℹ️  Используется туннель (ULA адрес fd00::)")
+            print("   ℹ️  Using a tunnel (ULA address fd00::)")
         elif local[0].startswith('2'):
-            print("   ℹ️  Используется публичный IPv6")
+            print("   ℹ️  Using a public IPv6 address")
         else:
-            print(f"   ℹ️  Локальный адрес: {local[0]}")
+            print(f"   ℹ️  Local address: {local[0]}")
 
         sock.close()
         print()
         print("=" * 60)
-        print("РЕЗУЛЬТАТ: IPv6 РАБОТАЕТ! ✅")
+        print("RESULT: IPv6 IS WORKING! ✅")
         print("=" * 60)
         return True
 
     except socket.timeout:
-        print("   ❌ TIMEOUT: Не удалось подключиться за 10 секунд")
+        print("   ❌ TIMEOUT: Could not connect within 10 seconds")
         print()
-        print("   Возможные причины:")
-        print("   • IPv6 routing не настроен")
-        print("   • Firewall блокирует IPv6")
-        print("   • Сервер недоступен")
+        print("   Possible reasons:")
+        print("   • IPv6 routing is not configured")
+        print("   • Firewall is blocking IPv6")
+        print("   • Server is unreachable")
         return False
 
     except socket.gaierror as e:
-        print(f"   ❌ DNS/Address ошибка: {e}")
+        print(f"   ❌ DNS/Address error: {e}")
         return False
 
     except Exception as e:
-        print(f"   ❌ Ошибка подключения: {e}")
+        print(f"   ❌ Connection error: {e}")
         print()
-        print("   Возможные причины:")
-        print("   • У вас нет IPv6 connectivity")
-        print("   • Сервер отклонил подключение")
+        print("   Possible reasons:")
+        print("   • You have no IPv6 connectivity")
+        print("   • Server rejected the connection")
         return False
     finally:
         try:

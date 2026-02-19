@@ -12,17 +12,17 @@ import (
 	"github.com/jmoiron/sqlx"
 )
 
-// SQLitePromptTemplateRepository реализует репозиторий для работы с prompt templates через sql.DB (deprecated).
+// SQLitePromptTemplateRepository implements the repository for working with prompt templates via sql.DB (deprecated).
 type SQLitePromptTemplateRepository struct {
 	db *sql.DB
 }
 
-// NewSQLitePromptTemplateRepository создает новый экземпляр SQLitePromptTemplateRepository.
+// NewSQLitePromptTemplateRepository creates a new SQLitePromptTemplateRepository instance.
 func NewSQLitePromptTemplateRepository(db *sql.DB) *SQLitePromptTemplateRepository {
 	return &SQLitePromptTemplateRepository{db: db}
 }
 
-// Create создает новый prompt template.
+// Create creates a new prompt template.
 func (r *SQLitePromptTemplateRepository) Create(ctx context.Context, template *model.PromptTemplate) error {
 	if strings.TrimSpace(template.Language) == "" {
 		template.Language = "en"
@@ -58,7 +58,7 @@ func (r *SQLitePromptTemplateRepository) Create(ctx context.Context, template *m
 	return nil
 }
 
-// Get получает prompt template по ID.
+// Get retrieves a prompt template by ID.
 func (r *SQLitePromptTemplateRepository) Get(ctx context.Context, id int64) (*model.PromptTemplate, error) {
 	query := `
 		SELECT id, name, template, description, language, owner_user_id, created_at, updated_at
@@ -92,7 +92,7 @@ func (r *SQLitePromptTemplateRepository) Get(ctx context.Context, id int64) (*mo
 	return &template, nil
 }
 
-// List возвращает список всех prompt templates.
+// List returns a list of all prompt templates.
 func (r *SQLitePromptTemplateRepository) List(ctx context.Context) ([]*model.PromptTemplate, error) {
 	query := `
 		SELECT id, name, template, description, language, owner_user_id, created_at, updated_at
@@ -181,7 +181,7 @@ func (r *SQLitePromptTemplateRepository) ListForUser(ctx context.Context, userID
 	return templates, nil
 }
 
-// Delete удаляет prompt template по ID.
+// Delete deletes a prompt template by ID.
 func (r *SQLitePromptTemplateRepository) Delete(ctx context.Context, id int64) error {
 	query := `DELETE FROM prompt_templates WHERE id = ?`
 	result, err := r.db.ExecContext(ctx, query, id)
@@ -201,7 +201,7 @@ func (r *SQLitePromptTemplateRepository) Delete(ctx context.Context, id int64) e
 	return nil
 }
 
-// Update обновляет существующий prompt template.
+// Update updates an existing prompt template.
 func (r *SQLitePromptTemplateRepository) Update(ctx context.Context, template *model.PromptTemplate) error {
 	if strings.TrimSpace(template.Language) == "" {
 		template.Language = "en"
@@ -239,17 +239,17 @@ func (r *SQLitePromptTemplateRepository) Update(ctx context.Context, template *m
 	return nil
 }
 
-// promptTemplateRepository реализует репозиторий для работы с prompt templates через sqlx.DB.
+// promptTemplateRepository implements the repository for working with prompt templates via sqlx.DB.
 type promptTemplateRepository struct {
 	db *sqlx.DB
 }
 
-// NewPromptTemplateRepository создает новый экземпляр promptTemplateRepository.
+// NewPromptTemplateRepository creates a new promptTemplateRepository instance.
 func NewPromptTemplateRepository(db *sqlx.DB) *promptTemplateRepository {
 	return &promptTemplateRepository{db: db}
 }
 
-// Create создает новый prompt template.
+// Create creates a new prompt template.
 func (r *promptTemplateRepository) Create(ctx context.Context, template *model.PromptTemplate) error {
 	if strings.TrimSpace(template.Language) == "" {
 		template.Language = "en"
@@ -289,7 +289,7 @@ func (r *promptTemplateRepository) Create(ctx context.Context, template *model.P
 	return nil
 }
 
-// Get получает prompt template по ID.
+// Get retrieves a prompt template by ID.
 func (r *promptTemplateRepository) Get(ctx context.Context, id int64) (*model.PromptTemplate, error) {
 	query := `
 		SELECT id, name, template, description, language, intent, owner_user_id, created_at, updated_at
@@ -324,7 +324,7 @@ func (r *promptTemplateRepository) Get(ctx context.Context, id int64) (*model.Pr
 	return &template, nil
 }
 
-// List возвращает список всех prompt templates.
+// List returns a list of all prompt templates.
 func (r *promptTemplateRepository) List(ctx context.Context) ([]*model.PromptTemplate, error) {
 	query := `
 		SELECT id, name, template, description, language, intent, owner_user_id, created_at, updated_at
@@ -415,7 +415,7 @@ func (r *promptTemplateRepository) ListForUser(ctx context.Context, userID int64
 	return templates, nil
 }
 
-// Delete удаляет prompt template по ID.
+// Delete deletes a prompt template by ID.
 func (r *promptTemplateRepository) Delete(ctx context.Context, id int64) error {
 	query := `DELETE FROM prompt_templates WHERE id = ?`
 	result, err := r.db.ExecContext(ctx, query, id)
@@ -435,7 +435,7 @@ func (r *promptTemplateRepository) Delete(ctx context.Context, id int64) error {
 	return nil
 }
 
-// Update обновляет существующий prompt template.
+// Update updates an existing prompt template.
 func (r *promptTemplateRepository) Update(ctx context.Context, template *model.PromptTemplate) error {
 	if strings.TrimSpace(template.Language) == "" {
 		template.Language = "en"

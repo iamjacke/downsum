@@ -70,7 +70,7 @@ export async function getLatestTabsSnapshot(): Promise<LatestTabsSnapshotRespons
     const response = await apiClient.get("/api/v1/browser-tabs/latest");
 
     if (response.status === 401) {
-      throw new BrowserTabsApiError("Нужно войти в систему", 401);
+      throw new BrowserTabsApiError("Authentication required", 401);
     }
 
     if (response.status === 404) {
@@ -117,7 +117,7 @@ export async function getLatestTabsSnapshot(): Promise<LatestTabsSnapshotRespons
 
     // Handle AuthError from api-client (401/403)
     if (error instanceof AuthError) {
-      throw new BrowserTabsApiError("Нужно войти в систему", error.status);
+      throw new BrowserTabsApiError("Authentication required", error.status);
     }
 
     // Handle network errors

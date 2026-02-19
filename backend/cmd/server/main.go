@@ -41,7 +41,7 @@ func main() {
 	syncS3 := flag.Bool("sync-s3", false, "Sync local storage to S3 and exit")
 	flag.Parse()
 
-	// Определяем путь к конфигурации
+	// Determine the configuration path
 	configPath := os.Getenv("CONFIG_PATH")
 	if configPath == "" {
 		env := os.Getenv("APP_ENV")
@@ -62,13 +62,13 @@ func main() {
 		return
 	}
 
-	// Создаем приложение
+	// Create the application
 	application, err := app.New(configPath)
 	if err != nil {
 		log.Fatalf("Failed to create application: %v", err)
 	}
 
-	// Запускаем приложение
+	// Run the application
 	if err := application.Run(); err != nil {
 		log.Fatalf("Application error: %v", err)
 	}

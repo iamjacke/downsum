@@ -18,10 +18,10 @@ VALUES
         NULL
     ),
     (
-        'Учебный конспект',
-        'Сделай структурированный учебный конспект: ключевые термины, определения, примеры и связи между идеями.\n\n{{.Content}}',
-        'Структурированный конспект с определениями и примерами.',
-        'ru',
+        'Study Notes',
+        'Create a structured study outline: key terms, definitions, examples, and connections between ideas.\n\n{{.Content}}',
+        'Structured outline with definitions and examples.',
+        'en',
         'study',
         NULL
     ),
@@ -34,10 +34,10 @@ VALUES
         NULL
     ),
     (
-        'Русские тезисы',
-        'Сформулируй короткие тезисы и главные идеи. Используй нумерованный список.\n\n{{.Content}}',
-        'Короткие тезисы и главные идеи.',
-        'ru',
+        'Key Theses',
+        'Formulate concise theses and main ideas. Use a numbered list.\n\n{{.Content}}',
+        'Concise theses and main ideas.',
+        'en',
         'overview',
         NULL
     ),
@@ -55,8 +55,8 @@ DELETE FROM prompt_templates
 WHERE name IN (
     'Quick Digest',
     'Actionable Notes',
-    'Учебный конспект',
+    'Study Notes',
     'Highlights + Quotes',
-    'Русские тезисы',
+    'Key Theses',
     'Tech Breakdown'
 );

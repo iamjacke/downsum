@@ -10,19 +10,19 @@ import (
 )
 
 func setupTestStorage(t *testing.T) (*StorageService, func()) {
-	// Создаем временную директорию для тестов
+	// Create a temporary directory for tests
 	tempDir, err := os.MkdirTemp("", "storage_test")
 	if err != nil {
 		t.Fatalf("Failed to create temp dir: %v", err)
 	}
 
-	// Создаем логгер
+	// Create logger
 	logger, _ := zap.NewDevelopment()
 
-	// Создаем сервис
+	// Create service
 	service := NewStorageService(logger)
 
-	// Функция очистки
+	// Cleanup function
 	cleanup := func() {
 		os.RemoveAll(tempDir)
 	}
@@ -37,13 +37,13 @@ func TestStorageService_SaveGetSubtitle(t *testing.T) {
 	videoID := "test123"
 	content := []byte("test subtitle content")
 
-	// Сохраняем субтитры
+	// Save subtitles
 	err := service.SaveSubtitle(videoID, "srt", content)
 	if err != nil {
 		t.Fatalf("Failed to save subtitle: %v", err)
 	}
 
-	// Получаем субтитры
+	// Retrieve subtitles
 	path := filepath.Join(videoID, "subtitle.srt")
 	retrieved, err := service.Get(context.Background(), path)
 	if err != nil {
@@ -62,13 +62,13 @@ func TestStorageService_SaveGetMetadata(t *testing.T) {
 	videoID := "test123"
 	metadata := []byte(`{"title": "Test Video", "duration": 120}`)
 
-	// Сохраняем метаданные
+	// Save metadata
 	err := service.SaveMetadata(videoID, metadata)
 	if err != nil {
 		t.Fatalf("Failed to save metadata: %v", err)
 	}
 
-	// Получаем метаданные
+	// Retrieve metadata
 	path := filepath.Join(videoID, "metadata.json")
 	retrieved, err := service.Get(context.Background(), path)
 	if err != nil {

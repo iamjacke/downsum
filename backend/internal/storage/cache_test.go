@@ -22,7 +22,7 @@ func TestLRUCache_Evict(t *testing.T) {
 	cache := NewLRUCache(2, 1024*1024)
 	cache.Set("a", []byte("1"), time.Second)
 	cache.Set("b", []byte("2"), time.Second)
-	cache.Set("c", []byte("3"), time.Second) // вытеснит "a"
+	cache.Set("c", []byte("3"), time.Second) // will evict "a"
 
 	if _, ok := cache.Get("a"); ok {
 		t.Error("expected 'a' to be evicted")

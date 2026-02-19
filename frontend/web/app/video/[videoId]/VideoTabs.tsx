@@ -5,7 +5,7 @@ import ReactMarkdown from "react-markdown";
 const API_HOST = process.env.NEXT_PUBLIC_API_HOST || "http://localhost:8080";
 
 function parseSRT(srt: string) {
-  // Простой парсер SRT для форматирования
+  // Simple SRT parser for formatting
   return srt.split(/\n{2,}/).map(block => {
     const lines = block.split('\n');
     if (lines.length < 3) return null;
@@ -28,7 +28,7 @@ function parseSrtTimecodeToSeconds(tc: string) {
 }
 
 export function VideoTabs({ videoId, summary }: { videoId: string; summary?: string }) {
-  // tab по умолчанию статично, чтобы SSR/CSR совпадали
+  // default tab is static so SSR/CSR match
   const [tab, setTab] = React.useState<'txt' | 'srt' | 'summary'>('txt');
   const [txt, setTxt] = React.useState<string | null>(null);
   const [srt, setSrt] = React.useState<string | null>(null);
@@ -38,7 +38,7 @@ export function VideoTabs({ videoId, summary }: { videoId: string; summary?: str
   const srtRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [activeSrtIdx, setActiveSrtIdx] = useState(-1);
 
-  // Считать tab из URL только на клиенте
+  // Read tab from URL only on the client
   useEffect(() => {
     function getTabFromUrl(): 'txt' | 'srt' | 'summary' {
       const params = new URLSearchParams(window.location.search);
@@ -49,7 +49,7 @@ export function VideoTabs({ videoId, summary }: { videoId: string; summary?: str
     setTab(getTabFromUrl());
   }, []);
 
-  // Синхронизировать tab с URL при изменении tab
+  // Sync tab with URL on tab change
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const params = new URLSearchParams(window.location.search);
@@ -135,7 +135,7 @@ export function VideoTabs({ videoId, summary }: { videoId: string; summary?: str
     };
   }, [tab]);
 
-  // --- Автоматическое переключение на SRT при клике на iframe ---
+  // --- Auto-switch to SRT tab on iframe click ---
   useEffect(() => {
     function handleIframeClick() {
       setTab('srt');
@@ -153,7 +153,7 @@ export function VideoTabs({ videoId, summary }: { videoId: string; summary?: str
     };
   }, []);
 
-  // --- Новый useEffect: вычисление активного блока SRT ---
+  // --- useEffect: compute active SRT block ---
   useEffect(() => {
     if (tab !== 'srt' || !srt) {
       setActiveSrtIdx(-1);
@@ -173,14 +173,14 @@ export function VideoTabs({ videoId, summary }: { videoId: string; summary?: str
     setActiveSrtIdx(idx);
   }, [currentTime, srt, tab]);
 
-  // --- Новый useEffect: автоскролл к активному блоку ---
+  // --- useEffect: auto-scroll to active block ---
   useEffect(() => {
     if (tab === 'srt' && activeSrtIdx !== -1 && srtRefs.current[activeSrtIdx]) {
       srtRefs.current[activeSrtIdx]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
   }, [activeSrtIdx, tab, currentTime]);
 
-  // --- Стили ---
+  // --- Styles ---
   const tabBarStyle: React.CSSProperties = {
     display: 'flex',
     gap: 0,
@@ -273,7 +273,7 @@ export function VideoTabs({ videoId, summary }: { videoId: string; summary?: str
     );
   }
 
-  // --- SRT форматирование ---
+  // --- SRT formatting ---
   function renderSRT(srt: string) {
     const blocks = parseSRT(srt);
     return (
@@ -334,9 +334,9 @@ export function VideoTabs({ videoId, summary }: { videoId: string; summary?: str
         <button onClick={() => setTab('summary')} style={tabBtn(tab === 'summary')}>Summary</button>
       </div>
       <div style={contentBox}>
-        {tab === 'txt' && (loading ? 'Загрузка...' : (txt ? renderTXT(txt) : <span style={{ color: '#aaa' }}>Нет TXT</span>))}
-        {tab === 'srt' && (loading ? 'Загрузка...' : (srt ? renderSRT(srt) : <span style={{ color: '#aaa' }}>Нет SRT</span>))}
-        {tab === 'summary' && (loading ? 'Загрузка...' : (
+        {tab === 'txt' && (loading ? 'Loading...' : (txt ? renderTXT(txt) : <span style={{ color: '#aaa' }}>No TXT</span>))}
+        {tab === 'srt' && (loading ? 'Loading...' : (srt ? renderSRT(srt) : <span style={{ color: '#aaa' }}>No SRT</span>))}
+        {tab === 'summary' && (loading ? 'Loading...' : (
           sum ? renderSummary(sum) : <button onClick={() => window.alert('Not implemented')} style={{padding:'16px 32px',fontSize:18,borderRadius:8,background:'#2563eb',color:'#fff',border:'none',fontWeight:600,boxShadow:'0 2px 8px #2563eb22',cursor:'pointer'}}>Generate</button>
         ))}
       </div>

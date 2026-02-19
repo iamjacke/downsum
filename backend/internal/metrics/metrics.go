@@ -5,10 +5,10 @@ import (
 	"github.com/prometheus/client_golang/prometheus/promauto"
 )
 
-// Метрики для задач
+// Task metrics
 var (
-	// TaskDuration измеряет время выполнения задач
-	// Метки: type (тип задачи), status (success/error)
+	// TaskDuration measures task execution time.
+	// Labels: type (task type), status (success/error)
 	TaskDuration = promauto.NewHistogramVec(
 		prometheus.HistogramOpts{
 			Name: "task_duration_seconds",
@@ -20,8 +20,8 @@ var (
 		[]string{"type", "status"},
 	)
 
-	// TaskCounter подсчитывает количество выполненных задач
-	// Метки: type (тип задачи), status (success/error)
+	// TaskCounter counts the number of completed tasks.
+	// Labels: type (task type), status (success/error)
 	TaskCounter = promauto.NewCounterVec(
 		prometheus.CounterOpts{
 			Name: "task_total",
@@ -31,9 +31,9 @@ var (
 	)
 )
 
-// Метрики для кэша
+// Cache metrics
 var (
-	// CacheSize показывает текущий размер кэша в байтах
+	// CacheSize shows the current size of the cache in bytes.
 	CacheSize = promauto.NewGaugeVec(
 		prometheus.GaugeOpts{
 			Name: "cache_size_bytes",
@@ -42,7 +42,7 @@ var (
 		[]string{"type"},
 	)
 
-	// CacheHits подсчитывает количество попаданий в кэш
+	// CacheHits counts the number of cache hits.
 	CacheHits = promauto.NewCounterVec(
 		prometheus.CounterOpts{
 			Name: "cache_hits_total",
@@ -51,7 +51,7 @@ var (
 		[]string{"type"},
 	)
 
-	// CacheMisses подсчитывает количество промахов кэша
+	// CacheMisses counts the number of cache misses.
 	CacheMisses = promauto.NewCounterVec(
 		prometheus.CounterOpts{
 			Name: "cache_misses_total",
@@ -61,9 +61,9 @@ var (
 	)
 )
 
-// Метрики для пула воркеров
+// Worker pool metrics
 var (
-	// ActiveWorkers показывает количество активных воркеров
+	// ActiveWorkers shows the number of currently active workers.
 	ActiveWorkers = promauto.NewGauge(
 		prometheus.GaugeOpts{
 			Name: "active_workers",
@@ -71,7 +71,7 @@ var (
 		},
 	)
 
-	// QueueSize показывает текущий размер очереди задач
+	// QueueSize shows the current size of the task queue.
 	QueueSize = promauto.NewGauge(
 		prometheus.GaugeOpts{
 			Name: "task_queue_size",
@@ -80,10 +80,10 @@ var (
 	)
 )
 
-// Метрики для S3 операций
+// S3 operation metrics
 var (
-	// S3Operations подсчитывает количество операций с S3
-	// Метки: operation (upload/delete), status (success/error)
+	// S3Operations counts the number of S3 operations.
+	// Labels: operation (upload/delete), status (success/error)
 	S3Operations = promauto.NewCounterVec(
 		prometheus.CounterOpts{
 			Name: "s3_operations_total",
@@ -92,8 +92,8 @@ var (
 		[]string{"operation", "status"},
 	)
 
-	// S3OperationDuration измеряет время выполнения операций с S3
-	// Метки: operation (upload/delete)
+	// S3OperationDuration measures the execution time of S3 operations.
+	// Labels: operation (upload/delete)
 	S3OperationDuration = promauto.NewHistogramVec(
 		prometheus.HistogramOpts{
 			Name: "s3_operation_duration_seconds",

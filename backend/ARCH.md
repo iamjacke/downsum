@@ -1,6 +1,6 @@
-# Архитектурная диаграмма зависимостей DownSum
+# DownSum Dependency Architecture Diagram
 
-Ниже представлена подробная диаграмма зависимостей между основными директориями и слоями проекта. Стрелки показывают направления использования (import/use/call). Включены все ключевые слои: точки входа, сервисы, репозитории, модели, утилиты, middleware, storage, worker, summarizer, pkg, и др.
+Below is a detailed dependency diagram between the main directories and layers of the project. Arrows indicate the direction of usage (import/use/call). All key layers are included: entry points, services, repositories, models, utilities, middleware, storage, worker, summarizer, pkg, and others.
 
 ```mermaid
 flowchart TD
@@ -137,8 +137,8 @@ flowchart TD
 
 ---
 
-**Пояснения:**
-- Стрелки показывают направление зависимости (использование, импорт, вызов).
-- Внутри каждого слоя/директории могут быть дополнительные связи, не отражённые на верхнем уровне.
-- Диаграмма охватывает все основные слои: точки входа, сервисы, репозитории, модели, утилиты, middleware, storage, worker, summarizer, pkg, и др.
-- Для детализации связей между конкретными файлами или типами см. исходный код соответствующих директорий. 
+**Notes:**
+- Arrows indicate the direction of dependency (usage, import, call).
+- Within each layer/directory there may be additional relationships not reflected at the top level.
+- The diagram covers all main layers: entry points, services, repositories, models, utilities, middleware, storage, worker, summarizer, pkg, and others.
+- For details on relationships between specific files or types, see the source code of the corresponding directories.

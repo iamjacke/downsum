@@ -67,8 +67,8 @@ func NewLRUCache(capacity int, maxSize int64) *LRUCache {
 //   - []byte: The cached value, if found and not expired
 //   - bool: True if the value was found and not expired, false otherwise
 func (c *LRUCache) Get(key string) ([]byte, bool) {
-	c.mu.RLock()
-	defer c.mu.RUnlock()
+	c.mu.Lock()
+	defer c.mu.Unlock()
 
 	if element, ok := c.items[key]; ok {
 		entry, ok := element.Value.(*CacheEntry)

@@ -7,26 +7,26 @@ async function fetchSubtitle() {
   const url = input.value.trim();
   if (!url) return;
 
-  setLoading(true, "🔄 Получение субтитров...");
+  setLoading(true, "🔄 Fetching subtitles...");
 
   try {
     const res = await fetch(`${API_BASE}/api/v1/fetch/${encodeURIComponent(url)}`);
 
     if (!res.ok) {
       const text = await res.text();
-      setLoading(false, `❌ Ошибка: ${text}`);
+      setLoading(false, `❌ Error: ${text}`);
       return;
     }
 
     input.value = "";
-    setLoading(false, "✅ Субтитры загружены");
+    setLoading(false, "✅ Subtitles loaded");
     loadList();
   } catch (err) {
-    setLoading(false, "❌ Сетевая ошибка");
+    setLoading(false, "❌ Network error");
   }
 }
 
-function setLoading(state, message = "Загрузка...") {
+function setLoading(state, message = "Loading...") {
   const fetchBtn = document.getElementById("fetchBtn");
   const pasteBtn = document.getElementById("pasteBtn");
   const input = document.getElementById("videoUrl");
@@ -40,7 +40,7 @@ function setLoading(state, message = "Загрузка...") {
     fetchBtn.disabled = false;
     pasteBtn.disabled = false;
     input.disabled = false;
-    fetchBtn.innerText = "Скачать";
+    fetchBtn.innerText = "Download";
   }
 
   const status = document.getElementById("status");
@@ -49,7 +49,7 @@ function setLoading(state, message = "Загрузка...") {
 
 async function loadList() {
   const container = document.getElementById("list");
-  container.innerHTML = "Загрузка...";
+  container.innerHTML = "Loading...";
 
   try {
     const res = await fetch(`${API_BASE}/api/v1/list`);
@@ -95,7 +95,7 @@ async function loadList() {
       container.appendChild(box);
     }
   } catch (err) {
-    container.innerHTML = "Ошибка загрузки.";
+    container.innerHTML = "Failed to load.";
   }
 }
 
@@ -114,7 +114,7 @@ async function showModal(videoID, type) {
     document.getElementById("modal-content-text").innerText = currentText;
     document.getElementById("modal").classList.remove("hidden");
   } catch (err) {
-    alert("Ошибка загрузки субтитров");
+    alert("Failed to load subtitles");
   }
 }
 
@@ -162,12 +162,12 @@ window.onload = () => {
       const text = await navigator.clipboard.readText();
       if (YT_PATTERN.test(text)) {
         document.getElementById("videoUrl").value = text;
-        setLoading(false, "📋 Вставлено из буфера");
+        setLoading(false, "📋 Pasted from clipboard");
       } else {
-        setLoading(false, "⚠️ Нет YouTube-ссылки в буфере");
+        setLoading(false, "⚠️ No YouTube link in clipboard");
       }
     } catch (err) {
-      setLoading(false, "❌ Ошибка доступа к буферу");
+      setLoading(false, "❌ Clipboard access error");
       console.error(err);
     }
   });  

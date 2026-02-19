@@ -4,16 +4,16 @@ run:
 
 linters:
   enable:
-    - govet          # Стандартный анализ от Go
-    - staticcheck    # Глубокий анализ кода и антипаттернов
-    - errcheck       # Пропущенные ошибки
-    - unparam        # Неиспользуемые параметры функций
-    - unused         # Неиспользуемые переменные и импорты
-    - gocritic       # Расширенные паттерны ошибок
-    - revive         # Современная альтернатива golint
-    - prealloc       # Подсказывает prealloc slices
-    - gosimple       # Упрощение сложного кода
-    - wsl            # Whitespace linter — структурная чистота
+    - govet          # Standard Go analysis
+    - staticcheck    # Deep code analysis and anti-pattern detection
+    - errcheck       # Missed error checks
+    - unparam        # Unused function parameters
+    - unused         # Unused variables and imports
+    - gocritic       # Extended error patterns
+    - revive         # Modern alternative to golint
+    - prealloc       # Suggests slice pre-allocation
+    - gosimple       # Simplification of complex code
+    - wsl            # Whitespace linter — structural cleanliness
 
 linters-settings:
   errcheck:

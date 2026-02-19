@@ -15,7 +15,7 @@ import (
 	"go.uber.org/zap"
 )
 
-// --- Моки ---
+// --- Mocks ---
 type mockStorage struct{ mock.Mock }
 
 func (m *mockStorage) SaveFile(ctx context.Context, path string, content []byte) error {
@@ -27,7 +27,7 @@ func (m *mockStorage) Get(ctx context.Context, path string) ([]byte, error) {
 	return args.Get(0).([]byte), args.Error(1)
 }
 
-// Заглушки для полного интерфейса storage.Storage
+// Stubs for the full storage.Storage interface
 func (m *mockStorage) Delete(ctx context.Context, path string) error                { return nil }
 func (m *mockStorage) GetFile(ctx context.Context, path string) ([]byte, error)     { return nil, nil }
 func (m *mockStorage) DeleteFile(ctx context.Context, path string) error            { return nil }
@@ -36,7 +36,7 @@ func (m *mockStorage) FileExists(ctx context.Context, path string) (bool, error)
 func (m *mockStorage) Put(ctx context.Context, path string, content []byte) error   { return nil }
 func (m *mockStorage) Exists(ctx context.Context, path string) (bool, error)        { return false, nil }
 
-// Мок для SubtitleServiceInterface
+// Mock for SubtitleServiceInterface
 func (m *mockSubtitleService) GetSubtitle(ctx context.Context, videoID string) (*model.Subtitle, error) {
 	args := m.Called(ctx, videoID)
 	return args.Get(0).(*model.Subtitle), args.Error(1)
@@ -61,11 +61,11 @@ func (m *mockSubtitleService) GetSubtitleWithSummaries(ctx context.Context, id i
 func (m *mockSubtitleService) GetDB() *sqlx.DB           { return nil }
 func (m *mockSubtitleService) GetConfig() *config.Config { return nil }
 
-// Остальные методы не нужны для этих тестов
+// Remaining methods are not needed for these tests
 
 type mockSubtitleService struct{ mock.Mock }
 
-// --- Тест downloadSubtitle ---
+// --- Test downloadSubtitle ---
 
 func TestDownloadSubtitle2_Success(t *testing.T) {
 	logger, _ := zap.NewDevelopment()
@@ -97,8 +97,8 @@ func TestDownloadSubtitle2_Success(t *testing.T) {
 	assert.NotEmpty(t, content)
 	logger.Info("content", zap.Int("content length", int(len(content))))
 	assert.Equal(t, testContent, content)
-	assert.NotContains(t, strings.ToLower(string(content)), "404", "В ответе не должно быть 404")
-	assert.NotContains(t, strings.ToLower(string(content)), "not found", "В ответе не должно быть 'not found'")
+	assert.NotContains(t, strings.ToLower(string(content)), "404", "Response must not contain 404")
+	assert.NotContains(t, strings.ToLower(string(content)), "not found", "Response must not contain 'not found'")
 	storageMock.AssertExpectations(t)
 }
 
@@ -136,7 +136,7 @@ func TestDownloadSubtitle2_DownsubError(t *testing.T) {
 		return nil, fmt.Errorf("request failed")
 	}
 	t.Cleanup(func() { downsubFetch = origFetch })
-	// Передаём несуществующий videoID, чтобы получить ошибку запуска
+	// Pass a non-existent videoID to trigger a launch error
 	badID := "not_a_url"
 	_, err := service.DownloadAndSaveSubtitle(context.Background(), badID, "srt")
 	assert.Error(t, err)

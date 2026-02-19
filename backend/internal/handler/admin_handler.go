@@ -132,7 +132,7 @@ func (h *AdminHandler) AdminPage(w http.ResponseWriter, r *http.Request) {
             }
         }
 
-        // Обновляем статус каждые 2 секунды
+        // Update status every 2 seconds
         setInterval(updateStatus, 2000);
     </script>
 </body>
@@ -151,10 +151,10 @@ func (h *AdminHandler) DownloadSubtitles(w http.ResponseWriter, r *http.Request)
 	videoID := chi.URLParam(r, "videoID")
 	_ = r.URL.Query().Get("force") == "1" // TODO: Use force parameter when implementing actual download
 
-	// Обновляем статус на "processing"
+	// Update status to "processing"
 	h.statusService.UpdateSubtitleStatus(videoID, "processing", 0, "")
 
-	// Запускаем скачивание в горутине
+	// Start download in a goroutine
 	go func() {
 		// TODO: Implement actual subtitle download
 		// For now, just simulate success
@@ -170,7 +170,7 @@ func (h *AdminHandler) Summarize(w http.ResponseWriter, r *http.Request) {
 	videoID := chi.URLParam(r, "videoID")
 	_ = r.URL.Query().Get("force") == "1" // TODO: Use force parameter when implementing actual summary generation
 
-	// Получаем subtitleID для видео
+	// Get subtitleID for the video
 	subtitle, err := h.subtitleService.GetSubtitle(r.Context(), videoID)
 	if err != nil {
 		h.logger.Error("failed to get subtitle",
@@ -180,10 +180,10 @@ func (h *AdminHandler) Summarize(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Обновляем статус на "processing"
+	// Update status to "processing"
 	h.statusService.UpdateSummaryStatus(subtitle.ID, "processing", 0, "")
 
-	// Запускаем генерацию в горутине
+	// Start generation in a goroutine
 	go func() {
 		// Generate summary
 		_, err = h.summaryService.GenerateSummaryByVideoID(r.Context(), subtitle.VideoID)
@@ -204,18 +204,18 @@ func (h *AdminHandler) Summarize(w http.ResponseWriter, r *http.Request) {
 func (h *AdminHandler) GetStatus(w http.ResponseWriter, r *http.Request) {
 	videoID := chi.URLParam(r, "videoID")
 
-	// Получаем статус субтитров
+	// Get subtitle status
 	subtitleStatus := h.statusService.GetSubtitleStatus(videoID)
 
-	// Получаем subtitleID для видео
+	// Get subtitleID for the video
 	subtitle, err := h.subtitleService.GetSubtitle(r.Context(), videoID)
 	var summaryStatus interface{}
 	if err == nil {
-		// Получаем статус summary
+		// Get summary status
 		summaryStatus = h.statusService.GetSummaryStatus(subtitle.ID)
 	}
 
-	// Формируем полный статус
+	// Build the full status response
 	status := struct {
 		VideoID        string      `json:"video_id"`
 		SubtitleStatus interface{} `json:"subtitle_status"`

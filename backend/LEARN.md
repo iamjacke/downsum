@@ -1,3118 +1,3118 @@
-# Go - Практические задания с привязкой к проекту DownSum
+# Go - Practical Exercises Tied to the DownSum Project
 
-Каждое задание — это реальное улучшение проекта: оптимизация, исправление или новый функционал.
+Each exercise is a real improvement to the project: an optimization, a bug fix, or new functionality.
 
-**Всего: 220 заданий**
+**Total: 220 exercises**
 
 ---
 
-# Часть 1: Concurrency (Проектные задания)
+# Part 1: Concurrency (Project Exercises)
 
-## 1. Workers с Graceful Shutdown ✅ COMPLETED
+## 1. Workers with Graceful Shutdown - COMPLETED
 
-**Файл:** `internal/worker/pool.go` → `GracefulStop()` (строки 145-175)
+**File:** `internal/worker/pool.go` -> `GracefulStop()` (lines 145-175)
 
-**Что было сделано:**
+**What was done:**
 
-1. **Configurable drain timeout (30 сек)**
-   - Добавлено поле `drainTimeout time.Duration` в структуру Pool (строка 52)
-   - Инициализируется в NewPool с default 30 секундами (строка 75)
+1. **Configurable drain timeout (30 sec)**
+   - Added field `drainTimeout time.Duration` to Pool struct (line 52)
+   - Initialized in NewPool with a default of 30 seconds (line 75)
 
 2. **Graceful drain period**
-   - После `close(p.stop)`, воркеры не сразу выходят
-   - Дочитывают ВСЕ оставшиеся задачи из канала через `for task := range p.tasks` (строка 213)
-   - Обрабатывают каждую задачу полностью перед выходом
+   - After `close(p.stop)`, workers do not exit immediately
+   - They drain ALL remaining tasks from the channel via `for task := range p.tasks` (line 213)
+   - Each task is fully processed before exit
 
-3. **Логирование in-flight задач**
-   - При timeout логируем `queueSnapshot` с количеством и деталями задач (строки 163-166)
-   - Каждая обработанная при drain логируется как "processing task from drain" (строка 217)
-   - В конце drain логируем `drainedCount` (строка 237)
+3. **Logging in-flight tasks**
+   - On timeout, log `queueSnapshot` with the count and details of tasks (lines 163-166)
+   - Each task processed during drain is logged as "processing task from drain" (line 217)
+   - At the end of drain, log `drainedCount` (line 237)
 
-4. **Force kill после timeout**
-   - Если drain timeout истек, вызываем `p.cancel()` (строка 168)
-   - Это отменяет контекст всех in-flight задач
-   - Затем ждем `p.wg.Wait()` (строка 169)
-   - Оставшиеся in-flight processTask() возвращают быстро с ошибкой context cancelled
+4. **Force kill after timeout**
+   - If the drain timeout expires, call `p.cancel()` (line 168)
+   - This cancels the context of all in-flight tasks
+   - Then wait for `p.wg.Wait()` (line 169)
+   - Remaining in-flight processTask() calls return quickly with a context cancelled error
 
-**Правильный flow:**
+**Correct flow:**
 
 ```text
-close(p.stop) → Воркеры дочитывают оставшиеся → Обрабатывают → Выходят
-                ↓ (если timeout истек)
-             p.cancel() → Force kill → p.wg.Wait()
+close(p.stop) -> Workers drain remaining tasks -> Process -> Exit
+                 | (if timeout expired)
+              p.cancel() -> Force kill -> p.wg.Wait()
 ```
 
-**Результат:** Zero-downtime deployments на Railway ✓
+**Result:** Zero-downtime deployments on Railway
 
 ---
 
 ## 2. Fan-In + Fan-Out
 
-**Файл:** `internal/service/rag_summary_service.go` → `embedAndStoreChunks()` (строки 155-207)
+**File:** `internal/service/rag_summary_service.go` -> `embedAndStoreChunks()` (lines 155-207)
 
-**Текущее:** Последовательная запись в vector store.
+**Current state:** Sequential writes to vector store.
 
-**Задание:**
-- Fan-out: 5 воркеров пишут параллельно
-- Fan-in: собрать результаты и ошибки
-- Не терять данные при partial failure
+**Exercise:**
+- Fan-out: 5 workers write in parallel
+- Fan-in: collect results and errors
+- Do not lose data on partial failure
 
-**Польза:** 3-5x ускорение индексации RAG
+**Benefit:** 3-5x speedup for RAG indexing
 
 ---
 
 ## 3. Rate Limiter (time.Ticker + select)
 
-**Файл:** `internal/service/embedding_service.go` → `GenerateEmbeddings()` (строки 104-147)
+**File:** `internal/service/embedding_service.go` -> `GenerateEmbeddings()` (lines 104-147)
 
-**Текущее:** Нет rate limiting — получаем 429 при нагрузке.
+**Current state:** No rate limiting — getting 429 errors under load.
 
-**Задание:**
-- Ограничение: 50 RPS для OpenAI
-- Burst: до 100 запросов
-- Корректная отмена через context
+**Exercise:**
+- Limit: 50 RPS for OpenAI
+- Burst: up to 100 requests
+- Proper cancellation via context
 
-**Польза:** Защита от 429 ошибок, экономия на retry
+**Benefit:** Protection from 429 errors, savings on retries
 
 ---
 
 ## 4. Priority Queue
 
-**Файл:** `internal/worker/pool.go` → `tasks chan *Task` (строка 39)
+**File:** `internal/worker/pool.go` -> `tasks chan *Task` (line 39)
 
-**Текущее:** `TaskPriority` enum есть, но FIFO.
+**Current state:** `TaskPriority` enum exists but FIFO.
 
-**Задание:**
-- Заменить канал на `container/heap` priority queue
-- High priority (delete) раньше Low (RAG processing)
-- Thread-safe через mutex + sync.Cond
+**Exercise:**
+- Replace channel with `container/heap` priority queue
+- High priority (delete) before Low (RAG processing)
+- Thread-safe via mutex + sync.Cond
 
-**Польза:** Срочные задачи не ждут в очереди
+**Benefit:** Urgent tasks do not wait in queue
 
 ---
 
 ## 5. sync.Map + TTL Cache
 
-**Файл:** `internal/service/embedding_cache.go` (весь файл)
+**File:** `internal/service/embedding_cache.go` (whole file)
 
-**Текущее:** `sync.RWMutex` + map + фоновая горутина cleanup.
+**Current state:** `sync.RWMutex` + map + background goroutine cleanup.
 
-**Задание:**
-- Переписать на `sync.Map`
-- TTL через `time.AfterFunc` (без фоновой горутины)
-- Экспортировать метрики hit/miss в Prometheus
+**Exercise:**
+- Rewrite using `sync.Map`
+- TTL via `time.AfterFunc` (no background goroutine)
+- Export hit/miss metrics to Prometheus
 
-**Польза:** Меньше lock contention, проще lifecycle
+**Benefit:** Less lock contention, simpler lifecycle
 
 ---
 
-## 6. Параллельная загрузка файлов
+## 6. Parallel File Loading
 
-**Файл:** `internal/handler/summary_handler.go` → `ListSummaries()` (строки 78-103)
+**File:** `internal/handler/summary_handler.go` -> `ListSummaries()` (lines 78-103)
 
-**Текущее:** Последовательное чтение в цикле.
+**Current state:** Sequential reads in a loop.
 
-**Задание:**
-- 10 воркеров читают файлы параллельно
-- Семафор для ограничения I/O
+**Exercise:**
+- 10 workers read files in parallel
+- Semaphore to limit I/O
 - Context cancellation
 
-**Польза:** 3-5x ускорение при `include_content=true`
+**Benefit:** 3-5x speedup with `include_content=true`
 
 ---
 
 ## 7. Parallel Map/Reduce
 
-**Файл:** `internal/service/summary_service.go` → `runSummaryGeneration()` (строки 393-557)
+**File:** `internal/service/summary_service.go` -> `runSummaryGeneration()` (lines 393-557)
 
-**Текущее:** Последовательная обработка чанков.
+**Current state:** Sequential chunk processing.
 
-**Задание:**
-- Map: параллельная генерация summary для чанков (до 5)
-- Reduce: tree-based объединение результатов
-- Сохранить порядок для контекста
+**Exercise:**
+- Map: parallel summary generation for chunks (up to 5)
+- Reduce: tree-based merging of results
+- Preserve order for context
 
-**Польза:** 4-8x ускорение длинных видео
+**Benefit:** 4-8x speedup for long videos
 
 ---
 
 ## 8. Adaptive Semaphore
 
-**Файл:** `internal/handler/subtitle_handler.go` → `BulkFetchHandler()` (строки 247-310)
+**File:** `internal/handler/subtitle_handler.go` -> `BulkFetchHandler()` (lines 247-310)
 
-**Текущее:** Фиксированный семафор `maxConcurrency`.
+**Current state:** Fixed semaphore `maxConcurrency`.
 
-**Задание:**
+**Exercise:**
 - Start: 5, Min: 2, Max: 10
-- Успех: +1
-- Ошибка (429, timeout): /2
+- Success: +1
+- Error (429, timeout): /2
 
-**Польза:** Автоподстройка под нагрузку API
+**Benefit:** Auto-adjustment to API load
 
 ---
 
 ## 9. Event Bus (Pub/Sub)
 
-**Новый файл:** `internal/service/event_bus.go`
+**New file:** `internal/service/event_bus.go`
 
-**Текущее:** Статус через polling каждые 2 сек.
+**Current state:** Status via polling every 2 seconds.
 
-**Задание:**
+**Exercise:**
 - Topics: `subtitle.*`, `summary.*`, `rag.*`
 - Thread-safe Subscribe/Unsubscribe
-- Буферизированные каналы для подписчиков
+- Buffered channels for subscribers
 
-**Польза:** Real-time статусы (для WebSocket в будущем)
+**Benefit:** Real-time statuses (for WebSocket in the future)
 
 ---
 
 ## 10. Deadlock Examples
 
-**Новая директория:** `internal/tests/concurrency/`
+**New directory:** `internal/tests/concurrency/`
 
-**Задание:**
-- 5+ примеров deadlock с объяснениями
-- Исправленные версии
-- Тесты с `-race` флагом
+**Exercise:**
+- 5+ deadlock examples with explanations
+- Fixed versions
+- Tests with `-race` flag
 
-**Польза:** Документация типичных ошибок
+**Benefit:** Documentation of common mistakes
 
 ---
 
-# Часть 2: Slices & Maps
+# Part 2: Slices & Maps
 
-## Уровень 1 — Базовые операции
+## Level 1 - Basic Operations
 
 ### 11. Slice Basics + Pre-allocation
 
-**Файл:** `internal/service/rag_chunking_service.go` → `extractSentences()` (строка 378)
+**File:** `internal/service/rag_chunking_service.go` -> `extractSentences()` (line 378)
 
-**Текущее:** `var sentences []SubtitleLine` без pre-allocation.
+**Current state:** `var sentences []SubtitleLine` without pre-allocation.
 
-**Задание:**
-- Создать слайс с estimated capacity
-- Показать разницу в allocations через benchmark
+**Exercise:**
+- Create a slice with estimated capacity
+- Show the difference in allocations via benchmark
 
-**Польза:** Меньше аллокаций при chunking
-
----
-
-### 12. Slice из массива
-
-**Файл:** `internal/storage/bm25_store.go` → `Search()` (строки 110-150)
-
-**Текущее:** Возвращает slice результатов.
-
-**Задание:**
-- Показать aliasing при subslice
-- Объяснить когда нужен `copy()`
-
-**Польза:** Понимание memory model
+**Benefit:** Fewer allocations during chunking
 
 ---
 
-### 13. Subslice с copy
+### 12. Slice from Array
 
-**Файл:** `internal/service/reranking_service.go` → строка 205-207
+**File:** `internal/storage/bm25_store.go` -> `Search()` (lines 110-150)
 
-**Текущее:** `rerankedCandidates = rerankedCandidates[:s.config.TopK]`
+**Current state:** Returns a slice of results.
 
-**Задание:**
-- Проверить нужен ли copy для избежания memory leak
-- Benchmark с большим slice
+**Exercise:**
+- Show aliasing with subslice
+- Explain when `copy()` is needed
 
-**Польза:** Избежать утечки памяти
+**Benefit:** Understanding memory model
 
 ---
 
-### 14. Make с capacity
+### 13. Subslice with copy
 
-**Файл:** `internal/service/reranking_service.go` → `rerankWithLLM()` (строка 192)
+**File:** `internal/service/reranking_service.go` -> lines 205-207
 
-**Текущее:** `filtered := make([]*RerankCandidate, 0)` — без capacity.
+**Current state:** `rerankedCandidates = rerankedCandidates[:s.config.TopK]`
 
-**Задание:**
-- Добавить capacity = len(candidates)
-- Benchmark разницы
+**Exercise:**
+- Check whether copy is needed to avoid memory leak
+- Benchmark with a large slice
 
-**Польза:** Оптимизация filtering loop
+**Benefit:** Avoid memory leak
+
+---
+
+### 14. Make with capacity
+
+**File:** `internal/service/reranking_service.go` -> `rerankWithLLM()` (line 192)
+
+**Current state:** `filtered := make([]*RerankCandidate, 0)` — no capacity.
+
+**Exercise:**
+- Add capacity = len(candidates)
+- Benchmark the difference
+
+**Benefit:** Optimization of filtering loop
 
 ---
 
 ### 15. Nil slice vs Empty slice
 
-**Файл:** `internal/handler/list_handler.go` → `scanSubtitleFiles()` (строка 60)
+**File:** `internal/handler/list_handler.go` -> `scanSubtitleFiles()` (line 60)
 
-**Задание:**
-- `var files []string` — это nil slice
-- Показать разницу с `[]string{}`
-- Когда какой использовать
+**Exercise:**
+- `var files []string` — this is a nil slice
+- Show the difference from `[]string{}`
+- When to use which
 
-**Польза:** Правильная инициализация
-
----
-
-## Уровень 2 — Манипуляции
-
-### 16. Append с ростом
-
-**Файл:** `internal/handler/list_handler.go` → `scanSubtitleFiles()`
-
-**Текущее:** Append в filepath.Walk без pre-allocation.
-
-**Задание:**
-- Заменить на `filepath.Glob()` или pre-allocate
-- Показать рост capacity
-
-**Польза:** Оптимизация file listing
+**Benefit:** Correct initialization
 
 ---
 
-### 17. Copy для независимости
+## Level 2 - Manipulations
 
-**Файл:** `internal/service/hybrid_search_service.go` → `reciprocalRankFusion()` (строки 208-260)
+### 16. Append with growth
 
-**Задание:**
-- Где нужен copy чтобы избежать side effects
-- Показать мутацию через alias
+**File:** `internal/handler/list_handler.go` -> `scanSubtitleFiles()`
 
-**Польза:** Безопасность данных
+**Current state:** Append in filepath.Walk without pre-allocation.
+
+**Exercise:**
+- Replace with `filepath.Glob()` or pre-allocate
+- Show capacity growth
+
+**Benefit:** File listing optimization
+
+---
+
+### 17. Copy for independence
+
+**File:** `internal/service/hybrid_search_service.go` -> `reciprocalRankFusion()` (lines 208-260)
+
+**Exercise:**
+- Where copy is needed to avoid side effects
+- Show mutation through alias
+
+**Benefit:** Data safety
 
 ---
 
 ### 18. Delete element
 
-**Файл:** Создать helper в `internal/utils/slice_utils.go`
+**File:** Create helper in `internal/utils/slice_utils.go`
 
-**Задание:**
+**Exercise:**
 - `DeleteAt[T any](s []T, i int) []T`
-- С сохранением порядка и без
-- Benchmark обоих вариантов
+- With and without order preservation
+- Benchmark both variants
 
-**Польза:** Переиспользуемый utility
+**Benefit:** Reusable utility
 
 ---
 
 ### 19. Delete with order preservation
 
-**Файл:** `internal/worker/pool.go` → удаление задач из очереди
+**File:** `internal/worker/pool.go` -> removing tasks from queue
 
-**Задание:**
-- Реализовать удаление задачи по ID
-- Сохранить приоритет остальных
+**Exercise:**
+- Implement task deletion by ID
+- Preserve priority of remaining tasks
 
-**Польза:** Cancel task functionality
+**Benefit:** Cancel task functionality
 
 ---
 
 ### 20. Insert element
 
-**Файл:** `internal/utils/slice_utils.go`
+**File:** `internal/utils/slice_utils.go`
 
-**Задание:**
+**Exercise:**
 - `InsertAt[T any](s []T, i int, v T) []T`
-- Объяснить почему нужен append+copy
+- Explain why append+copy is needed
 
-**Польза:** Переиспользуемый utility
+**Benefit:** Reusable utility
 
 ---
 
 ### 21. Reverse slice
 
-**Файл:** `internal/service/summary_service.go` — reverse chunks для context
+**File:** `internal/service/summary_service.go` — reverse chunks for context
 
-**Задание:**
+**Exercise:**
 - In-place reverse
-- Показать swap pattern
+- Show swap pattern
 
-**Польза:** Обработка чанков в обратном порядке
+**Benefit:** Processing chunks in reverse order
 
 ---
 
 ### 22. Deduplicate
 
-**Файл:** `internal/storage/bm25_store.go` → `Index()` (строки 94-99)
+**File:** `internal/storage/bm25_store.go` -> `Index()` (lines 94-99)
 
-**Текущее:** Уже реализовано через `seen map[string]bool`.
+**Current state:** Already implemented via `seen map[string]bool`.
 
-**Задание:**
-- Изучить паттерн
-- Применить в `rag_chunking_service.go` для дедупликации sentences
+**Exercise:**
+- Study the pattern
+- Apply in `rag_chunking_service.go` for deduplicating sentences
 
-**Польза:** Убрать дубликаты в чанках
+**Benefit:** Remove duplicates in chunks
 
 ---
 
 ### 23. Filter slice
 
-**Файл:** `internal/service/reranking_service.go` → строки 193-200
+**File:** `internal/service/reranking_service.go` -> lines 193-200
 
-**Текущее:** Filter по MinScore.
+**Current state:** Filter by MinScore.
 
-**Задание:**
-- Создать generic `Filter[T any](s []T, fn func(T) bool) []T`
-- С pre-allocation
+**Exercise:**
+- Create generic `Filter[T any](s []T, fn func(T) bool) []T`
+- With pre-allocation
 
-**Польза:** Переиспользуемый filter
+**Benefit:** Reusable filter
 
 ---
 
-## Уровень 3 — Maps базовые
+## Level 3 - Basic Maps
 
 ### 24. Basic Map CRUD
 
-**Файл:** `internal/service/status_service.go` → `subtitleStatuses` map
+**File:** `internal/service/status_service.go` -> `subtitleStatuses` map
 
-**Задание:**
-- Изучить паттерн Get/Set/Delete
-- Понять зачем возвращается копия struct
+**Exercise:**
+- Study the Get/Set/Delete pattern
+- Understand why a copy of the struct is returned
 
-**Польза:** Thread-safe map access
+**Benefit:** Thread-safe map access
 
 ---
 
 ### 25. Ok Idiom
 
-**Файл:** `internal/service/hybrid_search_service.go` → `reciprocalRankFusion()` (строка 218)
+**File:** `internal/service/hybrid_search_service.go` -> `reciprocalRankFusion()` (line 218)
 
-**Текущее:** `if existing, ok := scores[result.ID]; ok`
+**Current state:** `if existing, ok := scores[result.ID]; ok`
 
-**Задание:**
-- Изучить паттерн
-- Показать разницу с прямым доступом
+**Exercise:**
+- Study the pattern
+- Show the difference from direct access
 
-**Польза:** Безопасный доступ к map
+**Benefit:** Safe map access
 
 ---
 
 ### 26. Nil Map trap
 
-**Файл:** `internal/tests/concurrency/nil_map_test.go` (создать)
+**File:** `internal/tests/concurrency/nil_map_test.go` (create)
 
-**Задание:**
-- Показать panic при записи в nil map
-- Показать что чтение возвращает zero value
+**Exercise:**
+- Show panic when writing to a nil map
+- Show that reading returns the zero value
 
-**Польза:** Документация ловушки
+**Benefit:** Documentation of the trap
 
 ---
 
 ### 27. Delete from Map
 
-**Файл:** `internal/service/embedding_cache.go` → TTL deletion
+**File:** `internal/service/embedding_cache.go` -> TTL deletion
 
-**Задание:**
-- `delete(m, key)` в time.AfterFunc
-- Показать что delete nil-safe
+**Exercise:**
+- `delete(m, key)` in time.AfterFunc
+- Show that delete is nil-safe
 
-**Польза:** TTL cache implementation
+**Benefit:** TTL cache implementation
 
 ---
 
-### 28. Range Map (порядок не гарантирован)
+### 28. Range Map (order not guaranteed)
 
-**Файл:** `internal/tests/concurrency/map_order_test.go` (создать)
+**File:** `internal/tests/concurrency/map_order_test.go` (create)
 
-**Задание:**
-- Показать что порядок итерации разный
-- Как получить sorted keys
+**Exercise:**
+- Show that iteration order is different each time
+- How to get sorted keys
 
-**Польза:** Документация поведения
+**Benefit:** Documentation of behavior
 
 ---
 
 ### 29. Map as Set
 
-**Файл:** `internal/storage/bm25_store.go` → `seen := make(map[string]bool)`
+**File:** `internal/storage/bm25_store.go` -> `seen := make(map[string]bool)`
 
-**Текущее:** Использует `bool`.
+**Current state:** Uses `bool`.
 
-**Задание:**
-- Переписать на `map[string]struct{}`
-- Показать экономию памяти
+**Exercise:**
+- Rewrite using `map[string]struct{}`
+- Show memory savings
 
-**Польза:** Оптимизация памяти
+**Benefit:** Memory optimization
 
 ---
 
-## Уровень 4 — Вложенные структуры
+## Level 4 - Nested Structures
 
 ### 30. Map of Slices
 
-**Файл:** `internal/service/hybrid_search_service.go` → группировка результатов по subtitle_id
+**File:** `internal/service/hybrid_search_service.go` -> grouping results by subtitle_id
 
-**Задание:**
+**Exercise:**
 - `map[int64][]*HybridSearchResult`
-- Показать инициализацию вложенного slice
+- Show nested slice initialization
 
-**Польза:** Группировка результатов
+**Benefit:** Result grouping
 
 ---
 
 ### 31. Nested Maps
 
-**Файл:** `internal/handler/bulk_handler.go` → группировка ошибок
+**File:** `internal/handler/bulk_handler.go` -> error grouping
 
-**Задание:**
-- `map[string]map[string]int` для error stats по URL и типу
-- Показать двойную инициализацию
+**Exercise:**
+- `map[string]map[string]int` for error stats by URL and type
+- Show double initialization
 
-**Польза:** Статистика bulk операций
+**Benefit:** Bulk operation statistics
 
 ---
 
 ### 32. Zero Value Trap
 
-**Файл:** `internal/tests/concurrency/zero_value_test.go` (создать)
+**File:** `internal/tests/concurrency/zero_value_test.go` (create)
 
-**Задание:**
-- `m["nonexistent"]` возвращает zero value
-- Как отличить "значение 0" от "ключа нет"
+**Exercise:**
+- `m["nonexistent"]` returns zero value
+- How to distinguish "value is 0" from "key does not exist"
 
-**Польза:** Документация поведения
+**Benefit:** Documentation of behavior
 
 ---
 
-## Уровень 5 — Concurrency с Maps
+## Level 5 - Concurrency with Maps
 
 ### 33. Concurrent Map Write (fatal error)
 
-**Файл:** `internal/tests/concurrency/concurrent_map_test.go` (создать)
+**File:** `internal/tests/concurrency/concurrent_map_test.go` (create)
 
-**Задание:**
-- Показать `fatal error: concurrent map writes`
-- Воспроизвести с `-race`
+**Exercise:**
+- Show `fatal error: concurrent map writes`
+- Reproduce with `-race`
 
-**Польза:** Документация проблемы
+**Benefit:** Documentation of the problem
 
 ---
 
 ### 34. sync.Map usage
 
-**Файл:** `internal/middleware/ratelimit.go` → `limiters map[string]*rate.Limiter`
+**File:** `internal/middleware/ratelimit.go` -> `limiters map[string]*rate.Limiter`
 
-**Текущее:** Обычный map + mutex.
+**Current state:** Regular map + mutex.
 
-**Задание:**
-- Переписать на `sync.Map`
-- Сравнить performance
+**Exercise:**
+- Rewrite using `sync.Map`
+- Compare performance
 
-**Польза:** Меньше contention на rate limiter
-
----
-
-### 35. Map Growth (не уменьшается)
-
-**Файл:** `internal/tests/concurrency/map_growth_test.go` (создать)
-
-**Задание:**
-- Добавить 10000 элементов, удалить 9000
-- Показать что capacity не уменьшается
-- Как "сжать" map
-
-**Польза:** Понимание memory behavior
+**Benefit:** Less contention on rate limiter
 
 ---
 
-## Уровень 6 — Edge Cases
+### 35. Map Growth (does not shrink)
+
+**File:** `internal/tests/concurrency/map_growth_test.go` (create)
+
+**Exercise:**
+- Add 10000 elements, delete 9000
+- Show that capacity does not decrease
+- How to "shrink" a map
+
+**Benefit:** Understanding memory behavior
+
+---
+
+## Level 6 - Edge Cases
 
 ### 36. Pointer Trap (slice of structs)
 
-**Файл:** `internal/service/contextual_enrichment_service.go` → `EnrichChunks()` (строки 93-121)
+**File:** `internal/service/contextual_enrichment_service.go` -> `EnrichChunks()` (lines 93-121)
 
-**Текущее:** `enrichedChunks[idx] = enriched` — direct assignment.
+**Current state:** `enrichedChunks[idx] = enriched` — direct assignment.
 
-**Задание:**
-- Показать разницу value vs pointer в slice
-- Когда мутация влияет на оригинал
+**Exercise:**
+- Show the difference between value and pointer in a slice
+- When does mutation affect the original
 
-**Польза:** Понимание memory model
+**Benefit:** Understanding memory model
 
 ---
 
 ### 37. Slice Alias
 
-**Файл:** `internal/service/contextual_enrichment_service.go` → `truncateDocument()` (строка 272)
+**File:** `internal/service/contextual_enrichment_service.go` -> `truncateDocument()` (line 272)
 
-**Текущее:** `words[:firstPart]` — subslice.
+**Current state:** `words[:firstPart]` — subslice.
 
-**Задание:**
-- Показать aliasing
-- Когда нужен copy
+**Exercise:**
+- Show aliasing
+- When copy is needed
 
-**Польза:** Безопасность данных
-
----
-
-### 38. Append Gotcha (новый underlying array)
-
-**Файл:** `internal/tests/concurrency/append_gotcha_test.go` (создать)
-
-**Задание:**
-- `append` может создать новый array
-- Показать когда alias ломается
-
-**Польза:** Документация поведения
+**Benefit:** Data safety
 
 ---
 
-### 39. Map Key (только comparable types)
+### 38. Append Gotcha (new underlying array)
 
-**Файл:** `internal/tests/concurrency/map_key_test.go` (создать)
+**File:** `internal/tests/concurrency/append_gotcha_test.go` (create)
 
-**Задание:**
-- `map[[2]int]string` работает
+**Exercise:**
+- `append` may create a new array
+- Show when alias breaks
+
+**Benefit:** Documentation of behavior
+
+---
+
+### 39. Map Key (only comparable types)
+
+**File:** `internal/tests/concurrency/map_key_test.go` (create)
+
+**Exercise:**
+- `map[[2]int]string` works
 - `map[[]int]string` — compile error
-- Почему struct с slice не может быть ключом
+- Why a struct with a slice cannot be a key
 
-**Польза:** Понимание constraints
+**Benefit:** Understanding constraints
 
 ---
 
 ### 40. Struct as Map Key
 
-**Файл:** `internal/service/embedding_cache.go` → cache key
+**File:** `internal/service/embedding_cache.go` -> cache key
 
-**Текущее:** SHA256 hash от текста.
+**Current state:** SHA256 hash of text.
 
-**Задание:**
-- Показать альтернативу: struct key
+**Exercise:**
+- Show an alternative: struct key
 - `type CacheKey struct { Text string; Model string }`
 
-**Польза:** Type-safe cache keys
+**Benefit:** Type-safe cache keys
 
 ---
 
-## Уровень 7 — Производительность
+## Level 7 - Performance
 
 ### 41. Slice Memory Leak
 
-**Файл:** `internal/service/reranking_service.go` → TopK slice (строки 205-207)
+**File:** `internal/service/reranking_service.go` -> TopK slice (lines 205-207)
 
-**Задание:**
-- Subslice большого array держит весь array в памяти
-- Показать как copy() решает проблему
+**Exercise:**
+- A subslice of a large array keeps the entire array in memory
+- Show how copy() solves the problem
 
-**Польза:** Избежать memory leak
+**Benefit:** Avoid memory leak
 
 ---
 
 ### 42. Copy vs Reuse benchmark
 
-**Файл:** `internal/tests/benchmarks/slice_benchmark_test.go` (создать)
+**File:** `internal/tests/benchmarks/slice_benchmark_test.go` (create)
 
-**Задание:**
+**Exercise:**
 - Benchmark `copy()` vs `append()` vs reuse
-- Показать allocations
+- Show allocations
 
-**Польза:** Выбор оптимального подхода
+**Benefit:** Choosing the optimal approach
 
 ---
 
 ### 43. Escape Analysis
 
-**Файл:** `internal/tests/benchmarks/escape_test.go` (создать)
+**File:** `internal/tests/benchmarks/escape_test.go` (create)
 
-**Задание:**
-- `go build -gcflags="-m"` показать что уходит в heap
+**Exercise:**
+- `go build -gcflags="-m"` to show what goes to the heap
 - Slice return vs array return
 
-**Польза:** Понимание allocations
+**Benefit:** Understanding allocations
 
 ---
 
 ### 44. Benchmark Map vs Slice lookup
 
-**Файл:** `internal/tests/benchmarks/lookup_benchmark_test.go` (создать)
+**File:** `internal/tests/benchmarks/lookup_benchmark_test.go` (create)
 
-**Задание:**
-- При каком N map быстрее slice
-- Показать O(1) vs O(n)
+**Exercise:**
+- At what N is a map faster than a slice
+- Show O(1) vs O(n)
 
-**Польза:** Выбор структуры данных
-
----
-
-### 45. sync.Pool для slices
-
-**Файл:** `internal/service/rag_chunking_service.go` → buffer reuse
-
-**Задание:**
-- `sync.Pool` для переиспользования `[]SubtitleLine`
-- Показать уменьшение allocations
-
-**Польза:** Оптимизация chunking
+**Benefit:** Choosing data structure
 
 ---
 
-# Часть 3: Go Concurrency — Полный набор
+### 45. sync.Pool for slices
 
-## Уровень 1 — Базовые конструкции
+**File:** `internal/service/rag_chunking_service.go` -> buffer reuse
 
-### 46. Горутины и замыкания
+**Exercise:**
+- `sync.Pool` for reusing `[]SubtitleLine`
+- Show reduction in allocations
 
-**Файл:** `internal/tests/concurrency/closure_test.go` (создать)
-
-**Задание:**
-- Баг: все горутины печатают одно значение
-- Fix: передать как параметр
-
-**Польза:** Документация типичной ошибки
+**Benefit:** Chunking optimization
 
 ---
 
-### 47. Небуферизованный канал
+# Part 3: Go Concurrency - Full Set
 
-**Файл:** `internal/service/chat_service.go` → `ChatStream()` (строки 290-350)
+## Level 1 - Basic Constructs
 
-**Текущее:** Использует unbuffered channel для streaming.
+### 46. Goroutines and Closures
 
-**Задание:**
-- Изучить паттерн producer-consumer
-- Показать блокировку
+**File:** `internal/tests/concurrency/closure_test.go` (create)
 
-**Польза:** Понимание channels
+**Exercise:**
+- Bug: all goroutines print the same value
+- Fix: pass as parameter
 
----
-
-### 48. Буферизованный канал
-
-**Файл:** `internal/worker/pool.go` → `tasks chan *Task`
-
-**Текущее:** `make(chan *Task, workers*DefaultTaskBufferMultiplier)`
-
-**Задание:**
-- Изучить sizing strategy
-- Когда буфер помогает, когда нет
-
-**Польза:** Правильный выбор buffer size
+**Benefit:** Documentation of a common mistake
 
 ---
 
-### 49. Deadlock на пустом канале
+### 47. Unbuffered Channel
 
-**Файл:** `internal/tests/concurrency/channel_deadlock_test.go` (создать)
+**File:** `internal/service/chat_service.go` -> `ChatStream()` (lines 290-350)
 
-**Задание:**
+**Current state:** Uses unbuffered channel for streaming.
+
+**Exercise:**
+- Study the producer-consumer pattern
+- Show blocking
+
+**Benefit:** Understanding channels
+
+---
+
+### 48. Buffered Channel
+
+**File:** `internal/worker/pool.go` -> `tasks chan *Task`
+
+**Current state:** `make(chan *Task, workers*DefaultTaskBufferMultiplier)`
+
+**Exercise:**
+- Study the sizing strategy
+- When a buffer helps and when it does not
+
+**Benefit:** Correct buffer size selection
+
+---
+
+### 49. Deadlock on empty channel
+
+**File:** `internal/tests/concurrency/channel_deadlock_test.go` (create)
+
+**Exercise:**
 - `ch := make(chan int); <-ch` — deadlock
-- Показать с timeout
+- Show with timeout
 
-**Польза:** Документация ловушки
-
----
-
-### 50. Select с несколькими каналами
-
-**Файл:** `internal/service/openai_provider.go` → `GenerateCompletionStream()` (строки 135-170)
-
-**Текущее:** Select между ctx.Done() и stream.Recv().
-
-**Задание:**
-- Изучить паттерн
-- Добавить timeout case
-
-**Польза:** Понимание select
+**Benefit:** Documentation of the trap
 
 ---
 
-## Уровень 2 — Fan-In / Fan-Out
+### 50. Select with multiple channels
+
+**File:** `internal/service/openai_provider.go` -> `GenerateCompletionStream()` (lines 135-170)
+
+**Current state:** Select between ctx.Done() and stream.Recv().
+
+**Exercise:**
+- Study the pattern
+- Add timeout case
+
+**Benefit:** Understanding select
+
+---
+
+## Level 2 - Fan-In / Fan-Out
 
 ### 51. Fan-In
 
-**Файл:** `internal/service/hybrid_search_service.go` → `Search()` (строки 130-195)
+**File:** `internal/service/hybrid_search_service.go` -> `Search()` (lines 130-195)
 
-**Задание:**
-- Объединить semantic + BM25 results в один канал
-- Показать merge pattern
+**Exercise:**
+- Merge semantic + BM25 results into a single channel
+- Show the merge pattern
 
-**Польза:** Параллельный поиск
+**Benefit:** Parallel search
 
 ---
 
 ### 52. Fan-Out
 
-**Файл:** `internal/service/contextual_enrichment_service.go` → `EnrichChunks()` (строки 93-121)
+**File:** `internal/service/contextual_enrichment_service.go` -> `EnrichChunks()` (lines 93-121)
 
-**Текущее:** Уже реализовано с semaphore.
+**Current state:** Already implemented with semaphore.
 
-**Задание:**
-- Изучить паттерн
-- Понять роль semaphore
+**Exercise:**
+- Study the pattern
+- Understand the role of semaphore
 
-**Польза:** Понимание fan-out
+**Benefit:** Understanding fan-out
 
 ---
 
 ### 53. Worker Pool
 
-**Файл:** `internal/worker/pool.go` (весь файл)
+**File:** `internal/worker/pool.go` (whole file)
 
-**Задание:**
-- Изучить полную реализацию
-- Понять lifecycle: Start → Submit → Process → Stop
+**Exercise:**
+- Study the full implementation
+- Understand lifecycle: Start -> Submit -> Process -> Stop
 
-**Польза:** Reference implementation
+**Benefit:** Reference implementation
 
 ---
 
 ### 54. WaitGroup
 
-**Файл:** `internal/service/contextual_enrichment_service.go` → строка 95
+**File:** `internal/service/contextual_enrichment_service.go` -> line 95
 
-**Текущее:** `var wg sync.WaitGroup`
+**Current state:** `var wg sync.WaitGroup`
 
-**Задание:**
-- Изучить Add/Done/Wait pattern
-- Показать типичные ошибки
+**Exercise:**
+- Study the Add/Done/Wait pattern
+- Show common mistakes
 
-**Польза:** Правильное использование
+**Benefit:** Correct usage
 
 ---
 
 ### 55. Graceful Shutdown
 
-**Файл:** `internal/worker/pool.go` → `GracefulStop()` (строки 165-181)
+**File:** `internal/worker/pool.go` -> `GracefulStop()` (lines 165-181)
 
-**Задание:**
-- Изучить последовательность: close(stop) → cancel() → wg.Wait()
-- Почему порядок важен
+**Exercise:**
+- Study the sequence: close(stop) -> cancel() -> wg.Wait()
+- Why order matters
 
-**Польза:** Понимание shutdown sequence
+**Benefit:** Understanding shutdown sequence
 
 ---
 
-## Уровень 3 — Расширенные шаблоны
+## Level 3 - Advanced Patterns
 
-### 56. Tee (дублирование)
+### 56. Tee (duplication)
 
-**Файл:** `internal/service/event_bus.go` (создать)
+**File:** `internal/service/event_bus.go` (create)
 
-**Задание:**
-- Каждое событие отправляется нескольким подписчикам
-- Non-blocking send с select + default
+**Exercise:**
+- Each event is sent to multiple subscribers
+- Non-blocking send with select + default
 
-**Польза:** Event distribution
+**Benefit:** Event distribution
 
 ---
 
 ### 57. Broadcast
 
-**Файл:** `internal/service/event_bus.go` → Broadcast()
+**File:** `internal/service/event_bus.go` -> Broadcast()
 
-**Задание:**
-- Все подписчики получают все сообщения
-- Управление slow consumers
+**Exercise:**
+- All subscribers receive all messages
+- Handling slow consumers
 
-**Польза:** Pub/Sub implementation
+**Benefit:** Pub/Sub implementation
 
 ---
 
 ### 58. Ping-Pong
 
-**Файл:** `internal/tests/concurrency/pingpong_test.go` (создать)
+**File:** `internal/tests/concurrency/pingpong_test.go` (create)
 
-**Задание:**
-- Две горутины обмениваются через каналы
-- Считать round-trips
+**Exercise:**
+- Two goroutines exchange messages through channels
+- Count round-trips
 
-**Польза:** Понимание channel communication
+**Benefit:** Understanding channel communication
 
 ---
 
 ### 59. Pipeline
 
-**Файл:** `internal/service/summary_service.go` → `runSummaryGeneration()`
+**File:** `internal/service/summary_service.go` -> `runSummaryGeneration()`
 
-**Задание:**
-- Stage 1: Chunking → Stage 2: Summarize → Stage 3: Reduce
-- Каждая stage — горутина с каналом
+**Exercise:**
+- Stage 1: Chunking -> Stage 2: Summarize -> Stage 3: Reduce
+- Each stage is a goroutine with a channel
 
-**Польза:** Structured concurrency
+**Benefit:** Structured concurrency
 
 ---
 
 ### 60. Debounce
 
-**Файл:** `internal/handler/summary_handler.go` → `CreateSummary()` (строки 227-290)
+**File:** `internal/handler/summary_handler.go` -> `CreateSummary()` (lines 227-290)
 
-**Текущее:** Нет debounce — дубликаты создаются.
+**Current state:** No debounce — duplicates are created.
 
-**Задание:**
-- Debounce 500ms для одинаковых (subtitleID, templateID, language)
-- Используй timer.Reset()
+**Exercise:**
+- Debounce 500ms for identical (subtitleID, templateID, language)
+- Use timer.Reset()
 
-**Польза:** Избежать дубликатов
+**Benefit:** Avoid duplicates
 
 ---
 
-### 61. Batch с timeout
+### 61. Batch with timeout
 
-**Файл:** `internal/service/embedding_service.go` → `GenerateEmbeddings()`
+**File:** `internal/service/embedding_service.go` -> `GenerateEmbeddings()`
 
-**Задание:**
-- Собирать embeddings в batch (max 100)
-- Flush по timeout (5 сек) даже если batch не полный
+**Exercise:**
+- Collect embeddings into a batch (max 100)
+- Flush on timeout (5 sec) even if batch is not full
 
-**Польза:** Оптимизация API calls
+**Benefit:** API call optimization
 
 ---
 
 ### 62. Rate Limiter (time.Ticker)
 
-**Файл:** `internal/service/rate_limiter.go` (создать)
+**File:** `internal/service/rate_limiter.go` (create)
 
-**Задание:**
-- `time.Ticker` для генерации токенов
-- Buffered channel для burst
+**Exercise:**
+- `time.Ticker` for token generation
+- Buffered channel for burst
 
-**Польза:** Reusable rate limiter
+**Benefit:** Reusable rate limiter
 
 ---
 
 ### 63. Backpressure
 
-**Файл:** `internal/worker/pool.go` → `SubmitTask()`
+**File:** `internal/worker/pool.go` -> `SubmitTask()`
 
-**Задание:**
-- Вернуть error если очередь > 80% capacity
-- HTTP 503 в handler
+**Exercise:**
+- Return error if queue > 80% capacity
+- HTTP 503 in handler
 
-**Польза:** Защита от перегрузки
+**Benefit:** Protection against overload
 
 ---
 
 ### 64. Dynamic Fan-In (reflect.Select)
 
-**Файл:** `internal/service/event_bus.go` → dynamic subscribers
+**File:** `internal/service/event_bus.go` -> dynamic subscribers
 
-**Задание:**
-- Подписчики добавляются/удаляются runtime
-- `reflect.Select` для dynamic channel set
+**Exercise:**
+- Subscribers are added/removed at runtime
+- `reflect.Select` for dynamic channel set
 
-**Польза:** Flexible event handling
+**Benefit:** Flexible event handling
 
 ---
 
 ### 65. Drop if Full
 
-**Файл:** `internal/service/event_bus.go` → Publish()
+**File:** `internal/service/event_bus.go` -> Publish()
 
-**Задание:**
+**Exercise:**
 - `select { case ch <- event: default: log.Warn("dropped") }`
-- Метрика dropped events
+- Metric for dropped events
 
-**Польза:** Non-blocking publish
+**Benefit:** Non-blocking publish
 
 ---
 
-## Уровень 4 — Контекст и тайминги
+## Level 4 - Context and Timing
 
 ### 66. Timeout
 
-**Файл:** `internal/service/summary_service.go` → `GenerateSummaryWithTemplate()` (строки 291-392)
+**File:** `internal/service/summary_service.go` -> `GenerateSummaryWithTemplate()` (lines 291-392)
 
-**Текущее:** Нет timeout.
+**Current state:** No timeout.
 
-**Задание:**
-- Добавить `context.WithTimeout(ctx, 10*time.Minute)`
+**Exercise:**
+- Add `context.WithTimeout(ctx, 10*time.Minute)`
 - Propagate to child operations
 
-**Польза:** Не зависать на долгих операциях
+**Benefit:** Do not hang on long operations
 
 ---
 
 ### 67. Context Cancel
 
-**Файл:** `internal/service/rag_summary_service.go` → `ProcessSubtitleForRAG()` (строки 80-151)
+**File:** `internal/service/rag_summary_service.go` -> `ProcessSubtitleForRAG()` (lines 80-151)
 
-**Текущее:** Нет проверки ctx.Done().
+**Current state:** No ctx.Done() check.
 
-**Задание:**
-- Проверять ctx.Done() между stages
-- Early return при cancellation
+**Exercise:**
+- Check ctx.Done() between stages
+- Early return on cancellation
 
-**Польза:** Responsive cancellation
+**Benefit:** Responsive cancellation
 
 ---
 
 ### 68. Graceful Drain
 
-**Файл:** `internal/worker/pool.go` → worker loop
+**File:** `internal/worker/pool.go` -> worker loop
 
-**Задание:**
-- После close(tasks) дочитать оставшиеся
+**Exercise:**
+- After close(tasks), drain remaining tasks
 - `for task := range tasks { process(task) }`
 
-**Польза:** Не терять tasks при shutdown
+**Benefit:** Do not lose tasks on shutdown
 
 ---
 
 ### 69. One-shot Channel
 
-**Файл:** `internal/worker/pool.go` → `stop chan struct{}`
+**File:** `internal/worker/pool.go` -> `stop chan struct{}`
 
-**Текущее:** `close(p.stop)` как broadcast signal.
+**Current state:** `close(p.stop)` as broadcast signal.
 
-**Задание:**
-- Изучить паттерн
-- Почему close() а не send?
+**Exercise:**
+- Study the pattern
+- Why close() and not send?
 
-**Польза:** Broadcast signaling
+**Benefit:** Broadcast signaling
 
 ---
 
 ### 70. Load Balancer
 
-**Файл:** `internal/service/provider_factory.go` → provider selection
+**File:** `internal/service/provider_factory.go` -> provider selection
 
-**Текущее:** Всегда один provider.
+**Current state:** Always one provider.
 
-**Задание:**
-- Round-robin между providers
+**Exercise:**
+- Round-robin between providers
 - Least-loaded selection
 
-**Польза:** Распределение нагрузки
+**Benefit:** Load distribution
 
 ---
 
-## Уровень 5 — Edge Cases
+## Level 5 - Edge Cases
 
 ### 71. Double Close Panic
 
-**Файл:** `internal/tests/concurrency/double_close_test.go` (создать)
+**File:** `internal/tests/concurrency/double_close_test.go` (create)
 
-**Задание:**
-- Показать panic при двойном close
-- Паттерн: sync.Once для close
+**Exercise:**
+- Show panic on double close
+- Pattern: sync.Once for close
 
-**Польза:** Документация ловушки
+**Benefit:** Documentation of the trap
 
 ---
 
 ### 72. Read Closed Channel
 
-**Файл:** `internal/tests/concurrency/closed_channel_test.go` (создать)
+**File:** `internal/tests/concurrency/closed_channel_test.go` (create)
 
-**Задание:**
-- `v, ok := <-ch` после close
+**Exercise:**
+- `v, ok := <-ch` after close
 - ok=false, v=zero value
 
-**Польза:** Понимание closed channel behavior
+**Benefit:** Understanding closed channel behavior
 
 ---
 
 ### 73. Leak Detector
 
-**Файл:** `internal/tests/concurrency/leak_test.go` (создать)
+**File:** `internal/tests/concurrency/leak_test.go` (create)
 
-**Задание:**
-- `runtime.NumGoroutine()` до и после
-- Найти leaking goroutine
+**Exercise:**
+- `runtime.NumGoroutine()` before and after
+- Find leaking goroutine
 
-**Польза:** Debugging goroutine leaks
+**Benefit:** Debugging goroutine leaks
 
 ---
 
 ### 74. Buffered vs Unbuffered benchmark
 
-**Файл:** `internal/tests/benchmarks/channel_benchmark_test.go` (создать)
+**File:** `internal/tests/benchmarks/channel_benchmark_test.go` (create)
 
-**Задание:**
-- Benchmark разных buffer sizes
-- Показать tradeoffs
+**Exercise:**
+- Benchmark different buffer sizes
+- Show tradeoffs
 
-**Польза:** Выбор buffer size
+**Benefit:** Buffer size selection
 
 ---
 
 ### 75. Dynamic Worker Scaling
 
-**Файл:** `internal/worker/pool.go` → AddWorker/RemoveWorker
+**File:** `internal/worker/pool.go` -> AddWorker/RemoveWorker
 
-**Текущее:** Фиксированное количество воркеров.
+**Current state:** Fixed number of workers.
 
-**Задание:**
-- Добавлять воркеров если queue > threshold
-- Удалять если idle > timeout
+**Exercise:**
+- Add workers if queue > threshold
+- Remove workers if idle > timeout
 
-**Польза:** Адаптивный worker pool
+**Benefit:** Adaptive worker pool
 
 ---
 
-## Уровень 6 — Комбинированные кейсы
+## Level 6 - Combined Cases
 
 ### 76. MapReduce Pattern
 
-**Файл:** `internal/service/summary_service.go` → chunk summarization
+**File:** `internal/service/summary_service.go` -> chunk summarization
 
-**Задание:**
-- Map: parallel chunk → summary
+**Exercise:**
+- Map: parallel chunk -> summary
 - Reduce: combine summaries
 - Error aggregation
 
-**Польза:** Parallel processing
+**Benefit:** Parallel processing
 
 ---
 
 ### 77. Backpressure with Context
 
-**Файл:** `internal/service/event_bus.go` → slow subscriber handling
+**File:** `internal/service/event_bus.go` -> slow subscriber handling
 
-**Задание:**
+**Exercise:**
 - Detect slow subscriber
-- Cancel их subscription
+- Cancel their subscription
 
-**Польза:** Защита от slow consumers
+**Benefit:** Protection from slow consumers
 
 ---
 
-### 78. Priority Queue с каналами
+### 78. Priority Queue with channels
 
-**Файл:** `internal/worker/priority_queue.go` (создать)
+**File:** `internal/worker/priority_queue.go` (create)
 
-**Задание:**
-- Эмуляция priority через multiple channels
+**Exercise:**
+- Priority emulation via multiple channels
 - High/Normal/Low channels + select
 
-**Польза:** Alternative to heap
+**Benefit:** Alternative to heap
 
 ---
 
 ### 79. Retry Pattern
 
-**Файл:** `internal/service/rag_summary_service.go` → `vectorStore.BatchUpsert()`
+**File:** `internal/service/rag_summary_service.go` -> `vectorStore.BatchUpsert()`
 
-**Текущее:** Нет retry.
+**Current state:** No retry.
 
-**Задание:**
-- Обернуть в retry с exponential backoff
+**Exercise:**
+- Wrap in retry with exponential backoff
 - Max 3 attempts
 
-**Польза:** Resilient vector store operations
+**Benefit:** Resilient vector store operations
 
 ---
 
 ### 80. Split/Merge
 
-**Файл:** `internal/service/summary_service.go` → parallel chunk processing
+**File:** `internal/service/summary_service.go` -> parallel chunk processing
 
-**Задание:**
-- Split: chunks → N workers
-- Merge: results → ordered slice
+**Exercise:**
+- Split: chunks -> N workers
+- Merge: results -> ordered slice
 
-**Польза:** Ordered parallel processing
+**Benefit:** Ordered parallel processing
 
 ---
 
-## Уровень 7 — Production паттерны
+## Level 7 - Production Patterns
 
-### 81. Fan-In с WaitGroup
+### 81. Fan-In with WaitGroup
 
-**Файл:** `internal/service/hybrid_search_service.go` → parallel search
+**File:** `internal/service/hybrid_search_service.go` -> parallel search
 
-**Задание:**
+**Exercise:**
 - Fan-in semantic + BM25 results
-- Корректно закрыть output channel
+- Correctly close the output channel
 
-**Польза:** Clean fan-in pattern
+**Benefit:** Clean fan-in pattern
 
 ---
 
 ### 82. HTTP Worker with Shutdown
 
-**Файл:** `cmd/server/main.go` → graceful HTTP shutdown
+**File:** `cmd/server/main.go` -> graceful HTTP shutdown
 
-**Задание:**
-- Изучить server.Shutdown()
-- Связать с worker pool shutdown
+**Exercise:**
+- Study server.Shutdown()
+- Connect with worker pool shutdown
 
-**Польза:** Full graceful shutdown
+**Benefit:** Full graceful shutdown
 
 ---
 
 ### 83. Long-Lived Ticker
 
-**Файл:** `internal/storage/cache.go` → cleanup ticker
+**File:** `internal/storage/cache.go` -> cleanup ticker
 
-**Текущее:** `time.NewTicker(cleanupInterval)`
+**Current state:** `time.NewTicker(cleanupInterval)`
 
-**Задание:**
-- Изучить паттерн
-- Корректный Stop() при shutdown
+**Exercise:**
+- Study the pattern
+- Correct Stop() on shutdown
 
-**Польза:** Background tasks
+**Benefit:** Background tasks
 
 ---
 
 ### 84. Signal Handling
 
-**Файл:** `cmd/server/main.go` → os.Signal handling
+**File:** `cmd/server/main.go` -> os.Signal handling
 
-**Задание:**
+**Exercise:**
 - `signal.Notify(quit, syscall.SIGINT, syscall.SIGTERM)`
 - Trigger graceful shutdown
 
-**Польза:** Production deployment
+**Benefit:** Production deployment
 
 ---
 
 ### 85. Observability
 
-**Файл:** `internal/service/embedding_cache.go` → export metrics
+**File:** `internal/service/embedding_cache.go` -> export metrics
 
-**Текущее:** `Stats()` возвращает struct, но не экспортирует в Prometheus.
+**Current state:** `Stats()` returns a struct but does not export to Prometheus.
 
-**Задание:**
-- Экспортировать hits/misses как Counter
-- Добавить cache_size Gauge
+**Exercise:**
+- Export hits/misses as Counter
+- Add cache_size Gauge
 
-**Польза:** Мониторинг в production
+**Benefit:** Production monitoring
 
 ---
 
-# Часть 4: Go Fundamentals (Собеседование)
+# Part 4: Go Fundamentals (Interview)
 
-## Уровень 1 — Interfaces
+## Level 1 - Interfaces
 
 ### 86. Interface definition & implementation
 
-**Файл:** `internal/service/interfaces.go` (весь файл)
+**File:** `internal/service/interfaces.go` (whole file)
 
-**Текущее:** Определены интерфейсы для всех сервисов.
+**Current state:** Interfaces defined for all services.
 
-**Задание:**
-- Изучить implicit interface implementation
-- Показать что struct удовлетворяет interface без `implements`
-- Объяснить duck typing
+**Exercise:**
+- Study implicit interface implementation
+- Show that a struct satisfies an interface without `implements`
+- Explain duck typing
 
-**Польза:** Понимание Go interfaces
+**Benefit:** Understanding Go interfaces
 
 ---
 
 ### 87. Empty interface (any)
 
-**Файл:** `internal/storage/bm25_store.go` → `Metadata map[string]interface{}`
+**File:** `internal/storage/bm25_store.go` -> `Metadata map[string]interface{}`
 
-**Задание:**
-- Когда использовать `interface{}` / `any`
+**Exercise:**
+- When to use `interface{}` / `any`
 - Type assertion: `v.(string)`
-- Type switch для обработки разных типов
+- Type switch for handling different types
 
-**Польза:** Работа с generic данными
+**Benefit:** Working with generic data
 
 ---
 
 ### 88. Interface composition
 
-**Файл:** `internal/service/interfaces.go` → создать composed interface
+**File:** `internal/service/interfaces.go` -> create a composed interface
 
-**Задание:**
-- Объединить несколько интерфейсов в один
+**Exercise:**
+- Combine several interfaces into one
 - `type ReadWriter interface { Reader; Writer }`
-- Показать embedding interfaces
+- Show embedded interfaces
 
-**Польза:** Composable design
+**Benefit:** Composable design
 
 ---
 
 ### 89. Interface nil trap
 
-**Файл:** `internal/tests/fundamentals/interface_nil_test.go` (создать)
+**File:** `internal/tests/fundamentals/interface_nil_test.go` (create)
 
-**Задание:**
+**Exercise:**
 - `var i interface{} = (*MyStruct)(nil)` — i != nil!
-- Показать когда это ломает код
-- Правильная проверка на nil
+- Show when this breaks code
+- Correct nil check
 
-**Польза:** Избежать типичной ошибки
+**Benefit:** Avoid a common mistake
 
 ---
 
 ### 90. Type assertion vs type switch
 
-**Файл:** `internal/handler/error_handler.go` → error handling
+**File:** `internal/handler/error_handler.go` -> error handling
 
-**Задание:**
-- `err.(CustomError)` — panic если неверный тип
-- `err, ok := err.(CustomError)` — безопасная версия
-- Type switch для разных типов ошибок
+**Exercise:**
+- `err.(CustomError)` — panics if wrong type
+- `err, ok := err.(CustomError)` — safe version
+- Type switch for different error types
 
-**Польза:** Безопасная работа с типами
+**Benefit:** Safe type handling
 
 ---
 
-## Уровень 2 — Error Handling
+## Level 2 - Error Handling
 
 ### 91. Custom errors
 
-**Файл:** `internal/errors/errors.go` (создать или расширить)
+**File:** `internal/errors/errors.go` (create or extend)
 
-**Задание:**
-- Создать `type AppError struct { Code int; Message string; Cause error }`
+**Exercise:**
+- Create `type AppError struct { Code int; Message string; Cause error }`
 - Implement `Error() string`
 - Implement `Unwrap() error`
 
-**Польза:** Structured error handling
+**Benefit:** Structured error handling
 
 ---
 
 ### 92. Error wrapping (Go 1.13+)
 
-**Файл:** `internal/service/summary_service.go` → error handling
+**File:** `internal/service/summary_service.go` -> error handling
 
-**Текущее:** `fmt.Errorf("failed: %v", err)` — теряем chain.
+**Current state:** `fmt.Errorf("failed: %v", err)` — loses the chain.
 
-**Задание:**
-- Использовать `fmt.Errorf("failed: %w", err)`
-- `errors.Is(err, target)` для проверки
-- `errors.As(err, &target)` для извлечения
+**Exercise:**
+- Use `fmt.Errorf("failed: %w", err)`
+- `errors.Is(err, target)` for checking
+- `errors.As(err, &target)` for extracting
 
-**Польза:** Error chain preservation
+**Benefit:** Error chain preservation
 
 ---
 
 ### 93. Sentinel errors
 
-**Файл:** `internal/errors/errors.go`
+**File:** `internal/errors/errors.go`
 
-**Задание:**
+**Exercise:**
 - `var ErrNotFound = errors.New("not found")`
-- Когда использовать sentinel vs custom errors
-- Проверка через `errors.Is()`
+- When to use sentinel vs custom errors
+- Check via `errors.Is()`
 
-**Польза:** Standard error patterns
+**Benefit:** Standard error patterns
 
 ---
 
 ### 94. panic/recover
 
-**Файл:** `internal/middleware/recovery.go` (изучить)
+**File:** `internal/middleware/recovery.go` (study)
 
-**Текущее:** Recovery middleware ловит panic.
+**Current state:** Recovery middleware catches panics.
 
-**Задание:**
-- Изучить как `recover()` работает в defer
-- Когда panic приемлем (programming error)
-- Когда return error (expected failure)
+**Exercise:**
+- Study how `recover()` works in defer
+- When panic is acceptable (programming error)
+- When to return error (expected failure)
 
-**Польза:** Graceful error handling
+**Benefit:** Graceful error handling
 
 ---
 
 ### 95. Error handling best practices
 
-**Файл:** `internal/service/rag_summary_service.go` → весь файл
+**File:** `internal/service/rag_summary_service.go` -> whole file
 
-**Задание:**
-- Найти места где error игнорируется
-- Добавить proper error handling
-- Wrap errors с контекстом
+**Exercise:**
+- Find places where errors are ignored
+- Add proper error handling
+- Wrap errors with context
 
-**Польза:** Production-ready code
+**Benefit:** Production-ready code
 
 ---
 
-## Уровень 3 — Structs & Memory
+## Level 3 - Structs & Memory
 
 ### 96. Struct embedding (composition)
 
-**Файл:** `internal/model/summary.go` → struct definitions
+**File:** `internal/model/summary.go` -> struct definitions
 
-**Задание:**
-- Показать embedding vs field
+**Exercise:**
+- Show embedding vs field
 - Promoted methods
-- Shadowing при embedding
+- Shadowing when embedding
 
-**Польза:** Go-style inheritance
+**Benefit:** Go-style inheritance
 
 ---
 
 ### 97. Pointer vs Value receiver
 
-**Файл:** `internal/service/status_service.go` → методы
+**File:** `internal/service/status_service.go` -> methods
 
-**Задание:**
-- Когда `func (s *Service)` vs `func (s Service)`
-- Мутация receiver
+**Exercise:**
+- When `func (s *Service)` vs `func (s Service)`
+- Mutating the receiver
 - Interface satisfaction rules
 
-**Польза:** Правильный выбор receiver
+**Benefit:** Correct receiver selection
 
 ---
 
 ### 98. Pointer vs Value parameter
 
-**Файл:** `internal/service/chat_service.go` → function params
+**File:** `internal/service/chat_service.go` -> function params
 
-**Задание:**
-- Когда передавать pointer, когда value
+**Exercise:**
+- When to pass a pointer, when a value
 - Size threshold (~64 bytes)
 - Mutation intent
 
-**Польза:** Performance & clarity
+**Benefit:** Performance & clarity
 
 ---
 
 ### 99. Stack vs Heap allocation
 
-**Файл:** `internal/tests/benchmarks/allocation_test.go` (создать)
+**File:** `internal/tests/benchmarks/allocation_test.go` (create)
 
-**Задание:**
+**Exercise:**
 - `go build -gcflags="-m"` — escape analysis
-- Когда переменная уходит в heap
-- Как минимизировать heap allocations
+- When a variable goes to the heap
+- How to minimize heap allocations
 
-**Польза:** Performance optimization
+**Benefit:** Performance optimization
 
 ---
 
 ### 100. Struct alignment & padding
 
-**Файл:** `internal/model/chunk.go` → struct order
+**File:** `internal/model/chunk.go` -> struct order
 
-**Задание:**
-- Порядок полей влияет на размер struct
-- `unsafe.Sizeof()` для проверки
-- Оптимальный порядок полей
+**Exercise:**
+- Field order affects struct size
+- `unsafe.Sizeof()` for verification
+- Optimal field ordering
 
-**Польза:** Memory efficiency
+**Benefit:** Memory efficiency
 
 ---
 
-## Уровень 4 — defer, panic, recover
+## Level 4 - defer, panic, recover
 
 ### 101. defer ordering (LIFO)
 
-**Файл:** `internal/storage/cache.go` → cleanup
+**File:** `internal/storage/cache.go` -> cleanup
 
-**Задание:**
-- defer выполняется в обратном порядке
-- Показать stack behavior
-- Аргументы evaluate сразу
+**Exercise:**
+- defer executes in reverse order
+- Show stack behavior
+- Arguments are evaluated immediately
 
-**Польза:** Правильное использование defer
+**Benefit:** Correct defer usage
 
 ---
 
 ### 102. defer in loop
 
-**Файл:** `internal/repository/chunk_repository.go` → CreateBatch()
+**File:** `internal/repository/chunk_repository.go` -> CreateBatch()
 
-**Задание:**
-- defer в loop — память накапливается
-- Как избежать: anonymous function
-- Или explicit close
+**Exercise:**
+- defer in a loop — memory accumulates
+- How to avoid: anonymous function
+- Or explicit close
 
-**Польза:** Избежать memory leak
+**Benefit:** Avoid memory leak
 
 ---
 
 ### 103. defer with named return
 
-**Файл:** `internal/tests/fundamentals/defer_return_test.go` (создать)
+**File:** `internal/tests/fundamentals/defer_return_test.go` (create)
 
-**Задание:**
-- defer может модифицировать named return
-- Показать паттерн для cleanup с error
+**Exercise:**
+- defer can modify named return
+- Show the pattern for cleanup with error
 
-**Польза:** Advanced defer usage
+**Benefit:** Advanced defer usage
 
 ---
 
 ### 104. recover must be in defer
 
-**Файл:** `internal/tests/fundamentals/recover_test.go` (создать)
+**File:** `internal/tests/fundamentals/recover_test.go` (create)
 
-**Задание:**
-- `recover()` работает только в deferred function
-- Прямой вызов возвращает nil
-- Показать правильный паттерн
+**Exercise:**
+- `recover()` only works inside a deferred function
+- Direct call returns nil
+- Show the correct pattern
 
-**Польза:** Correct panic handling
+**Benefit:** Correct panic handling
 
 ---
 
 ### 105. panic propagation
 
-**Файл:** `internal/tests/fundamentals/panic_test.go` (создать)
+**File:** `internal/tests/fundamentals/panic_test.go` (create)
 
-**Задание:**
-- panic всплывает по call stack
-- defer выполняется при unwind
-- recover останавливает propagation
+**Exercise:**
+- panic propagates up the call stack
+- defer executes during unwind
+- recover stops propagation
 
-**Польза:** Understanding panic flow
+**Benefit:** Understanding panic flow
 
 ---
 
-## Уровень 5 — Generics (Go 1.18+)
+## Level 5 - Generics (Go 1.18+)
 
 ### 106. Generic function
 
-**Файл:** `internal/utils/slice_utils.go` → generic helpers
+**File:** `internal/utils/slice_utils.go` -> generic helpers
 
-**Задание:**
+**Exercise:**
 - `func Filter[T any](s []T, fn func(T) bool) []T`
 - `func Map[T, R any](s []T, fn func(T) R) []R`
-- Type inference при вызове
+- Type inference on call
 
-**Польза:** Reusable utilities
+**Benefit:** Reusable utilities
 
 ---
 
 ### 107. Generic type constraints
 
-**Файл:** `internal/utils/math_utils.go` (создать)
+**File:** `internal/utils/math_utils.go` (create)
 
-**Задание:**
-- `constraints.Ordered` для сравнения
-- `comparable` для map keys
+**Exercise:**
+- `constraints.Ordered` for comparison
+- `comparable` for map keys
 - Custom constraint interfaces
 
-**Польза:** Type-safe generics
+**Benefit:** Type-safe generics
 
 ---
 
 ### 108. Generic struct
 
-**Файл:** `internal/utils/result.go` (создать)
+**File:** `internal/utils/result.go` (create)
 
-**Задание:**
+**Exercise:**
 - `type Result[T any] struct { Value T; Error error }`
 - Methods on generic types
-- Когда generics vs interface{}
+- When generics vs interface{}
 
-**Польза:** Type-safe containers
+**Benefit:** Type-safe containers
 
 ---
 
 ### 109. Type parameter lists
 
-**Файл:** `internal/utils/pair.go` (создать)
+**File:** `internal/utils/pair.go` (create)
 
-**Задание:**
+**Exercise:**
 - `type Pair[K comparable, V any] struct { Key K; Value V }`
 - Multiple type parameters
-- Constraints combinations
+- Constraint combinations
 
-**Польза:** Advanced generics
+**Benefit:** Advanced generics
 
 ---
 
 ### 110. Generic interface
 
-**Файл:** `internal/service/interfaces.go` → generic repository
+**File:** `internal/service/interfaces.go` -> generic repository
 
-**Задание:**
+**Exercise:**
 - `type Repository[T any] interface { Get(id int64) (T, error) }`
-- Implementation для разных типов
+- Implementation for different types
 
-**Польза:** Generic abstractions
+**Benefit:** Generic abstractions
 
 ---
 
-## Уровень 6 — Standard Library
+## Level 6 - Standard Library
 
 ### 111. io.Reader / io.Writer
 
-**Файл:** `internal/handler/sse_handler.go` → streaming
+**File:** `internal/handler/sse_handler.go` -> streaming
 
-**Текущее:** Использует `http.Flusher`.
+**Current state:** Uses `http.Flusher`.
 
-**Задание:**
-- Изучить io.Reader/Writer interfaces
-- Показать composability (io.TeeReader, io.MultiWriter)
+**Exercise:**
+- Study the io.Reader/Writer interfaces
+- Show composability (io.TeeReader, io.MultiWriter)
 - Buffered vs unbuffered
 
-**Польза:** Streaming patterns
+**Benefit:** Streaming patterns
 
 ---
 
 ### 112. encoding/json
 
-**Файл:** `internal/model/chat.go` → JSON tags
+**File:** `internal/model/chat.go` -> JSON tags
 
-**Текущее:** Есть json tags.
+**Current state:** Has json tags.
 
-**Задание:**
+**Exercise:**
 - `omitempty` behavior
 - Custom Marshal/Unmarshal
-- `json.RawMessage` для delayed parsing
+- `json.RawMessage` for delayed parsing
 
-**Польза:** JSON handling
+**Benefit:** JSON handling
 
 ---
 
 ### 113. time package
 
-**Файл:** `internal/service/embedding_cache.go` → TTL logic
+**File:** `internal/service/embedding_cache.go` -> TTL logic
 
-**Задание:**
+**Exercise:**
 - `time.Duration` vs `time.Time`
 - `time.After` vs `time.NewTimer` (memory leak!)
 - Timezone handling
 
-**Польза:** Correct time handling
+**Benefit:** Correct time handling
 
 ---
 
 ### 114. strings vs bytes
 
-**Файл:** `internal/service/rag_chunking_service.go` → text processing
+**File:** `internal/service/rag_chunking_service.go` -> text processing
 
-**Задание:**
-- Когда `strings.Builder` vs `bytes.Buffer`
+**Exercise:**
+- When to use `strings.Builder` vs `bytes.Buffer`
 - String immutability
 - Conversion cost `string([]byte)`
 
-**Польза:** Efficient string handling
+**Benefit:** Efficient string handling
 
 ---
 
 ### 115. sort package
 
-**Файл:** `internal/service/reranking_service.go` → sorting results
+**File:** `internal/service/reranking_service.go` -> sorting results
 
-**Задание:**
+**Exercise:**
 - `sort.Slice()` with custom less function
 - `sort.Interface` implementation
-- Stable sort когда нужен
+- When stable sort is needed
 
-**Польза:** Sorting patterns
+**Benefit:** Sorting patterns
 
 ---
 
-## Уровень 7 — HTTP & Networking
+## Level 7 - HTTP & Networking
 
 ### 116. http.Handler interface
 
-**Файл:** `internal/handler/base_handler.go` (если есть) или любой handler
+**File:** `internal/handler/base_handler.go` (if exists) or any handler
 
-**Задание:**
+**Exercise:**
 - `type Handler interface { ServeHTTP(w, r) }`
 - HandlerFunc adapter
-- Middleware как Handler wrapper
+- Middleware as Handler wrapper
 
-**Польза:** HTTP fundamentals
+**Benefit:** HTTP fundamentals
 
 ---
 
 ### 117. HTTP Middleware pattern
 
-**Файл:** `internal/middleware/auth.go` (изучить)
+**File:** `internal/middleware/auth.go` (study)
 
-**Задание:**
+**Exercise:**
 - Middleware signature: `func(next http.Handler) http.Handler`
 - Chaining middleware
 - Request/Response modification
 
-**Польза:** Middleware design
+**Benefit:** Middleware design
 
 ---
 
 ### 118. HTTP Client best practices
 
-**Файл:** `internal/service/openai_provider.go` → HTTP calls
+**File:** `internal/service/openai_provider.go` -> HTTP calls
 
-**Задание:**
+**Exercise:**
 - Reuse `http.Client` (connection pooling)
 - Set timeouts (Timeout, IdleConnTimeout)
 - Context for cancellation
 
-**Польза:** Production HTTP clients
+**Benefit:** Production HTTP clients
 
 ---
 
 ### 119. Request context
 
-**Файл:** `internal/handler/chat_handler.go` → `r.Context()`
+**File:** `internal/handler/chat_handler.go` -> `r.Context()`
 
-**Задание:**
+**Exercise:**
 - Request context lifecycle
 - Values in context (user ID, request ID)
 - Cancellation on client disconnect
 
-**Польза:** Context propagation
+**Benefit:** Context propagation
 
 ---
 
 ### 120. Response streaming
 
-**Файл:** `internal/handler/chat_handler.go` → `HandleChatStream()`
+**File:** `internal/handler/chat_handler.go` -> `HandleChatStream()`
 
-**Текущее:** SSE streaming.
+**Current state:** SSE streaming.
 
-**Задание:**
-- Изучить SSE implementation
+**Exercise:**
+- Study SSE implementation
 - http.Flusher interface
 - Chunked transfer encoding
 
-**Польза:** Streaming responses
+**Benefit:** Streaming responses
 
 ---
 
-## Уровень 8 — Testing
+## Level 8 - Testing
 
 ### 121. Table-driven tests
 
-**Файл:** `internal/service/ai_retry_test.go` (изучить или создать)
+**File:** `internal/service/ai_retry_test.go` (study or create)
 
-**Задание:**
+**Exercise:**
 - `tests := []struct { name string; input; want }{ ... }`
 - `t.Run(tt.name, func(t *testing.T) { ... })`
-- Subtests для readability
+- Subtests for readability
 
-**Польза:** Test organization
+**Benefit:** Test organization
 
 ---
 
 ### 122. t.Parallel()
 
-**Файл:** `internal/tests/benchmarks/*_test.go`
+**File:** `internal/tests/benchmarks/*_test.go`
 
-**Задание:**
-- `t.Parallel()` для parallel execution
-- Когда безопасно использовать
+**Exercise:**
+- `t.Parallel()` for parallel execution
+- When safe to use
 - Shared state issues
 
-**Польза:** Faster test runs
+**Benefit:** Faster test runs
 
 ---
 
 ### 123. Mocking with interfaces
 
-**Файл:** `internal/mocks/` (изучить)
+**File:** `internal/mocks/` (study)
 
-**Текущее:** Есть mock файлы.
+**Current state:** Mock files exist.
 
-**Задание:**
-- Изучить mockery generated mocks
+**Exercise:**
+- Study mockery generated mocks
 - Manual mock implementation
-- Когда mock vs fake vs stub
+- When mock vs fake vs stub
 
-**Польза:** Testable design
+**Benefit:** Testable design
 
 ---
 
 ### 124. Test fixtures
 
-**Файл:** `internal/tests/testdata/` (создать если нет)
+**File:** `internal/tests/testdata/` (create if missing)
 
-**Задание:**
-- Загрузка test data из файлов
+**Exercise:**
+- Loading test data from files
 - `testdata/` directory convention
-- Golden files для output comparison
+- Golden files for output comparison
 
-**Польза:** Test data management
+**Benefit:** Test data management
 
 ---
 
 ### 125. Benchmarks
 
-**Файл:** `internal/tests/benchmarks/slice_benchmark_test.go`
+**File:** `internal/tests/benchmarks/slice_benchmark_test.go`
 
-**Задание:**
+**Exercise:**
 - `func BenchmarkX(b *testing.B) { for i := 0; i < b.N; i++ { ... } }`
-- `b.ReportAllocs()` для memory
+- `b.ReportAllocs()` for memory
 - `go test -bench=. -benchmem`
 
-**Польза:** Performance testing
+**Benefit:** Performance testing
 
 ---
 
-## Уровень 9 — Database
+## Level 9 - Database
 
 ### 126. database/sql basics
 
-**Файл:** `internal/repository/subtitle_repository.go` (изучить)
+**File:** `internal/repository/subtitle_repository.go` (study)
 
-**Задание:**
+**Exercise:**
 - Connection pool management
 - `Query` vs `QueryRow` vs `Exec`
 - Row scanning
 
-**Польза:** SQL fundamentals
+**Benefit:** SQL fundamentals
 
 ---
 
 ### 127. Prepared statements
 
-**Файл:** `internal/repository/chunk_repository.go` → `CreateBatch()`
+**File:** `internal/repository/chunk_repository.go` -> `CreateBatch()`
 
-**Текущее:** Использует prepared statement.
+**Current state:** Uses prepared statement.
 
-**Задание:**
-- Изучить паттерн
-- Когда prepare vs inline
+**Exercise:**
+- Study the pattern
+- When to prepare vs inline
 - SQL injection prevention
 
-**Польза:** Secure & efficient SQL
+**Benefit:** Secure & efficient SQL
 
 ---
 
 ### 128. Transactions
 
-**Файл:** `internal/repository/chunk_repository.go` → `CreateBatch()`
+**File:** `internal/repository/chunk_repository.go` -> `CreateBatch()`
 
-**Текущее:** Использует transaction.
+**Current state:** Uses transaction.
 
-**Задание:**
+**Exercise:**
 - `tx.Begin()`, `tx.Commit()`, `tx.Rollback()`
 - defer rollback pattern
 - Isolation levels
 
-**Польза:** Data consistency
+**Benefit:** Data consistency
 
 ---
 
 ### 129. Context in database calls
 
-**Файл:** `internal/repository/` → все методы
+**File:** `internal/repository/` -> all methods
 
-**Задание:**
+**Exercise:**
 - `QueryContext`, `ExecContext` vs `Query`, `Exec`
 - Timeout propagation
 - Cancellation handling
 
-**Польза:** Responsive queries
+**Benefit:** Responsive queries
 
 ---
 
 ### 130. Connection pool tuning
 
-**Файл:** `internal/db/connection.go` или `cmd/server/main.go`
+**File:** `internal/db/connection.go` or `cmd/server/main.go`
 
-**Задание:**
+**Exercise:**
 - `SetMaxOpenConns()`, `SetMaxIdleConns()`
 - `SetConnMaxLifetime()`, `SetConnMaxIdleTime()`
 - Monitoring pool stats
 
-**Польза:** Production database config
+**Benefit:** Production database config
 
 ---
 
-## Уровень 10 — Design Patterns
+## Level 10 - Design Patterns
 
 ### 131. Functional Options
 
-**Файл:** `internal/worker/pool.go` → `NewPool()`
+**File:** `internal/worker/pool.go` -> `NewPool()`
 
-**Текущее:** Принимает фиксированные параметры.
+**Current state:** Takes fixed parameters.
 
-**Задание:**
+**Exercise:**
 - `type Option func(*Pool)`
 - `WithWorkers(n int) Option`
 - `WithLogger(l *zap.Logger) Option`
 
-**Польза:** Flexible constructors
+**Benefit:** Flexible constructors
 
 ---
 
 ### 132. Builder pattern
 
-**Файл:** `internal/service/summary_service.go` → request building
+**File:** `internal/service/summary_service.go` -> request building
 
-**Задание:**
+**Exercise:**
 - `type RequestBuilder struct { ... }`
 - Method chaining: `b.WithModel("gpt-4").WithTemp(0.7).Build()`
 - Validation in Build()
 
-**Польза:** Complex object construction
+**Benefit:** Complex object construction
 
 ---
 
 ### 133. Factory pattern
 
-**Файл:** `internal/service/provider_factory.go` (изучить)
+**File:** `internal/service/provider_factory.go` (study)
 
-**Текущее:** Factory для AI providers.
+**Current state:** Factory for AI providers.
 
-**Задание:**
-- Изучить паттерн
-- Когда factory vs constructor
+**Exercise:**
+- Study the pattern
+- When factory vs constructor
 - Registry pattern variant
 
-**Польза:** Polymorphic creation
+**Benefit:** Polymorphic creation
 
 ---
 
 ### 134. Singleton (sync.Once)
 
-**Файл:** `internal/logger/logger.go` или config loading
+**File:** `internal/logger/logger.go` or config loading
 
-**Задание:**
+**Exercise:**
 - `var once sync.Once; var instance *T`
 - Thread-safe initialization
-- Когда singleton приемлем
+- When singleton is acceptable
 
-**Польза:** Safe lazy initialization
+**Benefit:** Safe lazy initialization
 
 ---
 
 ### 135. Dependency Injection
 
-**Файл:** `internal/app/app.go` → service initialization
+**File:** `internal/app/app.go` -> service initialization
 
-**Текущее:** Manual DI в конструкторах.
+**Current state:** Manual DI in constructors.
 
-**Задание:**
-- Изучить текущий подход
+**Exercise:**
+- Study the current approach
 - Constructor injection vs setter injection
 - Interface-based dependencies
 
-**Польза:** Testable architecture
+**Benefit:** Testable architecture
 
 ---
 
-# Часть 5: Runtime, GC, Profiling & Advanced (136-165)
+# Part 5: Runtime, GC, Profiling & Advanced (136-165)
 
-## Уровень 11 — Go Runtime & Scheduler
+## Level 11 - Go Runtime & Scheduler
 
-### 136. GMP модель
+### 136. GMP Model
 
-**Файл:** `internal/worker/pool.go` (изучить в контексте)
+**File:** `internal/worker/pool.go` (study in context)
 
-**Задание:**
+**Exercise:**
 - G (goroutine), M (OS thread), P (processor)
-- Как горутины распределяются по тредам
-- Work stealing между P
-- Нарисовать диаграмму GMP
+- How goroutines are distributed across threads
+- Work stealing between P
+- Draw a GMP diagram
 
-**Польза:** Понимание как Go исполняет код
+**Benefit:** Understanding how Go executes code
 
 ---
 
 ### 137. GOMAXPROCS
 
-**Файл:** `cmd/server/main.go` (добавить)
+**File:** `cmd/server/main.go` (add)
 
-**Текущее:** Используется дефолт (кол-во CPU).
+**Current state:** Uses default (number of CPUs).
 
-**Задание:**
-- `runtime.GOMAXPROCS(n)` — когда менять
+**Exercise:**
+- `runtime.GOMAXPROCS(n)` — when to change
 - `runtime.NumCPU()` vs `runtime.GOMAXPROCS(0)`
-- Эксперимент: как влияет на worker pool
+- Experiment: how it affects the worker pool
 
-**Польза:** Tuning для контейнеров (Docker CPU limits)
+**Benefit:** Tuning for containers (Docker CPU limits)
 
 ---
 
 ### 138. runtime.Gosched()
 
-**Файл:** `internal/worker/pool.go` → tight loops
+**File:** `internal/worker/pool.go` -> tight loops
 
-**Задание:**
-- Когда нужен `runtime.Gosched()`
-- Preemptive vs cooperative scheduling (до Go 1.14 vs после)
-- Эксперимент: busy loop без Gosched
+**Exercise:**
+- When `runtime.Gosched()` is needed
+- Preemptive vs cooperative scheduling (before Go 1.14 vs after)
+- Experiment: busy loop without Gosched
 
-**Польза:** Избежать CPU starvation
+**Benefit:** Avoid CPU starvation
 
 ---
 
 ### 139. runtime.LockOSThread()
 
-**Файл:** `internal/tests/concurrency/` (создать пример)
+**File:** `internal/tests/concurrency/` (create example)
 
-**Задание:**
-- Когда нужен `LockOSThread()` (CGO, GUI, thread-local storage)
+**Exercise:**
+- When `LockOSThread()` is needed (CGO, GUI, thread-local storage)
 - `UnlockOSThread()`
-- Почему это anti-pattern в большинстве случаев
+- Why this is an anti-pattern in most cases
 
-**Польза:** Интеграция с C-библиотеками
+**Benefit:** Integration with C libraries
 
 ---
 
 ### 140. Stack growth
 
-**Файл:** (теоретическое задание)
+**File:** (theoretical exercise)
 
-**Задание:**
-- Начальный размер стека горутины (2KB)
-- Как стек растёт (contiguous stacks)
+**Exercise:**
+- Initial size of a goroutine stack (2KB)
+- How the stack grows (contiguous stacks)
 - Stack vs heap allocation
 - `go build -gcflags="-m"` — escape analysis
 
-**Польза:** Понимание memory model
+**Benefit:** Understanding memory model
 
 ---
 
-## Уровень 12 — Garbage Collection
+## Level 12 - Garbage Collection
 
-### 141. Как работает GC
+### 141. How GC works
 
-**Файл:** (теоретическое задание)
+**File:** (theoretical exercise)
 
-**Задание:**
+**Exercise:**
 - Tri-color mark-and-sweep algorithm
 - Write barrier
-- STW (Stop-The-World) фазы
+- STW (Stop-The-World) phases
 - Concurrent GC
 
-**Польза:** Ответ на популярный вопрос собеса
+**Benefit:** Answer to a common interview question
 
 ---
 
 ### 142. GOGC tuning
 
-**Файл:** `cmd/server/main.go` или environment
+**File:** `cmd/server/main.go` or environment
 
-**Задание:**
-- `GOGC=100` (default) — что это значит
-- `GOGC=off` — когда использовать
+**Exercise:**
+- `GOGC=100` (default) — what it means
+- `GOGC=off` — when to use
 - `debug.SetGCPercent()`
 - Trade-off: memory vs CPU
 
-**Польза:** Production tuning
+**Benefit:** Production tuning
 
 ---
 
 ### 143. GOMEMLIMIT (Go 1.19+)
 
-**Файл:** Docker/Kubernetes deployment
+**File:** Docker/Kubernetes deployment
 
-**Задание:**
+**Exercise:**
 - Soft memory limit
-- Как взаимодействует с GOGC
+- How it interacts with GOGC
 - `debug.SetMemoryLimit()`
-- Когда использовать в контейнерах
+- When to use in containers
 
-**Польза:** Избежать OOM в Kubernetes
+**Benefit:** Avoid OOM in Kubernetes
 
 ---
 
-### 144. runtime.GC() и runtime.ReadMemStats()
+### 144. runtime.GC() and runtime.ReadMemStats()
 
-**Файл:** `internal/tests/benchmarks/` (добавить)
+**File:** `internal/tests/benchmarks/` (add)
 
-**Задание:**
-- Форсированный GC: `runtime.GC()`
-- `runtime.ReadMemStats(&m)` — какие метрики важны
+**Exercise:**
+- Forced GC: `runtime.GC()`
+- `runtime.ReadMemStats(&m)` — which metrics matter
 - HeapAlloc, HeapSys, NumGC, PauseTotalNs
-- Добавить в health endpoint
+- Add to health endpoint
 
-**Польза:** Memory debugging
+**Benefit:** Memory debugging
 
 ---
 
-### 145.减少 allocations
+### 145. Reduce allocations
 
-**Файл:** `internal/service/summary_service.go` → hot paths
+**File:** `internal/service/summary_service.go` -> hot paths
 
-**Задание:**
-- `sync.Pool` для переиспользования объектов
+**Exercise:**
+- `sync.Pool` for object reuse
 - Pre-allocated slices
 - `strings.Builder` vs `+` concatenation
 - Escape analysis: `go build -gcflags="-m"`
 
-**Польза:** Меньше давления на GC
+**Benefit:** Less GC pressure
 
 ---
 
-## Уровень 13 — Profiling & Debugging
+## Level 13 - Profiling & Debugging
 
 ### 146. pprof CPU profiling
 
-**Файл:** `cmd/server/main.go` → добавить pprof endpoint
+**File:** `cmd/server/main.go` -> add pprof endpoint
 
-**Задание:**
+**Exercise:**
 - `import _ "net/http/pprof"`
 - `go tool pprof http://localhost:8080/debug/pprof/profile`
-- Читать flame graph
-- Найти bottleneck в summarization
+- Read flame graph
+- Find bottleneck in summarization
 
-**Польза:** Production debugging
+**Benefit:** Production debugging
 
 ---
 
 ### 147. pprof Memory profiling
 
-**Файл:** `cmd/server/main.go`
+**File:** `cmd/server/main.go`
 
-**Задание:**
+**Exercise:**
 - `/debug/pprof/heap`
 - `go tool pprof -alloc_space` vs `-inuse_space`
-- Найти memory leak
-- `-base` для сравнения snapshots
+- Find memory leak
+- `-base` for comparing snapshots
 
-**Польза:** Memory leak detection
+**Benefit:** Memory leak detection
 
 ---
 
 ### 148. trace tool
 
-**Файл:** `internal/tests/benchmarks/`
+**File:** `internal/tests/benchmarks/`
 
-**Задание:**
+**Exercise:**
 - `runtime/trace` package
 - `go tool trace trace.out`
 - Goroutine analysis
 - Network blocking visualization
 
-**Польза:** Concurrency debugging
+**Benefit:** Concurrency debugging
 
 ---
 
 ### 149. Race detector
 
-**Файл:** `internal/worker/pool.go` → тестировать
+**File:** `internal/worker/pool.go` -> test
 
-**Задание:**
+**Exercise:**
 - `go test -race ./...`
 - `go build -race`
-- Понимать output race detector
-- Исправить найденные races
+- Understand race detector output
+- Fix found races
 
-**Польза:** Поиск data races
+**Benefit:** Finding data races
 
 ---
 
 ### 150. Benchmarking best practices
 
-**Файл:** `internal/tests/benchmarks/`
+**File:** `internal/tests/benchmarks/`
 
-**Текущее:** Есть бенчмарки.
+**Current state:** Benchmarks exist.
 
-**Задание:**
-- `b.ResetTimer()` после setup
+**Exercise:**
+- `b.ResetTimer()` after setup
 - `b.StopTimer()` / `b.StartTimer()`
 - `b.ReportAllocs()`
 - `-benchtime=5s`, `-count=10`
-- `benchstat` для сравнения
+- `benchstat` for comparison
 
-**Польза:** Accurate measurements
+**Benefit:** Accurate measurements
 
 ---
 
-## Уровень 14 — Reflection
+## Level 14 - Reflection
 
-### 151. reflect.TypeOf и reflect.ValueOf
+### 151. reflect.TypeOf and reflect.ValueOf
 
-**Файл:** `internal/utils/` (создать reflect_utils.go)
+**File:** `internal/utils/` (create reflect_utils.go)
 
-**Задание:**
-- `reflect.TypeOf(x)` — получить тип
-- `reflect.ValueOf(x)` — получить значение
+**Exercise:**
+- `reflect.TypeOf(x)` — get the type
+- `reflect.ValueOf(x)` — get the value
 - Kind vs Type
-- Когда reflection оправдан
+- When reflection is justified
 
-**Польза:** Dynamic type handling
+**Benefit:** Dynamic type handling
 
 ---
 
-### 152. Struct tags через reflection
+### 152. Struct tags via reflection
 
-**Файл:** `internal/model/` → любая модель
+**File:** `internal/model/` -> any model
 
-**Задание:**
+**Exercise:**
 - `field.Tag.Get("json")`
-- Как работает encoding/json внутри
+- How encoding/json works internally
 - Custom struct tags
-- Написать simple tag parser
+- Write a simple tag parser
 
-**Польза:** Понимание как работают ORM/JSON
+**Benefit:** Understanding how ORM/JSON works
 
 ---
 
 ### 153. reflect.DeepEqual
 
-**Файл:** `internal/tests/` → тесты
+**File:** `internal/tests/` -> tests
 
-**Задание:**
-- Когда использовать vs `==`
-- Сравнение slices, maps, structs
+**Exercise:**
+- When to use vs `==`
+- Comparing slices, maps, structs
 - Performance implications
-- `cmp.Equal` из google/go-cmp как альтернатива
+- `cmp.Equal` from google/go-cmp as an alternative
 
-**Польза:** Testing complex structures
+**Benefit:** Testing complex structures
 
 ---
 
 ### 154. Dynamic method calls
 
-**Файл:** `internal/service/provider_factory.go`
+**File:** `internal/service/provider_factory.go`
 
-**Задание:**
+**Exercise:**
 - `reflect.Value.MethodByName()`
 - `reflect.Value.Call()`
 - Plugin-style architecture
-- Почему это обычно плохая идея
+- Why this is usually a bad idea
 
-**Польза:** Понимание dynamic dispatch
+**Benefit:** Understanding dynamic dispatch
 
 ---
 
 ### 155. reflect.MakeFunc
 
-**Файл:** `internal/tests/concurrency/` (пример)
+**File:** `internal/tests/concurrency/` (example)
 
-**Задание:**
-- Создание функций в runtime
-- Middleware/decorator через reflection
+**Exercise:**
+- Creating functions at runtime
+- Middleware/decorator via reflection
 - Performance cost
-- Когда code generation лучше
+- When code generation is better
 
-**Польза:** Advanced metaprogramming
+**Benefit:** Advanced metaprogramming
 
 ---
 
-## Уровень 15 — Build & Tooling
+## Level 15 - Build & Tooling
 
 ### 156. go mod
 
-**Файл:** `backend/go.mod`
+**File:** `backend/go.mod`
 
-**Задание:**
+**Exercise:**
 - `go mod init`, `go mod tidy`
 - `go mod vendor`
 - `replace` directive
 - `go mod why`, `go mod graph`
 
-**Польза:** Dependency management
+**Benefit:** Dependency management
 
 ---
 
-### 157. Build flags и ldflags
+### 157. Build flags and ldflags
 
-**Файл:** `justfile` → build commands
+**File:** `justfile` -> build commands
 
-**Задание:**
+**Exercise:**
 - `-ldflags "-X main.version=1.0.0"`
 - `-trimpath`
-- `-tags` для conditional compilation
+- `-tags` for conditional compilation
 - `//go:build` constraints
 
-**Польза:** Release builds
+**Benefit:** Release builds
 
 ---
 
 ### 158. Cross-compilation
 
-**Файл:** `justfile` (добавить)
+**File:** `justfile` (add)
 
-**Задание:**
+**Exercise:**
 - `GOOS=linux GOARCH=amd64 go build`
 - `GOOS=darwin GOARCH=arm64`
-- CGO_ENABLED=0 для static binary
+- CGO_ENABLED=0 for static binary
 - Multi-platform Docker builds
 
-**Польза:** Cross-platform releases
+**Benefit:** Cross-platform releases
 
 ---
 
 ### 159. go generate
 
-**Файл:** `backend/internal/mocks/` (изучить)
+**File:** `backend/internal/mocks/` (study)
 
-**Текущее:** Mockery генерирует моки.
+**Current state:** Mockery generates mocks.
 
-**Задание:**
+**Exercise:**
 - `//go:generate mockery ...`
-- Написать свой generator
+- Write your own generator
 - `go generate ./...`
-- Когда generate vs runtime
+- When generate vs runtime
 
-**Польза:** Code generation
+**Benefit:** Code generation
 
 ---
 
 ### 160. go:embed
 
-**Файл:** `internal/prompts/` → embed templates
+**File:** `internal/prompts/` -> embed templates
 
-**Задание:**
+**Exercise:**
 - `//go:embed templates/*`
 - `embed.FS` vs `embed.String`
-- Embed в binary
-- Использовать для prompt templates
+- Embed into binary
+- Use for prompt templates
 
-**Польза:** Self-contained binaries
+**Benefit:** Self-contained binaries
 
 ---
 
-## Уровень 16 — Language Nuances
+## Level 16 - Language Nuances
 
 ### 161. init() functions
 
-**Файл:** `internal/` → найти все init()
+**File:** `internal/` -> find all init()
 
-**Задание:**
-- Порядок выполнения init() (по файлам, пакетам)
-- Зависимости между пакетами
-- Почему init() — часто anti-pattern
-- Альтернативы: explicit initialization
+**Exercise:**
+- Order of init() execution (by file, by package)
+- Dependencies between packages
+- Why init() is often an anti-pattern
+- Alternatives: explicit initialization
 
-**Польза:** Понимание startup sequence
+**Benefit:** Understanding startup sequence
 
 ---
 
-### 162. Closures и variable capture
+### 162. Closures and variable capture
 
-**Файл:** `internal/worker/pool.go` → goroutine loops
+**File:** `internal/worker/pool.go` -> goroutine loops
 
-**Задание:**
-- Loop variable capture bug (до Go 1.22)
-- `for i := range { go func() { use(i) }() }` — проблема
--Fix: `go func(i int) { use(i) }(i)`
+**Exercise:**
+- Loop variable capture bug (before Go 1.22)
+- `for i := range { go func() { use(i) }() }` — the problem
+- Fix: `go func(i int) { use(i) }(i)`
 - Go 1.22: LoopVar fix
 
-**Польза:** Избежать subtle bugs
+**Benefit:** Avoid subtle bugs
 
 ---
 
-### 163. Constants и iota
+### 163. Constants and iota
 
-**Файл:** `internal/model/status.go` или `internal/worker/task.go`
+**File:** `internal/model/status.go` or `internal/worker/task.go`
 
-**Задание:**
+**Exercise:**
 - Typed vs untyped constants
 - `iota` patterns: bitmasks, enum
-- `const` в compile-time
-- `stringer` для enum
+- `const` at compile-time
+- `stringer` for enum
 
-**Польза:** Clean constant definitions
+**Benefit:** Clean constant definitions
 
 ---
 
 ### 164. Type aliases vs type definitions
 
-**Файл:** `internal/model/`
+**File:** `internal/model/`
 
-**Задание:**
+**Exercise:**
 - `type A = B` (alias) vs `type A B` (definition)
-- Method sets: alias сохраняет, definition — нет
-- Когда использовать alias (gradual refactoring)
+- Method sets: alias preserves, definition does not
+- When to use alias (gradual refactoring)
 - `byte` = `uint8`, `rune` = `int32`
 
-**Польза:** Type system understanding
+**Benefit:** Type system understanding
 
 ---
 
-### 165. Blank identifier и underscore import
+### 165. Blank identifier and underscore import
 
-**Файл:** Весь проект
+**File:** Whole project
 
-**Задание:**
-- `_` для игнорирования значений
-- `import _ "pkg"` для side effects (init, drivers)
+**Exercise:**
+- `_` for ignoring values
+- `import _ "pkg"` for side effects (init, drivers)
 - `var _ Interface = (*Type)(nil)` — compile-time check
-- Найти все `_` в проекте и объяснить
+- Find all `_` in the project and explain them
 
-**Польза:** Idiomatic Go
+**Benefit:** Idiomatic Go
 
 ---
 
-# Часть 6: Staff/Principal Level (166-220)
+# Part 6: Staff/Principal Level (166-220)
 
-## Уровень 17 — System Design
+## Level 17 - System Design
 
-### 166. CAP теорема на практике
+### 166. CAP Theorem in Practice
 
-**Файл:** (архитектурное задание)
+**File:** (architectural exercise)
 
-**Задание:**
+**Exercise:**
 - Consistency, Availability, Partition tolerance
-- CP vs AP системы — примеры
-- Eventual consistency — когда приемлемо
-- Как DownSum выбирает trade-offs (SQLite = CP)
+- CP vs AP systems — examples
+- Eventual consistency — when acceptable
+- How DownSum chooses trade-offs (SQLite = CP)
 
-**Польза:** Архитектурные решения
+**Benefit:** Architectural decisions
 
 ---
 
 ### 167. Distributed consensus
 
-**Файл:** (теоретическое + практика)
+**File:** (theoretical + practice)
 
-**Задание:**
-- Raft алгоритм (etcd, Consul)
+**Exercise:**
+- Raft algorithm (etcd, Consul)
 - Paxos basics
 - Leader election
-- Реализовать простой leader election на Go
+- Implement simple leader election in Go
 
-**Польза:** Понимание distributed systems
+**Benefit:** Understanding distributed systems
 
 ---
 
 ### 168. Sharding strategies
 
-**Файл:** `internal/repository/` (design doc)
+**File:** `internal/repository/` (design doc)
 
-**Задание:**
+**Exercise:**
 - Hash-based vs range-based sharding
 - Consistent hashing
 - Resharding strategies
-- Спроектировать sharding для subtitles table
+- Design sharding for the subtitles table
 
-**Польза:** Horizontal scaling
+**Benefit:** Horizontal scaling
 
 ---
 
 ### 169. Event sourcing
 
-**Файл:** `internal/service/` (design doc)
+**File:** `internal/service/` (design doc)
 
-**Задание:**
+**Exercise:**
 - Events as source of truth
 - Event store design
-- Projections и read models
-- Спроектировать event sourcing для summary workflow
+- Projections and read models
+- Design event sourcing for the summary workflow
 
-**Польза:** Audit trail, temporal queries
+**Benefit:** Audit trail, temporal queries
 
 ---
 
 ### 170. CQRS pattern
 
-**Файл:** `internal/handler/` + `internal/repository/`
+**File:** `internal/handler/` + `internal/repository/`
 
-**Задание:**
+**Exercise:**
 - Command Query Responsibility Segregation
 - Separate read/write models
-- Eventual consistency между ними
-- Где CQRS полезен в DownSum
+- Eventual consistency between them
+- Where CQRS is useful in DownSum
 
-**Польза:** Scalable read/write separation
+**Benefit:** Scalable read/write separation
 
 ---
 
-## Уровень 18 — Go Internals Deep Dive
+## Level 18 - Go Internals Deep Dive
 
 ### 171. Go compiler phases
 
-**Файл:** (теоретическое)
+**File:** (theoretical)
 
-**Задание:**
-- Lexing → Parsing → Type checking → SSA → Machine code
-- `go build -gcflags="-S"` — читать assembly
-- `go build -gcflags="-m -m"` — подробный escape analysis
-- Inline decisions: `-gcflags="-m"`
+**Exercise:**
+- Lexing -> Parsing -> Type checking -> SSA -> Machine code
+- `go build -gcflags="-S"` — read assembly
+- `go build -gcflags="-m -m"` — detailed escape analysis
+- Inlining decisions: `-gcflags="-m"`
 
-**Польза:** Понимание оптимизаций
+**Benefit:** Understanding optimizations
 
 ---
 
 ### 172. SSA (Static Single Assignment)
 
-**Файл:** (теоретическое)
+**File:** (theoretical)
 
-**Задание:**
-- Что такое SSA форма
-- `GOSSAFUNC=funcname go build` — визуализация
-- SSA passes и оптимизации
-- Как писать код, который хорошо оптимизируется
+**Exercise:**
+- What is SSA form
+- `GOSSAFUNC=funcname go build` — visualization
+- SSA passes and optimizations
+- How to write code that optimizes well
 
-**Польза:** Deep compiler understanding
+**Benefit:** Deep compiler understanding
 
 ---
 
-### 173. Linker и symbol resolution
+### 173. Linker and symbol resolution
 
-**Файл:** `justfile` → build commands
+**File:** `justfile` -> build commands
 
-**Задание:**
+**Exercise:**
 - Static vs dynamic linking
 - `go build -ldflags="-w -s"` — strip symbols
 - `go tool nm` — symbol table
-- Plugin system через `plugin` package
+- Plugin system via `plugin` package
 
-**Польза:** Smaller binaries, plugins
+**Benefit:** Smaller binaries, plugins
 
 ---
 
 ### 174. Memory allocator internals
 
-**Файл:** (теоретическое)
+**File:** (theoretical)
 
-**Задание:**
+**Exercise:**
 - mcache, mcentral, mheap
 - Size classes
 - Tiny allocator (< 16 bytes)
 - `runtime.MemStats` deep dive
 
-**Польза:** Memory optimization
+**Benefit:** Memory optimization
 
 ---
 
 ### 175. Scheduler internals
 
-**Файл:** (теоретическое + эксперимент)
+**File:** (theoretical + experiment)
 
-**Задание:**
+**Exercise:**
 - Spinning vs parking
 - System monitor (sysmon)
 - Preemption signals (Go 1.14+)
 - `GODEBUG=schedtrace=1000` — trace scheduler
 
-**Польза:** Debug scheduling issues
+**Benefit:** Debug scheduling issues
 
 ---
 
-## Уровень 19 — Advanced Networking
+## Level 19 - Advanced Networking
 
-### 176. TCP internals в Go
+### 176. TCP internals in Go
 
-**Файл:** `internal/service/` (design doc)
+**File:** `internal/service/` (design doc)
 
-**Задание:**
+**Exercise:**
 - `net.TCPConn` internals
 - Nagle's algorithm, TCP_NODELAY
 - Keep-alive settings
-- Connection states и debugging
+- Connection states and debugging
 
-**Польза:** Low-latency networking
+**Benefit:** Low-latency networking
 
 ---
 
 ### 177. Connection pooling
 
-**Файл:** `internal/service/embedding_service.go`
+**File:** `internal/service/embedding_service.go`
 
-**Текущее:** HTTP client с дефолтным transport.
+**Current state:** HTTP client with default transport.
 
-**Задание:**
+**Exercise:**
 - `http.Transport` settings
 - `MaxIdleConns`, `MaxIdleConnsPerHost`
 - `IdleConnTimeout`
 - Connection reuse monitoring
 
-**Польза:** Efficient API calls
+**Benefit:** Efficient API calls
 
 ---
 
-### 178. HTTP/2 и multiplexing
+### 178. HTTP/2 and multiplexing
 
-**Файл:** `cmd/server/main.go`
+**File:** `cmd/server/main.go`
 
-**Задание:**
-- HTTP/2 в Go (автоматический для HTTPS)
+**Exercise:**
+- HTTP/2 in Go (automatic for HTTPS)
 - Stream multiplexing
 - Server push
-- `golang.org/x/net/http2` для HTTP/2 cleartext
+- `golang.org/x/net/http2` for HTTP/2 cleartext
 
-**Польза:** Modern HTTP
+**Benefit:** Modern HTTP
 
 ---
 
 ### 179. gRPC implementation
 
-**Файл:** `internal/handler/` (новый)
+**File:** `internal/handler/` (new)
 
-**Задание:**
+**Exercise:**
 - Proto definitions
 - Unary vs streaming RPCs
 - Interceptors (middleware)
-- gRPC-Gateway для REST compatibility
+- gRPC-Gateway for REST compatibility
 
-**Польза:** High-performance RPC
+**Benefit:** High-performance RPC
 
 ---
 
 ### 180. WebSocket handling
 
-**Файл:** `internal/handler/` (расширить для real-time)
+**File:** `internal/handler/` (extend for real-time)
 
-**Задание:**
-- `gorilla/websocket` или `nhooyr/websocket`
+**Exercise:**
+- `gorilla/websocket` or `nhooyr/websocket`
 - Connection lifecycle
 - Ping/pong heartbeats
 - Scaling WebSockets (sticky sessions vs pub/sub)
 
-**Польза:** Real-time features
+**Benefit:** Real-time features
 
 ---
 
-## Уровень 20 — Distributed Patterns
+## Level 20 - Distributed Patterns
 
 ### 181. Circuit breaker
 
-**Файл:** `internal/service/ai_retry.go` (расширить)
+**File:** `internal/service/ai_retry.go` (extend)
 
-**Текущее:** Есть retry logic.
+**Current state:** Retry logic exists.
 
-**Задание:**
-- States: Closed → Open → Half-Open
-- `sony/gobreaker` или свой
+**Exercise:**
+- States: Closed -> Open -> Half-Open
+- `sony/gobreaker` or custom
 - Metrics: failure rate, response time
 - Per-endpoint circuit breakers
 
-**Польза:** Graceful degradation
+**Benefit:** Graceful degradation
 
 ---
 
 ### 182. Bulkhead pattern
 
-**Файл:** `internal/worker/pool.go`
+**File:** `internal/worker/pool.go`
 
-**Задание:**
-- Изоляция ресурсов между компонентами
+**Exercise:**
+- Resource isolation between components
 - Separate thread pools
 - Semaphore-based bulkheads
 - Prevent cascade failures
 
-**Польза:** Fault isolation
+**Benefit:** Fault isolation
 
 ---
 
 ### 183. Saga pattern
 
-**Файл:** `internal/service/summary_service.go`
+**File:** `internal/service/summary_service.go`
 
-**Задание:**
-- Distributed transactions через compensating actions
+**Exercise:**
+- Distributed transactions via compensating actions
 - Choreography vs Orchestration
 - Saga state machine
-- Реализовать saga для: fetch → process → summarize
+- Implement saga for: fetch -> process -> summarize
 
-**Польза:** Distributed consistency
+**Benefit:** Distributed consistency
 
 ---
 
 ### 184. Outbox pattern
 
-**Файл:** `internal/repository/` (новый)
+**File:** `internal/repository/` (new)
 
-**Задание:**
-- Transactional outbox для reliable events
+**Exercise:**
+- Transactional outbox for reliable events
 - Polling publisher vs CDC
 - Idempotency keys
 - At-least-once delivery guarantees
 
-**Польза:** Reliable event publishing
+**Benefit:** Reliable event publishing
 
 ---
 
 ### 185. Idempotency
 
-**Файл:** `internal/handler/summary_handler.go`
+**File:** `internal/handler/summary_handler.go`
 
-**Задание:**
-- Idempotency keys в headers
-- Idempotent endpoints design
+**Exercise:**
+- Idempotency keys in headers
+- Idempotent endpoint design
 - Request deduplication
-- Response caching для retries
+- Response caching for retries
 
-**Польза:** Safe retries
+**Benefit:** Safe retries
 
 ---
 
-## Уровень 21 — Observability
+## Level 21 - Observability
 
 ### 186. Distributed tracing
 
-**Файл:** `internal/middleware/` (новый tracing.go)
+**File:** `internal/middleware/` (new tracing.go)
 
-**Задание:**
+**Exercise:**
 - OpenTelemetry SDK
 - Spans, traces, context propagation
 - W3C Trace Context headers
 - Jaeger/Zipkin integration
 
-**Польза:** Debug distributed requests
+**Benefit:** Debug distributed requests
 
 ---
 
 ### 187. Structured logging at scale
 
-**Файл:** `internal/logger/logger.go`
+**File:** `internal/logger/logger.go`
 
-**Текущее:** Есть zap logger.
+**Current state:** zap logger exists.
 
-**Задание:**
+**Exercise:**
 - Log levels strategy
 - Correlation IDs
-- Sampling для high-volume logs
+- Sampling for high-volume logs
 - Log aggregation (ELK, Loki)
 
-**Польза:** Production debugging
+**Benefit:** Production debugging
 
 ---
 
 ### 188. Metrics design
 
-**Файл:** `internal/metrics/metrics.go`
+**File:** `internal/metrics/metrics.go`
 
-**Текущее:** Есть базовые метрики.
+**Current state:** Basic metrics exist.
 
-**Задание:**
+**Exercise:**
 - RED method: Rate, Errors, Duration
 - USE method: Utilization, Saturation, Errors
-- Histogram buckets design
+- Histogram bucket design
 - Cardinality management
 
-**Польза:** SRE best practices
+**Benefit:** SRE best practices
 
 ---
 
 ### 189. SLO/SLI/SLA
 
-**Файл:** (design doc)
+**File:** (design doc)
 
-**Задание:**
-- Define SLIs для DownSum (latency, availability, error rate)
+**Exercise:**
+- Define SLIs for DownSum (latency, availability, error rate)
 - Set SLOs (99.9% availability, p99 < 500ms)
 - Error budgets
 - Alerting based on burn rate
 
-**Польза:** Reliability engineering
+**Benefit:** Reliability engineering
 
 ---
 
 ### 190. Alerting strategy
 
-**Файл:** (design doc + prometheus rules)
+**File:** (design doc + prometheus rules)
 
-**Задание:**
+**Exercise:**
 - Symptom-based vs cause-based alerts
 - Alert fatigue prevention
 - Runbooks
 - PagerDuty/Opsgenie integration patterns
 
-**Польза:** On-call effectiveness
+**Benefit:** On-call effectiveness
 
 ---
 
-## Уровень 22 — Kubernetes & Cloud Native
+## Level 22 - Kubernetes & Cloud Native
 
 ### 191. Kubernetes operators
 
-**Файл:** (новый проект или design doc)
+**File:** (new project or design doc)
 
-**Задание:**
+**Exercise:**
 - Custom Resource Definitions (CRDs)
 - Controller pattern
 - Reconciliation loop
-- `kubebuilder` или `operator-sdk`
+- `kubebuilder` or `operator-sdk`
 
-**Польза:** Kubernetes automation
+**Benefit:** Kubernetes automation
 
 ---
 
 ### 192. Service mesh
 
-**Файл:** (design doc)
+**File:** (design doc)
 
-**Задание:**
+**Exercise:**
 - Istio/Linkerd concepts
 - Sidecar proxy pattern
-- mTLS между сервисами
+- mTLS between services
 - Traffic management, canary deployments
 
-**Польза:** Zero-trust networking
+**Benefit:** Zero-trust networking
 
 ---
 
 ### 193. Horizontal Pod Autoscaler
 
-**Файл:** Kubernetes manifests
+**File:** Kubernetes manifests
 
-**Задание:**
+**Exercise:**
 - CPU/Memory based scaling
 - Custom metrics (Prometheus adapter)
-- KEDA для event-driven scaling
+- KEDA for event-driven scaling
 - Scale-to-zero patterns
 
-**Польза:** Cost optimization
+**Benefit:** Cost optimization
 
 ---
 
 ### 194. Health checks design
 
-**Файл:** `internal/handler/health.go`
+**File:** `internal/handler/health.go`
 
-**Текущее:** Есть базовый health endpoint.
+**Current state:** Basic health endpoint exists.
 
-**Задание:**
+**Exercise:**
 - Liveness vs Readiness vs Startup probes
 - Dependency health checks
 - Graceful shutdown + preStop hooks
 - Health check cascading prevention
 
-**Польза:** Reliable deployments
+**Benefit:** Reliable deployments
 
 ---
 
 ### 195. ConfigMaps & Secrets management
 
-**Файл:** `internal/config/`
+**File:** `internal/config/`
 
-**Задание:**
+**Exercise:**
 - External Secrets Operator
 - Vault integration
 - Config reloading without restart
 - Secrets rotation strategy
 
-**Польза:** Secure configuration
+**Benefit:** Secure configuration
 
 ---
 
-## Уровень 23 — Lock-free & Memory Model
+## Level 23 - Lock-free & Memory Model
 
 ### 196. Go memory model
 
-**Файл:** (теоретическое)
+**File:** (theoretical)
 
-**Задание:**
+**Exercise:**
 - Happens-before relationships
 - Synchronization points
 - Data race definition
 - `sync/atomic` guarantees
 
-**Польза:** Correct concurrent code
+**Benefit:** Correct concurrent code
 
 ---
 
 ### 197. atomic operations
 
-**Файл:** `internal/service/` (оптимизация)
+**File:** `internal/service/` (optimization)
 
-**Задание:**
+**Exercise:**
 - `atomic.Int64`, `atomic.Pointer` (Go 1.19+)
-- `atomic.Value` для config reload
+- `atomic.Value` for config reload
 - Compare-and-swap (CAS)
-- Когда atomic vs mutex
+- When atomic vs mutex
 
-**Польза:** High-performance counters
+**Benefit:** High-performance counters
 
 ---
 
 ### 198. Lock-free queue
 
-**Файл:** `internal/tests/concurrency/` (пример)
+**File:** `internal/tests/concurrency/` (example)
 
-**Задание:**
+**Exercise:**
 - Michael-Scott queue algorithm
 - ABA problem
-- `atomic.Pointer` для nodes
+- `atomic.Pointer` for nodes
 - Benchmark vs channel
 
-**Польза:** Understanding lock-free
+**Benefit:** Understanding lock-free
 
 ---
 
 ### 199. False sharing
 
-**Файл:** `internal/tests/benchmarks/`
+**File:** `internal/tests/benchmarks/`
 
-**Задание:**
+**Exercise:**
 - CPU cache lines (64 bytes)
-- Padding для избежания false sharing
+- Padding to avoid false sharing
 - `_ [64]byte` padding trick
-- Benchmark показывающий разницу
+- Benchmark showing the difference
 
-**Польза:** Cache-friendly code
+**Benefit:** Cache-friendly code
 
 ---
 
 ### 200. Memory barriers
 
-**Файл:** (теоретическое)
+**File:** (theoretical)
 
-**Задание:**
+**Exercise:**
 - Compiler vs hardware reordering
-- `atomic` как memory barrier
+- `atomic` as memory barrier
 - Sequential consistency vs relaxed ordering
-- Почему Go не даёт relaxed atomics
+- Why Go does not provide relaxed atomics
 
-**Польза:** Deep concurrency understanding
+**Benefit:** Deep concurrency understanding
 
 ---
 
-## Уровень 24 — Caching at Scale
+## Level 24 - Caching at Scale
 
 ### 201. Cache strategies
 
-**Файл:** `internal/storage/cache.go`
+**File:** `internal/storage/cache.go`
 
-**Текущее:** LRU cache.
+**Current state:** LRU cache.
 
-**Задание:**
+**Exercise:**
 - Cache-aside vs Read-through vs Write-through
 - Write-behind (async write)
 - Refresh-ahead
-- Выбрать стратегию для разных данных
+- Choose strategy for different data
 
-**Польза:** Optimal caching
+**Benefit:** Optimal caching
 
 ---
 
 ### 202. Distributed cache
 
-**Файл:** (design doc + implementation)
+**File:** (design doc + implementation)
 
-**Задание:**
+**Exercise:**
 - Redis client (`go-redis/redis`)
 - Connection pooling
 - Pipelining
 - Redis Cluster vs Sentinel
 
-**Польза:** Scalable caching
+**Benefit:** Scalable caching
 
 ---
 
 ### 203. Cache invalidation
 
-**Файл:** `internal/storage/cache.go`
+**File:** `internal/storage/cache.go`
 
-**Задание:**
+**Exercise:**
 - TTL-based vs event-based invalidation
 - Cache stampede prevention (singleflight)
 - Probabilistic early expiration
 - Tag-based invalidation
 
-**Польза:** Cache consistency
+**Benefit:** Cache consistency
 
 ---
 
 ### 204. Multi-tier caching
 
-**Файл:** `internal/storage/`
+**File:** `internal/storage/`
 
-**Задание:**
+**Exercise:**
 - L1: in-memory (per-instance)
 - L2: distributed (Redis)
 - L3: CDN (for static)
 - Cache hierarchy design
 
-**Польза:** Optimized latency
+**Benefit:** Optimized latency
 
 ---
 
 ### 205. Cache warming
 
-**Файл:** `cmd/server/main.go`
+**File:** `cmd/server/main.go`
 
-**Задание:**
+**Exercise:**
 - Startup cache warming
 - Lazy vs eager loading
 - Background refresh
 - Cold start mitigation
 
-**Польза:** Consistent performance
+**Benefit:** Consistent performance
 
 ---
 
-## Уровень 25 — Message Queues
+## Level 25 - Message Queues
 
 ### 206. Kafka fundamentals
 
-**Файл:** (design doc + integration)
+**File:** (design doc + integration)
 
-**Задание:**
+**Exercise:**
 - Topics, partitions, consumer groups
-- `segmentio/kafka-go` или `Shopify/sarama`
+- `segmentio/kafka-go` or `Shopify/sarama`
 - Offset management
 - Exactly-once semantics
 
-**Польза:** Event streaming
+**Benefit:** Event streaming
 
 ---
 
 ### 207. Message ordering
 
-**Файл:** (design doc)
+**File:** (design doc)
 
-**Задание:**
-- Partition key design для ordering
+**Exercise:**
+- Partition key design for ordering
 - Out-of-order handling
 - Sequence numbers
 - Causal ordering
 
-**Польза:** Correct event processing
+**Benefit:** Correct event processing
 
 ---
 
 ### 208. Dead letter queues
 
-**Файл:** `internal/worker/` (расширить)
+**File:** `internal/worker/` (extend)
 
-**Задание:**
-- DLQ для failed messages
+**Exercise:**
+- DLQ for failed messages
 - Retry policies
-- DLQ monitoring и alerting
+- DLQ monitoring and alerting
 - Reprocessing strategy
 
-**Польза:** Reliable processing
+**Benefit:** Reliable processing
 
 ---
 
 ### 209. Backpressure handling
 
-**Файл:** `internal/worker/pool.go`
+**File:** `internal/worker/pool.go`
 
-**Задание:**
+**Exercise:**
 - Consumer lag monitoring
 - Pause/resume consumption
 - Rate limiting consumers
 - Scaling consumers dynamically
 
-**Польза:** Stable system under load
+**Benefit:** Stable system under load
 
 ---
 
 ### 210. Event schema evolution
 
-**Файл:** (design doc)
+**File:** (design doc)
 
-**Задание:**
+**Exercise:**
 - Schema registry (Confluent)
 - Backward/forward compatibility
 - Protobuf vs Avro vs JSON Schema
 - Schema migration strategies
 
-**Польза:** Safe evolution
+**Benefit:** Safe evolution
 
 ---
 
-## Уровень 26 — Security
+## Level 26 - Security
 
 ### 211. Authentication patterns
 
-**Файл:** `internal/middleware/auth.go`
+**File:** `internal/middleware/auth.go`
 
-**Текущее:** JWT + Google OAuth.
+**Current state:** JWT + Google OAuth.
 
-**Задание:**
+**Exercise:**
 - OAuth2 flows deep dive
 - OIDC vs OAuth2
 - Token refresh strategies
 - Session management security
 
-**Польза:** Secure auth
+**Benefit:** Secure auth
 
 ---
 
 ### 212. mTLS
 
-**Файл:** `cmd/server/main.go`
+**File:** `cmd/server/main.go`
 
-**Задание:**
+**Exercise:**
 - Mutual TLS setup
 - Certificate rotation
 - Certificate pinning
 - Service-to-service auth
 
-**Польза:** Zero-trust security
+**Benefit:** Zero-trust security
 
 ---
 
 ### 213. Secrets management
 
-**Файл:** `internal/config/`
+**File:** `internal/config/`
 
-**Задание:**
+**Exercise:**
 - HashiCorp Vault integration
 - Dynamic secrets
 - Secret rotation
 - Encryption at rest
 
-**Польза:** Secure secrets
+**Benefit:** Secure secrets
 
 ---
 
 ### 214. Input validation & sanitization
 
-**Файл:** `internal/handler/` (все handlers)
+**File:** `internal/handler/` (all handlers)
 
-**Задание:**
+**Exercise:**
 - Input validation library (`go-playground/validator`)
 - SQL injection prevention (parameterized queries)
 - XSS prevention
 - Rate limiting per user
 
-**Польза:** Secure endpoints
+**Benefit:** Secure endpoints
 
 ---
 
 ### 215. Security headers & CORS
 
-**Файл:** `internal/middleware/`
+**File:** `internal/middleware/`
 
-**Текущее:** Есть базовый CORS.
+**Current state:** Basic CORS exists.
 
-**Задание:**
+**Exercise:**
 - Content-Security-Policy
 - X-Frame-Options, X-Content-Type-Options
 - HSTS
 - CORS configuration best practices
 
-**Польза:** Browser security
+**Benefit:** Browser security
 
 ---
 
-## Уровень 27 — Technical Leadership
+## Level 27 - Technical Leadership
 
 ### 216. RFC/Design doc writing
 
-**Файл:** `docs/` (создать)
+**File:** `docs/` (create)
 
-**Задание:**
+**Exercise:**
 - RFC template
 - Problem statement, proposed solution, alternatives
 - Success metrics
-- Написать RFC для одной из фич
+- Write an RFC for one of the features
 
-**Польза:** Technical communication
+**Benefit:** Technical communication
 
 ---
 
 ### 217. Architecture Decision Records
 
-**Файл:** `docs/adr/` (создать)
+**File:** `docs/adr/` (create)
 
-**Задание:**
+**Exercise:**
 - ADR template (context, decision, consequences)
 - Documenting trade-offs
 - Status: proposed/accepted/deprecated
-- Создать 3 ADR для DownSum
+- Create 3 ADRs for DownSum
 
-**Польза:** Decision documentation
+**Benefit:** Decision documentation
 
 ---
 
 ### 218. Code review guidelines
 
-**Файл:** `docs/CONTRIBUTING.md`
+**File:** `docs/CONTRIBUTING.md`
 
-**Задание:**
+**Exercise:**
 - Review checklist
 - Constructive feedback guidelines
 - Performance review points
 - Security review points
 
-**Польза:** Team quality
+**Benefit:** Team quality
 
 ---
 
 ### 219. Technical debt management
 
-**Файл:** (process doc)
+**File:** (process doc)
 
-**Задание:**
+**Exercise:**
 - Tech debt tracking
 - Prioritization framework
 - Refactoring strategies
 - Boy Scout Rule
 
-**Польза:** Sustainable codebase
+**Benefit:** Sustainable codebase
 
 ---
 
 ### 220. Performance budgets
 
-**Файл:** (process doc)
+**File:** (process doc)
 
-**Задание:**
+**Exercise:**
 - Define performance budgets (p99 latency, memory)
 - CI/CD performance gates
 - Performance regression detection
 - Capacity planning
 
-**Польза:** Consistent performance
+**Benefit:** Consistent performance
 
 ---
 
-# Ресурсы
+# Resources
 
 - https://gobyexample.com/concurrency
 - https://exercism.org/tracks/go/exercises
@@ -3120,13 +3120,13 @@ close(p.stop) → Воркеры дочитывают оставшиеся → �
 
 ---
 
-# Чеклист выполнения
+# Completion Checklist
 
-## Часть 1: Проектные задания (1-10)
+## Part 1: Project Exercises (1-10)
 
-- [x] 1. Graceful Shutdown с drain ✅
-- [ ] 2. Fan-in/Fan-out для RAG
-- [ ] 3. Rate Limiter для embeddings
+- [x] 1. Graceful Shutdown with drain
+- [ ] 2. Fan-in/Fan-out for RAG
+- [ ] 3. Rate Limiter for embeddings
 - [ ] 4. Priority Queue
 - [ ] 5. sync.Map Cache
 - [ ] 6. Parallel file loading
@@ -3135,55 +3135,55 @@ close(p.stop) → Воркеры дочитывают оставшиеся → �
 - [ ] 9. Event Bus
 - [ ] 10. Deadlock Examples
 
-## Часть 2: Slices & Maps (11-45)
-- [ ] Уровень 1: Базовые (11-15)
-- [ ] Уровень 2: Манипуляции (16-23)
-- [ ] Уровень 3: Maps базовые (24-29)
-- [ ] Уровень 4: Вложенные (30-32)
-- [ ] Уровень 5: Concurrency (33-35)
-- [ ] Уровень 6: Edge Cases (36-40)
-- [ ] Уровень 7: Performance (41-45)
+## Part 2: Slices & Maps (11-45)
+- [ ] Level 1: Basic (11-15)
+- [ ] Level 2: Manipulations (16-23)
+- [ ] Level 3: Basic Maps (24-29)
+- [ ] Level 4: Nested (30-32)
+- [ ] Level 5: Concurrency (33-35)
+- [ ] Level 6: Edge Cases (36-40)
+- [ ] Level 7: Performance (41-45)
 
-## Часть 3: Concurrency (46-85)
-- [ ] Уровень 1: Базовые (46-50)
-- [ ] Уровень 2: Fan-In/Out (51-55)
-- [ ] Уровень 3: Расширенные (56-65)
-- [ ] Уровень 4: Контекст (66-70)
-- [ ] Уровень 5: Edge Cases (71-75)
-- [ ] Уровень 6: Комбинированные (76-80)
-- [ ] Уровень 7: Production (81-85)
+## Part 3: Concurrency (46-85)
+- [ ] Level 1: Basic (46-50)
+- [ ] Level 2: Fan-In/Out (51-55)
+- [ ] Level 3: Advanced (56-65)
+- [ ] Level 4: Context (66-70)
+- [ ] Level 5: Edge Cases (71-75)
+- [ ] Level 6: Combined (76-80)
+- [ ] Level 7: Production (81-85)
 
-## Часть 4: Go Fundamentals (86-135)
-- [ ] Уровень 1: Interfaces (86-90)
-- [ ] Уровень 2: Error Handling (91-95)
-- [ ] Уровень 3: Structs & Memory (96-100)
-- [ ] Уровень 4: defer, panic, recover (101-105)
-- [ ] Уровень 5: Generics (106-110)
-- [ ] Уровень 6: Standard Library (111-115)
-- [ ] Уровень 7: HTTP & Networking (116-120)
-- [ ] Уровень 8: Testing (121-125)
-- [ ] Уровень 9: Database (126-130)
-- [ ] Уровень 10: Design Patterns (131-135)
+## Part 4: Go Fundamentals (86-135)
+- [ ] Level 1: Interfaces (86-90)
+- [ ] Level 2: Error Handling (91-95)
+- [ ] Level 3: Structs & Memory (96-100)
+- [ ] Level 4: defer, panic, recover (101-105)
+- [ ] Level 5: Generics (106-110)
+- [ ] Level 6: Standard Library (111-115)
+- [ ] Level 7: HTTP & Networking (116-120)
+- [ ] Level 8: Testing (121-125)
+- [ ] Level 9: Database (126-130)
+- [ ] Level 10: Design Patterns (131-135)
 
-## Часть 5: Runtime, GC, Profiling & Advanced (136-165)
-- [ ] Уровень 11: Go Runtime & Scheduler (136-140)
-- [ ] Уровень 12: Garbage Collection (141-145)
-- [ ] Уровень 13: Profiling & Debugging (146-150)
-- [ ] Уровень 14: Reflection (151-155)
-- [ ] Уровень 15: Build & Tooling (156-160)
-- [ ] Уровень 16: Language Nuances (161-165)
+## Part 5: Runtime, GC, Profiling & Advanced (136-165)
+- [ ] Level 11: Go Runtime & Scheduler (136-140)
+- [ ] Level 12: Garbage Collection (141-145)
+- [ ] Level 13: Profiling & Debugging (146-150)
+- [ ] Level 14: Reflection (151-155)
+- [ ] Level 15: Build & Tooling (156-160)
+- [ ] Level 16: Language Nuances (161-165)
 
-## Часть 6: Staff/Principal Level (166-220)
-- [ ] Уровень 17: System Design (166-170)
-- [ ] Уровень 18: Go Internals Deep Dive (171-175)
-- [ ] Уровень 19: Advanced Networking (176-180)
-- [ ] Уровень 20: Distributed Patterns (181-185)
-- [ ] Уровень 21: Observability (186-190)
-- [ ] Уровень 22: Kubernetes & Cloud Native (191-195)
-- [ ] Уровень 23: Lock-free & Memory Model (196-200)
-- [ ] Уровень 24: Caching at Scale (201-205)
-- [ ] Уровень 25: Message Queues (206-210)
-- [ ] Уровень 26: Security (211-215)
-- [ ] Уровень 27: Technical Leadership (216-220)
+## Part 6: Staff/Principal Level (166-220)
+- [ ] Level 17: System Design (166-170)
+- [ ] Level 18: Go Internals Deep Dive (171-175)
+- [ ] Level 19: Advanced Networking (176-180)
+- [ ] Level 20: Distributed Patterns (181-185)
+- [ ] Level 21: Observability (186-190)
+- [ ] Level 22: Kubernetes & Cloud Native (191-195)
+- [ ] Level 23: Lock-free & Memory Model (196-200)
+- [ ] Level 24: Caching at Scale (201-205)
+- [ ] Level 25: Message Queues (206-210)
+- [ ] Level 26: Security (211-215)
+- [ ] Level 27: Technical Leadership (216-220)
 
-**Всего: 220 заданий**
+**Total: 220 exercises**

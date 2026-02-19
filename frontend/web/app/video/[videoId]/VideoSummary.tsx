@@ -8,12 +8,12 @@ const POLL_INTERVAL_MS = 4000;
 const FINAL_STATES = new Set(["completed", "failed", "error"]);
 
 const STATUS_BADGES: Record<string, { label: string; color: string; background: string }> = {
-  pending: { label: "В очереди", color: "#92400e", background: "#fef3c7" },
-  processing: { label: "Генерируется", color: "#0f766e", background: "#dcfce7" },
-  completed: { label: "Готово", color: "#166534", background: "#d1fae5" },
-  failed: { label: "Ошибка", color: "#991b1b", background: "#fee2e2" },
-  error: { label: "Ошибка", color: "#991b1b", background: "#fee2e2" },
-  unknown: { label: "Нет данных", color: "#475569", background: "#f1f5f9" },
+  pending: { label: "Queued", color: "#92400e", background: "#fef3c7" },
+  processing: { label: "Generating", color: "#0f766e", background: "#dcfce7" },
+  completed: { label: "Done", color: "#166534", background: "#d1fae5" },
+  failed: { label: "Error", color: "#991b1b", background: "#fee2e2" },
+  error: { label: "Error", color: "#991b1b", background: "#fee2e2" },
+  unknown: { label: "No data", color: "#475569", background: "#f1f5f9" },
 };
 
 type VideoSummaryProps = {
@@ -71,7 +71,7 @@ export function VideoSummary({ videoId, subtitleId, summary }: VideoSummaryProps
       setPollTargetId(null);
       setSummaryStatus(null);
       setPollError(null);
-      setListError("Subtitle ID отсутствует, статус недоступен.");
+      setListError("Subtitle ID is missing, status unavailable.");
       setListLoading(false);
       return;
     }
@@ -94,7 +94,7 @@ export function VideoSummary({ videoId, subtitleId, summary }: VideoSummaryProps
       })
       .catch((err) => {
         if (err && (err as Error).name === "AbortError") return;
-        setListError(err instanceof Error ? err.message : "Не удалось загрузить список summary.");
+        setListError(err instanceof Error ? err.message : "Failed to load summary list.");
         setSummaries([]);
       })
       .finally(() => {
@@ -179,7 +179,7 @@ export function VideoSummary({ videoId, subtitleId, summary }: VideoSummaryProps
       } catch (err) {
         if (cancelled) return;
         if (err instanceof Error && err.name === "AbortError") return;
-        setPollError(err instanceof Error ? err.message : "Не удалось получить статус.");
+        setPollError(err instanceof Error ? err.message : "Failed to fetch status.");
       }
     };
 
@@ -217,7 +217,7 @@ export function VideoSummary({ videoId, subtitleId, summary }: VideoSummaryProps
       setListError(null);
     } catch (err) {
       setDeleteState("idle");
-      setError(err instanceof Error ? err.message : "Не удалось удалить суммаризацию");
+      setError(err instanceof Error ? err.message : "Failed to delete summary");
     }
   }, [videoId, currentSummary, deleteState]);
 
@@ -226,12 +226,12 @@ export function VideoSummary({ videoId, subtitleId, summary }: VideoSummaryProps
 
   const statusKey = (summaryStatus?.status ?? activeSummary?.status ?? "unknown").toLowerCase();
   const badge = STATUS_BADGES[statusKey] ?? STATUS_BADGES.unknown;
-  const statusLabel = summaryStatus?.status ?? activeSummary?.status ?? "Нет данных";
+  const statusLabel = summaryStatus?.status ?? activeSummary?.status ?? "No data";
 
   const metricParts = [
-    summaryStatus?.tokenCount ? `Токенов: ${summaryStatus.tokenCount}` : null,
-    summaryStatus?.cost != null ? `Стоимость: $${summaryStatus.cost.toFixed(2)}` : null,
-    summaryStatus?.processingTimeMs ? `Время: ${summaryStatus.processingTimeMs}ms` : null,
+    summaryStatus?.tokenCount ? `Tokens: ${summaryStatus.tokenCount}` : null,
+    summaryStatus?.cost != null ? `Cost: $${summaryStatus.cost.toFixed(2)}` : null,
+    summaryStatus?.processingTimeMs ? `Time: ${summaryStatus.processingTimeMs}ms` : null,
   ].filter(Boolean);
   const metricLine = metricParts.join(" · ");
 
@@ -262,7 +262,7 @@ export function VideoSummary({ videoId, subtitleId, summary }: VideoSummaryProps
             </span>
           </div>
           <div style={{ fontSize: 13, color: '#475569', marginTop: 4 }}>
-            Subtitle ID: {subtitleId ?? "—"} · Статус: {statusLabel}
+            Subtitle ID: {subtitleId ?? "—"} · Status: {statusLabel}
           </div>
           {metricLine && (
             <div style={{ fontSize: 13, color: '#475569', marginTop: 2 }}>
@@ -271,7 +271,7 @@ export function VideoSummary({ videoId, subtitleId, summary }: VideoSummaryProps
           )}
           {listLoading && (
             <div style={{ fontSize: 12, color: '#475569', marginTop: 2 }}>
-              Обновляю статус…
+              Refreshing status...
             </div>
           )}
           {listError && (
@@ -302,14 +302,14 @@ export function VideoSummary({ videoId, subtitleId, summary }: VideoSummaryProps
                 boxShadow: '0 1px 3px rgba(0,0,0,0.1)',
               }}
             >
-              {deleteState === "deleting" ? "Удаляю..." : "Удалить суммаризацию"}
+              {deleteState === "deleting" ? "Deleting..." : "Delete summary"}
             </button>
           )}
         </div>
       </div>
       {isDeleted && (
         <div style={{ color: '#475569', fontSize: 15 }}>
-          Суммаризация удалена и больше не отображается.
+          Summary deleted and no longer displayed.
         </div>
       )}
       {hasContent && (
@@ -331,7 +331,7 @@ export function VideoSummary({ videoId, subtitleId, summary }: VideoSummaryProps
       )}
       {!isDeleted && !currentSummary && (
         <div style={{ color: '#64748b', fontSize: 15 }}>
-          Суммаризация пока недоступна.
+          Summary not yet available.
         </div>
       )}
     </div>

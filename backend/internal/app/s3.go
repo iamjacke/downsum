@@ -12,22 +12,22 @@ import (
 	smithymiddleware "github.com/aws/smithy-go/middleware"
 )
 
-// removeDisableGzip удаляет middleware, который отключает gzip сжатие.
+// removeDisableGzip removes the middleware that disables gzip compression.
 func removeDisableGzip(stack *smithymiddleware.Stack) error {
 	_, err := stack.Finalize.Remove("DisableAcceptEncodingGzip")
 	return err
 }
 
-// initS3Client инициализирует S3 клиент на основе переменных окружения.
-// Возвращает nil если S3 credentials не предоставлены (опционально).
+// initS3Client initializes the S3 client from environment variables.
+// Returns nil if S3 credentials are not provided (S3 is optional).
 func initS3Client() *s3.Client {
-	// Получаем S3 credentials из переменных окружения
+	// Read S3 credentials from environment variables
 	accessKeyID := os.Getenv("S3_ACCESS_KEY_ID")
 	secretAccessKey := os.Getenv("S3_SECRET_ACCESS_KEY")
 	region := os.Getenv("S3_REGION")
 	endpoint := os.Getenv("S3_ENDPOINT")
 
-	// Валидация обязательных переменных - теперь S3 опционально
+	// Validate required variables - S3 is now optional
 	if accessKeyID == "" || secretAccessKey == "" {
 		log.Println("⚠️ S3 credentials not provided. Running in local-only mode. Set S3_ACCESS_KEY_ID and S3_SECRET_ACCESS_KEY to enable S3 sync")
 		return nil

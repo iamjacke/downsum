@@ -130,21 +130,21 @@ func (s *MetadataService) FetchAndSaveMetadata(ctx context.Context, videoID stri
 // Returns:
 //   - []byte: The cleaned JSON data
 func cleanJSONBody(data []byte) []byte {
-	// Удаляем BOM
+	// Strip BOM
 	data = bytes.TrimPrefix(data, []byte("\xef\xbb\xbf"))
 
-	// Находим начало JSON (первая открывающая скобка)
+	// Find the start of JSON (first opening brace)
 	start := bytes.IndexByte(data, '{')
 	if start == -1 {
 		return data
 	}
 
-	// Находим конец JSON (последняя закрывающая скобка)
+	// Find the end of JSON (last closing brace)
 	end := bytes.LastIndexByte(data, '}')
 	if end == -1 {
 		return data
 	}
 
-	// Возвращаем только JSON часть
+	// Return only the JSON portion
 	return data[start : end+1]
 }

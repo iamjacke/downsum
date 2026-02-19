@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { truncateWithEllipsis } from "../utils";
 
-// Тип данных для видео (локально)
+// Local video data type
 type SubtitleData = {
   videoId: string;
   url?: string;
@@ -24,7 +24,7 @@ async function getVideoList(page: number): Promise<{ videos: SubtitleData[]; tot
   try {
     const res = await fetch(`${API_HOST}/api/v1/list?page=${page}&limit=${PAGE_SIZE}`);
     const data = await res.json();
-    // Новый формат: { limit, page, results, total }
+    // New format: { limit, page, results, total }
     const videos: SubtitleData[] = Array.isArray(data.results) ? data.results : [];
     const total = typeof data.total === 'number' ? data.total : videos.length;
     return { videos, total };
@@ -34,7 +34,7 @@ async function getVideoList(page: number): Promise<{ videos: SubtitleData[]; tot
 }
 
 export default async function HomePage({ searchParams }: { searchParams?: { [key: string]: string } } = {}) {
-  // SSR: получаем query из searchParams
+  // SSR: read query from searchParams
   const resolvedParams = await searchParams;
   let pageParam = 1;
   if (resolvedParams && resolvedParams.page) {
@@ -72,14 +72,14 @@ export default async function HomePage({ searchParams }: { searchParams?: { [key
               )}
               {video.url && (
                 <Link href={video.url} target="_blank" rel="noopener noreferrer" style={{ color: '#aaa', fontSize: 12, textDecoration: 'underline', marginTop: 2, display: 'inline-block' }}>
-                  Оригинал
+                  Original
                 </Link>
               )}
             </div>
           </li>
         ))}
       </ul>
-      {/* Пагинация */}
+      {/* Pagination */}
       <div style={{
         marginTop: 32,
         border: '1px solid #e5e7eb',

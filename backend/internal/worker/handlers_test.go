@@ -13,7 +13,7 @@ import (
 	"go.uber.org/zap"
 )
 
-// Мок для SubtitleContentServiceInterface
+// Mock for SubtitleContentServiceInterface
 //
 //goland:noinspection GoNameStartsWithPackageName
 type MockSubtitleContentService struct {
@@ -57,7 +57,7 @@ func (m *MockSubtitleContentService) ValidateSubtitleFiles(ctx context.Context, 
 	return args.Error(0)
 }
 
-// Вспомогательный тип для мокирования SaveMetadata у реального StorageService
+// Helper type for mocking SaveMetadata on the real StorageService
 
 type StorageServiceWithMockedSaveMetadata struct {
 	*storage.StorageService
@@ -97,7 +97,7 @@ func TestHandleFetchTask_FullFlow(t *testing.T) {
 	videoID := "Gw2X5DibXQ8"
 	title := "Test Video Title"
 
-	// Ожидания моков
+	// Mock expectations
 	mockSubtitleSvc.On("GetSubtitleGoOutputWithRetry", mock.Anything, videoID, 3).Return(&service.PyOutput{Title: title, Token: "test-token"}, nil).Once()
 	mockSubtitleSvc.On("DownloadAndSaveSubtitleWithPyOut", mock.Anything, videoID, "txt", mock.AnythingOfType("*model.PyOutput")).Return([]byte("txt content"), nil).Once()
 	mockSubtitleSvc.On("DownloadAndSaveSubtitleWithPyOut", mock.Anything, videoID, "srt", mock.AnythingOfType("*model.PyOutput")).Return([]byte("srt content"), nil).Once()
@@ -113,7 +113,7 @@ func TestHandleFetchTask_FullFlow(t *testing.T) {
 	err := handlers.HandleFetchTask(context.Background(), task)
 	assert.NoError(t, err)
 
-	// Проверяем, что состояние обновилось на completed
+	// Verify that state updated to completed
 	progress := stateManager.GetState(videoID)
 	assert.Equal(t, service.StateCompleted, progress.State)
 	assert.Equal(t, uint8(100), progress.Progress)

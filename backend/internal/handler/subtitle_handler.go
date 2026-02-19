@@ -25,13 +25,33 @@ import (
 	"go.uber.org/zap"
 )
 
+// subtitleServicer defines the SubtitleService methods used by SubtitleHandler.
+// Using an interface here allows handler tests to inject mocks without instantiating real services.
+type subtitleServicer interface {
+	GetContent(ctx context.Context, videoID, filename string) ([]byte, error)
+	GetSubtitle(ctx context.Context, videoID string) (*model.Subtitle, error)
+	GetSubtitles(ctx context.Context) ([]*model.Subtitle, error)
+	DeleteSubtitle(ctx context.Context, videoID string) error
+	SubtitlesExist(ctx context.Context, videoID string) (bool, error)
+	GetSubtitleMetadata(ctx context.Context, videoID string) (*model.SubtitleMetadata, error)
+	FetchAndSaveMetadata(ctx context.Context, videoID string) (*model.SubtitleMetadata, error)
+	RetrySubtitle(ctx context.Context, videoID string) (*model.Subtitle, error)
+	GetAbsolutePath(videoID, filename string) (string, bool)
+	SaveFailedSubtitle(ctx context.Context, videoID, urlValue, errorMsg, errorType string) (*model.SubtitleMetadata, error)
+}
+
+// taskServicer defines the TaskService methods used by SubtitleHandler.
+type taskServicer interface {
+	SubmitSubtitleFetch(ctx context.Context, videoID string, templateID *int64, language *string, skipSummary bool) error
+}
+
 // SubtitleHandler handles HTTP requests for subtitles.
 // It follows Clean Architecture by depending only on service interfaces.
 type SubtitleHandler struct {
 	repo        repository.SubtitleRepository
 	statusSvc   *service.StatusService
-	subSvc      *service.SubtitleService
-	taskSvc     *task.TaskService
+	subSvc      subtitleServicer
+	taskSvc     taskServicer
 	config      *config.Config
 	logger      *zap.Logger
 	bulkLimiter *bulkLimiter
@@ -74,6 +94,14 @@ func (l *bulkLimiter) allow(key string, n int) (bool, time.Time, int) {
 	defer l.mu.Unlock()
 
 	now := time.Now()
+
+	// Evict expired buckets to prevent unbounded map growth.
+	for k, b := range l.buckets {
+		if now.Sub(b.start) >= l.window {
+			delete(l.buckets, k)
+		}
+	}
+
 	bucket, ok := l.buckets[key]
 	if !ok || now.Sub(bucket.start) >= l.window {
 		bucket = &bulkBucket{start: now}
@@ -338,9 +366,10 @@ func (h *SubtitleHandler) FetchHandler(w http.ResponseWriter, r *http.Request) {
 		skipSummary = true
 	}
 
-	// Submit task to worker pool in parallel
+	// Submit task to worker pool in parallel.
+	// Use context.Background() — r.Context() is cancelled once the HTTP response is sent.
 	go func() {
-		if err := h.taskSvc.SubmitSubtitleFetch(r.Context(), videoID, templateID, language, skipSummary); err != nil {
+		if err := h.taskSvc.SubmitSubtitleFetch(context.Background(), videoID, templateID, language, skipSummary); err != nil {
 			h.logger.Error("Failed to submit task",
 				zap.String("videoID", videoID),
 				zap.Error(err),
@@ -618,26 +647,7 @@ func (h *SubtitleHandler) storeFailedSubtitleWithType(ctx context.Context, video
 		videoID = h.syntheticVideoID(urlValue)
 	}
 
-	metadata := &model.SubtitleMetadata{
-		VideoID:   videoID,
-		Title:     "",
-		Author:    "",
-		AuthorURL: "",
-		Thumbnail: "",
-		URL:       urlValue,
-		CreatedAt: time.Now(),
-		Error:     errorMsg,
-		ErrorType: errorType,
-		Status: &model.SubtitleStatus{
-			State:    "failed",
-			Progress: 0,
-		},
-	}
-
-	if err := h.repo.SaveSubtitleMetadata(ctx, metadata); err != nil {
-		return nil, err
-	}
-	return metadata, nil
+	return h.subSvc.SaveFailedSubtitle(ctx, videoID, urlValue, errorMsg, errorType)
 }
 
 func (h *SubtitleHandler) syntheticVideoID(urlValue string) string {
@@ -739,7 +749,7 @@ func (h *SubtitleHandler) ViewHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Fallback: старое поведение (на случай если storage не локальный)
+	// Fallback: legacy behavior (in case storage is not local)
 	content, err := h.subSvc.GetContent(r.Context(), videoID, filename)
 	if err != nil {
 		h.logger.Error("failed to get content",

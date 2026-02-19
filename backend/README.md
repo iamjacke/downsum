@@ -303,16 +303,16 @@ go build -o downsum
 ./downsum
 ```
 
-## Версионирование
-- Версия проекта живёт в `internal/version`. Значение `Version` по умолчанию — `0.1.0`, на стороне Swagger UI `/swagger/doc.json`/`/swagger/doc.yaml` используется та же строка благодаря `docs.SwaggerInfo.Version = version.Get()`.
-- Чтобы задать конкретную версию (например, во время релиза), задайте `PROJECT_VERSION` или билдируйте с `-ldflags`:
+## Versioning
+- The project version lives in `internal/version`. The default value of `Version` is `0.1.0`; the Swagger UI at `/swagger/doc.json`/`/swagger/doc.yaml` uses the same string via `docs.SwaggerInfo.Version = version.Get()`.
+- To set a specific version (for example, during a release), set `PROJECT_VERSION` or build with `-ldflags`:
 
   ```sh
   go build -ldflags "-X github.com/Jacke/downsum/internal/version.Version=v0.2.0 -X github.com/Jacke/downsum/internal/version.GitCommit=$(git rev-parse --short HEAD)" ./cmd/server
   ```
 
-  То же самое значение попадёт и в Swagger UI.
-- Для быстрых проверок можно экспортировать `PROJECT_VERSION`:
+  The same value will appear in Swagger UI.
+- For quick checks, you can export `PROJECT_VERSION`:
 
   ```sh
   PROJECT_VERSION=local go run ./cmd/server
@@ -338,20 +338,20 @@ goose -dir migrations sqlite3 ../storage/subtitles.db up
 
 ---
 
-## Суммаризация субтитров
+## Subtitle Summarization
 
-### Что есть сейчас
-- Асинхронная генерация summary через `/api/v1/summaries/create` с постановкой задачи в worker pool и сохранением результата в таблицу `summaries` и файл в storage.
-- Авто-суммаризация при `/api/v1/fetch/{url}` (если не передан `skip_summary=true` и включены настройки пользователя).
-- Legacy-ветка: фоновая суммаризация из `setup.Setup` через `backend/summarizer` (использует OpenAI client и шаблоны `summary_*`), пишет файлы вида `summary.txt`/`summary_common.txt`.
+### Current state
+- Asynchronous summary generation via `/api/v1/summaries/create` by submitting a task to the worker pool and saving the result to the `summaries` table and a file in storage.
+- Auto-summarization on `/api/v1/fetch/{url}` (if `skip_summary=true` is not passed and user settings have it enabled).
+- Legacy branch: background summarization from `setup.Setup` via `backend/summarizer` (uses OpenAI client and `summary_*` templates), writes files such as `summary.txt`/`summary_common.txt`.
 
-### Как запустить суммаризацию (API)
-1. Убедитесь, что в таблице `prompt_templates` есть хотя бы один шаблон (по умолчанию используется `template_id=1`).
-2. Настройте AI ключи в `config/dev.yaml` или `config/prod.yaml`:
-   - `ai.default_provider` (`openrouter` или `openai`)
-   - `ai.openrouter.api_key` или `ai.openai.api_key`
+### How to trigger summarization (API)
+1. Ensure the `prompt_templates` table has at least one template (by default `template_id=1` is used).
+2. Configure AI keys in `config/dev.yaml` or `config/prod.yaml`:
+   - `ai.default_provider` (`openrouter` or `openai`)
+   - `ai.openrouter.api_key` or `ai.openai.api_key`
    - `ai.summarization.default_model`
-3. Запустите backend и вызовите создание summary:
+3. Start the backend and call the summary creation endpoint:
 
 ```sh
 curl -X POST http://localhost:8666/api/v1/summaries/create \
@@ -365,27 +365,27 @@ curl -X POST http://localhost:8666/api/v1/summaries/create \
   }'
 ```
 
-4. Проверяйте статус:
+4. Check the status:
 
 ```sh
 curl http://localhost:8666/api/v1/summaries/123/status
 ```
 
-5. Заберите готовый текст:
+5. Retrieve the finished text:
 
 ```sh
 curl http://localhost:8666/api/v1/summaries/123/content
 ```
 
-### Модель и провайдер
-- Если `provider`/`model` указаны в запросе — используются они.
-- Иначе берутся значения из `ai.default_provider` и `ai.summarization.default_model`.
+### Model and provider
+- If `provider`/`model` are specified in the request, those values are used.
+- Otherwise, values are taken from `ai.default_provider` and `ai.summarization.default_model`.
   - `config/dev.yaml`: `google/gemma-2-9b-it:free`
   - `config/prod.yaml`: `meta-llama/llama-3.2-3b-instruct:free`
 
-### Промпты
-- Основной промпт берется из `prompt_templates.template` и рендерится через `text/template` с `{{.Content}}`.
-- В `backend/internal/prompts/default_templates.go` есть базовые шаблоны, которые удобно использовать как стартовые:
+### Prompts
+- The main prompt is taken from `prompt_templates.template` and rendered via `text/template` with `{{.Content}}`.
+- `backend/internal/prompts/default_templates.go` contains base templates that are convenient to use as starting points:
 
 `summary_chunk`:
 ```
@@ -411,51 +411,51 @@ Summaries:
 {{.Content}}
 ```
 
-- Для reduce-шага при chunking используется fallback-промпт из `backend/internal/service/summary_service.go`:
+- For the reduce step during chunking, a fallback prompt from `backend/internal/service/summary_service.go` is used:
 ```
 Combine the following summaries into a single coherent summary:
 
 <combinedSummaries>
 ```
 
-### Где хранится результат
-- Новый пайплайн: `storage/{videoID}/summaries/{summaryID}.txt` и запись в `summaries`.
-- Legacy `/api/v1/view/{videoID}/summary` читает `summary_common.txt`.
+### Where results are stored
+- New pipeline: `storage/{videoID}/summaries/{summaryID}.txt` and a record in `summaries`.
+- Legacy `/api/v1/view/{videoID}/summary` reads `summary_common.txt`.
 
 ---
 
 ## Authentication Flow (OAuth2, JWT, Secure Cookies)
 
 ### Overview
-- Пользователь логинится через Google OAuth2 (через /auth/login → /auth/callback).
-- После успешного входа:
-  - В базе создаётся/обновляется пользователь.
-  - Генерируются собственные JWT access (15 мин) и refresh (7 дней) токены.
-  - **Access token** кладётся в HttpOnly Secure cookie (`access_token`).
-  - **Refresh token** кладётся в HttpOnly Secure cookie (`refresh_token`) и зашифрованно хранится в базе (никогда не возвращается в API).
-  - Все куки имеют флаги: `HttpOnly`, `Secure`, `SameSite=Strict`, `Max-Age`.
+- The user logs in through Google OAuth2 (via `/auth/login` -> `/auth/callback`).
+- After a successful login:
+  - A user record is created/updated in the database.
+  - JWT access (15 min) and refresh (7 days) tokens are generated.
+  - **Access token** is placed in an HttpOnly Secure cookie (`access_token`).
+  - **Refresh token** is placed in an HttpOnly Secure cookie (`refresh_token`) and stored encrypted in the database (never returned by the API).
+  - All cookies have the flags: `HttpOnly`, `Secure`, `SameSite=Strict`, `Max-Age`.
 
 ### Endpoints
-- `POST /auth/refresh` — обновляет access/refresh токены по refresh_token из cookie (и обновляет куки).
-- `POST /auth/logout` — удаляет оба cookie (выход).
-- `GET /auth/profile` — возвращает профиль пользователя (требует валидный access_token в cookie).
+- `POST /auth/refresh` — refreshes access/refresh tokens using the refresh_token from the cookie (and updates cookies).
+- `POST /auth/logout` — deletes both cookies (logout).
+- `GET /auth/profile` — returns the user profile (requires a valid access_token in the cookie).
 
 ### Security Best Practices
-- **Токены только в cookie**: access/refresh не возвращаются в JSON, только в куки.
-- **Refresh token** хранится только в базе и cookie, никогда не возвращается в API.
-- **Все куки**: HttpOnly, Secure, SameSite=Strict, Max-Age.
-- **Валидация**: access_token валидируется как JWT в middleware, пользователь берётся по claims.UserID.
-- **HTTPS**: обязательно использовать только по HTTPS.
+- **Tokens only in cookies**: access/refresh are not returned in JSON, only in cookies.
+- **Refresh token** is stored only in the database and cookie, never returned by the API.
+- **All cookies**: HttpOnly, Secure, SameSite=Strict, Max-Age.
+- **Validation**: access_token is validated as JWT in middleware; the user is fetched by claims.UserID.
+- **HTTPS**: must only be used over HTTPS.
 
-### Пример Flow
-1. Фронт получает ссылку на Google OAuth2 через `/auth/login`.
-2. После авторизации Google редиректит на `/auth/callback?code=...`.
-3. Сервер обменивает code на access_token Google, получает user info, создаёт/обновляет пользователя.
-4. Генерирует свои access/refresh токены, кладёт их в secure cookie.
-5. Для защищённых эндпоинтов (`/auth/profile` и др.) access_token берётся из cookie, валидируется middleware.
-6. Если access_token истёк — фронт вызывает `/auth/refresh` (cookie), получает новые токены в cookie.
-7. Для выхода — `/auth/logout` (cookie очищаются).
+### Example Flow
+1. The frontend obtains a link to Google OAuth2 via `/auth/login`.
+2. After authorization, Google redirects to `/auth/callback?code=...`.
+3. The server exchanges the code for a Google access_token, retrieves user info, and creates/updates the user.
+4. It generates its own access/refresh tokens and places them in a secure cookie.
+5. For protected endpoints (`/auth/profile`, etc.) the access_token is taken from the cookie and validated by middleware.
+6. If the access_token has expired, the frontend calls `/auth/refresh` (cookie), receiving new tokens in the cookie.
+7. To log out: `/auth/logout` (cookies are cleared).
 
 ---
 
-For any questions, see the code comments in each file or contact the project maintainer. 
+For any questions, see the code comments in each file or contact the project maintainer.

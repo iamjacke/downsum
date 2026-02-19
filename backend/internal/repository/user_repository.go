@@ -112,14 +112,14 @@ func (r *UserRepository) Delete(id int64) error {
 	return err
 }
 
-// SetRefreshToken сохраняет refresh токен пользователя
+// SetRefreshToken stores the refresh token for a user
 func (r *UserRepository) SetRefreshToken(userID int64, token string) error {
-	// Сохраняем токен без шифрования для упрощения отладки
+	// Store the token without encryption for debugging simplicity
 	_, err := r.db.Exec("UPDATE users SET refresh_token = ?, updated_at = ? WHERE id = ?", token, time.Now(), userID)
 	return err
 }
 
-// GetRefreshToken возвращает refresh токен пользователя
+// GetRefreshToken returns the refresh token for a user
 func (r *UserRepository) GetRefreshToken(userID int64) (string, error) {
 	var token sql.NullString
 	err := r.db.Get(&token, "SELECT refresh_token FROM users WHERE id = ?", userID)

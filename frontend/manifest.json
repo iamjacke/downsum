@@ -1,6 +1,6 @@
 {
   "name": "YouTube Summarizer Viewer",
-  "description": "Мини-интерфейс для просмотра и копирования субтитров",
+  "description": "Mini-interface for viewing and copying subtitles",
   "version": "1.0",
   "manifest_version": 3,
   "action": {

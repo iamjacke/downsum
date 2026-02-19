@@ -49,7 +49,7 @@ def aes_encrypt(plaintext: str, password: str) -> dict:
 
 def vt_decode(token: str) -> str:
     """
-    Аналог JS-функции Vt: заменяет символы, добавляет padding, декодирует из base64.
+    Equivalent of the JS function Vt: replaces characters, adds padding, and decodes from base64.
     """
     # Step 1: Base64URL → Standard Base64
     token = token.replace('-', '+').replace('_', '/')

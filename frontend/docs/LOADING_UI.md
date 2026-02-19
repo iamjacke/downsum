@@ -9,8 +9,8 @@ Usage:
 import { LoadingPanel } from "@/components/ui/loading-panel";
 
 <LoadingPanel
-  title="Ведётся поиск субтитров"
-  message="Мы обращаемся к API и покажем результат сразу, как только он будет готов."
+  title="Searching for subtitles"
+  message="We are contacting the API and will show the result as soon as it is ready."
 />;
 ```
 

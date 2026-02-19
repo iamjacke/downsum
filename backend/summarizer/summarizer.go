@@ -15,9 +15,6 @@ import (
 	"go.uber.org/zap"
 )
 
-const maxTokensPerChunk = 2000 // безопасный лимит (для GPT-4)
-const maxTotalTokens = 8000    // fallback для very long inputs
-
 type ModelInfo struct {
 	ID          string
 	Name        string
@@ -203,37 +200,37 @@ func splitIntoChunks(content string, maxTokens int) []string {
 	return chunks
 }
 
-// Строит промт
+// buildReducePrompt builds the reduce-phase prompt
 func buildReducePrompt(summaries []string) string {
-	return fmt.Sprintf(`Ты — эксперт по сжатию и структурированию информации.
+	return fmt.Sprintf(`You are an expert at condensing and structuring information.
 
-Ниже приведены краткие конспекты отдельных фрагментов одного большого текста (транскрипта/статьи/поста).  
-Объедини их в **единый итоговый конспект**, без повторов и воды.
+Below are brief summaries of individual fragments from a single large text (transcript/article/post).
+Combine them into a **single consolidated summary**, without repetition or filler.
 
-Сконцентрируйся на:
-1. Главной идее автора
-2. Ключевых действиях или событиях
-3. Ошибках и недооценках
-4. Выводах и уроках
-5. Всём, что может быть полезно читателю
+Focus on:
+1. The author's main idea
+2. Key actions or events
+3. Mistakes and underestimations
+4. Conclusions and lessons learned
+5. Everything that may be useful to the reader
 
-Пиши на русском. Структурируй результат списком (до 10–20 пунктов), с ясными формулировками.
+Write in English. Structure the result as a list (up to 10–20 items) with clear, concise phrasing.
 
 ---
-Сводки фрагментов:
+Fragment summaries:
 %s`, strings.Join(summaries, "\n\n"))
 }
 
 func buildMapPrompt(text string, lang string) string {
-	return fmt.Sprintf(`Ты — эксперт по сжатию информации. Проанализируй следующий фрагмент длинного текста (например, транскрипт, статья, видео).
-Твоя задача:
-1. Выдели ключевые события, идеи или аргументы.
-2. Удали повторы и незначимые детали.
-3. Сформулируй краткое и логичное содержание именно этого фрагмента.
+	return fmt.Sprintf(`You are an expert at condensing information. Analyze the following fragment of a long text (e.g. a transcript, article, or video).
+Your task:
+1. Identify the key events, ideas, or arguments.
+2. Remove repetition and insignificant details.
+3. Produce a concise and coherent summary of this fragment only.
 
-Пиши ясно и по делу. Не выходи за рамки этого чанка.
+Write clearly and to the point. Do not go beyond this chunk.
 
-Текст:
+Text:
 %s
 `, text)
 }
@@ -262,7 +259,8 @@ func NumTokensFromMessages(messages []openai.ChatCompletionMessage, model string
 			numTokens += tokensPerName
 		}
 	}
-	numTokens += 3 // для assistant'а
+
+	numTokens += 3 // for the assistant reply
 
 	return numTokens, nil
 }

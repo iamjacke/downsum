@@ -14,8 +14,8 @@ var (
 	RefreshTokenTTL = 7 * 24 * time.Hour
 )
 
-// Claims структура для access/refresh токенов
-// Можно расширить по необходимости
+// Claims is the structure for access/refresh tokens.
+// Can be extended as needed.
 
 type Claims struct {
 	UserID int64  `json:"user_id"`
@@ -57,7 +57,7 @@ func GenerateRefreshToken(secret string, userID int64, email string) (string, er
 	return token.SignedString([]byte(secret))
 }
 
-// Валидация токена (access или refresh)
+// ValidateToken validates an access or refresh token
 func ValidateToken(tokenStr, secret string) (*Claims, error) {
 	token, err := jwt.ParseWithClaims(tokenStr, &Claims{}, func(token *jwt.Token) (interface{}, error) {
 		return []byte(secret), nil

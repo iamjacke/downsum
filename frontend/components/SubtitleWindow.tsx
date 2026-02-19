@@ -40,7 +40,7 @@ export const SubtitleWindow = (props: SubtitleWindowProps) => {
     typeof window !== "undefined" ? window.location.hash : ""
   );
   const prevHashRef = useRef<string | null>(null);
-  // --- SRT keyword highlight config (moved out for reuse) ---
+  // --- SRT keyword highlight config (Russian subtitle annotation tokens, kept as-is for matching) ---
   const keywordStyles: Record<string, string> = {
     "[музыка]": "bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-200",
     "[аплодисменты]": "bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-200",

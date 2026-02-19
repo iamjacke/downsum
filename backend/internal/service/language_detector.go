@@ -186,7 +186,7 @@ func GetLanguageName(code LanguageCode) string {
 func GetSummaryLanguagePrompt(lang LanguageCode) string {
 	prompts := map[LanguageCode]string{
 		LangEnglish:    "Please provide the summary in English.",
-		LangRussian:    "Пожалуйста, предоставьте резюме на русском языке.",
+		LangRussian:    "Please provide a summary in Russian.",
 		LangSpanish:    "Por favor, proporcione el resumen en español.",
 		LangFrench:     "Veuillez fournir le résumé en français.",
 		LangGerman:     "Bitte stellen Sie die Zusammenfassung auf Deutsch bereit.",

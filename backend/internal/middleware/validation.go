@@ -8,16 +8,16 @@ import (
 	"go.uber.org/zap"
 )
 
-// Validator определяет интерфейс для валидации
+// Validator defines the interface for request validation
 type Validator interface {
 	Validate() error
 }
 
-// ValidationMiddleware проверяет валидность запроса
+// ValidationMiddleware validates the incoming request
 func ValidationMiddleware(logger *zap.Logger, validator Validator) func(http.Handler) http.Handler {
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-			// Декодируем тело запроса
+			// Decode the request body
 			if err := json.NewDecoder(r.Body).Decode(validator); err != nil {
 				logger.Error("failed to decode request body",
 					zap.Error(err),
@@ -34,7 +34,7 @@ func ValidationMiddleware(logger *zap.Logger, validator Validator) func(http.Han
 				return
 			}
 
-			// Валидируем запрос
+			// Validate the request
 			if err := validator.Validate(); err != nil {
 				logger.Error("validation failed",
 					zap.Error(err),
@@ -56,12 +56,12 @@ func ValidationMiddleware(logger *zap.Logger, validator Validator) func(http.Han
 	}
 }
 
-// FetchRequest представляет структуру запроса для получения субтитров
+// FetchRequest represents the request structure for fetching subtitles
 type FetchRequest struct {
 	VideoID string `json:"video_id"`
 }
 
-// Validate проверяет валидность запроса
+// Validate checks the validity of the request
 func (r *FetchRequest) Validate() error {
 	return validation.ValidateStruct(r,
 		validation.Field(&r.VideoID,

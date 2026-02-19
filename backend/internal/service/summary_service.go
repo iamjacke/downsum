@@ -302,6 +302,120 @@ func (s *SummaryService) RetrySummary(ctx context.Context, summaryID string) (*m
 	return summary, nil
 }
 
+// summarySetup holds the shared preparation results for summary generation.
+type summarySetup struct {
+	subtitle      *model.Subtitle
+	provider      AIProvider
+	content       string
+	prompt        string
+	parsedTmpl    *template.Template
+	modelName     string
+	language      string // resolved (defaults to "en")
+	needsChunking bool
+	tokenCount    int
+	chunkSize     int
+	userID        *int64
+	startTime     time.Time
+}
+
+// prepareSummarySetup contains the shared initialization logic used by both
+// GenerateSummaryWithTemplate and GenerateSummaryWithTemplateForSummaryID.
+func (s *SummaryService) prepareSummarySetup(
+	ctx context.Context,
+	subtitleID int64,
+	templateID int64,
+	language string,
+	providerName string,
+	modelName string,
+) (*summarySetup, error) {
+	startTime := time.Now()
+
+	subtitle, err := s.subtitleRepo.GetByID(ctx, subtitleID)
+	if err != nil {
+		return nil, fmt.Errorf("failed to get subtitle: %w", err)
+	}
+
+	if language == "" {
+		language = "en"
+	}
+
+	var provider AIProvider
+	if providerName != "" {
+		provider, err = s.providerFactory.GetProvider(providerName)
+	} else {
+		provider, err = s.providerFactory.GetDefaultProvider()
+	}
+	if err != nil {
+		return nil, fmt.Errorf("failed to get AI provider: %w", err)
+	}
+
+	subtitlePath := filepath.Join(subtitle.VideoID, "subtitle.txt")
+	contentBytes, err := s.storage.Get(ctx, subtitlePath)
+	if err != nil {
+		return nil, fmt.Errorf("failed to load subtitle content: %w", err)
+	}
+	content := string(contentBytes)
+
+	promptTemplate, err := s.promptRepo.Get(ctx, templateID)
+	if err != nil {
+		return nil, fmt.Errorf("failed to load prompt template: %w", err)
+	}
+
+	parsedTmpl, err := s.parseTemplate(promptTemplate.Content, language)
+	if err != nil {
+		return nil, fmt.Errorf("failed to parse template: %w", err)
+	}
+
+	prompt, err := s.executeTemplate(parsedTmpl, content)
+	if err != nil {
+		return nil, fmt.Errorf("failed to render template: %w", err)
+	}
+
+	promptWithoutContent, err := s.executeTemplate(parsedTmpl, "")
+	if err != nil {
+		return nil, fmt.Errorf("failed to render base template: %w", err)
+	}
+
+	promptOverheadTokens, err := s.tokenCounter.CountTokens(promptWithoutContent)
+	if err != nil {
+		return nil, fmt.Errorf("failed to count prompt tokens: %w", err)
+	}
+
+	contentTokenCount, err := s.tokenCounter.CountTokens(content)
+	if err != nil {
+		return nil, fmt.Errorf("failed to count content tokens: %w", err)
+	}
+
+	modelName, provider = s.autoSelectModel(modelName, provider, contentTokenCount, promptOverheadTokens)
+	chunkSize, chunkThreshold := s.effectiveChunkingLimits(provider.GetProviderName(), modelName, promptOverheadTokens)
+
+	needsChunking, tokenCount, err := s.chunkingStrategy.NeedsChunkingWithThreshold(content, chunkThreshold)
+	if err != nil {
+		return nil, fmt.Errorf("failed to check chunking: %w", err)
+	}
+
+	var userID *int64
+	if subtitle.UserID > 0 {
+		uid := subtitle.UserID
+		userID = &uid
+	}
+
+	return &summarySetup{
+		subtitle:      subtitle,
+		provider:      provider,
+		content:       content,
+		prompt:        prompt,
+		parsedTmpl:    parsedTmpl,
+		modelName:     modelName,
+		language:      language,
+		needsChunking: needsChunking,
+		tokenCount:    tokenCount,
+		chunkSize:     chunkSize,
+		userID:        userID,
+		startTime:     startTime,
+	}, nil
+}
+
 // GenerateSummaryWithTemplate generates a summary using the new provider abstraction.
 // This method supports chunking, multiple providers, token tracking, and cost calculation.
 //
@@ -324,104 +438,22 @@ func (s *SummaryService) GenerateSummaryWithTemplate(
 	providerName string,
 	modelName string,
 ) (*model.Summary, error) {
-	startTime := time.Now()
-
-	// Get subtitle to get videoID and userID
-	subtitle, err := s.subtitleRepo.GetByID(ctx, subtitleID)
+	setup, err := s.prepareSummarySetup(ctx, subtitleID, templateID, language, providerName, modelName)
 	if err != nil {
-		return nil, fmt.Errorf("failed to get subtitle: %w", err)
+		return nil, err
 	}
 
-	// Set defaults
-	if language == "" {
-		language = "en"
-	}
-
-	// Get AI provider
-	var provider AIProvider
-	if providerName != "" {
-		provider, err = s.providerFactory.GetProvider(providerName)
-	} else {
-		provider, err = s.providerFactory.GetDefaultProvider()
-	}
-	if err != nil {
-		return nil, fmt.Errorf("failed to get AI provider: %w", err)
-	}
-
-	// Load subtitle content from storage
-	subtitlePath := filepath.Join(subtitle.VideoID, "subtitle.txt")
-	contentBytes, err := s.storage.Get(ctx, subtitlePath)
-	if err != nil {
-		return nil, fmt.Errorf("failed to load subtitle content: %w", err)
-	}
-	content := string(contentBytes)
-
-	// Load prompt template
-	promptTemplate, err := s.promptRepo.Get(ctx, templateID)
-	if err != nil {
-		return nil, fmt.Errorf("failed to load prompt template: %w", err)
-	}
-
-	// Prepare template once for reuse
-	parsedTemplate, err := s.parseTemplate(promptTemplate.Content, language)
-	if err != nil {
-		return nil, fmt.Errorf("failed to parse template: %w", err)
-	}
-
-	// Render template with full content
-	prompt, err := s.executeTemplate(parsedTemplate, content)
-	if err != nil {
-		return nil, fmt.Errorf("failed to render template: %w", err)
-	}
-
-	promptWithoutContent, err := s.executeTemplate(parsedTemplate, "")
-	if err != nil {
-		return nil, fmt.Errorf("failed to render base template: %w", err)
-	}
-
-	promptOverheadTokens, err := s.tokenCounter.CountTokens(promptWithoutContent)
-	if err != nil {
-		return nil, fmt.Errorf("failed to count prompt tokens: %w", err)
-	}
-
-	// Count content tokens for model auto-selection
-	contentTokenCount, err := s.tokenCounter.CountTokens(content)
-	if err != nil {
-		return nil, fmt.Errorf("failed to count content tokens: %w", err)
-	}
-
-	// Auto-select model if not explicitly specified
-	modelName, provider = s.autoSelectModel(modelName, provider, contentTokenCount, promptOverheadTokens)
-
-	chunkSize, chunkThreshold := s.effectiveChunkingLimits(provider.GetProviderName(), modelName, promptOverheadTokens)
-
-	// Check if chunking is needed
-	needsChunking, tokenCount, err := s.chunkingStrategy.NeedsChunkingWithThreshold(content, chunkThreshold)
-	if err != nil {
-		return nil, fmt.Errorf("failed to check chunking: %w", err)
-	}
-
-	// Get user ID for logging
-	var userID *int64
-
-	if subtitle.UserID > 0 {
-		uid := subtitle.UserID
-		userID = &uid
-	}
-
-	// Create summary record with pending status
 	summary := &model.Summary{
 		SubtitleID:       subtitleID,
-		Language:         language,
+		Language:         setup.language,
 		PromptTemplateID: templateID,
 		Status:           "pending",
-		Provider:         provider.GetProviderName(),
-		Model:            modelName,
+		Provider:         setup.provider.GetProviderName(),
+		Model:            setup.modelName,
 		CreatedAt:        time.Now(),
 		UpdatedAt:        time.Now(),
 	}
 
-	// Get latest revision number
 	latestRevision, err := s.repo.GetLatestRevision(ctx, subtitleID, templateID)
 	if err == nil {
 		summary.RevisionNumber = latestRevision + 1
@@ -429,7 +461,6 @@ func (s *SummaryService) GenerateSummaryWithTemplate(
 		summary.RevisionNumber = 1
 	}
 
-	// Create summary record
 	if err := s.repo.Create(ctx, summary); err != nil {
 		return nil, fmt.Errorf("failed to create summary record: %w", err)
 	}
@@ -437,19 +468,19 @@ func (s *SummaryService) GenerateSummaryWithTemplate(
 	return s.runSummaryGeneration(
 		ctx,
 		summary,
-		subtitle,
-		content,
-		prompt,
-		parsedTemplate,
-		provider,
-		modelName,
-		language,
-		needsChunking,
-		tokenCount,
-		chunkSize,
+		setup.subtitle,
+		setup.content,
+		setup.prompt,
+		setup.parsedTmpl,
+		setup.provider,
+		setup.modelName,
+		setup.language,
+		setup.needsChunking,
+		setup.tokenCount,
+		setup.chunkSize,
 		s.aiConfig.Summarization.Chunking.ChunkOverlap,
-		userID,
-		startTime,
+		setup.userID,
+		setup.startTime,
 	)
 }
 
@@ -463,93 +494,13 @@ func (s *SummaryService) GenerateSummaryWithTemplateForSummaryID(
 	providerName string,
 	modelName string,
 ) (*model.Summary, error) {
-	startTime := time.Now()
-
 	if summaryID == "" {
 		return nil, fmt.Errorf("summary id is required")
 	}
 
-	// Get subtitle to get videoID and userID
-	subtitle, err := s.subtitleRepo.GetByID(ctx, subtitleID)
+	setup, err := s.prepareSummarySetup(ctx, subtitleID, templateID, language, providerName, modelName)
 	if err != nil {
-		return nil, fmt.Errorf("failed to get subtitle: %w", err)
-	}
-
-	// Set defaults
-	if language == "" {
-		language = "en"
-	}
-
-	// Get AI provider
-	var provider AIProvider
-	if providerName != "" {
-		provider, err = s.providerFactory.GetProvider(providerName)
-	} else {
-		provider, err = s.providerFactory.GetDefaultProvider()
-	}
-	if err != nil {
-		return nil, fmt.Errorf("failed to get AI provider: %w", err)
-	}
-
-	// Load subtitle content from storage
-	subtitlePath := filepath.Join(subtitle.VideoID, "subtitle.txt")
-	contentBytes, err := s.storage.Get(ctx, subtitlePath)
-	if err != nil {
-		return nil, fmt.Errorf("failed to load subtitle content: %w", err)
-	}
-	content := string(contentBytes)
-
-	// Load prompt template
-	promptTemplate, err := s.promptRepo.Get(ctx, templateID)
-	if err != nil {
-		return nil, fmt.Errorf("failed to load prompt template: %w", err)
-	}
-
-	// Prepare template once for reuse
-	parsedTemplate, err := s.parseTemplate(promptTemplate.Content, language)
-	if err != nil {
-		return nil, fmt.Errorf("failed to parse template: %w", err)
-	}
-
-	// Render template with full content
-	prompt, err := s.executeTemplate(parsedTemplate, content)
-	if err != nil {
-		return nil, fmt.Errorf("failed to render template: %w", err)
-	}
-
-	promptWithoutContent, err := s.executeTemplate(parsedTemplate, "")
-	if err != nil {
-		return nil, fmt.Errorf("failed to render base template: %w", err)
-	}
-
-	promptOverheadTokens, err := s.tokenCounter.CountTokens(promptWithoutContent)
-	if err != nil {
-		return nil, fmt.Errorf("failed to count prompt tokens: %w", err)
-	}
-
-	// Count content tokens for model auto-selection
-	contentTokenCount, err := s.tokenCounter.CountTokens(content)
-	if err != nil {
-		return nil, fmt.Errorf("failed to count content tokens: %w", err)
-	}
-
-	// Auto-select model if not explicitly specified
-	modelName, provider = s.autoSelectModel(modelName, provider, contentTokenCount, promptOverheadTokens)
-
-	chunkSize, chunkThreshold := s.effectiveChunkingLimits(provider.GetProviderName(), modelName, promptOverheadTokens)
-
-	// Check if chunking is needed
-	needsChunking, tokenCount, err := s.chunkingStrategy.NeedsChunkingWithThreshold(content, chunkThreshold)
-	if err != nil {
-		return nil, fmt.Errorf("failed to check chunking: %w", err)
-	}
-
-	// Get user ID for logging
-	var userID *int64
-
-	if subtitle.UserID > 0 {
-		uid := subtitle.UserID
-		userID = &uid
+		return nil, err
 	}
 
 	existing, err := s.repo.Get(ctx, summaryID)
@@ -561,9 +512,9 @@ func (s *SummaryService) GenerateSummaryWithTemplateForSummaryID(
 		return nil, fmt.Errorf("summary params mismatch for id %s", summaryID)
 	}
 
-	existing.Language = language
-	existing.Provider = provider.GetProviderName()
-	existing.Model = modelName
+	existing.Language = setup.language
+	existing.Provider = setup.provider.GetProviderName()
+	existing.Model = setup.modelName
 	existing.Status = "processing"
 	existing.UpdatedAt = time.Now()
 	if err := s.repo.Update(ctx, existing); err != nil {
@@ -576,19 +527,19 @@ func (s *SummaryService) GenerateSummaryWithTemplateForSummaryID(
 	return s.runSummaryGeneration(
 		ctx,
 		existing,
-		subtitle,
-		content,
-		prompt,
-		parsedTemplate,
-		provider,
-		modelName,
-		language,
-		needsChunking,
-		tokenCount,
-		chunkSize,
+		setup.subtitle,
+		setup.content,
+		setup.prompt,
+		setup.parsedTmpl,
+		setup.provider,
+		setup.modelName,
+		setup.language,
+		setup.needsChunking,
+		setup.tokenCount,
+		setup.chunkSize,
 		s.aiConfig.Summarization.Chunking.ChunkOverlap,
-		userID,
-		startTime,
+		setup.userID,
+		setup.startTime,
 	)
 }
 

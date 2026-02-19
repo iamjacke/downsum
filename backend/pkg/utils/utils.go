@@ -36,7 +36,7 @@ func DownloadSubtitle(title, token, videoID string) (map[string]string, error) {
 	results := make(map[string]string)
 	for _, ext := range SubtitleTypes {
 		downloadURL := fmt.Sprintf("%s?title=%s&url=%s&type=%s", baseURL, encodedTitle, token, ext)
-		log.Printf("📥 Загружаем %s из: %s", ext, downloadURL)
+		log.Printf("📥 Downloading %s from: %s", ext, downloadURL)
 
 		resp, err := http.Get(downloadURL)
 		if err != nil {
@@ -50,14 +50,14 @@ func DownloadSubtitle(title, token, videoID string) (map[string]string, error) {
 			continue
 		}
 
-		// Создаем директорию для хранения субтитров
+		// Create the directory for storing subtitles
 		dirPath := filepath.Join(GetStoragePath(), videoID)
 		if err := os.MkdirAll(dirPath, os.ModePerm); err != nil {
 			log.Printf("❌ Dir create error: %v", err)
 			continue
 		}
 
-		// Сохраняем файл
+		// Save the file
 		filePath := filepath.Join(dirPath, fmt.Sprintf("subtitle.%s", ext))
 		outFile, err := os.Create(filePath)
 		if err != nil {
@@ -85,22 +85,23 @@ func CleanJSONBody(body []byte) []byte {
 	if start != -1 && end != -1 && end > start {
 		return body[start : end+1]
 	}
-	return body // вернём как есть, если что-то пошло не так
+
+	return body // return as-is if something went wrong
 }
 
 func CleanAwsBody(body []byte) []byte {
 	lines := bytes.Split(body, []byte("\n"))
 
-	// Удалим пустые строки с конца
+	// Strip trailing empty lines
 	for len(lines) > 0 && len(bytes.TrimSpace(lines[len(lines)-1])) == 0 {
 		lines = lines[:len(lines)-1]
 	}
 
-	// Проверим, есть ли хотя бы 3 строки и предпоследняя — это x-amz-checksum
+	// Check if there are at least 2 lines and the last one is an x-amz-checksum header
 	if len(lines) >= 2 {
 		checksumLine := bytes.TrimSpace(lines[len(lines)-1])
 		if bytes.HasPrefix(checksumLine, []byte("x-amz-checksum-")) {
-			lines = lines[1 : len(lines)-1] // удаляем первую и последнюю строки
+			lines = lines[1 : len(lines)-1] // remove first and last lines
 			lines = lines[0 : len(lines)-1]
 		}
 	}
@@ -112,7 +113,7 @@ func NullStr(s string) sql.NullString {
 	return sql.NullString{String: s, Valid: s != ""}
 }
 
-// FindUpwards ищет файл target начиная с startDir и поднимаясь вверх по дереву
+// FindUpwards searches for the target file starting from startDir and walking up the directory tree
 func FindUpwards(startDir, target string) (string, error) {
 	dir := startDir
 	for i := 0; i < 6; i++ {
@@ -129,7 +130,7 @@ func FindUpwards(startDir, target string) (string, error) {
 	return "", errors.New("not found: " + target)
 }
 
-// GetPythonBin возвращает путь к python из .venv (или из ENV)
+// GetPythonBin returns the path to python from .venv (or from ENV)
 func GetPythonBin() (string, error) {
 	if val := os.Getenv("DOWNSUM_PYTHON_BIN"); val != "" {
 		return val, nil
@@ -142,7 +143,7 @@ func GetPythonBin() (string, error) {
 	return FindUpwards(start, filepath.Join(".venv", "bin", pyName))
 }
 
-// GetMainPy возвращает путь к main.py (или из ENV)
+// GetMainPy returns the path to main.py (or from ENV)
 func GetMainPy() (string, error) {
 	if val := os.Getenv("DOWNSUM_PY_SCRIPT"); val != "" {
 		return val, nil
@@ -151,7 +152,7 @@ func GetMainPy() (string, error) {
 	return FindUpwards(start, "main.py")
 }
 
-// GetGoBin возвращает путь к short_en_bin (или из ENV)
+// GetGoBin returns the path to short_en_bin (or from ENV)
 func GetGoBin() (string, error) {
 	if val := os.Getenv("DOWNSUM_GO_BIN"); val != "" {
 		return val, nil

@@ -43,7 +43,7 @@ func NewYouTubeService(service *yt.Service) *YouTubeService {
 }
 
 // GetVideoMetadata retrieves metadata for a YouTube video using multiple sources.
-// source: "auto" (default) — fallback, "noembed" — только noembed, "ytdlp" — только yt-dlp
+// source: "auto" (default) — fallback chain, "noembed" — noembed only, "ytdlp" — yt-dlp only
 func (s *YouTubeService) GetVideoMetadata(ctx context.Context, videoID string, source string) (*model.SubtitleMetadataRaw, error) {
 	switch source {
 	case "noembed":
@@ -162,8 +162,7 @@ func (s *YouTubeService) GetVideoMetadataByAPI(ctx context.Context, videoID stri
 	}, nil
 }
 
-// .
-// fetchMetadataNoEmbed возвращает и распарсенные данные, и исходный json
+// fetchMetadataNoEmbed returns both the parsed data and the raw JSON
 func (s *YouTubeService) fetchMetadataNoEmbed(videoID string) (model.SubtitleInfo, []byte, error) {
 	url := fmt.Sprintf("https://www.youtube.com/watch?v=%s", videoID)
 	apiURL := fmt.Sprintf("https://noembed.com/embed?url=%s", url)
@@ -207,7 +206,7 @@ func (s *YouTubeService) fetchMetadataNoEmbed(videoID string) (model.SubtitleInf
 	return meta, body, nil
 }
 
-// fetchMetadataYTDLP возвращает и распарсенные данные, и исходный json
+// fetchMetadataYTDLP returns both the parsed data and the raw JSON
 func (s *YouTubeService) fetchMetadataYTDLP(videoID string) (model.SubtitleInfo, []byte, error) {
 	url := fmt.Sprintf("https://www.youtube.com/watch?v=%s", videoID)
 

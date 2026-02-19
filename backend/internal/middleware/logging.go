@@ -14,7 +14,7 @@ import (
 )
 
 var (
-	// Регулярные выражения для маскирования чувствительных данных
+	// Regular expressions for masking sensitive data
 	sensitivePatterns = []*regexp.Regexp{
 		regexp.MustCompile(`(?i)(token|key|password|secret)=[^&]+`),
 		regexp.MustCompile(`(?i)/auth/[^/]+`),
@@ -63,7 +63,7 @@ func maskSensitiveData(rawURL string) string {
 		return rawURL
 	}
 
-	// Маскируем query параметры
+	// Mask query parameters
 	query := parsed.Query()
 	for key := range query {
 		for _, pattern := range sensitivePatterns {
@@ -74,7 +74,7 @@ func maskSensitiveData(rawURL string) string {
 	}
 	parsed.RawQuery = query.Encode()
 
-	// Маскируем путь
+	// Mask the path
 	path := parsed.Path
 	for _, pattern := range sensitivePatterns {
 		path = pattern.ReplaceAllString(path, "***")
@@ -196,19 +196,19 @@ func (l *LoggingMiddlewareInstance) Handler() func(http.Handler) http.Handler {
 				lang = "en"
 			}
 
-			// Маскируем URL
+			// Mask URL
 			maskedURL := maskSensitiveData(r.URL.String())
 
-			// Группируем запросы
+			// Group requests by endpoint
 			endpointGroup := getEndpointGroup(r.URL.Path)
 
-			// Обновляем метрики
+			// Update metrics
 			l.mu.Lock()
 			l.requestCount[endpointGroup]++
 			l.requestDuration[endpointGroup] += duration
 			l.mu.Unlock()
 
-			// Создаем лог с соответствующим уровнем
+			// Build log entry with appropriate level
 			fields := []zap.Field{
 				zap.String("method", r.Method),
 				zap.String("url", maskedURL),

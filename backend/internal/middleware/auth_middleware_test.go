@@ -13,21 +13,16 @@ import (
 
 const testJWTSecretValue = "test-jwt-secret-key-must-be-32-characters-long!!"
 
-func init() {
-	jwtSecret = testJWTSecretValue
-}
-
 func TestAuthMiddleware_JWTFromCookie(t *testing.T) {
-	// Arrange: создаём валидный access_token
-	jwtSecret := testJWTSecretValue
+	// Arrange: create a valid access_token
 	userID := int64(42)
 	email := "test@example.com"
-	token, err := utils.GenerateAccessToken(jwtSecret, userID, email)
+	token, err := utils.GenerateAccessToken(testJWTSecretValue, userID, email)
 	assert.NoError(t, err)
 
 	logger := zap.NewNop()
 	userService := &mockUserService{user: &model.User{ID: userID, Email: email}}
-	cfg := &AuthConfig{Logger: logger, UserService: userService}
+	cfg := &AuthConfig{Logger: logger, UserService: userService, JWTSecret: testJWTSecretValue}
 	mw := cfg.AuthMiddleware()
 
 	h := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -43,7 +38,7 @@ func TestAuthMiddleware_JWTFromCookie(t *testing.T) {
 	mw(h).ServeHTTP(w, req)
 	assert.Equal(t, http.StatusOK, w.Code)
 
-	// Проверка ошибки при отсутствии токена
+	// Check error when token is absent
 	req2 := httptest.NewRequest("GET", "/protected", nil)
 	w2 := httptest.NewRecorder()
 	mw(h).ServeHTTP(w2, req2)
@@ -53,10 +48,10 @@ func TestAuthMiddleware_JWTFromCookie(t *testing.T) {
 func TestAuthMiddleware_InvalidJWT(t *testing.T) {
 	userID := int64(42)
 	email := "test@example.com"
-	token, _ := utils.GenerateAccessToken("wrongsecret-must-be-32-chars-long!!", userID, email) // невалидная подпись
+	token, _ := utils.GenerateAccessToken("wrongsecret-must-be-32-chars-long!!", userID, email) // invalid signature
 	logger := zap.NewNop()
 	userService := &mockUserService{user: &model.User{ID: userID, Email: email}}
-	cfg := &AuthConfig{Logger: logger, UserService: userService}
+	cfg := &AuthConfig{Logger: logger, UserService: userService, JWTSecret: testJWTSecretValue}
 	mw := cfg.AuthMiddleware()
 
 	h := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -71,13 +66,12 @@ func TestAuthMiddleware_InvalidJWT(t *testing.T) {
 }
 
 func TestAuthMiddleware_UserNotFound(t *testing.T) {
-	t.Setenv("JWT_SECRET", testJWTSecretValue)
 	userID := int64(999)
 	email := "nouser@example.com"
 	token, _ := utils.GenerateAccessToken(testJWTSecretValue, userID, email)
 	logger := zap.NewNop()
 	userService := &mockUserService{user: nil}
-	cfg := &AuthConfig{Logger: logger, UserService: userService}
+	cfg := &AuthConfig{Logger: logger, UserService: userService, JWTSecret: testJWTSecretValue}
 	mw := cfg.AuthMiddleware()
 
 	h := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -103,4 +97,4 @@ func (m *mockUserService) DeleteUser(id int64) error                        { re
 func (m *mockUserService) SetRefreshToken(userID int64, token string) error { return nil }
 func (m *mockUserService) GetRefreshToken(userID int64) (string, error)     { return "", nil }
 
-// ... реализовать другие методы интерфейса UserService ...
+// ... implement other methods of the UserService interface ...

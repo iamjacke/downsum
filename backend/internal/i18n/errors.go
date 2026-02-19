@@ -1,7 +1,7 @@
 package i18n
 
 var (
-	// ErrorMessages содержит локализованные сообщения об ошибках
+	// ErrorMessages contains localized error messages
 	ErrorMessages = map[string]map[string]string{
 		"en": {
 			"FileNotFound": "Couldn't load file, please try again later",
@@ -18,13 +18,13 @@ var (
 	}
 )
 
-// GetErrorMessage возвращает локализованное сообщение об ошибке
+// GetErrorMessage returns a localized error message
 func GetErrorMessage(lang string, key string) string {
 	if messages, ok := ErrorMessages[lang]; ok {
 		if message, ok := messages[key]; ok {
 			return message
 		}
 	}
-	// Возвращаем английское сообщение по умолчанию
+	// Return the English message as default
 	return ErrorMessages["en"][key]
 }

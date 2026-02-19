@@ -68,12 +68,12 @@ export default async function Page({ params }: { params: Promise<{ videoId: stri
   const video = await getVideo(videoId);
   if (!video) return (
     <div style={{ padding: 32 }}>
-      <div style={{ marginBottom: 16 }}>Видео не найдено</div>
-      <Link href="/" style={{ color: '#2563eb', textDecoration: 'underline', fontSize: 15 }}>← На главную</Link>
+      <div style={{ marginBottom: 16 }}>Video not found</div>
+      <Link href="/" style={{ color: '#2563eb', textDecoration: 'underline', fontSize: 15 }}>← Back to home</Link>
     </div>
   );
 
-  // Получаем TXT, SRT, Summary
+  // Fetch TXT, SRT, Summary
   const [txt, srt, summary] = await Promise.all([
     getTextFile(video.videoId, 'txt'),
     getTextFile(video.videoId, 'srt'),
@@ -84,7 +84,7 @@ export default async function Page({ params }: { params: Promise<{ videoId: stri
 
   return (
     <main style={{ maxWidth: 1600, margin: "0 auto", padding: 0, position: 'relative' }}>
-      <Link href="/" style={{ color: '#2563eb', textDecoration: 'underline', fontSize: 15, display: 'inline-block', margin: 24 }}>← На главную</Link>
+      <Link href="/" style={{ color: '#2563eb', textDecoration: 'underline', fontSize: 15, display: 'inline-block', margin: 24 }}>← Back to home</Link>
       {/* Fixed video */}
       <div style={{ position: 'fixed', top: 24, left: '50%', transform: 'translateX(-50%)', zIndex: 10, width: 480, background: '#f8fafc', borderRadius: 16, boxShadow: '0 4px 32px #0002', padding: 8 }}>
         <iframe
@@ -98,9 +98,9 @@ export default async function Page({ params }: { params: Promise<{ videoId: stri
           id="yt-iframe"
         />
       </div>
-      {/* Контент с отступом сверху под видео */}
+      {/* Content with top offset below video */}
       <div style={{ display: 'flex', gap: 32, marginTop: 340, alignItems: 'flex-start', padding: 32 }}>
-        {/* Левая колонка: TXT */}
+        {/* Left column: TXT */}
         <div style={{ flex: '0 0 420px', maxWidth: 420, minWidth: 320, background: '#fff', borderRadius: 16, boxShadow: '0 2px 16px #0001', padding: 24, fontFamily: 'JetBrains Mono, Fira Mono, Menlo, monospace', fontSize: 15, color: '#1e293b', border: '1px solid #e5e7eb', height: 'calc(100vh - 380px)', overflow: 'auto', position: 'sticky', top: 340 }}>
           <h2 style={{ fontSize: 18, fontWeight: 700, marginBottom: 12 }}>TXT</h2>
           {txt ? (
@@ -126,20 +126,20 @@ export default async function Page({ params }: { params: Promise<{ videoId: stri
               ))}
             </div>
           ) : (
-            <span style={{ color: "#aaa" }}>Нет TXT</span>
+            <span style={{ color: "#aaa" }}>No TXT</span>
           )}
         </div>
-        {/* Вертикальный разделитель */}
+        {/* Vertical divider */}
         <div style={{ width: 2, background: '#e5e7eb', borderRadius: 1, alignSelf: 'stretch' }} />
-        {/* Правая колонка: SRT + Summary */}
+        {/* Right column: SRT + Summary */}
         <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 32 }}>
           {/* SRT */}
           <div style={{ background: '#fff', borderRadius: 16, boxShadow: '0 2px 16px #0001', padding: 24, border: '1px solid #e5e7eb', maxHeight: '60vh', overflowY: 'auto' }}>
             <h2 style={{ fontSize: 18, fontWeight: 700, marginBottom: 12 }}>SRT</h2>
-            {/* SRT компонент будет вставлен здесь (VideoSRT) */}
+            {/* SRT component rendered here (VideoSRT) */}
             <VideoSRT srt={srt} />
           </div>
-          {/* Summary (если есть) */}
+          {/* Summary (if available) */}
           {summary && (
             <div style={{ background: '#fff', borderRadius: 16, boxShadow: '0 2px 16px #0001', padding: 24, border: '1px solid #e5e7eb' }}>
               <h2 style={{ fontSize: 18, fontWeight: 700, marginBottom: 12 }}>Summary</h2>

@@ -268,7 +268,7 @@ func splitSentences(text string) []string {
 func summarySectionTitle(language string) string {
 	switch {
 	case strings.HasPrefix(language, "ru"):
-		return "Резюме"
+		return "Summary"
 	case strings.HasPrefix(language, "es"):
 		return "Resumen"
 	case strings.HasPrefix(language, "de"):

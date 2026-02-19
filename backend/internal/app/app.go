@@ -1,4 +1,4 @@
-// Package app содержит логику инициализации и запуска приложения.
+// Package app contains the application initialization and startup logic.
 package app
 
 import (
@@ -45,7 +45,7 @@ import (
 	"google.golang.org/grpc/reflection"
 )
 
-// App представляет основное приложение со всеми зависимостями.
+// App represents the main application with all its dependencies.
 type App struct {
 	cfg          *appconfig.Config
 	logger       *zap.Logger
@@ -126,7 +126,7 @@ type App struct {
 	statusCleanupCancel context.CancelFunc
 }
 
-// New создает новый экземпляр приложения с конфигурацией.
+// New creates a new application instance with the given configuration.
 func New(configPath string) (*App, error) {
 	app := &App{}
 
@@ -193,7 +193,7 @@ func New(configPath string) (*App, error) {
 	return app, nil
 }
 
-// initYouTubeCookies инициализирует файл cookies для yt-dlp из переменной окружения.
+// initYouTubeCookies initializes the cookies file for yt-dlp from an environment variable.
 func (app *App) initYouTubeCookies() error {
 	cookiesB64 := os.Getenv("YTDL_COOKIES_B64")
 	if cookiesB64 == "" {
@@ -225,7 +225,7 @@ func (app *App) initYouTubeCookies() error {
 	return nil
 }
 
-// validateSecrets проверяет наличие критических секретов.
+// validateSecrets checks that all critical secrets are present.
 func (app *App) validateSecrets() error {
 	if app.cfg.Auth.SecretKey == "" {
 		return fmt.Errorf("JWT_SECRET environment variable is required")
@@ -245,7 +245,7 @@ func (app *App) validateSecrets() error {
 	return nil
 }
 
-// logS3Status логирует статус S3.
+// logS3Status logs the S3 storage status.
 func (app *App) logS3Status(cfg *config.Config) {
 	if app.s3Client != nil {
 		app.logger.Info("S3 storage enabled",
@@ -257,9 +257,9 @@ func (app *App) logS3Status(cfg *config.Config) {
 	}
 }
 
-// initDatabase инициализирует базу данных и выполняет миграции.
+// initDatabase initializes the database and runs migrations.
 func (app *App) initDatabase(cfg *config.Config) error {
-	// Включаем парсинг storage и импорт в базу
+	// Run storage scan and import into the database
 	if err := setup.Setup(app.s3Client, false, app.openaiClient, cfg); err != nil {
 		return fmt.Errorf("setup failed: %w", err)
 	}
@@ -279,7 +279,7 @@ func (app *App) initDatabase(cfg *config.Config) error {
 	return nil
 }
 
-// initRepositories инициализирует репозитории.
+// initRepositories initializes all repositories.
 func (app *App) initRepositories() {
 	app.subtitleRepo = repository.NewSQLiteSubtitleRepository(app.db)
 	app.summaryRepo = repository.NewSummaryRepository(app.db)
@@ -294,7 +294,7 @@ func (app *App) initRepositories() {
 	app.notebookRepo = repository.NewNotebookRepository(app.db)
 }
 
-// initServices инициализирует сервисы.
+// initServices initializes all services.
 func (app *App) initServices(cfg *config.Config) error {
 	app.storageSvc = storage.NewStorageService(app.logger)
 	app.statusSvc = service.NewStatusService(app.logger, app.storageSvc)
@@ -395,7 +395,7 @@ func (app *App) initServices(cfg *config.Config) error {
 	return nil
 }
 
-// initRAGServices инициализирует RAG сервисы.
+// initRAGServices initializes RAG services.
 func (app *App) initRAGServices(cfg *config.Config) {
 	if !cfg.RAG.Enabled {
 		app.logger.Info("RAG services disabled in configuration")
@@ -534,7 +534,7 @@ func (app *App) initRAGServices(cfg *config.Config) {
 	}
 }
 
-// initWorkerPool инициализирует пул воркеров и регистрирует обработчики задач.
+// initWorkerPool initializes the worker pool and registers task handlers.
 func (app *App) initWorkerPool() {
 	app.pool = worker.NewPool(app.logger, app.cfg.Worker.MaxWorkers)
 
@@ -640,7 +640,7 @@ func (app *App) initWorkflowManager() error {
 	return nil
 }
 
-// initHandlers инициализирует HTTP handlers.
+// initHandlers initializes all HTTP handlers.
 func (app *App) initHandlers(cfg *config.Config) {
 	app.subtitleHandler = handler.NewSubtitleHandler(
 		app.subtitleRepo,
@@ -679,6 +679,7 @@ func (app *App) initHandlers(cfg *config.Config) {
 		app.logger,
 		app.userSvc,
 	)
+	app.authConfig.JWTSecret = app.cfg.Auth.SecretKey
 	// Set RBAC checker for permission-based middleware
 	app.authConfig.SetRBACChecker(app.rbacRepo)
 
@@ -731,7 +732,7 @@ func (app *App) initHandlers(cfg *config.Config) {
 	app.logger.Info("Notebook handler initialized")
 }
 
-// initRouter инициализирует роутер и регистрирует маршруты.
+// initRouter initializes the router and registers all routes.
 func (app *App) initRouter() {
 	app.router = chi.NewRouter()
 
@@ -799,7 +800,7 @@ func (app *App) startGRPCServer() error {
 	return nil
 }
 
-// Run запускает HTTP сервер и обрабатывает graceful shutdown.
+// Run starts the HTTP server and handles graceful shutdown.
 func (app *App) Run() error {
 	// Determine port
 	port := app.cfg.Server.Port
@@ -849,7 +850,7 @@ func (app *App) Run() error {
 	return app.Shutdown()
 }
 
-// Shutdown выполняет graceful shutdown приложения.
+// Shutdown performs a graceful shutdown of the application.
 func (app *App) Shutdown() error {
 	app.logger.Info("Shutting down server...")
 
@@ -923,17 +924,17 @@ func (app *App) Shutdown() error {
 	return nil
 }
 
-// GetRouter возвращает роутер приложения (для тестирования).
+// GetRouter returns the application router (used for testing).
 func (app *App) GetRouter() *chi.Mux {
 	return app.router
 }
 
-// GetDB возвращает подключение к базе данных (для тестирования).
+// GetDB returns the database connection (used for testing).
 func (app *App) GetDB() *sqlx.DB {
 	return app.db
 }
 
-// convertConfig конвертирует конфиг из config в appconfig.
+// convertConfig converts the external config into the internal appconfig type.
 func convertConfig(cfg *config.Config) *appconfig.Config {
 	aiConfig := cfg.AI
 	if aiConfig.OpenAI.APIKey == "" {

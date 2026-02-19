@@ -56,7 +56,7 @@ func Setup(s3Client *s3.Client, forceUpdate bool, openaiClient *openai.Client, c
 	existingObjects := fetchS3Objects(ctx, s3Client, bucket)
 	videoMap := groupByVideoID(existingObjects)
 
-	// Создаем подключение к базе и репозиторий заранее
+	// Create the database connection and repository in advance
 	dbConn, err := sql.Open("sqlite3", cfg.Database.Path)
 	if err != nil {
 		log.Printf("Error connecting to database: %v", err)
@@ -66,9 +66,9 @@ func Setup(s3Client *s3.Client, forceUpdate bool, openaiClient *openai.Client, c
 	sqlxDB := sqlx.NewDb(dbConn, "sqlite3")
 	subtitleRepo := repository.NewSQLiteSubtitleRepository(sqlxDB)
 
-	// Импортируем локальные данные в БД
+	// Import local data into the database
 	if err := importLocalStorageToDB(cfg, subtitleRepo); err != nil {
-		log.Printf("Ошибка при импорте локального storage в БД: %v", err)
+		log.Printf("Error importing local storage into database: %v", err)
 		return err
 	}
 
@@ -84,7 +84,7 @@ func Setup(s3Client *s3.Client, forceUpdate bool, openaiClient *openai.Client, c
 	if s3Client != nil {
 		if err := downloadMissingVideos(s3Client, bucket, videoMap, localDirs, forceUpdate, cfg); err != nil {
 			log.Printf("⚠️ Failed to download videos from S3: %v", err)
-			// Не прерываем выполнение, продолжаем с локальными данными
+			// Do not abort execution, continue with local data
 		}
 	} else {
 		log.Printf("📦 Skipping S3 download (S3 not available)")
@@ -93,7 +93,7 @@ func Setup(s3Client *s3.Client, forceUpdate bool, openaiClient *openai.Client, c
 	// Sync metadata only if S3 is available
 	if s3Client != nil {
 		if err := syncMetadata(ctx, subtitleRepo, metadataSvc, subtitleContentSvc, storageSvc, false); err != nil {
-			log.Printf("❌ Ошибка при синхронизации метаданных: %v", err)
+			log.Printf("❌ Error during metadata synchronization: %v", err)
 		}
 	} else {
 		log.Printf("📦 Skipping metadata sync (S3 not available)")
@@ -151,12 +151,12 @@ func getStoragePath(cfg *config.Config) string {
 // fetchS3Objects retrieves all keys from the S3 bucket
 func fetchS3Objects(ctx context.Context, s3Client *s3.Client, bucket string) map[string]bool {
 	if s3Client == nil {
-		// Если S3 не используется, возвращаем пустую карту
+		// If S3 is not used, return an empty map
 		return map[string]bool{}
 	}
 	existingObjects, err := listObjectsMap(ctx, s3Client, bucket, "")
 	if err != nil {
-		log.Printf("❌ Ошибка при получении всех объектов S3: %v %s", err, bucket)
+		log.Printf("❌ Error retrieving all S3 objects: %v %s", err, bucket)
 		return nil
 	}
 	return existingObjects
@@ -187,7 +187,8 @@ func downloadMissingVideos(
 		log.Printf("📦 S3 client is nil, skipping download")
 		return nil
 	}
-	const maxWorkers = 8 // ограничиваем количество параллельных задач
+
+	const maxWorkers = 8 // limit the number of parallel tasks
 	sem := make(chan struct{}, maxWorkers)
 	var wg sync.WaitGroup
 	var errors []error
@@ -197,7 +198,7 @@ func downloadMissingVideos(
 		localPath := filepath.Join(getStoragePath(cfg), videoID)
 		_, err := os.Stat(localPath)
 		if os.IsNotExist(err) || forceUpdate {
-			log.Printf("⬇️ Загрузка %s из S3...", videoID)
+			log.Printf("⬇️ Downloading %s from S3...", videoID)
 			if err := os.MkdirAll(localPath, os.ModePerm); err != nil {
 				mu.Lock()
 				errors = append(errors, fmt.Errorf("failed to create directory %s: %w", localPath, err))
@@ -207,7 +208,7 @@ func downloadMissingVideos(
 
 			for _, file := range files {
 				wg.Add(1)
-				sem <- struct{}{} // блокируем если воркеров много
+				sem <- struct{}{} // block if there are too many workers
 				go func(videoID, file, localPath string) {
 					defer wg.Done()
 					defer func() { <-sem }()
@@ -253,7 +254,8 @@ func downloadMissingVideos(
 						mu.Unlock()
 						return
 					}
-					log.Printf("✅ Скачан: %s", outPath)
+
+					log.Printf("✅ Downloaded: %s", outPath)
 				}(videoID, file, localPath)
 			}
 		}
@@ -300,48 +302,48 @@ func syncMetadata(
 				videoID := s.VideoID
 				var needMetaUpdate bool
 
-				// Проверка и автозагрузка subtitle.txt/srt
+				// Check and auto-download subtitle.txt/srt
 				for _, fname := range []string{"subtitle.txt", "subtitle.srt"} {
 					path := filepath.Join(videoID, fname)
 					exists, _ := storageSvc.FileExists(subCtx, path)
 					if !exists {
 						_, err := subtitleContentSvc.DownloadAndSaveSubtitle(subCtx, videoID, strings.TrimPrefix(filepath.Ext(fname), "."))
 						if err != nil {
-							log.Printf("❌ Не удалось скачать %s для %s: %v", fname, videoID, err)
+							log.Printf("❌ Failed to download %s for %s: %v", fname, videoID, err)
 						} else {
-							log.Printf("✅ Автоматически скачан %s для %s", fname, videoID)
+							log.Printf("✅ Automatically downloaded %s for %s", fname, videoID)
 							needMetaUpdate = true
 						}
 					}
 				}
 
-				// Проверка и пересоздание metadata.json
+				// Check and recreate metadata.json
 				metaPath := filepath.Join(videoID, "metadata.json")
 				metaExists, _ := storageSvc.FileExists(subCtx, metaPath)
 				var meta model.SubtitleInfo
 				if metaExists {
 					data, err := storageSvc.GetFile(subCtx, metaPath)
 					if err != nil || json.Unmarshal(data, &meta) != nil {
-						log.Printf("invalid metadata.json for %s, пересоздаём", videoID)
+						log.Printf("invalid metadata.json for %s, recreating", videoID)
 						_, err := metadataSvc.FetchAndSaveMetadata(subCtx, videoID, true)
 						if err != nil {
-							log.Printf("❌ Не удалось пересоздать metadata.json для %s: %v", videoID, err)
+							log.Printf("❌ Failed to recreate metadata.json for %s: %v", videoID, err)
 						} else {
-							log.Printf("✅ Пересоздан metadata.json для %s", videoID)
+							log.Printf("✅ Recreated metadata.json for %s", videoID)
 							needMetaUpdate = true
 						}
 					}
 				} else {
 					_, err := metadataSvc.FetchAndSaveMetadata(subCtx, videoID, true)
 					if err != nil {
-						log.Printf("❌ Не удалось создать metadata.json для %s: %v", videoID, err)
+						log.Printf("❌ Failed to create metadata.json for %s: %v", videoID, err)
 					} else {
-						log.Printf("✅ Создан metadata.json для %s", videoID)
+						log.Printf("✅ Created metadata.json for %s", videoID)
 						needMetaUpdate = true
 					}
 				}
 
-				// Если были изменения — обновляем запись в БД
+				// If there were changes — update the database record
 				if needMetaUpdate {
 					meta, err := metadataSvc.FetchAndSaveMetadata(subCtx, videoID, false)
 					if err == nil {
@@ -398,7 +400,7 @@ func listObjectsMap(ctx context.Context, client *s3.Client, bucket string, prefi
 	return result, nil
 }
 
-// Импортирует все локальные видео из storage в БД, если их нет
+// importLocalStorageToDB imports all local videos from storage into the database if they are not present
 func importLocalStorageToDB(cfg *config.Config, subtitleRepo model.SubtitleRepository) error {
 	storagePath := getStoragePath(cfg)
 	entries, err := os.ReadDir(storagePath)
@@ -435,7 +437,7 @@ func importLocalStorageToDB(cfg *config.Config, subtitleRepo model.SubtitleRepos
 			log.Printf("invalid metadata.json for %s: %v", videoID, err)
 			continue
 		}
-		// Проверяем наличие файлов
+		// Check for the presence of files
 		files := []string{"subtitle.txt", "subtitle.srt"}
 		allFilesExist := true
 		for _, fname := range files {
@@ -447,12 +449,12 @@ func importLocalStorageToDB(cfg *config.Config, subtitleRepo model.SubtitleRepos
 		if !allFilesExist {
 			continue
 		}
-		// Проверяем, есть ли уже такая запись в БД
+		// Check whether the record already exists in the database
 		ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
 		defer cancel()
 		found, err := subtitleRepo.GetByVideoID(ctx, videoID)
 		if err == nil && found != nil {
-			continue // уже есть
+			continue // already exists
 		}
 		sub := &model.Subtitle{
 			VideoID:   meta.VideoID,
@@ -462,7 +464,7 @@ func importLocalStorageToDB(cfg *config.Config, subtitleRepo model.SubtitleRepos
 			Thumbnail: meta.Thumbnail,
 			URL:       meta.URL,
 			AddedAt:   time.Now().Format(time.RFC3339),
-			Files:     nil, // можно добавить файлы, если нужно
+			Files:     nil, // files can be added here if needed
 		}
 		if err := subtitleRepo.Create(ctx, sub); err != nil {
 			log.Printf("failed to insert subtitle %s: %v", videoID, err)

@@ -131,12 +131,12 @@ func (s *UserService) DeleteUser(id int64) error {
 	return s.repo.Delete(id)
 }
 
-// SetRefreshToken сохраняет refresh токен пользователя
+// SetRefreshToken stores the refresh token for a user
 func (s *UserService) SetRefreshToken(userID int64, token string) error {
 	return s.repo.SetRefreshToken(userID, token)
 }
 
-// GetRefreshToken возвращает refresh токен пользователя
+// GetRefreshToken returns the refresh token for a user
 func (s *UserService) GetRefreshToken(userID int64) (string, error) {
 	return s.repo.GetRefreshToken(userID)
 }

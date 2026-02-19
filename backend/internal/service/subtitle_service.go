@@ -95,7 +95,7 @@ func (s *SubtitleService) GetSubtitleByID(ctx context.Context, id string) (*mode
 	return nil, fmt.Errorf("method not implemented")
 }
 
-func (s *SubtitleService) CreateSubtitle(ctx context.Context, subtitle *model.Subtitle) error {
+func subtitleToMetadata(subtitle *model.Subtitle) *model.SubtitleMetadata {
 	metadata := &model.SubtitleMetadata{
 		VideoID:   subtitle.VideoID,
 		Title:     subtitle.Title,
@@ -113,32 +113,41 @@ func (s *SubtitleService) CreateSubtitle(ctx context.Context, subtitle *model.Su
 			Progress: 0,
 		}
 	}
-	return s.subtitleRepo.SaveSubtitleMetadata(ctx, metadata)
+
+	return metadata
+}
+
+func (s *SubtitleService) CreateSubtitle(ctx context.Context, subtitle *model.Subtitle) error {
+	return s.subtitleRepo.SaveSubtitleMetadata(ctx, subtitleToMetadata(subtitle))
 }
 
 func (s *SubtitleService) UpdateSubtitle(ctx context.Context, subtitle *model.Subtitle) error {
-	metadata := &model.SubtitleMetadata{
-		VideoID:   subtitle.VideoID,
-		Title:     subtitle.Title,
-		Author:    subtitle.Author,
-		AuthorURL: subtitle.AuthorURL,
-		Thumbnail: subtitle.Thumbnail,
-		URL:       subtitle.URL,
-		CreatedAt: subtitle.CreatedAt,
-		Files:     subtitle.Files,
-		Error:     subtitle.Error,
-	}
-	if subtitle.GetStatus() != "" {
-		metadata.Status = &model.SubtitleStatus{
-			State:    subtitle.GetStatus(),
-			Progress: 0,
-		}
-	}
-	return s.subtitleRepo.SaveSubtitleMetadata(ctx, metadata)
+	return s.subtitleRepo.SaveSubtitleMetadata(ctx, subtitleToMetadata(subtitle))
 }
 
 func (s *SubtitleService) DeleteSubtitle(ctx context.Context, videoID string) error {
 	return s.subtitleRepo.DeleteSubtitle(ctx, videoID)
+}
+
+// SaveFailedSubtitle persists a failed subtitle record.
+// Callers are responsible for generating a non-empty videoID (e.g. synthetic hash).
+func (s *SubtitleService) SaveFailedSubtitle(ctx context.Context, videoID, urlValue, errorMsg, errorType string) (*model.SubtitleMetadata, error) {
+	metadata := &model.SubtitleMetadata{
+		VideoID:   videoID,
+		URL:       urlValue,
+		CreatedAt: time.Now(),
+		Error:     errorMsg,
+		ErrorType: errorType,
+		Status: &model.SubtitleStatus{
+			State:    "failed",
+			Progress: 0,
+		},
+	}
+	if err := s.subtitleRepo.SaveSubtitleMetadata(ctx, metadata); err != nil {
+		return nil, err
+	}
+
+	return metadata, nil
 }
 
 func (s *SubtitleService) HasSubtitles(ctx context.Context, videoID string) bool {

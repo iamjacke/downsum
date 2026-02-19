@@ -1,97 +1,97 @@
-# Checklist для очистки проекта DownSum
+# Cleanup Checklist for the DownSum Project
 
-## ✅ Выполненные изменения
+## Completed Changes
 
-### [x] 1. Удалить дублирующиеся Python virtual environments
-- `backend/lib/` - удалено (~150-200 MB)
-- `venv/` - удалено (~150-200 MB)
-- **Результат:** Экономия ~300-400 MB
+### [x] 1. Remove duplicate Python virtual environments
+- `backend/lib/` - removed (~150-200 MB)
+- `venv/` - removed (~150-200 MB)
+- **Result:** ~300-400 MB saved
 
-### [x] 2. Удалить Python cache директории
-- Все `__pycache__/` директории удалены
-- Все `*.pyc` и `*.pyo` файлы удалены
-- **Результат:** Экономия ~50-100 MB
+### [x] 2. Remove Python cache directories
+- All `__pycache__/` directories removed
+- All `*.pyc` and `*.pyo` files removed
+- **Result:** ~50-100 MB saved
 
-### [x] 3. Удалить старую базу данных
-- `backend/data/subtitles_old.db` удалена (725 KB)
+### [x] 3. Remove old database
+- `backend/data/subtitles_old.db` removed (725 KB)
 
-### [x] 4. Удалить старый Python скрипт (без retry)
-- `backend/short-en.py` удален
-- Используется: `backend/short-en-retry.py` и `backend/main.py`
+### [x] 4. Remove old Python script (without retry)
+- `backend/short-en.py` removed
+- In use: `backend/short-en-retry.py` and `backend/main.py`
 
-### [x] 5. Удалить немецкий скрипт
-- `backend/short-de.py` удален
+### [x] 5. Remove German script
+- `backend/short-de.py` removed
 
-### [x] 6. Удалить файл с опечаткой (main.pyy)
-- `backend/main.pyy` удален из git
+### [x] 6. Remove file with typo (main.pyy)
+- `backend/main.pyy` removed from git
 
-**Общая экономия: ~350-500 MB**
+**Total savings: ~350-500 MB**
 
 ---
 
-## 🔴 Оставшиеся критичные изменения
+## Remaining Critical Changes
 
-### [ ] 7. Удалить неиспользуемые Go файлы
+### [ ] 7. Remove unused Go files
 
-**Что удалить:**
+**What to remove:**
 - `backend/short_en.go`
 - `backend/short_en_test.go`
 
-**Команда:**
+**Command:**
 ```bash
 rm backend/short_en.go backend/short_en_test.go
 ```
 
-**Почему:** Не импортируются нигде в коде, похоже на неудачный эксперимент с портированием Python на Go
+**Why:** Not imported anywhere in the code; appears to be a failed experiment porting Python to Go.
 
 ---
 
-### [ ] 8. Удалить скомпилированный Go бинарник
+### [ ] 8. Remove compiled Go binary
 
-**Что удалить:**
+**What to remove:**
 - `backend/short_en_bin`
 
-**Команда:**
+**Command:**
 ```bash
 rm backend/short_en_bin
 ```
 
-**Почему:** Временный артефакт сборки, не должен быть в репозитории
+**Why:** Temporary build artifact; should not be in the repository.
 
 ---
 
-## 🟡 Рекомендуемые изменения
+## Recommended Changes
 
-### [ ] 9. Убрать storage из git репозитория
+### [ ] 9. Remove storage from the git repository
 
-**Что сделать:**
-- Добавить `storage/` в .gitignore
-- Удалить из git (но сохранить локально)
+**What to do:**
+- Add `storage/` to .gitignore
+- Remove from git (but keep locally)
 
-**Команда:**
+**Command:**
 ```bash
 echo "storage/" >> .gitignore
 git rm -r --cached storage/
 ```
 
-**Почему:** Это пользовательские данные (95 MB, 678 директорий), не должны быть в репозитории
+**Why:** This is user data (95 MB, 678 directories) and should not be in the repository.
 
-**⚠️ Внимание:** Файлы останутся локально, но будут удалены из git истории
+**Warning:** Files will remain locally but will be removed from git history.
 
-**Потенциальная экономия в git:** 95 MB
+**Potential git savings:** 95 MB
 
 ---
 
-### [ ] 10. Переместить утилитарные скрипты в tools/
+### [ ] 10. Move utility scripts to tools/
 
-**Что переместить:**
-- `encrypt_post_token.py` (если есть в корне)
+**What to move:**
+- `encrypt_post_token.py` (if present in root)
 - `backend/encrypt_post_token.py`
 - `backend/test-retry.py`
 
-**Куда:** `tools/`
+**Destination:** `tools/`
 
-**Команда:**
+**Command:**
 ```bash
 mkdir -p tools
 mv encrypt_post_token.py tools/ 2>/dev/null
@@ -99,30 +99,30 @@ mv backend/encrypt_post_token.py tools/ 2>/dev/null
 mv backend/test-retry.py tools/
 ```
 
-**Почему:** Лучшая организация, это dev утилиты, не production код
+**Why:** Better organization; these are dev utilities, not production code.
 
 ---
 
-### [ ] 11. Добавить worker data в .gitignore
+### [ ] 11. Add worker data to .gitignore
 
-**Что сделать:**
-- Добавить `backend/internal/worker/data/` в .gitignore
+**What to do:**
+- Add `backend/internal/worker/data/` to .gitignore
 
-**Команда:**
+**Command:**
 ```bash
 echo "backend/internal/worker/data/" >> .gitignore
 git rm -r --cached backend/internal/worker/data/ 2>/dev/null
 ```
 
-**Почему:** Тестовые данные, не должны быть в репозитории
+**Why:** Test data that should not be in the repository.
 
 ---
 
-## 🟢 Опциональные улучшения
+## Optional Improvements
 
-### [ ] 12. Обновить .gitignore (комплексно)
+### [ ] 12. Update .gitignore (comprehensive)
 
-**Что добавить:**
+**What to add:**
 ```gitignore
 # Python bytecode and cache
 __pycache__/
@@ -143,7 +143,7 @@ backend/app
 backend/data/subtitles_old.db
 ```
 
-**Команда:**
+**Command:**
 ```bash
 cat >> .gitignore << 'EOF'
 
@@ -167,64 +167,64 @@ backend/data/subtitles_old.db
 EOF
 ```
 
-**Почему:** Предотвратит добавление временных файлов в будущем
+**Why:** Prevents temporary files from being added in the future.
 
 ---
 
-### [ ] 13. Удалить пустые untracked директории
+### [ ] 13. Remove empty untracked directories
 
-**Что проверить:**
+**What to check:**
 ```bash
-# Посмотреть пустые директории
+# View empty directories
 find storage/ -type d -empty 2>/dev/null | head -20
 ```
 
-**Почему:** Могут быть пустые папки от удаленных видео
+**Why:** There may be empty folders left over from deleted videos.
 
 ---
 
-## 📊 Итоговая статистика
+## Summary Statistics
 
-| Категория | Статус | Экономия места |
-|-----------|--------|----------------|
-| Python venv дубликаты | ✅ Выполнено | ~300-400 MB |
-| __pycache__ | ✅ Выполнено | ~50-100 MB |
-| Старые файлы (py, db) | ✅ Выполнено | ~1 MB |
-| Go файлы (осталось) | ⏳ Ожидает | ~1 MB |
-| Storage (из git) | ⏳ Рекомендуется | 95 MB* |
-| **Выполнено** | **6/13** | **~350-500 MB** |
-| **Потенциал** | **7/13** | **+96 MB** |
+| Category | Status | Space Saved |
+|----------|--------|-------------|
+| Python venv duplicates | Done | ~300-400 MB |
+| __pycache__ | Done | ~50-100 MB |
+| Old files (py, db) | Done | ~1 MB |
+| Go files (remaining) | Pending | ~1 MB |
+| Storage (from git) | Recommended | 95 MB* |
+| **Completed** | **6/13** | **~350-500 MB** |
+| **Potential** | **7/13** | **+96 MB** |
 
-*\* Файлы останутся локально, но не будут в git*
+*\* Files will remain locally but will not be in git*
 
 ---
 
-## 🔍 Команды для проверки после очистки
+## Commands to Verify After Cleanup
 
 ```bash
-# Проверить размер репозитория
+# Check repository size
 du -sh .git
 
-# Проверить размер рабочей директории
+# Check working directory size
 du -sh .
 
-# Проверить, что venv работает
+# Verify venv works
 source .venv/bin/activate
 python --version
 pip list
 
-# Проверить, что backend собирается
+# Verify backend builds
 cd backend && go test ./... && cd ..
 
-# Проверить, что frontend собирается
+# Verify frontend builds
 cd frontend && npm install && npm run build && cd ..
 ```
 
 ---
 
-## ⚠️ Важные замечания
+## Important Notes
 
-1. **Backup:** Перед удалением сделайте коммит текущего состояния
-2. **Storage:** Пункт #9 удаляет storage только из git, локально файлы останутся
-3. **Venv:** Основное окружение `.venv/` сохранено и работает корректно
-4. **Git history:** Для полной очистки storage из истории git потребуется `git filter-branch` или BFG
+1. **Backup:** Make a commit of the current state before deleting anything.
+2. **Storage:** Item #9 removes storage from git only; files remain locally.
+3. **Venv:** The main `.venv/` environment is preserved and working correctly.
+4. **Git history:** Full removal of storage from git history requires `git filter-branch` or BFG.

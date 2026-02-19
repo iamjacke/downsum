@@ -111,7 +111,7 @@ func TestGetSummaryLanguagePrompt(t *testing.T) {
 
 	// Russian prompt
 	ruPrompt := GetSummaryLanguagePrompt(LangRussian)
-	assert.Contains(t, ruPrompt, "русском")
+	assert.Contains(t, ruPrompt, "Russian")
 
 	// Unknown defaults to English
 	unknownPrompt := GetSummaryLanguagePrompt(LangUnknown)

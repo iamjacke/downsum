@@ -180,7 +180,7 @@ func (r *SQLiteSubtitleRepository) SaveSubtitleMetadata(ctx context.Context, met
 			error_type = :error_type,
 			updated_at = CURRENT_TIMESTAMP
 	`
-	// Создаем временную структуру для сохранения
+	// Create a temporary struct for saving
 	type tempMetadata struct {
 		VideoID   string    `db:"video_id"`
 		Title     string    `db:"title"`
@@ -223,18 +223,18 @@ func (r *SQLiteSubtitleRepository) SaveSubtitleMetadata(ctx context.Context, met
 	return err
 }
 
-// SearchSubtitles ищет субтитры по title с пагинацией
+// SearchSubtitles searches subtitles by title with pagination
 func (r *SQLiteSubtitleRepository) SearchSubtitles(ctx context.Context, query string, offset, limit int) ([]*model.Subtitle, int, error) {
 	var subtitles []*model.Subtitle
 	likeQuery := "%" + query + "%"
-	// Теперь ищем по title ИЛИ по url
+	// Search by title OR by url
 	err := r.db.SelectContext(ctx, &subtitles,
 		`SELECT * FROM subtitles WHERE LOWER(title) LIKE LOWER(?) OR LOWER(url) LIKE LOWER(?) ORDER BY created_at DESC LIMIT ? OFFSET ?`,
 		likeQuery, likeQuery, limit, offset)
 	if err != nil {
 		return nil, 0, err
 	}
-	// Получаем общее количество совпадений
+	// Get the total number of matches
 	var total int
 	err = r.db.GetContext(ctx, &total, `SELECT COUNT(*) FROM subtitles WHERE LOWER(title) LIKE LOWER(?) OR LOWER(url) LIKE LOWER(?)`, likeQuery, likeQuery)
 	if err != nil {
@@ -243,7 +243,7 @@ func (r *SQLiteSubtitleRepository) SearchSubtitles(ctx context.Context, query st
 	return subtitles, total, nil
 }
 
-// ListSubtitlesPaginated возвращает все субтитры с пагинацией
+// ListSubtitlesPaginated returns all subtitles with pagination
 func (r *SQLiteSubtitleRepository) ListSubtitlesPaginated(ctx context.Context, offset, limit int) ([]*model.Subtitle, int, error) {
 	var subtitles []*model.Subtitle
 	err := r.db.SelectContext(ctx, &subtitles,

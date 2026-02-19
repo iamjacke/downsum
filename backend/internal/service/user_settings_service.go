@@ -38,7 +38,7 @@ func (s *UserSettingsService) GetSettings(ctx context.Context, userID int64) (*m
 	settings, err := s.repo.GetByUserID(ctx, userID)
 	if err != nil {
 		if err == sql.ErrNoRows {
-			// Создаём дефолтные настройки
+			// Create default settings
 			settings = &model.UserSettings{
 				UserID:    userID,
 				Language:  "en",

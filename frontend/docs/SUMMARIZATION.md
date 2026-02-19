@@ -1,42 +1,42 @@
-# Суммаризация: фронтенд‑интеграция с backend
+# Summarization: Frontend Integration with Backend
 
-Документ описывает, как фронтенду работать с суммаризацией субтитров на базе
-`../backend/README.md`. Фокус: UI/UX, API‑контракты, состояния и порядок вызовов.
+This document describes how the frontend should work with subtitle summarization based on
+`../backend/README.md`. Focus: UI/UX, API contracts, states, and call order.
 
 ---
 
-## 1) Как устроена суммаризация на бэкенде (сводка)
+## 1) How Summarization Works on the Backend (Summary)
 
-### Новый асинхронный пайплайн
-- `POST /api/v1/summaries/create` — создание задачи суммаризации в worker pool.
-- `GET /api/v1/summaries/{summary_id}/status` — статус выполнения.
-- `GET /api/v1/summaries/{summary_id}/content` — готовый текст.
-- Результат сохраняется в `storage/{videoID}/summaries/{summaryID}.txt` и таблицу `summaries`.
+### New Async Pipeline
+- `POST /api/v1/summaries/create` — create a summarization task in the worker pool.
+- `GET /api/v1/summaries/{summary_id}/status` — execution status.
+- `GET /api/v1/summaries/{summary_id}/content` — the finished text.
+- Result is saved to `storage/{videoID}/summaries/{summaryID}.txt` and the `summaries` table.
 
-### Авто‑суммаризация при `fetch`
-- `GET /api/v1/fetch/{url}` может автоматически запускать суммаризацию.
-- Если нужно отключить авто‑summary — добавить `skip_summary=true` в query.
+### Auto-Summarization on `fetch`
+- `GET /api/v1/fetch/{url}` can automatically trigger summarization.
+- To disable auto-summary — add `skip_summary=true` to the query string.
 
 ### Legacy
-- `GET /api/v1/view/{videoID}/summary` — читает `summary_common.txt`.
-- Использовать как fallback, если новый пайплайн недоступен.
+- `GET /api/v1/view/{videoID}/summary` — reads `summary_common.txt`.
+- Use as a fallback if the new pipeline is unavailable.
 
 ---
 
-## 2) Ключевые требования к данным на фронтенде
+## 2) Key Data Requirements on the Frontend
 
-Новый API работает по `summary_id`, а создание summary требует **`subtitle_id`**.
-Текущие данные на фронте используют `videoId`, этого недостаточно.
+The new API works by `summary_id`, and creating a summary requires a **`subtitle_id`**.
+Current frontend data uses `videoId`, which is insufficient.
 
-Рекомендуемые поля:
+Recommended fields:
 
 ```ts
 type SubtitleData = {
   videoId: string;
-  subtitleId?: number;       // обязателен для POST /summaries/create
-  summaryId?: number;         // нужен для status/content
+  subtitleId?: number;       // required for POST /summaries/create
+  summaryId?: number;         // needed for status/content
   summaryStatus?: {
-    state?: string;           // queued | running | completed | error (ожидаемо)
+    state?: string;           // queued | running | completed | error (expected)
     progress?: number;        // 0..100
   };
   summary?: string;
@@ -44,17 +44,17 @@ type SubtitleData = {
 };
 ```
 
-Если `subtitle_id` не приходит в list/search — нужен отдельный endpoint или
-изменение ответа API.
+If `subtitle_id` is not returned in list/search responses — a separate endpoint or
+a change to the API response is needed.
 
 ---
 
-## 3) API‑контракты (для фронтенда)
+## 3) API Contracts (for Frontend)
 
-### 3.1. Создать summary
+### 3.1. Create Summary
 `POST /api/v1/summaries/create`
 
-Body (пример из README):
+Body (example from README):
 ```json
 {
   "subtitle_id": 123,
@@ -65,20 +65,20 @@ Body (пример из README):
 }
 ```
 
-Примечания:
-- `provider` и `model` можно не передавать (берутся дефолты из config).
-- `template_id` должен существовать (обычно `1`).
-- `language` желательно передавать, если известен.
+Notes:
+- `provider` and `model` are optional (defaults from config are used if omitted).
+- `template_id` must exist (usually `1`).
+- `language` should be provided when known.
 
-Ожидаемый ответ (не описан в README): фронту нужен `summary_id`.
-Нужно подтвердить формат ответа в бэкенде.
+Expected response (not described in README): the frontend needs a `summary_id`.
+Confirm the response format in the backend code.
 
 ---
 
-### 3.2. Статус summary
+### 3.2. Summary Status
 `GET /api/v1/summaries/{summary_id}/status`
 
-Ожидаемо (проверьте в коде):
+Expected (verify in code):
 ```json
 {
   "state": "queued|running|completed|error",
@@ -88,100 +88,99 @@ Body (пример из README):
 
 ---
 
-### 3.3. Контент summary
+### 3.3. Summary Content
 `GET /api/v1/summaries/{summary_id}/content`
 
-Ответ: plain text.
+Response: plain text.
 
 ---
 
-### 3.4. Legacy fallback
+### 3.4. Legacy Fallback
 `GET /api/v1/view/{videoID}/summary`
 
-Ответ: `summary_common.txt` (plain text).
+Response: `summary_common.txt` (plain text).
 
 ---
 
-## 4) UX и сценарии на фронте
+## 4) UX and Frontend Scenarios
 
-### 4.1. Кнопка Summary (в карточке видео)
-Состояния:
-- **Ready** — summary готова, открываем модалку.
-- **Generating** — показываем прогресс (state/progress).
-- **Missing** — кнопка “Generate Summary”.
+### 4.1. Summary Button (in video card)
+States:
+- **Ready** — summary is available, open the modal.
+- **Generating** — show progress (state/progress).
+- **Missing** — show "Generate Summary" button.
 
-Алгоритм:
-1) Если есть `summaryId` и `summaryStatus.state === "completed"` → открыть контент.
-2) Если есть `summaryId`, но состояние не финальное → продолжить polling.
-3) Если `summaryId` нет → вызвать `/summaries/create`.
-
----
-
-### 4.2. Создание summary
-1) Проверить, что есть `subtitle_id`.
-2) `POST /summaries/create` с `template_id=1` и `language`.
-3) Сохранить `summary_id` в `SubtitleData`.
-4) Запустить polling статуса summary.
+Algorithm:
+1) If `summaryId` exists and `summaryStatus.state === "completed"` → open content.
+2) If `summaryId` exists but state is not final → continue polling.
+3) If no `summaryId` → call `/summaries/create`.
 
 ---
 
-### 4.3. Polling summary
-Частота: 2–3 секунды.
-Завершение:
-- `completed` → забираем `/content`, сохраняем `summary` и показываем.
-- `error` → показываем ошибку и кнопку retry.
+### 4.2. Creating a Summary
+1) Verify that `subtitle_id` is available.
+2) `POST /summaries/create` with `template_id=1` and `language`.
+3) Save `summary_id` in `SubtitleData`.
+4) Start polling the summary status.
 
 ---
 
-### 4.4. Открытие summary
-При открытии:
-- Если `summaryId` есть → `GET /summaries/{id}/content`.
-- Если нет → fallback `/view/{videoID}/summary`.
+### 4.3. Polling Summary Status
+Frequency: 2–3 seconds.
+Completion:
+- `completed` → fetch `/content`, save `summary`, and display.
+- `error` → show error and retry button.
 
 ---
 
-## 5) Ошибки и UX‑сообщения
-
-Рекомендуемые кейсы:
-- `subtitle_id` отсутствует → “Subtitle ID отсутствует. Нужен для summary.”
-- `summaries/create` отказал (AI ключи не настроены) → “Summary недоступна.”
-- `status`/`content` недоступны → “Ошибка сети, попробуйте ещё раз.”
+### 4.4. Opening a Summary
+On open:
+- If `summaryId` exists → `GET /summaries/{id}/content`.
+- Otherwise → fallback to `/view/{videoID}/summary`.
 
 ---
 
-## 6) Аутентификация
+## 5) Errors and UX Messages
 
-Если summary‑эндпоинты защищены:
-- Добавить `credentials: "include"` на все summary‑запросы.
-- При 401 — дергать `/auth/refresh`, затем повторять запрос.
+Recommended cases:
+- `subtitle_id` is missing → "Subtitle ID is missing. Required for summary."
+- `summaries/create` failed (AI keys not configured) → "Summary unavailable."
+- `status`/`content` unreachable → "Network error, please try again."
 
 ---
 
-## 7) Рекомендуемая архитектура на фронте
+## 6) Authentication
 
-### Хуки
+If summary endpoints are protected:
+- Add `credentials: "include"` to all summary requests.
+- On 401 — call `/auth/refresh`, then retry the request.
+
+---
+
+## 7) Recommended Frontend Architecture
+
+### Hooks
 - `use-summary-actions`: create/status/content (+ retry/abort).
-- `use-summary-status-poller`: polling summary статусов.
+- `use-summary-status-poller`: polling summary statuses.
 
-### Компоненты
-- `SummaryButton` внутри карточки:
-  - решает, что показать (Generate / Progress / Open).
-- `SummaryModal`: отображает summary текст, состояние loading/error.
-
----
-
-## 8) Fallback и совместимость
-
-- Новый пайплайн должен быть **по умолчанию**.
-- Legacy `/view/{videoID}/summary` использовать как резервный путь.
+### Components
+- `SummaryButton` inside the video card:
+  - decides what to show (Generate / Progress / Open).
+- `SummaryModal`: displays summary text, loading/error state.
 
 ---
 
-## 9) Checklist для валидации
+## 8) Fallback and Compatibility
 
-- [ ] `subtitle_id` есть в данных списка.
-- [ ] `POST /summaries/create` возвращает `summary_id`.
-- [ ] Статус корректно обновляется.
-- [ ] Контент открывается и отображается.
-- [ ] Ошибки показываются в UI, не только в консоли.
+- The new pipeline should be the **default**.
+- Legacy `/view/{videoID}/summary` used as a fallback path.
 
+---
+
+## 9) Validation Checklist
+
+- [ ] `subtitle_id` is present in list data.
+- [ ] `POST /summaries/create` returns `summary_id`.
+- [ ] Status updates correctly.
+- [ ] Content opens and displays.
+- [ ] Errors are shown in the UI, not just in the console.

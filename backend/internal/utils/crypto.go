@@ -8,7 +8,7 @@ import (
 	"io"
 )
 
-// EncryptAES шифрует строку с помощью AES-GCM
+// EncryptAES encrypts a string using AES-GCM
 func EncryptAES(key []byte, plaintext string) (string, error) {
 	block, err := aes.NewCipher(key)
 	if err != nil {
@@ -26,7 +26,7 @@ func EncryptAES(key []byte, plaintext string) (string, error) {
 	return base64.StdEncoding.EncodeToString(ciphertext), nil
 }
 
-// DecryptAES дешифрует строку с помощью AES-GCM
+// DecryptAES decrypts a string using AES-GCM
 func DecryptAES(key []byte, ciphertext string) (string, error) {
 	data, err := base64.StdEncoding.DecodeString(ciphertext)
 	if err != nil {

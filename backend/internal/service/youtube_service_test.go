@@ -45,7 +45,7 @@ func TestGetVideoMetadataByAPI(t *testing.T) {
 }
 
 func TestFetchMetadataNoEmbed(t *testing.T) {
-	// Используем реальный URL noembed.com
+	// Use the real noembed.com URL
 	service := &YouTubeService{}
 	meta, raw, err := service.fetchMetadataNoEmbed("bDOYN-6gdRE")
 	require.NoError(t, err)

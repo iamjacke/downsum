@@ -9,14 +9,14 @@ export function extractYouTubeVideoId(url: string): string | null {
     const parsed = new URL(url);
     if (parsed.hostname.includes("youtube.com") || parsed.hostname === "youtu.be") {
       if (parsed.hostname === "youtu.be") {
-        // короткий формат
+        // short URL format
         return parsed.pathname.slice(1);
       }
 
       const videoId = parsed.searchParams.get("v");
       if (videoId && videoId.length === 11) return videoId;
 
-      // поддержка /embed/VIDEO_ID и т.д.
+      // support /embed/VIDEO_ID etc.
       const match = parsed.pathname.match(/\/(embed|v|shorts|live)\/([a-zA-Z0-9_-]{11})/);
       if (match) return match[2];
     }

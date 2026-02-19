@@ -9,8 +9,8 @@ import (
 	"time"
 )
 
-// IPv6 Proxy для подключения к Supabase PostgreSQL через IPv6
-// Слушает на IPv4 localhost и проксирует к IPv6 хосту
+// IPv6 Proxy for connecting to Supabase PostgreSQL over IPv6
+// Listens on IPv4 localhost and proxies to an IPv6 host
 
 func main() {
 	localAddr := flag.String("local", "127.0.0.1:5433", "Local IPv4 address to listen on")

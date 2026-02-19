@@ -30,22 +30,22 @@ import (
 	"go.uber.org/zap"
 )
 
-// СОДЕРЖАНИЕ E2E ТЕСТА:
-// 1. Моки для SubtitleRepository и Storage
-// 2. Подготовка окружения (TempDir, переменные среды)
-// 3. Инициализация логгера
-// 4. Инициализация моков и сервисов
-// 5. Загрузка конфига
-// 6. Создание и настройка handler'ов
-// 7. Запуск worker pool
-// 8. Настройка mock-ожиданий
-// 9. Запуск тестового HTTP-сервера
-// 10. Проверка /list (GET) — должен быть пустой
-// 11. Проверка /fetch (GET) — эмулируется успешный fetch
-// 12. Проверка структуры ответа
-// 13. Проверка, что мок-методы были вызваны
-// 14. Проверка /list (GET) — должен содержать видео
-// 15. Проверка очистки (Cleanup)
+// E2E TEST CONTENTS:
+// 1. Mocks for SubtitleRepository and Storage
+// 2. Environment setup (TempDir, environment variables)
+// 3. Logger initialization
+// 4. Mock and service initialization
+// 5. Config loading
+// 6. Handler creation and configuration
+// 7. Worker pool startup
+// 8. Mock expectation setup
+// 9. Test HTTP server startup
+// 10. Check /list (GET) — should be empty
+// 11. Check /fetch (GET) — simulates a successful fetch
+// 12. Check response structure
+// 13. Verify that mock methods were called
+// 14. Check /list (GET) — should contain the video
+// 15. Cleanup verification
 
 // MockSubtitleRepository is a mock implementation of repository.SubtitleRepository
 type MockSubtitleRepository struct {
@@ -225,7 +225,7 @@ func (m *MockStorage) Put(ctx context.Context, path string, content []byte) erro
 }
 
 func TestFetchHandler_E2E(t *testing.T) {
-	// 1. Подготовка временных директорий и переменных
+	// 1. Prepare temporary directories and variables
 	var resp *http.Response
 	var err error
 	tempDir := t.TempDir()
@@ -235,7 +235,7 @@ func TestFetchHandler_E2E(t *testing.T) {
 	require.NoError(t, err)
 	mainBinPath := ensureServerBinary(t, backendRoot)
 
-	// 1a. Инициализация схемы БД
+	// 1a. Initialize DB schema
 	db, err := sql.Open("sqlite3", testDBPath)
 	require.NoError(t, err)
 	defer db.Close()
@@ -244,26 +244,26 @@ func TestFetchHandler_E2E(t *testing.T) {
 	_, err = db.Exec(string(schemaSQL))
 	require.NoError(t, err)
 
-	// 2. Подготовка окружения: временная директория для STORAGE_PATH
+	// 2. Environment setup: temporary directory for STORAGE_PATH
 	// mock environment
 	t.Setenv("STORAGE_PATH", tempDir)
 
-	// 3. Инициализация логгера
+	// 3. Logger initialization
 	// setup logger
 	logger, _ := zap.NewDevelopment()
 	zap.ReplaceGlobals(logger)
 
-	// 4. Инициализация моков
+	// 4. Mock initialization
 	// Initialize mocks
 	mockRepo := new(MockSubtitleRepository)
 	mockStorage := new(MockStorage)
 
-	// 5. Загрузка конфига
+	// 5. Config loading
 	// Load config
 	cfg, err := config.LoadConfig("../../../config.yaml")
 	require.NoError(t, err)
 
-	// 6. Инициализация сервисов
+	// 6. Service initialization
 	// Initialize YouTube service
 	youtubeSvc, err := youtube.NewService(cfg.YouTube.APIKey)
 	require.NoError(t, err)
@@ -275,24 +275,24 @@ func TestFetchHandler_E2E(t *testing.T) {
 	pool := worker.NewPool(logger, 1)
 	taskSvc := task.NewTaskService(pool, logger)
 
-	// 7. Создание handler'а
+	// 7. Handler creation
 	// Initialize handler
 	subtitleHandler := handler.NewSubtitleHandler(mockRepo, statusSvc, subSvc, taskSvc, cfg, logger)
 
 	// Create mock storage service
 	mockStorageSvc := storage.NewStorageService(logger)
 
-	// 8. Регистрация task handler'а
+	// 8. Task handler registration
 	// Register task handler
 	taskHandlers := worker.NewTaskHandlers(logger, contentSvc, nil, nil, nil, mockStorageSvc, statusSvc.GetStateManager(), nil)
 	pool.RegisterHandler(string(worker.TaskTypeFetch), taskHandlers.HandleFetchTask)
 
-	// 9. Запуск worker pool
+	// 9. Start worker pool
 	// Start the worker pool
 	pool.Start()
 	defer pool.GracefulStop()
 
-	// 10. Настройка mock-ожиданий
+	// 10. Set up mock expectations
 	// Set up mock expectations
 	videoID := "s7pnANMPigg"
 	expectedTitle := "Как Telegram связан с ФСБ? Что это значит лично для вас? Расследование"
@@ -301,9 +301,9 @@ func TestFetchHandler_E2E(t *testing.T) {
 	expectedThumbnail := "https://i.ytimg.com/vi/s7pnANMPigg/default.jpg"
 	expectedURL := "https://www.youtube.com/watch?v=" + videoID
 
-	// Ожидаем два вызова GetByVideoID
+	// Expect two calls to GetByVideoID
 	mockRepo.On("GetByVideoID", mock.Anything, videoID).Return(nil, nil).Maybe()
-	// Ожидаем вызов GetSubtitle
+	// Expect call to GetSubtitle
 	mockRepo.On("GetSubtitle", mock.Anything, videoID).Return(&model.Subtitle{
 		VideoID:   videoID,
 		Title:     expectedTitle,
@@ -322,15 +322,15 @@ func TestFetchHandler_E2E(t *testing.T) {
 			metadata.Thumbnail == expectedThumbnail &&
 			metadata.URL == expectedURL
 	})).Return(nil).Maybe()
-	// Ожидаем два вызова SaveFile
+	// Expect two calls to SaveFile
 	mockStorage.On("SaveFile", mock.Anything, mock.Anything, mock.Anything).Return(nil).Maybe()
-	// Ожидаем два вызова FileExists
+	// Expect two calls to FileExists
 	mockStorage.On("FileExists", mock.Anything, mock.Anything).Return(false, nil).Maybe()
-	// Ожидания для чтения файлов субтитров
+	// Expectations for reading subtitle files
 	mockStorage.On("Get", mock.Anything, "s7pnANMPigg/subtitle.txt").Return([]byte(""), nil).Maybe()
 	mockStorage.On("Get", mock.Anything, "s7pnANMPigg/subtitle.srt").Return([]byte(""), nil).Maybe()
 
-	// 11. Запуск тестового HTTP-сервера
+	// 11. Start test HTTP server
 	// create test server
 	r := chi.NewRouter()
 	r.Get("/api/v1/fetch/{url}", subtitleHandler.FetchHandler)
@@ -341,14 +341,14 @@ func TestFetchHandler_E2E(t *testing.T) {
 	ts := httptest.NewServer(r)
 	defer ts.Close()
 
-	// 12. Проверка /list endpoint (до fetch)
+	// 12. Check /list endpoint (before fetch)
 	// check /list endpoint
 	respList, err := http.Get(ts.URL + "/api/v1/list")
 	require.NoError(t, err)
 	defer respList.Body.Close()
 	require.Equal(t, http.StatusOK, respList.StatusCode)
 
-	// 13. Проверка /fetch endpoint
+	// 13. Check /fetch endpoint
 	// execute real request
 	fetchURL := fmt.Sprintf("%s/api/v1/fetch/%s", ts.URL, url.QueryEscape("https://youtube.com/watch?v="+videoID))
 	resp, err = http.Get(fetchURL)
@@ -358,16 +358,16 @@ func TestFetchHandler_E2E(t *testing.T) {
 	body, _ := io.ReadAll(resp.Body)
 	t.Logf("Response: %s", body)
 
-	// 14. Проверка структуры ответа
+	// 14. Check response structure
 	// validate
 	require.Equal(t, http.StatusOK, resp.StatusCode)
 	require.Contains(t, string(body), videoID)
 
-	// 15. Ждём обработки задачи worker'ом
+	// 15. Wait for worker to process the task
 	// Wait for worker to process the task
 	time.Sleep(2 * time.Second)
 
-	// 16. Проверка, что все mock-ожидания выполнены
+	// 16. Verify all mock expectations are satisfied
 	// Verify mock expectations
 	mockRepo.AssertExpectations(t)
 	mockStorage.AssertExpectations(t)
@@ -376,7 +376,7 @@ func TestFetchHandler_E2E(t *testing.T) {
 	startServer(t, mainBinPath, backendRoot, cfg.Database.Path, tempDir, serverPort)
 	waitForServer(t, serverPort)
 
-	// Теперь используем serverPort для запросов к серверу
+	// Now use serverPort for requests to the server
 	resp, err = http.Get(fmt.Sprintf("http://localhost:%d/api/v1/list", serverPort))
 	require.NoError(t, err)
 	defer resp.Body.Close()
@@ -469,27 +469,27 @@ func waitForServer(t *testing.T, port int) {
 func TestFetchHandler_E2E_RandomPort(t *testing.T) {
 	var resp *http.Response
 	var err error
-	// 2. Подготовка окружения: временная директория для STORAGE_PATH
+	// 2. Environment setup: temporary directory for STORAGE_PATH
 	// mock environment
 	t.Setenv("STORAGE_PATH", t.TempDir())
 	t.Setenv("DOWNSUB_STUB", "1")
 
-	// 3. Инициализация логгера
+	// 3. Logger initialization
 	// setup logger
 	logger, _ := zap.NewDevelopment()
 	zap.ReplaceGlobals(logger)
 
-	// 4. Инициализация моков
+	// 4. Mock initialization
 	// Initialize mocks
 	mockRepo := new(MockSubtitleRepository)
 	mockStorage := new(MockStorage)
 
-	// 5. Загрузка конфига
+	// 5. Config loading
 	// Load config
 	cfg, err := config.LoadConfig("../../../config.yaml")
 	require.NoError(t, err)
 
-	// 6. Инициализация сервисов
+	// 6. Service initialization
 	// Initialize YouTube service
 	youtubeSvc, err := youtube.NewService(cfg.YouTube.APIKey)
 	require.NoError(t, err)
@@ -501,24 +501,24 @@ func TestFetchHandler_E2E_RandomPort(t *testing.T) {
 	pool := worker.NewPool(logger, 1)
 	taskSvc := task.NewTaskService(pool, logger)
 
-	// 7. Создание handler'а
+	// 7. Handler creation
 	// Initialize handler
 	subtitleHandler := handler.NewSubtitleHandler(mockRepo, statusSvc, subSvc, taskSvc, cfg, logger)
 
 	// Create mock storage service
 	mockStorageSvc := storage.NewStorageService(logger)
 
-	// 8. Регистрация task handler'а
+	// 8. Task handler registration
 	// Register task handler
 	taskHandlers := worker.NewTaskHandlers(logger, contentSvc, nil, nil, nil, mockStorageSvc, statusSvc.GetStateManager(), nil)
 	pool.RegisterHandler(string(worker.TaskTypeFetch), taskHandlers.HandleFetchTask)
 
-	// 9. Запуск worker pool
+	// 9. Start worker pool
 	// Start the worker pool
 	pool.Start()
 	defer pool.GracefulStop()
 
-	// 10. Настройка mock-ожиданий
+	// 10. Set up mock expectations
 	// Set up mock expectations
 	videoID := "s7pnANMPigg"
 	expectedTitle := "Как Telegram связан с ФСБ? Что это значит лично для вас? Расследование"
@@ -527,9 +527,9 @@ func TestFetchHandler_E2E_RandomPort(t *testing.T) {
 	expectedThumbnail := "https://i.ytimg.com/vi/s7pnANMPigg/default.jpg"
 	expectedURL := "https://www.youtube.com/watch?v=" + videoID
 
-	// Ожидаем два вызова GetByVideoID
+	// Expect two calls to GetByVideoID
 	mockRepo.On("GetByVideoID", mock.Anything, videoID).Return(nil, nil).Maybe()
-	// Ожидаем вызов GetSubtitle
+	// Expect call to GetSubtitle
 	mockRepo.On("GetSubtitle", mock.Anything, videoID).Return(&model.Subtitle{
 		VideoID:   videoID,
 		Title:     expectedTitle,
@@ -548,15 +548,15 @@ func TestFetchHandler_E2E_RandomPort(t *testing.T) {
 			metadata.Thumbnail == expectedThumbnail &&
 			metadata.URL == expectedURL
 	})).Return(nil).Maybe()
-	// Ожидаем два вызова SaveFile
+	// Expect two calls to SaveFile
 	mockStorage.On("SaveFile", mock.Anything, mock.Anything, mock.Anything).Return(nil).Maybe()
-	// Ожидаем два вызова FileExists
+	// Expect two calls to FileExists
 	mockStorage.On("FileExists", mock.Anything, mock.Anything).Return(false, nil).Maybe()
-	// Ожидания для чтения файлов субтитров
+	// Expectations for reading subtitle files
 	mockStorage.On("Get", mock.Anything, "s7pnANMPigg/subtitle.txt").Return([]byte(""), nil).Maybe()
 	mockStorage.On("Get", mock.Anything, "s7pnANMPigg/subtitle.srt").Return([]byte(""), nil).Maybe()
 
-	// 11. Запуск тестового HTTP-сервера
+	// 11. Start test HTTP server
 	// create test server
 	r := chi.NewRouter()
 	r.Get("/api/v1/fetch/{url}", subtitleHandler.FetchHandler)
@@ -567,14 +567,14 @@ func TestFetchHandler_E2E_RandomPort(t *testing.T) {
 	ts := httptest.NewServer(r)
 	defer ts.Close()
 
-	// 12. Проверка /list endpoint (до fetch)
+	// 12. Check /list endpoint (before fetch)
 	// check /list endpoint
 	respList, err := http.Get(ts.URL + "/api/v1/list")
 	require.NoError(t, err)
 	defer respList.Body.Close()
 	require.Equal(t, http.StatusOK, respList.StatusCode)
 
-	// 13. Проверка /fetch endpoint
+	// 13. Check /fetch endpoint
 	// execute real request
 	fetchURL := fmt.Sprintf("%s/api/v1/fetch/%s", ts.URL, url.QueryEscape("https://youtube.com/watch?v="+videoID))
 	resp, err = http.Get(fetchURL)
@@ -584,21 +584,21 @@ func TestFetchHandler_E2E_RandomPort(t *testing.T) {
 	body, _ := io.ReadAll(resp.Body)
 	t.Logf("Response: %s", body)
 
-	// 14. Проверка структуры ответа
+	// 14. Check response structure
 	// validate
 	require.Equal(t, http.StatusOK, resp.StatusCode)
 	require.Contains(t, string(body), videoID)
 
-	// 15. Ждём обработки задачи worker'ом
+	// 15. Wait for worker to process the task
 	// Wait for worker to process the task
 	time.Sleep(2 * time.Second)
 
-	// 16. Проверка, что все mock-ожидания выполнены
+	// 16. Verify all mock expectations are satisfied
 	// Verify mock expectations
 	mockRepo.AssertExpectations(t)
 	mockStorage.AssertExpectations(t)
 
-	// Запуск сервера с динамическим портом
+	// Start server with dynamic port
 	backendRoot, err := filepath.Abs("../../../")
 	require.NoError(t, err)
 	mainBinPath := ensureServerBinary(t, backendRoot)
@@ -607,7 +607,7 @@ func TestFetchHandler_E2E_RandomPort(t *testing.T) {
 	startServer(t, mainBinPath, backendRoot, cfg.Database.Path, os.Getenv("STORAGE_PATH"), serverPort)
 	waitForServer(t, serverPort)
 
-	// Теперь используем serverPort для запросов к серверу
+	// Now use serverPort for requests to the server
 	t.Run("List before fetch", func(t *testing.T) {
 		resp, err = http.Get(fmt.Sprintf("http://localhost:%d/api/v1/list", serverPort))
 		require.NoError(t, err)

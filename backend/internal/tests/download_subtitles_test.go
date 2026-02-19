@@ -15,7 +15,7 @@ import (
 )
 
 func TestDownloadSubtitle(t *testing.T) {
-	// Мокаем HTTP сервер
+	// Mock HTTP server
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		content := "subtitle content for " + r.URL.Query().Get("type")
 		w.WriteHeader(http.StatusOK)
@@ -26,12 +26,12 @@ func TestDownloadSubtitle(t *testing.T) {
 	tmpDir := t.TempDir()
 	t.Setenv("STORAGE_PATH", tmpDir)
 
-	// Запуск теста
+	// Start test
 	title := "Test Video"
 	token := "dummyToken"
 	videoID := "video123"
 
-	// Модифицируем downloadSubtitle, чтобы использовать server.URL вместо baseURL
+	// Modify downloadSubtitle to use server.URL instead of baseURL
 	results := make(map[string]string)
 	for _, ext := range utils.SubtitleTypes {
 		downloadURL := fmt.Sprintf("%s?title=%s&url=%s&type=%s",
@@ -60,7 +60,7 @@ func TestDownloadSubtitle(t *testing.T) {
 
 		results[ext] = filePath
 
-		// Проверяем, что файл действительно записан и содержит ожидаемые данные
+		// Verify that the file was actually written and contains the expected data
 		content, err := os.ReadFile(filePath)
 		assert.NoError(t, err)
 		assert.Contains(t, string(content), ext)

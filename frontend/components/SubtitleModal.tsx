@@ -29,10 +29,10 @@ export const SubtitleModal = ({
 }: Props) => {
   const [copied, setCopied] = useState(false);
   const [downloaded, setDownloaded] = useState(false);
-  // Тост для мобильных
+  // Toast for mobile
   const [toast, setToast] = useState(false);
 
-  // Скачивание файла
+  // File download
   const handleDownload = useCallback(() => {
     if (!content || !format || format === "sum") return;
 
@@ -53,14 +53,14 @@ export const SubtitleModal = ({
     setDownloaded(true);
     setTimeout(() => setDownloaded(false), 1500);
   }, [content, format, video?.title, video?.videoId]);
-  // Определение класса модального окна в зависимости от устройства и окружения
+  // Determine modal size class based on device and environment
   const modalSizeClass = isMobile()
     ? subtitleModalUi.contentMobile
     : isExtensionPopup()
       ? subtitleModalUi.contentExtensionPopup
       : subtitleModalUi.contentDefault;
 
-  // Копирование: разное поведение для мобильных и десктопа
+  // Copy: different behavior for mobile and desktop
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(content);
@@ -79,7 +79,7 @@ export const SubtitleModal = ({
   };
 
   const textAreaRef = useRef<HTMLTextAreaElement>(null);
-  // Автофокус: только для десктопа
+  // Auto-focus: desktop only
   useEffect(() => {
     if (open && textAreaRef.current && !isMobile()) {
       textAreaRef.current.focus();
@@ -165,7 +165,7 @@ export const SubtitleModal = ({
                     : subtitleModalUi.textareaDesktop
                 )}
               />
-              {/* Кнопка "Выделить всё" только для мобильных и не для summary */}
+              {/* "Select all" button for mobile only, not for summary */}
               {format !== "sum" && isMobile() && (
                 <Button
                   variant="ghost"
@@ -175,7 +175,7 @@ export const SubtitleModal = ({
                     textAreaRef.current?.select();
                   }}
                 >
-                  Выделить всё
+                  Select all
                 </Button>
               )}
             </div>
@@ -208,10 +208,10 @@ export const SubtitleModal = ({
               </Button>
             </div>
           )}
-          {/* Тост только для мобильных */}
+          {/* Toast for mobile only */}
           {toast && isMobile() && (
             <div className={subtitleModalUi.mobileToast}>
-              Скопировано!
+              Copied!
             </div>
           )}
         </Dialog.Content>

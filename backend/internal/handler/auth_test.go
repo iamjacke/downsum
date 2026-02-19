@@ -27,7 +27,7 @@ import (
 	"go.uber.org/zap"
 )
 
-// Вспомогательная структура для перехвата тела ответа
+// Helper struct for intercepting response body
 
 type responseWriterInterceptor struct {
 	http.ResponseWriter
@@ -56,7 +56,7 @@ func TestAuthHandler_GoogleOAuth2_Integration(t *testing.T) {
 	}
 	defer db.Close()
 
-	// Миграция для тестовой базы
+	// Migration for test database
 	_, err = db.Exec(`
 	CREATE TABLE IF NOT EXISTS users (
 		id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -91,7 +91,7 @@ func TestAuthHandler_GoogleOAuth2_Integration(t *testing.T) {
 	codeCh := make(chan string, 1)
 	tokenCh := make(chan string, 1)
 	r := chi.NewRouter()
-	// Сначала middleware!
+	// Middleware first!
 	r.Use(func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
 			t.Logf("[TEST MIDDLEWARE] path: %s", req.URL.Path)
@@ -103,7 +103,7 @@ func TestAuthHandler_GoogleOAuth2_Integration(t *testing.T) {
 					default:
 					}
 				}
-				// Перехватываем ответ с токеном
+				// Intercept response with token
 				rw := &responseWriterInterceptor{ResponseWriter: w}
 				next.ServeHTTP(rw, req)
 				if rw.body != nil {
@@ -121,13 +121,13 @@ func TestAuthHandler_GoogleOAuth2_Integration(t *testing.T) {
 				}
 				return
 			}
-			// Для всех остальных путей обязательно вызываем next без изменений context
+			// For all other paths, always call next without modifying context
 			next.ServeHTTP(w, req)
 		})
 	})
 	authHandler.RegisterRoutes(r)
 
-	// Поднимаем сервер на 8080
+	// Start server on port 8080
 	srv := &http.Server{
 		Addr:    ":8080",
 		Handler: r,
@@ -151,7 +151,7 @@ func TestAuthHandler_GoogleOAuth2_Integration(t *testing.T) {
 		wg.Wait()
 	}()
 
-	// Получаем ссылку для авторизации
+	// Get the authorization URL
 	loginURL := "http://localhost:8080/auth/login"
 	resp, err := http.Get(loginURL)
 	if err != nil {
@@ -166,28 +166,29 @@ func TestAuthHandler_GoogleOAuth2_Integration(t *testing.T) {
 		t.Fatalf("failed to decode login url: %v", err)
 	}
 
-	t.Logf("Откройте в браузере: %s", lr.URL)
-	t.Logf("Жду callback на %s (2 минуты)...", redirectURL)
+	t.Logf("Open in browser: %s", lr.URL)
+	t.Logf("Waiting for callback at %s (2 minutes)...", redirectURL)
 
-	// Ждём callback
+	// Wait for callback
 	timer := time.NewTimer(2 * time.Minute)
 	var code, token string
 	select {
 	case code = <-codeCh:
-		t.Logf("Получен code: %s", code)
+		t.Logf("Received code: %s", code)
 	case <-timer.C:
 		t.Fatal("Timeout waiting for callback from Google OAuth2")
 	}
 	select {
 	case token = <-tokenCh:
-		t.Logf("Получен токен: %s", token)
+		t.Logf("Received token: %s", token)
 	case <-timer.C:
 		t.Fatal("Timeout waiting for token from /auth/callback")
 	}
 
-	// Проверяем профиль с токеном
+	// Check profile with token
 	profileURL := "http://localhost:8080/auth/profile"
-	t.Logf("Пробую запрос к /auth/profile с токеном: %s", token)
+
+	t.Logf("Attempting request to /auth/profile with token: %s", token)
 	req, err := http.NewRequest("GET", profileURL, nil)
 	if err != nil {
 		t.Fatalf("failed to create profile request: %v", err)
@@ -206,7 +207,7 @@ func TestAuthHandler_GoogleOAuth2_Integration(t *testing.T) {
 		t.Fatalf("profile status not OK: %d", resp3.StatusCode)
 	}
 
-	t.Logf("AuthHandler интеграционный тест успешно прошёл!")
+	t.Logf("AuthHandler integration test passed successfully!")
 }
 
 func assertCookieFlags(t *testing.T, cookie *http.Cookie, expectMaxAge int) {
@@ -221,8 +222,8 @@ func assertCookieFlags(t *testing.T, cookie *http.Cookie, expectMaxAge int) {
 }
 
 func TestAuthHandler_RefreshAndLogout(t *testing.T) {
-	// Arrange: создаём handler с мок-сервисом, пользователя, валидный refresh_token
-	// Здесь пример с минимальным моком, реальный сервис можно внедрить аналогично
+	// Arrange: create handler with mock service, user, and valid refresh_token
+	// Example with minimal mock; a real service can be injected similarly
 	jwtSecret := os.Getenv("JWT_SECRET")
 	refreshSecret := os.Getenv("REFRESH_TOKEN_SECRET")
 	userID := int64(123)
@@ -233,7 +234,7 @@ func TestAuthHandler_RefreshAndLogout(t *testing.T) {
 	cfg := middleware.NewAuthConfig("", "", "", nil, userService)
 	h := &AuthHandler{authConfig: cfg, logger: nil, userSettingsService: nil, jwtSecret: jwtSecret, refreshTokenSecret: refreshSecret}
 
-	// --- Успешный refresh ---
+	// --- Successful refresh ---
 	req := httptest.NewRequest("POST", "/auth/refresh", nil)
 	req.AddCookie(&http.Cookie{Name: "refresh_token", Value: refreshToken})
 	w := httptest.NewRecorder()
@@ -255,14 +256,14 @@ func TestAuthHandler_RefreshAndLogout(t *testing.T) {
 	assert.True(t, foundAccess)
 	assert.True(t, foundRefresh)
 
-	// --- Не валидный refresh_token ---
+	// --- Invalid refresh_token ---
 	req2 := httptest.NewRequest("POST", "/auth/refresh", nil)
 	req2.AddCookie(&http.Cookie{Name: "refresh_token", Value: "badtoken"})
 	w2 := httptest.NewRecorder()
 	h.Refresh(w2, req2)
 	assert.Equal(t, http.StatusUnauthorized, w2.Result().StatusCode)
 
-	// --- Отсутствует refresh_token ---
+	// --- Missing refresh_token ---
 	req3 := httptest.NewRequest("POST", "/auth/refresh", nil)
 	w3 := httptest.NewRecorder()
 	h.Refresh(w3, req3)
@@ -278,7 +279,7 @@ func TestAuthHandler_RefreshAndLogout(t *testing.T) {
 		assert.Equal(t, "", c.Value)
 	}
 
-	// --- Проверка, что refresh_token не утекает в JSON ---
+	// --- Verify that refresh_token does not leak into JSON ---
 	w5 := httptest.NewRecorder()
 	h.Callback(w5, httptest.NewRequest("GET", "/auth/callback?code=stub", nil))
 	var respMap map[string]interface{}
@@ -305,5 +306,5 @@ func (m *mockUserService) SetRefreshToken(userID int64, token string) error {
 }
 func (m *mockUserService) GetRefreshToken(userID int64) (string, error) { return m.refreshToken, nil }
 
-// Команда для запуска только этого теста:
+// Command to run only this test:
 // GOOGLE_CLIENT_ID=... GOOGLE_CLIENT_SECRET=... GOOGLE_REDIRECT_URL=... go test -v -tags=integration ./internal/handler -run ^TestAuthHandler_GoogleOAuth2_Integration$

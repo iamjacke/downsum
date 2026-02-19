@@ -10,7 +10,7 @@ import (
 )
 
 func RunMigrations(db *sqlx.DB) {
-	// Получаем путь к миграциям относительно корня проекта
+	// Get the migrations path relative to the project root
 	migrationsDir := "db/migrations"
 
 	dbGoose, err := goose.OpenDBWithDriver("sqlite3", getDSN(db))
@@ -25,10 +25,10 @@ func RunMigrations(db *sqlx.DB) {
 	log.Printf("✅ Goose migrations applied successfully")
 }
 
-// getDSN извлекает DSN из sqlx.DB для повторного подключения через goose
+// getDSN extracts the DSN from sqlx.DB for reconnecting via goose
 func getDSN(db *sqlx.DB) string {
-	// Попытка получить DSN из переменной окружения или конфига
-	// (можно доработать под ваш способ хранения)
+	// Attempt to get the DSN from an environment variable or config
+	// (can be extended to match your storage approach)
 	dsn := os.Getenv("DB_PATH")
 	if dsn == "" {
 		dsn = "data/subtitles.db"

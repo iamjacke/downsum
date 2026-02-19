@@ -13,7 +13,7 @@ import (
 	httpSwagger "github.com/swaggo/http-swagger"
 )
 
-// registerRoutes регистрирует все маршруты приложения.
+// registerRoutes registers all application routes.
 func registerRoutes(app *App) {
 	r := app.router
 
@@ -46,7 +46,7 @@ func registerRoutes(app *App) {
 		r.With(app.authConfig.AuthMiddleware(), app.authConfig.RequireAuth()).Route("/subtitles", func(r chi.Router) {
 			r.Get("/", app.listHandler.Handle)
 
-			// Rate limit для fetch endpoint
+			// Rate limit for the fetch endpoint
 			cfgRL := config.AppConfig.RateLimit.SubtitlesFetch
 			app.rateLimiter = middleware.NewRateLimiter(&middleware.RateLimiterConfig{
 				RequestsPerSecond: float64(cfgRL.Requests) / float64(cfgRL.PerSeconds),
@@ -70,7 +70,7 @@ func registerRoutes(app *App) {
 					return
 				}
 
-				// Подменяем path-параметр url и добавляем query параметры
+				// Override the url path parameter and add query parameters
 				ctx := chi.NewRouteContext()
 				ctx.URLParams.Add("url", fr.URL)
 

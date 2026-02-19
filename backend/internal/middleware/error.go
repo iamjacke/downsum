@@ -8,14 +8,14 @@ import (
 	"go.uber.org/zap"
 )
 
-// ErrorResponse представляет структуру ответа с ошибкой
+// ErrorResponse represents the structure of an error response
 type ErrorResponse struct {
 	Error   string `json:"error"`
 	Code    int    `json:"code"`
 	Message string `json:"message,omitempty"`
 }
 
-// RecoveryMiddleware обрабатывает паники и возвращает ошибку 500
+// RecoveryMiddleware handles panics and returns a 500 error
 func RecoveryMiddleware(logger *zap.Logger) func(http.Handler) http.Handler {
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -41,16 +41,16 @@ func RecoveryMiddleware(logger *zap.Logger) func(http.Handler) http.Handler {
 	}
 }
 
-// ErrorHandlerMiddleware обрабатывает ошибки и возвращает их в формате JSON
+// ErrorHandlerMiddleware handles errors and returns them in JSON format
 func ErrorHandlerMiddleware(logger *zap.Logger) func(http.Handler) http.Handler {
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-			// Создаем ResponseWriter, который перехватывает статус код
+			// Create a ResponseWriter that intercepts the status code
 			rw := &responseWriter{ResponseWriter: w}
 
 			next.ServeHTTP(rw, r)
 
-			// Если статус код >= 400, возвращаем ошибку в формате JSON
+			// If status code >= 400, return the error in JSON format
 			if rw.status >= 400 {
 				w.Header().Set("Content-Type", "application/json")
 				w.WriteHeader(rw.status)
@@ -60,7 +60,7 @@ func ErrorHandlerMiddleware(logger *zap.Logger) func(http.Handler) http.Handler 
 					Code:  rw.status,
 				}
 
-				// Если есть тело ответа, используем его как сообщение
+				// If a response body exists, use it as the message
 				if rw.body != nil {
 					response.Message = string(rw.body)
 				}
@@ -71,7 +71,7 @@ func ErrorHandlerMiddleware(logger *zap.Logger) func(http.Handler) http.Handler 
 	}
 }
 
-// responseWriter перехватывает статус код и тело ответа
+// responseWriter intercepts the status code and response body
 type responseWriter struct {
 	http.ResponseWriter
 	status int

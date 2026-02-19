@@ -152,7 +152,7 @@ type Config struct {
 		BulkSubtitles struct {
 			MaxPerHour int `yaml:"max_per_hour" env:"BULK_SUBTITLES_PER_HOUR"`
 		} `yaml:"bulk_subtitles"`
-		// Можно добавить другие эндпоинты по аналогии
+		// Additional endpoints can be added here following the same pattern
 	} `yaml:"rate_limit"`
 }
 

@@ -140,7 +140,7 @@ func scanSubtitleFiles(dir string) []string {
 	return files
 }
 
-// SearchHandler обрабатывает поиск по подстроке в title
+// SearchHandler handles substring search by title
 func (h *ListHandler) SearchHandler(w http.ResponseWriter, r *http.Request) {
 	query := strings.TrimSpace(r.URL.Query().Get("query"))
 	if query == "" {
@@ -176,7 +176,7 @@ func (h *ListHandler) SearchHandler(w http.ResponseWriter, r *http.Request) {
 	json.NewEncoder(w).Encode(resp)
 }
 
-// HandleWithPagination возвращает список с поддержкой page/limit
+// HandleWithPagination returns a paginated list with page/limit support
 func (h *ListHandler) HandleWithPagination(w http.ResponseWriter, r *http.Request) {
 	page, limit := parsePageLimit(r)
 	offset := (page - 1) * limit
@@ -252,7 +252,7 @@ func (h *ListHandler) RegisterRoutes(r chi.Router) {
 	})
 }
 
-// GetByVideoIDHandler возвращает один объект SubtitleInfo по videoID
+// GetByVideoIDHandler returns a single SubtitleInfo object by videoID
 func (h *ListHandler) GetByVideoIDHandler(w http.ResponseWriter, r *http.Request) {
 	videoID := chi.URLParam(r, "videoID")
 	if videoID == "" {

@@ -1,38 +1,38 @@
-# Система повторных попыток для DownSum
+# Retry System for DownSum
 
-Этот документ описывает систему обработки сетевых ошибок и таймаутов при загрузке субтитров.
+This document describes the system for handling network errors and timeouts when downloading subtitles.
 
-## Проблема
+## Problem
 
-Система может сталкиваться с сетевыми ошибками при загрузке субтитров:
+The system may encounter network errors when downloading subtitles:
 ```
 Read timed out
 Connection refused
 Network is unreachable
 ```
 
-## Решение
+## Solution
 
-### Go-клиент с встроенной логикой повторных попыток
+### Go client with built-in retry logic
 
-#### Основные методы:
+#### Core methods:
 
 ##### `GetSubtitleGoOutputWithRetry`
 ```go
 func (s *SubtitleContentService) GetSubtitleGoOutputWithRetry(ctx context.Context, videoID string, maxRetries int) (*PyOutput, error)
 ```
 
-- Использует встроенный Go-клиент downsub
-- Автоматически повторяет попытки для сетевых ошибок
-- Увеличивает задержку между попытками (30с, 60с, 90с)
-- Логирует все попытки и результаты
+- Uses the built-in Go downsub client
+- Automatically retries on network errors
+- Increases the delay between attempts (30s, 60s, 90s)
+- Logs all attempts and results
 
 ##### `shouldRetryError`
 ```go
 func (s *SubtitleContentService) shouldRetryError(err error) bool
 ```
 
-Определяет, какие ошибки стоит повторять:
+Determines which errors should be retried:
 - `Read timed out`
 - `timeout`
 - `connection refused`
@@ -42,16 +42,16 @@ func (s *SubtitleContentService) shouldRetryError(err error) bool
 - `broken pipe`
 - `context deadline exceeded`
 
-### 2. Обновленный Worker
+### 2. Updated Worker
 
-Worker использует `GetSubtitleGoOutputWithRetry` для надежной загрузки:
+The worker uses `GetSubtitleGoOutputWithRetry` for reliable downloads:
 
 ```go
-// Получаем pyOut с повторными попытками для сетевых ошибок
+// Fetch pyOut with retries for network errors
 pyOut, err := h.subtitleSvc.GetSubtitleGoOutputWithRetry(ctx, videoID, 3)
 ```
 
-## Конфигурация
+## Configuration
 
 ### dev.yaml
 ```yaml
@@ -62,38 +62,38 @@ youtube:
   retry_backoff: 30
 ```
 
-## Тестирование
+## Testing
 
-### Запуск тестов Go сервиса:
+### Running Go service tests:
 ```bash
 cd backend && go test ./internal/service -v -run TestGetSubtitleGoOutputWithRetry
 ```
 
-### Тесты проверяют:
-1. **Базовый случай**: Работа с валидным video ID
-2. **Повторные попытки**: Автоматическое восстановление после сетевых ошибок
-3. **Обработка ошибок**: Корректная обработка невалидных данных
+### Tests cover:
+1. **Base case**: Working with a valid video ID
+2. **Retries**: Automatic recovery after network errors
+3. **Error handling**: Correct handling of invalid data
 
-## Мониторинг
+## Monitoring
 
-### Логи Go сервиса:
+### Go service logs:
 ```
-INFO    повторная попытка получения pyOut (downsub)    {"videoID": "7Oi5h2RNa0Q", "attempt": 1, "error": "Read timed out"}
-INFO    pyOut успешно получен после повторной попытки (downsub)    {"videoID": "7Oi5h2RNa0Q", "attempts": 2}
+INFO    retrying pyOut fetch (downsub)    {"videoID": "7Oi5h2RNa0Q", "attempt": 1, "error": "Read timed out"}
+INFO    pyOut successfully fetched after retry (downsub)    {"videoID": "7Oi5h2RNa0Q", "attempts": 2}
 ```
 
-## Преимущества
+## Benefits
 
-1. **Надежность**: Автоматическое восстановление после временных сетевых проблем
-2. **Мониторинг**: Детальное логирование всех попыток
-3. **Гибкость**: Настраиваемое количество попыток и задержки
-4. **Нативная реализация**: Полностью на Go, без внешних зависимостей
-5. **Умная логика**: Повторяются только сетевые ошибки, не логические
+1. **Reliability**: Automatic recovery after temporary network issues
+2. **Monitoring**: Detailed logging of all attempts
+3. **Flexibility**: Configurable number of attempts and delays
+4. **Native implementation**: Pure Go, no external dependencies
+5. **Smart logic**: Only network errors are retried, not logic errors
 
-## Использование
+## Usage
 
-### Рекомендуемый подход:
-Всегда используйте `GetSubtitleGoOutputWithRetry` вместо `GetSubtitleGoOutput` для лучшей надежности:
+### Recommended approach:
+Always use `GetSubtitleGoOutputWithRetry` instead of `GetSubtitleGoOutput` for better reliability:
 
 ```go
 pyOut, err := subtitleSvc.GetSubtitleGoOutputWithRetry(ctx, videoID, 3)

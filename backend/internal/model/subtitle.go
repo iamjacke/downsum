@@ -148,9 +148,9 @@ type SubtitleMetadata struct {
 	ErrorType string          `json:"errorType,omitempty" db:"error_type"`
 }
 
-// SubtitleMetadataRaw хранит и распарсенные метаданные, и исходный json
-// Используется для сохранения/отладки/аудита
-// json.RawMessage позволяет хранить "сырые" данные
+// SubtitleMetadataRaw stores both the parsed metadata and the raw JSON.
+// Used for persistence, debugging, and auditing.
+// json.RawMessage allows storing the raw bytes as-is.
 
 type SubtitleMetadataRaw struct {
 	Metadata *SubtitleMetadata `json:"metadata"`

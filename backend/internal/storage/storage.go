@@ -137,7 +137,7 @@ func (a *S3DeleterAdapter) DeletePrefix(ctx context.Context, bucket, prefix stri
 }
 
 func removeDisableGzip(stack *middleware.Stack) error {
-	// Удаляем middleware с идентификатором "DisableAcceptEncodingGzip"
+	// Remove the middleware with identifier "DisableAcceptEncodingGzip"
 	_, err := stack.Finalize.Remove("DisableAcceptEncodingGzip")
 	return err
 }

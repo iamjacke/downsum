@@ -1,6 +1,6 @@
 package worker
 
-// PoolInterface определяет интерфейс для пула воркеров
+// PoolInterface defines the interface for the worker pool
 type PoolInterface interface {
 	SubmitTask(task *Task) error
 	Start()

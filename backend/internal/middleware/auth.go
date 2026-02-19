@@ -3,7 +3,6 @@ package middleware
 import (
 	"context"
 	"net/http"
-	"os"
 
 	"github.com/Jacke/downsum/internal/model"
 	"github.com/Jacke/downsum/internal/utils"
@@ -11,8 +10,6 @@ import (
 	"golang.org/x/oauth2"
 	"golang.org/x/oauth2/google"
 )
-
-var jwtSecret = os.Getenv("JWT_SECRET")
 
 // UserContextKey is the key used to store user in context
 type UserContextKey string
@@ -33,6 +30,7 @@ type AuthConfig struct {
 	GoogleClientID     string
 	GoogleClientSecret string
 	RedirectURL        string
+	JWTSecret          string
 	Logger             *zap.Logger
 	UserService        model.UserService
 	RBACChecker        RBACChecker
@@ -73,15 +71,16 @@ func (c *AuthConfig) GoogleOAuthConfig() *oauth2.Config {
 func (c *AuthConfig) AuthMiddleware() func(http.Handler) http.Handler {
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-			c.Logger.Warn("AuthMiddleware: called", zap.String("path", r.URL.Path))
-			// Получаем access_token из cookie
+			c.Logger.Debug("AuthMiddleware: called", zap.String("path", r.URL.Path))
+			// Get access_token from cookie
 			accessCookie, err := r.Cookie("access_token")
 			if err != nil || accessCookie.Value == "" {
-				c.Logger.Warn("AuthMiddleware: No access_token cookie, returning 401")
+				c.Logger.Debug("AuthMiddleware: No access_token cookie, returning 401")
 				http.Error(w, "Unauthorized", http.StatusUnauthorized)
 				return
 			}
-			claims, err := utils.ValidateToken(accessCookie.Value, jwtSecret)
+
+			claims, err := utils.ValidateToken(accessCookie.Value, c.JWTSecret)
 			if err != nil {
 				c.Logger.Warn("AuthMiddleware: Invalid JWT", zap.Error(err))
 				http.Error(w, "Invalid token", http.StatusUnauthorized)
@@ -94,7 +93,8 @@ func (c *AuthConfig) AuthMiddleware() func(http.Handler) http.Handler {
 				return
 			}
 			ctx := context.WithValue(r.Context(), UserContextKeyValue, user)
-			c.Logger.Warn("AuthMiddleware: set user in context, calling next", zap.Any("user", user))
+
+			c.Logger.Debug("AuthMiddleware: set user in context, calling next")
 			next.ServeHTTP(w, r.WithContext(ctx))
 		})
 	}
@@ -115,7 +115,7 @@ func (c *AuthConfig) OptionalAuth() func(http.Handler) http.Handler {
 			}
 
 			// Validate token
-			claims, err := utils.ValidateToken(accessCookie.Value, jwtSecret)
+			claims, err := utils.ValidateToken(accessCookie.Value, c.JWTSecret)
 			if err != nil {
 				// Invalid token - proceed as guest
 				c.Logger.Debug("OptionalAuth: Invalid JWT, proceeding as guest", zap.Error(err))
@@ -144,10 +144,8 @@ func (c *AuthConfig) OptionalAuth() func(http.Handler) http.Handler {
 func GetUserFromContext(ctx context.Context) *model.User {
 	user, ok := ctx.Value(UserContextKeyValue).(*model.User)
 	if !ok {
-		zap.L().Warn("GetUserFromContext: no user in context")
 		return nil
 	}
-	zap.L().Warn("GetUserFromContext: user found", zap.Any("user", user))
 	return user
 }
 
@@ -156,7 +154,6 @@ func (c *AuthConfig) RequireAuth() func(http.Handler) http.Handler {
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			user := GetUserFromContext(r.Context())
-			zap.L().Warn("RequireAuth: called", zap.Any("user", user))
 			if user == nil {
 				http.Error(w, "Unauthorized", http.StatusUnauthorized)
 				return

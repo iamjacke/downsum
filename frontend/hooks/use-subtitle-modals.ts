@@ -57,7 +57,7 @@ export const useSubtitleModals = ({
 
   const openSubModal = useCallback(
     (video: SubtitleData, format: ContentFormat) => {
-      // Перед открытием нового окна всегда сначала сбрасываем hash, затем выставляем нужный
+      // Always reset hash before opening a new window, then set the target hash
       window.location.hash = "";
       // If another modal is open, close it first, then open the new one after state reset
       if (isSummaryOpen || modalSubContent) {
@@ -70,7 +70,7 @@ export const useSubtitleModals = ({
             setModalFormat(format);
             setCurrentVideo(video);
             setIsSummaryOpen(false);
-            // handleOpenLocation(format, video.videoId); // hash уже установлен выше
+            // handleOpenLocation(format, video.videoId); // hash already set above
           });
         }, 0);
       } else {
@@ -81,7 +81,7 @@ export const useSubtitleModals = ({
           setModalFormat(format);
           setCurrentVideo(video);
           setIsSummaryOpen(false);
-          // handleOpenLocation(format, video.videoId); // hash уже установлен выше
+          // handleOpenLocation(format, video.videoId); // hash already set above
         });
       }
     },
@@ -96,7 +96,7 @@ export const useSubtitleModals = ({
 
   const openSumModal = useCallback(
     (video: SubtitleData) => {
-      // Перед открытием нового окна всегда сначала сбрасываем hash, затем выставляем нужный
+      // Always reset hash before opening a new window, then set the target hash
       window.location.hash = "";
       const openSummary = () => {
         window.location.hash = `#sub-${video.videoId}-sum`;
