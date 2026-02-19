@@ -231,13 +231,16 @@ func (s *SubtitleContentService) shouldRetryError(err error) bool {
 	var ytErr *apperrors.YouTubeError
 	if errors.As(err, &ytErr) {
 		switch ytErr.Type {
-		case apperrors.YouTubeErrorNoCaptions:
-			// downsub.com sometimes returns false no_captions on first attempt; retry.
-			return true
-		case apperrors.YouTubeErrorRateLimited, apperrors.YouTubeErrorNetworkError:
-			return true
-		default:
+		case apperrors.YouTubeErrorVideoUnavailable,
+			apperrors.YouTubeErrorVideoPrivate,
+			apperrors.YouTubeErrorCopyrightClaim,
+			apperrors.YouTubeErrorLiveStream:
+			// Definitively terminal — no point retrying.
 			return false
+		default:
+			// no_captions, rate_limited, network_error, unknown, geo_blocked, age_restricted:
+			// all can be transient (downsub.com "Oops" errors, false no_captions, etc.).
+			return true
 		}
 	}
 
