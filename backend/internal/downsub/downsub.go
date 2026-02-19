@@ -13,6 +13,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"log"
 	"net/http"
 	"net/url"
 	"strings"
@@ -54,10 +55,11 @@ type downsubSubtitle struct {
 }
 
 type downsubResponse struct {
-	State     int               `json:"state"`
-	Message   string            `json:"message"`
-	Title     string            `json:"title"`
-	Subtitles []downsubSubtitle `json:"subtitles"`
+	State              int               `json:"state"`
+	Message            string            `json:"message"`
+	Title              string            `json:"title"`
+	Subtitles          []downsubSubtitle `json:"subtitles"`
+	SubtitlesAutoTrans []downsubSubtitle `json:"subtitlesAutoTrans"`
 }
 
 // Fetch retrieves subtitle metadata for YouTube video URL using DownSub API.
@@ -103,6 +105,8 @@ func Fetch(ctx context.Context, videoURL string) (*Result, error) {
 		return nil, fmt.Errorf("downsub: read response: %w", err)
 	}
 
+	log.Printf("[downsub] videoURL=%s http_status=%d raw_response=%s", videoURL, resp.StatusCode, string(body))
+
 	var parsed downsubResponse
 	if err := json.Unmarshal(body, &parsed); err != nil {
 		return nil, fmt.Errorf("downsub: parse response: %w", err)
@@ -123,13 +127,18 @@ func Fetch(ctx context.Context, videoURL string) (*Result, error) {
 		return result, ytErr
 	}
 
-	if len(parsed.Subtitles) == 0 || parsed.Subtitles[0].URL == "" {
+	// Prefer manual subtitles; fall back to auto-generated/auto-translated.
+	var subtitleToken string
+
+	switch {
+	case len(parsed.Subtitles) > 0 && parsed.Subtitles[0].URL != "":
+		subtitleToken = parsed.Subtitles[0].URL
+	case len(parsed.SubtitlesAutoTrans) > 0 && parsed.SubtitlesAutoTrans[0].URL != "":
+		subtitleToken = parsed.SubtitlesAutoTrans[0].URL
+	default:
 		result.Status = "404"
-		// Return typed error for no captions
 		return result, apperrors.NewYouTubeError(apperrors.YouTubeErrorNoCaptions, "no subtitle token in response")
 	}
-
-	subtitleToken := parsed.Subtitles[0].URL
 	result.Status = "200"
 	result.Token = subtitleToken
 
