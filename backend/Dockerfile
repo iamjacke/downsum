@@ -30,7 +30,11 @@ FROM alpine:3.21
 RUN apk add --no-cache \
     sqlite-libs \
     ca-certificates \
-    tzdata
+    tzdata \
+    python3 \
+    py3-pip \
+    ffmpeg && \
+    pip3 install --no-cache-dir --break-system-packages yt-dlp
 
 WORKDIR /app
 
