@@ -74,6 +74,11 @@ func (s *SubtitleContentService) SetYtdlpFetcher(f *ytdlp.Fetcher) {
 	s.ytdlpFetch = f
 }
 
+// SetSubtitleSvc sets the subtitle service reference (resolves circular dependency).
+func (s *SubtitleContentService) SetSubtitleSvc(svc SubtitleServiceInterface) {
+	s.subSvc = svc
+}
+
 // GetSubtitleContent retrieves the content of a subtitle file.
 // It looks for the file in the storage using the video ID and filename.
 //

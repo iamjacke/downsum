@@ -334,10 +334,10 @@ func (app *App) initServices(cfg *config.Config) error {
 		app.logger,
 	)
 
-	// Initialize SubtitleContentService first
+	// Initialize SubtitleContentService first (subSvc set later via setter to break cycle)
 	app.contentSvc = service.NewSubtitleContentService(app.storageSvc, nil, app.logger)
 
-	// Initialize SubtitleService with contentSvc (circular dependency resolved via setter later)
+	// Initialize SubtitleService with contentSvc
 	app.subtitleSvc = service.NewSubtitleService(
 		app.subtitleRepo,
 		app.contentSvc,
@@ -348,8 +348,8 @@ func (app *App) initServices(cfg *config.Config) error {
 		app.logger,
 	)
 
-	// Set the subtitleSvc reference in contentSvc to complete the wiring
-	app.contentSvc = service.NewSubtitleContentService(app.storageSvc, app.subtitleSvc, app.logger)
+	// Complete the circular dependency via setter (same contentSvc instance).
+	app.contentSvc.SetSubtitleSvc(app.subtitleSvc)
 
 	// Optionally wire yt-dlp fetcher as the primary subtitle source.
 	app.initYtdlpFetcher(cfg)
