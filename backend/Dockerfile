@@ -54,6 +54,7 @@ COPY scripts/entrypoint.sh /app/entrypoint.sh
 
 # Create directories for runtime data
 RUN mkdir -p /data && \
+    mkdir -p /app/storage && \
     mkdir -p /tmp/yt-dlp && \
     chmod +x /app/entrypoint.sh
 
