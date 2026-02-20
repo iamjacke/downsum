@@ -47,7 +47,6 @@ COPY --from=builder /app/app .
 # Copy configuration and database migrations
 COPY --from=builder /app/config ./config
 COPY --from=builder /app/db ./db
-COPY --from=builder /app/storage ./storage
 
 # Copy Litestream config and entrypoint
 COPY litestream.yml /etc/litestream.yml
