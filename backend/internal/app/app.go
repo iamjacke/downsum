@@ -805,7 +805,16 @@ func (app *App) startGRPCServer() error {
 	}
 
 	app.grpcListener = ln
-	app.grpcServer = grpc.NewServer()
+
+	apiKey := os.Getenv("GRPC_API_KEY")
+
+	if apiKey == "" {
+		app.logger.Warn("GRPC_API_KEY not set — gRPC server is unauthenticated")
+	}
+
+	app.grpcServer = grpc.NewServer(
+		grpc.UnaryInterceptor(grpcserver.APIKeyInterceptor(apiKey)),
+	)
 	env := os.Getenv("APP_ENV")
 	if env == "" {
 		env = os.Getenv("ENV")
