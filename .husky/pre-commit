@@ -12,6 +12,10 @@ fi
 
 cd backend
 
+# Memory limits for Go tools (8 GB max).
+export GOMEMLIMIT=8GiB
+export GOGC=50
+
 # 1. Check gofmt
 echo "Checking gofmt..."
 UNFORMATTED=$(gofmt -l $STAGED_GO_FILES 2>/dev/null || true)
@@ -27,12 +31,12 @@ echo "Running go vet..."
 go vet ./... || exit 1
 echo "go vet OK"
 
-# 3. Run golangci-lint (scoped to staged packages)
+# 3. Run golangci-lint (scoped to staged packages, single worker)
 echo "Running golangci-lint..."
 if command -v golangci-lint >/dev/null 2>&1; then
     STAGED_PACKAGES=$(echo "$STAGED_GO_FILES" | sed 's|^backend/||' | xargs -n1 dirname 2>/dev/null | sort -u | sed 's|^|./|' | tr '\n' ' ')
     if [ -n "$STAGED_PACKAGES" ]; then
-        golangci-lint run --timeout=5m $STAGED_PACKAGES || echo "golangci-lint failed (non-blocking in hook; run manually to verify)"
+        golangci-lint run --timeout=5m --concurrency=2 $STAGED_PACKAGES || exit 1
     fi
     echo "golangci-lint OK"
 else
