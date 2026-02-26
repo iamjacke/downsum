@@ -366,6 +366,10 @@ func (s *SubtitleContentService) DownloadAndSaveSubtitleWithPyOut(ctx context.Co
 		return nil, err
 	}
 
+	if len(content) == 0 {
+		return nil, fmt.Errorf("subtitle download returned empty content for videoID=%s format=%s", videoID, format)
+	}
+
 	path := filepath.Join(videoID, fmt.Sprintf("subtitle.%s", format))
 	if err := s.storage.SaveFile(ctx, path, content); err != nil {
 		return nil, fmt.Errorf("failed to save subtitle: %w", err)

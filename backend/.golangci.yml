@@ -39,6 +39,15 @@ linters-settings:
 issues:
   max-same-issues: 5
   max-issues-per-linter: 0
+  exclude-rules:
+    # Ported packages from docgrounding — whitespace and style differ intentionally.
+    - path: "internal/(embedding|llm|reranker|retrieval|extractor)/.*"
+      linters: [wsl, prealloc, gocritic]
+    - path: "pkg/(chunker|citation)/.*"
+      linters: [wsl, prealloc]
+    # Smoke test runner — gocritic exitAfterDefer is a known pattern here.
+    - path: "internal/tests/smoke/.*"
+      linters: [gocritic]
 
 output:
   formats:

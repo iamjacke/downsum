@@ -10,6 +10,7 @@ import (
 	"os"
 	"os/signal"
 	"path/filepath"
+	"strings"
 	"syscall"
 	"time"
 
@@ -18,12 +19,16 @@ import (
 	_ "github.com/Jacke/downsum/docs"
 	appconfig "github.com/Jacke/downsum/internal/config"
 	"github.com/Jacke/downsum/internal/db"
+	"github.com/Jacke/downsum/internal/embedding"
 	"github.com/Jacke/downsum/internal/grpcserver"
 	downsubv1 "github.com/Jacke/downsum/internal/grpcserver/pb/downsubv1"
 	"github.com/Jacke/downsum/internal/handler"
+	"github.com/Jacke/downsum/internal/llm"
 	"github.com/Jacke/downsum/internal/logger"
 	"github.com/Jacke/downsum/internal/middleware"
+	"github.com/Jacke/downsum/internal/reranker"
 	"github.com/Jacke/downsum/internal/repository"
+	"github.com/Jacke/downsum/internal/retrieval"
 	"github.com/Jacke/downsum/internal/service"
 	"github.com/Jacke/downsum/internal/setup"
 	"github.com/Jacke/downsum/internal/storage"
@@ -34,12 +39,14 @@ import (
 	"github.com/Jacke/downsum/internal/workflow"
 	"github.com/Jacke/downsum/internal/youtube"
 	"github.com/Jacke/downsum/internal/ytdlp"
+	"github.com/Jacke/downsum/pkg/citation"
 	"github.com/aws/aws-sdk-go-v2/service/s3"
 	"github.com/go-chi/chi/v5"
 	chimiddleware "github.com/go-chi/chi/v5/middleware"
 	"github.com/go-chi/cors"
 	"github.com/jmoiron/sqlx"
 	_ "github.com/mattn/go-sqlite3"
+	"github.com/redis/go-redis/v9"
 	"github.com/sashabaranov/go-openai"
 	"go.uber.org/zap"
 	"google.golang.org/grpc"
@@ -58,6 +65,7 @@ type App struct {
 	pool         *worker.Pool
 	s3Client     *s3.Client
 	openaiClient *openai.Client
+	redisClient  *redis.Client
 
 	// Repositories
 	subtitleRepo     repository.SubtitleRepository
@@ -97,6 +105,7 @@ type App struct {
 	chatSvc          *service.ChatService
 	qdrantStore      *ragStorage.QdrantStore
 	notebookSvc      *service.NotebookService
+	llmRouter        *llm.Router
 
 	// Handlers
 	subtitleHandler       *handler.SubtitleHandler
@@ -181,8 +190,8 @@ func New(configPath string) (*App, error) {
 
 	// Initialize workflow manager (durable workflows)
 	if err := app.initWorkflowManager(); err != nil {
-		app.logger.Warn("Failed to initialize workflow manager", zap.Error(err))
 		// Continue without workflow manager - not critical
+		app.logger.Warn("Failed to initialize workflow manager", zap.Error(err))
 	}
 
 	// Initialize handlers
@@ -300,6 +309,9 @@ func (app *App) initServices(cfg *config.Config) error {
 	app.storageSvc = storage.NewStorageService(app.logger)
 	app.statusSvc = service.NewStatusService(app.logger, app.storageSvc)
 
+	// Initialize Redis client (optional — if addr is empty, Redis is disabled).
+	app.initRedis(cfg)
+
 	// Start status cleanup goroutine to prevent memory leaks from unbounded status maps
 	app.statusCleanupCtx, app.statusCleanupCancel = context.WithCancel(context.Background())
 	go app.statusSvc.CleanupOldStatuses(app.statusCleanupCtx, 24*time.Hour)
@@ -412,16 +424,33 @@ func (app *App) initRAGServices(cfg *config.Config) {
 	var err error
 	app.embeddingSvc, err = service.NewEmbeddingService(cfg.RAG.Embedding, app.logger)
 	if err != nil {
+		// Continue without embedding service - some RAG features may still work
 		app.logger.Error("failed to create embedding service, RAG will be limited",
 			zap.Error(err),
 			zap.String("provider", cfg.RAG.Embedding.Provider))
-		// Continue without embedding service - some RAG features may still work
 	} else {
 		app.logger.Info("embedding service initialized",
 			zap.String("provider", app.embeddingSvc.GetProviderName()),
 			zap.String("model", app.embeddingSvc.GetModel()),
 			zap.Int("dimensions", app.embeddingSvc.GetDimensions()),
 		)
+
+		// When using Voyage provider, optionally wrap with Redis-backed cache.
+		if strings.ToLower(cfg.RAG.Embedding.Provider) == "voyage" && app.redisClient != nil {
+			voyageCfg := embedding.VoyageConfig{
+				APIKey:     cfg.RAG.Embedding.APIKey,
+				Model:      cfg.RAG.Embedding.Model,
+				Dimensions: cfg.RAG.Embedding.Dimensions,
+				BatchSize:  cfg.RAG.Embedding.BatchSize,
+			}
+			if voyageProvider, vErr := embedding.NewVoyageProvider(voyageCfg, app.logger); vErr == nil {
+				cachedProvider := embedding.NewCachedProvider(voyageProvider, app.redisClient, app.logger)
+				app.embeddingSvc.SetProvider(cachedProvider)
+				app.logger.Info("Voyage embedding provider wired with Redis cache")
+			} else {
+				app.logger.Warn("failed to create voyage embedding provider for Redis cache", zap.Error(vErr))
+			}
+		}
 	}
 
 	// Initialize Qdrant Store (if embedding service is available)
@@ -503,6 +532,32 @@ func (app *App) initRAGServices(cfg *config.Config) {
 	app.ragSummarySvc.SetHybridSearchService(app.hybridSearchSvc)
 	app.logger.Info("RAG summary service initialized with BM25 fallback")
 
+	// Build and wire LLM router (optional — only when Anthropic key is configured).
+	app.llmRouter = app.buildLLMRouter(cfg)
+	if app.llmRouter != nil {
+		app.ragSummarySvc.SetLLMRouter(app.llmRouter)
+		app.logger.Info("LLM router wired into RAG summary service")
+	}
+
+	// Wire the hierarchical RAG pipeline (optional — requires Qdrant + embedding).
+	if app.qdrantStore != nil && app.embeddingSvc != nil {
+		vecAdapter := service.NewQdrantVectorSearchAdapter(app.qdrantStore)
+		hierRetriever := retrieval.NewHierarchicalRetriever(vecAdapter, app.embeddingSvc)
+
+		voyageReranker := reranker.NewVoyageReranker(reranker.VoyageRerankerConfig{
+			APIKey: cfg.Voyage.APIKey,
+			Model:  "rerank-2.5",
+		})
+		adaptiveReranker := reranker.NewAdaptiveReranker(voyageReranker)
+		budgetMgr := retrieval.DefaultBudgetManager()
+
+		citFetcher := service.NewChunkCitationFetcher(app.chunkRepo, app.subtitleRepo)
+		citResolver := citation.NewResolver(citFetcher)
+
+		app.ragSummarySvc.SetHierarchicalPipeline(hierRetriever, adaptiveReranker, budgetMgr, citResolver)
+		app.logger.Info("Hierarchical RAG pipeline wired (L1→L2→L3 + AdaptiveReranker + CitationResolver)")
+	}
+
 	// Initialize Chat service
 	app.chatSvc = service.NewChatService(
 		app.hybridSearchSvc,
@@ -535,6 +590,75 @@ func (app *App) initRAGServices(cfg *config.Config) {
 	if app.providerFactory != nil {
 		app.notebookSvc.SetProviderFactory(app.providerFactory)
 		app.logger.Info("Notebook service initialized with AI provider factory")
+	}
+}
+
+// buildLLMRouter constructs an LLM router with all configured providers.
+// Returns nil when no LLM provider keys are present so callers gracefully
+// degrade to the existing ProviderFactory path.
+func (app *App) buildLLMRouter(cfg *config.Config) *llm.Router {
+	routerCfg := llm.RouterConfig{
+		Rules: llm.DefaultTierRules(),
+	}
+
+	// Anthropic / Claude
+	if cfg.Anthropic.APIKey != "" {
+		routerCfg.Anthropic = &llm.AnthropicConfig{
+			APIKey: cfg.Anthropic.APIKey,
+			Model:  cfg.Anthropic.Model,
+		}
+	}
+
+	// OpenAI (reuse existing key from AI config)
+	if cfg.AI.OpenAI.APIKey != "" {
+		routerCfg.OpenAI = &llm.OpenAILLMConfig{
+			APIKey:  cfg.AI.OpenAI.APIKey,
+			BaseURL: cfg.AI.OpenAI.BaseURL,
+			Model:   "gpt-4-turbo",
+		}
+	}
+
+	if routerCfg.Anthropic == nil && routerCfg.OpenAI == nil && routerCfg.Gemini == nil {
+		app.logger.Info("no LLM router providers configured — using ProviderFactory for generation")
+		return nil
+	}
+
+	router, err := llm.NewRouter(routerCfg, app.logger)
+	if err != nil {
+		app.logger.Warn("failed to create LLM router, falling back to ProviderFactory", zap.Error(err))
+		return nil
+	}
+
+	app.logger.Info("LLM router created")
+	return router
+}
+
+// initRedis initializes the optional Redis client for embedding caching.
+// If cfg.Redis.Addr is empty, Redis is disabled and app.redisClient remains nil.
+func (app *App) initRedis(cfg *config.Config) {
+	if cfg.Redis.Addr == "" {
+		app.logger.Info("Redis disabled (REDIS_ADDR not set) — using in-memory embedding cache")
+		return
+	}
+
+	app.redisClient = redis.NewClient(&redis.Options{
+		Addr:     cfg.Redis.Addr,
+		Password: cfg.Redis.Password,
+		DB:       cfg.Redis.DB,
+	})
+	// Quick connectivity check.
+	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
+	defer cancel()
+
+	if err := app.redisClient.Ping(ctx).Err(); err != nil {
+		app.logger.Warn("Redis ping failed — disabling Redis embedding cache",
+			zap.String("addr", cfg.Redis.Addr),
+			zap.Error(err),
+		)
+
+		app.redisClient = nil
+	} else {
+		app.logger.Info("Redis connected", zap.String("addr", cfg.Redis.Addr))
 	}
 }
 
@@ -1000,6 +1124,8 @@ func convertConfig(cfg *config.Config) *appconfig.Config {
 	}
 
 	return &appconfig.Config{
+		Anthropic: cfg.Anthropic,
+		Voyage:    cfg.Voyage,
 		App: appconfig.AppConfig{
 			Name:    "downsub",
 			Version: version.Get(),

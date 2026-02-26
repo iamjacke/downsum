@@ -3,6 +3,7 @@ package middleware
 import (
 	"net/http"
 	"os"
+	"strings"
 
 	"go.uber.org/zap"
 )
@@ -17,15 +18,34 @@ type AdminAuthConfig struct {
 	DisableInProduction bool
 }
 
-// NewAdminAuthConfig creates admin auth config from environment variables
-// Returns error if credentials are not set and DisableInProduction is true
+// NewAdminAuthConfig creates admin auth config from environment variables.
+//
+// Credential resolution order (first non-empty wins):
+//  1. ADMIN_CREDS=login:password   (single env var, colon-separated)
+//  2. ADMIN_USERNAME + ADMIN_PASSWORD (two separate env vars, legacy)
+//
+// If no credentials are configured the middleware will deny all access.
 func NewAdminAuthConfig(logger *zap.Logger) *AdminAuthConfig {
+	username, password := parseAdminCreds()
 	return &AdminAuthConfig{
-		Username:            os.Getenv("ADMIN_USERNAME"),
-		Password:            os.Getenv("ADMIN_PASSWORD"),
+		Username:            username,
+		Password:            password,
 		Logger:              logger,
 		DisableInProduction: os.Getenv("APP_ENV") == "production" || os.Getenv("APP_ENV") == "PROD",
 	}
+}
+
+// parseAdminCreds reads credentials in priority order:
+// 1. ADMIN_CREDS="login:password"
+// 2. ADMIN_USERNAME + ADMIN_PASSWORD (separate vars)
+func parseAdminCreds() (username, password string) {
+	if creds := os.Getenv("ADMIN_CREDS"); creds != "" {
+		if idx := strings.IndexByte(creds, ':'); idx > 0 {
+			return creds[:idx], creds[idx+1:]
+		}
+	}
+
+	return os.Getenv("ADMIN_USERNAME"), os.Getenv("ADMIN_PASSWORD")
 }
 
 // IsConfigured returns true if admin credentials are explicitly configured
@@ -54,16 +74,21 @@ func AdminAuthMiddlewareWithConfig(config *AdminAuthConfig) func(http.Handler) h
 							zap.String("path", r.URL.Path),
 						)
 					}
+
 					http.Error(w, "Admin access disabled", http.StatusForbidden)
+
 					return
 				}
+
 				// In development without credentials, log warning but allow with env check
 				if config.Logger != nil {
 					config.Logger.Warn("Admin credentials not configured - admin endpoints require ADMIN_USERNAME and ADMIN_PASSWORD",
 						zap.String("remote_addr", r.RemoteAddr),
 					)
 				}
+
 				http.Error(w, "Admin credentials not configured", http.StatusForbidden)
+
 				return
 			}
 

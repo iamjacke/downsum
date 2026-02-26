@@ -264,20 +264,8 @@ func (h *AuthHandler) Refresh(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "User not found", http.StatusUnauthorized)
 		return
 	}
-	stored, err := h.authConfig.UserService.GetRefreshToken(user.ID)
-	if err != nil || stored == "" {
-		h.logger.Error("Failed to get stored refresh token", zap.Error(err))
-		http.Error(w, "Refresh token mismatch", http.StatusUnauthorized)
-		return
-	}
-
-	if stored != refreshCookie.Value {
-		h.logger.Error("Refresh token mismatch",
-			zap.Int64("user_id", user.ID))
-		http.Error(w, "Refresh token mismatch", http.StatusUnauthorized)
-		return
-	}
-	// Generate new tokens
+	// Generate new tokens before the CAS so the atomic swap either fully succeeds or
+	// leaves the DB unchanged — no partial state possible.
 	accessToken, err := utils.GenerateAccessToken(h.jwtSecret, user.ID, user.Email)
 	if err != nil {
 		http.Error(w, "Failed to generate access token", http.StatusInternalServerError)
@@ -288,8 +276,18 @@ func (h *AuthHandler) Refresh(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Failed to generate refresh token", http.StatusInternalServerError)
 		return
 	}
-	if err := h.authConfig.UserService.SetRefreshToken(user.ID, newRefreshToken); err != nil {
+	// Atomic compare-and-swap: only rotates token if the stored value still matches
+	// the cookie. Concurrent requests with the same token will lose the race and get 401.
+	swapped, err := h.authConfig.UserService.CompareAndSwapRefreshToken(user.ID, refreshCookie.Value, newRefreshToken)
+	if err != nil {
+		h.logger.Error("Failed to rotate refresh token", zap.Int64("user_id", user.ID), zap.Error(err))
 		http.Error(w, "Failed to save refresh token", http.StatusInternalServerError)
+		return
+	}
+	if !swapped {
+		h.logger.Warn("Refresh token already rotated (concurrent request)",
+			zap.Int64("user_id", user.ID))
+		http.Error(w, "Refresh token mismatch", http.StatusUnauthorized)
 		return
 	}
 	setAuthCookies(w, accessToken, newRefreshToken)

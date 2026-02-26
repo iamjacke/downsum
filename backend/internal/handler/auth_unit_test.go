@@ -252,8 +252,7 @@ func TestAuthHandler_Refresh(t *testing.T) {
 			name: "successful_refresh_with_valid_token",
 			setupMocks: func(m *mocks.UserService) {
 				m.On("GetUserByID", testUser.ID).Return(testUser, nil)
-				m.On("GetRefreshToken", testUser.ID).Return(validRefreshToken, nil)
-				m.On("SetRefreshToken", testUser.ID, mock.AnythingOfType("string")).Return(nil)
+				m.On("CompareAndSwapRefreshToken", testUser.ID, validRefreshToken, mock.AnythingOfType("string")).Return(true, nil)
 			},
 			setupRequest: func(r *http.Request) {
 				r.AddCookie(&http.Cookie{
@@ -326,7 +325,7 @@ func TestAuthHandler_Refresh(t *testing.T) {
 			name: "refresh_token_mismatch_returns_401",
 			setupMocks: func(m *mocks.UserService) {
 				m.On("GetUserByID", testUser.ID).Return(testUser, nil)
-				m.On("GetRefreshToken", testUser.ID).Return("different-token", nil)
+				m.On("CompareAndSwapRefreshToken", testUser.ID, validRefreshToken, mock.AnythingOfType("string")).Return(false, nil)
 			},
 			setupRequest: func(r *http.Request) {
 				r.AddCookie(&http.Cookie{
@@ -343,8 +342,7 @@ func TestAuthHandler_Refresh(t *testing.T) {
 			name: "set_refresh_token_error_returns_500",
 			setupMocks: func(m *mocks.UserService) {
 				m.On("GetUserByID", testUser.ID).Return(testUser, nil)
-				m.On("GetRefreshToken", testUser.ID).Return(validRefreshToken, nil)
-				m.On("SetRefreshToken", testUser.ID, mock.AnythingOfType("string")).Return(errors.New("database error"))
+				m.On("CompareAndSwapRefreshToken", testUser.ID, validRefreshToken, mock.AnythingOfType("string")).Return(false, errors.New("database error"))
 			},
 			setupRequest: func(r *http.Request) {
 				r.AddCookie(&http.Cookie{
@@ -579,8 +577,7 @@ func TestSetAuthCookies(t *testing.T) {
 	logger := zap.NewNop()
 	userService := new(mocks.UserService)
 	userService.On("GetUserByID", testUser.ID).Return(testUser, nil)
-	userService.On("GetRefreshToken", testUser.ID).Return(validRefreshToken, nil)
-	userService.On("SetRefreshToken", testUser.ID, mock.AnythingOfType("string")).Return(nil)
+	userService.On("CompareAndSwapRefreshToken", testUser.ID, validRefreshToken, mock.AnythingOfType("string")).Return(true, nil)
 
 	authConfig := middleware.NewAuthConfig("test-client-id", "test-secret", "http://localhost/callback", logger, userService)
 	userSettingsService := new(mocks.UserSettingsService)
@@ -688,8 +685,7 @@ func TestAuthHandler_ConcurrentRefresh(t *testing.T) {
 			logger := zap.NewNop()
 			userService := new(mocks.UserService)
 			userService.On("GetUserByID", testUser.ID).Return(testUser, nil)
-			userService.On("GetRefreshToken", testUser.ID).Return(validRefreshToken, nil)
-			userService.On("SetRefreshToken", testUser.ID, mock.AnythingOfType("string")).Return(nil)
+			userService.On("CompareAndSwapRefreshToken", testUser.ID, validRefreshToken, mock.AnythingOfType("string")).Return(true, nil)
 
 			authConfig := middleware.NewAuthConfig("test-client-id", "test-secret", "http://localhost/callback", logger, userService)
 			userSettingsService := new(mocks.UserSettingsService)

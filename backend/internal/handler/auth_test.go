@@ -305,6 +305,13 @@ func (m *mockUserService) SetRefreshToken(userID int64, token string) error {
 	return nil
 }
 func (m *mockUserService) GetRefreshToken(userID int64) (string, error) { return m.refreshToken, nil }
+func (m *mockUserService) CompareAndSwapRefreshToken(userID int64, oldToken, newToken string) (bool, error) {
+	if m.refreshToken == oldToken {
+		m.refreshToken = newToken
+		return true, nil
+	}
+	return false, nil
+}
 
 // Command to run only this test:
 // GOOGLE_CLIENT_ID=... GOOGLE_CLIENT_SECRET=... GOOGLE_REDIRECT_URL=... go test -v -tags=integration ./internal/handler -run ^TestAuthHandler_GoogleOAuth2_Integration$

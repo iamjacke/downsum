@@ -96,5 +96,6 @@ func (m *mockUserService) UpdateUser(user *model.User) error                { re
 func (m *mockUserService) DeleteUser(id int64) error                        { return nil }
 func (m *mockUserService) SetRefreshToken(userID int64, token string) error { return nil }
 func (m *mockUserService) GetRefreshToken(userID int64) (string, error)     { return "", nil }
-
-// ... implement other methods of the UserService interface ...
+func (m *mockUserService) CompareAndSwapRefreshToken(userID int64, oldToken, newToken string) (bool, error) {
+	return true, nil
+}

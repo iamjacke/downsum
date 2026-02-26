@@ -14,10 +14,14 @@ import (
 	"time"
 
 	"github.com/Jacke/downsum/internal/config"
+	"github.com/Jacke/downsum/internal/llm"
 	"github.com/Jacke/downsum/internal/metrics"
 	"github.com/Jacke/downsum/internal/model"
+	"github.com/Jacke/downsum/internal/reranker"
 	"github.com/Jacke/downsum/internal/repository"
+	"github.com/Jacke/downsum/internal/retrieval"
 	"github.com/Jacke/downsum/internal/storage"
+	"github.com/Jacke/downsum/pkg/citation"
 	"github.com/google/uuid"
 	"go.uber.org/zap"
 )
@@ -33,14 +37,99 @@ type RAGSummaryService struct {
 	chunkRepo        repository.ChunkRepository
 	storage          storage.Storage
 	providerFactory  *ProviderFactory
+	llmRouter        *llm.Router // Optional: when set, used instead of providerFactory for generation
 	tokenCounter     *TokenCounter
 	apiUsageLogger   *APIUsageLogger
 	logger           *zap.Logger
 	ragConfig        config.RAGConfig
 	aiConfig         config.AIConfig
+
+	// Hierarchical RAG pipeline (optional, set via SetHierarchicalPipeline).
+	hierRetriever *retrieval.HierarchicalRetriever
+	hierReranker  reranker.Reranker
+	hierBudget    *retrieval.BudgetManager
+	citationRes   *citation.Resolver
 }
 
-// NewRAGSummaryService creates a new RAG summary service
+// ─── Vector-store adapter ──────────────────────────────────────────────────────
+
+// qdrantVectorSearchAdapter adapts storage.VectorStore to the retrieval.VectorSearcher interface.
+type qdrantVectorSearchAdapter struct {
+	store storage.VectorStore
+}
+
+func (a *qdrantVectorSearchAdapter) Search(ctx context.Context, query []float32, topK int, filter map[string]any) ([]retrieval.VectorSearchResult, error) {
+	results, err := a.store.Search(ctx, query, topK, filter)
+	if err != nil {
+		return nil, err
+	}
+
+	out := make([]retrieval.VectorSearchResult, len(results))
+
+	for i, r := range results {
+		out[i] = retrieval.VectorSearchResult{
+			ID:       r.ID,
+			Score:    r.Score,
+			Metadata: r.Metadata,
+		}
+	}
+	return out, nil
+}
+
+// NewQdrantVectorSearchAdapter wraps a storage.VectorStore as a retrieval.VectorSearcher.
+func NewQdrantVectorSearchAdapter(store storage.VectorStore) retrieval.VectorSearcher {
+	return &qdrantVectorSearchAdapter{store: store}
+}
+
+// ─── Citation fetcher adapter ──────────────────────────────────────────────────
+
+// chunkCitationFetcher adapts repository types to the citation.Fetcher interface.
+type chunkCitationFetcher struct {
+	chunkRepo    repository.ChunkRepository
+	subtitleRepo repository.SubtitleRepository
+}
+
+func (f *chunkCitationFetcher) GetChunksByIDs(ctx context.Context, ids []string) ([]citation.Chunk, error) {
+	chunks, err := f.chunkRepo.GetByIDs(ctx, ids)
+	if err != nil {
+		return nil, err
+	}
+
+	out := make([]citation.Chunk, len(chunks))
+
+	for i, ch := range chunks {
+		out[i] = citation.Chunk{
+			ID:       ch.ID,
+			SourceID: fmt.Sprintf("%d", ch.SubtitleID),
+			Content:  ch.Content,
+		}
+	}
+	return out, nil
+}
+
+func (f *chunkCitationFetcher) GetSourceTitle(ctx context.Context, sourceID string) (string, error) {
+	var id int64
+
+	fmt.Sscanf(sourceID, "%d", &id) //nolint:errcheck
+
+	sub, err := f.subtitleRepo.GetByID(ctx, id)
+	if err != nil {
+		return sourceID, nil // graceful fallback
+	}
+	if sub.Title != "" {
+		return sub.Title, nil
+	}
+	return sub.VideoID, nil
+}
+
+// NewChunkCitationFetcher creates a citation.Fetcher backed by repository types.
+func NewChunkCitationFetcher(chunkRepo repository.ChunkRepository, subtitleRepo repository.SubtitleRepository) citation.Fetcher {
+	return &chunkCitationFetcher{chunkRepo: chunkRepo, subtitleRepo: subtitleRepo}
+}
+
+// NewRAGSummaryService creates a new RAG summary service.
+//
+//nolint:gocritic // ragConfig/aiConfig are large structs; changing signatures is out of scope
 func NewRAGSummaryService(
 	embeddingService *EmbeddingService,
 	chunkingService *RAGChunkingService,
@@ -76,6 +165,215 @@ func NewRAGSummaryService(
 // SetHybridSearchService sets the hybrid search service for BM25 fallback
 func (s *RAGSummaryService) SetHybridSearchService(hybridSearch *HybridSearchService) {
 	s.hybridSearch = hybridSearch
+}
+
+// SetLLMRouter sets an optional LLM router that, when present, replaces the
+// ProviderFactory for generation tasks.  This enables direct Claude / Gemini
+// access without going through OpenRouter.
+func (s *RAGSummaryService) SetLLMRouter(r *llm.Router) {
+	s.llmRouter = r
+}
+
+// SetHierarchicalPipeline wires the full hierarchical RAG pipeline components.
+// Once set, GenerateDeepSummaryV2 uses them instead of the flat vector search.
+func (s *RAGSummaryService) SetHierarchicalPipeline(
+	ret *retrieval.HierarchicalRetriever,
+	rer reranker.Reranker,
+	budget *retrieval.BudgetManager,
+	cit *citation.Resolver,
+) {
+	s.hierRetriever = ret
+	s.hierReranker = rer
+	s.hierBudget = budget
+	s.citationRes = cit
+}
+
+// GenerateDeepSummaryV2 uses the full hierarchical RAG pipeline:
+//
+//	query → HierarchicalRetriever → AdaptiveReranker → LLM → citations
+//
+// Falls back to GenerateDeepSummary when the pipeline components are not wired.
+func (s *RAGSummaryService) GenerateDeepSummaryV2(ctx context.Context, req *model.DeepSummaryRequest) (*model.DeepSummaryResponse, error) {
+	if s.hierRetriever == nil || s.hierReranker == nil {
+		s.logger.Debug("hierarchical pipeline not configured, falling back to GenerateDeepSummary")
+		return s.GenerateDeepSummary(ctx, req)
+	}
+
+	startTime := time.Now()
+
+	s.logger.Info("generating deep summary v2 (hierarchical)",
+		zap.Int64("subtitle_id", req.SubtitleID),
+		zap.String("query", req.CustomQuery),
+	)
+
+	query := s.buildSearchQuery(req)
+	if query == "" {
+		query = "key points"
+	}
+
+	// Build a filter scoped to this subtitle.
+	sourceFilter := map[string]any{
+		"subtitle_id": req.SubtitleID,
+	}
+
+	// ── L1 → L2 → L3 hierarchical retrieval ────────────────────────────────
+	hierChunks, err := s.hierRetriever.Retrieve(ctx, query, sourceFilter)
+	if err != nil {
+		s.logger.Warn("hierarchical retrieval failed, falling back to v1",
+			zap.Error(err), zap.Int64("subtitle_id", req.SubtitleID))
+		return s.GenerateDeepSummary(ctx, req)
+	}
+	if len(hierChunks) == 0 {
+		s.logger.Debug("hierarchical retrieval returned no results, falling back to v1",
+			zap.Int64("subtitle_id", req.SubtitleID))
+		return s.GenerateDeepSummary(ctx, req)
+	}
+
+	// ── Adaptive re-ranking ─────────────────────────────────────────────────
+	docs := make([]reranker.Document, len(hierChunks))
+	for i, rc := range hierChunks {
+		docs[i] = reranker.Document{
+			ID:      rc.Chunk.ID,
+			Content: rc.Chunk.Content,
+			Score:   rc.Score,
+		}
+	}
+
+	topK := s.ragConfig.Retrieval.TopK
+	if topK <= 0 {
+		topK = 10
+	}
+
+	ranked, err := s.hierReranker.Rerank(ctx, query, docs, topK)
+	if err != nil {
+		s.logger.Warn("reranking failed, falling back to top-K from retrieval",
+			zap.Error(err))
+		// Build ranked manually from hierChunks.
+		n := topK
+		if n > len(hierChunks) {
+			n = len(hierChunks)
+		}
+		ranked = make([]reranker.RankedDocument, n)
+
+		for i := range ranked {
+			ranked[i] = reranker.RankedDocument{
+				Document:    docs[i],
+				RerankScore: docs[i].Score,
+				Rank:        i + 1,
+			}
+		}
+	}
+
+	// ── Build context string ────────────────────────────────────────────────
+	var sb strings.Builder
+
+	for _, rd := range ranked {
+		if rd.Document.Content != "" {
+			sb.WriteString(rd.Document.Content)
+			sb.WriteString("\n\n---\n\n")
+		}
+	}
+	contextText := strings.TrimSuffix(sb.String(), "\n\n---\n\n")
+
+	// ── LLM generation ─────────────────────────────────────────────────────
+	language := req.Language
+	if language == "" {
+		language = "en"
+	}
+
+	prompt := buildDeepSummaryPrompt(contextText, req.CustomQuery, req.FocusAreas, req.ToneStyle, req.MaxLength, language)
+
+	provider, err := s.getProvider(req.Provider)
+	if err != nil {
+		return nil, fmt.Errorf("v2: get provider: %w", err)
+	}
+
+	modelName := req.Model
+	if modelName == "" {
+		modelName = s.aiConfig.Summarization.DefaultModel
+	}
+
+	temperature := req.Temperature
+	if temperature == 0 {
+		temperature = s.aiConfig.Summarization.Temperature
+	}
+
+	maxTokens := req.MaxTokens
+	if maxTokens == 0 {
+		maxTokens = s.aiConfig.Summarization.MaxTokens
+	}
+
+	completionReq := &CompletionRequest{
+		Model: modelName,
+		Messages: []Message{
+			{Role: "system", Content: "You are an expert analyst. Provide focused, detailed summaries based on the user's requirements."},
+			{Role: "user", Content: prompt},
+		},
+		Temperature: temperature,
+		MaxTokens:   maxTokens,
+	}
+
+	resp, err := provider.GenerateCompletion(ctx, completionReq)
+	if err != nil {
+		return nil, fmt.Errorf("v2: generate completion: %w", err)
+	}
+
+	// ── Citation resolution ─────────────────────────────────────────────────
+	chunkIDs := make([]string, len(ranked))
+
+	scores := make(map[string]float64, len(ranked))
+
+	for i, rd := range ranked {
+		chunkIDs[i] = rd.Document.ID
+		scores[rd.Document.ID] = rd.RerankScore
+	}
+
+	var citations []model.Citation
+
+	if s.citationRes != nil {
+		pkgCits, citErr := s.citationRes.Resolve(ctx, chunkIDs, scores)
+		if citErr != nil {
+			s.logger.Warn("citation resolution failed", zap.Error(citErr))
+		} else {
+			citations = make([]model.Citation, len(pkgCits))
+			for i, c := range pkgCits {
+				citations[i] = model.Citation{
+					ChunkID:        c.ChunkID,
+					TextPreview:    c.Snippet,
+					RelevanceScore: float32(c.Score),
+				}
+			}
+		}
+	}
+
+	summaryID := uuid.NewString()
+	processingTime := int(time.Since(startTime).Milliseconds())
+
+	metrics.RAGProcessingDuration.WithLabelValues("deep_summary_v2", "success").Observe(time.Since(startTime).Seconds())
+	metrics.RAGOperations.WithLabelValues("deep_summary_v2", "success").Inc()
+
+	s.logger.Info("deep summary v2 generated",
+		zap.Int64("subtitle_id", req.SubtitleID),
+		zap.Int("chunks_retrieved", len(hierChunks)),
+		zap.Int("chunks_reranked", len(ranked)),
+	)
+
+	return &model.DeepSummaryResponse{
+		ID:         summaryID,
+		SubtitleID: req.SubtitleID,
+		Tier:       "deep",
+		Status:     "completed",
+		Content:    resp.Content,
+		Citations:  citations,
+		Metadata: &model.SummaryMetadata{
+			TokenCount:      resp.InputTokens + resp.OutputTokens,
+			Model:           modelName,
+			Provider:        provider.GetProviderName(),
+			ChunksRetrieved: len(ranked),
+			ProcessingTimeMs: processingTime,
+			GeneratedAt:     time.Now().Format(time.RFC3339),
+		},
+	}, nil
 }
 
 // ProcessSubtitleForRAG processes a subtitle for RAG: chunks it, generates embeddings, and stores in vector DB
@@ -1011,7 +1309,9 @@ func (s *RAGSummaryService) parseBaseSummaryResponse(content string) (*model.Bas
 	return &data, nil
 }
 
-// parseDeepSummaryResponse parses the AI response into DeepSummaryData
+// parseDeepSummaryResponse parses the AI response into DeepSummaryData.
+//
+//nolint:unparam // error return kept for API consistency; may return errors in future
 func (s *RAGSummaryService) parseDeepSummaryResponse(content string) (*model.DeepSummaryData, error) {
 	content = strings.TrimSpace(content)
 
@@ -1174,8 +1474,22 @@ func (s *RAGSummaryService) getBaseSummaryData(ctx context.Context, videoID stri
 	return &baseSummaryData, nil
 }
 
-// getProvider returns the AI provider by name or default
+// getProvider returns the AI provider by name or default.
+// When an LLM router is set it takes precedence over the provider factory so
+// that callers automatically benefit from direct Claude / Gemini access.
 func (s *RAGSummaryService) getProvider(providerName string) (AIProvider, error) {
+	if s.llmRouter != nil {
+		// Derive tier from provider name: "anthropic" / "claude" → pro.
+		tier := "free"
+
+		switch providerName {
+		case "anthropic", "claude", "pro":
+			tier = "pro"
+		case "enterprise":
+			tier = "enterprise"
+		}
+		return newLLMRouterAdapter(s.llmRouter, tier), nil
+	}
 	if providerName != "" {
 		return s.providerFactory.GetProvider(providerName)
 	}
@@ -1289,7 +1603,7 @@ func (s *RAGSummaryService) getCachedDeepSummary(ctx context.Context, req *model
 							citationsPath := filepath.Join(filepath.Dir(summary.StoragePath), fmt.Sprintf("citations_%s.json", summary.ID))
 							var citations []model.Citation
 							if citationsData, err := s.storage.Get(ctx, citationsPath); err == nil {
-								json.Unmarshal(citationsData, &citations)
+								_ = json.Unmarshal(citationsData, &citations)
 							}
 
 							return &model.DeepSummaryResponse{
@@ -1334,7 +1648,6 @@ func (s *RAGSummaryService) getInFlightDeepSummary(ctx context.Context, req *mod
 		// Only check pending or processing deep summaries
 		if (summary.Status == "pending" || summary.Status == "processing") &&
 			strings.Contains(summary.StoragePath, "deep_") {
-
 			if summary.Language != req.Language {
 				continue
 			}
@@ -1494,7 +1807,6 @@ func (s *RAGSummaryService) GenerateDeepSummaryStream(ctx context.Context, req *
 			zap.Error(err),
 			zap.Int64("subtitle_id", req.SubtitleID),
 		)
-		// Continue without retrieved chunks
 	}
 
 	// Build context from retrieved chunks
@@ -1643,6 +1955,7 @@ Language: %s`, language)
 	}
 
 	lengthGuide := "medium detail"
+
 	switch maxLength {
 	case "brief":
 		lengthGuide = "concise, 2-3 paragraphs"

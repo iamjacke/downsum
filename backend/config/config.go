@@ -94,6 +94,15 @@ type Config struct {
 		APIKey string `yaml:"api_key" env:"OPENAI_API_KEY"`
 	} `yaml:"openai"`
 
+	// Anthropic settings
+	Anthropic appconfig.AnthropicConfig `yaml:"anthropic"`
+
+	// Voyage AI settings
+	Voyage appconfig.VoyageConfig `yaml:"voyage"`
+
+	// Redis settings (optional, for embedding cache)
+	Redis appconfig.RedisConfig `yaml:"redis"`
+
 	// AI settings
 	AI appconfig.AIConfig `yaml:"ai"`
 
@@ -261,6 +270,15 @@ func loadFromEnv(cfg *Config) error {
 
 	// OpenAI settings
 	cfg.OpenAI.APIKey = getEnv("OPENAI_API_KEY", cfg.OpenAI.APIKey)
+
+	// Anthropic settings
+	cfg.Anthropic.APIKey = getEnv("ANTHROPIC_API_KEY", cfg.Anthropic.APIKey)
+	cfg.Anthropic.Model = getEnv("ANTHROPIC_MODEL", cfg.Anthropic.Model)
+
+	// Voyage AI settings
+	cfg.Voyage.APIKey = getEnv("VOYAGE_API_KEY", cfg.Voyage.APIKey)
+	cfg.Voyage.ModelPro = getEnv("VOYAGE_MODEL_PRO", cfg.Voyage.ModelPro)
+	cfg.Voyage.ModelFree = getEnv("VOYAGE_MODEL_FREE", cfg.Voyage.ModelFree)
 
 	// AI provider settings
 	cfg.AI.DefaultProvider = getEnv("AI_DEFAULT_PROVIDER", cfg.AI.DefaultProvider)

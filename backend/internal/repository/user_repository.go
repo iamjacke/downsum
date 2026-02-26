@@ -119,6 +119,25 @@ func (r *UserRepository) SetRefreshToken(userID int64, token string) error {
 	return err
 }
 
+// CompareAndSwapRefreshToken atomically replaces oldToken with newToken.
+// Returns (true, nil) on success, (false, nil) if oldToken didn't match (concurrent rotation).
+func (r *UserRepository) CompareAndSwapRefreshToken(userID int64, oldToken, newToken string) (bool, error) {
+	res, err := r.db.Exec(
+		"UPDATE users SET refresh_token = ?, updated_at = ? WHERE id = ? AND refresh_token = ?",
+		newToken, time.Now(), userID, oldToken,
+	)
+	if err != nil {
+		return false, err
+	}
+
+	n, err := res.RowsAffected()
+	if err != nil {
+		return false, err
+	}
+
+	return n > 0, nil
+}
+
 // GetRefreshToken returns the refresh token for a user
 func (r *UserRepository) GetRefreshToken(userID int64) (string, error) {
 	var token sql.NullString

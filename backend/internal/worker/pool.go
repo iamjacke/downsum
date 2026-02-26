@@ -397,6 +397,10 @@ func (p *Pool) maybeScheduleHeal(task *Task, failure *TaskFailure) bool {
 }
 
 func (p *Pool) buildHealTask(task *Task, plan HealPlan) *Task {
+	if task == nil {
+		return nil
+	}
+
 	var next *Task
 	if plan.Task != nil {
 		next = plan.Task.Clone()

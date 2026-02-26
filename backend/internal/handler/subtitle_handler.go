@@ -368,12 +368,19 @@ func (h *SubtitleHandler) FetchHandler(w http.ResponseWriter, r *http.Request) {
 
 	// Submit task to worker pool in parallel.
 	// Use context.Background() — r.Context() is cancelled once the HTTP response is sent.
+	// On failure, mark the subtitle record as failed so it does not remain in "pending" forever.
 	go func() {
 		if err := h.taskSvc.SubmitSubtitleFetch(context.Background(), videoID, templateID, language, skipSummary); err != nil {
-			h.logger.Error("Failed to submit task",
+			h.logger.Error("Failed to submit subtitle fetch task, marking record as failed",
 				zap.String("videoID", videoID),
 				zap.Error(err),
 			)
+			if _, saveErr := h.subSvc.SaveFailedSubtitle(context.Background(), videoID, url, err.Error(), "task_submission_failed"); saveErr != nil {
+				h.logger.Error("Failed to mark subtitle as failed after task submission error",
+					zap.String("videoID", videoID),
+					zap.Error(saveErr),
+				)
+			}
 		}
 	}()
 

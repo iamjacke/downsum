@@ -7,6 +7,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"strings"
 	"sync"
 	"time"
 
@@ -133,6 +134,20 @@ type cacheEntry struct {
 // Returns:
 //   - []byte: The file content
 //   - error: Any error that occurred during the operation
+// safePath resolves path relative to basePath and guards against path traversal.
+// Returns an error if the resolved path escapes basePath.
+func (s *StorageService) safePath(path string) (string, error) {
+	full := filepath.Join(s.basePath, path)
+	clean := filepath.Clean(full)
+
+	base := filepath.Clean(s.basePath)
+	if !strings.HasPrefix(clean, base+string(filepath.Separator)) && clean != base {
+		return "", errors.NewStorageError("path traversal detected", fmt.Errorf("path %q is outside storage root", path))
+	}
+
+	return clean, nil
+}
+
 func (s *StorageService) GetFile(ctx context.Context, path string) ([]byte, error) {
 	cacheKey := fmt.Sprintf("file:%s", path)
 
@@ -149,7 +164,10 @@ func (s *StorageService) GetFile(ctx context.Context, path string) ([]byte, erro
 	}
 
 	// Read from file
-	fullPath := filepath.Join(s.basePath, path)
+	fullPath, err := s.safePath(path)
+	if err != nil {
+		return nil, err
+	}
 	s.logger.Debug("reading file from disk",
 		zap.String("relative_path", path),
 		zap.String("full_path", fullPath),
@@ -189,7 +207,10 @@ func (s *StorageService) GetFile(ctx context.Context, path string) ([]byte, erro
 // Returns:
 //   - error: Any error that occurred during the operation
 func (s *StorageService) SaveFile(ctx context.Context, path string, content []byte) error {
-	fullPath := filepath.Join(s.basePath, path)
+	fullPath, err := s.safePath(path)
+	if err != nil {
+		return err
+	}
 	if err := os.MkdirAll(filepath.Dir(fullPath), 0755); err != nil {
 		return errors.NewStorageError("failed to create directory", err)
 	}
@@ -214,7 +235,10 @@ func (s *StorageService) SaveFile(ctx context.Context, path string, content []by
 // Returns:
 //   - error: Any error that occurred during the operation
 func (s *StorageService) DeleteFile(ctx context.Context, path string) error {
-	fullPath := filepath.Join(s.basePath, path)
+	fullPath, err := s.safePath(path)
+	if err != nil {
+		return err
+	}
 	if err := os.Remove(fullPath); err != nil && !os.IsNotExist(err) {
 		return errors.NewStorageError("failed to delete file", err)
 	}
@@ -237,20 +261,27 @@ func (s *StorageService) DeleteFile(ctx context.Context, path string) error {
 //   - []string: List of file paths
 //   - error: Any error that occurred during the operation
 func (s *StorageService) ListFiles(ctx context.Context, path string) ([]string, error) {
-	fullPath := filepath.Join(s.basePath, path)
+	fullPath, err := s.safePath(path)
+	if err != nil {
+		return nil, err
+	}
+
 	var files []string
 
-	err := filepath.WalkDir(fullPath, func(path string, d os.DirEntry, err error) error {
+	err = filepath.WalkDir(fullPath, func(path string, d os.DirEntry, err error) error {
 		if err != nil {
 			return err
 		}
+
 		if !d.IsDir() {
 			relPath, err := filepath.Rel(s.basePath, path)
 			if err != nil {
 				return err
 			}
+
 			files = append(files, relPath)
 		}
+
 		return nil
 	})
 
@@ -267,14 +298,17 @@ func (s *StorageService) ListFiles(ctx context.Context, path string) ([]string, 
 //   - bool: True if the file exists, false otherwise
 //   - error: Any error that occurred during the operation
 func (s *StorageService) FileExists(ctx context.Context, path string) (bool, error) {
-	fullPath := filepath.Join(s.basePath, path)
+	fullPath, err := s.safePath(path)
+	if err != nil {
+		return false, err
+	}
 	//s.logger.Info("Checking if file exists",
 	//	zap.String("relative_path", path),
 	//	zap.String("full_path", fullPath),
 	//	zap.String("base_path", s.basePath),
 	//)
 
-	_, err := os.Stat(fullPath)
+	_, err = os.Stat(fullPath)
 	if err == nil {
 		//s.logger.Info("File exists",
 		//	zap.String("path", fullPath),
@@ -411,7 +445,10 @@ func (s *StorageService) Exists(ctx context.Context, path string) (bool, error) 
 //   - io.ReadCloser: A reader for the file content
 //   - error: Any error that occurred during the operation
 func (s *StorageService) GetReader(ctx context.Context, path string) (io.ReadCloser, error) {
-	fullPath := filepath.Join(s.basePath, path)
+	fullPath, err := s.safePath(path)
+	if err != nil {
+		return nil, err
+	}
 	return os.Open(fullPath)
 }
 
@@ -425,20 +462,27 @@ func (s *StorageService) GetReader(ctx context.Context, path string) (io.ReadClo
 //   - []string: List of file paths
 //   - error: Any error that occurred during the operation
 func (s *StorageService) List(ctx context.Context, prefix string) ([]string, error) {
-	fullPath := filepath.Join(s.basePath, prefix)
+	fullPath, err := s.safePath(prefix)
+	if err != nil {
+		return nil, err
+	}
+
 	var files []string
 
-	err := filepath.WalkDir(fullPath, func(path string, d os.DirEntry, err error) error {
+	err = filepath.WalkDir(fullPath, func(path string, d os.DirEntry, err error) error {
 		if err != nil {
 			return err
 		}
+
 		if !d.IsDir() {
 			relPath, err := filepath.Rel(s.basePath, path)
 			if err != nil {
 				return err
 			}
+
 			files = append(files, relPath)
 		}
+
 		return nil
 	})
 

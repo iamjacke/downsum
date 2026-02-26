@@ -17,6 +17,8 @@ type Config struct {
 	Auth       AuthConfig       `yaml:"auth"`
 	AI         AIConfig         `yaml:"ai"`
 	OpenAI     OpenAIConfig     `yaml:"openai"` // DEPRECATED: kept for backward compatibility
+	Anthropic  AnthropicConfig  `yaml:"anthropic"`
+	Voyage     VoyageConfig     `yaml:"voyage"`
 	RAG        RAGConfig        `yaml:"rag"`
 	Worker     WorkerConfig     `yaml:"worker"`
 	Prompt     PromptConfig     `yaml:"prompt"`
@@ -26,6 +28,7 @@ type Config struct {
 	Google     GoogleConfig     `yaml:"google"`
 	RateLimit  RateLimitConfig  `yaml:"rate_limit"`
 	S3         S3Config         `yaml:"s3"`
+	Redis      RedisConfig      `yaml:"redis"`
 	Debug      bool             `yaml:"debug" env:"DEBUG" env-default:"false"`
 }
 
@@ -193,6 +196,29 @@ type SummarizerConfig struct {
 	APIKey         string `yaml:"api_key" env:"SUMMARIZER_API_KEY"`
 }
 
+// AnthropicConfig represents Anthropic (Claude) provider configuration.
+type AnthropicConfig struct {
+	APIKey string `yaml:"api_key" env:"ANTHROPIC_API_KEY"`
+	Model  string `yaml:"model" env:"ANTHROPIC_MODEL" env-default:"claude-sonnet-4-6"`
+}
+
+// VoyageConfig represents Voyage AI embedding provider configuration.
+type VoyageConfig struct {
+	APIKey   string `yaml:"api_key" env:"VOYAGE_API_KEY"`
+	ModelPro  string `yaml:"model_pro" env:"VOYAGE_MODEL_PRO" env-default:"voyage-3"`
+	ModelFree string `yaml:"model_free" env:"VOYAGE_MODEL_FREE" env-default:"voyage-3-lite"`
+}
+
+// RedisConfig represents Redis connection configuration.
+// Redis is optional — if Addr is empty the Redis client will not be created
+// and any features that depend on it (e.g. embedding cache) will fall back
+// to in-memory caching.
+type RedisConfig struct {
+	Addr     string `yaml:"addr" env:"REDIS_ADDR" env-default:""`
+	Password string `yaml:"password" env:"REDIS_PASSWORD"`
+	DB       int    `yaml:"db" env:"REDIS_DB" env-default:"0"`
+}
+
 // RAGConfig represents RAG (Retrieval-Augmented Generation) configuration
 type RAGConfig struct {
 	Enabled     bool              `yaml:"enabled" env:"RAG_ENABLED" env-default:"false"`
@@ -281,6 +307,7 @@ func GetEnvironment() Environment {
 	if env := os.Getenv("APP_ENV"); env != "" {
 		return Environment(env)
 	}
+
 	return Development
 }
 
@@ -312,6 +339,7 @@ func LoadConfig(path string) (*Config, error) {
 	}
 
 	globalConfig = config
+
 	return config, nil
 }
 
@@ -323,6 +351,7 @@ func applyEnvOverrides(config *Config) {
 		if config.AI.OpenAI.APIKey == "" {
 			config.AI.OpenAI.APIKey = apiKey
 		}
+
 		if config.RAG.Embedding.APIKey == "" {
 			config.RAG.Embedding.APIKey = apiKey
 		}
@@ -337,9 +366,11 @@ func applyEnvOverrides(config *Config) {
 	if clientID := os.Getenv("GOOGLE_CLIENT_ID"); clientID != "" {
 		config.Google.ClientID = clientID
 	}
+
 	if clientSecret := os.Getenv("GOOGLE_CLIENT_SECRET"); clientSecret != "" {
 		config.Google.ClientSecret = clientSecret
 	}
+
 	if redirectURL := os.Getenv("GOOGLE_REDIRECT_URL"); redirectURL != "" {
 		config.Google.RedirectURL = redirectURL
 	}
@@ -359,6 +390,20 @@ func applyEnvOverrides(config *Config) {
 	if apiKey := os.Getenv("QDRANT_API_KEY"); apiKey != "" {
 		config.RAG.VectorStore.Qdrant.APIKey = apiKey
 	}
+
+	// Anthropic
+	if apiKey := os.Getenv("ANTHROPIC_API_KEY"); apiKey != "" {
+		config.Anthropic.APIKey = apiKey
+	}
+
+	if model := os.Getenv("ANTHROPIC_MODEL"); model != "" {
+		config.Anthropic.Model = model
+	}
+
+	// Voyage AI
+	if apiKey := os.Getenv("VOYAGE_API_KEY"); apiKey != "" {
+		config.Voyage.APIKey = apiKey
+	}
 }
 
 // GetConfig returns the global configuration instance
@@ -369,7 +414,9 @@ func GetConfig() *Config {
 // GetDescription returns a description of all configuration options
 func GetDescription() string {
 	var cfg Config
+
 	help, _ := cleanenv.GetDescription(&cfg, nil)
+
 	return help
 }
 
@@ -462,10 +509,12 @@ func validateJWTSecret(secret string, env string) error {
 // hasMinimumEntropy checks if the secret has sufficient character variety
 func hasMinimumEntropy(secret string) bool {
 	var hasLower, hasUpper, hasDigit, hasSpecial bool
+
 	charSet := make(map[rune]bool)
 
 	for _, c := range secret {
 		charSet[c] = true
+
 		switch {
 		case c >= 'a' && c <= 'z':
 			hasLower = true

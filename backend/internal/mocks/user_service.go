@@ -60,6 +60,34 @@ func (_m *UserService) GetOrCreateUser(email string, name string, picture string
 	return r0, r1
 }
 
+// CompareAndSwapRefreshToken provides a mock function with given fields: userID, oldToken, newToken
+func (_m *UserService) CompareAndSwapRefreshToken(userID int64, oldToken string, newToken string) (bool, error) {
+	ret := _m.Called(userID, oldToken, newToken)
+
+	if len(ret) == 0 {
+		panic("no return value specified for CompareAndSwapRefreshToken")
+	}
+
+	var r0 bool
+	var r1 error
+	if rf, ok := ret.Get(0).(func(int64, string, string) (bool, error)); ok {
+		return rf(userID, oldToken, newToken)
+	}
+	if rf, ok := ret.Get(0).(func(int64, string, string) bool); ok {
+		r0 = rf(userID, oldToken, newToken)
+	} else {
+		r0 = ret.Get(0).(bool)
+	}
+
+	if rf, ok := ret.Get(1).(func(int64, string, string) error); ok {
+		r1 = rf(userID, oldToken, newToken)
+	} else {
+		r1 = ret.Error(1)
+	}
+
+	return r0, r1
+}
+
 // GetRefreshToken provides a mock function with given fields: userID
 func (_m *UserService) GetRefreshToken(userID int64) (string, error) {
 	ret := _m.Called(userID)

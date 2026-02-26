@@ -140,3 +140,9 @@ func (s *UserService) SetRefreshToken(userID int64, token string) error {
 func (s *UserService) GetRefreshToken(userID int64) (string, error) {
 	return s.repo.GetRefreshToken(userID)
 }
+
+// CompareAndSwapRefreshToken atomically replaces oldToken with newToken.
+// Returns (true, nil) on success, (false, nil) if oldToken didn't match.
+func (s *UserService) CompareAndSwapRefreshToken(userID int64, oldToken, newToken string) (bool, error) {
+	return s.repo.CompareAndSwapRefreshToken(userID, oldToken, newToken)
+}

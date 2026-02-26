@@ -27,6 +27,9 @@ type UserRepository interface {
 	Delete(id int64) error
 	SetRefreshToken(userID int64, token string) error
 	GetRefreshToken(userID int64) (string, error)
+	// CompareAndSwapRefreshToken atomically replaces oldToken with newToken.
+	// Returns (true, nil) on success, (false, nil) if oldToken didn't match.
+	CompareAndSwapRefreshToken(userID int64, oldToken, newToken string) (bool, error)
 }
 
 // UserService defines the interface for user business logic
@@ -38,6 +41,9 @@ type UserService interface {
 	DeleteUser(id int64) error
 	SetRefreshToken(userID int64, token string) error
 	GetRefreshToken(userID int64) (string, error)
+	// CompareAndSwapRefreshToken atomically replaces oldToken with newToken.
+	// Returns (true, nil) on success, (false, nil) if oldToken didn't match.
+	CompareAndSwapRefreshToken(userID int64, oldToken, newToken string) (bool, error)
 }
 
 // UserStats represents statistics about user activity

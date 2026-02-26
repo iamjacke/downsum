@@ -31,6 +31,17 @@ s3:
   access_key_id: "${S3_ACCESS_KEY_ID}"
   secret_key: "${S3_SECRET_KEY}"
 
+# Anthropic (Claude) provider — optional, enables LLM router with Claude support
+anthropic:
+  api_key: "${ANTHROPIC_API_KEY}"
+  model: "claude-sonnet-4-6"
+
+# Voyage AI embeddings — optional alternative to OpenAI embeddings
+voyage:
+  api_key: "${VOYAGE_API_KEY}"
+  model_pro: "voyage-3"
+  model_free: "voyage-3-lite"
+
 # AI Provider settings (supports OpenAI and OpenRouter)
 ai:
   default_provider: "openrouter"  # or "openai"
@@ -147,6 +158,13 @@ timeouts:
   http_client: 30s
   storage: 60s
   download: 5m
+
+# Redis — optional, used for embedding cache when available
+# Set REDIS_ADDR=host:port to enable
+redis:
+  addr: "${REDIS_ADDR}"
+  password: "${REDIS_PASSWORD}"
+  db: 0
 
 # yt-dlp subtitle fetcher (primary source; downsub.com is fallback)
 ytdlp:

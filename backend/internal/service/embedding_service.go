@@ -1,9 +1,13 @@
 package service
 
 import (
+	"bytes"
 	"context"
+	"encoding/json"
 	"fmt"
+	"io"
 	"math"
+	"net/http"
 	"strings"
 	"sync"
 	"time"
@@ -40,7 +44,9 @@ type EmbeddingResult struct {
 	TokenCount int       `json:"token_count"`
 }
 
-// NewEmbeddingService creates a new embedding service with the configured provider
+// NewEmbeddingService creates a new embedding service with the configured provider.
+//
+//nolint:gocritic // cfg is a value type by design; ptr would break callers
 func NewEmbeddingService(cfg config.EmbeddingConfig, logger *zap.Logger) (*EmbeddingService, error) {
 	if cfg.APIKey == "" {
 		return nil, fmt.Errorf("embedding API key is required")
@@ -62,8 +68,10 @@ func NewEmbeddingService(cfg config.EmbeddingConfig, logger *zap.Logger) (*Embed
 		provider, err = NewOpenAIEmbeddingProvider(cfg, logger)
 	case "gemini", "google":
 		provider, err = NewGeminiEmbeddingProvider(cfg, logger)
+	case "voyage":
+		provider, err = NewVoyageEmbeddingProvider(cfg, logger)
 	default:
-		return nil, fmt.Errorf("unsupported embedding provider: %s (supported: openai, gemini)", cfg.Provider)
+		return nil, fmt.Errorf("unsupported embedding provider: %s (supported: openai, gemini, voyage)", cfg.Provider)
 	}
 
 	if err != nil {
@@ -78,6 +86,7 @@ func NewEmbeddingService(cfg config.EmbeddingConfig, logger *zap.Logger) (*Embed
 	}
 
 	var cache *EmbeddingCache
+
 	if cacheEnabled {
 		cacheSize := cfg.Cache.MaxSize
 		if cacheSize <= 0 {
@@ -200,6 +209,15 @@ func (s *EmbeddingService) ClearCache() {
 	}
 }
 
+// SetProvider replaces the underlying embedding provider at runtime.
+// This is used to swap in a cached provider (e.g. Redis-backed) after initial
+// construction without reconstructing the full service.
+func (s *EmbeddingService) SetProvider(p EmbeddingProvider) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.provider = p
+}
+
 // Close closes the embedding service and its cache
 func (s *EmbeddingService) Close() {
 	if s.cache != nil {
@@ -235,7 +253,9 @@ type OpenAIEmbeddingProvider struct {
 	logger     *zap.Logger
 }
 
-// NewOpenAIEmbeddingProvider creates a new OpenAI embedding provider
+// NewOpenAIEmbeddingProvider creates a new OpenAI embedding provider.
+//
+//nolint:gocritic // cfg is a value type by design
 func NewOpenAIEmbeddingProvider(cfg config.EmbeddingConfig, logger *zap.Logger) (*OpenAIEmbeddingProvider, error) {
 	// Set defaults for OpenAI
 	if cfg.Model == "" {
@@ -360,7 +380,9 @@ type GeminiEmbeddingProvider struct {
 	logger     *zap.Logger
 }
 
-// NewGeminiEmbeddingProvider creates a new Gemini embedding provider
+// NewGeminiEmbeddingProvider creates a new Gemini embedding provider.
+//
+//nolint:gocritic // cfg is a value type by design
 func NewGeminiEmbeddingProvider(cfg config.EmbeddingConfig, logger *zap.Logger) (*GeminiEmbeddingProvider, error) {
 	// Set defaults for Gemini
 	if cfg.Model == "" {
@@ -468,6 +490,171 @@ func (p *GeminiEmbeddingProvider) GetModel() string {
 func (p *GeminiEmbeddingProvider) GetProviderName() string {
 	return "gemini"
 }
+
+// ============================================================================
+// Voyage AI Embedding Provider
+// ============================================================================
+
+const voyageEmbeddingURL = "https://api.voyageai.com/v1/embeddings"
+
+// VoyageEmbeddingProvider implements EmbeddingProvider for Voyage AI.
+// It uses the Voyage AI HTTP API directly (no external SDK required).
+type VoyageEmbeddingProvider struct {
+	apiKey     string
+	model      string
+	dimensions int
+	batchSize  int
+	httpClient *http.Client
+	logger     *zap.Logger
+}
+
+// NewVoyageEmbeddingProvider creates a new Voyage AI embedding provider.
+func NewVoyageEmbeddingProvider(cfg config.EmbeddingConfig, logger *zap.Logger) (*VoyageEmbeddingProvider, error) { //nolint:gocritic
+	if cfg.APIKey == "" {
+		return nil, fmt.Errorf("voyage API key is required")
+	}
+	if cfg.Model == "" {
+		cfg.Model = "voyage-3"
+	}
+	// Voyage-3 outputs 1024 dimensions by default.
+	dimensions := cfg.Dimensions
+	if dimensions <= 0 {
+		dimensions = 1024
+	}
+
+	batchSize := cfg.BatchSize
+	if batchSize <= 0 {
+		batchSize = 128
+	}
+
+	return &VoyageEmbeddingProvider{
+		apiKey:     cfg.APIKey,
+		model:      cfg.Model,
+		dimensions: dimensions,
+		batchSize:  batchSize,
+		httpClient: &http.Client{Timeout: 60 * time.Second},
+		logger:     logger,
+	}, nil
+}
+
+// voyageRequest is the JSON body for the Voyage AI embeddings API.
+type voyageRequest struct {
+	Input     []string `json:"input"`
+	Model     string   `json:"model"`
+	InputType string   `json:"input_type,omitempty"`
+}
+
+// voyageResponse is the JSON response from the Voyage AI embeddings API.
+type voyageResponse struct {
+	Object string `json:"object"`
+	Data   []struct {
+		Object    string    `json:"object"`
+		Embedding []float32 `json:"embedding"`
+		Index     int       `json:"index"`
+	} `json:"data"`
+	Model string `json:"model"`
+	Usage struct {
+		TotalTokens int `json:"total_tokens"`
+	} `json:"usage"`
+}
+
+func (p *VoyageEmbeddingProvider) GenerateEmbedding(ctx context.Context, text string) ([]float32, error) {
+	results, err := p.GenerateEmbeddings(ctx, []string{text})
+	if err != nil {
+		return nil, err
+	}
+	if len(results) == 0 {
+		return nil, fmt.Errorf("voyage returned no embeddings")
+	}
+	return results[0], nil
+}
+
+func (p *VoyageEmbeddingProvider) GenerateEmbeddings(ctx context.Context, texts []string) ([][]float32, error) {
+	if len(texts) == 0 {
+		return [][]float32{}, nil
+	}
+
+	p.logger.Debug("generating Voyage AI embeddings",
+		zap.Int("text_count", len(texts)),
+		zap.String("model", p.model),
+	)
+
+	allEmbeddings := make([][]float32, 0, len(texts))
+
+	for i := 0; i < len(texts); i += p.batchSize {
+		end := i + p.batchSize
+		if end > len(texts) {
+			end = len(texts)
+		}
+
+		batch := texts[i:end]
+
+		embeddings, err := p.processBatch(ctx, batch)
+		if err != nil {
+			return nil, fmt.Errorf("voyage batch %d-%d failed: %w", i, end, err)
+		}
+
+		allEmbeddings = append(allEmbeddings, embeddings...)
+	}
+
+	return allEmbeddings, nil
+}
+
+func (p *VoyageEmbeddingProvider) processBatch(ctx context.Context, texts []string) ([][]float32, error) {
+	reqBody := voyageRequest{
+		Input:     texts,
+		Model:     p.model,
+		InputType: "document",
+	}
+
+	body, err := json.Marshal(reqBody)
+	if err != nil {
+		return nil, fmt.Errorf("failed to marshal voyage request: %w", err)
+	}
+
+	httpReq, err := http.NewRequestWithContext(ctx, http.MethodPost, voyageEmbeddingURL, bytes.NewReader(body))
+	if err != nil {
+		return nil, fmt.Errorf("failed to create voyage HTTP request: %w", err)
+	}
+
+	httpReq.Header.Set("Content-Type", "application/json")
+	httpReq.Header.Set("Authorization", "Bearer "+p.apiKey)
+
+	resp, err := p.httpClient.Do(httpReq)
+	if err != nil {
+		return nil, fmt.Errorf("voyage HTTP request failed: %w", err)
+	}
+	defer resp.Body.Close()
+
+	if resp.StatusCode != http.StatusOK {
+		errBody, _ := io.ReadAll(resp.Body)
+		return nil, fmt.Errorf("voyage API error %d: %s", resp.StatusCode, string(errBody))
+	}
+
+	var voyageResp voyageResponse
+	if err := json.NewDecoder(resp.Body).Decode(&voyageResp); err != nil {
+		return nil, fmt.Errorf("failed to decode voyage response: %w", err)
+	}
+
+	embeddings := make([][]float32, len(texts))
+	for _, item := range voyageResp.Data {
+		if item.Index < len(embeddings) {
+			embeddings[item.Index] = item.Embedding
+		}
+	}
+
+	for i, emb := range embeddings {
+		if len(emb) == 0 {
+			return nil, fmt.Errorf("missing voyage embedding for index %d", i)
+		}
+	}
+
+	return embeddings, nil
+}
+
+func (p *VoyageEmbeddingProvider) GetDimensions() int    { return p.dimensions }
+func (p *VoyageEmbeddingProvider) GetModel() string      { return p.model }
+func (p *VoyageEmbeddingProvider) GetProviderName() string { return "voyage" }
 
 // ============================================================================
 // Utility Functions

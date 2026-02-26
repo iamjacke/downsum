@@ -1,6 +1,6 @@
 # DownSum - Backend Bug Analysis & Feature Roadmap
 
-> Last updated: 2025-01-17
+> Last updated: 2026-02-25 (token refresh race fixed; P1 #8,9,10 confirmed resolved)
 
 ---
 
@@ -29,22 +29,15 @@
 
 ---
 
-### 2. Hardcoded Admin Credentials (SECURITY)
+### 2. Hardcoded Admin Credentials (SECURITY) ✅ FIXED
 
-**File:** `backend/internal/middleware/admin.go:15-19`
+**File:** `backend/internal/middleware/admin.go`
 
-```go
-if username == "" {
-    username = "admin"  // DEFAULT CREDENTIALS
-}
-if password == "" {
-    password = "admin"  // DEFAULT CREDENTIALS
-}
-```
-
-**Impact:** Unauthorized admin access if env vars not set.
-
-**Fix:** Fail startup if `ADMIN_USERNAME`/`ADMIN_PASSWORD` not set. Never use defaults.
+**Fix Applied:**
+- `ADMIN_CREDS=login:password` (single env var, colon-separated) — primary
+- `ADMIN_USERNAME` + `ADMIN_PASSWORD` (legacy, still supported)
+- If neither is set, all admin requests return 403 Forbidden
+- No default credentials of any kind
 
 ---
 
@@ -78,23 +71,11 @@ if password == "" {
 
 ---
 
-### 5. Async Operations Not Atomic (DATA LOSS)
+### 5. Async Operations Not Atomic (DATA LOSS) ✅ FIXED
 
-**File:** `backend/internal/handler/subtitle_handler.go:309-332`
+**File:** `backend/internal/handler/subtitle_handler.go`
 
-```go
-// Phase 1: Saves metadata to DB
-metadata, err := h.subSvc.FetchAndSaveMetadata(r.Context(), videoID)
-
-// Phase 2: ASYNC downloads subtitle
-go func() {
-    h.taskSvc.SubmitSubtitleFetch(...)  // May fail silently
-}()
-```
-
-**Impact:** Metadata saved but subtitle download fails → orphaned records, perpetual "downloading" status.
-
-**Fix:** Use saga pattern or 2-phase commit. Implement cleanup for failed async operations.
+**Fix Applied:** Goroutine now calls `SaveFailedSubtitle` when `SubmitSubtitleFetch` fails, marking the record as `failed` instead of leaving it in perpetual `pending` state.
 
 ---
 
@@ -136,90 +117,47 @@ go func() {
 
 ---
 
-### 8. Concurrent Requests Create Duplicates (RACE)
+### 8. Concurrent Requests Create Duplicates (RACE) ✅ RESOLVED
 
-**File:** `backend/internal/handler/subtitle_handler.go:298-345`
+**File:** `backend/internal/repository/subtitle_repository.go`
 
-```go
-exists, err := h.subtitlesExist(r.Context(), videoID)
-if !exists {
-    // Race window here - another request can slip through
-    metadata, err := h.subSvc.FetchAndSaveMetadata(...)
-}
-```
-
-**Impact:** Duplicate database entries for same video.
-
-**Fix:** Add `UNIQUE` constraint on `video_id` in database, or use `INSERT ... ON CONFLICT`.
+**Resolution:** `SaveSubtitleMetadata` already uses `ON CONFLICT(video_id) DO UPDATE SET` (upsert), making concurrent inserts naturally idempotent. Verified in `repository/subtitles.sql.go` and `repository/subtitle_repository.go`.
 
 ---
 
-### 9. JWT Secret Init Race
+### 9. JWT Secret Init Race ✅ RESOLVED
 
-**File:** `backend/internal/middleware/auth.go:14`
+**File:** `backend/internal/middleware/auth.go`
 
-```go
-var jwtSecret = os.Getenv("JWT_SECRET")  // Read once at import time
-```
-
-**Impact:** If env var not set at import time, all auth fails.
-
-**Fix:** Initialize secrets in `main()` with validation, pass to middleware constructor.
+**Resolution:** No package-level `jwtSecret` variable exists. `JWTSecret` is a field of `AuthConfig` struct, injected at construction time via `NewAuthConfig`. No race possible.
 
 ---
 
-### 10. Unbounded Status Maps (MEMORY LEAK)
+### 10. Unbounded Status Maps (MEMORY LEAK) ✅ RESOLVED
 
-**File:** `backend/internal/service/status_service.go:18-25`
+**File:** `backend/internal/service/status_service.go`
 
-```go
-type StatusService struct {
-    subtitleStatuses map[string]*model.SubtitleProcessingStatus  // Grows forever
-    summaryStatuses  map[int64]*model.SummaryStatus              // Grows forever
-}
-```
-
-**Impact:** OOM after weeks/months of operation.
-
-**Fix:** Add max-size enforcement, LRU eviction, or TTL-based cleanup.
+**Resolution:** `CleanupOldStatuses()` runs every hour in a context-cancellable goroutine started in `app.go initServices()`, removing entries older than 24 hours. Already in place.
 
 ---
 
-### 11. Token Refresh Race Condition
+### 11. Token Refresh Race Condition ✅ FIXED
 
-**File:** `backend/internal/handler/auth.go:253-276`
+**File:** `backend/internal/handler/auth.go`, `backend/internal/repository/user_repository.go`
 
-```go
-// Thread 1 & 2 both pass this check concurrently:
-if stored != refreshCookie.Value {
-    return error
-}
-
-// Both proceed to generate new tokens
-newRefreshToken := utils.GenerateRefreshToken(...)
-h.authConfig.UserService.SetRefreshToken(user.ID, newRefreshToken)  // Last one wins
-```
-
-**Impact:** Legitimate refresh requests fail with "token mismatch".
-
-**Fix:** Use database-level locking or optimistic concurrency with version field.
+**Fix Applied:** Replaced the read-check-write sequence with an atomic CAS operation:
+- Added `CompareAndSwapRefreshToken(userID, oldToken, newToken string) (bool, error)` to `UserRepository` and `UserService` interfaces
+- Repository executes: `UPDATE users SET refresh_token=new WHERE id=? AND refresh_token=old` (atomic at DB level)
+- If `RowsAffected == 0`, the token was already rotated by a concurrent request → returns 401
+- `Refresh` handler generates new tokens first, then does a single CAS — no partial state possible
 
 ---
 
-### 12. buildHealTask Nil Dereference
+### 12. buildHealTask Nil Dereference ✅ FIXED
 
-**File:** `backend/internal/worker/pool.go:207-222`
+**File:** `backend/internal/worker/pool.go`
 
-```go
-func (p *Pool) buildHealTask(task *Task, plan HealPlan) *Task {
-    if next == nil {
-        return nil
-    }
-    next.HealAttempts = task.HealAttempts + 1  // task not nil-checked!
-}
-```
-
-**Fix:** Add `if task == nil { return nil }` at start.
+**Fix Applied:** Added `if task == nil { return nil }` guard at the start of `buildHealTask`. (Note: `maybeScheduleHeal` already checked `task == nil` before calling, so this is a defensive belt-and-suspenders fix.)
 
 ---
 
@@ -249,16 +187,11 @@ Headers `X-RateLimit-*` only set when request is rejected, not on success.
 
 ---
 
-### 15. Empty Subtitle Content Saved
+### 15. Empty Subtitle Content Saved ✅ FIXED
 
-**File:** `backend/internal/service/subtitle_content_service.go:250-290`
+**File:** `backend/internal/service/subtitle_content_service.go`
 
-```go
-content, err := downsubDownload(...)
-s.storage.SaveFile(ctx, path, content)  // Saves even if content is empty!
-```
-
-**Fix:** Validate content before saving: `if len(content) == 0 { return ErrEmptySubtitles }`.
+**Fix Applied:** After `downsubDownload` returns, added `if len(content) == 0 { return nil, fmt.Errorf(...) }` before calling `storage.SaveFile`. Empty files are now rejected with a descriptive error instead of being silently saved.
 
 ---
 
@@ -290,20 +223,11 @@ func (s *StorageService) SaveSubtitle(...) error {
 
 ---
 
-### 18. Path Traversal Risk
+### 18. Path Traversal Risk ✅ FIXED
 
-**File:** `backend/internal/storage/service.go:87-107`
+**File:** `backend/internal/storage/service.go`
 
-```go
-fullPath := filepath.Join(s.basePath, path)  // No validation
-```
-
-**Fix:** Validate that resolved path is within `basePath`:
-```go
-if !strings.HasPrefix(filepath.Clean(fullPath), filepath.Clean(s.basePath)) {
-    return ErrPathTraversal
-}
-```
+**Fix Applied:** Added `safePath(path string) (string, error)` helper that validates `filepath.Clean(join)` starts with `filepath.Clean(basePath)+separator`. All six file methods — `GetFile`, `SaveFile`, `DeleteFile`, `ListFiles`, `FileExists`, `GetReader`, `List` — now go through `safePath` and return an error if the resolved path escapes the storage root.
 
 ---
 
@@ -608,13 +532,13 @@ For a playlist with 100 videos:
 
 | Priority | Count | Action |
 |----------|-------|--------|
-| P0 (Critical) | 1 | Fix immediately, blocks release |
-| P1 (High) | 7 | Fix before next release |
+| P0 (Critical) | 0 | All fixed ✅ |
+| P1 (High) | 5 | Fix before next release |
 | P2 (Medium) | 8 | Schedule for upcoming sprint |
 | P3 (Low) | 5 | Nice to have, backlog |
 
-**Note:** 4 P0 bugs already FIXED (see above)  
-**Estimated effort for P0+P1:** 2-4 days focused work
+**Note:** All P0 bugs fixed. Remaining P1: #8 (duplicate race), #9 (JWT init race), #10 (status map TTL — mitigated), #11 (token refresh race), P1 #12 fixed (nil deref).
+**Estimated effort for remaining P1:** 1-2 days
 
 ---
 
@@ -638,3 +562,283 @@ For a playlist with 100 videos:
 - [Playlists: list](https://developers.google.com/youtube/v3/docs/playlists/list)
 - [PlaylistItems: list](https://developers.google.com/youtube/v3/docs/playlistItems/list)
 - [YouTube Data API Reference](https://developers.google.com/youtube/v3/docs)
+
+---
+
+## Feature: NotebookLM-like SaaS (1M+ words)
+
+> Added: 2026-02-20
+
+### Architectural Principle
+
+At 1M+ words (~1.4M tokens), no provider can fit everything into context at reasonable cost and latency. Even Gemini 2.0 Flash with a 1M context window costs **$1–2 per request** against the full corpus. At 1000 users/day — $1,000–2,000/day on inference alone.
+
+**Solution: Adaptive Retrieval with Document-Level Granularity.**
+Documents as the unit, with hierarchical search — not flat chunk-RAG.
+
+---
+
+### Full Architecture
+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                        CLIENT (React / Next.js)                 │
+│   Upload → Chat → Citations → Source Viewer → Audio Overview   │
+└──────────────────────────┬──────────────────────────────────────┘
+                           │ HTTP / WebSocket
+┌──────────────────────────▼──────────────────────────────────────┐
+│                       API GATEWAY (Go/Gin)                      │
+│   Auth (JWT) · Rate limiting · Tenant isolation · Billing       │
+└──────┬─────────────────┬─────────────────┬───────────────────────┘
+       │                 │                 │
+┌──────▼──────┐  ┌───────▼──────┐  ┌──────▼──────┐
+│  Ingestion  │  │  Query       │  │  Transform  │
+│  Service    │  │  Service     │  │  Service    │
+│  (async)    │  │  (sync)      │  │  (async)    │
+└──────┬──────┘  └───────┬──────┘  └──────┬──────┘
+       │                 │                 │
+┌──────▼─────────────────▼─────────────────▼───────┐
+│                    Data Layer                      │
+│  PostgreSQL (metadata, tenants, sessions)          │
+│  Qdrant      (vectors, multi-tenant namespaces)    │
+│  Redis       (context cache, job queue)            │
+│  S3/MinIO    (raw files, audio)                   │
+└───────────────────────────────────────────────────┘
+       │                 │
+┌──────▼──────┐  ┌───────▼──────┐
+│  LLM Pool   │  │  Embedding   │
+│  (3 models) │  │  Service     │
+└─────────────┘  └──────────────┘
+```
+
+---
+
+### Layer 1: Ingestion Pipeline
+
+```
+Upload → Job Queue (Redis)
+           │
+    Worker Pool (3-5 workers)
+           │
+    ┌──────▼──────────────────────────────┐
+    │          INGESTION STAGES           │
+    │                                     │
+    │  1. Extract (unstructured.io)       │
+    │     PDF, DOCX, PPT, HTML, YouTube   │
+    │     → raw text + structure          │
+    │                                     │
+    │  2. Hierarchical Chunking           │
+    │     L1: Documents (whole)           │
+    │     L2: Sections (~2000 tokens)     │
+    │     L3: Paragraphs (~512 tokens)    │
+    │                                     │
+    │  3. Parallel Embedding              │
+    │     L1 summary embed                │
+    │     L2 section embed                │
+    │     L3 paragraph embed              │
+    │     (voyage-3, batch 100)           │
+    │                                     │
+    │  4. Summary Generation (LLM)        │
+    │     per-document: 300-500 words     │
+    │     per-section: 100 words          │
+    │                                     │
+    │  5. Metadata Extraction             │
+    │     title, date, key entities       │
+    │     (NER + LLM)                     │
+    │                                     │
+    │  6. Store in Qdrant + Postgres      │
+    └─────────────────────────────────────┘
+```
+
+**Why 3 chunk levels:** query first hits L1 (documents by summary) → then L2 (sections) → then L3 (paragraphs). This is **Hierarchical RAG** and significantly outperforms flat chunk-RAG on large corpora.
+
+---
+
+### Layer 2: Query Engine
+
+```python
+def query(notebook_id, user_query, conversation_history):
+
+    # STEP 1: Query Expansion
+    # LLM reformulates query into 3 variants
+    expanded_queries = expand_query(user_query)
+
+    # STEP 2: Hierarchical Retrieval
+
+    # L1: find relevant DOCUMENTS by summary embeddings
+    relevant_docs = qdrant.search(
+        collection=f"tenant_{notebook_id}_L1",
+        query=embed(user_query),
+        top_k=20
+    )
+
+    # L2: within top documents, search SECTIONS
+    top_doc_ids = [d.id for d in relevant_docs[:8]]
+    relevant_sections = qdrant.search(
+        collection=f"tenant_{notebook_id}_L2",
+        query=embed(user_query),
+        filter={"doc_id": {"$in": top_doc_ids}},
+        top_k=30
+    )
+
+    # L3: within top sections, search PARAGRAPHS
+    top_section_ids = [s.id for s in relevant_sections[:12]]
+    relevant_paragraphs = qdrant.search(
+        collection=f"tenant_{notebook_id}_L3",
+        query=embed(user_query),
+        filter={"section_id": {"$in": top_section_ids}},
+        top_k=50
+    )
+
+    # STEP 3: Reranking (cross-encoder, top-15)
+    reranked = cohere_rerank(query=user_query, documents=relevant_paragraphs, top_k=15)
+
+    # STEP 4: Context Assembly with token budget
+    context = assemble_context(
+        paragraphs=reranked,
+        sections=relevant_sections[:5],
+        doc_summaries=relevant_docs[:5],
+        budget=60_000  # GPT-4o: 128k - system - history - response
+    )
+
+    # STEP 5: LLM Call with source grounding prompt
+    response = llm.chat(system=SOURCE_GROUNDING_PROMPT, context=context, ...)
+
+    # STEP 6: Citation Resolution
+    return resolve_citations(response, context)
+```
+
+---
+
+### Layer 3: Multi-Provider LLM Strategy
+
+```
+Request → Router decides
+               │
+  ┌────────────┼────────────┐
+  │            │            │
+[Default]  [Long ctx]  [Complex reasoning]
+Claude 3.5  Gemini 2.0   GPT-4o
+Sonnet      Flash
+  │            │            │
+<60k tokens  60k-500k    Math/code/analysis
+Best         Cheapest    Most accurate
+grounding    at scale
+```
+
+```python
+def select_model(context_tokens: int, query_type: str) -> str:
+    if context_tokens > 80_000:
+        return "gemini-2.0-flash"
+    if query_type in ["code", "math", "complex_reasoning"]:
+        return "gpt-4o"
+    return "claude-3-5-sonnet"
+```
+
+**Cost comparison (per 1M input tokens, Feb 2026):**
+
+| Model | Input | Cached | Context limit |
+|---|---|---|---|
+| Claude 3.5 Sonnet | $3.00 | $0.30 | 200k |
+| GPT-4o | $2.50 | $1.25 | 128k |
+| Gemini 2.0 Flash | $0.10 | $0.025 | 1M |
+
+---
+
+### Layer 4: Multi-Tenancy in Qdrant
+
+```python
+# Option 1: Collection per tenant (better for enterprise, <150 tenants)
+collection_name = f"tenant_{tenant_id}_{level}"
+# "tenant_abc123_L1", "tenant_abc123_L2", "tenant_abc123_L3"
+
+# Option 2: Single collection + payload filter (better for scale, 150+ tenants)
+qdrant.search(
+    collection="notebooks_L2",
+    query_filter=Filter(must=[
+        FieldCondition(key="tenant_id", match=MatchValue(value=tenant_id)),
+        FieldCondition(key="notebook_id", match=MatchValue(value=notebook_id))
+    ])
+)
+```
+
+**Recommendation:** start with per-tenant collections (simpler, safer), migrate to single collection + filter at 150+ tenants (Qdrant recommends < 500 collections per instance).
+
+---
+
+### Layer 5: Context Caching (saves 60–80% on LLM costs)
+
+```python
+# Anthropic Cache API
+response = anthropic.messages.create(
+    model="claude-3-5-sonnet-20241022",
+    system=[{
+        "type": "text",
+        "text": SOURCE_GROUNDING_PROMPT,
+        "cache_control": {"type": "ephemeral"}  # cache system prompt
+    }],
+    messages=[{
+        "role": "user",
+        "content": [
+            {
+                "type": "text",
+                "text": documents_context,            # 50-60k tokens
+                "cache_control": {"type": "ephemeral"}  # cache context
+            },
+            {"type": "text", "text": user_query}     # only query changes
+        ]
+    }]
+)
+```
+
+**Savings:** 10 queries to the same notebook → pay for documents_context once, not 10 times.
+
+---
+
+### Implementation Roadmap
+
+#### Sprint 1 (2 weeks): Foundation
+- [ ] PostgreSQL schema: tenants, notebooks, sources, chunks, sessions
+- [ ] Qdrant setup: 3 collections (L1/L2/L3) per tenant
+- [ ] Ingestion worker: extract → chunk → embed → store
+- [ ] Basic retrieval: flat search, top-20
+- [ ] Source grounding prompt
+- [ ] MVP chat endpoint
+
+#### Sprint 2 (2 weeks): Quality
+- [ ] Hierarchical retrieval (L1 → L2 → L3)
+- [ ] Cohere reranker
+- [ ] Context budget manager
+- [ ] Citation resolver with char offsets
+- [ ] LLM router (Claude / GPT-4o / Gemini)
+- [ ] Context caching
+
+#### Sprint 3 (1–2 weeks): SaaS
+- [ ] Auth + JWT + tenant isolation
+- [ ] Usage tracking (tokens per tenant)
+- [ ] Billing hooks (Stripe)
+- [ ] Rate limiting
+- [ ] Ingestion queue with progress tracking
+- [ ] WebSocket for streaming responses
+
+#### Sprint 4 (as needed): Features
+- [ ] Audio overview (script gen + TTS)
+- [ ] Transformations (study guide, FAQ, summary)
+- [ ] Hybrid search (vector + BM25)
+- [ ] Query expansion
+
+---
+
+### Decision Summary
+
+| Problem | Solution | Rationale |
+|---|---|---|
+| 1M+ words won't fit | Hierarchical RAG (L1/L2/L3) | Best recall without overflow |
+| Expensive inference | Gemini Flash for large context, Claude otherwise | 30x price difference |
+| Multi-tenancy | Qdrant payload filter by tenant_id + notebook_id | Isolation without overhead |
+| Latency at scale | Retrieval < 5s, streaming response | Qdrant HNSW < 100ms search |
+| Citation quality | Cross-encoder reranking + strategic ordering | Anti "lost in middle" |
+| Repeated query cost | Context caching (Anthropic + Google) | -60–80% on cached tokens |
+| Provider lock-in | Router by query type | Flexibility + cost optimization |
+
+**Main technical risk:** retrieval quality at 1M+ words. Flat chunk-search degrades. Hierarchical retrieval is the only correct approach at this scale. Invest in it in Sprint 1, don't defer.
