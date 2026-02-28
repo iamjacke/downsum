@@ -60,6 +60,7 @@ type SubtitleContentService struct {
 //   - *SubtitleContentService: A new SubtitleContentService instance
 func NewSubtitleContentService(storage storage.Storage, subSvc SubtitleServiceInterface, logger *zap.Logger) *SubtitleContentService {
 	downsubInitOnce.Do(initDownsubOverrides)
+
 	return &SubtitleContentService{
 		storage: storage,
 		subSvc:  subSvc,
@@ -103,8 +104,10 @@ func (s *SubtitleContentService) GetSubtitleContent(ctx context.Context, videoID
 		s.logger.Error("error getting subtitle content",
 			zap.String("path", path),
 			zap.Error(err))
+
 		return nil, fmt.Errorf("subtitle not found: %w", err)
 	}
+
 	return content, nil
 }
 
@@ -120,6 +123,7 @@ func (s *SubtitleContentService) GetSubtitleContent(ctx context.Context, videoID
 //   - error: Any error that occurred during retrieval
 func (s *SubtitleContentService) GetSubtitleMetadata(ctx context.Context, videoID string) (map[string]any, error) {
 	path := filepath.Join(videoID, "metadata.json")
+
 	data, err := s.storage.Get(ctx, path)
 	if err != nil {
 		return nil, err
@@ -140,10 +144,12 @@ func (s *SubtitleContentService) HasSubtitleFiles(ctx context.Context, videoID s
 		if err != nil {
 			return false, err
 		}
+
 		if exists {
 			return true, nil
 		}
 	}
+
 	return false, nil
 }
 
@@ -223,6 +229,7 @@ func (s *SubtitleContentService) fetchWithDownsub(ctx context.Context, videoID, 
 			s.logger.Error("downsub did not return token",
 				zap.String("videoID", videoID),
 				zap.Error(err))
+
 			return nil, fmt.Errorf("downsub did not return title/token: %w", err)
 		}
 
@@ -273,6 +280,7 @@ func (s *SubtitleContentService) GetSubtitleGoOutputWithRetry(ctx context.Contex
 					zap.String("videoID", videoID),
 					zap.Int("attempts", attempt+1))
 			}
+
 			return pyOut, nil
 		}
 
@@ -282,6 +290,7 @@ func (s *SubtitleContentService) GetSubtitleGoOutputWithRetry(ctx context.Contex
 			s.logger.Info("error is not retryable, aborting",
 				zap.String("videoID", videoID),
 				zap.Error(err))
+
 			return nil, err
 		}
 	}
@@ -290,6 +299,7 @@ func (s *SubtitleContentService) GetSubtitleGoOutputWithRetry(ctx context.Contex
 		zap.String("videoID", videoID),
 		zap.Int("maxRetries", maxRetries),
 		zap.Error(lastErr))
+
 	return nil, fmt.Errorf("failed after %d retries: %w", maxRetries, lastErr)
 }
 
@@ -334,8 +344,8 @@ func (s *SubtitleContentService) DownloadAndSaveSubtitleWithPyOut(ctx context.Co
 	// yt-dlp path: files are already in storage.
 	if pyOut.Token == ytdlp.Sentinel {
 		path := filepath.Join(videoID, fmt.Sprintf("subtitle.%s", format))
-		content, err := s.storage.Get(ctx, path)
 
+		content, err := s.storage.Get(ctx, path)
 		if err != nil {
 			return nil, fmt.Errorf("ytdlp: subtitle.%s not found in storage: %w", format, err)
 		}
@@ -384,6 +394,7 @@ func (s *SubtitleContentService) DownloadAndSaveSubtitle(ctx context.Context, vi
 	if err != nil {
 		return nil, fmt.Errorf("failed to get subtitle metadata: %w", err)
 	}
+
 	return s.DownloadAndSaveSubtitleWithPyOut(ctx, videoID, format, pyOut)
 }
 
@@ -392,6 +403,7 @@ func (s *SubtitleContentService) GetAbsolutePath(videoID, filename string) (stri
 	if svc, ok := s.storage.(*storage.StorageService); ok {
 		return filepath.Join(svc.StoragePath(), videoID, filename), true
 	}
+
 	return "", false
 }
 
@@ -415,7 +427,7 @@ func initDownsubOverrides() {
 		return
 	}
 
-	downsubFetch = func(ctx context.Context, videoURL string) (*downsub.Result, error) {
+	downsubFetch = func(_ context.Context, _ string) (*downsub.Result, error) {
 		return &downsub.Result{
 			Title:  "stub-title",
 			Token:  "stub-token",
@@ -423,10 +435,11 @@ func initDownsubOverrides() {
 		}, nil
 	}
 
-	downsubDownload = func(ctx context.Context, res *downsub.Result, format string) ([]byte, error) {
+	downsubDownload = func(_ context.Context, res *downsub.Result, _ string) ([]byte, error) { //nolint:revive
 		if res == nil || res.Token == "" {
 			return nil, downsub.ErrNoSubtitleToken
 		}
+
 		return []byte("stub subtitles"), nil
 	}
 }

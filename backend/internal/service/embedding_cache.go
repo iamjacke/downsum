@@ -34,7 +34,8 @@ func NewEmbeddingCache(maxSize int, ttl time.Duration, logger *zap.Logger) *Embe
 	if maxSize <= 0 {
 		maxSize = 10000 // Default: 10k embeddings
 	}
-	if ttl <= 0 {
+
+	if ttl <= 0 { //nolint:wsl_v5
 		ttl = 24 * time.Hour // Default: 24 hours
 	}
 
@@ -63,6 +64,7 @@ func (ec *EmbeddingCache) Get(text string) ([]float32, bool) {
 		ec.mu.Lock()
 		ec.misses++
 		ec.mu.Unlock()
+
 		return nil, false
 	}
 
@@ -71,6 +73,7 @@ func (ec *EmbeddingCache) Get(text string) ([]float32, bool) {
 		delete(ec.cache, key)
 		ec.misses++
 		ec.mu.Unlock()
+
 		return nil, false
 	}
 
@@ -169,6 +172,7 @@ func (ec *EmbeddingCache) hashText(text string) string {
 // evictOldest removes the oldest entry (simple FIFO)
 func (ec *EmbeddingCache) evictOldest() {
 	var oldestKey string
+
 	var oldestTime time.Time
 
 	for key, entry := range ec.cache {
@@ -215,6 +219,7 @@ func (ec *EmbeddingCache) cleanup() {
 	for key, entry := range ec.cache {
 		if now.After(entry.expiresAt) {
 			delete(ec.cache, key)
+
 			expired++
 		}
 	}
@@ -238,6 +243,7 @@ func Float32SliceToBytes(floats []float32) []byte {
 		bits := math.Float32bits(f)
 		binary.LittleEndian.PutUint32(bytes[i*4:], bits)
 	}
+
 	return bytes
 }
 
@@ -246,10 +252,12 @@ func BytesToFloat32Slice(bytes []byte) []float32 {
 	if len(bytes)%4 != 0 {
 		return nil
 	}
+
 	floats := make([]float32, len(bytes)/4)
 	for i := range floats {
 		bits := binary.LittleEndian.Uint32(bytes[i*4:])
 		floats[i] = math.Float32frombits(bits)
 	}
+
 	return floats
 }

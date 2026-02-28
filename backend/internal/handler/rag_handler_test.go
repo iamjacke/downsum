@@ -33,6 +33,7 @@ func (m *MockRAGSummaryService) GenerateBaseSummary(ctx context.Context, req *mo
 	if args.Get(0) == nil {
 		return nil, args.Error(1)
 	}
+
 	return args.Get(0).(*model.BaseSummaryResponse), args.Error(1)
 }
 
@@ -41,6 +42,7 @@ func (m *MockRAGSummaryService) GenerateDeepSummary(ctx context.Context, req *mo
 	if args.Get(0) == nil {
 		return nil, args.Error(1)
 	}
+
 	return args.Get(0).(*model.DeepSummaryResponse), args.Error(1)
 }
 
@@ -49,6 +51,7 @@ func (m *MockRAGSummaryService) GetSummaryCitations(ctx context.Context, summary
 	if args.Get(0) == nil {
 		return nil, args.Error(1)
 	}
+
 	return args.Get(0).([]model.Citation), args.Error(1)
 }
 
@@ -82,8 +85,10 @@ type testRAGHandler struct {
 
 func (h *testRAGHandler) ProcessForRAG(w http.ResponseWriter, r *http.Request) {
 	subtitleIDStr := chi.URLParam(r, "subtitleID")
+
 	var subtitleID int64
-	fmt.Sscanf(subtitleIDStr, "%d", &subtitleID)
+
+	_, _ = fmt.Sscanf(subtitleIDStr, "%d", &subtitleID)
 
 	if subtitleID <= 0 {
 		writeJSONError(w, "Invalid subtitle ID", http.StatusBadRequest)
@@ -96,7 +101,7 @@ func (h *testRAGHandler) ProcessForRAG(w http.ResponseWriter, r *http.Request) {
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(map[string]interface{}{
+	_ = json.NewEncoder(w).Encode(map[string]interface{}{
 		"status":      "completed",
 		"subtitle_id": subtitleID,
 	})
@@ -121,13 +126,15 @@ func (h *testRAGHandler) GenerateBaseSummary(w http.ResponseWriter, r *http.Requ
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(resp)
+	_ = json.NewEncoder(w).Encode(resp)
 }
 
 func (h *testRAGHandler) GetBaseSummary(w http.ResponseWriter, r *http.Request) {
 	subtitleIDStr := chi.URLParam(r, "subtitleID")
+
 	var subtitleID int64
-	fmt.Sscanf(subtitleIDStr, "%d", &subtitleID)
+
+	_, _ = fmt.Sscanf(subtitleIDStr, "%d", &subtitleID)
 
 	if subtitleID <= 0 {
 		writeJSONError(w, "Invalid subtitle ID", http.StatusBadRequest)
@@ -150,7 +157,7 @@ func (h *testRAGHandler) GetBaseSummary(w http.ResponseWriter, r *http.Request) 
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(resp)
+	_ = json.NewEncoder(w).Encode(resp)
 }
 
 func (h *testRAGHandler) GenerateDeepSummary(w http.ResponseWriter, r *http.Request) {
@@ -180,7 +187,7 @@ func (h *testRAGHandler) GenerateDeepSummary(w http.ResponseWriter, r *http.Requ
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(resp)
+	_ = json.NewEncoder(w).Encode(resp)
 }
 
 func (h *testRAGHandler) GetSummaryCitations(w http.ResponseWriter, r *http.Request) {
@@ -197,7 +204,7 @@ func (h *testRAGHandler) GetSummaryCitations(w http.ResponseWriter, r *http.Requ
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(citations)
+	_ = json.NewEncoder(w).Encode(citations)
 }
 
 func TestRAGHandler_ProcessForRAG(t *testing.T) {
@@ -217,6 +224,7 @@ func TestRAGHandler_ProcessForRAG(t *testing.T) {
 			expectedStatus: http.StatusOK,
 			checkResponse: func(t *testing.T, rr *httptest.ResponseRecorder) {
 				var resp map[string]interface{}
+
 				err := json.Unmarshal(rr.Body.Bytes(), &resp)
 				require.NoError(t, err)
 				assert.Equal(t, "completed", resp["status"])
@@ -226,13 +234,13 @@ func TestRAGHandler_ProcessForRAG(t *testing.T) {
 		{
 			name:           "invalid subtitle ID",
 			subtitleID:     "invalid",
-			setupMock:      func(m *MockRAGSummaryService) {},
+			setupMock:      func(_ *MockRAGSummaryService) {},
 			expectedStatus: http.StatusBadRequest,
 		},
 		{
 			name:           "zero subtitle ID",
 			subtitleID:     "0",
-			setupMock:      func(m *MockRAGSummaryService) {},
+			setupMock:      func(_ *MockRAGSummaryService) {},
 			expectedStatus: http.StatusBadRequest,
 		},
 		{
@@ -259,6 +267,7 @@ func TestRAGHandler_ProcessForRAG(t *testing.T) {
 			router.ServeHTTP(rr, req)
 
 			assert.Equal(t, tt.expectedStatus, rr.Code)
+
 			if tt.checkResponse != nil {
 				tt.checkResponse(t, rr)
 			}
@@ -299,6 +308,7 @@ func TestRAGHandler_GenerateBaseSummary(t *testing.T) {
 			expectedStatus: http.StatusOK,
 			checkResponse: func(t *testing.T, rr *httptest.ResponseRecorder) {
 				var resp model.BaseSummaryResponse
+
 				err := json.Unmarshal(rr.Body.Bytes(), &resp)
 				require.NoError(t, err)
 				assert.Equal(t, "summary-123", resp.ID)
@@ -314,13 +324,13 @@ func TestRAGHandler_GenerateBaseSummary(t *testing.T) {
 			requestBody: model.BaseSummaryRequest{
 				Language: "en",
 			},
-			setupMock:      func(m *MockRAGSummaryService) {},
+			setupMock:      func(_ *MockRAGSummaryService) {},
 			expectedStatus: http.StatusBadRequest,
 		},
 		{
 			name:           "invalid request body",
 			requestBody:    "invalid json",
-			setupMock:      func(m *MockRAGSummaryService) {},
+			setupMock:      func(_ *MockRAGSummaryService) {},
 			expectedStatus: http.StatusBadRequest,
 		},
 		{
@@ -343,9 +353,12 @@ func TestRAGHandler_GenerateBaseSummary(t *testing.T) {
 
 			router := setupRAGTestRouter(mockSvc)
 
-			var body []byte
-			var err error
-			switch v := tt.requestBody.(type) {
+			var (
+				body []byte
+				err  error
+			)
+
+			switch v := tt.requestBody.(type) { //nolint:wsl_v5
 			case string:
 				body = []byte(v)
 			default:
@@ -355,11 +368,13 @@ func TestRAGHandler_GenerateBaseSummary(t *testing.T) {
 
 			req := httptest.NewRequest("POST", "/rag/summaries/base", bytes.NewReader(body))
 			req.Header.Set("Content-Type", "application/json")
+
 			rr := httptest.NewRecorder()
 
 			router.ServeHTTP(rr, req)
 
 			assert.Equal(t, tt.expectedStatus, rr.Code)
+
 			if tt.checkResponse != nil {
 				tt.checkResponse(t, rr)
 			}
@@ -409,7 +424,7 @@ func TestRAGHandler_GetBaseSummary(t *testing.T) {
 		{
 			name:           "invalid subtitle ID",
 			subtitleID:     "invalid",
-			setupMock:      func(m *MockRAGSummaryService) {},
+			setupMock:      func(_ *MockRAGSummaryService) {},
 			expectedStatus: http.StatusBadRequest,
 		},
 	}
@@ -466,6 +481,7 @@ func TestRAGHandler_GenerateDeepSummary(t *testing.T) {
 			expectedStatus: http.StatusOK,
 			checkResponse: func(t *testing.T, rr *httptest.ResponseRecorder) {
 				var resp model.DeepSummaryResponse
+
 				err := json.Unmarshal(rr.Body.Bytes(), &resp)
 				require.NoError(t, err)
 				assert.Equal(t, "deep-123", resp.ID)
@@ -493,7 +509,7 @@ func TestRAGHandler_GenerateDeepSummary(t *testing.T) {
 				SubtitleID: 123,
 				FocusAreas: []string{"invalid_focus_area"},
 			},
-			setupMock:      func(m *MockRAGSummaryService) {},
+			setupMock:      func(_ *MockRAGSummaryService) {},
 			expectedStatus: http.StatusBadRequest,
 		},
 		{
@@ -501,7 +517,7 @@ func TestRAGHandler_GenerateDeepSummary(t *testing.T) {
 			requestBody: model.DeepSummaryRequest{
 				FocusAreas: []string{"key_decisions"},
 			},
-			setupMock:      func(m *MockRAGSummaryService) {},
+			setupMock:      func(_ *MockRAGSummaryService) {},
 			expectedStatus: http.StatusBadRequest,
 		},
 	}
@@ -518,11 +534,13 @@ func TestRAGHandler_GenerateDeepSummary(t *testing.T) {
 
 			req := httptest.NewRequest("POST", "/rag/summaries/deep", bytes.NewReader(body))
 			req.Header.Set("Content-Type", "application/json")
+
 			rr := httptest.NewRecorder()
 
 			router.ServeHTTP(rr, req)
 
 			assert.Equal(t, tt.expectedStatus, rr.Code)
+
 			if tt.checkResponse != nil {
 				tt.checkResponse(t, rr)
 			}
@@ -564,6 +582,7 @@ func TestRAGHandler_GetSummaryCitations(t *testing.T) {
 			expectedStatus: http.StatusOK,
 			checkResponse: func(t *testing.T, rr *httptest.ResponseRecorder) {
 				var citations []model.Citation
+
 				err := json.Unmarshal(rr.Body.Bytes(), &citations)
 				require.NoError(t, err)
 				assert.Len(t, citations, 2)
@@ -580,6 +599,7 @@ func TestRAGHandler_GetSummaryCitations(t *testing.T) {
 			expectedStatus: http.StatusOK,
 			checkResponse: func(t *testing.T, rr *httptest.ResponseRecorder) {
 				var citations []model.Citation
+
 				err := json.Unmarshal(rr.Body.Bytes(), &citations)
 				require.NoError(t, err)
 				assert.Empty(t, citations)
@@ -609,6 +629,7 @@ func TestRAGHandler_GetSummaryCitations(t *testing.T) {
 			router.ServeHTTP(rr, req)
 
 			assert.Equal(t, tt.expectedStatus, rr.Code)
+
 			if tt.checkResponse != nil {
 				tt.checkResponse(t, rr)
 			}

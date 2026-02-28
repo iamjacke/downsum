@@ -12,7 +12,8 @@ func TestPromptManager(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Failed to create temp dir: %v", err)
 	}
-	defer os.RemoveAll(tmpDir)
+
+	defer func() { _ = os.RemoveAll(tmpDir) }()
 
 	templatesPath := filepath.Join(tmpDir, "templates.json")
 	manager := GetManager()
@@ -33,6 +34,7 @@ func TestPromptManager(t *testing.T) {
 	if err != nil {
 		t.Errorf("Failed to get template: %v", err)
 	}
+
 	if template.ID != "academic_session" {
 		t.Errorf("Expected template ID 'academic_session', got '%s'", template.ID)
 	}
@@ -68,21 +70,27 @@ func TestDefaultTemplates(t *testing.T) {
 
 	// Check for specific templates
 	found := false
+
 	for _, tmpl := range templates {
 		if tmpl.ID == "academic_session" {
 			found = true
+
 			if tmpl.Name != "Academic Session" {
 				t.Errorf("Expected name 'Academic Session', got '%s'", tmpl.Name)
 			}
+
 			if tmpl.Description == "" {
 				t.Error("Expected non-empty description")
 			}
+
 			if tmpl.Template == "" {
 				t.Error("Expected non-empty template")
 			}
+
 			break
 		}
 	}
+
 	if !found {
 		t.Error("Expected to find 'academic_session' template")
 	}

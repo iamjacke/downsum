@@ -273,6 +273,7 @@ func TestSplitTextIntoChunks(t *testing.T) {
 			for i, chunk := range chunks {
 				assert.NotEmpty(t, chunk.ID)
 				assert.Equal(t, i, chunk.Index)
+
 				if tt.text != "" {
 					assert.NotEmpty(t, chunk.Content)
 				}
@@ -312,27 +313,30 @@ func (m *MockSource) Type() SourceType {
 	return m.sourceType
 }
 
-func (m *MockSource) Fetch(ctx context.Context, input string, opts FetchOptions) (*RawContent, error) {
+func (m *MockSource) Fetch(_ context.Context, _ string, _ FetchOptions) (*RawContent, error) {
 	if m.fetchError != nil {
 		return nil, m.fetchError
 	}
+
 	return m.fetchResult, nil
 }
 
-func (m *MockSource) IsAvailable(ctx context.Context, input string) (bool, error) {
+func (m *MockSource) IsAvailable(_ context.Context, _ string) (bool, error) {
 	if m.availError != nil {
 		return false, m.availError
 	}
+
 	return m.isAvailable, nil
 }
 
-func (m *MockSource) Validate(input string) error {
+func (m *MockSource) Validate(_ string) error {
 	return m.validateError
 }
 
-func (m *MockSource) Extract(ctx context.Context, raw *RawContent) (*ExtractedContent, error) {
+func (m *MockSource) Extract(_ context.Context, _ *RawContent) (*ExtractedContent, error) {
 	if m.extractError != nil {
 		return nil, m.extractError
 	}
+
 	return m.extractResult, nil
 }

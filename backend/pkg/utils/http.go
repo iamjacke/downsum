@@ -17,10 +17,11 @@ import (
 //   - localizer: The i18n localizer instance
 //
 // Returns the translated message string.
-func TranslateError(key, lang string, localizer *i18n.Localizer) string {
+func TranslateError(key, _ string, localizer *i18n.Localizer) string {
 	message := localizer.MustLocalize(&i18n.LocalizeConfig{
 		MessageID: key,
 	})
+
 	return message
 }
 
@@ -33,7 +34,7 @@ func TranslateError(key, lang string, localizer *i18n.Localizer) string {
 //   - code: The HTTP status code to send
 //   - payload: The data to be marshaled to JSON
 //   - localizer: The i18n localizer instance for potential translations
-func RespondJSONWithLang(w http.ResponseWriter, code int, payload interface{}, localizer *i18n.Localizer) {
+func RespondJSONWithLang(w http.ResponseWriter, code int, payload interface{}, _ *i18n.Localizer) {
 	response, err := json.Marshal(payload)
 	if err != nil {
 		w.WriteHeader(http.StatusInternalServerError)
@@ -42,7 +43,7 @@ func RespondJSONWithLang(w http.ResponseWriter, code int, payload interface{}, l
 
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(code)
-	w.Write(response)
+	_, _ = w.Write(response)
 }
 
 // RespondJSON sends a JSON response.
@@ -62,7 +63,7 @@ func RespondJSON(w http.ResponseWriter, code int, payload interface{}) {
 
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(code)
-	w.Write(response)
+	_, _ = w.Write(response)
 }
 
 // RespondText sends a text response with the specified content type.
@@ -76,7 +77,7 @@ func RespondJSON(w http.ResponseWriter, code int, payload interface{}) {
 func RespondText(w http.ResponseWriter, code int, contentType string, data []byte) {
 	w.Header().Set("Content-Type", contentType)
 	w.WriteHeader(code)
-	w.Write(data)
+	_, _ = w.Write(data)
 }
 
 // RespondError sends an HTTP error response with the appropriate status code.

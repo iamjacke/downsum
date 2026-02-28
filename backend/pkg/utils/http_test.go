@@ -413,6 +413,7 @@ func TestRespondJSONError(t *testing.T) {
 
 			// Decode response body
 			var response map[string]interface{}
+
 			err := json.NewDecoder(w.Body).Decode(&response)
 			require.NoError(t, err)
 
@@ -427,11 +428,11 @@ func TestRespondJSONError(t *testing.T) {
 func TestTranslateError(t *testing.T) {
 	// Setup i18n bundle with test messages
 	bundle := i18n.NewBundle(language.English)
-	bundle.AddMessages(language.English, &i18n.Message{
+	_ = bundle.AddMessages(language.English, &i18n.Message{
 		ID:    "error.notfound",
 		Other: "Item not found",
 	})
-	bundle.AddMessages(language.English, &i18n.Message{
+	_ = bundle.AddMessages(language.English, &i18n.Message{
 		ID:    "error.invalid",
 		Other: "Invalid request",
 	})
@@ -606,6 +607,7 @@ func TestRespondJSON_ComplexDataStructures(t *testing.T) {
 
 			// Verify it's valid JSON
 			var decoded interface{}
+
 			err := json.NewDecoder(w.Body).Decode(&decoded)
 			assert.NoError(t, err)
 		})

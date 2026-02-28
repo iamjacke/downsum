@@ -1,3 +1,4 @@
+// Package version provides build version and Git commit information.
 package version
 
 import "os"
@@ -14,9 +15,11 @@ func Get() string {
 	if env := os.Getenv("PROJECT_VERSION"); env != "" {
 		return env
 	}
+
 	if Version != "" {
 		return Version
 	}
+
 	return "0.1.0"
 }
 

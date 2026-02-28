@@ -24,6 +24,7 @@ func (r *UserRepository) Create(user *model.User) error {
 		INSERT INTO users (email, name, picture, google_id, role, created_at, updated_at, refresh_token)
 		VALUES (?, ?, ?, ?, ?, ?, ?, ?)
 	`
+
 	result, err := r.db.Exec(query,
 		user.Email,
 		user.Name,
@@ -44,45 +45,55 @@ func (r *UserRepository) Create(user *model.User) error {
 	}
 
 	user.ID = id
+
 	return nil
 }
 
 // GetByID gets a user by ID
 func (r *UserRepository) GetByID(id int64) (*model.User, error) {
 	var user model.User
+
 	err := r.db.Get(&user, "SELECT * FROM users WHERE id = ?", id)
 	if err == sql.ErrNoRows {
 		return nil, nil
 	}
+
 	if err != nil {
 		return nil, err
 	}
+
 	return &user, nil
 }
 
 // GetByEmail gets a user by email
 func (r *UserRepository) GetByEmail(email string) (*model.User, error) {
 	var user model.User
+
 	err := r.db.Get(&user, "SELECT * FROM users WHERE email = ?", email)
 	if err == sql.ErrNoRows {
 		return nil, nil
 	}
+
 	if err != nil {
 		return nil, err
 	}
+
 	return &user, nil
 }
 
 // GetByGoogleID gets a user by Google ID
 func (r *UserRepository) GetByGoogleID(googleID string) (*model.User, error) {
 	var user model.User
+
 	err := r.db.Get(&user, "SELECT * FROM users WHERE google_id = ?", googleID)
 	if err == sql.ErrNoRows {
 		return nil, nil
 	}
+
 	if err != nil {
 		return nil, err
 	}
+
 	return &user, nil
 }
 
@@ -103,6 +114,7 @@ func (r *UserRepository) Update(user *model.User) error {
 		user.RefreshToken,
 		user.ID,
 	)
+
 	return err
 }
 
@@ -141,33 +153,41 @@ func (r *UserRepository) CompareAndSwapRefreshToken(userID int64, oldToken, newT
 // GetRefreshToken returns the refresh token for a user
 func (r *UserRepository) GetRefreshToken(userID int64) (string, error) {
 	var token sql.NullString
+
 	err := r.db.Get(&token, "SELECT refresh_token FROM users WHERE id = ?", userID)
 	if err != nil {
 		return "", err
 	}
+
 	if !token.Valid {
 		return "", nil
 	}
+
 	return token.String, nil
 }
 
 // ListAll returns all users with pagination
 func (r *UserRepository) ListAll(limit, offset int) ([]*model.User, error) {
 	var users []*model.User
+
 	query := "SELECT * FROM users ORDER BY id LIMIT ? OFFSET ?"
+
 	err := r.db.Select(&users, query, limit, offset)
 	if err != nil {
 		return nil, err
 	}
+
 	return users, nil
 }
 
 // Count returns the total number of users
 func (r *UserRepository) Count() (int, error) {
 	var count int
+
 	err := r.db.Get(&count, "SELECT COUNT(*) FROM users")
 	if err != nil {
 		return 0, err
 	}
+
 	return count, nil
 }

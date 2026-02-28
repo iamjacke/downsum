@@ -6,10 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Jacke/downsum/internal/config"
 	"github.com/Jacke/downsum/internal/downsub"
-	"github.com/Jacke/downsum/internal/model"
-	"github.com/jmoiron/sqlx"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
 	"go.uber.org/zap"
@@ -28,42 +25,13 @@ func (m *mockStorage) Get(ctx context.Context, path string) ([]byte, error) {
 }
 
 // Stubs for the full storage.Storage interface
-func (m *mockStorage) Delete(ctx context.Context, path string) error                { return nil }
-func (m *mockStorage) GetFile(ctx context.Context, path string) ([]byte, error)     { return nil, nil }
-func (m *mockStorage) DeleteFile(ctx context.Context, path string) error            { return nil }
-func (m *mockStorage) ListFiles(ctx context.Context, path string) ([]string, error) { return nil, nil }
-func (m *mockStorage) FileExists(ctx context.Context, path string) (bool, error)    { return false, nil }
-func (m *mockStorage) Put(ctx context.Context, path string, content []byte) error   { return nil }
-func (m *mockStorage) Exists(ctx context.Context, path string) (bool, error)        { return false, nil }
-
-// Mock for SubtitleServiceInterface
-func (m *mockSubtitleService) GetSubtitle(ctx context.Context, videoID string) (*model.Subtitle, error) {
-	args := m.Called(ctx, videoID)
-	return args.Get(0).(*model.Subtitle), args.Error(1)
-}
-func (m *mockSubtitleService) GetSubtitles(ctx context.Context) ([]*model.Subtitle, error) {
-	return nil, nil
-}
-func (m *mockSubtitleService) GetSubtitleByID(ctx context.Context, id string) (*model.Subtitle, error) {
-	return nil, nil
-}
-func (m *mockSubtitleService) CreateSubtitle(ctx context.Context, subtitle *model.Subtitle) error {
-	return nil
-}
-func (m *mockSubtitleService) UpdateSubtitle(ctx context.Context, subtitle *model.Subtitle) error {
-	return nil
-}
-func (m *mockSubtitleService) DeleteSubtitle(ctx context.Context, videoID string) error { return nil }
-func (m *mockSubtitleService) HasSubtitles(ctx context.Context, videoID string) bool    { return false }
-func (m *mockSubtitleService) GetSubtitleWithSummaries(ctx context.Context, id int64) (*model.Subtitle, []*model.Summary, error) {
-	return nil, nil, nil
-}
-func (m *mockSubtitleService) GetDB() *sqlx.DB           { return nil }
-func (m *mockSubtitleService) GetConfig() *config.Config { return nil }
-
-// Remaining methods are not needed for these tests
-
-type mockSubtitleService struct{ mock.Mock }
+func (m *mockStorage) Delete(_ context.Context, _ string) error                { return nil }
+func (m *mockStorage) GetFile(_ context.Context, _ string) ([]byte, error)     { return nil, nil }
+func (m *mockStorage) DeleteFile(_ context.Context, _ string) error            { return nil }
+func (m *mockStorage) ListFiles(_ context.Context, _ string) ([]string, error) { return nil, nil }
+func (m *mockStorage) FileExists(_ context.Context, _ string) (bool, error)    { return false, nil }
+func (m *mockStorage) Put(_ context.Context, _ string, _ []byte) error         { return nil }
+func (m *mockStorage) Exists(_ context.Context, _ string) (bool, error)        { return false, nil }
 
 // --- Test downloadSubtitle ---
 
@@ -75,12 +43,13 @@ func TestDownloadSubtitle2_Success(t *testing.T) {
 
 	origFetch := downsubFetch
 	origDownload := downsubDownload
-	downsubFetch = func(ctx context.Context, videoURL string) (*downsub.Result, error) {
+	downsubFetch = func(_ context.Context, _ string) (*downsub.Result, error) {
 		return &downsub.Result{Title: "Test Title", Token: "test-token", Status: "200"}, nil
 	}
-	downsubDownload = func(ctx context.Context, res *downsub.Result, format string) ([]byte, error) {
+	downsubDownload = func(_ context.Context, _ *downsub.Result, _ string) ([]byte, error) {
 		return testContent, nil
 	}
+
 	t.Cleanup(func() {
 		downsubFetch = origFetch
 		downsubDownload = origDownload
@@ -106,10 +75,12 @@ func TestDownloadSubtitle2_BadJSON(t *testing.T) {
 	logger, _ := zap.NewDevelopment()
 	service := &SubtitleContentService{logger: logger, storage: new(mockStorage)}
 	origFetch := downsubFetch
-	downsubFetch = func(ctx context.Context, videoURL string) (*downsub.Result, error) {
+	downsubFetch = func(_ context.Context, _ string) (*downsub.Result, error) {
 		return nil, downsub.ErrNoSubtitleToken
 	}
+
 	t.Cleanup(func() { downsubFetch = origFetch })
+
 	_, err := service.DownloadAndSaveSubtitle(context.Background(), "invalid", "srt")
 	assert.Error(t, err)
 	assert.Contains(t, err.Error(), "downsub did not return title/token")
@@ -119,10 +90,12 @@ func TestDownloadSubtitle2_EmptyToken(t *testing.T) {
 	logger, _ := zap.NewDevelopment()
 	service := &SubtitleContentService{logger: logger, storage: new(mockStorage)}
 	origFetch := downsubFetch
-	downsubFetch = func(ctx context.Context, videoURL string) (*downsub.Result, error) {
+	downsubFetch = func(_ context.Context, _ string) (*downsub.Result, error) {
 		return &downsub.Result{Title: "", Token: ""}, nil
 	}
+
 	t.Cleanup(func() { downsubFetch = origFetch })
+
 	_, err := service.DownloadAndSaveSubtitle(context.Background(), "notarealvideoid", "srt")
 	assert.Error(t, err)
 	assert.Contains(t, err.Error(), "downsub did not return title/token")
@@ -132,9 +105,10 @@ func TestDownloadSubtitle2_DownsubError(t *testing.T) {
 	logger, _ := zap.NewDevelopment()
 	service := &SubtitleContentService{logger: logger, storage: new(mockStorage)}
 	origFetch := downsubFetch
-	downsubFetch = func(ctx context.Context, videoURL string) (*downsub.Result, error) {
+	downsubFetch = func(_ context.Context, _ string) (*downsub.Result, error) {
 		return nil, fmt.Errorf("request failed")
 	}
+
 	t.Cleanup(func() { downsubFetch = origFetch })
 	// Pass a non-existent videoID to trigger a launch error
 	badID := "not_a_url"

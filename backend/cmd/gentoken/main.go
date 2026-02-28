@@ -1,3 +1,4 @@
+// Command gentoken generates JWT access and refresh tokens for testing.
 package main
 
 import (
@@ -15,6 +16,7 @@ func main() {
 		fmt.Println("ERROR: JWT_SECRET not set")
 		os.Exit(1)
 	}
+
 	if refreshSecret == "" {
 		fmt.Println("ERROR: REFRESH_TOKEN_SECRET not set")
 		os.Exit(1)

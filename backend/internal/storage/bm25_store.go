@@ -113,6 +113,7 @@ func (s *BM25Store) BatchIndex(docs []BM25Document) error {
 			return err
 		}
 	}
+
 	return nil
 }
 
@@ -127,6 +128,7 @@ func (s *BM25Store) Delete(id string) error {
 	}
 
 	s.removeDocFromIndex(doc)
+
 	return nil
 }
 
@@ -252,6 +254,7 @@ func (s *BM25Store) SearchWithFilter(query string, topK int, filter map[string]i
 func (s *BM25Store) GetDocumentCount() int {
 	s.mu.RLock()
 	defer s.mu.RUnlock()
+
 	return s.totalDocs
 }
 
@@ -320,6 +323,7 @@ func (s *BM25Store) tokenize(text string) []string {
 
 	// Filter stopwords and short words
 	var tokens []string
+
 	for _, word := range words {
 		// Skip stopwords
 		if s.stopwords[word] {
@@ -364,6 +368,7 @@ func (s *BM25Store) removeDocFromIndex(doc *BM25Document) {
 			if s.docFreq[token] <= 0 {
 				delete(s.docFreq, token)
 			}
+
 			seen[token] = true
 		}
 	}
@@ -387,6 +392,7 @@ func (s *BM25Store) recalculateAvgDocLen() {
 	for _, length := range s.docLengths {
 		total += length
 	}
+
 	s.avgDocLen = float64(total) / float64(s.totalDocs)
 }
 
@@ -400,6 +406,7 @@ func (s *BM25Store) matchesFilter(doc *BM25Document, filter map[string]interface
 		if !exists {
 			return false
 		}
+
 		if docValue != value {
 			return false
 		}
@@ -446,6 +453,7 @@ func isNumeric(s string) bool {
 			return false
 		}
 	}
+
 	return true
 }
 
@@ -470,6 +478,7 @@ func (idx *BM25Index) IndexChunk(chunkID string, content string, metadata map[st
 	if metadata == nil {
 		metadata = make(map[string]interface{})
 	}
+
 	metadata["subtitle_id"] = idx.subtitleID
 
 	return idx.store.Index(BM25Document{
@@ -484,6 +493,7 @@ func (idx *BM25Index) Search(query string, topK int) []BM25SearchResult {
 	filter := map[string]interface{}{
 		"subtitle_id": idx.subtitleID,
 	}
+
 	return idx.store.SearchWithFilter(query, topK, filter)
 }
 

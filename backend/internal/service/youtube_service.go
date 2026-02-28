@@ -51,6 +51,7 @@ func (s *YouTubeService) GetVideoMetadata(ctx context.Context, videoID string, s
 		if err != nil {
 			return nil, fmt.Errorf("noembed failed: %w", err)
 		}
+
 		return &model.SubtitleMetadataRaw{
 			Metadata: &model.SubtitleMetadata{
 				VideoID:   info.VideoID,
@@ -69,6 +70,7 @@ func (s *YouTubeService) GetVideoMetadata(ctx context.Context, videoID string, s
 		if err != nil {
 			return nil, fmt.Errorf("yt-dlp failed: %w", err)
 		}
+
 		return &model.SubtitleMetadataRaw{
 			Metadata: &model.SubtitleMetadata{
 				VideoID:   info.VideoID,
@@ -113,6 +115,7 @@ func (s *YouTubeService) GetVideoMetadata(ctx context.Context, videoID string, s
 		if err != nil {
 			return nil, fmt.Errorf("all metadata sources failed: %w", err)
 		}
+
 		return &model.SubtitleMetadataRaw{
 			Metadata: &model.SubtitleMetadata{
 				VideoID:   info.VideoID,
@@ -150,6 +153,7 @@ func (s *YouTubeService) GetVideoMetadataByAPI(ctx context.Context, videoID stri
 	}
 
 	snippet := video.Snippet
+
 	return &model.SubtitleMetadata{
 		VideoID:   videoID,
 		Title:     snippet.Title,
@@ -168,6 +172,7 @@ func (s *YouTubeService) fetchMetadataNoEmbed(videoID string) (model.SubtitleInf
 	apiURL := fmt.Sprintf("https://noembed.com/embed?url=%s", url)
 
 	client := &http.Client{Timeout: 10 * time.Second}
+
 	resp, err := client.Get(apiURL)
 	if err != nil {
 		return model.SubtitleInfo{}, nil, fmt.Errorf("error requesting noembed: %v", err)
@@ -212,13 +217,16 @@ func (s *YouTubeService) fetchMetadataYTDLP(videoID string) (model.SubtitleInfo,
 
 	// Prepare yt-dlp command with cookies if available
 	args := []string{"-j", url}
+
 	cookiesPath := "/tmp/yt-dlp/youtube_cookies.txt"
 	if _, err := os.Stat(cookiesPath); err == nil {
 		args = append([]string{"--cookies", cookiesPath}, args...)
 	}
 
 	cmd := exec.Command("yt-dlp", args...)
+
 	var out bytes.Buffer
+
 	cmd.Stdout = &out
 	cmd.Stderr = os.Stderr
 
@@ -260,5 +268,6 @@ func getStringFromYTData(data map[string]interface{}, key string) string {
 			return str
 		}
 	}
+
 	return ""
 }

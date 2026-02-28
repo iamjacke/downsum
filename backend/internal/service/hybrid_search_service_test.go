@@ -47,6 +47,17 @@ func (m *VectorStoreMock) Search(ctx context.Context, query []float32, topK int,
 	if args.Get(0) == nil {
 		return nil, args.Error(1)
 	}
+
+	return args.Get(0).([]storage.SearchResult), args.Error(1)
+}
+
+func (m *VectorStoreMock) SearchWithShouldFilter(ctx context.Context, query []float32, topK int,
+	baseFilter map[string]interface{}, shouldKey string, shouldValues []string) ([]storage.SearchResult, error) {
+	args := m.Called(ctx, query, topK, baseFilter, shouldKey, shouldValues)
+	if args.Get(0) == nil {
+		return nil, args.Error(1)
+	}
+
 	return args.Get(0).([]storage.SearchResult), args.Error(1)
 }
 
@@ -55,6 +66,7 @@ func (m *VectorStoreMock) Get(ctx context.Context, id string) (*storage.VectorIt
 	if args.Get(0) == nil {
 		return nil, args.Error(1)
 	}
+
 	return args.Get(0).(*storage.VectorItem), args.Error(1)
 }
 
@@ -73,6 +85,7 @@ func (m *EmbeddingServiceMock) GenerateEmbedding(ctx context.Context, text strin
 	if args.Get(0) == nil {
 		return nil, args.Error(1)
 	}
+
 	return args.Get(0).([]float32), args.Error(1)
 }
 
@@ -81,6 +94,7 @@ func (m *EmbeddingServiceMock) GenerateEmbeddings(ctx context.Context, texts []s
 	if args.Get(0) == nil {
 		return nil, args.Error(1)
 	}
+
 	return args.Get(0).([][]float32), args.Error(1)
 }
 
@@ -95,7 +109,7 @@ func TestDefaultHybridSearchConfig(t *testing.T) {
 	assert.Equal(t, 20, config.TopKFinal)
 }
 
-func newTestHybridSearchService() (*HybridSearchService, *VectorStoreMock, *EmbeddingServiceMock, *MockChunkRepository) {
+func newTestHybridSearchService() (*HybridSearchService, *VectorStoreMock, *EmbeddingServiceMock, *MockChunkRepository) { //nolint:unparam
 	logger := zap.NewNop()
 	mockVectorStore := new(VectorStoreMock)
 	mockEmbeddingService := new(EmbeddingServiceMock)
@@ -162,11 +176,13 @@ func TestHybridSearchService_Search_BM25Only(t *testing.T) {
 
 	// Create BM25 index first
 	bm25Store := storage.NewBM25Store(storage.DefaultBM25Config(), zap.NewNop())
+
 	docs := []storage.BM25Document{
 		{ID: "chunk1", Content: "Machine learning is fascinating", Metadata: map[string]interface{}{"subtitle_id": int64(123)}},
 		{ID: "chunk2", Content: "Deep learning neural networks", Metadata: map[string]interface{}{"subtitle_id": int64(123)}},
 		{ID: "chunk3", Content: "Natural language processing", Metadata: map[string]interface{}{"subtitle_id": int64(123)}},
 	}
+
 	for _, doc := range docs {
 		_ = bm25Store.Index(doc)
 	}
@@ -215,6 +231,7 @@ func TestHybridSearchService_ReciprocalRankFusion(t *testing.T) {
 	for i := 0; i < 2 && i < len(results); i++ {
 		topIDs[results[i].ChunkID] = true
 	}
+
 	assert.True(t, topIDs["doc1"] || topIDs["doc2"], "doc1 or doc2 should be in top 2")
 
 	// Verify scores are in descending order
@@ -256,14 +273,18 @@ func TestHybridSearchService_ReciprocalRankFusion_WeightBalance(t *testing.T) {
 
 			// Shared document should benefit from both rankings
 			sharedFound := false
-			for _, r := range results {
+
+			for _, r := range results { //nolint:wsl_v5
 				if r.ChunkID == "shared" {
 					sharedFound = true
+
 					assert.Greater(t, r.SemanticScore, 0.0)
 					assert.Greater(t, r.BM25Score, 0.0)
+
 					break
 				}
 			}
+
 			assert.True(t, sharedFound)
 		})
 	}
@@ -302,6 +323,7 @@ func TestHybridSearchService_RemoveSubtitleIndex(t *testing.T) {
 
 	// Add a BM25 store
 	bm25Store := storage.NewBM25Store(storage.DefaultBM25Config(), zap.NewNop())
+
 	service.mu.Lock()
 	service.bm25Stores[123] = bm25Store
 	service.mu.Unlock()
@@ -328,6 +350,7 @@ func TestHybridSearchService_GetIndexedSubtitles(t *testing.T) {
 	// Add some BM25 stores
 	for _, id := range []int64{100, 200, 300} {
 		bm25Store := storage.NewBM25Store(storage.DefaultBM25Config(), zap.NewNop())
+
 		service.mu.Lock()
 		service.bm25Stores[id] = bm25Store
 		service.mu.Unlock()
@@ -346,10 +369,12 @@ func TestHybridSearchService_BM25OnlySearch(t *testing.T) {
 
 	// Create BM25 index
 	bm25Store := storage.NewBM25Store(storage.DefaultBM25Config(), zap.NewNop())
+
 	docs := []storage.BM25Document{
 		{ID: "chunk1", Content: "Python programming tutorial", Metadata: map[string]interface{}{"subtitle_id": int64(123)}},
 		{ID: "chunk2", Content: "Java enterprise development", Metadata: map[string]interface{}{"subtitle_id": int64(123)}},
 	}
+
 	for _, doc := range docs {
 		_ = bm25Store.Index(doc)
 	}
@@ -396,6 +421,7 @@ func BenchmarkHybridSearchService_ReciprocalRankFusion(b *testing.B) {
 	}
 
 	b.ResetTimer()
+
 	for i := 0; i < b.N; i++ {
 		_ = service.reciprocalRankFusion(semanticResults, bm25Results, 20)
 	}
@@ -408,6 +434,7 @@ func BenchmarkHybridSearchService_Search(b *testing.B) {
 
 	// Create BM25 index with many documents
 	bm25Store := storage.NewBM25Store(storage.DefaultBM25Config(), zap.NewNop())
+
 	for i := 0; i < 1000; i++ {
 		doc := storage.BM25Document{
 			ID:       "chunk" + string(rune(i)),
@@ -426,6 +453,7 @@ func BenchmarkHybridSearchService_Search(b *testing.B) {
 	ctx := context.Background()
 
 	b.ResetTimer()
+
 	for i := 0; i < b.N; i++ {
 		_, _ = service.Search(ctx, "machine learning", 123, 20)
 	}

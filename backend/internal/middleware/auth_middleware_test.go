@@ -34,6 +34,7 @@ func TestAuthMiddleware_JWTFromCookie(t *testing.T) {
 
 	req := httptest.NewRequest("GET", "/protected", nil)
 	req.AddCookie(&http.Cookie{Name: "access_token", Value: token})
+
 	w := httptest.NewRecorder()
 	mw(h).ServeHTTP(w, req)
 	assert.Equal(t, http.StatusOK, w.Code)
@@ -54,12 +55,13 @@ func TestAuthMiddleware_InvalidJWT(t *testing.T) {
 	cfg := &AuthConfig{Logger: logger, UserService: userService, JWTSecret: testJWTSecretValue}
 	mw := cfg.AuthMiddleware()
 
-	h := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+	h := http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
 		w.WriteHeader(http.StatusOK)
 	})
 
 	req := httptest.NewRequest("GET", "/protected", nil)
 	req.AddCookie(&http.Cookie{Name: "access_token", Value: token})
+
 	w := httptest.NewRecorder()
 	mw(h).ServeHTTP(w, req)
 	assert.Equal(t, http.StatusUnauthorized, w.Code)
@@ -74,12 +76,13 @@ func TestAuthMiddleware_UserNotFound(t *testing.T) {
 	cfg := &AuthConfig{Logger: logger, UserService: userService, JWTSecret: testJWTSecretValue}
 	mw := cfg.AuthMiddleware()
 
-	h := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+	h := http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
 		w.WriteHeader(http.StatusOK)
 	})
 
 	req := httptest.NewRequest("GET", "/protected", nil)
 	req.AddCookie(&http.Cookie{Name: "access_token", Value: token})
+
 	w := httptest.NewRecorder()
 	mw(h).ServeHTTP(w, req)
 	assert.Equal(t, http.StatusUnauthorized, w.Code)
@@ -87,15 +90,15 @@ func TestAuthMiddleware_UserNotFound(t *testing.T) {
 
 type mockUserService struct{ user *model.User }
 
-func (m *mockUserService) GetUserByID(id int64) (*model.User, error) { return m.user, nil }
-func (m *mockUserService) GetOrCreateUser(email, name, picture, googleID string) (*model.User, error) {
+func (m *mockUserService) GetUserByID(_ int64) (*model.User, error) { return m.user, nil }
+func (m *mockUserService) GetOrCreateUser(_, _, _, _ string) (*model.User, error) {
 	return m.user, nil
 }
-func (m *mockUserService) GetUserByEmail(email string) (*model.User, error) { return m.user, nil }
-func (m *mockUserService) UpdateUser(user *model.User) error                { return nil }
-func (m *mockUserService) DeleteUser(id int64) error                        { return nil }
-func (m *mockUserService) SetRefreshToken(userID int64, token string) error { return nil }
-func (m *mockUserService) GetRefreshToken(userID int64) (string, error)     { return "", nil }
-func (m *mockUserService) CompareAndSwapRefreshToken(userID int64, oldToken, newToken string) (bool, error) {
+func (m *mockUserService) GetUserByEmail(_ string) (*model.User, error) { return m.user, nil }
+func (m *mockUserService) UpdateUser(_ *model.User) error               { return nil }
+func (m *mockUserService) DeleteUser(_ int64) error                     { return nil }
+func (m *mockUserService) SetRefreshToken(_ int64, _ string) error      { return nil }
+func (m *mockUserService) GetRefreshToken(_ int64) (string, error)      { return "", nil }
+func (m *mockUserService) CompareAndSwapRefreshToken(_ int64, _, _ string) (bool, error) {
 	return true, nil
 }

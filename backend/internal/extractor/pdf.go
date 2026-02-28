@@ -48,13 +48,16 @@ func (p *PDFExtractor) Extract(ctx context.Context, key string) (*Result, error)
 	if err != nil {
 		return nil, fmt.Errorf("pdf extractor: create temp file: %w", err)
 	}
-	defer os.Remove(tmpFile.Name())
+	defer func() { _ = os.Remove(tmpFile.Name()) }()
 
 	if _, err := tmpFile.Write(data); err != nil {
-		tmpFile.Close()
+		_ = tmpFile.Close()
 		return nil, fmt.Errorf("pdf extractor: write temp file: %w", err)
 	}
-	tmpFile.Close()
+
+	if err := tmpFile.Close(); err != nil {
+		return nil, fmt.Errorf("pdf extractor: close temp file: %w", err)
+	}
 
 	// Run pdftotext.
 	ctx, cancel := context.WithTimeout(ctx, 2*time.Minute)

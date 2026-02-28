@@ -25,6 +25,7 @@ func (e *TaskFailure) Error() string {
 	if e == nil || e.Err == nil {
 		return "task failed"
 	}
+
 	return e.Err.Error()
 }
 
@@ -32,6 +33,7 @@ func (e *TaskFailure) Unwrap() error {
 	if e == nil {
 		return nil
 	}
+
 	return e.Err
 }
 
@@ -49,6 +51,7 @@ func NonRetryable(err error) error {
 func WithHeal(err error, plan HealPlan) error {
 	failure := ensureTaskFailure(err)
 	failure.Heal = &plan
+
 	return failure
 }
 
@@ -57,10 +60,13 @@ func AsTaskFailure(err error) (*TaskFailure, bool) {
 	if err == nil {
 		return nil, false
 	}
+
 	var failure *TaskFailure
+
 	if errors.As(err, &failure) {
 		return failure, true
 	}
+
 	return nil, false
 }
 
@@ -68,8 +74,10 @@ func ensureTaskFailure(err error) *TaskFailure {
 	if err == nil {
 		return &TaskFailure{Err: errors.New("task failed"), Retryable: true}
 	}
+
 	if failure, ok := AsTaskFailure(err); ok {
 		return failure
 	}
+
 	return &TaskFailure{Err: err, Retryable: true}
 }

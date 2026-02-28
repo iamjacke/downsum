@@ -1,3 +1,4 @@
+// Command test_pg_direct tests a direct PostgreSQL connection.
 package main
 
 import (
@@ -36,7 +37,8 @@ func testConnection(dsn string) {
 		log.Printf("Failed to open connection: %v", err)
 		return
 	}
-	defer db.Close()
+
+	defer func() { _ = db.Close() }()
 
 	if err := db.PingContext(ctx); err != nil {
 		log.Printf("Ping failed: %v", err)

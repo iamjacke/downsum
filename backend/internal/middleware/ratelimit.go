@@ -92,6 +92,7 @@ func (rl *RateLimiter) Stop() {
 	if rl.cancel != nil {
 		rl.cancel()
 	}
+
 	if rl.cleanupTicker != nil {
 		rl.cleanupTicker.Stop()
 	}
@@ -112,6 +113,7 @@ func (rl *RateLimiter) getLimiter(key string) *customLimiter {
 	}
 
 	limiter.lastAccess = time.Now()
+
 	return limiter
 }
 
@@ -130,6 +132,7 @@ func extractClientIP(r *http.Request) string {
 		if idx := strings.Index(xff, ","); idx != -1 {
 			return strings.TrimSpace(xff[:idx])
 		}
+
 		return strings.TrimSpace(xff)
 	}
 
@@ -144,6 +147,7 @@ func extractClientIP(r *http.Request) string {
 		// RemoteAddr might not have port (e.g., Unix socket)
 		return r.RemoteAddr
 	}
+
 	return host
 }
 
@@ -158,13 +162,14 @@ func RateLimitMiddlewareWithInstance(limiter *RateLimiter) func(http.Handler) ht
 			clientIP := extractClientIP(r)
 
 			// Create key based on configuration (use limiter's config)
-			if limiter.config.IPBased && limiter.config.PathBased {
+			switch {
+			case limiter.config.IPBased && limiter.config.PathBased:
 				key = clientIP + ":" + r.URL.Path
-			} else if limiter.config.IPBased {
+			case limiter.config.IPBased:
 				key = clientIP
-			} else if limiter.config.PathBased {
+			case limiter.config.PathBased:
 				key = r.URL.Path
-			} else {
+			default:
 				key = "global"
 			}
 
@@ -174,6 +179,7 @@ func RateLimitMiddlewareWithInstance(limiter *RateLimiter) func(http.Handler) ht
 				w.Header().Set("X-RateLimit-Remaining", "0")
 				w.Header().Set("X-RateLimit-Reset", time.Now().Add(time.Second).Format(time.RFC3339))
 				http.Error(w, "Too many requests", http.StatusTooManyRequests)
+
 				return
 			}
 

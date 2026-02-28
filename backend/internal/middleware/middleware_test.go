@@ -21,7 +21,7 @@ func TestRecoveryMiddleware(t *testing.T) {
 	w := httptest.NewRecorder()
 
 	// Create a handler that will panic
-	handler := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+	handler := http.HandlerFunc(func(_ http.ResponseWriter, _ *http.Request) {
 		panic("test panic")
 	})
 
@@ -32,6 +32,7 @@ func TestRecoveryMiddleware(t *testing.T) {
 	assert.Equal(t, http.StatusInternalServerError, w.Code)
 
 	var response ErrorResponse
+
 	err := json.NewDecoder(w.Body).Decode(&response)
 	assert.NoError(t, err)
 	assert.Equal(t, "Internal Server Error", response.Error)
@@ -47,10 +48,10 @@ func TestErrorHandlerMiddleware(t *testing.T) {
 	w := httptest.NewRecorder()
 
 	// Create a handler that returns an error
-	handler := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+	handler := http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusBadRequest)
-		json.NewEncoder(w).Encode(ErrorResponse{
+		_ = json.NewEncoder(w).Encode(ErrorResponse{
 			Error:   "Bad Request",
 			Code:    http.StatusBadRequest,
 			Message: "test error",
@@ -64,6 +65,7 @@ func TestErrorHandlerMiddleware(t *testing.T) {
 	assert.Equal(t, http.StatusBadRequest, w.Code)
 
 	var response ErrorResponse
+
 	err := json.NewDecoder(w.Body).Decode(&response)
 	assert.NoError(t, err)
 	assert.Equal(t, "Bad Request", response.Error)
@@ -112,10 +114,11 @@ func TestValidationMiddleware(t *testing.T) {
 			body, _ := json.Marshal(tt.body)
 			req := httptest.NewRequest("POST", "/", bytes.NewBuffer(body))
 			req.Header.Set("Content-Type", "application/json")
+
 			w := httptest.NewRecorder()
 
 			// Create a handler that will be wrapped by the middleware
-			handler := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			handler := http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
 				w.WriteHeader(http.StatusOK)
 			})
 
@@ -127,6 +130,7 @@ func TestValidationMiddleware(t *testing.T) {
 
 			if tt.expectedError != "" {
 				var response ErrorResponse
+
 				err := json.NewDecoder(w.Body).Decode(&response)
 				assert.NoError(t, err)
 				assert.Equal(t, tt.expectedError, response.Message)
@@ -142,14 +146,15 @@ func TestAdminAuthMiddleware_NoCredentialsConfigured(t *testing.T) {
 	originalUsername := os.Getenv("ADMIN_USERNAME")
 	originalPassword := os.Getenv("ADMIN_PASSWORD")
 	originalEnv := os.Getenv("APP_ENV")
+
 	defer func() {
-		os.Setenv("ADMIN_USERNAME", originalUsername)
-		os.Setenv("ADMIN_PASSWORD", originalPassword)
-		os.Setenv("APP_ENV", originalEnv)
+		_ = os.Setenv("ADMIN_USERNAME", originalUsername)
+		_ = os.Setenv("ADMIN_PASSWORD", originalPassword)
+		_ = os.Setenv("APP_ENV", originalEnv)
 	}()
 
-	os.Unsetenv("ADMIN_USERNAME")
-	os.Unsetenv("ADMIN_PASSWORD")
+	_ = os.Unsetenv("ADMIN_USERNAME")
+	_ = os.Unsetenv("ADMIN_PASSWORD")
 
 	tests := []struct {
 		name           string
@@ -179,7 +184,7 @@ func TestAdminAuthMiddleware_NoCredentialsConfigured(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			os.Setenv("APP_ENV", tt.appEnv)
+			_ = os.Setenv("APP_ENV", tt.appEnv)
 
 			config := &AdminAuthConfig{
 				Username:            "",
@@ -191,7 +196,7 @@ func TestAdminAuthMiddleware_NoCredentialsConfigured(t *testing.T) {
 			req := httptest.NewRequest("GET", "/admin", nil)
 			w := httptest.NewRecorder()
 
-			handler := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			handler := http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
 				w.WriteHeader(http.StatusOK)
 			})
 
@@ -248,13 +253,15 @@ func TestAdminAuthMiddleware_ValidCredentials(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			req := httptest.NewRequest("GET", "/admin", nil)
+
 			if tt.username != "" || tt.password != "" {
 				auth := base64.StdEncoding.EncodeToString([]byte(tt.username + ":" + tt.password))
 				req.Header.Set("Authorization", "Basic "+auth)
 			}
+
 			w := httptest.NewRecorder()
 
-			handler := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			handler := http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
 				w.WriteHeader(http.StatusOK)
 			})
 

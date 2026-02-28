@@ -3,6 +3,7 @@ package llm
 import (
 	"context"
 	"fmt"
+	"io"
 
 	goopenai "github.com/sashabaranov/go-openai"
 	"go.uber.org/zap"
@@ -16,7 +17,7 @@ type OpenAILLMConfig struct {
 	Model string
 }
 
-// OpenAILLMProvider implements Provider using the OpenAI API.
+// OpenAILLMProvider implements Provider and StreamingProvider using the OpenAI API.
 type OpenAILLMProvider struct {
 	client *goopenai.Client
 	model  string
@@ -56,23 +57,7 @@ func (p *OpenAILLMProvider) Complete(ctx context.Context, req ChatRequest) (Chat
 		maxTokens = 2048
 	}
 
-	var messages []goopenai.ChatCompletionMessage
-	if req.SystemPrompt != "" {
-		messages = append(messages, goopenai.ChatCompletionMessage{
-			Role:    goopenai.ChatMessageRoleSystem,
-			Content: req.SystemPrompt,
-		})
-	}
-	for _, msg := range req.Messages {
-		role := goopenai.ChatMessageRoleUser
-		if msg.Role == "assistant" {
-			role = goopenai.ChatMessageRoleAssistant
-		}
-		messages = append(messages, goopenai.ChatCompletionMessage{
-			Role:    role,
-			Content: msg.Content,
-		})
-	}
+	messages := p.buildOpenAIMessages(req)
 
 	resp, err := p.client.CreateChatCompletion(ctx, goopenai.ChatCompletionRequest{
 		Model:       model,
@@ -98,8 +83,91 @@ func (p *OpenAILLMProvider) Complete(ctx context.Context, req ChatRequest) (Chat
 	}, nil
 }
 
+// ChatStream implements StreamingProvider.
+func (p *OpenAILLMProvider) ChatStream(ctx context.Context, req ChatRequest) (<-chan StreamChunk, error) {
+	model := req.ModelOverride
+	if model == "" {
+		model = p.model
+	}
+	maxTokens := req.MaxTokens
+	if maxTokens <= 0 {
+		maxTokens = 2048
+	}
+
+	messages := p.buildOpenAIMessages(req)
+
+	stream, err := p.client.CreateChatCompletionStream(ctx, goopenai.ChatCompletionRequest{
+		Model:       model,
+		Messages:    messages,
+		Temperature: float32(req.Temperature),
+		MaxTokens:   maxTokens,
+		Stream:      true,
+	})
+	if err != nil {
+		return nil, fmt.Errorf("openai stream error: %w", err)
+	}
+
+	ch := make(chan StreamChunk, 64)
+	go func() {
+		defer close(ch)
+		defer func() { _ = stream.Close() }()
+		for {
+			resp, err := stream.Recv()
+			if err == io.EOF {
+				ch <- StreamChunk{Done: true}
+				return
+			}
+			if err != nil {
+				ch <- StreamChunk{Err: err}
+				return
+			}
+			if len(resp.Choices) > 0 {
+				delta := resp.Choices[0].Delta.Content
+				if delta != "" {
+					ch <- StreamChunk{Delta: delta}
+				}
+				if resp.Choices[0].FinishReason == goopenai.FinishReasonStop {
+					ch <- StreamChunk{Done: true}
+					return
+				}
+			}
+		}
+	}()
+	return ch, nil
+}
+
 // Name implements Provider.
 func (p *OpenAILLMProvider) Name() string { return "openai" }
 
 // DefaultModel implements Provider.
 func (p *OpenAILLMProvider) DefaultModel() string { return p.model }
+
+// buildOpenAIMessages converts a ChatRequest into OpenAI messages, merging
+// SystemPrompt and DocsBlock into a single system message.
+func (p *OpenAILLMProvider) buildOpenAIMessages(req ChatRequest) []goopenai.ChatCompletionMessage {
+	var messages []goopenai.ChatCompletionMessage
+	systemText := req.SystemPrompt
+	if req.DocsBlock != "" {
+		systemText += "\n\n" + req.DocsBlock
+	}
+	if systemText != "" {
+		messages = append(messages, goopenai.ChatCompletionMessage{
+			Role:    goopenai.ChatMessageRoleSystem,
+			Content: systemText,
+		})
+	}
+	for _, msg := range req.Messages {
+		role := goopenai.ChatMessageRoleUser
+		if msg.Role == "assistant" {
+			role = goopenai.ChatMessageRoleAssistant
+		}
+		messages = append(messages, goopenai.ChatCompletionMessage{
+			Role:    role,
+			Content: msg.Content,
+		})
+	}
+	return messages
+}
+
+// Compile-time check that OpenAILLMProvider implements StreamingProvider.
+var _ StreamingProvider = (*OpenAILLMProvider)(nil)

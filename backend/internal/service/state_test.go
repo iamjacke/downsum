@@ -374,13 +374,16 @@ func TestSubtitleStateManager_ConcurrentAccess(t *testing.T) {
 
 	videoID := "concurrent_test_video"
 	numGoroutines := 100
+
 	var wg sync.WaitGroup
 
 	// Test concurrent SetState calls
 	for i := 0; i < numGoroutines; i++ {
 		wg.Add(1)
+
 		go func(progress uint8) {
 			defer wg.Done()
+
 			stateManager.SetState(videoID, StateDownloading, progress, nil)
 		}(uint8(i % 100))
 	}
@@ -406,13 +409,16 @@ func TestSubtitleStateManager_ConcurrentUpdateProgress(t *testing.T) {
 	stateManager.SetState(videoID, StateDownloading, 0, nil)
 
 	numGoroutines := 50
+
 	var wg sync.WaitGroup
 
 	// Test concurrent UpdateProgress calls
 	for i := 0; i < numGoroutines; i++ {
 		wg.Add(1)
+
 		go func(progress uint8) {
 			defer wg.Done()
+
 			stateManager.UpdateProgress(videoID, progress)
 		}(uint8(i * 2))
 	}
@@ -436,6 +442,7 @@ func TestSubtitleStateManager_ConcurrentReadWrite(t *testing.T) {
 	videoID := "concurrent_rw_test"
 	numReaders := 50
 	numWriters := 50
+
 	var wg sync.WaitGroup
 
 	// Set initial state
@@ -444,10 +451,13 @@ func TestSubtitleStateManager_ConcurrentReadWrite(t *testing.T) {
 	// Launch readers
 	for i := 0; i < numReaders; i++ {
 		wg.Add(1)
+
 		go func() {
 			defer wg.Done()
-			for j := 0; j < 10; j++ {
-				_ = stateManager.GetState(videoID)
+
+			for j := 0; j < 10; j++ { //nolint:wsl_v5
+				_ = stateManager.GetState(videoID) //nolint:wsl_v5
+
 				time.Sleep(time.Millisecond)
 			}
 		}()
@@ -456,10 +466,13 @@ func TestSubtitleStateManager_ConcurrentReadWrite(t *testing.T) {
 	// Launch writers
 	for i := 0; i < numWriters; i++ {
 		wg.Add(1)
+
 		go func(idx int) {
 			defer wg.Done()
-			for j := 0; j < 10; j++ {
+
+			for j := 0; j < 10; j++ { //nolint:wsl_v5
 				stateManager.SetState(videoID, StateDownloading, uint8((idx*10+j)%100), nil)
+
 				time.Sleep(time.Millisecond)
 			}
 		}(i)
@@ -598,7 +611,9 @@ func TestSubtitleProgress_Timestamp(t *testing.T) {
 	videoID := "timestamp_test_video"
 
 	before := time.Now()
+
 	stateManager.SetState(videoID, StateDownloading, 50, nil)
+
 	after := time.Now()
 
 	result := stateManager.GetState(videoID)

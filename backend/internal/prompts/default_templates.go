@@ -1,3 +1,4 @@
+// Package prompts manages prompt templates used for AI-powered content summarization.
 package prompts
 
 // DefaultTemplates returns a slice of default prompt templates

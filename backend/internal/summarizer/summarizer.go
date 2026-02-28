@@ -1,3 +1,4 @@
+// Package summarizer provides AI-powered content summarization using OpenAI.
 package summarizer
 
 import (

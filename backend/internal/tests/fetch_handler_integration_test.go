@@ -2,7 +2,6 @@ package tests
 
 import (
 	"context"
-	"os/exec"
 	"testing"
 
 	"github.com/Jacke/downsum/internal/model"
@@ -11,18 +10,6 @@ import (
 
 func TestFetchHandler_success(t *testing.T) {
 	t.Skip("Test disabled until app package is implemented")
-}
-
-// --- Helpers below ---
-
-var execCommand = exec.Command
-
-func fakeCmd(output string) *exec.Cmd {
-	script := `
-		import sys, json
-		sys.stdout.write("""` + output + `""")
-	`
-	return exec.Command("python3", "-c", script)
 }
 
 // FetchMockSubtitleService is a mock implementation of service.SubtitleServiceInterface

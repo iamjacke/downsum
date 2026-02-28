@@ -123,6 +123,7 @@ func (s *RerankingService) Rerank(
 	)
 
 	var rerankedCandidates []*RerankCandidate
+
 	var err error
 
 	switch s.config.Method {
@@ -138,6 +139,7 @@ func (s *RerankingService) Rerank(
 
 	if err != nil {
 		s.logger.Warn("reranking failed, returning original order", zap.Error(err))
+
 		return &RerankResult{
 			Candidates:     candidates,
 			ProcessingTime: time.Since(startTime),
@@ -149,11 +151,13 @@ func (s *RerankingService) Rerank(
 	// Filter by minimum score
 	if s.config.MinScore > 0 {
 		filtered := make([]*RerankCandidate, 0)
+
 		for _, c := range rerankedCandidates {
 			if c.RerankScore >= s.config.MinScore {
 				filtered = append(filtered, c)
 			}
 		}
+
 		rerankedCandidates = filtered
 	}
 
@@ -183,14 +187,19 @@ func (s *RerankingService) rerankWithLLM(
 
 	// Process in batches
 	var wg sync.WaitGroup
+
 	var mu sync.Mutex
+
 	semaphore := make(chan struct{}, s.config.BatchSize)
 
 	for _, candidate := range candidates {
 		wg.Add(1)
+
 		go func(c *RerankCandidate) {
 			defer wg.Done()
+
 			semaphore <- struct{}{}
+
 			defer func() { <-semaphore }()
 
 			score, err := s.scoreCandidateWithLLM(ctx, provider, query, c)
@@ -265,6 +274,7 @@ Return ONLY a JSON object with the score and a brief reason:
 		// Try to find JSON in response
 		start := strings.Index(response, "{")
 		end := strings.LastIndex(response, "}")
+
 		if start >= 0 && end > start {
 			jsonStr := response[start : end+1]
 			if err := json.Unmarshal([]byte(jsonStr), &result); err != nil {
@@ -279,6 +289,7 @@ Return ONLY a JSON object with the score and a brief reason:
 	if result.Score < 0 {
 		result.Score = 0
 	}
+
 	if result.Score > 1 {
 		result.Score = 1
 	}
@@ -293,25 +304,25 @@ func (s *RerankingService) rerankWithCohere(
 	candidates []*RerankCandidate,
 ) ([]*RerankCandidate, error) {
 	if s.config.APIKey == "" {
-		return nil, fmt.Errorf("Cohere API key not configured")
+		return nil, fmt.Errorf("cohere API key not configured")
 	}
 
 	// Note: This is a placeholder for Cohere API integration
 	// In production, you would use the Cohere SDK or HTTP client
 	s.logger.Warn("Cohere reranking not fully implemented, falling back to LLM")
+
 	return s.rerankWithLLM(ctx, query, candidates)
 }
 
 // rerankWithCrossEncoder uses a local cross-encoder model
 // This is a simplified simulation - in production, use ONNX or similar
 func (s *RerankingService) rerankWithCrossEncoder(
-	ctx context.Context,
+	_ context.Context,
 	query string,
 	candidates []*RerankCandidate,
-) ([]*RerankCandidate, error) {
+) ([]*RerankCandidate, error) { //nolint:unparam
 	// Simplified cross-encoder simulation using keyword matching
 	// In production, replace with actual cross-encoder model (ONNX runtime)
-
 	queryTerms := tokenizeForReranking(query)
 
 	for _, candidate := range candidates {
@@ -343,6 +354,7 @@ func truncateForPrompt(text string, maxLen int) string {
 	if len(text) <= maxLen {
 		return text
 	}
+
 	return text[:maxLen] + "..."
 }
 
@@ -351,6 +363,7 @@ func tokenizeForReranking(text string) map[string]int {
 	words := strings.Fields(text)
 
 	freq := make(map[string]int)
+
 	for _, word := range words {
 		// Simple cleanup
 		word = strings.Trim(word, ".,!?;:\"'()[]{}")
@@ -375,6 +388,7 @@ func calculateTermOverlap(query, doc map[string]int) float64 {
 			// Weight by frequency
 			matches += minInt(qFreq, dFreq)
 		}
+
 		totalWeight += qFreq
 	}
 
@@ -389,6 +403,7 @@ func minInt(a, b int) int {
 	if a < b {
 		return a
 	}
+
 	return b
 }
 
@@ -404,6 +419,7 @@ func ConvertHybridResultsToCandidates(results []*HybridSearchResult) []*RerankCa
 			OrigScore: r.Score,
 		}
 	}
+
 	return candidates
 }
 
@@ -419,5 +435,6 @@ func ConvertCandidatesToHybridResults(candidates []*RerankCandidate) []*HybridSe
 			Metadata: c.Metadata,
 		}
 	}
+
 	return results
 }

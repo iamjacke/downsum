@@ -44,6 +44,7 @@ func (s *UserService) GetOrCreateUser(email, name, picture, googleID string) (*m
 	if err != nil {
 		return nil, err
 	}
+
 	if user != nil {
 		return user, nil
 	}
@@ -53,14 +54,17 @@ func (s *UserService) GetOrCreateUser(email, name, picture, googleID string) (*m
 	if err != nil {
 		return nil, err
 	}
+
 	if user != nil {
 		// Update existing user with Google ID
 		user.GoogleID = googleID
 		user.Name = name
 		user.Picture = picture
+
 		if err := s.repo.Update(user); err != nil {
 			return nil, err
 		}
+
 		return user, nil
 	}
 
@@ -80,6 +84,7 @@ func (s *UserService) GetOrCreateUser(email, name, picture, googleID string) (*m
 	}
 
 	s.logger.Info("Created new user", zap.Int64("userID", user.ID), zap.String("email", email))
+
 	return user, nil
 }
 

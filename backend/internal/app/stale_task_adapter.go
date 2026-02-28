@@ -41,6 +41,7 @@ func (a *StaleSubtitleRepositoryAdapter) FindStaleSubtitles(ctx context.Context,
 			UpdatedAt: s.UpdatedAt,
 		}
 	}
+
 	return result, nil
 }
 

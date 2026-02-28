@@ -52,9 +52,11 @@ func (s *YouTubeTokenService) GetToken(ctx context.Context, userID int64) (*oaut
 	if err != nil {
 		return nil, fmt.Errorf("failed to get YouTube token: %w", err)
 	}
+
 	if ytToken == nil {
 		return nil, nil
 	}
+
 	return ytToken.ToOAuth2Token(), nil
 }
 
@@ -64,6 +66,7 @@ func (s *YouTubeTokenService) GetValidToken(ctx context.Context, userID int64) (
 	if err != nil {
 		return nil, fmt.Errorf("failed to get YouTube token: %w", err)
 	}
+
 	if ytToken == nil {
 		return nil, fmt.Errorf("no YouTube token found for user %d", userID)
 	}
@@ -80,6 +83,7 @@ func (s *YouTubeTokenService) GetValidToken(ctx context.Context, userID int64) (
 		if err != nil {
 			return nil, fmt.Errorf("failed to refresh YouTube token: %w", err)
 		}
+
 		return refreshedToken, nil
 	}
 
@@ -92,6 +96,7 @@ func (s *YouTubeTokenService) RefreshToken(ctx context.Context, userID int64) (*
 	if err != nil {
 		return nil, fmt.Errorf("failed to get YouTube token: %w", err)
 	}
+
 	if ytToken == nil {
 		return nil, fmt.Errorf("no YouTube token found for user %d", userID)
 	}
@@ -102,6 +107,7 @@ func (s *YouTubeTokenService) RefreshToken(ctx context.Context, userID int64) (*
 // refreshTokenInternal handles the actual token refresh
 func (s *YouTubeTokenService) refreshTokenInternal(ctx context.Context, userID int64, token *oauth2.Token, scopes string) (*oauth2.Token, error) {
 	tokenSource := s.oauth2Config.TokenSource(ctx, token)
+
 	newToken, err := tokenSource.Token()
 	if err != nil {
 		return nil, fmt.Errorf("failed to refresh token: %w", err)

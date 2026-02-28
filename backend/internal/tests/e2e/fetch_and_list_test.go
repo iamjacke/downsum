@@ -17,40 +17,45 @@ import (
 
 // --- TEST STUBS FOR MAIN ---
 
-// Dummy S3 client stub
-
-type dummyS3Client struct{}
-
 // Dummy Setup function for main.go compatibility
-func Setup(s3Client interface{}, dryRun bool, openaiClient interface{}, cfg interface{}) error {
+func Setup(_ interface{}, _ bool, _ interface{}, _ interface{}) error {
 	return nil
 }
 
 func TestFetchAndListIntegration(t *testing.T) {
+	if os.Getenv("E2E_FULL_SERVER") != "1" {
+		t.Skip("Skipping full-server integration test (set E2E_FULL_SERVER=1 to enable)")
+	}
+
 	// Setup test environment
 	tempDir := t.TempDir()
 	testDBPath := filepath.Join(tempDir, "test.db")
 	t.Setenv("DB_PATH", testDBPath)
 	t.Setenv("STORAGE_PATH", tempDir)
-	t.Setenv("ENV", "DEV")
+	t.Setenv("APP_ENV", "dev")
 	t.Setenv("DOWNSUB_STUB", "1")
 
 	// Copy config.yaml to backend dir for server
 	backendConfigDst := "../../../config.yaml"
 	backendConfigBackup := backendConfigDst + ".bak"
+
 	// Backup original config.yaml if exists
 	if _, err := os.Stat(backendConfigDst); err == nil {
 		orig, err := os.ReadFile(backendConfigDst)
 		require.NoError(t, err)
+
 		err = os.WriteFile(backendConfigBackup, orig, 0644)
 		require.NoError(t, err)
 	}
+
 	// Write test config
 	configSrc := "../../../config.yaml"
 	configData, err := os.ReadFile(configSrc)
 	require.NoError(t, err)
+
 	err = os.WriteFile(backendConfigDst, configData, 0644)
 	require.NoError(t, err)
+
 	defer func() {
 		// Restore original config.yaml if backup exists
 		if _, err := os.Stat(backendConfigBackup); err == nil {
@@ -65,6 +70,7 @@ func TestFetchAndListIntegration(t *testing.T) {
 	// Get absolute path to main.go
 	backendRoot, err := filepath.Abs("../../../")
 	require.NoError(t, err)
+
 	mainBinPath := ensureServerBinary(t, backendRoot)
 	serverPort := reservePort(t)
 	startServer(t, mainBinPath, backendRoot, testDBPath, tempDir, serverPort)
@@ -80,6 +86,7 @@ func TestFetchAndListIntegration(t *testing.T) {
 	t.Run("List before fetch", func(t *testing.T) {
 		resp, err := http.Get(baseURL + "/api/v1/list")
 		require.NoError(t, err)
+
 		defer resp.Body.Close()
 
 		assert.Equal(t, http.StatusOK, resp.StatusCode)
@@ -87,6 +94,7 @@ func TestFetchAndListIntegration(t *testing.T) {
 		var listResponse struct {
 			Results []map[string]interface{} `json:"results"`
 		}
+
 		err = json.NewDecoder(resp.Body).Decode(&listResponse)
 		require.NoError(t, err)
 
@@ -98,11 +106,13 @@ func TestFetchAndListIntegration(t *testing.T) {
 	t.Run("Fetch video", func(t *testing.T) {
 		resp, err := http.Get(fmt.Sprintf("%s/api/v1/fetch/%s", baseURL, encodedURL))
 		require.NoError(t, err)
+
 		defer resp.Body.Close()
 
 		assert.Equal(t, http.StatusOK, resp.StatusCode)
 
 		var fetchResponse map[string]interface{}
+
 		err = json.NewDecoder(resp.Body).Decode(&fetchResponse)
 		require.NoError(t, err)
 
@@ -120,6 +130,7 @@ func TestFetchAndListIntegration(t *testing.T) {
 	t.Run("List after fetch", func(t *testing.T) {
 		resp, err := http.Get(baseURL + "/api/v1/list")
 		require.NoError(t, err)
+
 		defer resp.Body.Close()
 
 		assert.Equal(t, http.StatusOK, resp.StatusCode)
@@ -127,19 +138,24 @@ func TestFetchAndListIntegration(t *testing.T) {
 		var listResponse struct {
 			Results []map[string]interface{} `json:"results"`
 		}
+
 		err = json.NewDecoder(resp.Body).Decode(&listResponse)
 		require.NoError(t, err)
 
 		// Should contain our video
 		require.NotEmpty(t, listResponse.Results)
+
 		found := false
+
 		for _, item := range listResponse.Results {
 			id, ok := item["videoId"].(string)
 			if ok && id == videoID {
 				found = true
+
 				break
 			}
 		}
+
 		assert.True(t, found, "Video not found in list response")
 	})
 
@@ -149,7 +165,8 @@ func TestFetchAndListIntegration(t *testing.T) {
 			Path: testDBPath,
 		})
 		require.NoError(t, err)
-		defer database.Close()
+
+		defer func() { _ = database.Close() }()
 
 		// Delete the video
 		_, err = database.ExecContext(context.Background(), "DELETE FROM subtitles WHERE video_id = ?", videoID)
@@ -157,8 +174,10 @@ func TestFetchAndListIntegration(t *testing.T) {
 
 		// Verify deletion
 		var count int
+
 		err = database.QueryRowContext(context.Background(), "SELECT COUNT(*) FROM subtitles WHERE video_id = ?", videoID).Scan(&count)
 		require.NoError(t, err)
+
 		assert.Equal(t, 0, count)
 	})
 }

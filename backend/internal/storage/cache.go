@@ -44,6 +44,7 @@ type LRUCache struct {
 //   - *LRUCache: A new LRU cache instance
 func NewLRUCache(capacity int, maxSize int64) *LRUCache {
 	ctx, cancel := context.WithCancel(context.Background())
+
 	cache := &LRUCache{
 		capacity: int64(capacity),
 		maxSize:  maxSize,
@@ -52,7 +53,9 @@ func NewLRUCache(capacity int, maxSize int64) *LRUCache {
 		ctx:      ctx,
 		cancel:   cancel,
 	}
+
 	go cache.startCleanup() // Start background cleanup
+
 	return cache
 }
 
@@ -75,18 +78,24 @@ func (c *LRUCache) Get(key string) ([]byte, bool) {
 		if !ok {
 			// Corrupted entry - remove it and return miss
 			c.removeElement(element)
+
 			metrics.CacheMisses.WithLabelValues("lru").Inc()
+
 			return nil, false
 		}
+
 		if time.Now().Before(entry.ExpiresAt) {
 			c.list.MoveToFront(element) // Update LRU
 			metrics.CacheHits.WithLabelValues("lru").Inc()
+
 			return entry.Value, true
 		}
 		// Remove expired entry
 		c.removeElement(element)
 	}
+
 	metrics.CacheMisses.WithLabelValues("lru").Inc()
+
 	return nil, false
 }
 
@@ -159,6 +168,7 @@ func (c *LRUCache) Clear() {
 	c.list = list.New()
 	c.items = make(map[string]*list.Element)
 	c.currentSize = 0
+
 	metrics.CacheSize.WithLabelValues("lru").Set(0)
 }
 
@@ -174,6 +184,7 @@ func (c *LRUCache) removeElement(element *list.Element) {
 		c.list.Remove(element)
 		return
 	}
+
 	c.list.Remove(element)
 	delete(c.items, entry.Key)
 	c.currentSize -= entry.Size
@@ -211,6 +222,7 @@ func (c *LRUCache) cleanup() {
 	defer c.mu.Unlock()
 
 	now := time.Now()
+
 	for element := c.list.Back(); element != nil; element = c.list.Back() {
 		entry, ok := element.Value.(*CacheEntry)
 		if !ok {
@@ -218,9 +230,11 @@ func (c *LRUCache) cleanup() {
 			c.removeElement(element)
 			continue
 		}
+
 		if now.Before(entry.ExpiresAt) {
 			break
 		}
+
 		c.removeElement(element)
 	}
 }

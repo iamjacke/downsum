@@ -179,6 +179,7 @@ func (m *Manager) ProcessYouTube(ctx context.Context, req ProcessYouTubeRequest)
 	if err != nil {
 		return "", err
 	}
+
 	return instance.InstanceID, nil
 }
 
@@ -207,6 +208,7 @@ func (m *Manager) ProcessPDF(ctx context.Context, req ProcessPDFRequest) (string
 	if err != nil {
 		return "", err
 	}
+
 	return instance.InstanceID, nil
 }
 
@@ -235,6 +237,7 @@ func (m *Manager) ProcessURL(ctx context.Context, req ProcessURLRequest) (string
 	if err != nil {
 		return "", err
 	}
+
 	return instance.InstanceID, nil
 }
 
@@ -267,11 +270,12 @@ func (m *Manager) AddToNotebook(ctx context.Context, req AddToNotebookRequest) (
 	if err != nil {
 		return "", err
 	}
+
 	return instance.InstanceID, nil
 }
 
 // WorkflowStatus represents the status of a workflow instance.
-type WorkflowStatus struct {
+type WorkflowStatus struct { //nolint:revive
 	InstanceID  string    `json:"instance_id"`
 	Status      string    `json:"status"` // active, finished, continued_as_new, unknown
 	IsCompleted bool      `json:"is_completed"`
@@ -322,6 +326,7 @@ func (m *Manager) CancelWorkflow(ctx context.Context, instanceID string) error {
 	}
 
 	m.logger.Info("workflow cancelled", zap.String("instance_id", instanceID))
+
 	return nil
 }
 
@@ -388,8 +393,10 @@ func extractVideoID(input string) string {
 
 func hashString(s string) uint32 {
 	var h uint32
+
 	for _, c := range s {
 		h = h*31 + uint32(c)
 	}
+
 	return h
 }

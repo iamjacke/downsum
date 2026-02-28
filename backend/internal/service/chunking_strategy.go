@@ -77,10 +77,12 @@ func (cs *ChunkingStrategy) ProcessChunks(
 	if chunkSize <= 0 {
 		chunkSize = cs.config.ChunkSize
 	}
-	if chunkOverlap < 0 {
+
+	if chunkOverlap < 0 { //nolint:wsl_v5
 		chunkOverlap = cs.config.ChunkOverlap
 	}
-	if chunkOverlap >= chunkSize && chunkSize > 0 {
+
+	if chunkOverlap >= chunkSize && chunkSize > 0 { //nolint:wsl_v5
 		chunkOverlap = chunkSize / 2
 	}
 
@@ -123,6 +125,7 @@ func (cs *ChunkingStrategy) ProcessChunks(
 
 	// Map phase: summarize each chunk
 	chunkSummaries := make([]string, len(chunks))
+
 	var totalInputTokens, totalOutputTokens int
 
 	concurrency := cs.config.MaxConcurrency
@@ -145,6 +148,7 @@ func (cs *ChunkingStrategy) ProcessChunks(
 		chunk := chunk
 
 		wg.Add(1)
+
 		sem <- struct{}{}
 
 		go func() {
@@ -166,11 +170,14 @@ func (cs *ChunkingStrategy) ProcessChunks(
 				case errCh <- fmt.Errorf("failed to summarize chunk %d: %w", i+1, err):
 				default:
 				}
+
 				cancel()
+
 				return
 			}
 
 			chunkSummaries[i] = summary
+
 			mu.Lock()
 			totalInputTokens += inputTokens
 			totalOutputTokens += outputTokens
@@ -185,6 +192,7 @@ func (cs *ChunkingStrategy) ProcessChunks(
 	}
 
 	wg.Wait()
+
 	select {
 	case err := <-errCh:
 		return nil, err
@@ -337,11 +345,13 @@ func (cs *ChunkingStrategy) GetChunkInfo(content string) (*ChunkInfo, error) {
 	}
 
 	chunkTokens := make([]int, len(chunks))
+
 	for i, chunk := range chunks {
 		count, err := cs.tokenCounter.CountTokens(chunk)
 		if err != nil {
 			return nil, fmt.Errorf("failed to count tokens for chunk %d: %w", i, err)
 		}
+
 		chunkTokens[i] = count
 	}
 
@@ -376,7 +386,8 @@ func (cs *ChunkingStrategy) estimateAPICalls(chunkCount int) int {
 	if chunkCount <= 1 {
 		return 1
 	}
-	return chunkCount + 1 // N chunk calls + 1 reduce call
+
+	return chunkCount + 1 //nolint:wsl_v5 // N chunk calls + 1 reduce call
 }
 
 func (cs *ChunkingStrategy) reduceSummaries(
@@ -389,12 +400,14 @@ func (cs *ChunkingStrategy) reduceSummaries(
 		return "", 0, 0, fmt.Errorf("no summaries to reduce")
 	}
 
-	if maxTokens <= 0 {
+	if maxTokens <= 0 { //nolint:wsl_v5
 		maxTokens = cs.config.ChunkSize
 	}
-	if maxTokens <= 0 {
+
+	if maxTokens <= 0 { //nolint:wsl_v5
 		maxTokens = cs.config.Threshold
 	}
+
 	if maxTokens <= 0 {
 		maxTokens = 1000
 	}
@@ -412,6 +425,7 @@ func (cs *ChunkingStrategy) reduceSummaries(
 		next := make([]string, len(groups))
 		for i, group := range groups {
 			combinedSummaries := strings.Join(group, "\n\n")
+
 			summary, inputTokens, outputTokens, err := reduceSummarizeFn(ctx, combinedSummaries)
 			if err != nil {
 				return "", totalInputTokens, totalOutputTokens, err
@@ -442,6 +456,7 @@ func (cs *ChunkingStrategy) groupSummariesByTokens(summaries []string, maxTokens
 		if len(current) == 0 {
 			current = append(current, summary)
 			currentTokens = summaryTokens
+
 			continue
 		}
 
@@ -449,6 +464,7 @@ func (cs *ChunkingStrategy) groupSummariesByTokens(summaries []string, maxTokens
 			groups = append(groups, current)
 			current = []string{summary}
 			currentTokens = summaryTokens
+
 			continue
 		}
 

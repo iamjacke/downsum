@@ -2,6 +2,7 @@ package model
 
 import "time"
 
+// PromptTemplate represents a reusable prompt template for AI summarization.
 type PromptTemplate struct {
 	ID          int64     `json:"id"`
 	Name        string    `json:"name"`

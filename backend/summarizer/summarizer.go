@@ -1,3 +1,4 @@
+// Package summarizer provides AI-powered subtitle summarization using OpenAI models.
 package summarizer
 
 import (
@@ -15,18 +16,22 @@ import (
 	"go.uber.org/zap"
 )
 
+// ModelInfo holds metadata about an LLM model.
 type ModelInfo struct {
 	ID          string
 	Name        string
 	Description string
 }
 
+// ModelManager tracks available LLM models and the currently selected one.
 type ModelManager struct {
 	AvailableModels []ModelInfo
 	CurrentModel    ModelInfo
 }
 
+// Predefined LLM model configurations.
 var (
+	// GPT4 is the OpenAI o4-mini model configuration.
 	GPT4 = ModelInfo{
 		ID:          "openai/o4-mini",
 		Name:        "GPT-4o Mini",
@@ -38,11 +43,6 @@ var (
 		Description: "",
 	}
 )
-
-var llmModels = ModelManager{
-	AvailableModels: []ModelInfo{GPT4, DeepSeek},
-	CurrentModel:    DeepSeek,
-}
 
 // Summarizer handles the summarization of subtitles
 type Summarizer struct {
@@ -67,6 +67,7 @@ func NewSummarizer(
 	}
 }
 
+// SummarizeSubtitlesFromStorage reads subtitle files from storagePath and generates AI summaries.
 func SummarizeSubtitlesFromStorage(
 	client *openai.Client,
 	storagePath string,
@@ -96,6 +97,7 @@ func SummarizeSubtitlesFromStorage(
 			logger.Error("failed to read subtitle file",
 				zap.String("file", file),
 				zap.Error(err))
+
 			continue
 		}
 
@@ -109,6 +111,7 @@ func SummarizeSubtitlesFromStorage(
 			logger.Error("failed to process subtitles",
 				zap.String("file", file),
 				zap.Error(err))
+
 			continue
 		}
 
@@ -118,15 +121,18 @@ func SummarizeSubtitlesFromStorage(
 			logger.Error("failed to save summary",
 				zap.String("file", file),
 				zap.Error(err))
+
 			continue
 		}
 
 		// Update summary content
 		summaryRecord.StoragePath = summary
+
 		if err := summaryService.UpdateSummary(context.Background(), summaryRecord); err != nil {
 			logger.Error("failed to update summary content",
 				zap.String("file", file),
 				zap.Error(err))
+
 			continue
 		}
 
@@ -148,11 +154,13 @@ func (s *Summarizer) processSubtitles(ctx context.Context, content string) (stri
 
 	// Process each chunk
 	var summaries []string
+
 	for i, chunk := range chunks {
 		summary, err := s.processChunk(ctx, chunk, i+1, len(chunks))
 		if err != nil {
 			return "", fmt.Errorf("failed to process chunk %d: %w", i+1, err)
 		}
+
 		summaries = append(summaries, summary)
 	}
 
@@ -162,6 +170,7 @@ func (s *Summarizer) processSubtitles(ctx context.Context, content string) (stri
 		if err != nil {
 			return "", fmt.Errorf("failed to reduce summaries: %w", err)
 		}
+
 		return finalSummary, nil
 	}
 
@@ -171,10 +180,13 @@ func (s *Summarizer) processSubtitles(ctx context.Context, content string) (stri
 func splitIntoChunks(content string, maxTokens int) []string {
 	// Simple implementation - split by newlines and combine until we reach maxTokens
 	var chunks []string
+
 	var currentChunk strings.Builder
+
 	currentTokens := 0
 
 	lines := strings.Split(content, "\n")
+
 	for _, line := range lines {
 		// Estimate tokens (rough estimate: 1 token ≈ 4 characters)
 		lineTokens := len(line) / 4
@@ -185,11 +197,13 @@ func splitIntoChunks(content string, maxTokens int) []string {
 		if currentTokens+lineTokens > maxTokens && currentChunk.Len() > 0 {
 			chunks = append(chunks, currentChunk.String())
 			currentChunk.Reset()
+
 			currentTokens = 0
 		}
 
 		currentChunk.WriteString(line)
 		currentChunk.WriteString("\n")
+
 		currentTokens += lineTokens
 	}
 
@@ -200,41 +214,7 @@ func splitIntoChunks(content string, maxTokens int) []string {
 	return chunks
 }
 
-// buildReducePrompt builds the reduce-phase prompt
-func buildReducePrompt(summaries []string) string {
-	return fmt.Sprintf(`You are an expert at condensing and structuring information.
-
-Below are brief summaries of individual fragments from a single large text (transcript/article/post).
-Combine them into a **single consolidated summary**, without repetition or filler.
-
-Focus on:
-1. The author's main idea
-2. Key actions or events
-3. Mistakes and underestimations
-4. Conclusions and lessons learned
-5. Everything that may be useful to the reader
-
-Write in English. Structure the result as a list (up to 10–20 items) with clear, concise phrasing.
-
----
-Fragment summaries:
-%s`, strings.Join(summaries, "\n\n"))
-}
-
-func buildMapPrompt(text string, lang string) string {
-	return fmt.Sprintf(`You are an expert at condensing information. Analyze the following fragment of a long text (e.g. a transcript, article, or video).
-Your task:
-1. Identify the key events, ideas, or arguments.
-2. Remove repetition and insignificant details.
-3. Produce a concise and coherent summary of this fragment only.
-
-Write clearly and to the point. Do not go beyond this chunk.
-
-Text:
-%s
-`, text)
-}
-
+// NumTokensFromMessages estimates the total token count for a slice of chat messages.
 func NumTokensFromMessages(messages []openai.ChatCompletionMessage, model string) (int, error) {
 	tkm, err := tiktoken.EncodingForModel(model)
 	if err != nil {
@@ -242,6 +222,7 @@ func NumTokensFromMessages(messages []openai.ChatCompletionMessage, model string
 	}
 
 	var tokensPerMessage, tokensPerName int
+
 	switch model {
 	case "gpt-3.5-turbo-0613", "gpt-4-0613":
 		tokensPerMessage = 3
@@ -255,6 +236,7 @@ func NumTokensFromMessages(messages []openai.ChatCompletionMessage, model string
 	for _, message := range messages {
 		numTokens += tokensPerMessage
 		numTokens += len(tkm.Encode(message.Content, nil, nil))
+
 		if message.Name != "" {
 			numTokens += tokensPerName
 		}
@@ -265,7 +247,7 @@ func NumTokensFromMessages(messages []openai.ChatCompletionMessage, model string
 	return numTokens, nil
 }
 
-func (s *Summarizer) processChunk(ctx context.Context, chunk string, chunkIndex int, totalChunks int) (string, error) {
+func (s *Summarizer) processChunk(ctx context.Context, chunk string, _ int, _ int) (string, error) {
 	// Get the chunk prompt template
 	template, err := prompts.GetManager().GetTemplate("summary_chunk")
 	if err != nil {
@@ -273,7 +255,7 @@ func (s *Summarizer) processChunk(ctx context.Context, chunk string, chunkIndex 
 	}
 
 	// Replace template variables
-	prompt := strings.Replace(template.Template, "{{.Content}}", chunk, -1)
+	prompt := strings.ReplaceAll(template.Template, "{{.Content}}", chunk)
 
 	// Create a context with timeout
 	ctx, cancel := context.WithTimeout(ctx, s.cfg.Timeouts.Summary)
@@ -315,7 +297,7 @@ func (s *Summarizer) reduceSummaries(ctx context.Context, summaries []string) (s
 	content := strings.Join(summaries, "\n\n")
 
 	// Replace template variables
-	prompt := strings.Replace(template.Template, "{{.Content}}", content, -1)
+	prompt := strings.ReplaceAll(template.Template, "{{.Content}}", content)
 
 	// Create a context with timeout
 	ctx, cancel := context.WithTimeout(ctx, s.cfg.Timeouts.Summary)
@@ -346,44 +328,3 @@ func (s *Summarizer) reduceSummaries(ctx context.Context, summaries []string) (s
 	return resp.Choices[0].Message.Content, nil
 }
 
-func (s *Summarizer) generateCommonSummary(ctx context.Context, summaries []string) (string, error) {
-	// Get the common summary prompt template
-	template, err := prompts.GetManager().GetTemplate("summary_common")
-	if err != nil {
-		return "", fmt.Errorf("failed to get common summary prompt template: %w", err)
-	}
-
-	// Join summaries with newlines
-	content := strings.Join(summaries, "\n\n")
-
-	// Replace template variables
-	prompt := strings.Replace(template.Template, "{{.Content}}", content, -1)
-
-	// Create a context with timeout
-	ctx, cancel := context.WithTimeout(ctx, s.cfg.Timeouts.Summary)
-	defer cancel()
-
-	// Create the chat completion request
-	req := openai.ChatCompletionRequest{
-		Model: openai.GPT4,
-		Messages: []openai.ChatCompletionMessage{
-			{
-				Role:    openai.ChatMessageRoleSystem,
-				Content: prompt,
-			},
-		},
-		Temperature: 0.7,
-	}
-
-	// Make the API call
-	resp, err := s.client.CreateChatCompletion(ctx, req)
-	if err != nil {
-		return "", fmt.Errorf("failed to create chat completion: %w", err)
-	}
-
-	if len(resp.Choices) == 0 {
-		return "", fmt.Errorf("no response from OpenAI API")
-	}
-
-	return resp.Choices[0].Message.Content, nil
-}

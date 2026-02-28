@@ -27,6 +27,7 @@ func TestUserRateLimitState_CheckAndIncrement(t *testing.T) {
 	if !allowed {
 		t.Error("first request should be allowed")
 	}
+
 	if info.Remaining[WindowMinute] != 9 {
 		t.Errorf("expected 9 remaining, got %d", info.Remaining[WindowMinute])
 	}
@@ -36,6 +37,7 @@ func TestUserRateLimitState_CheckAndIncrement(t *testing.T) {
 	if !allowed {
 		t.Error("second request should be allowed")
 	}
+
 	if info.Remaining[WindowMinute] != 8 {
 		t.Errorf("expected 8 remaining, got %d", info.Remaining[WindowMinute])
 	}
@@ -65,6 +67,7 @@ func TestUserRateLimitState_ExceedsLimit(t *testing.T) {
 	if allowed {
 		t.Error("4th request should be rejected")
 	}
+
 	if retryAfter < time.Second {
 		t.Errorf("retry after should be at least 1s, got %v", retryAfter)
 	}
@@ -151,6 +154,7 @@ func TestUserRateLimiter_DifferentTiers(t *testing.T) {
 	if !allowed {
 		t.Error("free tier first request should be allowed")
 	}
+
 	if info.Limits[WindowMinute] != 30 {
 		t.Errorf("free tier minute limit should be 30, got %d", info.Limits[WindowMinute])
 	}
@@ -164,6 +168,7 @@ func TestUserRateLimiter_DifferentTiers(t *testing.T) {
 	if !allowed {
 		t.Error("pro tier first request should be allowed")
 	}
+
 	if info.Limits[WindowMinute] != 300 {
 		t.Errorf("pro tier minute limit should be 300, got %d", info.Limits[WindowMinute])
 	}
@@ -179,7 +184,7 @@ func TestUserRateLimiter_DifferentOperations(t *testing.T) {
 			// Use different user IDs to test each operation independently
 			return r.Header.Get("X-User-ID")
 		},
-		GetUserTier: func(r *http.Request) UserTier {
+		GetUserTier: func(_ *http.Request) UserTier {
 			return TierFree
 		},
 	}
@@ -190,6 +195,7 @@ func TestUserRateLimiter_DifferentOperations(t *testing.T) {
 	// Test API limits with user1
 	apiReq := httptest.NewRequest("GET", "/", nil)
 	apiReq.Header.Set("X-User-ID", "user-api")
+
 	_, _, apiInfo := rl.CheckLimit(apiReq, "api")
 	if apiInfo.Limits[WindowDay] != 1000 {
 		t.Errorf("free API daily limit should be 1000, got %d", apiInfo.Limits[WindowDay])
@@ -198,6 +204,7 @@ func TestUserRateLimiter_DifferentOperations(t *testing.T) {
 	// Test AI generation limits with user2 (independent state)
 	aiReq := httptest.NewRequest("GET", "/", nil)
 	aiReq.Header.Set("X-User-ID", "user-ai")
+
 	_, _, aiInfo := rl.CheckLimit(aiReq, "ai_generation")
 	if aiInfo.Limits[WindowDay] != 50 {
 		t.Errorf("free AI daily limit should be 50, got %d", aiInfo.Limits[WindowDay])
@@ -206,6 +213,7 @@ func TestUserRateLimiter_DifferentOperations(t *testing.T) {
 	// Test deep summary limits with user3 (independent state)
 	deepReq := httptest.NewRequest("GET", "/", nil)
 	deepReq.Header.Set("X-User-ID", "user-deep")
+
 	_, _, deepInfo := rl.CheckLimit(deepReq, "deep_summary")
 	if deepInfo.Limits[WindowDay] != 20 {
 		t.Errorf("free deep summary daily limit should be 20, got %d", deepInfo.Limits[WindowDay])
@@ -228,10 +236,10 @@ func TestUserRateLimiter_SharedCountersAcrossOperations(t *testing.T) {
 
 	cfg := UserRateLimiterConfig{
 		Limits: limits,
-		GetUserID: func(r *http.Request) string {
+		GetUserID: func(_ *http.Request) string {
 			return "shared-user"
 		},
-		GetUserTier: func(r *http.Request) UserTier {
+		GetUserTier: func(_ *http.Request) UserTier {
 			return TierFree
 		},
 	}
@@ -279,10 +287,10 @@ func TestUserRateLimiter_Middleware(t *testing.T) {
 
 	cfg := UserRateLimiterConfig{
 		Limits: limits,
-		GetUserID: func(r *http.Request) string {
+		GetUserID: func(_ *http.Request) string {
 			return "test-user"
 		},
-		GetUserTier: func(r *http.Request) UserTier {
+		GetUserTier: func(_ *http.Request) UserTier {
 			return TierFree
 		},
 	}
@@ -290,7 +298,7 @@ func TestUserRateLimiter_Middleware(t *testing.T) {
 	rl := NewUserRateLimiter(cfg, logger)
 	defer rl.Stop()
 
-	handler := rl.Middleware("api")(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+	handler := rl.Middleware("api")(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
 		w.WriteHeader(http.StatusOK)
 	}))
 
@@ -318,6 +326,7 @@ func TestUserRateLimiter_Middleware(t *testing.T) {
 	if rec.Header().Get("Retry-After") == "" {
 		t.Error("Retry-After header should be set")
 	}
+
 	if rec.Header().Get("X-RateLimit-Remaining") != "0" {
 		t.Errorf("X-RateLimit-Remaining should be 0, got %s", rec.Header().Get("X-RateLimit-Remaining"))
 	}
@@ -340,10 +349,10 @@ func TestUserRateLimiter_ConcurrentAccess(t *testing.T) {
 
 	cfg := UserRateLimiterConfig{
 		Limits: limits,
-		GetUserID: func(r *http.Request) string {
+		GetUserID: func(_ *http.Request) string {
 			return "test-user"
 		},
-		GetUserTier: func(r *http.Request) UserTier {
+		GetUserTier: func(_ *http.Request) UserTier {
 			return TierFree
 		},
 	}
@@ -352,13 +361,16 @@ func TestUserRateLimiter_ConcurrentAccess(t *testing.T) {
 	defer rl.Stop()
 
 	var wg sync.WaitGroup
+
 	numGoroutines := 100
 	requestsPerGoroutine := 10
 
 	for i := 0; i < numGoroutines; i++ {
 		wg.Add(1)
+
 		go func() {
 			defer wg.Done()
+
 			for j := 0; j < requestsPerGoroutine; j++ {
 				req := httptest.NewRequest("GET", "/", nil)
 				rl.CheckLimit(req, "api")
@@ -385,7 +397,7 @@ func TestUserRateLimiter_Cleanup(t *testing.T) {
 		GetUserID: func(r *http.Request) string {
 			return r.Header.Get("X-User-ID")
 		},
-		GetUserTier: func(r *http.Request) UserTier {
+		GetUserTier: func(_ *http.Request) UserTier {
 			return TierFree
 		},
 	}
@@ -427,7 +439,7 @@ func TestOpenRouterLimiter(t *testing.T) {
 
 	// Test free tier limits align with OpenRouter
 	req := httptest.NewRequest("GET", "/", nil)
-	req = req.WithContext(context.WithValue(req.Context(), "user_tier", TierFree))
+	req = req.WithContext(context.WithValue(req.Context(), userTierContextKey, TierFree))
 
 	_, _, info := rl.CheckLimit(req, "api")
 
@@ -435,6 +447,7 @@ func TestOpenRouterLimiter(t *testing.T) {
 	if info.Limits[WindowDay] != 50 {
 		t.Errorf("OpenRouter free daily limit should be 50, got %d", info.Limits[WindowDay])
 	}
+
 	if info.Limits[WindowMinute] != 20 {
 		t.Errorf("OpenRouter free minute limit should be 20, got %d", info.Limits[WindowMinute])
 	}
@@ -522,7 +535,9 @@ func TestGetClientIP(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			req := httptest.NewRequest("GET", "/", nil)
+
 			req.RemoteAddr = tt.remoteAddr
+
 			for k, v := range tt.headers {
 				req.Header.Set(k, v)
 			}

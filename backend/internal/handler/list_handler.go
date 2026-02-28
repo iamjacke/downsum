@@ -18,6 +18,7 @@ import (
 	"go.uber.org/zap"
 )
 
+// ListHandler handles subtitle list and search HTTP requests.
 type ListHandler struct {
 	repo      repository.SubtitleRepository
 	statusSvc *service.StatusService
@@ -25,6 +26,7 @@ type ListHandler struct {
 	logger    *zap.Logger
 }
 
+// NewListHandler creates a new ListHandler.
 func NewListHandler(repo repository.SubtitleRepository, statusSvc *service.StatusService, cfg *config.Config, logger *zap.Logger) *ListHandler {
 	return &ListHandler{
 		repo:      repo,
@@ -43,6 +45,7 @@ func (h *ListHandler) buildSubtitleInfo(sub *model.Subtitle) model.SubtitleInfo 
 	addedAt := parseAddedAt(sub.AddedAt, sub.CreatedAt)
 
 	var summary string
+
 	for _, file := range files {
 		if file == "summary_common.txt" {
 			summary = file
@@ -61,6 +64,7 @@ func (h *ListHandler) buildSubtitleInfo(sub *model.Subtitle) model.SubtitleInfo 
 	if errMsg == "" {
 		errMsg = sub.Error
 	}
+
 	errType := sub.ErrorType
 
 	return model.SubtitleInfo{
@@ -83,6 +87,7 @@ func (h *ListHandler) buildSubtitleInfo(sub *model.Subtitle) model.SubtitleInfo 
 	}
 }
 
+// Handle returns a non-paginated list of all subtitles with their status.
 // @Summary Get list of subtitles
 // @Description Get a list of all subtitles with their status
 // @Tags subtitles
@@ -102,6 +107,7 @@ func (h *ListHandler) Handle(w http.ResponseWriter, r *http.Request) {
 			zap.Error(err),
 		)
 		http.Error(w, "Failed to fetch subtitles", http.StatusInternalServerError)
+
 		return
 	}
 
@@ -117,15 +123,17 @@ func (h *ListHandler) Handle(w http.ResponseWriter, r *http.Request) {
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(response)
+	_ = json.NewEncoder(w).Encode(response)
 }
 
 func scanSubtitleFiles(dir string) []string {
 	var files []string
-	_ = filepath.Walk(dir, func(path string, info os.FileInfo, err error) error {
+
+	_ = filepath.Walk(dir, func(_ string, info os.FileInfo, err error) error {
 		if err != nil {
 			return nil
 		}
+
 		if !info.IsDir() {
 			name := info.Name()
 			// Include all subtitle files and summary files
@@ -135,8 +143,10 @@ func scanSubtitleFiles(dir string) []string {
 				files = append(files, name)
 			}
 		}
+
 		return nil
 	})
+
 	return files
 }
 
@@ -147,9 +157,11 @@ func (h *ListHandler) SearchHandler(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Missing query parameter", http.StatusBadRequest)
 		return
 	}
+
 	page, limit := parsePageLimit(r)
 	offset := (page - 1) * limit
 	searchTerm := query
+
 	if videoID, err := utils.ExtractVideoID(query); err == nil && videoID != "" {
 		searchTerm = videoID
 	}
@@ -158,6 +170,7 @@ func (h *ListHandler) SearchHandler(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		h.logger.Error("Failed to search subtitles", zap.Error(err))
 		http.Error(w, "Failed to search subtitles", http.StatusInternalServerError)
+
 		return
 	}
 
@@ -172,8 +185,9 @@ func (h *ListHandler) SearchHandler(w http.ResponseWriter, r *http.Request) {
 		"page":    page,
 		"limit":   limit,
 	}
+
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(resp)
+	_ = json.NewEncoder(w).Encode(resp)
 }
 
 // HandleWithPagination returns a paginated list with page/limit support
@@ -185,6 +199,7 @@ func (h *ListHandler) HandleWithPagination(w http.ResponseWriter, r *http.Reques
 	if err != nil {
 		h.logger.Error("Failed to fetch subtitles", zap.Error(err))
 		http.Error(w, "Failed to fetch subtitles", http.StatusInternalServerError)
+
 		return
 	}
 
@@ -199,23 +214,27 @@ func (h *ListHandler) HandleWithPagination(w http.ResponseWriter, r *http.Reques
 		"page":    page,
 		"limit":   limit,
 	}
+
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(resp)
+	_ = json.NewEncoder(w).Encode(resp)
 }
 
 func parsePageLimit(r *http.Request) (int, int) {
 	page := 1
 	limit := 100
+
 	if p := r.URL.Query().Get("page"); p != "" {
 		if v, err := strconv.Atoi(p); err == nil && v > 0 {
 			page = v
 		}
 	}
+
 	if l := r.URL.Query().Get("limit"); l != "" {
 		if v, err := strconv.Atoi(l); err == nil && v > 0 && v <= 100 {
 			limit = v
 		}
 	}
+
 	return page, limit
 }
 
@@ -258,6 +277,7 @@ func (h *ListHandler) GetByVideoIDHandler(w http.ResponseWriter, r *http.Request
 	if videoID == "" {
 		h.logger.Warn("Missing videoID param")
 		http.Error(w, "Missing videoID", http.StatusBadRequest)
+
 		return
 	}
 
@@ -265,15 +285,19 @@ func (h *ListHandler) GetByVideoIDHandler(w http.ResponseWriter, r *http.Request
 	if err != nil {
 		h.logger.Error("Failed to fetch subtitle by videoID", zap.Error(err))
 		http.Error(w, "Failed to fetch subtitle", http.StatusInternalServerError)
+
 		return
 	}
+
 	if sub == nil {
 		h.logger.Info("Subtitle not found", zap.String("videoID", videoID))
 		http.Error(w, "Subtitle not found", http.StatusNotFound)
+
 		return
 	}
 
 	info := h.buildSubtitleInfo(sub)
+
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(info)
+	_ = json.NewEncoder(w).Encode(info)
 }

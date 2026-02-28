@@ -18,6 +18,7 @@ import (
 // Level identifies the granularity of a chunk in the hierarchy.
 type Level int
 
+// Chunk granularity levels used throughout the hierarchy.
 const (
 	L1 Level = 1 // Section   (~2000 chars)
 	L2 Level = 2 // Paragraph (~500 chars)

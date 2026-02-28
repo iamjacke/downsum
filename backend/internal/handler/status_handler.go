@@ -42,6 +42,7 @@ func (h *StatusHandler) RegisterRoutes(r chi.Router) {
 	})
 }
 
+// Handle returns the current subtitle processing status for a video.
 // @Summary Get subtitle status
 // @Description Get the current status of subtitle processing
 // @Tags status
@@ -70,7 +71,7 @@ func (h *StatusHandler) Handle(w http.ResponseWriter, r *http.Request) {
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(response)
+	_ = json.NewEncoder(w).Encode(response)
 }
 
 // extractErrorType parses the error type code from a YouTubeError message.
@@ -90,6 +91,7 @@ func extractErrorType(errMsg string) string {
 // GetSummaryStatus handles GET /api/status/summary/{subtitleID}
 func (h *StatusHandler) GetSummaryStatus(w http.ResponseWriter, r *http.Request) {
 	subtitleIDStr := chi.URLParam(r, "subtitleID")
+
 	subtitleID, err := strconv.ParseInt(subtitleIDStr, 10, 64)
 	if err != nil {
 		http.Error(w, "Invalid subtitle ID", http.StatusBadRequest)
@@ -103,11 +105,13 @@ func (h *StatusHandler) GetSummaryStatus(w http.ResponseWriter, r *http.Request)
 	}
 
 	w.Header().Set("Content-Type", "application/json")
+
 	if err := json.NewEncoder(w).Encode(status); err != nil {
 		h.logger.Error("failed to encode summary status",
 			zap.Int64("subtitle_id", subtitleID),
 			zap.Error(err))
 		http.Error(w, "Failed to encode status", http.StatusInternalServerError)
+
 		return
 	}
 }

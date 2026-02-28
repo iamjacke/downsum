@@ -38,9 +38,12 @@ type NotebookSettings struct {
 func (n *Notebook) ParseSettings() error {
 	if n.SettingsJSON == "" || n.SettingsJSON == "{}" {
 		n.Settings = &NotebookSettings{}
+
 		return nil
 	}
+
 	n.Settings = &NotebookSettings{}
+
 	return json.Unmarshal([]byte(n.SettingsJSON), n.Settings)
 }
 
@@ -48,19 +51,24 @@ func (n *Notebook) ParseSettings() error {
 func (n *Notebook) SerializeSettings() error {
 	if n.Settings == nil {
 		n.SettingsJSON = "{}"
+
 		return nil
 	}
+
 	data, err := json.Marshal(n.Settings)
 	if err != nil {
 		return err
 	}
+
 	n.SettingsJSON = string(data)
+
 	return nil
 }
 
 // NotebookSourceStatus represents the processing status of a notebook source.
 type NotebookSourceStatus string
 
+// NotebookSourceStatus constants define the possible processing states for a notebook source.
 const (
 	NotebookSourceStatusPending      NotebookSourceStatus = "pending"
 	NotebookSourceStatusProcessing   NotebookSourceStatus = "processing"
@@ -89,9 +97,12 @@ type NotebookSource struct {
 func (s *NotebookSource) ParseMetadata() error {
 	if s.MetadataJSON == "" || s.MetadataJSON == "{}" {
 		s.Metadata = make(map[string]any)
+
 		return nil
 	}
+
 	s.Metadata = make(map[string]any)
+
 	return json.Unmarshal([]byte(s.MetadataJSON), &s.Metadata)
 }
 
@@ -99,13 +110,17 @@ func (s *NotebookSource) ParseMetadata() error {
 func (s *NotebookSource) SerializeMetadata() error {
 	if s.Metadata == nil {
 		s.MetadataJSON = "{}"
+
 		return nil
 	}
+
 	data, err := json.Marshal(s.Metadata)
 	if err != nil {
 		return err
 	}
+
 	s.MetadataJSON = string(data)
+
 	return nil
 }
 
@@ -123,6 +138,8 @@ type NotebookContent struct {
 	Language       string    `db:"language" json:"language,omitempty"`
 	SummaryID      string    `db:"summary_id" json:"summary_id,omitempty"`
 	RawContentPath string    `db:"raw_content_path" json:"raw_content_path,omitempty"`
+	FullText       string    `db:"full_text" json:"-"`
+	SummaryText    string    `db:"summary_text" json:"summary_text,omitempty"`
 	CreatedAt      time.Time `db:"created_at" json:"created_at"`
 	UpdatedAt      time.Time `db:"updated_at" json:"updated_at"`
 }
@@ -134,6 +151,10 @@ type NotebookChunk struct {
 	ContentID   string     `db:"content_id" json:"content_id"`
 	ChunkIndex  int        `db:"chunk_index" json:"chunk_index"`
 	Content     string     `db:"content" json:"content"`
+	Level       int        `db:"level" json:"level"`                   // 1=section, 2=paragraph, 3=sentence
+	ParentID    string     `db:"parent_id" json:"parent_id,omitempty"` // empty for L1
+	CharStart   int        `db:"char_start" json:"char_start"`
+	CharEnd     int        `db:"char_end" json:"char_end"`
 	StartChar   *int       `db:"start_char" json:"start_char,omitempty"`
 	EndChar     *int       `db:"end_char" json:"end_char,omitempty"`
 	PageNumber  *int       `db:"page_number" json:"page_number,omitempty"`
@@ -142,6 +163,20 @@ type NotebookChunk struct {
 	Speaker     string     `db:"speaker" json:"speaker,omitempty"`
 	EmbeddingID string     `db:"embedding_id" json:"embedding_id,omitempty"`
 	CreatedAt   time.Time  `db:"created_at" json:"created_at"`
+}
+
+// NotebookCitation is a chunk used as a source in a notebook query response.
+type NotebookCitation struct {
+	ChunkID     string  `json:"chunk_id"`
+	ContentID   string  `json:"content_id"`
+	Title       string  `json:"title,omitempty"`
+	TextPreview string  `json:"text_preview"`
+	Score       float32 `json:"score"`
+	CharStart   int     `json:"char_start,omitempty"`
+	CharEnd     int     `json:"char_end,omitempty"`
+	StartTime   string  `json:"start_time,omitempty"`
+	EndTime     string  `json:"end_time,omitempty"`
+	PageNumber  *int    `json:"page_number,omitempty"`
 }
 
 // NotebookSummary represents an AI-generated summary.
@@ -163,6 +198,7 @@ type NotebookSummary struct {
 // WorkflowInstanceStatus represents the status of a workflow instance.
 type WorkflowInstanceStatus string
 
+// WorkflowInstanceStatus constants define the possible execution states for a workflow instance.
 const (
 	WorkflowInstanceStatusPending   WorkflowInstanceStatus = "pending"
 	WorkflowInstanceStatusRunning   WorkflowInstanceStatus = "running"
@@ -192,9 +228,12 @@ type WorkflowInstance struct {
 func (w *WorkflowInstance) ParseInput() error {
 	if w.InputJSON == "" {
 		w.Input = make(map[string]any)
+
 		return nil
 	}
+
 	w.Input = make(map[string]any)
+
 	return json.Unmarshal([]byte(w.InputJSON), &w.Input)
 }
 
@@ -202,13 +241,17 @@ func (w *WorkflowInstance) ParseInput() error {
 func (w *WorkflowInstance) SerializeInput() error {
 	if w.Input == nil {
 		w.InputJSON = "{}"
+
 		return nil
 	}
+
 	data, err := json.Marshal(w.Input)
 	if err != nil {
 		return err
 	}
+
 	w.InputJSON = string(data)
+
 	return nil
 }
 
@@ -216,10 +259,59 @@ func (w *WorkflowInstance) SerializeInput() error {
 func (w *WorkflowInstance) ParseOutput() error {
 	if w.OutputJSON == "" {
 		w.Output = make(map[string]any)
+
 		return nil
 	}
+
 	w.Output = make(map[string]any)
+
 	return json.Unmarshal([]byte(w.OutputJSON), &w.Output)
+}
+
+// NotebookSession represents a chat session within a notebook.
+type NotebookSession struct {
+	ID           string           `db:"id" json:"id"`
+	NotebookID   string           `db:"notebook_id" json:"notebook_id"`
+	OwnerID      int64            `db:"owner_id" json:"owner_id"`
+	Messages     []SessionMessage `db:"-" json:"messages"`
+	MessagesJSON string           `db:"messages_json" json:"-"`
+	CreatedAt    time.Time        `db:"created_at" json:"created_at"`
+	UpdatedAt    time.Time        `db:"updated_at" json:"updated_at"`
+}
+
+// SessionMessage represents a single message in a notebook chat session.
+type SessionMessage struct {
+	Role      string             `json:"role"` // user, assistant
+	Content   string             `json:"content"`
+	Citations []NotebookCitation `json:"citations,omitempty"`
+	CreatedAt time.Time          `json:"created_at"`
+}
+
+// ParseMessages deserializes MessagesJSON into Messages.
+func (s *NotebookSession) ParseMessages() error {
+	if s.MessagesJSON == "" || s.MessagesJSON == "[]" {
+		s.Messages = []SessionMessage{}
+		return nil
+	}
+
+	return json.Unmarshal([]byte(s.MessagesJSON), &s.Messages)
+}
+
+// SerializeMessages serializes Messages into MessagesJSON.
+func (s *NotebookSession) SerializeMessages() error {
+	if s.Messages == nil {
+		s.MessagesJSON = "[]"
+		return nil
+	}
+
+	data, err := json.Marshal(s.Messages)
+	if err != nil {
+		return err
+	}
+
+	s.MessagesJSON = string(data)
+
+	return nil
 }
 
 // NotebookRepository defines the interface for notebook data access.
@@ -260,6 +352,7 @@ type NotebookRepository interface {
 	ListChunks(notebookID string) ([]*NotebookChunk, error)
 	ListContentChunks(contentID string) ([]*NotebookChunk, error)
 	GetChunksByEmbeddingIDs(embeddingIDs []string) ([]*NotebookChunk, error)
+	GetChunksByIDs(ids []string) ([]*NotebookChunk, error)
 	UpdateChunkEmbeddingID(id, embeddingID string) error
 	DeleteContentChunks(contentID string) error
 	CountChunks(notebookID string) (int, error)
@@ -271,6 +364,19 @@ type NotebookRepository interface {
 	ListSummaries(notebookID string) ([]*NotebookSummary, error)
 	ListContentSummaries(contentID string) ([]*NotebookSummary, error)
 	DeleteSummary(id string) error
+
+	// Content full text
+	UpdateContentFullText(id, fullText string) error
+	UpdateContentSummaryText(id, summaryText string) error
+
+	// Sessions
+	CreateSession(session *NotebookSession) error
+	GetSession(id string) (*NotebookSession, error)
+	GetSessionByNotebookAndOwner(notebookID string, ownerID int64) (*NotebookSession, error)
+	UpdateSessionMessages(id string, messagesJSON string) error
+	DeleteSession(id string) error
+	ListSessions(ownerID int64, limit int) ([]*NotebookSession, error)
+	ListNotebookSessions(notebookID string, limit int) ([]*NotebookSession, error)
 
 	// Workflow Instances
 	CreateWorkflowInstance(instance *WorkflowInstance) error

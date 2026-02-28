@@ -112,6 +112,7 @@ func TestCalculateBackoff_WithJitter(t *testing.T) {
 
 	// Run multiple times to check jitter variation
 	results := make(map[time.Duration]bool)
+
 	for i := 0; i < 100; i++ {
 		result := CalculateBackoff(1, config)
 		results[result] = true
@@ -119,11 +120,11 @@ func TestCalculateBackoff_WithJitter(t *testing.T) {
 		// Should be within jitter range (160ms - 240ms for attempt 1)
 		expected := 200 * time.Millisecond
 		jitterRange := float64(expected) * 0.2
-		min := time.Duration(float64(expected) - jitterRange)
-		max := time.Duration(float64(expected) + jitterRange)
+		minDuration := time.Duration(float64(expected) - jitterRange)
+		maxDuration := time.Duration(float64(expected) + jitterRange)
 
-		if result < min || result > max {
-			t.Errorf("CalculateBackoff(1) = %v, expected between %v and %v", result, min, max)
+		if result < minDuration || result > maxDuration {
+			t.Errorf("CalculateBackoff(1) = %v, expected between %v and %v", result, minDuration, maxDuration)
 		}
 	}
 
@@ -144,7 +145,7 @@ func TestExecuteWithRetry_Success(t *testing.T) {
 	}
 
 	callCount := 0
-	fn := func(ctx context.Context) error {
+	fn := func(_ context.Context) error {
 		callCount++
 		return nil
 	}
@@ -153,6 +154,7 @@ func TestExecuteWithRetry_Success(t *testing.T) {
 	if err != nil {
 		t.Errorf("expected nil error, got %v", err)
 	}
+
 	if callCount != 1 {
 		t.Errorf("expected 1 call, got %d", callCount)
 	}
@@ -169,11 +171,12 @@ func TestExecuteWithRetry_RetrySuccess(t *testing.T) {
 	}
 
 	callCount := 0
-	fn := func(ctx context.Context) error {
+	fn := func(_ context.Context) error {
 		callCount++
 		if callCount < 3 {
 			return errors.New("503 service unavailable") // Retryable
 		}
+
 		return nil
 	}
 
@@ -181,6 +184,7 @@ func TestExecuteWithRetry_RetrySuccess(t *testing.T) {
 	if err != nil {
 		t.Errorf("expected nil error after retry, got %v", err)
 	}
+
 	if callCount != 3 {
 		t.Errorf("expected 3 calls, got %d", callCount)
 	}
@@ -197,7 +201,7 @@ func TestExecuteWithRetry_ExhaustedRetries(t *testing.T) {
 	}
 
 	callCount := 0
-	fn := func(ctx context.Context) error {
+	fn := func(_ context.Context) error {
 		callCount++
 		return errors.New("503 service unavailable") // Always fail
 	}
@@ -206,6 +210,7 @@ func TestExecuteWithRetry_ExhaustedRetries(t *testing.T) {
 	if err == nil {
 		t.Error("expected error after exhausted retries")
 	}
+
 	if callCount != 3 { // Initial + 2 retries
 		t.Errorf("expected 3 calls (1 initial + 2 retries), got %d", callCount)
 	}
@@ -222,7 +227,7 @@ func TestExecuteWithRetry_PermanentError(t *testing.T) {
 	}
 
 	callCount := 0
-	fn := func(ctx context.Context) error {
+	fn := func(_ context.Context) error {
 		callCount++
 		return errors.New("401 unauthorized") // Permanent, no retry
 	}
@@ -231,6 +236,7 @@ func TestExecuteWithRetry_PermanentError(t *testing.T) {
 	if err == nil {
 		t.Error("expected error on permanent failure")
 	}
+
 	if callCount != 1 {
 		t.Errorf("expected 1 call (no retry for permanent error), got %d", callCount)
 	}
@@ -249,11 +255,12 @@ func TestExecuteWithRetry_ContextCancellation(t *testing.T) {
 	ctx, cancel := context.WithCancel(context.Background())
 
 	callCount := 0
-	fn := func(ctx context.Context) error {
+	fn := func(_ context.Context) error {
 		callCount++
 		if callCount == 2 {
 			cancel() // Cancel after second attempt
 		}
+
 		return errors.New("503 service unavailable")
 	}
 
@@ -269,15 +276,19 @@ func TestDefaultRetryConfig(t *testing.T) {
 	if config.MaxRetries != 3 {
 		t.Errorf("expected MaxRetries=3, got %d", config.MaxRetries)
 	}
+
 	if config.InitialBackoff != 1*time.Second {
 		t.Errorf("expected InitialBackoff=1s, got %v", config.InitialBackoff)
 	}
+
 	if config.MaxBackoff != 30*time.Second {
 		t.Errorf("expected MaxBackoff=30s, got %v", config.MaxBackoff)
 	}
+
 	if config.BackoffMultiplier != 2.0 {
 		t.Errorf("expected BackoffMultiplier=2.0, got %v", config.BackoffMultiplier)
 	}
+
 	if config.Jitter != 0.2 {
 		t.Errorf("expected Jitter=0.2, got %v", config.Jitter)
 	}

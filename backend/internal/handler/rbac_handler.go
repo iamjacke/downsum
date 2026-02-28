@@ -45,6 +45,7 @@ func (h *RBACHandler) ListRoles(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		h.logger.Error("Failed to list roles", zap.Error(err))
 		http.Error(w, "Internal server error", http.StatusInternalServerError)
+
 		return
 	}
 
@@ -55,11 +56,12 @@ func (h *RBACHandler) ListRoles(w http.ResponseWriter, r *http.Request) {
 			h.logger.Error("Failed to get role permissions", zap.Error(err), zap.Int64("roleID", roles[i].ID))
 			continue
 		}
+
 		roles[i].Permissions = permissions
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(model.RolesListResponse{Roles: roles})
+	_ = json.NewEncoder(w).Encode(model.RolesListResponse{Roles: roles})
 }
 
 // GetRole returns a role by ID
@@ -76,6 +78,7 @@ func (h *RBACHandler) ListRoles(w http.ResponseWriter, r *http.Request) {
 // @Router /admin/roles/{id} [get]
 func (h *RBACHandler) GetRole(w http.ResponseWriter, r *http.Request) {
 	idStr := chi.URLParam(r, "id")
+
 	id, err := strconv.ParseInt(idStr, 10, 64)
 	if err != nil {
 		http.Error(w, "Invalid role ID", http.StatusBadRequest)
@@ -86,15 +89,17 @@ func (h *RBACHandler) GetRole(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		h.logger.Error("Failed to get role", zap.Error(err))
 		http.Error(w, "Internal server error", http.StatusInternalServerError)
+
 		return
 	}
+
 	if role == nil {
 		http.Error(w, "Role not found", http.StatusNotFound)
 		return
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(role)
+	_ = json.NewEncoder(w).Encode(role)
 }
 
 // CreateRole creates a new role
@@ -126,8 +131,10 @@ func (h *RBACHandler) CreateRole(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		h.logger.Error("Failed to check existing role", zap.Error(err))
 		http.Error(w, "Internal server error", http.StatusInternalServerError)
+
 		return
 	}
+
 	if existing != nil {
 		http.Error(w, "Role already exists", http.StatusConflict)
 		return
@@ -142,6 +149,7 @@ func (h *RBACHandler) CreateRole(w http.ResponseWriter, r *http.Request) {
 	if err := h.rbacRepo.CreateRole(r.Context(), role); err != nil {
 		h.logger.Error("Failed to create role", zap.Error(err))
 		http.Error(w, "Internal server error", http.StatusInternalServerError)
+
 		return
 	}
 
@@ -154,7 +162,7 @@ func (h *RBACHandler) CreateRole(w http.ResponseWriter, r *http.Request) {
 
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(http.StatusCreated)
-	json.NewEncoder(w).Encode(role)
+	_ = json.NewEncoder(w).Encode(role)
 }
 
 // UpdateRole updates an existing role
@@ -173,6 +181,7 @@ func (h *RBACHandler) CreateRole(w http.ResponseWriter, r *http.Request) {
 // @Router /admin/roles/{id} [patch]
 func (h *RBACHandler) UpdateRole(w http.ResponseWriter, r *http.Request) {
 	idStr := chi.URLParam(r, "id")
+
 	id, err := strconv.ParseInt(idStr, 10, 64)
 	if err != nil {
 		http.Error(w, "Invalid role ID", http.StatusBadRequest)
@@ -183,8 +192,10 @@ func (h *RBACHandler) UpdateRole(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		h.logger.Error("Failed to get role", zap.Error(err))
 		http.Error(w, "Internal server error", http.StatusInternalServerError)
+
 		return
 	}
+
 	if role == nil {
 		http.Error(w, "Role not found", http.StatusNotFound)
 		return
@@ -204,6 +215,7 @@ func (h *RBACHandler) UpdateRole(w http.ResponseWriter, r *http.Request) {
 	if req.Name != nil {
 		role.Name = *req.Name
 	}
+
 	if req.Description != nil {
 		role.Description = *req.Description
 	}
@@ -211,11 +223,12 @@ func (h *RBACHandler) UpdateRole(w http.ResponseWriter, r *http.Request) {
 	if err := h.rbacRepo.UpdateRole(r.Context(), role); err != nil {
 		h.logger.Error("Failed to update role", zap.Error(err))
 		http.Error(w, "Internal server error", http.StatusInternalServerError)
+
 		return
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(role)
+	_ = json.NewEncoder(w).Encode(role)
 }
 
 // DeleteRole deletes a role
@@ -234,6 +247,7 @@ func (h *RBACHandler) UpdateRole(w http.ResponseWriter, r *http.Request) {
 // @Router /admin/roles/{id} [delete]
 func (h *RBACHandler) DeleteRole(w http.ResponseWriter, r *http.Request) {
 	idStr := chi.URLParam(r, "id")
+
 	id, err := strconv.ParseInt(idStr, 10, 64)
 	if err != nil {
 		http.Error(w, "Invalid role ID", http.StatusBadRequest)
@@ -244,8 +258,10 @@ func (h *RBACHandler) DeleteRole(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		h.logger.Error("Failed to get role", zap.Error(err))
 		http.Error(w, "Internal server error", http.StatusInternalServerError)
+
 		return
 	}
+
 	if role == nil {
 		http.Error(w, "Role not found", http.StatusNotFound)
 		return
@@ -259,6 +275,7 @@ func (h *RBACHandler) DeleteRole(w http.ResponseWriter, r *http.Request) {
 	if err := h.rbacRepo.DeleteRole(r.Context(), id); err != nil {
 		h.logger.Error("Failed to delete role", zap.Error(err))
 		http.Error(w, "Internal server error", http.StatusInternalServerError)
+
 		return
 	}
 
@@ -281,6 +298,7 @@ func (h *RBACHandler) DeleteRole(w http.ResponseWriter, r *http.Request) {
 // @Router /admin/roles/{id}/permissions [put]
 func (h *RBACHandler) SetRolePermissions(w http.ResponseWriter, r *http.Request) {
 	idStr := chi.URLParam(r, "id")
+
 	id, err := strconv.ParseInt(idStr, 10, 64)
 	if err != nil {
 		http.Error(w, "Invalid role ID", http.StatusBadRequest)
@@ -291,8 +309,10 @@ func (h *RBACHandler) SetRolePermissions(w http.ResponseWriter, r *http.Request)
 	if err != nil {
 		h.logger.Error("Failed to get role", zap.Error(err))
 		http.Error(w, "Internal server error", http.StatusInternalServerError)
+
 		return
 	}
+
 	if role == nil {
 		http.Error(w, "Role not found", http.StatusNotFound)
 		return
@@ -307,6 +327,7 @@ func (h *RBACHandler) SetRolePermissions(w http.ResponseWriter, r *http.Request)
 	if err := h.rbacRepo.SetRolePermissions(r.Context(), id, req.PermissionIDs); err != nil {
 		h.logger.Error("Failed to set role permissions", zap.Error(err))
 		http.Error(w, "Internal server error", http.StatusInternalServerError)
+
 		return
 	}
 
@@ -315,11 +336,12 @@ func (h *RBACHandler) SetRolePermissions(w http.ResponseWriter, r *http.Request)
 	if err != nil {
 		h.logger.Error("Failed to get updated role", zap.Error(err))
 		http.Error(w, "Internal server error", http.StatusInternalServerError)
+
 		return
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(role)
+	_ = json.NewEncoder(w).Encode(role)
 }
 
 // ==================== Permissions ====================
@@ -339,11 +361,12 @@ func (h *RBACHandler) ListPermissions(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		h.logger.Error("Failed to list permissions", zap.Error(err))
 		http.Error(w, "Internal server error", http.StatusInternalServerError)
+
 		return
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(model.PermissionsListResponse{Permissions: permissions})
+	_ = json.NewEncoder(w).Encode(model.PermissionsListResponse{Permissions: permissions})
 }
 
 // ==================== Users ====================
@@ -365,16 +388,19 @@ func (h *RBACHandler) ListUsers(w http.ResponseWriter, r *http.Request) {
 	if page < 1 {
 		page = 1
 	}
+
 	limit, _ := strconv.Atoi(r.URL.Query().Get("limit"))
 	if limit < 1 || limit > 100 {
 		limit = 20
 	}
+
 	offset := (page - 1) * limit
 
 	users, err := h.userRepo.ListAll(limit, offset)
 	if err != nil {
 		h.logger.Error("Failed to list users", zap.Error(err))
 		http.Error(w, "Internal server error", http.StatusInternalServerError)
+
 		return
 	}
 
@@ -382,6 +408,7 @@ func (h *RBACHandler) ListUsers(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		h.logger.Error("Failed to count users", zap.Error(err))
 		http.Error(w, "Internal server error", http.StatusInternalServerError)
+
 		return
 	}
 
@@ -391,13 +418,17 @@ func (h *RBACHandler) ListUsers(w http.ResponseWriter, r *http.Request) {
 		roles, err := h.rbacRepo.GetUserRoles(r.Context(), user.ID)
 		if err != nil {
 			h.logger.Error("Failed to get user roles", zap.Error(err), zap.Int64("userID", user.ID))
+
 			roles = []model.Role{}
 		}
+
 		permissions, err := h.rbacRepo.GetUserPermissions(r.Context(), user.ID)
 		if err != nil {
 			h.logger.Error("Failed to get user permissions", zap.Error(err), zap.Int64("userID", user.ID))
+
 			permissions = []string{}
 		}
+
 		usersWithRoles[i] = &model.UserWithRoles{
 			User:        user,
 			Roles:       roles,
@@ -408,7 +439,7 @@ func (h *RBACHandler) ListUsers(w http.ResponseWriter, r *http.Request) {
 	totalPages := (total + limit - 1) / limit
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(model.UsersListResponse{
+	_ = json.NewEncoder(w).Encode(model.UsersListResponse{
 		Users:      usersWithRoles,
 		Total:      total,
 		Page:       page,
@@ -431,6 +462,7 @@ func (h *RBACHandler) ListUsers(w http.ResponseWriter, r *http.Request) {
 // @Router /admin/users/{id} [get]
 func (h *RBACHandler) GetUser(w http.ResponseWriter, r *http.Request) {
 	idStr := chi.URLParam(r, "id")
+
 	id, err := strconv.ParseInt(idStr, 10, 64)
 	if err != nil {
 		http.Error(w, "Invalid user ID", http.StatusBadRequest)
@@ -441,8 +473,10 @@ func (h *RBACHandler) GetUser(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		h.logger.Error("Failed to get user", zap.Error(err))
 		http.Error(w, "Internal server error", http.StatusInternalServerError)
+
 		return
 	}
+
 	if user == nil {
 		http.Error(w, "User not found", http.StatusNotFound)
 		return
@@ -451,17 +485,19 @@ func (h *RBACHandler) GetUser(w http.ResponseWriter, r *http.Request) {
 	roles, err := h.rbacRepo.GetUserRoles(r.Context(), user.ID)
 	if err != nil {
 		h.logger.Error("Failed to get user roles", zap.Error(err))
+
 		roles = []model.Role{}
 	}
 
 	permissions, err := h.rbacRepo.GetUserPermissions(r.Context(), user.ID)
 	if err != nil {
 		h.logger.Error("Failed to get user permissions", zap.Error(err))
+
 		permissions = []string{}
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(&model.UserWithRoles{
+	_ = json.NewEncoder(w).Encode(&model.UserWithRoles{
 		User:        user,
 		Roles:       roles,
 		Permissions: permissions,
@@ -482,6 +518,7 @@ func (h *RBACHandler) GetUser(w http.ResponseWriter, r *http.Request) {
 // @Router /admin/users/{id}/roles [get]
 func (h *RBACHandler) GetUserRoles(w http.ResponseWriter, r *http.Request) {
 	idStr := chi.URLParam(r, "id")
+
 	id, err := strconv.ParseInt(idStr, 10, 64)
 	if err != nil {
 		http.Error(w, "Invalid user ID", http.StatusBadRequest)
@@ -492,8 +529,10 @@ func (h *RBACHandler) GetUserRoles(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		h.logger.Error("Failed to get user", zap.Error(err))
 		http.Error(w, "Internal server error", http.StatusInternalServerError)
+
 		return
 	}
+
 	if user == nil {
 		http.Error(w, "User not found", http.StatusNotFound)
 		return
@@ -503,11 +542,12 @@ func (h *RBACHandler) GetUserRoles(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		h.logger.Error("Failed to get user roles", zap.Error(err))
 		http.Error(w, "Internal server error", http.StatusInternalServerError)
+
 		return
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(model.RolesListResponse{Roles: roles})
+	_ = json.NewEncoder(w).Encode(model.RolesListResponse{Roles: roles})
 }
 
 // AssignUserRole assigns a role to a user
@@ -526,6 +566,7 @@ func (h *RBACHandler) GetUserRoles(w http.ResponseWriter, r *http.Request) {
 // @Router /admin/users/{id}/roles [post]
 func (h *RBACHandler) AssignUserRole(w http.ResponseWriter, r *http.Request) {
 	idStr := chi.URLParam(r, "id")
+
 	userID, err := strconv.ParseInt(idStr, 10, 64)
 	if err != nil {
 		http.Error(w, "Invalid user ID", http.StatusBadRequest)
@@ -536,8 +577,10 @@ func (h *RBACHandler) AssignUserRole(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		h.logger.Error("Failed to get user", zap.Error(err))
 		http.Error(w, "Internal server error", http.StatusInternalServerError)
+
 		return
 	}
+
 	if user == nil {
 		http.Error(w, "User not found", http.StatusNotFound)
 		return
@@ -554,8 +597,10 @@ func (h *RBACHandler) AssignUserRole(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		h.logger.Error("Failed to get role", zap.Error(err))
 		http.Error(w, "Internal server error", http.StatusInternalServerError)
+
 		return
 	}
+
 	if role == nil {
 		http.Error(w, "Role not found", http.StatusNotFound)
 		return
@@ -563,6 +608,7 @@ func (h *RBACHandler) AssignUserRole(w http.ResponseWriter, r *http.Request) {
 
 	// Get current user for audit
 	currentUser := middleware.GetUserFromContext(r.Context())
+
 	assignedBy := int64(0)
 	if currentUser != nil {
 		assignedBy = currentUser.ID
@@ -571,6 +617,7 @@ func (h *RBACHandler) AssignUserRole(w http.ResponseWriter, r *http.Request) {
 	if err := h.rbacRepo.AssignRole(r.Context(), userID, req.RoleID, assignedBy); err != nil {
 		h.logger.Error("Failed to assign role", zap.Error(err))
 		http.Error(w, "Internal server error", http.StatusInternalServerError)
+
 		return
 	}
 
@@ -579,11 +626,12 @@ func (h *RBACHandler) AssignUserRole(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		h.logger.Error("Failed to get user roles", zap.Error(err))
 		http.Error(w, "Internal server error", http.StatusInternalServerError)
+
 		return
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(model.RolesListResponse{Roles: roles})
+	_ = json.NewEncoder(w).Encode(model.RolesListResponse{Roles: roles})
 }
 
 // RemoveUserRole removes a role from a user
@@ -602,6 +650,7 @@ func (h *RBACHandler) AssignUserRole(w http.ResponseWriter, r *http.Request) {
 // @Router /admin/users/{id}/roles/{roleId} [delete]
 func (h *RBACHandler) RemoveUserRole(w http.ResponseWriter, r *http.Request) {
 	idStr := chi.URLParam(r, "id")
+
 	userID, err := strconv.ParseInt(idStr, 10, 64)
 	if err != nil {
 		http.Error(w, "Invalid user ID", http.StatusBadRequest)
@@ -609,6 +658,7 @@ func (h *RBACHandler) RemoveUserRole(w http.ResponseWriter, r *http.Request) {
 	}
 
 	roleIDStr := chi.URLParam(r, "roleId")
+
 	roleID, err := strconv.ParseInt(roleIDStr, 10, 64)
 	if err != nil {
 		http.Error(w, "Invalid role ID", http.StatusBadRequest)
@@ -619,8 +669,10 @@ func (h *RBACHandler) RemoveUserRole(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		h.logger.Error("Failed to get user", zap.Error(err))
 		http.Error(w, "Internal server error", http.StatusInternalServerError)
+
 		return
 	}
+
 	if user == nil {
 		http.Error(w, "User not found", http.StatusNotFound)
 		return
@@ -629,6 +681,7 @@ func (h *RBACHandler) RemoveUserRole(w http.ResponseWriter, r *http.Request) {
 	if err := h.rbacRepo.RemoveRole(r.Context(), userID, roleID); err != nil {
 		h.logger.Error("Failed to remove role", zap.Error(err))
 		http.Error(w, "Internal server error", http.StatusInternalServerError)
+
 		return
 	}
 
@@ -637,11 +690,12 @@ func (h *RBACHandler) RemoveUserRole(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		h.logger.Error("Failed to get user roles", zap.Error(err))
 		http.Error(w, "Internal server error", http.StatusInternalServerError)
+
 		return
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(model.RolesListResponse{Roles: roles})
+	_ = json.NewEncoder(w).Encode(model.RolesListResponse{Roles: roles})
 }
 
 // DeleteUser deletes a user
@@ -660,6 +714,7 @@ func (h *RBACHandler) RemoveUserRole(w http.ResponseWriter, r *http.Request) {
 // @Router /admin/users/{id} [delete]
 func (h *RBACHandler) DeleteUser(w http.ResponseWriter, r *http.Request) {
 	idStr := chi.URLParam(r, "id")
+
 	id, err := strconv.ParseInt(idStr, 10, 64)
 	if err != nil {
 		http.Error(w, "Invalid user ID", http.StatusBadRequest)
@@ -677,8 +732,10 @@ func (h *RBACHandler) DeleteUser(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		h.logger.Error("Failed to get user", zap.Error(err))
 		http.Error(w, "Internal server error", http.StatusInternalServerError)
+
 		return
 	}
+
 	if user == nil {
 		http.Error(w, "User not found", http.StatusNotFound)
 		return
@@ -687,6 +744,7 @@ func (h *RBACHandler) DeleteUser(w http.ResponseWriter, r *http.Request) {
 	if err := h.userRepo.Delete(id); err != nil {
 		h.logger.Error("Failed to delete user", zap.Error(err))
 		http.Error(w, "Internal server error", http.StatusInternalServerError)
+
 		return
 	}
 

@@ -1,3 +1,4 @@
+// Package handler provides HTTP request handlers.
 package handler
 
 import (
@@ -43,7 +44,7 @@ func (h *AdminHandler) RegisterRoutes(r chi.Router) {
 }
 
 // AdminPage renders the admin panel HTML page
-func (h *AdminHandler) AdminPage(w http.ResponseWriter, r *http.Request) {
+func (h *AdminHandler) AdminPage(w http.ResponseWriter, _ *http.Request) {
 	tmpl := template.Must(template.New("admin").Parse(`
 <!DOCTYPE html>
 <html>
@@ -162,7 +163,7 @@ func (h *AdminHandler) DownloadSubtitles(w http.ResponseWriter, r *http.Request)
 		h.statusService.UpdateSubtitleStatus(videoID, "completed", 100, "")
 	}()
 
-	w.Write([]byte("Download started for " + videoID))
+	_, _ = w.Write([]byte("Download started for " + videoID))
 }
 
 // Summarize handles summary generation requests
@@ -177,6 +178,7 @@ func (h *AdminHandler) Summarize(w http.ResponseWriter, r *http.Request) {
 			zap.String("video_id", videoID),
 			zap.Error(err))
 		http.Error(w, "Failed to get subtitle", http.StatusInternalServerError)
+
 		return
 	}
 
@@ -192,12 +194,14 @@ func (h *AdminHandler) Summarize(w http.ResponseWriter, r *http.Request) {
 				zap.Int64("subtitle_id", subtitle.ID),
 				zap.Error(err))
 			h.statusService.UpdateSummaryStatus(subtitle.ID, "error", 0, err.Error())
+
 			return
 		}
+
 		h.statusService.UpdateSummaryStatus(subtitle.ID, "completed", 100, "")
 	}()
 
-	w.Write([]byte("Summary generation started for " + videoID))
+	_, _ = w.Write([]byte("Summary generation started for " + videoID))
 }
 
 // GetStatus returns the current status for a video
@@ -209,7 +213,9 @@ func (h *AdminHandler) GetStatus(w http.ResponseWriter, r *http.Request) {
 
 	// Get subtitleID for the video
 	subtitle, err := h.subtitleService.GetSubtitle(r.Context(), videoID)
+
 	var summaryStatus interface{}
+
 	if err == nil {
 		// Get summary status
 		summaryStatus = h.statusService.GetSummaryStatus(subtitle.ID)
@@ -229,6 +235,7 @@ func (h *AdminHandler) GetStatus(w http.ResponseWriter, r *http.Request) {
 	}
 
 	w.Header().Set("Content-Type", "application/json")
+
 	if err := json.NewEncoder(w).Encode(status); err != nil {
 		h.logger.Error("failed to encode status",
 			zap.String("video_id", videoID),

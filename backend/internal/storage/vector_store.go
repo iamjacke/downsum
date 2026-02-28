@@ -38,6 +38,12 @@ type VectorStore interface {
 	// Search performs a similarity search
 	Search(ctx context.Context, query []float32, topK int, filter map[string]interface{}) ([]SearchResult, error)
 
+	// SearchWithShouldFilter performs similarity search with an OR filter on a key.
+	// The baseFilter contains Must conditions, and shouldKey/shouldValues create
+	// OR (Should) conditions for the given key.
+	SearchWithShouldFilter(ctx context.Context, query []float32, topK int,
+		baseFilter map[string]interface{}, shouldKey string, shouldValues []string) ([]SearchResult, error)
+
 	// Get retrieves a vector by ID
 	Get(ctx context.Context, id string) (*VectorItem, error)
 

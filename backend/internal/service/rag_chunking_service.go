@@ -68,9 +68,11 @@ func (s *RAGChunkingService) ChunkSubtitle(
 	if opts.ChunkSize <= 0 {
 		opts.ChunkSize = 500
 	}
+
 	if opts.ChunkOverlap < 0 {
 		opts.ChunkOverlap = 100
 	}
+
 	if opts.Strategy == "" {
 		opts.Strategy = "sliding_window"
 	}
@@ -92,6 +94,7 @@ func (s *RAGChunkingService) ChunkSubtitle(
 
 	// Create chunks based on strategy
 	var chunks []*model.SubtitleChunk
+
 	var err error
 
 	switch opts.Strategy {
@@ -137,13 +140,14 @@ func (s *RAGChunkingService) ChunkSubtitle(
 }
 
 // detectContentLanguage detects the language of the subtitle content
-func (s *RAGChunkingService) detectContentLanguage(content string, chunks []*model.SubtitleChunk) LanguageCode {
+func (s *RAGChunkingService) detectContentLanguage(_ string, chunks []*model.SubtitleChunk) LanguageCode {
 	if s.languageDetector == nil {
 		return LangEnglish
 	}
 
 	// Use first few chunks for detection (more representative sample)
 	var sampleText strings.Builder
+
 	maxSamples := 5
 	if len(chunks) < maxSamples {
 		maxSamples = len(chunks)
@@ -170,6 +174,7 @@ func (s *RAGChunkingService) GetChunksByIDs(ctx context.Context, ids []string) (
 // parseSubtitleContent parses subtitle text and extracts timestamps if present
 func (s *RAGChunkingService) parseSubtitleContent(content string, preserveTimestamps bool) []SubtitleLine {
 	lines := strings.Split(content, "\n")
+
 	var result []SubtitleLine
 
 	// SRT timestamp pattern: 00:00:00,000 --> 00:00:05,000
@@ -181,19 +186,28 @@ func (s *RAGChunkingService) parseSubtitleContent(content string, preserveTimest
 	// Speaker pattern: [Speaker Name] or SPEAKER:
 	speakerPattern := regexp.MustCompile(`^\[([^\]]+)\]|^([A-Z][A-Za-z\s]+):`)
 
-	var currentLine SubtitleLine
-	var textBuilder strings.Builder
+	// SRT index number pattern
+	srtIndexPattern := regexp.MustCompile(`^\d+$`)
+
+	var (
+		currentLine SubtitleLine
+		textBuilder strings.Builder
+	)
+
 	index := 0
 
 	flushLine := func() {
 		if textBuilder.Len() > 0 {
 			currentLine.Index = index
+
 			currentLine.Text = strings.TrimSpace(textBuilder.String())
 			if currentLine.Text != "" {
 				result = append(result, currentLine)
 				index++
 			}
+
 			textBuilder.Reset()
+
 			currentLine = SubtitleLine{}
 		}
 	}
@@ -206,23 +220,27 @@ func (s *RAGChunkingService) parseSubtitleContent(content string, preserveTimest
 		}
 
 		// Skip SRT index numbers
-		if _, err := regexp.MatchString(`^\d+$`, line); err == nil && regexp.MustCompile(`^\d+$`).MatchString(line) {
+		if srtIndexPattern.MatchString(line) {
 			continue
 		}
 
 		// Check for SRT timestamp
 		if matches := srtPattern.FindStringSubmatch(line); len(matches) > 0 && preserveTimestamps {
 			flushLine()
+
 			currentLine.StartTime = matches[1]
 			currentLine.EndTime = matches[2]
+
 			continue
 		}
 
 		// Check for VTT timestamp
 		if matches := vttPattern.FindStringSubmatch(line); len(matches) > 0 && preserveTimestamps {
 			flushLine()
+
 			currentLine.StartTime = matches[1]
 			currentLine.EndTime = matches[2]
+
 			continue
 		}
 
@@ -237,6 +255,7 @@ func (s *RAGChunkingService) parseSubtitleContent(content string, preserveTimest
 			if speaker == "" {
 				speaker = strings.TrimSuffix(matches[2], ":")
 			}
+
 			currentLine.Speaker = speaker
 			// Remove speaker prefix from line
 			line = speakerPattern.ReplaceAllString(line, "")
@@ -248,6 +267,7 @@ func (s *RAGChunkingService) parseSubtitleContent(content string, preserveTimest
 			if textBuilder.Len() > 0 {
 				textBuilder.WriteString(" ")
 			}
+
 			textBuilder.WriteString(line)
 		}
 	}
@@ -267,7 +287,7 @@ func (s *RAGChunkingService) parseSubtitleContent(content string, preserveTimest
 
 // chunkSlidingWindow creates chunks using sliding window strategy
 func (s *RAGChunkingService) chunkSlidingWindow(
-	ctx context.Context,
+	_ context.Context,
 	subtitleID int64,
 	lines []SubtitleLine,
 	opts model.ChunkOptions,
@@ -282,6 +302,7 @@ func (s *RAGChunkingService) chunkSlidingWindow(
 		if fullText.Len() > 0 {
 			fullText.WriteString(" ")
 		}
+
 		fullText.WriteString(line.Text)
 	}
 
@@ -347,6 +368,7 @@ func (s *RAGChunkingService) chunkSemantic(
 	if err != nil {
 		s.logger.Warn("failed to generate embeddings, falling back to sliding window",
 			zap.Error(err))
+
 		return s.chunkSlidingWindow(ctx, subtitleID, lines, opts)
 	}
 
@@ -365,6 +387,7 @@ func (s *RAGChunkingService) chunkSemantic(
 // extractSentences splits subtitle lines into sentences
 func (s *RAGChunkingService) extractSentences(lines []SubtitleLine) []SubtitleLine {
 	var sentences []SubtitleLine
+
 	sentenceEnders := regexp.MustCompile(`[.!?]+\s*`)
 
 	for _, line := range lines {
@@ -375,6 +398,7 @@ func (s *RAGChunkingService) extractSentences(lines []SubtitleLine) []SubtitleLi
 			if part == "" {
 				continue
 			}
+
 			sentences = append(sentences, SubtitleLine{
 				Index:     len(sentences),
 				StartTime: line.StartTime,
@@ -391,6 +415,7 @@ func (s *RAGChunkingService) extractSentences(lines []SubtitleLine) []SubtitleLi
 // findSemanticBoundaries identifies boundaries where semantic similarity drops
 func (s *RAGChunkingService) findSemanticBoundaries(embeddings [][]float32) []int {
 	var boundaries []int
+
 	boundaries = append(boundaries, 0) // Start boundary
 
 	for i := 1; i < len(embeddings); i++ {
@@ -403,6 +428,7 @@ func (s *RAGChunkingService) findSemanticBoundaries(embeddings [][]float32) []in
 	}
 
 	boundaries = append(boundaries, len(embeddings)) // End boundary
+
 	return boundaries
 }
 
@@ -422,28 +448,34 @@ func (s *RAGChunkingService) createChunksFromBoundaries(
 		if start >= end || start >= len(sentences) {
 			continue
 		}
+
 		if end > len(sentences) {
 			end = len(sentences)
 		}
 
 		// Combine sentences in this chunk
 		var textBuilder strings.Builder
+
 		var startTime, endTime string
+
 		var speaker string
 
 		for j := start; j < end; j++ {
 			if j > start {
 				textBuilder.WriteString(" ")
 			}
+
 			textBuilder.WriteString(sentences[j].Text)
 
 			// Track first start time and last end time
 			if startTime == "" && sentences[j].StartTime != "" {
 				startTime = sentences[j].StartTime
 			}
+
 			if sentences[j].EndTime != "" {
 				endTime = sentences[j].EndTime
 			}
+
 			if speaker == "" && sentences[j].Speaker != "" {
 				speaker = sentences[j].Speaker
 			}
@@ -482,6 +514,7 @@ func (s *RAGChunkingService) splitOversizedChunks(
 	}
 
 	var result []*model.SubtitleChunk
+
 	newIndex := 0
 
 	for _, chunk := range chunks {
@@ -489,6 +522,7 @@ func (s *RAGChunkingService) splitOversizedChunks(
 			chunk.ChunkIndex = newIndex
 			result = append(result, chunk)
 			newIndex++
+
 			continue
 		}
 
@@ -532,20 +566,22 @@ func (s *RAGChunkingService) splitOversizedChunks(
 
 // chunkBySentence creates chunks based on sentence boundaries
 func (s *RAGChunkingService) chunkBySentence(
-	ctx context.Context,
+	_ context.Context,
 	subtitleID int64,
 	lines []SubtitleLine,
-	opts model.ChunkOptions,
-) ([]*model.SubtitleChunk, error) {
+	opts model.ChunkOptions, //nolint:unparam
+) ([]*model.SubtitleChunk, error) { //nolint:unparam
 	if len(lines) == 0 {
 		return []*model.SubtitleChunk{}, nil
 	}
 
-	var chunks []*model.SubtitleChunk
-	var currentChunk strings.Builder
-	var currentTokens int
-	var chunkStartTime, chunkEndTime string
-	var chunkIndex int
+	var (
+		chunks                         []*model.SubtitleChunk
+		currentChunk                   strings.Builder
+		currentTokens                  int
+		chunkStartTime, chunkEndTime   string
+		chunkIndex                     int
+	)
 
 	flushChunk := func(endTime string) {
 		if currentChunk.Len() > 0 {
@@ -563,7 +599,9 @@ func (s *RAGChunkingService) chunkBySentence(
 			})
 
 			chunkIndex++
+
 			currentChunk.Reset()
+
 			currentTokens = 0
 			chunkStartTime = ""
 			chunkEndTime = ""
@@ -582,6 +620,7 @@ func (s *RAGChunkingService) chunkBySentence(
 		if chunkStartTime == "" && line.StartTime != "" {
 			chunkStartTime = line.StartTime
 		}
+
 		if line.EndTime != "" {
 			chunkEndTime = line.EndTime
 		}
@@ -590,7 +629,9 @@ func (s *RAGChunkingService) chunkBySentence(
 		if currentChunk.Len() > 0 {
 			currentChunk.WriteString(" ")
 		}
+
 		currentChunk.WriteString(line.Text)
+
 		currentTokens += lineTokens
 	}
 
@@ -607,6 +648,7 @@ func (s *RAGChunkingService) findTimestampsForChunk(lines []SubtitleLine, chunkT
 	}
 
 	var startTime, endTime string
+
 	chunkLower := strings.ToLower(chunkText)
 
 	// Find first line that matches the beginning of the chunk
@@ -615,6 +657,7 @@ func (s *RAGChunkingService) findTimestampsForChunk(lines []SubtitleLine, chunkT
 			if startTime == "" {
 				startTime = line.StartTime
 			}
+
 			endTime = line.EndTime
 		}
 	}
@@ -622,9 +665,3 @@ func (s *RAGChunkingService) findTimestampsForChunk(lines []SubtitleLine, chunkT
 	return startTime, endTime
 }
 
-func min(a, b int) int {
-	if a < b {
-		return a
-	}
-	return b
-}

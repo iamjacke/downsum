@@ -1,3 +1,4 @@
+// Package model defines the domain models used throughout the application.
 package model
 
 import "time"
@@ -49,8 +50,8 @@ type ProviderStats struct {
 	AvgDurationMs     int     `json:"avg_duration_ms"`
 }
 
-// ModelStats represents statistics for a specific model
-type ModelStats struct {
+// ModelStats represents statistics for a specific model.
+type ModelStats struct { //nolint:revive // ModelStats name is intentional for clarity
 	Model             string  `json:"model"`
 	Provider          string  `json:"provider"`
 	TotalCalls        int     `json:"total_calls"`

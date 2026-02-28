@@ -1,3 +1,5 @@
+// Package grpcserver implements the gRPC server and interceptors for the
+// downsum backend, including the API-key authentication interceptor.
 package grpcserver
 
 import (

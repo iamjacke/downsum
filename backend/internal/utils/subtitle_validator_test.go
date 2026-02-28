@@ -18,6 +18,7 @@ func (m *MockStorage) Get(ctx context.Context, path string) ([]byte, error) {
 	if args.Get(0) == nil {
 		return nil, args.Error(1)
 	}
+
 	return args.Get(0).([]byte), args.Error(1)
 }
 
@@ -89,14 +90,18 @@ func TestSubtitleValidator_ValidateSubtitleContent(t *testing.T) {
 			errs := validator.ValidateSubtitleContent(tt.content, tt.filename)
 			if tt.wantErr {
 				assert.NotEmpty(t, errs, "expected validation errors")
+
 				if tt.errMsg != "" {
 					found := false
+
 					for _, err := range errs {
 						if assert.Contains(t, err.Message, tt.errMsg) {
 							found = true
+
 							break
 						}
 					}
+
 					assert.True(t, found, "expected error message containing: %s", tt.errMsg)
 				}
 			} else {
@@ -161,14 +166,18 @@ func TestSubtitleValidator_ValidateMetadataContent(t *testing.T) {
 			metadata, errs := validator.ValidateMetadataContent(tt.content)
 			if tt.wantErr {
 				assert.NotEmpty(t, errs, "expected validation errors")
+
 				if tt.errMsg != "" {
 					found := false
+
 					for _, err := range errs {
 						if assert.Contains(t, err.Message, tt.errMsg) {
 							found = true
+
 							break
 						}
 					}
+
 					assert.True(t, found, "expected error message containing: %s", tt.errMsg)
 				}
 			} else {

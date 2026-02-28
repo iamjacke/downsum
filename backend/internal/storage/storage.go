@@ -2,7 +2,6 @@ package storage
 
 import (
 	"context"
-	"fmt"
 	"log"
 	"os"
 	"path/filepath"
@@ -16,35 +15,17 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
+// SubtitleFiles lists the standard subtitle file names stored per video.
 var SubtitleFiles = []string{
 	"subtitle.txt",
 	"subtitle.srt",
 	"metadata.json",
 }
 
-func listObjectsMap(ctx context.Context, client *s3.Client, bucket string, prefix string) (map[string]bool, error) {
-	existing := make(map[string]bool)
 
-	paginator := s3.NewListObjectsV2Paginator(client, &s3.ListObjectsV2Input{
-		Bucket: aws.String(bucket),
-		Prefix: aws.String(prefix),
-	})
-
-	for paginator.HasMorePages() {
-		output, err := paginator.NextPage(ctx)
-		if err != nil {
-			return nil, fmt.Errorf("failed to list objects: %w", err)
-		}
-
-		for _, obj := range output.Contents {
-			existing[aws.ToString(obj.Key)] = true
-		}
-	}
-	return existing, nil
-}
-
+// UploadDirectoryToS3 uploads all files in localDir to the given S3 bucket under s3Prefix.
 func UploadDirectoryToS3(ctx context.Context, client *s3.Client, bucketName, localDir, s3Prefix string) error {
-	uploader := manager.NewUploader(client)
+	uploader := manager.NewUploader(client) //nolint:staticcheck // deprecated but no migration path yet
 
 	err := filepath.WalkDir(localDir, func(path string, d os.DirEntry, err error) error {
 		if err != nil {
@@ -59,7 +40,8 @@ func UploadDirectoryToS3(ctx context.Context, client *s3.Client, bucketName, loc
 		if err != nil {
 			return err
 		}
-		defer file.Close()
+
+		defer func() { _ = file.Close() }()
 
 		relPath, err := filepath.Rel(localDir, path)
 		if err != nil {
@@ -68,7 +50,7 @@ func UploadDirectoryToS3(ctx context.Context, client *s3.Client, bucketName, loc
 
 		s3Key := filepath.ToSlash(filepath.Join(s3Prefix, relPath))
 
-		_, err = uploader.Upload(ctx, &s3.PutObjectInput{
+		_, err = uploader.Upload(ctx, &s3.PutObjectInput{ //nolint:staticcheck // deprecated but no migration path yet
 			Bucket: aws.String(bucketName),
 			Key:    aws.String(s3Key),
 			Body:   file,
@@ -78,6 +60,7 @@ func UploadDirectoryToS3(ctx context.Context, client *s3.Client, bucketName, loc
 		}
 
 		log.Printf("✅ Uploaded to S3 by bucket/key: %s/%s", bucketName, s3Key)
+
 		return nil
 	})
 
@@ -142,6 +125,8 @@ func removeDisableGzip(stack *middleware.Stack) error {
 	return err
 }
 
+// InitS3Client creates and returns an S3 client using environment variables for configuration.
+// Returns nil if S3 credentials are not configured.
 func InitS3Client() *s3.Client {
 	accessKeyID := os.Getenv("S3_ACCESS_KEY_ID")
 	secretAccessKey := os.Getenv("S3_SECRET_ACCESS_KEY")
@@ -170,6 +155,7 @@ func InitS3Client() *s3.Client {
 		log.Printf("❌ Load S3 config error: %v", err)
 		return nil
 	}
+
 	cfg.APIOptions = nil
 
 	client := s3.NewFromConfig(cfg, func(o *s3.Options) {
@@ -177,9 +163,11 @@ func InitS3Client() *s3.Client {
 		if endpoint != "" {
 			o.BaseEndpoint = aws.String(endpoint)
 		}
+
 		o.APIOptions = nil
 		o.ClientLogMode = aws.ClientLogMode(0)
 		o.APIOptions = append(o.APIOptions, removeDisableGzip)
 	})
+
 	return client
 }

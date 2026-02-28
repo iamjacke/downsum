@@ -34,7 +34,7 @@ func (y *YouTubeExtractor) Extract(ctx context.Context, videoURL string) (*Resul
 	if err != nil {
 		return nil, fmt.Errorf("youtube extractor: create temp dir: %w", err)
 	}
-	defer os.RemoveAll(tmpDir)
+	defer func() { _ = os.RemoveAll(tmpDir) }()
 
 	outTemplate := filepath.Join(tmpDir, "%(id)s")
 

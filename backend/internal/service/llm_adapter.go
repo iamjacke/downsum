@@ -20,6 +20,7 @@ func newLLMRouterAdapter(r *llm.Router, tier string) AIProvider {
 	if tier == "" {
 		tier = "free"
 	}
+
 	return &llmRouterAdapter{router: r, tier: tier}
 }
 

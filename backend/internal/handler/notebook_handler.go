@@ -5,7 +5,9 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
+	"time"
 
+	"github.com/Jacke/downsum/internal/llm"
 	"github.com/Jacke/downsum/internal/middleware"
 	"github.com/Jacke/downsum/internal/model"
 	"github.com/Jacke/downsum/internal/service"
@@ -100,6 +102,7 @@ func (h *NotebookHandler) CreateNotebook(w http.ResponseWriter, r *http.Request)
 	if err != nil {
 		h.logger.Error("failed to create notebook", zap.Error(err))
 		h.respondError(w, http.StatusInternalServerError, err.Error())
+
 		return
 	}
 
@@ -127,6 +130,7 @@ func (h *NotebookHandler) GetNotebook(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		h.logger.Error("failed to get notebook", zap.Error(err), zap.String("id", notebookID))
 		h.respondError(w, http.StatusNotFound, err.Error())
+
 		return
 	}
 
@@ -148,6 +152,7 @@ func (h *NotebookHandler) ListNotebooks(w http.ResponseWriter, r *http.Request) 
 	if err != nil {
 		h.logger.Error("failed to list notebooks", zap.Error(err))
 		h.respondError(w, http.StatusInternalServerError, err.Error())
+
 		return
 	}
 
@@ -187,6 +192,7 @@ func (h *NotebookHandler) UpdateNotebook(w http.ResponseWriter, r *http.Request)
 	if err != nil {
 		h.logger.Error("failed to update notebook", zap.Error(err), zap.String("id", notebookID))
 		h.respondError(w, http.StatusInternalServerError, err.Error())
+
 		return
 	}
 
@@ -213,6 +219,7 @@ func (h *NotebookHandler) DeleteNotebook(w http.ResponseWriter, r *http.Request)
 	if err := h.svc.DeleteNotebook(r.Context(), notebookID, userID); err != nil {
 		h.logger.Error("failed to delete notebook", zap.Error(err), zap.String("id", notebookID))
 		h.respondError(w, http.StatusInternalServerError, err.Error())
+
 		return
 	}
 
@@ -252,6 +259,7 @@ func (h *NotebookHandler) AddSource(w http.ResponseWriter, r *http.Request) {
 
 	// Validate source type
 	var sourceType source.SourceType
+
 	switch req.SourceType {
 	case "youtube":
 		sourceType = source.SourceTypeYouTube
@@ -277,6 +285,7 @@ func (h *NotebookHandler) AddSource(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		h.logger.Error("failed to add source", zap.Error(err))
 		h.respondError(w, http.StatusInternalServerError, err.Error())
+
 		return
 	}
 
@@ -335,6 +344,7 @@ func (h *NotebookHandler) ListSources(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		h.logger.Error("failed to list sources", zap.Error(err))
 		h.respondError(w, http.StatusInternalServerError, err.Error())
+
 		return
 	}
 
@@ -374,6 +384,7 @@ func (h *NotebookHandler) GetSource(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		h.logger.Error("failed to get source", zap.Error(err))
 		h.respondError(w, http.StatusNotFound, err.Error())
+
 		return
 	}
 
@@ -406,6 +417,7 @@ func (h *NotebookHandler) DeleteSource(w http.ResponseWriter, r *http.Request) {
 	if err := h.svc.DeleteSource(r.Context(), sourceID, userID); err != nil {
 		h.logger.Error("failed to delete source", zap.Error(err))
 		h.respondError(w, http.StatusInternalServerError, err.Error())
+
 		return
 	}
 
@@ -442,6 +454,7 @@ func (h *NotebookHandler) ListContent(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		h.logger.Error("failed to list content", zap.Error(err))
 		h.respondError(w, http.StatusInternalServerError, err.Error())
+
 		return
 	}
 
@@ -475,6 +488,7 @@ func (h *NotebookHandler) ListChunks(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		h.logger.Error("failed to list chunks", zap.Error(err))
 		h.respondError(w, http.StatusInternalServerError, err.Error())
+
 		return
 	}
 
@@ -508,6 +522,7 @@ func (h *NotebookHandler) ListSummaries(w http.ResponseWriter, r *http.Request) 
 	if err != nil {
 		h.logger.Error("failed to list summaries", zap.Error(err))
 		h.respondError(w, http.StatusInternalServerError, err.Error())
+
 		return
 	}
 
@@ -545,6 +560,7 @@ func (h *NotebookHandler) ListWorkflowInstances(w http.ResponseWriter, r *http.R
 	if err != nil {
 		h.logger.Error("failed to list workflow instances", zap.Error(err))
 		h.respondError(w, http.StatusInternalServerError, err.Error())
+
 		return
 	}
 
@@ -560,8 +576,10 @@ func (h *NotebookHandler) ListWorkflowInstances(w http.ResponseWriter, r *http.R
 
 // NotebookQueryRequest is the request body for querying a notebook.
 type NotebookQueryRequest struct {
-	Query string `json:"query"`
-	TopK  int    `json:"top_k,omitempty"`
+	Query     string `json:"query"`
+	TopK      int    `json:"top_k,omitempty"`
+	SessionID string `json:"session_id,omitempty"`
+	QueryType string `json:"query_type,omitempty"` // "general", "code", "math", "deep_reasoning"
 }
 
 // QueryNotebook handles POST /api/v1/notebooks/{notebookID}/query
@@ -589,11 +607,18 @@ func (h *NotebookHandler) QueryNotebook(w http.ResponseWriter, r *http.Request) 
 		return
 	}
 
+	// Derive user tier from role
+	user := middleware.GetUserFromContext(r.Context())
+	userTier := roleToTier(user)
+
 	result, err := h.svc.QueryNotebook(r.Context(), service.NotebookQueryInput{
 		NotebookID: notebookID,
 		OwnerID:    userID,
 		Query:      req.Query,
 		TopK:       req.TopK,
+		SessionID:  req.SessionID,
+		UserTier:   userTier,
+		QueryType:  llm.QueryType(req.QueryType),
 	})
 	if err != nil {
 		h.logger.Error("failed to query notebook", zap.Error(err), zap.String("id", notebookID))
@@ -609,12 +634,250 @@ func (h *NotebookHandler) QueryNotebook(w http.ResponseWriter, r *http.Request) 
 }
 
 // ============================================================================
+// Streaming query endpoint
+// ============================================================================
+
+// StreamQueryNotebook handles POST /api/v1/notebooks/{notebookID}/query/stream
+// It streams the LLM response as Server-Sent Events.
+func (h *NotebookHandler) StreamQueryNotebook(w http.ResponseWriter, r *http.Request) {
+	userID, err := getUserIDFromContext(r.Context())
+	if err != nil {
+		h.respondError(w, http.StatusUnauthorized, "unauthorized")
+		return
+	}
+
+	notebookID := chi.URLParam(r, "notebookID")
+	if notebookID == "" {
+		h.respondError(w, http.StatusBadRequest, "notebookID is required")
+		return
+	}
+
+	var req NotebookQueryRequest
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+		h.respondError(w, http.StatusBadRequest, "invalid request body: "+err.Error())
+		return
+	}
+
+	if req.Query == "" {
+		h.respondError(w, http.StatusBadRequest, "query is required")
+		return
+	}
+
+	// Set SSE headers before calling service (headers must be sent before first write)
+	w.Header().Set("Content-Type", "text/event-stream")
+	w.Header().Set("Cache-Control", "no-cache")
+	w.Header().Set("Connection", "keep-alive")
+
+	flusher, ok := w.(http.Flusher)
+	if !ok {
+		http.Error(w, "Streaming not supported", http.StatusInternalServerError)
+		return
+	}
+
+	ctx, cancel := context.WithCancel(r.Context())
+	defer cancel()
+
+	// Derive user tier from role
+	user := middleware.GetUserFromContext(r.Context())
+	userTier := roleToTier(user)
+
+	ch, citations, err := h.svc.StreamQueryNotebook(ctx, service.NotebookQueryInput{
+		NotebookID: notebookID,
+		OwnerID:    userID,
+		Query:      req.Query,
+		TopK:       req.TopK,
+		SessionID:  req.SessionID,
+		UserTier:   userTier,
+		QueryType:  llm.QueryType(req.QueryType),
+	})
+	if err != nil {
+		h.logger.Error("failed to start streaming query", zap.Error(err), zap.String("id", notebookID))
+		// Headers already set to SSE, send error as SSE event
+		h.sendSSE(w, flusher, "error", map[string]interface{}{"error": err.Error()})
+
+		return
+	}
+
+	// Send citations as first event so the client has them immediately
+	if len(citations) > 0 {
+		h.sendSSE(w, flusher, "citations", map[string]interface{}{"citations": citations})
+	}
+
+	// Stream LLM chunks
+	for chunk := range ch {
+		if chunk.Err != nil {
+			h.sendSSE(w, flusher, "error", map[string]interface{}{"error": chunk.Err.Error()})
+			return
+		}
+
+		if chunk.Delta != "" {
+			h.sendSSE(w, flusher, "chunk", map[string]interface{}{"delta": chunk.Delta})
+		}
+
+		if chunk.Done {
+			h.sendSSE(w, flusher, "done", map[string]interface{}{"status": "complete"})
+			return
+		}
+	}
+
+	// Channel closed without Done — send done anyway
+	h.sendSSE(w, flusher, "done", map[string]interface{}{"status": "complete"})
+}
+
+// sendSSE writes a single SSE event.
+func (h *NotebookHandler) sendSSE(w http.ResponseWriter, flusher http.Flusher, event string, data interface{}) {
+	jsonData, err := json.Marshal(data)
+	if err != nil {
+		h.logger.Error("failed to marshal SSE data", zap.Error(err))
+		return
+	}
+
+	_, _ = fmt.Fprintf(w, "event: %s\n", event)
+	_, _ = fmt.Fprintf(w, "data: %s\n", string(jsonData))
+	_, _ = fmt.Fprintf(w, "id: %d\n\n", time.Now().UnixNano())
+
+	flusher.Flush()
+}
+
+// ============================================================================
+// Session endpoints
+// ============================================================================
+
+// CreateSession handles POST /api/v1/notebooks/{notebookID}/sessions
+func (h *NotebookHandler) CreateSession(w http.ResponseWriter, r *http.Request) {
+	userID, err := getUserIDFromContext(r.Context())
+	if err != nil {
+		h.respondError(w, http.StatusUnauthorized, "unauthorized")
+		return
+	}
+
+	notebookID := chi.URLParam(r, "notebookID")
+	if notebookID == "" {
+		h.respondError(w, http.StatusBadRequest, "notebookID is required")
+		return
+	}
+
+	session, err := h.svc.CreateSession(r.Context(), notebookID, userID)
+	if err != nil {
+		h.logger.Error("failed to create session", zap.Error(err))
+		h.respondError(w, http.StatusInternalServerError, err.Error())
+
+		return
+	}
+
+	h.respondJSON(w, http.StatusCreated, NotebookResponse{
+		Success: true,
+		Data:    session,
+	})
+}
+
+// ListSessions handles GET /api/v1/notebooks/{notebookID}/sessions
+func (h *NotebookHandler) ListSessions(w http.ResponseWriter, r *http.Request) {
+	userID, err := getUserIDFromContext(r.Context())
+	if err != nil {
+		h.respondError(w, http.StatusUnauthorized, "unauthorized")
+		return
+	}
+
+	notebookID := chi.URLParam(r, "notebookID")
+	if notebookID == "" {
+		h.respondError(w, http.StatusBadRequest, "notebookID is required")
+		return
+	}
+
+	sessions, err := h.svc.ListNotebookSessions(r.Context(), notebookID, userID, 50)
+	if err != nil {
+		h.logger.Error("failed to list sessions", zap.Error(err))
+		h.respondError(w, http.StatusInternalServerError, err.Error())
+
+		return
+	}
+
+	h.respondJSON(w, http.StatusOK, NotebookResponse{
+		Success: true,
+		Data:    sessions,
+	})
+}
+
+// GetSession handles GET /api/v1/notebooks/{notebookID}/sessions/{sessionID}
+func (h *NotebookHandler) GetSession(w http.ResponseWriter, r *http.Request) {
+	userID, err := getUserIDFromContext(r.Context())
+	if err != nil {
+		h.respondError(w, http.StatusUnauthorized, "unauthorized")
+		return
+	}
+
+	notebookID := chi.URLParam(r, "notebookID")
+	if notebookID == "" {
+		h.respondError(w, http.StatusBadRequest, "notebookID is required")
+		return
+	}
+
+	sessionID := chi.URLParam(r, "sessionID")
+	if sessionID == "" {
+		h.respondError(w, http.StatusBadRequest, "sessionID is required")
+		return
+	}
+
+	// Verify notebook ownership
+	if _, err := h.svc.GetNotebook(r.Context(), notebookID, userID); err != nil {
+		h.respondError(w, http.StatusForbidden, "notebook not found or access denied")
+		return
+	}
+
+	session, err := h.svc.GetSession(r.Context(), sessionID)
+	if err != nil {
+		h.logger.Error("failed to get session", zap.Error(err))
+		h.respondError(w, http.StatusNotFound, err.Error())
+
+		return
+	}
+
+	if session.NotebookID != notebookID {
+		h.respondError(w, http.StatusForbidden, "session does not belong to this notebook")
+		return
+	}
+
+	h.respondJSON(w, http.StatusOK, NotebookResponse{
+		Success: true,
+		Data:    session,
+	})
+}
+
+// DeleteSession handles DELETE /api/v1/notebooks/{notebookID}/sessions/{sessionID}
+func (h *NotebookHandler) DeleteSession(w http.ResponseWriter, r *http.Request) {
+	userID, err := getUserIDFromContext(r.Context())
+	if err != nil {
+		h.respondError(w, http.StatusUnauthorized, "unauthorized")
+		return
+	}
+
+	sessionID := chi.URLParam(r, "sessionID")
+	if sessionID == "" {
+		h.respondError(w, http.StatusBadRequest, "sessionID is required")
+		return
+	}
+
+	if err := h.svc.DeleteSession(r.Context(), sessionID, userID); err != nil {
+		h.logger.Error("failed to delete session", zap.Error(err))
+		h.respondError(w, http.StatusInternalServerError, err.Error())
+
+		return
+	}
+
+	h.respondJSON(w, http.StatusOK, NotebookResponse{
+		Success: true,
+	})
+}
+
+// ============================================================================
 // Helper methods
 // ============================================================================
 
 func (h *NotebookHandler) respondJSON(w http.ResponseWriter, status int, data interface{}) {
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(status)
+
 	if err := json.NewEncoder(w).Encode(data); err != nil {
 		h.logger.Error("failed to encode JSON response", zap.Error(err))
 	}
@@ -633,5 +896,23 @@ func getUserIDFromContext(ctx context.Context) (int64, error) {
 	if user == nil {
 		return 0, fmt.Errorf("user not found in context")
 	}
+
 	return user.ID, nil
+}
+
+// roleToTier maps a user's Role to an LLM tier string.
+// admin → enterprise, pro → pro, everything else → free.
+func roleToTier(user *model.User) string {
+	if user == nil {
+		return llm.TierFree
+	}
+
+	switch user.Role {
+	case "admin":
+		return llm.TierEnterprise
+	case "pro":
+		return llm.TierPro
+	default:
+		return llm.TierFree
+	}
 }

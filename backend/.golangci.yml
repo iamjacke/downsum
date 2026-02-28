@@ -37,6 +37,13 @@ linters:
       - text: "Error return value of `resp.Body.Close` is not checked"
         linters:
           - errcheck
+      # Package names like errors/utils/version are conventional and acceptable.
+      - text: "var-naming: avoid package names that conflict with Go standard library"
+        linters:
+          - revive
+      - text: "var-naming: avoid meaningless package names"
+        linters:
+          - revive
 
 linters-settings:
   errcheck:
@@ -56,6 +63,7 @@ linters-settings:
     checks:
       - "all"
       - "-QF1008"
+      - "-SA1019"
   gocritic:
     enabled-checks:
       - hugeParam

@@ -10,6 +10,12 @@ import (
 	"go.uber.org/zap"
 )
 
+// requestIDKey is an unexported type for the request ID context key.
+type requestIDKey string
+
+// requestIDContextKey is the context key for request IDs.
+const requestIDContextKey requestIDKey = "request_id"
+
 // Middleware represents a middleware function
 type Middleware func(http.Handler) http.Handler
 
@@ -19,6 +25,7 @@ func Chain(middlewares ...Middleware) Middleware {
 		for i := len(middlewares) - 1; i >= 0; i-- {
 			next = middlewares[i](next)
 		}
+
 		return next
 	}
 }
@@ -76,7 +83,7 @@ func RequestID() func(next http.Handler) http.Handler {
 				requestID = fmt.Sprintf("%d", time.Now().UnixNano())
 			}
 
-			ctx := context.WithValue(r.Context(), "request_id", requestID)
+			ctx := context.WithValue(r.Context(), requestIDContextKey, requestID)
 			next.ServeHTTP(w, r.WithContext(ctx))
 		})
 	}

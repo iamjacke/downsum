@@ -89,6 +89,7 @@ func (h *WorkflowHandler) validateNotebookOwnership(r *http.Request, notebookID 
 	if err != nil {
 		return fmt.Errorf("notebook not found or access denied")
 	}
+
 	if notebook == nil {
 		return fmt.Errorf("notebook not found")
 	}
@@ -134,6 +135,7 @@ func (h *WorkflowHandler) ProcessYouTube(w http.ResponseWriter, r *http.Request)
 	if err != nil {
 		h.logger.Error("Failed to start YouTube workflow", zap.Error(err))
 		h.respondError(w, http.StatusInternalServerError, "Failed to start workflow: "+err.Error())
+
 		return
 	}
 
@@ -181,6 +183,7 @@ func (h *WorkflowHandler) ProcessPDF(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		h.logger.Error("Failed to start PDF workflow", zap.Error(err))
 		h.respondError(w, http.StatusInternalServerError, "Failed to start workflow: "+err.Error())
+
 		return
 	}
 
@@ -228,6 +231,7 @@ func (h *WorkflowHandler) ProcessURL(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		h.logger.Error("Failed to start URL workflow", zap.Error(err))
 		h.respondError(w, http.StatusInternalServerError, "Failed to start workflow: "+err.Error())
+
 		return
 	}
 
@@ -279,6 +283,7 @@ func (h *WorkflowHandler) AddToNotebook(w http.ResponseWriter, r *http.Request) 
 
 	// Create source record for tracking (if notebook service is available)
 	var sourceID string
+
 	if h.notebookSvc != nil {
 		// Get user ID from context
 		user := middleware.GetUserFromContext(r.Context())
@@ -296,8 +301,10 @@ func (h *WorkflowHandler) AddToNotebook(w http.ResponseWriter, r *http.Request) 
 		if err != nil {
 			h.logger.Error("Failed to create source record", zap.Error(err))
 			h.respondError(w, http.StatusInternalServerError, "Failed to create source: "+err.Error())
+
 			return
 		}
+
 		sourceID = notebookSource.ID
 	}
 
@@ -312,6 +319,7 @@ func (h *WorkflowHandler) AddToNotebook(w http.ResponseWriter, r *http.Request) 
 	if err != nil {
 		h.logger.Error("Failed to start add-to-notebook workflow", zap.Error(err))
 		h.respondError(w, http.StatusInternalServerError, "Failed to start workflow: "+err.Error())
+
 		return
 	}
 
@@ -345,6 +353,7 @@ func (h *WorkflowHandler) GetWorkflowStatus(w http.ResponseWriter, r *http.Reque
 	if err != nil {
 		h.logger.Error("Failed to get workflow status", zap.Error(err), zap.String("instance_id", instanceID))
 		h.respondError(w, http.StatusInternalServerError, "Failed to get workflow status: "+err.Error())
+
 		return
 	}
 
@@ -375,6 +384,7 @@ func (h *WorkflowHandler) GetWorkflowResult(w http.ResponseWriter, r *http.Reque
 	if err != nil {
 		h.logger.Error("Failed to get workflow result", zap.Error(err), zap.String("instance_id", instanceID))
 		h.respondError(w, http.StatusInternalServerError, "Failed to get workflow result: "+err.Error())
+
 		return
 	}
 
@@ -403,6 +413,7 @@ func (h *WorkflowHandler) CancelWorkflow(w http.ResponseWriter, r *http.Request)
 	if err := h.manager.CancelWorkflow(r.Context(), instanceID); err != nil {
 		h.logger.Error("Failed to cancel workflow", zap.Error(err), zap.String("instance_id", instanceID))
 		h.respondError(w, http.StatusInternalServerError, "Failed to cancel workflow: "+err.Error())
+
 		return
 	}
 
@@ -424,6 +435,7 @@ func (h *WorkflowHandler) GetStats(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		h.logger.Error("Failed to get workflow stats", zap.Error(err))
 		h.respondError(w, http.StatusInternalServerError, "Failed to get workflow stats: "+err.Error())
+
 		return
 	}
 
@@ -438,6 +450,7 @@ func extractNotebookIDFromInstanceID(instanceID string) string {
 	if len(parts) >= 2 {
 		return parts[1] // Second part is notebook ID (full UUID)
 	}
+
 	return ""
 }
 
@@ -448,11 +461,13 @@ func (h *WorkflowHandler) validateWorkflowOwnership(r *http.Request, instanceID 
 	}
 
 	notebookID := extractNotebookIDFromInstanceID(instanceID)
+
 	if notebookID == "" {
 		return nil // Cannot extract - skip validation (legacy or different format)
 	}
 
 	user := middleware.GetUserFromContext(r.Context())
+
 	if user == nil {
 		return fmt.Errorf("user not authenticated")
 	}
@@ -461,6 +476,7 @@ func (h *WorkflowHandler) validateWorkflowOwnership(r *http.Request, instanceID 
 	if err != nil {
 		return fmt.Errorf("workflow not found or access denied")
 	}
+
 	if notebook == nil {
 		return fmt.Errorf("workflow not found")
 	}
@@ -472,6 +488,7 @@ func (h *WorkflowHandler) validateWorkflowOwnership(r *http.Request, instanceID 
 func (h *WorkflowHandler) respondJSON(w http.ResponseWriter, status int, data interface{}) {
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(status)
+
 	if err := json.NewEncoder(w).Encode(data); err != nil {
 		h.logger.Error("Failed to encode JSON response", zap.Error(err))
 	}

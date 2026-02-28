@@ -1,3 +1,5 @@
+// Package logger provides a structured logger using zap, configured with
+// console-style output suitable for development and production use.
 package logger
 
 import (
@@ -11,6 +13,7 @@ import (
 func NewLogger(level string) (*zap.Logger, error) {
 	// Parse log level
 	var zapLevel zapcore.Level
+
 	switch level {
 	case "debug":
 		zapLevel = zapcore.DebugLevel

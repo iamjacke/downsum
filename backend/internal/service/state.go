@@ -64,6 +64,7 @@ func NewSubtitleStateManager(statusService *StatusService) *SubtitleStateManager
 //   - err: Any error that occurred during processing
 func (m *SubtitleStateManager) SetState(videoID string, state SubtitleState, progress uint8, err error) {
 	m.statusService.logger.Info("SetState", zap.String("videoID", videoID), zap.String("state", string(state)), zap.Uint8("progress", progress), zap.Error(err))
+
 	if progress > 100 {
 		progress = 100
 	}
@@ -86,6 +87,7 @@ func (m *SubtitleStateManager) SetState(videoID string, state SubtitleState, pro
 //   - SubtitleProgress: The current progress information for the video
 func (m *SubtitleStateManager) GetState(videoID string) SubtitleProgress {
 	status := m.statusService.GetSubtitleStatus(videoID)
+
 	return SubtitleProgress{
 		State:     SubtitleState(status.Type),
 		Progress:  status.Progress,
@@ -130,5 +132,6 @@ func (m *SubtitleStateManager) ValidateStateTransition(from, to SubtitleState) b
 			}
 		}
 	}
+
 	return false
 }

@@ -99,6 +99,7 @@ type SubtitleTaskService struct {
 	ragEnabled           bool
 }
 
+// NewSubtitleTaskService creates a new SubtitleTaskService with the provided dependencies.
 func NewSubtitleTaskService(
 	logger *zap.Logger,
 	subtitleSvc SubtitleContentPort,
@@ -136,6 +137,7 @@ func (s *SubtitleTaskService) setErrorState(ctx context.Context, videoID string,
 		s.logger.Warn("failed to get subtitle for error persistence",
 			zap.String("video_id", videoID),
 			zap.Error(getErr))
+
 		return
 	}
 
@@ -169,6 +171,7 @@ func (s *SubtitleTaskService) FetchSubtitles(ctx context.Context, videoID string
 	}
 
 	formats := []string{"txt", "srt"}
+
 	type downloadResult struct {
 		format  string
 		err     error
@@ -176,13 +179,17 @@ func (s *SubtitleTaskService) FetchSubtitles(ctx context.Context, videoID string
 	}
 
 	resultCh := make(chan downloadResult, len(formats))
+
 	var wg sync.WaitGroup
 
 	for _, format := range formats {
 		wg.Add(1)
+
 		go func(f string) {
 			defer wg.Done()
+
 			content, err := s.subtitleSvc.DownloadAndSaveSubtitleWithPyOut(ctx, videoID, f, pyOut)
+
 			resultCh <- downloadResult{format: f, err: err, content: content}
 		}(format)
 	}
@@ -191,6 +198,7 @@ func (s *SubtitleTaskService) FetchSubtitles(ctx context.Context, videoID string
 	close(resultCh)
 
 	var errs []error
+
 	for res := range resultCh {
 		if res.err != nil {
 			s.logger.Error("subtitle download failed",
@@ -204,16 +212,19 @@ func (s *SubtitleTaskService) FetchSubtitles(ctx context.Context, videoID string
 	if len(errs) > 0 {
 		joinedErr := errors.Join(errs...)
 		s.setErrorState(ctx, videoID, joinedErr, "download_error")
+
 		return joinedErr
 	}
 
 	// Validate downloaded subtitle files
 	s.stateManager.SetState(videoID, service.StateDownloading, 90, nil)
+
 	if err := s.subtitleSvc.ValidateSubtitleFiles(ctx, videoID); err != nil {
 		s.logger.Error("subtitle validation failed",
 			zap.String("videoID", videoID),
 			zap.Error(err))
 		s.setErrorState(ctx, videoID, err, "validation_error")
+
 		return fmt.Errorf("subtitle validation failed: %w", err)
 	}
 
@@ -236,6 +247,7 @@ func (s *SubtitleTaskService) SummarizeSubtitle(ctx context.Context, videoID str
 	}
 
 	s.stateManager.SetState(videoID, service.StateSummarizing, 80, nil)
+
 	if err := s.storageSvc.SaveFile(
 		ctx,
 		filepath.Join(videoID, "summary.txt"),
@@ -246,6 +258,7 @@ func (s *SubtitleTaskService) SummarizeSubtitle(ctx context.Context, videoID str
 	}
 
 	s.stateManager.SetState(videoID, service.StateCompleted, 100, nil)
+
 	return nil
 }
 
@@ -282,12 +295,14 @@ func (s *SubtitleTaskService) maybeScheduleAutoSummary(videoID string, opts Fetc
 			s.logger.Debug("failed to get subtitle for auto-summary",
 				zap.String("videoID", videoID),
 				zap.Error(err))
+
 			return
 		}
 
 		if subtitle == nil || subtitle.UserID <= 0 {
 			s.logger.Debug("subtitle has no user, skipping auto-summary",
 				zap.String("videoID", videoID))
+
 			return
 		}
 
@@ -296,12 +311,14 @@ func (s *SubtitleTaskService) maybeScheduleAutoSummary(videoID string, opts Fetc
 			s.logger.Debug("failed to get user settings for auto-summary",
 				zap.Int64("userID", subtitle.UserID),
 				zap.Error(err))
+
 			return
 		}
 
 		if !settings.AutoGenerateSummary {
 			s.logger.Debug("auto-summary disabled for user",
 				zap.Int64("userID", subtitle.UserID))
+
 			return
 		}
 
@@ -311,6 +328,7 @@ func (s *SubtitleTaskService) maybeScheduleAutoSummary(videoID string, opts Fetc
 			s.logger.Debug("using template_id from request",
 				zap.Int64("template_id", templateID))
 		}
+
 		if templateID == 0 {
 			templateID = 1
 		}
@@ -328,12 +346,14 @@ func (s *SubtitleTaskService) maybeScheduleAutoSummary(videoID string, opts Fetc
 				zap.Int64("subtitle_id", subtitle.ID),
 				zap.Int64("template_id", templateID),
 				zap.Error(err))
+
 			return
 		}
 
 		if cached {
 			s.logger.Debug("summary already exists (cached)",
 				zap.String("summary_id", summary.ID))
+
 			return
 		}
 
@@ -348,6 +368,7 @@ func (s *SubtitleTaskService) maybeScheduleAutoSummary(videoID string, opts Fetc
 			s.logger.Error("failed to enqueue auto-summary task",
 				zap.String("summary_id", summary.ID),
 				zap.Error(err))
+
 			return
 		}
 
@@ -379,12 +400,14 @@ func (s *SubtitleTaskService) maybeScheduleRAGProcessing(videoID string) {
 			s.logger.Debug("failed to get subtitle for RAG processing",
 				zap.String("videoID", videoID),
 				zap.Error(err))
+
 			return
 		}
 
 		if subtitle == nil {
 			s.logger.Debug("subtitle not found, skipping RAG processing",
 				zap.String("videoID", videoID))
+
 			return
 		}
 
@@ -393,6 +416,7 @@ func (s *SubtitleTaskService) maybeScheduleRAGProcessing(videoID string) {
 				zap.Int64("subtitle_id", subtitle.ID),
 				zap.String("videoID", videoID),
 				zap.Error(err))
+
 			return
 		}
 

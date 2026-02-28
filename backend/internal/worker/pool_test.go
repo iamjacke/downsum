@@ -55,7 +55,7 @@ func TestPool_RegisterHandler(t *testing.T) {
 	logger, _ := zap.NewDevelopment()
 	pool := NewPool(logger, 2)
 
-	handler := func(ctx context.Context, task *Task) error {
+	handler := func(_ context.Context, _ *Task) error {
 		return nil
 	}
 
@@ -98,11 +98,12 @@ func TestPool_RegisterHandler(t *testing.T) {
 func TestPool_SubmitTask(t *testing.T) {
 	logger, _ := zap.NewDevelopment()
 	pool := NewPool(logger, 2)
+
 	pool.Start()
 	defer pool.GracefulStop()
 
 	// Register a test handler
-	pool.RegisterHandler("test", func(ctx context.Context, task *Task) error {
+	pool.RegisterHandler("test", func(_ context.Context, _ *Task) error {
 		return nil
 	})
 
@@ -178,11 +179,13 @@ func TestPool_SubmitTask(t *testing.T) {
 
 			if tt.wantErr {
 				assert.Error(t, err)
+
 				if tt.errMsg != "" {
 					assert.Contains(t, err.Error(), tt.errMsg)
 				}
 			} else {
 				assert.NoError(t, err)
+
 				if tt.task != nil && tt.task.MaxRetries == 0 {
 					assert.Equal(t, DefaultMaxRetries, tt.task.MaxRetries)
 				}
@@ -197,7 +200,7 @@ func TestPool_SubmitTask_StoppedPool(t *testing.T) {
 	pool.Start()
 
 	// Register handler
-	pool.RegisterHandler("test", func(ctx context.Context, task *Task) error {
+	pool.RegisterHandler("test", func(_ context.Context, _ *Task) error {
 		return nil
 	})
 
@@ -220,19 +223,23 @@ func TestPool_SubmitTask_StoppedPool(t *testing.T) {
 func TestPool_TaskExecution(t *testing.T) {
 	logger, _ := zap.NewDevelopment()
 	pool := NewPool(logger, 2)
+
 	pool.Start()
 	defer pool.GracefulStop()
 
 	var executed atomic.Int32
+
 	var mu sync.Mutex
+
 	executedTasks := make(map[string]bool)
 
-	handler := func(ctx context.Context, task *Task) error {
+	handler := func(_ context.Context, task *Task) error {
 		executed.Add(1)
 		mu.Lock()
 		executedTasks[task.ID] = true
 		mu.Unlock()
 		time.Sleep(10 * time.Millisecond) // Simulate work
+
 		return nil
 	}
 
@@ -302,17 +309,20 @@ func TestPool_RetryLogic(t *testing.T) {
 			// Create separate pool for each test to avoid state sharing
 			logger, _ := zap.NewDevelopment()
 			pool := NewPool(logger, 1)
+
 			pool.Start()
 			defer pool.GracefulStop()
 
 			var callCount atomic.Int32
+
 			taskErr := errors.New("temporary error")
 
-			handler := func(ctx context.Context, task *Task) error {
+			handler := func(_ context.Context, _ *Task) error {
 				count := int(callCount.Add(1))
 				if count <= tt.failUntil {
 					return taskErr
 				}
+
 				return nil
 			}
 
@@ -340,17 +350,22 @@ func TestPool_RetryLogic(t *testing.T) {
 func TestPool_NoRetryBackoff(t *testing.T) {
 	logger, _ := zap.NewDevelopment()
 	pool := NewPool(logger, 1)
+
 	pool.Start()
 	defer pool.GracefulStop()
 
 	var attemptTimes []time.Time
+
 	var mu sync.Mutex
+
 	taskErr := errors.New("retry error")
 
-	handler := func(ctx context.Context, task *Task) error {
+	handler := func(_ context.Context, _ *Task) error {
 		mu.Lock()
+
 		attemptTimes = append(attemptTimes, time.Now())
 		mu.Unlock()
+
 		return taskErr
 	}
 
@@ -373,17 +388,20 @@ func TestPool_NoRetryBackoff(t *testing.T) {
 	// Verify we had a single attempt
 	mu.Lock()
 	defer mu.Unlock()
+
 	assert.Equal(t, 1, len(attemptTimes))
 }
 
 func TestPool_NonRetryableSkipsRetries(t *testing.T) {
 	logger, _ := zap.NewDevelopment()
 	pool := NewPool(logger, 1)
+
 	pool.Start()
 	defer pool.GracefulStop()
 
 	var callCount atomic.Int32
-	handler := func(ctx context.Context, task *Task) error {
+
+	handler := func(_ context.Context, _ *Task) error {
 		callCount.Add(1)
 		return NonRetryable(errors.New("non-retryable error"))
 	}
@@ -409,17 +427,20 @@ func TestPool_NonRetryableSkipsRetries(t *testing.T) {
 func TestPool_SelfHealResubmits(t *testing.T) {
 	logger, _ := zap.NewDevelopment()
 	pool := NewPool(logger, 1)
+
 	pool.Start()
 	defer pool.GracefulStop()
 
 	var callCount atomic.Int32
-	handler := func(ctx context.Context, task *Task) error {
+
+	handler := func(_ context.Context, _ *Task) error {
 		if callCount.Add(1) == 1 {
 			return WithHeal(Retryable(errors.New("retryable error")), HealPlan{
 				Delay:       10 * time.Millisecond,
 				MaxAttempts: 1,
 			})
 		}
+
 		return nil
 	}
 
@@ -444,6 +465,7 @@ func TestPool_SelfHealResubmits(t *testing.T) {
 func TestPool_NoHandlerRegistered(t *testing.T) {
 	logger, _ := zap.NewDevelopment()
 	pool := NewPool(logger, 1)
+
 	pool.Start()
 	defer pool.GracefulStop()
 
@@ -473,7 +495,8 @@ func TestPool_ContextCancellation(t *testing.T) {
 	pool.Start()
 
 	var canceled atomic.Bool
-	handler := func(ctx context.Context, task *Task) error {
+
+	handler := func(ctx context.Context, _ *Task) error {
 		select {
 		case <-ctx.Done():
 			canceled.Store(true)
@@ -509,13 +532,16 @@ func TestPool_ContextCancellation(t *testing.T) {
 func TestPool_ConcurrentSubmission(t *testing.T) {
 	logger, _ := zap.NewDevelopment()
 	pool := NewPool(logger, 5)
+
 	pool.Start()
 	defer pool.GracefulStop()
 
 	var executed atomic.Int32
-	handler := func(ctx context.Context, task *Task) error {
+
+	handler := func(_ context.Context, _ *Task) error {
 		executed.Add(1)
 		time.Sleep(10 * time.Millisecond)
+
 		return nil
 	}
 
@@ -524,12 +550,15 @@ func TestPool_ConcurrentSubmission(t *testing.T) {
 	// Submit tasks concurrently
 	numGoroutines := 10
 	tasksPerGoroutine := 10
+
 	var wg sync.WaitGroup
 
 	for g := 0; g < numGoroutines; g++ {
 		wg.Add(1)
+
 		go func(goroutineID int) {
 			defer wg.Done()
+
 			for i := 0; i < tasksPerGoroutine; i++ {
 				task := &Task{
 					ID:         string(rune('A' + goroutineID*tasksPerGoroutine + i)),
@@ -555,12 +584,13 @@ func TestPool_ConcurrentSubmission(t *testing.T) {
 func TestPool_QueueManagement(t *testing.T) {
 	logger, _ := zap.NewDevelopment()
 	pool := NewPool(logger, 1)
+
 	pool.Start()
 	defer pool.GracefulStop()
 
 	// Handler that blocks
 	blockCh := make(chan struct{})
-	handler := func(ctx context.Context, task *Task) error {
+	handler := func(_ context.Context, _ *Task) error {
 		<-blockCh
 		return nil
 	}
@@ -615,12 +645,15 @@ func TestPool_QueueManagement(t *testing.T) {
 func TestPool_GracefulStop(t *testing.T) {
 	logger, _ := zap.NewDevelopment()
 	pool := NewPool(logger, 2)
+
 	pool.Start()
 
 	var completed atomic.Int32
-	handler := func(ctx context.Context, task *Task) error {
+
+	handler := func(_ context.Context, _ *Task) error {
 		time.Sleep(100 * time.Millisecond)
 		completed.Add(1)
+
 		return nil
 	}
 
@@ -675,11 +708,13 @@ func TestPool_PriorityHandling(t *testing.T) {
 	// but we test that different priorities are accepted
 	logger, _ := zap.NewDevelopment()
 	pool := NewPool(logger, 2)
+
 	pool.Start()
 	defer pool.GracefulStop()
 
 	var executed atomic.Int32
-	handler := func(ctx context.Context, task *Task) error {
+
+	handler := func(_ context.Context, _ *Task) error {
 		executed.Add(1)
 		return nil
 	}

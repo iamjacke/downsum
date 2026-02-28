@@ -33,6 +33,7 @@ type YouTubeStatusResponse struct {
 	Message   string `json:"message,omitempty"`
 }
 
+// Status checks if the user has connected their YouTube account.
 // @Summary Get YouTube connection status
 // @Description Check if user has connected their YouTube account
 // @Tags youtube
@@ -59,9 +60,10 @@ func (h *PlaylistHandler) Status(w http.ResponseWriter, r *http.Request) {
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(response)
+	_ = json.NewEncoder(w).Encode(response)
 }
 
+// GetPlaylists retrieves all playlists for the authenticated user.
 // @Summary Get user's YouTube playlists
 // @Description Retrieves all playlists for the authenticated user
 // @Tags youtube
@@ -87,11 +89,13 @@ func (h *PlaylistHandler) GetPlaylists(w http.ResponseWriter, r *http.Request) {
 		h.logger.Warn("User attempted to access playlists without YouTube connection",
 			zap.Int64("userID", user.ID))
 		http.Error(w, "YouTube account not connected. Please re-login to grant YouTube access.", http.StatusForbidden)
+
 		return
 	}
 
 	pageToken := r.URL.Query().Get("page_token")
 	maxResults := int64(25)
+
 	if maxStr := r.URL.Query().Get("max_results"); maxStr != "" {
 		if parsed, err := strconv.ParseInt(maxStr, 10, 64); err == nil && parsed > 0 {
 			maxResults = parsed
@@ -104,13 +108,15 @@ func (h *PlaylistHandler) GetPlaylists(w http.ResponseWriter, r *http.Request) {
 			zap.Error(err),
 			zap.Int64("userID", user.ID))
 		http.Error(w, "Failed to get playlists", http.StatusInternalServerError)
+
 		return
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(playlists)
+	_ = json.NewEncoder(w).Encode(playlists)
 }
 
+// GetPlaylistItems retrieves videos from a specific playlist.
 // @Summary Get playlist items
 // @Description Retrieves videos from a specific playlist
 // @Tags youtube
@@ -145,6 +151,7 @@ func (h *PlaylistHandler) GetPlaylistItems(w http.ResponseWriter, r *http.Reques
 
 	pageToken := r.URL.Query().Get("page_token")
 	maxResults := int64(20)
+
 	if maxStr := r.URL.Query().Get("max_results"); maxStr != "" {
 		if parsed, err := strconv.ParseInt(maxStr, 10, 64); err == nil && parsed > 0 {
 			maxResults = parsed
@@ -158,13 +165,15 @@ func (h *PlaylistHandler) GetPlaylistItems(w http.ResponseWriter, r *http.Reques
 			zap.Int64("userID", user.ID),
 			zap.String("playlistID", playlistID))
 		http.Error(w, "Failed to get playlist items", http.StatusInternalServerError)
+
 		return
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(items)
+	_ = json.NewEncoder(w).Encode(items)
 }
 
+// GetWatchLater retrieves videos from the user's Watch Later playlist.
 // @Summary Get Watch Later playlist
 // @Description Retrieves videos from user's Watch Later playlist
 // @Tags youtube
@@ -190,6 +199,7 @@ func (h *PlaylistHandler) GetWatchLater(w http.ResponseWriter, r *http.Request) 
 	}
 
 	maxResults := int64(20)
+
 	if maxStr := r.URL.Query().Get("max_results"); maxStr != "" {
 		if parsed, err := strconv.ParseInt(maxStr, 10, 64); err == nil && parsed > 0 {
 			maxResults = parsed
@@ -202,13 +212,15 @@ func (h *PlaylistHandler) GetWatchLater(w http.ResponseWriter, r *http.Request) 
 			zap.Error(err),
 			zap.Int64("userID", user.ID))
 		http.Error(w, "Failed to get Watch Later playlist: "+err.Error(), http.StatusInternalServerError)
+
 		return
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(items)
+	_ = json.NewEncoder(w).Encode(items)
 }
 
+// GetLikedVideos retrieves the user's liked videos.
 // @Summary Get Liked Videos playlist
 // @Description Retrieves user's liked videos
 // @Tags youtube
@@ -236,6 +248,7 @@ func (h *PlaylistHandler) GetLikedVideos(w http.ResponseWriter, r *http.Request)
 
 	pageToken := r.URL.Query().Get("page_token")
 	maxResults := int64(20)
+
 	if maxStr := r.URL.Query().Get("max_results"); maxStr != "" {
 		if parsed, err := strconv.ParseInt(maxStr, 10, 64); err == nil && parsed > 0 {
 			maxResults = parsed
@@ -248,11 +261,12 @@ func (h *PlaylistHandler) GetLikedVideos(w http.ResponseWriter, r *http.Request)
 			zap.Error(err),
 			zap.Int64("userID", user.ID))
 		http.Error(w, "Failed to get Liked Videos", http.StatusInternalServerError)
+
 		return
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(items)
+	_ = json.NewEncoder(w).Encode(items)
 }
 
 // RegisterRoutes registers YouTube playlist routes

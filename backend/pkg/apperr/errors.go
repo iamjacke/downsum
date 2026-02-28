@@ -10,6 +10,7 @@ import (
 // Code identifies the category of an application error.
 type Code string
 
+// Application error codes identifying the category of each error.
 const (
 	CodeNotFound     Code = "NOT_FOUND"
 	CodeUnauthorized Code = "UNAUTHORIZED"
@@ -104,8 +105,10 @@ func BadRequest(message string) *AppError {
 // the given code.
 func IsCode(err error, code Code) bool {
 	var ae *AppError
+
 	if errors.As(err, &ae) {
 		return ae.Code == code
 	}
+
 	return false
 }

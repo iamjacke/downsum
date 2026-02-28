@@ -10,13 +10,14 @@ import (
 const minSecretLength = 32
 
 var (
-	AccessTokenTTL  = 15 * time.Minute
+	// AccessTokenTTL is the time-to-live for access tokens.
+	AccessTokenTTL = 15 * time.Minute
+	// RefreshTokenTTL is the time-to-live for refresh tokens.
 	RefreshTokenTTL = 7 * 24 * time.Hour
 )
 
 // Claims is the structure for access/refresh tokens.
 // Can be extended as needed.
-
 type Claims struct {
 	UserID int64  `json:"user_id"`
 	Email  string `json:"email"`
@@ -28,6 +29,7 @@ func GenerateAccessToken(secret string, userID int64, email string) (string, err
 	if len(secret) < minSecretLength {
 		return "", fmt.Errorf("JWT secret must be at least %d characters long", minSecretLength)
 	}
+
 	claims := Claims{
 		UserID: userID,
 		Email:  email,
@@ -37,6 +39,7 @@ func GenerateAccessToken(secret string, userID int64, email string) (string, err
 		},
 	}
 	token := jwt.NewWithClaims(jwt.SigningMethodHS256, claims)
+
 	return token.SignedString([]byte(secret))
 }
 
@@ -45,6 +48,7 @@ func GenerateRefreshToken(secret string, userID int64, email string) (string, er
 	if len(secret) < minSecretLength {
 		return "", fmt.Errorf("JWT secret must be at least %d characters long", minSecretLength)
 	}
+
 	claims := Claims{
 		UserID: userID,
 		Email:  email,
@@ -54,19 +58,22 @@ func GenerateRefreshToken(secret string, userID int64, email string) (string, er
 		},
 	}
 	token := jwt.NewWithClaims(jwt.SigningMethodHS256, claims)
+
 	return token.SignedString([]byte(secret))
 }
 
 // ValidateToken validates an access or refresh token
 func ValidateToken(tokenStr, secret string) (*Claims, error) {
-	token, err := jwt.ParseWithClaims(tokenStr, &Claims{}, func(token *jwt.Token) (interface{}, error) {
+	token, err := jwt.ParseWithClaims(tokenStr, &Claims{}, func(_ *jwt.Token) (interface{}, error) {
 		return []byte(secret), nil
 	})
 	if err != nil {
 		return nil, err
 	}
+
 	if claims, ok := token.Claims.(*Claims); ok && token.Valid {
 		return claims, nil
 	}
+
 	return nil, jwt.ErrTokenInvalidClaims
 }

@@ -125,7 +125,8 @@ func (p *OpenAIProvider) GenerateCompletionStream(ctx context.Context, req *Comp
 		chunks <- StreamChunk{Error: fmt.Errorf("openai stream error: %w", err)}
 		return err
 	}
-	defer stream.Close()
+
+	defer func() { _ = stream.Close() }()
 
 	// Read from stream
 	for {
@@ -141,9 +142,12 @@ func (p *OpenAIProvider) GenerateCompletionStream(ctx context.Context, req *Comp
 			// Check if it's the end of stream
 			if errors.Is(err, io.EOF) {
 				chunks <- StreamChunk{Done: true}
+
 				return nil
 			}
+
 			chunks <- StreamChunk{Error: fmt.Errorf("stream read error: %w", err), Done: true}
+
 			return err
 		}
 

@@ -48,6 +48,17 @@ func (m *MockVectorStore) Search(ctx context.Context, query []float32, topK int,
 	if args.Get(0) == nil {
 		return nil, args.Error(1)
 	}
+
+	return args.Get(0).([]storage.SearchResult), args.Error(1)
+}
+
+func (m *MockVectorStore) SearchWithShouldFilter(ctx context.Context, query []float32, topK int,
+	baseFilter map[string]interface{}, shouldKey string, shouldValues []string) ([]storage.SearchResult, error) {
+	args := m.Called(ctx, query, topK, baseFilter, shouldKey, shouldValues)
+	if args.Get(0) == nil {
+		return nil, args.Error(1)
+	}
+
 	return args.Get(0).([]storage.SearchResult), args.Error(1)
 }
 
@@ -56,6 +67,7 @@ func (m *MockVectorStore) Get(ctx context.Context, id string) (*storage.VectorIt
 	if args.Get(0) == nil {
 		return nil, args.Error(1)
 	}
+
 	return args.Get(0).(*storage.VectorItem), args.Error(1)
 }
 
@@ -84,6 +96,7 @@ func (m *MockChunkRepository) Get(ctx context.Context, id string) (*model.Subtit
 	if args.Get(0) == nil {
 		return nil, args.Error(1)
 	}
+
 	return args.Get(0).(*model.SubtitleChunk), args.Error(1)
 }
 
@@ -92,6 +105,7 @@ func (m *MockChunkRepository) GetBySubtitle(ctx context.Context, subtitleID int6
 	if args.Get(0) == nil {
 		return nil, args.Error(1)
 	}
+
 	return args.Get(0).([]*model.SubtitleChunk), args.Error(1)
 }
 
@@ -100,6 +114,7 @@ func (m *MockChunkRepository) GetBySubtitleAndIndex(ctx context.Context, subtitl
 	if args.Get(0) == nil {
 		return nil, args.Error(1)
 	}
+
 	return args.Get(0).(*model.SubtitleChunk), args.Error(1)
 }
 
@@ -108,6 +123,7 @@ func (m *MockChunkRepository) GetByIDs(ctx context.Context, ids []string) ([]*mo
 	if args.Get(0) == nil {
 		return nil, args.Error(1)
 	}
+
 	return args.Get(0).([]*model.SubtitleChunk), args.Error(1)
 }
 
@@ -156,6 +172,7 @@ func (m *MockSummaryRepository) Get(ctx context.Context, id string) (*model.Summ
 	if args.Get(0) == nil {
 		return nil, args.Error(1)
 	}
+
 	return args.Get(0).(*model.Summary), args.Error(1)
 }
 
@@ -164,6 +181,7 @@ func (m *MockSummaryRepository) GetBySubtitleAndTemplate(ctx context.Context, su
 	if args.Get(0) == nil {
 		return nil, args.Error(1)
 	}
+
 	return args.Get(0).(*model.Summary), args.Error(1)
 }
 
@@ -172,6 +190,7 @@ func (m *MockSummaryRepository) GetLatestBySubtitleTemplateLanguage(ctx context.
 	if args.Get(0) == nil {
 		return nil, args.Error(1)
 	}
+
 	return args.Get(0).(*model.Summary), args.Error(1)
 }
 
@@ -180,6 +199,7 @@ func (m *MockSummaryRepository) ListBySubtitle(ctx context.Context, subtitleID i
 	if args.Get(0) == nil {
 		return nil, args.Error(1)
 	}
+
 	return args.Get(0).([]*model.Summary), args.Error(1)
 }
 
@@ -382,6 +402,7 @@ func TestRAGSummaryService_ParseBaseSummaryResponse(t *testing.T) {
 			} else {
 				require.NoError(t, err)
 				require.NotNil(t, data)
+
 				if tt.checkData != nil {
 					tt.checkData(t, data)
 				}
@@ -448,6 +469,7 @@ func TestRAGSummaryService_ParseDeepSummaryResponse(t *testing.T) {
 			data, err := svc.parseDeepSummaryResponse(tt.input)
 			require.NoError(t, err) // parseDeepSummaryResponse always returns nil error
 			require.NotNil(t, data)
+
 			if tt.checkData != nil {
 				tt.checkData(t, data)
 			}

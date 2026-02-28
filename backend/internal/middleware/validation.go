@@ -26,11 +26,12 @@ func ValidationMiddleware(logger *zap.Logger, validator Validator) func(http.Han
 
 				w.Header().Set("Content-Type", "application/json")
 				w.WriteHeader(http.StatusBadRequest)
-				json.NewEncoder(w).Encode(ErrorResponse{
+				_ = json.NewEncoder(w).Encode(ErrorResponse{
 					Error:   "Bad Request",
 					Code:    http.StatusBadRequest,
 					Message: "Invalid request body",
 				})
+
 				return
 			}
 
@@ -43,11 +44,12 @@ func ValidationMiddleware(logger *zap.Logger, validator Validator) func(http.Han
 
 				w.Header().Set("Content-Type", "application/json")
 				w.WriteHeader(http.StatusBadRequest)
-				json.NewEncoder(w).Encode(ErrorResponse{
+				_ = json.NewEncoder(w).Encode(ErrorResponse{
 					Error:   "Validation Error",
 					Code:    http.StatusBadRequest,
 					Message: err.Error(),
 				})
+
 				return
 			}
 

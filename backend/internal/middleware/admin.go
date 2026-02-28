@@ -1,3 +1,4 @@
+// Package middleware provides HTTP middleware components for the application.
 package middleware
 
 import (
@@ -27,6 +28,7 @@ type AdminAuthConfig struct {
 // If no credentials are configured the middleware will deny all access.
 func NewAdminAuthConfig(logger *zap.Logger) *AdminAuthConfig {
 	username, password := parseAdminCreds()
+
 	return &AdminAuthConfig{
 		Username:            username,
 		Password:            password,
@@ -101,8 +103,10 @@ func AdminAuthMiddlewareWithConfig(config *AdminAuthConfig) func(http.Handler) h
 						zap.Bool("credentials_provided", ok),
 					)
 				}
+
 				w.Header().Set("WWW-Authenticate", `Basic realm="Admin Area"`)
 				http.Error(w, "Unauthorized", http.StatusUnauthorized)
+
 				return
 			}
 

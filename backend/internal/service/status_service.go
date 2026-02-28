@@ -54,6 +54,7 @@ func NewStatusService(logger *zap.Logger, storage storage.Storage) *StatusServic
 //   - *model.SubtitleProcessingStatus: A copy of the current status of subtitle processing
 func (s *StatusService) GetSubtitleStatus(videoID string) *model.SubtitleProcessingStatus {
 	s.mu.Lock()
+
 	status, exists := s.subtitleStatuses[videoID]
 	if !exists {
 		status = model.NewSubtitleProcessingStatus(videoID)
@@ -75,6 +76,7 @@ func (s *StatusService) GetSubtitleStatus(videoID string) *model.SubtitleProcess
 		}
 
 		allFilesExist := true
+
 		for _, path := range paths {
 			exists, err := s.storage.Exists(ctx, path)
 			if err != nil {
@@ -83,15 +85,20 @@ func (s *StatusService) GetSubtitleStatus(videoID string) *model.SubtitleProcess
 					zap.String("path", path),
 					zap.Error(err),
 				)
+
 				allFilesExist = false
+
 				break
 			}
+
 			if !exists {
 				s.logger.Info("File not found",
 					zap.String("videoID", videoID),
 					zap.String("path", path),
 				)
+
 				allFilesExist = false
+
 				break
 			}
 		}
@@ -134,6 +141,7 @@ func (s *StatusService) GetSummaryStatus(subtitleID int64) *model.SummaryStatus 
 	}
 	// Return a copy to avoid race conditions
 	statusCopy := *status
+
 	return &statusCopy
 }
 
@@ -180,6 +188,7 @@ func (s *StatusService) CreateSummaryStatus(subtitleID int64, language string, p
 	s.summaryStatuses[subtitleID] = status
 	// Return a copy to avoid race conditions
 	statusCopy := *status
+
 	return &statusCopy
 }
 

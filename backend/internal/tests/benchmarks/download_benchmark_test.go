@@ -15,6 +15,7 @@ func BenchmarkDownloadSubtitle(b *testing.B) {
 
 	// Run only once to avoid DoS-ing
 	b.ResetTimer()
+
 	for i := 0; i < b.N; i++ {
 		start := time.Now()
 		_, err := utils.DownloadSubtitle(title, token, videoID)

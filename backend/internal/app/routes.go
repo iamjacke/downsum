@@ -18,10 +18,10 @@ func registerRoutes(app *App) {
 	r := app.router
 
 	// Health check endpoint (for Docker/K8s probes)
-	r.Get("/health", func(w http.ResponseWriter, r *http.Request) {
+	r.Get("/health", func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusOK)
-		json.NewEncoder(w).Encode(map[string]string{"status": "ok"})
+		_ = json.NewEncoder(w).Encode(map[string]string{"status": "ok"})
 	})
 
 	// API routes v1
@@ -64,7 +64,8 @@ func registerRoutes(app *App) {
 					Language    *string `json:"language,omitempty"`     // Optional language for summary
 					SkipSummary *bool   `json:"skip_summary,omitempty"` // Skip auto-summary generation
 				}
-				var fr fetchReq
+	
+			var fr fetchReq
 				if err := json.NewDecoder(req.Body).Decode(&fr); err != nil || fr.URL == "" {
 					http.Error(w, "invalid request", http.StatusBadRequest)
 					return
@@ -79,12 +80,15 @@ func registerRoutes(app *App) {
 				if fr.TemplateID != nil {
 					values.Set("template_id", fmt.Sprintf("%d", *fr.TemplateID))
 				}
+	
 				if fr.Language != nil {
 					values.Set("language", *fr.Language)
 				}
+
 				if fr.SkipSummary != nil && *fr.SkipSummary {
 					values.Set("skip_summary", "true")
 				}
+
 				req.URL.RawQuery = values.Encode()
 
 				req = req.WithContext(context.WithValue(req.Context(), chi.RouteCtxKey, ctx))
@@ -159,6 +163,13 @@ func registerRoutes(app *App) {
 			}
 		}
 
+		// SSE streaming routes - require authentication
+		if app.sseHandler != nil {
+			r.With(app.authConfig.AuthMiddleware(), app.authConfig.RequireAuth()).Group(func(r chi.Router) {
+				app.sseHandler.RegisterRoutes(r)
+			})
+		}
+
 		// Workflow routes - require authentication (if workflows are enabled)
 		if app.workflowHandler != nil {
 			r.With(app.authConfig.AuthMiddleware(), app.authConfig.RequireAuth()).Route("/workflows", func(r chi.Router) {
@@ -195,15 +206,23 @@ func registerRoutes(app *App) {
 			// Workflow instances for notebook
 			r.Get("/{notebookID}/workflows", app.notebookHandler.ListWorkflowInstances)
 
+			// Sessions
+			r.Post("/{notebookID}/sessions", app.notebookHandler.CreateSession)
+			r.Get("/{notebookID}/sessions", app.notebookHandler.ListSessions)
+			r.Get("/{notebookID}/sessions/{sessionID}", app.notebookHandler.GetSession)
+			r.Delete("/{notebookID}/sessions/{sessionID}", app.notebookHandler.DeleteSession)
+
 			// RAG query
 			r.Post("/{notebookID}/query", app.notebookHandler.QueryNotebook)
+			r.Post("/{notebookID}/query/stream", app.notebookHandler.StreamQueryNotebook)
 		})
 
 		// Worker pool status - require admin role
-		r.With(app.authConfig.AuthMiddleware(), app.authConfig.RequireAuth(), app.authConfig.RequireAdmin()).Get("/pool", func(w http.ResponseWriter, r *http.Request) {
+		r.With(app.authConfig.AuthMiddleware(), app.authConfig.RequireAuth(), app.authConfig.RequireAdmin()).Get("/pool", func(w http.ResponseWriter, _ *http.Request) {
 			queue := app.pool.GetQueueSnapshot()
+
 			w.Header().Set("Content-Type", "application/json")
-			json.NewEncoder(w).Encode(map[string]interface{}{
+			_ = json.NewEncoder(w).Encode(map[string]interface{}{
 				"queue": queue,
 			})
 		})

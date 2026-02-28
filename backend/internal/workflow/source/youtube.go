@@ -52,6 +52,7 @@ func (s *YouTubeSource) Validate(input string) error {
 		return NonRetryableError(SourceTypeYouTube, input, ErrCodeInvalidInput,
 			fmt.Errorf("invalid YouTube URL or video ID: %s", input))
 	}
+
 	return nil
 }
 
@@ -100,11 +101,13 @@ func (s *YouTubeSource) Fetch(ctx context.Context, input string, opts FetchOptio
 		if isVideoUnavailable(err) {
 			return nil, NonRetryableError(SourceTypeYouTube, input, ErrCodeNotFound, err)
 		}
+
 		return nil, RetryableError(SourceTypeYouTube, input, ErrCodeUnavailable, err)
 	}
 
 	// Download subtitle content using ContentService
 	format := "txt"
+
 	if opts.Extra != nil {
 		if f, ok := opts.Extra["format"].(string); ok {
 			format = f
@@ -117,6 +120,7 @@ func (s *YouTubeSource) Fetch(ctx context.Context, input string, opts FetchOptio
 			return nil, NonRetryableError(SourceTypeYouTube, input, ErrCodeNotFound,
 				fmt.Errorf("no subtitles available for video"))
 		}
+
 		return nil, RetryableError(SourceTypeYouTube, input, ErrCodeUnavailable, err)
 	}
 
@@ -145,7 +149,7 @@ func (s *YouTubeSource) Fetch(ctx context.Context, input string, opts FetchOptio
 }
 
 // Extract extracts text from subtitle content.
-func (s *YouTubeSource) Extract(ctx context.Context, raw *RawContent) (*ExtractedContent, error) {
+func (s *YouTubeSource) Extract(_ context.Context, raw *RawContent) (*ExtractedContent, error) {
 	if raw.ContentType != ContentTypeSubtitle {
 		return nil, NonRetryableError(SourceTypeYouTube, raw.OriginalInput, ErrCodeUnsupported,
 			fmt.Errorf("expected subtitle content type, got %s", raw.ContentType))
@@ -210,8 +214,12 @@ func parseSubtitleChunks(text string) []Chunk {
 	// Simple line-based chunking for now
 	// TODO: Implement proper SRT/VTT parsing with timestamps
 	lines := strings.Split(text, "\n")
-	var chunks []Chunk
-	var currentChunk strings.Builder
+
+	var (
+		chunks       []Chunk
+		currentChunk strings.Builder
+	)
+
 	chunkIndex := 0
 
 	for _, line := range lines {
@@ -224,13 +232,17 @@ func parseSubtitleChunks(text string) []Chunk {
 					Index:   chunkIndex,
 				})
 				currentChunk.Reset()
+
 				chunkIndex++
 			}
+
 			continue
 		}
+
 		if currentChunk.Len() > 0 {
 			currentChunk.WriteString(" ")
 		}
+
 		currentChunk.WriteString(line)
 	}
 
@@ -251,7 +263,9 @@ func isVideoUnavailable(err error) bool {
 	if err == nil {
 		return false
 	}
+
 	errStr := strings.ToLower(err.Error())
+
 	return strings.Contains(errStr, "video unavailable") ||
 		strings.Contains(errStr, "video not found") ||
 		strings.Contains(errStr, "private video") ||

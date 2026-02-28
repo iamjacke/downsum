@@ -146,8 +146,8 @@ func TestFindSRTFile_Found(t *testing.T) {
 
 func TestFindSRTFile_NotFound(t *testing.T) {
 	dir := t.TempDir()
-	_, err := FindSRTFile(dir)
 
+	_, err := FindSRTFile(dir)
 	if err == nil {
 		t.Error("expected error for empty directory, got nil")
 	}
@@ -231,7 +231,7 @@ func TestDetectLanguage_RussianSRT(t *testing.T) {
 	}
 }
 
-func TestDetectLanguage_NoExtension(t *testing.T) {
+func TestDetectLanguage_NoExtension(_ *testing.T) {
 	lang := detectLanguage("/tmp/ytdlp_xyz/plainfile")
 	// Should not panic; empty string is acceptable.
 	_ = lang

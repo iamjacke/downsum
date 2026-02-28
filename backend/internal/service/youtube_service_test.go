@@ -77,7 +77,7 @@ func TestFetchMetadataYTDLP(t *testing.T) {
 	assert.NotNil(t, raw)
 
 	// Test with invalid video ID
-	meta, raw, err = service.fetchMetadataYTDLP("invalid_id")
+	_, _, err = service.fetchMetadataYTDLP("invalid_id")
 	assert.Error(t, err)
 }
 

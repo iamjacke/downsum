@@ -39,6 +39,7 @@ func TestMetadataJSONFormat_ValidatesCorrectly(t *testing.T) {
 
 		// Verify videoId is present
 		var parsed model.SubtitleInfo
+
 		err = json.Unmarshal(dataToSave, &parsed)
 		require.NoError(t, err)
 		assert.Equal(t, "test123", parsed.VideoID, "videoId should be present in saved metadata")
@@ -69,14 +70,17 @@ func TestMetadataJSONFormat_ValidatesCorrectly(t *testing.T) {
 		// Should fail validation because no videoId
 		require.NotEmpty(t, validationErrs, "raw noembed response should fail validation")
 
-		hasVideoIdError := false
+		hasVideoIDError := false
+
 		for _, err := range validationErrs {
 			if err.Message == "missing required field: videoId" {
-				hasVideoIdError = true
+				hasVideoIDError = true
+
 				break
 			}
 		}
-		assert.True(t, hasVideoIdError, "should have 'missing videoId' error")
+
+		assert.True(t, hasVideoIDError, "should have 'missing videoId' error")
 	})
 }
 
@@ -110,6 +114,7 @@ func TestFetchAndSaveMetadata_MustUseStructuredMetadata(t *testing.T) {
 
 	// Verify correct data was used (Metadata, not RawJSON)
 	var saved model.SubtitleInfo
+
 	err = json.Unmarshal(dataToSave, &saved)
 	require.NoError(t, err)
 

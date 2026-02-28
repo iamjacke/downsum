@@ -24,7 +24,7 @@ func setupTestStorage(t *testing.T) (*StorageService, func()) {
 
 	// Cleanup function
 	cleanup := func() {
-		os.RemoveAll(tempDir)
+		_ = os.RemoveAll(tempDir)
 	}
 
 	return service, cleanup
@@ -45,6 +45,7 @@ func TestStorageService_SaveGetSubtitle(t *testing.T) {
 
 	// Retrieve subtitles
 	path := filepath.Join(videoID, "subtitle.srt")
+
 	retrieved, err := service.Get(context.Background(), path)
 	if err != nil {
 		t.Fatalf("Failed to get subtitle: %v", err)
@@ -70,6 +71,7 @@ func TestStorageService_SaveGetMetadata(t *testing.T) {
 
 	// Retrieve metadata
 	path := filepath.Join(videoID, "metadata.json")
+
 	retrieved, err := service.Get(context.Background(), path)
 	if err != nil {
 		t.Fatalf("Failed to get metadata: %v", err)

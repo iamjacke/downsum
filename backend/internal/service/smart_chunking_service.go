@@ -100,7 +100,7 @@ func (s *SmartChunkingService) ChunkSubtitle(
 	ctx context.Context,
 	subtitleID int64,
 	content string,
-	opts model.ChunkOptions,
+	_ model.ChunkOptions,
 ) ([]*model.SubtitleChunk, error) {
 	s.logger.Info("smart chunking subtitle",
 		zap.Int64("subtitle_id", subtitleID),
@@ -122,6 +122,7 @@ func (s *SmartChunkingService) ChunkSubtitle(
 
 	// Choose chunking strategy
 	var chunks []*model.SubtitleChunk
+
 	var err error
 
 	switch s.config.Strategy {
@@ -194,15 +195,18 @@ func (s *SmartChunkingService) semanticChunk(
 
 // speakerChunk groups content by speaker
 func (s *SmartChunkingService) speakerChunk(
-	ctx context.Context,
+	_ context.Context,
 	subtitleID int64,
 	lines []ParsedLine,
 ) ([]*model.SubtitleChunk, error) {
 	s.logger.Debug("using speaker-based chunking strategy")
 
 	var chunks []*model.SubtitleChunk
-	var currentLines []ParsedLine
+
+	currentLines := make([]ParsedLine, 0, len(lines))
+
 	var currentSpeaker string
+
 	chunkIndex := 0
 
 	for _, line := range lines {
@@ -217,6 +221,7 @@ func (s *SmartChunkingService) speakerChunk(
 		if line.Speaker != "" {
 			currentSpeaker = line.Speaker
 		}
+
 		currentLines = append(currentLines, line)
 	}
 
@@ -232,14 +237,15 @@ func (s *SmartChunkingService) speakerChunk(
 
 // timestampChunk splits based on natural pauses (timestamp gaps)
 func (s *SmartChunkingService) timestampChunk(
-	ctx context.Context,
+	_ context.Context,
 	subtitleID int64,
 	lines []ParsedLine,
 ) ([]*model.SubtitleChunk, error) {
 	s.logger.Debug("using timestamp-based chunking strategy")
 
 	var chunks []*model.SubtitleChunk
-	var currentLines []ParsedLine
+
+	currentLines := make([]ParsedLine, 0, len(lines))
 	chunkIndex := 0
 
 	for i, line := range lines {
@@ -286,6 +292,7 @@ func (s *SmartChunkingService) hybridChunk(
 	}
 
 	var allChunks []*model.SubtitleChunk
+
 	chunkIndex := 0
 
 	for _, group := range speakerGroups {
@@ -316,6 +323,7 @@ func (s *SmartChunkingService) hybridChunk(
 					} else {
 						allChunks = append(allChunks, semanticChunks...)
 					}
+
 					continue
 				}
 			}
@@ -333,7 +341,7 @@ func (s *SmartChunkingService) hybridChunk(
 
 // slidingWindowChunk is the basic fallback strategy
 func (s *SmartChunkingService) slidingWindowChunk(
-	ctx context.Context,
+	_ context.Context,
 	subtitleID int64,
 	lines []ParsedLine,
 ) ([]*model.SubtitleChunk, error) {
@@ -355,6 +363,7 @@ func (s *SmartChunkingService) slidingWindowChunk(
 
 	// Split by token count with overlap
 	var chunks []*model.SubtitleChunk
+
 	words := strings.Fields(text)
 	chunkIndex := 0
 
@@ -417,12 +426,14 @@ func (s *SmartChunkingService) parseSubtitleContent(content string) []ParsedLine
 
 			// Check for speaker in text
 			speaker := ""
+
 			if speakerMatch := speakerPattern.FindStringSubmatch(text); speakerMatch != nil {
 				if speakerMatch[1] != "" {
 					speaker = speakerMatch[1]
 				} else if speakerMatch[2] != "" {
 					speaker = speakerMatch[2]
 				}
+
 				text = strings.TrimSpace(speakerMatch[3])
 			}
 
@@ -444,12 +455,14 @@ func (s *SmartChunkingService) parseSubtitleContent(content string) []ParsedLine
 			}
 
 			speaker := ""
+
 			if speakerMatch := speakerPattern.FindStringSubmatch(line); speakerMatch != nil {
 				if speakerMatch[1] != "" {
 					speaker = speakerMatch[1]
 				} else if speakerMatch[2] != "" {
 					speaker = speakerMatch[2]
 				}
+
 				line = strings.TrimSpace(speakerMatch[3])
 			}
 
@@ -468,11 +481,14 @@ func (s *SmartChunkingService) parseSubtitleContent(content string) []ParsedLine
 func (s *SmartChunkingService) parseTimestamp(ts string) time.Duration {
 	ts = strings.Replace(ts, ",", ".", 1)
 
-	var hours, minutes, seconds int
-	var millis int
+	var (
+		hours, minutes, seconds int
+		millis                  int
+	)
 
 	n, _ := strings.CutSuffix(ts, "")
 	parts := strings.Split(n, ":")
+
 	if len(parts) == 3 {
 		fmt := strings.Split(parts[2], ".")
 		if len(fmt) == 2 {
@@ -481,6 +497,7 @@ func (s *SmartChunkingService) parseTimestamp(ts string) time.Duration {
 		} else {
 			seconds = s.atoi(parts[2])
 		}
+
 		minutes = s.atoi(parts[1])
 		hours = s.atoi(parts[0])
 	}
@@ -493,16 +510,19 @@ func (s *SmartChunkingService) parseTimestamp(ts string) time.Duration {
 
 func (s *SmartChunkingService) atoi(str string) int {
 	var result int
+
 	for _, c := range str {
 		if c >= '0' && c <= '9' {
 			result = result*10 + int(c-'0')
 		}
 	}
+
 	return result
 }
 
 func (s *SmartChunkingService) extractSentences(lines []ParsedLine) []ParsedLine {
 	var sentences []ParsedLine
+
 	sentenceEnders := regexp.MustCompile(`[.!?]+\s*`)
 
 	for _, line := range lines {
@@ -513,6 +533,7 @@ func (s *SmartChunkingService) extractSentences(lines []ParsedLine) []ParsedLine
 			if part == "" {
 				continue
 			}
+
 			sentences = append(sentences, ParsedLine{
 				StartTime: line.StartTime,
 				EndTime:   line.EndTime,
@@ -527,6 +548,7 @@ func (s *SmartChunkingService) extractSentences(lines []ParsedLine) []ParsedLine
 
 func (s *SmartChunkingService) findSemanticBoundaries(embeddings [][]float32, threshold float32) []int {
 	var boundaries []int
+
 	boundaries = append(boundaries, 0) // Start boundary
 
 	for i := 1; i < len(embeddings); i++ {
@@ -537,6 +559,7 @@ func (s *SmartChunkingService) findSemanticBoundaries(embeddings [][]float32, th
 	}
 
 	boundaries = append(boundaries, len(embeddings)) // End boundary
+
 	return boundaries
 }
 
@@ -573,14 +596,18 @@ func (s *SmartChunkingService) createChunkFromLines(
 	lines []ParsedLine,
 	speaker string,
 ) *model.SubtitleChunk {
-	var textBuilder strings.Builder
-	var startTime, endTime time.Duration
+	var (
+		textBuilder        strings.Builder
+		startTime, endTime time.Duration
+	)
+
 	hasTimestamp := false
 
 	for i, line := range lines {
 		if i > 0 {
 			textBuilder.WriteString(" ")
 		}
+
 		textBuilder.WriteString(line.Text)
 
 		if line.StartTime > 0 || line.EndTime > 0 {
@@ -588,6 +615,7 @@ func (s *SmartChunkingService) createChunkFromLines(
 				startTime = line.StartTime
 				hasTimestamp = true
 			}
+
 			endTime = line.EndTime
 		}
 	}
@@ -633,6 +661,7 @@ func (s *SmartChunkingService) splitOversizedChunks(
 	chunks []*model.SubtitleChunk,
 ) ([]*model.SubtitleChunk, error) {
 	var result []*model.SubtitleChunk
+
 	newIndex := 0
 
 	for _, chunk := range chunks {
@@ -640,6 +669,7 @@ func (s *SmartChunkingService) splitOversizedChunks(
 			chunk.ChunkIndex = newIndex
 			result = append(result, chunk)
 			newIndex++
+
 			continue
 		}
 
@@ -679,12 +709,15 @@ func (s *SmartChunkingService) hasSpeakerInfo(lines []ParsedLine) bool {
 			return true
 		}
 	}
+
 	return false
 }
 
 func (s *SmartChunkingService) groupBySpeaker(lines []ParsedLine) [][]ParsedLine {
 	var groups [][]ParsedLine
-	var current []ParsedLine
+
+	current := make([]ParsedLine, 0, len(lines))
+
 	var currentSpeaker string
 
 	for _, line := range lines {
@@ -692,9 +725,11 @@ func (s *SmartChunkingService) groupBySpeaker(lines []ParsedLine) [][]ParsedLine
 			groups = append(groups, current)
 			current = []ParsedLine{}
 		}
+
 		if line.Speaker != "" {
 			currentSpeaker = line.Speaker
 		}
+
 		current = append(current, line)
 	}
 
@@ -707,7 +742,8 @@ func (s *SmartChunkingService) groupBySpeaker(lines []ParsedLine) [][]ParsedLine
 
 func (s *SmartChunkingService) groupByTimestampGaps(lines []ParsedLine) [][]ParsedLine {
 	var groups [][]ParsedLine
-	var current []ParsedLine
+
+	current := make([]ParsedLine, 0, len(lines))
 
 	for i, line := range lines {
 		current = append(current, line)
@@ -755,6 +791,7 @@ func (s *SmartChunkingService) applySemanticChunking(
 
 	// Create chunks
 	var chunks []*model.SubtitleChunk
+
 	for i := 0; i < len(boundaries)-1; i++ {
 		start := boundaries[i]
 		end := boundaries[i+1]
@@ -762,6 +799,7 @@ func (s *SmartChunkingService) applySemanticChunking(
 		if start >= end || start >= len(sentences) {
 			continue
 		}
+
 		if end > len(sentences) {
 			end = len(sentences)
 		}
@@ -793,6 +831,7 @@ func (s *SmartChunkingService) formatDuration(d time.Duration) string {
 		if unicode.IsSpace(r) {
 			return -1
 		}
+
 		return r
 	}, formatTimeComponent(int(h), int(m), int(sec), int(ms))))
 }
@@ -812,6 +851,7 @@ func formatTimeComponent(h, m, s, ms int) string {
 func padZero(n, width int) string {
 	s := strings.Builder{}
 	ns := ""
+
 	if n == 0 {
 		ns = "0"
 	} else {
@@ -820,10 +860,13 @@ func padZero(n, width int) string {
 			n /= 10
 		}
 	}
+
 	for i := len(ns); i < width; i++ {
 		s.WriteString("0")
 	}
+
 	s.WriteString(ns)
+
 	return s.String()
 }
 
@@ -841,12 +884,15 @@ func (s *SmartChunkingService) assignTimestampsToChunk(chunk *model.SubtitleChun
 			if line.StartTime > 0 {
 				chunk.StartTime = s.formatDuration(line.StartTime)
 			}
+
 			if line.EndTime > 0 {
 				chunk.EndTime = s.formatDuration(line.EndTime)
 			}
+
 			if line.Speaker != "" {
 				chunk.Speaker = line.Speaker
 			}
+
 			break
 		}
 	}

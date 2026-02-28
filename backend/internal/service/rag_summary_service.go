@@ -73,6 +73,41 @@ func (a *qdrantVectorSearchAdapter) Search(ctx context.Context, query []float32,
 			Metadata: r.Metadata,
 		}
 	}
+
+	return out, nil
+}
+
+// SearchWithShouldFilter bridges storage.VectorStore.SearchWithShouldFilter to
+// the retrieval.VectorSearcher interface.
+func (a *qdrantVectorSearchAdapter) SearchWithShouldFilter(ctx context.Context, query []float32, topK int,
+	baseFilter map[string]any, shouldKey string, shouldValues []string) ([]retrieval.VectorSearchResult, error) {
+	// storage.VectorStore uses map[string]interface{} — convert from map[string]any
+	// (both are the same underlying type in Go 1.18+, but explicit conversion keeps
+	// the call unambiguous across package boundaries).
+	baseFilterIface := make(map[string]interface{}, len(baseFilter))
+	for k, v := range baseFilter {
+		baseFilterIface[k] = v
+	}
+
+	results, err := a.store.SearchWithShouldFilter(ctx, query, topK, baseFilterIface, shouldKey, shouldValues)
+	if err != nil {
+		return nil, err
+	}
+
+	out := make([]retrieval.VectorSearchResult, len(results))
+	for i, r := range results {
+		md := make(map[string]any, len(r.Metadata))
+		for k, v := range r.Metadata {
+			md[k] = v
+		}
+
+		out[i] = retrieval.VectorSearchResult{
+			ID:       r.ID,
+			Score:    r.Score,
+			Metadata: md,
+		}
+	}
+
 	return out, nil
 }
 
@@ -104,6 +139,7 @@ func (f *chunkCitationFetcher) GetChunksByIDs(ctx context.Context, ids []string)
 			Content:  ch.Content,
 		}
 	}
+
 	return out, nil
 }
 
@@ -116,9 +152,11 @@ func (f *chunkCitationFetcher) GetSourceTitle(ctx context.Context, sourceID stri
 	if err != nil {
 		return sourceID, nil // graceful fallback
 	}
+
 	if sub.Title != "" {
 		return sub.Title, nil
 	}
+
 	return sub.VideoID, nil
 }
 
@@ -188,6 +226,12 @@ func (s *RAGSummaryService) SetHierarchicalPipeline(
 	s.citationRes = cit
 }
 
+// HasHierarchicalPipeline returns true when the hierarchical retriever and
+// reranker are both configured, so callers can decide between V1 and V2.
+func (s *RAGSummaryService) HasHierarchicalPipeline() bool {
+	return s.hierRetriever != nil && s.hierReranker != nil
+}
+
 // GenerateDeepSummaryV2 uses the full hierarchical RAG pipeline:
 //
 //	query → HierarchicalRetriever → AdaptiveReranker → LLM → citations
@@ -221,11 +265,14 @@ func (s *RAGSummaryService) GenerateDeepSummaryV2(ctx context.Context, req *mode
 	if err != nil {
 		s.logger.Warn("hierarchical retrieval failed, falling back to v1",
 			zap.Error(err), zap.Int64("subtitle_id", req.SubtitleID))
+
 		return s.GenerateDeepSummary(ctx, req)
 	}
+
 	if len(hierChunks) == 0 {
 		s.logger.Debug("hierarchical retrieval returned no results, falling back to v1",
 			zap.Int64("subtitle_id", req.SubtitleID))
+
 		return s.GenerateDeepSummary(ctx, req)
 	}
 
@@ -253,6 +300,7 @@ func (s *RAGSummaryService) GenerateDeepSummaryV2(ctx context.Context, req *mode
 		if n > len(hierChunks) {
 			n = len(hierChunks)
 		}
+
 		ranked = make([]reranker.RankedDocument, n)
 
 		for i := range ranked {
@@ -268,11 +316,12 @@ func (s *RAGSummaryService) GenerateDeepSummaryV2(ctx context.Context, req *mode
 	var sb strings.Builder
 
 	for _, rd := range ranked {
-		if rd.Document.Content != "" {
-			sb.WriteString(rd.Document.Content)
+		if rd.Content != "" {
+			sb.WriteString(rd.Content)
 			sb.WriteString("\n\n---\n\n")
 		}
 	}
+
 	contextText := strings.TrimSuffix(sb.String(), "\n\n---\n\n")
 
 	// ── LLM generation ─────────────────────────────────────────────────────
@@ -324,8 +373,8 @@ func (s *RAGSummaryService) GenerateDeepSummaryV2(ctx context.Context, req *mode
 	scores := make(map[string]float64, len(ranked))
 
 	for i, rd := range ranked {
-		chunkIDs[i] = rd.Document.ID
-		scores[rd.Document.ID] = rd.RerankScore
+		chunkIDs[i] = rd.ID
+		scores[rd.ID] = rd.RerankScore
 	}
 
 	var citations []model.Citation
@@ -379,6 +428,7 @@ func (s *RAGSummaryService) GenerateDeepSummaryV2(ctx context.Context, req *mode
 // ProcessSubtitleForRAG processes a subtitle for RAG: chunks it, generates embeddings, and stores in vector DB
 func (s *RAGSummaryService) ProcessSubtitleForRAG(ctx context.Context, subtitleID int64) error {
 	startTime := time.Now()
+
 	s.logger.Info("starting RAG processing for subtitle", zap.Int64("subtitle_id", subtitleID))
 
 	// Get subtitle
@@ -394,11 +444,13 @@ func (s *RAGSummaryService) ProcessSubtitleForRAG(ctx context.Context, subtitleI
 
 	// Load subtitle content from storage
 	subtitlePath := filepath.Join(subtitle.VideoID, "subtitle.txt")
+
 	contentBytes, err := s.storage.Get(ctx, subtitlePath)
 	if err != nil {
 		s.updateRAGStatusFailed(ctx, subtitleID, err)
 		return fmt.Errorf("failed to load subtitle content: %w", err)
 	}
+
 	content := string(contentBytes)
 
 	// Create chunk options from config
@@ -431,6 +483,7 @@ func (s *RAGSummaryService) ProcessSubtitleForRAG(ctx context.Context, subtitleI
 	if err := s.subtitleRepo.UpdateRAGStatus(ctx, subtitleID, string(model.RAGStatusCompleted)); err != nil {
 		s.logger.Warn("failed to update RAG status", zap.Error(err))
 	}
+
 	if err := s.subtitleRepo.UpdateChunksCount(ctx, subtitleID, int64(len(chunks))); err != nil {
 		s.logger.Warn("failed to update chunks count", zap.Error(err))
 	}
@@ -481,6 +534,8 @@ func (s *RAGSummaryService) embedAndStoreChunks(ctx context.Context, subtitleID 
 				"end_time":        chunk.EndTime,
 				"speaker":         chunk.Speaker,
 				"content_preview": truncateString(chunk.Content, 200),
+				"level":           3,
+				"content":         chunk.Content,
 			},
 		}
 
@@ -496,9 +551,11 @@ func (s *RAGSummaryService) embedAndStoreChunks(ctx context.Context, subtitleID 
 	if workerCount > len(vectorItems) {
 		workerCount = len(vectorItems)
 	}
+
 	if workerCount == 0 {
 		workerCount = 1
 	}
+
 	batchSize := (len(vectorItems) + workerCount - 1) / workerCount
 
 	done := make(chan error, workerCount)
@@ -510,6 +567,7 @@ func (s *RAGSummaryService) embedAndStoreChunks(ctx context.Context, subtitleID 
 		if end > len(vectorItems) {
 			end = len(vectorItems)
 		}
+
 		batches = append(batches, vectorItems[i:end])
 	}
 
@@ -519,12 +577,15 @@ func (s *RAGSummaryService) embedAndStoreChunks(ctx context.Context, subtitleID 
 			done <- err
 		}(batch)
 	}
+
 	var errs []error
+
 	for range batches {
 		if err := <-done; err != nil {
 			errs = append(errs, err)
 		}
 	}
+
 	if len(errs) > 0 {
 		return fmt.Errorf("failed to store embeddings: %w", errors.Join(errs...))
 	}
@@ -552,8 +613,10 @@ func (s *RAGSummaryService) GenerateBaseSummary(ctx context.Context, req *model.
 		if err == nil && cached != nil {
 			metrics.SummaryCacheHits.WithLabelValues("base").Inc()
 			s.logger.Info("returning cached base summary", zap.Int64("subtitle_id", req.SubtitleID))
+
 			return cached, nil
 		}
+
 		metrics.SummaryCacheMisses.WithLabelValues("base").Inc()
 	}
 
@@ -574,6 +637,7 @@ func (s *RAGSummaryService) GenerateBaseSummary(ctx context.Context, req *model.
 		if err := s.ProcessSubtitleForRAG(ctx, req.SubtitleID); err != nil {
 			return nil, fmt.Errorf("failed to process subtitle for RAG: %w", err)
 		}
+
 		chunks, err = s.chunkRepo.GetBySubtitle(ctx, req.SubtitleID)
 		if err != nil {
 			return nil, fmt.Errorf("failed to get chunks after processing: %w", err)
@@ -600,15 +664,19 @@ func (s *RAGSummaryService) GenerateBaseSummary(ctx context.Context, req *model.
 
 	// Combine all chunk content
 	var contentBuilder strings.Builder
+
 	for _, chunk := range chunks {
 		if contentBuilder.Len() > 0 {
 			contentBuilder.WriteString("\n\n")
 		}
+
 		if chunk.StartTime != "" {
-			contentBuilder.WriteString(fmt.Sprintf("[%s] ", chunk.StartTime))
+			fmt.Fprintf(&contentBuilder, "[%s] ", chunk.StartTime)
 		}
+
 		contentBuilder.WriteString(chunk.Content)
 	}
+
 	fullContent := contentBuilder.String()
 
 	// Generate base summary using structured prompt
@@ -702,6 +770,7 @@ func (s *RAGSummaryService) GenerateBaseSummary(ctx context.Context, req *model.
 	// Record metrics
 	totalTokens := resp.InputTokens + resp.OutputTokens
 	cost := s.calculateCost(resp.InputTokens, resp.OutputTokens, modelName, provider.GetProviderName())
+
 	metrics.RAGProcessingDuration.WithLabelValues("base_summary", "success").Observe(time.Since(startTime).Seconds())
 	metrics.RAGOperations.WithLabelValues("base_summary", "success").Inc()
 	metrics.SummaryTokens.WithLabelValues("base", provider.GetProviderName()).Observe(float64(totalTokens))
@@ -736,6 +805,7 @@ func (s *RAGSummaryService) GenerateDeepSummary(ctx context.Context, req *model.
 				zap.Int64("subtitle_id", req.SubtitleID),
 				zap.String("summary_id", cached.ID),
 			)
+
 			return cached, nil
 		}
 
@@ -747,6 +817,7 @@ func (s *RAGSummaryService) GenerateDeepSummary(ctx context.Context, req *model.
 				zap.String("summary_id", inFlight.ID),
 				zap.String("status", inFlight.Status),
 			)
+
 			return inFlight, nil
 		}
 
@@ -779,6 +850,7 @@ func (s *RAGSummaryService) GenerateDeepSummary(ctx context.Context, req *model.
 		if err != nil {
 			return nil, fmt.Errorf("failed to generate base summary: %w", err)
 		}
+
 		baseSummaryData = baseResp.Data
 		req.BaseSummaryID = baseResp.ID
 	}
@@ -841,6 +913,7 @@ func (s *RAGSummaryService) GenerateDeepSummary(ctx context.Context, req *model.
 		s.logger.Warn("failed to parse structured response",
 			zap.Error(err),
 		)
+
 		deepSummaryData = &model.DeepSummaryData{
 			Overview:      resp.Content,
 			CustomContent: resp.Content,
@@ -887,6 +960,7 @@ func (s *RAGSummaryService) GenerateDeepSummary(ctx context.Context, req *model.
 	// Store the deep summary for caching
 	storagePath := filepath.Join(subtitle.VideoID, "summaries", fmt.Sprintf("deep_%s.json", summaryID))
 	summaryData, _ := json.Marshal(deepSummaryData)
+
 	if err := s.storage.Put(ctx, storagePath, summaryData); err != nil {
 		s.logger.Warn("failed to store deep summary", zap.Error(err))
 	}
@@ -921,6 +995,7 @@ func (s *RAGSummaryService) GenerateDeepSummary(ctx context.Context, req *model.
 	// Record metrics
 	deepTokens := resp.InputTokens + resp.OutputTokens
 	deepCost := s.calculateCost(resp.InputTokens, resp.OutputTokens, modelName, provider.GetProviderName())
+
 	metrics.RAGProcessingDuration.WithLabelValues("deep_summary", "success").Observe(time.Since(startTime).Seconds())
 	metrics.RAGOperations.WithLabelValues("deep_summary", "success").Inc()
 	metrics.SummaryTokens.WithLabelValues("deep", provider.GetProviderName()).Observe(float64(deepTokens))
@@ -960,6 +1035,7 @@ func (s *RAGSummaryService) retrieveRelevantChunks(ctx context.Context, req *mod
 	}
 
 	var filteredResults []*model.ChunkResult
+
 	for _, result := range results {
 		if result.RelevanceScore >= float32(minScore) {
 			filteredResults = append(filteredResults, result)
@@ -1029,6 +1105,7 @@ func (s *RAGSummaryService) vectorSearchWithFallback(ctx context.Context, query 
 			zap.Error(err),
 			zap.Int64("subtitle_id", subtitleID),
 		)
+
 		return s.bm25FallbackSearch(ctx, subtitleID, query, topK)
 	}
 
@@ -1043,12 +1120,14 @@ func (s *RAGSummaryService) vectorSearchWithFallback(ctx context.Context, query 
 			zap.Error(err),
 			zap.Int64("subtitle_id", subtitleID),
 		)
+
 		return s.bm25FallbackSearch(ctx, subtitleID, query, topK)
 	}
 
 	// Get chunk details from database
 	chunkIDs := make([]string, len(searchResults))
 	scoreMap := make(map[string]float32)
+
 	for i, result := range searchResults {
 		chunkIDs[i] = result.ID
 		scoreMap[result.ID] = result.Score
@@ -1082,6 +1161,7 @@ func (s *RAGSummaryService) bm25FallbackSearch(ctx context.Context, subtitleID i
 		s.logger.Warn("no fallback search available, returning all chunks",
 			zap.Int64("subtitle_id", subtitleID),
 		)
+
 		chunks, err := s.chunkRepo.GetBySubtitle(ctx, subtitleID)
 		if err != nil {
 			return nil, fmt.Errorf("failed to get chunks: %w", err)
@@ -1111,6 +1191,7 @@ func (s *RAGSummaryService) bm25FallbackSearch(ctx context.Context, subtitleID i
 			zap.Error(err),
 			zap.Int64("subtitle_id", subtitleID),
 		)
+
 		return nil, fmt.Errorf("both vector and BM25 search failed: %w", err)
 	}
 
@@ -1131,6 +1212,7 @@ func (s *RAGSummaryService) bm25FallbackSearch(ctx context.Context, subtitleID i
 
 	// Filter out nil results
 	var validResults []*model.ChunkResult
+
 	for _, r := range results {
 		if r != nil {
 			validResults = append(validResults, r)
@@ -1207,44 +1289,50 @@ func (s *RAGSummaryService) buildDeepSummaryPrompt(
 	// Add base summary context
 	if baseSummary != nil {
 		builder.WriteString("BASE SUMMARY:\n")
-		builder.WriteString(fmt.Sprintf("Overview: %s\n", baseSummary.Overview))
-		builder.WriteString(fmt.Sprintf("Content Type: %s\n", baseSummary.ContentType))
+		fmt.Fprintf(&builder, "Overview: %s\n", baseSummary.Overview)
+		fmt.Fprintf(&builder, "Content Type: %s\n", baseSummary.ContentType)
+
 		if len(baseSummary.Topics) > 0 {
 			topics := make([]string, len(baseSummary.Topics))
 			for i, t := range baseSummary.Topics {
 				topics[i] = t.Name
 			}
-			builder.WriteString(fmt.Sprintf("Topics: %s\n", strings.Join(topics, ", ")))
+
+			fmt.Fprintf(&builder, "Topics: %s\n", strings.Join(topics, ", "))
 		}
+
 		builder.WriteString("\n")
 	}
 
 	// Add relevant chunks
 	builder.WriteString("RELEVANT SEGMENTS (retrieved by relevance):\n")
+
 	for _, result := range relevantChunks {
 		chunk := result.Chunk
 		if chunk.StartTime != "" && chunk.EndTime != "" {
-			builder.WriteString(fmt.Sprintf("[%s - %s] (relevance: %.2f)\n", chunk.StartTime, chunk.EndTime, result.RelevanceScore))
+			fmt.Fprintf(&builder, "[%s - %s] (relevance: %.2f)\n", chunk.StartTime, chunk.EndTime, result.RelevanceScore)
 		}
+
 		builder.WriteString(chunk.Content)
 		builder.WriteString("\n---\n")
 	}
+
 	builder.WriteString("\n")
 
 	// Add user requirements
 	if len(req.FocusAreas) > 0 {
-		builder.WriteString(fmt.Sprintf("FOCUS AREAS: %s\n", strings.Join(req.FocusAreas, ", ")))
+		fmt.Fprintf(&builder, "FOCUS AREAS: %s\n", strings.Join(req.FocusAreas, ", "))
 	}
 
 	if req.CustomQuery != "" {
-		builder.WriteString(fmt.Sprintf("USER QUERY: %s\n", req.CustomQuery))
+		fmt.Fprintf(&builder, "USER QUERY: %s\n", req.CustomQuery)
 	}
 
 	if req.ToneStyle != "" {
-		builder.WriteString(fmt.Sprintf("TONE STYLE: %s\n", req.ToneStyle))
+		fmt.Fprintf(&builder, "TONE STYLE: %s\n", req.ToneStyle)
 	}
 
-	builder.WriteString(fmt.Sprintf("LANGUAGE: %s\n\n", language))
+	fmt.Fprintf(&builder, "LANGUAGE: %s\n\n", language)
 
 	// Build output instructions
 	builder.WriteString("Create a detailed summary focusing on the user's requirements.\n")
@@ -1345,6 +1433,7 @@ func (s *RAGSummaryService) parseDeepSummaryResponse(content string) (*model.Dee
 		if overview == "" {
 			overview = extractFieldFromContent(content, "summary")
 		}
+
 		if overview == "" {
 			// Use first paragraph as overview
 			overview = extractFirstParagraph(content)
@@ -1365,6 +1454,7 @@ func extractJSONErrorPosition(err error) string {
 	if err == nil {
 		return ""
 	}
+
 	errStr := err.Error()
 	// JSON errors often include "offset N" or "character N"
 	return errStr
@@ -1381,6 +1471,7 @@ func extractFieldFromContent(content, fieldName string) string {
 	for _, pattern := range patterns {
 		re := regexp.MustCompile(pattern)
 		matches := re.FindStringSubmatch(content)
+
 		if len(matches) > 1 {
 			return matches[1]
 		}
@@ -1405,6 +1496,7 @@ func extractFirstParagraph(content string) string {
 			if len(p) > 500 {
 				p = p[:500] + "..."
 			}
+
 			return p
 		}
 	}
@@ -1413,6 +1505,7 @@ func extractFirstParagraph(content string) string {
 	if len(content) > 500 {
 		return content[:500] + "..."
 	}
+
 	return content
 }
 
@@ -1461,12 +1554,14 @@ func (s *RAGSummaryService) getCachedBaseSummary(ctx context.Context, subtitleID
 // getBaseSummaryData loads base summary data from storage
 func (s *RAGSummaryService) getBaseSummaryData(ctx context.Context, videoID string, summaryID string) (*model.BaseSummaryData, error) {
 	storagePath := filepath.Join(videoID, "summaries", fmt.Sprintf("base_%s.json", summaryID))
+
 	data, err := s.storage.Get(ctx, storagePath)
 	if err != nil {
 		return nil, err
 	}
 
 	var baseSummaryData model.BaseSummaryData
+
 	if err := json.Unmarshal(data, &baseSummaryData); err != nil {
 		return nil, err
 	}
@@ -1488,11 +1583,14 @@ func (s *RAGSummaryService) getProvider(providerName string) (AIProvider, error)
 		case "enterprise":
 			tier = "enterprise"
 		}
+
 		return newLLMRouterAdapter(s.llmRouter, tier), nil
 	}
+
 	if providerName != "" {
 		return s.providerFactory.GetProvider(providerName)
 	}
+
 	return s.providerFactory.GetDefaultProvider()
 }
 
@@ -1524,6 +1622,7 @@ func (s *RAGSummaryService) updateRAGStatusFailed(ctx context.Context, subtitleI
 		zap.Int64("subtitle_id", subtitleID),
 		zap.Error(err),
 	)
+
 	if updateErr := s.subtitleRepo.UpdateRAGStatus(ctx, subtitleID, string(model.RAGStatusFailed)); updateErr != nil {
 		s.logger.Warn("failed to update RAG status to failed", zap.Error(updateErr))
 	}
@@ -1561,6 +1660,7 @@ func (s *RAGSummaryService) GetSummaryCitations(ctx context.Context, summaryID s
 func HashParams(req interface{}) string {
 	data, _ := json.Marshal(req)
 	hash := sha256.Sum256(data)
+
 	return hex.EncodeToString(hash[:])
 }
 
@@ -1582,6 +1682,7 @@ func (s *RAGSummaryService) getCachedDeepSummary(ctx context.Context, req *model
 			if summary.Language == req.Language {
 				// Try to load and verify the params match
 				paramsPath := filepath.Join(filepath.Dir(summary.StoragePath), fmt.Sprintf("params_%s.json", summary.ID))
+
 				paramsData, err := s.storage.Get(ctx, paramsPath)
 				if err == nil {
 					var storedParams model.DeepSummaryRequest
@@ -1601,6 +1702,7 @@ func (s *RAGSummaryService) getCachedDeepSummary(ctx context.Context, req *model
 
 							// Load citations
 							citationsPath := filepath.Join(filepath.Dir(summary.StoragePath), fmt.Sprintf("citations_%s.json", summary.ID))
+
 							var citations []model.Citation
 							if citationsData, err := s.storage.Get(ctx, citationsPath); err == nil {
 								_ = json.Unmarshal(citationsData, &citations)
@@ -1654,6 +1756,7 @@ func (s *RAGSummaryService) getInFlightDeepSummary(ctx context.Context, req *mod
 
 			// Try to load and verify the params match
 			paramsPath := filepath.Join(filepath.Dir(summary.StoragePath), fmt.Sprintf("params_%s.json", summary.ID))
+
 			paramsData, err := s.storage.Get(ctx, paramsPath)
 			if err != nil {
 				continue
@@ -1693,20 +1796,24 @@ func (s *RAGSummaryService) getInFlightDeepSummary(ctx context.Context, req *mod
 // storeSummaryParams stores the request parameters for caching purposes
 func (s *RAGSummaryService) storeSummaryParams(ctx context.Context, videoID, summaryID string, req interface{}) error {
 	paramsPath := filepath.Join(videoID, "summaries", fmt.Sprintf("params_%s.json", summaryID))
+
 	data, err := json.Marshal(req)
 	if err != nil {
 		return err
 	}
+
 	return s.storage.Put(ctx, paramsPath, data)
 }
 
 // storeCitations stores the citations for a summary
 func (s *RAGSummaryService) storeCitations(ctx context.Context, videoID, summaryID string, citations []model.Citation) error {
 	citationsPath := filepath.Join(videoID, "summaries", fmt.Sprintf("citations_%s.json", summaryID))
+
 	data, err := json.Marshal(citations)
 	if err != nil {
 		return err
 	}
+
 	return s.storage.Put(ctx, citationsPath, data)
 }
 
@@ -1792,6 +1899,7 @@ func (s *RAGSummaryService) GenerateDeepSummaryStream(ctx context.Context, req *
 	if query == "" && len(req.FocusAreas) > 0 {
 		query = "Focus on: " + strings.Join(req.FocusAreas, ", ")
 	}
+
 	if query == "" {
 		query = "general overview"
 	}
@@ -1811,11 +1919,13 @@ func (s *RAGSummaryService) GenerateDeepSummaryStream(ctx context.Context, req *
 
 	// Build context from retrieved chunks
 	var contextParts []string
+
 	for _, chunk := range relevantChunks {
 		if chunk.Chunk != nil && chunk.Chunk.Content != "" {
 			contextParts = append(contextParts, chunk.Chunk.Content)
 		}
 	}
+
 	retrievedContext := strings.Join(contextParts, "\n\n")
 
 	// Get full subtitle content as fallback
@@ -1866,6 +1976,7 @@ func (s *RAGSummaryService) GenerateDeepSummaryStream(ctx context.Context, req *
 	if completionReq.Temperature == 0 {
 		completionReq.Temperature = s.aiConfig.Summarization.Temperature
 	}
+
 	if completionReq.MaxTokens == 0 {
 		completionReq.MaxTokens = s.aiConfig.Summarization.MaxTokens
 	}
@@ -1879,9 +1990,11 @@ func (s *RAGSummaryService) getStreamingProvider(providerName, modelName string)
 	if providerName != "" {
 		return s.providerFactory.GetProvider(providerName)
 	}
+
 	if modelName != "" {
 		return s.providerFactory.GetProviderForModel(modelName)
 	}
+
 	return s.providerFactory.GetDefaultProvider()
 }
 
@@ -1962,6 +2075,7 @@ Language: %s`, language)
 	case "comprehensive":
 		lengthGuide = "detailed and thorough"
 	}
+
 	prompt += fmt.Sprintf("\n\nLength: %s", lengthGuide)
 
 	prompt += fmt.Sprintf(`

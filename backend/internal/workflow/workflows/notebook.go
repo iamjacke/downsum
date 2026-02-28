@@ -77,7 +77,6 @@ func AddSourceToNotebook(ctx workflow.Context, input AddSourceToNotebookInput) (
 		SummaryProviders: input.SummaryProviders,
 		SummaryModel:     input.SummaryModel,
 	})
-
 	if err != nil {
 		return &AddSourceToNotebookOutput{
 			NotebookID: input.NotebookID,
@@ -193,7 +192,6 @@ func BatchAddSourcesToNotebook(ctx workflow.Context, input BatchAddSourcesInput)
 				Language:         src.Language,
 				SummaryProviders: input.SummaryProviders,
 			})
-
 			if err != nil {
 				output.Results[i] = AddSourceToNotebookOutput{
 					NotebookID: input.NotebookID,

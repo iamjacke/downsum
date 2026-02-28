@@ -33,6 +33,7 @@ func ExtractVideoID(input string) (string, error) {
 		if id := findYouTubeIDByRegex(input); id != "" {
 			return id, nil
 		}
+
 		return "", errInvalidYouTubeURL
 	}
 
@@ -46,6 +47,7 @@ func ExtractVideoID(input string) (string, error) {
 		if idx := strings.Index(id, "/"); idx != -1 {
 			id = id[:idx]
 		}
+
 		id = stripQuery(id)
 		if ytIDRegexp.MatchString(id) {
 			return id, nil
@@ -63,6 +65,7 @@ func ExtractVideoID(input string) (string, error) {
 			if strings.HasPrefix(path, prefix) {
 				id := strings.TrimPrefix(path, prefix)
 				id = stripQuery(id)
+
 				if ytIDRegexp.MatchString(id) {
 					return id, nil
 				}
@@ -86,6 +89,7 @@ func findYouTubeIDByRegex(s string) string {
 			return id
 		}
 	}
+
 	return ""
 }
 
@@ -94,5 +98,6 @@ func stripQuery(s string) string {
 	if idx := strings.Index(s, "?"); idx != -1 {
 		return s[:idx]
 	}
+
 	return s
 }

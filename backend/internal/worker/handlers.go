@@ -153,6 +153,7 @@ func (h *TaskHandlers) HandleSummaryTask(ctx context.Context, task *Task) error 
 		}); err != nil {
 			return classifySummaryError(task, err)
 		}
+
 		return nil
 	}
 
@@ -168,6 +169,7 @@ func (h *TaskHandlers) HandleSummaryTask(ctx context.Context, task *Task) error 
 	if err := h.subtitleTasks.SummarizeSubtitle(ctx, videoID); err != nil {
 		return WithHeal(Retryable(err), healPlanForTask(task))
 	}
+
 	return nil
 }
 
@@ -181,6 +183,7 @@ func (h *TaskHandlers) HandleDeleteTask(ctx context.Context, task *Task) error {
 	if err := h.subtitleTasks.DeleteSubtitle(ctx, videoID); err != nil {
 		return Retryable(err)
 	}
+
 	return nil
 }
 
@@ -279,7 +282,7 @@ type summaryTaskEnqueuer struct {
 	pool *Pool
 }
 
-func (s *summaryTaskEnqueuer) EnqueueSummaryTask(ctx context.Context, request application.SummaryTaskRequest) error {
+func (s *summaryTaskEnqueuer) EnqueueSummaryTask(_ context.Context, request application.SummaryTaskRequest) error {
 	if s.pool == nil {
 		return fmt.Errorf("task pool is not available")
 	}
@@ -313,7 +316,7 @@ func NewRAGTaskEnqueuer(pool *Pool) application.RAGTaskScheduler {
 	return &ragTaskEnqueuer{pool: pool}
 }
 
-func (e *ragTaskEnqueuer) EnqueueRAGTask(ctx context.Context, subtitleID int64, videoID string) error {
+func (e *ragTaskEnqueuer) EnqueueRAGTask(_ context.Context, subtitleID int64, videoID string) error {
 	if e.pool == nil {
 		return fmt.Errorf("task pool is not available")
 	}
@@ -327,31 +330,37 @@ func videoIDFromTask(task *Task) (string, error) {
 		if payload.VideoID == "" {
 			return "", fmt.Errorf("missing videoID in payload")
 		}
+
 		return payload.VideoID, nil
 	case *VideoTaskPayload:
 		if payload == nil || payload.VideoID == "" {
 			return "", fmt.Errorf("missing videoID in payload")
 		}
+
 		return payload.VideoID, nil
 	case FetchTaskPayload:
 		if payload.VideoID == "" {
 			return "", fmt.Errorf("missing videoID in payload")
 		}
+
 		return payload.VideoID, nil
 	case *FetchTaskPayload:
 		if payload == nil || payload.VideoID == "" {
 			return "", fmt.Errorf("missing videoID in payload")
 		}
+
 		return payload.VideoID, nil
 	case map[string]interface{}:
 		rawID, ok := payload["videoID"]
 		if !ok {
 			return "", fmt.Errorf("missing videoID in payload")
 		}
+
 		videoID, ok := rawID.(string)
 		if !ok || videoID == "" {
 			return "", fmt.Errorf("invalid videoID type")
 		}
+
 		return videoID, nil
 	default:
 		return "", fmt.Errorf("unsupported payload type: %T", task.Data)
@@ -363,24 +372,30 @@ func fetchPayloadFromTask(task *Task) (FetchTaskPayload, error) {
 		if payload.VideoID == "" {
 			return FetchTaskPayload{}, fmt.Errorf("missing videoID in payload")
 		}
+
 		return payload, nil
 	}
+
 	if payload, ok := PayloadAs[*FetchTaskPayload](task); ok {
 		if payload == nil || payload.VideoID == "" {
 			return FetchTaskPayload{}, fmt.Errorf("missing videoID in payload")
 		}
+
 		return *payload, nil
 	}
+
 	switch payload := task.Data.(type) {
 	case VideoTaskPayload:
 		if payload.VideoID == "" {
 			return FetchTaskPayload{}, fmt.Errorf("missing videoID in payload")
 		}
+
 		return FetchTaskPayload{VideoID: payload.VideoID}, nil
 	case *VideoTaskPayload:
 		if payload == nil || payload.VideoID == "" {
 			return FetchTaskPayload{}, fmt.Errorf("missing videoID in payload")
 		}
+
 		return FetchTaskPayload{VideoID: payload.VideoID}, nil
 	case map[string]interface{}:
 		videoID, err := videoIDFromMap(payload)
@@ -389,11 +404,13 @@ func fetchPayloadFromTask(task *Task) (FetchTaskPayload, error) {
 		}
 
 		options := FetchTaskPayload{VideoID: videoID}
+
 		if rawSkip, ok := payload["skip_summary"]; ok {
 			skipSummary, ok := rawSkip.(bool)
 			if !ok {
 				return FetchTaskPayload{}, fmt.Errorf("invalid skip_summary type")
 			}
+
 			options.SkipSummary = skipSummary
 		}
 
@@ -402,6 +419,7 @@ func fetchPayloadFromTask(task *Task) (FetchTaskPayload, error) {
 			if !ok {
 				return FetchTaskPayload{}, fmt.Errorf("invalid template_id type")
 			}
+
 			options.TemplateID = &templateID
 		}
 
@@ -410,6 +428,7 @@ func fetchPayloadFromTask(task *Task) (FetchTaskPayload, error) {
 			if !ok {
 				return FetchTaskPayload{}, fmt.Errorf("invalid language type")
 			}
+
 			if language != "" {
 				options.Language = &language
 			}
@@ -426,17 +445,22 @@ func summaryPayloadFromTask(task *Task) (SummaryTaskPayload, error) {
 		if payload.SummaryID == "" || payload.SubtitleID <= 0 || payload.TemplateID <= 0 {
 			return SummaryTaskPayload{}, fmt.Errorf("invalid summary payload")
 		}
+
 		if payload.Language == "" {
 			payload.Language = "en"
 		}
+
 		return payload, nil
 	}
+
 	if payload, ok := PayloadAs[*SummaryTaskPayload](task); ok {
 		if payload == nil {
 			return SummaryTaskPayload{}, fmt.Errorf("invalid summary payload")
 		}
+
 		return summaryPayloadFromTask(&Task{Data: *payload})
 	}
+
 	// FIXED: Use switch variable binding instead of separate cast
 	switch payload := task.Data.(type) {
 	case VideoTaskPayload, *VideoTaskPayload, FetchTaskPayload, *FetchTaskPayload:
@@ -488,10 +512,12 @@ func videoIDFromMap(payload map[string]interface{}) (string, error) {
 	if !ok {
 		return "", fmt.Errorf("missing videoID in payload")
 	}
+
 	videoID, ok := rawID.(string)
 	if !ok || videoID == "" {
 		return "", fmt.Errorf("invalid videoID type")
 	}
+
 	return videoID, nil
 }
 
@@ -524,12 +550,14 @@ func stringFromValue(value interface{}) (string, bool) {
 		if v == "" {
 			return "", false
 		}
+
 		return v, true
 	case fmt.Stringer:
 		str := v.String()
 		if str == "" {
 			return "", false
 		}
+
 		return str, true
 	case float64:
 		return strconv.FormatInt(int64(v), 10), true
@@ -549,6 +577,7 @@ func getStringFromMap(m map[string]interface{}, key, defaultValue string) string
 			return str
 		}
 	}
+
 	return defaultValue
 }
 
@@ -581,6 +610,7 @@ func healPlanForTask(task *Task) HealPlan {
 	if next != nil {
 		next.Priority = PriorityLow
 	}
+
 	return HealPlan{
 		Task:        next,
 		Delay:       DefaultHealBackoff,
@@ -593,14 +623,18 @@ func ragProcessPayloadFromTask(task *Task) (RAGProcessPayload, error) {
 		if payload.SubtitleID <= 0 {
 			return RAGProcessPayload{}, fmt.Errorf("invalid subtitle_id in RAG payload")
 		}
+
 		return payload, nil
 	}
+
 	if payload, ok := PayloadAs[*RAGProcessPayload](task); ok {
 		if payload == nil || payload.SubtitleID <= 0 {
 			return RAGProcessPayload{}, fmt.Errorf("invalid subtitle_id in RAG payload")
 		}
+
 		return *payload, nil
 	}
+
 	switch payload := task.Data.(type) {
 	// Handle other payload types that should not be used for RAG process
 	case VideoTaskPayload, *VideoTaskPayload, FetchTaskPayload, *FetchTaskPayload,
@@ -614,6 +648,7 @@ func ragProcessPayloadFromTask(task *Task) (RAGProcessPayload, error) {
 		}
 		// Use helper function for safe string extraction with defaults
 		videoID := getStringFromMap(payload, "video_id", "")
+
 		return RAGProcessPayload{
 			SubtitleID: subtitleID,
 			VideoID:    videoID,
@@ -628,14 +663,18 @@ func baseSummaryPayloadFromTask(task *Task) (BaseSummaryPayload, error) {
 		if payload.SubtitleID <= 0 {
 			return BaseSummaryPayload{}, fmt.Errorf("invalid subtitle_id in base summary payload")
 		}
+
 		return payload, nil
 	}
+
 	if payload, ok := PayloadAs[*BaseSummaryPayload](task); ok {
 		if payload == nil || payload.SubtitleID <= 0 {
 			return BaseSummaryPayload{}, fmt.Errorf("invalid subtitle_id in base summary payload")
 		}
+
 		return *payload, nil
 	}
+
 	switch payload := task.Data.(type) {
 	// Handle other payload types that should not be used for base summary
 	case VideoTaskPayload, *VideoTaskPayload, FetchTaskPayload, *FetchTaskPayload,
@@ -651,6 +690,7 @@ func baseSummaryPayloadFromTask(task *Task) (BaseSummaryPayload, error) {
 		language := getStringFromMap(payload, "language", "")
 		provider := getStringFromMap(payload, "provider", "")
 		model := getStringFromMap(payload, "model", "")
+
 		return BaseSummaryPayload{
 			SubtitleID: subtitleID,
 			Language:   language,
@@ -667,14 +707,18 @@ func deepSummaryPayloadFromTask(task *Task) (DeepSummaryPayload, error) {
 		if payload.SubtitleID <= 0 {
 			return DeepSummaryPayload{}, fmt.Errorf("invalid subtitle_id in deep summary payload")
 		}
+
 		return payload, nil
 	}
+
 	if payload, ok := PayloadAs[*DeepSummaryPayload](task); ok {
 		if payload == nil || payload.SubtitleID <= 0 {
 			return DeepSummaryPayload{}, fmt.Errorf("invalid subtitle_id in deep summary payload")
 		}
+
 		return *payload, nil
 	}
+
 	switch payload := task.Data.(type) {
 	// Handle other payload types that should not be used for deep summary
 	case VideoTaskPayload, *VideoTaskPayload, FetchTaskPayload, *FetchTaskPayload,
@@ -699,6 +743,7 @@ func deepSummaryPayloadFromTask(task *Task) (DeepSummaryPayload, error) {
 		callbackURL := getStringFromMap(payload, "callback_url", "")
 
 		topK := 5 // default
+
 		if rawTopK, ok := payload["top_k"]; ok {
 			if topKVal, ok := int64FromValue(rawTopK); ok {
 				topK = int(topKVal)

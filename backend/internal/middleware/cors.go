@@ -93,7 +93,9 @@ func ProductionCORSConfig(allowedOrigins []string, logger *zap.Logger) *CORSMidd
 					filtered = append(filtered, o)
 				}
 			}
+
 			allowedOrigins = filtered
+
 			break
 		}
 	}
@@ -127,6 +129,7 @@ func isLocalhost(origin string) bool {
 			return true
 		}
 	}
+
 	return false
 }
 
@@ -168,6 +171,7 @@ func CORSMiddleware(config *CORSMiddlewareConfig) func(http.Handler) http.Handle
 				w.Header().Set("Access-Control-Allow-Methods", strings.Join(config.AllowedMethods, ", "))
 				w.Header().Set("Access-Control-Allow-Headers", strings.Join(config.AllowedHeaders, ", "))
 				w.Header().Set("Access-Control-Expose-Headers", strings.Join(config.ExposedHeaders, ", "))
+
 				if config.AllowCredentials {
 					w.Header().Set("Access-Control-Allow-Credentials", "true")
 				}
@@ -176,7 +180,9 @@ func CORSMiddleware(config *CORSMiddlewareConfig) func(http.Handler) http.Handle
 					w.WriteHeader(http.StatusOK)
 					return
 				}
+
 				next.ServeHTTP(w, r)
+
 				return
 			}
 
@@ -190,17 +196,20 @@ func CORSMiddleware(config *CORSMiddlewareConfig) func(http.Handler) http.Handle
 							zap.String("path", r.URL.Path),
 						)
 					}
+
 					http.Error(w, "CORS blocked", http.StatusForbidden)
+
 					return
 				}
 			}
 
 			// Check if origin is allowed
-			allowed := false
+			allowed := strings.HasPrefix(origin, "chrome-extension://")
+
 			// Wildcard only allowed in development
-			if config.AllowWildcard && !isProd && len(config.AllowedOrigins) == 1 && config.AllowedOrigins[0] == "*" {
+			if !allowed && config.AllowWildcard && !isProd && len(config.AllowedOrigins) == 1 && config.AllowedOrigins[0] == "*" {
 				allowed = true
-			} else {
+			} else if !allowed {
 				for _, allowedOrigin := range config.AllowedOrigins {
 					if allowedOrigin == origin {
 						allowed = true
@@ -217,7 +226,9 @@ func CORSMiddleware(config *CORSMiddlewareConfig) func(http.Handler) http.Handle
 						zap.String("path", r.URL.Path),
 					)
 				}
+
 				http.Error(w, "CORS not allowed", http.StatusForbidden)
+
 				return
 			}
 
@@ -241,6 +252,7 @@ func CORSMiddleware(config *CORSMiddlewareConfig) func(http.Handler) http.Handle
 			// Handle preflight requests
 			if r.Method == "OPTIONS" {
 				w.WriteHeader(http.StatusOK)
+
 				if config.EnableLogging && config.Logger != nil {
 					config.Logger.Info("CORS preflight request",
 						zap.String("origin", origin),
@@ -249,6 +261,7 @@ func CORSMiddleware(config *CORSMiddlewareConfig) func(http.Handler) http.Handle
 						zap.Duration("duration", time.Since(start)),
 					)
 				}
+
 				return
 			}
 

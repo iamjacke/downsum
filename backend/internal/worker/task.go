@@ -8,11 +8,17 @@ import (
 type TaskType string
 
 const (
+	// TaskTypeFetch is the task type for fetching subtitles.
 	TaskTypeFetch       TaskType = "fetch_subtitle"
+	// TaskTypeSummary is the task type for generating summaries.
 	TaskTypeSummary     TaskType = "summary"
+	// TaskTypeDelete is the task type for deleting subtitles.
 	TaskTypeDelete      TaskType = "delete"
+	// TaskTypeRAGProcess is the task type for RAG processing.
 	TaskTypeRAGProcess  TaskType = "rag_process"
+	// TaskTypeBaseSummary is the task type for base summary generation.
 	TaskTypeBaseSummary TaskType = "base_summary"
+	// TaskTypeDeepSummary is the task type for deep summary generation.
 	TaskTypeDeepSummary TaskType = "deep_summary"
 )
 
@@ -74,10 +80,12 @@ func PayloadAs[T any](task *Task) (T, bool) {
 	if task == nil {
 		return zero, false
 	}
+
 	payload, ok := task.Data.(T)
 	if !ok {
 		return zero, false
 	}
+
 	return payload, true
 }
 
@@ -86,8 +94,10 @@ func (t *Task) Clone() *Task {
 	if t == nil {
 		return nil
 	}
-	copy := *t
-	return &copy
+
+	cloned := *t
+
+	return &cloned
 }
 
 // NewFetchTask creates a new fetch task.
@@ -151,6 +161,7 @@ func NewSummaryTaskWithProvider(summaryID string, subtitleID, templateID int64, 
 		payload.Model = model
 		task.Data = payload
 	}
+
 	return task
 }
 

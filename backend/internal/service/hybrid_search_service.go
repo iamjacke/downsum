@@ -151,15 +151,20 @@ func (s *HybridSearchService) Search(
 	)
 
 	var semanticResults []storage.SearchResult
+
 	var bm25Results []storage.BM25SearchResult
+
 	var wg sync.WaitGroup
+
 	var semanticErr error
 
 	// Perform semantic search (if embedding service and vector store available)
 	if s.embeddingService != nil && s.vectorStore != nil {
 		wg.Add(1)
+
 		go func() {
 			defer wg.Done()
+
 			semanticResults, semanticErr = s.semanticSearch(ctx, query, subtitleID)
 		}()
 	}
@@ -171,8 +176,10 @@ func (s *HybridSearchService) Search(
 
 	if hasBM25 {
 		wg.Add(1)
+
 		go func() {
 			defer wg.Done()
+
 			filter := map[string]any{"subtitle_id": subtitleID}
 			bm25Results = bm25Store.SearchWithFilter(query, s.config.TopKInitial, filter)
 		}()
@@ -328,6 +335,7 @@ func (s *HybridSearchService) enrichResults(
 func (s *HybridSearchService) RemoveSubtitleIndex(subtitleID int64) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
+
 	delete(s.bm25Stores, subtitleID)
 }
 
@@ -340,6 +348,7 @@ func (s *HybridSearchService) GetIndexedSubtitles() []int64 {
 	for id := range s.bm25Stores {
 		ids = append(ids, id)
 	}
+
 	return ids
 }
 

@@ -21,6 +21,7 @@ func (m *AIProviderMock) GenerateCompletion(ctx context.Context, req *Completion
 	if args.Get(0) == nil {
 		return nil, args.Error(1)
 	}
+
 	return args.Get(0).(*CompletionResponse), args.Error(1)
 }
 
@@ -29,6 +30,7 @@ func (m *AIProviderMock) GetModelInfo(modelName string) (*ModelInfo, error) {
 	if args.Get(0) == nil {
 		return nil, args.Error(1)
 	}
+
 	return args.Get(0).(*ModelInfo), args.Error(1)
 }
 
@@ -47,6 +49,7 @@ func (m *MockProviderFactory) GetProvider(name string) (AIProvider, error) {
 	if args.Get(0) == nil {
 		return nil, args.Error(1)
 	}
+
 	return args.Get(0).(AIProvider), args.Error(1)
 }
 
@@ -55,6 +58,7 @@ func (m *MockProviderFactory) GetDefaultProvider() (AIProvider, error) {
 	if args.Get(0) == nil {
 		return nil, args.Error(1)
 	}
+
 	return args.Get(0).(AIProvider), args.Error(1)
 }
 
@@ -71,7 +75,7 @@ func TestDefaultRerankingConfig(t *testing.T) {
 	assert.Equal(t, time.Second, config.RetryDelay)
 }
 
-func newTestRerankingService(method RerankingMethod) (*RerankingService, *MockProviderFactory, *AIProviderMock) {
+func newTestRerankingService(method RerankingMethod) (*RerankingService, *MockProviderFactory, *AIProviderMock) { //nolint:unparam
 	logger := zap.NewNop()
 	mockFactory := new(MockProviderFactory)
 	mockProvider := new(AIProviderMock)
@@ -465,7 +469,8 @@ func BenchmarkRerankingService_CrossEncoder(b *testing.B) {
 	ctx := context.Background()
 
 	b.ResetTimer()
-	for i := 0; i < b.N; i++ {
+
+	for i := 0; i < b.N; i++ { //nolint:wsl_v5
 		_, _ = service.rerankWithCrossEncoder(ctx, "machine learning data", candidates)
 	}
 }
@@ -474,7 +479,8 @@ func BenchmarkTokenizeForReranking(b *testing.B) {
 	text := "Machine learning is a subset of artificial intelligence that enables systems to learn and improve from experience without being explicitly programmed."
 
 	b.ResetTimer()
-	for i := 0; i < b.N; i++ {
+
+	for i := 0; i < b.N; i++ { //nolint:wsl_v5
 		_ = tokenizeForReranking(text)
 	}
 }
@@ -484,7 +490,8 @@ func BenchmarkCalculateTermOverlap(b *testing.B) {
 	doc := tokenizeForReranking("this document discusses machine learning and how it relates to artificial intelligence and data analysis in modern software systems")
 
 	b.ResetTimer()
-	for i := 0; i < b.N; i++ {
+
+	for i := 0; i < b.N; i++ { //nolint:wsl_v5
 		_ = calculateTermOverlap(query, doc)
 	}
 }

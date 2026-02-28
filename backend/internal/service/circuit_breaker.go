@@ -104,18 +104,24 @@ func (cb *CircuitBreaker) Allow() error {
 		if time.Since(cb.lastFailureTime) >= cb.config.OpenTimeout {
 			cb.transitionTo(CircuitHalfOpen)
 			cb.halfOpenRequests = 1
+
 			return nil
 		}
+
 		cb.totalRejected++
+
 		return ErrCircuitOpen
 
 	case CircuitHalfOpen:
 		// Allow limited requests in half-open
 		if cb.halfOpenRequests < cb.config.HalfOpenMaxRequests {
 			cb.halfOpenRequests++
+
 			return nil
 		}
+
 		cb.totalRejected++
+
 		return ErrCircuitOpen
 
 	default:
@@ -132,8 +138,7 @@ func (cb *CircuitBreaker) RecordSuccess() {
 	cb.consecutiveFailures = 0
 	cb.consecutiveSuccesses++
 
-	switch cb.state {
-	case CircuitHalfOpen:
+	if cb.state == CircuitHalfOpen {
 		if cb.consecutiveSuccesses >= cb.config.SuccessThreshold {
 			cb.transitionTo(CircuitClosed)
 		}
@@ -184,7 +189,8 @@ func (cb *CircuitBreaker) transitionTo(newState CircuitState) {
 func (cb *CircuitBreaker) State() CircuitState {
 	cb.mu.RLock()
 	defer cb.mu.RUnlock()
-	return cb.state
+
+	return cb.state //nolint:wsl_v5
 }
 
 // Stats returns circuit breaker statistics

@@ -31,6 +31,12 @@ type SubtitleService struct {
 	logger       *zap.Logger
 }
 
+// SetContentService sets the content service on SubtitleService.
+// This resolves the circular dependency between SubtitleService and SubtitleContentService.
+func (s *SubtitleService) SetContentService(contentSvc *SubtitleContentService) {
+	s.contentSvc = contentSvc
+}
+
 // NewSubtitleService creates a new instance of SubtitleService.
 // It requires a subtitle repository, content service, YouTube service, configuration, and database connection.
 func NewSubtitleService(
@@ -45,6 +51,7 @@ func NewSubtitleService(
 	if logger == nil {
 		logger = zap.NewNop()
 	}
+
 	return &SubtitleService{
 		subtitleRepo: subtitleRepo,
 		contentSvc:   contentSvc,
@@ -91,7 +98,7 @@ func (s *SubtitleService) GetSubtitle(ctx context.Context, videoID string) (*mod
 // Returns:
 //   - *model.Subtitle: The found subtitle
 //   - error: Any error that occurred during the operation
-func (s *SubtitleService) GetSubtitleByID(ctx context.Context, id string) (*model.Subtitle, error) {
+func (s *SubtitleService) GetSubtitleByID(_ context.Context, _ string) (*model.Subtitle, error) {
 	return nil, fmt.Errorf("method not implemented")
 }
 
@@ -117,14 +124,17 @@ func subtitleToMetadata(subtitle *model.Subtitle) *model.SubtitleMetadata {
 	return metadata
 }
 
+// CreateSubtitle persists a new subtitle record.
 func (s *SubtitleService) CreateSubtitle(ctx context.Context, subtitle *model.Subtitle) error {
 	return s.subtitleRepo.SaveSubtitleMetadata(ctx, subtitleToMetadata(subtitle))
 }
 
+// UpdateSubtitle updates an existing subtitle record.
 func (s *SubtitleService) UpdateSubtitle(ctx context.Context, subtitle *model.Subtitle) error {
 	return s.subtitleRepo.SaveSubtitleMetadata(ctx, subtitleToMetadata(subtitle))
 }
 
+// DeleteSubtitle removes a subtitle record by video ID.
 func (s *SubtitleService) DeleteSubtitle(ctx context.Context, videoID string) error {
 	return s.subtitleRepo.DeleteSubtitle(ctx, videoID)
 }
@@ -150,24 +160,28 @@ func (s *SubtitleService) SaveFailedSubtitle(ctx context.Context, videoID, urlVa
 	return metadata, nil
 }
 
+// HasSubtitles returns true if a subtitle record exists for the given video ID.
 func (s *SubtitleService) HasSubtitles(ctx context.Context, videoID string) bool {
 	subtitle, err := s.GetSubtitle(ctx, videoID)
 	return err == nil && subtitle != nil
 }
 
 // GetSubtitleWithSummaries is not currently implemented
-func (s *SubtitleService) GetSubtitleWithSummaries(ctx context.Context, id int64) (*model.Subtitle, []*model.Summary, error) {
+func (s *SubtitleService) GetSubtitleWithSummaries(_ context.Context, _ int64) (*model.Subtitle, []*model.Summary, error) {
 	return nil, nil, fmt.Errorf("method not implemented")
 }
 
+// GetDB returns the underlying database connection.
 func (s *SubtitleService) GetDB() *sqlx.DB {
 	return s.db
 }
 
+// GetConfig returns the service configuration.
 func (s *SubtitleService) GetConfig() *config.Config {
 	return s.cfg
 }
 
+// GetSubtitleMetadata retrieves subtitle metadata for the given video ID.
 func (s *SubtitleService) GetSubtitleMetadata(ctx context.Context, videoID string) (*model.SubtitleMetadata, error) {
 	subtitle, err := s.subtitleRepo.GetSubtitle(ctx, videoID)
 	if err != nil {
@@ -196,11 +210,13 @@ func (s *SubtitleService) GetSubtitleMetadata(ctx context.Context, videoID strin
 	return metadata, nil
 }
 
+// FetchAndSaveMetadata fetches video metadata from YouTube and persists it.
 func (s *SubtitleService) FetchAndSaveMetadata(ctx context.Context, videoID string) (*model.SubtitleMetadata, error) {
 	metadataRaw, err := s.youtubeSvc.GetVideoMetadata(ctx, videoID, "auto")
 	if err != nil {
 		return nil, fmt.Errorf("failed to get video metadata: %w", err)
 	}
+
 	metadata := metadataRaw.Metadata
 
 	// Save metadata.json (always use structured metadata, not raw JSON)
@@ -208,6 +224,7 @@ func (s *SubtitleService) FetchAndSaveMetadata(ctx context.Context, videoID stri
 	if err != nil {
 		return nil, fmt.Errorf("failed to marshal metadata: %w", err)
 	}
+
 	if err := s.storage.SaveFile(ctx, filepath.Join(videoID, "metadata.json"), dataToSave); err != nil {
 		return nil, fmt.Errorf("failed to save metadata.json: %w", err)
 	}
@@ -336,6 +353,7 @@ func (s *SubtitleService) RetrySubtitle(ctx context.Context, videoID string) (*m
 			)
 			// Persist specific error type so frontend can hide the retry button on next refresh
 			_ = s.subtitleRepo.UpdateSubtitleErrorClassification(ctx, subtitle.ID, classification.TechnicalReason, true)
+
 			return nil, fmt.Errorf("cannot retry: %s (this is a permanent error, retry won't help)", classification.UserMessage)
 		}
 
@@ -366,9 +384,11 @@ func (s *SubtitleService) RetrySubtitle(ctx context.Context, videoID string) (*m
 	if !canRetry {
 		if currentStatus == "pending" || currentStatus == "processing" || currentStatus == "downloading" {
 			staleTime := time.Since(subtitle.UpdatedAt)
+
 			return nil, fmt.Errorf("cannot retry subtitle with status '%s': still processing (last update %v ago, need %v to be considered stale)",
 				currentStatus, staleTime.Round(time.Second), StaleSubtitleThreshold)
 		}
+
 		return nil, fmt.Errorf("cannot retry subtitle with status '%s': only failed or stale subtitles can be retried", currentStatus)
 	}
 

@@ -154,6 +154,7 @@ func (s *SummaryService) GenerateSummaryByVideoID(ctx context.Context, videoID s
 
 	subtitleID := subtitle.ID
 	templateID := summary.PromptTemplateID
+
 	if err := s.repo.MarkStaleSummariesFailed(ctx, subtitleID, templateID, summary.ID, "superseded by completed summary"); err != nil {
 		s.logger.Warn("failed to mark stale summaries as failed",
 			zap.Int64("subtitle_id", subtitleID),
@@ -345,15 +346,18 @@ func (s *SummaryService) prepareSummarySetup(
 	} else {
 		provider, err = s.providerFactory.GetDefaultProvider()
 	}
+
 	if err != nil {
 		return nil, fmt.Errorf("failed to get AI provider: %w", err)
 	}
 
 	subtitlePath := filepath.Join(subtitle.VideoID, "subtitle.txt")
+
 	contentBytes, err := s.storage.Get(ctx, subtitlePath)
 	if err != nil {
 		return nil, fmt.Errorf("failed to load subtitle content: %w", err)
 	}
+
 	content := string(contentBytes)
 
 	promptTemplate, err := s.promptRepo.Get(ctx, templateID)
@@ -395,6 +399,7 @@ func (s *SummaryService) prepareSummarySetup(
 	}
 
 	var userID *int64
+
 	if subtitle.UserID > 0 {
 		uid := subtitle.UserID
 		userID = &uid
@@ -517,6 +522,7 @@ func (s *SummaryService) GenerateSummaryWithTemplateForSummaryID(
 	existing.Model = setup.modelName
 	existing.Status = "processing"
 	existing.UpdatedAt = time.Now()
+
 	if err := s.repo.Update(ctx, existing); err != nil {
 		s.logger.Warn("failed to set summary to processing",
 			zap.String("summary_id", existing.ID),
@@ -552,7 +558,7 @@ func (s *SummaryService) runSummaryGeneration(
 	promptTemplate *template.Template,
 	provider AIProvider,
 	modelName string,
-	language string,
+	_ string,
 	needsChunking bool,
 	tokenCount int,
 	chunkSize int,
@@ -583,6 +589,7 @@ func (s *SummaryService) runSummaryGeneration(
 
 	summary.Status = "processing"
 	summary.UpdatedAt = time.Now()
+
 	if err := s.repo.Update(ctx, summary); err != nil {
 		s.logger.Warn("failed to set summary to processing",
 			zap.String("summary_id", summary.ID),
@@ -664,7 +671,6 @@ Now continue summarizing the next section. Integrate new information with the co
 				return resp.Content, resp.InputTokens, resp.OutputTokens, nil
 			},
 		)
-
 		if err != nil {
 			s.markSummaryFailed(ctx, summary, err, totalCost, startTime)
 			return nil, fmt.Errorf("failed to process chunks with refine chain: %w", err)
@@ -775,7 +781,6 @@ Partial summaries to combine:
 				return resp.Content, resp.InputTokens, resp.OutputTokens, nil
 			},
 		)
-
 		if err != nil {
 			s.markSummaryFailed(ctx, summary, err, totalCost, startTime)
 			return nil, fmt.Errorf("failed to process chunks: %w", err)
@@ -789,7 +794,7 @@ Partial summaries to combine:
 		chunkResult, err = s.chunkingStrategy.ProcessDirect(
 			ctx,
 			content,
-			func(ctx context.Context, text string) (string, int, int, error) {
+			func(ctx context.Context, _ string) (string, int, int, error) {
 				req := &CompletionRequest{
 					Model: modelName,
 					Messages: []Message{
@@ -809,6 +814,7 @@ Partial summaries to combine:
 						provider.GetProviderName(), modelName, "summarize",
 						req, &CompletionResponse{}, 0, duration, err,
 					)
+
 					return "", 0, 0, err
 				}
 
@@ -824,7 +830,6 @@ Partial summaries to combine:
 				return resp.Content, resp.InputTokens, resp.OutputTokens, nil
 			},
 		)
-
 		if err != nil {
 			s.markSummaryFailed(ctx, summary, err, totalCost, startTime)
 			return nil, fmt.Errorf("failed to generate summary: %w", err)
@@ -892,14 +897,17 @@ func (s *SummaryService) GetOrCreateSummary(
 				zap.String("summary_id", existing.ID),
 				zap.Int64("subtitle_id", subtitleID),
 			)
+
 			return existing, true, nil
 		}
+
 		if existing.Status == "pending" || existing.Status == "processing" {
 			s.logger.Info("found in-flight summary",
 				zap.String("summary_id", existing.ID),
 				zap.Int64("subtitle_id", subtitleID),
 				zap.String("status", existing.Status),
 			)
+
 			return existing, false, nil
 		}
 	}
@@ -926,9 +934,11 @@ func (s *SummaryService) GetOrCreateSummary(
 			summary.Provider = provider.GetProviderName()
 		}
 	}
+
 	if summary.Provider == "" {
 		summary.Provider = s.aiConfig.DefaultProvider
 	}
+
 	summary.Model = s.aiConfig.Summarization.DefaultModel
 
 	if err := s.repo.Create(ctx, summary); err != nil {
@@ -939,11 +949,13 @@ func (s *SummaryService) GetOrCreateSummary(
 				if existing.Status == "completed" {
 					return existing, true, nil
 				}
+
 				if existing.Status == "pending" || existing.Status == "processing" {
 					return existing, false, nil
 				}
 			}
 		}
+
 		return nil, false, fmt.Errorf("failed to create summary: %w", err)
 	}
 
@@ -957,15 +969,18 @@ func (s *SummaryService) GetOrCreateSummary(
 
 func (s *SummaryService) parseTemplate(templateStr string, language string) (*template.Template, error) {
 	normalized := s.normalizeTemplate(templateStr, language)
+
 	tmpl, err := template.New("prompt").Parse(normalized)
 	if err != nil {
 		return nil, fmt.Errorf("failed to parse template: %w", err)
 	}
+
 	return tmpl, nil
 }
 
 func (s *SummaryService) executeTemplate(tmpl *template.Template, content string) (string, error) {
 	var buf bytes.Buffer
+
 	data := map[string]string{
 		"Content": content,
 	}
@@ -979,11 +994,13 @@ func (s *SummaryService) executeTemplate(tmpl *template.Template, content string
 
 func (s *SummaryService) normalizeTemplate(templateStr string, language string) string {
 	if !strings.Contains(templateStr, "{{.Content}}") {
-		templateStr = templateStr + "\n\n{{.Content}}"
+		templateStr += "\n\n{{.Content}}"
 	}
+
 	if strings.TrimSpace(language) != "" {
 		templateStr = templateStr + "\n\nRespond in language: " + language
 	}
+
 	return templateStr
 }
 
@@ -1023,6 +1040,7 @@ func (s *SummaryService) autoSelectModel(modelName string, provider AIProvider, 
 func (s *SummaryService) effectiveChunkingLimits(providerName string, modelName string, promptOverheadTokens int) (int, int) {
 	chunkSize := s.aiConfig.Summarization.Chunking.ChunkSize
 	threshold := s.aiConfig.Summarization.Chunking.Threshold
+
 	contextLength := s.getModelContextLength(providerName, modelName)
 	if contextLength <= 0 {
 		return chunkSize, threshold
@@ -1037,12 +1055,14 @@ func (s *SummaryService) effectiveChunkingLimits(providerName string, modelName 
 			zap.Int("prompt_overhead_tokens", promptOverheadTokens),
 			zap.Int("max_tokens", s.aiConfig.Summarization.MaxTokens),
 		)
+
 		return chunkSize, threshold
 	}
 
 	if chunkSize <= 0 || maxInputTokens < chunkSize {
 		chunkSize = maxInputTokens
 	}
+
 	if threshold <= 0 || maxInputTokens < threshold {
 		threshold = maxInputTokens
 	}
@@ -1094,6 +1114,7 @@ func (s *SummaryService) calculateCost(inputTokens, outputTokens int, modelName,
 		s.logger.Warn("unknown provider for cost calculation",
 			zap.String("provider", providerName),
 		)
+
 		return 0.0
 	}
 
@@ -1121,6 +1142,7 @@ func (s *SummaryService) calculateCost(inputTokens, outputTokens int, modelName,
 		zap.String("provider", providerName),
 		zap.String("model", modelName),
 	)
+
 	return 0.0
 }
 

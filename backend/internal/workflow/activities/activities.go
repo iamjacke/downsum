@@ -12,6 +12,7 @@ import (
 	"github.com/Jacke/downsum/internal/model"
 	"github.com/Jacke/downsum/internal/service"
 	"github.com/Jacke/downsum/internal/workflow/source"
+	"github.com/Jacke/downsum/pkg/chunker"
 	"go.uber.org/zap"
 )
 
@@ -55,6 +56,7 @@ func NewActivities(
 	globalMu.Lock()
 	globalActivities = a
 	globalMu.Unlock()
+
 	return a
 }
 
@@ -62,6 +64,7 @@ func NewActivities(
 func getGlobalActivities() *Activities {
 	globalMu.RLock()
 	defer globalMu.RUnlock()
+
 	return globalActivities
 }
 
@@ -73,54 +76,66 @@ func getGlobalActivities() *Activities {
 // FetchContent is the package-level activity for fetching content.
 func FetchContent(ctx context.Context, input FetchInput) (*FetchOutput, error) {
 	a := getGlobalActivities()
+
 	if a == nil {
 		return nil, fmt.Errorf("activities not initialized")
 	}
+
 	return a.fetchContent(ctx, input)
 }
 
 // ExtractContent is the package-level activity for extracting content.
 func ExtractContent(ctx context.Context, input ExtractInput) (*ExtractOutput, error) {
 	a := getGlobalActivities()
+
 	if a == nil {
 		return nil, fmt.Errorf("activities not initialized")
 	}
+
 	return a.extractContent(ctx, input)
 }
 
 // ChunkContent is the package-level activity for chunking content.
 func ChunkContent(ctx context.Context, input ChunkInput) (*ChunkOutput, error) {
 	a := getGlobalActivities()
+
 	if a == nil {
 		return nil, fmt.Errorf("activities not initialized")
 	}
+
 	return a.chunkContent(ctx, input)
 }
 
 // EmbedChunks is the package-level activity for embedding chunks.
 func EmbedChunks(ctx context.Context, input EmbedInput) (*EmbedOutput, error) {
 	a := getGlobalActivities()
+
 	if a == nil {
 		return nil, fmt.Errorf("activities not initialized")
 	}
+
 	return a.embedChunks(ctx, input)
 }
 
 // Summarize is the package-level activity for summarization.
 func Summarize(ctx context.Context, input SummarizeInput) (*SummarizeOutput, error) {
 	a := getGlobalActivities()
+
 	if a == nil {
 		return nil, fmt.Errorf("activities not initialized")
 	}
+
 	return a.summarize(ctx, input)
 }
 
 // CheckSourceAvailability is the package-level activity for checking source availability.
 func CheckSourceAvailability(ctx context.Context, input CheckSourceInput) (*CheckSourceOutput, error) {
 	a := getGlobalActivities()
+
 	if a == nil {
 		return nil, fmt.Errorf("activities not initialized")
 	}
+
 	return a.checkSourceAvailability(ctx, input)
 }
 
@@ -274,7 +289,9 @@ func countWords(text string) int {
 	if text == "" {
 		return 0
 	}
+
 	words := strings.Fields(text)
+
 	return len(words)
 }
 
@@ -426,6 +443,7 @@ func (a *Activities) summarize(ctx context.Context, input SummarizeInput) (*Summ
 	}
 
 	var lastErr error
+
 	for _, providerName := range providers {
 		provider, err := a.providerFactory.GetProvider(providerName)
 		if err != nil {
@@ -434,6 +452,7 @@ func (a *Activities) summarize(ctx context.Context, input SummarizeInput) (*Summ
 				zap.Error(err),
 			)
 			lastErr = err
+
 			continue
 		}
 
@@ -472,6 +491,7 @@ func (a *Activities) summarize(ctx context.Context, input SummarizeInput) (*Summ
 				zap.Error(err),
 			)
 			lastErr = err
+
 			continue
 		}
 
@@ -520,6 +540,7 @@ type SaveContentInput struct {
 	WordCount      int    `json:"word_count"`
 	Language       string `json:"language,omitempty"`
 	RawContentPath string `json:"raw_content_path,omitempty"`
+	FullText       string `json:"full_text,omitempty"`
 }
 
 // SaveContentOutput is the output for SaveContentToNotebook activity.
@@ -530,9 +551,11 @@ type SaveContentOutput struct {
 // SaveContentToNotebook is the package-level activity for saving content.
 func SaveContentToNotebook(ctx context.Context, input SaveContentInput) (*SaveContentOutput, error) {
 	a := getGlobalActivities()
+
 	if a == nil {
 		return nil, fmt.Errorf("activities not initialized")
 	}
+
 	return a.saveContentToNotebook(ctx, input)
 }
 
@@ -555,6 +578,16 @@ func (a *Activities) saveContentToNotebook(ctx context.Context, input SaveConten
 	})
 	if err != nil {
 		return nil, fmt.Errorf("failed to save content: %w", err)
+	}
+
+	// Persist full text for BudgetManager context building
+	if input.FullText != "" {
+		if err := a.notebookSvc.UpdateContentFullText(ctx, content.ID, input.FullText); err != nil {
+			a.logger.Warn("failed to save content full text",
+				zap.String("content_id", content.ID),
+				zap.Error(err),
+			)
+		}
 	}
 
 	a.logger.Info("content saved to notebook",
@@ -581,9 +614,11 @@ type SaveChunksOutput struct {
 // SaveChunksToNotebook is the package-level activity for saving chunks.
 func SaveChunksToNotebook(ctx context.Context, input SaveChunksInput) (*SaveChunksOutput, error) {
 	a := getGlobalActivities()
+
 	if a == nil {
 		return nil, fmt.Errorf("activities not initialized")
 	}
+
 	return a.saveChunksToNotebook(ctx, input)
 }
 
@@ -646,9 +681,11 @@ type SaveSummaryOutput struct {
 // SaveSummaryToNotebook is the package-level activity for saving summaries.
 func SaveSummaryToNotebook(ctx context.Context, input SaveSummaryInput) (*SaveSummaryOutput, error) {
 	a := getGlobalActivities()
+
 	if a == nil {
 		return nil, fmt.Errorf("activities not initialized")
 	}
+
 	return a.saveSummaryToNotebook(ctx, input)
 }
 
@@ -674,6 +711,16 @@ func (a *Activities) saveSummaryToNotebook(ctx context.Context, input SaveSummar
 		return nil, fmt.Errorf("failed to save summary: %w", err)
 	}
 
+	// Persist summary text to content for BudgetManager
+	if input.ContentID != "" && input.Summary != "" {
+		if err := a.notebookSvc.UpdateContentSummaryText(ctx, input.ContentID, input.Summary); err != nil {
+			a.logger.Warn("failed to save content summary text",
+				zap.String("content_id", input.ContentID),
+				zap.Error(err),
+			)
+		}
+	}
+
 	a.logger.Info("summary saved to notebook",
 		zap.String("summary_id", summary.ID),
 		zap.String("notebook_id", input.NotebookID),
@@ -697,9 +744,11 @@ type UpdateSourceStatusOutput struct {
 // UpdateSourceStatus is the package-level activity for updating source status.
 func UpdateSourceStatus(ctx context.Context, input UpdateSourceStatusInput) (*UpdateSourceStatusOutput, error) {
 	a := getGlobalActivities()
+
 	if a == nil {
 		return nil, fmt.Errorf("activities not initialized")
 	}
+
 	return a.updateSourceStatus(ctx, input)
 }
 
@@ -727,12 +776,139 @@ func (a *Activities) updateSourceStatus(ctx context.Context, input UpdateSourceS
 // Helper functions
 // ============================================================================
 
+// ============================================================================
+// Hierarchical chunking + embedding activity
+// ============================================================================
+
+// HierarchicalIngestInput is the input for HierarchicalChunkAndEmbed activity.
+type HierarchicalIngestInput struct {
+	NotebookID string `json:"notebook_id"`
+	ContentID  string `json:"content_id"`
+	Text       string `json:"text"`
+	Title      string `json:"title"`
+}
+
+// HierarchicalIngestOutput is the output for HierarchicalChunkAndEmbed activity.
+type HierarchicalIngestOutput struct {
+	ContentID   string `json:"content_id"`
+	L1Count     int    `json:"l1_count"`
+	L2Count     int    `json:"l2_count"`
+	L3Count     int    `json:"l3_count"`
+	TotalChunks int    `json:"total_chunks"`
+	Embedded    int    `json:"embedded"`
+}
+
+// HierarchicalChunkAndEmbed is the package-level activity for hierarchical chunking and embedding.
+func HierarchicalChunkAndEmbed(ctx context.Context, input HierarchicalIngestInput) (*HierarchicalIngestOutput, error) {
+	a := getGlobalActivities()
+
+	if a == nil {
+		return nil, fmt.Errorf("activities not initialized")
+	}
+
+	return a.hierarchicalChunkAndEmbed(ctx, input)
+}
+
+// hierarchicalChunkAndEmbed uses pkg/chunker to produce L1/L2/L3 chunks,
+// persists them via NotebookService, and embeds them with level metadata.
+func (a *Activities) hierarchicalChunkAndEmbed(ctx context.Context, input HierarchicalIngestInput) (*HierarchicalIngestOutput, error) {
+	a.logger.Info("hierarchical chunk+embed",
+		zap.String("content_id", input.ContentID),
+		zap.Int("text_length", len(input.Text)),
+	)
+
+	if a.notebookSvc == nil {
+		return nil, fmt.Errorf("notebook service not available")
+	}
+
+	// 1. Hierarchical chunking
+	c := chunker.New(chunker.Config{})
+	hierChunks := c.Chunk(input.Text)
+
+	if len(hierChunks) == 0 {
+		return &HierarchicalIngestOutput{ContentID: input.ContentID}, nil
+	}
+
+	// 2. Convert to ChunkData for NotebookService
+	chunkData := make([]service.ChunkData, len(hierChunks))
+
+	var l1, l2, l3 int
+
+	for i, hc := range hierChunks {
+		chunkData[i] = service.ChunkData{
+			Content:   hc.Text,
+			Level:     int(hc.Level),
+			ParentID:  hc.ParentID,
+			CharStart: hc.CharStart,
+			CharEnd:   hc.CharEnd,
+		}
+		switch hc.Level {
+		case chunker.L1:
+			l1++
+		case chunker.L2:
+			l2++
+		case chunker.L3:
+			l3++
+		}
+	}
+
+	// 3. Persist chunks to SQLite
+	chunks, err := a.notebookSvc.CreateChunks(ctx, service.CreateChunksInput{
+		NotebookID: input.NotebookID,
+		ContentID:  input.ContentID,
+		Chunks:     chunkData,
+	})
+	if err != nil {
+		return nil, fmt.Errorf("failed to create hierarchical chunks: %w", err)
+	}
+
+	// 4. Embed all chunks with level metadata
+	texts := make([]string, len(chunks))
+	chunkIDs := make([]string, len(chunks))
+
+	levels := make([]int, len(chunks))
+
+	for i, ch := range chunks {
+		texts[i] = ch.Content
+		chunkIDs[i] = ch.ID
+		levels[i] = ch.Level
+	}
+
+	embedded, err := a.notebookSvc.EmbedChunks(ctx, service.EmbedChunksInput{
+		NotebookID: input.NotebookID,
+		ContentID:  input.ContentID,
+		ChunkIDs:   chunkIDs,
+		Texts:      texts,
+		Levels:     levels,
+	})
+	if err != nil {
+		a.logger.Warn("embedding failed for hierarchical chunks", zap.Error(err))
+		// Continue — chunks are persisted even if embedding fails
+	}
+
+	a.logger.Info("hierarchical chunk+embed completed",
+		zap.String("content_id", input.ContentID),
+		zap.Int("l1", l1), zap.Int("l2", l2), zap.Int("l3", l3),
+		zap.Int("embedded", embedded),
+	)
+
+	return &HierarchicalIngestOutput{
+		ContentID:   input.ContentID,
+		L1Count:     l1,
+		L2Count:     l2,
+		L3Count:     l3,
+		TotalChunks: len(chunks),
+		Embedded:    embedded,
+	}, nil
+}
+
 func buildSummaryPrompt(text, language, style string) string {
 	if language == "" {
 		language = "en"
 	}
 
 	styleInstruction := "Provide a clear and concise summary."
+
 	switch style {
 	case "brief":
 		styleInstruction = "Provide a very brief summary in 2-3 sentences."

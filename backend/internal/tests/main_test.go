@@ -14,10 +14,12 @@ type MockSubtitleService struct {
 
 func (m *MockSubtitleService) GetSubtitleContent(videoID, format string) ([]byte, error) {
 	args := m.Called(videoID, format)
+
 	val := args.Get(0)
 	if val == nil {
 		return nil, args.Error(1)
 	}
+
 	return val.([]byte), args.Error(1)
 }
 
@@ -26,31 +28,31 @@ func (m *MockSubtitleService) DeleteSubtitleContent(videoID string) error {
 	return args.Error(0)
 }
 
-func (m *MockSubtitleService) CreateSubtitle(ctx context.Context, subtitle *model.Subtitle) error {
+func (m *MockSubtitleService) CreateSubtitle(_ context.Context, _ *model.Subtitle) error {
 	return nil
 }
 
-func (m *MockSubtitleService) DeleteSubtitle(ctx context.Context, id string) error {
+func (m *MockSubtitleService) DeleteSubtitle(_ context.Context, _ string) error {
 	return nil
 }
 
-func (m *MockSubtitleService) GetSubtitleByID(ctx context.Context, id string) (*model.Subtitle, error) {
+func (m *MockSubtitleService) GetSubtitleByID(_ context.Context, _ string) (*model.Subtitle, error) {
 	return nil, nil
 }
 
-func (m *MockSubtitleService) GetSubtitles(ctx context.Context) ([]*model.Subtitle, error) {
+func (m *MockSubtitleService) GetSubtitles(_ context.Context) ([]*model.Subtitle, error) {
 	return nil, nil
 }
 
-func (m *MockSubtitleService) HasSubtitles(ctx context.Context, videoID string) bool {
+func (m *MockSubtitleService) HasSubtitles(_ context.Context, _ string) bool {
 	return false
 }
 
-func (m *MockSubtitleService) UpdateSubtitle(ctx context.Context, subtitle *model.Subtitle) error {
+func (m *MockSubtitleService) UpdateSubtitle(_ context.Context, _ *model.Subtitle) error {
 	return nil
 }
 
-func (m *MockSubtitleService) GetSubtitle(ctx context.Context, videoID string) (*model.Subtitle, error) {
+func (m *MockSubtitleService) GetSubtitle(_ context.Context, _ string) (*model.Subtitle, error) {
 	return nil, nil
 }
 

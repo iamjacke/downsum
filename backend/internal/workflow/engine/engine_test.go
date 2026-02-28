@@ -16,7 +16,8 @@ func TestNewEngine(t *testing.T) {
 	// Create temp directory for test database
 	tmpDir, err := os.MkdirTemp("", "workflow-test-*")
 	require.NoError(t, err)
-	defer os.RemoveAll(tmpDir)
+
+	defer func() { _ = os.RemoveAll(tmpDir) }()
 
 	config := Config{
 		DatabasePath:    tmpDir + "/workflow.db",
@@ -72,7 +73,8 @@ func TestEngine_RegisterWorkflow(t *testing.T) {
 
 	tmpDir, err := os.MkdirTemp("", "workflow-test-*")
 	require.NoError(t, err)
-	defer os.RemoveAll(tmpDir)
+
+	defer func() { _ = os.RemoveAll(tmpDir) }()
 
 	config := Config{
 		DatabasePath:    tmpDir + "/workflow.db",
@@ -93,7 +95,8 @@ func TestEngine_RegisterActivity(t *testing.T) {
 
 	tmpDir, err := os.MkdirTemp("", "workflow-test-*")
 	require.NoError(t, err)
-	defer os.RemoveAll(tmpDir)
+
+	defer func() { _ = os.RemoveAll(tmpDir) }()
 
 	config := Config{
 		DatabasePath:    tmpDir + "/workflow.db",
@@ -115,7 +118,8 @@ func TestEngine_WorkerOptions(t *testing.T) {
 
 	tmpDir, err := os.MkdirTemp("", "workflow-test-*")
 	require.NoError(t, err)
-	defer os.RemoveAll(tmpDir)
+
+	defer func() { _ = os.RemoveAll(tmpDir) }()
 
 	config := Config{
 		DatabasePath:    tmpDir + "/workflow.db",
@@ -138,7 +142,8 @@ func TestEngine_Heartbeat(t *testing.T) {
 
 	tmpDir, err := os.MkdirTemp("", "workflow-test-*")
 	require.NoError(t, err)
-	defer os.RemoveAll(tmpDir)
+
+	defer func() { _ = os.RemoveAll(tmpDir) }()
 
 	config := Config{
 		DatabasePath:    tmpDir + "/workflow.db",
@@ -175,7 +180,8 @@ func TestWaitForWorkflow_Timeout(t *testing.T) {
 
 	tmpDir, err := os.MkdirTemp("", "workflow-test-*")
 	require.NoError(t, err)
-	defer os.RemoveAll(tmpDir)
+
+	defer func() { _ = os.RemoveAll(tmpDir) }()
 
 	config := Config{
 		DatabasePath:    tmpDir + "/workflow.db",

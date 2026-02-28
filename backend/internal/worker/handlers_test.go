@@ -160,6 +160,7 @@ func TestHandleFetchTask_InvalidPayload(t *testing.T) {
 			err := handlers.HandleFetchTask(context.Background(), tt.task)
 			if tt.wantErr {
 				assert.Error(t, err)
+
 				if tt.errMsg != "" {
 					assert.Contains(t, err.Error(), tt.errMsg)
 				}

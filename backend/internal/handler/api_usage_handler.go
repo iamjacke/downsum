@@ -62,6 +62,7 @@ type GetUserUsageRequest struct {
 // @Router /usage/user/{userID} [get]
 func (h *APIUsageHandler) GetUserUsage(w http.ResponseWriter, r *http.Request) {
 	userIDStr := chi.URLParam(r, "userID")
+
 	userID, err := strconv.ParseInt(userIDStr, 10, 64)
 	if err != nil {
 		http.Error(w, "Invalid user ID", http.StatusBadRequest)
@@ -118,11 +119,12 @@ func (h *APIUsageHandler) GetUserUsage(w http.ResponseWriter, r *http.Request) {
 			zap.Int64("user_id", userID),
 			zap.Error(err))
 		http.Error(w, "Failed to get usage logs: "+err.Error(), http.StatusInternalServerError)
+
 		return
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(map[string]interface{}{
+	_ = json.NewEncoder(w).Encode(map[string]interface{}{
 		"user_id": userID,
 		"from":    from,
 		"to":      to,
@@ -155,12 +157,16 @@ func (h *APIUsageHandler) GetSummaryUsage(w http.ResponseWriter, r *http.Request
 			zap.String("summary_id", summaryID),
 			zap.Error(err))
 		http.Error(w, "Failed to get usage logs: "+err.Error(), http.StatusInternalServerError)
+
 		return
 	}
 
 	// Calculate totals
-	var totalInputTokens, totalOutputTokens int
-	var totalCost float64
+	var (
+		totalInputTokens, totalOutputTokens int
+		totalCost                           float64
+	)
+
 	operationCounts := make(map[string]int)
 
 	for _, log := range logs {
@@ -171,7 +177,7 @@ func (h *APIUsageHandler) GetSummaryUsage(w http.ResponseWriter, r *http.Request
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(map[string]interface{}{
+	_ = json.NewEncoder(w).Encode(map[string]interface{}{
 		"summary_id":          summaryID,
 		"total_calls":         len(logs),
 		"total_input_tokens":  totalInputTokens,
@@ -225,11 +231,12 @@ func (h *APIUsageHandler) GetStats(w http.ResponseWriter, r *http.Request) {
 		h.logger.Error("failed to get aggregated stats",
 			zap.Error(err))
 		http.Error(w, "Failed to get stats: "+err.Error(), http.StatusInternalServerError)
+
 		return
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(map[string]interface{}{
+	_ = json.NewEncoder(w).Encode(map[string]interface{}{
 		"from":  from,
 		"to":    to,
 		"stats": stats,
@@ -280,6 +287,7 @@ func (h *APIUsageHandler) ExportCSV(w http.ResponseWriter, r *http.Request) {
 		h.logger.Error("failed to get usage for export",
 			zap.Error(err))
 		http.Error(w, "Failed to export: "+err.Error(), http.StatusInternalServerError)
+
 		return
 	}
 
@@ -293,7 +301,7 @@ func (h *APIUsageHandler) ExportCSV(w http.ResponseWriter, r *http.Request) {
 	defer csvWriter.Flush()
 
 	// Write CSV header
-	csvWriter.Write([]string{
+	_ = csvWriter.Write([]string{
 		"Provider", "Total Calls", "Success Calls", "Error Calls",
 		"Total Input Tokens", "Total Output Tokens", "Total Cost",
 		"Avg Duration (ms)",
@@ -301,7 +309,7 @@ func (h *APIUsageHandler) ExportCSV(w http.ResponseWriter, r *http.Request) {
 
 	// Write provider stats
 	for provider, providerStats := range stats.ByProvider {
-		csvWriter.Write([]string{
+		_ = csvWriter.Write([]string{
 			provider,
 			strconv.Itoa(providerStats.TotalCalls),
 			strconv.Itoa(providerStats.SuccessCalls),

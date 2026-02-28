@@ -1,3 +1,5 @@
+// Package downsub provides a client for the DownSub API to fetch and download
+// YouTube subtitle files.
 package downsub
 
 import (
@@ -87,12 +89,14 @@ func Fetch(ctx context.Context, videoURL string) (*Result, error) {
 	if err != nil {
 		return nil, fmt.Errorf("downsub: create request: %w", err)
 	}
+
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set("Accept", "application/json")
 
 	// No client-level timeout — rely on the context deadline passed by the caller.
 	// For ASR (auto-generated) captions, downsub.com can take 60–90s to respond.
 	client := &http.Client{}
+
 	resp, err := client.Do(req)
 	if err != nil {
 		// Wrap network errors with YouTubeError for proper classification
@@ -121,9 +125,12 @@ func Fetch(ctx context.Context, videoURL string) (*Result, error) {
 		if msg == "" {
 			msg = "unknown error"
 		}
+
 		result.Status = "error"
+
 		// Parse YouTube-specific error from message
 		ytErr := apperrors.ParseYouTubeError(msg)
+
 		return result, ytErr
 	}
 
@@ -139,6 +146,7 @@ func Fetch(ctx context.Context, videoURL string) (*Result, error) {
 		result.Status = "404"
 		return result, apperrors.NewYouTubeError(apperrors.YouTubeErrorNoCaptions, "no subtitle token in response")
 	}
+
 	result.Status = "200"
 	result.Token = subtitleToken
 
@@ -154,9 +162,11 @@ func Download(ctx context.Context, res *Result, format string) ([]byte, error) {
 	if res == nil {
 		return nil, errors.New("downsub: result is nil")
 	}
+
 	if res.Token == "" {
 		return nil, ErrNoSubtitleToken
 	}
+
 	if format != "txt" && format != "srt" {
 		return nil, fmt.Errorf("downsub: unsupported format %q", format)
 	}
@@ -170,6 +180,7 @@ func Download(ctx context.Context, res *Result, format string) ([]byte, error) {
 	}
 
 	client := &http.Client{Timeout: 90 * time.Second}
+
 	resp, err := client.Do(req)
 	if err != nil {
 		return nil, fmt.Errorf("downsub: download request failed: %w", err)
@@ -227,6 +238,7 @@ func encryptCryptojsToken(plaintext, password string) (*cryptoJSPayload, error) 
 	}
 
 	key, iv := evpKDF([]byte(password), salt, 32, 16)
+
 	block, err := aes.NewCipher(key)
 	if err != nil {
 		return nil, fmt.Errorf("create cipher: %w", err)
@@ -246,6 +258,7 @@ func encryptCryptojsToken(plaintext, password string) (*cryptoJSPayload, error) 
 func evpKDF(password, salt []byte, keyLen, ivLen int) ([]byte, []byte) {
 	required := keyLen + ivLen
 	data := make([]byte, 0, required)
+
 	var prev []byte
 
 	for len(data) < required {
@@ -259,13 +272,16 @@ func evpKDF(password, salt []byte, keyLen, ivLen int) ([]byte, []byte) {
 
 	key := make([]byte, keyLen)
 	iv := make([]byte, ivLen)
+
 	copy(key, data[:keyLen])
 	copy(iv, data[keyLen:required])
+
 	return key, iv
 }
 
 func pkcs7Pad(data []byte, blockSize int) []byte {
 	padding := blockSize - len(data)%blockSize
 	padtext := bytes.Repeat([]byte{byte(padding)}, padding)
+
 	return append(data, padtext...)
 }

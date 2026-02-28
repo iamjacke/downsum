@@ -94,6 +94,7 @@ func (SummaryParams) TableName() string {
 // RAGStatus represents RAG processing status for a subtitle
 type RAGStatus string
 
+// RAG status constants define the possible processing states.
 const (
 	RAGStatusPending    RAGStatus = "pending"
 	RAGStatusProcessing RAGStatus = "processing"
@@ -108,7 +109,7 @@ const (
 	TierLevelComprehensive = 3
 )
 
-// Available focus areas for deep summaries
+// AvailableFocusAreas lists the available focus areas for deep summaries.
 var AvailableFocusAreas = []string{
 	"key_decisions",
 	"action_items",
@@ -122,7 +123,7 @@ var AvailableFocusAreas = []string{
 	"quotes",
 }
 
-// Available tone styles for summaries
+// AvailableToneStyles lists the available tone styles for summaries.
 var AvailableToneStyles = []string{
 	"formal",
 	"casual",

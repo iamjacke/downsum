@@ -13,6 +13,16 @@ type Provider interface {
 	DefaultModel() string
 }
 
+// QueryType classifies user queries for intelligent routing.
+type QueryType string
+
+const (
+	QueryTypeGeneral   QueryType = "general"
+	QueryTypeCode      QueryType = "code"
+	QueryTypeMath      QueryType = "math"
+	QueryTypeReasoning QueryType = "deep_reasoning"
+)
+
 // ChatRequest is the unified request for LLM chat completion.
 type ChatRequest struct {
 	// SystemPrompt is the system-level instruction.
@@ -25,6 +35,10 @@ type ChatRequest struct {
 	MaxTokens int
 	// ModelOverride optionally overrides the provider's default model.
 	ModelOverride string
+	// DocsBlock is a separate context block for Anthropic prompt caching.
+	DocsBlock string
+	// UseCache enables Anthropic prompt caching for system/docs blocks.
+	UseCache bool
 }
 
 // Message is a single conversation message.
@@ -39,6 +53,7 @@ type ChatResponse struct {
 	Content      string
 	InputTokens  int
 	OutputTokens int
+	CachedTokens int // tokens served from prompt cache
 	Model        string
 	Provider     string
 	FinishReason string
@@ -50,4 +65,21 @@ type RoutingRequest struct {
 	Tier string
 	// ModelOverride optionally forces a specific model regardless of tier.
 	ModelOverride string
+	// QueryType classifies the query for intelligent routing.
+	QueryType QueryType
+	// ContextTokens is the estimated context size in tokens.
+	ContextTokens int
+}
+
+// StreamChunk is a single piece of a streaming LLM response.
+type StreamChunk struct {
+	Delta string
+	Done  bool
+	Err   error
+}
+
+// StreamingProvider extends Provider with streaming support.
+type StreamingProvider interface {
+	Provider
+	ChatStream(ctx context.Context, req ChatRequest) (<-chan StreamChunk, error)
 }

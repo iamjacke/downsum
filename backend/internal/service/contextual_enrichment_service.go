@@ -118,19 +118,26 @@ func (s *ContextualEnrichmentService) EnrichChunks(
 
 	// Process chunks in batches
 	enrichedChunks := make([]*EnrichedChunk, len(chunks))
+
 	var wg sync.WaitGroup
+
 	var mu sync.Mutex
+
 	semaphore := make(chan struct{}, s.config.BatchSize)
 	errors := make([]error, len(chunks))
 
 	for i, chunk := range chunks {
 		wg.Add(1)
+
 		go func(idx int, c *model.SubtitleChunk) {
 			defer wg.Done()
+
 			semaphore <- struct{}{}
+
 			defer func() { <-semaphore }()
 
 			enriched, err := s.enrichSingleChunk(ctx, provider, c, fullDocument)
+
 			mu.Lock()
 			if err != nil {
 				errors[idx] = err
@@ -151,6 +158,7 @@ func (s *ContextualEnrichmentService) EnrichChunks(
 
 	// Log any errors
 	errorCount := 0
+
 	for _, err := range errors {
 		if err != nil {
 			errorCount++
@@ -179,6 +187,7 @@ func (s *ContextualEnrichmentService) enrichSingleChunk(
 	prompt := fmt.Sprintf(ContextualEnrichmentPrompt, truncatedDoc, chunk.Content)
 
 	var generatedContext string
+
 	var lastErr error
 
 	// Retry logic
@@ -187,14 +196,13 @@ func (s *ContextualEnrichmentService) enrichSingleChunk(
 			time.Sleep(s.config.RetryDelay * time.Duration(attempt))
 		}
 
-		resp, err := provider.GenerateCompletion(ctx, &CompletionRequest{
+		resp, err := provider.GenerateCompletion(ctx, &CompletionRequest{ //nolint:wsl_v5
 			Messages: []Message{
 				{Role: "user", Content: prompt},
 			},
 			MaxTokens:   s.config.MaxContextTokens,
 			Temperature: 0.3, // Low temperature for consistent, factual output
 		})
-
 		if err == nil {
 			generatedContext = resp.Content
 			break
@@ -270,7 +278,8 @@ func (s *ContextualEnrichmentService) GetEnrichedContent(chunk *model.SubtitleCh
 	if chunk.ChunkSummary != "" {
 		return fmt.Sprintf("%s\n\n---\n\n%s", chunk.ChunkSummary, chunk.Content)
 	}
-	return chunk.Content
+
+	return chunk.Content //nolint:wsl_v5
 }
 
 // Helper methods
@@ -284,6 +293,7 @@ func (s *ContextualEnrichmentService) wrapChunksWithoutContext(chunks []*model.S
 			EnrichedContent: chunk.Content,
 		}
 	}
+
 	return enriched
 }
 
@@ -351,6 +361,7 @@ func (s *ContextualEnrichmentService) EnrichSubtitleChunks(
 
 	// Update database and collect stats
 	var totalContextTokens int
+
 	for _, enriched := range enrichedChunks {
 		if enriched.Context != "" {
 			result.EnrichedCount++
@@ -370,5 +381,6 @@ func (s *ContextualEnrichmentService) EnrichSubtitleChunks(
 	}
 
 	result.ProcessingTime = time.Since(startTime)
+
 	return result, nil
 }

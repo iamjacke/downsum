@@ -42,12 +42,15 @@ func (s *PromptTemplateService) CreateTemplate(ctx context.Context, template *mo
 	if strings.TrimSpace(template.Language) == "" {
 		template.Language = "en"
 	}
+
 	if strings.TrimSpace(template.Intent) == "" {
 		template.Intent = "overview"
 	}
+
 	if template.Description == "" {
 		template.Description = ""
 	}
+
 	return s.promptRepo.Create(ctx, template)
 }
 

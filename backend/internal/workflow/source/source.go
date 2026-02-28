@@ -9,25 +9,37 @@ import (
 )
 
 // SourceType represents the type of content source.
-type SourceType string
+type SourceType string //nolint:revive
 
+// Supported source types.
 const (
+	// SourceTypeYouTube is the YouTube video source.
 	SourceTypeYouTube SourceType = "youtube"
-	SourceTypePDF     SourceType = "pdf"
-	SourceTypeDOCX    SourceType = "docx"
-	SourceTypeTXT     SourceType = "txt"
-	SourceTypeURL     SourceType = "url"
-	SourceTypeAudio   SourceType = "audio"
+	// SourceTypePDF is the PDF file source.
+	SourceTypePDF SourceType = "pdf"
+	// SourceTypeDOCX is the DOCX file source.
+	SourceTypeDOCX SourceType = "docx"
+	// SourceTypeTXT is the plain text file source.
+	SourceTypeTXT SourceType = "txt"
+	// SourceTypeURL is the web URL source.
+	SourceTypeURL SourceType = "url"
+	// SourceTypeAudio is the audio file source.
+	SourceTypeAudio SourceType = "audio"
 )
 
 // ContentType represents the type of extracted content.
 type ContentType string
 
+// Supported content types.
 const (
-	ContentTypeText     ContentType = "text"
+	// ContentTypeText is plain text content.
+	ContentTypeText ContentType = "text"
+	// ContentTypeMarkdown is markdown-formatted content.
 	ContentTypeMarkdown ContentType = "markdown"
+	// ContentTypeSubtitle is subtitle/caption content.
 	ContentTypeSubtitle ContentType = "subtitle"
-	ContentTypeAudio    ContentType = "audio"
+	// ContentTypeAudio is audio content.
+	ContentTypeAudio ContentType = "audio"
 )
 
 // RawContent represents the raw content fetched from a source.
@@ -162,7 +174,7 @@ type Source interface {
 }
 
 // SourceError represents an error from a content source.
-type SourceError struct {
+type SourceError struct { //nolint:revive
 	Source    SourceType
 	Input     string
 	Err       error

@@ -40,11 +40,12 @@ func NewLocalStorage(rootPath string) *LocalStorage {
 //
 // Returns:
 //   - error: Any error that occurred during the operation
-func (s *LocalStorage) Put(ctx context.Context, path string, data []byte) error {
+func (s *LocalStorage) Put(_ context.Context, path string, data []byte) error {
 	fullPath := filepath.Join(s.rootPath, path)
 	if err := os.MkdirAll(filepath.Dir(fullPath), 0755); err != nil {
 		return fmt.Errorf("failed to create directory: %w", err)
 	}
+
 	return os.WriteFile(fullPath, data, 0644)
 }
 
@@ -58,7 +59,7 @@ func (s *LocalStorage) Put(ctx context.Context, path string, data []byte) error 
 // Returns:
 //   - []byte: The file content
 //   - error: Any error that occurred during the operation
-func (s *LocalStorage) Get(ctx context.Context, path string) ([]byte, error) {
+func (s *LocalStorage) Get(_ context.Context, path string) ([]byte, error) {
 	fullPath := filepath.Join(s.rootPath, path)
 	return os.ReadFile(fullPath)
 }
@@ -74,7 +75,7 @@ func (s *LocalStorage) Get(ctx context.Context, path string) ([]byte, error) {
 // Returns:
 //   - io.ReadCloser: A reader for the file content
 //   - error: Any error that occurred during the operation
-func (s *LocalStorage) GetReader(ctx context.Context, path string) (io.ReadCloser, error) {
+func (s *LocalStorage) GetReader(_ context.Context, path string) (io.ReadCloser, error) {
 	fullPath := filepath.Join(s.rootPath, path)
 	return os.Open(fullPath)
 }
@@ -88,7 +89,7 @@ func (s *LocalStorage) GetReader(ctx context.Context, path string) (io.ReadClose
 //
 // Returns:
 //   - error: Any error that occurred during the operation
-func (s *LocalStorage) Delete(ctx context.Context, path string) error {
+func (s *LocalStorage) Delete(_ context.Context, path string) error {
 	fullPath := filepath.Join(s.rootPath, path)
 	return os.Remove(fullPath)
 }
@@ -103,15 +104,18 @@ func (s *LocalStorage) Delete(ctx context.Context, path string) error {
 // Returns:
 //   - bool: True if the file exists, false otherwise
 //   - error: Any error that occurred during the operation
-func (s *LocalStorage) Exists(ctx context.Context, path string) (bool, error) {
+func (s *LocalStorage) Exists(_ context.Context, path string) (bool, error) {
 	fullPath := filepath.Join(s.rootPath, path)
+
 	_, err := os.Stat(fullPath)
 	if err == nil {
 		return true, nil
 	}
+
 	if os.IsNotExist(err) {
 		return false, nil
 	}
+
 	return false, err
 }
 
@@ -125,21 +129,27 @@ func (s *LocalStorage) Exists(ctx context.Context, path string) (bool, error) {
 // Returns:
 //   - []string: List of file paths
 //   - error: Any error that occurred during the operation
-func (s *LocalStorage) List(ctx context.Context, prefix string) ([]string, error) {
+func (s *LocalStorage) List(_ context.Context, prefix string) ([]string, error) {
 	fullPath := filepath.Join(s.rootPath, prefix)
+
 	var files []string
+
 	err := filepath.Walk(fullPath, func(path string, info os.FileInfo, err error) error {
 		if err != nil {
 			return err
 		}
+
 		if !info.IsDir() {
 			relPath, err := filepath.Rel(s.rootPath, path)
 			if err != nil {
 				return err
 			}
+
 			files = append(files, relPath)
 		}
+
 		return nil
 	})
+
 	return files, err
 }

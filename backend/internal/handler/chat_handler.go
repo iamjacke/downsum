@@ -56,6 +56,7 @@ func (h *ChatHandler) HandleChat(w http.ResponseWriter, r *http.Request) {
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		h.logger.Error("failed to decode chat request", zap.Error(err))
 		writeJSONError(w, "Invalid request body", http.StatusBadRequest)
+
 		return
 	}
 
@@ -64,6 +65,7 @@ func (h *ChatHandler) HandleChat(w http.ResponseWriter, r *http.Request) {
 		writeJSONError(w, "subtitle_id is required and must be positive", http.StatusBadRequest)
 		return
 	}
+
 	if req.Message == "" {
 		writeJSONError(w, "message is required", http.StatusBadRequest)
 		return
@@ -77,11 +79,13 @@ func (h *ChatHandler) HandleChat(w http.ResponseWriter, r *http.Request) {
 			zap.Error(err),
 		)
 		writeJSONError(w, "Failed to process chat request: "+err.Error(), http.StatusInternalServerError)
+
 		return
 	}
 
 	// Return response
 	w.Header().Set("Content-Type", "application/json")
+
 	if err := json.NewEncoder(w).Encode(response); err != nil {
 		h.logger.Error("failed to encode chat response", zap.Error(err))
 	}
@@ -107,10 +111,12 @@ func (h *ChatHandler) HandleChatStream(w http.ResponseWriter, r *http.Request) {
 
 	// Parse query parameters
 	subtitleIDStr := r.URL.Query().Get("subtitle_id")
+
 	subtitleID, err := strconv.ParseInt(subtitleIDStr, 10, 64)
 	if err != nil || subtitleID <= 0 {
 		h.logger.Error("invalid subtitle_id", zap.String("subtitle_id", subtitleIDStr))
 		writeJSONError(w, "Invalid subtitle_id", http.StatusBadRequest)
+
 		return
 	}
 
@@ -122,10 +128,12 @@ func (h *ChatHandler) HandleChatStream(w http.ResponseWriter, r *http.Request) {
 
 	// Parse optional history
 	var history []model.ChatMessage
+
 	historyStr := r.URL.Query().Get("history")
 	if historyStr != "" {
 		if err := json.Unmarshal([]byte(historyStr), &history); err != nil {
 			h.logger.Warn("failed to parse history, ignoring", zap.Error(err))
+
 			history = nil
 		}
 	}
@@ -142,6 +150,7 @@ func (h *ChatHandler) HandleChatStream(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		h.logger.Error("streaming not supported")
 		writeJSONError(w, "Streaming not supported", http.StatusInternalServerError)
+
 		return
 	}
 
@@ -170,16 +179,20 @@ func (h *ChatHandler) HandleChatStream(w http.ResponseWriter, r *http.Request) {
 		data, marshalErr := json.Marshal(chunk)
 		if marshalErr != nil {
 			h.logger.Error("failed to marshal chunk", zap.Error(marshalErr))
+
 			hasError = true
 			// Send error event to client
-			fmt.Fprintf(w, "data: {\"type\":\"error\",\"error\":\"serialization failed\"}\n\n")
+			_, _ = fmt.Fprintf(w, "data: {\"type\":\"error\",\"error\":\"serialization failed\"}\n\n")
+
 			flusher.Flush()
+
 			return
 		}
-		fmt.Fprintf(w, "data: %s\n\n", data)
+
+		_, _ = fmt.Fprintf(w, "data: %s\n\n", data)
+
 		flusher.Flush()
 	})
-
 	if err != nil {
 		h.logger.Error("streaming chat error", zap.Error(err))
 		// Only send error if we haven't already sent one
@@ -189,16 +202,19 @@ func (h *ChatHandler) HandleChatStream(w http.ResponseWriter, r *http.Request) {
 				Error: err.Error(),
 			}
 			if data, marshalErr := json.Marshal(errChunk); marshalErr == nil {
-				fmt.Fprintf(w, "data: %s\n\n", data)
+				_, _ = fmt.Fprintf(w, "data: %s\n\n", data)
+
 				flusher.Flush()
 			}
+
 			hasError = true
 		}
 	}
 
 	// Only send [DONE] if there was no error
 	if !hasError {
-		fmt.Fprintf(w, "data: [DONE]\n\n")
+		_, _ = fmt.Fprintf(w, "data: [DONE]\n\n")
+
 		flusher.Flush()
 	}
 }

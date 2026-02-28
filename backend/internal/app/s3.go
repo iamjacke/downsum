@@ -32,6 +32,7 @@ func initS3Client() *s3.Client {
 		log.Println("⚠️ S3 credentials not provided. Running in local-only mode. Set S3_ACCESS_KEY_ID and S3_SECRET_ACCESS_KEY to enable S3 sync")
 		return nil
 	}
+
 	if region == "" {
 		region = "us-east-1" // default region
 	}
@@ -49,6 +50,7 @@ func initS3Client() *s3.Client {
 		log.Printf("❌ Failed to load S3 config: %v. Running in local-only mode", err)
 		return nil
 	}
+
 	cfg.APIOptions = nil
 
 	client := s3.NewFromConfig(cfg, func(o *s3.Options) {
@@ -59,5 +61,6 @@ func initS3Client() *s3.Client {
 	})
 
 	log.Println("✅ S3 client initialized successfully")
+
 	return client
 }

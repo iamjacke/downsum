@@ -40,10 +40,13 @@ func (r *SubtitleValidationResult) Error() error {
 	if r.IsValid() {
 		return nil
 	}
+
 	var errs []error
+
 	for _, e := range r.Errors {
 		errs = append(errs, e)
 	}
+
 	return errors.Join(errs...)
 }
 
@@ -64,6 +67,7 @@ func NewSubtitleValidatorWithOptions(minWordCount int) *SubtitleValidator {
 	if minWordCount < 1 {
 		minWordCount = 2
 	}
+
 	return &SubtitleValidator{
 		minWordCount: minWordCount,
 	}
@@ -98,6 +102,7 @@ func (v *SubtitleValidator) ValidateSubtitleFiles(ctx context.Context, storage S
 	result.Metadata = metadata
 
 	result.Valid = len(result.Errors) == 0
+
 	return result
 }
 
@@ -111,6 +116,7 @@ func (v *SubtitleValidator) ValidateSubtitleContent(content []byte, filename str
 			Field:   filename,
 			Message: "file is empty",
 		})
+
 		return errs
 	}
 
@@ -123,11 +129,13 @@ func (v *SubtitleValidator) ValidateSubtitleContent(content []byte, filename str
 			Field:   filename,
 			Message: "file is not valid UTF-8",
 		})
+
 		return errs
 	}
 
 	// Count words
 	text := string(content)
+
 	wordCount := countWords(text)
 	if wordCount < v.minWordCount {
 		errs = append(errs, SubtitleValidationError{
@@ -149,6 +157,7 @@ func (v *SubtitleValidator) ValidateMetadataContent(content []byte) (*model.Subt
 			Field:   "metadata.json",
 			Message: "file is empty",
 		})
+
 		return nil, errs
 	}
 
@@ -161,6 +170,7 @@ func (v *SubtitleValidator) ValidateMetadataContent(content []byte) (*model.Subt
 			Field:   "metadata.json",
 			Message: "file is not valid UTF-8",
 		})
+
 		return nil, errs
 	}
 
@@ -174,6 +184,7 @@ func (v *SubtitleValidator) ValidateMetadataContent(content []byte) (*model.Subt
 			Field:   "metadata.json",
 			Message: fmt.Sprintf("invalid JSON: %v", err),
 		})
+
 		return nil, errs
 	}
 
@@ -198,6 +209,7 @@ func (v *SubtitleValidator) ValidateMetadataContent(content []byte) (*model.Subt
 // validateSubtitleFile validates a single subtitle file.
 func (v *SubtitleValidator) validateSubtitleFile(ctx context.Context, storage StorageReader, videoID, filename string) []SubtitleValidationError {
 	var errs []SubtitleValidationError
+
 	path := videoID + "/" + filename
 
 	// Check existence
@@ -207,6 +219,7 @@ func (v *SubtitleValidator) validateSubtitleFile(ctx context.Context, storage St
 			Field:   filename,
 			Message: fmt.Sprintf("error checking file existence: %v", err),
 		})
+
 		return errs
 	}
 
@@ -215,6 +228,7 @@ func (v *SubtitleValidator) validateSubtitleFile(ctx context.Context, storage St
 			Field:   filename,
 			Message: "file does not exist",
 		})
+
 		return errs
 	}
 
@@ -225,6 +239,7 @@ func (v *SubtitleValidator) validateSubtitleFile(ctx context.Context, storage St
 			Field:   filename,
 			Message: fmt.Sprintf("error reading file: %v", err),
 		})
+
 		return errs
 	}
 
@@ -235,6 +250,7 @@ func (v *SubtitleValidator) validateSubtitleFile(ctx context.Context, storage St
 // validateMetadataFile validates the metadata.json file.
 func (v *SubtitleValidator) validateMetadataFile(ctx context.Context, storage StorageReader, videoID string) (*model.SubtitleInfo, []SubtitleValidationError) {
 	var errs []SubtitleValidationError
+
 	path := videoID + "/metadata.json"
 
 	// Check existence
@@ -244,6 +260,7 @@ func (v *SubtitleValidator) validateMetadataFile(ctx context.Context, storage St
 			Field:   "metadata.json",
 			Message: fmt.Sprintf("error checking file existence: %v", err),
 		})
+
 		return nil, errs
 	}
 
@@ -252,6 +269,7 @@ func (v *SubtitleValidator) validateMetadataFile(ctx context.Context, storage St
 			Field:   "metadata.json",
 			Message: "file does not exist",
 		})
+
 		return nil, errs
 	}
 
@@ -262,6 +280,7 @@ func (v *SubtitleValidator) validateMetadataFile(ctx context.Context, storage St
 			Field:   "metadata.json",
 			Message: fmt.Sprintf("error reading file: %v", err),
 		})
+
 		return nil, errs
 	}
 
@@ -274,12 +293,14 @@ func countWords(text string) int {
 	// Split by whitespace and count non-empty tokens
 	words := strings.Fields(text)
 	count := 0
+
 	for _, word := range words {
 		// Skip purely numeric or timing strings (like SRT timestamps)
 		if isMeaningfulWord(word) {
 			count++
 		}
 	}
+
 	return count
 }
 
@@ -300,6 +321,7 @@ func isMeaningfulWord(word string) bool {
 			return true // Contains non-digit, it's meaningful
 		}
 	}
+
 	return false // Purely numeric
 }
 

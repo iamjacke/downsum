@@ -470,9 +470,11 @@ func TestGroundedGenerationService_ConvertRerankCandidatesToSources(t *testing.T
 			if startTime, ok := c.Metadata["start_time"].(string); ok {
 				sources[i].StartTime = startTime
 			}
+
 			if endTime, ok := c.Metadata["end_time"].(string); ok {
 				sources[i].EndTime = endTime
 			}
+
 			if speaker, ok := c.Metadata["speaker"].(string); ok {
 				sources[i].Speaker = speaker
 			}
@@ -588,7 +590,8 @@ func BenchmarkGroundedGenerationService_ExtractCitations(b *testing.B) {
 	response := "According to [1], [3], [5], [7], [9], [11], [13], [15], [17], and [19], the answer involves multiple sources."
 
 	b.ResetTimer()
-	for i := 0; i < b.N; i++ {
+
+	for i := 0; i < b.N; i++ { //nolint:wsl_v5
 		_ = service.extractCitations(response, sources, &config)
 	}
 }
@@ -612,6 +615,7 @@ func BenchmarkGroundedGenerationService_BuildPrompt(b *testing.B) {
 	query := "What is the main topic discussed in the video and what are the key points?"
 
 	b.ResetTimer()
+
 	for i := 0; i < b.N; i++ {
 		_ = service.buildPrompt(query, sources, &config)
 	}
@@ -623,6 +627,7 @@ func BenchmarkGroundedGenerationService_ValidateCitations(b *testing.B) {
 	response := "According to [1], [2], [3], [4], [5], [6], [7], [8], [9], and [10], there are many sources cited in this response with [11], [12], [13] additional references."
 
 	b.ResetTimer()
+
 	for i := 0; i < b.N; i++ {
 		_, _ = service.ValidateCitations(response, 15)
 	}
@@ -632,7 +637,8 @@ func BenchmarkTruncateText(b *testing.B) {
 	text := "This is a longer piece of content that will be truncated in the preview to demonstrate the truncation functionality and ensure proper word boundary handling in the implementation."
 
 	b.ResetTimer()
-	for i := 0; i < b.N; i++ {
+
+	for i := 0; i < b.N; i++ { //nolint:wsl_v5
 		_ = truncateText(text, 100)
 	}
 }

@@ -1,3 +1,4 @@
+// Package metrics provides Prometheus metrics registration and instrumentation.
 package metrics
 
 import (

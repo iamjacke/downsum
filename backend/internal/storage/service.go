@@ -43,7 +43,7 @@ type Storage interface {
 // StorageService handles file storage operations for the application.
 // It provides functionality for managing files in both local storage and S3,
 // including caching mechanisms for improved performance.
-type StorageService struct {
+type StorageService struct { //nolint:revive
 	logger    *zap.Logger   // Logger for operation logging
 	basePath  string        // Base path for local storage
 	cache     *sync.Map     // Thread-safe cache for file contents
@@ -78,6 +78,7 @@ func NewStorageService(logger *zap.Logger) *StorageService {
 		logger.Error("Failed to get working directory",
 			zap.Error(err),
 		)
+
 		backendDir = "."
 	}
 
@@ -148,7 +149,8 @@ func (s *StorageService) safePath(path string) (string, error) {
 	return clean, nil
 }
 
-func (s *StorageService) GetFile(ctx context.Context, path string) ([]byte, error) {
+// GetFile returns the content of a file from storage, checking the cache first.
+func (s *StorageService) GetFile(_ context.Context, path string) ([]byte, error) {
 	cacheKey := fmt.Sprintf("file:%s", path)
 
 	// Check cache first
@@ -157,6 +159,7 @@ func (s *StorageService) GetFile(ctx context.Context, path string) ([]byte, erro
 			s.logger.Debug("cache hit",
 				zap.String("path", path),
 			)
+
 			return ce.data, nil
 		}
 		// Entry expired, delete it
@@ -168,6 +171,7 @@ func (s *StorageService) GetFile(ctx context.Context, path string) ([]byte, erro
 	if err != nil {
 		return nil, err
 	}
+
 	s.logger.Debug("reading file from disk",
 		zap.String("relative_path", path),
 		zap.String("full_path", fullPath),
@@ -179,6 +183,7 @@ func (s *StorageService) GetFile(ctx context.Context, path string) ([]byte, erro
 			zap.String("path", fullPath),
 			zap.Error(err),
 		)
+
 		return nil, fmt.Errorf("failed to read file: %w", err)
 	}
 
@@ -206,14 +211,16 @@ func (s *StorageService) GetFile(ctx context.Context, path string) ([]byte, erro
 //
 // Returns:
 //   - error: Any error that occurred during the operation
-func (s *StorageService) SaveFile(ctx context.Context, path string, content []byte) error {
+func (s *StorageService) SaveFile(_ context.Context, path string, content []byte) error {
 	fullPath, err := s.safePath(path)
 	if err != nil {
 		return err
 	}
+
 	if err := os.MkdirAll(filepath.Dir(fullPath), 0755); err != nil {
 		return errors.NewStorageError("failed to create directory", err)
 	}
+
 	if err := os.WriteFile(fullPath, content, 0644); err != nil {
 		return errors.NewStorageError("failed to write file", err)
 	}
@@ -234,11 +241,12 @@ func (s *StorageService) SaveFile(ctx context.Context, path string, content []by
 //
 // Returns:
 //   - error: Any error that occurred during the operation
-func (s *StorageService) DeleteFile(ctx context.Context, path string) error {
+func (s *StorageService) DeleteFile(_ context.Context, path string) error {
 	fullPath, err := s.safePath(path)
 	if err != nil {
 		return err
 	}
+
 	if err := os.Remove(fullPath); err != nil && !os.IsNotExist(err) {
 		return errors.NewStorageError("failed to delete file", err)
 	}
@@ -260,7 +268,7 @@ func (s *StorageService) DeleteFile(ctx context.Context, path string) error {
 // Returns:
 //   - []string: List of file paths
 //   - error: Any error that occurred during the operation
-func (s *StorageService) ListFiles(ctx context.Context, path string) ([]string, error) {
+func (s *StorageService) ListFiles(_ context.Context, path string) ([]string, error) {
 	fullPath, err := s.safePath(path)
 	if err != nil {
 		return nil, err
@@ -297,34 +305,38 @@ func (s *StorageService) ListFiles(ctx context.Context, path string) ([]string, 
 // Returns:
 //   - bool: True if the file exists, false otherwise
 //   - error: Any error that occurred during the operation
-func (s *StorageService) FileExists(ctx context.Context, path string) (bool, error) {
+func (s *StorageService) FileExists(_ context.Context, path string) (bool, error) {
 	fullPath, err := s.safePath(path)
 	if err != nil {
 		return false, err
 	}
-	//s.logger.Info("Checking if file exists",
-	//	zap.String("relative_path", path),
-	//	zap.String("full_path", fullPath),
-	//	zap.String("base_path", s.basePath),
-	//)
+	// s.logger.Info("Checking if file exists",
+	// 	zap.String("relative_path", path),
+	// 	zap.String("full_path", fullPath),
+	// 	zap.String("base_path", s.basePath),
+	// )
 
 	_, err = os.Stat(fullPath)
 	if err == nil {
-		//s.logger.Info("File exists",
-		//	zap.String("path", fullPath),
-		//)
+		// s.logger.Info("File exists",
+		// 	zap.String("path", fullPath),
+		// )
 		return true, nil
 	}
+
 	if os.IsNotExist(err) {
 		s.logger.Info("File does not exist",
 			zap.String("path", fullPath),
 		)
+
 		return false, nil
 	}
+
 	s.logger.Error("Error checking file existence",
 		zap.String("path", fullPath),
 		zap.Error(err),
 	)
+
 	return false, err
 }
 
@@ -367,6 +379,7 @@ func (s *StorageService) DeleteFromS3(videoID string) error {
 	if s.s3Deleter == nil {
 		s.logger.Debug("S3 deleter not configured, skipping S3 deletion",
 			zap.String("video_id", videoID))
+
 		return nil
 	}
 
@@ -385,6 +398,7 @@ func (s *StorageService) DeleteFromS3(videoID string) error {
 			zap.String("video_id", videoID),
 			zap.String("bucket", s.bucket),
 			zap.Error(err))
+
 		return errors.NewStorageError("failed to delete from S3", err)
 	}
 
@@ -411,7 +425,10 @@ func (s *StorageService) StoragePath() string {
 //
 // Returns:
 //   - error: Any error that occurred during the operation
-func (s *StorageService) UploadToS3(videoID string) error {
+// UploadToS3 uploads a directory to S3.
+//
+// Note: This is a placeholder for future S3 implementation.
+func (s *StorageService) UploadToS3(_ string) error {
 	return nil // S3 upload not implemented in this stub
 }
 
@@ -444,11 +461,12 @@ func (s *StorageService) Exists(ctx context.Context, path string) (bool, error) 
 // Returns:
 //   - io.ReadCloser: A reader for the file content
 //   - error: Any error that occurred during the operation
-func (s *StorageService) GetReader(ctx context.Context, path string) (io.ReadCloser, error) {
+func (s *StorageService) GetReader(_ context.Context, path string) (io.ReadCloser, error) {
 	fullPath, err := s.safePath(path)
 	if err != nil {
 		return nil, err
 	}
+
 	return os.Open(fullPath)
 }
 
@@ -461,7 +479,7 @@ func (s *StorageService) GetReader(ctx context.Context, path string) (io.ReadClo
 // Returns:
 //   - []string: List of file paths
 //   - error: Any error that occurred during the operation
-func (s *StorageService) List(ctx context.Context, prefix string) ([]string, error) {
+func (s *StorageService) List(_ context.Context, prefix string) ([]string, error) {
 	fullPath, err := s.safePath(prefix)
 	if err != nil {
 		return nil, err

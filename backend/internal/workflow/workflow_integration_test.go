@@ -171,7 +171,7 @@ func TestDefaultRegistry_WithYouTube(t *testing.T) {
 // Mock for ContentServicePort
 type mockContentServicePort struct{}
 
-func (m *mockContentServicePort) GetSubtitleGoOutputWithRetry(ctx context.Context, videoID string, maxRetries int) (*source.SubtitleOutput, error) {
+func (m *mockContentServicePort) GetSubtitleGoOutputWithRetry(_ context.Context, videoID string, _ int) (*source.SubtitleOutput, error) {
 	return &source.SubtitleOutput{
 		Title:   "Test Video",
 		Token:   "test-token",
@@ -179,6 +179,6 @@ func (m *mockContentServicePort) GetSubtitleGoOutputWithRetry(ctx context.Contex
 	}, nil
 }
 
-func (m *mockContentServicePort) DownloadAndSaveSubtitleWithPyOut(ctx context.Context, videoID, format string, pyOut *source.SubtitleOutput) ([]byte, error) {
+func (m *mockContentServicePort) DownloadAndSaveSubtitleWithPyOut(_ context.Context, _ string, _ string, _ *source.SubtitleOutput) ([]byte, error) {
 	return []byte("Test subtitle content"), nil
 }

@@ -45,16 +45,21 @@ func (s *UserSettingsService) GetSettings(ctx context.Context, userID int64) (*m
 				Theme:     "default",
 				ColorMode: "system",
 			}
+
 			err = s.repo.Create(ctx, settings)
 			if err != nil {
 				s.logger.Error("Failed to create default user settings", zap.Error(err))
 				return nil, err
 			}
+
 			s.logger.Info("Created default user settings", zap.Any("settings", settings))
+
 			return settings, nil
 		}
+
 		return nil, err
 	}
+
 	return settings, nil
 }
 

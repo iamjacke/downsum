@@ -1,3 +1,4 @@
+// Package youtube provides a client for interacting with the YouTube Data API.
 package youtube
 
 import (
@@ -51,6 +52,7 @@ func (s *Service) testConnection() error {
 
 	// Try to get a test video (using a known video ID)
 	call := s.client.Videos.List([]string{"snippet"}).Id("dQw4w9WgXcQ")
+
 	_, err := call.Context(ctx).Do()
 	if err != nil {
 		return fmt.Errorf("API test failed: %w", err)
@@ -60,7 +62,7 @@ func (s *Service) testConnection() error {
 }
 
 // GetVideoInfo retrieves information about a YouTube video
-func (s *Service) GetVideoInfo(ctx context.Context, videoID string) (*youtube.Video, error) {
+func (s *Service) GetVideoInfo(_ context.Context, videoID string) (*youtube.Video, error) {
 	if videoID == "" {
 		return nil, fmt.Errorf("video ID is required")
 	}

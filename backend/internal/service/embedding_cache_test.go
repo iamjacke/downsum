@@ -12,6 +12,7 @@ import (
 func TestEmbeddingCache_BasicOperations(t *testing.T) {
 	logger := zap.NewNop()
 	cache := NewEmbeddingCache(100, time.Hour, logger)
+
 	defer cache.Close()
 
 	// Test Set and Get
@@ -32,6 +33,7 @@ func TestEmbeddingCache_BasicOperations(t *testing.T) {
 func TestEmbeddingCache_TTLExpiration(t *testing.T) {
 	logger := zap.NewNop()
 	cache := NewEmbeddingCache(100, 50*time.Millisecond, logger)
+
 	defer cache.Close()
 
 	text := "test text"
@@ -53,7 +55,9 @@ func TestEmbeddingCache_TTLExpiration(t *testing.T) {
 
 func TestEmbeddingCache_MaxSize(t *testing.T) {
 	logger := zap.NewNop()
+
 	cache := NewEmbeddingCache(3, time.Hour, logger)
+
 	defer cache.Close()
 
 	// Add 4 items to a cache with max size 3
@@ -63,6 +67,7 @@ func TestEmbeddingCache_MaxSize(t *testing.T) {
 
 	// At least one should be evicted
 	found := 0
+
 	for i := 0; i < 4; i++ {
 		if _, ok := cache.Get(string(rune('a' + i))); ok {
 			found++
@@ -75,6 +80,7 @@ func TestEmbeddingCache_MaxSize(t *testing.T) {
 func TestEmbeddingCache_GetMulti(t *testing.T) {
 	logger := zap.NewNop()
 	cache := NewEmbeddingCache(100, time.Hour, logger)
+
 	defer cache.Close()
 
 	// Cache some embeddings
@@ -94,6 +100,7 @@ func TestEmbeddingCache_GetMulti(t *testing.T) {
 func TestEmbeddingCache_SetMulti(t *testing.T) {
 	logger := zap.NewNop()
 	cache := NewEmbeddingCache(100, time.Hour, logger)
+
 	defer cache.Close()
 
 	texts := []string{"a", "b", "c"}
@@ -111,6 +118,7 @@ func TestEmbeddingCache_SetMulti(t *testing.T) {
 func TestEmbeddingCache_Stats(t *testing.T) {
 	logger := zap.NewNop()
 	cache := NewEmbeddingCache(100, time.Hour, logger)
+
 	defer cache.Close()
 
 	// Initial stats
@@ -136,6 +144,7 @@ func TestEmbeddingCache_Stats(t *testing.T) {
 func TestEmbeddingCache_Clear(t *testing.T) {
 	logger := zap.NewNop()
 	cache := NewEmbeddingCache(100, time.Hour, logger)
+
 	defer cache.Close()
 
 	cache.Set("test1", []float32{1.0})

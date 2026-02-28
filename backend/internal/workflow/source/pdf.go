@@ -41,16 +41,18 @@ func (s *PDFSource) Validate(input string) error {
 		return NonRetryableError(SourceTypePDF, input, ErrCodeInvalidInput,
 			fmt.Errorf("file must have .pdf extension"))
 	}
+
 	return nil
 }
 
 // IsAvailable checks if the PDF file is accessible.
-func (s *PDFSource) IsAvailable(ctx context.Context, input string) (bool, error) {
+func (s *PDFSource) IsAvailable(_ context.Context, input string) (bool, error) {
 	info, err := os.Stat(input)
 	if err != nil {
 		if os.IsNotExist(err) {
 			return false, nil
 		}
+
 		return false, err
 	}
 
@@ -64,13 +66,14 @@ func (s *PDFSource) IsAvailable(ctx context.Context, input string) (bool, error)
 }
 
 // Fetch reads the PDF file and returns raw content.
-func (s *PDFSource) Fetch(ctx context.Context, input string, opts FetchOptions) (*RawContent, error) {
+func (s *PDFSource) Fetch(_ context.Context, input string, _ FetchOptions) (*RawContent, error) {
 	// Check if file exists
 	info, err := os.Stat(input)
 	if err != nil {
 		if os.IsNotExist(err) {
 			return nil, NonRetryableError(SourceTypePDF, input, ErrCodeNotFound, err)
 		}
+
 		return nil, RetryableError(SourceTypePDF, input, ErrCodeUnavailable, err)
 	}
 
@@ -107,7 +110,7 @@ func (s *PDFSource) Fetch(ctx context.Context, input string, opts FetchOptions) 
 }
 
 // Extract extracts text content from PDF.
-func (s *PDFSource) Extract(ctx context.Context, raw *RawContent) (*ExtractedContent, error) {
+func (s *PDFSource) Extract(_ context.Context, raw *RawContent) (*ExtractedContent, error) {
 	reader := bytes.NewReader(raw.Data)
 
 	// Parse PDF
@@ -117,9 +120,11 @@ func (s *PDFSource) Extract(ctx context.Context, raw *RawContent) (*ExtractedCon
 			fmt.Errorf("failed to parse PDF: %w", err))
 	}
 
-	var textBuilder strings.Builder
-	var chunks []Chunk
-	var sections []Section
+	var (
+		textBuilder strings.Builder
+		chunks      []Chunk
+		sections    []Section
+	)
 
 	numPages := pdfReader.NumPage()
 
@@ -192,11 +197,13 @@ func extractPageText(page pdf.Page) (string, error) {
 	}
 
 	var builder strings.Builder
+
 	for _, row := range rows {
 		for _, word := range row.Content {
 			builder.WriteString(word.S)
 			builder.WriteString(" ")
 		}
+
 		builder.WriteString("\n")
 	}
 
@@ -205,14 +212,14 @@ func extractPageText(page pdf.Page) (string, error) {
 
 // detectLanguage attempts to detect the language of the text.
 // Simple implementation - can be enhanced with a proper language detection library.
-func detectLanguage(text string) string {
+func detectLanguage(_ string) string {
 	// TODO: Implement proper language detection
 	// For now, return "en" as default
 	return "en"
 }
 
 // PDFFromReader creates a RawContent from an io.Reader.
-func PDFFromReader(ctx context.Context, r io.Reader, filename string) (*RawContent, error) {
+func PDFFromReader(_ context.Context, r io.Reader, filename string) (*RawContent, error) {
 	data, err := io.ReadAll(io.LimitReader(r, MaxPDFSize+1))
 	if err != nil {
 		return nil, RetryableError(SourceTypePDF, filename, ErrCodeUnavailable, err)

@@ -33,6 +33,7 @@ func (l *APIUsageLogger) LogAPICall(ctx context.Context, log *model.APIUsageLog)
 			zap.String("operation", log.Operation),
 			zap.Error(err),
 		)
+
 		return err
 	}
 
@@ -86,6 +87,7 @@ func (l *APIUsageLogger) LogCompletionRequest(
 	if len(respContent) > 1000 {
 		respContent = respContent[:1000] + "... [truncated]"
 	}
+
 	respJSON, _ := json.Marshal(map[string]interface{}{
 		"content":       respContent,
 		"finish_reason": resp.FinishReason,
@@ -141,6 +143,7 @@ func (l *APIUsageLogger) GetAggregatedStats(ctx context.Context, from, to time.T
 		for _, ps := range providerStats {
 			totalDuration += ps.AvgDurationMs * ps.TotalCalls
 		}
+
 		stats.AverageDuration = totalDuration / stats.TotalCalls
 	}
 
@@ -186,6 +189,7 @@ func (l *APIUsageLogger) CleanupOldLogs(ctx context.Context, olderThan time.Dura
 			zap.Time("before", before),
 			zap.Error(err),
 		)
+
 		return err
 	}
 

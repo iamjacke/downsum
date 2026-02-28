@@ -1,3 +1,4 @@
+// Package i18n provides internationalization utilities and localized error messages.
 package i18n
 
 var (

@@ -30,24 +30,28 @@ func (s *TXTSource) Type() SourceType {
 // Validate validates the text file path.
 func (s *TXTSource) Validate(input string) error {
 	ext := strings.ToLower(filepath.Ext(input))
+
 	validExts := map[string]bool{
 		".txt": true, ".md": true, ".markdown": true,
 		".rst": true, ".text": true, ".log": true,
 	}
+
 	if !validExts[ext] {
 		return NonRetryableError(SourceTypeTXT, input, ErrCodeInvalidInput,
 			fmt.Errorf("unsupported text file extension: %s", ext))
 	}
+
 	return nil
 }
 
 // IsAvailable checks if the text file is accessible.
-func (s *TXTSource) IsAvailable(ctx context.Context, input string) (bool, error) {
+func (s *TXTSource) IsAvailable(_ context.Context, input string) (bool, error) {
 	info, err := os.Stat(input)
 	if err != nil {
 		if os.IsNotExist(err) {
 			return false, nil
 		}
+
 		return false, err
 	}
 
@@ -60,12 +64,13 @@ func (s *TXTSource) IsAvailable(ctx context.Context, input string) (bool, error)
 }
 
 // Fetch reads the text file and returns raw content.
-func (s *TXTSource) Fetch(ctx context.Context, input string, opts FetchOptions) (*RawContent, error) {
+func (s *TXTSource) Fetch(_ context.Context, input string, _ FetchOptions) (*RawContent, error) {
 	info, err := os.Stat(input)
 	if err != nil {
 		if os.IsNotExist(err) {
 			return nil, NonRetryableError(SourceTypeTXT, input, ErrCodeNotFound, err)
 		}
+
 		return nil, RetryableError(SourceTypeTXT, input, ErrCodeUnavailable, err)
 	}
 
@@ -106,7 +111,7 @@ func (s *TXTSource) Fetch(ctx context.Context, input string, opts FetchOptions) 
 }
 
 // Extract extracts content from text file (minimal processing needed).
-func (s *TXTSource) Extract(ctx context.Context, raw *RawContent) (*ExtractedContent, error) {
+func (s *TXTSource) Extract(_ context.Context, raw *RawContent) (*ExtractedContent, error) {
 	text := string(raw.Data)
 
 	// Split into chunks by paragraphs
@@ -136,6 +141,7 @@ func SplitTextIntoChunks(text string, chunkSize, overlap int) []Chunk {
 	}
 
 	var chunks []Chunk
+
 	start := 0
 	index := 0
 
@@ -177,6 +183,7 @@ func SplitTextIntoChunks(text string, chunkSize, overlap int) []Chunk {
 		if start <= chunks[len(chunks)-1].StartChar {
 			start = end
 		}
+
 		index++
 	}
 

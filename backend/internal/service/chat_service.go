@@ -65,6 +65,7 @@ func (s *ChatService) Chat(ctx context.Context, req *model.ChatRequest) (*model.
 	if req.SubtitleID <= 0 {
 		return nil, fmt.Errorf("invalid subtitle_id")
 	}
+
 	if strings.TrimSpace(req.Message) == "" {
 		return nil, fmt.Errorf("message cannot be empty")
 	}
@@ -88,14 +89,15 @@ func (s *ChatService) Chat(ctx context.Context, req *model.ChatRequest) (*model.
 			zap.Error(err),
 			zap.Int64("subtitle_id", req.SubtitleID),
 		)
+
 		chunks = nil
 	}
 
 	// Build context from retrieved chunks
-	context_text := s.buildContextFromChunks(chunks)
+	contextText := s.buildContextFromChunks(chunks)
 
 	// Build messages for AI completion
-	messages := s.buildChatMessages(req, context_text)
+	messages := s.buildChatMessages(req, contextText)
 
 	// Get model name
 	modelName := s.getModelName(req.Model)
@@ -120,7 +122,9 @@ func (s *ChatService) Chat(ctx context.Context, req *model.ChatRequest) (*model.
 	processingTime := time.Since(startTime).Milliseconds()
 
 	modelInfo, _ := provider.GetModelInfo(modelName)
+
 	var cost float64
+
 	if modelInfo != nil {
 		cost = float64(response.InputTokens)*modelInfo.InputPrice +
 			float64(response.OutputTokens)*modelInfo.OutputPrice
@@ -128,7 +132,7 @@ func (s *ChatService) Chat(ctx context.Context, req *model.ChatRequest) (*model.
 
 	// Log API usage
 	if s.apiUsageLogger != nil {
-		s.apiUsageLogger.LogCompletionRequest(
+		_ = s.apiUsageLogger.LogCompletionRequest(
 			ctx,
 			nil,      // userID - can be extracted from context if available
 			nil,      // summaryID - not applicable for chat
@@ -170,9 +174,11 @@ func (s *ChatService) getProvider(providerName, modelName string) (AIProvider, e
 	if providerName != "" {
 		return s.providerFactory.GetProvider(providerName)
 	}
+
 	if modelName != "" {
 		return s.providerFactory.GetProviderForModel(modelName)
 	}
+
 	return s.providerFactory.GetDefaultProvider()
 }
 
@@ -181,7 +187,8 @@ func (s *ChatService) getModelName(requestedModel string) string {
 	if requestedModel != "" {
 		return requestedModel
 	}
-	return s.aiConfig.Summarization.DefaultModel
+
+	return s.aiConfig.Summarization.DefaultModel //nolint:wsl_v5
 }
 
 // retrieveRelevantChunks retrieves relevant chunks for the query
@@ -209,13 +216,16 @@ func (s *ChatService) buildContextFromChunks(chunks []*HybridSearchResult) strin
 	sb.WriteString("Relevant context from the video transcript:\n\n")
 
 	for i, chunk := range chunks {
-		sb.WriteString(fmt.Sprintf("[%d] ", i+1))
+		fmt.Fprintf(&sb, "[%d] ", i+1)
+
 		if chunk.StartTime != "" {
-			sb.WriteString(fmt.Sprintf("[%s] ", chunk.StartTime))
+			fmt.Fprintf(&sb, "[%s] ", chunk.StartTime)
 		}
+
 		if chunk.Speaker != "" {
-			sb.WriteString(fmt.Sprintf("<%s> ", chunk.Speaker))
+			fmt.Fprintf(&sb, "<%s> ", chunk.Speaker)
 		}
+
 		sb.WriteString(chunk.Content)
 		sb.WriteString("\n\n")
 	}
@@ -224,11 +234,11 @@ func (s *ChatService) buildContextFromChunks(chunks []*HybridSearchResult) strin
 }
 
 // buildChatMessages builds the messages array for AI completion
-func (s *ChatService) buildChatMessages(req *model.ChatRequest, context_text string) []Message {
+func (s *ChatService) buildChatMessages(req *model.ChatRequest, contextText string) []Message {
 	messages := make([]Message, 0, len(req.History)+3)
 
 	// System message with instructions
-	systemPrompt := s.buildSystemPrompt(req.Language, context_text)
+	systemPrompt := s.buildSystemPrompt(req.Language, contextText)
 	messages = append(messages, Message{
 		Role:    "system",
 		Content: systemPrompt,
@@ -252,7 +262,7 @@ func (s *ChatService) buildChatMessages(req *model.ChatRequest, context_text str
 }
 
 // buildSystemPrompt builds the system prompt with context
-func (s *ChatService) buildSystemPrompt(language, context_text string) string {
+func (s *ChatService) buildSystemPrompt(language, contextText string) string {
 	lang := language
 	if lang == "" {
 		lang = "en"
@@ -268,11 +278,11 @@ func (s *ChatService) buildSystemPrompt(language, context_text string) string {
 	if lang == "ru" {
 		sb.WriteString("Please respond in Russian.\n\n")
 	} else if lang != "en" {
-		sb.WriteString(fmt.Sprintf("Please respond in %s.\n\n", lang))
+		fmt.Fprintf(&sb, "Please respond in %s.\n\n", lang)
 	}
 
-	if context_text != "" {
-		sb.WriteString(context_text)
+	if contextText != "" {
+		sb.WriteString(contextText)
 	} else {
 		sb.WriteString("No context available from the video transcript.\n")
 	}
@@ -310,7 +320,8 @@ func truncateForLog(s string, maxLen int) string {
 	if len(s) <= maxLen {
 		return s
 	}
-	return s[:maxLen] + "..."
+
+	return s[:maxLen] + "..." //nolint:wsl_v5
 }
 
 // ChatStreamCallback is called for each chunk in streaming response
@@ -329,6 +340,7 @@ func (s *ChatService) ChatStream(ctx context.Context, req *model.ChatRequest, on
 	if req.SubtitleID <= 0 {
 		return fmt.Errorf("invalid subtitle_id")
 	}
+
 	if strings.TrimSpace(req.Message) == "" {
 		return fmt.Errorf("message cannot be empty")
 	}
@@ -357,6 +369,7 @@ func (s *ChatService) ChatStream(ctx context.Context, req *model.ChatRequest, on
 			zap.Error(err),
 			zap.Int64("subtitle_id", req.SubtitleID),
 		)
+
 		chunks = nil
 	}
 
@@ -382,11 +395,14 @@ func (s *ChatService) ChatStream(ctx context.Context, req *model.ChatRequest, on
 
 	// Use WaitGroup and error channel to properly track goroutine
 	var wg sync.WaitGroup
+
 	errChan := make(chan error, 1)
 
 	wg.Add(1)
+
 	go func() {
 		defer wg.Done()
+
 		err := streamingProvider.GenerateCompletionStream(ctx, completionReq, streamChunks)
 		if err != nil {
 			errChan <- err
@@ -395,6 +411,7 @@ func (s *ChatService) ChatStream(ctx context.Context, req *model.ChatRequest, on
 
 	// Process stream chunks
 	var totalContent strings.Builder
+
 	var streamErr error
 
 	for chunk := range streamChunks {
@@ -402,12 +419,15 @@ func (s *ChatService) ChatStream(ctx context.Context, req *model.ChatRequest, on
 		select {
 		case <-ctx.Done():
 			streamErr = ctx.Err()
+
 			onChunk(&model.ChatStreamChunk{
 				Type:  "error",
 				Error: "Request cancelled",
 			})
+
 			// Wait for goroutine to finish
 			wg.Wait()
+
 			return streamErr
 		default:
 		}

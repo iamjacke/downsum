@@ -80,10 +80,12 @@ func (h *RAGHandler) RegisterRoutes(r chi.Router) {
 // @Router /rag/process/{subtitleID} [post]
 func (h *RAGHandler) ProcessForRAG(w http.ResponseWriter, r *http.Request) {
 	subtitleIDStr := chi.URLParam(r, "subtitleID")
+
 	subtitleID, err := strconv.ParseInt(subtitleIDStr, 10, 64)
 	if err != nil {
 		h.logger.Error("invalid subtitle ID", zap.String("subtitleID", subtitleIDStr), zap.Error(err))
 		writeJSONError(w, "Invalid subtitle ID", http.StatusBadRequest)
+
 		return
 	}
 
@@ -96,15 +98,17 @@ func (h *RAGHandler) ProcessForRAG(w http.ResponseWriter, r *http.Request) {
 		if err := h.pool.SubmitTask(task); err != nil {
 			h.logger.Error("failed to submit RAG task", zap.Int64("subtitleID", subtitleID), zap.Error(err))
 			writeJSONError(w, "Failed to queue RAG processing", http.StatusInternalServerError)
+
 			return
 		}
 
 		w.Header().Set("Content-Type", "application/json")
-		json.NewEncoder(w).Encode(map[string]interface{}{
+		_ = json.NewEncoder(w).Encode(map[string]interface{}{
 			"status":      "queued",
 			"subtitle_id": subtitleID,
 			"task_id":     task.ID,
 		})
+
 		return
 	}
 
@@ -112,11 +116,12 @@ func (h *RAGHandler) ProcessForRAG(w http.ResponseWriter, r *http.Request) {
 	if err := h.ragSvc.ProcessSubtitleForRAG(r.Context(), subtitleID); err != nil {
 		h.logger.Error("failed to process subtitle for RAG", zap.Int64("subtitleID", subtitleID), zap.Error(err))
 		writeJSONError(w, "Failed to process subtitle for RAG: "+err.Error(), http.StatusInternalServerError)
+
 		return
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(map[string]interface{}{
+	_ = json.NewEncoder(w).Encode(map[string]interface{}{
 		"status":      "completed",
 		"subtitle_id": subtitleID,
 	})
@@ -138,6 +143,7 @@ func (h *RAGHandler) GenerateBaseSummary(w http.ResponseWriter, r *http.Request)
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		h.logger.Error("failed to decode request", zap.Error(err))
 		writeJSONError(w, "Invalid request body", http.StatusBadRequest)
+
 		return
 	}
 
@@ -155,15 +161,17 @@ func (h *RAGHandler) GenerateBaseSummary(w http.ResponseWriter, r *http.Request)
 		if err := h.pool.SubmitTask(task); err != nil {
 			h.logger.Error("failed to submit base summary task", zap.Int64("subtitleID", req.SubtitleID), zap.Error(err))
 			writeJSONError(w, "Failed to queue base summary generation", http.StatusInternalServerError)
+
 			return
 		}
 
 		w.Header().Set("Content-Type", "application/json")
-		json.NewEncoder(w).Encode(map[string]interface{}{
+		_ = json.NewEncoder(w).Encode(map[string]interface{}{
 			"status":      "queued",
 			"subtitle_id": req.SubtitleID,
 			"task_id":     task.ID,
 		})
+
 		return
 	}
 
@@ -172,11 +180,12 @@ func (h *RAGHandler) GenerateBaseSummary(w http.ResponseWriter, r *http.Request)
 	if err != nil {
 		h.logger.Error("failed to generate base summary", zap.Int64("subtitleID", req.SubtitleID), zap.Error(err))
 		writeJSONError(w, "Failed to generate base summary: "+err.Error(), http.StatusInternalServerError)
+
 		return
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(resp)
+	_ = json.NewEncoder(w).Encode(resp)
 }
 
 // GetBaseSummary retrieves an existing base summary for a subtitle
@@ -194,10 +203,12 @@ func (h *RAGHandler) GenerateBaseSummary(w http.ResponseWriter, r *http.Request)
 // @Router /rag/summaries/base/{subtitleID} [get]
 func (h *RAGHandler) GetBaseSummary(w http.ResponseWriter, r *http.Request) {
 	subtitleIDStr := chi.URLParam(r, "subtitleID")
+
 	subtitleID, err := strconv.ParseInt(subtitleIDStr, 10, 64)
 	if err != nil {
 		h.logger.Error("invalid subtitle ID", zap.String("subtitleID", subtitleIDStr), zap.Error(err))
 		writeJSONError(w, "Invalid subtitle ID", http.StatusBadRequest)
+
 		return
 	}
 
@@ -215,11 +226,12 @@ func (h *RAGHandler) GetBaseSummary(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		h.logger.Error("failed to get base summary", zap.Int64("subtitleID", subtitleID), zap.Error(err))
 		writeJSONError(w, "Failed to get base summary: "+err.Error(), http.StatusInternalServerError)
+
 		return
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(resp)
+	_ = json.NewEncoder(w).Encode(resp)
 }
 
 // GenerateDeepSummary generates a focused deep summary using RAG retrieval
@@ -241,6 +253,7 @@ func (h *RAGHandler) GenerateDeepSummary(w http.ResponseWriter, r *http.Request)
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		h.logger.Error("failed to decode request", zap.Error(err))
 		writeJSONError(w, "Invalid request body", http.StatusBadRequest)
+
 		return
 	}
 
@@ -297,6 +310,7 @@ func (h *RAGHandler) GenerateDeepSummary(w http.ResponseWriter, r *http.Request)
 				zap.Error(err),
 			)
 			writeJSONError(w, "Failed to queue deep summary generation", http.StatusInternalServerError)
+
 			return
 		}
 
@@ -308,26 +322,37 @@ func (h *RAGHandler) GenerateDeepSummary(w http.ResponseWriter, r *http.Request)
 
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusAccepted)
-		json.NewEncoder(w).Encode(map[string]interface{}{
+		_ = json.NewEncoder(w).Encode(map[string]interface{}{
 			"status":      "queued",
 			"subtitle_id": req.SubtitleID,
 			"request_id":  requestID,
 			"task_id":     task.ID,
 			"message":     "Deep summary generation has been queued. Check task status for completion.",
 		})
+
 		return
 	}
 
-	// Synchronous processing
-	resp, err := h.ragSvc.GenerateDeepSummary(r.Context(), &req)
-	if err != nil {
-		h.logger.Error("failed to generate deep summary", zap.Int64("subtitleID", req.SubtitleID), zap.Error(err))
-		writeJSONError(w, "Failed to generate deep summary: "+err.Error(), http.StatusInternalServerError)
+	// Synchronous processing — prefer V2 (hierarchical) when available
+	var (
+		resp    *model.DeepSummaryResponse
+		svcErr  error
+	)
+	if h.ragSvc.HasHierarchicalPipeline() {
+		resp, svcErr = h.ragSvc.GenerateDeepSummaryV2(r.Context(), &req)
+	} else {
+		resp, svcErr = h.ragSvc.GenerateDeepSummary(r.Context(), &req)
+	}
+
+	if svcErr != nil {
+		h.logger.Error("failed to generate deep summary", zap.Int64("subtitleID", req.SubtitleID), zap.Error(svcErr))
+		writeJSONError(w, "Failed to generate deep summary: "+svcErr.Error(), http.StatusInternalServerError)
+
 		return
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(resp)
+	_ = json.NewEncoder(w).Encode(resp)
 }
 
 // GetSummaryCitations retrieves citations for a summary
@@ -353,11 +378,12 @@ func (h *RAGHandler) GetSummaryCitations(w http.ResponseWriter, r *http.Request)
 	if err != nil {
 		h.logger.Error("failed to get citations", zap.String("summaryID", summaryID), zap.Error(err))
 		writeJSONError(w, "Failed to get citations: "+err.Error(), http.StatusInternalServerError)
+
 		return
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(citations)
+	_ = json.NewEncoder(w).Encode(citations)
 }
 
 // Helper functions
@@ -367,13 +393,14 @@ func generateRequestID() string {
 	// Generate a unique request ID using timestamp + random bytes
 	timestamp := time.Now().UnixNano()
 	randomBytes := make([]byte, 8)
-	rand.Read(randomBytes)
+	_, _ = rand.Read(randomBytes)
 	timestampBytes := []byte{
 		byte(timestamp >> 56),
 		byte(timestamp >> 48),
 		byte(timestamp >> 40),
 		byte(timestamp >> 32),
 	}
+
 	return hex.EncodeToString(append(timestampBytes, randomBytes...))
 }
 
@@ -383,6 +410,7 @@ func isValidFocusArea(focus string) bool {
 			return true
 		}
 	}
+
 	return false
 }
 
@@ -392,13 +420,14 @@ func isValidToneStyle(tone string) bool {
 			return true
 		}
 	}
+
 	return false
 }
 
 func writeJSONError(w http.ResponseWriter, message string, status int) {
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(status)
-	json.NewEncoder(w).Encode(model.ErrorResponse{
+	_ = json.NewEncoder(w).Encode(model.ErrorResponse{
 		Error: message,
 	})
 }
@@ -441,6 +470,7 @@ func (h *RAGHandler) Search(w http.ResponseWriter, r *http.Request) {
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		h.logger.Error("failed to decode search request", zap.Error(err))
 		writeJSONError(w, "Invalid request body", http.StatusBadRequest)
+
 		return
 	}
 
@@ -469,6 +499,7 @@ func (h *RAGHandler) Search(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		h.logger.Error("search failed", zap.Int64("subtitle_id", req.SubtitleID), zap.Error(err))
 		writeJSONError(w, "Search failed: "+err.Error(), http.StatusInternalServerError)
+
 		return
 	}
 
@@ -480,11 +511,12 @@ func (h *RAGHandler) Search(w http.ResponseWriter, r *http.Request) {
 				filtered = append(filtered, r)
 			}
 		}
+
 		results = filtered
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(SearchResponse{
+	_ = json.NewEncoder(w).Encode(SearchResponse{
 		Results:    results,
 		TotalFound: len(results),
 		Query:      req.Query,
@@ -504,10 +536,12 @@ func (h *RAGHandler) Search(w http.ResponseWriter, r *http.Request) {
 // @Router /rag/subtitles/{subtitleID}/chunks [get]
 func (h *RAGHandler) GetChunks(w http.ResponseWriter, r *http.Request) {
 	subtitleIDStr := chi.URLParam(r, "subtitleID")
+
 	subtitleID, err := strconv.ParseInt(subtitleIDStr, 10, 64)
 	if err != nil {
 		h.logger.Error("invalid subtitle ID", zap.String("subtitleID", subtitleIDStr), zap.Error(err))
 		writeJSONError(w, "Invalid subtitle ID", http.StatusBadRequest)
+
 		return
 	}
 
@@ -520,11 +554,12 @@ func (h *RAGHandler) GetChunks(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		h.logger.Error("failed to get chunks", zap.Int64("subtitleID", subtitleID), zap.Error(err))
 		writeJSONError(w, "Failed to get chunks: "+err.Error(), http.StatusInternalServerError)
+
 		return
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(ChunksResponse{
+	_ = json.NewEncoder(w).Encode(ChunksResponse{
 		SubtitleID: subtitleID,
 		Chunks:     chunks,
 		TotalCount: len(chunks),
@@ -544,10 +579,12 @@ func (h *RAGHandler) GetChunks(w http.ResponseWriter, r *http.Request) {
 // @Router /rag/subtitles/{subtitleID}/index [post]
 func (h *RAGHandler) IndexSubtitle(w http.ResponseWriter, r *http.Request) {
 	subtitleIDStr := chi.URLParam(r, "subtitleID")
+
 	subtitleID, err := strconv.ParseInt(subtitleIDStr, 10, 64)
 	if err != nil {
 		h.logger.Error("invalid subtitle ID", zap.String("subtitleID", subtitleIDStr), zap.Error(err))
 		writeJSONError(w, "Invalid subtitle ID", http.StatusBadRequest)
+
 		return
 	}
 
@@ -559,11 +596,12 @@ func (h *RAGHandler) IndexSubtitle(w http.ResponseWriter, r *http.Request) {
 	if err := h.hybridSearch.IndexSubtitle(r.Context(), subtitleID); err != nil {
 		h.logger.Error("failed to index subtitle", zap.Int64("subtitleID", subtitleID), zap.Error(err))
 		writeJSONError(w, "Failed to index subtitle: "+err.Error(), http.StatusInternalServerError)
+
 		return
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(map[string]interface{}{
+	_ = json.NewEncoder(w).Encode(map[string]interface{}{
 		"status":      "indexed",
 		"subtitle_id": subtitleID,
 	})

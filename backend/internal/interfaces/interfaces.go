@@ -1,3 +1,4 @@
+// Package interfaces defines shared service and repository contracts.
 package interfaces
 
 import (

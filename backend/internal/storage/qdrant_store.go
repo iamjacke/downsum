@@ -23,9 +23,11 @@ func NewQdrantStore(cfg config.QdrantConfig, dimensions int, logger *zap.Logger)
 	if cfg.Host == "" {
 		cfg.Host = "localhost"
 	}
+
 	if cfg.Port == 0 {
 		cfg.Port = 6334 // Default gRPC port
 	}
+
 	if cfg.Collection == "" {
 		cfg.Collection = "subtitle_chunks"
 	}
@@ -97,6 +99,7 @@ func (s *QdrantStore) Initialize(ctx context.Context) error {
 	}
 
 	s.logger.Info("collection created", zap.String("collection", s.collection))
+
 	return nil
 }
 
@@ -119,6 +122,7 @@ func (s *QdrantStore) BatchUpsert(ctx context.Context, items []VectorItem) error
 				item.Metadata[k] = string([]rune(s)) // strips invalid bytes via rune conversion
 			}
 		}
+
 		payload := qdrant.NewValueMap(item.Metadata)
 
 		points[i] = &qdrant.PointStruct{
@@ -137,6 +141,7 @@ func (s *QdrantStore) BatchUpsert(ctx context.Context, items []VectorItem) error
 	}
 
 	s.logger.Debug("upserted points", zap.Int("count", len(items)))
+
 	return nil
 }
 
@@ -207,6 +212,89 @@ func (s *QdrantStore) Search(ctx context.Context, query []float32, topK int, fil
 	searchResults := make([]SearchResult, len(results))
 	for i, point := range results {
 		metadata := make(map[string]interface{})
+
+		if point.Payload != nil {
+			for key, value := range point.Payload {
+				metadata[key] = s.valueToInterface(value)
+			}
+		}
+
+		searchResults[i] = SearchResult{
+			ID:       s.pointIDToString(point.Id),
+			Score:    point.Score,
+			Metadata: metadata,
+		}
+	}
+
+	return searchResults, nil
+}
+
+// SearchWithShouldFilter performs similarity search with an OR (Should) filter.
+//
+// The baseFilter is applied as Must conditions. The shouldKey/shouldValues pair
+// creates a nested OR block (Should) so that results must match the base
+// conditions AND at least one of the shouldValues for shouldKey.
+func (s *QdrantStore) SearchWithShouldFilter(ctx context.Context, query []float32, topK int,
+	baseFilter map[string]interface{}, shouldKey string, shouldValues []string) ([]SearchResult, error) {
+	if topK <= 0 {
+		topK = 10
+	}
+
+	queryPoints := &qdrant.QueryPoints{
+		CollectionName: s.collection,
+		Query:          qdrant.NewQuery(query...),
+		Limit:          qdrant.PtrOf(uint64(topK)),
+		WithPayload:    qdrant.NewWithPayload(true),
+	}
+
+	// Build Must conditions from baseFilter.
+	mustConditions := make([]*qdrant.Condition, 0, len(baseFilter)+1)
+	for key, value := range baseFilter {
+		switch v := value.(type) {
+		case string:
+			mustConditions = append(mustConditions, qdrant.NewMatch(key, v))
+		case int:
+			mustConditions = append(mustConditions, qdrant.NewMatchInt(key, int64(v)))
+		case int64:
+			mustConditions = append(mustConditions, qdrant.NewMatchInt(key, v))
+		case float64:
+			mustConditions = append(mustConditions, qdrant.NewMatchInt(key, int64(v)))
+		case bool:
+			mustConditions = append(mustConditions, qdrant.NewMatchBool(key, v))
+		}
+	}
+
+	// Build Should conditions (OR) for the given key and append as a nested
+	// filter inside Must so that the overall query reads:
+	//   Must(base conditions) AND Must(OR(shouldValues))
+	if len(shouldValues) > 0 {
+		shouldConditions := make([]*qdrant.Condition, len(shouldValues))
+		for i, val := range shouldValues {
+			shouldConditions[i] = qdrant.NewMatch(shouldKey, val)
+		}
+
+		mustConditions = append(mustConditions, &qdrant.Condition{
+			ConditionOneOf: &qdrant.Condition_Filter{
+				Filter: &qdrant.Filter{
+					Should: shouldConditions,
+				},
+			},
+		})
+	}
+
+	queryPoints.Filter = &qdrant.Filter{
+		Must: mustConditions,
+	}
+
+	results, err := s.client.Query(ctx, queryPoints)
+	if err != nil {
+		return nil, fmt.Errorf("failed to search with should filter: %w", err)
+	}
+
+	searchResults := make([]SearchResult, len(results))
+	for i, point := range results {
+		metadata := make(map[string]interface{})
+
 		if point.Payload != nil {
 			for key, value := range point.Payload {
 				metadata[key] = s.valueToInterface(value)
@@ -241,6 +329,7 @@ func (s *QdrantStore) Get(ctx context.Context, id string) (*VectorItem, error) {
 
 	point := points[0]
 	metadata := make(map[string]interface{})
+
 	if point.Payload != nil {
 		for key, value := range point.Payload {
 			metadata[key] = s.valueToInterface(value)
@@ -248,9 +337,10 @@ func (s *QdrantStore) Get(ctx context.Context, id string) (*VectorItem, error) {
 	}
 
 	var vector []float32
+
 	if point.Vectors != nil {
 		if v := point.Vectors.GetVector(); v != nil {
-			vector = v.Data
+			vector = v.Data //nolint:staticcheck // deprecated in points.proto but no migration path yet
 		}
 	}
 
@@ -303,12 +393,15 @@ func (s *QdrantStore) pointIDToString(id *qdrant.PointId) string {
 	if id == nil {
 		return ""
 	}
+
 	if uuid := id.GetUuid(); uuid != "" {
 		return uuid
 	}
+
 	if num := id.GetNum(); num != 0 {
 		return fmt.Sprintf("%d", num)
 	}
+
 	return ""
 }
 
@@ -333,6 +426,7 @@ func (s *QdrantStore) valueToInterface(value *qdrant.Value) interface{} {
 			for i, item := range v.ListValue.Values {
 				list[i] = s.valueToInterface(item)
 			}
+
 			return list
 		}
 	case *qdrant.Value_StructValue:
@@ -341,6 +435,7 @@ func (s *QdrantStore) valueToInterface(value *qdrant.Value) interface{} {
 			for k, val := range v.StructValue.Fields {
 				m[k] = s.valueToInterface(val)
 			}
+
 			return m
 		}
 	}

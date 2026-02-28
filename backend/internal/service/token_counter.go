@@ -18,6 +18,7 @@ type TokenCounter struct {
 // Uses cl100k_base encoding which is compatible with GPT-3.5, GPT-4, and most modern models
 func NewTokenCounter() (*TokenCounter, error) {
 	encoding := "cl100k_base" // Used by gpt-3.5-turbo, gpt-4, text-embedding-ada-002
+
 	encoder, err := tiktoken.GetEncoding(encoding)
 	if err != nil {
 		return nil, fmt.Errorf("failed to get tiktoken encoding: %w", err)
@@ -35,6 +36,7 @@ func (tc *TokenCounter) CountTokens(text string) (int, error) {
 	}
 
 	tokens := tc.encoder.Encode(text, nil, nil)
+
 	return len(tokens), nil
 }
 
@@ -58,11 +60,13 @@ func (tc *TokenCounter) SplitIntoChunks(text string, chunkSize int, overlap int)
 	// Split by sentences first for better context preservation
 	sentences := tc.splitIntoSentences(text)
 
-	var chunks []string
-	var currentChunk strings.Builder
-	var currentTokens int
+	var (
+		chunks       []string
+		currentChunk strings.Builder
+		currentTokens int
+	)
 
-	for i, sentence := range sentences {
+	for i, sentence := range sentences { //nolint:wsl_v5
 		sentenceTokens, err := tc.CountTokens(sentence)
 		if err != nil {
 			return nil, err
@@ -74,6 +78,7 @@ func (tc *TokenCounter) SplitIntoChunks(text string, chunkSize int, overlap int)
 			if currentChunk.Len() > 0 {
 				chunks = append(chunks, currentChunk.String())
 				currentChunk.Reset()
+
 				currentTokens = 0
 			}
 
@@ -82,7 +87,9 @@ func (tc *TokenCounter) SplitIntoChunks(text string, chunkSize int, overlap int)
 			if err != nil {
 				return nil, err
 			}
+
 			chunks = append(chunks, wordChunks...)
+
 			continue
 		}
 
@@ -100,9 +107,11 @@ func (tc *TokenCounter) SplitIntoChunks(text string, chunkSize int, overlap int)
 
 		// Add sentence to current chunk
 		currentChunk.WriteString(sentence)
+
 		if i < len(sentences)-1 {
 			currentChunk.WriteString(" ")
 		}
+
 		currentTokens += sentenceTokens
 	}
 
@@ -135,8 +144,10 @@ func (tc *TokenCounter) splitIntoSentences(text string) []string {
 		return []string{}
 	}
 
-	var sentences []string
-	var current strings.Builder
+	var (
+		sentences []string
+		current   strings.Builder
+	)
 
 	// First, split by newlines (paragraph breaks)
 	paragraphs := strings.Split(text, "\n")
@@ -155,11 +166,14 @@ func (tc *TokenCounter) splitIntoSentences(text string) []string {
 			if current.Len() > 0 {
 				current.WriteString(" ")
 			}
+
 			current.WriteString(para)
+
 			continue
 		}
 
 		lastEnd := 0
+
 		for _, match := range matches {
 			// match[0], match[1] = full match start/end
 			// match[2], match[3] = punctuation group start/end
@@ -175,6 +189,7 @@ func (tc *TokenCounter) splitIntoSentences(text string) []string {
 			// Add the sentence (including punctuation, excluding trailing space)
 			sentence := para[lastEnd : punctEnd-1] // -1 to exclude the space after punctuation
 			sentence = strings.TrimSpace(sentence)
+
 			if sentence != "" {
 				if current.Len() > 0 {
 					current.WriteString(" ")
@@ -185,6 +200,7 @@ func (tc *TokenCounter) splitIntoSentences(text string) []string {
 					sentences = append(sentences, sentence)
 				}
 			}
+
 			lastEnd = punctEnd
 		}
 
@@ -195,6 +211,7 @@ func (tc *TokenCounter) splitIntoSentences(text string) []string {
 				if current.Len() > 0 {
 					current.WriteString(" ")
 				}
+
 				current.WriteString(remaining)
 			}
 		}
@@ -279,8 +296,11 @@ func isDecimalNumber(s string) bool {
 // splitLongSentence splits a sentence that's too long into word-based chunks
 func (tc *TokenCounter) splitLongSentence(sentence string, chunkSize int, overlap int) ([]string, error) {
 	words := strings.Fields(sentence)
+
 	var chunks []string
+
 	var currentChunk []string
+
 	var currentTokens int
 
 	for _, word := range words {
@@ -326,6 +346,7 @@ func (tc *TokenCounter) getLastNTokens(text string, n int) string {
 
 	// Decode only the last N tokens
 	lastTokens := tokens[len(tokens)-n:]
+
 	return tc.encoder.Decode(lastTokens)
 }
 

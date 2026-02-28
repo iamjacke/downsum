@@ -86,6 +86,7 @@ func (s *MetadataService) FetchAndSaveMetadata(ctx context.Context, videoID stri
 	if err != nil {
 		return model.SubtitleInfo{}, fmt.Errorf("failed to get metadata: %v", err)
 	}
+
 	m := metaRaw.Metadata
 	meta := model.SubtitleInfo{
 		VideoID:   m.VideoID,
@@ -100,10 +101,12 @@ func (s *MetadataService) FetchAndSaveMetadata(ctx context.Context, videoID stri
 
 	txtPath := filepath.Join(targetDir, "subtitle.txt")
 	srtPath := filepath.Join(targetDir, "subtitle.srt")
+
 	txtExists, _ := s.Storage.FileExists(ctx, txtPath)
 	if txtExists {
 		meta.Files = append(meta.Files, "subtitle.txt")
 	}
+
 	srtExists, _ := s.Storage.FileExists(ctx, srtPath)
 	if srtExists {
 		meta.Files = append(meta.Files, "subtitle.srt")

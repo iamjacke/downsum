@@ -4,7 +4,6 @@ package storage
 import (
 	"context"
 	"fmt"
-	"io"
 	"os"
 	"path/filepath"
 	"strings"
@@ -62,12 +61,15 @@ func ValidateS3Config() error {
 	if cfg.S3.AccessKeyID == "" {
 		return fmt.Errorf("S3_ACCESS_KEY_ID is not set")
 	}
+
 	if cfg.S3.SecretKey == "" {
 		return fmt.Errorf("S3_SECRET_KEY is not set")
 	}
+
 	if cfg.S3.Bucket == "" || cfg.S3.Bucket == "local" {
 		return fmt.Errorf("S3_BUCKET is not set or is 'local'")
 	}
+
 	if cfg.S3.Region == "" {
 		return fmt.Errorf("S3_REGION is not set")
 	}
@@ -95,6 +97,7 @@ func NewS3SyncService(logger *zap.Logger) (*S3SyncService, error) {
 	if err != nil {
 		backendDir = "."
 	}
+
 	localPath := filepath.Join(backendDir, "data", "storage")
 
 	return &S3SyncService{
@@ -125,6 +128,7 @@ func createS3ClientFromConfig(cfg *config.Config) (*s3.Client, error) {
 		if cfg.S3.Endpoint != "" {
 			o.BaseEndpoint = aws.String(cfg.S3.Endpoint)
 		}
+
 		o.APIOptions = append(o.APIOptions, removeDisableGzip)
 	}
 
@@ -153,7 +157,9 @@ func (s *S3SyncService) Sync(ctx context.Context) (*S3SyncResult, error) {
 	if err != nil {
 		return nil, fmt.Errorf("failed to list S3 objects: %w", err)
 	}
+
 	result.S3Files = len(s3Objects)
+
 	s.logger.Info("Found S3 objects", zap.Int("count", len(s3Objects)))
 
 	// Step 2: Get all local files
@@ -161,11 +167,14 @@ func (s *S3SyncService) Sync(ctx context.Context) (*S3SyncResult, error) {
 	if err != nil {
 		return nil, fmt.Errorf("failed to list local files: %w", err)
 	}
+
 	result.LocalFiles = len(localFiles)
+
 	s.logger.Info("Found local files", zap.Int("count", len(localFiles)))
 
 	// Step 3: Upload local files that are not in S3
-	uploader := manager.NewUploader(s.client)
+	uploader := manager.NewUploader(s.client) //nolint:staticcheck // deprecated but no migration path yet
+
 	for localKey, localSize := range localFiles {
 		if s3Size, exists := s3Objects[localKey]; exists {
 			if s3Size == localSize {
@@ -182,12 +191,14 @@ func (s *S3SyncService) Sync(ctx context.Context) (*S3SyncResult, error) {
 			s.logger.Error("Failed to upload file", zap.String("file", localKey), zap.Error(err))
 		} else {
 			result.UploadedFiles++
+
 			s.logger.Info("Uploaded file to S3", zap.String("file", localKey))
 		}
 	}
 
 	// Step 4: Download S3 files that are not local
-	downloader := manager.NewDownloader(s.client)
+	downloader := manager.NewDownloader(s.client) //nolint:staticcheck // deprecated but no migration path yet
+
 	for s3Key, s3Size := range s3Objects {
 		if localSize, exists := localFiles[s3Key]; exists {
 			if localSize == s3Size {
@@ -204,6 +215,7 @@ func (s *S3SyncService) Sync(ctx context.Context) (*S3SyncResult, error) {
 			s.logger.Error("Failed to download file", zap.String("file", s3Key), zap.Error(err))
 		} else {
 			result.DownloadedFiles++
+
 			s.logger.Info("Downloaded file from S3", zap.String("file", s3Key))
 		}
 	}
@@ -283,6 +295,7 @@ func (s *S3SyncService) listS3Objects(ctx context.Context, prefix string) (map[s
 			if strings.HasSuffix(key, "/") {
 				continue
 			}
+
 			objects[key] = aws.ToInt64(obj.Size)
 		}
 	}
@@ -291,16 +304,17 @@ func (s *S3SyncService) listS3Objects(ctx context.Context, prefix string) (map[s
 }
 
 // uploadFile uploads a single file to S3.
-func (s *S3SyncService) uploadFile(ctx context.Context, uploader *manager.Uploader, localPath, s3Key string) error {
+func (s *S3SyncService) uploadFile(ctx context.Context, uploader *manager.Uploader, localPath, s3Key string) error { //nolint:staticcheck // deprecated but no migration path yet
 	file, err := os.Open(localPath)
 	if err != nil {
 		return fmt.Errorf("failed to open file: %w", err)
 	}
-	defer file.Close()
+
+	defer func() { _ = file.Close() }()
 
 	contentType := detectContentType(s3Key)
 
-	_, err = uploader.Upload(ctx, &s3.PutObjectInput{
+	_, err = uploader.Upload(ctx, &s3.PutObjectInput{ //nolint:staticcheck // deprecated but no migration path yet
 		Bucket:      aws.String(s.bucket),
 		Key:         aws.String(s3Key),
 		Body:        file,
@@ -311,7 +325,7 @@ func (s *S3SyncService) uploadFile(ctx context.Context, uploader *manager.Upload
 }
 
 // downloadFile downloads a single file from S3.
-func (s *S3SyncService) downloadFile(ctx context.Context, downloader *manager.Downloader, s3Key, localPath string) error {
+func (s *S3SyncService) downloadFile(ctx context.Context, downloader *manager.Downloader, s3Key, localPath string) error { //nolint:staticcheck // deprecated but no migration path yet
 	// Ensure directory exists
 	if err := os.MkdirAll(filepath.Dir(localPath), 0755); err != nil {
 		return fmt.Errorf("failed to create directory: %w", err)
@@ -322,10 +336,11 @@ func (s *S3SyncService) downloadFile(ctx context.Context, downloader *manager.Do
 	if err != nil {
 		return fmt.Errorf("failed to create file: %w", err)
 	}
-	defer file.Close()
+
+	defer func() { _ = file.Close() }()
 
 	// Download
-	_, err = downloader.Download(ctx, file, &s3.GetObjectInput{
+	_, err = downloader.Download(ctx, file, &s3.GetObjectInput{ //nolint:staticcheck // deprecated but no migration path yet
 		Bucket: aws.String(s.bucket),
 		Key:    aws.String(s3Key),
 	})
@@ -333,34 +348,6 @@ func (s *S3SyncService) downloadFile(ctx context.Context, downloader *manager.Do
 	return err
 }
 
-// downloadFileWithReader downloads using GetObject (alternative method).
-func (s *S3SyncService) downloadFileWithReader(ctx context.Context, s3Key, localPath string) error {
-	// Ensure directory exists
-	if err := os.MkdirAll(filepath.Dir(localPath), 0755); err != nil {
-		return fmt.Errorf("failed to create directory: %w", err)
-	}
-
-	// Get object from S3
-	output, err := s.client.GetObject(ctx, &s3.GetObjectInput{
-		Bucket: aws.String(s.bucket),
-		Key:    aws.String(s3Key),
-	})
-	if err != nil {
-		return fmt.Errorf("failed to get object: %w", err)
-	}
-	defer output.Body.Close()
-
-	// Create local file
-	file, err := os.Create(localPath)
-	if err != nil {
-		return fmt.Errorf("failed to create file: %w", err)
-	}
-	defer file.Close()
-
-	// Copy content
-	_, err = io.Copy(file, output.Body)
-	return err
-}
 
 // detectContentType returns the content type based on file extension.
 func detectContentType(filename string) string {
@@ -398,11 +385,13 @@ func (r *S3SyncResult) PrintResult() {
 
 	if len(r.Errors) > 0 {
 		fmt.Println("\nErrors:")
+
 		for i, err := range r.Errors {
 			if i >= 10 {
 				fmt.Printf("  ... and %d more errors\n", len(r.Errors)-10)
 				break
 			}
+
 			fmt.Printf("  - %s\n", err)
 		}
 	}
@@ -412,6 +401,7 @@ func (r *S3SyncResult) PrintResult() {
 	} else {
 		fmt.Printf("\n⚠️  Sync completed with %d errors\n", r.FailedFiles)
 	}
+
 	fmt.Println("===================================================")
 }
 

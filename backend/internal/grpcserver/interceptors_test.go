@@ -72,6 +72,7 @@ func TestAPIKeyInterceptor(t *testing.T) {
 			}
 
 			_, err := interceptor(ctx, nil, info, noopHandler)
+
 			got := codes.OK
 			if err != nil {
 				got = status.Code(err)

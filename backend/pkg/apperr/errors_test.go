@@ -33,6 +33,7 @@ func TestHTTPStatus(t *testing.T) {
 func TestWrap(t *testing.T) {
 	inner := errors.New("inner error")
 	e := apperr.Wrap(apperr.CodeInternal, "outer", inner)
+
 	if !errors.Is(e, inner) {
 		t.Error("Wrap should preserve inner error via Unwrap")
 	}

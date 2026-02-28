@@ -98,24 +98,67 @@ func NewRouter(cfg RouterConfig, logger *zap.Logger) (*Router, error) {
 }
 
 // Route returns the Provider for the given routing request.
-// Falls back to any available provider if the preferred one is not registered.
+// Uses selectProvider which considers tier, query type, and context size.
 func (r *Router) Route(req RoutingRequest) (Provider, error) {
-	targetName := r.providerForTier(req.Tier)
-
-	if p, ok := r.providers[targetName]; ok {
-		return p, nil
+	p := r.selectProvider(req)
+	if p == nil {
+		return nil, fmt.Errorf("no LLM providers available for tier %q", req.Tier)
 	}
+	return p, nil
+}
 
-	// Fallback: return any available provider.
+// RouteWithFallback returns a primary and fallback provider.
+func (r *Router) RouteWithFallback(req RoutingRequest) (primary Provider, fallback Provider) {
+	primary = r.selectProvider(req)
 	for _, p := range r.providers {
-		r.logger.Warn("LLM router: preferred provider not available, using fallback",
-			zap.String("preferred", targetName),
-			zap.String("fallback", p.Name()),
-		)
-		return p, nil
+		if p.Name() != primary.Name() {
+			fallback = p
+			break
+		}
 	}
+	return
+}
 
-	return nil, fmt.Errorf("no LLM providers available for tier %q", req.Tier)
+// selectProvider picks the best provider based on tier, query type, and context size.
+func (r *Router) selectProvider(req RoutingRequest) Provider {
+	// Rule 1: Free tier → cheapest (gemini if available, else openai)
+	if req.Tier == TierFree {
+		if p, ok := r.providers["gemini"]; ok {
+			return p
+		}
+		return r.anyProvider()
+	}
+	// Rule 2: Large context (>80k tokens) → gemini (1M window)
+	if req.ContextTokens > 80_000 {
+		if p, ok := r.providers["gemini"]; ok {
+			return p
+		}
+	}
+	// Rule 3: Code/Math/Reasoning → openai
+	switch req.QueryType {
+	case QueryTypeCode, QueryTypeMath, QueryTypeReasoning:
+		if p, ok := r.providers["openai"]; ok {
+			return p
+		}
+	}
+	// Rule 4: Default → anthropic (best grounding quality)
+	if p, ok := r.providers["anthropic"]; ok {
+		return p
+	}
+	// Final fallback: use tier-based rules
+	target := r.providerForTier(req.Tier)
+	if p, ok := r.providers[target]; ok {
+		return p
+	}
+	return r.anyProvider()
+}
+
+// anyProvider returns any available provider.
+func (r *Router) anyProvider() Provider {
+	for _, p := range r.providers {
+		return p
+	}
+	return nil
 }
 
 // Complete routes a chat request based on tier and executes the completion.

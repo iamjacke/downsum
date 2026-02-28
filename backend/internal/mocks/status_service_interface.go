@@ -3,6 +3,8 @@
 package mocks
 
 import (
+	"context"
+
 	model "github.com/Jacke/downsum/internal/model"
 	mock "github.com/stretchr/testify/mock"
 )
@@ -12,17 +14,17 @@ type StatusServiceInterface struct {
 	mock.Mock
 }
 
-// GetSubtitleStatus provides a mock function with given fields: videoID
-func (_m *StatusServiceInterface) GetSubtitleStatus(videoID string) *model.SubtitleProcessingStatus {
-	ret := _m.Called(videoID)
+// GetSubtitleStatus provides a mock function with given fields: ctx, videoID
+func (_m *StatusServiceInterface) GetSubtitleStatus(ctx context.Context, videoID string) *model.SubtitleProcessingStatus {
+	ret := _m.Called(ctx, videoID)
 
 	if len(ret) == 0 {
 		panic("no return value specified for GetSubtitleStatus")
 	}
 
 	var r0 *model.SubtitleProcessingStatus
-	if rf, ok := ret.Get(0).(func(string) *model.SubtitleProcessingStatus); ok {
-		r0 = rf(videoID)
+	if rf, ok := ret.Get(0).(func(context.Context, string) *model.SubtitleProcessingStatus); ok {
+		r0 = rf(ctx, videoID)
 	} else {
 		if ret.Get(0) != nil {
 			r0 = ret.Get(0).(*model.SubtitleProcessingStatus)

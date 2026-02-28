@@ -26,10 +26,11 @@ func NewURLSource() *URLSource {
 	return &URLSource{
 		client: &http.Client{
 			Timeout: 30 * time.Second,
-			CheckRedirect: func(req *http.Request, via []*http.Request) error {
+			CheckRedirect: func(_ *http.Request, via []*http.Request) error {
 				if len(via) >= 10 {
 					return fmt.Errorf("too many redirects")
 				}
+
 				return nil
 			},
 		},
@@ -108,6 +109,7 @@ func (s *URLSource) Fetch(ctx context.Context, input string, opts FetchOptions) 
 		if ctx.Err() == context.DeadlineExceeded {
 			return nil, RetryableError(SourceTypeURL, input, ErrCodeTimeout, err)
 		}
+
 		return nil, RetryableError(SourceTypeURL, input, ErrCodeUnavailable, err)
 	}
 	defer resp.Body.Close()
@@ -149,6 +151,7 @@ func (s *URLSource) Fetch(ctx context.Context, input string, opts FetchOptions) 
 	}
 
 	contentType := resp.Header.Get("Content-Type")
+
 	title := extractTitleFromHTML(string(data))
 	if title == "" {
 		title = input
@@ -172,12 +175,11 @@ func (s *URLSource) Fetch(ctx context.Context, input string, opts FetchOptions) 
 }
 
 // Extract extracts text content from HTML.
-func (s *URLSource) Extract(ctx context.Context, raw *RawContent) (*ExtractedContent, error) {
+func (s *URLSource) Extract(_ context.Context, raw *RawContent) (*ExtractedContent, error) {
 	html := string(raw.Data)
 
 	// Extract main text content from HTML
 	text := extractTextFromHTML(html)
-
 	if text == "" {
 		return nil, NonRetryableError(SourceTypeURL, raw.OriginalInput, ErrCodeExtraction,
 			fmt.Errorf("no text could be extracted from page"))
@@ -199,10 +201,12 @@ func (s *URLSource) Extract(ctx context.Context, raw *RawContent) (*ExtractedCon
 // extractTitleFromHTML extracts the title from HTML content.
 func extractTitleFromHTML(html string) string {
 	re := regexp.MustCompile(`(?i)<title[^>]*>([^<]+)</title>`)
+
 	matches := re.FindStringSubmatch(html)
 	if len(matches) > 1 {
 		return strings.TrimSpace(matches[1])
 	}
+
 	return ""
 }
 

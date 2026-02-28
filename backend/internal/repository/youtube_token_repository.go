@@ -25,7 +25,9 @@ func (r *YouTubeTokenRepository) Create(ctx context.Context, token *model.YouTub
 		INSERT INTO youtube_tokens (user_id, access_token, refresh_token, token_type, expiry, scopes, created_at, updated_at)
 		VALUES (?, ?, ?, ?, ?, ?, ?, ?)
 	`
+
 	now := time.Now()
+
 	result, err := r.db.ExecContext(ctx, query,
 		token.UserID,
 		token.AccessToken,
@@ -48,19 +50,23 @@ func (r *YouTubeTokenRepository) Create(ctx context.Context, token *model.YouTub
 	token.ID = id
 	token.CreatedAt = now
 	token.UpdatedAt = now
+
 	return nil
 }
 
 // GetByUserID gets YouTube token by user ID
 func (r *YouTubeTokenRepository) GetByUserID(ctx context.Context, userID int64) (*model.YouTubeToken, error) {
 	var token model.YouTubeToken
+
 	err := r.db.GetContext(ctx, &token, "SELECT * FROM youtube_tokens WHERE user_id = ?", userID)
 	if err == sql.ErrNoRows {
 		return nil, nil
 	}
+
 	if err != nil {
 		return nil, err
 	}
+
 	return &token, nil
 }
 
@@ -71,7 +77,9 @@ func (r *YouTubeTokenRepository) Update(ctx context.Context, token *model.YouTub
 		SET access_token = ?, refresh_token = ?, token_type = ?, expiry = ?, scopes = ?, updated_at = ?
 		WHERE user_id = ?
 	`
+
 	now := time.Now()
+
 	_, err := r.db.ExecContext(ctx, query,
 		token.AccessToken,
 		token.RefreshToken,
@@ -84,7 +92,9 @@ func (r *YouTubeTokenRepository) Update(ctx context.Context, token *model.YouTub
 	if err != nil {
 		return err
 	}
+
 	token.UpdatedAt = now
+
 	return nil
 }
 
@@ -104,7 +114,9 @@ func (r *YouTubeTokenRepository) Upsert(ctx context.Context, token *model.YouTub
 			scopes = excluded.scopes,
 			updated_at = excluded.updated_at
 	`
+
 	now := time.Now()
+
 	_, err := r.db.ExecContext(ctx, query,
 		token.UserID,
 		token.AccessToken,
@@ -118,7 +130,9 @@ func (r *YouTubeTokenRepository) Upsert(ctx context.Context, token *model.YouTub
 	if err != nil {
 		return err
 	}
+
 	token.UpdatedAt = now
+
 	return nil
 }
 

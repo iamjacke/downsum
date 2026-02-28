@@ -21,6 +21,7 @@ func InitPrompts(templatesPath string) error {
 
 		// Save default templates
 		templates := DefaultTemplates()
+
 		data, err := json.MarshalIndent(templates, "", "  ")
 		if err != nil {
 			return fmt.Errorf("failed to marshal default templates: %w", err)

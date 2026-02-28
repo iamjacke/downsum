@@ -66,6 +66,7 @@ func (s *PlaylistService) getYouTubeClient(ctx context.Context, userID int64) (*
 	if err != nil {
 		return nil, fmt.Errorf("failed to get YouTube token: %w", err)
 	}
+
 	if token == nil {
 		return nil, fmt.Errorf("no YouTube token found for user %d", userID)
 	}
@@ -111,6 +112,7 @@ func (s *PlaylistService) GetUserPlaylists(ctx context.Context, userID int64, pa
 	playlists := make([]Playlist, 0, len(response.Items))
 	for _, item := range response.Items {
 		thumbnailURL := ""
+
 		if item.Snippet.Thumbnails != nil {
 			if item.Snippet.Thumbnails.Medium != nil {
 				thumbnailURL = item.Snippet.Thumbnails.Medium.Url
@@ -166,6 +168,7 @@ func (s *PlaylistService) GetPlaylistItems(ctx context.Context, userID int64, pl
 			zap.Error(err),
 			zap.Int64("userID", userID),
 			zap.String("playlistID", playlistID))
+
 		return nil, fmt.Errorf("failed to get playlist items: %w", err)
 	}
 
@@ -178,6 +181,7 @@ func (s *PlaylistService) GetPlaylistItems(ctx context.Context, userID int64, pl
 	items := make([]PlaylistItem, 0, len(response.Items))
 	for _, item := range response.Items {
 		thumbnailURL := ""
+
 		if item.Snippet.Thumbnails != nil {
 			if item.Snippet.Thumbnails.Medium != nil {
 				thumbnailURL = item.Snippet.Thumbnails.Medium.Url
@@ -215,6 +219,7 @@ func (s *PlaylistService) GetWatchLater(ctx context.Context, userID int64, maxRe
 
 	// First, get the user's channel to find Watch Later playlist ID
 	channelCall := ytService.Channels.List([]string{"contentDetails"}).Mine(true)
+
 	channelResponse, err := channelCall.Do()
 	if err != nil {
 		s.logger.Error("Failed to get user channel", zap.Error(err), zap.Int64("userID", userID))
@@ -246,6 +251,7 @@ func (s *PlaylistService) GetWatchLater(ctx context.Context, userID int64, maxRe
 		// Try using "WL" as fallback (special playlist ID)
 		s.logger.Warn("Watch Later playlist ID is empty, trying WL fallback",
 			zap.Int64("userID", userID))
+
 		watchLaterID = "WL"
 	}
 
@@ -260,6 +266,7 @@ func (s *PlaylistService) GetWatchLater(ctx context.Context, userID int64, maxRe
 			zap.Error(err),
 			zap.String("playlistID", watchLaterID),
 			zap.Int64("userID", userID))
+
 		return nil, err
 	}
 
@@ -279,6 +286,7 @@ func (s *PlaylistService) GetLikedVideos(ctx context.Context, userID int64, page
 
 	// Get the user's channel to find Liked Videos playlist ID
 	channelCall := ytService.Channels.List([]string{"contentDetails"}).Mine(true)
+
 	channelResponse, err := channelCall.Do()
 	if err != nil {
 		s.logger.Error("Failed to get user channel", zap.Error(err), zap.Int64("userID", userID))

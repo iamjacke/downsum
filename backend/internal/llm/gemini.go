@@ -16,7 +16,7 @@ type GeminiLLMConfig struct {
 	Model string
 }
 
-// GeminiLLMProvider implements Provider using the Google Gemini API.
+// GeminiLLMProvider implements Provider and StreamingProvider using the Google Gemini API.
 type GeminiLLMProvider struct {
 	client *genai.Client
 	model  string
@@ -55,32 +55,7 @@ func (p *GeminiLLMProvider) Complete(ctx context.Context, req ChatRequest) (Chat
 		model = p.model
 	}
 
-	// Build conversation history.
-	var contents []*genai.Content
-	for _, msg := range req.Messages {
-		role := "user"
-		if msg.Role == "assistant" {
-			role = "model"
-		}
-		contents = append(contents, &genai.Content{
-			Role:  role,
-			Parts: []*genai.Part{genai.NewPartFromText(msg.Content)},
-		})
-	}
-
-	cfg := &genai.GenerateContentConfig{}
-	if req.SystemPrompt != "" {
-		cfg.SystemInstruction = &genai.Content{
-			Parts: []*genai.Part{genai.NewPartFromText(req.SystemPrompt)},
-		}
-	}
-	if req.Temperature > 0 {
-		temp := float32(req.Temperature)
-		cfg.Temperature = &temp
-	}
-	if req.MaxTokens > 0 {
-		cfg.MaxOutputTokens = int32(req.MaxTokens)
-	}
+	contents, cfg := p.buildGeminiRequest(req)
 
 	resp, err := p.client.Models.GenerateContent(ctx, model, contents, cfg)
 	if err != nil {
@@ -118,8 +93,76 @@ func (p *GeminiLLMProvider) Complete(ctx context.Context, req ChatRequest) (Chat
 	}, nil
 }
 
+// ChatStream implements StreamingProvider.
+func (p *GeminiLLMProvider) ChatStream(ctx context.Context, req ChatRequest) (<-chan StreamChunk, error) {
+	model := req.ModelOverride
+	if model == "" {
+		model = p.model
+	}
+
+	contents, cfg := p.buildGeminiRequest(req)
+
+	ch := make(chan StreamChunk, 64)
+	go func() {
+		defer close(ch)
+		for resp, err := range p.client.Models.GenerateContentStream(ctx, model, contents, cfg) {
+			if err != nil {
+				ch <- StreamChunk{Err: err}
+				return
+			}
+			if resp != nil && len(resp.Candidates) > 0 && resp.Candidates[0].Content != nil {
+				for _, part := range resp.Candidates[0].Content.Parts {
+					if part.Text != "" {
+						ch <- StreamChunk{Delta: part.Text}
+					}
+				}
+			}
+		}
+		ch <- StreamChunk{Done: true}
+	}()
+	return ch, nil
+}
+
 // Name implements Provider.
 func (p *GeminiLLMProvider) Name() string { return "gemini" }
 
 // DefaultModel implements Provider.
 func (p *GeminiLLMProvider) DefaultModel() string { return p.model }
+
+// buildGeminiRequest constructs the common Gemini contents and config.
+func (p *GeminiLLMProvider) buildGeminiRequest(req ChatRequest) ([]*genai.Content, *genai.GenerateContentConfig) {
+	var contents []*genai.Content
+	for _, msg := range req.Messages {
+		role := "user"
+		if msg.Role == "assistant" {
+			role = "model"
+		}
+		contents = append(contents, &genai.Content{
+			Role:  role,
+			Parts: []*genai.Part{genai.NewPartFromText(msg.Content)},
+		})
+	}
+
+	cfg := &genai.GenerateContentConfig{}
+	systemText := req.SystemPrompt
+	if req.DocsBlock != "" {
+		systemText += "\n\n" + req.DocsBlock
+	}
+	if systemText != "" {
+		cfg.SystemInstruction = &genai.Content{
+			Parts: []*genai.Part{genai.NewPartFromText(systemText)},
+		}
+	}
+	if req.Temperature > 0 {
+		temp := float32(req.Temperature)
+		cfg.Temperature = &temp
+	}
+	if req.MaxTokens > 0 {
+		cfg.MaxOutputTokens = int32(req.MaxTokens)
+	}
+
+	return contents, cfg
+}
+
+// Compile-time check that GeminiLLMProvider implements StreamingProvider.
+var _ StreamingProvider = (*GeminiLLMProvider)(nil)

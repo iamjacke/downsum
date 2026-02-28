@@ -131,36 +131,41 @@ func (p *OpenRouterProvider) GetProviderName() string {
 	return "openrouter"
 }
 
-func truncateString(value string, max int) string {
-	if max <= 0 {
+func truncateString(value string, maxLen int) string {
+	if maxLen <= 0 {
 		return value
 	}
 
 	runes := []rune(value)
-	if len(runes) <= max {
+	if len(runes) <= maxLen {
 		return value
 	}
 
-	return string(runes[:max]) + "...[truncated]"
+	return string(runes[:maxLen]) + "...[truncated]"
 }
 
-func truncateMessages(messages []openai.ChatCompletionMessage, max int) string {
+func truncateMessages(messages []openai.ChatCompletionMessage, maxLen int) string {
 	if len(messages) == 0 {
 		return ""
 	}
+
 	var builder strings.Builder
+
 	for _, msg := range messages {
 		if builder.Len() > 0 {
 			builder.WriteString("\n\n")
 		}
+
 		builder.WriteString(msg.Role)
 		builder.WriteString(": ")
 		builder.WriteString(msg.Content)
-		if builder.Len() >= max {
+
+		if builder.Len() >= maxLen {
 			break
 		}
 	}
-	return truncateString(builder.String(), max)
+
+	return truncateString(builder.String(), maxLen)
 }
 
 // SupportsStreaming returns true as OpenRouter supports streaming
@@ -196,7 +201,8 @@ func (p *OpenRouterProvider) GenerateCompletionStream(ctx context.Context, req *
 		chunks <- StreamChunk{Error: fmt.Errorf("openrouter stream error: %w", err)}
 		return err
 	}
-	defer stream.Close()
+
+	defer func() { _ = stream.Close() }()
 
 	// Read from stream
 	for {
@@ -212,9 +218,12 @@ func (p *OpenRouterProvider) GenerateCompletionStream(ctx context.Context, req *
 			// Check if it's the end of stream
 			if err.Error() == "EOF" {
 				chunks <- StreamChunk{Done: true}
+
 				return nil
 			}
+
 			chunks <- StreamChunk{Error: fmt.Errorf("stream read error: %w", err), Done: true}
+
 			return err
 		}
 

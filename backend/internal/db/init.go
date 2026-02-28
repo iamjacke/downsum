@@ -1,10 +1,11 @@
+// Package db provides database initialization and connection management.
 package db
 
 import (
 	"fmt"
 
 	"github.com/jmoiron/sqlx"
-	_ "github.com/mattn/go-sqlite3"
+	_ "github.com/mattn/go-sqlite3" // register sqlite3 driver
 )
 
 // DatabaseConfig represents database configuration

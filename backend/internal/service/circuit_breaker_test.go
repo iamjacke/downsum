@@ -35,7 +35,7 @@ func TestCircuitBreaker_OpensAfterFailures(t *testing.T) {
 
 	// Record failures until threshold
 	for i := 0; i < 3; i++ {
-		cb.Allow()
+		_ = cb.Allow()
 		cb.RecordFailure()
 	}
 
@@ -62,9 +62,9 @@ func TestCircuitBreaker_HalfOpenAfterTimeout(t *testing.T) {
 	cb := NewCircuitBreaker("test", config, logger)
 
 	// Open the circuit
-	cb.Allow()
+	_ = cb.Allow()
 	cb.RecordFailure()
-	cb.Allow()
+	_ = cb.Allow()
 	cb.RecordFailure()
 
 	if cb.State() != CircuitOpen {
@@ -79,6 +79,7 @@ func TestCircuitBreaker_HalfOpenAfterTimeout(t *testing.T) {
 	if err != nil {
 		t.Errorf("expected nil error after timeout, got %v", err)
 	}
+
 	if cb.State() != CircuitHalfOpen {
 		t.Errorf("expected CircuitHalfOpen, got %s", cb.State())
 	}
@@ -95,18 +96,19 @@ func TestCircuitBreaker_ClosesAfterSuccesses(t *testing.T) {
 	cb := NewCircuitBreaker("test", config, logger)
 
 	// Open the circuit
-	cb.Allow()
+	_ = cb.Allow()
 	cb.RecordFailure()
-	cb.Allow()
+	_ = cb.Allow()
 	cb.RecordFailure()
 
 	// Wait for timeout to transition to half-open
 	time.Sleep(60 * time.Millisecond)
-	cb.Allow()
+
+	_ = cb.Allow()
 
 	// Record successes in half-open
 	cb.RecordSuccess()
-	cb.Allow()
+	_ = cb.Allow()
 	cb.RecordSuccess()
 
 	// Should be closed now
@@ -126,14 +128,15 @@ func TestCircuitBreaker_ReopensOnHalfOpenFailure(t *testing.T) {
 	cb := NewCircuitBreaker("test", config, logger)
 
 	// Open the circuit
-	cb.Allow()
+	_ = cb.Allow()
 	cb.RecordFailure()
-	cb.Allow()
+	_ = cb.Allow()
 	cb.RecordFailure()
 
 	// Wait for timeout to transition to half-open
 	time.Sleep(60 * time.Millisecond)
-	cb.Allow()
+
+	_ = cb.Allow()
 
 	// Record failure in half-open
 	cb.RecordFailure()
@@ -150,11 +153,11 @@ func TestCircuitBreaker_Stats(t *testing.T) {
 	cb := NewCircuitBreaker("test-provider", config, logger)
 
 	// Record some activity
-	cb.Allow()
+	_ = cb.Allow()
 	cb.RecordSuccess()
-	cb.Allow()
+	_ = cb.Allow()
 	cb.RecordFailure()
-	cb.Allow()
+	_ = cb.Allow()
 	cb.RecordSuccess()
 
 	stats := cb.Stats()
@@ -162,12 +165,15 @@ func TestCircuitBreaker_Stats(t *testing.T) {
 	if stats.Name != "test-provider" {
 		t.Errorf("expected name 'test-provider', got '%s'", stats.Name)
 	}
+
 	if stats.TotalRequests != 3 {
 		t.Errorf("expected 3 total requests, got %d", stats.TotalRequests)
 	}
+
 	if stats.TotalSuccesses != 2 {
 		t.Errorf("expected 2 successes, got %d", stats.TotalSuccesses)
 	}
+
 	if stats.TotalFailures != 1 {
 		t.Errorf("expected 1 failure, got %d", stats.TotalFailures)
 	}
@@ -184,9 +190,9 @@ func TestCircuitBreaker_Reset(t *testing.T) {
 	cb := NewCircuitBreaker("test", config, logger)
 
 	// Open the circuit
-	cb.Allow()
+	_ = cb.Allow()
 	cb.RecordFailure()
-	cb.Allow()
+	_ = cb.Allow()
 	cb.RecordFailure()
 
 	if cb.State() != CircuitOpen {

@@ -1,3 +1,4 @@
+// Package config provides application configuration loading and validation.
 package config
 
 import (
@@ -24,9 +25,11 @@ const (
 // GetEnvironment returns the current environment
 func GetEnvironment() Environment {
 	env := os.Getenv("APP_ENV")
+
 	if env == string(EnvironmentDevelopment) {
 		return EnvironmentDevelopment
 	}
+
 	return EnvironmentProduction
 }
 
@@ -206,7 +209,9 @@ func LoadConfig(path string) (*Config, error) {
 	return AppConfig, nil
 }
 
-// loadFromEnv loads configuration from environment variables
+// loadFromEnv loads configuration from environment variables.
+//
+//nolint:unparam
 func loadFromEnv(cfg *Config) error {
 	// Server settings
 	if port := os.Getenv("SERVER_PORT"); port != "" {
@@ -214,6 +219,7 @@ func loadFromEnv(cfg *Config) error {
 			cfg.Server.Port = p
 		}
 	}
+
 	cfg.Server.FrontendURL = getEnv("FRONTEND_URL", cfg.Server.FrontendURL)
 
 	// Database settings
@@ -227,6 +233,7 @@ func loadFromEnv(cfg *Config) error {
 
 	// Storage settings
 	cfg.Storage.Path = getEnv("STORAGE_PATH", cfg.Storage.Path)
+
 	if ttl := os.Getenv("CACHE_TTL"); ttl != "" {
 		if d, err := time.ParseDuration(ttl); err == nil {
 			cfg.Storage.CacheTTL = d
@@ -236,6 +243,7 @@ func loadFromEnv(cfg *Config) error {
 	// Auth settings
 	cfg.Auth.SecretKey = getEnv("JWT_SECRET", cfg.Auth.SecretKey)
 	cfg.Auth.RefreshSecret = getEnv("REFRESH_TOKEN_SECRET", cfg.Auth.RefreshSecret)
+
 	if ttl := os.Getenv("TOKEN_TTL"); ttl != "" {
 		if t, err := strconv.Atoi(ttl); err == nil {
 			cfg.Auth.TokenTTL = t
@@ -248,6 +256,7 @@ func loadFromEnv(cfg *Config) error {
 			cfg.Worker.PoolSize = s
 		}
 	}
+
 	if retries := os.Getenv("WORKER_MAX_RETRIES"); retries != "" {
 		if r, err := strconv.Atoi(retries); err == nil {
 			cfg.Worker.MaxRetries = r
@@ -287,11 +296,13 @@ func loadFromEnv(cfg *Config) error {
 	cfg.AI.OpenRouter.APIKey = getEnv("OPENROUTER_API_KEY", cfg.AI.OpenRouter.APIKey)
 	cfg.AI.OpenRouter.BaseURL = getEnv("OPENROUTER_BASE_URL", cfg.AI.OpenRouter.BaseURL)
 	cfg.AI.Summarization.DefaultModel = getEnv("AI_SUMMARIZATION_DEFAULT_MODEL", cfg.AI.Summarization.DefaultModel)
+
 	if maxTokens := os.Getenv("AI_SUMMARIZATION_MAX_TOKENS"); maxTokens != "" {
 		if v, err := strconv.Atoi(maxTokens); err == nil {
 			cfg.AI.Summarization.MaxTokens = v
 		}
 	}
+
 	if temp := os.Getenv("AI_SUMMARIZATION_TEMPERATURE"); temp != "" {
 		if v, err := strconv.ParseFloat(temp, 64); err == nil {
 			cfg.AI.Summarization.Temperature = v
@@ -305,16 +316,19 @@ func loadFromEnv(cfg *Config) error {
 
 	// YouTube settings
 	cfg.YouTube.APIKey = getEnv("YOUTUBE_API_KEY", cfg.YouTube.APIKey)
+
 	if retries := os.Getenv("YOUTUBE_MAX_RETRIES"); retries != "" {
 		if r, err := strconv.Atoi(retries); err == nil {
 			cfg.YouTube.MaxRetries = r
 		}
 	}
+
 	if timeout := os.Getenv("YOUTUBE_BASE_TIMEOUT"); timeout != "" {
 		if d, err := time.ParseDuration(timeout); err == nil {
 			cfg.YouTube.BaseTimeout = d
 		}
 	}
+
 	if backoff := os.Getenv("YOUTUBE_RETRY_BACKOFF"); backoff != "" {
 		if d, err := time.ParseDuration(backoff); err == nil {
 			cfg.YouTube.RetryBackoff = d
@@ -408,6 +422,7 @@ func getEnv(key, defaultValue string) string {
 	if value, exists := os.LookupEnv(key); exists {
 		return value
 	}
+
 	return defaultValue
 }
 
@@ -418,18 +433,22 @@ func getEnvInt(key string, defaultValue int) int {
 			return i
 		}
 	}
+
 	return defaultValue
 }
 
 // expandEnvVars replaces ${VAR} patterns with environment variable values
 func expandEnvVars(content string) string {
 	re := regexp.MustCompile(`\$\{([^}]+)\}`)
+
 	return re.ReplaceAllStringFunc(content, func(match string) string {
 		// Extract variable name from ${VAR}
 		varName := match[2 : len(match)-1]
+
 		if value, exists := os.LookupEnv(varName); exists {
 			return value
 		}
+
 		// Return original match if environment variable not found
 		return match
 	})

@@ -15,8 +15,11 @@ import (
 type TaskPriority int
 
 const (
+	// PriorityLow is the lowest task priority level.
 	PriorityLow TaskPriority = iota
+	// PriorityNormal is the default task priority level.
 	PriorityNormal
+	// PriorityHigh is the highest task priority level.
 	PriorityHigh
 )
 
@@ -63,6 +66,7 @@ type TaskInfo struct {
 // NewPool creates a new worker pool
 func NewPool(logger *zap.Logger, workers int) *Pool {
 	ctx, cancel := context.WithCancel(context.Background())
+
 	return &Pool{
 		ctx:          ctx,
 		cancel:       cancel,
@@ -80,6 +84,7 @@ func NewPool(logger *zap.Logger, workers int) *Pool {
 func (p *Pool) RegisterHandler(taskType string, handler HandlerFunc) {
 	p.handlersMu.Lock()
 	defer p.handlersMu.Unlock()
+
 	p.handlers[taskType] = handler
 }
 
@@ -89,12 +94,15 @@ func (p *Pool) SubmitTask(task *Task) error {
 	if task == nil {
 		return errors.New("task cannot be nil")
 	}
+
 	if task.Type == "" {
 		return errors.New("task type cannot be empty")
 	}
+
 	if task.ID == "" {
 		return errors.New("task ID cannot be empty")
 	}
+
 	if task.MaxRetries <= 0 {
 		task.MaxRetries = DefaultMaxRetries
 	} else if task.MaxRetries > MaxAllowedRetries {
@@ -121,6 +129,7 @@ func (p *Pool) SubmitTask(task *Task) error {
 	case p.tasks <- task:
 		metrics.QueueSize.Inc()
 		p.AddToQueue(task)
+
 		return nil
 	case <-p.stop:
 		return ErrPoolStopped
@@ -130,6 +139,7 @@ func (p *Pool) SubmitTask(task *Task) error {
 // Start starts the worker pool
 func (p *Pool) Start() {
 	p.wg.Add(p.workers)
+
 	for i := 0; i < p.workers; i++ {
 		go p.worker(i)
 	}
@@ -157,6 +167,7 @@ func (p *Pool) GracefulStop() {
 
 	// Done chan
 	done := make(chan struct{})
+
 	go func() {
 		// Wait for all workers to finish
 		p.wg.Wait()
@@ -185,6 +196,7 @@ func (p *Pool) worker(id int) {
 	logger := p.logger.With(zap.Int("worker_id", id))
 
 	defer p.wg.Done()
+
 	metrics.ActiveWorkers.Inc()
 	defer metrics.ActiveWorkers.Dec()
 
@@ -197,6 +209,7 @@ func (p *Pool) worker(id int) {
 			if !ok {
 				return
 			}
+
 			metrics.QueueSize.Dec()
 
 			logger.Info("processing task",
@@ -211,6 +224,7 @@ func (p *Pool) worker(id int) {
 			status := "success"
 			if err != nil {
 				status = "error"
+
 				logger.Error("task processing failed",
 					zap.String("id", task.ID),
 					zap.String("type", task.Type),
@@ -229,8 +243,10 @@ func (p *Pool) worker(id int) {
 
 		case <-p.stop:
 			drainedCount := 0
+
 			for task := range p.tasks {
 				metrics.QueueSize.Dec()
+
 				drainedCount++
 
 				logger.Info("processing task from drain",
@@ -244,6 +260,7 @@ func (p *Pool) worker(id int) {
 				status := "success"
 				if err != nil {
 					status = "error"
+
 					logger.Error("task processing failed",
 						zap.String("id", task.ID),
 						zap.Error(err))
@@ -253,7 +270,9 @@ func (p *Pool) worker(id int) {
 				metrics.TaskCounter.WithLabelValues(task.Type, status).Inc()
 				p.RemoveFromQueue(task.ID)
 			}
+
 			logger.Info("drain completed", zap.Int("tasks_processed", drainedCount))
+
 			return
 		}
 	}
@@ -270,17 +289,21 @@ func (p *Pool) processTask(task *Task) error {
 	}
 
 	var err error
+
 	var lastFailure *TaskFailure
+
 	for task.Retries < task.MaxRetries {
 		// Create context with timeout for each attempt
 		ctx, cancel := context.WithTimeout(p.ctx, DefaultTaskTimeout)
 
 		err = handler(ctx, task)
+
 		cancel() // Always cancel context after execution
 
 		if err == nil {
 			return nil
 		}
+
 		lastFailure = ensureTaskFailure(err)
 		if !lastFailure.Retryable {
 			return p.finalizeFailure(task, lastFailure)
@@ -322,6 +345,7 @@ func (p *Pool) processTask(task *Task) error {
 	if lastFailure == nil {
 		lastFailure = ensureTaskFailure(err)
 	}
+
 	return p.finalizeFailure(task, lastFailure)
 }
 
@@ -345,6 +369,7 @@ func (p *Pool) maybeScheduleHeal(task *Task, failure *TaskFailure) bool {
 	if DefaultMaxHealAttempts <= 0 {
 		return false
 	}
+
 	if failure.Heal == nil || task == nil {
 		return false
 	}
@@ -353,6 +378,7 @@ func (p *Pool) maybeScheduleHeal(task *Task, failure *TaskFailure) bool {
 	if maxAttempts <= 0 {
 		maxAttempts = DefaultMaxHealAttempts
 	}
+
 	if task.HealAttempts >= maxAttempts {
 		return false
 	}
@@ -378,6 +404,7 @@ func (p *Pool) maybeScheduleHeal(task *Task, failure *TaskFailure) bool {
 	go func() {
 		timer := time.NewTimer(delay)
 		defer timer.Stop()
+
 		select {
 		case <-p.stop:
 			return
@@ -413,13 +440,16 @@ func (p *Pool) buildHealTask(task *Task, plan HealPlan) *Task {
 	}
 
 	next.HealAttempts = task.HealAttempts + 1
+
 	next.Retries = 0
 	if next.MaxRetries <= 0 {
 		next.MaxRetries = DefaultMaxRetries
 	}
+
 	if next.ID == task.ID {
 		next.ID = fmt.Sprintf("%s_heal_%d", task.ID, next.HealAttempts)
 	}
+
 	return next
 }
 
@@ -427,6 +457,7 @@ func (p *Pool) buildHealTask(task *Task, plan HealPlan) *Task {
 func (p *Pool) AddToQueue(task *Task) {
 	p.queueMu.Lock()
 	defer p.queueMu.Unlock()
+
 	p.queue[task.ID] = task // O(1) operation instead of O(n)
 }
 
@@ -434,6 +465,7 @@ func (p *Pool) AddToQueue(task *Task) {
 func (p *Pool) RemoveFromQueue(taskID string) {
 	p.queueMu.Lock()
 	defer p.queueMu.Unlock()
+
 	delete(p.queue, taskID) // O(1) operation instead of O(n)
 }
 
@@ -441,6 +473,7 @@ func (p *Pool) RemoveFromQueue(taskID string) {
 func (p *Pool) GetQueueSnapshot() []TaskInfo {
 	p.queueMu.RLock()
 	defer p.queueMu.RUnlock()
+
 	res := make([]TaskInfo, 0, len(p.queue))
 	for _, t := range p.queue {
 		res = append(res, TaskInfo{
@@ -450,6 +483,7 @@ func (p *Pool) GetQueueSnapshot() []TaskInfo {
 			Priority: int(t.Priority),
 		})
 	}
+
 	return res
 }
 
@@ -479,7 +513,9 @@ func (p *Pool) Stats() PoolStats {
 func (p *Pool) HasTask(taskID string) bool {
 	p.queueMu.RLock()
 	defer p.queueMu.RUnlock()
+
 	_, exists := p.queue[taskID]
+
 	return exists
 }
 
@@ -487,11 +523,13 @@ func (p *Pool) HasTask(taskID string) bool {
 func (p *Pool) HasTaskByVideoID(videoID string) bool {
 	p.queueMu.RLock()
 	defer p.queueMu.RUnlock()
+
 	for _, task := range p.queue {
 		if task.ID == videoID || (task.Data != nil && taskContainsVideoID(task, videoID)) {
 			return true
 		}
 	}
+
 	return false
 }
 
@@ -527,10 +565,12 @@ func taskContainsVideoID(task *Task, videoID string) bool {
 func (p *Pool) GetTaskIDs() []string {
 	p.queueMu.RLock()
 	defer p.queueMu.RUnlock()
+
 	ids := make([]string, 0, len(p.queue))
 	for id := range p.queue {
 		ids = append(ids, id)
 	}
+
 	return ids
 }
 

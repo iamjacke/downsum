@@ -48,6 +48,7 @@ func (m *MockWorkflowManager) GetWorkflowStatus(ctx context.Context, instanceID 
 	if args.Get(0) == nil {
 		return nil, args.Error(1)
 	}
+
 	return args.Get(0).(*workflow.WorkflowStatus), args.Error(1)
 }
 
@@ -71,6 +72,7 @@ func (m *MockNotebookService) GetNotebook(ctx context.Context, notebookID, userI
 	if args.Get(0) == nil {
 		return nil, args.Error(1)
 	}
+
 	return args.Get(0).(*model.Notebook), args.Error(1)
 }
 
@@ -79,6 +81,7 @@ func (m *MockNotebookService) AddSource(ctx context.Context, input interface{}) 
 	if args.Get(0) == nil {
 		return nil, args.Error(1)
 	}
+
 	return args.Get(0).(*model.NotebookSource), args.Error(1)
 }
 
@@ -99,6 +102,7 @@ func TestWorkflowHandler_ProcessYouTube(t *testing.T) {
 		assert.Equal(t, http.StatusServiceUnavailable, rr.Code)
 
 		var resp WorkflowResponse
+
 		err := json.NewDecoder(rr.Body).Decode(&resp)
 		assert.NoError(t, err)
 		assert.False(t, resp.Success)
@@ -136,6 +140,7 @@ func TestWorkflowHandler_ProcessPDF(t *testing.T) {
 		assert.Equal(t, http.StatusServiceUnavailable, rr.Code)
 
 		var resp WorkflowResponse
+
 		err := json.NewDecoder(rr.Body).Decode(&resp)
 		assert.NoError(t, err)
 		assert.False(t, resp.Success)
@@ -159,6 +164,7 @@ func TestWorkflowHandler_ProcessURL(t *testing.T) {
 		assert.Equal(t, http.StatusServiceUnavailable, rr.Code)
 
 		var resp WorkflowResponse
+
 		err := json.NewDecoder(rr.Body).Decode(&resp)
 		assert.NoError(t, err)
 		assert.False(t, resp.Success)
@@ -182,6 +188,7 @@ func TestWorkflowHandler_AddToNotebook(t *testing.T) {
 		assert.Equal(t, http.StatusServiceUnavailable, rr.Code)
 
 		var resp WorkflowResponse
+
 		err := json.NewDecoder(rr.Body).Decode(&resp)
 		assert.NoError(t, err)
 		assert.False(t, resp.Success)
@@ -208,6 +215,7 @@ func TestWorkflowHandler_GetWorkflowStatus(t *testing.T) {
 		assert.Equal(t, http.StatusServiceUnavailable, rr.Code)
 
 		var resp WorkflowResponse
+
 		err := json.NewDecoder(rr.Body).Decode(&resp)
 		assert.NoError(t, err)
 		assert.False(t, resp.Success)
@@ -234,6 +242,7 @@ func TestWorkflowHandler_CancelWorkflow(t *testing.T) {
 		assert.Equal(t, http.StatusServiceUnavailable, rr.Code)
 
 		var resp WorkflowResponse
+
 		err := json.NewDecoder(rr.Body).Decode(&resp)
 		assert.NoError(t, err)
 		assert.False(t, resp.Success)

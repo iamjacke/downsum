@@ -35,21 +35,25 @@ func (h *UserSettingsHandler) RegisterRoutes(r chi.Router) {
 // GetSettings handles GET /api/user/settings
 func (h *UserSettingsHandler) GetSettings(w http.ResponseWriter, r *http.Request) {
 	userID := r.Context().Value("user_id").(int64)
+
 	settings, err := h.userSettingsService.GetSettings(r.Context(), userID)
 	if err != nil {
 		h.logger.Error("failed to get user settings",
 			zap.Int64("user_id", userID),
 			zap.Error(err))
 		http.Error(w, "Failed to get settings", http.StatusInternalServerError)
+
 		return
 	}
 
 	w.Header().Set("Content-Type", "application/json")
+
 	if err := json.NewEncoder(w).Encode(settings); err != nil {
 		h.logger.Error("failed to encode user settings",
 			zap.Int64("user_id", userID),
 			zap.Error(err))
 		http.Error(w, "Failed to encode settings", http.StatusInternalServerError)
+
 		return
 	}
 }
@@ -57,7 +61,9 @@ func (h *UserSettingsHandler) GetSettings(w http.ResponseWriter, r *http.Request
 // UpdateSettings handles PUT /api/user/settings
 func (h *UserSettingsHandler) UpdateSettings(w http.ResponseWriter, r *http.Request) {
 	userID := r.Context().Value("user_id").(int64)
+
 	var settings model.UserSettings
+
 	if err := json.NewDecoder(r.Body).Decode(&settings); err != nil {
 		http.Error(w, "Invalid request body", http.StatusBadRequest)
 		return
@@ -69,6 +75,7 @@ func (h *UserSettingsHandler) UpdateSettings(w http.ResponseWriter, r *http.Requ
 			zap.Int64("user_id", userID),
 			zap.Error(err))
 		http.Error(w, "Failed to update settings", http.StatusInternalServerError)
+
 		return
 	}
 
@@ -83,6 +90,7 @@ func (h *UserSettingsHandler) DeleteSettings(w http.ResponseWriter, r *http.Requ
 			zap.Int64("user_id", userID),
 			zap.Error(err))
 		http.Error(w, "Failed to delete settings", http.StatusInternalServerError)
+
 		return
 	}
 

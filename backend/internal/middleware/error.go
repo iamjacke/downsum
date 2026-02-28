@@ -28,7 +28,7 @@ func RecoveryMiddleware(logger *zap.Logger) func(http.Handler) http.Handler {
 
 					w.Header().Set("Content-Type", "application/json")
 					w.WriteHeader(http.StatusInternalServerError)
-					json.NewEncoder(w).Encode(ErrorResponse{
+					_ = json.NewEncoder(w).Encode(ErrorResponse{
 						Error:   "Internal Server Error",
 						Code:    http.StatusInternalServerError,
 						Message: "An unexpected error occurred",
@@ -42,7 +42,7 @@ func RecoveryMiddleware(logger *zap.Logger) func(http.Handler) http.Handler {
 }
 
 // ErrorHandlerMiddleware handles errors and returns them in JSON format
-func ErrorHandlerMiddleware(logger *zap.Logger) func(http.Handler) http.Handler {
+func ErrorHandlerMiddleware(_ *zap.Logger) func(http.Handler) http.Handler {
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			// Create a ResponseWriter that intercepts the status code
@@ -65,7 +65,7 @@ func ErrorHandlerMiddleware(logger *zap.Logger) func(http.Handler) http.Handler 
 					response.Message = string(rw.body)
 				}
 
-				json.NewEncoder(w).Encode(response)
+				_ = json.NewEncoder(w).Encode(response)
 			}
 		})
 	}

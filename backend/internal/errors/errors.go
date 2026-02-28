@@ -1,3 +1,6 @@
+// Package errors defines application-level error types, sentinel errors, and
+// helper functions for categorising and inspecting errors throughout the
+// downsum backend.
 package errors
 
 import (
@@ -71,6 +74,7 @@ func (e *AppError) Error() string {
 	if e.Err != nil {
 		return fmt.Sprintf("%s: %s (%v)", e.Type, e.Message, e.Err)
 	}
+
 	return fmt.Sprintf("%s: %s", e.Type, e.Message)
 }
 
@@ -84,7 +88,9 @@ func (e *AppError) WithContext(key string, value interface{}) *AppError {
 	if e.Context == nil {
 		e.Context = make(map[string]interface{})
 	}
+
 	e.Context[key] = value
+
 	return e
 }
 
@@ -176,13 +182,17 @@ func IsNotFound(err error) bool {
 	if err == nil {
 		return false
 	}
+
 	if errors.Is(err, ErrNotFound) {
 		return true
 	}
+
 	var appErr *AppError
+
 	if errors.As(err, &appErr) {
 		return appErr.Type == ErrorTypeNotFound
 	}
+
 	return false
 }
 
@@ -191,10 +201,13 @@ func IsValidation(err error) bool {
 	if err == nil {
 		return false
 	}
+
 	var appErr *AppError
+
 	if errors.As(err, &appErr) {
 		return appErr.Type == ErrorTypeValidation
 	}
+
 	return false
 }
 
@@ -203,13 +216,17 @@ func IsInternal(err error) bool {
 	if err == nil {
 		return false
 	}
+
 	if errors.Is(err, ErrInternal) {
 		return true
 	}
+
 	var appErr *AppError
+
 	if errors.As(err, &appErr) {
 		return appErr.Type == ErrorTypeInternal
 	}
+
 	return false
 }
 
@@ -218,13 +235,17 @@ func IsAuth(err error) bool {
 	if err == nil {
 		return false
 	}
+
 	if errors.Is(err, ErrUnauthorized) || errors.Is(err, ErrForbidden) {
 		return true
 	}
+
 	var appErr *AppError
+
 	if errors.As(err, &appErr) {
 		return appErr.Type == ErrorTypeAuth
 	}
+
 	return false
 }
 

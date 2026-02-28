@@ -42,8 +42,10 @@ func NewProviderFactory(cfg *config.AIConfig, logger *zap.Logger) *ProviderFacto
 func (f *ProviderFactory) WithResilience(enabled bool, config ResilientProviderConfig) *ProviderFactory {
 	f.mu.Lock()
 	defer f.mu.Unlock()
+
 	f.resilienceEnabled = enabled
 	f.resilientConfig = config
+
 	return f
 }
 
@@ -51,7 +53,9 @@ func (f *ProviderFactory) WithResilience(enabled bool, config ResilientProviderC
 func (f *ProviderFactory) DisableResilience() *ProviderFactory {
 	f.mu.Lock()
 	defer f.mu.Unlock()
+
 	f.resilienceEnabled = false
+
 	return f
 }
 
@@ -64,6 +68,7 @@ func (f *ProviderFactory) GetCircuitBreakerStats() map[string]CircuitBreakerStat
 	for name, cb := range f.circuitBreakers {
 		stats[name] = cb.Stats()
 	}
+
 	return stats
 }
 
@@ -76,6 +81,7 @@ func (f *ProviderFactory) ResetCircuitBreaker(providerName string) bool {
 		cb.Reset()
 		return true
 	}
+
 	return false
 }
 
@@ -93,6 +99,7 @@ func (f *ProviderFactory) GetProvider(providerName string) (AIProvider, error) {
 
 	// Create new provider based on name
 	var baseProvider AIProvider
+
 	var err error
 
 	switch providerName {
@@ -113,7 +120,8 @@ func (f *ProviderFactory) GetProvider(providerName string) (AIProvider, error) {
 	}
 
 	// Wrap with resilience if enabled
-	var provider AIProvider = baseProvider
+	provider := baseProvider
+
 	if f.resilienceEnabled {
 		// Determine fallback provider
 		fallbackName := f.determineFallback(providerName)
@@ -164,6 +172,7 @@ func (f *ProviderFactory) determineFallback(providerName string) string {
 			return "openai"
 		}
 	}
+
 	return ""
 }
 
@@ -216,7 +225,7 @@ func (f *ProviderFactory) GetProviderForModel(modelName string) (AIProvider, err
 
 // ListAvailableModels returns all available models across all providers
 func (f *ProviderFactory) ListAvailableModels() []ModelInfo {
-	var models []ModelInfo
+	models := make([]ModelInfo, 0, len(f.config.OpenAI.Models)+len(f.config.OpenRouter.Models))
 
 	// Add OpenAI models
 	for _, model := range f.config.OpenAI.Models {
@@ -279,18 +288,22 @@ func (w *resilientProviderWrapper) GenerateCompletion(ctx context.Context, req *
 			w.primary.GetProviderName(), err)
 	}
 
-	var response *CompletionResponse
-	var lastErr error
+	var (
+		response *CompletionResponse
+		lastErr  error
+	)
 
 	// Execute with retry
 	err := ExecuteWithRetry(ctx, func(ctx context.Context) error {
 		var err error
+
 		response, err = w.primary.GenerateCompletion(ctx, req)
+
 		return err
 	}, w.retryConfig, w.logger, "generate_completion_"+w.primary.GetProviderName())
-
 	if err != nil {
 		lastErr = err
+
 		w.circuitBreaker.RecordFailure()
 
 		// Try fallback on failure if circuit opens
@@ -300,6 +313,7 @@ func (w *resilientProviderWrapper) GenerateCompletion(ctx context.Context, req *
 				zap.String("fallback", w.fallbackName),
 				zap.Error(err),
 			)
+
 			return w.tryFallback(ctx, req)
 		}
 
@@ -307,6 +321,7 @@ func (w *resilientProviderWrapper) GenerateCompletion(ctx context.Context, req *
 	}
 
 	w.circuitBreaker.RecordSuccess()
+
 	return response, nil
 }
 
@@ -318,6 +333,7 @@ func (w *resilientProviderWrapper) tryFallback(ctx context.Context, req *Complet
 		if err != nil {
 			return nil, fmt.Errorf("failed to get fallback provider %s: %w", w.fallbackName, err)
 		}
+
 		w.fallback = fallback
 	}
 
@@ -331,12 +347,14 @@ func (w *resilientProviderWrapper) tryFallback(ctx context.Context, req *Complet
 
 	// Execute fallback with retry (but no circuit breaker - it's already the fallback)
 	var response *CompletionResponse
+
 	err := ExecuteWithRetry(ctx, func(ctx context.Context) error {
 		var err error
+
 		response, err = w.fallback.GenerateCompletion(ctx, req)
+
 		return err
 	}, w.retryConfig, w.logger, "generate_completion_fallback_"+w.fallbackName)
-
 	if err != nil {
 		return nil, fmt.Errorf("fallback provider also failed: %w", err)
 	}

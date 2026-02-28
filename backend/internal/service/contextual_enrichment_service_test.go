@@ -56,7 +56,7 @@ func TestContextualEnrichmentService_EnrichChunks_Disabled(t *testing.T) {
 	// Without enrichment, context should be empty
 	for _, e := range enriched {
 		assert.Empty(t, e.Context)
-		assert.Equal(t, e.SubtitleChunk.Content, e.EnrichedContent)
+		assert.Equal(t, e.Content, e.EnrichedContent)
 	}
 }
 
@@ -84,7 +84,7 @@ func TestContextualEnrichmentService_WrapChunksWithoutContext(t *testing.T) {
 	assert.Len(t, wrapped, 3)
 
 	for i, w := range wrapped {
-		assert.Equal(t, chunks[i].ID, w.SubtitleChunk.ID)
+		assert.Equal(t, chunks[i].ID, w.ID)
 		assert.Equal(t, chunks[i].Content, w.EnrichedContent)
 		assert.Empty(t, w.Context)
 	}
@@ -182,8 +182,8 @@ func TestContextualEnrichmentService_EnrichedChunk_Structure(t *testing.T) {
 		EnrichedContent: "This is the AI-generated context.\n\n---\n\nThe original chunk content.",
 	}
 
-	assert.Equal(t, "chunk123", enriched.SubtitleChunk.ID)
-	assert.Equal(t, int64(456), enriched.SubtitleChunk.SubtitleID)
+	assert.Equal(t, "chunk123", enriched.ID)
+	assert.Equal(t, int64(456), enriched.SubtitleID)
 	assert.Contains(t, enriched.EnrichedContent, enriched.Context)
 	assert.Contains(t, enriched.EnrichedContent, chunk.Content)
 }
@@ -290,6 +290,7 @@ func generateLongText(words int) string {
 	for i := 0; i < words; i++ {
 		result += "word "
 	}
+
 	return result
 }
 
@@ -298,6 +299,7 @@ func generateWordsDoc(words int) string {
 	for i := 0; i < words; i++ {
 		result += "word" + string(rune('a'+i%26)) + " "
 	}
+
 	return result
 }
 
@@ -316,7 +318,8 @@ func BenchmarkContextualEnrichmentService_TruncateDocument(b *testing.B) {
 	longDoc := generateLongText(10000)
 
 	b.ResetTimer()
-	for i := 0; i < b.N; i++ {
+
+	for i := 0; i < b.N; i++ { //nolint:wsl_v5
 		_ = service.truncateDocument(longDoc, 1000)
 	}
 }
@@ -333,7 +336,8 @@ func BenchmarkContextualEnrichmentService_WrapChunksWithoutContext(b *testing.B)
 	}
 
 	b.ResetTimer()
-	for i := 0; i < b.N; i++ {
+
+	for i := 0; i < b.N; i++ { //nolint:wsl_v5
 		_ = service.wrapChunksWithoutContext(chunks)
 	}
 }
@@ -347,7 +351,8 @@ func BenchmarkContextualEnrichmentService_GetEnrichedContent(b *testing.B) {
 	}
 
 	b.ResetTimer()
-	for i := 0; i < b.N; i++ {
+
+	for i := 0; i < b.N; i++ { //nolint:wsl_v5
 		_ = service.GetEnrichedContent(chunk)
 	}
 }

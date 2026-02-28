@@ -1,3 +1,4 @@
+// Package main implements the short_en CLI tool for downloading YouTube subtitles.
 package main
 
 import (
@@ -82,6 +83,7 @@ func downloadAndSave(ctx context.Context, format, videoURL string, res *downsub.
 
 	baseDir := storageBaseDir()
 	dir := filepath.Join(baseDir, videoID)
+
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		log.Printf("Create directory %s failed: %v", dir, err)
 		return
@@ -100,6 +102,7 @@ func storageBaseDir() string {
 	if base := os.Getenv("DOWNSUM_STORAGE_DIR"); base != "" {
 		return base
 	}
+
 	return "storage"
 }
 

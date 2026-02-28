@@ -114,23 +114,27 @@ func ProcessContent(ctx workflow.Context, input ProcessContentInput) (*ProcessCo
 		Input:      input.Input,
 		Language:   input.Language,
 	})
-	fetchResult, fetchErr := fetchFuture.Get(ctx)
 
+	fetchResult, fetchErr := fetchFuture.Get(ctx)
 	if fetchErr != nil {
 		// Check if source is available for retry decision
 		available, _ := checkSourceAvailability(ctx, input.SourceType, input.Input)
+
 		if !available {
 			// Source unavailable - mark as non-retryable
 			output.Status = "failed_non_retryable"
 			output.ErrorMessage = fmt.Sprintf("source unavailable: %v", fetchErr)
 			updateSourceStatus("non_retryable", output.ErrorMessage)
 			logger.Error("fetch failed - source unavailable", "error", fetchErr)
+
 			return output, nil // Return output, not error - workflow completed
 		}
+
 		// Source available but fetch failed - retryable error
 		output.Status = "failed"
 		output.ErrorMessage = fmt.Sprintf("fetch failed: %v", fetchErr)
 		updateSourceStatus("failed", output.ErrorMessage)
+
 		return output, fetchErr
 	}
 
@@ -145,6 +149,7 @@ func ProcessContent(ctx workflow.Context, input ProcessContentInput) (*ProcessCo
 
 	// Save content to notebook
 	var savedContentID string
+
 	if input.NotebookID != "" {
 		saveContentFuture := workflow.ExecuteActivity[*activities.SaveContentOutput](ctx, activityOpts, activities.SaveContentToNotebook, activities.SaveContentInput{
 			NotebookID: input.NotebookID,
@@ -155,6 +160,7 @@ func ProcessContent(ctx workflow.Context, input ProcessContentInput) (*ProcessCo
 			WordCount:  fetchResult.WordCount,
 			Language:   fetchResult.Language,
 		})
+
 		saveResult, saveErr := saveContentFuture.Get(ctx)
 		if saveErr != nil {
 			logger.Warn("failed to save content to notebook", "error", saveErr)
@@ -174,12 +180,13 @@ func ProcessContent(ctx workflow.Context, input ProcessContentInput) (*ProcessCo
 		ChunkSize: input.ChunkSize,
 		Overlap:   input.ChunkOverlap,
 	})
-	chunkResult, chunkErr := chunkFuture.Get(ctx)
 
+	chunkResult, chunkErr := chunkFuture.Get(ctx)
 	if chunkErr != nil {
 		output.Status = "failed"
 		output.ErrorMessage = fmt.Sprintf("chunking failed: %v", chunkErr)
 		updateSourceStatus("failed", output.ErrorMessage)
+
 		return output, chunkErr
 	}
 
@@ -188,16 +195,19 @@ func ProcessContent(ctx workflow.Context, input ProcessContentInput) (*ProcessCo
 
 	// Save chunks to notebook
 	var savedChunkIDs []string
+
 	contentIDForChunks := savedContentID
 	if contentIDForChunks == "" {
 		contentIDForChunks = output.ContentID
 	}
+
 	if input.NotebookID != "" && contentIDForChunks != "" && len(chunkResult.Chunks) > 0 {
 		saveChunksFuture := workflow.ExecuteActivity[*activities.SaveChunksOutput](ctx, activityOpts, activities.SaveChunksToNotebook, activities.SaveChunksInput{
 			NotebookID: input.NotebookID,
 			ContentID:  contentIDForChunks,
 			Chunks:     chunkResult.Chunks,
 		})
+
 		saveChunksResult, saveChunksErr := saveChunksFuture.Get(ctx)
 		if saveChunksErr != nil {
 			logger.Warn("failed to save chunks to notebook", "error", saveChunksErr)
@@ -210,15 +220,20 @@ func ProcessContent(ctx workflow.Context, input ProcessContentInput) (*ProcessCo
 	// ============================================================================
 	// Step 3: Embed chunks (parallel with summary if not skipped)
 	// ============================================================================
-	var embedFuture workflow.Future[*activities.EmbedOutput]
-	var summaryFuture workflow.Future[*activities.SummarizeOutput]
-	var doEmbed, doSummary bool
+	var (
+		embedFuture   workflow.Future[*activities.EmbedOutput]
+		summaryFuture workflow.Future[*activities.SummarizeOutput]
+		doEmbed       bool
+		doSummary     bool
+	)
 
 	if !input.SkipEmbedding && len(chunkResult.Chunks) > 0 {
 		doEmbed = true
+
 		// Extract texts from chunks
 		texts := make([]string, len(chunkResult.Chunks))
 		chunkIDs := make([]string, len(chunkResult.Chunks))
+
 		for i, chunk := range chunkResult.Chunks {
 			texts[i] = chunk.Content
 			// Use saved database chunk IDs if available, otherwise use temporary IDs
@@ -239,8 +254,10 @@ func ProcessContent(ctx workflow.Context, input ProcessContentInput) (*ProcessCo
 
 	if !input.SkipSummary {
 		doSummary = true
+
 		// Combine chunk texts for summary, or use original content if no chunks
 		var fullText string
+
 		if len(chunkResult.Chunks) > 0 {
 			for _, chunk := range chunkResult.Chunks {
 				fullText += chunk.Content + "\n\n"
@@ -288,7 +305,6 @@ func ProcessContent(ctx workflow.Context, input ProcessContentInput) (*ProcessCo
 				"summary_id", summaryResult.SummaryID,
 				"provider", summaryResult.Provider,
 			)
-
 			// Save summary to notebook
 			if input.NotebookID != "" && contentIDForChunks != "" {
 				saveSummaryFuture := workflow.ExecuteActivity[*activities.SaveSummaryOutput](ctx, activityOpts, activities.SaveSummaryToNotebook, activities.SaveSummaryInput{
@@ -302,6 +318,7 @@ func ProcessContent(ctx workflow.Context, input ProcessContentInput) (*ProcessCo
 					TokenCount:  summaryResult.TokenCount,
 					Cost:        summaryResult.Cost,
 				})
+
 				saveSummaryResult, saveSummaryErr := saveSummaryFuture.Get(ctx)
 				if saveSummaryErr != nil {
 					logger.Warn("failed to save summary to notebook", "error", saveSummaryErr)
@@ -340,8 +357,8 @@ func checkSourceAvailability(ctx workflow.Context, sourceType source.SourceType,
 		SourceType: sourceType,
 		Input:      input,
 	})
-	result, err := checkFuture.Get(ctx)
 
+	result, err := checkFuture.Get(ctx)
 	if err != nil {
 		return false, err
 	}

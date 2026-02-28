@@ -59,6 +59,7 @@ func (h *SummaryHandler) RegisterRoutes(r chi.Router) {
 	})
 }
 
+// Handle gets the summary for a subtitle.
 // @Summary Get summary
 // @Description Get summary for a subtitle
 // @Tags subtitles
@@ -85,6 +86,7 @@ func (h *SummaryHandler) Handle(w http.ResponseWriter, r *http.Request) {
 			zap.Error(err),
 		)
 		http.Error(w, "Failed to get summary", http.StatusInternalServerError)
+
 		return
 	}
 
@@ -102,14 +104,16 @@ func (h *SummaryHandler) Handle(w http.ResponseWriter, r *http.Request) {
 					zap.String("storage_path", summary.StoragePath),
 					zap.Error(err))
 				http.Error(w, "Failed to load summary content", http.StatusInternalServerError)
+
 				return
 			}
+
 			summary.Content = string(contentBytes)
 		}
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(summary)
+	_ = json.NewEncoder(w).Encode(summary)
 }
 
 // ListSummaries handles GET /api/summaries/subtitle/{subtitleID}
@@ -126,6 +130,7 @@ func (h *SummaryHandler) Handle(w http.ResponseWriter, r *http.Request) {
 // @Router /summaries/subtitle/{subtitleID} [get]
 func (h *SummaryHandler) ListSummaries(w http.ResponseWriter, r *http.Request) {
 	subtitleIDStr := chi.URLParam(r, "subtitleID")
+
 	subtitleID, err := strconv.ParseInt(subtitleIDStr, 10, 64)
 	if err != nil {
 		http.Error(w, "Invalid subtitle ID", http.StatusBadRequest)
@@ -138,6 +143,7 @@ func (h *SummaryHandler) ListSummaries(w http.ResponseWriter, r *http.Request) {
 			zap.Int64("subtitle_id", subtitleID),
 			zap.Error(err))
 		http.Error(w, "Failed to list summaries", http.StatusInternalServerError)
+
 		return
 	}
 
@@ -153,6 +159,7 @@ func (h *SummaryHandler) ListSummaries(w http.ResponseWriter, r *http.Request) {
 			if summary.Status != "completed" || summary.StoragePath == "" {
 				continue
 			}
+
 			contentBytes, err := h.storageSvc.Get(r.Context(), summary.StoragePath)
 			if err != nil {
 				h.logger.Error("failed to load summary content",
@@ -160,18 +167,22 @@ func (h *SummaryHandler) ListSummaries(w http.ResponseWriter, r *http.Request) {
 					zap.String("storage_path", summary.StoragePath),
 					zap.Error(err))
 				http.Error(w, "Failed to load summary content", http.StatusInternalServerError)
+
 				return
 			}
+
 			summary.Content = string(contentBytes)
 		}
 	}
 
 	w.Header().Set("Content-Type", "application/json")
+
 	if err := json.NewEncoder(w).Encode(summaries); err != nil {
 		h.logger.Error("failed to encode summaries",
 			zap.Int64("subtitle_id", subtitleID),
 			zap.Error(err))
 		http.Error(w, "Failed to encode summaries", http.StatusInternalServerError)
+
 		return
 	}
 }
@@ -189,6 +200,7 @@ func (h *SummaryHandler) DeleteSummary(w http.ResponseWriter, r *http.Request) {
 			zap.String("id", summaryID),
 			zap.Error(err))
 		http.Error(w, "Failed to delete summary", http.StatusInternalServerError)
+
 		return
 	}
 
@@ -209,11 +221,12 @@ func (h *SummaryHandler) RegenerateSummary(w http.ResponseWriter, r *http.Reques
 			zap.String("id", summaryID),
 			zap.Error(err))
 		http.Error(w, "Failed to regenerate summary: "+err.Error(), http.StatusInternalServerError)
+
 		return
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(summary)
+	_ = json.NewEncoder(w).Encode(summary)
 }
 
 // RetrySummary handles POST /api/summaries/{id}/retry
@@ -241,13 +254,16 @@ func (h *SummaryHandler) RetrySummary(w http.ResponseWriter, r *http.Request) {
 		h.logger.Error("failed to retry summary",
 			zap.String("id", summaryID),
 			zap.Error(err))
-		
+
 		// Check if it's a bad request (not failed status) or not found
 		if err.Error() != "" && (err.Error()[0:6] == "cannot" || err.Error()[0:6] == "failed") {
 			http.Error(w, err.Error(), http.StatusBadRequest)
+
 			return
 		}
+
 		http.Error(w, "Failed to retry summary: "+err.Error(), http.StatusInternalServerError)
+
 		return
 	}
 
@@ -261,6 +277,7 @@ func (h *SummaryHandler) RetrySummary(w http.ResponseWriter, r *http.Request) {
 
 	// Set priority based on configuration
 	priorityMsg := "normal"
+
 	switch h.retryPriority {
 	case "high":
 		task.Priority = worker.PriorityHigh
@@ -284,6 +301,7 @@ func (h *SummaryHandler) RetrySummary(w http.ResponseWriter, r *http.Request) {
 			zap.String("summary_id", summaryID),
 			zap.Error(err))
 		http.Error(w, "Failed to queue retry task: "+err.Error(), http.StatusInternalServerError)
+
 		return
 	}
 
@@ -296,7 +314,7 @@ func (h *SummaryHandler) RetrySummary(w http.ResponseWriter, r *http.Request) {
 	// Return 202 Accepted with summary ID
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(http.StatusAccepted)
-	json.NewEncoder(w).Encode(CreateSummaryResponse{
+	_ = json.NewEncoder(w).Encode(CreateSummaryResponse{
 		SummaryID: summary.ID,
 		Status:    "pending",
 		Cached:    false,
@@ -350,6 +368,7 @@ func (h *SummaryHandler) CreateSummary(w http.ResponseWriter, r *http.Request) {
 	if req.TemplateID == 0 {
 		req.TemplateID = 1 // default template
 	}
+
 	if req.Language == "" {
 		req.Language = "en"
 	}
@@ -361,12 +380,12 @@ func (h *SummaryHandler) CreateSummary(w http.ResponseWriter, r *http.Request) {
 		req.TemplateID,
 		req.Language,
 	)
-
 	if err != nil {
 		h.logger.Error("failed to get or create summary",
 			zap.Int64("subtitle_id", req.SubtitleID),
 			zap.Error(err))
 		http.Error(w, "Failed to create summary: "+err.Error(), http.StatusInternalServerError)
+
 		return
 	}
 
@@ -379,12 +398,13 @@ func (h *SummaryHandler) CreateSummary(w http.ResponseWriter, r *http.Request) {
 
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusOK)
-		json.NewEncoder(w).Encode(CreateSummaryResponse{
+		_ = json.NewEncoder(w).Encode(CreateSummaryResponse{
 			SummaryID: summary.ID,
 			Status:    summary.Status,
 			Cached:    true,
 			Message:   "Summary already exists and is completed",
 		})
+
 		return
 	}
 
@@ -408,7 +428,7 @@ func (h *SummaryHandler) CreateSummary(w http.ResponseWriter, r *http.Request) {
 		)
 	}
 
-	h.pool.SubmitTask(task)
+	_ = h.pool.SubmitTask(task)
 
 	h.logger.Info("summary task submitted",
 		zap.String("summary_id", summary.ID),
@@ -419,7 +439,7 @@ func (h *SummaryHandler) CreateSummary(w http.ResponseWriter, r *http.Request) {
 	// Return 202 Accepted with summary ID
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(http.StatusAccepted)
-	json.NewEncoder(w).Encode(CreateSummaryResponse{
+	_ = json.NewEncoder(w).Encode(CreateSummaryResponse{
 		SummaryID: summary.ID,
 		Status:    "pending",
 		Cached:    false,
@@ -463,6 +483,7 @@ func (h *SummaryHandler) GetSummaryStatus(w http.ResponseWriter, r *http.Request
 			zap.String("id", summaryID),
 			zap.Error(err))
 		http.Error(w, "Failed to get summary: "+err.Error(), http.StatusNotFound)
+
 		return
 	}
 
@@ -478,7 +499,7 @@ func (h *SummaryHandler) GetSummaryStatus(w http.ResponseWriter, r *http.Request
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(response)
+	_ = json.NewEncoder(w).Encode(response)
 }
 
 // SummaryContentResponse represents the content of a summary
@@ -514,6 +535,7 @@ func (h *SummaryHandler) GetSummaryContent(w http.ResponseWriter, r *http.Reques
 			zap.String("id", summaryID),
 			zap.Error(err))
 		http.Error(w, "Failed to get summary: "+err.Error(), http.StatusNotFound)
+
 		return
 	}
 
@@ -531,6 +553,7 @@ func (h *SummaryHandler) GetSummaryContent(w http.ResponseWriter, r *http.Reques
 			zap.String("storage_path", summary.StoragePath),
 			zap.Error(err))
 		http.Error(w, "Failed to load summary content: "+err.Error(), http.StatusInternalServerError)
+
 		return
 	}
 
@@ -550,7 +573,7 @@ func (h *SummaryHandler) GetSummaryContent(w http.ResponseWriter, r *http.Reques
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(response)
+	_ = json.NewEncoder(w).Encode(response)
 }
 
 // streamingTimeout is the maximum duration for a streaming summary request
@@ -597,7 +620,8 @@ func (h *SummaryHandler) StreamSummary(w http.ResponseWriter, r *http.Request) {
 	// If failed, send error
 	if summary.Status == "failed" {
 		data, _ := json.Marshal(map[string]string{"type": "error", "error": model.SanitizeSummaryErrorMessage(summary.Error)})
-		fmt.Fprintf(w, "data: %s\n\n", data)
+		_, _ = fmt.Fprintf(w, "data: %s\n\n", data)
+
 		flusher.Flush()
 
 		return
@@ -624,7 +648,8 @@ func (h *SummaryHandler) StreamSummary(w http.ResponseWriter, r *http.Request) {
 				return
 			}
 
-			fmt.Fprintf(w, "data: %s\n\n", data)
+			_, _ = fmt.Fprintf(w, "data: %s\n\n", data)
+
 			flusher.Flush()
 		},
 	)
@@ -635,7 +660,8 @@ func (h *SummaryHandler) StreamSummary(w http.ResponseWriter, r *http.Request) {
 		)
 
 		errData, _ := json.Marshal(map[string]string{"type": "error", "error": streamErr.Error()})
-		fmt.Fprintf(w, "data: %s\n\n", errData)
+		_, _ = fmt.Fprintf(w, "data: %s\n\n", errData)
+
 		flusher.Flush()
 
 		return
@@ -649,14 +675,16 @@ func (h *SummaryHandler) streamCompleted(w http.ResponseWriter, r *http.Request,
 	contentBytes, loadErr := h.storageSvc.Get(r.Context(), summary.StoragePath)
 	if loadErr != nil {
 		data, _ := json.Marshal(map[string]string{"type": "error", "error": "Failed to load content"})
-		fmt.Fprintf(w, "data: %s\n\n", data)
+		_, _ = fmt.Fprintf(w, "data: %s\n\n", data)
+
 		flusher.Flush()
 
 		return
 	}
 
 	data, _ := json.Marshal(map[string]string{"type": "chunk", "content": string(contentBytes)})
-	fmt.Fprintf(w, "data: %s\n\n", data)
+	_, _ = fmt.Fprintf(w, "data: %s\n\n", data)
+
 	flusher.Flush()
 
 	h.writeSSEDone(w, flusher, summaryID)
@@ -664,9 +692,12 @@ func (h *SummaryHandler) streamCompleted(w http.ResponseWriter, r *http.Request,
 
 func (h *SummaryHandler) writeSSEDone(w http.ResponseWriter, flusher http.Flusher, summaryID string) {
 	doneData, _ := json.Marshal(map[string]string{"type": "done", "summary_id": summaryID})
-	fmt.Fprintf(w, "data: %s\n\n", doneData)
+	_, _ = fmt.Fprintf(w, "data: %s\n\n", doneData)
+
 	flusher.Flush()
-	fmt.Fprintf(w, "data: [DONE]\n\n")
+
+	_, _ = fmt.Fprintf(w, "data: [DONE]\n\n")
+
 	flusher.Flush()
 }
 

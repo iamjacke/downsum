@@ -56,11 +56,13 @@ func NewEmbeddingService(cfg config.EmbeddingConfig, logger *zap.Logger) (*Embed
 	if cfg.Provider == "" {
 		cfg.Provider = "openai"
 	}
+
 	if cfg.BatchSize <= 0 {
 		cfg.BatchSize = 100
 	}
 
 	var provider EmbeddingProvider
+
 	var err error
 
 	switch strings.ToLower(cfg.Provider) {
@@ -92,10 +94,12 @@ func NewEmbeddingService(cfg config.EmbeddingConfig, logger *zap.Logger) (*Embed
 		if cacheSize <= 0 {
 			cacheSize = 10000 // Default: 10k embeddings
 		}
+
 		cacheTTL := cfg.Cache.TTL
 		if cacheTTL <= 0 {
 			cacheTTL = 24 * time.Hour // Default: 24 hours
 		}
+
 		cache = NewEmbeddingCache(cacheSize, cacheTTL, logger)
 		logger.Info("embedding cache enabled",
 			zap.Int("max_size", cacheSize),
@@ -199,6 +203,7 @@ func (s *EmbeddingService) CacheStats() (hits, misses int64, size int, hitRate f
 	if s.cache == nil {
 		return 0, 0, 0, 0
 	}
+
 	return s.cache.Stats()
 }
 
@@ -215,6 +220,7 @@ func (s *EmbeddingService) ClearCache() {
 func (s *EmbeddingService) SetProvider(p EmbeddingProvider) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
+
 	s.provider = p
 }
 
@@ -261,6 +267,7 @@ func NewOpenAIEmbeddingProvider(cfg config.EmbeddingConfig, logger *zap.Logger) 
 	if cfg.Model == "" {
 		cfg.Model = "text-embedding-3-small"
 	}
+
 	if cfg.Dimensions <= 0 {
 		cfg.Dimensions = 1536
 	}
@@ -279,17 +286,21 @@ func NewOpenAIEmbeddingProvider(cfg config.EmbeddingConfig, logger *zap.Logger) 
 	}, nil
 }
 
+// GenerateEmbedding generates a single embedding for the given text.
 func (p *OpenAIEmbeddingProvider) GenerateEmbedding(ctx context.Context, text string) ([]float32, error) {
 	embeddings, err := p.GenerateEmbeddings(ctx, []string{text})
 	if err != nil {
 		return nil, err
 	}
+
 	if len(embeddings) == 0 {
 		return nil, fmt.Errorf("no embeddings returned")
 	}
+
 	return embeddings[0], nil
 }
 
+// GenerateEmbeddings generates embeddings for a batch of texts.
 func (p *OpenAIEmbeddingProvider) GenerateEmbeddings(ctx context.Context, texts []string) ([][]float32, error) {
 	if len(texts) == 0 {
 		return [][]float32{}, nil
@@ -308,6 +319,7 @@ func (p *OpenAIEmbeddingProvider) GenerateEmbeddings(ctx context.Context, texts 
 		if end > len(texts) {
 			end = len(texts)
 		}
+
 		batch := texts[i:end]
 
 		embeddings, err := p.processBatch(ctx, batch)
@@ -355,14 +367,17 @@ func (p *OpenAIEmbeddingProvider) processBatch(ctx context.Context, texts []stri
 	return embeddings, nil
 }
 
+// GetDimensions returns the embedding vector dimensionality.
 func (p *OpenAIEmbeddingProvider) GetDimensions() int {
 	return p.dimensions
 }
 
+// GetModel returns the model name used by this provider.
 func (p *OpenAIEmbeddingProvider) GetModel() string {
 	return p.model
 }
 
+// GetProviderName returns the provider identifier "openai".
 func (p *OpenAIEmbeddingProvider) GetProviderName() string {
 	return "openai"
 }
@@ -388,12 +403,14 @@ func NewGeminiEmbeddingProvider(cfg config.EmbeddingConfig, logger *zap.Logger) 
 	if cfg.Model == "" {
 		cfg.Model = "text-embedding-004"
 	}
+
 	if cfg.Dimensions <= 0 {
 		// Gemini text-embedding-004 outputs 768 dimensions by default
 		cfg.Dimensions = 768
 	}
 
 	ctx := context.Background()
+
 	client, err := genai.NewClient(ctx, &genai.ClientConfig{
 		APIKey:  cfg.APIKey,
 		Backend: genai.BackendGeminiAPI,
@@ -411,17 +428,21 @@ func NewGeminiEmbeddingProvider(cfg config.EmbeddingConfig, logger *zap.Logger) 
 	}, nil
 }
 
+// GenerateEmbedding generates a single embedding for the given text.
 func (p *GeminiEmbeddingProvider) GenerateEmbedding(ctx context.Context, text string) ([]float32, error) {
 	embeddings, err := p.GenerateEmbeddings(ctx, []string{text})
 	if err != nil {
 		return nil, err
 	}
+
 	if len(embeddings) == 0 {
 		return nil, fmt.Errorf("no embeddings returned")
 	}
+
 	return embeddings[0], nil
 }
 
+// GenerateEmbeddings generates embeddings for a batch of texts.
 func (p *GeminiEmbeddingProvider) GenerateEmbeddings(ctx context.Context, texts []string) ([][]float32, error) {
 	if len(texts) == 0 {
 		return [][]float32{}, nil
@@ -440,6 +461,7 @@ func (p *GeminiEmbeddingProvider) GenerateEmbeddings(ctx context.Context, texts 
 		if end > len(texts) {
 			end = len(texts)
 		}
+
 		batch := texts[i:end]
 
 		embeddings, err := p.processBatch(ctx, batch)
@@ -479,14 +501,17 @@ func (p *GeminiEmbeddingProvider) processBatch(ctx context.Context, texts []stri
 	return embeddings, nil
 }
 
+// GetDimensions returns the embedding vector dimensionality.
 func (p *GeminiEmbeddingProvider) GetDimensions() int {
 	return p.dimensions
 }
 
+// GetModel returns the model name used by this provider.
 func (p *GeminiEmbeddingProvider) GetModel() string {
 	return p.model
 }
 
+// GetProviderName returns the provider identifier "gemini".
 func (p *GeminiEmbeddingProvider) GetProviderName() string {
 	return "gemini"
 }
@@ -513,6 +538,7 @@ func NewVoyageEmbeddingProvider(cfg config.EmbeddingConfig, logger *zap.Logger) 
 	if cfg.APIKey == "" {
 		return nil, fmt.Errorf("voyage API key is required")
 	}
+
 	if cfg.Model == "" {
 		cfg.Model = "voyage-3"
 	}
@@ -558,17 +584,21 @@ type voyageResponse struct {
 	} `json:"usage"`
 }
 
+// GenerateEmbedding generates a single embedding for the given text.
 func (p *VoyageEmbeddingProvider) GenerateEmbedding(ctx context.Context, text string) ([]float32, error) {
 	results, err := p.GenerateEmbeddings(ctx, []string{text})
 	if err != nil {
 		return nil, err
 	}
+
 	if len(results) == 0 {
 		return nil, fmt.Errorf("voyage returned no embeddings")
 	}
+
 	return results[0], nil
 }
 
+// GenerateEmbeddings generates embeddings for a batch of texts.
 func (p *VoyageEmbeddingProvider) GenerateEmbeddings(ctx context.Context, texts []string) ([][]float32, error) {
 	if len(texts) == 0 {
 		return [][]float32{}, nil
@@ -652,8 +682,13 @@ func (p *VoyageEmbeddingProvider) processBatch(ctx context.Context, texts []stri
 	return embeddings, nil
 }
 
-func (p *VoyageEmbeddingProvider) GetDimensions() int    { return p.dimensions }
-func (p *VoyageEmbeddingProvider) GetModel() string      { return p.model }
+// GetDimensions returns the embedding vector dimensionality.
+func (p *VoyageEmbeddingProvider) GetDimensions() int { return p.dimensions }
+
+// GetModel returns the model name used by this provider.
+func (p *VoyageEmbeddingProvider) GetModel() string { return p.model }
+
+// GetProviderName returns the provider identifier "voyage".
 func (p *VoyageEmbeddingProvider) GetProviderName() string { return "voyage" }
 
 // ============================================================================

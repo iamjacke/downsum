@@ -16,11 +16,13 @@ import (
 	"go.uber.org/zap"
 )
 
+// BrowserTabsHandler handles browser tab snapshot HTTP requests.
 type BrowserTabsHandler struct {
 	repo   *repository.BrowserTabSnapshotRepository
 	logger *zap.Logger
 }
 
+// NewBrowserTabsHandler creates a new BrowserTabsHandler.
 func NewBrowserTabsHandler(repo *repository.BrowserTabSnapshotRepository, logger *zap.Logger) *BrowserTabsHandler {
 	return &BrowserTabsHandler{
 		repo:   repo,
@@ -28,6 +30,7 @@ func NewBrowserTabsHandler(repo *repository.BrowserTabSnapshotRepository, logger
 	}
 }
 
+// BrowserTab represents a single browser tab.
 type BrowserTab struct {
 	ID           int64        `json:"id"`
 	URL          string       `json:"url"`
@@ -43,17 +46,20 @@ type BrowserTab struct {
 	Incognito    *bool        `json:"incognito"`
 }
 
+// BrowserTabsSyncRequest is the request body for syncing browser tabs.
 type BrowserTabsSyncRequest struct {
 	CapturedAt string       `json:"captured_at"`
 	Source     string       `json:"source"`
 	Tabs       []BrowserTab `json:"tabs"`
 }
 
+// BrowserTabsSyncResponse is the response for a browser tabs sync request.
 type BrowserTabsSyncResponse struct {
 	Success  bool `json:"success"`
 	Received int  `json:"received"`
 }
 
+// BrowserTabsSnapshotResponse is the response containing a browser tabs snapshot.
 type BrowserTabsSnapshotResponse struct {
 	CapturedAt time.Time    `json:"captured_at"`
 	Source     string       `json:"source"`
@@ -76,38 +82,48 @@ func (h *BrowserTabsHandler) Sync(w http.ResponseWriter, r *http.Request) {
 	if user == nil {
 		h.logger.Warn("browser tabs sync unauthorized")
 		http.Error(w, "unauthorized", http.StatusUnauthorized)
+
 		return
 	}
 
 	var req BrowserTabsSyncRequest
+
 	decoder := json.NewDecoder(r.Body)
 	decoder.UseNumber()
+
 	if err := decoder.Decode(&req); err != nil {
 		h.logger.Warn("browser tabs sync invalid request body", zap.Error(err))
 		http.Error(w, "invalid request body", http.StatusBadRequest)
+
 		return
 	}
 
 	if strings.TrimSpace(req.CapturedAt) == "" {
 		h.logger.Warn("browser tabs sync missing captured_at")
 		http.Error(w, "captured_at is required", http.StatusBadRequest)
+
 		return
 	}
+
 	capturedAt, err := time.Parse(time.RFC3339, req.CapturedAt)
 	if err != nil {
 		h.logger.Warn("browser tabs sync invalid captured_at", zap.String("captured_at", req.CapturedAt), zap.Error(err))
 		http.Error(w, "captured_at must be RFC3339", http.StatusBadRequest)
+
 		return
 	}
 
 	if strings.TrimSpace(req.Source) == "" {
 		h.logger.Warn("browser tabs sync missing source")
 		http.Error(w, "source is required", http.StatusBadRequest)
+
 		return
 	}
+
 	if req.Source != "extension" {
 		h.logger.Warn("browser tabs sync invalid source", zap.String("source", req.Source))
 		http.Error(w, "source must be 'extension'", http.StatusBadRequest)
+
 		return
 	}
 
@@ -116,27 +132,36 @@ func (h *BrowserTabsHandler) Sync(w http.ResponseWriter, r *http.Request) {
 		if tab.ID <= 0 {
 			h.logger.Warn("browser tabs sync invalid tab id", zap.Int("index", i), zap.Int64("tab_id", tab.ID))
 			http.Error(w, "tabs["+index+"].id must be positive", http.StatusBadRequest)
+
 			return
 		}
+
 		if strings.TrimSpace(tab.URL) == "" {
 			h.logger.Warn("browser tabs sync missing tab url", zap.Int("index", i))
 			http.Error(w, "tabs["+index+"].url is required", http.StatusBadRequest)
+
 			return
 		}
+
 		if tab.WindowID <= 0 {
 			h.logger.Warn("browser tabs sync invalid window id", zap.Int("index", i), zap.Int64("window_id", tab.WindowID))
 			http.Error(w, "tabs["+index+"].window_id must be positive", http.StatusBadRequest)
+
 			return
 		}
+
 		if tab.Index < 0 {
 			h.logger.Warn("browser tabs sync invalid tab index", zap.Int("index", i), zap.Int("tab_index", tab.Index))
 			http.Error(w, "tabs["+index+"].index must be non-negative", http.StatusBadRequest)
+
 			return
 		}
+
 		if tab.LastAccessed != nil {
 			if _, err := tab.LastAccessed.Float64(); err != nil {
 				h.logger.Warn("browser tabs sync invalid last_accessed", zap.Int("index", i), zap.String("last_accessed", tab.LastAccessed.String()), zap.Error(err))
 				http.Error(w, "tabs["+index+"].last_accessed must be numeric", http.StatusBadRequest)
+
 				return
 			}
 		}
@@ -146,6 +171,7 @@ func (h *BrowserTabsHandler) Sync(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		h.logger.Error("browser tabs sync failed to encode tabs", zap.Error(err))
 		http.Error(w, "failed to encode tabs", http.StatusInternalServerError)
+
 		return
 	}
 
@@ -159,6 +185,7 @@ func (h *BrowserTabsHandler) Sync(w http.ResponseWriter, r *http.Request) {
 	if err := h.repo.UpsertLatest(r.Context(), snapshot); err != nil {
 		h.logger.Error("failed to upsert browser tabs snapshot", zap.Error(err))
 		http.Error(w, "failed to store snapshot", http.StatusInternalServerError)
+
 		return
 	}
 
@@ -170,7 +197,7 @@ func (h *BrowserTabsHandler) Sync(w http.ResponseWriter, r *http.Request) {
 	)
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(BrowserTabsSyncResponse{
+	_ = json.NewEncoder(w).Encode(BrowserTabsSyncResponse{
 		Success:  true,
 		Received: len(req.Tabs),
 	})
@@ -191,6 +218,7 @@ func (h *BrowserTabsHandler) GetLatest(w http.ResponseWriter, r *http.Request) {
 	if user == nil {
 		h.logger.Warn("browser tabs latest unauthorized")
 		http.Error(w, "unauthorized", http.StatusUnauthorized)
+
 		return
 	}
 
@@ -200,17 +228,22 @@ func (h *BrowserTabsHandler) GetLatest(w http.ResponseWriter, r *http.Request) {
 			http.Error(w, "snapshot not found", http.StatusNotFound)
 			return
 		}
+
 		h.logger.Error("browser tabs latest fetch failed", zap.Error(err))
 		http.Error(w, "failed to load snapshot", http.StatusInternalServerError)
+
 		return
 	}
 
 	var tabs []BrowserTab
+
 	decoder := json.NewDecoder(bytes.NewBufferString(snapshot.TabsJSON))
 	decoder.UseNumber()
+
 	if err := decoder.Decode(&tabs); err != nil {
 		h.logger.Error("browser tabs latest decode failed", zap.Error(err))
 		http.Error(w, "failed to decode snapshot", http.StatusInternalServerError)
+
 		return
 	}
 
@@ -221,5 +254,5 @@ func (h *BrowserTabsHandler) GetLatest(w http.ResponseWriter, r *http.Request) {
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(response)
+	_ = json.NewEncoder(w).Encode(response)
 }

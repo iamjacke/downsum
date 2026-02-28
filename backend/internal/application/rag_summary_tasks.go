@@ -1,3 +1,4 @@
+// Package application contains application-level task orchestration logic.
 package application
 
 import (
@@ -44,6 +45,7 @@ func (s *RAGSummaryTaskService) ProcessRAGTask(ctx context.Context, subtitleID i
 			zap.Int64("subtitle_id", subtitleID),
 			zap.Error(err),
 		)
+
 		return fmt.Errorf("RAG processing failed: %w", err)
 	}
 
@@ -81,6 +83,7 @@ func (s *RAGSummaryTaskService) ProcessBaseSummaryTask(ctx context.Context, req 
 			zap.Int64("subtitle_id", req.SubtitleID),
 			zap.Error(err),
 		)
+
 		return fmt.Errorf("base summary generation failed: %w", err)
 	}
 
@@ -142,6 +145,7 @@ func (s *RAGSummaryTaskService) ProcessDeepSummaryTask(ctx context.Context, req 
 
 	// Map depth to max_length
 	maxLength := "medium"
+
 	switch req.Depth {
 	case "basic":
 		maxLength = "brief"
@@ -168,6 +172,7 @@ func (s *RAGSummaryTaskService) ProcessDeepSummaryTask(ctx context.Context, req 
 			zap.String("request_id", req.RequestID),
 			zap.Error(err),
 		)
+
 		return fmt.Errorf("deep summary generation failed: %w", err)
 	}
 

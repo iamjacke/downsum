@@ -7,6 +7,7 @@ import (
 // StatusType represents the type of status
 type StatusType string
 
+// StatusType constants define the possible status values.
 const (
 	StatusTypeUnknown    StatusType = "unknown"
 	StatusTypeProcessing StatusType = "processing"

@@ -1,3 +1,4 @@
+// Package config provides application configuration loading and validation.
 package config
 
 import (
@@ -298,8 +299,10 @@ var globalConfig *Config
 type Environment string
 
 const (
+	// Development is the development environment identifier.
 	Development Environment = "development"
-	Production  Environment = "production"
+	// Production is the production environment identifier.
+	Production Environment = "production"
 )
 
 // GetEnvironment returns the current environment
@@ -379,9 +382,11 @@ func applyEnvOverrides(config *Config) {
 	if accessKey := os.Getenv("S3_ACCESS_KEY_ID"); accessKey != "" {
 		config.S3.AccessKeyID = accessKey
 	}
+
 	if secretKey := os.Getenv("S3_SECRET_ACCESS_KEY"); secretKey != "" {
 		config.S3.SecretKey = secretKey
 	}
+
 	if endpoint := os.Getenv("S3_ENDPOINT"); endpoint != "" {
 		config.S3.Endpoint = endpoint
 	}
@@ -529,15 +534,19 @@ func hasMinimumEntropy(secret string) bool {
 
 	// Require at least 3 character classes
 	classCount := 0
+
 	if hasLower {
 		classCount++
 	}
+
 	if hasUpper {
 		classCount++
 	}
+
 	if hasDigit {
 		classCount++
 	}
+
 	if hasSpecial {
 		classCount++
 	}

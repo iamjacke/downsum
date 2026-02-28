@@ -67,6 +67,7 @@ func NewFailedVideoProcessor(
 	config FailedVideoProcessorConfig,
 ) *FailedVideoProcessor {
 	ctx, cancel := context.WithCancel(context.Background())
+
 	return &FailedVideoProcessor{
 		logger: logger,
 		repo:   repo,
@@ -84,6 +85,7 @@ func (p *FailedVideoProcessor) Start() {
 	}
 
 	go p.runCleanupLoop()
+
 	p.logger.Info("failed video processor started",
 		zap.Duration("cleanup_interval", p.config.CleanupInterval),
 		zap.Duration("auto_delete_after", p.config.AutoDeleteAfter),
@@ -123,6 +125,7 @@ func (p *FailedVideoProcessor) ProcessFailedVideos(ctx context.Context) *Process
 	if err != nil {
 		p.logger.Error("failed to get failed subtitles", zap.Error(err))
 		result.Error = err.Error()
+
 		return result
 	}
 
@@ -185,6 +188,7 @@ func (p *FailedVideoProcessor) GetVideoClassification(ctx context.Context, subti
 	if err != nil {
 		return nil, err
 	}
+
 	return p.ClassifyVideo(sub), nil
 }
 
@@ -223,6 +227,7 @@ func (p *FailedVideoProcessor) CanRetry(ctx context.Context, subtitleID int64) (
 		if staleTime > 5*time.Minute {
 			return true, "" // Stale - allow retry
 		}
+
 		return false, "Still processing"
 	}
 
@@ -247,9 +252,12 @@ func (p *FailedVideoProcessor) CleanupTerminalFailures(ctx context.Context, olde
 				p.logger.Error("failed to delete terminal failure",
 					zap.Int64("subtitle_id", sub.ID),
 					zap.Error(err))
+
 				continue
 			}
+
 			deleted++
+
 			p.logger.Info("deleted terminal failure",
 				zap.Int64("subtitle_id", sub.ID),
 				zap.String("video_id", sub.VideoID),

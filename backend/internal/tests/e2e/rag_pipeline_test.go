@@ -173,6 +173,7 @@ func (m *MockChunkRepository) Get(ctx context.Context, id string) (*model.Subtit
 	if args.Get(0) == nil {
 		return nil, args.Error(1)
 	}
+
 	return args.Get(0).(*model.SubtitleChunk), args.Error(1)
 }
 
@@ -181,6 +182,7 @@ func (m *MockChunkRepository) GetBySubtitle(ctx context.Context, subtitleID int6
 	if args.Get(0) == nil {
 		return nil, args.Error(1)
 	}
+
 	return args.Get(0).([]*model.SubtitleChunk), args.Error(1)
 }
 
@@ -189,6 +191,7 @@ func (m *MockChunkRepository) GetBySubtitleAndIndex(ctx context.Context, subtitl
 	if args.Get(0) == nil {
 		return nil, args.Error(1)
 	}
+
 	return args.Get(0).(*model.SubtitleChunk), args.Error(1)
 }
 
@@ -197,6 +200,7 @@ func (m *MockChunkRepository) GetByIDs(ctx context.Context, ids []string) ([]*mo
 	if args.Get(0) == nil {
 		return nil, args.Error(1)
 	}
+
 	return args.Get(0).([]*model.SubtitleChunk), args.Error(1)
 }
 

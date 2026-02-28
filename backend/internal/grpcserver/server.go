@@ -56,7 +56,7 @@ func NewServer(
 }
 
 // CheckHealth returns a lightweight service status response.
-func (s *Server) CheckHealth(ctx context.Context, _ *downsubv1.HealthRequest) (*downsubv1.HealthResponse, error) {
+func (s *Server) CheckHealth(_ context.Context, _ *downsubv1.HealthRequest) (*downsubv1.HealthResponse, error) {
 	return &downsubv1.HealthResponse{
 		Status:  "ok",
 		Version: version.Detail(),
@@ -158,7 +158,7 @@ func (s *Server) GetSummary(ctx context.Context, req *downsubv1.SummaryRequest) 
 		summaryText = truncateByTokens(summaryText, int(req.MaxLengthTokens))
 	}
 
-	highlights := buildHighlights(summaryText, 5)
+	highlights := buildHighlights(summaryText, 5) //nolint:mnd
 	sections := []*downsubv1.SummarySection{
 		{
 			Title: summarySectionTitle(language),
@@ -177,10 +177,12 @@ func (s *Server) ensureSubtitleMetadata(ctx context.Context, videoID string) err
 	if s.subtitleSvc.HasSubtitles(ctx, videoID) {
 		return nil
 	}
+
 	_, err := s.subtitleSvc.FetchAndSaveMetadata(ctx, videoID)
 	if err != nil {
 		return err
 	}
+
 	return nil
 }
 
@@ -189,9 +191,11 @@ func normalizeLanguage(language string) (string, error) {
 	if lang == "" {
 		return "en", nil
 	}
+
 	if !languagePattern.MatchString(lang) {
 		return "", fmt.Errorf("invalid language: %s", lang)
 	}
+
 	return strings.ToLower(lang), nil
 }
 
@@ -200,6 +204,7 @@ func normalizeFormat(format string) (string, error) {
 	if value == "" {
 		return "srt", nil
 	}
+
 	switch value {
 	case "srt", "vtt", "txt":
 		return value, nil
@@ -212,22 +217,26 @@ func truncateByTokens(text string, maxTokens int) string {
 	if maxTokens <= 0 {
 		return text
 	}
+
 	parts := strings.Fields(text)
 	if len(parts) <= maxTokens {
 		return text
 	}
+
 	return strings.Join(parts[:maxTokens], " ")
 }
 
-func buildHighlights(text string, max int) []string {
+func buildHighlights(text string, maxCount int) []string {
 	var highlights []string
+
 	for _, line := range strings.Split(text, "\n") {
 		line = strings.TrimSpace(line)
 		if line == "" {
 			continue
 		}
+
 		highlights = append(highlights, line)
-		if len(highlights) >= max {
+		if len(highlights) >= maxCount {
 			return highlights
 		}
 	}
@@ -238,8 +247,9 @@ func buildHighlights(text string, max int) []string {
 			if sentence == "" {
 				continue
 			}
+
 			highlights = append(highlights, sentence)
-			if len(highlights) >= max {
+			if len(highlights) >= maxCount {
 				break
 			}
 		}
@@ -250,18 +260,23 @@ func buildHighlights(text string, max int) []string {
 
 func splitSentences(text string) []string {
 	var sentences []string
+
 	buffer := strings.Builder{}
+
 	for _, r := range text {
 		buffer.WriteRune(r)
+
 		switch r {
 		case '.', '!', '?':
 			sentences = append(sentences, buffer.String())
 			buffer.Reset()
 		}
 	}
+
 	if buffer.Len() > 0 {
 		sentences = append(sentences, buffer.String())
 	}
+
 	return sentences
 }
 

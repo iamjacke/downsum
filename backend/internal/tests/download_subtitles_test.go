@@ -18,6 +18,7 @@ func TestDownloadSubtitle(t *testing.T) {
 	// Mock HTTP server
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		content := "subtitle content for " + r.URL.Query().Get("type")
+
 		w.WriteHeader(http.StatusOK)
 		_, _ = w.Write([]byte(content))
 	}))
@@ -33,6 +34,7 @@ func TestDownloadSubtitle(t *testing.T) {
 
 	// Modify downloadSubtitle to use server.URL instead of baseURL
 	results := make(map[string]string)
+
 	for _, ext := range utils.SubtitleTypes {
 		downloadURL := fmt.Sprintf("%s?title=%s&url=%s&type=%s",
 			server.URL,
@@ -42,6 +44,7 @@ func TestDownloadSubtitle(t *testing.T) {
 		)
 		resp, err := http.Get(downloadURL)
 		assert.NoError(t, err)
+
 		defer resp.Body.Close()
 
 		assert.Equal(t, http.StatusOK, resp.StatusCode)
@@ -53,7 +56,8 @@ func TestDownloadSubtitle(t *testing.T) {
 		filePath := filepath.Join(dirPath, fmt.Sprintf("subtitle.%s", ext))
 		outFile, err := os.Create(filePath)
 		assert.NoError(t, err)
-		defer outFile.Close()
+
+		defer func() { _ = outFile.Close() }()
 
 		_, err = io.Copy(outFile, resp.Body)
 		assert.NoError(t, err)

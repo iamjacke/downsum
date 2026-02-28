@@ -15,6 +15,7 @@ import (
 type UserContextKey string
 
 const (
+	// UserContextKeyValue is the key used to store the authenticated user in the request context.
 	UserContextKeyValue UserContextKey = "user"
 )
 
@@ -77,6 +78,7 @@ func (c *AuthConfig) AuthMiddleware() func(http.Handler) http.Handler {
 			if err != nil || accessCookie.Value == "" {
 				c.Logger.Debug("AuthMiddleware: No access_token cookie, returning 401")
 				http.Error(w, "Unauthorized", http.StatusUnauthorized)
+
 				return
 			}
 
@@ -84,14 +86,18 @@ func (c *AuthConfig) AuthMiddleware() func(http.Handler) http.Handler {
 			if err != nil {
 				c.Logger.Warn("AuthMiddleware: Invalid JWT", zap.Error(err))
 				http.Error(w, "Invalid token", http.StatusUnauthorized)
+
 				return
 			}
+
 			user, err := c.UserService.GetUserByID(claims.UserID)
 			if err != nil || user == nil {
 				c.Logger.Warn("AuthMiddleware: User not found", zap.Error(err))
 				http.Error(w, "User not found", http.StatusUnauthorized)
+
 				return
 			}
+
 			ctx := context.WithValue(r.Context(), UserContextKeyValue, user)
 
 			c.Logger.Debug("AuthMiddleware: set user in context, calling next")
@@ -111,6 +117,7 @@ func (c *AuthConfig) OptionalAuth() func(http.Handler) http.Handler {
 				// No token - proceed as guest
 				c.Logger.Debug("OptionalAuth: No access_token cookie, proceeding as guest")
 				next.ServeHTTP(w, r)
+
 				return
 			}
 
@@ -120,6 +127,7 @@ func (c *AuthConfig) OptionalAuth() func(http.Handler) http.Handler {
 				// Invalid token - proceed as guest
 				c.Logger.Debug("OptionalAuth: Invalid JWT, proceeding as guest", zap.Error(err))
 				next.ServeHTTP(w, r)
+
 				return
 			}
 
@@ -129,6 +137,7 @@ func (c *AuthConfig) OptionalAuth() func(http.Handler) http.Handler {
 				// User not found - proceed as guest
 				c.Logger.Debug("OptionalAuth: User not found, proceeding as guest", zap.Error(err))
 				next.ServeHTTP(w, r)
+
 				return
 			}
 
@@ -146,6 +155,7 @@ func GetUserFromContext(ctx context.Context) *model.User {
 	if !ok {
 		return nil
 	}
+
 	return user
 }
 
@@ -158,6 +168,7 @@ func (c *AuthConfig) RequireAuth() func(http.Handler) http.Handler {
 				http.Error(w, "Unauthorized", http.StatusUnauthorized)
 				return
 			}
+
 			next.ServeHTTP(w, r)
 		})
 	}
@@ -172,6 +183,7 @@ func (c *AuthConfig) RequireAdmin() func(http.Handler) http.Handler {
 				http.Error(w, "Forbidden", http.StatusForbidden)
 				return
 			}
+
 			next.ServeHTTP(w, r)
 		})
 	}
@@ -189,11 +201,14 @@ func (c *AuthConfig) RequirePermission(permission string) func(http.Handler) htt
 
 			if c.RBACChecker == nil {
 				c.Logger.Error("RBACChecker not configured, falling back to admin check")
+
 				if user.Role != "admin" {
 					http.Error(w, "Forbidden", http.StatusForbidden)
 					return
 				}
+
 				next.ServeHTTP(w, r)
+
 				return
 			}
 
@@ -201,12 +216,14 @@ func (c *AuthConfig) RequirePermission(permission string) func(http.Handler) htt
 			if err != nil {
 				c.Logger.Error("Failed to check permission", zap.Error(err), zap.String("permission", permission))
 				http.Error(w, "Internal server error", http.StatusInternalServerError)
+
 				return
 			}
 
 			if !hasPermission {
 				c.Logger.Debug("Permission denied", zap.Int64("userID", user.ID), zap.String("permission", permission))
 				http.Error(w, "Forbidden", http.StatusForbidden)
+
 				return
 			}
 
@@ -227,11 +244,14 @@ func (c *AuthConfig) RequireAnyPermission(permissions ...string) func(http.Handl
 
 			if c.RBACChecker == nil {
 				c.Logger.Error("RBACChecker not configured, falling back to admin check")
+
 				if user.Role != "admin" {
 					http.Error(w, "Forbidden", http.StatusForbidden)
 					return
 				}
+
 				next.ServeHTTP(w, r)
+
 				return
 			}
 
@@ -239,12 +259,14 @@ func (c *AuthConfig) RequireAnyPermission(permissions ...string) func(http.Handl
 			if err != nil {
 				c.Logger.Error("Failed to check permissions", zap.Error(err))
 				http.Error(w, "Internal server error", http.StatusInternalServerError)
+
 				return
 			}
 
 			if !hasPermission {
 				c.Logger.Debug("Permission denied", zap.Int64("userID", user.ID), zap.Strings("permissions", permissions))
 				http.Error(w, "Forbidden", http.StatusForbidden)
+
 				return
 			}
 
@@ -265,11 +287,14 @@ func (c *AuthConfig) RequireAllPermissions(permissions ...string) func(http.Hand
 
 			if c.RBACChecker == nil {
 				c.Logger.Error("RBACChecker not configured, falling back to admin check")
+
 				if user.Role != "admin" {
 					http.Error(w, "Forbidden", http.StatusForbidden)
 					return
 				}
+
 				next.ServeHTTP(w, r)
+
 				return
 			}
 
@@ -277,12 +302,14 @@ func (c *AuthConfig) RequireAllPermissions(permissions ...string) func(http.Hand
 			if err != nil {
 				c.Logger.Error("Failed to check permissions", zap.Error(err))
 				http.Error(w, "Internal server error", http.StatusInternalServerError)
+
 				return
 			}
 
 			if !hasPermissions {
 				c.Logger.Debug("Permission denied", zap.Int64("userID", user.ID), zap.Strings("permissions", permissions))
 				http.Error(w, "Forbidden", http.StatusForbidden)
+
 				return
 			}
 

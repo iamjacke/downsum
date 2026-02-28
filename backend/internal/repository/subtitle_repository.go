@@ -29,10 +29,12 @@ func (r *SQLiteSubtitleRepository) Create(ctx context.Context, subtitle *model.S
 		INSERT INTO subtitles (video_id, title, added_at, author, author_url, url, thumbnail, user_id, status, error, error_type, created_at, updated_at)
 		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
 	`
+
 	status := subtitle.Status
 	if !status.Valid || status.String == "" {
 		status = sql.NullString{String: "pending", Valid: true}
 	}
+
 	result, err := r.db.ExecContext(ctx, query,
 		subtitle.VideoID,
 		subtitle.Title,
@@ -58,42 +60,51 @@ func (r *SQLiteSubtitleRepository) Create(ctx context.Context, subtitle *model.S
 	}
 
 	subtitle.ID = id
+
 	return nil
 }
 
 // GetByID gets a subtitle by ID
 func (r *SQLiteSubtitleRepository) GetByID(ctx context.Context, id int64) (*model.Subtitle, error) {
 	var subtitle model.Subtitle
+
 	err := r.db.GetContext(ctx, &subtitle, "SELECT * FROM subtitles WHERE id = ?", id)
 	if err == sql.ErrNoRows {
 		return nil, fmt.Errorf("subtitle with id %d: %w", id, apperrors.ErrNotFound)
 	}
+
 	if err != nil {
 		return nil, fmt.Errorf("failed to get subtitle by id: %w", err)
 	}
+
 	return &subtitle, nil
 }
 
 // GetByVideoID gets a subtitle by video ID
 func (r *SQLiteSubtitleRepository) GetByVideoID(ctx context.Context, videoID string) (*model.Subtitle, error) {
 	var subtitle model.Subtitle
+
 	err := r.db.GetContext(ctx, &subtitle, "SELECT * FROM subtitles WHERE video_id = ?", videoID)
 	if err == sql.ErrNoRows {
 		return nil, fmt.Errorf("subtitle with video_id %s: %w", videoID, apperrors.ErrNotFound)
 	}
+
 	if err != nil {
 		return nil, fmt.Errorf("failed to get subtitle by video_id: %w", err)
 	}
+
 	return &subtitle, nil
 }
 
 // GetAll gets all subtitles
 func (r *SQLiteSubtitleRepository) GetAll(ctx context.Context) ([]*model.Subtitle, error) {
 	var subtitles []*model.Subtitle
+
 	err := r.db.SelectContext(ctx, &subtitles, "SELECT * FROM subtitles")
 	if err != nil {
 		return nil, err
 	}
+
 	return subtitles, nil
 }
 
@@ -118,6 +129,7 @@ func (r *SQLiteSubtitleRepository) Update(ctx context.Context, subtitle *model.S
 		time.Now(),
 		subtitle.ID,
 	)
+
 	return err
 }
 
@@ -145,10 +157,12 @@ func (r *SQLiteSubtitleRepository) GetSubtitle(ctx context.Context, videoID stri
 // GetSubtitles retrieves all subtitles
 func (r *SQLiteSubtitleRepository) GetSubtitles(ctx context.Context) ([]*model.Subtitle, error) {
 	var subtitles []*model.Subtitle
+
 	err := r.db.SelectContext(ctx, &subtitles, "SELECT * FROM subtitles ORDER BY created_at DESC")
 	if err != nil {
 		return nil, err
 	}
+
 	return subtitles, nil
 }
 
@@ -220,12 +234,14 @@ func (r *SQLiteSubtitleRepository) SaveSubtitleMetadata(ctx context.Context, met
 	}
 
 	_, err := r.db.NamedExecContext(ctx, query, temp)
+
 	return err
 }
 
 // SearchSubtitles searches subtitles by title with pagination
 func (r *SQLiteSubtitleRepository) SearchSubtitles(ctx context.Context, query string, offset, limit int) ([]*model.Subtitle, int, error) {
 	var subtitles []*model.Subtitle
+
 	likeQuery := "%" + query + "%"
 	// Search by title OR by url
 	err := r.db.SelectContext(ctx, &subtitles,
@@ -236,27 +252,33 @@ func (r *SQLiteSubtitleRepository) SearchSubtitles(ctx context.Context, query st
 	}
 	// Get the total number of matches
 	var total int
+
 	err = r.db.GetContext(ctx, &total, `SELECT COUNT(*) FROM subtitles WHERE LOWER(title) LIKE LOWER(?) OR LOWER(url) LIKE LOWER(?)`, likeQuery, likeQuery)
 	if err != nil {
 		return nil, 0, err
 	}
+
 	return subtitles, total, nil
 }
 
 // ListSubtitlesPaginated returns all subtitles with pagination
 func (r *SQLiteSubtitleRepository) ListSubtitlesPaginated(ctx context.Context, offset, limit int) ([]*model.Subtitle, int, error) {
 	var subtitles []*model.Subtitle
+
 	err := r.db.SelectContext(ctx, &subtitles,
 		`SELECT * FROM subtitles ORDER BY created_at DESC LIMIT ? OFFSET ?`,
 		limit, offset)
 	if err != nil {
 		return nil, 0, err
 	}
+
 	var total int
+
 	err = r.db.GetContext(ctx, &total, `SELECT COUNT(*) FROM subtitles`)
 	if err != nil {
 		return nil, 0, err
 	}
+
 	return subtitles, total, nil
 }
 
@@ -300,11 +322,13 @@ func (r *SQLiteSubtitleRepository) GetUserStats(ctx context.Context, userID int6
 	// Last activity (most recent created_at or updated_at)
 	// SQLite returns MAX(datetime) as a string, so we scan into NullString and parse
 	var lastActivityStr sql.NullString
+
 	err = r.db.GetContext(ctx, &lastActivityStr,
 		`SELECT MAX(updated_at) FROM subtitles WHERE user_id = ?`, userID)
 	if err != nil && err != sql.ErrNoRows {
 		return nil, fmt.Errorf("failed to get last activity: %w", err)
 	}
+
 	if lastActivityStr.Valid && lastActivityStr.String != "" {
 		// Try parsing with different formats SQLite might use
 		formats := []string{
@@ -328,6 +352,7 @@ func (r *SQLiteSubtitleRepository) GetUserStats(ctx context.Context, userID int6
 func (r *SQLiteSubtitleRepository) UpdateRAGStatus(ctx context.Context, id int64, status string) error {
 	query := `UPDATE subtitles SET rag_status = ?, rag_processed_at = ? WHERE id = ?`
 	_, err := r.db.ExecContext(ctx, query, status, time.Now(), id)
+
 	return err
 }
 
@@ -335,6 +360,7 @@ func (r *SQLiteSubtitleRepository) UpdateRAGStatus(ctx context.Context, id int64
 func (r *SQLiteSubtitleRepository) UpdateChunksCount(ctx context.Context, id int64, count int64) error {
 	query := `UPDATE subtitles SET chunks_count = ? WHERE id = ?`
 	_, err := r.db.ExecContext(ctx, query, count, id)
+
 	return err
 }
 
@@ -351,10 +377,12 @@ func (r *SQLiteSubtitleRepository) FindStaleSubtitles(ctx context.Context, stale
 		ORDER BY updated_at ASC`
 
 	var subtitles []*model.Subtitle
+
 	err := r.db.SelectContext(ctx, &subtitles, query, cutoffTime)
 	if err != nil {
 		return nil, fmt.Errorf("failed to find stale subtitles: %w", err)
 	}
+
 	return subtitles, nil
 }
 
@@ -362,6 +390,7 @@ func (r *SQLiteSubtitleRepository) FindStaleSubtitles(ctx context.Context, stale
 func (r *SQLiteSubtitleRepository) MarkSubtitleFailed(ctx context.Context, id int64, errorMsg, errorType string) error {
 	query := `UPDATE subtitles SET status = 'failed', error = ?, error_type = ?, updated_at = ? WHERE id = ?`
 	_, err := r.db.ExecContext(ctx, query, errorMsg, errorType, time.Now(), id)
+
 	return err
 }
 
@@ -369,17 +398,21 @@ func (r *SQLiteSubtitleRepository) MarkSubtitleFailed(ctx context.Context, id in
 func (r *SQLiteSubtitleRepository) ResetSubtitleToPending(ctx context.Context, id int64) error {
 	query := `UPDATE subtitles SET status = 'pending', error = NULL, error_type = NULL, updated_at = ? WHERE id = ?`
 	_, err := r.db.ExecContext(ctx, query, time.Now(), id)
+
 	return err
 }
 
 // GetFailedSubtitles returns all subtitles with failed/error status
 func (r *SQLiteSubtitleRepository) GetFailedSubtitles(ctx context.Context) ([]*model.Subtitle, error) {
 	query := `SELECT * FROM subtitles WHERE status IN ('failed', 'error') ORDER BY updated_at DESC`
+
 	var subtitles []*model.Subtitle
+
 	err := r.db.SelectContext(ctx, &subtitles, query)
 	if err != nil {
 		return nil, fmt.Errorf("failed to get failed subtitles: %w", err)
 	}
+
 	return subtitles, nil
 }
 
@@ -391,18 +424,23 @@ func (r *SQLiteSubtitleRepository) UpdateSubtitleErrorClassification(ctx context
 	if isTerminal {
 		finalErrorType = "terminal_" + errorType
 	}
+
 	query := `UPDATE subtitles SET error_type = ?, updated_at = ? WHERE id = ?`
 	_, err := r.db.ExecContext(ctx, query, finalErrorType, time.Now(), id)
+
 	return err
 }
 
 // GetSubtitleByID returns a subtitle by its ID
 func (r *SQLiteSubtitleRepository) GetSubtitleByID(ctx context.Context, id int64) (*model.Subtitle, error) {
 	query := `SELECT * FROM subtitles WHERE id = ?`
+
 	var subtitle model.Subtitle
+
 	err := r.db.GetContext(ctx, &subtitle, query, id)
 	if err != nil {
 		return nil, fmt.Errorf("failed to get subtitle by id: %w", err)
 	}
+
 	return &subtitle, nil
 }

@@ -16,7 +16,7 @@ import (
 
 	config "github.com/Jacke/downsum/config"
 	migrate "github.com/Jacke/downsum/db"
-	_ "github.com/Jacke/downsum/docs"
+	_ "github.com/Jacke/downsum/docs" // imported for Swagger UI side effects
 	appconfig "github.com/Jacke/downsum/internal/config"
 	"github.com/Jacke/downsum/internal/db"
 	"github.com/Jacke/downsum/internal/embedding"
@@ -32,7 +32,6 @@ import (
 	"github.com/Jacke/downsum/internal/service"
 	"github.com/Jacke/downsum/internal/setup"
 	"github.com/Jacke/downsum/internal/storage"
-	ragStorage "github.com/Jacke/downsum/internal/storage"
 	"github.com/Jacke/downsum/internal/task"
 	"github.com/Jacke/downsum/internal/version"
 	"github.com/Jacke/downsum/internal/worker"
@@ -45,7 +44,7 @@ import (
 	chimiddleware "github.com/go-chi/chi/v5/middleware"
 	"github.com/go-chi/cors"
 	"github.com/jmoiron/sqlx"
-	_ "github.com/mattn/go-sqlite3"
+	_ "github.com/mattn/go-sqlite3" // imported for SQLite3 driver registration
 	"github.com/redis/go-redis/v9"
 	"github.com/sashabaranov/go-openai"
 	"go.uber.org/zap"
@@ -103,7 +102,7 @@ type App struct {
 	ragSummarySvc    *service.RAGSummaryService
 	hybridSearchSvc  *service.HybridSearchService
 	chatSvc          *service.ChatService
-	qdrantStore      *ragStorage.QdrantStore
+	qdrantStore      *storage.QdrantStore
 	notebookSvc      *service.NotebookService
 	llmRouter        *llm.Router
 
@@ -121,6 +120,7 @@ type App struct {
 	playlistHandler       *handler.PlaylistHandler
 	browserTabsHandler    *handler.BrowserTabsHandler
 	ragHandler            *handler.RAGHandler
+	sseHandler            *handler.SSEHandler
 	chatHandler           *handler.ChatHandler
 	workflowHandler       *handler.WorkflowHandler
 	notebookHandler       *handler.NotebookHandler
@@ -232,6 +232,7 @@ func (app *App) initYouTubeCookies() error {
 	}
 
 	app.logger.Info("YouTube cookies initialized successfully", zap.String("path", cookiesPath))
+
 	return nil
 }
 
@@ -240,18 +241,23 @@ func (app *App) validateSecrets() error {
 	if app.cfg.Auth.SecretKey == "" {
 		return fmt.Errorf("JWT_SECRET environment variable is required")
 	}
+
 	if len(app.cfg.Auth.SecretKey) < 32 {
 		return fmt.Errorf("JWT_SECRET must be at least 32 characters long for security")
 	}
+
 	if app.cfg.Google.ClientID == "" {
 		return fmt.Errorf("GOOGLE_CLIENT_ID environment variable is required")
 	}
+
 	if app.cfg.Google.ClientSecret == "" {
 		return fmt.Errorf("GOOGLE_CLIENT_SECRET environment variable is required")
 	}
+
 	if app.cfg.Google.RedirectURL == "" {
 		return fmt.Errorf("GOOGLE_REDIRECT_URL environment variable is required")
 	}
+
 	return nil
 }
 
@@ -281,6 +287,7 @@ func (app *App) initDatabase(cfg *config.Config) error {
 	if err != nil {
 		return fmt.Errorf("failed to initialize database: %w", err)
 	}
+
 	app.db = db
 
 	// Run migrations
@@ -315,6 +322,7 @@ func (app *App) initServices(cfg *config.Config) error {
 	// Start status cleanup goroutine to prevent memory leaks from unbounded status maps
 	app.statusCleanupCtx, app.statusCleanupCancel = context.WithCancel(context.Background())
 	go app.statusSvc.CleanupOldStatuses(app.statusCleanupCtx, 24*time.Hour)
+
 	app.logger.Info("Started status cleanup goroutine", zap.Duration("max_age", 24*time.Hour))
 
 	app.userSvc = service.NewUserService(app.logger, app.userRepo)
@@ -329,6 +337,7 @@ func (app *App) initServices(cfg *config.Config) error {
 	} else {
 		app.logger.Info("YouTube service created successfully")
 	}
+
 	app.youtubeSvc = service.NewYouTubeService(ytSvc)
 
 	// Initialize YouTube Token Service (for user OAuth tokens)
@@ -368,11 +377,13 @@ func (app *App) initServices(cfg *config.Config) error {
 
 	// Initialize AI services
 	app.providerFactory = service.NewProviderFactory(&app.cfg.AI, app.logger)
+
 	app.tokenCounter, err = service.NewTokenCounter()
 	if err != nil {
 		app.logger.Error("failed to create token counter", zap.Error(err))
 		return fmt.Errorf("failed to create token counter: %w", err)
 	}
+
 	app.chunkingStrategy = service.NewChunkingStrategy(
 		app.tokenCounter,
 		app.cfg.AI.Summarization.Chunking,
@@ -422,6 +433,7 @@ func (app *App) initRAGServices(cfg *config.Config) {
 
 	// Initialize Embedding Service
 	var err error
+
 	app.embeddingSvc, err = service.NewEmbeddingService(cfg.RAG.Embedding, app.logger)
 	if err != nil {
 		// Continue without embedding service - some RAG features may still work
@@ -455,7 +467,7 @@ func (app *App) initRAGServices(cfg *config.Config) {
 
 	// Initialize Qdrant Store (if embedding service is available)
 	if app.embeddingSvc != nil && cfg.RAG.VectorStore.Type == "qdrant" {
-		app.qdrantStore, err = ragStorage.NewQdrantStore(
+		app.qdrantStore, err = storage.NewQdrantStore(
 			cfg.RAG.VectorStore.Qdrant,
 			app.embeddingSvc.GetDimensions(),
 			app.logger,
@@ -488,16 +500,18 @@ func (app *App) initRAGServices(cfg *config.Config) {
 	// Enable semantic chunking if embedding service is available
 	if app.embeddingSvc != nil {
 		app.ragChunkingSvc.SetEmbeddingService(app.embeddingSvc)
+
 		if cfg.RAG.Chunking.SemanticThreshold > 0 {
 			app.ragChunkingSvc.SetSemanticThreshold(float32(cfg.RAG.Chunking.SemanticThreshold))
 		}
+
 		app.logger.Info("RAG chunking service initialized with semantic chunking")
 	} else {
 		app.logger.Info("RAG chunking service initialized (semantic chunking disabled)")
 	}
 
 	// Initialize RAG Summary Service
-	var vectorStore ragStorage.VectorStore
+	var vectorStore storage.VectorStore
 	if app.qdrantStore != nil {
 		vectorStore = app.qdrantStore
 	}
@@ -540,16 +554,22 @@ func (app *App) initRAGServices(cfg *config.Config) {
 	}
 
 	// Wire the hierarchical RAG pipeline (optional — requires Qdrant + embedding).
+	var hierRetriever *retrieval.HierarchicalRetriever
+
+	var adaptiveReranker reranker.Reranker
+
+	var budgetMgr *retrieval.BudgetManager
+
 	if app.qdrantStore != nil && app.embeddingSvc != nil {
 		vecAdapter := service.NewQdrantVectorSearchAdapter(app.qdrantStore)
-		hierRetriever := retrieval.NewHierarchicalRetriever(vecAdapter, app.embeddingSvc)
+		hierRetriever = retrieval.NewHierarchicalRetriever(vecAdapter, app.embeddingSvc)
 
 		voyageReranker := reranker.NewVoyageReranker(reranker.VoyageRerankerConfig{
 			APIKey: cfg.Voyage.APIKey,
 			Model:  "rerank-2.5",
 		})
-		adaptiveReranker := reranker.NewAdaptiveReranker(voyageReranker)
-		budgetMgr := retrieval.DefaultBudgetManager()
+		adaptiveReranker = reranker.NewAdaptiveReranker(voyageReranker)
+		budgetMgr = retrieval.DefaultBudgetManager()
 
 		citFetcher := service.NewChunkCitationFetcher(app.chunkRepo, app.subtitleRepo)
 		citResolver := citation.NewResolver(citFetcher)
@@ -591,6 +611,29 @@ func (app *App) initRAGServices(cfg *config.Config) {
 		app.notebookSvc.SetProviderFactory(app.providerFactory)
 		app.logger.Info("Notebook service initialized with AI provider factory")
 	}
+
+	// Wire hierarchical retriever into notebook service for L1→L2→L3 queries
+	if hierRetriever != nil {
+		app.notebookSvc.SetHierarchicalRetriever(hierRetriever)
+		app.logger.Info("Notebook service wired with hierarchical retriever")
+	}
+
+	// Wire reranker + budget manager into notebook service
+	if adaptiveReranker != nil {
+		app.notebookSvc.SetReranker(adaptiveReranker)
+		app.logger.Info("Notebook service wired with adaptive reranker")
+	}
+
+	if budgetMgr != nil {
+		app.notebookSvc.SetBudgetManager(budgetMgr)
+		app.logger.Info("Notebook service wired with budget manager")
+	}
+
+	// Wire LLM router into notebook service for intelligent provider routing
+	if app.llmRouter != nil {
+		app.notebookSvc.SetLLMRouter(app.llmRouter)
+		app.logger.Info("Notebook service wired with LLM router")
+	}
 }
 
 // buildLLMRouter constructs an LLM router with all configured providers.
@@ -630,6 +673,7 @@ func (app *App) buildLLMRouter(cfg *config.Config) *llm.Router {
 	}
 
 	app.logger.Info("LLM router created")
+
 	return router
 }
 
@@ -799,6 +843,7 @@ func (app *App) initWorkflowManager() error {
 	}
 
 	app.logger.Info("Workflow manager initialized and started")
+
 	return nil
 }
 
@@ -826,6 +871,7 @@ func (app *App) initHandlers(cfg *config.Config) {
 	if app.cfg.Worker.RetryPriority != "" {
 		app.summaryHandler.SetRetryPriority(app.cfg.Worker.RetryPriority)
 	}
+
 	promptTemplateSvc := service.NewPromptTemplateService(app.promptRepo)
 	app.promptTemplateHandler = handler.NewPromptTemplateHandler(promptTemplateSvc, app.logger)
 	app.adminHandler = handler.NewAdminHandler(app.subtitleSvc, app.summarySvc, app.statusSvc, app.logger)
@@ -858,6 +904,10 @@ func (app *App) initHandlers(cfg *config.Config) {
 			app.logger,
 		)
 		app.logger.Info("RAG handler initialized")
+
+		// Initialize SSE handler for streaming summaries
+		app.sseHandler = handler.NewSSEHandler(app.ragSummarySvc, app.logger)
+		app.logger.Info("SSE handler initialized")
 	}
 
 	// Initialize Chat handler (if chat service is available)
@@ -879,6 +929,7 @@ func (app *App) initHandlers(cfg *config.Config) {
 		if app.notebookSvc != nil {
 			app.workflowHandler.SetNotebookService(app.notebookSvc)
 		}
+
 		app.logger.Info("Workflow handler initialized")
 	}
 
@@ -891,6 +942,7 @@ func (app *App) initHandlers(cfg *config.Config) {
 	if app.workflowManager != nil {
 		app.notebookHandler.SetWorkflowManager(app.workflowManager)
 	}
+
 	app.logger.Info("Notebook handler initialized")
 }
 
@@ -901,11 +953,27 @@ func (app *App) initRouter() {
 	// Middleware
 	app.router.Use(chimiddleware.Logger)
 	app.router.Use(chimiddleware.Recoverer)
+
+	// Configure CORS to allow Chrome Extensions dynamically and configured web origins
 	app.router.Use(cors.Handler(cors.Options{
-		AllowedOrigins:   app.cfg.CORS.AllowedOrigins,
+		AllowedOrigins: app.cfg.CORS.AllowedOrigins,
+		AllowOriginFunc: func(_ *http.Request, origin string) bool {
+			// Allow all chrome extensions
+			if strings.HasPrefix(origin, "chrome-extension://") {
+				return true
+			}
+			// Also allow origins from configuration
+			for _, o := range app.cfg.CORS.AllowedOrigins {
+				if o == "*" || o == origin {
+					return true
+				}
+			}
+
+			return false
+		},
 		AllowedMethods:   []string{"GET", "POST", "PUT", "DELETE", "OPTIONS"},
-		AllowedHeaders:   []string{"Accept", "Authorization", "Content-Type", "X-CSRF-Token"},
-		ExposedHeaders:   []string{"Link"},
+		AllowedHeaders:   []string{"Accept", "Authorization", "Content-Type", "X-CSRF-Token", "Cookie", "Set-Cookie", "X-Requested-With"},
+		ExposedHeaders:   []string{"Link", "Set-Cookie"},
 		AllowCredentials: true,
 		MaxAge:           300,
 	}))
@@ -923,6 +991,7 @@ func (app *App) startGRPCServer() error {
 	}
 
 	addr := fmt.Sprintf("0.0.0.0:%d", port)
+
 	ln, err := net.Listen("tcp", addr)
 	if err != nil {
 		return fmt.Errorf("failed to listen for gRPC: %w", err)
@@ -939,13 +1008,16 @@ func (app *App) startGRPCServer() error {
 	app.grpcServer = grpc.NewServer(
 		grpc.UnaryInterceptor(grpcserver.APIKeyInterceptor(apiKey)),
 	)
+
 	env := os.Getenv("APP_ENV")
 	if env == "" {
 		env = os.Getenv("ENV")
 	}
+
 	if env == "" {
 		env = "unknown"
 	}
+
 	downsubv1.RegisterDownsubServiceServer(app.grpcServer, grpcserver.NewServer(
 		app.summarySvc,
 		app.subtitleSvc,
@@ -976,7 +1048,7 @@ func (app *App) Run() error {
 	// Determine port
 	port := app.cfg.Server.Port
 	if envPort := os.Getenv("SERVER_PORT"); envPort != "" {
-		fmt.Sscanf(envPort, "%d", &port)
+		_, _ = fmt.Sscanf(envPort, "%d", &port)
 	}
 
 	addr := fmt.Sprintf(":%d", port)
@@ -997,6 +1069,7 @@ func (app *App) Run() error {
 	if err != nil {
 		return fmt.Errorf("failed to listen: %w", err)
 	}
+
 	actualPort := ln.Addr().(*net.TCPAddr).Port
 	app.logger.Info("Starting server", zap.Int("port", actualPort))
 
@@ -1038,6 +1111,7 @@ func (app *App) Shutdown() error {
 	if app.grpcServer != nil {
 		app.grpcServer.GracefulStop()
 	}
+
 	if app.grpcListener != nil {
 		_ = app.grpcListener.Close()
 	}
@@ -1083,15 +1157,16 @@ func (app *App) Shutdown() error {
 
 	// Close database
 	if app.db != nil {
-		app.db.Close()
+		_ = app.db.Close()
 	}
 
 	// Sync logger
 	if app.logger != nil {
-		app.logger.Sync()
+		_ = app.logger.Sync()
 	}
 
 	app.logger.Info("Server exited properly")
+
 	return nil
 }
 
@@ -1111,6 +1186,7 @@ func convertConfig(cfg *config.Config) *appconfig.Config {
 	if aiConfig.OpenAI.APIKey == "" {
 		aiConfig.OpenAI.APIKey = cfg.OpenAI.APIKey
 	}
+
 	if aiConfig.DefaultProvider == "" {
 		switch {
 		case aiConfig.OpenRouter.APIKey != "":
@@ -1119,6 +1195,7 @@ func convertConfig(cfg *config.Config) *appconfig.Config {
 			aiConfig.DefaultProvider = "openai"
 		}
 	}
+
 	if aiConfig.Summarization.DefaultModel == "" {
 		aiConfig.Summarization.DefaultModel = "gpt-3.5-turbo"
 	}

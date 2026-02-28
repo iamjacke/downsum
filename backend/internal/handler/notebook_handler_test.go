@@ -4,7 +4,6 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
-	"errors"
 	"net/http"
 	"net/http/httptest"
 	"testing"
@@ -27,6 +26,7 @@ func (m *MockNotebookSvc) CreateNotebook(ctx context.Context, input interface{})
 	if args.Get(0) == nil {
 		return nil, args.Error(1)
 	}
+
 	return args.Get(0).(*model.Notebook), args.Error(1)
 }
 
@@ -35,6 +35,7 @@ func (m *MockNotebookSvc) GetNotebook(ctx context.Context, id, userID string) (*
 	if args.Get(0) == nil {
 		return nil, args.Error(1)
 	}
+
 	return args.Get(0).(*model.Notebook), args.Error(1)
 }
 
@@ -43,6 +44,7 @@ func (m *MockNotebookSvc) ListNotebooks(ctx context.Context, userID string) ([]*
 	if args.Get(0) == nil {
 		return nil, args.Error(1)
 	}
+
 	return args.Get(0).([]*model.Notebook), args.Error(1)
 }
 
@@ -51,6 +53,7 @@ func (m *MockNotebookSvc) UpdateNotebook(ctx context.Context, input interface{})
 	if args.Get(0) == nil {
 		return nil, args.Error(1)
 	}
+
 	return args.Get(0).(*model.Notebook), args.Error(1)
 }
 
@@ -109,6 +112,7 @@ func TestNotebookHandler_CreateNotebook_Validation(t *testing.T) {
 			assert.Equal(t, tt.expectedStatus, rr.Code)
 
 			var resp NotebookResponse
+
 			err := json.NewDecoder(rr.Body).Decode(&resp)
 			assert.NoError(t, err)
 			assert.False(t, resp.Success)
@@ -166,6 +170,7 @@ func TestNotebookHandler_GetNotebook_Validation(t *testing.T) {
 			assert.Equal(t, tt.expectedStatus, rr.Code)
 
 			var resp NotebookResponse
+
 			err := json.NewDecoder(rr.Body).Decode(&resp)
 			assert.NoError(t, err)
 			assert.False(t, resp.Success)
@@ -187,6 +192,7 @@ func TestNotebookHandler_ListNotebooks_Unauthorized(t *testing.T) {
 	assert.Equal(t, http.StatusUnauthorized, rr.Code)
 
 	var resp NotebookResponse
+
 	err := json.NewDecoder(rr.Body).Decode(&resp)
 	assert.NoError(t, err)
 	assert.False(t, resp.Success)
@@ -247,6 +253,7 @@ func TestNotebookHandler_UpdateNotebook_Validation(t *testing.T) {
 			assert.Equal(t, tt.expectedStatus, rr.Code)
 
 			var resp NotebookResponse
+
 			err := json.NewDecoder(rr.Body).Decode(&resp)
 			assert.NoError(t, err)
 			assert.False(t, resp.Success)
@@ -304,6 +311,7 @@ func TestNotebookHandler_DeleteNotebook_Validation(t *testing.T) {
 			assert.Equal(t, tt.expectedStatus, rr.Code)
 
 			var resp NotebookResponse
+
 			err := json.NewDecoder(rr.Body).Decode(&resp)
 			assert.NoError(t, err)
 			assert.False(t, resp.Success)
@@ -393,6 +401,7 @@ func TestNotebookHandler_AddSource_Validation(t *testing.T) {
 			assert.Equal(t, tt.expectedStatus, rr.Code)
 
 			var resp NotebookResponse
+
 			err := json.NewDecoder(rr.Body).Decode(&resp)
 			assert.NoError(t, err)
 			assert.False(t, resp.Success)
@@ -450,6 +459,7 @@ func TestNotebookHandler_ListSources_Validation(t *testing.T) {
 			assert.Equal(t, tt.expectedStatus, rr.Code)
 
 			var resp NotebookResponse
+
 			err := json.NewDecoder(rr.Body).Decode(&resp)
 			assert.NoError(t, err)
 			assert.False(t, resp.Success)
@@ -519,6 +529,7 @@ func TestNotebookHandler_GetSource_Validation(t *testing.T) {
 			assert.Equal(t, tt.expectedStatus, rr.Code)
 
 			var resp NotebookResponse
+
 			err := json.NewDecoder(rr.Body).Decode(&resp)
 			assert.NoError(t, err)
 			assert.False(t, resp.Success)
@@ -577,6 +588,7 @@ func TestNotebookHandler_DeleteSource_Validation(t *testing.T) {
 			assert.Equal(t, tt.expectedStatus, rr.Code)
 
 			var resp NotebookResponse
+
 			err := json.NewDecoder(rr.Body).Decode(&resp)
 			assert.NoError(t, err)
 			assert.False(t, resp.Success)
@@ -638,11 +650,9 @@ func TestNotebookHandler_InvalidJSON(t *testing.T) {
 	assert.Equal(t, http.StatusBadRequest, rr.Code)
 
 	var resp NotebookResponse
+
 	err := json.NewDecoder(rr.Body).Decode(&resp)
 	assert.NoError(t, err)
 	assert.False(t, resp.Success)
 	assert.Contains(t, resp.Error, "invalid request body")
 }
-
-// mockServiceError is a helper to test service error handling
-var errServiceUnavailable = errors.New("service unavailable")

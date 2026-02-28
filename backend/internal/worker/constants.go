@@ -1,3 +1,5 @@
+// Package worker provides a concurrent task worker pool with priority queues,
+// retry logic, and graceful shutdown capabilities.
 package worker
 
 import "time"

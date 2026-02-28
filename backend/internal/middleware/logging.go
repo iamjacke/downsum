@@ -19,42 +19,7 @@ var (
 		regexp.MustCompile(`(?i)(token|key|password|secret)=[^&]+`),
 		regexp.MustCompile(`(?i)/auth/[^/]+`),
 	}
-
-	// sensitiveHeaders is the list of headers that should be masked in logs
-	sensitiveHeaders = map[string]bool{
-		"Authorization":       true,
-		"X-Api-Key":           true,
-		"X-Auth-Token":        true,
-		"Cookie":              true,
-		"Set-Cookie":          true,
-		"X-Csrf-Token":        true,
-		"X-Refresh-Token":     true,
-		"Proxy-Authorization": true,
-	}
 )
-
-// maskHeader returns a masked version of a header value if it's sensitive.
-func maskHeader(name, value string) string {
-	if sensitiveHeaders[name] {
-		if len(value) <= 8 {
-			return "***"
-		}
-		// Show first 4 chars and mask the rest
-		return value[:4] + "***"
-	}
-	return value
-}
-
-// getSafeHeaders returns a map of headers with sensitive values masked.
-func getSafeHeaders(headers map[string][]string) map[string]string {
-	safe := make(map[string]string, len(headers))
-	for name, values := range headers {
-		if len(values) > 0 {
-			safe[name] = maskHeader(name, values[0])
-		}
-	}
-	return safe
-}
 
 // maskSensitiveData masks sensitive information in URLs
 func maskSensitiveData(rawURL string) string {
@@ -72,6 +37,7 @@ func maskSensitiveData(rawURL string) string {
 			}
 		}
 	}
+
 	parsed.RawQuery = query.Encode()
 
 	// Mask the path
@@ -79,6 +45,7 @@ func maskSensitiveData(rawURL string) string {
 	for _, pattern := range sensitivePatterns {
 		path = pattern.ReplaceAllString(path, "***")
 	}
+
 	parsed.Path = path
 
 	return parsed.String()
@@ -102,17 +69,18 @@ func getEndpointGroup(path string) string {
 	if len(parts) > 2 {
 		return parts[1] + "/" + parts[2]
 	}
+
 	return path
 }
 
 // LoggingMiddlewareInstance holds the state for the logging middleware
 type LoggingMiddlewareInstance struct {
-	ctx           context.Context
-	cancel        context.CancelFunc
-	requestCount  map[string]int64
+	ctx             context.Context
+	cancel          context.CancelFunc
+	requestCount    map[string]int64
 	requestDuration map[string]time.Duration
-	mu            sync.RWMutex
-	logger        *zap.Logger
+	mu              sync.RWMutex
+	logger          *zap.Logger
 }
 
 // Stop gracefully stops the logging middleware stats goroutine.
@@ -133,7 +101,9 @@ func (l *LoggingMiddlewareInstance) statsReporter() {
 			return
 		case <-ticker.C:
 			l.mu.RLock()
+
 			stats := make(map[string]interface{})
+
 			for endpoint, count := range l.requestCount {
 				avgDuration := l.requestDuration[endpoint] / time.Duration(count)
 				stats[endpoint] = map[string]interface{}{
@@ -141,6 +111,7 @@ func (l *LoggingMiddlewareInstance) statsReporter() {
 					"avg_time": avgDuration.String(),
 				}
 			}
+
 			l.mu.RUnlock()
 
 			l.logger.Info("request statistics",
@@ -168,7 +139,9 @@ func NewLoggingMiddlewareInstance(logger *zap.Logger) *LoggingMiddlewareInstance
 		requestDuration: make(map[string]time.Duration),
 		logger:          logger,
 	}
+
 	go instance.statsReporter()
+
 	return instance
 }
 
@@ -221,10 +194,11 @@ func (l *LoggingMiddlewareInstance) Handler() func(http.Handler) http.Handler {
 				zap.String("language", lang),
 			}
 
-			switch {
-			case rw.statusCode >= 500:
+			level := getLogLevel(rw.statusCode)
+			switch level {
+			case zapcore.ErrorLevel:
 				l.logger.Error("http request", fields...)
-			case rw.statusCode >= 400:
+			case zapcore.WarnLevel:
 				l.logger.Warn("http request", fields...)
 			default:
 				l.logger.Info("http request", fields...)
@@ -250,5 +224,6 @@ func (rw *loggingResponseWriter) WriteHeader(code int) {
 func (rw *loggingResponseWriter) Write(b []byte) (int, error) {
 	size, err := rw.ResponseWriter.Write(b)
 	rw.size += int64(size)
+
 	return size, err
 }

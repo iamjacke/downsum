@@ -1,3 +1,4 @@
+// Package repository provides data access layer implementations for all domain entities.
 package repository
 
 import (
@@ -51,6 +52,7 @@ func (r *apiUsageRepository) Create(ctx context.Context, log *model.APIUsageLog)
 				if log.UserID != nil {
 					return *log.UserID
 				}
+
 				return 0
 			}(),
 			Valid: log.UserID != nil,
@@ -60,6 +62,7 @@ func (r *apiUsageRepository) Create(ctx context.Context, log *model.APIUsageLog)
 				if log.SummaryID != nil {
 					return *log.SummaryID
 				}
+
 				return ""
 			}(),
 			Valid: log.SummaryID != nil,
@@ -77,7 +80,6 @@ func (r *apiUsageRepository) Create(ctx context.Context, log *model.APIUsageLog)
 		Status:          log.Status,
 		ErrorMessage:    sql.NullString{String: log.ErrorMessage, Valid: log.ErrorMessage != ""},
 	})
-
 	if err != nil {
 		return err
 	}
@@ -86,6 +88,7 @@ func (r *apiUsageRepository) Create(ctx context.Context, log *model.APIUsageLog)
 	if result.CreatedAt.Valid {
 		log.CreatedAt = result.CreatedAt.Time
 	}
+
 	return nil
 }
 
@@ -108,7 +111,6 @@ func (r *apiUsageRepository) GetByUser(ctx context.Context, userID int64, from, 
 		Limit:       int64(limit),
 		Offset:      int64(offset),
 	})
-
 	if err != nil {
 		return nil, err
 	}
@@ -145,7 +147,6 @@ func (r *apiUsageRepository) GetByProvider(ctx context.Context, provider string,
 		Limit:       int64(limit),
 		Offset:      int64(offset),
 	})
-
 	if err != nil {
 		return nil, err
 	}
@@ -167,7 +168,6 @@ func (r *apiUsageRepository) GetByModel(ctx context.Context, modelName string, f
 		Limit:       int64(limit),
 		Offset:      int64(offset),
 	})
-
 	if err != nil {
 		return nil, err
 	}
@@ -189,7 +189,6 @@ func (r *apiUsageRepository) GetByStatus(ctx context.Context, status string, fro
 		Limit:       int64(limit),
 		Offset:      int64(offset),
 	})
-
 	if err != nil {
 		return nil, err
 	}
@@ -210,7 +209,6 @@ func (r *apiUsageRepository) GetAll(ctx context.Context, from, to time.Time, lim
 		Limit:       int64(limit),
 		Offset:      int64(offset),
 	})
-
 	if err != nil {
 		return nil, err
 	}
@@ -229,7 +227,6 @@ func (r *apiUsageRepository) GetAggregatedStatsByProvider(ctx context.Context, f
 		CreatedAt:   sql.NullTime{Time: from, Valid: true},
 		CreatedAt_2: sql.NullTime{Time: to, Valid: true},
 	})
-
 	if err != nil {
 		return nil, err
 	}
@@ -258,7 +255,6 @@ func (r *apiUsageRepository) GetAggregatedStatsByModel(ctx context.Context, from
 		CreatedAt:   sql.NullTime{Time: from, Valid: true},
 		CreatedAt_2: sql.NullTime{Time: to, Valid: true},
 	})
-
 	if err != nil {
 		return nil, err
 	}
@@ -286,7 +282,6 @@ func (r *apiUsageRepository) GetAggregatedStatsByOperation(ctx context.Context, 
 		CreatedAt:   sql.NullTime{Time: from, Valid: true},
 		CreatedAt_2: sql.NullTime{Time: to, Valid: true},
 	})
-
 	if err != nil {
 		return nil, err
 	}
@@ -314,7 +309,6 @@ func (r *apiUsageRepository) GetUserTotalCost(ctx context.Context, userID int64,
 		CreatedAt:   sql.NullTime{Time: from, Valid: true},
 		CreatedAt_2: sql.NullTime{Time: to, Valid: true},
 	})
-
 	if err != nil {
 		return 0, err
 	}
@@ -323,6 +317,7 @@ func (r *apiUsageRepository) GetUserTotalCost(ctx context.Context, userID int64,
 	if cost == nil {
 		return 0.0, nil
 	}
+
 	return cost.(float64), nil
 }
 

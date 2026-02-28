@@ -228,32 +228,34 @@ func (s *GroundedGenerationService) buildPrompt(
 	sb.WriteString("## Sources\n\n")
 
 	for i, source := range sources {
-		sb.WriteString(fmt.Sprintf("[%d]", i+1))
+		fmt.Fprintf(&sb, "[%d]", i+1)
 
 		if opts.IncludeTimestamps && (source.StartTime != "" || source.EndTime != "") {
-			sb.WriteString(fmt.Sprintf(" [%s", source.StartTime))
+			fmt.Fprintf(&sb, " [%s", source.StartTime)
+
 			if source.EndTime != "" && source.EndTime != source.StartTime {
-				sb.WriteString(fmt.Sprintf(" - %s", source.EndTime))
+				fmt.Fprintf(&sb, " - %s", source.EndTime)
 			}
+
 			sb.WriteString("]")
 		}
 
 		if source.Speaker != "" {
-			sb.WriteString(fmt.Sprintf(" (%s)", source.Speaker))
+			fmt.Fprintf(&sb, " (%s)", source.Speaker)
 		}
 
 		sb.WriteString("\n")
 
 		// Include context if available
 		if source.Context != "" {
-			sb.WriteString(fmt.Sprintf("Context: %s\n", source.Context))
+			fmt.Fprintf(&sb, "Context: %s\n", source.Context)
 		}
 
-		sb.WriteString(fmt.Sprintf("Content: %s\n\n", source.Content))
+		fmt.Fprintf(&sb, "Content: %s\n\n", source.Content)
 	}
 
 	sb.WriteString("---\n\n")
-	sb.WriteString(fmt.Sprintf("## Question\n%s\n\n", query))
+	fmt.Fprintf(&sb, "## Question\n%s\n\n", query)
 	sb.WriteString("## Instructions\n")
 	sb.WriteString("Answer the question based on the sources above. ")
 
@@ -301,6 +303,7 @@ func (s *GroundedGenerationService) extractCitations(
 
 	// Track unique citations
 	seen := make(map[int]bool)
+
 	var citations []model.Citation
 
 	for _, match := range matches {
@@ -310,7 +313,8 @@ func (s *GroundedGenerationService) extractCitations(
 
 		// Parse citation number
 		var num int
-		fmt.Sscanf(match[1], "%d", &num)
+
+		_, _ = fmt.Sscanf(match[1], "%d", &num)
 
 		// Convert to 0-indexed
 		idx := num - 1
@@ -319,6 +323,7 @@ func (s *GroundedGenerationService) extractCitations(
 		if idx < 0 || idx >= len(sources) || seen[idx] {
 			continue
 		}
+
 		seen[idx] = true
 
 		source := sources[idx]
@@ -342,6 +347,7 @@ func truncateText(text string, maxLen int) string {
 
 	// Try to truncate at a word boundary
 	truncated := text[:maxLen]
+
 	lastSpace := strings.LastIndex(truncated, " ")
 	if lastSpace > maxLen/2 {
 		truncated = truncated[:lastSpace]
@@ -390,9 +396,11 @@ func (s *GroundedGenerationService) GenerateWithRerankResults(
 			if st, ok := c.Metadata["start_time"].(string); ok {
 				startTime = st
 			}
+
 			if et, ok := c.Metadata["end_time"].(string); ok {
 				endTime = et
 			}
+
 			if sp, ok := c.Metadata["speaker"].(string); ok {
 				speaker = sp
 			}
@@ -426,7 +434,8 @@ func (s *GroundedGenerationService) ValidateCitations(
 		}
 
 		var num int
-		fmt.Sscanf(match[1], "%d", &num)
+
+		_, _ = fmt.Sscanf(match[1], "%d", &num)
 
 		if num < 1 || num > sourceCount {
 			invalidRefs = append(invalidRefs, num)

@@ -27,11 +27,13 @@ func (r *SQLitePromptTemplateRepository) Create(ctx context.Context, template *m
 	if strings.TrimSpace(template.Language) == "" {
 		template.Language = "en"
 	}
+
 	query := `
 		INSERT INTO prompt_templates (name, template, description, language, owner_user_id, created_at, updated_at)
 		VALUES (?, ?, ?, ?, ?, ?, ?)
 	`
 	now := time.Now()
+
 	result, err := r.db.ExecContext(
 		ctx,
 		query,
@@ -55,6 +57,7 @@ func (r *SQLitePromptTemplateRepository) Create(ctx context.Context, template *m
 	template.ID = id
 	template.CreatedAt = now
 	template.UpdatedAt = now
+
 	return nil
 }
 
@@ -65,9 +68,13 @@ func (r *SQLitePromptTemplateRepository) Get(ctx context.Context, id int64) (*mo
 		FROM prompt_templates
 		WHERE id = ?
 	`
+
 	var template model.PromptTemplate
+
 	var content string
+
 	var ownerID sql.NullInt64
+
 	err := r.db.QueryRowContext(ctx, query, id).Scan(
 		&template.ID,
 		&template.Name,
@@ -78,9 +85,11 @@ func (r *SQLitePromptTemplateRepository) Get(ctx context.Context, id int64) (*mo
 		&template.CreatedAt,
 		&template.UpdatedAt,
 	)
+
 	if err == sql.ErrNoRows {
 		return nil, fmt.Errorf("prompt template with id %d: %w", id, apperrors.ErrNotFound)
 	}
+
 	if err != nil {
 		return nil, fmt.Errorf("failed to get prompt template: %w", err)
 	}
@@ -89,6 +98,7 @@ func (r *SQLitePromptTemplateRepository) Get(ctx context.Context, id int64) (*mo
 	if ownerID.Valid {
 		template.OwnerUserID = &ownerID.Int64
 	}
+
 	return &template, nil
 }
 
@@ -99,17 +109,23 @@ func (r *SQLitePromptTemplateRepository) List(ctx context.Context) ([]*model.Pro
 		FROM prompt_templates
 		ORDER BY created_at DESC
 	`
+
 	rows, err := r.db.QueryContext(ctx, query)
 	if err != nil {
 		return nil, fmt.Errorf("failed to list prompt templates: %w", err)
 	}
-	defer rows.Close()
+
+	defer func() { _ = rows.Close() }()
 
 	var templates []*model.PromptTemplate
+
 	for rows.Next() {
 		var template model.PromptTemplate
+
 		var content string
+
 		var ownerID sql.NullInt64
+
 		if err := rows.Scan(
 			&template.ID,
 			&template.Name,
@@ -122,10 +138,12 @@ func (r *SQLitePromptTemplateRepository) List(ctx context.Context) ([]*model.Pro
 		); err != nil {
 			return nil, fmt.Errorf("failed to scan prompt template: %w", err)
 		}
+
 		template.Content = content
 		if ownerID.Valid {
 			template.OwnerUserID = &ownerID.Int64
 		}
+
 		templates = append(templates, &template)
 	}
 
@@ -144,17 +162,23 @@ func (r *SQLitePromptTemplateRepository) ListForUser(ctx context.Context, userID
 		WHERE owner_user_id IS NULL OR owner_user_id = ?
 		ORDER BY created_at DESC
 	`
+
 	rows, err := r.db.QueryContext(ctx, query, userID)
 	if err != nil {
 		return nil, fmt.Errorf("failed to list prompt templates: %w", err)
 	}
-	defer rows.Close()
+
+	defer func() { _ = rows.Close() }()
 
 	var templates []*model.PromptTemplate
+
 	for rows.Next() {
 		var template model.PromptTemplate
+
 		var content string
+
 		var ownerID sql.NullInt64
+
 		if err := rows.Scan(
 			&template.ID,
 			&template.Name,
@@ -167,10 +191,12 @@ func (r *SQLitePromptTemplateRepository) ListForUser(ctx context.Context, userID
 		); err != nil {
 			return nil, fmt.Errorf("failed to scan prompt template: %w", err)
 		}
+
 		template.Content = content
 		if ownerID.Valid {
 			template.OwnerUserID = &ownerID.Int64
 		}
+
 		templates = append(templates, &template)
 	}
 
@@ -184,6 +210,7 @@ func (r *SQLitePromptTemplateRepository) ListForUser(ctx context.Context, userID
 // Delete deletes a prompt template by ID.
 func (r *SQLitePromptTemplateRepository) Delete(ctx context.Context, id int64) error {
 	query := `DELETE FROM prompt_templates WHERE id = ?`
+
 	result, err := r.db.ExecContext(ctx, query, id)
 	if err != nil {
 		return fmt.Errorf("failed to delete prompt template: %w", err)
@@ -206,12 +233,14 @@ func (r *SQLitePromptTemplateRepository) Update(ctx context.Context, template *m
 	if strings.TrimSpace(template.Language) == "" {
 		template.Language = "en"
 	}
+
 	query := `
 		UPDATE prompt_templates
 		SET name = ?, template = ?, description = ?, language = ?, updated_at = ?
 		WHERE id = ?
 	`
 	now := time.Now()
+
 	result, err := r.db.ExecContext(
 		ctx,
 		query,
@@ -236,6 +265,7 @@ func (r *SQLitePromptTemplateRepository) Update(ctx context.Context, template *m
 	}
 
 	template.UpdatedAt = now
+
 	return nil
 }
 
@@ -244,8 +274,8 @@ type promptTemplateRepository struct {
 	db *sqlx.DB
 }
 
-// NewPromptTemplateRepository creates a new promptTemplateRepository instance.
-func NewPromptTemplateRepository(db *sqlx.DB) *promptTemplateRepository {
+// NewPromptTemplateRepository creates a new PromptTemplateRepository backed by SQLite.
+func NewPromptTemplateRepository(db *sqlx.DB) PromptTemplateRepository {
 	return &promptTemplateRepository{db: db}
 }
 
@@ -254,14 +284,17 @@ func (r *promptTemplateRepository) Create(ctx context.Context, template *model.P
 	if strings.TrimSpace(template.Language) == "" {
 		template.Language = "en"
 	}
+
 	if strings.TrimSpace(template.Intent) == "" {
 		template.Intent = "overview"
 	}
+
 	query := `
 		INSERT INTO prompt_templates (name, template, description, language, intent, owner_user_id, created_at, updated_at)
 		VALUES (?, ?, ?, ?, ?, ?, ?, ?)
 	`
 	now := time.Now()
+
 	result, err := r.db.ExecContext(
 		ctx,
 		query,
@@ -286,6 +319,7 @@ func (r *promptTemplateRepository) Create(ctx context.Context, template *model.P
 	template.ID = id
 	template.CreatedAt = now
 	template.UpdatedAt = now
+
 	return nil
 }
 
@@ -296,9 +330,13 @@ func (r *promptTemplateRepository) Get(ctx context.Context, id int64) (*model.Pr
 		FROM prompt_templates
 		WHERE id = ?
 	`
+
 	var template model.PromptTemplate
+
 	var content string
+
 	var ownerID sql.NullInt64
+
 	err := r.db.QueryRowContext(ctx, query, id).Scan(
 		&template.ID,
 		&template.Name,
@@ -310,9 +348,11 @@ func (r *promptTemplateRepository) Get(ctx context.Context, id int64) (*model.Pr
 		&template.CreatedAt,
 		&template.UpdatedAt,
 	)
+
 	if err == sql.ErrNoRows {
 		return nil, fmt.Errorf("prompt template with id %d: %w", id, apperrors.ErrNotFound)
 	}
+
 	if err != nil {
 		return nil, fmt.Errorf("failed to get prompt template: %w", err)
 	}
@@ -321,6 +361,7 @@ func (r *promptTemplateRepository) Get(ctx context.Context, id int64) (*model.Pr
 	if ownerID.Valid {
 		template.OwnerUserID = &ownerID.Int64
 	}
+
 	return &template, nil
 }
 
@@ -331,17 +372,23 @@ func (r *promptTemplateRepository) List(ctx context.Context) ([]*model.PromptTem
 		FROM prompt_templates
 		ORDER BY created_at DESC
 	`
+
 	rows, err := r.db.QueryContext(ctx, query)
 	if err != nil {
 		return nil, fmt.Errorf("failed to list prompt templates: %w", err)
 	}
-	defer rows.Close()
+
+	defer func() { _ = rows.Close() }()
 
 	var templates []*model.PromptTemplate
+
 	for rows.Next() {
 		var template model.PromptTemplate
+
 		var content string
+
 		var ownerID sql.NullInt64
+
 		if err := rows.Scan(
 			&template.ID,
 			&template.Name,
@@ -355,10 +402,12 @@ func (r *promptTemplateRepository) List(ctx context.Context) ([]*model.PromptTem
 		); err != nil {
 			return nil, fmt.Errorf("failed to scan prompt template: %w", err)
 		}
+
 		template.Content = content
 		if ownerID.Valid {
 			template.OwnerUserID = &ownerID.Int64
 		}
+
 		templates = append(templates, &template)
 	}
 
@@ -377,17 +426,23 @@ func (r *promptTemplateRepository) ListForUser(ctx context.Context, userID int64
 		WHERE owner_user_id IS NULL OR owner_user_id = ?
 		ORDER BY created_at DESC
 	`
+
 	rows, err := r.db.QueryContext(ctx, query, userID)
 	if err != nil {
 		return nil, fmt.Errorf("failed to list prompt templates: %w", err)
 	}
-	defer rows.Close()
+
+	defer func() { _ = rows.Close() }()
 
 	var templates []*model.PromptTemplate
+
 	for rows.Next() {
 		var template model.PromptTemplate
+
 		var content string
+
 		var ownerID sql.NullInt64
+
 		if err := rows.Scan(
 			&template.ID,
 			&template.Name,
@@ -401,10 +456,12 @@ func (r *promptTemplateRepository) ListForUser(ctx context.Context, userID int64
 		); err != nil {
 			return nil, fmt.Errorf("failed to scan prompt template: %w", err)
 		}
+
 		template.Content = content
 		if ownerID.Valid {
 			template.OwnerUserID = &ownerID.Int64
 		}
+
 		templates = append(templates, &template)
 	}
 
@@ -418,6 +475,7 @@ func (r *promptTemplateRepository) ListForUser(ctx context.Context, userID int64
 // Delete deletes a prompt template by ID.
 func (r *promptTemplateRepository) Delete(ctx context.Context, id int64) error {
 	query := `DELETE FROM prompt_templates WHERE id = ?`
+
 	result, err := r.db.ExecContext(ctx, query, id)
 	if err != nil {
 		return fmt.Errorf("failed to delete prompt template: %w", err)
@@ -440,15 +498,18 @@ func (r *promptTemplateRepository) Update(ctx context.Context, template *model.P
 	if strings.TrimSpace(template.Language) == "" {
 		template.Language = "en"
 	}
+
 	if strings.TrimSpace(template.Intent) == "" {
 		template.Intent = "overview"
 	}
+
 	query := `
 		UPDATE prompt_templates
 		SET name = ?, template = ?, description = ?, language = ?, intent = ?, updated_at = ?
 		WHERE id = ?
 	`
 	now := time.Now()
+
 	result, err := r.db.ExecContext(
 		ctx,
 		query,
@@ -474,5 +535,6 @@ func (r *promptTemplateRepository) Update(ctx context.Context, template *model.P
 	}
 
 	template.UpdatedAt = now
+
 	return nil
 }

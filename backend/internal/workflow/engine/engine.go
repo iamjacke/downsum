@@ -106,6 +106,7 @@ func (e *Engine) Start(ctx context.Context) error {
 		e.mu.Unlock()
 		return fmt.Errorf("engine already running")
 	}
+
 	e.running = true
 	e.mu.Unlock()
 
@@ -121,16 +122,19 @@ func (e *Engine) Start(ctx context.Context) error {
 	}
 
 	e.logger.Info("workflow engine started")
+
 	return nil
 }
 
 // Stop stops the workflow engine gracefully.
-func (e *Engine) Stop(ctx context.Context) error {
+func (e *Engine) Stop(_ context.Context) error {
 	e.mu.Lock()
 	if !e.running {
 		e.mu.Unlock()
+
 		return nil
 	}
+
 	e.running = false
 	e.mu.Unlock()
 
@@ -142,6 +146,7 @@ func (e *Engine) Stop(ctx context.Context) error {
 	}
 
 	e.logger.Info("workflow engine stopped")
+
 	return nil
 }
 

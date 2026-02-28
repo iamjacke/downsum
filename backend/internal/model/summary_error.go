@@ -12,6 +12,7 @@ func SanitizeSummaryError(err error) string {
 	if err == nil {
 		return ""
 	}
+
 	return sanitizeSummaryErrorMessage(err.Error())
 }
 
@@ -34,6 +35,7 @@ func sanitizeSummaryErrorMessage(msg string) string {
 		if code := extractHTTPStatusCode(normalized); code != "" {
 			return fmt.Sprintf("upstream provider error (HTTP %s)", code)
 		}
+
 		return "upstream provider returned an error page"
 	}
 
@@ -50,6 +52,7 @@ func sanitizeSummaryErrorMessage(msg string) string {
 
 func containsHTML(msg string) bool {
 	lower := strings.ToLower(msg)
+
 	return strings.Contains(lower, "<!doctype") ||
 		strings.Contains(lower, "<html") ||
 		strings.Contains(lower, "<head") ||
@@ -66,12 +69,15 @@ func extractHTTPStatusCode(msg string) string {
 	for start < len(msg) && msg[start] == ' ' {
 		start++
 	}
+
 	end := start
 	for end < len(msg) && msg[end] >= '0' && msg[end] <= '9' {
 		end++
 	}
+
 	if end-start < 3 {
 		return ""
 	}
+
 	return msg[start:end]
 }

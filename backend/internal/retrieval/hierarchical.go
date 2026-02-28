@@ -20,9 +20,14 @@ type VectorSearchResult struct {
 
 // VectorSearcher performs approximate nearest-neighbour search.
 // The filter map is passed directly to the underlying vector store (e.g. Qdrant).
-// downsum's storage.VectorStore satisfies this interface.
+// downsum's storage.VectorStore satisfies this interface via qdrantVectorSearchAdapter.
 type VectorSearcher interface {
 	Search(ctx context.Context, query []float32, topK int, filter map[string]any) ([]VectorSearchResult, error)
+	// SearchWithShouldFilter performs search with an OR filter on a key.
+	// baseFilter provides Must (AND) conditions; shouldKey/shouldValues provide
+	// the Should (OR) conditions nested inside a Must block.
+	SearchWithShouldFilter(ctx context.Context, query []float32, topK int,
+		baseFilter map[string]any, shouldKey string, shouldValues []string) ([]VectorSearchResult, error)
 }
 
 // HierarchicalRetriever implements the L1 → L2 → L3 retrieval cascade.
@@ -53,6 +58,10 @@ func NewHierarchicalRetriever(store VectorSearcher, embedder EmbeddingProvider) 
 //
 // sourceFilter is an optional additional filter (e.g. {"notebook_id": "abc"})
 // that is merged with the level filter for each stage.
+//
+// Inter-level scoping: L2 is scoped to the top-8 content_ids from L1; L3 is
+// scoped to the top-12 chunk IDs (by score) from L2, matched via parent_id.
+// This avoids surfacing unrelated fine-grained chunks from the full corpus.
 func (r *HierarchicalRetriever) Retrieve(ctx context.Context, query string, sourceFilter map[string]any) ([]RankedChunk, error) {
 	queryVec, err := r.embedder.GenerateEmbedding(ctx, query)
 	if err != nil {
@@ -68,8 +77,17 @@ func (r *HierarchicalRetriever) Retrieve(ctx context.Context, query string, sour
 		return nil, nil
 	}
 
-	// L2: search paragraph-level chunks.
-	l2Results, err := r.store.Search(ctx, queryVec, 30, mergeFilter(sourceFilter, map[string]any{"level": 2}))
+	// Extract top-8 unique content_ids from L1 for scoped L2 search.
+	topContentIDs := topNUniqueValues(l1Results, "content_id", 8)
+
+	// L2: search paragraph-level chunks, scoped to top L1 content_ids.
+	l2Filter := mergeFilter(sourceFilter, map[string]any{"level": 2})
+	var l2Results []VectorSearchResult
+	if len(topContentIDs) > 0 {
+		l2Results, err = r.store.SearchWithShouldFilter(ctx, queryVec, 30, l2Filter, "content_id", topContentIDs)
+	} else {
+		l2Results, err = r.store.Search(ctx, queryVec, 30, l2Filter)
+	}
 	if err != nil {
 		return nil, fmt.Errorf("hierarchical.Retrieve: L2 search: %w", err)
 	}
@@ -78,8 +96,17 @@ func (r *HierarchicalRetriever) Retrieve(ctx context.Context, query string, sour
 		return searchResultsToRanked(l1Results), nil
 	}
 
-	// L3: search sentence-level chunks.
-	l3Results, err := r.store.Search(ctx, queryVec, 50, mergeFilter(sourceFilter, map[string]any{"level": 3}))
+	// Extract top-12 chunk IDs from L2 (by descending score) for scoped L3 search.
+	topChunkIDs := topNIDs(l2Results, 12)
+
+	// L3: search sentence-level chunks, scoped to top L2 chunk IDs via parent_id.
+	l3Filter := mergeFilter(sourceFilter, map[string]any{"level": 3})
+	var l3Results []VectorSearchResult
+	if len(topChunkIDs) > 0 {
+		l3Results, err = r.store.SearchWithShouldFilter(ctx, queryVec, 50, l3Filter, "parent_id", topChunkIDs)
+	} else {
+		l3Results, err = r.store.Search(ctx, queryVec, 50, l3Filter)
+	}
 	if err != nil {
 		return nil, fmt.Errorf("hierarchical.Retrieve: L3 search: %w", err)
 	}
@@ -89,6 +116,48 @@ func (r *HierarchicalRetriever) Retrieve(ctx context.Context, query string, sour
 	}
 
 	return searchResultsToRanked(l3Results), nil
+}
+
+// topNUniqueValues extracts up to n unique non-empty string values for the
+// given metadata key, preserving the order of first occurrence (i.e. score order).
+func topNUniqueValues(results []VectorSearchResult, key string, n int) []string {
+	seen := make(map[string]struct{}, n)
+	values := make([]string, 0, n)
+	for _, r := range results {
+		if r.Metadata == nil {
+			continue
+		}
+		raw, ok := r.Metadata[key]
+		if !ok {
+			continue
+		}
+		s, ok := raw.(string)
+		if !ok || s == "" {
+			continue
+		}
+		if _, exists := seen[s]; exists {
+			continue
+		}
+		seen[s] = struct{}{}
+		values = append(values, s)
+		if len(values) >= n {
+			break
+		}
+	}
+	return values
+}
+
+// topNIDs returns the IDs of the top n results (preserving score-descending order).
+// If there are fewer than n results all IDs are returned.
+func topNIDs(results []VectorSearchResult, n int) []string {
+	if len(results) < n {
+		n = len(results)
+	}
+	ids := make([]string, n)
+	for i := 0; i < n; i++ {
+		ids[i] = results[i].ID
+	}
+	return ids
 }
 
 // mergeFilter creates a new filter map that combines base and extra filters.

@@ -15,6 +15,7 @@ func TestRAGChunkingService_ParseSubtitleContent_SRT(t *testing.T) {
 	logger := zap.NewNop()
 	tokenCounter, err := NewTokenCounter()
 	require.NoError(t, err)
+
 	mockRepo := new(MockChunkRepository)
 
 	svc := NewRAGChunkingService(tokenCounter, mockRepo, logger)
@@ -46,6 +47,7 @@ func TestRAGChunkingService_ParseSubtitleContent_VTT(t *testing.T) {
 	logger := zap.NewNop()
 	tokenCounter, err := NewTokenCounter()
 	require.NoError(t, err)
+
 	mockRepo := new(MockChunkRepository)
 
 	svc := NewRAGChunkingService(tokenCounter, mockRepo, logger)
@@ -74,6 +76,7 @@ func TestRAGChunkingService_ParseSubtitleContent_WithSpeakers(t *testing.T) {
 	logger := zap.NewNop()
 	tokenCounter, err := NewTokenCounter()
 	require.NoError(t, err)
+
 	mockRepo := new(MockChunkRepository)
 
 	svc := NewRAGChunkingService(tokenCounter, mockRepo, logger)
@@ -104,6 +107,7 @@ func TestRAGChunkingService_ParseSubtitleContent_PlainText(t *testing.T) {
 	logger := zap.NewNop()
 	tokenCounter, err := NewTokenCounter()
 	require.NoError(t, err)
+
 	mockRepo := new(MockChunkRepository)
 
 	svc := NewRAGChunkingService(tokenCounter, mockRepo, logger)
@@ -123,6 +127,7 @@ func TestRAGChunkingService_ParseSubtitleContent_NoTimestamps(t *testing.T) {
 	logger := zap.NewNop()
 	tokenCounter, err := NewTokenCounter()
 	require.NoError(t, err)
+
 	mockRepo := new(MockChunkRepository)
 
 	svc := NewRAGChunkingService(tokenCounter, mockRepo, logger)
@@ -149,6 +154,7 @@ func TestRAGChunkingService_ChunkSubtitle_SlidingWindow(t *testing.T) {
 	logger := zap.NewNop()
 	tokenCounter, err := NewTokenCounter()
 	require.NoError(t, err)
+
 	mockRepo := new(MockChunkRepository)
 
 	svc := NewRAGChunkingService(tokenCounter, mockRepo, logger)
@@ -193,6 +199,7 @@ func TestRAGChunkingService_ChunkSubtitle_DefaultOptions(t *testing.T) {
 	logger := zap.NewNop()
 	tokenCounter, err := NewTokenCounter()
 	require.NoError(t, err)
+
 	mockRepo := new(MockChunkRepository)
 
 	svc := NewRAGChunkingService(tokenCounter, mockRepo, logger)
@@ -218,6 +225,7 @@ func TestRAGChunkingService_ChunkSubtitle_EmptyContent(t *testing.T) {
 	logger := zap.NewNop()
 	tokenCounter, err := NewTokenCounter()
 	require.NoError(t, err)
+
 	mockRepo := new(MockChunkRepository)
 
 	svc := NewRAGChunkingService(tokenCounter, mockRepo, logger)
@@ -239,6 +247,7 @@ func TestRAGChunkingService_GetChunks(t *testing.T) {
 	logger := zap.NewNop()
 	tokenCounter, err := NewTokenCounter()
 	require.NoError(t, err)
+
 	mockRepo := new(MockChunkRepository)
 
 	svc := NewRAGChunkingService(tokenCounter, mockRepo, logger)
@@ -264,6 +273,7 @@ func TestRAGChunkingService_GetChunksByIDs(t *testing.T) {
 	logger := zap.NewNop()
 	tokenCounter, err := NewTokenCounter()
 	require.NoError(t, err)
+
 	mockRepo := new(MockChunkRepository)
 
 	svc := NewRAGChunkingService(tokenCounter, mockRepo, logger)

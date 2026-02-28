@@ -91,9 +91,13 @@ var terminalErrors = map[YouTubeErrorType]bool{
 type ActionType string
 
 const (
-	ActionRetry  ActionType = "retry"  // Can be retried
+	// ActionRetry indicates the operation can be retried.
+	ActionRetry ActionType = "retry" // Can be retried
+	// ActionDelete indicates the record should be deleted (terminal failure).
 	ActionDelete ActionType = "delete" // Should be deleted (terminal failure)
-	ActionWait   ActionType = "wait"   // Wait and retry later (rate limit)
+	// ActionWait indicates waiting before retrying (rate limit).
+	ActionWait ActionType = "wait" // Wait and retry later (rate limit)
+	// ActionManual indicates manual intervention is needed.
 	ActionManual ActionType = "manual" // Needs manual intervention
 )
 
@@ -124,6 +128,7 @@ func ClassifyError(err error) *FailureClassification {
 
 	// Parse error string to detect YouTube errors
 	ytErr = ParseYouTubeError(err.Error())
+
 	return classifyYouTubeError(ytErr)
 }
 
@@ -166,7 +171,9 @@ func ClassifyErrorString(errMsg string) *FailureClassification {
 			UserMessage:       "Ready to process",
 		}
 	}
+
 	ytErr := ParseYouTubeError(errMsg)
+
 	return classifyYouTubeError(ytErr)
 }
 
@@ -272,5 +279,6 @@ func GetYouTubeError(err error) *YouTubeError {
 	if ytErr, ok := err.(*YouTubeError); ok {
 		return ytErr
 	}
+
 	return nil
 }

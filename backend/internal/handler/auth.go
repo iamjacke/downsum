@@ -33,8 +33,6 @@ const (
 	CookieNameRefresh = "refresh_token"
 )
 
-
-
 // SubtitleRepositoryPort defines the interface for subtitle statistics
 type SubtitleRepositoryPort interface {
 	GetUserStats(ctx context.Context, userID int64) (*model.UserStats, error)
@@ -64,24 +62,37 @@ func NewAuthHandler(authConfig *middleware.AuthConfig, logger *zap.Logger, userS
 	}
 }
 
+// Login initiates the OAuth2 flow.
 // @Summary Initiate OAuth2 login
 // @Description Initiates the OAuth2 flow and returns Google OAuth URL
 // @Tags auth
 // @Accept json
 // @Produce json
+// @Param redirect query bool false "Whether to redirect directly to Google"
 // @Success 200 {object} model.LoginResponse
 // @Failure 500 {object} model.ErrorResponse
 // @Router /auth/login [get]
-// Login initiates the OAuth2 flow
 func (h *AuthHandler) Login(w http.ResponseWriter, r *http.Request) {
 	url := h.authConfig.GoogleOAuthConfig().AuthCodeURL("state", oauth2.AccessTypeOffline)
+
+	// If redirect param is true, perform a direct 302 redirect.
+	// This is more reliable for web and extension tab opening.
+	if r.URL.Query().Get("redirect") == "true" {
+		h.logger.Info("Performing direct OAuth redirect", zap.String("url", url))
+		http.Redirect(w, r, url, http.StatusTemporaryRedirect)
+
+		return
+	}
+
 	response := model.LoginResponse{URL: url}
-	h.logger.Info("Generated Google OAuth URL", zap.String("url", url))
+	h.logger.Info("Generated Google OAuth URL (JSON)", zap.String("url", url))
 
 	w.Header().Set("Content-Type", "application/json")
+
 	if err := json.NewEncoder(w).Encode(response); err != nil {
 		h.logger.Error("Failed to encode login response", zap.Error(err))
 		http.Error(w, "Internal server error", http.StatusInternalServerError)
+
 		return
 	}
 }
@@ -89,6 +100,7 @@ func (h *AuthHandler) Login(w http.ResponseWriter, r *http.Request) {
 // createAuthCookie creates an HTTP cookie with standard security settings
 func createAuthCookie(name, value string, maxAge time.Duration) *http.Cookie {
 	isSecure := !config.IsDevelopment()
+
 	return &http.Cookie{
 		Name:     name,
 		Value:    value,
@@ -124,6 +136,7 @@ func clearAuthCookies(w http.ResponseWriter) {
 	clearCookie(CookieNameRefresh)
 }
 
+// Callback handles the OAuth2 callback from Google and authenticates the user.
 // @Summary OAuth2 callback
 // @Description Handles the OAuth2 callback from Google and authenticates the user
 // @Tags auth
@@ -134,7 +147,6 @@ func clearAuthCookies(w http.ResponseWriter) {
 // @Failure 400 {object} model.ErrorResponse
 // @Failure 500 {object} model.ErrorResponse
 // @Router /auth/callback [get]
-// Callback handles the OAuth2 callback
 func (h *AuthHandler) Callback(w http.ResponseWriter, r *http.Request) {
 	code := r.URL.Query().Get("code")
 	if code == "" {
@@ -146,17 +158,21 @@ func (h *AuthHandler) Callback(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		h.logger.Error("Failed to exchange code for token", zap.Error(err))
 		http.Error(w, "Failed to exchange code for token", http.StatusInternalServerError)
+
 		return
 	}
 
 	// Get user info
 	client := h.authConfig.GoogleOAuthConfig().Client(r.Context(), token)
+
 	resp, err := client.Get("https://www.googleapis.com/oauth2/v2/userinfo")
 	if err != nil {
 		h.logger.Error("Failed to get user info", zap.Error(err))
 		http.Error(w, "Failed to get user info", http.StatusInternalServerError)
+
 		return
 	}
+
 	defer resp.Body.Close()
 
 	var userInfo struct {
@@ -170,6 +186,7 @@ func (h *AuthHandler) Callback(w http.ResponseWriter, r *http.Request) {
 	if err := json.NewDecoder(resp.Body).Decode(&userInfo); err != nil {
 		h.logger.Error("Failed to decode user info", zap.Error(err))
 		http.Error(w, "Failed to decode user info", http.StatusInternalServerError)
+
 		return
 	}
 
@@ -183,6 +200,7 @@ func (h *AuthHandler) Callback(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		h.logger.Error("Failed to get or create user", zap.Error(err))
 		http.Error(w, "Failed to get or create user", http.StatusInternalServerError)
+
 		return
 	}
 
@@ -191,18 +209,22 @@ func (h *AuthHandler) Callback(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		h.logger.Error("Failed to generate access token", zap.Error(err))
 		http.Error(w, "Failed to generate access token", http.StatusInternalServerError)
+
 		return
 	}
+
 	refreshToken, err := utils.GenerateRefreshToken(h.refreshTokenSecret, user.ID, user.Email)
 	if err != nil {
 		h.logger.Error("Failed to generate refresh token", zap.Error(err))
 		http.Error(w, "Failed to generate refresh token", http.StatusInternalServerError)
+
 		return
 	}
 	// Save refresh token to database (encrypted in repository)
 	if err := h.authConfig.UserService.SetRefreshToken(user.ID, refreshToken); err != nil {
 		h.logger.Error("Failed to save refresh token", zap.Error(err))
 		http.Error(w, "Failed to save refresh token", http.StatusInternalServerError)
+
 		return
 	}
 
@@ -238,6 +260,7 @@ func (h *AuthHandler) Callback(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
+// Refresh refreshes the access token using the refresh token from cookies.
 // @Summary Refresh access token
 // @Description Refreshes the access token using the refresh token from cookies
 // @Tags auth
@@ -247,23 +270,25 @@ func (h *AuthHandler) Callback(w http.ResponseWriter, r *http.Request) {
 // @Failure 401 {object} model.ErrorResponse
 // @Failure 500 {object} model.ErrorResponse
 // @Router /auth/refresh [post]
-// Refresh endpoint
 func (h *AuthHandler) Refresh(w http.ResponseWriter, r *http.Request) {
 	refreshCookie, err := r.Cookie(CookieNameRefresh)
 	if err != nil || refreshCookie.Value == "" {
 		http.Error(w, "No refresh token", http.StatusUnauthorized)
 		return
 	}
+
 	claims, err := utils.ValidateToken(refreshCookie.Value, h.refreshTokenSecret)
 	if err != nil {
 		http.Error(w, "Invalid refresh token", http.StatusUnauthorized)
 		return
 	}
+
 	user, err := h.authConfig.UserService.GetUserByID(claims.UserID)
 	if err != nil || user == nil {
 		http.Error(w, "User not found", http.StatusUnauthorized)
 		return
 	}
+
 	// Generate new tokens before the CAS so the atomic swap either fully succeeds or
 	// leaves the DB unchanged — no partial state possible.
 	accessToken, err := utils.GenerateAccessToken(h.jwtSecret, user.ID, user.Email)
@@ -271,29 +296,36 @@ func (h *AuthHandler) Refresh(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Failed to generate access token", http.StatusInternalServerError)
 		return
 	}
+
 	newRefreshToken, err := utils.GenerateRefreshToken(h.refreshTokenSecret, user.ID, user.Email)
 	if err != nil {
 		http.Error(w, "Failed to generate refresh token", http.StatusInternalServerError)
 		return
 	}
+
 	// Atomic compare-and-swap: only rotates token if the stored value still matches
 	// the cookie. Concurrent requests with the same token will lose the race and get 401.
 	swapped, err := h.authConfig.UserService.CompareAndSwapRefreshToken(user.ID, refreshCookie.Value, newRefreshToken)
 	if err != nil {
 		h.logger.Error("Failed to rotate refresh token", zap.Int64("user_id", user.ID), zap.Error(err))
 		http.Error(w, "Failed to save refresh token", http.StatusInternalServerError)
+
 		return
 	}
+
 	if !swapped {
 		h.logger.Warn("Refresh token already rotated (concurrent request)",
 			zap.Int64("user_id", user.ID))
 		http.Error(w, "Refresh token mismatch", http.StatusUnauthorized)
+
 		return
 	}
+
 	setAuthCookies(w, accessToken, newRefreshToken)
 	w.WriteHeader(http.StatusOK)
 }
 
+// Logout logs out the user by clearing authentication cookies.
 // @Summary Logout user
 // @Description Logs out the user by clearing authentication cookies
 // @Tags auth
@@ -301,12 +333,12 @@ func (h *AuthHandler) Refresh(w http.ResponseWriter, r *http.Request) {
 // @Produce json
 // @Success 200 "Logged out successfully"
 // @Router /auth/logout [post]
-// Logout endpoint
-func (h *AuthHandler) Logout(w http.ResponseWriter, r *http.Request) {
+func (h *AuthHandler) Logout(w http.ResponseWriter, _ *http.Request) {
 	clearAuthCookies(w)
 	w.WriteHeader(http.StatusOK)
 }
 
+// Profile returns the current user's profile and settings.
 // @Summary Get user profile
 // @Description Returns the current user's profile and settings
 // @Tags auth
@@ -317,7 +349,6 @@ func (h *AuthHandler) Logout(w http.ResponseWriter, r *http.Request) {
 // @Failure 500 {object} model.ErrorResponse
 // @Security BearerAuth
 // @Router /auth/profile [get]
-// Profile returns the current user's profile and settings
 func (h *AuthHandler) Profile(w http.ResponseWriter, r *http.Request) {
 	user := middleware.GetUserFromContext(r.Context())
 	if user == nil {
@@ -333,6 +364,7 @@ func (h *AuthHandler) Profile(w http.ResponseWriter, r *http.Request) {
 		} else {
 			h.logger.Error("Failed to get user settings", zap.Error(err))
 			http.Error(w, "Internal server error", http.StatusInternalServerError)
+
 			return
 		}
 	}
@@ -343,13 +375,16 @@ func (h *AuthHandler) Profile(w http.ResponseWriter, r *http.Request) {
 	}
 
 	w.Header().Set("Content-Type", "application/json")
+
 	if err := json.NewEncoder(w).Encode(response); err != nil {
 		h.logger.Error("Failed to encode profile response", zap.Error(err))
 		http.Error(w, "Internal server error", http.StatusInternalServerError)
+
 		return
 	}
 }
 
+// Me returns the current authenticated user's profile information including activity statistics.
 // @Summary Get current user profile with statistics
 // @Description Returns the current authenticated user's profile information including activity statistics
 // @Tags auth
@@ -372,6 +407,7 @@ func (h *AuthHandler) Me(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		h.logger.Error("Failed to get user stats", zap.Error(err), zap.Int64("user_id", user.ID))
 		http.Error(w, "Internal server error", http.StatusInternalServerError)
+
 		return
 	}
 
@@ -387,9 +423,11 @@ func (h *AuthHandler) Me(w http.ResponseWriter, r *http.Request) {
 	}
 
 	w.Header().Set("Content-Type", "application/json")
+
 	if err := json.NewEncoder(w).Encode(response); err != nil {
 		h.logger.Error("Failed to encode user profile response", zap.Error(err))
 		http.Error(w, "Internal server error", http.StatusInternalServerError)
+
 		return
 	}
 }

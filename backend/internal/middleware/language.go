@@ -8,9 +8,13 @@ import (
 	"go.uber.org/zap"
 )
 
+// languageContextKey is an unexported type for context keys in this package.
+type languageContextKey string
+
 const (
-	LanguageContextKey = "lang"
-	defaultLang        = "en"
+	// LanguageContextKey is the context key used to store the detected language.
+	LanguageContextKey languageContextKey = "lang"
+	defaultLang        string             = "en"
 )
 
 // LanguageMiddleware extracts language from Accept-Language header, logs it, and puts it in context
@@ -21,6 +25,7 @@ func LanguageMiddleware(logger *zap.Logger) func(http.Handler) http.Handler {
 			if lang == "" {
 				lang = defaultLang
 			}
+
 			logger.Info("Request language", zap.String("lang", lang))
 			ctx := context.WithValue(r.Context(), LanguageContextKey, lang)
 			next.ServeHTTP(w, r.WithContext(ctx))
@@ -33,14 +38,17 @@ func parseAcceptLanguage(header string) string {
 	if header == "" {
 		return ""
 	}
+
 	parts := strings.Split(header, ",")
 	if len(parts) == 0 {
 		return ""
 	}
+
 	lang := strings.ToLower(strings.TrimSpace(parts[0]))
 	if len(lang) >= 2 {
 		return lang[:2]
 	}
+
 	return lang
 }
 
@@ -51,5 +59,6 @@ func GetLang(ctx context.Context) string {
 			return s
 		}
 	}
+
 	return defaultLang
 }

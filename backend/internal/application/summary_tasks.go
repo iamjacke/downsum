@@ -64,6 +64,7 @@ func (s *SummaryTaskService) ProcessSummaryTask(ctx context.Context, request Sum
 
 	summary.Status = "processing"
 	summary.UpdatedAt = time.Now()
+
 	if err := s.summarySvc.UpdateSummary(ctx, summary); err != nil {
 		s.logger.Error("failed to update summary status to processing",
 			zap.String("summary_id", request.SummaryID),
@@ -88,6 +89,7 @@ func (s *SummaryTaskService) ProcessSummaryTask(ctx context.Context, request Sum
 		s.logger.Error("summary generation failed",
 			zap.String("summary_id", request.SummaryID),
 			zap.Error(err))
+
 		return err
 	}
 

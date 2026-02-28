@@ -5,33 +5,43 @@ import (
 	"os"
 
 	"github.com/jmoiron/sqlx"
-	_ "github.com/mattn/go-sqlite3"
+	_ "github.com/mattn/go-sqlite3" // registers the sqlite3 driver for goose
 	"github.com/pressly/goose/v3"
 )
 
-func RunMigrations(db *sqlx.DB) {
+// RunMigrations applies all pending database migrations using goose.
+func RunMigrations(_ *sqlx.DB) {
 	// Get the migrations path relative to the project root
 	migrationsDir := "db/migrations"
 
-	dbGoose, err := goose.OpenDBWithDriver("sqlite3", getDSN(db))
+	dbGoose, err := goose.OpenDBWithDriver("sqlite3", getDSN())
 	if err != nil {
-		log.Fatalf("❌ Failed to open DB for goose: %v", err)
+		log.Fatalf("Failed to open DB for goose: %v", err)
 	}
-	defer dbGoose.Close()
 
 	if err := goose.Up(dbGoose, migrationsDir); err != nil {
-		log.Fatalf("❌ Goose migrations failed: %v", err)
+		if closeErr := dbGoose.Close(); closeErr != nil {
+			log.Printf("Failed to close goose DB: %v", closeErr)
+		}
+
+		log.Fatalf("Goose migrations failed: %v", err)
 	}
-	log.Printf("✅ Goose migrations applied successfully")
+
+	if err := dbGoose.Close(); err != nil {
+		log.Printf("Failed to close goose DB: %v", err)
+	}
+
+	log.Printf("Goose migrations applied successfully")
 }
 
-// getDSN extracts the DSN from sqlx.DB for reconnecting via goose
-func getDSN(db *sqlx.DB) string {
+// getDSN returns the database DSN from an environment variable or a default path.
+func getDSN() string {
 	// Attempt to get the DSN from an environment variable or config
 	// (can be extended to match your storage approach)
 	dsn := os.Getenv("DB_PATH")
 	if dsn == "" {
 		dsn = "data/subtitles.db"
 	}
+
 	return dsn
 }

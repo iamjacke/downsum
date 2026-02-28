@@ -12,13 +12,27 @@ import (
 	"go.uber.org/zap"
 )
 
+// userContextKey is an unexported type for context keys in this package.
+type userContextKey string
+
+const (
+	// userIDContextKey is the context key for user ID.
+	userIDContextKey userContextKey = "user_id"
+	// userTierContextKey is the context key for user tier.
+	userTierContextKey userContextKey = "user_tier"
+)
+
 // UserTier represents the subscription tier of a user
 type UserTier string
 
 const (
+	// TierFree represents the free subscription tier.
 	TierFree       UserTier = "free"
+	// TierBasic represents the basic subscription tier.
 	TierBasic      UserTier = "basic"
+	// TierPro represents the professional subscription tier.
 	TierPro        UserTier = "pro"
+	// TierEnterprise represents the enterprise subscription tier.
 	TierEnterprise UserTier = "enterprise"
 )
 
@@ -26,13 +40,17 @@ const (
 type TimeWindow string
 
 const (
+	// WindowSecond represents a one-second rate limiting window.
 	WindowSecond TimeWindow = "second"
+	// WindowMinute represents a one-minute rate limiting window.
 	WindowMinute TimeWindow = "minute"
+	// WindowHour represents a one-hour rate limiting window.
 	WindowHour   TimeWindow = "hour"
+	// WindowDay represents a one-day rate limiting window.
 	WindowDay    TimeWindow = "day"
 )
 
-// WindowDuration returns the duration for a time window
+// Duration returns the duration for a time window
 func (w TimeWindow) Duration() time.Duration {
 	switch w {
 	case WindowSecond:
@@ -220,6 +238,7 @@ func (s *UserRateLimitState) CheckAndIncrement(limits RateLimitConfig) (allowed 
 			if retryAfter < time.Second {
 				retryAfter = time.Second
 			}
+
 			return false, retryAfter, info
 		}
 	}
@@ -229,8 +248,10 @@ func (s *UserRateLimitState) CheckAndIncrement(limits RateLimitConfig) (allowed 
 		if check.limit == 0 {
 			continue
 		}
+
 		counter := s.getOrCreateWindow(check.window, now)
 		counter.Count++
+
 		info.Remaining[check.window] = check.limit - int(counter.Count)
 		if info.Remaining[check.window] < 0 {
 			info.Remaining[check.window] = 0
@@ -251,6 +272,7 @@ func (s *UserRateLimitState) getOrCreateWindow(window TimeWindow, now time.Time)
 		}
 		s.Windows[window] = counter
 	}
+
 	return counter
 }
 
@@ -328,6 +350,7 @@ func (rl *UserRateLimiter) cleanup() {
 			return
 		case <-rl.cleanupTicker.C:
 			rl.mu.Lock()
+
 			threshold := time.Now().Add(-1 * time.Hour)
 			for userID, state := range rl.states {
 				if state.LastAccess.Before(threshold) {
@@ -344,6 +367,7 @@ func (rl *UserRateLimiter) Stop() {
 	if rl.cancel != nil {
 		rl.cancel()
 	}
+
 	if rl.cleanupTicker != nil {
 		rl.cleanupTicker.Stop()
 	}
@@ -375,6 +399,7 @@ func (rl *UserRateLimiter) CheckLimit(r *http.Request, operation string) (allowe
 
 	// Get limits for this operation
 	var limits RateLimitConfig
+
 	switch operation {
 	case "ai_generation":
 		limits = rl.limits.AIGeneration.GetLimitsForTier(tier)
@@ -426,7 +451,7 @@ func (rl *UserRateLimiter) GetUserStats(userID string) map[string]interface{} {
 		stats["windows"].(map[string]interface{})[string(window)] = map[string]interface{}{
 			"count":      counter.Count,
 			"window_end": counter.WindowEnd,
-			"remaining":  counter.WindowEnd.Sub(time.Now()).Seconds(),
+			"remaining":  time.Until(counter.WindowEnd).Seconds(),
 		}
 	}
 
@@ -446,11 +471,12 @@ func (rl *UserRateLimiter) Middleware(operation string) func(http.Handler) http.
 				w.Header().Set("Retry-After", strconv.Itoa(int(retryAfter.Seconds())))
 				w.Header().Set("Content-Type", "application/json")
 				w.WriteHeader(http.StatusTooManyRequests)
-				json.NewEncoder(w).Encode(map[string]interface{}{
+				_ = json.NewEncoder(w).Encode(map[string]interface{}{
 					"error":       "rate limit exceeded",
 					"retry_after": retryAfter.Seconds(),
 					"message":     fmt.Sprintf("Please retry after %v", retryAfter.Round(time.Second)),
 				})
+
 				return
 			}
 
@@ -469,17 +495,21 @@ func setRateLimitHeaders(w http.ResponseWriter, info *RateLimitInfo) {
 	if limit, ok := info.Limits[WindowMinute]; ok {
 		w.Header().Set("X-RateLimit-Limit", strconv.Itoa(limit))
 	}
+
 	if remaining, ok := info.Remaining[WindowMinute]; ok {
 		w.Header().Set("X-RateLimit-Remaining", strconv.Itoa(remaining))
 	}
+
 	if reset, ok := info.Reset[WindowMinute]; ok {
 		w.Header().Set("X-RateLimit-Reset", strconv.FormatInt(reset.Unix(), 10))
 	}
 
 	// Add detailed headers for each window
+
 	for window, limit := range info.Limits {
 		w.Header().Set(fmt.Sprintf("X-RateLimit-%s-Limit", window), strconv.Itoa(limit))
 	}
+
 	for window, remaining := range info.Remaining {
 		w.Header().Set(fmt.Sprintf("X-RateLimit-%s-Remaining", window), strconv.Itoa(remaining))
 	}
@@ -488,7 +518,7 @@ func setRateLimitHeaders(w http.ResponseWriter, info *RateLimitInfo) {
 // Default functions for getting user ID and tier
 func defaultGetUserID(r *http.Request) string {
 	// Try to get from context (set by auth middleware)
-	if userID, ok := r.Context().Value("user_id").(string); ok && userID != "" {
+	if userID, ok := r.Context().Value(userIDContextKey).(string); ok && userID != "" {
 		return userID
 	}
 	// Fall back to IP address
@@ -497,12 +527,14 @@ func defaultGetUserID(r *http.Request) string {
 
 func defaultGetUserTier(r *http.Request) UserTier {
 	// Try to get from context (set by auth middleware)
-	if tier, ok := r.Context().Value("user_tier").(UserTier); ok {
+	if tier, ok := r.Context().Value(userTierContextKey).(UserTier); ok {
 		return tier
 	}
-	if tierStr, ok := r.Context().Value("user_tier").(string); ok {
+
+	if tierStr, ok := r.Context().Value(userTierContextKey).(string); ok {
 		return UserTier(tierStr)
 	}
+
 	return TierFree
 }
 
@@ -515,6 +547,7 @@ func getClientIP(r *http.Request) string {
 				return xff[:i]
 			}
 		}
+
 		return xff
 	}
 
@@ -539,7 +572,6 @@ func NewOpenRouterLimiter(logger *zap.Logger, getUserID func(r *http.Request) st
 	// Free (no credits): 50 requests/day, 20 requests/minute
 	// Free (with $10+ credits): 1000 requests/day, 20 requests/minute
 	// Paid: Dynamic based on balance ($1 = 1 RPS, max 500 RPS)
-
 	limits := OperationLimits{
 		API: TierLimits{
 			// Free without credits

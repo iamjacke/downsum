@@ -38,7 +38,7 @@ func DefaultStaleTaskDetectorConfig() StaleTaskDetectorConfig {
 	}
 }
 
-// SubtitleRepository interface for stale task detection
+// StaleSubtitleRepository is the interface for stale task detection.
 type StaleSubtitleRepository interface {
 	FindStaleSubtitles(ctx context.Context, staleThreshold time.Duration) ([]*StaleSubtitle, error)
 	MarkSubtitleFailed(ctx context.Context, id int64, errorMsg, errorType string) error
@@ -73,6 +73,7 @@ func NewStaleTaskDetector(
 	logger *zap.Logger,
 ) *StaleTaskDetector {
 	ctx, cancel := context.WithCancel(context.Background())
+
 	return &StaleTaskDetector{
 		config:     config,
 		pool:       pool,
@@ -86,7 +87,9 @@ func NewStaleTaskDetector(
 // Start begins the periodic stale task detection
 func (d *StaleTaskDetector) Start() {
 	d.wg.Add(1)
+
 	go d.run()
+
 	d.logger.Info("stale task detector started",
 		zap.Duration("check_interval", d.config.CheckInterval),
 		zap.Duration("stale_threshold", d.config.StaleThreshold),
@@ -152,6 +155,7 @@ func (d *StaleTaskDetector) checkStaleTasks() {
 				zap.Int64("subtitle_id", subtitle.ID),
 				zap.String("video_id", subtitle.VideoID),
 			)
+
 			continue
 		}
 
@@ -187,6 +191,7 @@ func (d *StaleTaskDetector) markTaskFailed(ctx context.Context, subtitle *StaleS
 			zap.String("video_id", subtitle.VideoID),
 			zap.Error(err),
 		)
+
 		return
 	}
 
@@ -208,6 +213,7 @@ func (d *StaleTaskDetector) requeueTask(ctx context.Context, subtitle *StaleSubt
 			zap.String("video_id", subtitle.VideoID),
 			zap.Error(err),
 		)
+
 		return
 	}
 
@@ -224,7 +230,7 @@ func (d *StaleTaskDetector) CheckNow() {
 	d.checkStaleTasks()
 }
 
-// Stats returns current statistics about the detector
+// StaleTaskDetectorStats holds current statistics about the detector.
 type StaleTaskDetectorStats struct {
 	LastCheckTime   time.Time `json:"last_check_time"`
 	StaleTasksFound int       `json:"stale_tasks_found"`

@@ -19,86 +19,94 @@ type MockChunkRepository struct {
 	mock.Mock
 }
 
-func (m *MockChunkRepository) Create(ctx context.Context, chunk *model.SubtitleChunk) error {
+func (m *MockChunkRepository) Create(_ context.Context, _ *model.SubtitleChunk) error {
 	return nil
 }
 
-func (m *MockChunkRepository) CreateBatch(ctx context.Context, chunks []*model.SubtitleChunk) error {
+func (m *MockChunkRepository) CreateBatch(_ context.Context, _ []*model.SubtitleChunk) error {
 	return nil
 }
 
-func (m *MockChunkRepository) Get(ctx context.Context, id string) (*model.SubtitleChunk, error) {
+func (m *MockChunkRepository) Get(_ context.Context, _ string) (*model.SubtitleChunk, error) {
 	return nil, nil
 }
 
-func (m *MockChunkRepository) GetByIDs(ctx context.Context, ids []string) ([]*model.SubtitleChunk, error) {
+func (m *MockChunkRepository) GetByIDs(_ context.Context, ids []string) ([]*model.SubtitleChunk, error) {
 	chunks := make([]*model.SubtitleChunk, len(ids))
 	for i, id := range ids {
 		chunks[i] = &model.SubtitleChunk{ID: id, Content: "Content for " + id}
 	}
+
 	return chunks, nil
 }
 
-func (m *MockChunkRepository) GetBySubtitle(ctx context.Context, subtitleID int64) ([]*model.SubtitleChunk, error) {
+func (m *MockChunkRepository) GetBySubtitle(_ context.Context, _ int64) ([]*model.SubtitleChunk, error) {
 	return []*model.SubtitleChunk{}, nil
 }
 
-func (m *MockChunkRepository) GetBySubtitleAndIndex(ctx context.Context, subtitleID int64, chunkIndex int) (*model.SubtitleChunk, error) {
+func (m *MockChunkRepository) GetBySubtitleAndIndex(_ context.Context, _ int64, _ int) (*model.SubtitleChunk, error) {
 	return nil, nil
 }
 
-func (m *MockChunkRepository) Update(ctx context.Context, chunk *model.SubtitleChunk) error {
+func (m *MockChunkRepository) Update(_ context.Context, _ *model.SubtitleChunk) error {
 	return nil
 }
 
-func (m *MockChunkRepository) Delete(ctx context.Context, id string) error {
+func (m *MockChunkRepository) Delete(_ context.Context, _ string) error {
 	return nil
 }
 
-func (m *MockChunkRepository) DeleteBySubtitle(ctx context.Context, subtitleID int64) error {
+func (m *MockChunkRepository) DeleteBySubtitle(_ context.Context, _ int64) error {
 	return nil
 }
 
-func (m *MockChunkRepository) CountBySubtitle(ctx context.Context, subtitleID int64) (int64, error) {
+func (m *MockChunkRepository) CountBySubtitle(_ context.Context, _ int64) (int64, error) {
 	return 0, nil
 }
 
-func (m *MockChunkRepository) UpdateChunkSummary(ctx context.Context, chunkID string, summary string) error {
+func (m *MockChunkRepository) UpdateChunkSummary(_ context.Context, _ string, _ string) error {
 	return nil
 }
 
-func (m *MockChunkRepository) UpdateEmbeddingID(ctx context.Context, chunkID string, embeddingID string) error {
+func (m *MockChunkRepository) UpdateEmbeddingID(_ context.Context, _ string, _ string) error {
 	return nil
 }
 
 // Test data generators
 func generateSRTContent(lines int) string {
 	var sb strings.Builder
+
 	for i := 0; i < lines; i++ {
 		startSec := i * 3
 		endSec := startSec + 3
-		sb.WriteString(fmt.Sprintf("%d\n", i+1))
-		sb.WriteString(fmt.Sprintf("%02d:%02d:%02d,000 --> %02d:%02d:%02d,000\n",
+
+		fmt.Fprintf(&sb, "%d\n", i+1)
+		fmt.Fprintf(&sb, "%02d:%02d:%02d,000 --> %02d:%02d:%02d,000\n",
 			startSec/3600, (startSec%3600)/60, startSec%60,
-			endSec/3600, (endSec%3600)/60, endSec%60))
-		sb.WriteString(fmt.Sprintf("This is subtitle line number %d with some content for testing chunking performance.\n\n", i+1))
+			endSec/3600, (endSec%3600)/60, endSec%60)
+		fmt.Fprintf(&sb, "This is subtitle line number %d with some content for testing chunking performance.\n\n", i+1)
 	}
+
 	return sb.String()
 }
 
 func generateSRTWithSpeakers(lines int) string {
 	speakers := []string{"Alice", "Bob", "Charlie", "David"}
+
 	var sb strings.Builder
+
 	for i := 0; i < lines; i++ {
 		startSec := i * 3
 		endSec := startSec + 3
 		speaker := speakers[i%len(speakers)]
-		sb.WriteString(fmt.Sprintf("%d\n", i+1))
-		sb.WriteString(fmt.Sprintf("%02d:%02d:%02d,000 --> %02d:%02d:%02d,000\n",
+
+		fmt.Fprintf(&sb, "%d\n", i+1)
+		fmt.Fprintf(&sb, "%02d:%02d:%02d,000 --> %02d:%02d:%02d,000\n",
 			startSec/3600, (startSec%3600)/60, startSec%60,
-			endSec/3600, (endSec%3600)/60, endSec%60))
-		sb.WriteString(fmt.Sprintf("[%s] This is line %d with speaker information for testing.\n\n", speaker, i+1))
+			endSec/3600, (endSec%3600)/60, endSec%60)
+		fmt.Fprintf(&sb, "[%s] This is line %d with speaker information for testing.\n\n", speaker, i+1)
 	}
+
 	return sb.String()
 }
 
@@ -126,6 +134,7 @@ func generateDocuments(count int) []storage.BM25Document {
 			},
 		}
 	}
+
 	return docs
 }
 
@@ -150,6 +159,7 @@ func benchmarkBM25Index(b *testing.B, docCount int) {
 	docs := generateDocuments(docCount)
 
 	b.ResetTimer()
+
 	for i := 0; i < b.N; i++ {
 		store := storage.NewBM25Store(storage.DefaultBM25Config(), logger)
 		for _, doc := range docs {
@@ -187,6 +197,7 @@ func benchmarkBM25Search(b *testing.B, docCount int) {
 	}
 
 	b.ResetTimer()
+
 	for i := 0; i < b.N; i++ {
 		query := queries[i%len(queries)]
 		_ = store.Search(query, 10)
@@ -205,6 +216,7 @@ func BenchmarkBM25Store_SearchWithFilter_1000Docs(b *testing.B) {
 	filter := map[string]interface{}{"subtitle_id": int64(5)}
 
 	b.ResetTimer()
+
 	for i := 0; i < b.N; i++ {
 		_ = store.SearchWithFilter("machine learning data", 10, filter)
 	}
@@ -269,6 +281,7 @@ func benchmarkChunkingStrategy(b *testing.B, strategy service.SmartChunkingStrat
 	ctx := context.Background()
 
 	b.ResetTimer()
+
 	for i := 0; i < b.N; i++ {
 		_, _ = svc.ChunkSubtitle(ctx, int64(i), content, model.ChunkOptions{})
 	}
@@ -293,6 +306,7 @@ func benchmarkChunkingStrategySpeakers(b *testing.B, strategy service.SmartChunk
 	ctx := context.Background()
 
 	b.ResetTimer()
+
 	for i := 0; i < b.N; i++ {
 		_, _ = svc.ChunkSubtitle(ctx, int64(i), content, model.ChunkOptions{})
 	}
@@ -338,6 +352,7 @@ func benchmarkRRF(b *testing.B, semanticCount, bm25Count int) {
 	}
 
 	b.ResetTimer()
+
 	for i := 0; i < b.N; i++ {
 		// Access the unexported method through reflection or make it exported for benchmarking
 		// For now, we benchmark the full search path
@@ -382,6 +397,7 @@ func benchmarkCrossEncoderReranking(b *testing.B, candidateCount int) {
 	query := "machine learning data analysis"
 
 	b.ResetTimer()
+
 	for i := 0; i < b.N; i++ {
 		_, _ = svc.Rerank(ctx, query, candidates)
 	}
@@ -424,6 +440,7 @@ func benchmarkBuildPrompt(b *testing.B, sourceCount int) {
 	query := "What are the main topics discussed in the video?"
 
 	b.ResetTimer()
+
 	for i := 0; i < b.N; i++ {
 		// Note: buildPrompt is unexported, so we'd need to export it or use reflection
 		// For now, use the Generate method with nil provider (will fail but measures setup time)
@@ -449,6 +466,7 @@ func BenchmarkGroundedGeneration_ExtractCitations(b *testing.B) {
 	response := "According to [1], [2], [3], and [5], the technology is advancing. Furthermore, [7] and [10] mention that [15] shows promising results."
 
 	b.ResetTimer()
+
 	for i := 0; i < b.N; i++ {
 		valid, _ := svc.ValidateCitations(response, len(sources))
 		_ = valid
@@ -478,10 +496,12 @@ func benchmarkFullPipeline(b *testing.B, lines int) {
 	// Setup chunking service
 	chunkConfig := service.DefaultSmartChunkingConfig()
 	chunkConfig.Strategy = service.StrategyHybridChunking
+
 	tokenCounter, err := service.NewTokenCounter()
 	if err != nil {
 		b.Fatalf("failed to create token counter: %v", err)
 	}
+
 	chunkSvc := service.NewSmartChunkingService(nil, tokenCounter, mockRepo, logger, chunkConfig)
 
 	// Setup BM25 store
@@ -492,6 +512,7 @@ func benchmarkFullPipeline(b *testing.B, lines int) {
 	ctx := context.Background()
 
 	b.ResetTimer()
+
 	for i := 0; i < b.N; i++ {
 		// Step 1: Chunk the subtitle
 		chunks, _ := chunkSvc.ChunkSubtitle(ctx, int64(i), content, model.ChunkOptions{})
@@ -525,6 +546,7 @@ func BenchmarkMemory_BM25Store_1000Docs(b *testing.B) {
 
 	b.ReportAllocs()
 	b.ResetTimer()
+
 	for i := 0; i < b.N; i++ {
 		store := storage.NewBM25Store(storage.DefaultBM25Config(), logger)
 		for _, doc := range docs {
@@ -539,6 +561,7 @@ func BenchmarkMemory_Chunking_500Lines(b *testing.B) {
 
 	config := service.DefaultSmartChunkingConfig()
 	config.Strategy = service.StrategySlidingWindow
+
 	tokenCounter, err := service.NewTokenCounter()
 	if err != nil {
 		b.Fatalf("failed to create token counter: %v", err)
@@ -550,6 +573,7 @@ func BenchmarkMemory_Chunking_500Lines(b *testing.B) {
 
 	b.ReportAllocs()
 	b.ResetTimer()
+
 	for i := 0; i < b.N; i++ {
 		_, _ = svc.ChunkSubtitle(ctx, int64(i), content, model.ChunkOptions{})
 	}
@@ -579,6 +603,7 @@ func BenchmarkCompare_SearchMethods(b *testing.B) {
 
 	// Setup BM25
 	bm25Store := storage.NewBM25Store(storage.DefaultBM25Config(), logger)
+
 	docs := generateDocuments(1000)
 	for _, doc := range docs {
 		_ = bm25Store.Index(doc)
@@ -613,6 +638,7 @@ func BenchmarkCompare_DocumentSizes(b *testing.B) {
 			}
 
 			b.ResetTimer()
+
 			for i := 0; i < b.N; i++ {
 				_ = store.Search("machine learning data", 10)
 			}
@@ -643,6 +669,7 @@ func BenchmarkLatency_SearchP99(b *testing.B) {
 	latencies := make([]time.Duration, b.N)
 
 	b.ResetTimer()
+
 	for i := 0; i < b.N; i++ {
 		start := time.Now()
 		_ = store.Search(queries[i%len(queries)], 10)

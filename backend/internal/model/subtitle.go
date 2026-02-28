@@ -75,6 +75,7 @@ func (s *Subtitle) GetStatus() string {
 	if s.Status.Valid {
 		return s.Status.String
 	}
+
 	return ""
 }
 
@@ -83,6 +84,7 @@ func (s *Subtitle) GetRagStatus() string {
 	if s.RagStatus.Valid {
 		return s.RagStatus.String
 	}
+
 	return ""
 }
 
@@ -91,6 +93,7 @@ func (s *Subtitle) GetChunksCount() int64 {
 	if s.ChunksCount.Valid {
 		return s.ChunksCount.Int64
 	}
+
 	return 0
 }
 
@@ -151,7 +154,6 @@ type SubtitleMetadata struct {
 // SubtitleMetadataRaw stores both the parsed metadata and the raw JSON.
 // Used for persistence, debugging, and auditing.
 // json.RawMessage allows storing the raw bytes as-is.
-
 type SubtitleMetadataRaw struct {
 	Metadata *SubtitleMetadata `json:"metadata"`
 	RawJSON  []byte            `json:"raw_json"`

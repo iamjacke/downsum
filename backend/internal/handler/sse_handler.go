@@ -64,11 +64,13 @@ func (h *SSEHandler) isOriginAllowed(origin string) bool {
 	if origin == "" {
 		return false
 	}
+
 	for _, allowed := range h.allowedOrigins {
 		if allowed == origin {
 			return true
 		}
 	}
+
 	return false
 }
 
@@ -86,6 +88,7 @@ func (h *SSEHandler) setSSECORSHeaders(w http.ResponseWriter, r *http.Request) b
 	if h.isOriginAllowed(origin) {
 		w.Header().Set("Access-Control-Allow-Origin", origin)
 		w.Header().Set("Access-Control-Allow-Credentials", "true")
+
 		return true
 	}
 
@@ -94,6 +97,7 @@ func (h *SSEHandler) setSSECORSHeaders(w http.ResponseWriter, r *http.Request) b
 	if env != "production" && env != "PROD" && strings.HasPrefix(origin, "http://localhost") {
 		w.Header().Set("Access-Control-Allow-Origin", origin)
 		w.Header().Set("Access-Control-Allow-Credentials", "true")
+
 		return true
 	}
 
@@ -101,6 +105,7 @@ func (h *SSEHandler) setSSECORSHeaders(w http.ResponseWriter, r *http.Request) b
 		zap.String("origin", origin),
 		zap.Strings("allowed_origins", h.allowedOrigins),
 	)
+
 	return false
 }
 
@@ -136,10 +141,12 @@ type SSEEvent struct {
 // @Router /stream/summary/{subtitleID} [get]
 func (h *SSEHandler) StreamSummary(w http.ResponseWriter, r *http.Request) {
 	subtitleIDStr := chi.URLParam(r, "subtitleID")
+
 	subtitleID, err := strconv.ParseInt(subtitleIDStr, 10, 64)
 	if err != nil {
 		h.logger.Error("invalid subtitle ID", zap.String("subtitleID", subtitleIDStr), zap.Error(err))
 		http.Error(w, "Invalid subtitle ID", http.StatusBadRequest)
+
 		return
 	}
 
@@ -166,6 +173,7 @@ func (h *SSEHandler) StreamSummary(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		h.logger.Error("streaming not supported")
 		http.Error(w, "Streaming not supported", http.StatusInternalServerError)
+
 		return
 	}
 
@@ -186,6 +194,7 @@ func (h *SSEHandler) StreamSummary(w http.ResponseWriter, r *http.Request) {
 	// Start streaming in background
 	go func() {
 		defer close(chunks)
+
 		err := h.ragSvc.GenerateBaseSummaryStream(ctx, &model.BaseSummaryRequest{
 			SubtitleID: subtitleID,
 			Language:   language,
@@ -203,6 +212,7 @@ func (h *SSEHandler) StreamSummary(w http.ResponseWriter, r *http.Request) {
 			h.sendSSEEvent(w, flusher, "error", map[string]interface{}{
 				"error": chunk.Error.Error(),
 			})
+
 			return
 		}
 
@@ -218,6 +228,7 @@ func (h *SSEHandler) StreamSummary(w http.ResponseWriter, r *http.Request) {
 				"input_tokens":  chunk.InputTokens,
 				"output_tokens": chunk.OutputTokens,
 			})
+
 			return
 		}
 	}
@@ -239,6 +250,7 @@ func (h *SSEHandler) StreamDeepSummary(w http.ResponseWriter, r *http.Request) {
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		h.logger.Error("failed to decode request", zap.Error(err))
 		http.Error(w, "Invalid request body", http.StatusBadRequest)
+
 		return
 	}
 
@@ -262,6 +274,7 @@ func (h *SSEHandler) StreamDeepSummary(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		h.logger.Error("streaming not supported")
 		http.Error(w, "Streaming not supported", http.StatusInternalServerError)
+
 		return
 	}
 
@@ -282,6 +295,7 @@ func (h *SSEHandler) StreamDeepSummary(w http.ResponseWriter, r *http.Request) {
 	// Start streaming in background
 	go func() {
 		defer close(chunks)
+
 		err := h.ragSvc.GenerateDeepSummaryStream(ctx, &req, chunks)
 		if err != nil {
 			h.logger.Error("streaming error", zap.Error(err))
@@ -294,6 +308,7 @@ func (h *SSEHandler) StreamDeepSummary(w http.ResponseWriter, r *http.Request) {
 			h.sendSSEEvent(w, flusher, "error", map[string]interface{}{
 				"error": chunk.Error.Error(),
 			})
+
 			return
 		}
 
@@ -309,6 +324,7 @@ func (h *SSEHandler) StreamDeepSummary(w http.ResponseWriter, r *http.Request) {
 				"input_tokens":  chunk.InputTokens,
 				"output_tokens": chunk.OutputTokens,
 			})
+
 			return
 		}
 	}
@@ -322,8 +338,9 @@ func (h *SSEHandler) sendSSEEvent(w http.ResponseWriter, flusher http.Flusher, e
 		return
 	}
 
-	fmt.Fprintf(w, "event: %s\n", event)
-	fmt.Fprintf(w, "data: %s\n", string(jsonData))
-	fmt.Fprintf(w, "id: %d\n\n", time.Now().UnixNano())
+	_, _ = fmt.Fprintf(w, "event: %s\n", event)
+	_, _ = fmt.Fprintf(w, "data: %s\n", string(jsonData))
+	_, _ = fmt.Fprintf(w, "id: %d\n\n", time.Now().UnixNano())
+
 	flusher.Flush()
 }

@@ -38,6 +38,7 @@ type SubtitleRepository interface {
 	GetSubtitleByID(ctx context.Context, id int64) (*model.Subtitle, error)
 }
 
+// SummaryRepository defines the interface for summary data access operations.
 type SummaryRepository interface {
 	Create(ctx context.Context, summary *model.Summary) error
 	Get(ctx context.Context, id string) (*model.Summary, error)
@@ -50,6 +51,7 @@ type SummaryRepository interface {
 	MarkStaleSummariesFailed(ctx context.Context, subtitleID int64, templateID int64, excludeID string, reason string) error
 }
 
+// PromptTemplateRepository defines the interface for prompt template data access operations.
 type PromptTemplateRepository interface {
 	Create(ctx context.Context, template *model.PromptTemplate) error
 	Get(ctx context.Context, id int64) (*model.PromptTemplate, error)

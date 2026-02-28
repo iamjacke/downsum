@@ -6,11 +6,11 @@ import (
 
 func TestClassifyErrorString(t *testing.T) {
 	tests := []struct {
-		name              string
-		errorStr          string
-		wantTerminal      bool
-		wantRetryable     bool
-		wantAction        ActionType
+		name          string
+		errorStr      string
+		wantTerminal  bool
+		wantRetryable bool
+		wantAction    ActionType
 	}{
 		{
 			name:          "video unavailable - terminal",
@@ -77,9 +77,11 @@ func TestClassifyErrorString(t *testing.T) {
 			if got.IsTerminal != tt.wantTerminal {
 				t.Errorf("IsTerminal = %v, want %v", got.IsTerminal, tt.wantTerminal)
 			}
+
 			if got.IsRetryable != tt.wantRetryable {
 				t.Errorf("IsRetryable = %v, want %v", got.IsRetryable, tt.wantRetryable)
 			}
+
 			if got.RecommendedAction != tt.wantAction {
 				t.Errorf("RecommendedAction = %v, want %v", got.RecommendedAction, tt.wantAction)
 			}
@@ -89,9 +91,9 @@ func TestClassifyErrorString(t *testing.T) {
 
 func TestYouTubeError_IsTerminal(t *testing.T) {
 	tests := []struct {
-		name     string
-		errType  YouTubeErrorType
-		want     bool
+		name    string
+		errType YouTubeErrorType
+		want    bool
 	}{
 		{"unavailable is terminal", YouTubeErrorVideoUnavailable, true},
 		{"private is terminal", YouTubeErrorVideoPrivate, true},

@@ -23,6 +23,7 @@ func NewRegistry() *Registry {
 func (r *Registry) Register(source Source) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
+
 	r.sources[source.Type()] = source
 }
 
@@ -35,6 +36,7 @@ func (r *Registry) Get(sourceType SourceType) (Source, error) {
 	if !ok {
 		return nil, fmt.Errorf("source type not registered: %s", sourceType)
 	}
+
 	return source, nil
 }
 
@@ -47,6 +49,7 @@ func (r *Registry) GetAll() []Source {
 	for _, s := range r.sources {
 		sources = append(sources, s)
 	}
+
 	return sources
 }
 

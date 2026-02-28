@@ -1,3 +1,4 @@
+// Command server starts the DownSum API server.
 package main
 
 import (
@@ -39,6 +40,7 @@ import (
 func main() {
 	// Parse command-line flags
 	syncS3 := flag.Bool("sync-s3", false, "Sync local storage to S3 and exit")
+
 	flag.Parse()
 
 	// Determine the configuration path
@@ -48,6 +50,7 @@ func main() {
 		if env == "" {
 			env = "dev" // default to dev
 		}
+
 		configPath = fmt.Sprintf("config/%s.yaml", env)
 	}
 
@@ -76,18 +79,19 @@ func main() {
 
 // runS3Sync performs S3 synchronization and exits.
 func runS3Sync() {
-	fmt.Println("🔄 Starting S3 synchronization...")
+	fmt.Println("Starting S3 synchronization...")
 
 	// Create logger
 	logger, err := zap.NewProduction()
 	if err != nil {
 		log.Fatalf("Failed to create logger: %v", err)
 	}
-	defer logger.Sync()
+
+	_ = logger.Sync()
 
 	// Validate S3 configuration
 	if err := storage.ValidateS3Config(); err != nil {
-		fmt.Printf("\n❌ S3 configuration error: %v\n", err)
+		fmt.Printf("\nS3 configuration error: %v\n", err)
 		fmt.Println("\nRequired environment variables:")
 		fmt.Println("  - S3_ACCESS_KEY_ID")
 		fmt.Println("  - S3_SECRET_KEY")
@@ -100,15 +104,16 @@ func runS3Sync() {
 	// Create sync service
 	syncService, err := storage.NewS3SyncService(logger)
 	if err != nil {
-		fmt.Printf("\n❌ Failed to create S3 sync service: %v\n", err)
+		fmt.Printf("\nFailed to create S3 sync service: %v\n", err)
 		os.Exit(1)
 	}
 
 	// Run sync
 	ctx := context.Background()
+
 	result, err := syncService.Sync(ctx)
 	if err != nil {
-		fmt.Printf("\n❌ Sync failed: %v\n", err)
+		fmt.Printf("\nSync failed: %v\n", err)
 		os.Exit(1)
 	}
 
@@ -118,7 +123,7 @@ func runS3Sync() {
 	// Exit with appropriate code
 	if result.IsSuccess() {
 		os.Exit(0)
-	} else {
-		os.Exit(1)
 	}
+
+	os.Exit(1)
 }

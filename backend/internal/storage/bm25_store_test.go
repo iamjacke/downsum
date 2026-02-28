@@ -204,6 +204,7 @@ func TestBM25Store_SearchWithFilter(t *testing.T) {
 
 	require.NotEmpty(t, results, "Search with filter should return results")
 	assert.Len(t, results, 2)
+
 	for _, r := range results {
 		assert.Equal(t, 100, r.Metadata["subtitle_id"])
 	}
@@ -367,10 +368,12 @@ func TestBM25Store_ConcurrentAccess(t *testing.T) {
 
 	// Concurrent searches
 	done := make(chan bool)
+
 	for i := 0; i < 10; i++ {
 		go func() {
 			results := store.Search("content document", 5)
 			assert.NotNil(t, results)
+
 			done <- true
 		}()
 	}
@@ -413,6 +416,7 @@ func BenchmarkBM25Store_Index(b *testing.B) {
 	}
 
 	b.ResetTimer()
+
 	for i := 0; i < b.N; i++ {
 		doc.ID = "doc" + string(rune(i%26+'a'))
 		_ = store.Index(doc)
@@ -432,6 +436,7 @@ func BenchmarkBM25Store_Search(b *testing.B) {
 	}
 
 	b.ResetTimer()
+
 	for i := 0; i < b.N; i++ {
 		_ = store.Search("machine learning data science", 10)
 	}
@@ -455,6 +460,7 @@ func BenchmarkBM25Store_SearchWithFilter(b *testing.B) {
 	filter := map[string]interface{}{"subtitle_id": int64(5)}
 
 	b.ResetTimer()
+
 	for i := 0; i < b.N; i++ {
 		_ = store.SearchWithFilter("machine learning", 10, filter)
 	}

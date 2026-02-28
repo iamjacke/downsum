@@ -38,7 +38,7 @@ func TestCreateAuthCookie(t *testing.T) {
 		expectedName     string
 		expectedValue    string
 		expectedPath     string
-		expectedHttpOnly bool
+		expectedHTTPOnly bool
 		expectedSecure   bool
 		expectedSameSite http.SameSite
 	}{
@@ -50,7 +50,7 @@ func TestCreateAuthCookie(t *testing.T) {
 			expectedName:     "access_token",
 			expectedValue:    "test-access-token",
 			expectedPath:     "/",
-			expectedHttpOnly: true,
+			expectedHTTPOnly: true,
 			expectedSecure:   false, // Development mode
 			expectedSameSite: http.SameSiteStrictMode,
 		},
@@ -62,7 +62,7 @@ func TestCreateAuthCookie(t *testing.T) {
 			expectedName:     "refresh_token",
 			expectedValue:    "test-refresh-token",
 			expectedPath:     "/",
-			expectedHttpOnly: true,
+			expectedHTTPOnly: true,
 			expectedSecure:   false,
 			expectedSameSite: http.SameSiteStrictMode,
 		},
@@ -74,7 +74,7 @@ func TestCreateAuthCookie(t *testing.T) {
 			expectedName:     "test",
 			expectedValue:    "",
 			expectedPath:     "/",
-			expectedHttpOnly: true,
+			expectedHTTPOnly: true,
 			expectedSecure:   false,
 			expectedSameSite: http.SameSiteStrictMode,
 		},
@@ -89,7 +89,7 @@ func TestCreateAuthCookie(t *testing.T) {
 			assert.Equal(t, tt.expectedName, cookie.Name)
 			assert.Equal(t, tt.expectedValue, cookie.Value)
 			assert.Equal(t, tt.expectedPath, cookie.Path)
-			assert.Equal(t, tt.expectedHttpOnly, cookie.HttpOnly)
+			assert.Equal(t, tt.expectedHTTPOnly, cookie.HttpOnly)
 			assert.Equal(t, tt.expectedSecure, cookie.Secure)
 			assert.Equal(t, tt.expectedSameSite, cookie.SameSite)
 			assert.Equal(t, int(tt.maxAge.Seconds()), cookie.MaxAge)
@@ -174,6 +174,7 @@ func TestAuthHandler_Login(t *testing.T) {
 			assert.Equal(t, tt.expectedStatusCode, resp.StatusCode)
 
 			var loginResp model.LoginResponse
+
 			err := json.NewDecoder(w.Body).Decode(&loginResp)
 			require.NoError(t, err)
 
@@ -195,6 +196,7 @@ func TestAuthHandler_Logout(t *testing.T) {
 			expectedStatusCode: http.StatusOK,
 			validateCookies: func(t *testing.T, cookies []*http.Cookie) {
 				require.Len(t, cookies, 2)
+
 				for _, cookie := range cookies {
 					assert.Equal(t, "", cookie.Value)
 					assert.Equal(t, -1, cookie.MaxAge)
@@ -263,27 +265,33 @@ func TestAuthHandler_Refresh(t *testing.T) {
 			expectedStatusCode: http.StatusOK,
 			validateResponse: func(t *testing.T, w *httptest.ResponseRecorder) {
 				cookies := w.Result().Cookies()
+
 				var foundAccess, foundRefresh bool
+
 				for _, cookie := range cookies {
 					if cookie.Name == CookieNameAccess {
 						foundAccess = true
+
 						assert.NotEmpty(t, cookie.Value)
 						assert.True(t, cookie.HttpOnly)
 					}
+
 					if cookie.Name == CookieNameRefresh {
 						foundRefresh = true
+
 						assert.NotEmpty(t, cookie.Value)
 						assert.True(t, cookie.HttpOnly)
 					}
 				}
+
 				assert.True(t, foundAccess, "Access token cookie should be set")
 				assert.True(t, foundRefresh, "Refresh token cookie should be set")
 			},
 		},
 		{
 			name:       "missing_refresh_token_cookie_returns_401",
-			setupMocks: func(m *mocks.UserService) {},
-			setupRequest: func(r *http.Request) {
+			setupMocks: func(_ *mocks.UserService) {},
+			setupRequest: func(_ *http.Request) {
 				// No cookie
 			},
 			expectedStatusCode: http.StatusUnauthorized,
@@ -293,7 +301,7 @@ func TestAuthHandler_Refresh(t *testing.T) {
 		},
 		{
 			name:       "invalid_refresh_token_returns_401",
-			setupMocks: func(m *mocks.UserService) {},
+			setupMocks: func(_ *mocks.UserService) {},
 			setupRequest: func(r *http.Request) {
 				r.AddCookie(&http.Cookie{
 					Name:  CookieNameRefresh,
@@ -370,6 +378,7 @@ func TestAuthHandler_Refresh(t *testing.T) {
 
 			req := httptest.NewRequest(http.MethodPost, "/auth/refresh", nil)
 			tt.setupRequest(req)
+
 			w := httptest.NewRecorder()
 
 			// Act
@@ -426,6 +435,7 @@ func TestAuthHandler_Profile(t *testing.T) {
 			expectedStatusCode: http.StatusOK,
 			validateResponse: func(t *testing.T, w *httptest.ResponseRecorder) {
 				var response model.ProfileResponse
+
 				err := json.NewDecoder(w.Body).Decode(&response)
 				require.NoError(t, err)
 
@@ -452,6 +462,7 @@ func TestAuthHandler_Profile(t *testing.T) {
 			expectedStatusCode: http.StatusOK,
 			validateResponse: func(t *testing.T, w *httptest.ResponseRecorder) {
 				var response model.ProfileResponse
+
 				err := json.NewDecoder(w.Body).Decode(&response)
 				require.NoError(t, err)
 
@@ -467,7 +478,7 @@ func TestAuthHandler_Profile(t *testing.T) {
 			setupContext: func(ctx context.Context) context.Context {
 				return ctx // No user in context
 			},
-			setupMocks: func(m *mocks.UserSettingsService) {},
+			setupMocks: func(_ *mocks.UserSettingsService) {},
 			expectedStatusCode: http.StatusUnauthorized,
 			validateResponse: func(t *testing.T, w *httptest.ResponseRecorder) {
 				assert.Contains(t, w.Body.String(), "Unauthorized")
@@ -588,6 +599,7 @@ func TestSetAuthCookies(t *testing.T) {
 		Name:  CookieNameRefresh,
 		Value: validRefreshToken,
 	})
+
 	w := httptest.NewRecorder()
 
 	// Act
@@ -640,6 +652,7 @@ func TestAuthHandler_EdgeCases(t *testing.T) {
 			Name:  CookieNameRefresh,
 			Value: "", // Empty value
 		})
+
 		w := httptest.NewRecorder()
 
 		handler.Refresh(w, req)
@@ -696,6 +709,7 @@ func TestAuthHandler_ConcurrentRefresh(t *testing.T) {
 				Name:  CookieNameRefresh,
 				Value: validRefreshToken,
 			})
+
 			w := httptest.NewRecorder()
 
 			handler.Refresh(w, req)

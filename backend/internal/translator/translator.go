@@ -1,3 +1,4 @@
+// Package translator provides AI-powered text translation using OpenAI.
 package translator
 
 import (

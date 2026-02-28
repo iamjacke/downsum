@@ -193,6 +193,7 @@ func ExecuteWithRetry(
 					zap.Int("attempt", attempt+1),
 				)
 			}
+
 			return nil
 		}
 
@@ -204,6 +205,7 @@ func ExecuteWithRetry(
 				zap.String("operation", operationName),
 				zap.Error(err),
 			)
+
 			return err
 		}
 
@@ -213,6 +215,7 @@ func ExecuteWithRetry(
 				zap.String("operation", operationName),
 				zap.Error(err),
 			)
+
 			return err
 		}
 

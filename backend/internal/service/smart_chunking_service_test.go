@@ -33,6 +33,7 @@ func (m *ChunkRepoMock) Get(ctx context.Context, id string) (*model.SubtitleChun
 	if args.Get(0) == nil {
 		return nil, args.Error(1)
 	}
+
 	return args.Get(0).(*model.SubtitleChunk), args.Error(1)
 }
 
@@ -41,6 +42,7 @@ func (m *ChunkRepoMock) GetByIDs(ctx context.Context, ids []string) ([]*model.Su
 	if args.Get(0) == nil {
 		return nil, args.Error(1)
 	}
+
 	return args.Get(0).([]*model.SubtitleChunk), args.Error(1)
 }
 
@@ -49,6 +51,7 @@ func (m *ChunkRepoMock) GetBySubtitle(ctx context.Context, subtitleID int64) ([]
 	if args.Get(0) == nil {
 		return nil, args.Error(1)
 	}
+
 	return args.Get(0).([]*model.SubtitleChunk), args.Error(1)
 }
 
@@ -57,6 +60,7 @@ func (m *ChunkRepoMock) GetBySubtitleAndIndex(ctx context.Context, subtitleID in
 	if args.Get(0) == nil {
 		return nil, args.Error(1)
 	}
+
 	return args.Get(0).(*model.SubtitleChunk), args.Error(1)
 }
 
@@ -99,6 +103,7 @@ func (s *SimpleTokenCounter) CountTokens(text string) (int, error) {
 	if words == 0 && len(text) > 0 {
 		words = 1
 	}
+
 	return words, nil
 }
 
@@ -320,14 +325,17 @@ func TestSmartChunkingService_SpeakerChunk(t *testing.T) {
 	// Verify speaker grouping
 	foundAlice := false
 	foundBob := false
+
 	for _, chunk := range chunks {
 		if chunk.Speaker == "Alice" {
 			foundAlice = true
 		}
+
 		if chunk.Speaker == "Bob" {
 			foundBob = true
 		}
 	}
+
 	assert.True(t, foundAlice, "Should have chunks with Alice as speaker")
 	assert.True(t, foundBob, "Should have chunks with Bob as speaker")
 }
@@ -560,7 +568,8 @@ func BenchmarkSmartChunkingService_ParseSubtitleContent(b *testing.B) {
 	content := generateLargeSRTContent(100)
 
 	b.ResetTimer()
-	for i := 0; i < b.N; i++ {
+
+	for i := 0; i < b.N; i++ { //nolint:wsl_v5
 		_ = service.parseSubtitleContent(content)
 	}
 }
@@ -575,7 +584,8 @@ func BenchmarkSmartChunkingService_SlidingWindowChunk(b *testing.B) {
 	ctx := context.Background()
 
 	b.ResetTimer()
-	for i := 0; i < b.N; i++ {
+
+	for i := 0; i < b.N; i++ { //nolint:wsl_v5
 		_, _ = service.ChunkSubtitle(ctx, int64(i), content, model.ChunkOptions{})
 	}
 }
@@ -590,7 +600,8 @@ func BenchmarkSmartChunkingService_SpeakerChunk(b *testing.B) {
 	ctx := context.Background()
 
 	b.ResetTimer()
-	for i := 0; i < b.N; i++ {
+
+	for i := 0; i < b.N; i++ { //nolint:wsl_v5
 		_, _ = service.ChunkSubtitle(ctx, int64(i), content, model.ChunkOptions{})
 	}
 }
@@ -598,6 +609,7 @@ func BenchmarkSmartChunkingService_SpeakerChunk(b *testing.B) {
 // Helper functions for benchmarks
 func generateLargeSRTContent(lines int) string {
 	var sb strings.Builder
+
 	for i := 0; i < lines; i++ {
 		startSec := i * 3
 		endSec := startSec + 3
@@ -608,12 +620,15 @@ func generateLargeSRTContent(lines int) string {
 			"This is line number ", string(rune('0'+i%10)), " with some content for testing.\n\n",
 		}, ""))
 	}
+
 	return sb.String()
 }
 
 func generateSRTWithSpeakers(lines int) string {
 	speakers := []string{"Alice", "Bob", "Charlie"}
+
 	var sb strings.Builder
+
 	for i := 0; i < lines; i++ {
 		startSec := i * 3
 		endSec := startSec + 3
@@ -625,6 +640,7 @@ func generateSRTWithSpeakers(lines int) string {
 			"[", speaker, "] This is line number ", string(rune('0'+i%10)), " with content.\n\n",
 		}, ""))
 	}
+
 	return sb.String()
 }
 
@@ -632,6 +648,7 @@ func formatTime(seconds int) string {
 	h := seconds / 3600
 	m := (seconds % 3600) / 60
 	s := seconds % 60
+
 	return strings.Join([]string{
 		padZero(h, 2), ":", padZero(m, 2), ":", padZero(s, 2), ",000",
 	}, "")

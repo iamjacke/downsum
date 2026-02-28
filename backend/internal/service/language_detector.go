@@ -9,6 +9,7 @@ import (
 // LanguageCode represents a detected language
 type LanguageCode string
 
+// Language codes for supported languages.
 const (
 	LangEnglish    LanguageCode = "en"
 	LangRussian    LanguageCode = "ru"
@@ -95,12 +96,15 @@ func (d *LanguageDetector) detectByScript(text string) LanguageCode {
 	if cyrillic > threshold {
 		return LangRussian
 	}
+
 	if cjk > threshold {
 		return LangChinese
 	}
+
 	if arabic > threshold {
 		return LangArabic
 	}
+
 	if devanagari > threshold {
 		return LangHindi
 	}
@@ -179,6 +183,7 @@ func GetLanguageName(code LanguageCode) string {
 	if name, ok := names[code]; ok {
 		return name
 	}
+
 	return "Unknown"
 }
 
@@ -201,6 +206,7 @@ func GetSummaryLanguagePrompt(lang LanguageCode) string {
 	if prompt, ok := prompts[lang]; ok {
 		return prompt
 	}
+
 	return prompts[LangEnglish]
 }
 

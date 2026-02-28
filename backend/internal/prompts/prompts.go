@@ -34,6 +34,7 @@ func GetManager() *PromptManager {
 			templates: make(map[string]PromptTemplate),
 		}
 	})
+
 	return defaultManager
 }
 

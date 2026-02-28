@@ -85,8 +85,8 @@ func (f *Fetcher) Fetch(ctx context.Context, videoURL string) (*SubtitleResult, 
 
 	if tmpDir == "" {
 		var err error
-		tmpDir, err = os.MkdirTemp("", "ytdlp_*")
 
+		tmpDir, err = os.MkdirTemp("", "ytdlp_*")
 		if err != nil {
 			return nil, fmt.Errorf("ytdlp: create temp dir: %w", err)
 		}
@@ -95,7 +95,7 @@ func (f *Fetcher) Fetch(ctx context.Context, videoURL string) (*SubtitleResult, 
 	}
 
 	if cleanup {
-		defer os.RemoveAll(tmpDir)
+		defer func() { _ = os.RemoveAll(tmpDir) }()
 	}
 
 	outTemplate := tmpDir + "/%(id)s.%(ext)s"
@@ -106,7 +106,11 @@ func (f *Fetcher) Fetch(ctx context.Context, videoURL string) (*SubtitleResult, 
 
 	cmd := exec.CommandContext(ctx, f.cfg.BinaryPath, args...) //nolint:gosec
 
-	var stdoutBuf, stderrBuf strings.Builder
+	var (
+		stdoutBuf strings.Builder
+		stderrBuf strings.Builder
+	)
+
 	cmd.Stdout = &stdoutBuf
 	cmd.Stderr = &stderrBuf
 

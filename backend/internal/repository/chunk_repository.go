@@ -57,12 +57,12 @@ func (r *chunkRepository) Create(ctx context.Context, chunk *model.SubtitleChunk
 		sql.NullString{String: chunk.EmbeddingID, Valid: chunk.EmbeddingID != ""},
 		sql.NullString{String: chunk.ChunkSummary, Valid: chunk.ChunkSummary != ""},
 	)
-
 	if err != nil {
 		return err
 	}
 
 	chunk.CreatedAt = time.Now()
+
 	return nil
 }
 
@@ -75,7 +75,8 @@ func (r *chunkRepository) CreateBatch(ctx context.Context, chunks []*model.Subti
 	if err != nil {
 		return err
 	}
-	defer tx.Rollback()
+
+	defer func() { _ = tx.Rollback() }()
 
 	query := `
 		INSERT INTO subtitle_chunks (id, subtitle_id, chunk_index, content, token_count, start_time, end_time, speaker, embedding_id, chunk_summary)
@@ -86,9 +87,11 @@ func (r *chunkRepository) CreateBatch(ctx context.Context, chunks []*model.Subti
 	if err != nil {
 		return err
 	}
-	defer stmt.Close()
+
+	defer func() { _ = stmt.Close() }()
 
 	now := time.Now()
+
 	for _, chunk := range chunks {
 		if chunk.ID == "" {
 			chunk.ID = uuid.NewString()
@@ -109,6 +112,7 @@ func (r *chunkRepository) CreateBatch(ctx context.Context, chunks []*model.Subti
 		if err != nil {
 			return err
 		}
+
 		chunk.CreatedAt = now
 	}
 
@@ -267,6 +271,7 @@ func (r *chunkRepository) UpdateEmbeddingID(ctx context.Context, id string, embe
 	_, err := r.db.ExecContext(ctx, `
 		UPDATE subtitle_chunks SET embedding_id = $1 WHERE id = $2
 	`, sql.NullString{String: embeddingID, Valid: embeddingID != ""}, id)
+
 	return err
 }
 
@@ -274,6 +279,7 @@ func (r *chunkRepository) UpdateChunkSummary(ctx context.Context, id string, sum
 	_, err := r.db.ExecContext(ctx, `
 		UPDATE subtitle_chunks SET chunk_summary = $1 WHERE id = $2
 	`, sql.NullString{String: summary, Valid: summary != ""}, id)
+
 	return err
 }
 
@@ -289,9 +295,11 @@ func (r *chunkRepository) DeleteBySubtitle(ctx context.Context, subtitleID int64
 
 func (r *chunkRepository) CountBySubtitle(ctx context.Context, subtitleID int64) (int64, error) {
 	var count int64
+
 	err := r.db.GetContext(ctx, &count, `
 		SELECT COUNT(*) FROM subtitle_chunks WHERE subtitle_id = $1
 	`, subtitleID)
+
 	return count, err
 }
 
@@ -320,18 +328,23 @@ func (r *chunkRepository) resultToChunk(result *struct {
 	if result.StartTime.Valid {
 		chunk.StartTime = result.StartTime.String
 	}
+
 	if result.EndTime.Valid {
 		chunk.EndTime = result.EndTime.String
 	}
+
 	if result.Speaker.Valid {
 		chunk.Speaker = result.Speaker.String
 	}
+
 	if result.EmbeddingID.Valid {
 		chunk.EmbeddingID = result.EmbeddingID.String
 	}
+
 	if result.ChunkSummary.Valid {
 		chunk.ChunkSummary = result.ChunkSummary.String
 	}
+
 	if result.CreatedAt.Valid {
 		chunk.CreatedAt = result.CreatedAt.Time
 	}

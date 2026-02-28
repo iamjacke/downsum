@@ -76,18 +76,22 @@ func (rp *ResilientProvider) GenerateCompletion(ctx context.Context, req *Comple
 			rp.primary.GetProviderName(), err)
 	}
 
-	var response *CompletionResponse
-	var lastErr error
+	var (
+		response *CompletionResponse
+		lastErr  error
+	)
 
 	// Execute with retry
 	err := ExecuteWithRetry(ctx, func(ctx context.Context) error {
 		var err error
+
 		response, err = rp.primary.GenerateCompletion(ctx, req)
+
 		return err
 	}, rp.retryConfig, rp.logger, "generate_completion")
-
 	if err != nil {
 		lastErr = err
+
 		rp.circuitBreaker.RecordFailure()
 
 		// Try fallback on failure
@@ -97,6 +101,7 @@ func (rp *ResilientProvider) GenerateCompletion(ctx context.Context, req *Comple
 				zap.String("fallback", rp.fallbackName),
 				zap.Error(err),
 			)
+
 			return rp.tryFallback(ctx, req)
 		}
 
@@ -104,6 +109,7 @@ func (rp *ResilientProvider) GenerateCompletion(ctx context.Context, req *Comple
 	}
 
 	rp.circuitBreaker.RecordSuccess()
+
 	return response, nil
 }
 
@@ -115,6 +121,7 @@ func (rp *ResilientProvider) tryFallback(ctx context.Context, req *CompletionReq
 		if err != nil {
 			return nil, fmt.Errorf("failed to get fallback provider %s: %w", rp.fallbackName, err)
 		}
+
 		rp.fallback = fallback
 	}
 
@@ -128,12 +135,14 @@ func (rp *ResilientProvider) tryFallback(ctx context.Context, req *CompletionReq
 
 	// Execute fallback with retry (but no circuit breaker - it's already the fallback)
 	var response *CompletionResponse
+
 	err := ExecuteWithRetry(ctx, func(ctx context.Context) error {
 		var err error
+
 		response, err = rp.fallback.GenerateCompletion(ctx, req)
+
 		return err
 	}, rp.retryConfig, rp.logger, "generate_completion_fallback")
-
 	if err != nil {
 		return nil, fmt.Errorf("fallback provider also failed: %w", err)
 	}
@@ -226,6 +235,7 @@ func (f *ResilientProviderFactory) GetDefaultProvider() (AIProvider, error) {
 	if err != nil {
 		return nil, err
 	}
+
 	return f.GetProvider(provider.GetProviderName())
 }
 
@@ -235,6 +245,7 @@ func (f *ResilientProviderFactory) GetProviderForModel(modelName string) (AIProv
 	if err != nil {
 		return nil, err
 	}
+
 	return f.GetProvider(provider.GetProviderName())
 }
 
@@ -249,5 +260,6 @@ func (f *ResilientProviderFactory) GetCircuitBreakerStats() map[string]CircuitBr
 	for name, rp := range f.providers {
 		stats[name] = rp.CircuitBreakerStats()
 	}
+
 	return stats
 }

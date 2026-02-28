@@ -51,6 +51,7 @@ func NewResponseHelper(logger *zap.Logger) *ResponseHelper {
 func (h *ResponseHelper) JSON(w http.ResponseWriter, status int, data interface{}) {
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(status)
+
 	if err := json.NewEncoder(w).Encode(data); err != nil {
 		if h.logger != nil {
 			h.logger.Error("failed to encode JSON response", zap.Error(err))
@@ -178,12 +179,15 @@ func RequireVideoID(w http.ResponseWriter, videoID string, h *ResponseHelper) st
 		h.BadRequest(w, "video ID is required")
 		return ""
 	}
+
 	if !ValidateVideoID(videoID) {
 		h.ErrorWithDetails(w, http.StatusBadRequest, ErrCodeInvalidVideoID,
 			"invalid video ID format",
 			"video ID must be exactly 11 characters (alphanumeric, underscore, or hyphen)")
+
 		return ""
 	}
+
 	return videoID
 }
 
@@ -194,12 +198,15 @@ func RequireUUID(w http.ResponseWriter, id, paramName string, h *ResponseHelper)
 		h.BadRequest(w, paramName+" is required")
 		return ""
 	}
+
 	if !ValidateUUID(id) {
 		h.ErrorWithDetails(w, http.StatusBadRequest, ErrCodeValidationFailed,
 			"invalid "+paramName+" format",
 			paramName+" must be a valid UUID")
+
 		return ""
 	}
+
 	return id
 }
 
@@ -211,7 +218,7 @@ func RequireUUID(w http.ResponseWriter, id, paramName string, h *ResponseHelper)
 func RespondJSON(w http.ResponseWriter, status int, data interface{}) {
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(status)
-	json.NewEncoder(w).Encode(data)
+	_ = json.NewEncoder(w).Encode(data)
 }
 
 // RespondError sends a standardized error response (standalone function).

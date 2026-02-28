@@ -59,14 +59,16 @@ func TestMain(m *testing.M) {
 	if err != nil {
 		log.Fatalf("smoke: create temp dir: %v", err)
 	}
-	defer os.RemoveAll(tempDir)
+
+	defer func() { _ = os.RemoveAll(tempDir) }()
 
 	dbPath := filepath.Join(tempDir, "test.db")
 	storagePath := filepath.Join(tempDir, "storage")
 
 	backendRoot, err := filepath.Abs("../../../")
 	if err != nil {
-		os.RemoveAll(tempDir)
+		_ = os.RemoveAll(tempDir)
+
 		log.Fatalf("smoke: resolve backend root: %v", err)
 	}
 
@@ -114,6 +116,7 @@ func buildServerBinary(backendRoot string) string {
 		}
 
 		cmd := exec.Command("go", "build", "-o", binPath, "./cmd/server")
+
 		cmd.Dir = backendRoot
 		if out, err := cmd.CombinedOutput(); err != nil {
 			buildErr = fmt.Errorf("build failed: %w\n%s", err, out)
@@ -132,6 +135,7 @@ func pickFreePort() int {
 	if err != nil {
 		log.Fatalf("smoke: pick port: %v", err)
 	}
+
 	addr, ok := ln.Addr().(*net.TCPAddr)
 	if !ok {
 		log.Fatal("smoke: unexpected addr type")
@@ -274,6 +278,7 @@ func startServer(binPath, backendRoot, dbPath, storagePath string, port int) {
 	if err := os.MkdirAll(storagePath, 0o755); err != nil {
 		log.Fatalf("smoke: create storage dir: %v", err)
 	}
+
 	if err := os.MkdirAll(filepath.Dir(dbPath), 0o755); err != nil {
 		log.Fatalf("smoke: create db dir: %v", err)
 	}
@@ -286,6 +291,7 @@ func startServer(binPath, backendRoot, dbPath, storagePath string, port int) {
 
 	// Log server output to a file for post-mortem debugging.
 	logPath := filepath.Join(filepath.Dir(dbPath), "server.log")
+
 	logFile, err := os.Create(logPath)
 	if err != nil {
 		log.Fatalf("smoke: create server log: %v", err)
@@ -329,6 +335,7 @@ func waitForServer(base string) {
 		resp, err := http.Get(url) //nolint:gosec
 		if err == nil {
 			resp.Body.Close()
+
 			if resp.StatusCode == http.StatusOK {
 				return
 			}
@@ -348,7 +355,8 @@ func seedUsers(dbPath string) (regularID, adminID int64) {
 	if err != nil {
 		log.Fatalf("smoke: open db for seeding: %v", err)
 	}
-	defer db.Close()
+
+	defer func() { _ = db.Close() }()
 
 	insert := func(email, name, googleID, role string) int64 {
 		res, err := db.Exec(`
@@ -358,6 +366,7 @@ func seedUsers(dbPath string) (regularID, adminID int64) {
 		if err != nil {
 			log.Fatalf("smoke: seed user %s: %v", email, err)
 		}
+
 		id, _ := res.LastInsertId()
 		if id == 0 {
 			// Row already existed — fetch the ID.
@@ -382,14 +391,18 @@ func req(t *testing.T, method, url, token string, body io.Reader) *http.Response
 
 	r, err := http.NewRequest(method, url, body)
 	require.NoError(t, err)
+
 	if token != "" {
 		r.AddCookie(&http.Cookie{Name: "access_token", Value: token})
 	}
+
 	if body != nil {
 		r.Header.Set("Content-Type", "application/json")
 	}
+
 	resp, err := httpClient.Do(r)
 	require.NoError(t, err)
+
 	return resp
 }
 
@@ -406,6 +419,7 @@ func post(t *testing.T, path, token string, body any) *http.Response {
 	if body != nil {
 		b, err := json.Marshal(body)
 		require.NoError(t, err)
+
 		buf = bytes.NewReader(b)
 	}
 
@@ -420,6 +434,7 @@ func put(t *testing.T, path, token string, body any) *http.Response {
 	if body != nil {
 		b, err := json.Marshal(body)
 		require.NoError(t, err)
+
 		buf = bytes.NewReader(b)
 	}
 
@@ -446,10 +461,12 @@ func assertStatus(t *testing.T, resp *http.Response, want int) {
 // chi returns plain-text 404 while handlers return JSON.
 func assertRouteExists(t *testing.T, resp *http.Response) {
 	t.Helper()
+
 	body, _ := io.ReadAll(resp.Body)
 	resp.Body.Close()
 	assert.NotEqualf(t, http.StatusNotFound, resp.StatusCode,
 		"route %s is not registered (404)", resp.Request.URL.Path)
+
 	_ = body
 }
 
@@ -818,6 +835,7 @@ func TestNotebooks(t *testing.T) {
 			map[string]string{"name": "Smoke Notebook", "description": "smoke test"})
 		body, _ := io.ReadAll(resp.Body)
 		resp.Body.Close()
+
 		if !assert.Contains(t, []int{http.StatusOK, http.StatusCreated}, resp.StatusCode,
 			"create notebook; body: %s", body) {
 			return
@@ -827,6 +845,7 @@ func TestNotebooks(t *testing.T) {
 		if err := json.Unmarshal(body, &created); err != nil {
 			t.Skipf("cannot parse notebook creation response: %v", err)
 		}
+
 		nbID, _ := created["id"].(string)
 
 		if nbID == "" {
@@ -835,6 +854,7 @@ func TestNotebooks(t *testing.T) {
 				nbID = fmt.Sprintf("%.0f", numID)
 			}
 		}
+
 		if nbID == "" {
 			t.Skip("no notebook ID in response; skipping sub-route tests")
 		}
@@ -933,12 +953,14 @@ func TestRAG(t *testing.T) {
 
 			if tc.method == http.MethodGet {
 				var err error
+
 				r, err = http.NewRequest(tc.method, baseURL+tc.path, nil)
 				require.NoError(t, err)
 			} else {
 				r, _ = http.NewRequest(tc.method, baseURL+tc.path, bytes.NewBufferString("{}"))
 				r.Header.Set("Content-Type", "application/json")
 			}
+
 			resp, err := httpClient.Do(r)
 			require.NoError(t, err)
 

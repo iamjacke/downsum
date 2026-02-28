@@ -77,16 +77,20 @@ func (h *PromptTemplateHandler) ListTemplates(w http.ResponseWriter, r *http.Req
 	} else {
 		templates, err = h.service.ListTemplatesForUser(r.Context(), user.ID)
 	}
+
 	if err != nil {
 		h.logger.Error("failed to list prompt templates", zap.Error(err))
 		http.Error(w, "Failed to list prompt templates", http.StatusInternalServerError)
+
 		return
 	}
 
 	w.Header().Set("Content-Type", "application/json")
+
 	if err := json.NewEncoder(w).Encode(templates); err != nil {
 		h.logger.Error("failed to encode prompt templates", zap.Error(err))
 		http.Error(w, "Failed to encode prompt templates", http.StatusInternalServerError)
+
 		return
 	}
 }
@@ -121,17 +125,21 @@ func (h *PromptTemplateHandler) GetTemplate(w http.ResponseWriter, r *http.Reque
 	if err != nil {
 		statusCode := apperrors.GetHTTPStatusCode(err)
 		http.Error(w, err.Error(), statusCode)
+
 		return
 	}
+
 	if template.OwnerUserID != nil && *template.OwnerUserID != user.ID && user.Role != "admin" {
 		http.Error(w, "Forbidden", http.StatusForbidden)
 		return
 	}
 
 	w.Header().Set("Content-Type", "application/json")
+
 	if err := json.NewEncoder(w).Encode(template); err != nil {
 		h.logger.Error("failed to encode prompt template", zap.Int64("id", id), zap.Error(err))
 		http.Error(w, "Failed to encode prompt template", http.StatusInternalServerError)
+
 		return
 	}
 }
@@ -166,6 +174,7 @@ func (h *PromptTemplateHandler) CreateTemplate(w http.ResponseWriter, r *http.Re
 	description := strings.TrimSpace(req.Description)
 	language := strings.TrimSpace(req.Language)
 	intent := strings.TrimSpace(req.Intent)
+
 	if name == "" || content == "" || language == "" {
 		http.Error(w, "name, content, and language are required", http.StatusBadRequest)
 		return
@@ -178,6 +187,7 @@ func (h *PromptTemplateHandler) CreateTemplate(w http.ResponseWriter, r *http.Re
 		Language:    language,
 		Intent:      intent,
 	}
+
 	if req.IsSystem {
 		if user.Role != "admin" {
 			http.Error(w, "Forbidden", http.StatusForbidden)
@@ -190,14 +200,17 @@ func (h *PromptTemplateHandler) CreateTemplate(w http.ResponseWriter, r *http.Re
 	if err := h.service.CreateTemplate(r.Context(), template); err != nil {
 		h.logger.Error("failed to create prompt template", zap.Error(err))
 		http.Error(w, "Failed to create prompt template", http.StatusInternalServerError)
+
 		return
 	}
 
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(http.StatusCreated)
+
 	if err := json.NewEncoder(w).Encode(template); err != nil {
 		h.logger.Error("failed to encode prompt template", zap.Int64("id", template.ID), zap.Error(err))
 		http.Error(w, "Failed to encode prompt template", http.StatusInternalServerError)
+
 		return
 	}
 }
@@ -240,26 +253,32 @@ func (h *PromptTemplateHandler) UpdateTemplate(w http.ResponseWriter, r *http.Re
 	description := strings.TrimSpace(req.Description)
 	language := strings.TrimSpace(req.Language)
 	intent := strings.TrimSpace(req.Intent)
+
 	if req.Name != "" && name == "" {
 		http.Error(w, "name cannot be blank", http.StatusBadRequest)
 		return
 	}
+
 	if req.Content != "" && content == "" {
 		http.Error(w, "content cannot be blank", http.StatusBadRequest)
 		return
 	}
+
 	if req.Description != "" && description == "" {
 		http.Error(w, "description cannot be blank", http.StatusBadRequest)
 		return
 	}
+
 	if req.Language != "" && language == "" {
 		http.Error(w, "language cannot be blank", http.StatusBadRequest)
 		return
 	}
+
 	if req.Intent != "" && intent == "" {
 		http.Error(w, "intent cannot be blank", http.StatusBadRequest)
 		return
 	}
+
 	if name == "" && content == "" {
 		if description == "" && language == "" && intent == "" {
 			http.Error(w, "at least one of name, content, description, language, or intent is required", http.StatusBadRequest)
@@ -271,12 +290,15 @@ func (h *PromptTemplateHandler) UpdateTemplate(w http.ResponseWriter, r *http.Re
 	if err != nil {
 		statusCode := apperrors.GetHTTPStatusCode(err)
 		http.Error(w, err.Error(), statusCode)
+
 		return
 	}
+
 	if template.OwnerUserID != nil && *template.OwnerUserID != user.ID && user.Role != "admin" {
 		http.Error(w, "Forbidden", http.StatusForbidden)
 		return
 	}
+
 	if template.OwnerUserID == nil && user.Role != "admin" {
 		http.Error(w, "Forbidden", http.StatusForbidden)
 		return
@@ -285,15 +307,19 @@ func (h *PromptTemplateHandler) UpdateTemplate(w http.ResponseWriter, r *http.Re
 	if name != "" {
 		template.Name = name
 	}
+
 	if content != "" {
 		template.Content = content
 	}
+
 	if description != "" {
 		template.Description = description
 	}
+
 	if language != "" {
 		template.Language = language
 	}
+
 	if intent != "" {
 		template.Intent = intent
 	}
@@ -301,13 +327,16 @@ func (h *PromptTemplateHandler) UpdateTemplate(w http.ResponseWriter, r *http.Re
 	if err := h.service.UpdateTemplate(r.Context(), template); err != nil {
 		statusCode := apperrors.GetHTTPStatusCode(err)
 		http.Error(w, err.Error(), statusCode)
+
 		return
 	}
 
 	w.Header().Set("Content-Type", "application/json")
+
 	if err := json.NewEncoder(w).Encode(template); err != nil {
 		h.logger.Error("failed to encode prompt template", zap.Int64("id", id), zap.Error(err))
 		http.Error(w, "Failed to encode prompt template", http.StatusInternalServerError)
+
 		return
 	}
 }
@@ -342,12 +371,15 @@ func (h *PromptTemplateHandler) DeleteTemplate(w http.ResponseWriter, r *http.Re
 	if err != nil {
 		statusCode := apperrors.GetHTTPStatusCode(err)
 		http.Error(w, err.Error(), statusCode)
+
 		return
 	}
+
 	if template.OwnerUserID != nil && *template.OwnerUserID != user.ID && user.Role != "admin" {
 		http.Error(w, "Forbidden", http.StatusForbidden)
 		return
 	}
+
 	if template.OwnerUserID == nil && user.Role != "admin" {
 		http.Error(w, "Forbidden", http.StatusForbidden)
 		return
@@ -356,6 +388,7 @@ func (h *PromptTemplateHandler) DeleteTemplate(w http.ResponseWriter, r *http.Re
 	if err := h.service.DeleteTemplate(r.Context(), id); err != nil {
 		statusCode := apperrors.GetHTTPStatusCode(err)
 		http.Error(w, err.Error(), statusCode)
+
 		return
 	}
 

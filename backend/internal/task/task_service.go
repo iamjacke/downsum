@@ -1,3 +1,5 @@
+// Package task provides a service layer for submitting and managing
+// asynchronous tasks via the worker pool.
 package task
 
 import (
@@ -11,7 +13,7 @@ import (
 // TaskService encapsulates worker pool operations and provides a clean interface
 // for submitting asynchronous tasks. This service hides the implementation details
 // of the worker pool from handlers and other services.
-type TaskService struct {
+type TaskService struct { //nolint:revive
 	pool   *worker.Pool
 	logger *zap.Logger
 }
@@ -43,13 +45,14 @@ func NewTaskService(pool *worker.Pool, logger *zap.Logger) *TaskService {
 //
 // Returns:
 //   - error: Any error that occurred during task submission
-func (s *TaskService) SubmitSubtitleFetch(ctx context.Context, videoID string, templateID *int64, language *string, skipSummary bool) error {
+func (s *TaskService) SubmitSubtitleFetch(_ context.Context, videoID string, templateID *int64, language *string, skipSummary bool) error {
 	task := worker.NewFetchTaskWithOptions(videoID, templateID, language, skipSummary)
 
 	if err := s.pool.SubmitTask(task); err != nil {
 		s.logger.Error("failed to submit subtitle fetch task",
 			zap.String("videoID", videoID),
 			zap.Error(err))
+
 		return fmt.Errorf("failed to submit subtitle fetch task: %w", err)
 	}
 
@@ -71,7 +74,7 @@ func (s *TaskService) SubmitSubtitleFetch(ctx context.Context, videoID string, t
 //
 // Returns:
 //   - error: Any error that occurred during task submission
-func (s *TaskService) SubmitSummaryGeneration(ctx context.Context, summaryID string, subtitleID, templateID int64, language string) error {
+func (s *TaskService) SubmitSummaryGeneration(_ context.Context, summaryID string, subtitleID, templateID int64, language string) error {
 	task := worker.NewSummaryTask(summaryID, subtitleID, templateID, language)
 
 	if err := s.pool.SubmitTask(task); err != nil {
@@ -79,6 +82,7 @@ func (s *TaskService) SubmitSummaryGeneration(ctx context.Context, summaryID str
 			zap.String("summaryID", summaryID),
 			zap.Int64("subtitleID", subtitleID),
 			zap.Error(err))
+
 		return fmt.Errorf("failed to submit summary generation task: %w", err)
 	}
 
@@ -97,13 +101,14 @@ func (s *TaskService) SubmitSummaryGeneration(ctx context.Context, summaryID str
 //
 // Returns:
 //   - error: Any error that occurred during task submission
-func (s *TaskService) SubmitDelete(ctx context.Context, videoID string) error {
+func (s *TaskService) SubmitDelete(_ context.Context, videoID string) error {
 	task := worker.NewDeleteTask(videoID)
 
 	if err := s.pool.SubmitTask(task); err != nil {
 		s.logger.Error("failed to submit delete task",
 			zap.String("videoID", videoID),
 			zap.Error(err))
+
 		return fmt.Errorf("failed to submit delete task: %w", err)
 	}
 
@@ -121,7 +126,7 @@ func (s *TaskService) SubmitDelete(ctx context.Context, videoID string) error {
 //
 // Returns:
 //   - map[string]interface{}: Pool status information
-func (s *TaskService) GetPoolStatus(ctx context.Context) map[string]interface{} {
+func (s *TaskService) GetPoolStatus(_ context.Context) map[string]interface{} {
 	if s.pool == nil {
 		return map[string]interface{}{
 			"error": "worker pool not initialized",
