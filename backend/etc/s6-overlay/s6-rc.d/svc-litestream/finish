@@ -1,0 +1,7 @@
+#!/usr/bin/with-contenv sh
+echo "[svc-litestream] exited with code $1 signal $2"
+
+if [ "$1" -ne 0 ] && [ "$1" -ne 256 ]; then
+    echo "[svc-litestream] Unexpected exit — shutting down container"
+    /run/s6/basedir/bin/halt
+fi

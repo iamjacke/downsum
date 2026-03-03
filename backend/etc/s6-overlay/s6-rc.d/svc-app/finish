@@ -1,0 +1,4 @@
+#!/usr/bin/with-contenv sh
+echo "[svc-app] exited with code $1 signal $2"
+echo "[svc-app] Initiating container shutdown"
+/run/s6/basedir/bin/halt
