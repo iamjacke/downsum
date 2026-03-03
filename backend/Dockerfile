@@ -53,7 +53,7 @@ COPY litestream.yml /etc/litestream.yml
 COPY scripts/entrypoint.sh /app/entrypoint.sh
 
 # Create directories for runtime data
-RUN mkdir -p /data && \
+RUN mkdir -p /app/data && \
     mkdir -p /app/storage && \
     mkdir -p /tmp/yt-dlp && \
     chmod +x /app/entrypoint.sh
@@ -64,7 +64,6 @@ EXPOSE 8080
 RUN addgroup -g 1000 appuser && \
     adduser -D -u 1000 -G appuser appuser && \
     chown -R appuser:appuser /app && \
-    chown -R appuser:appuser /data && \
     chown -R appuser:appuser /tmp/yt-dlp
 
 USER appuser

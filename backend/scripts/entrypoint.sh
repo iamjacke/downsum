@@ -17,9 +17,9 @@ fi
 echo "[entrypoint] Litestream replication enabled"
 
 # Restore database from S3 if it doesn't exist locally
-if [ ! -f /data/subtitles.db ]; then
+if [ ! -f /app/data/subtitles.db ]; then
   echo "[entrypoint] No local database found, restoring from S3..."
-  litestream restore -if-replica-exists -o /data/subtitles.db /data/subtitles.db || {
+  litestream restore -if-replica-exists -o /app/data/subtitles.db /app/data/subtitles.db || {
     echo "[entrypoint] No backup found in S3, starting fresh"
   }
 fi
