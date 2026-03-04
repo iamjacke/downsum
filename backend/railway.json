@@ -8,6 +8,6 @@
     "GO_ENV": "production"
   },
   "deploy": {
-    "startCommand": "./app"
+    "startCommand": "/init"
   }
 }
